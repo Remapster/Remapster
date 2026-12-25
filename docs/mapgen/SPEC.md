@@ -1712,7 +1712,7 @@ Added 2026-12-24. Akaden wants the title of the hand-drawn maps on the generated
 2. anywhere along the top edge, else along the bottom edge, as near the middle as it can be and at most 128 px from the edge (`along_edges`);
 3. both again with the whole title at 80 percent, then at 70 (`SIZES`; decided by the coordinator, 2026-12-24).
 
-Then there is no title, and `title.json` says why. Of the 80 maps finished on 2026-12-24, 59 have it at the top middle, 13 at another place, and 8 have none, because their zones have no name in `zone.json`. Four of the 13 are smaller: 91/0, 110/0 and 235/0 at 80 percent, 116/0 at 70.
+Then there is no title, and `title.json` says why. Of the 80 maps finished on 2026-12-24, 66 have it at the top middle and 14 at another place. Five of the 14 are smaller: 91/0, 110/0, 235/0 and 239/0 at 80 percent, 116/0 at 70.
 
 **`title.json`** has what the step found under `generated`: the texts, the levels, `place`, `at`, `align`, `size`, `box` (what the title covers) and `room` (the largest free box round it, for whoever changes the look). `by_hand` is the editors': `title`, `line`, `place`, `at`, `align`, `size`, `levels`, `level`, `hidden`. It goes first in the step and in compose, and the step never changes it. A place by hand is taken also over something, and the step says so. The names that differ on the hand-drawn maps, such as Delkfutt's Tower, are for `by_hand`. The file is not `ornaments.json`, because that one is the map's whole list of exits for compose, setup and the sandboxes.
 
