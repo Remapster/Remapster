@@ -66,6 +66,76 @@
     "J-12": "southern tip as on the game map; clean"
    },
    "summary": "The map reads well and follows its original; all eight places where the game differs were checked against the heights and in 3D and are drawn rightly: the west sea cave gone, the east one blind, the new rocks beside the open tunnel, no exit labels. One small gap in the rock's line beside the tunnel mouth is left, a blemish."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-25T04:50Z",
+   "reviewed": {
+    "decor.svg": "be73eeb2c53421de4834ec47dc3b180c70452840",
+    "drawing.svg": "d9c4118e5aa79af56293456741986967f953dbe1",
+    "labels.json": "17e3949cf53a31b9a0523aa8b752c7e68ebd7e10",
+    "map.svg": "f4e2bea1d758d15192997423bcb77705cad2bb0d"
+   },
+   "coverage": {
+    "J-4": "the spit nobody reaches: far side in lighter lines, coast closed, clean",
+    "J-5": "the spit's foot meets the main land's coast without a gap, clean",
+    "F-5": "the tunnel's end: dashed sides and a dashed line across at y 672, no fade, no label",
+    "F-6": "wall-2 now reaches the tunnel's west side, the mouth is open, the new rocks stand as a spur east of it",
+    "K-5": "coast closed, open sea beside it, clean",
+    "L-5": "top of the islet, outline closed, clean",
+    "K-6": "the sea cave: dashed sides, closed at its north end, open to the beach in the south; coast clean",
+    "L-6": "both islets of the game map are there and closed",
+    "D-6": "top of the west way, both walls on the edge of the walkable ground, clean",
+    "C-7": "only the closed tip of the west way at x 447, clean",
+    "D-7": "the way is floor with walls and closed at x 448, where the walkable ground ends; no fade, no label",
+    "G-6": "mountain outline and the way round it closed and joined, stencils inside it, clean",
+    "H-6": "the way north of the mountain is open all along, rocks in place, clean",
+    "G-7": "road and rocks as on the original, rock.13 touches the road's edge only, clean",
+    "H-7": "mountain's foot closed, the road forks south as on the game map, clean",
+    "I-6": "north cliff runs through without a gap, clean",
+    "J-6": "cliff and the bank above the beach joined; wall-6 is a short stone wall of the original",
+    "I-7": "hillock arch and road, clean",
+    "J-7": "the way down to the beach is open between wall-t232c6 and wall-tdbaa9.1, as on the game map; free ends there and at wall-7 and wall-8 are meant",
+    "E-7": "the outpost with its leader, which crosses its own outline and one wall only (N-11), clean",
+    "F-7": "road and walls joined, rock.18 clear of the road, clean",
+    "E-8": "land edges closed, the leader runs over bare land, clean",
+    "F-8": "the way south between the rocks is open, walls joined, clean",
+    "K-7": "beach shore and bank joined; Mighoya Dunes stands clear of the coast, where the original's note places it",
+    "K-8": "coast closed, the islet is there, clean",
+    "G-8": "the narrow way between mountain and cliff stays open, clean",
+    "H-8": "road and mountain's foot, wall-12 a short stone wall of the original, clean",
+    "G-9": "headland cliff joined on both sides, rock.10 in place, clean",
+    "H-9": "the way down to the beach is open between wall-tf6538 and wall-t3c306, as on the game map; cliffs joined",
+    "I-8": "hillock arch and road's end, clean",
+    "J-8": "short ledges end free and taper, as on the original; road clean",
+    "I-9": "the way is floor with walls and closed at y 1216, where the walkable ground ends; the low fence at (1151,1105) has no line, the walkable ground runs on under it",
+    "J-9": "cliff joined all along, road beside it, clean",
+    "E-9": "ledge, rock and walls as on the original, clean",
+    "F-9": "west cliff and the way south joined, clean",
+    "E-10": "spit nobody reaches, far side lighter, coast closed, clean",
+    "F-10": "the west sea cave is gone: wall-tb4765 runs down to the shore and meets it, no opening left, no label",
+    "K-9": "coast closed, road ends before the lighthouse, clean",
+    "L-9": "lighthouse whole, its name clear of the coast beside it",
+    "K-10": "the shore and the spit join, clean",
+    "L-10": "islet closed, clean",
+    "G-10": "shore line runs through, the short covered way under the headland is open at both mouths; Khoonta Dunes clear of the shore",
+    "H-10": "shore and spit join, clean",
+    "H-11": "spit's coast closed, clean",
+    "I-10": "nothing is left past the closed way of I-9; the spits meet the coast, clean",
+    "J-10": "coast and both spits joined, clean",
+    "I-11": "coast runs through, clean",
+    "J-11": "coast and spit joined, clean",
+    "E-11": "the spit's end closed, the sea fades out softly beside it, clean",
+    "I-12": "south cape's coast closed, clean",
+    "J-12": "tip of the cape closed, clean"
+   },
+   "remarks": {
+    "cartographer:gone-exit-d7": "followed",
+    "cartographer:gone-exit-f6": "followed",
+    "cartographer:gone-exit-i9": "followed"
+   },
+   "summary": "The map reads well and follows its original. The three ways the editors asked to close, at D-7, F-6 and I-9, are now closed where their walkable ground ends, with no fade and no exit label. The gap beside the tunnel mouth at F-6 is closed, and nothing new was found."
   }
  ],
  "findings": [
@@ -85,7 +155,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The rock's line stops short of the tunnel's west side",
@@ -108,6 +178,13 @@
       "wall-2",
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-2 now runs on to (762,735), the end of wall-17, with the floor's edge along it; the mouth between wall-17 and wall-16 is still open."
     }
    ]
   }
