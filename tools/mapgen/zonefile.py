@@ -24,6 +24,8 @@ Where each field comes from (`mapgen zones` writes them again; it keeps what the
 - `same_as`, `part_of`, `empty`: an editor's marks. `"same_as": "275/3"`: identical, drawn once, there. `"part_of": "50/0"`:
   drawn as part of that map. `"empty": true`: the game has the map, but no geometry of it. A marked map is not one to draw,
   so `50` is 50/0; naming it whole (`50/1`) still works;
+- `alternate_of`: an editor's too. `"alternate_of": "104/0"`: nearly that map, so it is stored as its differences from it
+  (alternate.py). It is a map to draw like any other;
 - `level`: which storey of the zone the map lies on, 0 the lowest, worked out from its height maps (levels.py).
   `"level_by_hand": true` beside it: an editor set it (`mapgen levels 9/2 --set 2`), and nothing changes it;
 - `type`, `look`, `wade`: an editor's (`mapgen zones 85 --type dungeon`), for the zone, and on a map that differs from it.
@@ -134,9 +136,10 @@ def key_of(key, repo='.'):
     return '{}/{}'.format(*resolve(key, repo))
 
 
-def told(key, repo='.', say=None):
+def told(key, repo='.', say=None, build=True):
     """`key_of` for a key an editor typed: what it stands for is said (stderr) when it is Remapster's, or of a map with a
-    mark; SystemExit when it names no map."""
+    mark; SystemExit when it names no map. With `build` an alternate's files are
+    built here, before any command reads them (alternate.py)."""
     say = say or (lambda text: print(text, file=sys.stderr))
     try:
         got = key_of(key, repo)
@@ -147,6 +150,10 @@ def told(key, repo='.', say=None):
     mark = _mark(entry(got, repo))
     if mark:
         say(f'{got} is {mark} (zone.json)' if mark[0] != 'n' else f'{got} has {mark} (zone.json)')
+    from . import alternate
+    from .bundle import Bundle
+    for line in alternate.ready(Bundle(got, repo)) if build else ():
+        say(line)
     return got
 
 
@@ -357,7 +364,7 @@ def build(zone, client, repo='.', file_ids=None):
         was = had.get(r.map_id, {})
         maps.append({'id': r.map_id, **{k: was[k] for k in LEVELS if k in was},
                      'name': was.get('name') or (title if len(records) == 1 else None), 'remapster': n, 'image': entries[n - 1].get('bg') if n else None, 'linked_by': how,
-                     **{k: was[k] for k in MARKS if was.get(k)}, **{k: was[k] for k in STYLE if k in was}})
+                     **{k: was[k] for k in (*MARKS, 'alternate_of') if was.get(k)}, **{k: was[k] for k in STYLE if k in was}})
     maps += [m for i, m in sorted(had.items()) if i not in {r.map_id for r in records}]       # an editor's own (101, ...)
     used = {n for n, _ in by.values()}
     rest = [{'remapster': n, 'image': e.get('bg')} for n, e in enumerate(entries, 1) if n not in used]

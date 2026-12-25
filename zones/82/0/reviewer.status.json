@@ -1,0 +1,152 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-24",
+     "reviewed": {
+      "decor.svg": "1b1ed2b8bf8b051d8cd892929f52ede3867749ec",
+      "drawing.svg": "451da13e344446e43654b94f182f8a0eb6154376",
+      "labels.json": "3356fb72185b0a75a98fa0b2b442cedc0fe7cf02",
+      "map.svg": "c8e0829e764acd8c666576dfb30662486df7c78e"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "G-6/d1",
+       "severity": "critical",
+       "category": "wrong",
+       "title": "ledge-4 walls the East Ronfaure exit off"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "G-6/d1",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "rock-3 fills the way to East Ronfaure"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "G-6/c4",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The palisade in the valley at G-6 is not drawn"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "D-11/d1",
+       "severity": "low",
+       "category": "design",
+       "title": "The shut way behind wall-60 looks like an open exit"
+      },
+      {
+       "id": "F005",
+       "role": "decorator",
+       "cell": "I-13/b1",
+       "severity": "low",
+       "category": "readability",
+       "title": "The arrow to Vunkerl Inlet points at Vadout Brook"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-24",
+     "reviewed": {
+      "decor.svg": "5ef16ccb2c2b4419568c44e3268f21ed8661e7cf",
+      "drawing.svg": "ca37f3b7d096390c3311c81e5b11410948a646de",
+      "labels.json": "5971c7a22251fdfdf80fee903c7a09e69e19b31c",
+      "map.svg": "07cf06d606a0636d0a65c58af905403bfd38055d"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F006",
+       "role": "compose",
+       "cell": "D-11/d1",
+       "severity": "low",
+       "category": "design",
+       "title": "The unreached floor behind wall-60 ends in a straight cut"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-24",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "cd407ddb6c4a157967a7b3dd432a3712bde30e97",
+      "frame.json": "429d1b833ead4cd5756bdc43b378b7ab97024de2",
+      "walkable.geojson": "b2f1231707954c635a1fe2becc15f9b206b02770"
+     },
+     "cartographer": {
+      "edges.geojson": "14cfbf11a8b832bdeb972bf01d2e7ab10ce31bb5",
+      "features.geojson": "cd407ddb6c4a157967a7b3dd432a3712bde30e97",
+      "frame.json": "429d1b833ead4cd5756bdc43b378b7ab97024de2",
+      "trim.json": "9dcf41fb40bb15721c2e23719022c6307e283b78",
+      "walkable.geojson": "b2f1231707954c635a1fe2becc15f9b206b02770"
+     },
+     "decorator": {
+      "drawing.svg": "ca37f3b7d096390c3311c81e5b11410948a646de",
+      "edges.geojson": "14cfbf11a8b832bdeb972bf01d2e7ab10ce31bb5",
+      "features.geojson": "cd407ddb6c4a157967a7b3dd432a3712bde30e97",
+      "frame.json": "429d1b833ead4cd5756bdc43b378b7ab97024de2",
+      "trim.json": "9dcf41fb40bb15721c2e23719022c6307e283b78",
+      "walkable.geojson": "b2f1231707954c635a1fe2becc15f9b206b02770"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-24",
+   "what": "loop 1 r0: open for the roles: 1 critical, 2 medium, 2 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-24",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-24",
+   "what": "loop 1 completed: r1: no open medium+"
+  }
+ ]
+}

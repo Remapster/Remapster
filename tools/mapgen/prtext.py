@@ -20,6 +20,7 @@ import os
 import subprocess
 from typing import NamedTuple
 
+from . import alternate as AL
 from . import findings as F
 from . import history as H
 from . import notes as N
@@ -32,7 +33,7 @@ from .imgio import atomic_write
 BODY = 60_000                               # characters of a text; GitHub takes 65,536, and a signature is added
 KEEP = None                                 # the rank of what always stays
 LEAST_FIRST = {'time': 'times of single maps', 'history': 'role history', 'roles': 'remarks of the roles',
-               'low': 'low findings', 'failures': 'issues', 'decided': 'decisions', 'open': 'open findings'}
+               'low': 'low findings', 'changes': 'changes against the original', 'failures': 'issues', 'decided': 'decisions', 'open': 'open findings'}
 SETUP, DEBRIEF, REST = 'setup', 'debrief', 'rest'
 PHASES = {SETUP: 'Setup', 'surveyor': 'Surveyor', 'cartographer': 'Cartographer', 'decorator': 'Decorator',
           'reviewer': 'Reviewer', SN.ZONE_REVIEWER: 'Zone reviewer',
@@ -106,7 +107,31 @@ def picture_md(bundle, name):
         return 'It looks the same as before.'
     folder = _git(bundle, 'rev-parse', '--show-prefix') or ''
     alt = name.replace('[', '(').replace(']', ')')
-    return f'![{alt}](../blob/{at}/{folder}{picture.FILE}?raw=true)'
+    shown = f'![{alt}](../blob/{at}/{folder}{picture.FILE}?raw=true)'
+    if not AL.is_one(bundle):
+        return shown
+    of = AL.read(os.path.join(bundle.zone, AL.PATCH))[0]
+    its = f'zones/{of}/{picture.FILE}'
+    at = _git(bundle, 'log', '-1', '--format=%H', '--diff-filter=AM', '--', f':/{its}')
+    return shown if not at else (f'| This map | Its original, {of} |\n|---|---|\n| {shown} | ![{of}](../blob/{at}/{its}?raw=true) |')
+
+
+def against_original(bundle):
+    """What an alternate has otherwise than its original, as lines by cell; [] for any other map."""
+    from . import differs
+    if not AL.is_one(bundle):
+        return []
+    found, still = differs.changes(bundle)
+    out, by = [], {}
+    for f in found:
+        by.setdefault((f['places'][0] if f['places'] else 0, f['cell']), []).append(f)
+    for (at, cell), fs in sorted(by.items(), key=lambda x: (not x[0][0], x[0])):
+        n = [f'{sum(f["what"] == w for f in fs)} {w}' for w in ('new', 'changed', 'gone') if any(f['what'] == w for f in fs)]
+        out.append(f'- {cell}{f", listed place {at}" if at else ""}: {", ".join(n)}. ' + flat(', '.join(f'`{f["id"]}`' for f in fs), 200))
+    beside = sorted({f['cell'] for f in found if f['beside']})
+    listed = len((differs.read(bundle) or {'places': []})['places'])
+    return out + [f'- Of {listed} places where the game differs, {len(still)} have no change on the map.',
+                  f'- Changes away from the listed places and the exits: {", ".join(beside) or "none"}.']
 
 
 # ---- time and cost ----------------------------------------------------------------------------------------------------
@@ -349,7 +374,8 @@ def sections(bundle, head, alone=True):
     said, worse, low = F.pr_open(F.load(bundle))
     ran = bool(SN.load(bundle).get('roles'))
     out = [Part(KEEP, f'{head("Open findings")}\n\n{said}'), Part('open', '\n'.join(worse)), Part('low', '\n'.join(low))]
-    for rank, title, lines in (('decided', 'Let through and decided', decided(bundle) if ran else []),
+    for rank, title, lines in (('changes', 'Changes against the original', against_original(bundle) if ran else []),
+                               ('decided', 'Let through and decided', decided(bundle) if ran else []),
                                ('roles', 'From the roles, for the editors', remarks(bundle) if ran else []),
                                ('failures', 'Issues', failures(bundle) if alone else []),
                                ('history', 'Role history', history(bundle))):

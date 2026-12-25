@@ -1,0 +1,210 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "a2819fc10d451aa59ffa408ae94fa1262e76547c",
+    "features.geojson": "72d0db7d2a071013d9c84a708e49395a7bb5cd61",
+    "frame.json": "c61ca4a5859a841c4e7bdc1780339c9ab3d3f910",
+    "trim.json": "febe111728c6d9b8240fda02ad5169e18a81d423",
+    "walkable.geojson": "1672102a1ef9e83f411ed916c371421e84b1cb8a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "48b64a00ba7838ce225b2b1c08d93a419836ee83",
+    "edges.geojson": "a2819fc10d451aa59ffa408ae94fa1262e76547c",
+    "features.geojson": "72d0db7d2a071013d9c84a708e49395a7bb5cd61",
+    "frame.json": "c61ca4a5859a841c4e7bdc1780339c9ab3d3f910",
+    "trim.json": "febe111728c6d9b8240fda02ad5169e18a81d423",
+    "walkable.geojson": "1672102a1ef9e83f411ed916c371421e84b1cb8a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "applies_to": {
+    "box": [
+     776,
+     1195,
+     824,
+     1243
+    ]
+   },
+   "id": "f10-cave-gone",
+   "text": "Place 1 and 6: the west sea cave of the original is solid rock here. Its covered way and the floor past it are gone; the cliff between headland and beach now runs down to the shore. No exit label.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1376,
+     776,
+     1392,
+     818
+    ]
+   },
+   "id": "k6-cave-blind",
+   "text": "Place 2 and 8: the sea cave is still there, open to the beach in the south, but it ends blind in the rock at about y 779. The covered way stays, with a dashed line across its north end, meant as the closed end. The floor past the old exit is gone. No exit label.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "applies_to": {
+    "box": [
+     764,
+     728,
+     780,
+     748
+    ]
+   },
+   "id": "f6-new-rocks",
+   "text": "Place 3: new rocks stand beside the tunnel mouth. They are drawn as a spur of the wall. A gap of about 3 yalms stays open between them and the rock west of them, in the walkable data too. The rock west of the mouth now has its line up to the mouth's west corner (F001); the mouth itself stays open.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "applies_to": {
+    "box": [
+     705,
+     668,
+     771,
+     736
+    ]
+   },
+   "id": "f6-tunnel-closed",
+   "text": "Place 5, remark gone-exit-f6: the tunnel runs on to the end of its ground at about (719,672) and is closed there by a dashed line, as at K-6. It is a dead end, open only at its mouth in the south-east. No fade, no exit label. The game map does not show the tunnel.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "applies_to": {
+    "box": [
+     444,
+     808,
+     547,
+     874
+    ]
+   },
+   "id": "d7-way-closed",
+   "text": "Place 4, remark gone-exit-d7: the way is now ordinary floor with walls, as far as its ground goes, to x 448, and closed there. Nothing in the models bars it earlier. The last 20 px are drawn 2 to 4 px wider than the ground, so that floor shows between the two lines. The game map stops at about x 460. No exit label.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1144,
+     1100,
+     1198,
+     1218
+    ]
+   },
+   "id": "i9-way-closed",
+   "text": "Place 7, remark gone-exit-i9: the way is now ordinary floor with walls, as far as its ground goes, to about (1158,1216), and closed there. The game map draws only its start, to about y 1155. The low fence under the gate at (1151,1105) has no line: the walkable data goes through it and the original has the same. No exit label.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "applies_to": {
+    "box": [
+     447,
+     653,
+     1526,
+     1230
+    ]
+   },
+   "id": "all-ways-closed",
+   "text": "This map has no exits, so the whole main floor counts as an island in the reach report. That is right here.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "a2819fc10d451aa59ffa408ae94fa1262e76547c",
+    "features.geojson": "72d0db7d2a071013d9c84a708e49395a7bb5cd61",
+    "frame.json": "c61ca4a5859a841c4e7bdc1780339c9ab3d3f910",
+    "trim.json": "febe111728c6d9b8240fda02ad5169e18a81d423",
+    "walkable.geojson": "1672102a1ef9e83f411ed916c371421e84b1cb8a"
+   },
+   "outputs": {
+    "drawing.svg": "680f9ff75355cd54dbb1774122739df39c1e9034"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "48b64a00ba7838ce225b2b1c08d93a419836ee83",
+    "edges.geojson": "a2819fc10d451aa59ffa408ae94fa1262e76547c",
+    "features.geojson": "72d0db7d2a071013d9c84a708e49395a7bb5cd61",
+    "frame.json": "c61ca4a5859a841c4e7bdc1780339c9ab3d3f910",
+    "trim.json": "febe111728c6d9b8240fda02ad5169e18a81d423",
+    "walkable.geojson": "1672102a1ef9e83f411ed916c371421e84b1cb8a"
+   },
+   "outputs": {
+    "drawing.svg": "d9c4118e5aa79af56293456741986967f953dbe1"
+   }
+  }
+ ]
+}

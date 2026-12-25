@@ -9,6 +9,7 @@ Use these words, and only in this meaning. Quote a remark as it was written.
 - **mapgen**: everything from the game's data to the pull request; its command is `mg`.
 - **round**: one visit of a role in this run: r0 is the first, r1 the first time it is sent back.
 - **game map**: the map the game itself shows.
+- **alternate**: a map that is nearly another one, in another time or state. **Original**: that other map, finished and approved.
 - **trim**: one of the surveyor's versions of the map, roofs cut away: "the street trim".
 - **layer**: one sheet of data of the map (texturemap, heightmap, navmesh), or a drawing layer in the SVG (walls, labels).
 - **level**: a storey, by height; 0 is the lowest. Of a map's floor (L0, L1), or of a zone: the one a whole map lies on.

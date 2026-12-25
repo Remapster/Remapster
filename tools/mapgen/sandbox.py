@@ -96,11 +96,13 @@ import subprocess
 import time
 from dataclasses import dataclass, field
 
+from . import alternate as AL
 from . import artifacts as AF
 from . import history as H
 from . import layout as LY
 from . import osys
 from . import sandgit as SG
+from . import svgpatch
 from . import zonefile
 from .imgio import atomic_write, json_text
 
@@ -1056,7 +1058,10 @@ def _sync(bundle, R, folder, staging, placed, base, last, css, repo, zones, st, 
 def remap_traced(bundle, folder, old_walls, new_walls):
     """The traced-id remap hook (tooling plan B.2, D.4): after a surveyor rerun retraced walls.svg, map the drawing's
     traced ids in out/drawing.svg from the old trace to the new one (svgtraced.remap_hook). Returns the report's lines
-    for START.md: ids renamed, pieces whose line the retrace changed (data-trace-gone), new lines."""
+    for START.md: ids renamed, pieces whose line the retrace changed (data-trace-gone), new lines. Not of an alternate: its
+    walls keep the ids of the original, or the patch would have each of them."""
+    if AL.is_one(bundle):
+        return []
     from .agent import svgq
     return svgq.extension('svgtraced').remap_hook(old_walls, new_walls, os.path.join(folder, 'out', 'drawing.svg'))
 
@@ -1439,11 +1444,11 @@ def _drawing_files(bundle, repo, R, folder, placed, link):
 
 def without_hand_work(path):
     """map.svg as text with every `.art` group (hand work kept from an older map, SPEC v1 9.4) and the addon's hidden shapes
-    (SPEC 41) taken out, and how many `.art` groups held something. The reviewer judges mapgen's work only and never sees
+    (SPEC 41) and the links to the paper sheet (SPEC 47) taken out, and how many `.art` groups held something. The reviewer judges mapgen's work only and never sees
     the old maps."""
     from lxml import etree
-    from . import vectors
-    root = vectors.without(etree.parse(path, etree.XMLParser(huge_tree=True)).getroot())
+    from . import paper, vectors
+    root = paper.flat(vectors.without(etree.parse(path, etree.XMLParser(huge_tree=True)).getroot()))
     held = 0
     for g in list(root.iter('{http://www.w3.org/2000/svg}g')):
         if (g.get('id') or '').endswith('.art'):
@@ -1473,6 +1478,10 @@ def _review_maps(bundle, folder, placed, repo='.'):
         bundle.log('gone-failed', t0, error=f'{type(e).__name__}:{e}'.replace(' ', '_')[:200])
         made = []
     placed.update(dict.fromkeys(made))
+    if AL.is_one(bundle):
+        from . import differs
+        atomic_write(os.path.join(folder, differs.MD), differs.changes_text(bundle))
+        placed[differs.MD] = None
 
 
 def gallery_files(zone, repo='.'):
@@ -1705,8 +1714,7 @@ def took_line(bundle, role, copied):
 
 
 def _parses(bundle, folder, R, repo='.'):
-    """Refuse outputs that do not parse, or that the next agent-in could not read, with the parser's words."""
-    from lxml import etree
+    """Refuse outputs that do not parse, that use an id twice, or that the next agent-in could not read, with the parser's words."""
     bad = []
     with open(os.path.join(repo, TOKENS_CSS), encoding='utf-8') as fh:
         css = fh.read()
@@ -1718,7 +1726,9 @@ def _parses(bundle, folder, R, repo='.'):
             data = fh.read()
         try:
             if name.endswith('.svg'):
-                etree.fromstring(data, etree.XMLParser(huge_tree=True))
+                double = svgpatch.twice(data)
+                if double:
+                    raise ValueError(f'the id {", ".join(double)} is there twice; every id must be used once')
             else:
                 json.loads(data.decode('utf-8'))
             _as_placed(R, name, data, css, repo)
@@ -1796,8 +1806,9 @@ def _people_first(bundle, folder, R, repo='.'):
         else:
             with open(z, 'rb') as fh:
                 data = fh.read()
-            if blob_of(data) == git_blob(p):
-                continue
+            with open(p, 'rb') as fh:
+                if blob_of(data) == blob_of(AL.stored(bundle, name, fh.read())):
+                    continue
             if known:
                 same = blob_of(data) == at
             else:
@@ -1866,7 +1877,7 @@ def _copy_out(bundle, folder, R, handed, what, accepted=None, repo='.', measured
         p = os.path.join(folder, 'out', name)
         if os.path.exists(p):
             with open(p, 'rb') as fh:
-                data = fh.read()
+                data = AL.stored(bundle, name, fh.read())
             dst = os.path.join(bundle.zone, name)
             tmp = f'{dst}.tmp{os.getpid()}'
             with open(tmp, 'wb') as fh:
@@ -1874,6 +1885,7 @@ def _copy_out(bundle, folder, R, handed, what, accepted=None, repo='.', measured
             os.chmod(tmp, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)
             osys.replace(tmp, dst)
             copied.append(name)
+    AL.ready(bundle)                              # what git keeps of an alternate's drawing and decor
     from . import session as SN
     took = {n: git_blob(os.path.join(bundle.zone, n)) for n in copied}
     SN.took(bundle, R.name, took, outputs_changed=[n for n in copied if took[n] != was[n]])

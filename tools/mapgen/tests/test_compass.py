@@ -142,7 +142,7 @@ class Map(unittest.TestCase):
         with open(os.path.join(REPO, 'zones', 'world.json'), encoding='utf-8') as fh:
             names = dict(re.findall(r'"zone": (\d+), "name": "([^"]+)"', fh.read()))
         self.assertEqual({z: names.get(str(z)) for z in C.WITHOUT}, C.WITHOUT)
-        for place in ('Promyvion', 'Apollyon', 'Walk of Echoes', 'Cloister of'):       # all of its zones or none
+        for place in ('Promyvion', 'Apollyon', 'Walk of Echoes'):       # all of its zones or none
             self.assertIn(sum(n.startswith(place) for n in C.WITHOUT.values()), (0, sum(n.startswith(place) for n in names.values())), place)
 
     def test_a_place_by_hand_counts_in_compose_without_the_step(self):

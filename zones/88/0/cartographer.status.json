@@ -1,0 +1,303 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "3fb434e835b3afbec1db2f9d841de9f355bd0a22",
+    "features.geojson": "b45535716adee0c84b296d8423af2e9d0442544e",
+    "frame.json": "cc4ce09f59f2334d91e481d81f21dc61ec8cc2eb",
+    "trim.json": "807bbab25bcb14d3dad99add93abd5013093840d",
+    "walkable.geojson": "5eed796e0d6865fc271c8b21461028ebcbd00fc4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "a2c06625bbc5e2a44f30dee5d2956e132f6b0860",
+    "edges.geojson": "3fb434e835b3afbec1db2f9d841de9f355bd0a22",
+    "features.geojson": "b45535716adee0c84b296d8423af2e9d0442544e",
+    "frame.json": "cc4ce09f59f2334d91e481d81f21dc61ec8cc2eb",
+    "trim.json": "807bbab25bcb14d3dad99add93abd5013093840d",
+    "walkable.geojson": "5eed796e0d6865fc271c8b21461028ebcbd00fc4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "applies_to": {
+    "box": [
+     756,
+     1096,
+     792,
+     1154
+    ]
+   },
+   "id": "ramp-f9",
+   "text": "New in this zone and not on the game map: an earth ramp climbs the cliff in three legs, from the west lowland (about -40 yalm) at (763, 1108) south, north, then south again to the highland (about 3 yalm) at (782, 1142). It is the only way between the two halves that the data shows. Its ledges are moved apart by 1 to 2 px so that the legs, 6 to 8 px wide, stay open. It is a slope without steps: no stairs. Keep it clear of trees and labels.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "applies_to": {
+    "box": [
+     750,
+     844,
+     816,
+     890
+    ]
+   },
+   "id": "grauberg-gate-drawn",
+   "text": "Exit to Grauberg [S]: the two built shapes are the solid stone halves of the gate, with the door _2g0 as the opening between them. They are no rooms. The opening is drawn 8 px wide, a little wider than the door, so that it does not close at the walls' width. The game map draws neither gate nor cave.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1282,
+     1184,
+     1318,
+     1232
+    ]
+   },
+   "id": "bastok-gate-drawn",
+   "text": "Exit to Bastok Markets [S]: a stone gate arch in the cliff, about 22 px wide, with a tunnel behind. Only its opening is drawn; the arch could be a landmark. The way past the exit runs on some 14 px beyond the data's tunnel, to have the length E-01 asks for.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "applies_to": {
+    "box": [
+     566,
+     802,
+     600,
+     848
+    ]
+   },
+   "id": "closed-gate-e7",
+   "meant": true,
+   "text": "The line across the way is a palisade that shuts it: walked floor ends there. The way behind it is drawn as on the game map, stepped back (F-03). No exit label.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "applies_to": {
+    "box": [
+     534,
+     1452,
+     652,
+     1572
+    ]
+   },
+   "id": "closed-gate-e11",
+   "meant": true,
+   "text": "The line across the way is a closed stone gate. The way behind it is drawn as on the game map, stepped back (F-03). The data has lost a piece of ground at E-12, box (608, 1472) to (656, 1504), behind the gate; the wall there keeps its old line, up to 8 px inside the empty part, because nobody gets there and the game map draws the way whole. No exit label.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "applies_to": {
+    "box": [
+     966,
+     1334,
+     1003,
+     1414
+    ]
+   },
+   "id": "closed-gate-h11",
+   "meant": true,
+   "text": "The line across the way is a closed stone gate. The way behind it is drawn as on the game map, stepped back (F-03). No exit label.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "applies_to": {
+    "box": [
+     408,
+     895,
+     864,
+     1078
+    ]
+   },
+   "id": "gorge-stepped-back",
+   "meant": true,
+   "text": "No path reaches the foot of the gorge in this zone: banks, low bridge, the cave behind the waterfall and the side tunnels keep the original's shapes, with half as strong lines (F-03). The timber bridge at (720, 976) is reached and stays full.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "caves-covered",
+   "text": "The three caves at K-3 (1394, 372), K-6 (1362, 724) and K-6 (1458, 756) can be walked into but are no exits here. They are drawn as covered ways (E-08) with their mouths open to the field. The short line across the far end of each is on purpose: the ground ends there and the way is closed (gone-exit-k3, gone-exits-k6; E-01). No exit labels. The game map does not show them.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1284,
+     1028,
+     1546,
+     1200
+    ]
+   },
+   "id": "south-east-edge",
+   "text": "The south edge from the gate to Bastok Markets [S] to L-8 follows this zone's rock, not the game map, which draws the original's edge: wider floor at J-9, a narrow notch at K-8 (1378, 1063), and no way out at L-8.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "applies_to": {
+    "box": [
+     968,
+     1218,
+     1062,
+     1282
+    ]
+   },
+   "id": "south-edge-h10",
+   "text": "The edge at H-10 is moved up to 25 px north-west, to this zone's rock face. The game map draws the original's.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "applies_to": {
+    "box": [
+     529,
+     1250,
+     549,
+     1270
+    ]
+   },
+   "id": "fort-d9",
+   "meant": true,
+   "text": "The guard house of the original at (517, 1274) is gone. The built outline is the round fort that stands here now, about 20 yalm wide. Nobody can enter it, so it has no opening; the floor runs on under it. It is a good landmark.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "watchtowers",
+   "text": "New round stone watchtowers, about 10 yalm wide, at (513, 1074), (731, 1119), (799, 1129), (838, 970), (945, 1272), (1022, 1182), (1125, 923), (1154, 771), (1182, 1054) and (1258, 1118). They are not drawn: the floor runs on under them, and they would make landmarks. Beastmen's huts stand at (1335, 409) and, behind the palisade, at (576, 809).",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "small-things-left-out",
+   "text": "Listed places with only small things, new or gone, stay as they were: the wooden barricades (ts_barri), lanterns, the palisade pieces at J-3 that people walk past, the gone gu_w plants and rocks. The twin towers at E-9 (644, 1088) stand up in the rock, off the floor. The broken stone walls of the eastern field, near (1435, 933), (1468, 990), (1522, 896) and (1555, 992), are each under 30 px long and thin; no line is drawn for them, as in the original.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "3fb434e835b3afbec1db2f9d841de9f355bd0a22",
+    "features.geojson": "b45535716adee0c84b296d8423af2e9d0442544e",
+    "frame.json": "cc4ce09f59f2334d91e481d81f21dc61ec8cc2eb",
+    "trim.json": "807bbab25bcb14d3dad99add93abd5013093840d",
+    "walkable.geojson": "5eed796e0d6865fc271c8b21461028ebcbd00fc4"
+   },
+   "outputs": {
+    "drawing.svg": "dfe2f5284f4b1138e4bdddf884291014ed98efd7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "a2c06625bbc5e2a44f30dee5d2956e132f6b0860",
+    "edges.geojson": "3fb434e835b3afbec1db2f9d841de9f355bd0a22",
+    "features.geojson": "b45535716adee0c84b296d8423af2e9d0442544e",
+    "frame.json": "cc4ce09f59f2334d91e481d81f21dc61ec8cc2eb",
+    "trim.json": "807bbab25bcb14d3dad99add93abd5013093840d",
+    "walkable.geojson": "5eed796e0d6865fc271c8b21461028ebcbd00fc4"
+   },
+   "outputs": {
+    "drawing.svg": "d01ee01e33dbda22060592d39e2a7e968c5cf371"
+   }
+  }
+ ]
+}

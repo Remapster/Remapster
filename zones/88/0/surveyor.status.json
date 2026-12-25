@@ -1,0 +1,171 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-24",
+   "what": "extract cover passed (land 0.998, gorge 1.000; all floor 0.998); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "b45535716adee0c84b296d8423af2e9d0442544e",
+    "frame.json": "cc4ce09f59f2334d91e481d81f21dc61ec8cc2eb",
+    "walkable.geojson": "5eed796e0d6865fc271c8b21461028ebcbd00fc4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "gorge-unreached",
+   "text": "In this zone no path reaches the foot of the gorge: both banks, the low bridge, the cave behind the waterfall and the side tunnels at the west end. The ground is the same kind of place as in the original, so the trim gorge still shows it. By the style guide it is drawn, stepped back: data-unreached on its walls. The timber bridge at (180, 244), on the land above, is reached and shows in the trim land.",
+   "applies_to": {
+    "box": [
+     102,
+     230,
+     211,
+     269
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "gorge-cover-tile",
+   "text": "The single square of ground in the trim gorge is not part of the gorge. The cover counts only reached floor and the gorge has none here, so one ground tile (0:562) is kept to give it something to measure. The pass of this trim (4 square map units) therefore says nothing about the gorge itself; that was judged by eye. Ignore the square and the wall lines around it; the real ground there is in the trim land.",
+   "applies_to": {
+    "box": [
+     376,
+     240,
+     384,
+     248
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "grauberg-gate",
+   "text": "New exit to Grauberg [S]: a stone and timber gate across the way, then a short way into a cave that bends east. The trim land removes the upper part of the gate and the rock over the cave, so the way shows from the gate to the end of the data near (199, 212). The two thin rounded outlines beside the door are what is left of the gate building at the height of the cut. The game map draws neither gate nor cave.",
+   "applies_to": {
+    "box": [
+     187,
+     211,
+     200,
+     222
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "bastok-gate",
+   "text": "New exit to Bastok Markets [S]: a stone gate arch with a tunnel behind it. The trim land removes the arch and the rock, so the tunnel shows to its end near (325, 304). Reached floor ends at about y 299.5.",
+   "applies_to": {
+    "box": [
+     321,
+     297,
+     327,
+     305
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "caves-no-exit",
+   "text": "The three cave mouths at K-3 and K-6 are still in the game and can be walked into, but they are no exits in this zone. Their roofs stay cut away, so the short caves show. They are floor that ends with the data; no exit label.",
+   "applies_to": {
+    "box": [
+     337,
+     91,
+     368,
+     192
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "south-gate-gone",
+   "text": "The gate and way at L-8 of the original are gone: closed rock face, no floor behind it. The original's cut there is removed. Close the wall.",
+   "applies_to": {
+    "box": [
+     374,
+     261,
+     386,
+     273
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "closed-gates",
+   "text": "Former exits that are shut off here: a palisade at E-7 near (144, 211), closed gates at E-11 near (141, 364) and H-11 near (243, 337). Reached floor stops at them, while the ground goes on behind and shows in the trim land as floor nobody reaches. The game map draws the ways going on. At C-8 near (109, 265) there is a rock face.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "floor-no-picture",
+   "text": "The cover lists floor at px (818, 943) and (719, 982) that crosses like a bridge. The 3D view shows no bridge there: the first is the river's edge at the top of the waterfall, the second is empty air beside the timber bridge. No trim can show them. A third patch at px (788, 845) is the hilltop over the cave to Grauberg [S], which the trim land cuts away on purpose.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "b45535716adee0c84b296d8423af2e9d0442544e",
+    "frame.json": "cc4ce09f59f2334d91e481d81f21dc61ec8cc2eb",
+    "walkable.geojson": "5eed796e0d6865fc271c8b21461028ebcbd00fc4"
+   },
+   "outputs": {
+    "trim.json": "807bbab25bcb14d3dad99add93abd5013093840d"
+   }
+  }
+ ]
+}
