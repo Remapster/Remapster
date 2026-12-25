@@ -1,0 +1,131 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-25",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "b2f74d621819a6e96e79ca948831f17254894a2b",
+    "edges.geojson": "3e79c6b887d8133af6b8c8a5189047ca18c68c18",
+    "features.geojson": "39f54d9a48470747266b9eeb827fafd13b0c1e50",
+    "frame.json": "12ef58ebc069c57c4d7d100bce7640c50ddf7256",
+    "trim.json": "1bc19518eb4c6154e4393062790c6498a1443152",
+    "walkable.geojson": "c1ddccc36aa7a67e70f8e94e747bf8395f015b34"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "decor-unchanged",
+   "text": "The decor is the original's, unchanged. It held no decor and no label of the two missing shops (rows 1 and 2 of the brief's table), so nothing had to go. The stubs behind their doors stay empty.",
+   "applies_to": {
+    "box": [
+     1323,
+     806,
+     1527,
+     1346
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "new-ground-h9",
+   "meant": true,
+   "text": "Row 3 of the brief's table, and the way to 42/2 at (1024, 1142): a loose piece of floor at 32.2 yalm, about 4 yalms under the ring, outside its wall. No floor of this map joins it, and the game map and the texture map show nothing there. Nothing is drawn for it.",
+   "applies_to": {
+    "box": [
+     1010,
+     1128,
+     1036,
+     1146
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "shaft-ways",
+   "meant": true,
+   "text": "The ways to 42/2 at (969, 1056) and to 42/3 at (1052, 1078) lie 2 to 4 px past the drawn edge of the shaft, where this map's data stops. The drawn edge is the simplified line.",
+   "applies_to": {
+    "box": [
+     960,
+     1048,
+     1058,
+     1084
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "low-way-under-halls",
+   "meant": true,
+   "text": "The low way is no island: its ramps come up in the north and south halls, under the hall floors. The solid lines across it are the edges of those floors, the dashed ones its covered walls.",
+   "applies_to": {
+    "box": [
+     1236,
+     902,
+     1302,
+     1146
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints no name but the title, the original has no label, and the map has no exit to another zone.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "b2f74d621819a6e96e79ca948831f17254894a2b",
+    "edges.geojson": "3e79c6b887d8133af6b8c8a5189047ca18c68c18",
+    "features.geojson": "39f54d9a48470747266b9eeb827fafd13b0c1e50",
+    "frame.json": "12ef58ebc069c57c4d7d100bce7640c50ddf7256",
+    "trim.json": "1bc19518eb4c6154e4393062790c6498a1443152",
+    "walkable.geojson": "c1ddccc36aa7a67e70f8e94e747bf8395f015b34"
+   },
+   "outputs": {
+    "decor.svg": "654b818f4c392e8d2a21aa0a33c8532adc85eb36",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
