@@ -17,3 +17,7 @@ No remarks and no findings were open.
 
 - Whether the dais in the west chamber should be drawn.
 - The game map shows a small round island with a faint way east, not the deck, its three spurs and the tower. The drawing follows the game's data.
+
+## Round r1
+
+The drawing changed at the low way north (I-7) and at the shore under the bridge (I-8). Nothing of the decor had to change: the pond's edge still meets the new shore ends, and the join lies under the bridge. No findings were open for this role.
