@@ -11,7 +11,8 @@ compose puts into ornaments.gen. The title never moves for the compass. zones/<z
 - `at` is the middle of its circle. `size`: 1, or one of the smaller SIZES where nothing is free for that.
 - `by_hand` is the editors': any of HAND. It goes first, and the step never changes it.
 - What they leave open is the step's: a place by hand without a size gets the largest that is free there.
-- With no compass `generated` has a `why`.
+- With no compass `generated` has a `why`. The zones of WITHOUT get none, unless `by_hand` says something: a place, a size, or
+  only "hidden": false. The step then finds what is left open, so run it before compose.
 
 The shape is assets/ornaments/compass.svg, which says itself how it is used. North is up on every map: a map's frame only scales and
 moves the game's x and north (frame.project).
@@ -34,6 +35,17 @@ SIZES = 1, 0.8, 0.7, 0.6
 # those, 302 have it at the bottom right and 68 at the bottom left (docs/ornaments/survey.md).
 PLACES = {'bottom right': (1728, 1728), 'bottom left': (320, 1728), 'top left': (320, 320), 'top right': (1728, 320)}
 FAR = 'far '                       # and for each of them one as far into the corner as it may stand, where it is not free
+
+# The zones whose hand-drawn maps have no compass (docs/ornaments/survey.md), so mapgen gives theirs none (Akaden, 2026-12-24). After
+# a change here: compass, compose and picture for the maps of the zone. The cloisters' hand-drawn maps are unfinished ones, without a
+# title too, so it may be no choice there. To give them a compass, take their two lines out.
+WITHOUT = {
+    16: 'Promyvion - Holla', 18: 'Promyvion - Dem', 20: 'Promyvion - Mea', 22: 'Promyvion - Vahzl',
+    38: 'Apollyon',
+    182: 'Walk of Echoes', 279: 'Walk of Echoes [P2]', 298: 'Walk of Echoes [P1]',
+    201: 'Cloister of Gales', 202: 'Cloister of Storms', 203: 'Cloister of Frost',
+    207: 'Cloister of Flames', 209: 'Cloister of Tremors', 211: 'Cloister of Tides',
+}
 
 
 class Compass:
@@ -98,11 +110,12 @@ def build(bundle, repo='.', dry=False):
     if not os.path.exists(os.path.join(bundle.zone, 'drawing.svg')):
         return None
     hand = (read(bundle) or {'by_hand': {}})['by_hand']
+    zone = WITHOUT.get(int(bundle.map.split('/')[0]))
     compass, there, title = Compass(repo), T.obstacles(bundle, repo), T.standing(bundle, repo)
     if title:
         there = shapely.union_all([there, box(*[v / 4 for v in title[0].box_at(*title[1:])])])
     mask = T.taken(there)
-    got = place(compass, mask, hand)
+    got = {'why': f'the hand-drawn maps of {zone} have none'} if zone and (hand.get('hidden') or not hand) else place(compass, mask, hand)
     if hand.get('hidden'):
         line = 'no compass: hidden by hand'
     elif 'why' in got:

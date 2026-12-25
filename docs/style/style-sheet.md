@@ -200,7 +200,7 @@ Place one like this, at its size, with its anchor on the point (px, py):
 | hill | Bibiki Bay, Buburimu | | ripple | not in the art |
 | cliff-edge | not in the art | | waterfall | Gemini Falls (drawn as a stream) |
 | dune | Valkurm Dunes | | crystal | not in the art |
-| compass | every map | | | |
+| compass | nearly every map | | | |
 
 The map draws no stairs, ladder or door stencil (2026-12-19); stairs are lines of the class `stair`. Their files stay here; the roles' folders leave them out, and their symbols in `stencils.svg`.
 
