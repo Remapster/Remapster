@@ -1787,13 +1787,13 @@ Then there is no compass, and `compass.json` says why.
 
 **The addon** has a north mark of its own and can turn the map, so `compose-addon` leaves the compass out with the rest of `ornaments.gen`.
 
-## 46. Alternates: `alternate.py`, `svgpatch.py`, `differs.py`
+## 46. Alternates: `alternate.py`, `svgpatch.py`, `differs.py`, `late.py`, `merge.py`
 
 Added 2026-12-24. Jugner Forest [S] (82/0) is nearly Jugner Forest (104/0). Such a map is an alternate, and the other one its original. It is stored as its differences, as Akaden decided, so nobody draws the same walls twice.
 
 **The mark.** An editor writes `"alternate_of": "104/0"` on the map's line in `zones/82/zone.json`, then `mg run 82` as for any map. The original must be finished on `origin/master`, have files of its own, and lie on its sheet as this map does on its own (`same_sheet`). A map with the mark that has a `drawing.svg` in git stays as it is.
 
-**The files.** `alternate.patch` is a unified diff of `drawing.svg` and `decor.svg` against the original's. Its head names the git blobs of the version it was made from (`from`) and of the files it gives (`gives`). git keeps that version, so the patch always applies, also after the original changed. Nothing brings a change of the original into an alternate yet. The two built files are not in git: the folder's `.gitignore` names them. `labels.json`, `trim.json`, `title.json`, `compass.json`, `map.svg` and the data are the alternate's own, whole.
+**The files.** `alternate.patch` is a unified diff of `drawing.svg` and `decor.svg` against the original's. Its head names the git blobs of the version it was made from (`from`) and of the files it gives (`gives`). git keeps that version, so the patch always applies, also after the original changed. The two built files are not in git: the folder's `.gitignore` names them. `labels.json`, `trim.json`, `title.json`, `compass.json`, `map.svg` and the data are the alternate's own, whole.
 
 **The fixed layout** (`svgpatch.layout`): one element to a line, attributes in one order, absolute coordinates with at most two decimals, and nothing of what Inkscape adds, nor comments. Ids and the drawing order stay. In the patch each point of a shape has its own line, so that a hunk shows the points that moved. A role's output gets this layout when mg takes it. No id may be used twice in an SVG, since Inkscape renames one of the two without a word: agent-out refuses that, for every map.
 
@@ -1835,6 +1835,22 @@ Measured on the first reviews of the three trial maps, made again this way in a 
 | 40/0 | 5 | $4.18, 34 turns | $2.83, 17 turns | not a rock line that stops short (low). New: the three ways whose exits are gone |
 
 The rule on ways whose exits are gone was new to the second reviews. Nearly everything changed on 82 and 88, so they save little.
+
+**When the original changes** (`late.py`, `merge.py`). Nothing breaks: the patch still builds from the version it names. `mg alternates --late` lists the alternates whose original has changed on `origin/master`. It needs git alone, so the queue can call it after a fetch. A file that was only saved in another layout is no change.
+
+`mg patch 82 --update` brings the changes in, piece by piece: a piece that one side alone changed is as that side has it. What the original changed is then one of three things:
+
+| `goes` | meaning |
+|---|---|
+| `in` | it goes in, and nobody has to look |
+| `look` | it goes in, but lies within 16 px of a change of the alternate (`NEAR`), or has no place on the map, as a group or a gradient. A wall that the alternate took out and the original drew again under a new id comes back this way |
+| `both` | both changed the piece. The alternate's own stays, and somebody decides |
+
+The order of the pieces, their groups, and `labels.json` without the exits are merged too. An edit that is not in the patch yet goes in first; when a pull changed the patch too, mg stops as ever. The command prints the list and keeps it in the run folder. If a file of the map is open in Inkscape, load it again after the update: saving the old one takes the changes out, and mg cannot tell that from an edit. When a version has an id twice or a piece without one, it changes nothing and says so. Then decide the listed pieces, and `mg run 82` goes on with the decorator, compose and a review.
+
+`mg alternates --late --json` prints per alternate `map`, `original`, `from` and `to` (the blobs), `changed_by` (`commit`, `pr`, `title`), `pieces` (`file`, `id`, `what`: new, gone, changed or moved, `kind`, `cell`, `box`, `goes`, `beside`), `decide` (`file`, `id`, `why`) and `pictures`: the original before and after, and the alternate before and after, with the numbers of the pieces. One that cannot be merged has `cannot` instead.
+
+git's own three-way merge will not do: with a line for each point it was wrong without a word 16 times in 660 made-up cases. The merge by piece was never, nor in 64,000 random ones. The trim, the title and the feedback of an original are not brought over.
 
 **The traced walls keep the ids of the alternate's own trace.** The drawing has the original's ids, and they do not all fit: 5 of 20 on 82/0, 56 of 90 on 40/0. Giving the trace the original's ids where a line lies on the same place helps little, 7 more on 82/0 and 17 on 40/0, because the drawn walls were straightened and moved. So `svgq diff --traced` compares by place, and a retrace never renames the walls of an alternate (`sandbox.remap_traced`).
 

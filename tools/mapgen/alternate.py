@@ -1,7 +1,8 @@
 """Alternate maps: a map that is nearly the map of another zone, stored as its differences from it (SPEC 46). Our own code.
 
     mapgen build <map> [--force]     drawing.svg and decor.svg from the original and alternate.patch
-    mapgen patch <map>               the way back: the patch from the two files as they are now
+    mapgen patch <map> [--update]    the way back: the patch from the two files as they are now; --update: also with what the
+                                     original changed since (late.py)
 
 An editor marks the map in zone.json: `"alternate_of": "104/0"`. Its folder then has these files in git:
 
@@ -383,6 +384,8 @@ def main(argv):
     p.add_argument('maps', nargs='+', help='alternates: 82, 9/3')
     if argv[0] == 'build':
         p.add_argument('--force', action='store_true', help='also over an edited file, which goes to the run folder')
+    else:
+        p.add_argument('--update', action='store_true', help='bring in what the original changed on origin/master since')
     a = p.parse_args(argv[1:])
     from .bundle import Bundle
     for m in a.maps:
@@ -392,6 +395,10 @@ def main(argv):
             raise SystemExit(str(e)) from None
         if not is_one(b):
             raise SystemExit(f'{b.map} has no {PATCH}: it is no alternate, or no run of it has begun')
+        if argv[0] == 'patch' and a.update:
+            from . import late
+            print('\n'.join(late.update(b)))
+            continue
         print('\n'.join(ready(b, keep=argv[0] == 'patch', force=argv[0] == 'build' and a.force) or
                         [f'{b.map}: the files are as {PATCH} has them']))
     return 0
