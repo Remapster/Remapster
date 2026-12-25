@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-25",
+     "reviewed": {
+      "decor.svg": "ac137abbc79f5503a5525c4cc0006daa9367d89b",
+      "drawing.svg": "8950cd7d767dfafa6c53ab538e2ec332ccc9ca28",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "0e18276b128b3469006a784e76c53e25a4c641dd"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "H-8/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "The shore under the new bridge is a solid line across it"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-25",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "a1eb35b981152a54e7946058e9b6758e0d120989",
+      "frame.json": "8acec564055e8075f0d3c77e1e02330e58614052",
+      "walkable.geojson": "8b288b9e5d13c918bb779f0ca0967361353d76af"
+     },
+     "cartographer": {
+      "edges.geojson": "027d763a25f9c6fcafee159800084a4ad2ee0eb5",
+      "features.geojson": "a1eb35b981152a54e7946058e9b6758e0d120989",
+      "frame.json": "8acec564055e8075f0d3c77e1e02330e58614052",
+      "trim.json": "8a23ad1998a8e5b7ba9ca4f1e34f97aaaacb15b2",
+      "walkable.geojson": "8b288b9e5d13c918bb779f0ca0967361353d76af"
+     },
+     "decorator": {
+      "drawing.svg": "8950cd7d767dfafa6c53ab538e2ec332ccc9ca28",
+      "edges.geojson": "027d763a25f9c6fcafee159800084a4ad2ee0eb5",
+      "features.geojson": "a1eb35b981152a54e7946058e9b6758e0d120989",
+      "frame.json": "8acec564055e8075f0d3c77e1e02330e58614052",
+      "trim.json": "8a23ad1998a8e5b7ba9ca4f1e34f97aaaacb15b2",
+      "walkable.geojson": "8b288b9e5d13c918bb779f0ca0967361353d76af"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-25",
+   "what": "loop 1 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-25",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

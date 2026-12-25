@@ -1,0 +1,56 @@
+{
+ "format": "remapster-findings/2",
+ "map": "99/5",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-25T06:44Z",
+   "reviewed": {
+    "decor.svg": "ac137abbc79f5503a5525c4cc0006daa9367d89b",
+    "drawing.svg": "8950cd7d767dfafa6c53ab538e2ec332ccc9ca28",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "0e18276b128b3469006a784e76c53e25a4c641dd"
+   },
+   "coverage": {
+    "S1": "Platform, spurs, shaft and west bridge fit the texture and heights; 3D shows no way across to the east shore, so the pool rightly runs on there. The garden goes on under the bridge, 16 yalms up, so reach's island is none. The stairway has the data's width and course, steps on all three legs, an open mouth; its piece past the passage is short, as the way lies under the gallery. Rows 3 and 5 are a column hood and railing, too small to draw. The drops I matched to places are palms, tree rings and column feet. The shore crosses the bridge undashed: finding.",
+    "S2": "3D shows one stone stand in the middle of the east room and nothing where the two braziers of the original were, so the one dot is right. The octagon under it is low and needs no line. Door _kr1 has no line because it stands on that plate, away from any wall.",
+    "whole": "Beside the original only the tower, its bridge, the pool's east side, the south stairway and the east room's dot differ, all with a reason in the data. The change of the pool's outline at I-8 is only the joined shore line, its shape is the same. The game map's pale gap east of the island has nothing in the data. No exits or labels on this map."
+   },
+   "summary": "The map follows its original and shows what this zone has otherwise: the platform round the new tower with its bridge from the west gallery, the pool closed where the east bridge was, and the covered stairway in the south. The ways are open and the shapes fit the data. One blemish is left, for compose: the shore under the new bridge is not dashed."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "H-8/b2",
+   "box": [
+    1006,
+    985,
+    1015,
+    999
+   ],
+   "ids": [
+    "wall-2.2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The shore under the new bridge is a solid line across it",
+   "text": "wall-2.2 is the pool's shore where it runs under the bridge from the west gallery. The cartographer has it on walls-hidden, as asked, but map.svg gives it stroke-dasharray:none, so it shows as an unbroken line from one bridge edge to the other and can be taken for a step or bar on the bridge. What lies under a bridge is dashed (F-07), and a short line should show two dashes (L-05). The line is only about 6 px long after compose trims it, which may be why it got no dashes. Right would be: dashed like wall-t2655f under the platform.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
