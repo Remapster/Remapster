@@ -1,5 +1,37 @@
-{"format": "remapster-trim/2", "trims": [
-  {"name": "passage", "why": "the one floor of this map: the hall with the pool and the two passages from it",
-   "target": [{"source": "main", "level": 0}],
-   "ops": [{"op": "cut", "above": 3, "why": "ceilings over the hall and the passages"},
-           {"op": "notfloor", "ids": ["0:682", "0:683"], "why": "tops of the two brick heads on thin posts in the hall, over 10 yalm above its floor: nobody gets up there"}]}]}
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "passage",
+   "why": "the one floor of this map: the hall with the pool and the two passages from it",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings over the hall and the passages"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:1187",
+      "0:1188"
+     ],
+     "why": "sloping sides of the two rubble pillars in the hall, which stand from its floor to the ceiling: nobody walks on them"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "mk1"
+     ],
+     "why": "upper edges of the four dark red emblems on the walls of the hall, 8 to 10 yalm above its floor: ornaments"
+    }
+   ]
+  }
+ ]
+}
