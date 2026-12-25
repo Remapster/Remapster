@@ -1368,7 +1368,8 @@ def place_drawing(root, drawing, tokens, walls_by_level, lines):
     for el in drawing.groups.get('walls-covered', []):       # the line of a natural wall, its middle, can be dashed; its outline cannot
         mine = [ln for key, ln in lines.items() if key[0] == id(el)]
         d = ' '.join('M' + ' L'.join(f'{x:.3f},{y:.3f}' for x, y in (ln.pts if ln.middle is None else ln.middle)) for ln in mine)
-        hidden.append(fragment(f'<path id={quoteattr(el.get("id"))} class={quoteattr(el.get("class"))} stroke-opacity="{COVERED_OPACITY}" d="{d}"/>')[0])
+        mark = ' data-unreached="1"' if el.get('data-unreached') is not None else ''          # fade_unreached halves it once more
+        hidden.append(fragment(f'<path id={quoteattr(el.get("id"))} class={quoteattr(el.get("class"))}{mark} stroke-opacity="{COVERED_OPACITY}" d="{d}"/>')[0])
     ctx = by_id(root, 'terrain.gen.context')
     if len(ctx):                               # the way on past the exits, faint (fills.context); its sides are not
         fills = etree.Element(f'{SVG}g', id='context.fills', opacity=str(tokens['fills'].get('context', {}).get('opacity', 1)))
@@ -2156,14 +2157,15 @@ def way_walls(drawing, found, sides, covered, frame, field):
     """Makes the sides of the ways past the exits the walls going on (style guide E-04), in the drawing itself: a side
     goes on from the end of the wall beside it, as one line with it, so there is no step. A bridge in
     the open is built, whatever the walls. On a covered way the sides, and
-    the walls already drawn along them, go into the group `walls-covered`, to be dashed. Returns the new elements of
-    `walls`."""
+    the walls already drawn along them, go into the group `walls-covered`, to be dashed. What nobody can reach (`data-unreached`
+    on the way's floor, or on the wall a side goes on from) keeps that mark, for `fade_unreached`. Returns the new elements of `walls`."""
     near, floor = way_near(frame), shapely.union_all(list(drawing.floors.values())) if drawing.floors else Polygon()
-    ground, lines, changed = floor.buffer(near), [], set()       # lines: [element or None, points, class, whether covered, closed]
+    ground, lines, changed = floor.buffer(near), [], set()       # lines: [element or None, points, class, whether covered, closed, unreached]
     kinds = ('rm-m-wall', 'rm-m-wall_built', 'rm-m-trail')
+    unreached = lambda el: any(e.get('data-unreached') is not None for e in (el, *el.iterancestors()))
     for el, lns in drawing.lines('walls'):
         kind = next((c for c in cls_of(el) if c in kinds), None)
-        lines += [[el, [p[:2] for p in ln.coords], kind, False, ln.is_closed] for ln in lns]
+        lines += [[el, [p[:2] for p in ln.coords], kind, False, ln.is_closed, unreached(el)] for ln in lns]
     for (way, _), under in zip(found, covered):
         if not under:
             continue
@@ -2174,8 +2176,8 @@ def way_walls(drawing, found, sides, covered, frame, field):
             along = [p for p in shapely.get_parts(shapely.line_merge(g.intersection(zone))) if p.geom_type == 'LineString' and p.length > max(4 * near, 3)]
             if along:
                 rest = g.difference(shapely.union_all(along).buffer(1e-6))
-                lines += [[None, list(p.coords), row[2], True, False] for p in along]
-                lines += [[row[0], list(p.coords), row[2], False, False] for p in shapely.get_parts(shapely.line_merge(rest)) if p.length > 0.05]
+                lines += [[None, list(p.coords), row[2], True, False, row[5]] for p in along]
+                lines += [[row[0], list(p.coords), row[2], False, False, row[5]] for p in shapely.get_parts(shapely.line_merge(rest)) if p.length > 0.05]
                 lines = [r for r in lines if r is not row]
                 changed.add(row[0])
     for line, n in sides:
@@ -2197,12 +2199,13 @@ def way_walls(drawing, found, sides, covered, frame, field):
         else:
             pts = np.array(run_on(line, near).coords)
         pts = [tuple(p) for p in pts]
-        if e is not None and far <= WAY_SNAP and lines[i][2] == kind and (kind == kinds[2] or lines[i][3] == under):
+        shut = far <= WAY_SNAP and lines[i][5] or any(unreached(el) for el in found[n][1])
+        if e is not None and far <= WAY_SNAP and lines[i][2] == kind and (kind == kinds[2] or lines[i][3] == under) and (lines[i][5] or not shut):
             row = lines[i]
             row[1] = row[1] + pts[1:] if e else pts[:0:-1] + row[1]
             changed.add(row[0])
         else:
-            lines.append([None, pts, kind, under, False])
+            lines.append([None, pts, kind, under, False, shut])
     new, dashed = [], drawing.groups.setdefault('walls-covered', [])
     d = lambda pts, closed: 'M' + ' L'.join(f'{x:.3f},{y:.3f}' for x, y in (pts[:-1] if closed else pts)) + (' Z' if closed else '')
     for el in changed - {None}:
@@ -2216,6 +2219,8 @@ def way_walls(drawing, found, sides, covered, frame, field):
             to = dashed if r[3] and r[2] != kinds[2] else new
             el = etree.Element(f'{SVG}path', id=f'context.{"side" if to is new else "covered"}.{len(to)}', d=d(r[1], False))
             el.set('class', r[2])
+            if r[5]:
+                el.set('data-unreached', '1')
             to.append(el)
     drawing.groups.setdefault('walls', []).extend(new)
     return new
