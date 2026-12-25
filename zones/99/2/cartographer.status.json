@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-25",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-25",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "2838a5df101f38d38075605687b5eb5e0c287a50",
+    "features.geojson": "f9bedac6cdf81efc2021a4b6c32392c883204356",
+    "frame.json": "a8444d1c2df3e818a9b3f18ac6adf69c94582581",
+    "trim.json": "f03dc3cf9794bba67190672705834d7b4d88c017",
+    "walkable.geojson": "ea8641bf8952d51a42ebd7e80a74404b4a960ab3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -62,15 +79,16 @@
   },
   {
    "id": "north-passage-open",
-   "text": "The original's drawing had a wall across the end of this way at y 782, as the game map does. The way goes on to map 99/0, so it is open now (E-01): the map's floor ends at y 768, where the data ends, and the rest up to y 782 is floor past the passage. The original, 151/2, may have the same closed end.",
+   "text": "Corrected in r1. The corridor ends at y 780 at the foot of a wall about 6 yalm high (measured by eye in 3D), and the way beyond runs on above it. So a ledge (ledge-1) crosses the way on purpose, and the way's floor and sides go on past it and fade (E-02). People can come down here but not climb back: a one-way arrow (E-09) across the ledge, pointing north, would fit. The game map draws the end closed. The brief names 99/0 as the map beyond, the finding F002 names 99/4 for the drop; I could not settle which label is right.",
    "applies_to": {
     "box": [
      984,
-     760,
+     766,
      1000,
-     784
+     818
     ]
    },
+   "meant": true,
    "for": [
     "decorator",
     "reviewer"
@@ -98,8 +116,8 @@
    "at": "2026-12-25"
   },
   {
-   "id": "idol-room-same",
-   "text": "Place 3 of the brief: the new object is on the raised round stand in this room; in 3D a small stone pedestal stands there. The floor and the ledge are unchanged. Whether it deserves a landmark is the decorator's choice.",
+   "id": "idol-ledge",
+   "text": "Place 3 of the brief: a small stone pedestal stands on the raised round stand at (1120, 992). In r1 the ledge of the stand moved 4 px west, so that the pedestal is in its middle (F001). The original, 151/2, still has the old position.",
    "applies_to": {
     "box": [
      1110,
@@ -110,6 +128,24 @@
    },
    "for": [
     "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "southeast-way-dashed",
+   "text": "Of the five ways past the passages only the one to 99/5 has dashed sides. That is compose's own judgement and fits: the way goes out through an archway in the rock.",
+   "applies_to": {
+    "box": [
+     1152,
+     1176,
+     1190,
+     1192
+    ]
+   },
+   "for": [
     "reviewer"
    ],
    "units": "px",
@@ -131,6 +167,21 @@
    },
    "outputs": {
     "drawing.svg": "69c04726a407d42db01dd9bd05b28febfcd82eb3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "2838a5df101f38d38075605687b5eb5e0c287a50",
+    "features.geojson": "f9bedac6cdf81efc2021a4b6c32392c883204356",
+    "frame.json": "a8444d1c2df3e818a9b3f18ac6adf69c94582581",
+    "trim.json": "f03dc3cf9794bba67190672705834d7b4d88c017",
+    "walkable.geojson": "ea8641bf8952d51a42ebd7e80a74404b4a960ab3"
+   },
+   "outputs": {
+    "drawing.svg": "79ccf4a74ecc8a2ffdf5b047ebfee2d5e1b03a9c"
    }
   }
  ]

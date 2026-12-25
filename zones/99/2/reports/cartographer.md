@@ -1,19 +1,18 @@
-# Report, map 99/2, round r0
+# Report, map 99/2, round r1
 
-No remarks and no findings were open. The drawing is the original's (151/2), changed in three places only.
+## Findings
+- F002, fixed: the five ways past the passages are 36 px long. In the preview their walls go on and fade.
+- F001, fixed: the ledge of the idol's stand moved 4 px west.
 
-## Changed
-- H-8: new platform on the south side of the ring's north walk (place 4): floor added, ledge led round it.
-- G-9/H-9: new platform on the north side of the ring's south walk (place 2): the same.
-- H-6: the passage to 99/0 was walled shut at its end. It is open now, with its last 14 px as floor past the passage, as long as at the other passages.
+## Corrected from r0
+- North passage (H-6): in r0 I opened its end without a line. In 3D the corridor ends at y 780 at the foot of a wall about 6 yalm high, and the way beyond runs above it. A ledge now marks that drop, and the way goes on past it, fading.
 
-## Left as it was
-- Places 1, 5, 6, 7 and 8: barricades, crossbows and the like, too small to draw.
-- Place 3: a pedestal on a stand that is already drawn.
-- `finish` still reports four drops at the round stands along the ring. The original leaves them out, and the ground there did not change.
-- `finish` finds no line at two doors: `_2rn` has its opening in the wall, and `_kr0` is the object in the middle of the round room.
+## Still so from r0
+- Two new platforms, at H-8 and G-9/H-9, are drawn (places 4 and 2 of the brief).
+- Places 1, 5, 6, 7 and 8 have no lines: barricades, crossbows and the like, too small to draw. I viewed only some of them in 3D.
+- `finish` still lists four drops at the round stands along the ring, which the original leaves out too, and two doors with no line at them (`_kr0`, `_2rn`), which need no change.
 
 ## Unsure
-- How people get from the two platforms to 99/1. They end about 12 yalm above the hall, and I saw no steps or ladder. They may be one-way drops.
-- The game map closes the north passage at its end; I followed the data and rule E-01. The original may need the same change.
-- I did not view every new object of places 1, 5, 6, 7 and 8 in 3D.
+- Which map lies beyond the north drop: the brief says 99/0, F002 says 99/4.
+- How people get from the two platforms to 99/1; they may be one-way drops.
+- The original, 151/2, may need the same changes at the idol's stand and at the passages.

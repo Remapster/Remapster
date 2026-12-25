@@ -50,6 +50,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The ledge moved 4 px west: its east side is at x 1126, it is centred on (1120, 992) and still open to the west.",
+     "changed": [
+      "ledge-t4d7e6"
+     ]
     }
    ]
   },
@@ -68,6 +78,24 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "All five floors past the passages are 36 px long now. In the preview compose lets the walls go on along each and fades them; at 99/5 it dashes them, which fits the archway there. At the north one a ledge (ledge-1) crosses the way at y 780: in 3D a wall about 6 yalm high stands there and the way goes on above it. My opening of r0 lacked that line. So the map's own floor and walls run to y 780 and the 36 px of way start there.",
+     "changed": [
+      "floor-3",
+      "floor-4",
+      "floor-5",
+      "floor-6",
+      "floor-7",
+      "ledge-1",
+      "floor-1",
+      "wall-t1feae",
+      "wall-t3dcdf"
      ]
     }
    ],
