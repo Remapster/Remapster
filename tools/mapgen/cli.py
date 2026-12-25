@@ -7,7 +7,8 @@ drawing; `compose --preview` reads agent-in/out/ and writes only agent-in/previe
 SVG and its labels from a map.svg (SPEC 41, `compose-addon -h`). `title <map or zone>` finds the title's place and writes
 title.json, which compose draws it by; a run does that itself (SPEC 43, `title -h`), and `compass <map or zone>` does the same for
 the compass and compass.json (SPEC 45). `levels <zone>` writes the level of each
-map into zone.json, and `levels <map> --set N` sets one by hand (`levels -h`). `check` is a report for the
+map into zone.json, and `levels <map> --set N` sets one by hand (`levels -h`). `q` lists the regeneration tickets and `q next N` claims
+the oldest free ones and starts their runs (SPEC 48, `q -h`). `check` is a report for the
 editor, made only when asked for; nothing in a run waits on it. `texprobe <map>` runs the texture map
 probe (SPEC 7). `agent-in <map>` fills a role's sandbox (`--role surveyor|cartographer|decorator`, SPEC 9.1, 21) and
 `agent-out <map>` takes its outputs into zones/ (the surveyor's once its cover check passes). `drawsheet <map> <name> [--against map.png ...]` writes the editor's local review sheet
@@ -355,6 +356,9 @@ def main(argv=None):
     if argv[:1] == ['levels']:
         from . import levels
         return levels.main(argv[1:])
+    if argv[:1] in (['q'], ['queue']):
+        from . import mapqueue
+        return mapqueue.main(argv[1:])
     if argv[:1] == ['tone']:
         from . import tone
         return tone.main(argv[1:])
@@ -381,8 +385,8 @@ def main(argv=None):
                                                 'agent-out',
                                                 'gallery', 'extract', 'drawsheet', 'picture', 'feedback', 'stale', 'workdir',
                                                 'archive', 'doctor', 'config', 'stop', 'fresh', 'review', 'next', 'accept', 'reruns', 'advance', 'run', 'wait', 'timings', 'decide', 'findings', 'view', 'tone', 'filters', 'ui',
-                                                'trim', 'zones', 'cut', 'move-names', 'new-terms', 'artifacts', 'compose-addon', 'build', 'patch', 'alternates'],
-                   help='extract: see `extract -h` (SPEC 16); view: see `view -h`; tone: see `tone -h`; filters: see `filters -h`; ui: see `ui -h`; compose-addon: see `compose-addon -h`; build, patch: an alternate\'s files, see `build -h`; alternates: see `alternates -h`; trim: see `trim -h` (the '
+                                                'trim', 'zones', 'cut', 'move-names', 'new-terms', 'artifacts', 'compose-addon', 'build', 'patch', 'alternates', 'q'],
+                   help='extract: see `extract -h` (SPEC 16); view: see `view -h`; tone: see `tone -h`; filters: see `filters -h`; ui: see `ui -h`; compose-addon: see `compose-addon -h`; build, patch: an alternate\'s files, see `build -h`; alternates: see `alternates -h`; q: regeneration tickets, see `q -h`; trim: see `trim -h` (the '
                    'surveyor\'s schema-checked trim.json edits)')
     p.add_argument('maps', nargs='*', help='feedback: optionally `approve`, `pending` or `add` first; a map: <zone> (its one map) or <zone>/<the game\'s number>; <zone>_<n> is the map with Remapster number n (regress: '
                    f'default {",".join(REGRESS)})')

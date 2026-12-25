@@ -1,0 +1,331 @@
+"""SPEC 48: the regeneration tickets of a push to master, and their claims, against a stand-in for `gh`."""
+import contextlib
+import io
+import json
+import os
+import re
+import subprocess
+import sys
+import threading
+import unittest
+from unittest import mock
+
+from tools.mapgen import mapqueue as Q, rendered as RD, ticket as T
+from tools.mapgen.tests.fakegh import FakeGh
+from tools.mapgen.tests.test_rendered import MAP, REPO, Repository, zone_doc
+
+ZEROS = '0' * 40
+
+
+class Queue(Repository):
+    def setUp(self):
+        super().setUp()
+        with open(os.path.join(self.root, 'local.settings.json'), 'w') as fh:
+            json.dump({'bot': 'Bev', 'editor': 'Akaden', 'workDir': os.path.join(self.root, 'build')}, fh)
+        self.gh = FakeGh()
+        self.hub = Q.GitHub(run=self.gh.run, sleep=lambda s: None)
+
+    def push(self, before, after, **kw):
+        self.said = []
+        return Q.push(RD.Repo(self.root), kw.pop('hub', self.hub), before, after, say=self.said.append, **kw)
+
+    def ticket(self, key='900/0', **kw):
+        return self.gh.issue(f'<!-- mapgen-queue map={key} -->', **kw)
+
+
+class Pushes(Queue):
+    def test_a_ticket_says_what_and_where(self):
+        c = self.commit('by hand', {'zones/900/1/decor.svg': 'new', 'zones/900/1/labels.json': '{"labels": []}', 'readme.md': 'y'})
+        self.gh.pr(12, c)
+        self.assertEqual(self.push(self.at, c), {'900/1': 'opened'})
+        [x] = self.gh.issues.values()
+        self.assertEqual((x['title'], x['labels']), ('Regeneration ticket: Test Zone (900/1)', ['mapgen-queue']))
+        for part in ('Zone: 900, Test Zone', 'Map: 900/1, Floor 1', f'In #12, commit {c}:', '`zones/900/1/decor.svg`', '`zones/900/1/labels.json`'):
+            self.assertIn(part, x['body'])
+        self.assertNotIn('readme', x['body'])
+        self.assertEqual(Q.told_changes(x['body']), [[12, c, [['zones/900/1/decor.svg', None], ['zones/900/1/labels.json', None]]]])
+        self.assertEqual(sorted(self.gh.labels), ['mapgen-pr', 'mapgen-queue'])
+
+    def test_one_ticket_a_map_and_nothing_twice(self):
+        a = self.commit('one', {'zones/900/1/decor.svg': '1'})
+        self.push(self.at, a)
+        self.assertEqual(self.push(self.at, a), {'900/1': 'said before'})                  # the workflow run again
+        next(iter(self.gh.issues.values()))['title'] = 'renamed by hand'
+        b = self.commit('two', {'zones/900/1/decor.svg': '2'})
+        self.assertEqual(self.push(a, b), {'900/1': 'commented'})
+        self.assertEqual(self.push(a, b), {'900/1': 'said before'})
+        self.assertEqual((len(self.gh.issues), [len(x) for x in self.gh.said.values()]), (1, [1]))
+        self.assertIn(b, next(iter(self.gh.said.values()))[0]['body'])
+        next(iter(self.gh.issues.values()))['state'] = 'closed'
+        c = self.commit('three', {'zones/900/1/decor.svg': '3'})
+        self.assertEqual(self.push(b, c), {'900/1': 'opened'})
+
+    def test_an_issue_of_somebody_else_is_no_ticket(self):
+        self.gh.issue('Regeneration ticket: Test Zone (900/1), please')
+        c = self.commit('one', {'zones/900/1/decor.svg': '1'})
+        self.assertEqual(self.push(self.at, c), {'900/1': 'opened'})
+
+    def test_what_mapgen_generated_again_opens_nothing(self):
+        both = {'zones/900/0/map.svg': MAP + ' ', f'zones/900/0/{RD.PICTURE}': 'new', 'zones/900/1/map.svg': MAP + ' '}
+        c = self.commit('a run', both)
+        self.gh.pr(12, c, ['mapgen-pr'])
+        self.assertEqual(self.push(self.at, c), {'900/1': 'opened'})                      # labelled, but no new picture
+        self.assertIn('900/0: left out, #12 generated it again', self.said)
+        d = self.commit('no label', {'zones/900/0/map.svg': MAP, f'zones/900/0/{RD.PICTURE}': 'newer'})
+        self.gh.pr(13, d)
+        self.assertEqual(self.push(c, d), {'900/0': 'opened'})                               # a new picture, but no label
+
+    def test_the_label_covers_only_its_own_pull_request(self):
+        a = self.commit('a run', {'zones/900/0/map.svg': MAP + ' ', f'zones/900/0/{RD.PICTURE}': 'new'})
+        self.gh.pr(12, a, ['mapgen-pr'])
+        b = self.commit('by hand', {'zones/900/0/decor.svg': 'moved', 'zones/900/1/decor.svg': 'moved'})
+        self.assertEqual(self.push(self.at, b), {'900/0': 'opened', '900/1': 'opened'})
+        self.assertEqual({c for x in self.gh.issues.values() for _, c, _ in Q.told_changes(x['body'])}, {b})
+
+    def test_a_merge_counts_as_one_change(self):
+        self.git('checkout', '-q', '-b', 'work')
+        self.commit('draw', {'zones/900/0/map.svg': MAP + ' '})
+        self.commit('picture', {f'zones/900/0/{RD.PICTURE}': 'new'})
+        self.git('checkout', '-q', 'master')
+        self.git('merge', '-q', '--no-ff', '-m', 'Merge pull request #12 from x/work', 'work')
+        c = self.git('rev-parse', 'HEAD')
+        self.gh.pr(12, c, ['mapgen-pr'], message_only=True)               # GitHub has not joined the two yet
+        self.assertEqual(self.push(self.at, c), {})
+        self.assertEqual(self.gh.writes(), [])
+        self.gh.pulls[12]['merge_commit_sha'] = self.at                # a message that names another one's number
+        self.assertEqual(self.push(self.at, c), {'900/0': 'opened'})
+
+    def test_changed_and_changed_back(self):
+        self.commit('one', {'zones/900/1/decor.svg': '1'})
+        c = self.commit('back', {'zones/900/1/decor.svg': 'd'})
+        self.assertEqual(self.push(self.at, c), {})
+
+    def test_no_before(self):
+        self.commit('one', {'zones/900/1/decor.svg': '1'})
+        c = self.commit('two', {'zones/900/0/decor.svg': '2'})
+        for before in ('', ZEROS, 'f' * 40):                               # a first push; one whose `before` is gone
+            with self.subTest(before):
+                self.gh.issues.clear()
+                self.assertEqual(self.push(before, c), {'900/0': 'opened'})
+        self.assertEqual(set(self.push('', self.first)), set())            # a commit without a parent
+
+    def test_new_and_deleted_maps(self):
+        n = self.ticket('900/1')
+        c = self.commit('both', {**{f'zones/900/1/{f}': None for f in ('map.svg', 'labels.json', RD.PICTURE, 'drawing.svg', 'decor.svg')},
+                                 **{f'zones/901/0/{f}': None for f in ('map.svg', 'labels.json', RD.PICTURE, 'drawing.svg', 'decor.svg')},
+                                 'zones/900/zone.json': zone_doc(900, (0, {}), (2, {})), 'zones/900/2/map.svg': MAP})
+        did = self.push(self.at, c)
+        self.assertEqual({k: did.get(k) for k in ('900/1', '901/0', '900/2')}, {'900/1': 'commented', '901/0': 'gone', '900/2': 'opened'})
+        self.assertIn('This map is gone from master', self.gh.said[n][0]['body'])
+        self.assertIn('This map is new on master', [x for x in self.gh.issues.values() if '900/2' in x['title']][0]['body'])
+
+    def test_an_alternate_names_its_original(self):
+        c = self.commit('the original', {'zones/901/0/drawing.svg': 'new', f'zones/901/0/{RD.PICTURE}': 'new'})
+        self.gh.pr(12, c, ['mapgen-pr'])
+        self.assertEqual(self.push(self.at, c), {'902/0': 'opened'})
+        [x] = self.gh.issues.values()
+        self.assertIn('`zones/901/0/drawing.svg`, of its original 901/0', x['body'])
+        d = self.commit('both', {'zones/901/0/drawing.svg': 'newer', f'zones/901/0/{RD.PICTURE}': 'newer', f'zones/902/0/{RD.PICTURE}': 'new'})
+        self.gh.pr(13, d, ['mapgen-pr'])
+        self.assertEqual(self.push(c, d), {})
+
+    def test_an_original_and_its_alternate_have_a_ticket_each(self):
+        c = self.commit('both', {'zones/901/0/drawing.svg': 'new', 'zones/902/0/labels.json': '{"labels": []}', 'zones/902/zone.json': zone_doc(
+            902, (0, {'alternate_of': '901/0', 'name': 'Other'}))})
+        self.assertEqual(self.push(self.at, c), {'901/0': 'opened', '902/0': 'opened'})
+        a, b = (self.gh.issues[i] for i in sorted(self.gh.issues))
+        self.assertIn('(901/0)', a['title'])                       # the original has the lower number
+        self.assertIn(f'This map is an alternate of 901/0. It has the ticket #{a["number"]}.', b['body'])
+        self.assertEqual(sorted(p for _, _, files in Q.told_changes(b['body']) for p, _ in files), [
+            'zones/901/0/drawing.svg', 'zones/902/0/labels.json'])
+        d = self.commit('again', {'zones/901/0/drawing.svg': 'newer'})
+        self.assertEqual(self.push(c, d), {'901/0': 'commented', '902/0': 'commented'})
+        self.assertIn(f'#{a["number"]}', self.gh.said[b['number']][0]['body'])
+
+    def test_a_remark_for_next_time_in_the_pull_request_of_a_run(self):
+        said = lambda *ids: json.dumps({'remarks': [{'id': i, 'text': i} for i in ids]})
+        p = 'zones/900/0/decorator.feedback.json'
+        self.git('checkout', '-q', '-b', 'work')
+        self.commit('feedback for this run', {p: said('one')})
+        self.commit('run', {'zones/900/0/map.svg': MAP + ' ', f'zones/900/0/{RD.PICTURE}': 'new'})
+        self.git('checkout', '-q', 'master')
+        self.git('merge', '-q', '--no-ff', '-m', 'a', 'work')
+        a = self.git('rev-parse', 'HEAD')
+        self.gh.pr(12, a, ['mapgen-pr'])
+        self.assertEqual(self.push(self.at, a), {})
+        self.git('checkout', '-q', '-b', 'work2')
+        self.commit('run', {'zones/900/0/map.svg': MAP, f'zones/900/0/{RD.PICTURE}': 'newer'})
+        self.commit('for next time', {p: said('one', 'two')})
+        self.git('checkout', '-q', 'master')
+        self.git('merge', '-q', '--no-ff', '-m', 'b', 'work2')
+        b = self.git('rev-parse', 'HEAD')
+        self.gh.pr(13, b, ['mapgen-pr'])
+        self.assertEqual(self.push(a, b), {'900/0': 'opened'})
+        [x] = self.gh.issues.values()
+        self.assertEqual(Q.told_changes(x['body']), [[13, b, [[p, None]]]])
+
+    def test_the_original_changed_while_its_alternate_was_at_work(self):
+        """The alternate's pull request closes its ticket, and does not have the change: a new ticket."""
+        self.git('checkout', '-q', '-b', 'work')
+        self.commit('the run', {'zones/902/0/map.svg': MAP + ' ', f'zones/902/0/{RD.PICTURE}': 'new'})
+        self.git('checkout', '-q', 'master')
+        a = self.commit('the original', {'zones/901/0/drawing.svg': 'new', f'zones/901/0/{RD.PICTURE}': 'new'})
+        self.gh.pr(12, a, ['mapgen-pr'])
+        self.git('merge', '-q', '--no-ff', '-m', 'b', 'work')
+        b = self.git('rev-parse', 'HEAD')
+        self.gh.pr(13, b, ['mapgen-pr'])
+        self.assertEqual(self.push(a, b), {'902/0': 'opened'})
+        [x] = self.gh.issues.values()
+        self.assertEqual(Q.told_changes(x['body']), [[12, a, [['zones/901/0/drawing.svg', '901/0']]]])
+
+    def test_a_name_cannot_do_anything_on_github(self):
+        c = self.commit('names', {'zones/900/zone.json': zone_doc(900, (0, {'name': 'x --> <b>@akaden</b> #1'}), (1, {}), name='@zone [a](b)')})
+        self.push(self.at, c)
+        for x in self.gh.issues.values():
+            self.assertNotIn('@', x['title'] + x['body'])
+            self.assertNotIn('<b>', x['body'])
+            self.assertEqual(len(Q.told_changes(x['body'])), 1)
+
+    def test_a_dry_run_writes_nothing(self):
+        c = self.commit('one', {'zones/900/1/decor.svg': '1', f'zones/900/1/{RD.PICTURE}': 'x'})
+        self.gh.pr(12, c)
+        hub = Q.GitHub(dry=True, run=self.gh.run)
+        self.assertEqual(self.push(self.at, c, hub=hub), {'900/1': 'opened'})
+        self.assertEqual(self.push(self.at, c, hub=hub, labelled=[12]), {})
+        self.assertEqual((self.gh.writes(), len(hub.wrote)), ([], 1))
+
+    def test_github_says_it_is_too_much(self):
+        slept = []
+        self.gh.fail = [(403, 'You have exceeded a secondary rate limit')]
+        self.assertEqual(Q.GitHub(run=self.gh.run, sleep=slept.append).tickets(), {})
+        self.assertEqual(slept, [60])
+        self.gh.fail = [(500, 'broken')]
+        with self.assertRaises(Q.GhError) as e:
+            self.hub.tickets()
+        self.assertEqual(e.exception.status, 500)
+
+    def test_more_than_a_page_of_tickets(self):
+        for i in range(130):
+            self.ticket(f'{i + 1}/0')
+        self.assertEqual(len(self.hub.tickets()), 130)
+
+
+class Workflow(unittest.TestCase):
+    def setUp(self):
+        with open(os.path.join(REPO, '.github', 'workflows', 'mapgen-queue.yml'), encoding='utf-8') as fh:
+            self.text = fh.read()
+
+    def test_nothing_of_the_event_reaches_the_shell(self):
+        for line in re.findall(r'^\s*(?:- )?run:(.*(?:\n {10,}.*)*)', self.text, re.M):
+            self.assertNotIn('${{', line)
+        self.assertEqual(self.text.count('run: '), 1)
+        rights = re.search(r'^permissions:\n((?:  .*\n)+)', self.text, re.M)[1].split('\n')
+        self.assertEqual([x.strip() for x in rights if x], ['contents: read', 'pull-requests: read', 'issues: write'])
+
+    def test_the_script_needs_nothing_installed(self):
+        """-S: python without the installed packages, as on the workflow's computer."""
+        p = subprocess.run([sys.executable, '-S', '-m', 'tools.mapgen.mapqueue', '--help'], cwd=REPO, capture_output=True, text=True)
+        self.assertEqual(p.returncode, 0, p.stderr)
+
+
+class Claims(Queue):
+    def main(self, *argv, **kw):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = Q.main(list(argv), gh=self.hub, repo=self.root, **kw)
+        return code, out.getvalue()
+
+    def test_the_list(self):
+        self.assertIn('no regeneration ticket is open', self.main()[1])
+        self.ticket('901/0')
+        n = self.ticket('900/1')
+        self.ticket('900/0')
+        Q.claim(self.hub, '900/1', repo=self.root)
+        lines = self.main('list')[1].splitlines()
+        self.assertEqual([x.split()[1] for x in lines], ['901/0', '900/1', '900/0'])                # the lowest number first
+        self.assertRegex(lines[1], rf'^#{n}  900/1  Test Zone, Floor 1  open for .*  claimed by Bev for Akaden, .* ago$')
+        self.assertTrue(lines[0].endswith('free'))
+        self.assertEqual(self.main('--count', '2')[1].splitlines(), [*lines[:2], '2 of 3 open'])
+
+    def test_a_claim_is_kept_for_the_run(self):
+        c = self.commit('one', {'zones/900/1/decor.svg': '1'})
+        self.push(self.at, c)
+        d = self.commit('two', {'zones/900/1/labels.json': '{"labels": []}'})
+        self.push(c, d)
+        code, said = self.main('claim', '900/1')
+        self.assertEqual(code, 0)
+        self.assertIn('./mg run 900/1', said)
+        doc = T.load('900/1', self.root)
+        self.assertEqual([x[1:] for x in doc['changes']], [[c, [['zones/900/1/decor.svg', None]]], [d, [['zones/900/1/labels.json', None]]]])
+        self.assertEqual((doc['by'], doc['editor']), ('Bev', 'Akaden'))
+        self.assertEqual(self.main('claim', '900/1', '--by', 'remy')[0], 1)                          # taken already
+        self.assertEqual(self.main('release', '900/1')[1].strip(), f'900/1: ticket #{doc["issue"]} is free again; Bev for Akaden had it')
+        self.assertIsNone(T.load('900/1', self.root))
+        self.assertEqual(self.main('claim', '900/1', '--by', 'remy')[0], 0)
+        self.assertEqual(self.main('release', '900/1')[1].count('remy for Akaden had it'), 1)
+        with self.assertRaises(SystemExit):
+            self.main('claim', '901/0')                                                              # no ticket
+
+    def test_of_two_claims_at_one_moment_the_first_comment_holds(self):
+        n = self.ticket()
+        gate = threading.Barrier(2)
+
+        def before(method, path):
+            if method == 'POST':
+                gate.wait(10)                      # both have seen that it is free
+        self.gh.before = before
+        won = {}
+        with mock.patch.object(T, 'save') as save:
+            ts = [threading.Thread(target=lambda by=by: won.update({by: Q.claim(self.hub, '900/0', by, self.root)[0]})) for by in ('Bev', 'remy')]
+            for t in ts:
+                t.start()
+            for t in ts:
+                t.join()
+        self.assertEqual(sorted(won.values()), [False, True])
+        self.assertEqual(save.call_count, 1)
+        [left] = self.gh.said[n]                    # the void claim is taken away again
+        self.assertTrue(won[json.loads(Q.CLAIM.search(left['body'])[1])['by']])
+
+    def test_a_void_claim_stays_void(self):
+        said = lambda i, text: {'id': i, 'body': text}
+        a, b = (f'<!-- mapgen-claim {json.dumps({"by": x})} -->' for x in 'ab')
+        first = [said(1, a), said(2, b)]
+        self.assertEqual(Q.holder(first)['id'], 1)
+        self.assertIsNone(Q.holder([*first, said(3, '<!-- mapgen-release claim=1 -->')]))
+        self.assertEqual(Q.holder([*first, said(3, '<!-- mapgen-release claim=2 -->')])['id'], 1)
+        self.assertEqual(Q.holder([*first, said(3, '<!-- mapgen-release claim=1 -->'), said(4, b)])['id'], 4)
+        self.assertIsNone(Q.holder([said(1, '<!-- mapgen-claim {broken} -->')]))
+
+    def test_who_claims(self):
+        for by in ('@akaden', 'x --> y'):
+            with self.assertRaises(SystemExit):
+                Q.claim(self.hub, '900/0', by, self.root)
+        self.assertEqual(self.gh.writes(), [])
+
+    def test_the_label_of_a_pull_request(self):
+        self.assertEqual(self.main('tag', '#77')[1].strip(), '#77 has the label mapgen-pr')
+        self.assertEqual(self.gh.writes(), [('POST', 'labels'), ('POST', 'issues/77/labels')])
+
+    def test_what_the_command_does_not_take(self):
+        for argv in (['list', '900/0'], ['claim'], ['next', '0'], ['next', 'x'], ['--count', '0'], ['next', '2', '--count', '1']):
+            with self.subTest(argv), self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+                self.main(*argv)
+        self.assertEqual(self.gh.calls, [])
+
+    def test_a_number_that_is_closed_is_no_ticket_of_the_run(self):
+        from tools.mapgen.bundle import Bundle
+        n = self.ticket()
+        Q.claim(self.hub, '900/0', repo=self.root)
+        b = Bundle('900/0', self.root)
+        self.assertIsNone(T.number(b, self.hub))              # no run has begun for it
+        T.save('900/0', {**T.load('900/0', self.root), 'begun': 'now'}, self.root)
+        self.assertEqual(T.number(b, self.hub), n)
+        self.gh.fail = [(500, 'broken')]
+        self.assertEqual(T.number(b, self.hub), n)
+        self.gh.issues[n]['state'] = 'closed'
+        self.assertIsNone(T.number(b, self.hub))
+        self.assertIsNone(T.load('900/0', self.root))
+
+
+if __name__ == '__main__':
+    unittest.main()

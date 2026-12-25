@@ -153,8 +153,9 @@ def _once_more(b, out, wait=AGAIN_WAIT):
 
 
 def map_again(b):
-    """`renew` for a map: when review.next_step has something for it."""
-    return renew(b, lambda: R.next_step(b)['step'] != 'done')
+    """`renew` for a map: when review.next_step has something for it, or a regeneration ticket was claimed."""
+    from . import ticket
+    return renew(b, lambda: ticket.waits(b) or R.next_step(b)['step'] != 'done')
 
 
 def zone_open(b):

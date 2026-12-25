@@ -47,11 +47,12 @@ struct Rows<'a, 'b> {
 }
 
 /// The switches of the map, from top to bottom.
-const SWITCHES: [(Word, Icon, Action); 4] = [
+const SWITCHES: [(Word, Icon, Action); 5] = [
     (Word::Rotate, Icon::RowRotate, Action::ToggleRotate),
     (Word::Lock, Icon::RowLock, Action::ToggleLock),
     (Word::Over, Icon::RowOver, Action::ToggleOver),
     (Word::Fade, Icon::RowFade, Action::ToggleFade),
+    (Word::Paper, Icon::RowPaper, Action::TogglePaper),
 ];
 const CHOICES: [(Word, Icon); 4] = [
     (Word::Skin, Icon::RowSkin),
@@ -152,7 +153,7 @@ impl Panel {
         for (((word, icon), value), does) in CHOICES.into_iter().zip(values).zip(does) {
             rows.choice(word, icon, value, [does(false), does(true)]);
         }
-        for ((word, icon, does), on) in SWITCHES.into_iter().zip([m.turns, m.locked, m.over, m.fades]) {
+        for ((word, icon, does), on) in SWITCHES.into_iter().zip([m.turns, m.locked, m.over, m.fades, places.paper]) {
             rows.row(word, Some(icon), Some(on), does, None);
         }
         rows.rule(line);

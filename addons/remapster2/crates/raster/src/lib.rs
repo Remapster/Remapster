@@ -1,11 +1,12 @@
 //! The tile thread's work: reads the map pack and draws tiles, icons and text.
 #![forbid(unsafe_code)]
 use files::Files;
+use paper::Paper;
 use resvg::usvg::Tree;
 use rm_core::{
     draw::Pixels,
     pack::Index,
-    work::{Done, LEVELS, MapId, TILE, TILE_MAP, TileKey, Wanted},
+    work::{Done, LEVELS, MapId, PAPER_PARTS, PaperRequest, TILE, TILE_MAP, TileKey, Wanted},
 };
 use std::{
     collections::{BTreeMap, BTreeSet, VecDeque},
@@ -18,6 +19,7 @@ use std::{
 mod art;
 mod files;
 mod pack;
+mod paper;
 mod svg;
 
 /// Free memory that must be there before a piece of work, in one block. Rust ends the program when memory runs out, so this
@@ -35,9 +37,9 @@ pub struct Folders {
 }
 
 pub struct Worker {
-    maps: PathBuf,
+    folders: Folders,
     files: Files,
-    /// Pictures that somebody was told about: there are none.
+    /// Pictures and papers that somebody was told about: there are none.
     missing: BTreeSet<String>,
     out: VecDeque<Done>,
     index: Option<Arc<Index>>,
@@ -51,6 +53,10 @@ pub struct Worker {
     good: BTreeMap<MapId, bool>,
     /// The map that is being drawn, by its file.
     map: Option<(String, Tree)>,
+    /// The paper of the last theme that was needed. `None` when it cannot be read: then its tiles are flat.
+    paper: Option<(String, Option<Paper>)>,
+    /// The version of the paper that was sent last, and which part of it comes next.
+    papered: (u32, u8),
     /// How many tiles were handed out, and those the core had not received yet, oldest first.
     sent: u64,
     on_the_way: VecDeque<TileKey>,
@@ -59,8 +65,8 @@ pub struct Worker {
 impl Worker {
     pub fn new(folders: Folders) -> Self {
         Self {
-            maps: folders.maps,
-            files: Files::new(folders.data, folders.settings),
+            files: Files::new(folders.data.clone(), folders.settings.clone()),
+            folders,
             missing: BTreeSet::new(),
             out: VecDeque::new(),
             index: None,
@@ -69,6 +75,8 @@ impl Worker {
             data: None,
             good: BTreeMap::new(),
             map: None,
+            paper: None,
+            papered: (0, PAPER_PARTS),
             sent: 0,
             on_the_way: VecDeque::new(),
         }
@@ -84,7 +92,7 @@ impl Worker {
             return Some(done);
         }
         let Some(index) = self.index.clone() else {
-            let index = Arc::new(guarded(|| pack::index(&self.maps)).unwrap_or_default());
+            let index = Arc::new(guarded(|| pack::index(&self.folders.maps)).unwrap_or_default());
             self.index = Some(index.clone());
             return Some(Done::Index(index));
         };
@@ -96,7 +104,7 @@ impl Worker {
         if wanted.data != self.data {
             self.data = wanted.data;
             if let Some(map) = wanted.data {
-                let read = file(&index, map).map(|file| guarded(|| pack::data(&self.maps, file)));
+                let read = file(&index, map).map(|file| guarded(|| pack::data(&self.folders.maps, file)));
                 return Some(Done::Data(map, Arc::new(read.and_then(Result::ok).unwrap_or_default())));
             }
         }
@@ -115,8 +123,22 @@ impl Worker {
             .tiles
             .iter()
             .find(|key| self.good.get(&key.map) != Some(&false) && valid(key) && !self.on_the_way.contains(key));
-        // The map itself comes first, however coarse, then its names, then what makes it sharper.
-        if wanted.labels.version != self.labels && next.is_none_or(|key| key.level > 0) {
+        // The map itself comes first, however coarse, then the paper around it and its names, then what makes it sharper.
+        let coarse_is_there = next.is_none_or(|key| key.level > 0);
+        let PaperRequest { version, theme } = wanted.paper;
+        if version != self.papered.0 {
+            self.papered = (version, 0);
+        }
+        let part = self.papered.1;
+        if part < PAPER_PARTS && coarse_is_there {
+            self.papered.1 += 1;
+            if let Some(theme) = theme
+                && let Some(paper) = self.paper(&index, theme.as_str())
+            {
+                return Some(Done::Paper { version, part, pixels: paper.part(part, spare()) });
+            }
+        }
+        if wanted.labels.version != self.labels && coarse_is_there {
             self.labels = wanted.labels.version;
             if self.labels != 0 {
                 return Some(self.drawn(art::labels(&wanted.labels, &self.files.icons, &self.files.fonts)));
@@ -126,8 +148,19 @@ impl Worker {
         if let Some(bad) = self.load(&index, key.map) {
             return Some(bad);
         }
+        if key.paper
+            && let Some(theme) = index.theme(key.map.zone).map(|(name, _)| name)
+        {
+            self.paper(&index, theme.as_str());
+        }
         let (_, tree) = self.map.as_ref()?;
-        match guarded(|| Ok(tile(tree, key, spare()))) {
+        let paper = self.paper.as_ref().and_then(|(_, paper)| paper.as_ref()).filter(|_| key.paper);
+        let drawn = guarded(|| {
+            let mut pixels = tile(tree, key, spare());
+            paper.inspect(|paper| paper.lay([key.level, key.x, key.y], &mut pixels));
+            Ok(pixels)
+        });
+        match drawn {
             Ok(pixels) => {
                 self.sent += 1;
                 self.on_the_way.push_back(key);
@@ -164,7 +197,7 @@ impl Worker {
             // First, so that two maps are never in memory together.
             self.map = None;
             let read = guarded(|| {
-                let tree = svg::parse(&pack::svg(&self.maps, file)?, "", &self.files.fonts)?;
+                let tree = svg::parse(&pack::svg(&self.folders.maps, file)?, "", &self.files.fonts)?;
                 if tree.size().width() != tree.size().height() {
                     return Err("not square".into());
                 }
@@ -175,6 +208,28 @@ impl Worker {
         }
         self.good.insert(map, true);
         None
+    }
+
+    /// The paper of a theme, read if it is not the last one. When that does not go, the log says so, once.
+    fn paper(&mut self, index: &Index, theme: &str) -> Option<&Paper> {
+        if self.paper.as_ref().is_none_or(|(name, _)| name != theme) {
+            // First, so that two are never in memory together.
+            self.paper = None;
+            let read = guarded(|| {
+                let about = index.themes.get(theme).ok_or("not in the index")?;
+                let [r, g, b, _] = about.paper.0;
+                Paper::read(&self.folders, theme, [r, g, b])
+            });
+            if let Err(why) = &read
+                && self.missing.insert(format!("paper of {theme}"))
+            {
+                // Players send us the log, and their name may be in the folder.
+                let why = why.replace(&self.folders.maps.display().to_string(), "maps");
+                self.out.push_back(Done::Log(format!("The paper \"{theme}\" of the maps is flat: {why}")));
+            }
+            self.paper = Some((theme.into(), read.ok()));
+        }
+        self.paper.as_ref()?.1.as_ref()
     }
 
     fn bad(&mut self, map: MapId) -> Done {
@@ -226,7 +281,8 @@ mod tests {
         let map = MapId { zone: 0, map: 0 };
         [(0, 0), (1, 0), (0, 1), (1, 1)]
             .map(|(x, y)| {
-                let one = tile(tree, TileKey { map, level, x: middle - 1 + x, y: middle - 1 + y }, Vec::new());
+                let one =
+                    tile(tree, TileKey { map, level, x: middle - 1 + x, y: middle - 1 + y, paper: false }, Vec::new());
                 let row = |i: u32| {
                     let start = (((u32::from(y) * TILE_MAP + i) * side + u32::from(x) * TILE_MAP) * 4) as usize;
                     &whole.data[start..start + (TILE * 4) as usize]
