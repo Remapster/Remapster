@@ -284,10 +284,12 @@ pub fn items(skin: &Skin, scale: f32, marks: &[String]) -> Vec<Art> {
     let position = |t: String| text(t, sizes.position, &strong);
     let columns = (0..Cell::GRID).map(|n| position(format!("({}-", Cell::letter(n as u8))));
     let rows = (0..Cell::GRID).map(|n| position(format!("{})", Cell::number(n as u8))));
-    let beside = skin.style(sizes.weight, Tint::OnRuler);
-    let heading = |t: String| text(t, skin.ruler.letters, &beside);
-    let headings = (0..Cell::GRID as u8).map(|n| heading(Cell::letter(n).into()));
-    let headings = headings.chain((0..Cell::GRID as u8).map(|n| heading(Cell::number(n).to_string())));
+    // White, and coloured when they are drawn: their colour goes with the zone, and the sheet stays.
+    let beside = skin.written(sizes.weight, "white");
+    let wide = format!(r#"{beside} transform="scale({} 1)""#, skin.ruler.wide);
+    let heading = |t: String, style: &String| text(t, skin.ruler.letters, style);
+    let headings = (0..Cell::GRID as u8).map(|n| heading(Cell::letter(n).into(), &wide));
+    let headings = headings.chain((0..Cell::GRID as u8).map(|n| heading(Cell::number(n).to_string(), &beside)));
     let clock = "0123456789:".chars().map(|c| position(c.into()));
     let digits = (0..10).map(|n| text(n.to_string(), sizes.numbers, &normal));
     let words = |size: f32| {
@@ -406,9 +408,9 @@ impl Pictures<'_> {
     }
 
     /// The letter of a column of the map, or the number of a row, counted from 0.
-    pub fn heading(&mut self, column: bool, n: usize, middle: [f32; 2]) {
+    pub fn heading(&mut self, column: bool, n: usize, middle: [f32; 2], color: Argb) {
         let half = self.heading_half(column, n);
-        self.text(heading(column, n), [middle[0] - half[0], middle[1] + half[1]], WHITE);
+        self.text(heading(column, n), [middle[0] - half[0], middle[1] + half[1]], color);
     }
 
     /// Half its width and height. All have the height of the first one, an "A" or a "1", as the "J" may go below the line.

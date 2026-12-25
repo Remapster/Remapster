@@ -8,8 +8,8 @@
 
 # "#rrggbb", or "#rrggbbaa" to let the game shine through. The pictures in the folder icons use these colours by their names:
 # class="fill-ink" fills a shape with ink, class="stroke-gold" draws its line in gold. So a colour changes everywhere at once.
-# paper, grid, ruler, bar-dark and bar-light follow the zone: Dynamis has other ones than a town. If you change one of them here, it
-# is the same in all zones.
+# paper, grid, ruler, on-ruler, bar-dark and bar-light follow the zone: Dynamis has other ones than a town. If you change one of them
+# here, it is the same in all zones.
 [colours]
 paper = "#edd08e"       # the maps' own, for where a map ends or is not drawn yet. With another colour the old paper ends with the map
 grid = "#c9a968"        # the lines of the grid beside the map; the maps draw their own in this colour
@@ -18,8 +18,8 @@ ink = "#33261b"         # dark lines and shapes
 gold = "#dcb372"        # thin lines around the windows, and what is on
 arrow = "#f0a63c"       # you
 ruler = "#e6c988"       # the strips with the letters and numbers of the cells, along the edges of the full map
-on-ruler = "#6b4a2b"    # those letters and numbers, and the thin lines there
-bar-dark = "#c9a968"    # the bar between them and the map: the first half of each cell
+on-ruler = "#4e1904"    # those letters and numbers, and the thin lines there
+bar-dark = "#a4814c"    # the bar between them and the map: the first half of each cell
 bar-light = "#edd08e"   # and the second
 panel = "#2b221a"       # the window of the full map, the menu and the notes
 text = "#f4e3bd"        # all writing on that, and the pictures there
@@ -125,9 +125,11 @@ quiet = 0.45            # how strong a button is that does nothing now, or a swi
 [ruler]
 width = 28              # of a strip
 letters = 19
+wide = 1.18             # how wide the letters are; 1 is as the font has them. The numbers do not change
 bar = 7                 # how much of the width the bar with the dark and light halves of the cells takes; 0 is no bar
-line = 1                # the thin lines at its edges; 0 is none
-rule = 0.55             # how strong those are
+line = 1                # how thick all thin lines here are; 0 is none, also between the cells
+rule = 0.5              # how strong the lines along the strips are
+cells = 0.5             # the same for the lines between the cells, which go on from the map to the edge; 0 is none
 mouse = 0.16            # how strong the cell under the mouse is marked, in the colour on-ruler; 0 is not at all
 you = 0.38              # the same for your own cell, in the colour arrow
 

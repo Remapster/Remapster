@@ -25,7 +25,11 @@ pub struct Style {
     bar: f32,
     pad: f32,
     strip: Argb,
+    /// Of the letters.
+    ink: Argb,
     rule: Argb,
+    /// Of the lines between the cells.
+    between: Argb,
     /// Of the bar: dark, light.
     halves: [Argb; 2],
     /// Of the mouse's cell and the player's.
@@ -56,7 +60,9 @@ impl Style {
             bar: (r.bar * scale).round().min((width / 2.0).floor()),
             pad: PAD * scale,
             strip: skin.colour(Tint::Ruler).premultiplied(),
+            ink,
             rule: faint(ink, r.rule),
+            between: faint(ink, r.cells),
             halves: [Tint::BarDark, Tint::BarLight].map(|tint| skin.colour(tint).premultiplied()),
             marks: [faint(ink, r.mouse), faint(skin.colour(Tint::Arrow).premultiplied(), r.you)],
         }
@@ -139,10 +145,11 @@ impl Ruler {
                 let half = p.heading_half(across, cell)[i] + style.pad;
                 let mut middle = letters.middle();
                 middle[i] = stay((start + end) / 2.0, [from, to], [start, end], half);
-                p.heading(across, cell, middle);
+                p.heading(across, cell, middle, style.ink);
             }
         }
         self.lines(p, style);
+        self.between(p, style);
     }
 
     /// Towards the map, between the bar and the letters, and where the strips end while the window shows more than the map's cells.
@@ -168,6 +175,54 @@ impl Ruler {
             ] {
                 if line.w > 0.0 && line.h > 0.0 {
                     p.fill(line, style.rule);
+                }
+            }
+        }
+    }
+
+    /// The map's grid goes on through the strips to their ends, so that each letter stands in a box. Where the other lines are it
+    /// leaves them out, as both let show what is below.
+    fn between(&self, p: &mut Pictures, style: &Style) {
+        let (line, i, a) = (style.line, self.inner, self.around);
+        if line <= 0.0 || style.between == 0 {
+            return;
+        }
+        let [left, top, right, bottom] = style.widths.map(|w| if w > 0.0 { line } else { 0.0 });
+        let ends = Rect { x: a.x + left, y: a.y + top, w: a.w - left - right, h: a.h - top - bottom };
+        let mut p = Pictures { list: p.list, clip: ends.and(self.outer).and(p.clip), sheet: p.sheet };
+        for (n, width) in style.widths.into_iter().enumerate().filter(|(_, width)| *width > 0.0) {
+            let upright = n % 2 == 1;
+            let (first, from, to) =
+                if upright { (self.first[0], i.x, i.x + i.w) } else { (self.first[1], i.y, i.y + i.h) };
+            // From here on away from the map.
+            let (edge, away) = [(i.x, -1.0), (i.y, -1.0), (i.x + i.w, 1.0), (i.y + i.h, 1.0)][n];
+            for cell in 0..=Cell::GRID {
+                let at = first + self.cell * cell as f32;
+                if at.round() < from || at.round() > to {
+                    continue;
+                }
+                // On whole pixels, so that all are as sharp. The first and the last go on from the line around the map, which is
+                // outside of the cells. Where there is no strip beside this one, there is no room for them outside.
+                let strip = |side: usize| style.widths[side] > 0.0;
+                let at = match cell {
+                    0 if strip(1 - n % 2) => at.round() - line,
+                    0 => at.round(),
+                    Cell::GRID if strip(3 - n % 2) => at.round(),
+                    Cell::GRID => at.round() - line,
+                    _ => (at - line / 2.0).round(),
+                };
+                // In the bar a cell's dark half begins there, which is as dark as the line, so only the ends need one.
+                let end = cell == 0 || cell == Cell::GRID;
+                for (a, b, needed) in [(line, style.bar, end), (style.bar + line, width, true)] {
+                    if needed && a < b {
+                        let (start, long) = ((edge + away * a).min(edge + away * b), b - a);
+                        let part = if upright {
+                            Rect { x: at, y: start, w: line, h: long }
+                        } else {
+                            Rect { x: start, y: at, w: long, h: line }
+                        };
+                        p.fill(part, style.between);
+                    }
                 }
             }
         }

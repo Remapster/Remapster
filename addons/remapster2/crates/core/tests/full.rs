@@ -1124,7 +1124,7 @@ fn the_letters_beside_the_map_agree_with_the_position() {
 #[test]
 fn the_bar_is_dark_in_the_first_half_of_each_cell() {
     let mut p = Player::closed(SCREEN, 0.0, 0.0);
-    p.g = Game::new(&SKIN.replace("bar-dark = \"#c9a968\"", "bar-dark = \"#123456\""));
+    p.g = Game::new(&SKIN.replace("bar-dark = \"#a4814c\"", "bar-dark = \"#123456\""));
     p.settle();
     p.act(Action::ToggleFull);
     p.settle();
@@ -1159,11 +1159,110 @@ fn the_bar_is_dark_in_the_first_half_of_each_cell() {
     }
 }
 
+/// Each letter stands in a box: the grid's lines go on through each strip from the map to its end, and never lie on the map or on
+/// another line.
+#[test]
+fn the_lines_of_the_grid_go_on_beside_the_letters() {
+    const BETWEEN: Argb = 0x8010_2030;
+    const RULE: Argb = 0xFF20_4060;
+    let look = [
+        ("on-ruler = \"#4e1904", "on-ruler = \"#204060"),
+        ("rule = 0.5              # how strong the lines", "rule = 1 #"),
+    ]
+    .iter()
+    .fold(SKIN.to_string(), |s, (from, to)| {
+        assert!(s.contains(from));
+        s.replace(from, to)
+    });
+    // Which sides have a strip: left, top, right, bottom.
+    let some = [[true; 4], [false, true, false, false], [true, true, false, false], [false, false, true, true]];
+    // On the larger screen the lines are two pixels thick.
+    for (sides, screen) in some.into_iter().flat_map(|sides| [(sides, SCREEN), (sides, [3840, 2160])]) {
+        let thick = screen[1] as f32 / 1080.0;
+        let names = ["left", "top", "right", "bottom"];
+        let on: Vec<_> = (0..4).filter(|n| sides[*n]).map(|n| format!("{:?}", names[n])).collect();
+        let look = look.replace(r#"["left", "top", "right", "bottom"]"#, &format!("[{}]", on.join(", ")));
+        let mut p = Player::closed(SCREEN, 0.0, 0.0);
+        p.g = Game::new(&look);
+        p.g.screen = screen;
+        p.settle();
+        p.act(Action::ToggleFull);
+        (0..9).for_each(|_| p.act(Action::ZoomOut));
+        for step in 0..5 {
+            p.settle();
+            let (w, zero, scale) = (p.window(), p.units([0.0; 2]), p.view().2);
+            let wide = [0, 1, 2, 3].map(|n| if sides[n] { ruler(&p) } else { 0.0 });
+            let quads = |color: Argb| -> Vec<[[f32; 2]; 2]> {
+                let all = p.g.list.vertices.chunks(6).filter(|q| q.iter().all(|v| v.color == color));
+                all.map(|q| {
+                    [|v: &Vertex| v.x, |v: &Vertex| v.y].map(|f| {
+                        let all = q.iter().map(f);
+                        [all.clone().fold(f32::INFINITY, f32::min), all.fold(f32::NEG_INFINITY, f32::max)]
+                    })
+                })
+                .collect()
+            };
+            // What shows of the map's cells.
+            let map = [0, 1].map(|i| {
+                let [from, to] = [0.0, 15.0].map(|n| (Cell::START + n * Cell::SIDE - zero[i]) * scale);
+                let (start, size) = [(w.x, w.w), (w.y, w.h)][i];
+                [from.max(start + wide[i]), to.min(start + size - wide[i + 2])]
+            });
+            // The letters have that colour too.
+            let mut rules = quads(RULE);
+            rules.retain(|q| q.iter().any(|[a, b]| b - a < thick + 0.1));
+            assert!(rules.len() >= 2);
+            // For each side and line, how much of the strip's width it covers.
+            let mut seen = std::collections::BTreeMap::new();
+            for q in quads(BETWEEN) {
+                for r in &rules {
+                    let both = [0, 1].map(|i| q[i][1].min(r[i][1]) - q[i][0].max(r[i][0]));
+                    assert!(both.iter().any(|v| *v < 0.01), "{q:?} lies on {r:?}");
+                }
+                // The side of the map that it is beyond: the columns' lines are above or below.
+                let beyond =
+                    |n: usize| if n < 2 { q[n][1] <= map[n][0] + 0.6 } else { q[n - 2][0] >= map[n - 2][1] - 0.6 };
+                let long = usize::from(q[1][1] - q[1][0] > q[0][1] - q[0][0]);
+                let side =
+                    [long, long + 2].into_iter().find(|n| beyond(*n)).unwrap_or_else(|| panic!("{q:?} is on the map"));
+                assert!(sides[side]);
+                let across = 1 - long;
+                let line = ((q[across][0] + q[across][1]) / 2.0 / scale + zero[across] - Cell::START) / Cell::SIDE;
+                assert!((line - line.round()).abs() * Cell::SIDE * scale < thick + 0.6, "no line of the grid: {line}");
+                *seen.entry((side, line.round() as i32)).or_insert(0.0) += q[long][1] - q[long][0];
+            }
+            for side in (0..4).filter(|n| sides[*n]) {
+                let lines: Vec<_> = seen.iter().filter(|(at, _)| at.0 == side).collect();
+                if step == 0 {
+                    assert_eq!(
+                        lines.iter().map(|(at, _)| at.1).collect::<Vec<_>>(),
+                        Vec::from_iter(0..=15),
+                        "{sides:?}"
+                    );
+                }
+                assert!(lines.len() >= 2, "{sides:?}: {seen:?}");
+                // All but the three lines along the strip, and the bar of 7 where a dark half begins.
+                for (at, long) in lines {
+                    let bar = if [0, 15].contains(&at.1) { 0.0 } else { 7.0 * thick };
+                    assert!((ruler(&p) - bar - 3.0 * thick - *long).abs() < 2.1 * thick, "{sides:?}: {seen:?}");
+                }
+            }
+            p.act(Action::ZoomIn);
+        }
+    }
+    let mut p = Player::closed(SCREEN, 0.0, 0.0);
+    p.g = Game::new(&look.replace("cells = 0.5", "cells = 0"));
+    p.settle();
+    p.act(Action::ToggleFull);
+    p.settle();
+    assert!(p.g.list.vertices.iter().all(|v| v.color != BETWEEN));
+}
+
 /// The cells that are marked in the strips are those of the position: the mouse's, and the player's only on their own map.
 #[test]
 fn the_marks_are_the_cells_of_the_mouse_and_of_the_player() {
     let look =
-        [("mouse = 0.16", "mouse = 1"), ("you = 0.38", "you = 1"), ("on-ruler = \"#6b4a2b", "on-ruler = \"#123456")]
+        [("mouse = 0.16", "mouse = 1"), ("you = 0.38", "you = 1"), ("on-ruler = \"#4e1904", "on-ruler = \"#123456")]
             .iter()
             .fold(SKIN.replace("arrow = \"#f0a63c", "arrow = \"#654321"), |s, (from, to)| s.replace(from, to));
     let mut p = Player::closed(SCREEN, 100.0, 60.0);

@@ -78,7 +78,7 @@ named! {
 }
 
 /// Those that the maps have too.
-const OF_THE_MAPS: [Tint; 5] = [Tint::Paper, Tint::Grid, Tint::Ruler, Tint::BarDark, Tint::BarLight];
+const OF_THE_MAPS: [Tint; 6] = [Tint::Paper, Tint::Grid, Tint::Ruler, Tint::OnRuler, Tint::BarDark, Tint::BarLight];
 
 impl Tint {
     pub fn name(self) -> &'static str {
@@ -209,10 +209,13 @@ numbers! {
     Ruler {
         width "width" 8.0 60.0,
         letters "letters" 6.0 40.0,
+        /// How much wider than the font has them, for the letters alone.
+        wide "wide" 0.5 2.0,
         bar "bar" 0.0 30.0,
         line "line" 0.0 6.0,
         // How strong things are.
         rule "rule" 0.0 1.0,
+        cells "cells" 0.0 1.0,
         mouse "mouse" 0.0 1.0,
         you "you" 0.0 1.0,
     }
@@ -350,8 +353,13 @@ impl Skin {
 
     /// SVG attributes for a text of the interface.
     pub fn style(&self, weight: f32, colour: Tint) -> String {
+        self.written(weight, colour.name())
+    }
+
+    /// The same in a colour by its name in `css`.
+    pub fn written(&self, weight: f32, colour: &str) -> String {
         let font = crate::paint::escaped(&self.text.font);
-        format!(r#"class="fill-{}" font-family="{font}" font-weight="{}""#, colour.name(), weight.round())
+        format!(r#"class="fill-{colour}" font-family="{font}" font-weight="{}""#, weight.round())
     }
 }
 

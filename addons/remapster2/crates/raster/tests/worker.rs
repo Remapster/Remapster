@@ -443,11 +443,12 @@ fn art_is_drawn_with_the_skin_and_can_be_put_together() {
         text("H", 32.0, "font-family=\"Uncial Antiqua\""),
         text("H", 32.0, "class=\"glow\""),
         text("<&>", 32.0, ""),
+        text("H", 32.0, "transform=\"scale(2 1)\""),
         text("H", 5000.0, ""),
         Art::Icon { name: "none".into(), size: 24 },
     ];
     let (sheet, places, mask, frame) = art(items, "text{fill:#ff0000}.glow{stroke:#00f;stroke-width:6}");
-    let [whole, open, h, space, g, uncial, glow, escaped, huge, missing] = places[..] else { panic!() };
+    let [whole, open, h, space, g, uncial, glow, escaped, wide, huge, missing] = places[..] else { panic!() };
 
     assert!(sheet.w.is_power_of_two() && sheet.h.is_power_of_two());
     for (i, a) in places.iter().enumerate().filter(|(_, a)| a.w > 0) {
@@ -470,6 +471,11 @@ fn art_is_drawn_with_the_skin_and_can_be_put_together() {
     // The outline is not cut off.
     assert_eq!((glow.w, glow.dx), (h.w + 6, h.dx - 3.0));
     assert!(escaped.w > 40);
+    // The letters beside the full map are wider than the font has them.
+    assert!(
+        wide.h == h.h && wide.w.abs_diff(2 * h.w) <= 1 && (wide.advance - 2.0 * h.advance).abs() < 0.01,
+        "{wide:?}"
+    );
     assert_eq!((huge.w, missing.w), (0, 0));
 
     assert_eq!((mask.w, mask.h, at(&mask, 99, 63), at(&mask, 100, 63)), (128, 64, [255; 4], [0; 4]));

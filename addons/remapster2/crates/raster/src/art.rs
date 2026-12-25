@@ -140,9 +140,9 @@ fn line(text: &str, size: f32, style: &str, css: &str, fonts: &FontdbResolver) -
     Ok((Place { w, h, dx: left, dy: top, advance, ..Default::default() }, pixels))
 }
 
-/// How far the next text on the line is, from the font's own widths and not from the drawn shapes.
+/// How far the next text on the line is, from the font's own widths and not from the drawn shapes. A `transform` in the style counts.
 fn advance(tree: &Tree) -> Option<f32> {
-    Some(find_text(tree.root())?.bounding_box().width())
+    Some(find_text(tree.root())?.abs_bounding_box().width())
 }
 
 fn find_text(group: &Group) -> Option<&Text> {

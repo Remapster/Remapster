@@ -48,7 +48,7 @@ The arrow on the minimap turns green. A colour is `#` and six characters, as a p
 
 The pictures use the same colours. If you change `ink`, every dark line in every icon changes with it.
 
-Five colours are those of the maps and follow the zone: `paper`, `grid`, `ruler`, `bar-dark` and `bar-light`. In Dynamis they are others than in a town. If you give one of them a value of your own, it is the same in every zone. With another `paper`, the old paper of the maps ends where the map ends, and your colour lies around it. To have no old paper at all, write `paper = false` under `[maps]` in your layout, or turn off "Old paper" in the settings.
+Six colours are those of the maps and follow the zone: `paper`, `grid`, `ruler`, `on-ruler`, `bar-dark` and `bar-light`. In Dynamis they are others than in a town. If you give one of them a value of your own, it is the same in every zone. With another `paper`, the old paper of the maps ends where the map ends, and your colour lies around it. To have no old paper at all, write `paper = false` under `[maps]` in your layout, or turn off "Old paper" in the settings.
 
 ## 3. Swap an icon
 
@@ -98,7 +98,7 @@ If something does not move, you have probably moved it with the mouse before, an
 You change the strips with A to O and 1 to 15 in two files:
 
 - `ruler`, below `[full]` in the layout, says which edges have one. With `ruler = ["left", "top"]` the other two are gone, and with `ruler = []` all four.
-- `[ruler]` in `skin.toml` has their width, the size of the letters, the bar with a dark and a light half for each cell, the thin lines, and how strongly your own cell and the one under the mouse are marked. With `bar = 0` the bar is gone, and with `mouse = 0` or `you = 0` that mark. The colours are `ruler`, `on-ruler`, `bar-dark` and `bar-light` in `[colours]`; your cell has the colour `arrow`.
+- `[ruler]` in `skin.toml` has their width, the size of the letters and how wide those are, the bar with a dark and a light half for each cell, the thin lines, those between the cells, and how strongly your own cell and the one under the mouse are marked. With `bar = 0` the bar is gone, with `cells = 0` the lines between the cells, and with `mouse = 0` or `you = 0` that mark. The colours are `ruler`, `on-ruler`, `bar-dark` and `bar-light` in `[colours]`; your cell has the colour `arrow`.
 
 A skin or layout from before there were such strips still works: it gets them as `paper` and `default` have them.
 

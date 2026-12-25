@@ -2,7 +2,7 @@
 -- game's state is, the mouse and commands, binds the map's keys, and prints what the DLL has to say.
 _addon.name = 'remapster2'
 _addon.author = 'Akaden'
-_addon.version = '0.1.0' -- a package has the commit behind it, as the DLL
+_addon.version = '0.2.0' -- a package has the commit behind it, as the DLL
 _addon.commands = { 'rmap' }
 
 local CUTSCENE = 4 -- a character's status

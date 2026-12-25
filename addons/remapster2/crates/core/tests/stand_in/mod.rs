@@ -294,7 +294,7 @@ pub fn icons(list: &DrawList, request: &ArtRequest, tex: Tex) -> Vec<(String, [f
 /// The letters and numbers beside the cells of the full map, in the same way.
 pub fn headings(list: &DrawList, request: &ArtRequest) -> Vec<(String, [f32; 2])> {
     let name = |art: &Art| match art {
-        Art::Text { text, style, .. } if style.contains("fill-on-ruler") => Some(text.clone()),
+        Art::Text { text, style, .. } if style.contains("fill-white") => Some(text.clone()),
         _ => None,
     };
     pictures(list, request, Tex::Sheet).into_iter().filter_map(|(art, at)| Some((name(art)?, at))).collect()
