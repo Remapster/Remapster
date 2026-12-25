@@ -67,8 +67,8 @@ struct Found {
     sky: Option<Sky>,
     /// The address of a byte.
     event: Option<usize>,
-    /// The address of the list of maps.
-    listed: Option<usize>,
+    /// The address of the list of maps, and of the global that `in_mog_house` reads.
+    widescan: Option<(usize, usize)>,
     names: Option<Names>,
 }
 static FOUND: OnceLock<Found> = OnceLock::new();
@@ -83,7 +83,7 @@ fn found() -> Option<&'static Found> {
             people: find_people(&code),
             sky: find_sky(start, &code),
             event: find_event(&code),
-            listed: find_listed(&code),
+            widescan: find_listed(&code).zip(find_mog_house(&code)),
             names: find_names(&code),
         });
     }
@@ -225,15 +225,37 @@ fn find_listed(code: &[u8]) -> Option<usize> {
     (number(code, find_listed + 2)? == list + USED).then_some(list)
 }
 
+/// Gives what goes on: a number whose bits the game sets when it arrives in a zone, among them one for a Mog House. There its menu
+/// has no maps, and so no widescan.
+const WHAT_GOES_ON: &str = "A1 ?? ?? ?? ?? 85 C0 75 01 C3 8B 80 0C C4 03 00 C3";
+const BITS: usize = 0x3_C40C;
+const MOG_HOUSE: u32 = 0x100;
+
+/// The address of the global with a pointer to the object that has these bits.
+fn find_mog_house(code: &[u8]) -> Option<usize> {
+    let [at] = find(code, WHAT_GOES_ON)[..] else { return None };
+    number(code, at + 1)
+}
+
+/// Whether the player is in a Mog House. The launchers and the number of the zone say that they are in the town around it.
+pub fn in_mog_house() -> bool {
+    let Some((_, global)) = FOUND.get().and_then(|f| f.widescan) else { return false };
+    // SAFETY: the game's own code reads this global, and these bits of the object that it points to, with the same check.
+    unsafe {
+        let object = (global as *const usize).read_volatile();
+        object != 0 && ((object + BITS) as *const u32).read_volatile() & MOG_HOUSE != 0
+    }
+}
+
 /// False when this version of the game has that elsewhere; `lists` then always says no.
 pub fn knows_widescan() -> bool {
-    found().is_some_and(|f| f.listed.is_some())
+    found().is_some_and(|f| f.widescan.is_some())
 }
 
 /// Whether the game's list of maps has this one, or at least the first of the zone, which it takes when it does not.
 pub fn lists(zone: u16, map: Option<u8>) -> bool {
     const LONGEST: usize = 4096;
-    let Some(list) = FOUND.get().and_then(|f| f.listed) else { return false };
+    let Some((list, _)) = FOUND.get().and_then(|f| f.widescan) else { return false };
     // SAFETY: the game's own code goes through this list up to the first entry that is not used, as we do. It lies in the game
     // itself, which stays loaded, and its zones are aligned as the first one is.
     let entry = |n: usize| unsafe {

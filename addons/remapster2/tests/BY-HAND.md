@@ -63,5 +63,5 @@ It was only tested on a private test server, which has its own rules. The button
 | Track somebody with the game's own menu, and stop it there. | The map shows the crosshair and takes it away. |
 | Track with the game's menu, then stop it by a click on our map. | The arrow on the game's compass may stay. Note whether it does, and what the game's Wide Scan says the next time. |
 | Turn on "Stop tracking when in sight", track somebody far away and walk there. | When its own dot shows, the crosshair goes and a ring comes. When the creature is gone, so is the ring. |
-| Open the full map in your Mog House, on a ship or a lift while it moves, and in a zone where the game says "There is no map for this area." | The button is grey wherever the game does not open its own map. Note each place where the two differ. |
+| Open the full map on a ship or a lift while it moves, and in a zone where the game says "There is no map for this area." | The button is grey wherever the game does not open its own map. Note each place where the two differ. |
 | Scan, zone at once, and open the map. | No dots and no circle from the zone before. The button still counts down. |

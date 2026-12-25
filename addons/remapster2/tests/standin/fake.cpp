@@ -142,6 +142,19 @@ _moved:
 )");
 extern "C" BYTE moved[];
 
+// What goes on: an object with bits, 0x100 of them for a Mog House, and the function that gives them. Nothing runs it.
+static BYTE game_state[0x3C410];
+extern "C" {
+__declspec(dllexport) void* state_object = game_state;
+}
+EXPORT void set_mog_house(bool in) { *(unsigned*)(game_state + 0x3C40C) = in ? 0x103 : 3; }
+__asm__(R"(
+    .text
+    .byte 0xA1
+    .long _state_object
+    .byte 0x85, 0xC0, 0x75, 0x01, 0xC3, 0x8B, 0x80, 0x0C, 0xC4, 0x03, 0x00, 0xC3
+)");
+
 // The names of all in the zone: how many, a pointer to them, and the code that looks there. Nothing runs it.
 struct Named { char name[28]; unsigned number; };
 static Named names_of_zone[] = {{"Somebody far away", 0x10F5018}, {"Goblin Bounty Hunter", 0x10F5001}, {"beyond the end", 0x10F5015}};

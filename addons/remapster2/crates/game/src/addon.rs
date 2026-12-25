@@ -723,7 +723,7 @@ impl Session {
         if self.listed.0 != place {
             self.listed = (place, client::lists(place.0, place.1));
         }
-        self.snapshot.can_scan = self.listed.1 && table.is_some_and(|t| !t.is_moved());
+        self.snapshot.can_scan = self.listed.1 && !client::in_mog_house() && table.is_some_and(|t| !t.is_moved());
         #[cfg(feature = "standin")]
         crate::standin::note(&self.snapshot);
         while let Some(done) = self.done.receive() {

@@ -1094,6 +1094,10 @@ static void test_packets() {
     CHECK(!can_scan(), "not on something that moves");
     large[0x5E2] = 0;
     CHECK(can_scan(), "and then again");
+    auto set_mog_house = in_game<void (*)(bool)>("set_mog_house");
+    set_mog_house(true);
+    CHECK(!can_scan(), "not in a Mog House");
+    set_mog_house(false);
     set_map(9), state.map = 9;
     CHECK(can_scan(), "a map that is not in the list, but the zone has a first one");
     set_map(1), state.map = 1, state.zone = 100;
