@@ -20,45 +20,27 @@
    "by": "coordinator",
    "at": "2026-12-25",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-25",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "79ccf4a74ecc8a2ffdf5b047ebfee2d5e1b03a9c",
+    "edges.geojson": "2838a5df101f38d38075605687b5eb5e0c287a50",
+    "features.geojson": "f9bedac6cdf81efc2021a4b6c32392c883204356",
+    "frame.json": "a8444d1c2df3e818a9b3f18ac6adf69c94582581",
+    "trim.json": "f03dc3cf9794bba67190672705834d7b4d88c017",
+    "walkable.geojson": "ea8641bf8952d51a42ebd7e80a74404b4a960ab3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
-  {
-   "id": "idol-stand-offset",
-   "text": "The ledge of the raised stand in the idol room (ledge-t4d7e6) lies about 4 px too far east: in the texture and in 3D the stand's round end runs from about x 1114 to 1126, centred on (1120, 992), and the drawing has its east side at x 1130. Moving the ledge 4 px west would centre it on the pedestal. The line came with the original, 151/2, which may have the same offset.",
-   "applies_to": {
-    "box": [
-     1110,
-     982,
-     1134,
-     1002
-    ]
-   },
-   "for": [
-    "cartographer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-25"
-  },
-  {
-   "id": "idol-moved",
-   "text": "Place 3 of the brief: the idol dot moved from (1124, 992) to (1120, 992), where this zone's pedestal stands in the texture and in 3D. Until the ledge moves too (idol-stand-offset), the dot looks off centre, towards the open west side of the stand.",
-   "applies_to": {
-    "box": [
-     1110,
-     982,
-     1134,
-     1002
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-25"
-  },
   {
    "id": "platforms-no-arrow",
    "text": "Places 2 and 4: the two new platforms have no stairs, since they are smooth slopes, and no one-way arrow. In 3D each has posts and rails at its sides and an open end about 12 yalm above the floor of map 99/1, which looks made for jumping down. Nothing in the data here proves that the game lets people drop there. If an editor confirms it, each gets a rm-one-way across its open end: north at about (972, 1008) pointing south, south at about (960, 1105) pointing north.",
@@ -94,6 +76,42 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-25"
+  },
+  {
+   "id": "drop-north-half-size",
+   "text": "New in r1: a one-way arrow (E-09), drop-north, across ledge-1 at (992, 780), pointing north: the way beyond lies about 6 yalm above the corridor. It is on purpose at half the stencil's size (56 by 20), which departs from 'in its own size' (L-06). The corridor is 12 px wide and turns 38 px north of the ledge, so at full size the head covered both side walls and ran out through the wall at y 730. That people drop here is read from the 3D shape, the cartographer's note and F002; it was not tested in the game.",
+   "applies_to": {
+    "box": [
+     984,
+     748,
+     1000,
+     800
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "stairs-as-original",
+   "text": "In 3D the North Passage has steps south of its corner, about y 750 to 768, and the texture shows dark bands across other parts of it and of the West Passage that may be steps too. The approved original draws no stairs there and the brief lists no change, so none are drawn. If stairs are wanted (F-08), they belong on both maps.",
+   "applies_to": {
+    "box": [
+     984,
+     728,
+     1128,
+     900
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
   }
  ],
  "pending": [
@@ -111,6 +129,23 @@
    },
    "outputs": {
     "decor.svg": "3ccfdc44c8aef400bf2430e8f9bb87a2c9a60c0c",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "79ccf4a74ecc8a2ffdf5b047ebfee2d5e1b03a9c",
+    "edges.geojson": "2838a5df101f38d38075605687b5eb5e0c287a50",
+    "features.geojson": "f9bedac6cdf81efc2021a4b6c32392c883204356",
+    "frame.json": "a8444d1c2df3e818a9b3f18ac6adf69c94582581",
+    "trim.json": "f03dc3cf9794bba67190672705834d7b4d88c017",
+    "walkable.geojson": "ea8641bf8952d51a42ebd7e80a74404b4a960ab3"
+   },
+   "outputs": {
+    "decor.svg": "b4ede97ee076e4f0b97cb7aab6568273e268977a",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

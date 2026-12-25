@@ -1,6 +1,6 @@
 alternate 99/2 of 151/2, layout 1
 drawing.svg   from b9e4b15cd37ca07676fc731ae15e47a1521881dc gives 79ccf4a74ecc8a2ffdf5b047ebfee2d5e1b03a9c
-decor.svg     from 19af8afd34a30075435eaaf0c164668de9630a14 gives 3ccfdc44c8aef400bf2430e8f9bb87a2c9a60c0c
+decor.svg     from 19af8afd34a30075435eaaf0c164668de9630a14 gives b4ede97ee076e4f0b97cb7aab6568273e268977a
 labels.json   from 64561634fbf1149cbf37aca89803e2878f37d55c
 --- 151/2/drawing.svg
 +++ 99/2/drawing.svg
@@ -175,7 +175,15 @@ labels.json   from 64561634fbf1149cbf37aca89803e2878f37d55c
  <g id="ring-room" data-name="Ring Room">
 --- 151/2/decor.svg
 +++ 99/2/decor.svg
-@@ -92,7 +92,7 @@ <g id="southeast-passage" data-name="Southeast Passage">
+@@ -76,6 +76,7 @@ <g id="ring" data-name="Ring over the great hall">
+ <g id="ring" data-name="Ring over the great hall">
+ </g>
+ <g id="north-passage" data-name="North Passage">
++<use id="drop-north" data-layer="decorations" height="20" href="#rm-one-way" width="56" x="970" y="769.5" transform="rotate(-90,992,780)"/>
+ </g>
+ <g id="northwest-hall" data-name="Northwest Hall">
+ </g>
+@@ -92,7 +93,7 @@ <g id="southeast-passage" data-name="Southeast Passage">
  <g id="southeast-passage" data-name="Southeast Passage">
  </g>
  <g id="idol-room" data-name="Idol Room">
