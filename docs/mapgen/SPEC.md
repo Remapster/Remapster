@@ -1745,7 +1745,7 @@ To correct one: `mg levels 9/2 9/6 --set 2`, then `mg title` and `mg compose` fo
 
 Added 2026-12-24. Changed 2026-12-25: darker, as on the hand-drawn maps. Akaden wants the letters of the columns and the numbers of the rows on the generated maps, as on the game's own, and the ruler between them and the grid. compose draws them on every map, with or without a title, into the group `grid.letters` of the layer `grid`. No map has anything about them in its JSON.
 
-- **Where.** A to O at the top and the bottom, 1 to 15 at the left and the right. Each is in the middle of its cell along the edge. Between the ruler and the edge of the map are 48 px. The numbers stand 4 px nearer to the ruler than the middle of them, and the letters 1.5 px (`labels.grid.in_px`): on the hand-drawn sheet they stand 5 px nearer, and so they keep off the torn edge (section 48). (H-8) is column H, row 8, as everywhere else in mapgen and in the addon.
+- **Where.** A to O at the top and the bottom, 1 to 15 at the left and the right. Each is in the middle of its cell along the edge. Between the ruler and the edge of the map are 48 px. The numbers stand 4 px nearer to the ruler than the middle of them, and the letters 1.5 px (`labels.grid.in_px`): on the hand-drawn sheet they stand 5 px nearer, and so they keep off the torn edge (section 49). (H-8) is column H, row 8, as everywhere else in mapgen and in the addon.
 - **How large.** Capitals of 24 px, as high as on the game's maps, in Crimson Pro 500 (`labels.grid` in the tokens). The letters are drawn 1.18 times as wide, as on the hand-drawn sheet. The numbers are not: there they are as wide as the font's, 18 px, and 31 px with two digits.
 - **The ruler.** 16 px wide, right outside the grid on all four sides, with a line on its outer edge. The first half of each cell is dark, and the second half is left as it is. The corners are empty.
 - **The lines.** The lines between the cells go on through the ruler and the margin to the edge of the map, so each letter stands in a box. They, the ruler's lines and the outer line of the grid have the same colour. The grid's lines on the map stay as pale as Spalose wants them (`grid_shade`).
@@ -1861,7 +1861,7 @@ Added 2026-12-24. Akaden wants Spalose's old paper behind the generated maps, an
 
 **The paper sheet** is `assets/paper/sheet.webp`, Spalose's blank map without its grid, letters, ruler and outer line. It lies over everything at full strength, floors, water, title and compass too. A map times the sheet needs two pictures, since a multiplication only darkens and the sheet also has light spots: `<theme>-dark.jpg`, multiplied, and `<theme>-light.jpg`, a colour dodge. `./mgpy tools/style/paper.py` makes them from the sheet and the tokens; run it after a change of either. All maps share these files, 1.0 to 1.2 MB for each theme.
 
-**In `map.svg`** they are two links in the layer `texture`, which is locked in Inkscape. Only the torn edge (section 48) lies over it. Inkscape and the browsers show the paper. Embedded, it would add 1.6 MB to each of 626 maps.
+**In `map.svg`** they are two links in the layer `texture`, which is locked in Inkscape. Only the torn edge (section 49) lies over it. Inkscape and the browsers show the paper. Embedded, it would add 1.6 MB to each of 626 maps.
 
 **Flat paper for everybody else.** librsvg does not follow a link out of the SVG's folder and says nothing of it. So `map.png`, the checks, the previews and the pictures of the roles show flat paper, which is what they need: a stain could be taken for ground. The reviewers' copy of `map.svg` has no links at all (`sandbox.without_hand_work`), and a preview never gets any. `test_paper.py` holds all this fixed, with the files in reach.
 
@@ -1885,7 +1885,44 @@ A veil over the [U] maps, when it is built, should take the token `paper` like e
 
 **Finished maps** get both with `mg compose <map>` and `mg picture <map>`. `ximap` calls a map out of date when its zone has another theme now, or when `paper.py` or the tokens changed. It does not notice a new sheet: after `tools/style/paper.py`, run `mg picture` for every finished map.
 
-## 48. The torn edge: `edge.py`
+## 48. Regeneration tickets: `rendered.py`, `mapqueue.py`, `ticket.py`, `startnext.py`, `compare.py`
+
+Added 2026-12-24. When something that a finished map is composed from changes on master, a GitHub issue says so: the map's **regeneration ticket** (Akaden's term). A coordinator takes the oldest ones with `mg q next N`. Nothing starts a run by itself, and no ticket blocks a run or a merge.
+
+**Which files count** is in `rendered.py` and nowhere else; `test_rendered.py` compares the list with what compose opens. In a map's folder: `drawing.svg`, `decor.svg`, `labels.json`, `title.json`, `compass.json`, `heightmap.L*`, `map.svg`, `alternate.patch`, `frame.json`, `ornaments.json`, `settings.json`. The editors' feedback, `<role>.feedback.json`, counts too, for a finished map: a remark that is new, gone or says something else. Who wrote it and when does not count, and what a run records about feedback is in other files. Pictures, findings, status files, histories, reports and `mapgen-artifacts/` do not count. Files that several maps share are looked into:
+
+| file | who gets a ticket |
+|---|---|
+| `zones/<zone>/zone.json` | the finished maps of the zone whose title or floor indicator it changes: the zone's name, a map's name, Remapster number or level. Types, marks and pictures change no finished map |
+| `zones/world.json` | the finished maps of the zones whose `theme` changed |
+| an original's `drawing.svg`, `decor.svg`, `labels.json`, feedback | also its finished alternates (section 46) |
+| `assets/`, the code | nobody. A new look for all maps is a decision of its own |
+
+**The workflow** `.github/workflows/mapgen-queue.yml` runs `python3 -m tools.mapgen.mapqueue` on each push to master that touches `zones/`, one run at a time. It needs nothing but Python and `gh`. It goes over the merges and commits of the push one by one and opens a ticket for each map, or comments on the open one. A push that changes a file and changes it back opens nothing. With no usable `before` (a first push, a rewritten branch) it looks at the last commit alone. A map that is gone gets no ticket; an open one gets a comment. Running it again says nothing twice. `--before SHA --after SHA --dry-run` shows what it would do.
+
+**What mapgen has just generated opens no ticket.** A map is left out when its change came in through a pull request with the label `mapgen-pr` that also changed its `renders/map.webp`. Both are needed: the label alone would hide a map that was forgotten, the picture alone a map somebody drew by hand. Two things still get a ticket: a remark added after the picture was made, one "for next time", and what touched the map on master while its run was at work, since the merge closes the ticket that said so. The label is read when the merge lands, so it has to be there before (`mg q tag <pull request>`). A pull request that composes many maps again needs it as much as a run's.
+
+**The ticket** has the label `mapgen-queue` and a hidden marker with the map, by which it is found, so its title is free. A second marker has the commits and files, for the run. The labels are made when they are missing.
+
+**Alternates.** Which maps they are is in one place, the marks `alternate_of` in the zone.json files at the pushed commit; `mg alternates` reads the same list. The ticket of an alternate names the original's change and links the original's ticket. The original's is opened first, so it has the lower number, but the alternate does not wait for it (Akaden): its run takes what is on master when it starts. When the original's own run is merged later and changes its drawing again, the alternate is told again, in its open ticket or in a new one.
+
+**Claims.** All of us use one GitHub account, so an assignee says nothing. A claim is a comment with `bot` and `editor` of `local.settings.json`; of two at the same moment the lower comment number holds, and the other one is taken back. A claim that lost stays void. `mg q release` gives a ticket back. What was claimed on this computer is in `<work root>/queue/<zone>-<id>.json`.
+
+**`mg q next N`** claims the N oldest free tickets, whatever others claim meanwhile, and says so when there are fewer. Each map gets a checkout beside this one, `../mapgen-<zone>-<id>-<n>`, on the branch `mapgen/<zone>-<id>-<n>` from `origin/master`, with this checkout's settings and work root. There `mg wait` runs it, so `maxAgents` and the heavy lock hold as for any run. The command stays until the runs end. When a run cannot start, before any session, its ticket is given back, its checkout is removed, and the command says why. A run that stops later keeps its ticket.
+
+**Changes by hand stay** (Akaden). A run starts from the files on master and with the earliest role that has something to do with the change. So far a changed `drawing.svg` brought the decorator back, a changed `decor.svg` or `labels.json` only compose, and a change in `map.svg` itself was lost with the next compose, unless it was in a group `.art` or a layer of its own. In a ticket's run (`ticket.begin`):
+
+- The first step is the role whose file changed, then the roles after it, compose and the review. What no role makes, such as `title.json`, needs compose and the review.
+- Each role's message, in every round, names the files and shapes that changed on master and says that they stay. The reviewer's says so too: a wanted change is no finding, a lost one is.
+- A shape changed in `map.svg` alone counts when the commit altered it and compose, run on the files as they are, would not draw it so. What a new look changed is thereby left out. The sandbox gets these shapes as `changed.svg`, in px, and the role takes them over into its own file.
+- The title and the compass in `map.svg` are the exception: compose places them by `title.json` and `compass.json`, where `by_hand` keeps a change. The run warns.
+- An alternate whose original changed gets the change first, by `mg patch <map> --update` (section 46): `mg q next` runs it in the map's checkout, prints its list and commits. When both maps changed a piece, the run waits: the command names the pieces and the checkout, the ticket stays claimed, and `mg wait` there goes on after the decision. Changes that cannot be merged give the ticket back. The run then starts with the decorator. For a ticket claimed with `mg q claim`, run the update yourself; the run warns when the change is not in.
+
+The roles do this work, not a program: the message and the review are what holds it. The run has the changes that the ticket named when it was claimed. What lands on master later is a new comment on the ticket.
+
+**The pull request** has the usual text (section 21), then `Closes #N`, and the comparison picture: the map's picture on master above, "Before", the new one below, "After", at one scale. A map without an earlier picture shows the new one alone. The hand-drawn maps are never in it. The picture is not in master's files: one commit of the branch adds `renders/compare.webp` and the next one takes it out, and the text links to the first. Merge with a merge commit, as always here: a squash would drop that commit, and with the branch gone the link would break in time. `renders/map.webp` is made as before.
+
+## 49. The torn edge: `edge.py`
 
 Added 2026-12-25. Akaden wants the torn, burnt edge of the hand-drawn maps, as shapes.
 
@@ -1906,9 +1943,9 @@ The cloisters were clean only because they were unfinished, so they are torn. An
 
 compose adds the edge last, in the colours of the map's theme. A straight map has nothing of it. `<rm:mapgen edge="torn">` says that a map has it, and `ximap` calls a map out of date whose edge is not the one its zone should have.
 
-**Who does not see it.** `edge.off` takes all of it away again and gives the map as it was before, to the byte. In a map that somebody saved in Inkscape it also finds the copies of the clip that Inkscape makes, and the picture is the same to the px. compose does so with the previous `map.svg`, `compose-addon` with its map, `agent-in` with the reviewers' copy, and `ximap` in the repository. `map.png`, which the checks look at, is drawn before the edge is added, and a preview never gets one.
+**Who does not see it.** `edge.off` takes all of it away again and gives the map as it was before, to the byte. In a map that somebody saved in Inkscape it also finds the copies of the clip that Inkscape makes, and the picture is the same to the px. compose does so with the previous `map.svg`, `compose-addon` with its map, `agent-in` with the reviewers' copy, `ximap` in the repository, and the run of a ticket (section 48) when it looks for changed shapes. `map.png`, which the checks look at, is drawn before the edge is added, and a preview never gets one.
 
-**The finished picture** (`mg picture`) is transparent outside the edge. A straight map's has no transparency.
+**The finished picture** (`mg picture`) is transparent outside the edge. A straight map's has no transparency. The comparison picture of section 48 shows it on white.
 
 **The renderer.** librsvg 2.58.0, 2.62.4 and 2.63.4 draw the same edge, to the px, and Chromium's looks the same.
 

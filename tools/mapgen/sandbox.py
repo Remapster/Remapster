@@ -757,6 +757,11 @@ def _fill(bundle, repo, R, folder, css, home):
     if text:
         atomic_write(os.path.join(folder, H.PLACED), text)
         placed[H.PLACED] = None
+    from . import ticket
+    text = ticket.placed(bundle)
+    if text and R.in_px:                          # shapes changed on master that the role's own file has not (SPEC 48)
+        atomic_write(os.path.join(folder, ticket.PLACED), text)
+        placed[ticket.PLACED] = None
     _wrappers(folder, R, repo, placed, home)
     return placed
 
@@ -1462,7 +1467,7 @@ def _drawing_files(bundle, repo, R, folder, placed, link):
 
 def without_hand_work(path):
     """map.svg as text with every `.art` group (hand work kept from an older map, SPEC v1 9.4) the addon's hidden shapes
-    (SPEC 41), the links to the paper sheet (SPEC 47) and the torn edge (SPEC 48) taken out, and how many `.art` groups held
+    (SPEC 41), the links to the paper sheet (SPEC 47) and the torn edge (SPEC 49) taken out, and how many `.art` groups held
     something. The reviewer judges mapgen's work only and never sees the old maps."""
     from lxml import etree
     from . import edge, paper, vectors

@@ -1,4 +1,4 @@
-"""The torn edge of a map (edge.py, SPEC 48)."""
+"""The torn edge of a map (edge.py, SPEC 49)."""
 import io
 import os
 import types
@@ -9,7 +9,7 @@ import numpy as np
 from lxml import etree
 from PIL import Image
 
-from tools.mapgen import addon, compose, draw, edge as E, paper, picture, sandbox, ximap_repo, zonefile
+from tools.mapgen import addon, compose, draw, edge as E, paper, picture, sandbox, ticket, ximap_repo, zonefile
 from tools.mapgen.agent import ximap
 from tools.mapgen.tests.test_compose import HAVE_RSVG, REPO, TempRepo, by_id, parse, street
 from tools.mapgen.tests.test_paper import ART, DECOR, DRAWING
@@ -173,11 +173,16 @@ class Maps(unittest.TestCase):
     def test_no_role_and_no_reviewer_sees_it(self):
         flat = self.composed(False)
         want = rgba(paper.flat(parse(flat)), 512)
+        straight = ticket.shapes(self.read(flat))
         path = self.composed()
         seen = sandbox.without_hand_work(path)[0]
         self.assertNotIn('torn', seen)
         self.assertEqual(np.abs(rgba(etree.fromstring(seen.encode()), 512).astype(int) - want).max(), 0)
         self.assertNotIn('torn', ximap_repo.role_svg(path, []))
+        torn = ticket.shapes(self.read(path))                    # what a ticket's run hands to a role
+        self.assertGreater(len(straight), 5)
+        self.assertEqual({i: s.attrs for i, s in torn.items()}, {i: s.attrs for i, s in straight.items()})
+        self.assertNotIn('torn', ''.join(ticket._px(s, 'map.svg', i) for i, s in torn.items()))
         with open(path, encoding='utf-8') as fh:
             whole = ximap_repo.whole(fh.read())
         self.assertEqual(np.abs(rgba(etree.fromstring(whole.encode()), 512).astype(int) - want).max(), 0)

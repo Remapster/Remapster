@@ -166,7 +166,7 @@ Order, bottom to top, with the ids the generator writes:
 | `ornaments` | both | banner, compass, floor stack, legend, nation header |
 | `grid` | generated | grid lines and the letters and numbers of the cells, multiplied over everything, labels too, so that each is a darker shade of what lies under it (Spalose, 2026-12-23) |
 | `texture` | generated | the paper sheet over everything: two pictures of `assets/paper/`, linked (SPEC 47) |
-| `edge` | generated | the burn along the torn edge and its rim, on every map but the towns' (SPEC 48) |
+| `edge` | generated | the burn along the torn edge and its rim, on every map but the towns' (SPEC 49) |
 
 The POC's `walkable` group becomes the walkable fill inside `terrain`; its `walls` and `water` keep their names.
 

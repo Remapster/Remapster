@@ -2,7 +2,7 @@
 
 map.svg holds each picture, mask and blur twice, once as it is and once as shapes (vectors.py). This keeps the shapes,
 takes the labels and their leaders out, which the addon draws upright whichever way the map is turned, and drops the title,
-the compass and the letters of the grid, which the addon has in its own way, the paper sheet (SPEC 47), the torn edge (SPEC 48), and what no renderer reads. It needs nothing
+the compass and the letters of the grid, which the addon has in its own way, the paper sheet (SPEC 47), the torn edge (SPEC 49), and what no renderer reads. It needs nothing
 but the map.svg, and its output is not committed."""
 import argparse
 import json

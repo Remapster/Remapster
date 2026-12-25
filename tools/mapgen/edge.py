@@ -1,4 +1,4 @@
-"""The torn, burnt edge of a map (SPEC 48). Our own code.
+"""The torn, burnt edge of a map (SPEC 49). Our own code.
 
 A map ends at one outline, traced from Spalose's torn margins (assets/edge/torn.svg), and outside it is nothing. Along it the paper
 is burnt: the outline again, drawn inside itself as strokes from wide and faint to narrow, multiplied over the map, and a dark line
