@@ -14,7 +14,7 @@ import os
 import re
 import time
 
-from . import imgio, zonefile
+from . import differs, imgio, zonefile
 from .imgio import atomic_write
 from .layout import PX, px_entry, px_text
 
@@ -600,6 +600,7 @@ def text(bundle, repo='.'):
              f'- Scale: {s * PX:g} px per yalm ({1 / (s * PX):.2f} yalm per px). Multiply yalm '
              'by this to get px.',
              f'- Climb: steps up to {p["climb"]} yalm are walked over; larger rises are edges.']
+    lines += differs.brief_lines(bundle)
     sides = {}
     for k in sorted({f['properties']['level'] for f in feats if f['properties']['kind'] == 'walkable'}):
         side = imgio.sidecar(bundle.zone, f'heightmap.L{k}')

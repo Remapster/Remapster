@@ -23,6 +23,7 @@ import shapely
 from lxml import etree
 from shapely.geometry import box
 
+from . import alternate
 from . import title as T
 from .bundle import Bundle
 
@@ -37,14 +38,11 @@ PLACES = {'bottom right': (1728, 1728), 'bottom left': (320, 1728), 'top left': 
 FAR = 'far '                       # and for each of them one as far into the corner as it may stand, where it is not free
 
 # The zones whose hand-drawn maps have no compass (docs/ornaments/survey.md), so mapgen gives theirs none (Akaden, 2026-12-24). After
-# a change here: compass, compose and picture for the maps of the zone. The cloisters' hand-drawn maps are unfinished ones, without a
-# title too, so it may be no choice there. To give them a compass, take their two lines out.
+# a change here: compass, compose and picture for the maps of the zone.
 WITHOUT = {
     16: 'Promyvion - Holla', 18: 'Promyvion - Dem', 20: 'Promyvion - Mea', 22: 'Promyvion - Vahzl',
     38: 'Apollyon',
     182: 'Walk of Echoes', 279: 'Walk of Echoes [P2]', 298: 'Walk of Echoes [P1]',
-    201: 'Cloister of Gales', 202: 'Cloister of Storms', 203: 'Cloister of Frost',
-    207: 'Cloister of Flames', 209: 'Cloister of Tremors', 211: 'Cloister of Tides',
 }
 
 
@@ -107,6 +105,7 @@ def read(bundle):
 def build(bundle, repo='.', dry=False):
     """compass.json of a map with a drawing, by what is on the map and where its title stands. Returns the line that says what it
     did, None for a map without a drawing."""
+    alternate.ready(bundle)
     if not os.path.exists(os.path.join(bundle.zone, 'drawing.svg')):
         return None
     hand = (read(bundle) or {'by_hand': {}})['by_hand']

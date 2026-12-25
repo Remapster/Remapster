@@ -410,7 +410,7 @@ class ComposeTests(unittest.TestCase):
     def test_the_grid_lies_on_top_and_multiplies(self):
         root = parse(compose.build(self.repo.bundle(PLAIN, {0: street(lambda x, y: np.zeros_like(x))}), self.repo.root))
         tops = [g.get('id') for g in root if g.tag == f'{compose.SVG}g']
-        self.assertEqual(tops[-1], 'grid')
+        self.assertEqual(tops[-2:], ['grid', 'texture'])      # over it only the sheet of paper (SPEC 47)
         self.assertEqual(tops, [la['id'] for la in TOKENS['layers']])
         css = ''.join(root.itertext('{*}style'))
         self.assertIn('#grid{mix-blend-mode:multiply}', css)

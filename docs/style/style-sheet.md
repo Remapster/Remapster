@@ -80,7 +80,7 @@ Measured colours are the median of a box of the art; ink colours are the median 
 
 Label colours come unchanged from the ornament theme ([`../ornaments/examples/theme-default.json`](../ornaments/examples/theme-default.json)) so the two files agree: label `#6e4523`, label_light `#977a54`, label_exit_field `#9c4c36`, label_residential `#5d5477`, one_way `#9c2f2a`. My own sampling lands within 18 levels of each channel (for example `#7c502a` against `#6e4523` for dark labels); the two scripts pick letter pixels differently.
 
-Paper per theme, measured: shadowreign `#dac8a1`, abyssea `#d5a886`, dynamis `#ae957e`, escha `#ccc3af`. Walk of Echoes has a painting under it and no single paper colour.
+The maps of some zones have a theme (`themes`), which changes every colour and not only the paper (SPEC 47). Their paper: shadowreign `#dac9a1`, abyssea `#d5a886`, dynamis `#b99e80`, escha `#ccc3af`, woe `#c6ac85`. The tints come from the margins of the hand-drawn maps. The painting behind Walk of Echoes and the soft clouds of colour in Dynamis and Abyssea are left out.
 
 What surprised me: the maps are nearly monochrome. Snowfields, deserts and grassland all get the same ochre floor; only water, ponds, farms and gold buildings add colour; a building the game map draws as an outline stays an outline. I kept it that way and gave snow, sand and lava tokens only so the generator has somewhere to put them if Spalose wants them.
 
@@ -150,7 +150,7 @@ Order, bottom to top, with the ids the generator writes:
 
 | id | owner | holds |
 |---|---|---|
-| `paper` | generated | parchment, torn or clean edge |
+| `paper` | generated | the flat paper |
 | `water` | both | washes, water edges, ripples, waterfalls, under the floor; faded out where it is open (no floor and no drawn line at its edge) |
 | `terrain` | both | walkable fill, the darker edge of natural ground, snow, sand, lava, vegetation; the light part of the height tone |
 | `shading` | generated | height tone, shadow at drops (multiply, over the fill) |
@@ -161,6 +161,7 @@ Order, bottom to top, with the ids the generator writes:
 | `labels` | both | text ornaments from the map's `ornaments.json` |
 | `ornaments` | both | banner, compass, floor stack, legend, nation header |
 | `grid` | generated | grid lines and the letters and numbers of the cells, multiplied over everything, labels too, so that each is a darker shade of what lies under it (Spalose, 2026-12-23) |
+| `texture` | generated | the paper sheet over everything: two pictures of `assets/paper/`, linked (SPEC 47) |
 
 The POC's `walkable` group becomes the walkable fill inside `terrain`; its `walls` and `water` keep their names.
 
