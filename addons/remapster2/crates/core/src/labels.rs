@@ -29,11 +29,17 @@ const GLOW_ON_WALL: f32 = 1.0;
 const FAINTEST: f32 = 0.75;
 /// The rest are pixels on a screen 1080 high. Left free between two names, and between a name and the leader of another. More than the 1 that rounding can take away.
 const GAP: f32 = 3.0;
+/// Two pictures of markers may lie over each other by this share of the smaller side.
+pub const PICTURES_MEET: f32 = 0.25;
 const DOT: f32 = 1.8;
 /// The distance between a place and its name on a map that is drawn much larger, at the least. Only where that would hide the
 /// name behind others it is another one, by the next of these factors. Of the first few, which are all near, the name takes the one
 /// where it lies on a wall the least.
 const NEAR: f32 = 90.0;
+/// How much brighter something is with the mouse on it. The picture of a marker has more colours than the skin's ink and paper, and
+/// they would run into white.
+const LIGHT: f32 = 0.6;
+const LIGHT_ON_PICTURE: f32 = 0.25;
 /// The least between the tip of an exit's arrow and its name.
 const CLEAR: f32 = 5.0;
 /// Half the angle of an arrow's head, in radians.
@@ -456,7 +462,8 @@ impl Labels {
             }
             if mouse.is_some_and(|m| item.lit(view, clip, m)) {
                 // No alpha: its light is added to what is there.
-                item.sprites.iter().for_each(|s| s.draw(list, at, clip, faded(WHITE, 0.6) & 0x00FF_FFFF));
+                let light = if item.stands.is_some() { LIGHT_ON_PICTURE } else { LIGHT };
+                item.sprites.iter().for_each(|s| s.draw(list, at, clip, faded(WHITE, light) & 0x00FF_FFFF));
             }
             if let Some(exit) = &item.exit
                 && area.w > 0.0
@@ -508,6 +515,11 @@ impl Labels {
             crosses(arrow.map(|p| view.place(p)), moved(i.covers, i.origin(view)))
         };
         self.items.iter().filter(on).count()
+    }
+
+    /// Whether this is an icon, and not a name.
+    pub fn is_icon(&self, n: usize) -> bool {
+        self.items[n].lines.is_empty()
     }
 
     /// Those that show at this zoom, by their number, and what they cover: on the screen, or beside it.
@@ -708,12 +720,22 @@ impl Item {
         turns.windows(2).rev().map(|t| self.touches_within(other, gap, [t[0], t[1]])).find(|z| *z > 0.0).unwrap_or(0.0)
     }
 
+    /// The least that has to be free between the two. The pictures of markers are large, and one can be told when a part of it is
+    /// hidden, so two of them may lie over each other a little. A text has to be whole.
+    fn gap_to(&self, other: &Self, gap: f32) -> f32 {
+        if self.stands.or(other.stands).is_none() || !self.lines.is_empty() || !other.lines.is_empty() {
+            return gap;
+        }
+        let ([a, b], share) = ([self, other].map(|i| i.covers.w.min(i.covers.h)), PICTURES_MEET);
+        -(a.min(b) * share).round()
+    }
+
     /// The last zoom of these at which the two touch, 0 when there is none.
     fn touches_within(&self, other: &Self, gap: f32, within: [f32; 2]) -> f32 {
         if within[0] >= within[1] {
             return 0.0;
         }
-        let mut until = boxes_touch(self, other, gap, within);
+        let mut until = boxes_touch(self, other, self.gap_to(other, gap), within);
         for (line, name) in [(self, other), (other, self)] {
             // A line may end under an icon, or pass there: it names the very lift that the icon stands for.
             if let Some(leader) = line.leader.as_ref().filter(|_| !name.lines.is_empty()) {

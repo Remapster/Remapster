@@ -87,8 +87,9 @@ mod tests {
     #[test]
     fn half_the_size_is_the_mean_of_four() {
         let side = LARGE + 1;
-        let data: Vec<u8> =
-            (0..side * side).flat_map(|n| if n % side % 2 == 0 { [255, 0, 0, 255] } else { [0, 255, 0, 0] }).collect();
+        let data: Vec<u8> = (0..side * side)
+            .flat_map(|n| if (n % side).is_multiple_of(2) { [255, 0, 0, 255] } else { [0, 255, 0, 0] })
+            .collect();
         let png = file(side, side, ColorType::Rgba, BitDepth::Eight, &data);
         let small = draw(&png, false).unwrap();
         assert_eq!((small.w, small.h), (25, 25));
