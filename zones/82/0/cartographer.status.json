@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-24",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "14cfbf11a8b832bdeb972bf01d2e7ab10ce31bb5",
+    "features.geojson": "cd407ddb6c4a157967a7b3dd432a3712bde30e97",
+    "frame.json": "429d1b833ead4cd5756bdc43b378b7ab97024de2",
+    "trim.json": "9dcf41fb40bb15721c2e23719022c6307e283b78",
+    "walkable.geojson": "b2f1231707954c635a1fe2becc15f9b206b02770"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -64,7 +81,7 @@
   },
   {
    "id": "palisade-e11",
-   "text": "The west exit of the original is gone: a palisade (wall-60) shuts it. The floor behind stays, fading out, because the game map draws it. It needs no exit label or arrow.",
+   "text": "The west exit of the original is gone: a palisade (wall-60) shuts it. The floor behind (floor-2) stays because the game map draws it, as plain floor with its sides (wall-67, wall-68) at half opacity. It ends open at x 536. It needs no exit label or arrow.",
    "applies_to": {
     "box": [
      530,
@@ -244,10 +261,10 @@
   },
   {
    "id": "palisades-free",
-   "text": "Palisades that bar part of a way: wall-61 (J-8), wall-62 (I-6), wall-63 and wall-64 (I-9), wall-65 (I-7). Loose ends of wall-61, wall-62 and wall-63 are where people walk round.",
+   "text": "Palisades that bar part of a way: wall-61 (J-8), wall-62 (I-6), wall-63 and wall-64 (I-9), wall-65 (I-7), wall-66 (G-6). Loose ends of wall-61, wall-62, wall-63 and wall-66 are where people walk round.",
    "applies_to": {
     "box": [
-     1090,
+     900,
      726,
      1268,
      1230
@@ -301,7 +318,7 @@
   },
   {
    "id": "platforms",
-   "text": "About 20 orc watch platforms of 10 by 9 px with a ramp (upper-level pieces in the brief), short fences and barricades under 15 px (also those in G-6, G-9 and J-10) are left out: too small, and the game map shows none. Platforms could be small landmarks. The largest group is in F-7 to I-10.",
+   "text": "About 20 orc watch platforms of 10 by 9 px with a ramp (upper-level pieces in the brief), short fences and barricades under 15 px (also those in G-9 and J-10) are left out: too small, and the game map shows none. Platforms could be small landmarks. The largest group is in F-7 to I-10.",
    "applies_to": {
     "box": [
      640,
@@ -335,24 +352,6 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-24"
-  },
-  {
-   "id": "ledge-4",
-   "text": "Unsure: ledge-4 comes from the approved original and I left it, but it walls the East Ronfaure exit off. The heights along x 930 rise evenly there with no step, and the data floor runs through. If you agree, ask for it to be opened.",
-   "applies_to": {
-    "box": [
-     914,
-     694,
-     946,
-     710
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-24"
   }
  ],
  "pending": [
@@ -369,6 +368,21 @@
    },
    "outputs": {
     "drawing.svg": "451da13e344446e43654b94f182f8a0eb6154376"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "14cfbf11a8b832bdeb972bf01d2e7ab10ce31bb5",
+    "features.geojson": "cd407ddb6c4a157967a7b3dd432a3712bde30e97",
+    "frame.json": "429d1b833ead4cd5756bdc43b378b7ab97024de2",
+    "trim.json": "9dcf41fb40bb15721c2e23719022c6307e283b78",
+    "walkable.geojson": "b2f1231707954c635a1fe2becc15f9b206b02770"
+   },
+   "outputs": {
+    "drawing.svg": "ca37f3b7d096390c3311c81e5b11410948a646de"
    }
   }
  ]
