@@ -1,10 +1,10 @@
-# Zone review r0, zone 42
+# Zone review r1, zone 42
 
-One finding, on 42/1: its west way fades out as if it led on. The dead ends of 42/2 and 42/3 are closed.
+F001 is fixed: the west way of 42/1 is closed at its end. No new findings.
 
 ## Unsure of
 
-- **The foot of the shaft stairs on 42/1**, about (1065,1074): a solid line lies across the mouth. I did not raise it. The ring runs over the stairs there, about 14 yalms higher, so the line is the ring's ledge, and the dashed sides show the way going on under it (F-07). The low ways on 42/1 and 42/2 are drawn the same way. A player could still read it as closed.
-- **The channel west of the walkway on 42/2**, about (718,1152) to (762,1152): it fades out open. I did not raise it. The game map draws it so, and it looks like the channel going on. The data has walkable floor in it from about x 745, but I did not find out whether people can get there. If they can, E-01 may ask for a closed end there too.
-- **The west way on 42/1**: that it leads nowhere comes from the exit and passage lists and the 3D view. I did not see it in the game.
-- passages.json also lists places where 42/1 and 42/2 only lie on top of each other, such as at the altar. I took the stairs and the ramp as the real passages.
+- **Two shut gates, for the editors.** In 3D a shut gate stands at the mouth of the west way on 42/1, about (945,1100), and another in the north tunnel on 42/3, about (1115,877). The game map has a line across the way at both. Our maps show both ways open, with no line. I did not raise it: both maps do it alike, and the data does not show whether the gates open in the event. If they stay shut, T-04 asks for both ways to be drawn closed there. The other gates I looked at stand open.
+- **A correction to r0.** F001 said that people can walk in the west way. That came from the walkable floor alone; I had not seen the gate. Whether players get past it is not known.
+- **The foot of the shaft stairs on 42/1**, about (1065,1074): the solid line across it is the ledge of the ring, about 14 yalms higher (F-07). A player could still read it as closed.
+- **The channel west of the walkway on 42/2**, about (718,1152) to (762,1152): it fades out open, as the game map draws it. I did not find out whether people can get there.
