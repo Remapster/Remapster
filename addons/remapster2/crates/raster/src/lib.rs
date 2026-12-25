@@ -6,7 +6,7 @@ use resvg::usvg::Tree;
 use rm_core::{
     draw::Pixels,
     pack::Index,
-    work::{Done, LEVELS, MapId, TILE, TILE_MAP, TileKey, Wanted},
+    work::{Done, LEVELS, MapId, PAPER_PARTS, PaperRequest, TILE, TILE_MAP, TileKey, Wanted},
 };
 use std::{
     collections::{BTreeMap, BTreeSet, VecDeque},
@@ -55,8 +55,8 @@ pub struct Worker {
     map: Option<(String, Tree)>,
     /// The paper of the last theme that was needed. `None` when it cannot be read: then its tiles are flat.
     paper: Option<(String, Option<Paper>)>,
-    /// The version of the paper that was sent last.
-    papered: u32,
+    /// The version of the paper that was sent last, and which part of it comes next.
+    papered: (u32, u8),
     /// How many tiles were handed out, and those the core had not received yet, oldest first.
     sent: u64,
     on_the_way: VecDeque<TileKey>,
@@ -76,7 +76,7 @@ impl Worker {
             good: BTreeMap::new(),
             map: None,
             paper: None,
-            papered: 0,
+            papered: (0, PAPER_PARTS),
             sent: 0,
             on_the_way: VecDeque::new(),
         }
@@ -119,20 +119,26 @@ impl Worker {
         {
             return Some(bad);
         }
-        if wanted.paper.version != self.papered {
-            self.papered = wanted.paper.version;
-            if let Some(theme) = wanted.paper.theme
-                && let Some(paper) = self.paper(&index, theme.as_str())
-            {
-                return Some(Done::Paper { version: wanted.paper.version, pixels: paper.picture(spare()) });
-            }
-        }
         let next = wanted
             .tiles
             .iter()
             .find(|key| self.good.get(&key.map) != Some(&false) && valid(key) && !self.on_the_way.contains(key));
-        // The map itself comes first, however coarse, then its names, then what makes it sharper.
-        if wanted.labels.version != self.labels && next.is_none_or(|key| key.level > 0) {
+        // The map itself comes first, however coarse, then the paper around it and its names, then what makes it sharper.
+        let coarse_is_there = next.is_none_or(|key| key.level > 0);
+        let PaperRequest { version, theme } = wanted.paper;
+        if version != self.papered.0 {
+            self.papered = (version, 0);
+        }
+        let part = self.papered.1;
+        if part < PAPER_PARTS && coarse_is_there {
+            self.papered.1 += 1;
+            if let Some(theme) = theme
+                && let Some(paper) = self.paper(&index, theme.as_str())
+            {
+                return Some(Done::Paper { version, part, pixels: paper.part(part, spare()) });
+            }
+        }
+        if wanted.labels.version != self.labels && coarse_is_there {
             self.labels = wanted.labels.version;
             if self.labels != 0 {
                 return Some(self.drawn(art::labels(&wanted.labels, &self.files.icons, &self.files.fonts)));
@@ -151,7 +157,7 @@ impl Worker {
         let paper = self.paper.as_ref().and_then(|(_, paper)| paper.as_ref()).filter(|_| key.paper);
         let drawn = guarded(|| {
             let mut pixels = tile(tree, key, spare());
-            paper.inspect(|paper| paper.lay(key, &mut pixels));
+            paper.inspect(|paper| paper.lay([key.level, key.x, key.y], &mut pixels));
             Ok(pixels)
         });
         match drawn {

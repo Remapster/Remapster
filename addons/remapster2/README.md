@@ -74,6 +74,7 @@ On Windower the addon binds these keys, as `//bind` does: Alt+M while the full m
 | `center`, `back` | shows where you are in the full map, or the map that it showed before |
 | `in`, `out` | zooms the map that you see |
 | `rotate` | the minimap turns with you, or north stays up |
+| `paper` | the maps lie on old paper, or on a flat colour |
 | `lock` | the minimap lets clicks through to the game, or keeps them |
 | `top`, `under` | draws the minimap over the game's interface or under it |
 | `layer monsters` | shows or hides one of `travel`, `shops`, `npcs`, `monsters`, `players` and `party`: in the full map while it is open, else in the minimap |
@@ -111,6 +112,18 @@ The game's own memory says who is there, in the same way for both launchers. A c
 The letters and numbers of the map's cells stay at the edges of the full map while it moves. They come from the same code as the position (`Cell` in `core/src/state.rs`), and `core/src/ruler.rs` places them. The minimap has none. Your own cell is marked, and so is the one under the mouse.
 
 The switches at the left of the full map belong to the full map; `layer` has those of both. `[layers]` in the layout says what shows at the start. `core/tests/dots.rs` holds the rules of the table.
+
+## Paper and colours of the zones
+
+Each zone has a theme, such as that of the [S] zones or of Dynamis ([SPEC 47](../../docs/mapgen/SPEC.md)). The colours of a map are in its file. The paper is in the pack, one picture for each theme, and the index says which zone has which theme and how it changes the colours.
+
+- **On the map** the tile thread lays the paper over each tile once (`raster/src/paper.rs`). So it turns and zooms with the map and costs the game's thread nothing. It lies over all that is drawn into the tile. Names, markers and dots lie on top of it and stay as clear as before.
+- **Beyond the map**, and until a tile is there, the same sheet is drawn from four tiles without a map, mirrored at each edge so that the edges fit (`core/src/paper.rs`).
+- **The addon's own colours:** `paper`, `grid`, `ruler`, `bar-dark` and `bar-light` follow the theme, and so do the light rims around names. A skin that has another value for one of them keeps it in all zones. With another `paper` the ground beside the maps is flat. Header, panels, markers, exits and dots are the skin's everywhere.
+- **Memory:** only the paper of the theme that shows, 5 MB on the tile thread and four textures of a tile's size, 4 MB together. They go to the graphics card one in a frame, as tiles do.
+- **Without it:** a pack without themes works as before. When a paper is missing or damaged, its maps lie on the flat colour, and `error.log` has one line about it.
+
+`paper = false` in `[maps]` of the layout, "Old paper" in the settings and `rmap paper` turn it off. The colours of the theme stay.
 
 ## Right-click menu
 
@@ -160,7 +173,7 @@ What still is in code, and why:
 | the launcher's thread | hands over the newest `Snapshot`, answers mouse and key events, prints chat | draws, waits |
 | a thread for one copy | puts the position on the clipboard, then ends | is waited for |
 | a thread for one entry of the log | writes it, then ends | is waited for |
-| the tile thread, lowest priority | files, unpacking, resvg | touches Direct3D |
+| the tile thread, lowest priority | files, unpacking, resvg, laying the paper over the tiles | touches Direct3D |
 
 The game moves its characters on the thread that draws, before it calls Present. So they are read in our hook on Present, where none can change or go away. Windower runs Lua on a thread of its own, which must not read them.
 

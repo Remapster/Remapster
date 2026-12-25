@@ -14,6 +14,10 @@ fn has(g: &Game, tex: Tex) -> bool {
     g.list.batches.iter().any(|b| b.tex == tex)
 }
 
+fn has_paper(g: &Game) -> bool {
+    g.list.batches.iter().any(|b| matches!(b.tex, Tex::Paper(_)))
+}
+
 /// The colour of the first corner that has this texture.
 fn colour(g: &Game, tex: Tex) -> Option<u32> {
     let batch = g.list.batches.iter().find(|b| b.tex == tex)?;
@@ -66,7 +70,7 @@ fn it_goes_on_beyond_the_minimaps_map_without_a_hole_and_fits_the_tiles() {
             }
         }
         // Cut to the shape of the minimap.
-        assert!(g.list.batches.iter().all(|b| b.tex != Tex::Paper || b.mask.is_some()));
+        assert!(g.list.batches.iter().all(|b| !matches!(b.tex, Tex::Paper(_)) || b.mask.is_some()));
     }
 }
 
@@ -100,16 +104,16 @@ fn another_theme_brings_its_colours_and_its_paper() {
     g.settle(&here);
     let asked = g.wanted.paper;
     assert_eq!(asked.theme, Some(Name::new("default")));
-    assert!(has(&g, Tex::Paper));
+    assert!(has_paper(&g));
     // Until the other paper is there, the colour of it, and never the old one.
     g.frame(&past);
-    assert!(!has(&g, Tex::Paper));
+    assert!(!has_paper(&g));
     assert_eq!(colour(&g, Tex::Mask), Some(PAST));
     assert_eq!(g.wanted.paper, PaperRequest { version: asked.version + 1, theme: Some(Name::new("past")) });
     g.settle(&past);
-    assert!(has(&g, Tex::Paper) && !has(&g, Tex::Mask));
+    assert!(has_paper(&g) && !has(&g, Tex::Mask));
     // One that was asked for before, and comes too late.
-    g.core.done(Done::Paper { version: asked.version, pixels: Pixels::default() });
+    g.core.done(Done::Paper { version: asked.version, part: 0, pixels: Pixels::default() });
     assert!(!g.frame(&past));
     // Zone 12 is of no theme, so of the normal one, and a zone without any map changes nothing.
     g.settle(&Snapshot { map: None, ..past });
@@ -125,25 +129,25 @@ fn the_setting_takes_it_away_and_leaves_the_colours() {
     g.core.act(Action::TogglePaper);
     let flat = tiles(&mut g, &now);
     assert!(!flat.is_empty() && flat.iter().all(|t| !t.paper));
-    assert!(!has(&g, Tex::Paper));
+    assert!(!has_paper(&g));
     assert_eq!((g.wanted.paper.theme, colour(&g, Tex::Mask)), (None, Some(PAST)));
     g.core.act(Action::TogglePaper);
     assert!(tiles(&mut g, &now).iter().all(|t| t.paper));
-    assert!(has(&g, Tex::Paper));
+    assert!(has_paper(&g));
 }
 
 #[test]
 fn an_old_pack_and_a_skin_with_a_paper_of_its_own_have_a_flat_one() {
     let (mut old, now) = (Game::new(SKIN), in_zone(9, 500.0, 0.0));
     assert!(tiles(&mut old, &now).iter().all(|t| !t.paper));
-    assert!(!has(&old, Tex::Paper) && old.wanted.paper.theme.is_none());
+    assert!(!has_paper(&old) && old.wanted.paper.theme.is_none());
     assert_eq!(colour(&old, Tex::Mask), Some(0xFFED_D08E));
     // The maps themselves keep theirs.
     let mut own = Game::themed(&SKIN.replace("paper = \"#edd08e\"", "paper = \"#102030\""));
     for zone in [9, 10] {
         let now = in_zone(zone, 500.0, 0.0);
         assert!(tiles(&mut own, &now).iter().all(|t| t.paper));
-        assert!(!has(&own, Tex::Paper) && own.wanted.paper.theme.is_none());
+        assert!(!has_paper(&own) && own.wanted.paper.theme.is_none());
         assert_eq!(colour(&own, Tex::Mask), Some(0xFF10_2030));
     }
 }
@@ -157,7 +161,7 @@ fn it_comes_back_after_lost_textures() {
         g.core.device_lost();
         // The renderer fails on a texture that is not there.
         g.settle(&now);
-        assert!(has(&g, Tex::Paper));
+        assert!(has_paper(&g));
     }
 }
 
@@ -166,5 +170,5 @@ fn a_paper_that_never_comes_leaves_the_colour() {
     let (mut g, now) = (Game::themed(SKIN), in_zone(9, 500.0, 0.0));
     g.worker.no_paper = true;
     g.settle(&now);
-    assert!(g.wanted.paper.theme.is_some() && !has(&g, Tex::Paper) && has(&g, Tex::Mask));
+    assert!(g.wanted.paper.theme.is_some() && !has_paper(&g) && has(&g, Tex::Mask));
 }

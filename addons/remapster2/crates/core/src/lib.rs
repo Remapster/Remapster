@@ -148,7 +148,7 @@ impl Core {
         match done {
             Done::Files(files) => self.files(*files),
             Done::Say(_) | Done::Log(_) => {}
-            Done::Paper { version, pixels } => self.paper.drawn(version, pixels),
+            Done::Paper { version, part, pixels } => self.paper.drawn(version, part, pixels),
             Done::Index(index) => {
                 self.index = index;
                 self.paper.forget();

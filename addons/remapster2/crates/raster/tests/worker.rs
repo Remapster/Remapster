@@ -525,9 +525,14 @@ fn a_tile_has_the_paper_in_it_and_the_sheet_comes_once_for_each_version() {
     // All of the tile lies in the field on the right.
     has_shares(&tile(step(&mut worker, &wanted(&[key(MAP, 1, 1, 0)], 2))).1, [0.8; 4]);
     for (theme, version) in [("default", 1), ("default", 2), ("past", 3)] {
-        let Some(Done::Paper { version: got, pixels }) = step(&mut worker, &asks(theme, version)) else { panic!() };
-        assert_eq!((got, pixels.w, pixels.h), (version, 1024, 1024));
-        has_shares(&pixels, FIELDS);
+        for (part, share) in FIELDS.into_iter().enumerate() {
+            let Some(Done::Paper { version: got, part: which, pixels }) = step(&mut worker, &asks(theme, version))
+            else {
+                panic!()
+            };
+            assert_eq!((got, usize::from(which), pixels.w, pixels.h), (version, part, TILE, TILE));
+            has_shares(&pixels, [share; 4]);
+        }
         assert!(step(&mut worker, &asks(theme, version)).is_none());
     }
 }

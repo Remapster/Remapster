@@ -128,6 +128,9 @@ pub struct Wanted {
     pub received: u64,
 }
 
+/// How many tiles the paper without a map has.
+pub const PAPER_PARTS: u8 = 4;
+
 /// The paper of a theme, to be drawn where there is no tile. A new version when it is another theme, or when the texture is lost.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct PaperRequest {
@@ -158,9 +161,11 @@ pub enum Done {
         sheet: Pixels,
         places: Vec<Place>,
     },
-    /// Never sent when its file is missing or damaged: then all paper is flat.
+    /// One of the four tiles of level 1 of an empty map: the two above from the left, then those below. Never sent when the file
+    /// is missing or damaged: then all paper is flat.
     Paper {
         version: u32,
+        part: u8,
         pixels: Pixels,
     },
     /// Empty when the file is missing or damaged: the map can still be shown.

@@ -7,20 +7,20 @@ use crate::{
     sheet::faint,
     state::Name,
     view::View,
-    work::PaperRequest,
+    work::{PAPER_PARTS, PaperRequest, TILE},
 };
 
-/// Farther from the map than so many of its widths nobody gets.
-const FAR: f32 = 8.0;
+/// Farther from the map than so many halves of its width nobody gets.
+const FAR: f32 = 16.0;
 
 #[derive(Default)]
 pub struct Paper {
     theme: Option<(Name, Theme)>,
     pub request: PaperRequest,
     /// Finished, but not uploaded yet.
-    waiting: Option<Pixels>,
-    /// What `request` asks for is in the texture.
-    there: bool,
+    waiting: Vec<(u8, Pixels)>,
+    /// How many tiles of what `request` asks for are in their textures.
+    there: u8,
 }
 
 impl Paper {
@@ -47,7 +47,8 @@ impl Paper {
     /// The texture is gone, or it is another paper.
     pub fn lose(&mut self) {
         self.request.version += 1;
-        (self.waiting, self.there) = (None, false);
+        self.waiting.clear();
+        self.there = 0;
     }
 
     /// Another pack: the theme may be another one of the same name.
@@ -56,38 +57,52 @@ impl Paper {
         self.lose();
     }
 
-    pub fn drawn(&mut self, version: u32, pixels: Pixels) {
+    pub fn drawn(&mut self, version: u32, part: u8, pixels: Pixels) {
         if version == self.request.version {
-            self.waiting = Some(pixels);
+            self.waiting.push((part, pixels));
         }
     }
 
     /// In a frame that has no other upload.
     pub fn upload(&mut self, uploads: &mut Vec<Upload>) {
         if uploads.is_empty()
-            && let Some(pixels) = self.waiting.take()
+            && let Some((part, pixels)) = self.waiting.pop()
         {
-            uploads.push(Upload { to: Tex::Paper, pixels });
-            self.there = true;
+            uploads.push(Upload { to: Tex::Paper(part), pixels });
+            self.there += 1;
         }
     }
 
     /// Covers `clip` with the sheet of the map and, around it, with mirrored ones, whose edges fit. `under`: how strong the one is
     /// that lies under the tiles. False when it is not there: then there is only its colour.
     pub fn draw(&self, list: &mut DrawList, clip: Rect, view: &View, mask: Option<Rect>, under: f32) -> bool {
-        let sheets = clip.corners().map(|corner| view.units(corner).map(|v| (v / UNITS).floor()));
-        let [left, top] = [0, 1].map(|n| sheets.iter().map(|s| s[n]).fold(f32::INFINITY, f32::min));
-        let [right, bottom] = [0, 1].map(|n| sheets.iter().map(|s| s[n]).fold(f32::NEG_INFINITY, f32::max));
-        if !self.there || !(left > -FAR && top > -FAR && right < FAR && bottom < FAR) {
+        const HALF: f32 = UNITS / 2.0;
+        let cells = clip.corners().map(|corner| view.units(corner).map(|v| (v / HALF).floor()));
+        let [left, top] = [0, 1].map(|n| cells.iter().map(|c| c[n]).fold(f32::INFINITY, f32::min));
+        let [right, bottom] = [0, 1].map(|n| cells.iter().map(|c| c[n]).fold(f32::NEG_INFINITY, f32::max));
+        if self.there < PAPER_PARTS || !(left > -FAR && top > -FAR && right < FAR && bottom < FAR) {
             return false;
         }
-        for y in top as i32..=bottom as i32 {
-            for x in left as i32..=right as i32 {
-                let at = [x, y].map(|n| n as f32 * UNITS);
-                let corners = Rect { x: at[0], y: at[1], w: UNITS, h: UNITS }.corners().map(|c| view.place(c));
-                let [(u, w), (v, h)] = [x, y].map(|n| if n % 2 == 0 { (0.0, 1.0) } else { (1.0, -1.0) });
-                let color = if (x, y) == (0, 0) { faint(WHITE, under) } else { WHITE };
-                quad(list, clip, corners, Paint { tex: Tex::Paper, part: Rect { x: u, y: v, w, h }, color, mask });
+        // Without the border of the tiles.
+        let border = 1.0 / TILE as f32;
+        let inner = 1.0 - 2.0 * border;
+        // Which half of the sheet, and from where to where on its tile. Every other sheet is mirrored.
+        let half = |n: i32| match n.rem_euclid(4) {
+            n @ 0..=1 => (n as u8, border, inner),
+            n => (3 - n as u8, 1.0 - border, -inner),
+        };
+        for part in 0..PAPER_PARTS {
+            for y in top as i32..=bottom as i32 {
+                for x in left as i32..=right as i32 {
+                    let [(across, u, w), (down, v, h)] = [x, y].map(half);
+                    if down * 2 + across != part {
+                        continue;
+                    }
+                    let at = Rect { x: x as f32 * HALF, y: y as f32 * HALF, w: HALF, h: HALF };
+                    let color = if [x, y].iter().all(|n| (0..2).contains(n)) { faint(WHITE, under) } else { WHITE };
+                    let paint = Paint { tex: Tex::Paper(part), part: Rect { x: u, y: v, w, h }, color, mask };
+                    quad(list, clip, at.corners().map(|c| view.place(c)), paint);
+                }
             }
         }
         true

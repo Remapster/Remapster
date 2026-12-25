@@ -325,7 +325,7 @@ fn a_rough_day_never_shows_a_wrong_tile() {
                 g.core.done(d);
             }
         }
-        assert!(drawn > 25, "{drawn}");
+        assert!(drawn > 40, "{drawn}");
         on_the_way.into_iter().for_each(|d| g.core.done(d));
         now.at = World::default();
         g.settle(&now);

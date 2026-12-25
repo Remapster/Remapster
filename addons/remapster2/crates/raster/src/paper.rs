@@ -3,7 +3,7 @@
 use crate::{Folders, pack};
 use rm_core::{
     draw::Pixels,
-    work::{TILE, TILE_MAP, TileKey},
+    work::{TILE, TILE_MAP},
 };
 use zune_jpeg::{
     JpegDecoder,
@@ -22,6 +22,8 @@ pub struct Paper {
     /// Blue, green, red and 255, as `Pixels`.
     large: Vec<u8>,
     small: Vec<u8>,
+    /// The colour without stains, as the pixels are.
+    plain: [u8; 4],
     /// For blue, green, red and alpha: makes a colour of the picture, times 256, the share of the plain colour, by `ONE`.
     share: [u32; 4],
 }
@@ -57,20 +59,22 @@ impl Paper {
             }
         }
         let [r, g, b] = plain;
-        Ok(Self { large, small, share: [b, g, r, 255].map(|c| (ONE << 8) / u32::from(c)) })
+        Ok(Self { large, small, plain: [b, g, r, 255], share: [b, g, r, 255].map(|c| (ONE << 8) / u32::from(c)) })
     }
 
-    /// For where there is no tile.
-    pub fn picture(&self, mut data: Vec<u8>) -> Pixels {
+    /// For where there is no tile: a tile of a map with nothing on it, as `Done::Paper` says.
+    pub fn part(&self, part: u8, mut data: Vec<u8>) -> Pixels {
         data.clear();
-        data.extend_from_slice(&self.large);
-        Pixels { w: SIDE as u32, h: SIDE as u32, data }
+        data.extend(std::iter::repeat_n(self.plain, (TILE * TILE) as usize).flatten());
+        let mut tile = Pixels { w: TILE, h: TILE, data };
+        self.lay([1, part % 2, part / 2], &mut tile);
+        tile
     }
 
     /// Lays it over a tile: every colour gets as much lighter or darker as the paper is than its plain colour.
-    pub fn lay(&self, key: TileKey, tile: &mut Pixels) {
-        let (picture, side) = if key.level == 0 { (&self.small, SMALL) } else { (&self.large, SIDE) };
-        let [across, down] = [key.x, key.y].map(|n| between(n, key.level, side));
+    pub fn lay(&self, [level, x, y]: [u8; 3], tile: &mut Pixels) {
+        let (picture, side) = if level == 0 { (&self.small, SMALL) } else { (&self.large, SIDE) };
+        let [across, down] = [x, y].map(|n| between(n, level, side));
         // Of the picture's row between two others, only what the tile needs, in 256ths.
         let (from, to) = (across[0].first, across[across.len() - 1].second);
         let mut row = vec![[0u32; 4]; to - from + 1];
@@ -114,19 +118,22 @@ fn between(tile: u8, level: u8, side: usize) -> Vec<Between> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use rm_core::work::MapId;
 
     /// The plain colour is 200, 160, 100. The picture has it on the left and 1.2 times as much on the right.
     fn paper() -> Paper {
         let at = |x: usize, side: usize| if x < side / 2 { [100, 160, 200, 255] } else { [120, 192, 240, 255] };
         let of = |side: usize| (0..side * side).flat_map(|i| at(i % side, side)).collect();
-        Paper { large: of(SIDE), small: of(SMALL), share: [100, 160, 200, 255].map(|c| (ONE << 8) / c) }
+        Paper {
+            large: of(SIDE),
+            small: of(SMALL),
+            plain: [100, 160, 200, 255],
+            share: [100, 160, 200, 255].map(|c| (ONE << 8) / c),
+        }
     }
 
     fn laid(level: u8, x: u8, color: [u8; 4]) -> Pixels {
         let mut tile = Pixels { w: TILE, h: TILE, data: color.repeat((TILE * TILE) as usize) };
-        let key = TileKey { map: MapId { zone: 1, map: 0 }, level, x, y: 0, paper: true };
-        paper().lay(key, &mut tile);
+        paper().lay([level, x, 0], &mut tile);
         tile
     }
 
