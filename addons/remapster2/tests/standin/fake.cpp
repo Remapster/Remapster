@@ -120,6 +120,28 @@ __asm__(R"(
     .byte 0x0F, 0x94, 0xC0, 0xC3, 0x32, 0xC0, 0xC3
 )");
 
+// The game's list of maps, with an end, and something behind it that is not in it. The code that looks there, and the one that asks
+// whether an actor stands on something that moves. Nothing runs either.
+#pragma pack(push, 1)
+struct Listed { short zone; char map; BYTE a, b, used; BYTE rest[8]; };
+#pragma pack(pop)
+extern "C" {
+__declspec(dllexport) Listed listed[] = {{245, 1, 0, 0, 1}, {245, 0, 0, 0, 1}, {100, 3, 0, 0, 1}, {111, 7, 0, 0, 1}, {}, {102, 1, 0, 0, 1}};
+}
+__asm__(R"(
+    .text
+    .byte 0x8A, 0x0D
+    .long _listed + 5
+    .byte 0x53, 0x33, 0xC0, 0x56, 0x84, 0xC9, 0x57, 0x74, 0x3A, 0x8A, 0x54, 0x24, 0x18, 0x8B, 0x74, 0x24, 0x14, 0x8B, 0x7C, 0x24, 0x10, 0xB9
+    .long _listed
+    .byte 0x84, 0xD2, 0x74, 0x07, 0x8A, 0x59, 0x03, 0x84, 0xDB, 0x74, 0x13, 0x0F, 0xBF, 0x19, 0x3B, 0xDF, 0x75, 0x0C, 0x84, 0xD2, 0x75, 0x16
+    .byte 0x0F, 0xBE, 0x59, 0x02, 0x3B, 0xDE, 0x74, 0x0E, 0x8A, 0x59, 0x13, 0x83, 0xC1, 0x0E, 0x40, 0x84, 0xDB, 0x75, 0xD7, 0xC3
+    .globl _moved
+_moved:
+    .byte 0x8A, 0x81, 0xE2, 0x05, 0x00, 0x00, 0xC3
+)");
+extern "C" BYTE moved[];
+
 // The characters: the player's index, the table and the target object, where the game's code says. Nothing runs this code. It is
 // written in bytes so that every distance has four of them.
 extern "C" {
@@ -175,5 +197,7 @@ EXPORT void change_game() {
     BYTE* length = compass - 5;
     VirtualProtect(length, 1, PAGE_EXECUTE_READWRITE, &old);
     *length = 1;
+    VirtualProtect(moved, 1, PAGE_EXECUTE_READWRITE, &old);
+    *moved = 0x90;
 }
 #endif

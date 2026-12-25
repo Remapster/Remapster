@@ -1,7 +1,7 @@
 //! Who is where: the dots of the characters that the game shows near the player, and their marks on the minimap's rim.
 //!
 //! The rule of this file: a watched name changes the look of a dot that shows without it, and nothing else. It never makes a
-//! dot, moves one, keeps one, or puts anything on the rim.
+//! dot, moves one, keeps one, or puts anything on the rim. The same holds for the one that was tracked.
 use crate::{
     draw::WHITE,
     layout::Layout,
@@ -38,6 +38,8 @@ pub struct Dots {
     /// Those of the list before, only while a new one is taken in.
     old: Vec<Dot>,
     watched: Vec<Name>,
+    /// The one that was tracked until its dot showed. It has the ring too, until it is gone.
+    followed: Option<(u16, Name)>,
 }
 
 struct Dot {
@@ -71,7 +73,7 @@ const ORDER: [Icon; 5] = [Icon::Monster, Icon::Npc, Icon::Player, Icon::Ally, Ic
 impl Default for Dots {
     fn default() -> Self {
         let [all, old] = [(); 2].map(|_| Vec::with_capacity(ROOM));
-        Self { number: None, zone: 0, age: 0.0, glide: GLIDE[0], all, old, watched: Vec::new() }
+        Self { number: None, zone: 0, age: 0.0, glide: GLIDE[0], all, old, watched: Vec::new(), followed: None }
     }
 }
 
@@ -130,6 +132,25 @@ impl Dots {
         (self.number, self.zone) = (Some(crowd.number), crowd.zone);
         self.glide = self.age.clamp(GLIDE[0], GLIDE[1]);
         self.age = 0.0;
+        self.followed = self.followed.filter(|(index, name)| self.find(*index, name).is_some());
+    }
+
+    fn find(&self, index: u16, name: &Name) -> Option<&Dot> {
+        let dot = &self.all[self.all.binary_search_by_key(&index, |d| d.index).ok()?];
+        (name.is_empty() || dot.name == *name).then_some(dot)
+    }
+
+    /// The dot of the one with this index shows in a view, so here is its name and its place on the screen. `name`: what they are
+    /// called, if that is known, as the game uses an index again for somebody else.
+    pub fn live(&self, s: &Scene, index: u16, name: &Name) -> Option<(Name, [f32; 2])> {
+        let dot = self.find(index, name).filter(|d| d.on == Some(s.id) && s.layers.has(d.layer))?;
+        let at = s.map.place(between(dot.from, dot.to, self.gone()))?;
+        Some((dot.name, s.view.place(at)))
+    }
+
+    /// This one and nobody else of that name has the ring from now on, until its dot is gone.
+    pub fn follow(&mut self, one: (u16, Name)) {
+        self.followed = Some(one);
     }
 
     /// Before each frame, `passed` seconds after the last one.
@@ -138,6 +159,7 @@ impl Dots {
         if !now.visible || now.zone != self.zone || self.age > STALE {
             self.number = None;
             self.all.clear();
+            self.followed = None;
         }
     }
 
@@ -147,6 +169,7 @@ impl Dots {
         if on && !name.is_empty() && self.watched.len() < WATCHED {
             self.watched.push(name);
         }
+        self.followed = self.followed.filter(|(_, own)| on || !(name.is_empty() || own.is(&name)));
         self.mark();
     }
 
@@ -202,7 +225,8 @@ impl Dots {
                 if here != look || !holds(at) {
                     continue;
                 }
-                for (icon, on) in [(Icon::Target, is_target(d)), (Icon::Watched, d.watched)] {
+                let ring = d.watched || self.followed == Some((d.index, d.name));
+                for (icon, on) in [(Icon::Target, is_target(d)), (Icon::Watched, ring)] {
                     if on {
                         p.icon(icon, at, 0.0, WHITE);
                     }
@@ -210,9 +234,7 @@ impl Dots {
                 p.icon(d.look, at, 0.0, WHITE);
                 let up = height - s.height;
                 if up.abs() > HEIGHT {
-                    let icon = if up > 0.0 { Icon::Above } else { Icon::Below };
-                    let [dot, arrow] = [p.size(d.look), p.size(icon)];
-                    p.icon(icon, [at[0] + (dot + arrow) / 2.0, at[1] - up.signum() * dot / 4.0], 0.0, WHITE);
+                    p.floor(up, p.size(d.look), at);
                 }
             }
         }
@@ -236,7 +258,7 @@ impl Dots {
     }
 }
 
-fn between(from: World, to: World, t: f32) -> World {
+pub fn between(from: World, to: World, t: f32) -> World {
     let mix = |a: f32, b: f32| a + (b - a) * t;
     World { east: mix(from.east, to.east), north: mix(from.north, to.north), height: mix(from.height, to.height) }
 }

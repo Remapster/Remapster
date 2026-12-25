@@ -24,13 +24,14 @@ pub enum Entry {
     Present,
     Reset,
     Tiles,
+    Packets,
 }
 
 impl Entry {
     fn line(self) -> Line {
         use Entry::*;
         match self {
-            Load | Start | Stop | State | Mouse | Keys | Pad | Command | Chat => Line::Launcher,
+            Load | Start | Stop | State | Mouse | Keys | Pad | Command | Chat | Packets => Line::Launcher,
             SetRenderTarget | Draw | EndScene | Present | Reset => Line::Drawing,
             Tiles => Line::Tiles,
         }

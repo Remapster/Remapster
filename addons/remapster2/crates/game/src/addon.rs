@@ -19,7 +19,9 @@ use crate::{
 use rm_core::{
     draw::DrawList,
     input::{Answer, Full, Hits, KeyEvent, Keyboard, Mouse, MouseEvent, MouseKind, Source, Turn},
-    state::{Action, Chord, Crowd, Key, Snapshot, ViewKind},
+    packets::{self, Order, Packet},
+    scan::{Heard, Job},
+    state::{Action, Chord, Crowd, Key, Snapshot, ViewKind, World},
     swap::{Latest, Receiver, Sender, queue},
     work::{Done, Wanted},
 };
@@ -116,6 +118,12 @@ struct Session {
     snapshot: Snapshot,
     seen: u64,
     actions: Receiver<Action>,
+    packets: Receiver<Heard>,
+    orders: Sender<Order>,
+    /// One that could not be handed over yet.
+    order: Option<Order>,
+    /// Whether the game's list of maps has this one, by zone and map.
+    listed: ((u16, Option<u8>), bool),
     done: Receiver<Done>,
     spare: Sender<Vec<u8>>,
     /// Memory that found `spare` full.
@@ -142,6 +150,11 @@ struct Launcher {
     waiting: Option<Box<Session>>,
     link: Option<Link>,
     snapshots: u32,
+    /// The player's zone and place in the last snapshot that had them, and whether that was the last one.
+    place: (u16, World),
+    visible: bool,
+    /// The last widescan, whoever made it. It counts for the next session too.
+    scanned: Option<Instant>,
 }
 
 /// The launcher's side of a session.
@@ -150,6 +163,10 @@ struct Link {
     actions: Sender<Action>,
     /// Actions wait here when the queue is full, so that none is lost.
     outbox: VecDeque<Action>,
+    packets: Sender<Heard>,
+    /// The same for packets.
+    heard: VecDeque<Heard>,
+    orders: Receiver<Order>,
     mouse: Mouse,
     keyboard: Keyboard,
     /// The keys that a file can name for the full map, and Escape, with their scan codes.
@@ -169,7 +186,17 @@ pub fn load(folders: Folders, launcher: report::Launcher) {
     {
         let (new, sessions) = queue(2);
         *drawing = Some(Drawing { sessions, ..Default::default() });
-        *launcher = Some(Launcher { folders, sessions: 0, new, waiting: None, link: None, snapshots: 0 });
+        *launcher = Some(Launcher {
+            folders,
+            sessions: 0,
+            new,
+            waiting: None,
+            link: None,
+            snapshots: 0,
+            place: Default::default(),
+            visible: false,
+            scanned: None,
+        });
     }
 }
 
@@ -185,6 +212,9 @@ pub fn look_for_people() {
     if !(client::knows_people() && client::knows_maps()) {
         Line::Launcher.say("The map shows no dots of characters: it does not know this version of the game.");
     }
+    if !client::knows_widescan() {
+        Line::Launcher.say("The map has no widescan: it does not know this version of the game.");
+    }
 }
 
 /// The game's state, once per frame of the launcher.
@@ -195,11 +225,41 @@ pub fn state(snapshot: Snapshot) {
     if let Some(session) = l.waiting.take() {
         l.waiting = l.new.send(session).err();
     }
+    l.visible = snapshot.visible;
+    if l.visible {
+        l.place = (snapshot.zone, snapshot.at);
+    }
     l.snapshots = l.snapshots.wrapping_add(1);
     if let Some(link) = &mut l.link {
         link.shared.snapshot.put(&mut Snapshot { number: l.snapshots, ..snapshot });
         link.flush();
     }
+}
+
+/// A packet of the game, all of it with its header. `sent`: it goes to the server, whoever sends it. `jobs`: the main and the sub
+/// job, which are only asked for when they count.
+pub fn packet(sent: bool, id: u16, data: &[u8], jobs: impl FnOnce() -> [Job; 2]) {
+    let Some(packet) = packets::read(sent, id, data) else { return };
+    let scan = packet == Packet::Sent(Order::Scan);
+    let jobs = if scan { jobs() } else { Default::default() };
+    let mut launcher = own(&LAUNCHER);
+    let Some(l) = launcher.as_deref_mut().and_then(Option::as_mut) else { return };
+    if scan {
+        l.scanned = Some(Instant::now());
+    }
+    let (zone, at) = l.place;
+    if let Some(link) = l.link.as_mut().filter(|_| !is_live(0)) {
+        link.heard.push_back(Heard { packet, zone, at, jobs });
+        link.flush();
+    }
+}
+
+/// What the launcher has to send to the server now, if anything. Nothing goes out while the player is not in the world.
+pub fn order() -> Option<Order> {
+    let mut launcher = own(&LAUNCHER);
+    let l = launcher.as_deref_mut()?.as_mut()?;
+    let order = l.link.as_mut()?.orders.receive()?;
+    (l.visible && !is_live(0)).then_some(order)
 }
 
 /// Runs `f` with the launcher's side of the session, if there is one.
@@ -363,6 +423,8 @@ impl Launcher {
         let number = self.sessions;
         let shared = Arc::new(Shared::default());
         let (actions, their_actions) = queue(32);
+        let (packets, their_packets) = queue(256); // a whole scan
+        let (their_orders, orders) = queue(8);
         let (done, their_done) = queue(4);
         let (their_spare, spare) = queue(8);
         LIVE.store(number, SeqCst);
@@ -372,20 +434,31 @@ impl Launcher {
             shared: shared.clone(),
             actions,
             outbox: VecDeque::new(),
+            packets,
+            heard: VecDeque::new(),
+            orders,
             mouse: Mouse::default(),
             keyboard: Keyboard::default(),
             keys: (0..=255).filter_map(|code| Some((code, Key::from_scan_code(code)?))).collect(),
             hits: Hits::default(),
             seen: 0,
         });
+        let mut core = Core::new();
+        if let Some(then) = self.scanned {
+            core.scanned(then.elapsed().as_secs_f64());
+        }
         let session = Box::new(Session {
             number,
-            core: Core::new(),
+            core,
             started: Instant::now(),
             shared,
             snapshot: Snapshot::default(),
             seen: 0,
             actions: their_actions,
+            packets: their_packets,
+            orders: their_orders,
+            order: None,
+            listed: Default::default(),
             done: their_done,
             spare: their_spare,
             used: Vec::new(),
@@ -448,7 +521,13 @@ impl Link {
     fn flush(&mut self) {
         while let Some(action) = self.outbox.pop_front() {
             if let Err(back) = self.actions.send(action) {
-                return self.outbox.push_front(back);
+                self.outbox.push_front(back);
+                break;
+            }
+        }
+        while let Some(heard) = self.heard.pop_front() {
+            if let Err(back) = self.packets.send(heard) {
+                return self.heard.push_front(back);
             }
         }
     }
@@ -557,12 +636,16 @@ pub fn present(d: Device) {
         s.session = Some(new);
     }
     if let Some(session) = &mut s.session {
+        while let Some(heard) = session.packets.receive() {
+            session.core.hear(&heard);
+        }
         while let Some(action) = session.actions.receive() {
             session.core.act(action);
             if let Some(line) = session.core.says() {
                 Line::Drawing.say(line);
             }
         }
+        session.pass_orders();
         session.look_around(d);
         if s.drawn {
             stats::frame(s.time + start.elapsed(), s.uploads);
@@ -602,10 +685,23 @@ impl Session {
         if self.watcher.look(self.started.elapsed().as_secs_f64(), game, &mut self.crowd) {
             self.core.crowd(&self.crowd);
         }
+        if let Some(table) = &table {
+            self.core.name(|index| table.name(index));
+        }
         stats::crowd(start.elapsed());
         match WHO.swap(0, Relaxed) {
             0 => {}
             from => people::report(&self.crowd, &self.snapshot, from).for_each(|line| Line::Drawing.say(line)),
+        }
+    }
+
+    /// Hands what the core has for the server to the launcher.
+    fn pass_orders(&mut self) {
+        while let Some(order) = self.order.take().or_else(|| self.core.order()) {
+            if let Err(back) = self.orders.send(order) {
+                self.order = Some(back);
+                break;
+            }
         }
     }
 
@@ -621,7 +717,13 @@ impl Session {
         let [w, h] = renderer.screen;
         SCREEN.store(w << 16 | h, Relaxed);
         self.snapshot.mouse = mouse_place(renderer.screen);
-        self.snapshot.target = self.snapshot.visible.then(|| Table::new(d)).flatten().and_then(|t| t.target());
+        let table = self.snapshot.visible.then(|| Table::new(d)).flatten();
+        self.snapshot.target = table.as_ref().and_then(Table::target);
+        let place = (self.snapshot.zone, self.snapshot.map);
+        if self.listed.0 != place {
+            self.listed = (place, client::lists(place.0, place.1));
+        }
+        self.snapshot.can_scan = self.listed.1 && table.is_some_and(|t| !t.is_moved());
         #[cfg(feature = "standin")]
         crate::standin::note(&self.snapshot);
         while let Some(done) = self.done.receive() {

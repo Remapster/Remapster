@@ -1,6 +1,6 @@
 # What people have to test
 
-The rest was tested under Wine. These four need a real computer. Install the package by the text inside it, `remapster2-install.txt`; if that text is unclear anywhere, note that first. On Windower type `//rmap`, on Ashita `/rmap`.
+The rest was tested under Wine. The first four need a real computer, the fifth the retail server. Install the package by the text inside it, `remapster2-install.txt`; if that text is unclear anywhere, note that first. On Windower type `//rmap`, on Ashita `/rmap`.
 
 **Note for each test:** what `rmap version` says, the launcher, the version of Windows, the graphics card, the size of the game's picture and whether the game is in a window or fills the screen. After anything odd: a screenshot, and `error.log` if there is one.
 
@@ -48,3 +48,20 @@ An old laptop or a card built into the processor. Use the settings that you play
 |---|---|
 | With the game filling the screen, press Ctrl+Alt+Del and Escape. Then start another program that fills the screen, and go back. | The game comes back with the map. |
 | If the game does not come back: the same without the map. | Note whether it comes back then. Under Wine the game itself does not survive this, with or without the map. |
+
+## 5. Widescan on the retail server (20 minutes)
+
+It was only tested on a private test server, which has its own rules. The button is on the full map, at the bottom right. Scan by hand only, and not more often than you would from the game's menu.
+
+| do | should happen |
+|---|---|
+| Scan in a field, with the game's own Wide Scan window closed. | Hollow dots and a circle around you within two seconds. The game itself shows nothing. The button counts down from 10. |
+| Compare with the game's own Wide Scan a moment later. | The same creatures, at the same places. The map shows this scan too, and the button rests again. |
+| Look at the farthest dots. Do so with a job of level 1 to 19, one above, a Ranger or Beastmaster, and one of these two as sub job, in a town, a field and a dungeon. | They reach about to the circle and not beyond. Note the job, both levels, the zone and by how much it is wrong. Below level 20 in a field 65 yalms is a guess. |
+| The same with level sync. | The circle goes by the level that you are held to. |
+| Click on a hollow dot, walk around, then click it again. | A crosshair, which moves with the creature. It is gone after the second click. |
+| Track somebody with the game's own menu, and stop it there. | The map shows the crosshair and takes it away. |
+| Track with the game's menu, then stop it by a click on our map. | The arrow on the game's compass may stay. Note whether it does, and what the game's Wide Scan says the next time. |
+| Turn on "Stop tracking when in sight", track somebody far away and walk there. | When its own dot shows, the crosshair goes and a ring comes. When the creature is gone, so is the ring. |
+| Open the full map in your Mog House, on a ship or a lift while it moves, and in a zone where the game says "There is no map for this area." | The button is grey wherever the game does not open its own map. Note each place where the two differ. |
+| Scan, zone at once, and open the map. | No dots and no circle from the zone before. The button still counts down. |

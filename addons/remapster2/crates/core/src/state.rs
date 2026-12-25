@@ -37,6 +37,8 @@ pub struct Snapshot {
     /// `None`: not known.
     pub time: Option<Time>,
     pub weather: Option<Weather>,
+    /// The game would open its own widescan here.
+    pub can_scan: bool,
 }
 
 /// The game's own time.
@@ -370,6 +372,10 @@ pub enum Action {
     /// Marks the dots of everybody with this name, or does not any more; an empty name is all of them. It only ever changes the
     /// look of a dot that shows anyway.
     Watch(Name, bool),
+    /// The button for a widescan, on the full map.
+    Scan,
+    /// Somebody whom a widescan has found was clicked: they are tracked from now on, or not any more.
+    Track(u16),
     /// The left button went down on something that can be held, here. While it is held, the core follows `Snapshot::mouse`.
     Hold(Hold, [f32; 2]),
     /// And came up again, here.
@@ -402,6 +408,8 @@ pub enum Action {
     /// Whether the minimap is over the game's menus.
     ToggleOver,
     ToggleFade,
+    /// Whether tracking ends when the dot of the tracked one shows, and that gets the ring of name watch.
+    ToggleContinuity,
     /// The old paper behind the maps, or a flat colour.
     TogglePaper,
     /// The next size, larger or smaller.

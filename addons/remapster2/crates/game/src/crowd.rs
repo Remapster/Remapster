@@ -8,9 +8,9 @@
 use crate::{
     client::{self, People},
     d3d8::Device,
-    people::{Character, Game, Me, PLACES},
+    people::{Character, Game, Me, PLACES, known_name},
 };
-use rm_core::state::World;
+use rm_core::state::{Name, World};
 
 /// Places in the game's character, `entity_t` in Ashita's entity.h. The game's code uses each of them in the same way.
 mod character {
@@ -31,6 +31,8 @@ mod character {
 }
 /// Two bytes of what is drawn for a character, with bits that hide it.
 const ACTOR_HIDDEN: usize = 0xB2;
+/// A byte of what is drawn for the player: whether it stands on something that moves, such as a lift.
+const ACTOR_MOVED: usize = 0x5E2;
 /// Places in the game's target, `target_t` in Ashita's target.h: two entries, and what holds for both.
 mod target {
     pub const INDEX: usize = 0x00;
@@ -79,6 +81,21 @@ impl Table {
         // in the game's code. The game puts null where nobody is, and frees a character only on this thread, which is in our hook.
         let at: usize = unsafe { read(self.people.table + 4 * usize::from(index)) };
         (at != 0).then_some(at)
+    }
+
+    /// What the game calls the one with this index. It knows all characters of the zone that are not players, also far away.
+    pub fn name(&self, index: u16) -> Option<Name> {
+        let c = self.place(index)?;
+        // SAFETY: `place` gave a character, and its name lies within it.
+        known_name(&unsafe { read(c + character::NAME) })
+    }
+
+    /// The player stands on something that moves, where the game opens no map window.
+    pub fn is_moved(&self) -> bool {
+        let Some(me) = self.place(self.me.index) else { return false };
+        // SAFETY: as in `new`. The game asks the player's actor for the same byte, see `client::MOVED`.
+        let actor: usize = unsafe { read(me + character::ACTOR) };
+        actor != 0 && unsafe { read::<u8>(actor + ACTOR_MOVED) } != 0
     }
 
     /// The index of the player's target, while the game shows that it is one: the main one while a sub target is chosen.

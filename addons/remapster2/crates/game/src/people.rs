@@ -110,7 +110,7 @@ pub fn is_shown(index: u16, c: &Character, me: Me, drawn: impl FnOnce() -> Optio
         return false;
     }
     // No name to show: the game counts one that begins with a space as empty. One without an end is no name.
-    if c.name[0] <= b' ' || !c.name.contains(&0) {
+    if known_name(&c.name).is_none() {
         return false;
     }
     // No zone is as large as this. Not a number is no place.
@@ -302,6 +302,11 @@ fn is_apart(a: World, b: World, far: f32, high: f32) -> bool {
 }
 
 /// What comes before the zero, cut to what fits.
+/// What the game calls somebody, whether they show or not; `None` without a name.
+pub fn known_name(from: &[u8; 28]) -> Option<Name> {
+    (from[0] > b' ' && from.contains(&0)).then(|| name(from))
+}
+
 fn name(from: &[u8; 28]) -> Name {
     let mut name = Name::default();
     let length = from.iter().position(|b| *b == 0).unwrap_or(0).min(name.0.len());

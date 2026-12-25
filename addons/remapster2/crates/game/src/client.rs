@@ -67,6 +67,8 @@ struct Found {
     sky: Option<Sky>,
     /// The address of a byte.
     event: Option<usize>,
+    /// The address of the list of maps.
+    listed: Option<usize>,
 }
 static FOUND: OnceLock<Found> = OnceLock::new();
 
@@ -80,6 +82,7 @@ fn found() -> Option<&'static Found> {
             people: find_people(&code),
             sky: find_sky(start, &code),
             event: find_event(&code),
+            listed: find_listed(&code),
         });
     }
     FOUND.get()
@@ -197,6 +200,46 @@ pub fn in_event() -> bool {
     let Some(flag) = FOUND.get().and_then(|f| f.event) else { return false };
     // SAFETY: the game's own code reads this byte from this address, which lies in the game itself, and that stays loaded.
     unsafe { (flag as *const u8).read_volatile() != 0 }
+}
+
+// ---- Where the game allows a widescan ----
+
+/// The game opens its own widescan only from its map window, and that only where its list of maps has one: this function looks
+/// there for a zone and a map in it. It begins with the first entry's `USED`, and has the list's address at `LIST`.
+const FIND_LISTED: &str = "8A 0D ?? ?? ?? ?? 53 33 C0 56 84 C9 57 74 ?? 8A 54 24 18 8B 74 24 14 8B 7C 24 10 B9 ?? ?? ?? ?? \
+                           84 D2 74 ?? 8A 59 03 84 DB 74 ?? 0F BF 19 3B DF 75 ?? 84 D2 75 ?? 0F BE 59 02 3B DE 74 ?? \
+                           8A 59 13 83 C1 0E";
+const LIST: usize = 28;
+/// An entry: the zone in 16 bits, the map in 8, and further on whether there is an entry at all, which ends the list.
+const ENTRY: usize = 14;
+const MAP: usize = 2;
+const USED: usize = 5;
+/// Asks an actor whether it stands on something that moves. The map window does not open there either.
+const MOVED: &str = "8A 81 E2 05 00 00 C3";
+
+fn find_listed(code: &[u8]) -> Option<usize> {
+    let ([find_listed], [_]) = (&find(code, FIND_LISTED)[..], &find(code, MOVED)[..]) else { return None };
+    let list = number(code, find_listed + LIST)?;
+    (number(code, find_listed + 2)? == list + USED).then_some(list)
+}
+
+/// False when this version of the game has that elsewhere; `lists` then always says no.
+pub fn knows_widescan() -> bool {
+    found().is_some_and(|f| f.listed.is_some())
+}
+
+/// Whether the game's list of maps has this one, or at least the first of the zone, which it takes when it does not.
+pub fn lists(zone: u16, map: Option<u8>) -> bool {
+    const LONGEST: usize = 4096;
+    let Some(list) = FOUND.get().and_then(|f| f.listed) else { return false };
+    // SAFETY: the game's own code goes through this list up to the first entry that is not used, as we do. It lies in the game
+    // itself, which stays loaded, and its zones are aligned as the first one is.
+    let entry = |n: usize| unsafe {
+        let at = list + n * ENTRY;
+        let used = ((at + USED) as *const u8).read_volatile() != 0;
+        used.then(|| ((at as *const u16).read_volatile(), ((at + MAP) as *const u8).read_volatile()))
+    };
+    (0..LONGEST).map_while(entry).any(|(z, m)| z == zone && (m == 0 || Some(m) == map))
 }
 
 // ---- The characters ----
