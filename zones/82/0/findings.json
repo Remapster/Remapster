@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "82/0",
- "next_id": 6,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -77,6 +77,53 @@
     "J-12": "wooden gate _2a6 open as wide as its door, river basin fine"
    },
    "summary": "The map follows the ground and shows this time's gates, palisades and three new ways to Vunkerl Inlet well. One line left from the original, ledge-4, shuts the East Ronfaure exit off from the whole forest although the ground there is open, and a rock heap stands on it. The palisade in the valley at G-6 is missing; the rest is small."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-25T04:04Z",
+   "reviewed": {
+    "decor.svg": "5ef16ccb2c2b4419568c44e3268f21ed8661e7cf",
+    "drawing.svg": "ca37f3b7d096390c3311c81e5b11410948a646de",
+    "labels.json": "5971c7a22251fdfdf80fee903c7a09e69e19b31c",
+    "map.svg": "07cf06d606a0636d0a65c58af905403bfd38055d"
+   },
+   "coverage": {
+    "F-5": "East Ronfaure way as before; reach finds it open now",
+    "F-6": "unchanged, clean",
+    "G-5": "ledge-5 and its rocks stay, rightly; the way south is open",
+    "G-6": "ledge-4 and rock-3 are gone, the way between rock and lake is open; wall-66 stands in the valley",
+    "H-4": "unchanged north shore at half opacity, fine",
+    "H-5": "unchanged; the islands reach names are the north shore and the lake's island, both rightly out of reach",
+    "H-6": "unchanged; the way along the lake to G-6 is open",
+    "F-7": "unchanged, clean",
+    "G-7": "south end of wall-66 leaves the way by the hill open",
+    "F-8": "unchanged, clean",
+    "G-8": "unchanged, clean",
+    "H-7": "unchanged, gate _2a3 open",
+    "H-8": "unchanged, clean",
+    "E-9": "clean",
+    "F-9": "ledges as before",
+    "E-10": "clean",
+    "F-10": "only the hand-drawn waver of the wall shifted slightly, its line is the same",
+    "G-9": "unchanged, clean",
+    "H-9": "unchanged, ledges tapered",
+    "G-10": "same wall line, only its waver shifted",
+    "H-10": "unchanged, clean",
+    "D-11": "sides behind wall-60 at half opacity now; the floor ends there at x 536",
+    "E-11": "wall-60 joins both sides, clean",
+    "F-11": "clean, only the waver of the wall shifted",
+    "G-11": "gate _2a5 still joins both sides, only the waver of the rock shifted",
+    "H-11": "unchanged, clean",
+    "G-12": "way to La Vaule fades out as before",
+    "H-12": "unchanged, clean",
+    "I-11": "unchanged, clean",
+    "J-11": "unchanged, clean",
+    "I-12": "the arrow is shorter and still starts at the end of the way",
+    "J-12": "gate _2a6 open, unchanged",
+    "I-13": "the exit's name stands below and right of the arrow, well clear of Vadout Brook"
+   },
+   "summary": "All five findings of the last review are fixed: the East Ronfaure exit can be reached, the palisade at G-6 is drawn, and the shut way at D-11 and the southern exit to Vunkerl Inlet read clearly. Only one faint blemish for compose is left at D-11."
   }
  ],
  "findings": [
@@ -95,7 +142,7 @@
    ],
    "severity": "critical",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "ledge-4 walls the East Ronfaure exit off",
@@ -117,6 +164,13 @@
      "changed": [
       "ledge-4"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-4 is gone, the floor is open from the rock to the lake, and reach finds exit z2a0 reachable."
     }
    ]
   },
@@ -135,7 +189,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "rock-3 fills the way to East Ronfaure",
@@ -157,6 +211,13 @@
      "changed": [
       "rock-3"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "rock-3 is gone and nothing stands in the way any more."
     }
    ]
   },
@@ -176,7 +237,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The palisade in the valley at G-6 is not drawn",
@@ -198,6 +259,13 @@
      "changed": [
       "wall-66"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-66 stands on the boards from (911, 825) to (921, 836), with both ends open where the walkable floor goes round."
     }
    ]
   },
@@ -216,7 +284,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The shut way behind wall-60 looks like an open exit",
@@ -240,6 +308,13 @@
       "wall-67",
       "wall-68"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-67 and wall-68 are at half opacity and the way no longer looks like an exit. The straight end of its floor is a new, separate finding for compose."
     }
    ]
   },
@@ -259,7 +334,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The arrow to Vunkerl Inlet points at Vadout Brook",
@@ -281,6 +356,43 @@
      "changed": [
       "exit.zone_line:z2a8"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The arrow ends well above Vadout Brook, and Vunkerl Inlet [S] is the nearest name below its head."
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "role": "compose",
+   "cell": "D-11/d1",
+   "box": [
+    532,
+    1344,
+    548,
+    1388
+   ],
+   "ids": [
+    "floor-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The unreached floor behind wall-60 ends in a straight cut",
+   "text": "Since floor-2 is plain floor with unreached sides, it no longer fades out: at x 536 it stops on a straight upright edge, and the darker ground of its two corners shows there as small patches against the paper. It is faint, but the land goes on as open ground on the game map. Right is: an open end of unreached floor fades out as a way past an exit does, with its sides still at half opacity. The mark for unreached land has no effect on a way past an exit, so the cartographer cannot have both.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
