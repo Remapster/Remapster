@@ -1,0 +1,137 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-25",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "5226f2d5b1fa42b49da974cf8997d490573f99f9",
+    "edges.geojson": "7ee8ed5cff3f41c3769cf6e662e7460197473e73",
+    "features.geojson": "69e73a21ee3793e6d247ac7a96576114ea842adf",
+    "frame.json": "2a6d3eef67141df2c9af75fbf84381fc137a2d17",
+    "trim.json": "d95b924f2fa0f62f363f4969c6cb4249e5859242",
+    "walkable.geojson": "3b18327e18fad9d71f70706467ef07bc52772570"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "sea-name-from-original",
+   "text": "The game map of this zone prints no name in the sea. 'Sea of Shumeyo' is the original's label, kept in its place because an event keeps the names of the place it copies (T-03). Only its note is changed, which said that the game map prints it.",
+   "applies_to": {
+    "box": [
+     1594,
+     962,
+     1696,
+     1051
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "blocked-ways-plain",
+   "text": "Rows 1, 2, 4, 5 and 6: the rocks, trunk and crystals that close three ways have no stencils. The ways are 10 to 16 px wide and the rock stencil is 28 by 20 px, so it would hide the way and its walls. The cartographer's wall across each way shows that it is closed. The game map draws no rocks there.",
+   "applies_to": {
+    "box": [
+     652,
+     777,
+     1080,
+     1460
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "feiyin-gate-plain",
+   "text": "Rows 3 and 16: the fallen gate at y 581 to 585 is not drawn apart. It lies 1 to 5 px behind the wall at y 586, which already closes the mouth.",
+   "applies_to": {
+    "box": [
+     1239,
+     531,
+     1258,
+     587
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "no-exit-labels",
+   "text": "Rows 7 to 16: exits.json is empty and all ten exits of the original are gone, so the map has no exit label or arrow.",
+   "applies_to": {
+    "box": [
+     694,
+     586,
+     1386,
+     1424
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "feiyin-pale-frame",
+   "text": "To judge: floor-9 has an opening from (1234, 526) to (1263, 586), wider than the hall in it (x 1240 to 1257). In the preview it shows as a paler rectangle round the hall. The cartographer calls this ground unchanged from the original, so I left it.",
+   "applies_to": {
+    "box": [
+     1234,
+     526,
+     1263,
+     586
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "5226f2d5b1fa42b49da974cf8997d490573f99f9",
+    "edges.geojson": "7ee8ed5cff3f41c3769cf6e662e7460197473e73",
+    "features.geojson": "69e73a21ee3793e6d247ac7a96576114ea842adf",
+    "frame.json": "2a6d3eef67141df2c9af75fbf84381fc137a2d17",
+    "trim.json": "d95b924f2fa0f62f363f4969c6cb4249e5859242",
+    "walkable.geojson": "3b18327e18fad9d71f70706467ef07bc52772570"
+   },
+   "outputs": {
+    "decor.svg": "b8d108b9a830d5aa7c0d92fc10561b22ce68f512",
+    "labels.json": "6bcef819ca28fefd443c5dd987a4d6c8f3f733fd"
+   }
+  }
+ ]
+}
