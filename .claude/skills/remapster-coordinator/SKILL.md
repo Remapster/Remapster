@@ -56,6 +56,8 @@ After a review with a medium or worse finding for a role, the earliest role with
 
 **An alternate** is a map that is nearly another one, its original, such as 82/0 Jugner Forest [S] of 104/0. An editor marks it on its line in `zones/82/zone.json`: `"alternate_of": "104/0"`. The original must be merged first. Commit the mark on the map's branch and run it like any map. It starts from the original's files, and roles with nothing to change are skipped. git has its `alternate.patch`, not its `drawing.svg` and `decor.svg`. When an editor has changed one of these two by hand, `./mg patch 82` puts the edit into the patch; commit that. When mg stops because a file and the patch both changed, ask the editor which one counts.
 
+After `git fetch`, `./mg alternates --late` lists the alternates whose original has changed since. `./mg patch 82 --update` brings the changes in and prints a list. Decide the pieces that both maps changed, and look at the ones it marks. Then commit and run the map.
+
 At most `maxAgents` sessions work at once on this PC, over all runs. A run over that waits for a slot and goes on by itself; `./mg config` shows who has the slots. `./mg run` can then take long to return: run it in the background when many maps are at work.
 
 A session that crashes is retried by itself, up to `agentRetries` times and ahead of the runs that wait, as long as `./mg wait` runs: after a reboot start it again. To stop a run on purpose, use `./mg stop <map>`; a killed session counts as crashed.
