@@ -1,0 +1,487 @@
+"""Regeneration tickets: GitHub issues that say a map needs to be generated again (SPEC 48). Our own code.
+
+On a push to master .github/workflows/mapgen-queue.yml runs
+
+    python3 -m tools.mapgen.mapqueue --before SHA --after SHA [--dry-run]
+
+It opens a ticket for each map whose files changed (rendered.py), or comments on the map's open one. It leaves out a map whose
+change came in through a pull request with the label `mapgen-pr` that also remade the map's picture. For the coordinator:
+
+    mapgen q [--count N]                  the open tickets, lowest number first: map, age, who has claimed it
+    mapgen q next N [--by WHO]            claim the N oldest free tickets and start their runs (startnext.py)
+    mapgen q claim <map> [--by WHO]       claim one ticket, and start nothing
+    mapgen q release <map> [--by WHO]     give it back
+    mapgen q tag <pull request's number>  put the label `mapgen-pr` on a pull request that has generated maps again
+
+**A ticket belongs to a map** by its label and a hidden marker in its text, so its title may be edited. A second marker has what
+changed, for the run (ticket.py). A claim is a comment with a marker: everybody here uses one GitHub account, so an assignee would
+say nothing. Of two claims the one with the lower comment id holds, until a release names it. A claim made while another held is void,
+also after that one's release. A claimed ticket is never claimed again.
+
+**An alternate waits for its original** (SPEC 46): while the original has an open ticket, `next` leaves the alternate's alone.
+
+Everything goes through `gh api`, which finds the repository by GH_REPO or git's remote. Only the standard library is used at the
+top: the workflow has nothing installed.
+"""
+import argparse
+import contextlib
+import datetime
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+
+from . import rendered as RD
+
+QUEUE, PR = 'mapgen-queue', 'mapgen-pr'
+LABELS = {QUEUE: ('d4a72c', 'Regeneration ticket, opened by a workflow: a map that needs to be generated again'),
+          PR: ('1f6feb', 'A pull request that has generated maps with mapgen')}
+OF_MAP = re.compile(r'<!-- mapgen-queue map=(\d+/\d+) -->')
+CLAIM = re.compile(r'<!-- mapgen-claim (\{.*?\}) -->')
+CHANGES = re.compile(r'<!-- mapgen-changes (\[.*?\]) -->')
+RELEASE = re.compile(r'<!-- mapgen-release claim=(\d+) -->')
+MERGE = re.compile(r'Merge pull request #(\d+) ')
+MASTER = 'master'
+FILES_MOST = 30                             # named in an issue or comment
+PAUSE = 1.0                                 # seconds after each write: GitHub's advice against its limit for new content
+WAITS = (60, 120, 240)                      # seconds before another try when GitHub says it was too much
+TIMEOUT = 60
+
+
+def seen(sha):
+    """The marker of a push in an issue or comment: a workflow that runs again says nothing twice."""
+    return f'<!-- mapgen-queue push={sha} -->'
+
+
+# ---- GitHub ---------------------------------------------------------------------------------------------------------
+
+class GhError(Exception):
+    def __init__(self, said):
+        super().__init__(said)
+        m = re.search(r'HTTP (\d{3})', said)
+        self.status = int(m[1]) if m else None
+
+
+class GitHub:
+    """What the queue asks of GitHub. With `dry` every write is only noted in `wrote`."""
+    def __init__(self, dry=False, run=subprocess.run, sleep=time.sleep):
+        self.dry, self.run, self.sleep, self.wrote = dry, run, sleep, []
+
+    def api(self, method, path, body=None):
+        if self.dry and method != 'GET':
+            self.wrote.append((method, path, body))
+            return {'number': 0, 'id': 0}
+        cmd = ['gh', 'api', '--method', method, f'repos/{{owner}}/{{repo}}/{path}'] + ['--input', '-'] * (body is not None)
+        for wait in (*WAITS, None):
+            try:
+                p = self.run(cmd, input='' if body is None else json.dumps(body), capture_output=True, text=True, encoding='utf-8',
+                             errors='replace', timeout=TIMEOUT)
+            except (OSError, subprocess.SubprocessError) as e:
+                raise GhError(f'gh: {type(e).__name__}: {e}') from None
+            if not p.returncode:
+                break
+            said = f'{p.stderr.strip()} {p.stdout.strip()}'.strip()
+            if wait is None or not re.search('rate limit|HTTP 429', said, re.I):
+                raise GhError(said or f'gh: exit {p.returncode}')
+            self.sleep(wait)
+        if method != 'GET':
+            self.sleep(PAUSE)
+        return json.loads(p.stdout) if p.stdout.strip() else None
+
+    def all(self, path):
+        """Every page of a list."""
+        out, n = [], 1
+        while True:
+            got = self.api('GET', f'{path}{"&" if "?" in path else "?"}per_page=100&page={n}')
+            out += got
+            if len(got) < 100:
+                return out
+            n += 1
+
+    def tickets(self):
+        """{map: its open ticket}, the lowest number first; of two for one map the older one."""
+        out = {}
+        for x in sorted(self.all(f'issues?state=open&labels={QUEUE}'), key=lambda x: x['number']):
+            m = OF_MAP.search(x.get('body') or '')
+            if m and 'pull_request' not in x:
+                out.setdefault(m[1], x)
+        return out
+
+    def comments(self, number):
+        return sorted(self.all(f'issues/{number}/comments'), key=lambda x: x['id'])
+
+    def comment(self, number, text):
+        return self.api('POST', f'issues/{number}/comments', {'body': text})
+
+    def label(self, name):
+        """Make a label when it is missing."""
+        try:
+            self.api('GET', f'labels/{name}')
+        except GhError as e:
+            if e.status != 404:
+                raise
+            colour, what = LABELS[name]
+            try:
+                self.api('POST', 'labels', {'name': name, 'color': colour, 'description': what})
+            except GhError as e:
+                if e.status != 422:               # somebody made it meanwhile
+                    raise
+
+    def merged(self, sha, message=''):
+        """The merged pull request that brought a commit to master, or None."""
+        try:
+            got = self.api('GET', f'commits/{sha}/pulls')
+        except GhError as e:
+            if e.status not in (404, 422):        # GitHub has no such commit: a dry run on one made here
+                raise
+            return None
+        for pr in got:
+            if pr.get('merged_at') and pr['base']['ref'] == MASTER:
+                return pr
+        m = MERGE.match(message)                  # GitHub has not joined the two yet: by the merge's own words, if it says the same
+        pr = self.api('GET', f'pulls/{m[1]}') if m else None
+        return pr if pr and pr.get('merge_commit_sha') == sha else None
+
+
+# ---- a push to master -----------------------------------------------------------------------------------------------
+
+def plan(repo, gh, before, after, labelled=()):
+    """([(map, [(the pull request's number or None, the commit, [Reason])])], [(map, number)] of those left out) of a push.
+    `labelled`: numbers of pull requests to take as if they had the label (a dry run)."""
+    last = repo.commit(after)
+    if not last:
+        raise SystemExit(f'{after}: no such commit here')
+    first = repo.commit(before)
+    if first:
+        commits = repo.git('rev-list', '--first-parent', '--reverse', f'{first}..{last}').split()
+    else:                                         # a first push, or one whose `before` is gone: its last commit alone
+        commits, first = [last], repo.commit(f'{last}^')
+    net = repo.changed(first, last)               # what a push changed and changed back is no change
+    groups, at = {}, {}                           # {pull request, or a commit without one: [touched, remade]}
+    for c in commits:
+        parent = repo.commit(f'{c}^')
+        found, pictures = RD.touched(repo, parent, c), RD.remade(repo, parent, c)
+        if not found and not pictures:
+            continue
+        pr = gh.merged(c, repo.git('log', '-1', '--format=%B', c))
+        key = pr['number'] if pr else c
+        at[key] = c, bool(pr) and (key in labelled or any(x['name'] == PR for x in pr['labels']))
+        reasons, remade = groups.setdefault(key, ({}, set()))
+        remade |= pictures
+        for m, why in found.items():
+            reasons.setdefault(m, set()).update(why)
+    out, left = {}, []
+    for key, (reasons, remade) in groups.items():
+        c, ours = at[key]
+        for m, why in reasons.items():
+            why = sorted((r for r in why if r.path in net), key=lambda r: (r.path, r.original or ''))
+            if not why:
+                continue
+            if ours and m in remade:
+                why = [r for r in why if _later(repo, c, m, r.path)]
+            if not why:
+                left.append((m, key))
+            else:
+                out.setdefault(m, []).append((key if isinstance(key, int) else None, c, why))
+    return sorted(out.items(), key=lambda x: RD.key_order(x[0])), sorted(left, key=lambda x: RD.key_order(x[0]))
+
+
+def _later(repo, commit, key, path):
+    """Whether a feedback file got another remark after the map's picture was made: one "for next time", in the run's own pull request."""
+    if not path.endswith('.feedback.json'):
+        return False
+    drawn = repo.git('log', '-1', '--format=%H', commit, '--', f'zones/{key}/{RD.PICTURE}').strip()
+    return RD.remarks(repo.doc(drawn, path)) != RD.remarks(repo.doc(commit, path))
+
+
+def plain(text):
+    """A name for Markdown, with nothing in it that GitHub would take for a mention, a link or HTML."""
+    return re.sub(r'([\\`*_\[\]<>#|])', r'\\\1', str(text)).replace('@', '(at)')
+
+
+def name_of(repo, at, key):
+    """(the zone's name, the map's own name or None) at a commit."""
+    zone, mid = key.split('/')
+    doc = repo.zone(at, zone) or {}
+    own = next((m.get('name') for m in doc.get('maps', []) if str(m.get('id')) == mid), None)
+    return doc.get('name') or f'Zone {zone}', own if own != doc.get('name') else None
+
+
+def changes_md(changes):
+    """The changes of a map as lines: where each came from, and its files."""
+    out = []
+    for number, commit, why in changes:
+        out.append(f'- In {f"#{number}, commit " if number else ""}{commit}:')
+        for r in why[:FILES_MOST]:
+            path = r.path if re.fullmatch(r'[\w./-]+', r.path) else r.path.encode('unicode_escape').decode().replace('`', "'")
+            out.append(f'  - `{path}`' + (f', of its original {r.original}'
+                                          if r.original else ''))
+        if len(why) > FILES_MOST:
+            out.append(f'  - and {len(why) - FILES_MOST} more files')
+    return '\n'.join(out)
+
+
+def changes_note(changes):
+    """The changes for the run that takes the ticket: a marker with [[pull request, commit, [[file, original]]]]."""
+    return '<!-- mapgen-changes ' + json.dumps([[n, c, [[r.path, r.original] for r in why]] for n, c, why in changes]).replace('--', '-\\u002d') + ' -->'
+
+
+def told_changes(text):
+    """The changes of a ticket's or comment's marker; what does not look like one is left out: anybody may edit the text."""
+    out = []
+    for m in CHANGES.finditer(text or ''):
+        try:
+            got = json.loads(m[1])
+            out += [[n, c, [[p, of] for p, of in files if RD.is_input(p) and (of is None or re.fullmatch(r'\d+/\d+', of))]]
+                    for n, c, files in got if re.fullmatch(r'[0-9a-f]{40}', c)]
+        except (ValueError, TypeError):
+            pass
+    return out
+
+
+def original_md(of, issue):
+    """What a ticket says of the map's original: `of`, and its open ticket, if it has one."""
+    if not of:
+        return ''
+    first = f' It has the ticket #{issue["number"]}, which comes first.' if issue and issue['number'] else ''
+    return f'\n\nThis map is an alternate of {of}.{first} A run of this map does not bring over what changed there (SPEC 46).'
+
+
+def issue_text(repo, before, after, key, changes, parent=''):
+    """(title, body) of a map's ticket. `parent`: original_md."""
+    zone, own = name_of(repo, after, key)
+    new = before and not repo.has(before, key)
+    return f'Regeneration ticket: {zone.replace("@", "(at)")} ({key})', '\n'.join([
+        ('This map is new on master, and its files did not come from a run of mapgen.' if new else
+         'Something that this map is made from changed on master, so it needs to be generated again.'), '',
+        f'- Zone: {key.split("/")[0]}, {plain(zone)}', f'- Map: {key}' + (f', {plain(own)}' if own else ''), '', 'What changed:', '',
+        changes_md(changes) + parent, '', '`./mg q next` claims the oldest free tickets and starts their runs.', '',
+        f'<!-- mapgen-queue map={key} -->', changes_note(changes), seen(after)])
+
+
+def push(repo, gh, before, after, labelled=(), say=print):
+    """Open and comment on the issues for a push. Returns {map: 'opened', 'commented', 'said before' or 'gone'}."""
+    todo, left = plan(repo, gh, before, after, labelled)
+    after, before = repo.commit(after), repo.commit(before) or repo.commit(f'{after}^')
+    for key, number in left:
+        say(f'{key}: left out, #{number} generated it again')
+    did = {}
+    if not todo:
+        say('no map needs to be generated again')
+        return did
+    if not gh.dry:
+        gh.label(QUEUE)
+        gh.label(PR)
+    have, originals = gh.tickets(), repo.originals(after)
+    for key, changes in sorted(todo, key=lambda x: x[0] in originals):     # an original's ticket has the lower number
+        of = originals.get(key) if any(r.original for _, _, why in changes for r in why) else None
+        parent = original_md(of, have.get(of))
+        there, issue = repo.drawn_here(after, key), have.get(key)
+        if issue and any(seen(after) in (x.get('body') or '') for x in [issue, *(gh.comments(issue['number']) if issue.get('comments') else [])]):
+            did[key] = 'said before'
+        elif issue:
+            text = 'The files of this map changed on master again:' if there else \
+                'This map is gone from master, or zone.json says that it is not drawn. The ticket can be closed if that is meant so.'
+            gh.comment(issue['number'], f'{text}\n\n{changes_md(changes)}{parent}\n\n{changes_note(changes)}\n{seen(after)}')
+            did[key] = 'commented'
+        elif not there:
+            did[key] = 'gone'
+        else:
+            title, body = issue_text(repo, before, after, key, changes, parent)
+            issue = have[key] = gh.api('POST', 'issues', {'title': title, 'body': body, 'labels': [QUEUE]})
+            did[key] = 'opened'
+        say(f'{key}: {did[key]}{f" #{issue["number"]}" if issue and issue["number"] else ""}, '
+            + ', '.join(sorted({f"#{n}" if n else c[:10] for n, c, _ in changes})))
+    say('; '.join(f'{sum(v == w for v in did.values())} {w}' for w in dict.fromkeys(did.values())))
+    return did
+
+
+# ---- claims ---------------------------------------------------------------------------------------------------------
+
+def holder(comments):
+    """The comment of the claim that holds, with its `claim` read, or None. In the order of their ids."""
+    held = None
+    for x in comments:
+        text = x.get('body') or ''
+        if m := RELEASE.search(text):
+            held = None if held and held['id'] == int(m[1]) else held
+        elif not held and (m := CLAIM.search(text)):
+            try:
+                held = {**x, 'claim': json.loads(m[1])}
+            except ValueError:
+                pass
+    return held
+
+
+def who(claim):
+    by, editor = claim.get('by') or 'somebody', claim.get('editor')
+    return f'{by} for {editor}' if editor and editor != by else by
+
+
+def _me(by, repo):
+    """The claim of whoever asks: `--by`, else `bot`, else `editor` of this computer's settings."""
+    from . import config
+    editor = config.name(repo, 'editor')
+    by = by or config.name(repo, 'bot') or editor
+    if not by:
+        raise SystemExit('q: say who claims, with --by, or set "bot" in local.settings.json')
+    if '@' in by or '--' in by:
+        raise SystemExit('q: --by is a name, with no @ and no --')
+    return {'by': by, 'editor': editor}
+
+
+def age(stamp, now=None):
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    h = (now - datetime.datetime.fromisoformat(stamp.replace('Z', '+00:00'))).total_seconds() / 3600
+    return f'{h * 60:.0f} min' if h < 1 else f'{h:.0f} h' if h < 48 else f'{h / 24:.0f} days'
+
+
+def waiting(tickets, repo='.'):
+    """{alternate: (its original, the original's open ticket)}: its turn comes when that is closed, by the merge of the original's pull
+    request. By the marks on origin/master, as this computer has it."""
+    at = RD.Repo(repo)
+    commit = at.commit('origin/master') or at.commit('HEAD')
+    return {k: (of, tickets[of]) for k, of in at.originals(commit).items() if k in tickets and of in tickets} if tickets and commit else {}
+
+
+def waits_for(wait):
+    return f'waits for #{wait[1]["number"]}, the ticket of its original {wait[0]}'
+
+
+def listed(gh, count=None, repo='.'):
+    """The lines of `mapgen q`."""
+    from . import zonefile
+    have = gh.tickets()
+    tickets, behind = list(have.items()), waiting(have, repo)
+    out = []
+    for key, x in tickets[:count]:
+        zone, mid = key.split('/')
+        doc = zonefile.load(zone, repo) or {}
+        own = next((m.get('name') for m in doc.get('maps', []) if str(m['id']) == mid), None)
+        name = doc.get('name') or f'Zone {zone}'
+        held = holder(gh.comments(x['number'])) if x.get('comments') else None
+        out.append(f'#{x["number"]}  {key}  {name}' + (f', {own}' if own and own != name else '') + f'  open for {age(x["created_at"])}  '
+                   + (f'claimed by {who(held["claim"])}, {age(held["created_at"])} ago' if held else waits_for(behind[key]) if key in behind else 'free'))
+    if len(tickets) > len(out):
+        out.append(f'{len(out)} of {len(tickets)} open')
+    return out or ['no regeneration ticket is open']
+
+
+def _ticket(gh, key):
+    found = gh.tickets().get(key)
+    if not found:
+        raise SystemExit(f'{key}: no open regeneration ticket. A run needs none: ./mg run {key}')
+    return found
+
+
+def claim(gh, key, by=None, repo='.', ticket=None):
+    """Claim a map's ticket. Returns (whether this claim holds, lines)."""
+    from . import ticket as T
+    me, ticket = _me(by, repo), ticket or _ticket(gh, key)
+    n = ticket['number']
+
+    def taken(held):
+        here = (T.load(key, repo) or {}).get('claim') == held['id']
+        return False, [f'{key}: ticket #{n} is claimed by {who(held["claim"])}, {age(held["created_at"])} ago'
+                       + (', on this computer' if here else '')]
+    said = gh.comments(n)
+    held = holder(said)
+    if held:
+        return taken(held)
+    mine = gh.comment(n, f'Claimed by {plain(who(me))}.\n\n<!-- mapgen-claim {json.dumps(me)} -->')['id']
+    said = gh.comments(n)
+    held = holder(said)                           # another may have claimed it at the same moment: the lower id holds
+    if not held or held['id'] != mine:
+        with contextlib.suppress(GhError):        # void anyway; without it the ticket reads better
+            gh.api('DELETE', f'issues/comments/{mine}')
+        return taken(held) if held else (False, [f'{key}: GitHub does not show the claim of ticket #{n} yet; try again'])
+    T.save(key, {'map': key, 'issue': n, 'claim': mine, **me, 'changes': [c for x in [ticket, *said] for c in told_changes(x.get('body'))]},
+           repo)
+    return True, [f'{key}: ticket #{n} is claimed by {who(me)}']
+
+
+def release(gh, key, by=None, repo='.', why=None):
+    """Give a claim back, whoever's it is. Returns the lines. `why`: for the ticket, with nothing of this computer in it."""
+    from . import ticket as T
+    me, ticket = _me(by, repo), _ticket(gh, key)
+    held = holder(gh.comments(ticket['number']))
+    if held:
+        gh.comment(ticket['number'], f'Released by {plain(who(me))}{f": {plain(why)}" if why else ""}.\n\n'
+                                     f'<!-- mapgen-release claim={held["id"]} -->')
+    T.drop(key, repo)
+    return [f'{key}: ticket #{ticket["number"]} is free' + (f' again; {who(held["claim"])} had it' if held else ', nobody had claimed it')]
+
+
+def tag(gh, number):
+    """Put the label of a run's pull request on it."""
+    gh.label(PR)
+    gh.api('POST', f'issues/{number}/labels', {'labels': [PR]})
+    return [f'#{number} has the label {PR}']
+
+
+# ---- the commands ---------------------------------------------------------------------------------------------------
+
+def main(argv, gh=None, repo='.', start=None):
+    """`mapgen q`."""
+    p = argparse.ArgumentParser(prog='mapgen q', description='Regeneration tickets: GitHub issues with the label '
+                                f'{QUEUE}, opened when a map\'s files change on master.')
+    p.add_argument('what', nargs='?', default='list', choices=['list', 'next', 'claim', 'release', 'tag'],
+                   help='list (default); next: claim the N oldest free tickets and start their runs, each in a checkout of its own, and '
+                   'stay until they end; claim or release the ticket of one map, starting nothing; '
+                   f'tag: put the label {PR} on a pull request')
+    p.add_argument('key', nargs='?', help='next: how many (default 1); claim, release: the map (246, 9/3); tag: the pull request\'s number')
+    p.add_argument('--count', type=int, metavar='N', help='list: only the N oldest')
+    p.add_argument('--by', metavar='WHO', help='next, claim, release: who does it (default: "bot" in local.settings.json, else "editor")')
+    a = p.parse_args(argv)
+    gh = gh or GitHub()
+    if a.what == 'list' and a.key or a.what in ('claim', 'release', 'tag') and not a.key:
+        p.error(f'{a.what}: ' + ('takes no map' if a.what == 'list' else 'give the pull request\'s number' if a.what == 'tag' else 'name the map'))
+    if a.count is not None and (a.count < 1 or a.what != 'list'):
+        p.error('--count: 1 or more, for the list')
+    if a.what in ('next', 'tag') and not re.fullmatch(r'#?[1-9]\d*', a.key or '1'):
+        p.error(f'{a.what}: {a.key} is no number from 1')
+    code = 0
+    try:
+        if a.what == 'list':
+            lines = listed(gh, a.count, repo)
+        elif a.what == 'next':
+            from . import startnext
+            return startnext.go(gh, int((a.key or '1').lstrip('#')), a.by, repo, **({'start': start} if start else {}))
+        elif a.what == 'tag':
+            lines = tag(gh, int(a.key.lstrip('#')))
+        else:
+            from . import zonefile
+            key = zonefile.told(a.key, repo, build=False)
+            if a.what == 'release':
+                lines = release(gh, key, a.by, repo)
+            else:
+                held, lines = claim(gh, key, a.by, repo)
+                code = 0 if held else 1
+                lines += [f'  its run, on a branch of its own (skill remapster-coordinator, "Run a map"): ./mg run {key}'] if held else []
+                behind = waiting(gh.tickets(), repo).get(key) if held else None
+                lines += [f'  note: `q next` would not have taken it yet: it {waits_for(behind)}'] if behind else []
+    except GhError as e:
+        raise SystemExit(f'q: GitHub did not answer as it should: {e}') from None
+    print('\n'.join(lines))
+    return code
+
+
+def on_push(argv=None):
+    """What the workflow runs."""
+    p = argparse.ArgumentParser(prog='python3 -m tools.mapgen.mapqueue', description='Open the issues for a push to master.')
+    p.add_argument('--before', default='', help='the commit master was at; empty, zeros or unknown: only the last commit of the push')
+    p.add_argument('--after', required=True)
+    p.add_argument('--dry-run', action='store_true', help='write nothing on GitHub, only say what would be written')
+    p.add_argument('--labelled', type=int, action='append', default=[], metavar='N', help='with --dry-run: as if pull request N had the '
+                   f'label {PR}')
+    a = p.parse_args(argv)
+    if a.labelled and not a.dry_run:
+        p.error('--labelled is for --dry-run')
+    push(RD.Repo(), GitHub(dry=a.dry_run), a.before, a.after, a.labelled)
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(on_push())

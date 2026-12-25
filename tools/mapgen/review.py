@@ -121,10 +121,11 @@ def named_roles(new_notes):
     return [r for r in AGENTS if any(n.split(':', 1)[0] == r for n in new_notes)]
 
 
-def start(bundle, by, why):
+def start(bundle, by, why, first=None):
     """Open a new loop. Refuses while one is open. When its new remarks name a role, the loop starts with the earliest
     one named, every later role after it and compose (`redo`, done as a round's are), then the review; notes for the
-    reviewer alone start with the review. Returns the loop."""
+    reviewer alone start with the review. `first`: the step a regeneration ticket begins with, or an earlier role with a new remark
+    (ticket.py). Returns the loop."""
     doc = record(bundle)
     if active(doc):
         raise SystemExit(f'{bundle.map}: review loop {active(doc)["loop"]} is still open; `mapgen next {bundle.map}` '
@@ -133,8 +134,11 @@ def start(bundle, by, why):
     loop = {'loop': _next_loop(bundle, doc), 'by': by, 'at': N.today(), 'why': why,
             'new_remarks': _unseen(bundle, loops), 'rounds': []}
     named = named_roles(loop['new_remarks']) if loops else []          # loop 1 follows the roles' first runs
+    if first:
+        named = [min([first, *named], key=(AGENTS + AFTER).index)]
+        loop['ticket'] = True
     if named:
-        loop.update(redo=list(AGENTS[AGENTS.index(named[0]):] + AFTER), done=[])
+        loop.update(redo=list((AGENTS + AFTER)[(AGENTS + AFTER).index(named[0]):]), done=[])
     doc.update({'format': N.STATUS_FORMAT, 'role': ROLE, 'state': 'review', 'loops': loops + [loop]})
     _history(doc, by, f'loop {loop["loop"]} started: {why}' + (f'; first the {named[0]}' if named else ''))
     _write(bundle, doc)
@@ -723,7 +727,7 @@ def next_step(bundle):
         if not rnd and done_of(loop) != redo(loop):                   # the editors' feedback named a role
             step = next(s for s in redo(loop) if s not in done_of(loop))
             return _step(bundle, step, f'review loop {loop["loop"]} began with ' + (
-                loop['why'] if loop.get('zone') else f'feedback for the {redo(loop)[0]}') + f'; before '
+                loop['why'] if loop.get('zone') or loop.get('ticket') else f'feedback for the {redo(loop)[0]}') + f'; before '
                          f'its first review: {", ".join(s for s in redo(loop) if s not in done_of(loop))}')
         why = f'review loop {loop["loop"]}, r{due(loop)} (at most {most(loop)} reviews)'
         if rnd and rnd.get('late_remarks'):

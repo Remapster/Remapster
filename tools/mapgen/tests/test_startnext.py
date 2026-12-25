@@ -1,0 +1,168 @@
+"""SPEC 48: `mapgen q next N`: which tickets it claims, the checkouts, and what it gives back. No run starts here: `start` is a stand-in."""
+import json
+import os
+import subprocess
+import threading
+import unittest
+from unittest import mock
+
+from tools.mapgen import mapqueue as Q, session as SN, startnext as S, ticket as T
+from tools.mapgen.bundle import Bundle, work_root
+from tools.mapgen.tests.test_mapqueue import Queue
+
+
+class Next(Queue):
+    def setUp(self):
+        super().setUp()
+        self.git('remote', 'add', 'origin', self.root)              # fetch gives origin/master
+        self.git('fetch', '-q', 'origin')
+        self.ran, self.lock = [], threading.Lock()
+        p = mock.patch('tools.mapgen.run.can_start_claude', return_value=True)
+        p.start()
+        self.addCleanup(p.stop)
+
+    def begin(self, key):
+        b = Bundle(key, self.root)
+        SN.save(b, {**SN.load(b), 'repo': 'elsewhere', 'roles': {'surveyor': {'session': 's', 'runs': [{'launched': 'fake', 'round': 0}]}}})
+
+    def start(self, key, folder, by, say):
+        with self.lock:
+            self.ran.append((key, os.path.basename(folder), self.git('-C', folder, 'rev-parse', '--abbrev-ref', 'HEAD')))
+        self.begin(key)
+        return 0
+
+    def go(self, n, start=None, by=None, hub=None):
+        said = []
+        code = S.go(hub or self.hub, n, by, self.root, start or self.start, said.append)
+        return code, '\n'.join(said)
+
+    def test_the_oldest_free_ones_run(self):
+        for key in ('901/0', '900/1', '900/0', '902/0'):
+            self.ticket(key)
+        Q.claim(self.hub, '900/1', 'remy', self.root)
+        T.drop('900/1', self.root)                                  # on another computer
+        code, text = self.go(2)
+        self.assertEqual(code, 0, text)
+        self.assertEqual(sorted(self.ran), [('900/0', 'mapgen-900-0-1', 'mapgen/900-0-1'), ('901/0', 'mapgen-901-0-1', 'mapgen/901-0-1')])
+        self.assertIn('is claimed by remy for Akaden', text)
+        self.assertIsNotNone(T.load('901/0', self.root))
+        self.assertIsNone(T.load('902/0', self.root))
+        self.assertIsNone(Q.holder(self.hub.comments(self.hub.tickets()['902/0']['number'])))
+
+    def test_the_original_before_its_alternate(self):
+        for key in ('902/0', '901/0', '900/0'):
+            self.ticket(key)
+        code, text = self.go(3)
+        self.assertEqual((code, sorted(x[0] for x in self.ran)), (1, ['900/0', '901/0']))
+        self.assertRegex(text, r'902/0: waits for #\d+, the ticket of its original 901/0: skipped')
+        self.assertIn('2 of the 3 asked for', text)
+        self.gh.issues[self.hub.tickets()['901/0']['number']]['state'] = 'closed'       # its pull request is merged
+        self.ran.clear()
+        self.assertEqual((self.go(1)[0], [x[0] for x in self.ran]), (0, ['902/0']))
+
+    def test_fewer_are_free(self):
+        self.ticket('900/0')
+        code, text = self.go(3)
+        self.assertEqual((code, [x[0] for x in self.ran]), (1, ['900/0']))
+        self.assertIn('1 of the 3 asked for: no more tickets are free', text)
+        self.ran.clear()
+        code, text = self.go(1)
+        self.assertEqual((code, self.ran), (1, []))
+        self.assertIn('no regeneration ticket is free', text)
+
+    def test_two_at_once_take_different_ones(self):
+        for key in ('900/0', '900/1', '901/0', '903/0'):
+            self.ticket(key)
+        gate, first = threading.Barrier(2), set()
+
+        def before(method, path):
+            if method == 'POST' and threading.current_thread().name not in first and path.endswith('comments'):
+                first.add(threading.current_thread().name)
+                gate.wait(10)                                      # both go for the oldest one at the same moment
+        self.gh.before = before
+        done = {}
+        ts = [threading.Thread(target=lambda by=by: done.update({by: self.go(2, by=by)}), name=by) for by in ('Bev', 'remy')]
+        for t in ts:
+            t.start()
+        for t in ts:
+            t.join()
+        self.assertEqual(sorted(x[0] for x in self.ran), ['900/0', '900/1', '901/0', '903/0'])
+        self.assertEqual([c for c, _ in done.values()], [0, 0], done)
+
+    def test_a_run_that_cannot_start_gives_its_ticket_back(self):
+        for key in ('900/0', '900/1'):
+            self.ticket(key)
+
+        def start(key, folder, by, say):
+            if key == '900/0':
+                say('stop: the game was not found in /home/x')
+                return 1
+            return self.start(key, folder, by, say)
+        code, text = self.go(2, start)
+        self.assertEqual((code, [x[0] for x in self.ran]), (1, ['900/1']))
+        self.assertIn('900/0: the run could not start: stop: the game was not found', text)
+        n = self.hub.tickets()['900/0']['number']
+        self.assertIsNone(Q.holder(self.hub.comments(n)))
+        self.assertIn('Released by Bev for Akaden: its run could not start.', self.hub.comments(n)[-1]['body'])
+        self.assertNotIn('/home', self.hub.comments(n)[-1]['body'])
+        self.assertIsNone(T.load('900/0', self.root))
+        self.assertFalse(os.path.exists(os.path.join(os.path.dirname(self.root), 'mapgen-900-0-1')))
+        self.assertEqual(self.git('branch', '--list', 'mapgen/900-0-*'), '')
+        self.assertIsNotNone(T.load('900/1', self.root))
+
+    def test_a_run_that_stops_later_keeps_its_ticket(self):
+        self.ticket('900/0')
+        code, text = self.go(1, lambda *a: self.start(*a) or 1)
+        self.assertEqual(code, 1)
+        self.assertIn('the run stopped and needs the coordinator', text)
+        self.assertIsNotNone(T.load('900/0', self.root))
+
+    def test_an_open_run_of_the_map_on_this_computer(self):
+        self.ticket('900/0')
+        self.begin('900/0')
+        code, text = self.go(1)
+        self.assertEqual((code, self.ran), (1, []))
+        self.assertIn('a run of it is open on this computer already, in elsewhere', text)
+        self.assertIsNone(Q.holder(self.hub.comments(self.hub.tickets()['900/0']['number'])))
+
+    def test_without_claude_nothing_is_claimed(self):
+        self.ticket('900/0')
+        with mock.patch('tools.mapgen.run.can_start_claude', return_value=False), self.assertRaises(SystemExit):
+            self.go(1)
+        self.assertEqual(self.gh.writes(), [])
+
+    def test_the_checkout(self):
+        self.commit('art', {'addons/remapster/img/maps/900.webp': 'x', 'tools/x.py': 'x'})
+        self.git('fetch', '-q', 'origin')
+        self.git('branch', 'mapgen/900-0-3')
+        self.git('checkout', '-q', '--detach', self.start_commit)
+        folder = S.checkout('900/0', self.root)
+        self.assertEqual(os.path.basename(folder), 'mapgen-900-0-4')
+        self.assertTrue(os.path.exists(os.path.join(folder, 'tools', 'x.py')))
+        self.assertFalse(os.path.exists(os.path.join(folder, 'addons')))
+        with open(os.path.join(folder, 'local.settings.json')) as fh:
+            self.assertEqual(json.load(fh)['bot'], 'Bev')
+        self.assertEqual(work_root(folder), work_root(self.root))
+        self.assertEqual(self.git('-C', folder, 'rev-parse', 'HEAD'), self.git('rev-parse', 'origin/master'))
+
+    @property
+    def start_commit(self):
+        return self.git('rev-parse', 'master~1')
+
+
+class Start(unittest.TestCase):
+    def test_doctor_first_then_wait(self):
+        said = []
+        with mock.patch.object(subprocess, 'run', return_value=mock.Mock(returncode=1, stdout='ok: a\nmissing: the game\n', stderr='')), \
+                mock.patch.object(subprocess, 'Popen') as popen, self.assertRaisesRegex(S.Cannot, 'the game'):
+            S.start('900/0', '.', 'Bev', said.append)
+        popen.assert_not_called()
+        with mock.patch.object(subprocess, 'run', return_value=mock.Mock(returncode=0)), mock.patch.object(subprocess, 'Popen') as popen:
+            popen.return_value.__enter__.return_value = mock.Mock(stdout=['one\n'], returncode=0)
+            self.assertEqual(S.start('900/0', '.', 'Bev', said.append), 0)
+        self.assertEqual(popen.call_args[0][0][-4:], ['wait', '900/0', '--by', 'Bev'])
+        self.assertEqual(said, ['one'])
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -53,6 +53,8 @@ For a role, feedback ranks first, then the style guide, then the role guide. Fin
 | **mapgen** | everything from the game's data to a map's pull request. Its command is `mg` | the pipeline |
 | **run** | one map going through all phases, from setup to debrief | - |
 | **zone run** | the runs of all maps of a zone, then the zone review | - |
+| **regeneration ticket** | a GitHub issue that says a finished map's files changed on master, so that it needs to be generated again (SPEC 48). One for each map. `mg q` lists them | queue entry, queue issue |
+| **claim** | a coordinator takes a regeneration ticket, so that nobody else runs that map for it. `release` gives it back | assign |
 | **phase** | a part of a run: setup, surveyor, cartographer, decorator, reviewer, debrief | stage |
 | **setup** | only the first phase: mapgen reads the game's data. No session works in it | - |
 | **step** | one thing mg does itself inside a phase, such as compose or the floor step | stage |

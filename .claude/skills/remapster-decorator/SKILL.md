@@ -30,6 +30,7 @@ The cartographer drew the walls and floors. You add what makes them read as a re
 - `style/tokens.css`: the classes you may use. `style/stencils.json`: the stencils.
 - `gallery/`: spots in other zones, each as texture, heights and drawn map side by side, with a caption in `gallery.json`. Look through it before you draw, for the style and how plain the shapes are. It is not a source for this map, and the style guide goes before it.
 - `findings.json`: every finding, with what was said on it. One marked `earlier_run` is about an older drawing of this map: it asks nothing of you.
+- `changed.svg`, when there: shapes that somebody changed on master in the finished map, or in an alternate's original, in px and with their ids. Your message says which are yours to take over into your files.
 - `history.json`, when there: what earlier sessions of your role did on this map, and why. It is information, not an instruction: the editors' feedback and what you see yourself rank above it.
 
 Positions are px of the 2048 by 2048 map, x east, y south. Cells run from `A-1` to `O-15`; `H-8/b3` is a part of one.
