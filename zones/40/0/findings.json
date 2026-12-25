@@ -1,0 +1,104 @@
+{
+ "format": "remapster-findings/2",
+ "map": "40/0",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-25T03:53Z",
+   "reviewed": {
+    "decor.svg": "be73eeb2c53421de4834ec47dc3b180c70452840",
+    "drawing.svg": "680f9ff75355cd54dbb1774122739df39c1e9034",
+    "labels.json": "17e3949cf53a31b9a0523aa8b752c7e68ebd7e10",
+    "map.svg": "b6d08f574490e8e5b9a3b369508a2cb03be4b841"
+   },
+   "coverage": {
+    "J-4": "the far spit has its shore line, the landward side at half opacity as nobody reaches it; clean",
+    "J-5": "spit and mainland meet at one point at wall-52, the shore is closed; clean",
+    "G-6": "ways round both hills open, rocks and hills as the original; walkers' floor clean",
+    "F-5": "the tunnel fades out at the end of its data; clean",
+    "F-6": "places 3 and 5: in 3D the tunnel is open and the new rocks stand free beside its mouth, so the covered way and the spur are right; a short gap of the shore of rock between wall-2 and wall-17 (low); wall-10, wall-11 stand for low ledges as in the original; wall-62, wall-63 are rocks",
+    "K-5": "coast north and open sea; clean",
+    "J-6": "open floor to the wall and the beach edge; clean",
+    "K-6": "places 2 and 8: in 3D the cave is open to the beach and ends blind in rock at about y 779, so the covered way with a dashed closed end is right; coast clean",
+    "L-5": "north tip of the islet and open sea; clean",
+    "L-6": "two islets as on the game map, closed shores; nobody reaches them by land, as in the original",
+    "D-6": "the way's north side follows the game map; clean",
+    "D-7": "place 4: nothing closes the way in the heights, the game map draws it, so open and fading out without exit label is right",
+    "E-7": "the outpost building stands in this zone's texture too; its leader crosses its own building and one wall, which N-11 allows; road as on the game map",
+    "F-7": "road runs through the valley as on the game map, walls join; clean",
+    "G-7": "hills, rocks and road as the original; rock.13 touches the road's edge, the rock truly stands there; clean",
+    "H-6": "way north of the mountains open, walls joined; clean",
+    "I-6": "north wall unbroken and as on the game map; clean",
+    "H-7": "road and its branch south as on the game map; hill walls closed",
+    "I-7": "hillock arch ledge-13 north of a slope people can walk, allowed by H-03; road clean",
+    "H-8": "road clean; wall-12 and ledge-tf4a77 are short free ledges, the same in the original",
+    "I-8": "road ends before the southern gate as on the game map; hillock arch as the original; clean",
+    "J-7": "way down to the beach open between wall-t232c6 and wall-tdbaa9.1 as on the game map; wall-6, wall-7, wall-8 short ledges as the original",
+    "K-7": "beach cliff and shore join; Mighoya Dunes beside its beach on the sea, as in the original",
+    "J-8": "road clean; short ledges ledge-t0541c, ledge-td6f0b, ledge-t2136c end free where the slope can be walked, as the original",
+    "K-8": "headland coast and islet match data and game map; clean",
+    "E-8": "walls of the south-west basin join; clean",
+    "F-8": "narrow way between the hills and the headland open past the rocks; clean",
+    "E-9": "basin wall closed, short ledges as the original, one hill as on the game map; clean",
+    "F-9": "way runs down to the shore between its walls; west side of the headland clean",
+    "G-8": "narrow way under the mountain open, walls join; clean",
+    "G-9": "headland cliffs over the two beaches as on the game map; clean",
+    "H-9": "beach way open at the north between wall-tf6538 and wall-t3c306, as on the game map; the cliffs on both sides clean",
+    "J-9": "wall down to the headland joins; road bend clean",
+    "I-10": "landward end of the bay and its shore join; clean",
+    "J-10": "bay and its far coast at half opacity on the landward side, as the original; clean",
+    "I-9": "place 7: way drawn open and fading as data and game map have it; a low plank fence spans the gate at (1151,1105) in 3D, but the walkable floor runs on under it and the table does not list it, so no line is asked for; see the report",
+    "K-9": "road ends short of the lighthouse as on the game map; coast clean",
+    "L-9": "lighthouse drawn as the game map's peaked shape, its label beside it as in the original; clean",
+    "K-10": "shores meet at wall-53; clean",
+    "L-10": "islet as on the game map; clean",
+    "E-10": "the south-west spit as the game map has it, landward side at half opacity; clean",
+    "E-11": "spit's end closed; clean",
+    "F-10": "places 1 and 6: in 3D the rock is solid where the original's cave was; the cliff wall-tb4765 reaches the shore and the shore line runs through; islet and spit clean",
+    "G-10": "covered way under the headland joins both beaches as the sea-cave floor does; Khoonta Dunes just off its beach as in the original",
+    "H-10": "shore joins the bay's rim at wall-51; clean",
+    "H-11": "small spit closed; clean",
+    "I-11": "south headland's west coast unbroken; clean",
+    "J-11": "east coast and small spit join; clean",
+    "I-12": "coast clean, open sea",
+    "J-12": "southern tip as on the game map; clean"
+   },
+   "summary": "The map reads well and follows its original; all eight places where the game differs were checked against the heights and in 3D and are drawn rightly: the west sea cave gone, the east one blind, the new rocks beside the open tunnel, no exit labels. One small gap in the rock's line beside the tunnel mouth is left, a blemish."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "F-6/b1",
+   "box": [
+    752,
+    728,
+    766,
+    738
+   ],
+   "ids": [
+    "wall-2",
+    "wall-17"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The rock's line stops short of the tunnel's west side",
+   "text": "wall-2 ends at (755,734), and the tunnel's west side wall-17 ends at (762,735). Between them the floor's edge, by way of about (760,730), has no line for some 7 px, so floor and land meet bare beside the mouth. In the height map and in 3D this spot is solid rock, not an opening. Right: wall-2 goes on to the mouth's west corner, the end of wall-17, with the floor's edge along it, and the mouth itself between wall-17 and wall-16 stays open. The original has the same gap; it is raised as this is a listed place, where wall and floor were redrawn.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
