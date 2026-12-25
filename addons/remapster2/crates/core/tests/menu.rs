@@ -133,8 +133,11 @@ fn each_thing_has_its_own_entries_and_the_switches_are_always_there() {
         assert_eq!(p.icons().contains(&"open-map".to_string()), thing == WAY || thing == NOWHERE);
     }
     // Outside the grid there is no position to copy.
-    let corner = p.click([14.0, 200.0]).0;
-    assert!(matches!(corner[..], [Action::CentreOn(_)]), "{corner:?}");
+    let beside = p.click([-60.0, 200.0]).0;
+    assert!(matches!(beside[..], [Action::CentreOn(_)]), "{beside:?}");
+    // The strip with the numbers is no place of the map.
+    let at = p.screen([14.0, 200.0]);
+    assert!(!p.after(Action::CloseMenu).after(Action::OpenMenu(at)).is_open());
 }
 
 #[test]
