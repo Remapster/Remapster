@@ -346,5 +346,5 @@ Retail entities with an obvious icon that Remapster places in fewer zones than e
 5. `verdical_conflux_a`..`_f`: no retail conflux has a letter. Keep for future use or delete.
 6. `left`/`right` maw variants: the gatherer cannot choose; default to `left` and let the artist flip.
 7. New icons wanted? Porter Moogle, Ergon Locus, Runic Portal, Clamming Point, RoE/Unity/Trust NPCs.
-8. Whether to place `zone_*` markers from RID boxes automatically. The positions are exact; the numbering is not derivable. `tools/gatherers` now writes `zone` markers from the RID into `addons/remapster/metadata/generated/`. Owner, 2026-12-14: one-way direction (`zone_to`, `zone_from`) and the `zone_N` numbers stay editorial and hand-picked, and at merge the hand-placed position wins.
+8. Whether to place `zone_*` markers from RID boxes automatically. The positions are exact; the numbering is not derivable. `tools/gatherers` now writes `zone` markers from the RID into `zones/<zone>/exits.generated.json`. Owner, 2026-12-14: one-way direction (`zone_to`, `zone_from`) and the `zone_N` numbers stay editorial and hand-picked, and at merge the hand-placed position wins.
 9. Fix the labels listed under Mismatches.

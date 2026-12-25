@@ -1,0 +1,159 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-24",
+   "what": "extract cover passed (street 0.999, under-terrace 1.000; all floor 0.999); marked not floor, in none of these shares: 53.1 m.u.² of reached floor: street.ops[5] 31.9 (upper faces of the ceiling beams in sa515, no second storey); street.ops[6] 12.4 (upper faces of the ceiling beams in sa514); street.ops[7] 8.8 (tops of the beams and door frames over the corridor, floor at 6); street.ops[8] 2.4 (top of the door frame of the Captain's Chamber); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "fc1be7e51a9b52b0b1781205dbd5fc6a3fe4eebd",
+    "frame.json": "11ece193e7ee7407e358592e43965f534715f580",
+    "walkable.geojson": "a245f5f0c12b5eeec8b0d8caffc71578ee2630da"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "under-terrace-only-in-its-box",
+   "text": "Use the trim under-terrace only inside this box: it shows the hollow with the shop's shelves under the terrace's overhang (about x 265 to 274, y 236 to 240) and the ground under the rope bridge. Outside the box its cut follows the nearest target floor, so the Vault, the upper floors and the rooms are missing or torn there. Take everything else from the trim street.",
+   "applies_to": {
+    "box": [
+     262,
+     230,
+     290,
+     243
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "rope-bridge",
+   "text": "A rope bridge at 4.2 to 4.5 joins the two parts of the terrace. The ground at about 0 to 1.8 runs on under it to shop shelves in the north-east corner. The trim street shows the bridge, under-terrace the ground below. The game map draws the bridge too.",
+   "applies_to": {
+    "box": [
+     278,
+     232,
+     289,
+     244
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "room-515-one-storey",
+   "text": "The Buccaneers' Quarters (sa515) have one storey, at 6.3. The second one at 11.3 that the brief lists is the upper faces of the ceiling beams; the trim marks them as not floor. The things along the west wall are bunks with hammocks.",
+   "applies_to": {
+    "sub_area": 515
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "quay-north-strip",
+   "text": "The game map draws a pale strip of ground along the north side of the quay's water, going west from the way to the Vault. The models have it, at about 0, and the trim street shows it from about x 140 on, but the walkable data has no floor on it west of about x 208.",
+   "applies_to": {
+    "box": [
+     118,
+     244,
+     210,
+     251
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "raft-at-quay",
+   "text": "The object in the water at the edge of the wooden quay is a loaded raft (mesh ikada11), which nobody reaches. It is no floor of the quay. The game map does not draw it. The traced line round it is no wall.",
+   "applies_to": {
+    "box": [
+     248,
+     266,
+     255,
+     275
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "lookout-removed",
+   "text": "The cover lists a patch at 7.2 to 7.4 that no trim shows: the small lookout platform on a mast over the quay (mesh mihari007). Nobody reaches it, the game map does not draw it, and it would hide the quay's floor.",
+   "applies_to": {
+    "box": [
+     255,
+     275,
+     260,
+     281
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "wall-lines-to-check",
+   "text": "In the preview of the wall lines these are missing: both sides of the way to Sea Serpent Grotto and the east side of the cave before it (about x 250 to 270, y 292 to 310), the terrace's edge at its south end (about x 278 to 290, y 276 to 280), and the raised ground in the east of the Vault (about x 215 to 227, y 202 to 210). These are stray: a slanting line over solid rock between the Vault's south wall and the way to the quay (about x 214 to 222, y 230 to 238), and lines round crates in the Vault. The pictures show the true edges.",
+   "applies_to": {
+    "box": [
+     200,
+     180,
+     300,
+     312
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "fc1be7e51a9b52b0b1781205dbd5fc6a3fe4eebd",
+    "frame.json": "11ece193e7ee7407e358592e43965f534715f580",
+    "walkable.geojson": "a245f5f0c12b5eeec8b0d8caffc71578ee2630da"
+   },
+   "outputs": {
+    "trim.json": "5fd701ae30cde3b8c304e9c914dd0a5c25965a3f"
+   }
+  }
+ ]
+}

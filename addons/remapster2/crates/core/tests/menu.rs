@@ -70,7 +70,7 @@ impl Player {
         self.after(Action::OpenMenu(at));
         assert!(self.is_open());
         let all: Vec<_> = self.hits.choices.iter().map(|b| b.does).collect();
-        let (own, always) = all.split_at(all.len() - 8);
+        let (own, always) = all.split_at(all.len() - 9);
         (own.to_vec(), always.to_vec())
     }
 
@@ -115,7 +115,8 @@ fn sides(a: Area) -> [f32; 4] {
 #[test]
 fn each_thing_has_its_own_entries_and_the_switches_are_always_there() {
     let mut p = player();
-    let always: Vec<_> = Layer::ALL.into_iter().map(layer).chain([Action::ToggleRotate, Action::ToggleLock]).collect();
+    let always: Vec<_> =
+        Layer::ALL.into_iter().map(layer).chain([Action::ToggleRotate, Action::ToggleLock, Action::Settings]).collect();
     let (own, rest) = p.click(EMPTY);
     assert_eq!(rest, always);
     let [Action::CentreOn(at), Action::Copy(cell)] = own[..] else { panic!("{own:?}") };

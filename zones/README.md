@@ -3,9 +3,18 @@
 One directory per zone, with fixed file names, so tools and people find a zone's data without a lookup. mapgen's spec defines it: [docs/mapgen/SPEC.md](../docs/mapgen/SPEC.md), sections 4 and 5. Add new names here when a step starts writing them.
 
 ```
+zones/world.json             the tree of regions and the name of every zone (docs/zone-data.md, as the five below)
 zones/<zone>/                zone-wide files (npcs.json, icons.json: names reserved)
-  zone.json                  the zone's maps: the game's id, the name, Remapster's number and picture, or none; and the editors'
-                             marks, "same_as", "part_of", "empty" (SPEC 32; `mg zones` writes it and keeps what they wrote)
+  markers.json               what is placed by hand and is not an exit
+  exits.json                 the exits placed by hand, and where they lead
+  exits.generated.json       the exits tools/gatherers finds in the game's files; a new run replaces it
+  seen.json                  what the old addon's debug mode saw in the game
+  floors.json                the floor boxes made by hand
+  zone.json                  the zone's maps: the game's id, the level, name, Remapster's number and picture, or none; and the
+                             editors' marks, "same_as", "part_of", "empty" (SPEC 32; `mg zones` writes it and keeps what they wrote).
+                             "level" is the storey a map lies on, 0 the lowest. To correct one: `mg levels 9/2 --set 2`, or type the
+                             number and "level_by_hand": true, which no tool changes. Then `mg levels 9` numbers the zone's other maps
+                             to fit and names the maps that need `mg title` and `mg compose` (SPEC 43)
   review.json                the zone review's findings, in a zone with several maps (SPEC 33)
   reports/zone-reviewer.md   the zone reviewer's report: what it is unsure of, for the editors
   debrief.json               what got in the way of each run, one entry per run, for the people who keep mapgen going (SPEC 34)
@@ -32,10 +41,12 @@ zones/<zone>/<id>/           per-map files; <id> is the number the game gives th
   drawing.svg                the cartographer's drawing: 2048 px, pieces grouped by area (SPEC 25; older maps 512, by layer)
   labels.json                the decorator's labels (ornament entries; in px when it says "units": "px")
   ornaments.json             the map's labels and ornaments (docs/ornaments/format.md), for a map that has the file or settings.json
+  title.json                 the map's title: texts, size and place as `mg title` found them, and `by_hand`, which is the
+                             editors' and goes first (SPEC 43); map.svg has a title only by this file
   settings.json              the editors' settings for this map: params, hidden, seeds (tools/mapgen/params.py); few maps have one
   map.svg                    the composed map, committed after review
   map.png                    map.svg rendered by compose                not in git (rebuilt)
-  renders/map.webp           the composed map cropped to the drawing with its labels, 2048 px: the picture the pull requests
+  renders/map.webp           the composed map with the letters at its edges, 2048 px: the picture the pull requests
                              show (`mg picture`). Nothing else goes in this folder (SPEC 21)
 ```
 
@@ -59,4 +70,5 @@ Rules:
 - **Committed**: `zone.json`, `frame.json`, the geojsons, `trim.json`, the feedback, reports, status and findings files, the height maps, `drawing.svg`, `labels.json` and, after review, `map.svg` and its picture `renders/map.webp`. The steps write them deterministically (sorted keys, floats rounded to 3 places, the same WebP settings), so a rerun leaves no diff. Nothing here shows Spalose's art.
 - **Writes** go through a temporary file and a rename, so a file made read-only through a hardlink (the role's sandbox) can still be replaced. `tools/mapgen/imgio.py` reads and writes the images; `zone_dir()` in `tools/mapgen/bundle.py` is the one place that turns the map's number into its folder.
 - **Caches and runs.** Collision triangles, Recast spans, renders and the extraction go to the work root's `cache/<zone>/<id>/`; the roles' sandboxes, check output and run reports to its `runs/<zone>/<id>/`. Not here.
-- **What the addon loads stays with the addon:** `addons/remapster/metadata/zones` and `addons/remapster/img/maps`.
+- **Folders without a map.** A zone that mapgen draws nothing of has only the files of [docs/zone-data.md](../docs/zone-data.md), and no `zone.json`.
+- **The old addon** loads nothing from here. It has its own copy of the markers in `addons/remapster/metadata/zones`, which nobody edits any more, and its pictures in `addons/remapster/img/maps`.

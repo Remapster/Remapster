@@ -19,6 +19,7 @@ mod command;
 mod crowd;
 #[allow(unsafe_code)]
 mod d3d8;
+mod error_text;
 mod guard;
 #[allow(unsafe_code)]
 mod hooks;
@@ -34,6 +35,7 @@ mod parts {
 mod parts;
 mod people;
 mod present;
+mod report;
 #[cfg(feature = "standin")]
 #[allow(unsafe_code)]
 mod standin;

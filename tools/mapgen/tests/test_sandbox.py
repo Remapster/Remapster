@@ -500,9 +500,9 @@ class AgentInTests(Sandbox):
         """exits.json gives each zone name as its text, as compose names it, so svgq reads exits like any label."""
         repo = tempfile.mkdtemp()
         self.addCleanup(osys.rmtree, repo)
-        os.makedirs(os.path.join(repo, 'addons', 'remapster', 'metadata', 'zones'))
-        with open(os.path.join(repo, 'addons', 'remapster', 'metadata', 'zones', '100.json'), 'w') as fh:
-            fh.write('{ // West Ronfaure\n}\n')
+        os.makedirs(os.path.join(repo, 'zones'))
+        with open(os.path.join(repo, 'zones', 'world.json'), 'w') as fh:
+            fh.write('{"regions": [], "other": [{"zone": 100, "name": "West Ronfaure"}]}')
         doc = {'exits': [{'id': 'exit.zone_line:a', 'label': {'text': {'key': 'zone.name', 'args': {'zone': 100}}}},
                          {'id': 'exit.zone_line:b', 'label': {'text': {'key': 'zone.name', 'args': {'zone': 7}}}},
                          {'id': 'exit.residential:c', 'label': {'text': {'key': 'exit.residential'}}}]}

@@ -5,6 +5,13 @@ on:
     paths:
       - addons/remapster2/**
       - tools/addon/**
+      - tools/gatherers/**
+      - tools/zonedata.py
+      - zones/world.json
+      - zones/*/markers*.json
+      - zones/*/exits*.json
+      - zones/*/seen.json
+      - zones/*/floors.json
       - .github/workflows/remapster2.yml
 
 permissions:

@@ -163,7 +163,7 @@ AREA_LAYERS = ('interiors', 'context', 'water')   # closed shapes there are area
 # the class of each type or style, its font size and sub-line size in px, and the average glyph width in font sizes.
 LABEL_SIZE = {'zone_title': (38, None), 'nation': (52, None), 'exit': (42, 28), 'exit_city': (48, None),
               'area': (36, None), 'building': (34, None), 'region': (32, None), 'door': (26, None),
-              'water': (28, None), 'sea': (32, None), 'grid': (24, None)}
+              'water': (28, None), 'sea': (32, None), 'grid': (42, None)}
 STYLE_CLASS = {'label.exit': 'exit', 'label.exit.city': 'exit_city', 'label.exit.field': 'exit',
                'label.exit.residential': 'exit'}
 TYPE_CLASS = {'exit': 'exit', 'place': 'area', 'region': 'region', 'door': 'door', 'building': 'building',
@@ -1286,7 +1286,7 @@ def read_labels(path):
 
 
 ZONES = 'addons/remapster/metadata/zones'
-NAMES = 'tools/gatherers/zone_names.json'            # the names that are misspelled there, corrected
+NAMES = 'tools/gatherers/zone_names.json'            # the names that are misspelled or missing there
 _NAMES = {}
 
 

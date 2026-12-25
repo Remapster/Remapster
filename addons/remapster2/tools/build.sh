@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Builds the addon's DLL for Windower 4 and Ashita v4.
 #
-#   tools/build.sh           the DLL, in build/remapster2.dll
+#   tools/build.sh           the DLL, in build/remapster2.dll. With REMAPSTER_VERSION that is its version, as package.sh does it
 #   tools/build.sh test      the tests that need no Windows
 #   tools/build.sh standin   builds the stand-in game of tests/standin and runs the DLL in it, under Wine
 #
@@ -22,6 +22,13 @@ dll() {
   # 4099: Microsoft's libraries come without their debug information.
   local flags="-Ctarget-feature=+crt-static -Clink-arg=/ignore:4099"
   for lib in crt/lib/x86 sdk/lib/um/x86 sdk/lib/ucrt/x86; do flags+=" -Lnative=$XWIN_DIR/$lib"; done
+  # Panics name the file they come from. No folder of this computer goes into the DLL, nor the time of the build.
+  local crates sysroot
+  sysroot="$(rustc --print sysroot)"
+  flags+=" --remap-path-prefix=$sysroot=rust --remap-path-prefix=$PWD=remapster2 --remap-path-prefix=$folder=build"
+  cargo fetch --locked --target "$triple" >&2
+  for crates in "${CARGO_HOME:-$HOME/.cargo}"/registry/src/*; do flags+=" --remap-path-prefix=$crates=crates"; done
+  flags+=" -Cstrip=symbols -Clink-arg=/DEBUG:NONE -Clink-arg=/Brepro"
   CARGO_TARGET_I686_PC_WINDOWS_MSVC_LINKER=lld-link CARGO_TARGET_I686_PC_WINDOWS_MSVC_RUSTFLAGS="$flags" \
     cargo build --release --target "$triple" --target-dir "$folder" -p rm-game "$@" >&2
   echo "$folder/$triple/release/remapster2.dll"

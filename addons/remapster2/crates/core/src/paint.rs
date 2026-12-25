@@ -71,6 +71,11 @@ pub fn quad(list: &mut DrawList, clip: Rect, corners: [[f32; 2]; 4], paint: Pain
     }
 }
 
+/// A text inside SVG.
+pub fn escaped(text: &str) -> String {
+    text.replace('&', "&amp;").replace('<', "&lt;").replace('"', "&quot;")
+}
+
 /// Keeps the side of a convex shape where `inside` is not negative, and returns how many corners it has then.
 fn cut(shape: &mut [Point; 8], n: usize, inside: impl Fn(&Point) -> f32) -> usize {
     // Most of them need no cut, and the copy below costs more than all the rest.

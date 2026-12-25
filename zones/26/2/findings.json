@@ -1,0 +1,259 @@
+{
+ "format": "remapster-findings/2",
+ "map": "26/2",
+ "next_id": 5,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-24T19:39Z",
+   "reviewed": {
+    "decor.svg": "d9d5092c3b5a992e19ba7bc817669fa3a6a55069",
+    "drawing.svg": "b81f2a246375ce95506bb4a2a459c64c45e81103",
+    "labels.json": "5de64d1c29ee350c1971c8f2750c4dd777e55e1f",
+    "map.svg": "8ac94ae21ab4a82526f144e2c50976fa1d077745"
+   },
+   "coverage": {
+    "G-5": "northwest road follows the data, open and fading at its end, arrow beyond it",
+    "H-5": "cave walls and two pillars as on the game map, way open",
+    "G-6": "southwest road clean, open end, dashed sides fade out",
+    "H-6": "cave hall clean, all pillars of the game map there, the way south open",
+    "I-5": "northeast road clean, open and fading at its end",
+    "I-6": "southeast road clean, hall wall simple and as the data has it",
+    "J-6": "end of the southeast road fades out, arrow beyond it clear of all lines",
+    "F-7": "room behind _0q3 open at its door, hall outline clean",
+    "G-7": "room behind _0q2 open at its door; counters and shelves left out, as on the game map",
+    "F-8": "ledges on both sides of the pit, pillars as on the game map, room behind _0q4 open",
+    "G-8": "road to the ring hall clean, passage below dashed under the ramp",
+    "F-9": "walkway solid, tunnel under it dashed, channel and west plank bridge as on the game map",
+    "G-9": "pool, bank lines and east plank bridge right; the water fades into the east tunnel",
+    "F-10": "ledges on both sides of the pit, pillars there, room behind _0q5 open; the flat rock corner is meant",
+    "G-10": "road to the ring hall clean, passage below dashed under the ramp",
+    "E-8": "west end of the room behind _0q4, one clean outline",
+    "E-10": "west end of the room behind _0q5, one clean outline",
+    "F-11": "room behind _0q6 open at its door, south hall and its pillar clean",
+    "G-11": "room behind _0q7 open at its door, hall corner clean; the counters flagged as drops are furniture",
+    "H-7": "winding way south clean, open at both ends",
+    "I-7": "east side of the way south clean, gate _0q0 stands open in the narrow place",
+    "H-8": "ways open, gates walked through; one small jog where the northwest road meets the ring hall",
+    "I-8": "gate hall and ring wall clean; leader of Breakaway Bridge crosses the ring wall as on the game map",
+    "H-9": "ring hall, bridge and the ramp to 26/3 as on the game map; the ring is open to the ramp",
+    "I-9": "shaft and ring wall clean; no opening for the ways to 26/1, which agrees with the game map",
+    "H-10": "southwest road joins the ring hall, altar niche, low walls and steps right",
+    "I-10": "altar complete, leader ends on it and crosses only its niche wall"
+   },
+   "summary": "The map follows the game map closely and has true shapes: every way is open, all exits, pillars, bridges, the altar and all names are there and at the right place. Two blemishes remain: the lower way has the same tone as the walkway over it, and one small jog stands in a wall of the ring hall."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-24T19:53Z",
+   "reviewed": {
+    "decor.svg": "fadbb8827be894ae8ce2d0ad7995aab6c4526c3e",
+    "drawing.svg": "c8200fd2ddf515a1b5de977d40e0b377f580e017",
+    "labels.json": "5de64d1c29ee350c1971c8f2750c4dd777e55e1f",
+    "map.svg": "e90047ba1be3e8bb3ea5a53209a74aa90433910a"
+   },
+   "coverage": {
+    "G-7": "unchanged, room behind _0q2 open, hall clean",
+    "H-7": "unchanged, way south open and clean",
+    "I-7": "unchanged, east side of the way south clean",
+    "F-8": "unchanged lines; pit still darker than the halls beside it",
+    "G-8": "road clean, the passage below is now a shade darker than the ramp",
+    "H-8": "the jog is gone, one soft bend as on the game map; gate _0q0, _0qk, _0ql walked through, open",
+    "I-8": "unchanged, ring wall clean; leader of Breakaway Bridge crosses it as on the game map",
+    "F-9": "cave now darker than the walkway, lighter than its water; tunnel dashed under the walkway",
+    "G-9": "cave floor a shade darker, pool and banks right",
+    "H-9": "ring, bridge and ramp to 26/3 unchanged and open",
+    "I-9": "arch open, way up to 26/1 with its stairs fades out; tiny hook at its faded end",
+    "F-10": "halls plain, pit and passage darker, dashed walls right",
+    "G-10": "road clean, passage below a shade darker",
+    "H-10": "unchanged, southwest road and altar niche clean",
+    "I-10": "new piece of the ring's inner wall joins the bridge cleanly; altar unchanged"
+   },
+   "summary": "The ring hall now has its way up to map 26/1, open at the arch, with the plank stairs past it. The fishing cave is a shade darker than the walkway over it, and the jog in the ring hall's wall is gone. All ways are open; one tiny blemish at the faded end of the new way is left for compose."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "F-9/d2",
+   "box": [
+    786,
+    1080,
+    870,
+    1220
+   ],
+   "ids": [
+    "floor-10",
+    "floor-11"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The fishing cave has the same tone as the walkway 15 yalm above it",
+   "text": "The fishing cave and its two passages lie at about 11 to 13 yalm, the west walkway beside and over them at about 27. Both have the same plain tone in the finished map (234, 200, 131), so only the lines tell which is lower; a player may take the cave for floor on the walkway's level. H-01 wants lower floor darker. No heights are set: one step of tone is 15 yalm now, and the cave lies only about 11 below the main floor (23.48). Try the tone's lowest height nearer to the map, for example -6.5, the closest the 30 yalm minimum allows; a step is then 7.5 yalm and the cave should get a darker shade. Keep the main floor plain, and the cave lighter than its water (H-05). Also in: F-8, G-8, G-9, F-10, G-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Tone set to lowest -6.52, main floor 23.48, highest 113.48 (the minimum of 120 yalm in all asks for the high end). A step below the main floor is now 7.5 yalm. In the preview the fishing cave and its passages are one shade darker than the walkway, and the main floor is plain. The water is not drawn yet, so the cave against its water (H-05) could not be checked here. Floor above the main floor now has steps of 22.5 yalm instead of 15; nothing here lies high enough to change shade."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The cave and both passages are now (227, 194, 126) against (234, 200, 131) on the walkway: one soft shade darker, and clearly lighter than the water (189, 174, 120). Halls, ring and ramps keep the plain tone."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "H-8/b4",
+   "box": [
+    1010,
+    1056,
+    1044,
+    1074
+   ],
+   "ids": [
+    "wall-tbac63",
+    "wall-6"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "Small jog where the northwest road meets the ring hall",
+   "text": "wall-tbac63 ends in a square step, from (1016, 1062) straight down to (1016, 1069), where wall-6 begins. It is the post of the gate frame there, about 2 yalms, and the wall is natural rock beside it. The game map draws one soft bend, so the step reads as a kink. Right would be: wall-tbac63 runs on in a slant to about (1024, 1068) and meets wall-6 there, sharing the end point, with the floor's edge along it. The way itself is open and stays as wide.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The step is gone: wall-tbac63 slants on to (1024, 1068) and meets wall-6 there on the same point, with the floor's edge along it.",
+     "changed": [
+      "wall-tbac63",
+      "wall-6",
+      "floor-7"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-tbac63 slants to (1024, 1068) and meets wall-6 there; one soft bend as on the game map, and the way is as wide as before."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The wall is open at the arch, 15 px wide from (1125, 1209) to (1137, 1200), and the way past it is on context as floor-30. One difference from the finding: mg view of the whole zone shows the plank stairs turning north-east at the arch and climbing along the shaft's wall, so the way is drawn like that, to about y 1155, and not to the north-west. Its east side is the ring's own wall line. The rest of the inner edge stays closed.",
+     "changed": [
+      "wall-t812a6",
+      "wall-40",
+      "floor-30",
+      "floor-7"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The ring is open at the arch, about 15 px from (1125, 1209) to (1137, 1200), and the way past it has floor, sides and stairs and fades out. mg view of the whole zone shows the planks climbing north-east along the shaft's wall from this arch, so the cartographer's direction is right and the finding's north-west was not."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "I-9/b4",
+   "box": [
+    1118,
+    1190,
+    1142,
+    1214
+   ],
+   "ids": [
+    "wall-t812a6"
+   ],
+   "severity": "high",
+   "category": "wrong",
+   "title": "wall-t812a6 closes the passage to the stairs up to 26/1",
+   "text": "The stairs from 26/1 come down inside the shaft and reach the ring of this map through an open arch at about (1130, 1201), floor at 22 yalms on both sides. 26/1 draws the way out there, going south-east under its ring (its wall-3 and wall-4, from (1059, 1079) and (1071, 1068) on that map, which is (1123, 1207) and (1135, 1196) here). On this map wall-t812a6 runs across the arch without a gap, so a player on the ring sees no way up to 26/1. The walkable floor and the texture reach out through the arch between about (1123, 1205) and (1134, 1196), and mg view from (1140, 1208) at yaw 335 shows it open. The game map draws no gap here either, but both sides of a passage are open (E-01). Right: open the wall at the arch, about 15 px wide from (1123, 1206) to (1135, 1196), and draw a short way past it to the north-west with its floor, as the ramp to 26/3 has on the west side of the ring (floor-23). Leave the rest of the inner edge closed: its other arches have railings.",
+   "status": "fixed"
+  },
+  {
+   "id": "F004",
+   "role": "compose",
+   "cell": "I-9/b3",
+   "box": [
+    1132,
+    1152,
+    1144,
+    1160
+   ],
+   "ids": [
+    "wall-40"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "Faint hook at the faded end of the way up to 26/1",
+   "text": "In map.svg the ink of wall-40 goes on along the west side of the way past the passage (floor-30) and then turns east round its corner at (1136, 1155), for about 5 px along the open end. It is very faint, but shows as a small hook at zoom 10. In drawing.svg wall-40 itself ends at the arch, so compose makes this piece. Right: the side ends at the corner and fades to nothing, with no ink across the open end (E-02), as at the ramp to 26/3 on the west side.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

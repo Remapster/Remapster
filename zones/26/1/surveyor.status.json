@@ -1,0 +1,165 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-24",
+   "what": "extract cover passed (town 0.988, lower 0.996; all floor 0.991); marked not floor, in none of these shares: 155 m.u.² of reached floor: town.ops[1] 129.7 (beams, cupboard tops, gate heads and wall ledges in the halls and shops; the highest floor people walk on is at about 41); town.ops[2] 23.4 (ledge in the rock face over the shaft inside the ring, 6 yalms above the ring floor, no way up); lower.ops[1] 1.8 (tops of the timber frames in the low passage); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "4457990420ebe0bd15a6aa7fa281ee1c796e98d6",
+    "frame.json": "32a6b5fc1a94be90a4235c05c7154c0adf338f68",
+    "walkable.geojson": "8cfc0b9c2671afebbcffdfc0a3b82e2a9a420cce"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lower-way",
+   "text": "A ramp goes down in each hall (N and S) from about 34 to 25 yalms, turns west under the hall floor and leads to the low room in the middle. The hall floor lies over the way at the two corners, 12 yalms above it: take the way's walls there from the trim lower (dashed under the hall floor, F-07), the rest from town.",
+   "applies_to": {
+    "box": [
+     309,
+     205,
+     331,
+     307
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "lower-is-partial",
+   "text": "The trim lower is only for the two ramps, the way and the low room. What it shows of the halls and streets round them is cut off by the trim: take no wall from there. The street stubs that end straight at x 304 are such cuts.",
+   "applies_to": {
+    "box": [
+     304,
+     194,
+     331,
+     318
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "boulders",
+   "text": "The small rings the game map draws are boulders, two in the low room and two in each east hall. The trims cut their tops off 3 yalms over the floor; the feet stand, so they still show. The preview gives a line to only one of them (343, 298).",
+   "applies_to": {
+    "box": [
+     311,
+     212,
+     347,
+     302
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "shops",
+   "text": "Two shops the game map does not draw, each behind a door of an east hall: NE and S. Each has a wooden floor at 40 yalms and a lower part at 36; the wooden floor's edge lies over 7 square map units of the lower part, which stay hidden. Beams, cupboards and curtains there are no floor.",
+   "applies_to": {
+    "box": [
+     330,
+     208,
+     382,
+     337
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "door-stubs",
+   "text": "Short ways behind doors end after about 6 map units and lead nowhere in the data: at (310, 205), (338, 204), (354, 290), (310, 307), (378, 219), (363, 232) and (341, 333).",
+   "applies_to": {
+    "box": [
+     306,
+     200,
+     382,
+     337
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "shaft-ledge",
+   "text": "The narrow shape in the west of the shaft inside the ring is a ledge in the rock face, 6 yalms above the ring. I marked it as no floor, as I found no way up, though the data counts it as reached. A sliver of rock still shows in the picture: it is no floor.",
+   "applies_to": {
+    "box": [
+     238,
+     240,
+     249,
+     264
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "shaft-stairs",
+   "text": "Inside the ring a stair and rock ledges go down along the north and east side of the shaft, from about 36 to 22 yalms, and on to maps 26/2 and 26/3. The middle of the shaft has no floor on this map. White gaps between ring and stairs are the arches' footings, not openings in the floor.",
+   "applies_to": {
+    "box": [
+     246,
+     238,
+     276,
+     274
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "4457990420ebe0bd15a6aa7fa281ee1c796e98d6",
+    "frame.json": "32a6b5fc1a94be90a4235c05c7154c0adf338f68",
+    "walkable.geojson": "8cfc0b9c2671afebbcffdfc0a3b82e2a9a420cce"
+   },
+   "outputs": {
+    "trim.json": "1bc19518eb4c6154e4393062790c6498a1443152"
+   }
+  }
+ ]
+}

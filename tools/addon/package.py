@@ -1,0 +1,140 @@
+"""Builds what players install: a zip for each launcher, from one commit. Run it by addons/remapster2/tools/package.sh, which says what
+it needs."""
+import argparse
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import time
+import zipfile
+
+from . import leaks, licences, pack
+from .rules import Atlas, Stop
+
+REPO, SOURCE = leaks.REPO, leaks.SOURCE
+WORKSPACE = os.path.join(REPO, SOURCE)
+
+
+def git(*words):
+    return subprocess.run(['git', *words], cwd=REPO, capture_output=True, check=True).stdout
+
+
+def of_commit(commit, folder):
+    """{path below `folder`: contents}, from git and not from the disk."""
+    paths = [p for p in git('ls-tree', '-r', '-z', '--name-only', commit, f'{SOURCE}/{folder}/').decode().split('\0') if p]
+    return {p[len(SOURCE) + 1:]: git('cat-file', 'blob', f'{commit}:{p}') for p in paths}
+
+
+def build_dll(version):
+    env = {**os.environ, 'REMAPSTER_VERSION': version}
+    subprocess.run(['tools/build.sh'], cwd=WORKSPACE, env=env, check=True)
+    with open(os.path.join(WORKSPACE, 'build/remapster2.dll'), 'rb') as fh:
+        return fh.read()
+
+
+def build_maps():
+    """The map pack. All finished maps have to be in it."""
+    atlas = Atlas(REPO)
+    pack.check_frame(atlas)
+    maps = [m for m in pack.in_order(atlas) if os.path.exists(os.path.join(m.folder, 'map.svg'))]
+    with tempfile.TemporaryDirectory() as composed, tempfile.TemporaryDirectory() as out:
+        pack.compose(maps, composed)
+        files = pack.build(atlas, composed)
+        if missing := [m.key for m in maps if f'{m.zone}-{m.id}.svg' not in files]:
+            raise Stop(f'these finished maps do not compose: {", ".join(missing)}')
+        pack.write(files, out)
+        packed = {}
+        for name in os.listdir(out):
+            with open(os.path.join(out, name), 'rb') as fh:
+                packed[name] = fh.read()
+    return packed, len(maps)
+
+
+def lines_of_windows(text):
+    return text.replace('\r\n', '\n').replace('\n', '\r\n').encode()
+
+
+def contents(launcher, version, dll, maps, data, legal, install, lua):
+    """{path in the zip: contents}. It is unpacked over the folder of the launcher."""
+    folder = leaks.WINDOWER if launcher == 'windower' else leaks.ASHITA
+    files = {f'{folder}/{path}': b for path, b in data.items()}
+    files |= {f'{folder}/maps/{name}': b for name, b in maps.items()}
+    files |= {f'{folder}/licences/{name}': b for name, b in legal.items()}
+    text = install[f'install/{launcher}.txt'].decode()
+    if text.count('VERSION') != 1:
+        raise Stop(f'install/{launcher}.txt has to say VERSION once')
+    files['remapster2-install.txt'] = lines_of_windows(text.replace('VERSION', version.replace('+', ', ')))
+    if launcher == 'windower':
+        files[f'{folder}/remapster2.dll'] = dll
+        # Lua and the DLL have to be of the same package: after an update without a restart they are not, and then it says so.
+        marked, n = re.subn(r"(?m)^_addon\.version = '[\d.]+'.*$", f"_addon.version = '{version}'", lua.decode())
+        if n != 1:
+            raise Stop('remapster2.lua has no line with its version')
+        files[f'{folder}/remapster2.lua'] = marked.encode()
+    else:
+        files['plugins/remapster2.dll'] = dll
+    return files
+
+
+def write_zip(path, files, when):
+    """Says nothing but names, the time of the commit and the contents, and is the same each time."""
+    with zipfile.ZipFile(path, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+        for name in sorted(files):
+            info = zipfile.ZipInfo(name, when)
+            info.create_system, info.external_attr, info.compress_type = 0, leaks.ATTRIBUTES, zipfile.ZIP_DEFLATED
+            z.writestr(info, files[name], compresslevel=9)
+
+
+def clean_commit():
+    if changed := git('status', '--porcelain').decode():
+        raise Stop(f'only a clean checkout of a commit can be packed. Not committed:\n{changed}')
+    return git('rev-parse', 'HEAD').decode().strip()
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(prog='tools/package.sh', description='Builds the zips for Windower and Ashita from the commit that is checked out.')
+    p.add_argument('--out', default=os.path.join(REPO, 'build/packages'), help='the folder for them (default: build/packages)')
+    out = os.path.realpath(p.parse_args(argv).out)
+    commit = clean_commit()
+    with open(os.path.join(WORKSPACE, 'Cargo.toml'), encoding='utf-8') as fh:
+        number = re.search(r'(?m)^version = "([\d.]+)"', fh.read())[1]
+    version = f'{number}+{commit[:9]}'
+    when = time.gmtime(int(git('show', '-s', '--format=%ct', commit)))[:6]
+
+    data = of_commit(commit, 'data')
+    fonts = [(os.path.basename(p).removesuffix('-OFL.txt'), b.decode()) for p, b in data.items() if p.endswith('-OFL.txt')]
+    legal = {'LICENCES.txt': lines_of_windows(licences.collect(WORKSPACE, fonts)), 'rust-standard-library.html': licences.of_rust(WORKSPACE)}
+    dll = build_dll(version)
+    maps, count = build_maps()
+    lua = of_commit(commit, 'windower')['windower/remapster2.lua']
+
+    if clean_commit() != commit:
+        raise Stop('the checkout changed while it was built')
+
+    names, folders = leaks.about_this_computer()
+    known, find = leaks.committed(commit), leaks.finder(leaks.private(names, commit), folders)
+    os.makedirs(out, exist_ok=True)
+    print(f'Remapster {number}, commit {commit[:9]}, {count} maps')
+    # Both are good, or there is none: they get their names, and with that somebody who could pass them on, at the end.
+    with tempfile.TemporaryDirectory(dir=out) as folder:
+        said = []
+        for launcher in ('windower', 'ashita'):
+            files = contents(launcher, version, dll, maps, data, legal, of_commit(commit, 'install'), lua)
+            name = f'remapster2-{version.replace("+", "-")}-{launcher}.zip'
+            new = os.path.join(folder, name)
+            write_zip(new, files, when)
+            leaks.check(new, version, known, find)
+            size, whole = os.path.getsize(new), sum(map(len, files.values()))
+            said.append(f'{os.path.join(out, name)}: {size / 1e6:.1f} MB, {whole / 1e6:.1f} MB unpacked, {len(files)} files, '
+                        'nothing in them that must not leave')
+        for name in os.listdir(folder):
+            os.replace(os.path.join(folder, name), os.path.join(out, name))
+    print('\n'.join(said))
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except Stop as e:
+        sys.exit(f'No package: {e}')

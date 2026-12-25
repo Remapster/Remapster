@@ -30,7 +30,7 @@ class Marker:
     ref: str
     entity: dict = None
     dest_zone: int = None
-    dest_map: int = None
+    dest_map: int = None  # the game's number, None when it is not known
     map_id: int = None  # client map id when the source knows it
     extra: dict = field(default_factory=dict)
 
@@ -115,11 +115,8 @@ def _zoneline_marker(dest, group, atlas):
     x, north, height = (sum(p[i] for p in group) / n for i in range(3))
     pairs = [p[3] for p in group]
     ref = ', '.join(sorted(f'{b.id}->{t.zone}/{t.id}' for b, t in pairs))
-    dest_map = None
-    dz = atlas.zone(dest)
-    if len(dz.maps) > 1:  # the map the player lands on
-        t = pairs[0][1]
-        dest_map, _ = dz.choose_map(t.x, t.north, t.height)
+    t = pairs[0][1]
+    dest_map, _ = atlas.zone(dest).choose_map(t.x, t.north, t.height)  # the map the player lands on
     return Marker('zone', 'zonelines', (x, north, height), 'own', 'dat_rid', ref, dest_zone=dest, dest_map=dest_map)
 
 

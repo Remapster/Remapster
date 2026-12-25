@@ -1,0 +1,122 @@
+{
+ "format": "remapster-findings/2",
+ "map": "213/0",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-24T19:34Z",
+   "reviewed": {
+    "decor.svg": "68bd4f83f161891c661daa0af5b2e1cb74613f04",
+    "drawing.svg": "928194dd2aabb7e95e069abaf7e884bb89eca179",
+    "labels.json": "c2f1b953edb655010de58e4b2ba9c39bb191ba1f",
+    "map.svg": "a7fd3b4823bb0ae8b71173d38dce33128d985baa"
+   },
+   "coverage": {
+    "H-4": "north cave, its three pits and the hut match the texture; way south open",
+    "I-4": "east end of the north cave follows the rock",
+    "H-5": "north hall and the way to the north cave open; the short dead end behind its pit is at half opacity, as meant",
+    "I-5": "two pits by the east wall in place, wall follows the rock",
+    "F-5": "unreached northwest cave at half opacity above its cliff line, as meant",
+    "G-5": "only the end of the unreached dead end, half opacity",
+    "F-6": "corridor and round cave open, hut in place",
+    "G-6": "junction open to the great hall, walls join; pits in place",
+    "I-6": "both corridors open and join at the crossing; walls clean",
+    "J-5": "north end of the northeast tunnel open past its pit",
+    "J-6": "dead end behind its pit at half opacity, as meant; hut leaves the way open",
+    "H-6": "south wall of the north hall and the corridor west of it join cleanly",
+    "H-7": "great hall's east side and the way down to the middle cave open; pits in place",
+    "I-7": "way from the crossing to the east hall open; long pit leaves room on its south side; shell where the texture has it",
+    "J-7": "small dead end open past its pit on the north side; walls closed",
+    "F-7": "west side of the great hall follows the rock, two pits in place",
+    "G-7": "great hall open throughout; long pits where the texture has them, one close to the wall as in the data",
+    "F-8": "west tunnel open past the hut, walls clean",
+    "G-8": "way from the great hall to the west hall open; pits in place",
+    "F-9": "dead end south of the west tunnel open past its pit on the east side, narrow as in the data",
+    "G-9": "south edge of the west hall and the corridor east clean",
+    "H-8": "middle cave and its three ways open; pool in the west dead end reaches both walls",
+    "I-8": "way to the east pool open; pool in the round cave's north arm where the texture has it, floor goes on behind it",
+    "H-9": "south hall open to west, east and south; pits and hut in place",
+    "I-9": "southeast hall and the way to the round cave open; shell and pits as in the texture",
+    "J-8": "east loop open from the pool to the southeast hall",
+    "J-9": "tunnel ends at the cliff line, unreached cave beyond at half opacity, as meant",
+    "K-9": "east half of the unreached cave, half opacity, shape as in the texture",
+    "H-10": "entry tunnel open, walls along the floor; the rock slabs outside are rightly left out",
+    "H-11": "chamber on the entry tunnel follows the rock",
+    "G-11": "tunnel open at the zone line, way past it dashed and fading",
+    "G-12": "way out fades to nothing, arrow and label clear below it"
+   },
+   "summary": "The cave reads clearly and matches the texture map: every way the data and the game map have is open, walls join, and pools, pits, exit and label are in place. The spots nobody reaches are drawn at half opacity behind their cliff or pit. Two blemishes are left: light slivers inside the pits, and one floor tone for a cave that climbs about 40 yalms."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "H-9/c2",
+   "box": [
+    1025,
+    1128,
+    1045,
+    1150
+   ],
+   "ids": [
+    "pit.91",
+    "pit.87",
+    "pit.90",
+    "pit.92",
+    "pit.t26981",
+    "pit.54",
+    "pit.72",
+    "pit.80"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Pit fills stop short of their outline",
+   "text": "The brown fill of these pits stops short of the ledge line round it, mostly on one side, so a light sliver of floor shows inside the pit and the fill looks misplaced. Seen at zoom 4 in H-9 and I-9, for instance along the lower left of pit.87 and pit.91. Right: each fill runs out to the middle of its ledge line all round, so that the line covers its edge. Keep the ledges and the pits where they are. Also in: H-4, H-7, G-8. Look at the other pit fills for the same.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "G-11/d2",
+   "box": [
+    905,
+    1340,
+    1012,
+    1427
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The whole cave has one floor tone, though it climbs about 40 yalms",
+   "text": "Measured in map.svg, the middle of the floor has the same colour everywhere: the entry tunnel at about 21 yalm, the south hall at about 0, the great hall at about -5 and the crossing in I-6 at about -15. H-01 and H-02 ask for lighter high floor and darker low floor. mg tone shows no point set, and its default points run from -65 to 55 yalm, far wider than this cave (-17 to 24). Right: the entry tunnel a shade lighter and the northeast caves a shade darker than the halls, with the main floor plain. Try closer lowest and highest points with mg tone. If compose still gives one shade, say so in the reply; then it is not yours to fix.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

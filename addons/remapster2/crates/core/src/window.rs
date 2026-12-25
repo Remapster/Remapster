@@ -4,32 +4,20 @@ use crate::{
     full::Full,
     input::{Area, Button, Hits},
     pack::Zone,
-    sheet::{BAR, DIGITS_SIZE, DISC, Icon, KNOB, Pictures, Sheet, TOOL, WORDS_SIZE, Word, faint},
-    skin::Skin,
+    places::Places,
+    sheet::{Icon, Pictures, Sheet, faint},
+    skin::{self, Skin, Tint, Word},
     state::{Action, Cell, Hold, Layer, Layers, ViewKind},
     tiles::Reach,
     view::View,
     work::MapId,
 };
 
-// Sizes on a screen 1080 high.
-/// From the screen's edges.
-const MARGIN: f32 = 43.0;
-const HEADER: f32 = 50.0;
-const STRIP: f32 = 62.0;
-/// The dark band between the border's line and the map.
-const BAND: f32 = 6.0;
-/// From the map's edges to what lies on it.
-const INSET: f32 = 20.0;
-const TRACK: f32 = 122.0;
-/// Between the track and the middles of minus and plus.
-const BESIDE: f32 = 24.0;
-/// The map's part needs this width for the controls on it, on a screen 1080 high. Every screen that the game knows gives it more.
+/// The map's part needs this width, on a screen 1080 high, besides what the controls on it take. Every screen that the game knows
+/// gives it more.
 const LEAST: f32 = 420.0;
 /// And this height, in pixels of any screen.
 const LEAST_HIGH: f32 = 100.0;
-/// Between two switches of layers.
-const SWITCH_GAP: f32 = 7.0;
 /// The width of the grid's lines, in map units.
 const GRID_LINE: f32 = 0.5;
 
@@ -48,6 +36,14 @@ pub struct Window {
     gold: Argb,
     paper: Argb,
     grid: Argb,
+    sizes: skin::Window,
+    /// Of the notes, of the floors' numbers, and how strong the quieter of two texts is.
+    note: f32,
+    numbers: f32,
+    second: f32,
+    /// The header is below the map, and the strip at its right.
+    below: bool,
+    right: bool,
 }
 
 /// What the window shows besides the map.
@@ -66,38 +62,53 @@ pub struct Content<'a> {
 
 impl Window {
     /// `None` when the screen has no room for it.
-    pub fn new(skin: &Skin, screen: [u32; 2]) -> Option<Self> {
+    pub fn new(places: &Places, skin: &Skin, screen: [u32; 2]) -> Option<Self> {
         if !screen.iter().all(|s| (1..=16384).contains(s)) {
             return None;
         }
         let [w, h] = screen.map(|s| s as f32);
-        let scale = h / 1080.0;
+        let (scale, sizes, full) = (h / 1080.0, skin.window, &places.full);
         let px = |size: f32| (size * scale).round();
-        let all = inside(Rect { x: 0.0, y: 0.0, w, h }, [px(MARGIN); 4]);
-        let map = inside(all, [px(STRIP), px(HEADER + BAND), px(BAND), px(BAND)]);
-        if map.w < LEAST * scale || map.h < LEAST_HIGH {
+        let all = inside(Rect { x: 0.0, y: 0.0, w, h }, [px(full.margin); 4]);
+        let (band, header, strip) = (px(sizes.band), px(sizes.header + sizes.band), px(sizes.strip));
+        let [left, right] = if full.strip_right { [band, strip] } else { [strip, band] };
+        let [top, bottom] = if full.header_below { [band, header] } else { [header, band] };
+        let map = inside(all, [left, top, right, bottom]);
+
+        let (disc, gap, inset) = (px(sizes.disc), px(14.0), px(sizes.inset));
+        // From an end of the bar to the start of the line.
+        let end = sizes.bar / 2.0 + sizes.beside;
+        let bar = [px(sizes.track + 2.0 * end), px(sizes.bar)];
+        let needs = (bar[0] + gap + disc + 2.0 * inset).max(LEAST * scale);
+        if map.w < needs || map.h < LEAST_HIGH.max(disc.max(bar[1]) + 2.0 * inset) {
             return None;
         }
-        let (right, bottom) = (map.x + map.w - px(INSET), map.y + map.h - px(INSET));
-        let (disc, bar) = (px(DISC), [px(TRACK + 2.0 * (BESIDE + BAR / 2.0)), px(BAR)]);
-        let middle = bottom - (disc / 2.0).round();
-        let bar = Rect { x: right - bar[0], y: middle - (bar[1] / 2.0).round(), w: bar[0], h: bar[1] };
-        let gap = px(14.0);
+        // The bar is nearer to the side, and the disc beside it.
+        let (bar_x, disc_x) = if full.controls.x > 0 {
+            let x = map.x + map.w - inset - bar[0];
+            (x, x - gap - disc)
+        } else {
+            (map.x + inset, map.x + inset + bar[0] + gap)
+        };
+        let half = (disc / 2.0).round();
+        let middle = if full.controls.y > 0 { map.y + map.h - inset - half } else { map.y + inset + disc - half };
+        let bar = Rect { x: bar_x, y: middle - (bar[1] / 2.0).round(), w: bar[0], h: bar[1] };
         Some(Self {
             scale,
             all,
             map,
-            track: Rect {
-                x: bar.x + px(BAR / 2.0 + BESIDE),
-                y: middle,
-                w: bar.w - 2.0 * px(BAR / 2.0 + BESIDE),
-                h: 0.0,
-            },
-            disc: Rect { x: bar.x - gap - disc, y: bottom - disc, w: disc, h: disc },
+            track: Rect { x: bar.x + px(end), y: middle, w: bar.w - 2.0 * px(end), h: 0.0 },
+            disc: Rect { x: disc_x, y: middle + half - disc, w: disc, h: disc },
             bar,
-            gold: skin.colours.gold.premultiplied(),
-            paper: skin.colours.paper.premultiplied(),
-            grid: skin.colours.grid(),
+            gold: skin.colour(Tint::Gold).premultiplied(),
+            paper: skin.colour(Tint::Paper).premultiplied(),
+            grid: skin.colour(Tint::Grid).premultiplied(),
+            sizes,
+            note: skin.text.size.tips * scale,
+            numbers: skin.text.size.numbers * scale,
+            second: skin.text.size.second,
+            below: full.header_below,
+            right: full.strip_right,
         })
     }
 
@@ -111,7 +122,7 @@ impl Window {
     }
 
     pub fn knob_size(&self) -> f32 {
-        KNOB * self.scale
+        self.sizes.knob * self.scale
     }
 
     /// How far along the track a place is. Beyond its ends below 0 or above 1.
@@ -121,13 +132,32 @@ impl Window {
 
     /// Where the names start, on their base line, and where they have to end.
     pub fn title(&self) -> ([f32; 2], Rect) {
-        let start = [self.map.x + 26.0 * self.scale, self.header_middle() + 11.0 * self.scale];
-        let end = self.right_tools()[0] - TOOL * self.scale;
-        (start, Rect { x: start[0], y: self.all.y, w: (end - start[0]).max(0.0), h: self.map.y - self.all.y })
+        let start = [self.left() + 26.0 * self.scale, self.header_middle() + 11.0 * self.scale];
+        let end = self.right_tools()[0] - self.sizes.tool * self.scale;
+        let y = if self.below { self.map.y + self.map.h } else { self.all.y };
+        let h = if self.below { self.all.y + self.all.h - y } else { self.map.y - y };
+        (start, Rect { x: start[0], y, w: (end - start[0]).max(0.0), h })
+    }
+
+    /// How strong the map's name is beside the zone's.
+    pub fn second(&self) -> f32 {
+        self.second
+    }
+
+    /// Where the header's part with the way back ends.
+    fn left(&self) -> f32 {
+        self.all.x + (self.sizes.strip * self.scale).round()
     }
 
     fn header_middle(&self) -> f32 {
-        (self.all.y + (HEADER + 1.0) * self.scale / 2.0).round()
+        let middle = (self.sizes.header + 1.0) * self.scale / 2.0;
+        (if self.below { self.all.y + self.all.h - middle } else { self.all.y + middle }).round()
+    }
+
+    /// The middle of the strip.
+    fn strip(&self) -> f32 {
+        let (all, map) = (self.all, self.map);
+        (if self.right { map.x + map.w + all.x + all.w } else { all.x + map.x } / 2.0).round()
     }
 
     /// The middles of the pin and of the cross that closes, from left to right.
@@ -186,7 +216,8 @@ impl Window {
     /// Whether something small there could show on the map, at least a part of it.
     pub fn near_map(&self, at: [f32; 2]) -> bool {
         let [x, y] = [at[0] - self.map.middle()[0], at[1] - self.map.middle()[1]].map(f32::abs);
-        x < self.map.w / 2.0 + TOOL * self.scale && y < self.map.h / 2.0 + TOOL * self.scale
+        let more = self.sizes.tool * self.scale;
+        x < self.map.w / 2.0 + more && y < self.map.h / 2.0 + more
     }
 
     /// Whether nothing of the window lies over the map here.
@@ -213,20 +244,23 @@ impl Window {
         }
         let p = Pictures { list, clip: all, sheet };
         let mouse = content.mouse.filter(|_| !full.holding());
-        let mut c = Controls { p, tool: TOOL * s, mouse, hits, tip: None };
+        let mut c = Controls { p, sizes: &self.sizes, tool: self.sizes.tool * s, mouse, hits, tip: None };
 
-        let line = (1.5 * s).max(1.0).round();
-        let y = map.y - (BAND * s).round();
+        let line = self.line();
+        let band = (self.sizes.band * s).round();
+        let y = if self.below { bottom + band - line } else { map.y - band };
         c.p.fill(Rect { x: all.x + line, y, w: all.w - 2.0 * line, h: line }, self.gold);
         let thin = line.min((s).round().max(1.0));
-        c.p.fill(Rect { x: map.x - thin, y: map.y, w: thin, h: map.h }, faint(self.gold, 0.5));
+        let quiet = faint(self.gold, self.sizes.rule);
+        c.p.fill(Rect { x: if self.right { right } else { map.x - thin }, y: map.y, w: thin, h: map.h }, quiet);
 
         let middle = self.header_middle();
         let [pin, close] = self.right_tools();
-        let back = (all.x + map.x) / 2.0;
-        for x in [map.x, (pin + close) / 2.0] {
+        let left = self.left();
+        let back = (all.x + left) / 2.0;
+        for x in [left, (pin + close) / 2.0] {
             let half = (13.0 * s).round();
-            c.p.fill(Rect { x: x.round(), y: middle - half, w: thin, h: 2.0 * half }, faint(self.gold, 0.5));
+            c.p.fill(Rect { x: x.round(), y: middle - half, w: thin, h: 2.0 * half }, quiet);
         }
         c.tool(Icon::Back, [back.round(), middle], full.can_go_back().then_some(Action::Back), false, Word::Back);
         let word = if full.pinned() { Word::Unpin } else { Word::Pin };
@@ -243,7 +277,7 @@ impl Window {
             let half = [p.width(Word::NoMap) / 2.0 + 18.0 * s, 20.0 * s].map(f32::round);
             let at = [map.middle()[0].round(), y.round()];
             p.stretch(Icon::Tip, rect(Area { middle: at, half, round: false }), false, faint(WHITE, share));
-            p.word(Word::NoMap, at, WORDS_SIZE * s, faint(WHITE, share));
+            p.word(Word::NoMap, at, self.note, faint(WHITE, share));
         };
         if content.map.is_none() {
             note(&mut c.p, map.middle()[1], 1.0);
@@ -256,20 +290,25 @@ impl Window {
     /// Where the middle of a layer's switch is, by its number, and that of the line below it.
     fn switch(&self, n: usize) -> ([f32; 2], f32) {
         let px = |size: f32| (size * self.scale).round();
-        let (x, step) = (((self.all.x + self.map.x) / 2.0).round(), px(TOOL + SWITCH_GAP));
-        let y = self.map.y + px(8.0 + TOOL / 2.0) + n as f32 * step;
-        ([x, y], y + (step / 2.0).round())
+        let step = px(self.sizes.tool + self.sizes.gap);
+        let y = self.map.y + px(8.0 + self.sizes.tool / 2.0) + n as f32 * step;
+        ([self.strip(), y], y + (step / 2.0).round())
+    }
+
+    /// The thickness of the gold lines. 0 is none.
+    fn line(&self) -> f32 {
+        if self.sizes.line > 0.0 { (self.sizes.line * self.scale).max(1.0).round() } else { 0.0 }
     }
 
     /// A switch for each layer, one below the other from the top of the strip, with a thin line between two.
     fn layers(&self, c: &mut Controls, layers: Layers, thin: f32) {
         for (n, layer) in Layer::ALL.into_iter().enumerate() {
-            let ((icon, word), (middle, below)) = (Icon::of_layer(layer), self.switch(n));
+            let ([icon, _], word, (middle, below)) = (Icon::of_layer(layer), Word::of_layer(layer), self.switch(n));
             let on = layers.has(layer);
             c.tool(icon, middle, Some(Action::ToggleLayer(ViewKind::Full, layer)), on, word);
             let half = (13.0 * self.scale).round();
             let line = Rect { x: middle[0] - half, y: below, w: 2.0 * half, h: thin };
-            c.p.fill(line, faint(self.gold, 0.5));
+            c.p.fill(line, faint(self.gold, self.sizes.rule));
         }
     }
 
@@ -282,7 +321,7 @@ impl Window {
         let end = self.map.y + self.map.h - (10.0 * s).round();
         let start = self.switch(Layer::ALL.len() - 1).1 + (5.0 * s).round();
         let step = (c.tool + 5.0 * s).min((end - start) / count);
-        let x = ((self.all.x + self.map.x) / 2.0).round();
+        let x = self.strip();
         for (n, map) in floors.maps.keys().enumerate() {
             let id = MapId { zone, map: *map };
             let middle = [x, (end - (count - n as f32 - 0.5) * step).round()];
@@ -291,11 +330,11 @@ impl Window {
             c.p.icon(if chosen { Icon::Chosen } else { Icon::Floor }, middle, 0.0, WHITE);
             if !chosen {
                 if c.over(area) {
-                    c.p.icon(Icon::Chosen, middle, 0.0, faint(WHITE, 0.6));
+                    c.p.icon(Icon::Chosen, middle, 0.0, faint(WHITE, self.sizes.hover));
                 }
                 c.hits.buttons.push(Button { does: Action::Go(id), area });
             }
-            c.p.number(*map, middle, DIGITS_SIZE * s);
+            c.p.number(*map, middle, self.numbers);
             if content.home == Some(id) {
                 let corner = [middle[0] + 18.0 * s, middle[1] - 16.0 * s];
                 c.p.icon(Icon::Here, corner, 0.0, WHITE);
@@ -312,7 +351,7 @@ impl Window {
 
         c.p.stretch(Icon::Bar, bar, false, WHITE);
         c.hits.holds.push((Hold::Zoom, area(bar)));
-        let end = ((BAR / 2.0 + 1.0) * s).round();
+        let end = ((self.sizes.bar / 2.0 + 1.0) * s).round();
         for (icon, x, does) in
             [(Icon::Minus, bar.x + end, Action::ZoomOut), (Icon::Plus, bar.x + bar.w - end, Action::ZoomIn)]
         {
@@ -320,7 +359,7 @@ impl Window {
             c.p.icon(icon, [x, y], 0.0, faint(WHITE, if c.over(area) { 1.0 } else { 0.8 }));
             c.hits.buttons.push(Button { does, area });
         }
-        let line = (1.5 * s).max(1.0).round();
+        let line = self.line();
         let at = Rect { x: self.track.x, y: y - (line / 2.0).round(), w: self.track.w, h: line };
         let knob = self.knob(full.zoom_share());
         c.p.fill(at, faint(self.gold, 0.55));
@@ -331,24 +370,38 @@ impl Window {
     /// Beside the button under the mouse, last of all, so that it lies on everything.
     fn tip(&self, c: &mut Controls) {
         let Some((word, button)) = c.tip else { return };
-        let (s, all) = (self.scale, self.all);
-        let half = [c.p.width(word) / 2.0 + 11.0 * s, 15.0 * s].map(f32::round);
-        let away = c.tool / 2.0 + half[1] + 5.0 * s;
-        let y = if button[1] < self.map.y { button[1] + away } else { button[1] - away };
-        let edge = half[0] + 8.0 * s;
-        let mut middle = [button[0].clamp(all.x + edge, all.x + all.w - edge), y].map(f32::round);
-        if button[0] < self.map.x && button[1] > self.map.y {
+        let (s, all, map) = (self.scale, self.all, self.map);
+        let half = note_half(&c.p, word, s);
+        let beside_map = button[1] > map.y && button[1] < map.y + map.h;
+        let middle = if beside_map && !(map.x..map.x + map.w).contains(&button[0]) {
             // Beside the strip, as there is another button above.
-            middle = [button[0] + c.tool / 2.0 + 14.0 * s + half[0], button[1]].map(f32::round);
-        }
-        c.p.stretch(Icon::Tip, rect(Area { middle, half, round: false }), false, WHITE);
-        c.p.word(word, middle, WORDS_SIZE * s, WHITE);
+            let away = c.tool / 2.0 + 14.0 * s + half[0];
+            [button[0] + if self.right { -away } else { away }, button[1]]
+        } else {
+            let away = c.tool / 2.0 + half[1] + 5.0 * s;
+            let edge = half[0] + 8.0 * s;
+            // To where there is more room.
+            let up = button[1] > all.middle()[1];
+            [button[0].clamp(all.x + edge, all.x + all.w - edge), button[1] + if up { -away } else { away }]
+        };
+        note(&mut c.p, word, middle.map(f32::round), half, self.note);
     }
+}
+
+/// Half the width and height of a note with this word.
+pub fn note_half(p: &Pictures, word: Word, scale: f32) -> [f32; 2] {
+    [p.width(word) / 2.0 + 11.0 * scale, 15.0 * scale].map(f32::round)
+}
+
+pub fn note(p: &mut Pictures, word: Word, middle: [f32; 2], half: [f32; 2], size: f32) {
+    p.stretch(Icon::Tip, rect(Area { middle, half, round: false }), false, WHITE);
+    p.word(word, middle, size, WHITE);
 }
 
 /// Draws buttons and notes where they are.
 struct Controls<'a> {
     p: Pictures<'a>,
+    sizes: &'a skin::Window,
     tool: f32,
     mouse: Option<[f32; 2]>,
     hits: &'a mut Hits,
@@ -368,10 +421,10 @@ impl Controls<'_> {
         let over = does.is_some() && self.over(area);
         if on || over {
             let around = if icon == Icon::Centre { Icon::Ring } else { Icon::Chosen };
-            self.p.icon(around, middle, 0.0, faint(WHITE, if on { 1.0 } else { 0.6 }));
+            self.p.icon(around, middle, 0.0, faint(WHITE, if on { 1.0 } else { self.sizes.hover }));
         }
         let off = matches!(does, Some(Action::ToggleLayer(..))) && !on;
-        self.p.icon(icon, middle, 0.0, faint(WHITE, if does.is_some() && !off { 1.0 } else { 0.45 }));
+        self.p.icon(icon, middle, 0.0, faint(WHITE, if does.is_some() && !off { 1.0 } else { self.sizes.quiet }));
         if over {
             self.tip = Some((name, middle));
         }
@@ -379,11 +432,11 @@ impl Controls<'_> {
     }
 }
 
-fn area(r: Rect) -> Area {
+pub fn area(r: Rect) -> Area {
     Area { middle: r.middle(), half: [r.w / 2.0, r.h / 2.0], round: false }
 }
 
-fn rect(a: Area) -> Rect {
+pub fn rect(a: Area) -> Rect {
     let [x, y] = [0, 1].map(|i| a.middle[i] - a.half[i]);
     Rect { x, y, w: 2.0 * a.half[0], h: 2.0 * a.half[1] }
 }
@@ -415,10 +468,8 @@ fn without(r: Rect, over: Rect) -> Rect {
 mod tests {
     use super::*;
 
-    const SKIN: &str = include_str!("../../../data/skin.toml");
-
     fn window(screen: [u32; 2]) -> Option<Window> {
-        Window::new(&Skin::parse(SKIN).unwrap(), screen)
+        Window::new(&Places::standard(), &Skin::paper(), screen)
     }
 
     #[test]
@@ -433,6 +484,29 @@ mod tests {
         }
         for none in [[0, 0], [1080, 0], [16384, 1], [100, 100], [500, 1080], [u32::MAX, 1080]] {
             assert!(window(none).is_none(), "{none:?}");
+        }
+    }
+
+    #[test]
+    fn a_layout_puts_its_parts_on_other_sides() {
+        let usual = window([1920, 1080]).unwrap();
+        for (below, right, controls) in [(true, false, [-1, -1]), (false, true, [1, -1]), (true, true, [-1, 1])] {
+            let mut places = Places::standard();
+            places.full.header_below = below;
+            places.full.strip_right = right;
+            places.full.controls = crate::places::Edge { x: controls[0], y: controls[1] };
+            let w = Window::new(&places, &Skin::paper(), [1920, 1080]).unwrap();
+            assert_eq!([w.map.w, w.map.h], [usual.map.w, usual.map.h]);
+            for (part, around) in [(w.map, w.all), (w.disc, w.map), (w.bar, w.map), (w.track, w.bar)] {
+                assert!(part.w > 0.0 && part.and(around) == part, "{part:?} in {around:?}");
+            }
+            let both = w.disc.and(w.bar);
+            assert!(both.w * both.h == 0.0);
+            let ([x, y], clip) = w.title();
+            assert!(clip.and(w.map).h == 0.0 && y > clip.y && y < clip.y + clip.h && x < 300.0);
+            let map = w.map;
+            assert_eq!([w.header_middle() > map.y, w.strip() > map.x], [below, right]);
+            assert_eq!([w.bar.x > 900.0, w.bar.y > 500.0], controls.map(|c| c > 0));
         }
     }
 

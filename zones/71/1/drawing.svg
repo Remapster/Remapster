@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">
+<defs><style id="rm-tokens">
+.rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-room{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-water_edge{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.6}
+.rm-s-detail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-slope{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
+.rm-s-room_below{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:5 3}
+.rm-s-trail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.6;stroke-dasharray:5 3}
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+.rm-f-floor_field{fill:#eac883}
+</style></defs>
+<g id="arena" data-name="Arena">
+<path id="floor-1" class="rm-f-floor_built" data-layer="floor-L0" d="M947,947 L1101,947 L1101,1101 L947,1101 Z"/>
+</g>
+<g id="west-corridor" data-name="West corridor">
+<path id="floor-2" class="rm-f-floor_built" data-layer="floor-L0" d="M856,1013 L947,1013 L947,1035 L856,1035 Z"/>
+<path id="floor-4" class="rm-f-floor_built" data-layer="context" d="M816,1013 L856,1013 L856,1035 L816,1035 Z"/>
+<path id="wall-t813b1.1" class="rm-s-wall_built" data-layer="walls" d="M856,1013 L928,1013"/>
+<path id="wall-t813b1.2" class="rm-s-wall_built" data-layer="walls" d="M856,1035 L928,1035"/>
+<path id="wall-t813b1.3" class="rm-s-wall_built" data-layer="walls-hidden" d="M928,1013 L947,1013"/>
+<path id="wall-t813b1.4" class="rm-s-wall_built" data-layer="walls-hidden" d="M928,1035 L947,1035"/>
+</g>
+<g id="east-corridor" data-name="East corridor">
+<path id="floor-3" class="rm-f-floor_built" data-layer="floor-L0" d="M1101,1013 L1192,1013 L1192,1035 L1101,1035 Z"/>
+<path id="wall-t7e3e3.1" class="rm-s-wall_built" data-layer="walls" d="M1120,1013 L1192,1013 L1192,1035 L1120,1035"/>
+<path id="wall-t7e3e3.2" class="rm-s-wall_built" data-layer="walls-hidden" d="M1101,1013 L1120,1013"/>
+<path id="wall-t7e3e3.3" class="rm-s-wall_built" data-layer="walls-hidden" d="M1101,1035 L1120,1035"/>
+</g>
+<g id="rim" data-name="Gallery">
+<path id="floor-5" class="rm-f-floor_built" data-layer="floor-L1" d="M928,928 L1120,928 L1120,1120 L928,1120 Z M947,947 L947,1101 L1101,1101 L1101,947 Z"/>
+<path id="wall-ta79d1" class="rm-s-wall_built" data-layer="walls" d="M947,947 L1101,947 L1101,1101 L947,1101 Z"/>
+<path id="wall-t4143d" class="rm-s-wall_built" data-layer="walls" d="M928,928 L1120,928 L1120,1120 L928,1120 Z"/>
+</g>
+</svg>

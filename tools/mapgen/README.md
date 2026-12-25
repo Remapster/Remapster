@@ -75,6 +75,9 @@ Data and tools:
 | `./mg artifacts 246` | write the map's `mapgen-artifacts/` from a run that was over before runs did that themselves; commits nothing (SPEC 34) |
 | `./mg debrief 246` | ask the roles of a run that stopped and will not go on what got in their way, and close it (SPEC 34) |
 | `./mg compose 246 [--preview --role R]` | `map.svg` from the roles' files, with a warning when the addon could not draw it (SPEC 41); `--preview` from a sandbox, into its `preview/` |
+| `./mg title 246`, `./mg title 9`, `./mg title --finished [--dry]` | finds the place of the title on a map, on a zone's finished maps, or on every finished one, and writes `title.json`; compose the maps after it (SPEC 43). A run does it itself |
+| `./mg levels [9 ...] [--dry]` | works out which level each map of a zone lies on, 0 the lowest, writes it to `zone.json` and prints a table with the heights (SPEC 43). `./mg title` and a run do it for their zone |
+| `./mg levels 9/2 9/6 --set 2`, `./mg levels 9/2 --auto` | sets the level of these maps by hand, which nothing changes after that, and takes it back. It names the maps that need `title` and `compose` for it |
 | `./mg compose-addon 246 [--out DIR]` | what the addon draws the map from, out of `map.svg` alone: an SVG without pictures and a JSON with its labels, in the work root's `addon/`; commits nothing (SPEC 41) |
 | `./mg tone 246 [--lowest H] [--main H] [--highest H] [--clear]` | the heights the floor colours run between: show them, or set them in the cartographer's drawing (SPEC 23) |
 | `./mg check 246` | the report against the game map and SPEC 13's checks; it fails nothing, and a run no longer makes it by itself |

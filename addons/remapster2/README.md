@@ -11,8 +11,11 @@ A map addon for Windower 4 and Ashita v4. It draws the maps of [`zones/`](../../
 | `crates/game` | The DLL: Direct3D 8, the hooks, both launchers, the threads. The only part with unsafe code. |
 | `crates/preview` | Paints what the core wants drawn to a PNG, without the game. `rm-preview` alone lists its options, such as `--full` for the full map. |
 | `windower/` | The Windower addon that loads the DLL. |
-| `data/` | Layout and skin, icons, fonts. |
-| [`tools/addon/`](../../tools/addon/) | Builds the map pack. |
+| `data/` | Skins and layouts, and [`GUIDE.md`](data/GUIDE.md), which says how to change them. |
+| `tests/looks/` | A second skin and layout, for tests only. |
+| `install/` | What players read first: install, update, remove, what to send us. One text for each launcher. |
+| `tests/BY-HAND.md` | What only people can test: real Windows, a real gamepad, a weak graphics card. |
+| [`tools/addon/`](../../tools/addon/) | Builds the map pack and the packages for players. |
 
 ## Build and install
 
@@ -20,7 +23,12 @@ A map addon for Windower 4 and Ashita v4. It draws the maps of [`zones/`](../../
 tools/build.sh           # the DLL for both launchers, build/remapster2.dll
 tools/build.sh test      # the tests that need no Windows; pull requests run these
 tools/build.sh standin   # runs the DLL as both launchers in a small stand-in game, under Wine
+tools/package.sh         # what players install: a zip for each launcher, in build/packages of the repository
 ```
+
+To update, replace the DLL, the Lua file, `data/` and `maps/`. Leave the players' folder alone.
+
+Seven pictures of the whole look are compared with `crates/preview/tests/looks/`. After a change that is meant, look at the new ones and keep them with `KEEP=1 cargo test -p rm-preview --test looks`.
 
 The script says at its top what each needs. The maps come from [`tools/addon/`](../../tools/addon/README.md).
 
@@ -28,21 +36,35 @@ The script says at its top what each needs. The maps come from [`tools/addon/`](
 |---|---|---|
 | the DLL | `addons/remapster2/remapster2.dll`, next to `windower/remapster2.lua` | `plugins/remapster2.dll` |
 | `data/`, and the map pack as `maps/` | `addons/remapster2/` | `resources/remapster2/` |
+| what players change | `addons/remapster2/settings/` | `config/remapster2/` |
 | load it | `//lua load remapster2` | `/load remapster2` |
 | commands | `//rmap` lists them | `/rmap` |
+
+## Packages
+
+`tools/package.sh` takes the commit that is checked out, and stops when something is not committed. It publishes nothing. The version and the commit are in the name of the zip and in what `rmap version` says.
+
+- **Install and update are the same:** unpack over the launcher's folder. The zip has no file in the players' folder, and none of a skin or layout other than `paper` and `default`, so what players made stays.
+- **An update needs a restart of the game,** as the DLL stays loaded. On Windower the Lua file and the DLL compare their versions, commit included, and chat says so.
+- **Nothing leaves that must not:** [`tools/addon/leaks.py`](../../tools/addon/leaks.py) looks into both zips, the DLL too, and there is no zip when it finds something. A new kind of file has to be added there.
+- **Licences** come from the crates' own files, by [`tools/addon/licences.py`](../../tools/addon/licences.py). A crate without one that fits stops the build.
+
+## Errors
+
+After a panic, or an error that it cannot go on with, the map turns itself off. Chat has one line with the way to try again and the file to send: `error.log` in the players' folder. When the DLL cannot get into the game's drawing at all, chat says that a restart helps, and the error is in the file too. So are errors that cost only a few frames. Each entry has the time, the version, the launcher, the seconds since the start, the size of the picture, the number of the zone, the memory in use and the error, cut at its first quotation mark, as a name could follow. It never has names of characters or chat. It begins again at 64 KB (`game/src/report.rs`).
 
 ## Keys, commands and gamepad
 
 | | |
 |---|---|
 | Alt+M | opens and closes the full map |
-| Escape | closes the right-click menu; without one, the full map, unless it is pinned |
+| Escape | closes the right-click menu; without one, the settings or the edit mode; without those, the full map, unless it is pinned |
 | right click on the full map | opens a menu for what is under the mouse |
 | the gamepad's back button, only on Ashita | the same as Escape |
 
-The game does not get a key that did something here. While you type in chat, all keys are the game's, and so they are while the map cannot show: in a cutscene, between zones, under an open menu and after `hide`. `data/skin.toml` has the key that opens the map.
+The game does not get a key that did something here. While you type in chat, all keys are the game's, and so they are while the map cannot show: in a cutscene, between zones, under an open menu and after `hide`. The layout has the key that opens the map, `open` in `[full]`.
 
-On Windower the addon binds these keys, as `//bind` does: Alt+M while the full map can open or close, Escape while it would close the menu or the map. If you have bound one of them yourself, your bind is replaced and is gone afterwards. Name another key in `skin.toml` to keep it.
+On Windower the addon binds these keys, as `//bind` does: Alt+M while the full map can open or close, Escape while it would close the menu or the map. If you have bound one of them yourself, your bind is replaced and is gone afterwards. Name another key in the layout to keep it.
 
 | after `//rmap` or `/rmap` | |
 |---|---|
@@ -58,10 +80,20 @@ On Windower the addon binds these keys, as `//bind` does: Alt+M while the full m
 | `watch Leaping Lizzy` | puts a ring around the dots with that name, in capitals or not, with quotes or without |
 | `unwatch Leaping Lizzy`, `unwatch` | takes it away from that name, or from all of them |
 | `show`, `hide` | turns the map on and off |
-| `stats` | the time that the map takes on the game's drawing thread |
+| `settings` | opens and closes the settings |
+| `edit` | begins the edit mode, or ends it: drag the minimap or a button, pull a corner to resize |
+| `skin paper`, `layout default` | uses another skin or layout |
+| `share` | makes your changes the start for all characters, except whom you watch |
+| `reset`, `reset all` | undoes your changes; with `all` also those for all characters. The old file is kept beside the new one |
+| `version` | the version and commit of the map, and the launcher |
+| `stats` | the time that the map takes on the game's drawing thread, and the memory and handles that the whole game uses. Counting the memory takes a few milliseconds |
 | `pad 9` | only on Ashita, see below |
 
 An XInput gamepad needs no setup. Any other one sends its buttons as numbers, and the map takes button 9 for the back button. If yours has another number, say it: `/rmap pad 7`. Put that line into the script that Ashita runs at its start, after the one that loads the map, to keep it. Windower does not tell addons about gamepads, so there the full map opens and closes by key, mouse and command only.
+
+`/rmap` without anything behind it is also a command of the game, for its region map. On Ashita our plugin gets it first. On Windower the game keeps its own, as ours begins with two slashes.
+
+The map is away during an event: a talk, a question of the game, a cutscene. The launchers do not know all of them, so the DLL reads the flag that the game itself uses (`in_event` in `game/src/client.rs`). A shop is no event for the game, so the map stays (seen in the game; no test covers it).
 
 The DLL stays loaded until the game closes, also after an unload. To try a new build, restart the game.
 
@@ -76,7 +108,7 @@ The DLL stays loaded until the game closes, also after an unload. To try a new b
 
 The game's own memory says who is there, in the same way for both launchers. A character gets a dot only when the game shows it: `is_shown` in `game/src/people.rs` has each condition with its reason, and in doubt somebody is left out. If a new version of the game keeps its characters elsewhere, chat says so once and there are no dots.
 
-The switches at the left of the full map belong to the full map; `layer` has those of both. `[layers]` in `data/skin.toml` says what shows at the start. `core/tests/dots.rs` holds the rules of the table.
+The switches at the left of the full map belong to the full map; `layer` has those of both. `[layers]` in the layout says what shows at the start. `core/tests/dots.rs` holds the rules of the table.
 
 ## Right-click menu
 
@@ -90,7 +122,33 @@ The switches at the left of the full map belong to the full map; `layer` has tho
 
 A choice closes the menu, and so do Escape and a click beside it, which does nothing else. While it is open, every left or right click is the map's. Everywhere but on the open full map a right click stays the game's, on the minimap too.
 
-`[menu]` in `data/skin.toml` has the look, the entries and their order; `[menu.choices]` has the text and icon of each. `core/tests/menu.rs` holds the rules. The clipboard belongs to a short-lived thread of its own (`game/src/clipboard.rs`), and when another program holds it, nothing is copied.
+`[menu]` in the layout has the entries and their order; `[menu]` and `[words]` in the skin have the look and the texts. `core/tests/menu.rs` holds the rules. The clipboard belongs to a short-lived thread of its own (`game/src/clipboard.rs`), and when another program holds it, nothing is copied.
+
+## Skins, layouts and settings
+
+| | |
+|---|---|
+| `data/skins/<name>/` | how everything looks: `skin.toml`, `icons/`, `fonts/`. What a skin leaves out is as in `paper` |
+| `data/layouts/<name>.toml` | what there is on the screen, and where |
+| the players' folder | `<Character>.toml` has what that player changed, and only that; `default.toml` what goes for all characters |
+
+- **A change shows** within a second or two. The tile thread looks at the times of the files once a second.
+- **With a mistake** in a file the last good version stays, and chat names the file, the line and what to write. When the map starts there is no last good version, so then everything that is right counts.
+- **The settings are written** a second after a change, to a new file that replaces the old one. A file that somebody else changed meanwhile wins. One that cannot be read is never written over, and one with mistakes is copied first.
+- **An update** replaces `data/`, so your own skins and layouts need their own names, and a copy somewhere else.
+
+**The edit mode** is the only way to move the minimap and its buttons. It ends with "Done", Escape, a zone change, a menu of the game, the full map, a logout and an unload. If a mouse button is still down when the addon is unloaded, the game gets its release: there is nothing left of us that could keep it.
+
+What still is in code, and why:
+
+| | |
+|---|---|
+| how fast things glide, zoom and fade, and when a dot is too old to show | They depend on how often the game tells us something. |
+| which dots show, and 6 yalms for "higher up" | Rules of fairness, not of looks. No file can change what a watched name does. |
+| where names go when they are close to each other, their leaders or walls | One set of rules for 68 maps; a wrong number hides names. |
+| the maps, with their colours and the names' own style | They are in the maps' SVG files. |
+| a few distances in the header, the settings and the edit mode | They follow from the sizes of the text and icons, which the skin has. |
+| the file name of each icon, and the skin and layout to start with | The skin has to find them somehow. |
 
 ## Threads
 
@@ -99,34 +157,36 @@ A choice closes the menu, and so do Escape and a click beside it, which does not
 | the game's drawing thread | reads the characters and the target, runs the core, uploads finished tiles, draws | reads files, allocates in a quiet frame, waits |
 | the launcher's thread | hands over the newest `Snapshot`, answers mouse and key events, prints chat | draws, waits |
 | a thread for one copy | puts the position on the clipboard, then ends | is waited for |
+| a thread for one entry of the log | writes it, then ends | is waited for |
 | the tile thread, lowest priority | files, unpacking, resvg | touches Direct3D |
 
 The game moves its characters on the thread that draws, before it calls Present. So they are read in our hook on Present, where none can change or go away. Windower runs Lua on a thread of its own, which must not read them.
 
-The threads share nothing but the slots of `core/src/swap.rs`, whose locks are only ever tried.
+The threads share nothing but the slots of `core/src/swap.rs`, whose locks are only ever tried. After a quick reload of the addon, the new tile thread waits until the old one has written the settings.
 
 ## How the parts fit
 
 ```rust
 // core, on the drawing thread
-Core::new(skin: &str) -> Result<Core, String>          // the text of data/skin.toml; an error names the line
-core.done(Done)                                        // what the tile thread finished
+Core::new() -> Core                                    // shows nothing before `Done::Files`
+core.done(Done)                                        // what the tile thread finished: the files, too
+core.says() -> Option<String>                          // for chat, after an action
 core.act(Action)
 core.crowd(&Crowd)                                     // each new list of the characters that the game shows, before `frame`
 core.device_lost()                                     // every texture is gone: ask for all of it again
 core.frame(seconds: f64, screen: [u32; 2], &Snapshot, &mut DrawList)
 core.wanted() -> Option<Wanted>                        // only when it changed
 core.hits(&mut Hits) -> bool                           // where the buttons are; true and written only when it changed
-core.full_key() -> Option<Chord>                       // opens and closes the full map; asked once, at the start
 core.on_top(&Snapshot) -> bool                         // over the game's interface or under it; asked before each `frame`
 
 // core, on the launcher's thread: answers at once from the last `Hits`
 Mouse::default().event(&Hits, MouseEvent) -> Answer    // { used: bool, action: Option<Action> }
-Keyboard::default().event(&Hits, opens: Option<Chord>, taken: bool, KeyEvent) -> Answer    // Ashita only; also a gamepad's back button
+Keyboard::default().event(&Hits, taken: bool, KeyEvent) -> Answer    // Ashita only; also a gamepad's back button
 
 // raster, on the tile thread
-Worker::new(Folders { maps, data }) -> Worker
+Worker::new(Folders { maps, data, settings }) -> Worker
 worker.step(&Wanted, spare: &mut dyn FnMut() -> Vec<u8>) -> Option<Done>   // one piece of work; None: nothing to do
+worker.finish(&Wanted)                                 // the last step: writes the settings
 ```
 
 For developers, `rmap who` lists the characters on your map that the core got from the game: index, kind, group, distance, map and name, ten at a time. `rmap who 11` goes on from the eleventh. It says nothing about who was left out, on another floor or hidden.

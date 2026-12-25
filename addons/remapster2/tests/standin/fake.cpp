@@ -27,6 +27,7 @@ EXPORT void lua_pushlstring(FakeLua* l, const char* s, size_t n) {
 }
 EXPORT void lua_pushboolean(FakeLua* l, int b) { Value& v = push(l); v.kind = Value::Bool; v.number = b; }
 EXPORT int lua_toboolean(FakeLua* l, int i) { Value& v = at(l, i); return v.kind != Value::Nil && (v.kind != Value::Bool || v.number); }
+EXPORT int lua_isnumber(FakeLua* l, int i) { return at(l, i).kind == Value::Number; }
 EXPORT double lua_tonumber(FakeLua* l, int i) { Value& v = at(l, i); return v.kind == Value::Number ? v.number : 0; }
 EXPORT const char* lua_tolstring(FakeLua* l, int i, size_t* n) {
     Value& v = at(l, i);
@@ -80,6 +81,44 @@ EXPORT __declspec(naked) void ask_for_map() {
     __asm { push edi }
     __asm { call map_at }
 }
+
+// The time: the game's own clock, and how far the server is ahead of it. The weather: 16 bits. The second function and the code
+// that reads the weather never run.
+extern "C" {
+__declspec(dllexport) unsigned ahead;
+__declspec(dllexport) unsigned short weather;
+unsigned __cdecl game_clock() { return 1000; }
+}
+__asm__(R"(
+    .text
+    .byte 0xE8
+    .long _game_clock - . - 4
+    .byte 0x03, 0x05
+    .long _ahead
+    .byte 0xC3, 0x90, 0x90, 0x90, 0x90, 0x83, 0xEC, 0x08, 0xE8, 0x00, 0x00, 0x00, 0x00, 0xC3
+    .byte 0x66, 0xA1
+    .long _weather
+    .byte 0x66, 0x3D, 0x04, 0x00, 0x72, 0x7E, 0x66, 0x3D, 0x14, 0x00, 0x73, 0x78, 0xC3
+)");
+
+// Whether an event of the character's own runs: a flag, a script, and two numbers that agree. Nothing runs this code.
+extern "C" {
+__declspec(dllexport) BYTE event_flag;
+__declspec(dllexport) void* event_script;
+__declspec(dllexport) unsigned short event_number[2];
+}
+__asm__(R"(
+    .text
+    .byte 0xA0
+    .long _event_flag
+    .byte 0x84, 0xC0, 0x74, 0x1A, 0xA1
+    .long _event_script
+    .byte 0x85, 0xC0, 0x74, 0x11, 0x66, 0xA1
+    .long _event_number
+    .byte 0x66, 0x3B, 0x05
+    .long _event_number + 2
+    .byte 0x0F, 0x94, 0xC0, 0xC3, 0x32, 0xC0, 0xC3
+)");
 
 // The characters: the player's index, the table and the target object, where the game's code says. Nothing runs this code. It is
 // written in bytes so that every distance has four of them.

@@ -1,0 +1,391 @@
+{
+ "format": "remapster-findings/2",
+ "map": "237/0",
+ "next_id": 7,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-24T20:22Z",
+   "reviewed": {
+    "decor.svg": "96822c1f52e63af273f7add9ed9d493756bf2a54",
+    "drawing.svg": "0803f56501573a52c508cf1b1bbc6b2e323e79c5",
+    "labels.json": "5d536a3620539ea33aff3f110749f75584b2ad0a",
+    "map.svg": "fefdfcc3ac401683b0374e53a8d91450a4ca5a00"
+   },
+   "coverage": {
+    "E-7": "Blacksmiths' Guild in place, its part under the ring dashed; the hull's west curve shows its corners",
+    "F-7": "guild door _6l1 open, pipe circle and hall wall join; leader dot lies in the guild",
+    "E-8": "ring wall, gallery edge and furnace rings match game map and heights; hull faceted",
+    "F-8": "three arches open as the handoff says, furnace whole; Cid's Lab label stands in the hall, not in the lab",
+    "G-7": "Cermet Refinery and Gunpowder Room outlines as on the game map, leaders end inside; pipe wall joins",
+    "H-7": "corridor end past the exit open at the data's end; deck corner double wall right",
+    "G-8": "both ways onto the lab's platform are hard to see, and a bare patch north of the lab's door has no line; lifts and sunken room right",
+    "H-8": "exit corridor dashed under the deck, stairs faint, banner walls and cannon as on the game map",
+    "I-7": "both northern consulates gold, wall walk between them right; wall under the circle shows beside its line in the south",
+    "J-7": "wall walk and stairs up to the deck match; polygon wall shows beside the President's Office circle",
+    "I-8": "open deck plain, consulate steps open to it, cannon's rounded end as on the game map",
+    "J-8": "President's Office gold with its west stairs between two parapets; label fits inside",
+    "K-7": "Cannonry gold circle too small: a bare ring of floor between it and its front walls",
+    "L-7": "gun ports and the outer wall's bend as on the game map, leader straight to the name",
+    "K-8": "deck east of the President's Office plain, circle smooth here",
+    "L-8": "both lines of the east wall walk run straight, nothing else here",
+    "E-9": "south room under the ring in place, dashed where the ring covers it; hull faceted here too",
+    "F-9": "door _6l0 open under the block, south hall wall and pipe circle join",
+    "G-9": "Darksteel Forge and Craftsmen's Eatery match the ground and upper trims, doors open, leaders end inside",
+    "H-9": "corridor's south end open, arrow starts past it, Bastok Markets clear of everything",
+    "I-9": "San d'Oria consulate and Aide's Office gold, steps open, leaders end inside; wall under the circles shows beside their lines",
+    "J-9": "wall walk's bend and south stairs up to the deck as on the game map",
+    "K-9": "southern Cannonry has the same too small circle, its front walls stand loose",
+    "L-9": "gun ports, wall bend and leader right, nothing else here"
+   },
+   "summary": "A clear map, close to the game map: every hall, room, name and the exit is there and can be reached. The two Cannonries are drawn too small for the walls round them, and the ways onto the platform before Cid's Lab are hard to see. The rest are blemishes."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-24T20:28Z",
+   "reviewed": {
+    "decor.svg": "d718dc7644d31fa97d516bc7d9bf963f2cdf0c5b",
+    "drawing.svg": "12765cc31b36ed2174ee95f26252d23241d02f26",
+    "labels.json": "9764bf3ab41c97d6639a6c2e13b394d39f453959",
+    "map.svg": "96879d3964275cab661cd935fb10df86a18c3429"
+   },
+   "coverage": {
+    "E-7": "unchanged and right, only the hull's curve still shows corners",
+    "F-7": "unchanged: guild door open, pipe circle and hall wall join",
+    "E-8": "unchanged: ring and furnace right, hull still cornered",
+    "F-8": "Cid's Lab now in stronger type, clear of the arches and easy to read",
+    "G-7": "unchanged: Cermet Refinery and Gunpowder Room right",
+    "H-7": "no floor corner shows beside the Windurst consulate any more; corridor open at its end",
+    "G-8": "both ways onto the lab's platform now read as open, the lab's west wall runs from wall to wall",
+    "H-8": "unchanged: exit corridor dashed under the deck, stairs and cannon right",
+    "I-7": "consulates' outlines now clean and round, no floor on the paper",
+    "J-7": "circle and President's Office edge clean, stairs up to the deck unchanged",
+    "I-8": "open deck, consulate steps and cannon unchanged and right",
+    "J-8": "President's Office edge clean, west stairs still join it",
+    "K-7": "Cannonry now as large as the tower, deck walls and ramp sides run into the gold as on the game map",
+    "L-7": "gun ports start at the new edge, outer wall meets the gold, leader right",
+    "K-8": "unchanged: deck east of the President's Office plain",
+    "L-8": "unchanged: both lines of the wall walk straight",
+    "E-9": "unchanged: south room under the ring right, hull still cornered",
+    "F-9": "unchanged: door _6l0 open, south hall wall joins the pipe circle",
+    "G-9": "unchanged: Darksteel Forge and Craftsmen's Eatery right",
+    "H-9": "San d'Oria consulate's edge clean, corridor end open, arrow and exit name right",
+    "I-9": "both southern consulates' outlines clean, steps and leaders right",
+    "J-9": "circle and President's Office edge clean, wall walk and south stairs right",
+    "K-9": "southern Cannonry now as large as the tower, walls and ramp sides meet it",
+    "L-9": "gun ports and outer wall meet the new edge, leader right"
+   },
+   "summary": "A clear map, close to the game map, on which every place can be reached and read. All faults for the cartographer and the decorator are put right and nothing new came with it. Only the hull's cornered curve is left, a blemish for compose."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "K-7/d3",
+   "box": [
+    1420,
+    878,
+    1484,
+    942
+   ],
+   "ids": [
+    "cannonry-north",
+    "cannonry-south",
+    "gunports-north",
+    "gunports-south"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The Cannonry circles are smaller than the towers",
+   "text": "The gold circles have a radius of 23 px, which is only the room inside. In the upper texture the tower with its wall reaches about 29 px from (1452,909), east to x 1481. On the game map the two deck walls and the ramp's side walls run into the gold circle. Here a bare ring of floor lies between the gold and wall-tcece9 and wall-t8b6a5, so these walls stand loose and bent beside it. Right: a radius of about 29 px round (1452,909) and (1452,1139), so that the gold meets the front walls and covers the bends beside it, with the gun ports starting at the new edge. Also in: L-7, K-9, L-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Both circles now have a radius of 31 px. The bends of the walls beside them lie 29.5 to 30.4 px from the centres, so 29 px would have left them showing; at 31 the gold covers the bends, and the deck walls and the ramp's sides run into it. The gun ports start at the new edge.",
+     "changed": [
+      "cannonry-north",
+      "cannonry-south",
+      "gunports-north",
+      "gunports-south"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both circles meet the deck walls, the ramp's sides and the gun ports, and cover the loose bends. 31 px instead of 29 is right, as the bends lie up to 30.4 px out."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "G-8/b2",
+   "box": [
+    886,
+    992,
+    906,
+    1056
+   ],
+   "ids": [
+    "wall-te8c28",
+    "wall-t6506a",
+    "wall-t24464",
+    "wall-tfa76e.1",
+    "wall-t833e9.1"
+   ],
+   "severity": "medium",
+   "category": "readability",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The ways onto the platform before Cid's Lab look shut",
+   "text": "The platform at 10 yalms before door _6l5 is entered from the walkways through two openings, x 892 to 900, at y 998 and y 1050 (upper texture and heights: a threshold there). They are the only ways to the lab. On the map each gap is about 5 px between the thick line ends, and the dashed wall of the hall below, at x 898, puts a dash right in it, so both read as closed. Right: both openings clearly open at their full 8 px between the line ends, and no dash of wall-tfa76e.1 or wall-t833e9.1 inside them; leave out that short piece of the lower wall there.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "In 3D both are open doorways. The line ends are moved back, so that about 8.5 px show open between them. The lower wall is left out between y 990 and 1005, and between y 1043 and 1058, so no dash lies in or beside either opening.",
+     "changed": [
+      "wall-te8c28",
+      "wall-t6506a",
+      "wall-t24464",
+      "wall-tfa76e",
+      "wall-t833e9"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both openings show about 9 px clear between the line ends, with no dash in them, so they read as ways in."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "G-8/c2",
+   "box": [
+    908,
+    997,
+    922,
+    1016
+   ],
+   "ids": [
+    "floor-13",
+    "floor-29",
+    "wall-t24464"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "No line at the platform's east edge north of the lab's door",
+   "text": "Between (910,998) and (910,1014) the platform's floor-13 ends against a small bare patch with no line. In the heights the floor stops there, and the game map draws the lab's west wall on up to the north wall. Right: a wall line from (910,1014) to the wall at y 998. In the south the same edge from (910,1040) to (910,1050) has no line either.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The lab's west wall runs on from (910,1014) to the wall at y 998, and from (910,1040) to the wall at y 1050.",
+     "changed": [
+      "wall-t7e6fa",
+      "wall-t238ee"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The lab's west wall now runs to the wall at y 998 and to the one at y 1050; the bare patch is closed off."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "cartographer",
+   "cell": "I-7/b4",
+   "box": [
+    1058,
+    878,
+    1246,
+    966
+   ],
+   "ids": [
+    "wall-t01064",
+    "wall-t69ed0",
+    "wall-t46f47",
+    "floor-15",
+    "floor-17"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "Walls and floor corners show outside the consulates' circles",
+   "text": "The many-sided walls under the four gold circles stick out beside the round line on the deck's side, so it looks thick and lumpy, and the corners of the floor show as light triangles on the paper on the far side. Right: only the round line shows. Bring these floors' corners and the wall points beside the circles in to about 39 px from the centres; keep the short walls beside the steps. Also in: H-7, J-7, H-9, I-9, J-9 (wall-ta2d8c, wall-t07939, wall-tc43eb, floor-16, floor-18), and in J-7, J-8 and J-9 wall-td65b0 and wall-t3765a beside the President's Office, 87 px round (1344,1024).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The corners of the four floors and the wall points beside the circles are now about 39 px from the centres; the short walls beside the steps stay. The walls beside the President's Office are about 83 px from its centre, inside the 87 px circle. The gold is not in this sandbox, so this is checked by measure and over the game map, not under the gold itself.",
+     "changed": [
+      "floor-15",
+      "floor-16",
+      "floor-17",
+      "floor-18",
+      "wall-t01064",
+      "wall-t69ed0",
+      "wall-t46f47",
+      "wall-ta2d8c",
+      "wall-t07939",
+      "wall-tc43eb",
+      "wall-td65b0",
+      "wall-t3765a",
+      "wall-11",
+      "wall-12"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Only the round line shows at all four consulates and at the President's Office; no floor lies on the paper and the walls by the steps still join."
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "decorator",
+   "cell": "F-8/d2",
+   "box": [
+    762,
+    993,
+    836,
+    1060
+   ],
+   "ids": [
+    "room.cid"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "Cid's Lab has the faintest lettering of all rooms",
+   "text": "The label has the type door, 26 px at half strength, while every other room has 34 px. It is the one name on the map that is easily missed. The place in the hall is fine, as the game map's own place would need a leader through the furnace. Right: the type region, as for the President's Office, if it fits between the arches and the lab's rounded wall with 3 px to spare; otherwise say so and it can stay.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The label now has the type region, 32 px, as the President's Office. It fits in the hall between the arches and the lifts with 3 px to spare; the leader enters the lab by its door.",
+     "changed": [
+      "room.cid"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The name is in the type region, stands clear of the arches and the lifts, and reads as well as the President's Office."
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "role": "compose",
+   "cell": "E-8/a2",
+   "box": [
+    592,
+    890,
+    730,
+    1156
+   ],
+   "ids": [
+    "hull"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The hull's round end comes out with corners",
+   "text": "decor.svg draws the west end of hull as two smooth arcs. In map.svg the path has become about sixteen straight pieces, and the corners show even at normal size. The circles and furnace-ring stay smooth. Right: keep the arcs, or cut them into many more pieces. Also in: E-7, E-9, F-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The hull's west end still has the same corners in map.svg, while decor.svg has smooth arcs. It waits for compose."
+    }
+   ]
+  }
+ ]
+}

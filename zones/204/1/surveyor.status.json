@@ -1,0 +1,218 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-24",
+   "what": "extract cover passed (halls 0.993; all floor 0.984); marked not floor, in none of these shares: 484.3 m.u.² of reached floor: halls.ops[2] 334 (ledges, arch tops and pillar feet on the walls, over 3 yalms above the floor at 16 (west and middle): nobody can get onto them); halls.ops[3] 20 (ledges, arch tops and pillar feet on the walls, over 3 yalms above the floor at 16 (north hall): nobody can get onto them); halls.ops[4] 22.3 (ledges, arch tops and pillar feet on the walls, over 3 yalms above the floor at 16 (room and corridors in the south): nobody can get onto them); halls.ops[5] 8.8 (ledges, arch tops and pillar feet on the walls, over 3 yalms above the floor at 16 (dead end in the south): nobody can get onto them); halls.ops[6] 88.2 (ledges, arch tops and pillar feet on the walls, over 3 yalms above the floor at 24 (eastern halls): nobody can get onto them); halls.ops[7] 13.7 (ledges, arch tops and pillar feet on the walls, over 3 yalms above the floor at 24 (first hall): nobody can get onto them); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "2b33b7cd0d0262a8428fd052d2ca4235d93d6e1b",
+    "frame.json": "7f5506260aaddb5c6c0cef74d58ffde405d5992c",
+    "walkable.geojson": "286e2c0999cb16908e519cf0992f4f8604253f7f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-trim",
+   "text": "One trim, halls, shows the whole map. Level 1 in the data is no storey: apart from the two stairs in the eastern rooms it is ledges, arch tops and pillar feet on the walls and the top of the fountain, 2 to 6 yalms over the floor. Draw no upper floor or bridge for them. That goes for the pieces the brief lists as level 1, except P13 and P14.",
+   "applies_to": {
+    "box": [
+     160,
+     180,
+     372,
+     395
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "stairs-north-east",
+   "text": "P14 is the top of the stairs from the room (floor 24) up to the exit corridor (floor 28.5). The narrow red strips in the cover are the room's floor inside the stair block, which nobody can reach. The game map draws the stairs as a small slot in the round room.",
+   "applies_to": {
+    "box": [
+     334,
+     205,
+     342,
+     211
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "stairs-south-east",
+   "text": "P13, the same stairs in the southern of the two rooms.",
+   "applies_to": {
+    "box": [
+     334,
+     285,
+     342,
+     291
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "ramp-lines",
+   "text": "The preview has few or broken wall lines along the ramps between the heights 16, 24 and 32. The corridor goes on there with a wall on both sides: take its edge from the picture. The other ramps are at (273-287, 181-192), (277-289, 256-267), (289-304, 308-315), (210-220, 320-331) and (181-188, 352-368).",
+   "applies_to": {
+    "box": [
+     280,
+     244,
+     296,
+     252
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "wall-teeth",
+   "text": "The even teeth along corridors and round halls are ribs and niches of the leaning walls. The game map draws the corridors with plain sides.",
+   "applies_to": {
+    "box": [
+     160,
+     180,
+     372,
+     395
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "sunken-arms",
+   "text": "Eight short arms at the corners of the halls lie about 4 yalms under the floor, very dark in the picture. The data has them as floor that is not joined to the rest, each with a small patch of water. The game map fills seven of them green, as water. The eighth, here, is in the data but not on the game map.",
+   "applies_to": {
+    "box": [
+     196,
+     212,
+     205,
+     221
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "fountain",
+   "text": "The fountain of the great hall: a ring with four points and a small spout in the middle, kept in the trim. The game map draws it with a green ring. The brief lists no water here.",
+   "applies_to": {
+    "box": [
+     243,
+     243,
+     253,
+     253
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "small-rooms",
+   "text": "Twelve small rooms behind doors, in three groups of four, here and at (178-190, 265-279) and (242-254, 281-295). Their door arches are cut away; the door widths are in the brief.",
+   "applies_to": {
+    "box": [
+     213,
+     258,
+     223,
+     270
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "exit-corridors",
+   "text": "The data has corridors past the eastern rooms to the exits, here, at (343-370, 287-301) and at (347-367, 244-253). The game map stops at the stair rooms and shows only a notch at the middle one. They are walkable floor of this map and stay in the trim.",
+   "applies_to": {
+    "box": [
+     343,
+     199,
+     363,
+     210
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trim removes ceilings, the upper leaning walls, pillars and door arches. I found no shape the game map draws that is missing from the trim.",
+   "applies_to": {
+    "box": [
+     160,
+     180,
+     372,
+     395
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "2b33b7cd0d0262a8428fd052d2ca4235d93d6e1b",
+    "frame.json": "7f5506260aaddb5c6c0cef74d58ffde405d5992c",
+    "walkable.geojson": "286e2c0999cb16908e519cf0992f4f8604253f7f"
+   },
+   "outputs": {
+    "trim.json": "83041c9a7d0a06af29fad81d7c88f352480e631f"
+   }
+  }
+ ]
+}

@@ -8,7 +8,7 @@ from collections import Counter
 from .rules import Stop
 
 TABLE = 'addons/remapster2/data/markers.toml'
-ICONS = 'addons/remapster2/data/icons'
+ICONS = 'addons/remapster2/data/skins/paper/icons'
 LAYERS = ('travel', 'shops')
 # The ordinary ways to another map. As an exit one needs no entry: the map draws exit.svg. Any other marker of these kinds is the
 # far end of a way that goes only here, or one whose target nobody wrote down.
@@ -21,7 +21,7 @@ LEFT_OUT = {kind: why for why, kinds in {
     # martello: a post in Abyssea that players keep in repair
     'quests and mechanisms': 'afflictor geyser lever lost_article martello mute questionmarks seed_afterglow seed_fragment',
     'services that are neither travel nor a shop': 'colosseum field_manual gobbiebox grounds_tome inn moogle_nomad pit synergyfurnace',
-    # It gives a geomancer spells; the old files spell it in two ways.
+    # It gives a geomancer spells; the files spell it in two ways.
     'gives spells, takes nobody anywhere': 'geomagnetic_reservoir geomantic_reservoir',
     # From somewhere else: a player who stands here has nothing to look for.
     'only the spot where a warp ends': 'unity_arrival voidwatch_arrival',
@@ -50,7 +50,7 @@ class Kinds:
                 raise Stop(f'{TABLE}: [{key}] is also in the list of kinds that stay out')
 
     def of_marker(self, zone, marker):
-        """The kind that an old marker of the zone has in the pack, None when the map leaves it out."""
+        """The kind that a marker of the zone has in the pack, None when the map leaves it out."""
         entry, what = self.find(zone, marker)
         if not entry:
             self.left[marker['marker'], what] += 1
@@ -71,7 +71,7 @@ class Kinds:
         kind = marker['marker']
         family = re.sub(r'_(\d+|[a-z])$', '_N', kind)
         n = kind[len(family) - 1:] if family != kind else ''
-        # An old marker with a layer of its own is something else than its kind says.
+        # A marker with a layer of its own is something else than its kind says.
         if marker.get('layer', LAYERS[0]) not in LAYERS:
             return None, f'"{marker.get("tooltip")}", its own layer is {marker["layer"]}'
         here = [k for k, e in self.table.items() if e.get('marker') in (kind, family) and zone in e['zones']]

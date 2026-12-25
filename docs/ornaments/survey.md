@@ -70,6 +70,7 @@ Burnt, torn border or a clean straight one with a thin dark frame. 380 torn, 57 
 #### Grid
 
 Lettered frame A-O across, 1-15 down, on all four sides, and faint cell lines over the whole map. 32-unit cells (128 px) from a 16-unit margin, the same as Remapster's coordinate readout. Every map.
+The game's own maps have the letters on the same four sides, in the strip outside the grid, with capitals 6 units high (230, 104, 151, 240, 26 and 9 looked at, 2026-12-24). They also have a narrow bar of dark and light half cells between the letters and the grid, and go on with the cell lines through the strip. Generated maps have the letters and the bar, not the lines through the strip (SPEC 44).
 **auto** (`furniture.grid`). The runtime margins draw the same border strips again when panning, so the two must share a style.
 
 #### Title banner
@@ -84,7 +85,7 @@ A scroll ribbon with the zone name in capitals. Multi-map zones add a second, pa
 
 ![floor stack](../../assets/examples/ornaments/floor-stack.jpg)
 
-A column of flat diamonds to the right of the banner, one per level, the current one dark. 95 maps in 18 zones: Castle Oztroja and Oztroja [S], the Delkfutt's Towers, Palborough Mines, Castle Zvahl, Tavnazian Safehold, Pso'Xja, Temenos, Dynamis - Tavnazia, Ra'Kaznar. 1 to 7 levels. Example: 151_1 (1590, 340), 4 levels, bottom one dark. Castle Oztroja has 7 maps but shows 4 levels, so a level is a vertical storey, not a map.
+A column of flat diamonds to the right of the banner, one per level, the current one dark. 95 maps in 18 zones: Castle Oztroja and Oztroja [S], the Delkfutt's Towers, Palborough Mines, Castle Zvahl, Tavnazian Safehold, Pso'Xja, Temenos, Dynamis - Tavnazia, Ra'Kaznar. 1 to 7 levels. Example: 151_1 (1590, 340), 5 levels, the second from the bottom dark (corrected 2026-12-24; it said 4, bottom one dark). Castle Oztroja has 7 maps but shows 5 levels, so a level is a vertical storey, not a map.
 **partial** (`furniture.floor_stack`): the collision mesh gives each map's floor height, so a generator can propose the order and count; whether a zone gets a stack, and how maps group into levels, is the artist's call.
 
 #### Compass rose
@@ -315,7 +316,7 @@ For the artist:
 2. Colours: the theme palette is measured off the art. Are there exact values (ink, light italic, field-exit red, residential blue) per parchment style?
 3. Can the compass, banner ribbons, floor diamonds, crests, legend frames, arrows and stamps be delivered as SVG symbols, so the generated maps reuse the drawn shapes?
 4. Exit label colours in towns: red for fields and dungeons, dark for other town zones, blue for the Residential Area. Is that the rule, and do fields ever use red?
-5. Floor stack: what counts as a level? Oztroja map 1 shows 4 levels for 7 maps; Pso'Xja map 5 shows 2.
+5. Floor stack: what counts as a level? Answered 2026-12-24: a storey by height, so Oztroja has 5 for its 7 maps, and an editor corrects a map's level in `zone.json` (mapgen's SPEC 43). Pso'Xja map 5 shows 2 on the hand-drawn map; the heights give 4.
 6. Floor names ("First Floor", "Upper Floor", "Lily Tower"): is there a source list, or should they be written per map?
 7. Compass and banner placement: any rule beyond "a free corner", for example always bottom-right unless the map is there?
 8. Which decorative elements should a generated map get automatically: terrain stamps by terrain type, scenery mountains outside the map, context ghosts? Or are those always hand-placed?

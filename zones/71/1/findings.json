@@ -1,0 +1,512 @@
+{
+ "format": "remapster-findings/2",
+ "map": "71/1",
+ "next_id": 10,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-24T19:38Z",
+   "reviewed": {
+    "decor.svg": "3df84e61ac87c6c9b1c7d55f61fd43dc1b639d92",
+    "drawing.svg": "f2d39a34d6ee6cff19f62ede10fcfd42588309a2",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "f33501526542fe0133040eb5e659c57281730187"
+   },
+   "coverage": {
+    "G-7": "north-west corner of the rim: both squares join cleanly and lie on the data",
+    "H-7": "north rim and three stands, closed boxes with paper inside, at the right places; shallower than on the game map for a good reason (the awnings are walked under); a hair-thin light border shows round the paper fill",
+    "G-8": "west corridor, gate jambs of true width (lint's stubs wall-1 and wall-2 are meant); closed at the west end as in the models and on the game map; the game map's exit name is missing",
+    "H-8": "plain, even arena floor with the four fire stands at their places",
+    "I-7": "north-east corner of the rim: clean joins, on the data",
+    "I-8": "east corridor and gate as in the data, door _jz4 open at its true width (stubs wall-3 and wall-4 are its jambs); the closed end is a shut double door in the models, though the game map leaves it open: T-06 closes it",
+    "G-9": "south-west corner of the rim: clean joins, on the data",
+    "H-9": "south rim and its three stands, same drawing as in the north; the same hair-thin light border round the paper fill",
+    "I-9": "south-east corner of the rim: clean joins, on the data"
+   },
+   "summary": "The arena, its rim, the two corridors, the six stands and the four fire stands are all there, at their true places, with clean joins and even floor. Open for the editors: the game map names an exit to Aht Urhgan Whitegate at the west corridor, which the data does not have and the map leaves out. Otherwise one small blemish in the stands."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-24T19:56Z",
+   "reviewed": {
+    "decor.svg": "cc5e61fd352467da588db9b9e100c9498180f840",
+    "drawing.svg": "37b4affa4a22cc23e5cfdebe6803338857155118",
+    "labels.json": "0932a0357a708d8f184cad0f38b5a914d2c30585",
+    "map.svg": "486d124a02fe291a95a575863145424fc26f4dc7"
+   },
+   "coverage": {
+    "E-8": "exit label Aht Urhgan / Whitegate, spelled and broken as on the game map, clear of every line",
+    "F-8": "the arrow points west and starts just past the end of the drawn way, clear of the label and the walls",
+    "G-7": "north-west corner of the gallery, now laid floor between two unbroken squares, clean joins",
+    "H-7": "gallery floor and the arena's wall run on unbroken behind the three stands, which have thin brown outlines and paper fill; the outline ends lie on top of the dark wall",
+    "G-8": "west end open, the way past it fades out with dashed sides; both gallery edges cross the corridor, its sides dashed below",
+    "H-8": "even arena floor, the four fire stands at their places, the fronts of the stands clear",
+    "I-7": "north-east corner of the gallery, laid floor, both edges join cleanly",
+    "I-8": "gallery runs on over the east corridor, its sides dashed below; closed at the shut double door. doors finds no line at _jz4 because the way is fully open there: the jambs, about 1 yalm, lie under the gallery",
+    "G-9": "south-west corner of the gallery, laid floor, both edges join cleanly",
+    "H-9": "gallery and arena wall run on behind the three stands; the ends of the thin stand outlines lie on top of the dark wall, as in the north",
+    "I-9": "south-east corner of the gallery, laid floor, both edges join cleanly"
+   },
+   "summary": "The map now shows the way out: the west end is open, the way past it fades out, and the label with its arrow stands beside it. The gallery is laid floor all the way round and runs on over both corridors, and the stands are drawn as decoration. Two blemishes are left: the ends of the stand outlines lie on the arena's wall, and the drop from the gallery has no shadow."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "data",
+   "cell": "G-8/a3",
+   "box": [
+    848,
+    1005,
+    864,
+    1043
+   ],
+   "ids": [
+    "wall-t813b1"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The game map's exit to Aht Urhgan Whitegate is not on the map",
+   "text": "The game map prints 'Aht Urhgan Whitegate' with an arrow pointing west beside the west corridor (about x 380 to 820, y 950 to 1090). The brief lists no exit, the data has no zone line there, and in the models a shut double door closes the corridor. The roles therefore followed T-06: no exit, so no opening and no exit label. That is right as far as the data goes, but a player who knows the game map will miss the name. For the editors to decide: does this count as an exit? If so, the exit is added to the data, the west end (wall-t813b1) opens, and the label with its arrow goes where the game map prints it. If not, the map is right as it is.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The zone review settled it: it counts as an exit. The west end is open, and the name and the arrow are on the map."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "H-7/a4",
+   "box": [
+    963,
+    945,
+    1085,
+    957
+   ],
+   "ids": [
+    "stand-nw",
+    "stand-n",
+    "stand-ne",
+    "stand-sw",
+    "stand-s",
+    "stand-se"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The paper fill of the six stands stops short of their outlines",
+   "text": "Inside each stand a border of lighter floor, about 0.5 px wide, shows between the paper fill and the wall lines. The fill of stand-nw runs from x 967 to 991 and y 949 to 953, while the inner edges of its walls are at x 966.5 and 991.5, y 948.5 and 953.5. Right is a fill that ends under the lines, for instance at their middle: x 965 to 993, y 947 to 955 for stand-nw, and the same for the other five. The outlines stay as they are. Also in: H-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The six fills now run up to their own outline on three sides and under the arena's wall on the fourth, so no lighter border shows. The wall outlines you name are gone from the floorplan (F006); the new shape is that of F007.",
+     "changed": [
+      "stand-nw",
+      "stand-n",
+      "stand-ne",
+      "stand-sw",
+      "stand-s",
+      "stand-se"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "No lighter border shows between fill and outline any more. The outline ends, which now lie on the wall, are a new finding."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The exit label is there, spelled and broken as the game map prints it: 'Aht Urhgan' over 'Whitegate'. It stands within the place where this game map prints it (about x 380 to 704, y 960 to 1088), at the end nearer the arrow, as our letters are smaller. The arrow points west and starts at x 812, 4 px past the end of the cartographer's drawn way. I cannot see 71/2 from here, so its line break is taken from your description and this game map. The label's link is zone 50, from my own knowledge, as no file here gives the number: please compare it with exit.whitegate on 71/2.",
+     "changed": [
+      "exit.whitegate"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The label reads 'Aht Urhgan' over 'Whitegate', as on the game map, within the place where that prints it. The arrow points west and starts 4 px past the end of the drawn way. Both are clear of all lines."
+    }
+   ],
+   "role": "decorator",
+   "cell": "E-8/b3",
+   "box": [
+    512,
+    960,
+    856,
+    1088
+   ],
+   "severity": "high",
+   "category": "missing",
+   "title": "The exit to Aht Urhgan Whitegate has no label and no arrow",
+   "text": "The game map of 71/1 prints \"Aht Urhgan Whitegate\" west of the arena, about (512..745, 960..1072), with an arrow pointing west at the end of the west corridor. The finished map has neither, so nothing on it shows a way out. 71/2 has the same exit, printed the same way on its game map, and draws it (exit.whitegate). In 3D the west end of this corridor is the same double door as at the exit of 71/2. Right: an exit label with the same spelling and line break as on 71/2, where the game map prints it, and an arrow pointing west that starts where the drawn way ends. That the data lists no exit here is no reason against it: it lists none on 71/2 either.",
+   "status": "fixed"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "No wall crosses the west end any more. The floor goes on 40 px to the west in context, from x 856 to 816, and fades out. compose dashes its sides, since the double door lies over the way. The east end stays closed.",
+     "changed": [
+      "wall-t813b1.1",
+      "wall-t813b1.2",
+      "floor-4"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "No wall crosses at x 856. The floor goes on 40 px to the west and fades out, with dashed sides."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-8/a3",
+   "box": [
+    820,
+    1008,
+    862,
+    1040
+   ],
+   "ids": [
+    "wall-t813b1",
+    "floor-2"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "wall-t813b1 closes the exit to Aht Urhgan Whitegate",
+   "text": "The west corridor ends in a solid wall at x 856. The game map has the exit to Aht Urhgan Whitegate there, and in 3D (from (880, 1024), yaw 270) it is a double door, the same as at the exit of 71/2. On 71/2 that door is open on the map and the way past it fades out (floor-46 in context). Right, as there: no wall across at x 856, and a short piece of floor past it in context, at least 32 px to the west (E-01, E-02). The east corridor names no exit on the game map: wall-t7e3e3 is not part of this finding.",
+   "status": "fixed"
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "You are right: in 3D it is a paved gallery that runs on over both corridors. It is now laid floor on level 1 all the way round. Both edges are unbroken squares, and the corridor sides are dashed under it, x 928 to 947 and 1101 to 1120. The short gate jambs at x 934 and 1114 now lie under the gallery and are left out, as they broke up the dashes. The halves wall-t2f29d and wall-tcde11 are part of wall-t4143d and wall-ta79d1 now.",
+     "changed": [
+      "floor-5",
+      "wall-t4143d",
+      "wall-ta79d1",
+      "wall-t2f29d",
+      "wall-tcde11",
+      "wall-t813b1.3",
+      "wall-t813b1.4",
+      "wall-t7e3e3.1",
+      "wall-t7e3e3.2",
+      "wall-t7e3e3.3",
+      "wall-1",
+      "wall-2",
+      "wall-3",
+      "wall-4"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The ring is laid floor all the way round, both edges are unbroken squares, and the corridor sides are dashed below it. The view in 3D shows the ledge above the arena's wall."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-7",
+   "box": [
+    928,
+    928,
+    1120,
+    1120
+   ],
+   "ids": [
+    "wall-t4143d",
+    "wall-t2f29d",
+    "wall-ta79d1",
+    "wall-tcde11"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "The gallery round the arena is bare paper; on 71/2 it is floor",
+   "text": "The ring between the rim and the arena has no floor, so it looks like solid ground or a thick wall. It is the same paved gallery as round the four pits of 71/2, about 5.8 yalm up (heightmap, and mg view from (937, 1090) at height 8), and there it is floor (floor-10, floor-20, floor-30, floor-40). The game map fills it with the light floor colour on both maps. It also runs on over both corridors: in 3D its paving is unbroken above them, and the game map draws its two edges straight across. Here the edges break off at y 1013 to 1035, and the corridor cuts the ring in two. Right, as on 71/2: laid floor on an upper level all the way round, both edges unbroken, and the corridor sides dashed where they run under it, x 928 to 947 and 1101 to 1120 (F-07, Z-01). Also in: G-7, G-8, G-9, H-9, I-7, I-8, I-9.",
+   "status": "fixed"
+  },
+  {
+   "id": "F006",
+   "zone_finding": "F004",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The six outlines are gone from the floorplan, and the arena's wall runs on unbroken behind them. The handoff gives the decorator the measures of the arches and counters.",
+     "changed": [
+      "wall-tdc2fd",
+      "wall-tff226",
+      "wall-tdb25d",
+      "wall-t4b433",
+      "wall-t50e9b",
+      "wall-ta114a"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The six wall outlines are gone, and the arena's wall runs on unbroken behind the stands."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-7/a4",
+   "box": [
+    963,
+    945,
+    1085,
+    1103
+   ],
+   "ids": [
+    "wall-tdc2fd",
+    "wall-tff226",
+    "wall-tdb25d",
+    "wall-t4b433",
+    "wall-t50e9b",
+    "wall-ta114a"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The six stands are drawn as walls; on 71/2 the same stands are decoration",
+   "text": "The six small boxes at the north and south side of the arena are the same canopied stands as the eight in the pits of 71/2 (mg view from (1024, 1085), yaw 0). There the decorator draws them with thin brown lines (stall-n.nw and the others); here they are 3 px walls in dark ink. The game map draws all of them alike, in a lighter brown than the walls. Right: leave these six outlines to the decorator, who has a finding of their own for them, and keep the arena's wall behind them. Also in: H-9.",
+   "status": "fixed"
+  },
+  {
+   "id": "F007",
+   "zone_finding": "F005",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Each stand is now a paper fill with the thin brown decoration outline, open towards the arena's wall, and is 16 px deep: it reaches y 964 in the north and y 1084 in the south, about as deep as on the game map. The width is that of the stone arches, 28 px. I cannot see 71/2 from here, so the drawing follows your description of it.",
+     "changed": [
+      "stand-nw",
+      "stand-n",
+      "stand-ne",
+      "stand-sw",
+      "stand-s",
+      "stand-se"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Paper fill, thin brown outline, open towards the wall, and 16 px deep as on the game map. 71/2 cannot be seen from here, so the likeness is judged by the finding's description."
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-7/a4",
+   "box": [
+    963,
+    945,
+    1085,
+    1103
+   ],
+   "ids": [
+    "stand-nw",
+    "stand-n",
+    "stand-ne",
+    "stand-sw",
+    "stand-s",
+    "stand-se"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The six stands need the drawing they have on 71/2",
+   "text": "These are the same canopied stands as stall-n.nw and the others on 71/2, but here they are only a paper fill inside dark walls and 8 px deep; on 71/2 they have a thin brown outline and are about 16 px deep. The game map draws them alike on both maps, and here about 16 px deep too. Right: the drawing of 71/2, paper fill with the decoration outline, open towards the arena's wall, at the depth the game map shows. The cartographer has a finding to give up the six wall outlines. Also in: H-9.",
+   "status": "fixed"
+  },
+  {
+   "id": "F008",
+   "role": "decorator",
+   "cell": "H-7/a4",
+   "box": [
+    963,
+    945,
+    1085,
+    951
+   ],
+   "ids": [
+    "stand-nw",
+    "stand-n",
+    "stand-ne",
+    "stand-sw",
+    "stand-s",
+    "stand-se"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The ends of the six stand outlines lie on top of the arena's wall",
+   "text": "The thin brown sides of the stands end at y 948 in the north and y 1100 in the south. With their round ends they reach the middle of the dark wall wall-ta79d1 (y 947 and y 1101) and show as light brown dots on it; the paper fill also covers about 0.5 px of the wall. Where a lighter line meets a wall, the wall lies on top (W-04). Right: the wall is whole, and the sides end at its inner edge (y 948.5 and y 1099.5), their round ends counted in, with no gap of lighter floor. A fill of its own that ends exactly at that edge, beside the outline, would do both. Place, width and depth of the stands stay. Also in: H-9.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F009",
+   "role": "compose",
+   "cell": "H-8",
+   "box": [
+    947,
+    947,
+    1101,
+    1101
+   ],
+   "ids": [
+    "wall-ta79d1"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "No shadow at the foot of the drop from the gallery to the arena",
+   "text": "The gallery (floor-5, level 1) lies about 6 yalm above the arena (floor-1), and wall-ta79d1 stands on that drop. H-06 asks for a soft shadow on the lower ground along the foot of every drop, but the finished map has none: the group shading.gen.drops is empty, and the floor right at the wall has the same colour as the middle of the arena and as the gallery. So nothing but the dashes in the corridors tells that the gallery is higher. Right: the soft shadow of H-06 on the arena's side of wall-ta79d1. Perhaps compose does not see the drop because the gallery's height is not in the walkable floor it reads; that is a guess. Also in: G-7, H-7, I-7, G-8, I-8, G-9, H-9, I-9.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

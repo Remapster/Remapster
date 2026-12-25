@@ -3,9 +3,10 @@ import os
 import re
 import unittest
 
+from tools import zonedata
 from tools.addon.kinds import ICONS, LEFT_OUT, TABLE, Kinds
 from tools.addon.pack import REPO
-from tools.addon.rules import Atlas, Stop, is_exit
+from tools.addon.rules import Stop
 from tools.addon.tests.test_rules import Repo
 
 
@@ -58,16 +59,13 @@ class Table(unittest.TestCase):
 
 
 class AllZones(unittest.TestCase):
-    """What git has: also the floors that no new map answers to yet, so that a later map brings no surprise."""
+    """What git has: also what is on no drawn map yet, so that a later map brings no surprise."""
 
     @classmethod
     def setUpClass(cls):
         cls.kinds, cls.all = Kinds(REPO), []
-        atlas = Atlas(REPO)
-        marks = [(z, a) for z, doc in atlas.old.items() for f in doc.get('maps', []) for a in f.get('markers') or ()]
-        marks += [(m.zone, p.doc) for m in atlas.maps.values() for p in m.markers]         # the generated ones too
-        for zone, a in marks:                                                              # a new kind stops here
-            kind = cls.kinds.of_exit(zone, a['marker']) if is_exit(a) else cls.kinds.of_marker(zone, a)
+        for zone, a in ((z, a) for z in zonedata.zones(REPO) for a in zonedata.placed(z, REPO) + zonedata.generated(z, REPO)):    # a new kind stops here
+            kind = cls.kinds.of_exit(zone, a['marker']) if zonedata.is_exit(a) else cls.kinds.of_marker(zone, a)
             cls.all.append((zone, a, kind))
 
     def test_every_entry_and_every_kind_left_out_is_still_there(self):

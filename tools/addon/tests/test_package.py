@@ -1,0 +1,178 @@
+"""The packages: which licences count, and that nothing gets out that must not."""
+import json
+import os
+import struct
+import tempfile
+import unittest
+import zipfile
+
+import zstandard
+
+from tools.addon import leaks, licences, package
+from tools.addon.rules import Stop
+
+VERSION = '1.2.3+abcdef012'
+FIND = leaks.finder({'jo', 'josmith', 'Big-Computer'}, {'/data/work/checkout'})
+SVG = b'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8"><path d="M0 0h8v8z"/></svg>'
+
+
+def dll(text=b'', debug=None):
+    """The least that is a 32-bit DLL to the check, with one section."""
+    entry = struct.pack('<IIHHIIII', 0, 0, 0, 0, debug, 0, 0, 0) if debug else b''
+    section = entry.ljust(28, b'\0') + b'luaopen_remapster2\0expCreatePlugin\0' + VERSION.encode() + b'\0' + text
+    optional = bytearray(224)
+    struct.pack_into('<II', optional, 96 + 6 * 8, 0x1000 if debug else 0, len(entry))
+    head = bytearray(b'MZ'.ljust(0x3C, b'\0') + struct.pack('<I', 0x40))
+    head += b'PE\0\0' + struct.pack('<HHIIIHH', 0x14C, 1, 0, 0, 0, len(optional), 0) + optional
+    head += b'.rdata\0\0' + struct.pack('<IIII', len(section), 0x1000, len(section), 512) + bytes(16)
+    return bytes(head.ljust(512, b'\0')) + section
+
+
+def packed(data):
+    return zstandard.ZstdCompressor().compress(data)
+
+
+class Licences(unittest.TestCase):
+    def test_the_best_of_what_a_crate_offers(self):
+        for expression, best in [('MIT', ['MIT']), ('Apache-2.0 OR MIT', ['MIT']), ('MIT/Apache-2.0', ['MIT']), ('Unlicense OR MIT', ['MIT']),
+                                 ('(MIT OR Apache-2.0) AND Unicode-3.0', ['MIT', 'Unicode-3.0']), ('GPL-3.0-only OR Zlib', ['Zlib']),
+                                 ('Apache-2.0 WITH LLVM-exception OR GPL-2.0', ['Apache-2.0'])]:
+            self.assertEqual(licences.choose(expression), best, expression)
+        for expression in ['GPL-3.0-only', 'MIT AND GPL-2.0', 'LGPL-2.1 OR MPL-2.0', 'Whatever']:
+            self.assertIsNone(licences.choose(expression), expression)
+        for expression in ['', None, '(MIT', 'MIT Zlib', 'MIT)']:
+            with self.assertRaises(Stop):
+                licences.choose(expression)
+
+    def test_a_crate_without_a_text_stops_the_build(self):
+        with tempfile.TemporaryDirectory() as folder:
+            def write(name, text):
+                with open(os.path.join(folder, name), 'w') as fh:
+                    fh.write(text)
+            write('README.md', 'MIT')
+            write('COPYRIGHT', 'see the others')
+            write('LICENSE-APACHE', 'apache')
+            with self.assertRaises(Stop):
+                licences.texts(folder, 'x', 'MIT OR Apache-2.0', ['MIT'])
+            write('LICENSE-MIT', 'mit\n')
+            self.assertEqual(licences.texts(folder, 'x', 'MIT OR Apache-2.0', ['MIT']), ['see the others', 'mit'])
+            # One that the crate does not speak of is there for a reason. Of an AND each needs its text.
+            with self.assertRaises(Stop):
+                licences.texts(folder, 'x', 'MIT AND Unicode-3.0', ['MIT', 'Unicode-3.0'])
+            write('LICENSE-UNICODE', 'unicode')
+            self.assertEqual(licences.texts(folder, 'x', 'MIT/Apache-2.0', ['MIT']), ['see the others', 'mit', 'unicode'])
+            self.assertEqual(len(licences.texts(folder, 'x', 'MIT AND Unicode-3.0', ['MIT', 'Unicode-3.0'])), 4)
+
+
+class Package(unittest.TestCase):
+    def setUp(self):
+        self.data = {
+            'data/GUIDE.md': b'# Guide\n', 'data/markers.toml': b'a = 1\n', 'data/layouts/default.toml': b'b = 1\n',
+            'data/skins/paper/skin.toml': b'c = 1\n', 'data/skins/paper/icons/gear.svg': SVG,
+            'data/skins/paper/fonts/A[wght].ttf': b'\0\1\0\0font', 'data/skins/paper/fonts/A-OFL.txt': b'OFL\n',
+        }
+        self.known = {path: leaks.git_hash(b) for path, b in self.data.items()} | {'README.md': '0'}
+        self.maps = {'1-2.svg.zst': packed(SVG), '1-2.json.zst': packed(b'{"a":1}'), 'index.json.zst': packed(b'{}'), 'SHA256SUMS': b'0  x\n'}
+        self.legal = {'LICENCES.txt': b'MIT\r\n', 'rust-standard-library.html': b'<p>MIT</p>'}
+        self.install = {f'install/{name}.txt': b'Version VERSION\n' for name in ('windower', 'ashita')}
+
+    def files(self, launcher='windower', library=None):
+        lua = b"_addon.name = 'x'\n_addon.version = '1.2.3' -- as the DLL\n"
+        return package.contents(launcher, VERSION, library or dll(), self.maps, self.data, self.legal, self.install, lua)
+
+    def check(self, files, change=None):
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, 'x.zip')
+            package.write_zip(path, files, (2026, 1, 2, 3, 4, 6))
+            if change:
+                change(path)
+            return leaks.check(path, VERSION, self.known, FIND)
+
+    def refused(self, why, files, change=None):
+        with self.assertRaises(Stop) as e:
+            self.check(files, change)
+        self.assertIn(why, str(e.exception))
+
+    def test_a_good_one_for_each_launcher(self):
+        for launcher, library in [('windower', 'addons/remapster2/remapster2.dll'), ('ashita', 'plugins/remapster2.dll')]:
+            files = self.files(launcher)
+            self.assertIn(library, files)
+            self.assertEqual(self.check(files), len(files))
+        self.assertIn(f"_addon.version = '{VERSION}'\n".encode(), self.files()['addons/remapster2/remapster2.lua'])
+        self.assertEqual(self.files()['remapster2-install.txt'], b'Version 1.2.3, abcdef012\r\n')
+
+    def test_the_same_bytes_each_time(self):
+        with tempfile.TemporaryDirectory() as folder:
+            both = []
+            for name in 'ab':
+                package.write_zip(os.path.join(folder, name), self.files(), (2026, 1, 2, 3, 4, 6))
+                with open(os.path.join(folder, name), 'rb') as fh:
+                    both.append(fh.read())
+            self.assertEqual(*both)
+
+    def test_whose_computer_it_was(self):
+        said = 'says something about the computer'
+        for text in ['made by JoSmith', 'at big-computer', '/data/work/checkout/x', '/home/somebody/x', r'C:\Users\x', '/wksp/9/x', 'x.pdb']:
+            self.refused(said, self.files(library=dll(text.encode())))
+            self.refused(said, self.files(library=dll(b'x' + text.encode('utf-16-le'))))
+            self.refused(said, self.files() | {'addons/remapster2/maps/SHA256SUMS': text.encode()})
+            self.refused(said, self.files() | {'addons/remapster2/maps/1-2.json.zst': packed(f'{{"a":"{text}"}}'.replace('\\', '/').encode())})
+        # Only whole words count as names, and in the licences none, but folders do.
+        self.check(self.files() | {'addons/remapster2/maps/SHA256SUMS': b'jojoba, banjo'})
+        licence = 'addons/remapster2/licences/LICENCES.txt'
+        self.check(self.files() | {licence: b'Copyright Jo Smith'})
+        self.refused(said, self.files() | {licence: b'/home/jo/x'})
+        self.assertEqual(leaks.private({'Akaden', 'Nobody Has This Name'}, 'HEAD'), {'Nobody Has This Name'})
+        self.refused('names a file with debug information', self.files(library=dll(debug=2)))
+        self.check(self.files(library=dll(debug=16)))
+
+    def test_only_what_is_known(self):
+        base = 'addons/remapster2/'
+        for name in ['ref/art.png', 'data/skins/paper/icons/map.png', 'data/skins/moss/skin.toml', 'maps/231.webp', 'settings/Jojoba.toml',
+                     'remapster2.map', '../x.txt', 'data/skins/paper/icons/Thumbs.db']:
+            self.refused('is not known here', self.files() | {base + name: b'x'})
+        self.refused('is a picture', self.files() | {base + 'maps/1-2.svg.zst': packed(b'\x89PNG\r\n\x1a\n')})
+        self.refused('is not data/GUIDE.md of the commit', self.files() | {base + 'data/GUIDE.md': b'other'})
+        for name in ['data/skins/paper/icons/gear.svg', 'remapster2.lua', 'maps/1-2.svg.zst']:
+            files = self.files()
+            del files[base + name]
+            self.refused('is missing' if 'data' in name else 'nothing is like', files)
+
+    def test_no_picture_inside_a_map(self):
+        for inside, why in [('<image href="#a"/>', '<image>'), ('<use href="other.svg#a"/>', 'leads somewhere else'),
+                            ('<rect fill="url(data:image/png;base64,AA)"/>', 'leads somewhere else'),
+                            ('<style>path{fill:url(DATA:image/png;base64,AA)}</style>', 'leads somewhere else'),
+                            ("<style>@import 'x.css';</style>", 'leads somewhere else'), ('<title>' + 'iVBORw0KGgo' * 12 + '</title>', 'holds something'),
+                            ('<style>path{fill:url(x.svg#a)}</style>', 'leads somewhere else'), ('<metadata>x</metadata>', '<metadata>'),
+                            ('<!-- by somebody -->', 'comment')]:
+            svg = SVG.replace(b'</svg>', inside.encode() + b'</svg>')
+            self.refused(why, self.files() | {'addons/remapster2/maps/1-2.svg.zst': packed(svg)})
+
+        maps = 'addons/remapster2/maps/'
+        self.refused('holds something', self.files() | {maps + '1-2.json.zst': packed(b'{"a":"data:image/png;base64,AA"}')})
+        for lines in (['QUJD' * 19] * 5, '\n'.join(['QUJD' * 19] * 5)):
+            self.refused('holds something', self.files() | {maps + '1-2.json.zst': packed(json.dumps({'a': lines}).encode())})
+        for more in (b'more', packed(b'{}')):
+            self.refused('nothing else', self.files() | {maps + '1-2.json.zst': packed(b'{}') + more})
+
+    def test_the_right_library(self):
+        self.refused('hooks for tests', self.files(library=dll(b'standin_panic')))
+        self.refused('is not version', self.files(library=dll().replace(VERSION.encode(), b'1.2.3+000000000')))
+        self.refused('is no DLL', self.files(library=b'x'))
+
+    def test_no_more_about_a_file_than_its_name_and_time(self):
+        def owner(path):
+            with zipfile.ZipFile(path, 'a') as z:
+                z.comment = b'x'
+        self.refused('a comment', self.files(), owner)
+
+        def attributes(path):
+            with zipfile.ZipFile(path, 'a') as z:
+                info = zipfile.ZipInfo('addons/remapster2/maps/3-4.json.zst')
+                info.external_attr = 0o755 << 16
+                z.writestr(info, packed(b'{}'))
+        self.refused('more about itself', self.files(), attributes)
+
+
+if __name__ == '__main__':
+    unittest.main()

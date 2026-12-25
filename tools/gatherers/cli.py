@@ -3,11 +3,11 @@
 Run from the repo root. See tools/gatherers/README.md.
 """
 import argparse
-import json
 import logging
 import os
-import re
 import sys
+
+from tools import zonedata
 
 from . import gatherers, maps, output, positions, report, rules
 from .dat import DEFAULT_ROOT, Client
@@ -15,11 +15,10 @@ from .dat import DEFAULT_ROOT, Client
 log = logging.getLogger('gatherers')
 
 GATHERERS = {'zonelines': gatherers.ZONELINE_KEYS, 'travel': gatherers.TRAVEL_KEYS}
-DEFAULT_OUT = 'addons/remapster/metadata/generated'
+DEFAULT_OUT = zonedata.ZONES
 LSB_OUT = 'build/gatherers-lsb'
-DEFAULT_CAPTURES = 'addons/remapster/metadata/captures'
-# The names the old addon's files misspell, by zone, spelled as in the game's own zone list. Those files stay as they are.
-NAMES = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'zone_names.json')
+REPORT = 'build/gatherers-report.md'
+DEFAULT_CAPTURES = 'tools/gatherers/captures'
 
 
 def parse_zones(text):
@@ -37,11 +36,12 @@ def parse_zones(text):
 def build_parser():
     p = argparse.ArgumentParser(prog='python -m tools.gatherers', description=__doc__.split('\n\n')[0])
     p.add_argument('--zones', type=parse_zones, help='zone ids and ranges, e.g. 230,235,100-110 (default: every '
-                   'zone with addons/remapster/metadata/zones/<zone>.json)')
+                   'zone of zones/world.json)')
     p.add_argument('--icons', nargs='*', default=[], help='icon keys or globs from entity-rules.yaml '
                    '(default: every key a gatherer handles)')
     p.add_argument('--gatherers', default=','.join(GATHERERS), help=f'comma list of {", ".join(GATHERERS)}')
     p.add_argument('--out', help=f'output folder (default {DEFAULT_OUT}; with --allow-lsb, {LSB_OUT})')
+    p.add_argument('--report', help=f'the report (default {REPORT}; with --out or --allow-lsb, report.md in that folder)')
     p.add_argument('--dry-run', action='store_true', help='print the summary, write nothing')
     p.add_argument('--client', default=DEFAULT_ROOT, help='FINAL FANTASY XI install folder (read-only)')
     p.add_argument('--captures', nargs='*', help=f'live capture JSON files or folders (default {DEFAULT_CAPTURES} '
@@ -64,21 +64,8 @@ def check_lsb_out(repo, out):
 
 
 def zone_name(repo, zone):
-    """The zone's name: ours where the addon's files misspell it (NAMES), else the comment on the first line of its file,
-    else the one beside it in the list of zones."""
-    with open(NAMES, encoding='utf-8') as fh:
-        ours = json.load(fh).get(str(zone))
-    if ours:
-        return ours
-    p, m = os.path.join(repo, maps.ZONES_DIR, f'{zone}.json'), None
-    if os.path.exists(p):
-        with open(p, encoding='utf-8', errors='replace') as fh:
-            m = re.search(r'//\s*(.+)', fh.readline())
-    world = os.path.join(repo, os.path.dirname(maps.ZONES_DIR), 'world.json')
-    if not m and os.path.exists(world):
-        with open(world, encoding='utf-8', errors='replace') as fh:
-            m = re.search(rf'"zone":\s*{zone}\s*,?\s*\}}\s*,?\s*//\s*(.+)', fh.read())
-    return m.group(1).strip().strip('"\'').replace('"', "'") if m else ''
+    """The zone's name in zones/world.json, '' without one."""
+    return zonedata.world_zones(repo).get(zone, {}).get('name') or ''
 
 
 def main(argv=None):
@@ -89,9 +76,13 @@ def main(argv=None):
     unknown = set(gatherer_names) - set(GATHERERS)
     if unknown:
         raise SystemExit(f'unknown gatherers: {", ".join(sorted(unknown))}')
-    out_dir = a.out or (LSB_OUT if a.allow_lsb else DEFAULT_OUT)
+    ours = os.path.join(a.repo, DEFAULT_OUT)
+    out_dir = a.out or (LSB_OUT if a.allow_lsb else ours)
+    into_ours = os.path.realpath(out_dir) == os.path.realpath(ours)
     if a.allow_lsb:
         check_lsb_out(a.repo, out_dir)
+    if into_ours and (a.icons or gatherer_names != list(GATHERERS)) and not a.dry_run:
+        raise SystemExit('a run of some icons or gatherers would drop the other entries of its zones: give another --out')
 
     client = Client(a.client)
     all_rules = rules.load(os.path.join(a.repo, rules.RULES_PATH))
@@ -139,12 +130,13 @@ def main(argv=None):
             if p:
                 placed.append((m, p))
             else:
+                placed.append((m, maps.Placement(None, why)))       # its place in the world is known all the same
                 unplaced.append(gatherers.Unplaced(m.key, m.gatherer, why, m.entity, m.ref))
         if not placed and not unplaced:
             continue
-        doc = output.zone_document(z, len(zone.maps), placed, unplaced, inputs)
-        pairs = report.compare_zone(z, zone.doc, doc, selected, a.tolerance, a.pair_radius) if zone.maps else []
-        results.append((z, zone_name(a.repo, z), pairs, doc))
+        made = output.entries(placed)
+        pairs = report.compare_zone(z, zonedata.placed(z, a.repo), made, zone.pixel, selected, a.tolerance, a.pair_radius)
+        results.append((z, atlas.listed.get(z, {}).get('name') or '', pairs, made, unplaced))
 
     run_info = {
         'command': ' '.join(['python -m tools.gatherers', *(argv if argv is not None else sys.argv[1:])]),
@@ -159,10 +151,12 @@ def main(argv=None):
     if a.dry_run:
         print(text.split('\n## By zone')[0])
         return 0
-    for _, _, _, doc in results:
-        output.write_zone(out_dir, doc)
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, 'report.md'), 'w', encoding='utf-8') as fh:
+    made = {z: rows for z, _, _, rows, _ in results}
+    for z in zones:
+        output.write_zone(out_dir, z, made.get(z, []), inputs)
+    path = a.report or (REPORT if into_ours else os.path.join(out_dir, 'report.md'))
+    os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
+    with open(path, 'w', encoding='utf-8', newline='\n') as fh:
         fh.write(text + '\n')
-    print(f'wrote {len(results)} zone files and report.md to {out_dir}')
+    print(f'wrote {sum(1 for r in results if r[3])} zones to {out_dir}, and {path}')
     return 0

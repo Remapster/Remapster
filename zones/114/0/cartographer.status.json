@@ -1,0 +1,341 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f505ef8941540d3c10a4cf9d0cc934da9198bc0a",
+    "features.geojson": "6236307323f41199b3545cbf4cf006714f4bf030",
+    "frame.json": "04191cb5c52c0d5e25f51265a0ae504ec4a15145",
+    "trim.json": "b38eed32d996d79fd4f378b0dc2dd97d3d849f61",
+    "walkable.geojson": "61aa198f4ef8153e5f966b85e2e8871618fe2857"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f505ef8941540d3c10a4cf9d0cc934da9198bc0a",
+    "features.geojson": "6236307323f41199b3545cbf4cf006714f4bf030",
+    "frame.json": "04191cb5c52c0d5e25f51265a0ae504ec4a15145",
+    "trim.json": "b38eed32d996d79fd4f378b0dc2dd97d3d849f61",
+    "walkable.geojson": "61aa198f4ef8153e5f966b85e2e8871618fe2857"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "map-ends-at-cliffs",
+   "text": "The data has walkable ground outside the ring of cliffs. It is left out on purpose: the game map ends at the cliffs (F-04). Hills outside are free for stencils. The short wall ends outside the ring are cliffs that run on, as the game map draws them.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "tunnels-under-desert",
+   "text": "The seven dashed ways are covered ways the game map does not draw. North, middle, Cloister and south end under the open desert, so they are floor-L0 with dashed sides to their end, not context: compose drew no sides for context lying on other floor. Their paper-coloured ends are cut off straight, without a fade.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "tunnels-moved",
+   "text": "Moved on purpose so that dashes do not run on top of a cliff line: the north tunnel up to 10 px west past its exit and some px east at its mouth, the long part of the north-east tunnel 7 px north, the west tunnel up to 7 px west near y 1150. North, middle, Cloister and south tunnels are also drawn shorter past the exit than the data has them.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "mouths-widened",
+   "text": "At the three natural mouths (west 694 1162, north 1141 809, east 1335 1045) the rocks stand up to about 5 px further apart than in the data, so that the way in stays open at this scale. The gates of the sunken courts are 8 px wide for the same reason; in the data they are about 3 px.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "north-east-exit-meant",
+   "text": "Exit z366 is reached through the covered way from the court gate at 1360 907, under the cliff line. The reach check takes the cliff above the way for a wall across it.",
+   "applies_to": {
+    "box": [
+     1270,
+     840,
+     1370,
+     910
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "west-end-meant",
+   "text": "The west tunnel past its exit, under the cliff line.",
+   "applies_to": {
+    "box": [
+     648,
+     1085,
+     692,
+     1112
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "stairs-in-courts",
+   "text": "Steps show in the texture map in the four sunken courts: near 925 816, 912 829, 912 835, 899 849; 1341 912, 1328 925; 1008 1052, 988 1072; 944 1219, 957 1232. The floor there is left plain.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "oasis",
+   "text": "The Oasis of Garidav: two joined pools with palms round them. floor-1 has a hole for the water, on the traced shore (wall-t84e51 and wall-tcb8e9), closed at the neck and at the south-east. Its points: M813,1186 L816,1184 L822,1181 L823,1174 L819,1162 L810,1159 L801,1161 L790,1169 L786,1178 L787,1184 L808,1191 L802,1203 L804,1210 L809,1211 L815,1210 L819,1203 L817,1194 Z. I cannot see decor.svg: if pond.garidav has other points, put it and pond.garidav.edge on these. No wall line is drawn there: the edge is the decorator's (S-04).",
+   "applies_to": {
+    "box": [
+     770,
+     1140,
+     835,
+     1215
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "outpost-tent",
+   "text": "The outpost is a round red tent at 744 1230. Nothing is drawn for it.",
+   "applies_to": {
+    "box": [
+     734,
+     1220,
+     756,
+     1240
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "boulders",
+   "text": "Large round rocks stand at 925 1312 and 848 750, small ones near 1140 720. They have no wall line; a landmark or stencil may show them.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "court-debris",
+   "text": "Fallen stones lie at the east end of the middle court, box 1040 1064 1052 1080. The arm rises there to the desert and is drawn open, as on the game map.",
+   "applies_to": {
+    "box": [
+     1036,
+     1062,
+     1054,
+     1082
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "dune-arches",
+   "text": "The two pale arches mark the two high dunes (H-03), about 20 yalms over the ground. The southern one starts late so that it does not cross the Cloister tunnel.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "sand-pit-1",
+   "text": "A steep pit in the sand, 6 to 8 yalms deep, closed on purpose: people can only drop in. The game map does not show it.",
+   "applies_to": {
+    "box": [
+     966,
+     811,
+     986,
+     824
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "sand-pit-2",
+   "text": "A steep pit in the sand, 6 to 8 yalms deep, closed on purpose: people can only drop in. The game map does not show it.",
+   "applies_to": {
+    "box": [
+     1003,
+     870,
+     1016,
+     889
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "sand-pit-3",
+   "text": "A steep pit in the sand, 6 to 8 yalms deep, closed on purpose: people can only drop in. The game map does not show it.",
+   "applies_to": {
+    "box": [
+     903,
+     968,
+     922,
+     981
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "sand-pit-4",
+   "text": "A steep pit in the sand, 6 to 8 yalms deep, closed on purpose: people can only drop in. The game map does not show it.",
+   "applies_to": {
+    "box": [
+     1195,
+     967,
+     1207,
+     987
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "sand-pit-5",
+   "text": "A steep pit in the sand, 6 to 8 yalms deep, closed on purpose: people can only drop in. The game map does not show it.",
+   "applies_to": {
+    "box": [
+     744,
+     1030,
+     758,
+     1049
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f505ef8941540d3c10a4cf9d0cc934da9198bc0a",
+    "features.geojson": "6236307323f41199b3545cbf4cf006714f4bf030",
+    "frame.json": "04191cb5c52c0d5e25f51265a0ae504ec4a15145",
+    "trim.json": "b38eed32d996d79fd4f378b0dc2dd97d3d849f61",
+    "walkable.geojson": "61aa198f4ef8153e5f966b85e2e8871618fe2857"
+   },
+   "outputs": {
+    "drawing.svg": "cdf063b571e621a8adfa9ef4f766a3b2b45846e0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f505ef8941540d3c10a4cf9d0cc934da9198bc0a",
+    "features.geojson": "6236307323f41199b3545cbf4cf006714f4bf030",
+    "frame.json": "04191cb5c52c0d5e25f51265a0ae504ec4a15145",
+    "trim.json": "b38eed32d996d79fd4f378b0dc2dd97d3d849f61",
+    "walkable.geojson": "61aa198f4ef8153e5f966b85e2e8871618fe2857"
+   },
+   "outputs": {
+    "drawing.svg": "65b1bf7d624238db17572110d9120345aa167ccb"
+   }
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the whole map: one storey of corridors, chambers and side rooms",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2.2,
+     "why": "ceilings and vaults over the corridors and chambers"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      160,
+      130,
+      316,
+      272
+     ],
+     "h": [
+      3,
+      20
+     ],
+     "why": "tops of columns, door arches, lintels and wall ledges, 3 yalms and more over the flat floor; the highest real floor in this box is about 1"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "gar_door01"
+     ],
+     "why": "the four big sealed doors in the chamber walls: they hide the floor of their own doorway"
+    }
+   ]
+  }
+ ]
+}
