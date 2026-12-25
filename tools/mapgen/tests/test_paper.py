@@ -122,11 +122,12 @@ class Recolour(unittest.TestCase):
     def test_each_kind_of_colour_changes_its_own_way(self):
         c, plain = P.rgb('#e3bd73'), P._hex
         root = self.of('<g id="water"><path fill="#e3bd73"/></g><g id="terrain"><path fill="#e3bd73" style="stroke:#e3bd73;fill:none"/></g>'
-                       '<g id="shading"><path fill="#e3bd73"/></g>',
+                       '<g id="shading"><path fill="#e3bd73"/></g><filter id="glow"><feFlood flood-color="#e3bd73"/></filter><stop id="s" stop-color="#e3bd73"/>',
                        '.rm-f-ink{fill:#e3bd73}\n.rm-f-road{fill:#e3bd73}\n.rm-m-grid{fill:none;stroke:#e3bd73}\n#grid{mix-blend-mode:multiply}')
         want = [plain(self.t.plain(c)), plain(self.t.ground(c)), plain(self.t.over(c))]
         self.assertEqual(len(set(want)), 3)
         self.assertEqual([by_id(root, i)[0].get('fill') for i in ('water', 'terrain', 'shading')], want)
+        self.assertEqual((by_id(root, 'glow')[0].get('flood-color'), by_id(root, 's').get('stop-color')), (want[0], want[0]))
         self.assertEqual(by_id(root, 'terrain')[0].get('style'), f'stroke:{want[1]};fill:none')
         self.assertEqual(root.find('.//{*}style').text, f'.rm-f-ink{{fill:{want[0]}}}\n.rm-f-road{{fill:{want[1]}}}\n'
                          f'.rm-m-grid{{fill:none;stroke:{want[2]}}}\n#grid{{mix-blend-mode:multiply}}')

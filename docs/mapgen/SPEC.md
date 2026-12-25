@@ -860,7 +860,7 @@ The lists are `sandbox.Role.reads` and `made`. A role is stale when it has no ru
 
 **The leak check skips `by`.** In notes and status files, and in the findings a role leaves, the leak check (`sandbox.TRACES`) reads every key and value except the `by` fields, so whoever wrote an entry can sign it. The brief prints no `by`.
 
-**The picture** (2026-12-22, `picture.py`; the review sheets in `docs/mapgen/sheets/` before). `picture <map>` writes `zones/<zone>/<id>/renders/map.webp`, the only file of that folder: `map.svg` cropped to what is drawn and written on it (all but the paper and the grid) with 8 map units around, the longer side 2048 px, WebP (lossless until 2026-12-24, since then of quality 80, with the sheet of paper: section 47). mg makes and commits it at the end of a run, and the map's pull request shows it (section 29). Only our own composed map goes in; texture and game maps (Square Enix renders) and the art stay in the work root, where `drawsheet` still sets them side by side for a local eye check, with a close-up of each `review` note. Since 2026-12-24 a map with the letters of the grid is not cropped (section 44).
+**The picture** (2026-12-22, `picture.py`; the review sheets in `docs/mapgen/sheets/` before). `picture <map>` writes `zones/<zone>/<id>/renders/map.webp`, the only file of that folder: `map.svg` cropped to what is drawn and written on it (all but the paper and the grid) with 8 map units around, the longer side 2048 px, WebP (lossless until 2026-12-24, since then of quality 80, with the paper sheet: section 47). mg makes and commits it at the end of a run, and the map's pull request shows it (section 29). Only our own composed map goes in; texture and game maps (Square Enix renders) and the art stay in the work root, where `drawsheet` still sets them side by side for a local eye check, with a close-up of each `review` note. Since 2026-12-24 a map with the letters of the grid is not cropped (section 44).
 
 **Settings.** The FFXI install folder comes from `--client`, else `$FFXI_DIR`, else `"ffxi_dir"` in `local.settings.json` at the repository root (git ignores it). The same file sets the work root (`workDir`) and its size budget (`workDirCapacity`), section 24. No machine path is committed. `build-recast` fetches the pinned Recast release (checksum checked) into `build/third_party/` and compiles `bake.cpp` with `$CXX`, else with `zig c++` from the pinned PyPI package `ziglang`, through uv. `mg install` also downloads a pinned librsvg and the fonts (docs/mapgen/INSTALL.md).
 
@@ -1828,7 +1828,7 @@ A zone without zone lines, as the Dynamis ones, has nowhere for the flood of the
 
 Added 2026-12-24. Akaden wants Spalose's old paper behind the generated maps, and the colours that the hand-drawn maps of [S], Dynamis, Abyssea, Escha and Walk of Echoes have.
 
-**The sheet** is `assets/paper/sheet.webp`, Spalose's blank map without its grid, letters, bar and outer line. It lies over everything at full strength, floors, water, title and compass too. A map times the sheet needs two pictures, since a multiplication only darkens and the sheet also has light spots: `<theme>-dark.jpg`, multiplied, and `<theme>-light.jpg`, a colour dodge. `./mgpy tools/style/paper.py` makes them from the sheet and the tokens; run it after a change of either. All maps share these files, 1.0 to 1.2 MB for each theme.
+**The paper sheet** is `assets/paper/sheet.webp`, Spalose's blank map without its grid, letters, bar and outer line. It lies over everything at full strength, floors, water, title and compass too. A map times the sheet needs two pictures, since a multiplication only darkens and the sheet also has light spots: `<theme>-dark.jpg`, multiplied, and `<theme>-light.jpg`, a colour dodge. `./mgpy tools/style/paper.py` makes them from the sheet and the tokens; run it after a change of either. All maps share these files, 1.0 to 1.2 MB for each theme.
 
 **In `map.svg`** they are two links in the last layer, `texture`, which is locked in Inkscape. Inkscape and the browsers show the paper. Embedded, it would add 1.6 MB to each of 626 maps.
 
@@ -1843,7 +1843,7 @@ Added 2026-12-24. Akaden wants Spalose's old paper behind the generated maps, an
 **What a theme does** (`themes` in the tokens). compose draws the map in the normal colours and changes them all at the end (`paper.recolour`), so nothing else has to know of themes, and `map.svg` needs no filter:
 
 - `tint`: twelve numbers, a linear change of every colour. Measured on the margins of the old maps: [S] is 40% less colour and Escha 70% less, exactly, letters and lines included. Dynamis and Walk of Echoes are fitted to theirs. For Abyssea the paper is that of the inside of the old maps, which is less pink than the margins.
-- `ground_step`: under the tint alone the floor of an [S] map stood out about 17% less from the paper than on a normal map (CIE Lab, mean over the floors of 82/0, 85/1, 88/0 and 91/0). So the colours of the ground go so many times farther from the paper, in the same direction (Akaden chose this). The number makes the four grounds stand as far off, on average, as on a normal map. It is large for Escha (1.47) and Abyssea (1.67), and none of their maps is finished, so look again at the first one (style guide F-09).
+- `ground_step`: under the tint alone the floor of an [S] map stood out about 17% less from the paper than on a normal map (CIE Lab, mean over the floors of 82/0, 85/1, 88/0 and 91/0). So the colours of the ground go so many times farther from the paper, in the same direction (Akaden chose this). The number makes the four grounds stand as far off, on average, as on a normal map. It is large for Escha (1.47) and Abyssea (1.67), and none of their maps is finished, so look again at the first one (style guide F-09). Buildings get the tint alone, and their gold comes closer to the floor: 17.8 on a normal map, 11.9 on [S], 9.8 on Abyssea, 7.9 on Escha. Look at that too.
 - What is multiplied over the map (the layers `shading` and `grid`) gets the colour that gives the same result on the changed paper.
 - Masks stay, and so does what an editor drew (`.art`, layers of their own). Drawn in Inkscape, it already has the colours one saw there.
 - `<rm:mapgen theme="...">` names the theme. A map without one has no such attribute.
@@ -1852,7 +1852,7 @@ A veil over the [U] maps, when it is built, should take the token `paper` like e
 
 **The addon** gets the changed colours with its files (section 41) and no paper: `compose-addon` leaves the layer `texture` out. How it could show the paper is a task of its own.
 
-**Finished maps** get both with `mg compose <map>` and `mg picture <map>`.
+**Finished maps** get both with `mg compose <map>` and `mg picture <map>`. `ximap` calls a map out of date when its zone has another theme now, or when `paper.py` or the tokens changed. It does not notice a new sheet: after `tools/style/paper.py`, run `mg picture` for every finished map.
 
 ## Review responses
 

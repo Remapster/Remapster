@@ -1444,7 +1444,7 @@ def _drawing_files(bundle, repo, R, folder, placed, link):
 
 def without_hand_work(path):
     """map.svg as text with every `.art` group (hand work kept from an older map, SPEC v1 9.4) and the addon's hidden shapes
-    (SPEC 41) and the links to the sheet of paper (SPEC 47) taken out, and how many `.art` groups held something. The reviewer judges mapgen's work only and never sees
+    (SPEC 41) and the links to the paper sheet (SPEC 47) taken out, and how many `.art` groups held something. The reviewer judges mapgen's work only and never sees
     the old maps."""
     from lxml import etree
     from . import paper, vectors

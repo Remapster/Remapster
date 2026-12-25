@@ -2,7 +2,7 @@
 
 Writes zones/<zone>/<id>/renders/map.webp, the only file of that folder: the composed map (map.svg), whole since it has
 the letters of the grid at its edges, LONG px a side; one composed before that, cropped to the drawing with its labels. It is committed at the end of a run and shown in the map's pull request
-(prtext.py). The sheet of paper, which map.svg only links to, is put in here (paper.embed). Only our own composed map goes in, never a picture of the game's.
+(prtext.py). The paper sheet, which map.svg only links to, is put in here (paper.embed). Only our own composed map goes in, never a picture of the game's.
 """
 import io
 import os

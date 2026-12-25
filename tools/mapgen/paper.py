@@ -45,6 +45,12 @@ def theme_of(key, repo='.'):
     return world_zones(repo).get(zonefile.resolve(key, repo)[0], {}).get('theme', DEFAULT)
 
 
+def drawn(head):
+    """The theme that the start of a map.svg, as text, says it has."""
+    said = re.search(r'<rm:mapgen [^>]*\btheme="(\w+)"', head)
+    return said[1] if said else DEFAULT
+
+
 def themes(tokens):
     """{name: what the tokens say of it}, the normal one first."""
     return {k: v for k, v in tokens['themes'].items() if isinstance(v, dict)}

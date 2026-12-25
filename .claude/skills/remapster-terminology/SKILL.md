@@ -98,7 +98,7 @@ For a role, feedback ranks first, then the style guide, then the role guide. Fin
 | **ledge** | the line drawn at a drop | edge |
 | **landmark** | a thing people find their way by, such as a fountain; the decorator draws it | ornament, for a thing |
 | **ornament** | only the decoration of the finished map, such as the title banner and compass | - |
-| **sheet** | Spalose's old paper behind every map. Roles see flat paper instead | texture, parchment |
+| **paper sheet** | Spalose's old paper, laid over every finished map. In `map.svg` it is the drawing layer `texture`. Roles see flat paper instead | parchment |
 | **theme** | the look of the maps of some zones, all their colours changed: [S], Abyssea, Dynamis, Escha, Walk of Echoes. Not the type | style, filter |
 | **stale** | made from data, feedback or a drawing that has changed since: `mg stale` | outdated |
 
