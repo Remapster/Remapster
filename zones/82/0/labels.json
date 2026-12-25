@@ -99,35 +99,6 @@
     {
       "anchor": {
         "map": [
-          1118,
-          1052
-        ]
-      },
-      "id": "building.outpost",
-      "label": {
-        "align": "left",
-        "offset": [
-          141,
-          15
-        ],
-        "text": "Outpost"
-      },
-      "leader": {
-        "points": [
-          [
-            15,
-            15
-          ]
-        ],
-        "shape": "elbow",
-        "start": "none"
-      },
-      "note": "gamemap: printed at (1362, 1072); moved west, clear of the exit arrow",
-      "type": "building"
-    },
-    {
-      "anchor": {
-        "map": [
           1390,
           790
         ]
@@ -143,6 +114,186 @@
       },
       "note": "gamemap: printed at (1480, 803), across two walls; type door, as the next larger does not fit between the hills just north of the hollow",
       "type": "door"
+    },
+    {
+      "anchor": {
+        "map": [
+          783.28,
+          651.4
+        ]
+      },
+      "arrow": {
+        "angle": 250.0,
+        "gap": 42,
+        "length": 84
+      },
+      "id": "exit.zone_line:z2a0",
+      "label": {
+        "align": "center",
+        "offset": [
+          -43,
+          -134
+        ],
+        "text": "East Ronfaure [S]",
+        "valign": "bottom",
+        "wrap": 400
+      },
+      "link": {
+        "zone": 81
+      },
+      "note": "exits.json: the exit label compose generates (rid:z2a0>z293)",
+      "style": "label.exit",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          1556.64,
+          785.28
+        ]
+      },
+      "arrow": {
+        "angle": 22.5,
+        "gap": 40,
+        "length": 84
+      },
+      "id": "exit.zone_line:z2a4",
+      "label": {
+        "align": "left",
+        "offset": [
+          128,
+          53
+        ],
+        "text": "Vunkerl Inlet [S]",
+        "valign": "top",
+        "wrap": 400
+      },
+      "link": {
+        "zone": 83
+      },
+      "note": "exits.json: the exit label compose generates (rid:z2a4>z2b1)",
+      "style": "label.exit",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          1492.56,
+          1134.68
+        ]
+      },
+      "arrow": {
+        "angle": 335.0,
+        "gap": 40,
+        "length": 84
+      },
+      "id": "exit.zone_line:z2a6",
+      "label": {
+        "align": "left",
+        "offset": [
+          126,
+          -58
+        ],
+        "text": "Vunkerl Inlet [S]",
+        "valign": "bottom",
+        "wrap": 400
+      },
+      "link": {
+        "zone": 83
+      },
+      "note": "exits.json: the exit label compose generates (rid:z2a6>z2b3)",
+      "style": "label.exit",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          1198.8,
+          1492.52
+        ]
+      },
+      "arrow": {
+        "angle": 115.0,
+        "gap": 40,
+        "length": 84
+      },
+      "id": "exit.zone_line:z2a8",
+      "label": {
+        "align": "left",
+        "offset": [
+          -114,
+          175.5
+        ],
+        "text": "Vunkerl Inlet [S]",
+        "valign": "top",
+        "wrap": 400
+      },
+      "link": {
+        "zone": 83
+      },
+      "note": "exits.json: the exit label compose generates (rid:z2a8>z2b5)",
+      "style": "label.exit",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          1529.56,
+          575.92
+        ]
+      },
+      "arrow": {
+        "angle": 0.0,
+        "gap": 40,
+        "length": 84
+      },
+      "id": "exit.zone_line:z2a2",
+      "label": {
+        "align": "left",
+        "offset": [
+          138,
+          -10
+        ],
+        "text": "Batallia Downs [S]",
+        "valign": "bottom",
+        "wrap": 320
+      },
+      "link": {
+        "zone": 84
+      },
+      "note": "exits.json: the exit label compose generates (rid:z2a2>z2c1)",
+      "style": "label.exit",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          863.64,
+          1502
+        ]
+      },
+      "arrow": {
+        "angle": 90.0,
+        "gap": 72,
+        "length": 84
+      },
+      "id": "exit.zone_line:z2aa",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          166
+        ],
+        "text": "La Vaule [S]",
+        "valign": "top",
+        "wrap": 320
+      },
+      "link": {
+        "zone": 85
+      },
+      "note": "exits.json: the exit label compose generates (rid:z2aa>z2d1)",
+      "style": "label.exit",
+      "type": "exit"
     }
   ],
   "units": "px"
