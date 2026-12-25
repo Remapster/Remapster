@@ -1937,7 +1937,7 @@ The cloisters were clean only because they were unfinished, so they are torn. An
 
 **In `map.svg`** the path is in the definitions once (`rm-torn`) and used from there, about 9 KB in all:
 
-- Everything ends at it. The clip `rm-clip-torn` is on each layer. A clip on a group shuts it off from what lies under it, so where something in a layer blends with that (the paper sheet, the glow of the labels) the parts are clipped one by one. What compose clipped already ends inside the grid. A layer with a `transform` or with a clip an editor made gets a group round it that carries the clip.
+- Everything ends at it. The clip `rm-clip-torn` is on each layer. A clip on a group shuts it off from what lies under it, so where something in a layer blends with that (the paper sheet, the glow of the labels) the parts are clipped one by one. What compose clipped already ends inside the grid. A layer with a `transform` or with a clip an editor made gets a group round it that carries the clip, and its `mix-blend-mode`. One case is left: in a moved layer that does not blend itself, a shape that does is shut off from what lies under the layer in Inkscape and browsers.
 - The layer `edge`, the last one and locked in Inkscape, has the burn: the path as fifteen strokes, from 59 px wide and faint to 5 px, clipped to the inside and multiplied over the map. Their widths and shares (`edge.burn` in the tokens) are fitted to how dark the painted margins are at each distance from their edge. Because it multiplies, a letter in the burn stays as much darker than its ground as elsewhere.
 - Over that, the dark line on the rim (`edge.rim`), 3 px. It covers the half transparent px of the edge, so there is no pale fringe on a dark page and no dark one on a white page.
 
