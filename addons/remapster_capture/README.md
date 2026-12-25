@@ -96,14 +96,14 @@ Every field the gatherer requires is always present. Beyond that, the addon writ
 
 ## Feeding the gatherers
 
-Point the gatherer at the capture folder, or copy the files into `addons/remapster/metadata/captures/`, which it reads by default:
+Point the gatherer at the capture folder, or copy the files into `tools/gatherers/captures/`, which it reads by default:
 
 ```sh
 python3 -m tools.gatherers --gatherers travel --captures addons/remapster_capture/data/captures
-cp addons/remapster_capture/data/captures/*.json addons/remapster/metadata/captures/
+cp addons/remapster_capture/data/captures/*.json tools/gatherers/captures/
 ```
 
-`data/` is gitignored. Commit captures by copying them to `addons/remapster/metadata/captures/`.
+`data/` is gitignored. Commit captures by copying them to `tools/gatherers/captures/`.
 
 ## Wanted list
 

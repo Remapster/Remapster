@@ -1,0 +1,22 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "street", "why": "the caves, the quay, the terrace with its rope bridge, and the two rooms",
+   "target": [{"source": "main"}, {"source": "sub"}],
+   "exclude": [{"source": "main", "box": [262, 230, 290, 243], "h": [-1, 2]}],
+   "ops": [
+    {"op": "cut", "above": 3, "why": "cave ceilings and roofs over the floor"},
+    {"op": "cut", "h": 2.4, "box": [211, 232.8, 214.6, 237.6], "why": "the low ceiling (2.8 to 3.7) at the south mouth of the Vault, over floor at 0.3 to 1.1"},
+    {"op": "cut", "h": 2.4, "box": [234, 229.5, 253, 245], "why": "the sloping ceiling (2.5 to 3.7) of the tunnel from the Vault to the main cave, over floor at 0.1 to 1.6"},
+    {"op": "cut", "h": 9.5, "box": [301.8, 236.4, 314.6, 251.7], "why": "ceiling beams, posts and roof of the Buccaneers' Quarters (sa515), over floor at 6.3"},
+    {"op": "cut", "h": 9.6, "box": [353.6, 259.6, 373.4, 271.4], "why": "ceiling beams and roof of the Captain's Chamber (sa514), over floor at 7.1 to 8.0"},
+    {"op": "notfloor", "box": [301.8, 236.4, 314.6, 251.7], "h": [9.5, 12.6], "why": "upper faces of the ceiling beams in sa515, no second storey"},
+    {"op": "notfloor", "box": [353.4, 259.6, 373.4, 271.4], "h": [9.6, 12.8], "why": "upper faces of the ceiling beams in sa514"},
+    {"op": "notfloor", "box": [301, 251.4, 316, 260.5], "h": [9.4, 12.2], "why": "tops of the beams and door frames over the corridor, floor at 6"},
+    {"op": "notfloor", "box": [351.4, 262.4, 352.2, 269], "h": [12.6, 13.2], "why": "top of the door frame of the Captain's Chamber"}
+   ]},
+  {"name": "under-terrace", "why": "the ground under the overhang of the terrace (a shop's shelves) and under the rope bridge",
+   "target": [{"source": "main", "box": [262, 230, 290, 243], "h": [-1, 2]}],
+   "ops": [
+    {"op": "cut", "above": 3, "why": "cave ceilings and roofs over the floor"},
+    {"op": "cut", "h": 2.4, "box": [262, 230, 290, 243], "why": "the terrace's overhang (from 2.9) and the rope bridge (4.2 to 4.5), over ground at 0 to 1.8"}
+   ]}
+]}

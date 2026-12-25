@@ -1,26 +1,19 @@
-//! The menu of a right click on the open full map: what it has, where it is, and how it is drawn. `data/skin.toml` says which
-//! entries there are for each thing, in which order, and how they look.
+//! The menu of a right click on the open full map, and the one of the minimap's layers: what it has, where it is, and how it is
+//! drawn. The layout says which entries there are for each thing, in which order, and the skin how they look.
 //!
 //! It is made when it opens and does not change until it closes, which every action does. Nothing here runs while it is closed.
 use crate::{
     draw::{Rect, WHITE},
     input::{Area, Button, Hits},
+    places::{self, Entry},
     sheet::{Icon, Pictures, faint},
-    skin::{Choice, Entry, Skin},
+    skin::{Skin, Tint, Word},
     state::{Action, Cell, Layer, Layers, Name, ViewKind},
     work::MapId,
 };
 
-/// Sizes on a screen 1080 high: around everything, between an icon and its text, and between a thing and its menu.
-const PAD: f32 = 7.0;
-const BESIDE: f32 = 9.0;
-const AWAY: f32 = 5.0;
-/// From the window's edges.
+/// From the window's edges, on a screen 1080 high.
 const INSET: f32 = 8.0;
-/// Above and below a line.
-const LINE: f32 = 5.0;
-/// How strong an entry is that would do nothing now.
-const DEAD: f32 = 0.4;
 
 /// What was clicked.
 #[derive(Clone, Debug, PartialEq)]
@@ -34,7 +27,8 @@ pub enum Thing {
 }
 
 pub struct Menu {
-    pub map: MapId,
+    /// `None`: it is of the minimap.
+    pub map: Option<MapId>,
     /// The thing on the screen, or the mouse.
     over: Rect,
     thing: Thing,
@@ -50,7 +44,8 @@ pub struct Menu {
 }
 
 struct Row {
-    choice: Choice,
+    word: Word,
+    icon: Icon,
     /// `None`: nothing now.
     does: Option<Action>,
     /// A switch that is on.
@@ -64,48 +59,73 @@ pub struct Now {
     pub locked: bool,
 }
 
+impl Row {
+    fn of_layer(view: ViewKind, layer: Layer, on: Layers) -> Self {
+        let ([_, icon], does) = (Icon::of_layer(layer), Some(Action::ToggleLayer(view, layer)));
+        Self { word: Word::of_layer(layer), icon, does, on: on.has(layer) }
+    }
+}
+
 impl Menu {
     /// `at`: the thing's place on the map, in map units.
-    pub fn new(skin: &Skin, now: &Now, map: MapId, thing: Thing, title: String, over: Rect, at: [f32; 2]) -> Self {
-        let (skin, cell) = (&skin.menu, Cell::of(at));
+    pub fn new(
+        lists: &places::Menu,
+        now: &Now,
+        map: MapId,
+        thing: Thing,
+        title: String,
+        over: Rect,
+        at: [f32; 2],
+    ) -> Self {
+        let cell = Cell::of(at);
         let row = |entry: &Entry| {
-            let always = |choice, does| Some(Row { choice, does: Some(does), on: false });
+            let one = |word, icon, does| Some(Row { word, icon, does, on: false });
             match (*entry, &thing) {
-                (Entry::Centre, _) => always(Choice::Centre, Action::CentreOn(at)),
-                (Entry::Copy, _) => Some(Row { choice: Choice::Copy, does: cell.map(Action::Copy), on: false }),
-                (Entry::Open, Thing::Exit(does)) => Some(Row { choice: Choice::Open, does: *does, on: false }),
-                (Entry::Details, Thing::Marker(_)) => always(Choice::Details, Action::Details),
+                (Entry::Centre, _) => one(Word::CentreHere, Icon::RowCentre, Some(Action::CentreOn(at))),
+                (Entry::Copy, _) => one(Word::Copy, Icon::RowCopy, cell.map(Action::Copy)),
+                (Entry::Open, Thing::Exit(does)) => one(Word::Open, Icon::RowOpen, *does),
+                (Entry::Details, Thing::Marker(_)) => one(Word::Details, Icon::RowDetails, Some(Action::Details)),
                 (Entry::Hide, Thing::Marker(layer)) => {
-                    let choice = if *layer == Layer::Shops { Choice::HideShops } else { Choice::HideTravel };
-                    always(choice, Action::ToggleLayer(ViewKind::Full, *layer))
+                    let word = if *layer == Layer::Shops { Word::HideShops } else { Word::HideTravel };
+                    one(word, Icon::RowHide, Some(Action::ToggleLayer(ViewKind::Full, *layer)))
                 }
                 (Entry::Watch, Thing::Dot(name, watched)) => {
-                    let choice = if *watched { Choice::Unwatch } else { Choice::Watch };
-                    always(choice, Action::Watch(*name, !watched))
+                    let (word, icon) =
+                        if *watched { (Word::Unwatch, Icon::RowHide) } else { (Word::Watch, Icon::RowWatch) };
+                    one(word, icon, Some(Action::Watch(*name, !watched)))
                 }
-                (Entry::Layer(layer), _) => {
-                    let does = Some(Action::ToggleLayer(ViewKind::Full, layer));
-                    Some(Row { choice: Choice::of_layer(layer), does, on: now.layers.has(layer) })
-                }
+                (Entry::Layer(layer), _) => Some(Row::of_layer(ViewKind::Full, layer, now.layers)),
                 (Entry::Rotate, _) => {
-                    Some(Row { choice: Choice::Rotate, does: Some(Action::ToggleRotate), on: now.turns })
+                    let does = Some(Action::ToggleRotate);
+                    Some(Row { word: Word::Rotate, icon: Icon::RowRotate, does, on: now.turns })
                 }
-                (Entry::Lock, _) => Some(Row { choice: Choice::Lock, does: Some(Action::ToggleLock), on: now.locked }),
-                // The skin has none of these for another thing.
+                (Entry::Lock, _) => {
+                    let does = Some(Action::ToggleLock);
+                    Some(Row { word: Word::Lock, icon: Icon::RowLock, does, on: now.locked })
+                }
+                (Entry::Settings, _) => one(Word::Settings, Icon::RowSettings, Some(Action::Settings)),
+                // The layout has none of these for another thing.
                 _ => None,
             }
         };
         let own = match &thing {
-            Thing::Map => &skin.map,
-            Thing::Exit(_) => &skin.exit,
-            Thing::Marker(_) => &skin.marker,
-            Thing::Dot(..) => &skin.dot,
+            Thing::Map => &lists.map,
+            Thing::Exit(_) => &lists.exit,
+            Thing::Marker(_) => &lists.marker,
+            Thing::Dot(..) => &lists.dot,
         };
         let mut rows: Vec<_> = own.iter().filter_map(row).collect();
         let own = rows.len();
-        rows.extend(skin.always.iter().filter_map(row));
+        rows.extend(lists.always.iter().filter_map(row));
         let position = cell.map_or(String::new(), |c| c.to_string());
-        Self { map, over, thing, title, position, rows, own, details: false }
+        Self { map: Some(map), over, thing, title, position, rows, own, details: false }
+    }
+
+    /// Of the minimap's layers, beside the button for it.
+    pub fn of_layers(layers: Layers, over: Rect) -> Self {
+        let rows: Vec<_> = Layer::ALL.map(|layer| Row::of_layer(ViewKind::Minimap, layer, layers)).into();
+        let [title, position] = Default::default();
+        Self { map: None, over, thing: Thing::Map, title, position, own: rows.len(), rows, details: false }
     }
 
     /// The same, but with what is known of a marker.
@@ -123,39 +143,44 @@ impl Menu {
         mouse: Option<[f32; 2]>,
         hits: &mut Hits,
     ) {
-        let (gold, skin) = (skin.colours.gold.premultiplied(), &skin.menu);
+        let (gold, second, text) =
+            (skin.colour(Tint::Gold).premultiplied(), skin.text.size.second, skin.text.size.menu);
+        let (rule_strength, skin) = (skin.window.rule, &skin.menu);
         let px = |size: f32| (size * scale).round();
         let edge = px(INSET);
         let (w, h) = (within.w - 2.0 * edge, within.h - 2.0 * edge);
         let within = Rect { x: within.x + edge, y: within.y + edge, w, h };
-        let (pad, beside, high) = (px(PAD), px(BESIDE), px(skin.row));
+        let (pad, beside, high) = (px(skin.pad), px(skin.beside), px(skin.row));
         let icon = p.size(Icon::Check);
-        let line = 2.0 * px(LINE) + px(1.0).max(1.0);
+        let line = 2.0 * px(skin.gap) + px(1.0).max(1.0);
         let rows = if self.details { &[] } else { &self.rows[..] };
         let titled = !self.title.is_empty();
         // There is a line where something ends and something else begins.
         let lines = [titled && !rows.is_empty(), self.own > 0 && self.own < rows.len()];
 
         let text_start = pad + icon + beside;
-        let title = [p.written(&self.title), if self.details { self.more(p) } else { 0.0 }];
+        let title = [p.written(&self.title), if self.details { self.more(p, beside) } else { 0.0 }];
         let mut width = title[0].max(title[1]) + 2.0 * beside;
         for row in rows {
-            let last = if row.choice == Choice::Copy { p.written(&self.position) } else { icon };
-            width = width.max(text_start + p.choice_width(row.choice) + 2.0 * beside + last + pad);
+            let last = if row.word == Word::Copy { p.written(&self.position) } else { icon };
+            width = width.max(text_start + p.entry_width(row.word) + 2.0 * beside + last + pad);
         }
         let count = usize::from(titled) + usize::from(self.details) + rows.len();
         let lines_high = lines.into_iter().filter(|l| *l).count() as f32 * line;
         let height = count as f32 * high + lines_high + 2.0 * pad;
-        let all = place(self.over, [width.round().min(within.w), height.min(within.h)], within, px(AWAY));
+        let all = place(self.over, [width.round().min(within.w), height.min(within.h)], within, px(skin.away));
 
         p.stretch(Icon::Menu, all, false, WHITE);
         // A text that is wider than the window ends at the border.
         p.clip = p.clip.and(all);
-        let (base, middle) = (skin.text * scale * 0.35, (high / 2.0).round());
+        let (base, middle) = (text * scale * 0.35, (high / 2.0).round());
         let mut y = all.y + pad;
         let rule = |p: &mut Pictures, y: &mut f32| {
             let w = all.w - 2.0 * beside;
-            p.fill(Rect { x: all.x + beside, y: *y + px(LINE), w, h: line - 2.0 * px(LINE) }, faint(gold, 0.5));
+            p.fill(
+                Rect { x: all.x + beside, y: *y + px(skin.gap), w, h: line - 2.0 * px(skin.gap) },
+                faint(gold, rule_strength),
+            );
             *y += line;
         };
         if titled {
@@ -165,8 +190,8 @@ impl Menu {
         if self.details {
             let start = [all.x + beside, y + middle + base];
             if let Thing::Marker(layer) = self.thing {
-                let end = p.choice_text(Choice::of_layer(layer), start, faint(WHITE, 0.75));
-                p.write(&self.position, [end + beside, start[1]], faint(WHITE, 0.75));
+                let end = p.entry(Word::of_layer(layer), start, faint(WHITE, second));
+                p.write(&self.position, [end + beside, start[1]], faint(WHITE, second));
             }
         }
         if lines[0] {
@@ -184,13 +209,13 @@ impl Menu {
                 }
                 hits.choices.push(Button { does, area });
             }
-            let look = faint(WHITE, if row.does.is_some() { 1.0 } else { DEAD });
-            p.choice_icon(row.choice, [(all.x + pad + icon / 2.0).round(), y + middle], look);
-            p.choice_text(row.choice, [all.x + text_start, y + middle + base], look);
+            let look = faint(WHITE, if row.does.is_some() { 1.0 } else { skin.quiet });
+            p.icon(row.icon, [(all.x + pad + icon / 2.0).round(), y + middle], 0.0, look);
+            p.entry(row.word, [all.x + text_start, y + middle + base], look);
             let right = all.x + all.w - pad;
-            if row.choice == Choice::Copy {
+            if row.word == Word::Copy {
                 let start = right - p.written(&self.position);
-                p.write(&self.position, [start, y + middle + base], faint(look, 0.65));
+                p.write(&self.position, [start, y + middle + base], faint(look, second));
             } else if row.on {
                 p.icon(Icon::Check, [(right - icon / 2.0).round(), y + middle], 0.0, look);
             }
@@ -200,14 +225,14 @@ impl Menu {
     }
 
     /// How wide the second line of the details is.
-    fn more(&self, p: &Pictures) -> f32 {
+    fn more(&self, p: &Pictures, beside: f32) -> f32 {
         let Thing::Marker(layer) = self.thing else { return 0.0 };
-        p.choice_width(Choice::of_layer(layer)) + p.written(&self.position) + BESIDE
+        p.entry_width(Word::of_layer(layer)) + p.written(&self.position) + beside
     }
 }
 
 /// Beside a thing, so that it can still be seen: to the right, to the left, below or above, wherever there is room first.
-fn place(over: Rect, [w, h]: [f32; 2], within: Rect, away: f32) -> Rect {
+pub fn place(over: Rect, [w, h]: [f32; 2], within: Rect, away: f32) -> Rect {
     let fit = |v: f32, size: f32, from: f32, room: f32| v.min(from + room - size).max(from).round();
     let (x, y) = (fit(over.x, w, within.x, within.w), fit(over.y, h, within.y, within.h));
     let (right, bottom) = (over.x + over.w + away, over.y + over.h + away);

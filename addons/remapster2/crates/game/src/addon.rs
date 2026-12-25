@@ -14,7 +14,7 @@ use crate::{
     parts::{Core, Folders},
     people::{self, Watcher},
     present::{Fail, Renderer},
-    stats, tiles, win,
+    report, stats, tiles, win,
 };
 use rm_core::{
     draw::DrawList,
@@ -25,9 +25,11 @@ use rm_core::{
 };
 use std::{
     collections::VecDeque,
+    ffi::c_void,
+    ptr::null_mut,
     sync::{
         Arc, Mutex, MutexGuard, TryLockError,
-        atomic::{AtomicU8, AtomicU32, AtomicU64, AtomicUsize, Ordering::Relaxed, Ordering::SeqCst},
+        atomic::{AtomicPtr, AtomicU8, AtomicU32, AtomicU64, AtomicUsize, Ordering::Relaxed, Ordering::SeqCst},
     },
     time::{Duration, Instant},
 };
@@ -36,6 +38,10 @@ use std::{
 static LIVE: AtomicU32 = AtomicU32::new(0);
 /// Width and height of the back buffer in 16 bits each, for the mouse.
 static SCREEN: AtomicU32 = AtomicU32::new(0);
+/// The game's window, null until we have drawn. Its size can differ from the picture's, and change.
+static WINDOW: AtomicPtr<c_void> = AtomicPtr::new(null_mut());
+/// Where the player is, for the log.
+static ZONE: AtomicU32 = AtomicU32::new(0);
 /// Where the mouse was last, as two f32: parts of the picture's width and height. The drawing thread looks here right before it
 /// draws, so a map that is dragged is no older than the mouse's last event.
 static MOUSE: AtomicU64 = AtomicU64::new(NOWHERE);
@@ -66,6 +72,21 @@ pub fn live() -> u32 {
 
 pub fn is_live(session: u32) -> bool {
     live() == session
+}
+
+/// Width and height of the game's picture.
+pub fn screen() -> [u32; 2] {
+    let screen = SCREEN.load(Relaxed);
+    [screen >> 16, screen & 0xFFFF]
+}
+
+/// Width and height of what the game's window shows, for launchers that do not name the window. The picture is stretched to it.
+pub fn window_size() -> [f32; 2] {
+    win::client_size(WINDOW.load(Relaxed)).unwrap_or(screen().map(|n| n as f32))
+}
+
+pub fn zone() -> u32 {
+    ZONE.load(Relaxed)
 }
 
 /// Ends the session if it is still the running one, and says whether it was.
@@ -107,7 +128,7 @@ struct Session {
     watcher: Watcher,
     /// The newest list of characters. It stays here, as whoever reads them and the core are on the same thread.
     crowd: Crowd,
-    /// A bad list has been reported.
+    /// A bad list is in the log.
     reported: bool,
 }
 
@@ -131,17 +152,16 @@ struct Link {
     outbox: VecDeque<Action>,
     mouse: Mouse,
     keyboard: Keyboard,
-    /// Opens and closes the full map.
-    opens: Option<Chord>,
-    /// The keys that can mean something here, with their scan codes.
+    /// The keys that a file can name for the full map, and Escape, with their scan codes.
     keys: Vec<(u8, Key)>,
     hits: Hits,
     seen: u64,
 }
 
 /// Once per load of the DLL; loading again finds everything as it was.
-pub fn load(folders: Folders) {
+pub fn load(folders: Folders, launcher: report::Launcher) {
     win::pin();
+    report::open(launcher, folders.settings.clone());
     guard::keep_reasons();
     chat::open();
     if let (Some(mut launcher), Some(mut drawing)) = (own(&LAUNCHER), own(&DRAWING))
@@ -169,6 +189,7 @@ pub fn look_for_people() {
 
 /// The game's state, once per frame of the launcher.
 pub fn state(snapshot: Snapshot) {
+    ZONE.store(snapshot.zone.into(), Relaxed);
     let mut launcher = own(&LAUNCHER);
     let Some(l) = launcher.as_deref_mut().and_then(Option::as_mut) else { return };
     if let Some(session) = l.waiting.take() {
@@ -194,8 +215,7 @@ fn pixels(at: [f32; 2], screen: [u32; 2]) -> [f32; 2] {
 /// A mouse event; `at` is where, as parts of the picture's width and height. True when the game must not get it.
 pub fn mouse(at: [f32; 2], kind: MouseKind) -> bool {
     MOUSE.store(u64::from(at[0].to_bits()) << 32 | u64::from(at[1].to_bits()), Relaxed);
-    let screen = SCREEN.load(Relaxed);
-    let at = pixels(at, [screen >> 16, screen & 0xFFFF]);
+    let at = pixels(at, screen());
     with_link(|link| {
         link.look();
         let answer = link.mouse.event(&link.hits, MouseEvent { kind, at });
@@ -255,7 +275,7 @@ pub const MODIFIERS: [[u8; 2]; 3] = [[0x1D, 0x9D], [0x38, 0xB8], [0x2A, 0x36]];
 pub fn keys() -> (Option<Chord>, bool) {
     with_link(|link| {
         link.look();
-        (link.opens.filter(|_| link.hits.toggles), link.hits.escapes())
+        (link.hits.opens.filter(|_| link.hits.toggles), link.hits.escapes())
     })
     .unwrap_or_default()
 }
@@ -291,9 +311,15 @@ pub fn command(line: &str) {
             act(Action::ToggleLayer(view, layer));
         }
         Command::Who(from) => WHO.store(from.max(1), Relaxed),
+        Command::Version => Line::Launcher.say(report::version()),
         Command::Stats => {
             stats::report().into_iter().for_each(|line| Line::Launcher.say(line));
             Line::Launcher.say(format!("Resets are seen on {} device(s).", hooks::watched()));
+            let win::Memory { used, largest_free, handles } = win::memory();
+            let [used, free] = [used, largest_free].map(|n| n >> 20);
+            Line::Launcher.say(format!(
+                "The game uses {used} MB, the largest free piece has {free} MB, and it has {handles} handles."
+            ));
         }
         Command::Pad(n @ 1..=128) if PAD_BACK.load(Relaxed) != 0 => {
             PAD_BACK.store(n, Relaxed);
@@ -333,15 +359,6 @@ impl Launcher {
 
     fn new_session(&mut self) -> Result<(), String> {
         hooks::installed()?;
-        let path = self.folders.data.join("skin.toml");
-        let skin =
-            std::fs::read_to_string(&path).map_err(|e| format!("The map cannot read {}: {e}", path.display()))?;
-        let core = Core::new(&skin).map_err(|e| format!("The map stays off, skin.toml has a mistake: {e}"))?;
-        let opens = core.full_key();
-        let keys = (0..=255)
-            .filter_map(|code| Some((code, Key::from_scan_code(code)?)))
-            .filter(|(_, key)| *key == Key::Escape || opens.is_some_and(|o| o.key == *key))
-            .collect();
         self.sessions += 1;
         let number = self.sessions;
         let shared = Arc::new(Shared::default());
@@ -350,22 +367,20 @@ impl Launcher {
         let (their_spare, spare) = queue(8);
         LIVE.store(number, SeqCst);
         let ends = tiles::Ends { shared: shared.clone(), done, spare };
-        let folders = Folders { maps: self.folders.maps.clone(), data: self.folders.data.clone() };
-        tiles::start(number, folders, ends)?;
+        tiles::start(number, self.folders.clone(), ends)?;
         self.link = Some(Link {
             shared: shared.clone(),
             actions,
             outbox: VecDeque::new(),
             mouse: Mouse::default(),
             keyboard: Keyboard::default(),
-            opens,
-            keys,
+            keys: (0..=255).filter_map(|code| Some((code, Key::from_scan_code(code)?))).collect(),
             hits: Hits::default(),
             seen: 0,
         });
         let session = Box::new(Session {
             number,
-            core,
+            core: Core::new(),
             started: Instant::now(),
             shared,
             snapshot: Snapshot::default(),
@@ -398,18 +413,22 @@ impl Link {
     }
 
     fn key(&mut self, key: Key, turn: Turn, source: Source, time: u32, now: impl Fn() -> Now) -> bool {
-        // A key that is up needs neither, and that is what almost every read of the keyboard says.
+        // A key that is up needs neither, and that is what almost every read of the keyboard says. Nor does one that means nothing
+        // here, such as those that somebody walks with.
         let mut known = Now { taken: false, modifiers: [false; 3] };
         if turn != Turn::Up {
             self.look();
+            if !self.keyboard.cares(&self.hits, key) {
+                return false;
+            }
             known = now();
         }
         let [ctrl, alt, shift] = known.modifiers;
         let event = KeyEvent { chord: Chord { ctrl, alt, shift, key }, turn, source, time };
-        let answer = self.keyboard.event(&self.hits, self.opens, known.taken, event);
+        let answer = self.keyboard.event(&self.hits, known.taken, event);
         // When Alt goes up and the window saw no other key with it, Windows opens the window's own menu, and the game stands still.
         // So the window gets to see this key. The game takes its keys from DirectInput.
-        let seen = source == Source::Messages && self.opens.is_some_and(|o| o.alt && o.key == key);
+        let seen = source == Source::Messages && self.hits.opens.is_some_and(|o| o.alt && o.key == key);
         self.act(answer) && !seen
     }
 
@@ -486,6 +505,8 @@ pub fn draw(d: Device, place: Place) {
     // places could say otherwise.
     if !std::mem::replace(&mut s.looked, true) {
         session.shared.snapshot.take(&mut session.seen, &mut session.snapshot);
+        // The launchers only know the character's status, which some events do not change.
+        session.snapshot.visible &= !client::in_event();
     }
     if place == Place::UnderMenus && session.core.on_top(&session.snapshot) {
         return;
@@ -501,12 +522,12 @@ pub fn draw(d: Device, place: Place) {
         Ok(uploads) => s.uploads = uploads,
         Err(Fail::List(mistake)) => {
             if !std::mem::replace(&mut session.reported, true) {
-                Line::Drawing.say(format!("The map skipped a frame because of {mistake}. Please report this."));
+                report::log(format!("skipped a frame because of {mistake}"));
             }
         }
         Err(Fail::Hooks(why)) => {
             if end(number) {
-                Line::Drawing.say(why);
+                report::cannot(Line::Drawing, why);
             }
         }
         Err(Fail::Device(_)) if !d.ready() => {
@@ -515,9 +536,7 @@ pub fn draw(d: Device, place: Place) {
         }
         Err(Fail::Device(hr)) => {
             if end(number) {
-                let code = hr.0;
-                Line::Drawing
-                    .say(format!("The map is off: Direct3D gave error {code:08X}. \"rmap show\" tries again."));
+                report::off(Line::Drawing, format!("Direct3D gave error {:08X}", hr.0));
             }
         }
     }
@@ -540,6 +559,9 @@ pub fn present(d: Device) {
     if let Some(session) = &mut s.session {
         while let Some(action) = session.actions.receive() {
             session.core.act(action);
+            if let Some(line) = session.core.says() {
+                Line::Drawing.say(line);
+            }
         }
         session.look_around(d);
         if s.drawn {
@@ -591,7 +613,10 @@ impl Session {
     fn frame(&mut self, d: Device, renderer: &mut Option<Renderer>) -> Result<bool, Fail> {
         let renderer = match renderer {
             Some(r) => r,
-            none => none.insert(Renderer::new(d)?),
+            none => {
+                WINDOW.store(d.window().unwrap_or(null_mut()), Relaxed);
+                none.insert(Renderer::new(d)?)
+            }
         };
         let [w, h] = renderer.screen;
         SCREEN.store(w << 16 | h, Relaxed);

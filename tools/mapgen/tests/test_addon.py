@@ -72,9 +72,9 @@ class AddonTests(unittest.TestCase):
         self.assertEqual(np.abs(with_them - pixels(V.without(root))).max(), 0)
 
     def test_the_addon_shows_what_the_map_shows(self):
-        """Every shade, fade and soft edge: the map without its labels and leaders, and the addon's file."""
+        """Every shade, fade and soft edge: the map without its labels, leaders and the letters of the grid, and the addon's file."""
         root = parse(self.path)
-        for i in ('labels.glow', 'labels.text', 'labels.on-tint', 'agent:shop.leader'):
+        for i in ('grid.letters', 'labels.glow', 'labels.text', 'labels.on-tint', 'agent:shop.leader'):
             by_id(root, i).getparent().remove(by_id(root, i))
         off = np.abs(pixels(root) - pixels(etree.fromstring(self.svg.encode()))).max(2)
         sea = np.zeros(off.shape, bool)
@@ -90,6 +90,7 @@ class AddonTests(unittest.TestCase):
 
     def test_labels_and_leaders_are_data_and_the_rest_stays(self):
         root = etree.fromstring(self.svg.encode())
+        self.assertIsNotNone(by_id(parse(self.path), 'grid.letters'))      # the addon draws letters of its own
         self.assertEqual([''.join(t.itertext()) for t in root.iter(f'{SVG}text')], ['By hand'])
         labels = {t['id']: t for t in self.data['labels']}
         self.assertEqual(set(labels), {'exit:z1', 'agent:shop', 'agent:sea'})

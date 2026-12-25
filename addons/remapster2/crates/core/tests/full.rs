@@ -663,7 +663,8 @@ fn the_pin_and_the_games_menus_decide_what_shows_and_where() {
     assert!(!p.g.core.on_top(&p.now));
     p.now.visible = false;
     p.frame();
-    assert!(p.hits == Hits::default() && p.g.list.vertices.is_empty(), "everything hides while zoning");
+    let nothing = Hits { opens: p.hits.opens, ..Default::default() };
+    assert!(p.hits == nothing && p.g.list.vertices.is_empty(), "everything hides while zoning");
 }
 
 #[test]

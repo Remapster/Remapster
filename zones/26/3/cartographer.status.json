@@ -1,0 +1,195 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "73191e3527823e400bd93526a1ab76a698db32d1",
+    "features.geojson": "a6bc90272b6ed78eedfee7b4a19a7e356bf66e98",
+    "frame.json": "2a1e875e0805e36b4f297fe63499c5a7266f6ae7",
+    "trim.json": "a115f075bc7e0d213b2d0d985223b4585d0c7b91",
+    "walkable.geojson": "eda2d9803c2c3fe5324b8b8a5402c36cd288b34e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hall-rocks",
+   "text": "Three rocks stand in the hall, about 3 yalms wide and 1 to 3 high, at (1004,984), (1063,999) and (1013,1044). The game map draws them. They are under 9 square yalms, so the drawing has no wall round them: draw them as landmarks. The free north end of ledge-t54909 at (999,985) runs up to the first rock and needs it to make sense.",
+   "applies_to": {
+    "box": [
+     996,
+     976,
+     1070,
+     1052
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "hall-ring",
+   "text": "The faint lines ledge-1 and ledge-2 (rm-s-slope) are the low step from 10 down to 9 yalms and the sides of the sunken way to the south, 1 to 2 yalms high. The game map draws them fainter than its walls. The walkable floor runs across them, so they are light on purpose and are no walls.",
+   "applies_to": {
+    "box": [
+     990,
+     990,
+     1056,
+     1090
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "plank-deck",
+   "text": "Planks carry the west ramp over an alcove with crates: laid floor on floor-L1 with one straight inner edge. The dashed line is the alcove's wall below. The ramp runs on at both ends of the planks with no line across. No stairs were seen on this map.",
+   "applies_to": {
+    "box": [
+     960,
+     1000,
+     984,
+     1038
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "terrace-opening",
+   "text": "The ramp ends on a terrace at 22 yalms, open to the south-west: the passage to map 26/2, about 4 yalms wide between two stone pillars. The game map leaves this end open too, and wider.",
+   "applies_to": {
+    "box": [
+     955,
+     1062,
+     1000,
+     1103
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "upper-rim",
+   "text": "The strips at about 22 yalms along the hall's edge, with the passages the brief lists at (964,1001), (974,983), (1037,972), (1044,966), (1042,1082) and (1052,1078), are the rim of the upper ring on maps 26/1 and 26/2. The data was cut there, 7 to 12 yalms over this floor, and nobody gets to them from here. The hall's wall is closed there on purpose, as on the game map. Pieces P1, P2 and P9 of level 1 are left out for the same reason; P2 lies over the mouth of the north tunnel.",
+   "applies_to": {
+    "box": [
+     956,
+     960,
+     1086,
+     1088
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "side-gates",
+   "text": "The north tunnel has a shut stone gate in each side wall, at (1092,900) and (1136,900), with no floor behind. The wall runs on across them.",
+   "applies_to": {
+    "box": [
+     1086,
+     886,
+     1142,
+     914
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "north-door",
+   "text": "Door _0q1 is the opening between the two points of the wall. The floor behind it is walked through to the exit, so it is street and no room.",
+   "applies_to": {
+    "box": [
+     1100,
+     868,
+     1128,
+     886
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "south-end",
+   "text": "The brief puts the exit to Sealion's Den at (1024,1158), but floor and game map go on to v 1280. The way out is open there; the exit's label and arrow belong at that end.",
+   "applies_to": {
+    "box": [
+     1004,
+     1150,
+     1070,
+     1316
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "73191e3527823e400bd93526a1ab76a698db32d1",
+    "features.geojson": "a6bc90272b6ed78eedfee7b4a19a7e356bf66e98",
+    "frame.json": "2a1e875e0805e36b4f297fe63499c5a7266f6ae7",
+    "trim.json": "a115f075bc7e0d213b2d0d985223b4585d0c7b91",
+    "walkable.geojson": "eda2d9803c2c3fe5324b8b8a5402c36cd288b34e"
+   },
+   "outputs": {
+    "drawing.svg": "b715920a0ff082e295f8d24c7e9a61fd34904569"
+   }
+  }
+ ]
+}

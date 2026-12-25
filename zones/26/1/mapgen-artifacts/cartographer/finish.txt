@@ -1,0 +1,89 @@
+finish: NOT OK, 4 of 4 checks to look at
+  lint: NOT OK, 2 loose ends
+  reach: NOT OK, 4 problems: island 25.9 yalm² at J-10/d1; island 23.6 yalm² at K-7/c3; island 16.6 yalm² at K-10/a1; island 15.0 yalm² at K-7/c2; 3 more a handoff says is meant
+  doors: NOT OK, 3 doors to look at: _0qj no line at K-10/a2; _0qh no line at K-10/a2; _0qi no line at K-10/a3
+  drops: NOT OK, 27 beside walked floor with no drawn line, the tallest 4 yalm (4 more with a line just off, 1 elsewhere)
+
+== lint ==
+loose end: wall-tb4f46: a free end at 1294,835, no other wall within 26 px and no exit, door or walkway join near it  at 1294,835
+loose end: wall-t49ade: a free end at 1294,1213, no other wall within 26 px and no exit, door or walkway join near it  at 1294,1213
+out/drawing.svg: 2 loose ends
+
+== reach ==
+reach: NOT OK, 4 problems: island 25.9 yalm² at J-10/d1; island 23.6 yalm² at K-7/c3; island 16.6 yalm² at K-10/a1; island 15.0 yalm² at K-7/c2; 3 more a handoff says is meant
+  meant: no drawn floor at the way to 26/2 at H-8/a4 (meant: shaft-openings)
+  meant: no drawn floor at the way to 26/3 at H-8/c4 (meant: passage-foot)
+  meant: island 486.5 yalm² at J-8/b3 (meant: low-way-under)
+out/drawing.svg: reach from the exits (openings under 3.2 px count as shut)
+  way to 26/0: drawn  at 1346,1260 K-10/a2
+  way to 26/2: NO drawn floor there  at 969,1056 H-8/a4
+  way to 26/2: drawn  at 1038,1082 H-8/c4
+  way to 26/2: drawn  at 1064,1073 H-8/d4
+  way to 26/2: drawn  at 1069,1069 H-8/d4
+  way to 26/2: drawn  at 1073,1065 H-8/d4
+  way to 26/2: drawn  at 1079,1056 H-8/d4
+  way to 26/2: drawn  at 1087,1013 H-8/d2
+  way to 26/3: NO drawn floor there  at 1052,1078 H-8/c4
+  island 486.5 yalm² at J-8/b3, box 1239 935 1299 1114, cells J-7 J-8 J-9; walls round it: wall-18, wall-20, wall-21, wall-t448d2, wall-t49ade, wall-t64d3f, wall-tb4f46, wall-td4525
+  island 25.9 yalm² at J-10/d1, box 1326 1220 1343 1261.5, cells J-10; walls round it: floor-20
+  island 23.6 yalm² at K-7/c3, box 1402 897.5 1441.5 914.5, cells K-7; walls round it: floor-19
+  island 16.6 yalm² at K-10/a1, box 1358.5 1219.5 1377.5 1247.5, cells K-10; walls round it: floor-20, wall-ta6815
+  island 15.0 yalm² at K-7/c2, box 1400 864 1427 882, cells K-7; walls round it: floor-19, wall-t85dc8
+  ink: judged by ../preview/map.svg
+  0 exits, 0 not reachable; 5 islands; 0 walls cut a data floor piece (the rooms' floors only: the street's is not in this folder)
+
+== doors ==
+doors: NOT OK, 3 doors to look at: _0qj no line at K-10/a2; _0qh no line at K-10/a2; _0qi no line at K-10/a3
+door _0qj at 1346.9,1260.3 K-10/a2: no line, opening 11.2 of 4.8 px; -
+door _0qh at 1350.7,1269.9 K-10/a2: no line, opening 11.2 of 4.8 px; -
+door _0qi at 1350.7,1282.7 K-10/a3: no line, opening 11.2 of 4.8 px; -
+door _0q8 at 1251.9,819.2 J-6/b4: open, opening 8.0 of 8.0 px; wall-5 (walls, along), floor-10 (interiors, across), wall-tfb249 (walls, along)
+door _0q9 at 1350.4,830.3 K-6/a4: open, opening 8.0 of 8.0 px; floor-21 (interiors, across), wall-t85dc8 (walls, along), wall-t86c4c (walls, along)
+door _0qc at 1501.1,876.8 L-7/a2: open, opening 8.0 of 8.0 px; floor-19 (interiors, along), floor-23 (interiors, across)
+door _0qa at 1398.5,889.6 K-7/b2: open, opening 8.0 of 8.0 px; wall-t85dc8 (walls, along), floor-19 (interiors, across), wall-taab7c (walls, along)
+door _0qb at 1451.2,915.3 K-7/d3: open, opening 8.0 of 8.0 px; floor-19 (interiors, along), floor-24 (interiors, across)
+door _0qd at 1398.5,1158.4 K-9/b3: open, opening 8.0 of 8.0 px; wall-tf9807 (walls, along), floor-22 (interiors, across), wall-ta6815 (walls, along)
+door _0qe at 1350.4,1217.7 K-10/a1: open, opening 8.0 of 8.0 px; wall-ta6815 (walls, along), floor-20 (interiors, across), wall-t8f0cb (walls, along)
+door _0qf at 1251.9,1228.8 J-10/b1: open, opening 8.0 of 8.0 px; wall-t3d3a3 (walls, along), floor-16 (interiors, across), wall-te94c8 (walls, along)
+door _0qg at 1363.2,1320.3 K-10/a4: open, opening 8.0 of 8.0 px; floor-20 (interiors, along), floor-25 (interiors, across)
+out/drawing.svg: 12 doors: 3 no line, 9 open
+
+== drops ==
+layers town, lower, box 0 0 2048 2048: 32 drops over 1 yalm, 1 yalm or longer, with no drawn line within 2 yalm in out/drawing.svg; beside walked floor 31, 4 of them with a line just off, the tallest other 4 yalm
+beside walked floor, tallest first:
+    4.0 yalm down (40.0 to 36.0), 12.4 long  (1350, 1262) -> (1342, 1300)  town
+    4.0 yalm down (40.0 to 36.0), 11.6 long  (1444, 890) -> (1480, 892)  town  traced here, not drawn: wall-tb383f
+    2.2 yalm down (43.4 to 41.0), 3.4 long  (1364, 868) -> (1374, 870)  town
+    2.0 yalm down (43.4 to 41.0), 3.4 long  (1366, 862) -> (1376, 866)  town
+    1.8 yalm down (27.3 to 24.9), 4.4 long  (1264, 1026) -> (1268, 1040)  town
+    1.6 yalm down (43.2 to 41.0), 3.9 long  (1368, 1142) -> (1362, 1154)  town
+    1.6 yalm down (35.6 to 34.0), 1.6 long  (1304, 1254) -> (1304, 1258)  town
+    1.6 yalm down (42.7 to 41.0), 1.3 long  (1332, 874) -> (1332, 876)  town
+    1.6 yalm down (42.8 to 41.0), 1.3 long  (1328, 910) -> (1326, 914)  town
+    1.6 yalm down (42.8 to 41.0), 1.3 long  (1326, 1134) -> (1328, 1138)  town
+    1.4 yalm down (43.2 to 41.0), 4.6 long  (1368, 1182) -> (1374, 1196)  town  traced here, not drawn: wall-taa1d9 (its id is on a line elsewhere)
+    1.4 yalm down (42.8 to 41.0), 4.5 long  (1364, 904) -> (1350, 908)  town
+    1.4 yalm down (38.2 to 36.9), 2.1 long  (974, 986) -> (972, 992)  town
+    1.3 yalm down (37.3 to 36.0), 1.2 long  (1472, 902) -> (1476, 902)  town  traced here, not drawn: wall-t314a6
+    1.2 yalm down (27.0 to 25.5), 2.3 long  (1280, 1010) -> (1284, 1014)  town
+    1.2 yalm down (38.0 to 36.8), 1.4 long  (1480, 900) -> (1478, 902)  town  traced here, not drawn: wall-t314a6
+    1.2 yalm down (37.6 to 36.4), 1.2 long  (1260, 906) -> (1262, 908)  town
+    1.0 yalm down (35.0 to 34.0), 4.4 long  (1292, 796) -> (1304, 804)  town
+    1.0 yalm down (35.0 to 34.0), 4.3 long  (1274, 800) -> (1284, 810)  town
+    1.0 yalm down (35.2 to 34.2), 2.4 long  (1264, 792) -> (1262, 798)  town  traced here, not drawn: wall-tfb249 (its id is on a line elsewhere)
+    1.0 yalm down (26.7 to 25.7), 2.3 long  (1278, 1008) -> (1276, 1014)  town
+    1.0 yalm down (25.9 to 24.9), 2.2 long  (1292, 1016) -> (1292, 1022)  town
+    1.0 yalm down (35.6 to 34.6), 2.0 long  (1288, 1252) -> (1286, 1258)  town
+    1.0 yalm down (41.0 to 40.0), 1.6 long  (1450, 884) -> (1454, 884)  town
+    1.0 yalm down (26.1 to 24.9), 1.6 long  (1278, 1016) -> (1282, 1016)  town
+    1.0 yalm down (35.0 to 34.0), 1.2 long  (1258, 800) -> (1262, 800)  town  traced here, not drawn: wall-tfb249 (its id is on a line elsewhere)
+    1.0 yalm down (39.1 to 38.0), 1.2 long  (924, 1142) -> (922, 1144)  town  traced here, not drawn: wall-t4663d (its id is on a line elsewhere)
+beside walked floor, but a drawn line runs just off it (often the same bank, drawn at its other edge), tallest first:
+    7.6 yalm down (32.4 to 24.7), 2.3 long  (1264, 1100) -> (1260, 1104)  town  a drawn line 2.2 yalm off
+    7.3 yalm down (32.2 to 24.9), 3.6 long  (1258, 944) -> (1266, 952)  town  a drawn line 2.4 yalm off
+    2.2 yalm down (36.2 to 34.0), 4.1 long  (1310, 1232) -> (1312, 1244)  town  a drawn line 2.2 yalm off
+    1.0 yalm down (36.4 to 35.4), 1.6 long  (1288, 832) -> (1288, 836)  town  a drawn line 2.2 yalm off
+elsewhere, tallest first:
+    1.2 yalm down (39.6 to 38.6), 9.0 long  (972, 994) -> (964, 1020)  town
+  left out: 40 yalm of drops that an earlier trim shows too
+  105.7 yalm in all

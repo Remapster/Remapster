@@ -12,7 +12,6 @@ rm -rf "$work/run"
 mkdir -p "$work/run/windower/data" "$work/run/ashita/plugins" "$work/run/ashita/resources/remapster2/data" "$work/obj"
 cp "$dll" "$work/run/windower/"
 cp "$dll" "$work/run/ashita/plugins/"
-touch "$work/run/windower/data/skin.toml" "$work/run/ashita/resources/remapster2/data/skin.toml"
 
 flags=(--target=i686-pc-windows-msvc /nologo /std:c++20 /O2 /MT /EHsc -w -fuse-ld=lld)
 for include in "$XWIN_DIR"/crt/include "$XWIN_DIR"/sdk/include/{ucrt,um,shared} "$ASHITA_SDK/d3d8/includes" "$ASHITA_SDK"; do
@@ -36,5 +35,9 @@ for run in windower ashita "windower unknown" "ashita unknown"; do
     echo "== $run: exit $?, see $work/${run/ /-}.err"
     failed=1
   }
+done
+# Where the players' settings are, and that the tile thread's last step has run.
+for settings in windower/settings ashita/config/remapster2; do
+  [ -e "$settings/finished" ] || { echo "FAIL  the last step left nothing in $settings"; failed=1; }
 done
 exit $failed

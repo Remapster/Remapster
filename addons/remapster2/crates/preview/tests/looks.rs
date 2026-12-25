@@ -1,0 +1,99 @@
+//! The whole look in a few pictures, compared with those in `looks/`: our skin and layout, and those of `tests/looks`, on a map that
+//! is made up. After a change that is meant, look at the new ones and keep them:
+//!
+//! ```text
+//! KEEP=1 cargo test -p rm-preview --test looks
+//! ```
+use ruzstd::encoding::{CompressionLevel::Fastest, compress_to_vec};
+use std::{
+    fs,
+    path::{Path, PathBuf},
+    process::Command,
+};
+
+const HERE: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/looks");
+const DATA: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../data");
+const TEST: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../tests/looks");
+
+const INDEX: &str = r#"{ "format": 3, "names": { "1": "Old Town", "2": "The Fields" }, "zones": { "1": { "type": "city",
+    "maps": { "0": { "file": "1-0", "name": "Harbour", "scale": 0.5, "off_x": -256, "off_y": -256 } } } },
+    "kinds": { "home": { "icon": "crystal", "layer": "travel", "name": "Home Point" },
+        "inn": { "icon": "bag", "layer": "shops", "name": "Inn" } } }"#;
+const MAP: &str = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path fill='#edd08e' d='M0 0H512V512H0Z'/>\
+    <path fill='#f4e0b0' stroke='#4a2a12' stroke-width='3' d='M120 150H230V210H300V130H400V360H250V300H120Z'/>\
+    <path fill='#d9b25a' stroke='#4a2a12' stroke-width='2' d='M320 160H370V220H320Z'/></svg>";
+const NAMES: &str = r##"{ "format": 3, "labels": [
+        { "id": "a", "class": "rm-mt-exit", "anchor": "middle", "rotate": 0, "opacity": 1, "on_tint": false, "priority": 3,
+          "style": { "font-size": "12px" }, "lines": [{ "text": "The Fields", "x": 80, "y": 230, "font-size": null }] },
+        { "id": "b", "class": "rm-mt-area", "anchor": "start", "rotate": 0, "opacity": 1, "on_tint": false, "priority": 1,
+          "style": { "font-size": "10px" }, "lines": [{ "text": "Lighthouse", "x": 420, "y": 180, "font-size": null }] }],
+    "leaders": [{ "label": "b", "points": [[350, 190], [416, 177]], "colour": "#6e4523", "opacity": 1, "width": 0.6, "start": null }],
+    "exits": [{ "label": "a", "kind": null, "x": 118, "y": 230, "zone": 2, "map": null }],
+    "markers": [{ "kind": "home", "x": 200, "y": 180 }, { "kind": "inn", "x": 280, "y": 330 }] }"##;
+
+/// Each with what the preview tool gets.
+const LOOKS: [(&str, &str); 7] = [
+    ("paper", "--crowd 9 --mouse 100,100"),
+    ("paper-square", "--do shape --do clock --do day --do weather --at 754 --weather 7 --crowd 9"),
+    ("paper-settings", "--settings"),
+    ("paper-edit", "--edit"),
+    ("paper-full", "--full --crowd 9 --menu 520,330"),
+    ("test", "--skin chalk --layout corners --at 754 --weather 12 --crowd 9"),
+    ("test-full", "--skin chalk --layout corners --full --crowd 9 --menu 520,330"),
+];
+
+fn pixels(file: &Path) -> (u32, u32, Vec<u8>) {
+    let file = fs::File::open(file).unwrap_or_else(|e| panic!("{}: {e}", file.display()));
+    let mut reader = png::Decoder::new(std::io::BufReader::new(file)).read_info().unwrap();
+    let mut data = vec![0; reader.output_buffer_size().unwrap()];
+    let about = reader.next_frame(&mut data).unwrap();
+    (about.width, about.height, data)
+}
+
+fn copy(from: &Path, to: &Path) {
+    fs::create_dir_all(to).unwrap();
+    for entry in fs::read_dir(from).unwrap().flatten() {
+        let to = to.join(entry.file_name());
+        if entry.path().is_dir() { copy(&entry.path(), &to) } else { _ = fs::copy(entry.path(), to).unwrap() }
+    }
+}
+
+#[test]
+fn the_looks_are_as_they_were() {
+    let folder = PathBuf::from(env!("CARGO_TARGET_TMPDIR")).join("looks");
+    let _ = fs::remove_dir_all(&folder);
+    copy(DATA.as_ref(), &folder.join("data"));
+    copy(TEST.as_ref(), &folder.join("data"));
+    fs::create_dir_all(folder.join("pack")).unwrap();
+    for (name, text) in [("index.json", INDEX), ("1-0.svg", MAP), ("1-0.json", NAMES)] {
+        fs::write(folder.join("pack").join(format!("{name}.zst")), compress_to_vec(text.as_bytes(), Fastest)).unwrap();
+    }
+    let mut wrong = Vec::new();
+    std::thread::scope(|s| {
+        let all = LOOKS.map(|(name, options)| {
+            let folder = &folder;
+            s.spawn(move || {
+                let new = folder.join(format!("{name}.png"));
+                let mut tool = Command::new(env!("CARGO_BIN_EXE_rm-preview"));
+                tool.arg(folder.join("pack")).args("1-0 -10 10 20 0 960x540".split(' ')).arg(&new);
+                let done = tool.arg("--data").arg(folder.join("data")).args(options.split(' ')).output().unwrap();
+                let said = String::from_utf8_lossy(&done.stderr);
+                assert!(done.status.success() && said.is_empty(), "{name}: {said}");
+                let kept = Path::new(HERE).join(format!("{name}.png"));
+                if std::env::var_os("KEEP").is_some() {
+                    fs::create_dir_all(HERE).unwrap();
+                    fs::copy(&new, kept).unwrap();
+                    return None;
+                }
+                let ((w, h, a), (w2, h2, b)) = (pixels(&kept), pixels(&new));
+                // Another processor may round a colour the other way.
+                let other =
+                    a.chunks(4).zip(b.chunks(4)).filter(|(a, b)| a.iter().zip(*b).any(|(a, b)| a.abs_diff(*b) > 12));
+                let other = if (w, h) == (w2, h2) { other.count() } else { usize::MAX };
+                (other > 20).then(|| format!("{other} pixels are others than in {name}.png: see {}", new.display()))
+            })
+        });
+        wrong.extend(all.into_iter().filter_map(|t| t.join().unwrap()));
+    });
+    assert!(wrong.is_empty(), "{}", wrong.join("\n"));
+}

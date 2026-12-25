@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">
+<defs><style id="rm-tokens">
+.rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-step{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-stair{fill:none;stroke:#432206;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.25}
+.rm-s-building{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-room{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-water_edge{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.6}
+.rm-s-decoration{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-detail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-slope{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
+.rm-s-wood{fill:none;stroke:#7e522e;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.5}
+.rm-s-room_below{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:5 3}
+.rm-s-grid{fill:none;stroke:#d9d0bb;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-leader{fill:none;stroke:#6e4523;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-trail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.6;stroke-dasharray:5 3}
+.rm-s-ripple{fill:none;stroke:#5f6a4c;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-highlight{fill:none;stroke:#edd08e;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.7}
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+.rm-f-floor_field{fill:#eac883}
+.rm-f-road{fill:#f5e1b1}
+.rm-f-ink{fill:#432206}
+.rm-f-ink_deco{fill:#7e522e}
+.rm-f-water{fill:#8f8c62;fill-opacity:0.5}
+.rm-f-water_line{fill:#5f6a4c}
+.rm-f-pond{fill:#879a52;fill-opacity:0.5}
+.rm-f-vegetation{fill:#8dae7a;fill-opacity:0.5}
+.rm-f-tree{fill:#805c2e;fill-opacity:0.85}
+.rm-f-palm{fill:#4e2208}
+.rm-f-canopy{fill:#d1ac64}
+.rm-f-rock{fill:#c9ad7c}
+.rm-f-building{fill:#e8c058}
+.rm-f-snow{fill:#f6ecd4}
+.rm-f-sand{fill:#e6c27c}
+.rm-f-lava{fill:#b5482a;fill-opacity:0.7}
+.rm-f-crystal{fill:#a9bcc4}
+.rm-f-grid{fill:#ae8259}
+.rm-f-grid_shade{fill:#d9d0bb}
+.rm-f-compass{fill:#895d2c}
+.rm-f-compass_light{fill:#c9a46a}
+.rm-f-label{fill:#6e4523}
+.rm-f-label_light{fill:#977a54}
+.rm-f-label_exit_field{fill:#9c4c36}
+.rm-f-label_residential{fill:#5d5477}
+.rm-f-one_way{fill:#9c2f2a}
+.rm-f-one_way_light{fill:#fff3cf}
+.rm-c-paper{stroke:#edd08e}
+.rm-c-floor_built{stroke:#f1daa4}
+.rm-c-floor_field{stroke:#eac883}
+.rm-c-road{stroke:#f5e1b1}
+.rm-c-ink{stroke:#432206}
+.rm-c-ink_deco{stroke:#7e522e}
+.rm-c-water{stroke:#8f8c62}
+.rm-c-water_line{stroke:#5f6a4c}
+.rm-c-pond{stroke:#879a52}
+.rm-c-vegetation{stroke:#8dae7a}
+.rm-c-tree{stroke:#805c2e}
+.rm-c-palm{stroke:#4e2208}
+.rm-c-canopy{stroke:#d1ac64}
+.rm-c-rock{stroke:#c9ad7c}
+.rm-c-building{stroke:#e8c058}
+.rm-c-snow{stroke:#f6ecd4}
+.rm-c-sand{stroke:#e6c27c}
+.rm-c-lava{stroke:#b5482a}
+.rm-c-crystal{stroke:#a9bcc4}
+.rm-c-grid{stroke:#ae8259}
+.rm-c-grid_shade{stroke:#d9d0bb}
+.rm-c-compass{stroke:#895d2c}
+.rm-c-compass_light{stroke:#c9a46a}
+.rm-c-label{stroke:#6e4523}
+.rm-c-label_light{stroke:#977a54}
+.rm-c-label_exit_field{stroke:#9c4c36}
+.rm-c-label_residential{stroke:#5d5477}
+.rm-c-one_way{stroke:#9c2f2a}
+.rm-c-one_way_light{stroke:#fff3cf}
+</style></defs>
+<g id="ring" data-name="Ring">
+</g>
+<g id="shaft-stairs" data-name="Shaft Stairs">
+<polyline id="stair-1" data-layer="stairs" class="rm-s-stair" points="1053,988 1065,975"/>
+<polyline id="stair-2" data-layer="stairs" class="rm-s-stair" points="1055.9,991.4 1068.4,979.5"/>
+<polyline id="stair-3" data-layer="stairs" class="rm-s-stair" points="1058.7,994.9 1071.7,984"/>
+<polyline id="stair-4" data-layer="stairs" class="rm-s-stair" points="1061.6,998.3 1075.1,988.4"/>
+<polyline id="stair-5" data-layer="stairs" class="rm-s-stair" points="1064,1002 1078.4,992.9"/>
+<polyline id="stair-6" data-layer="stairs" class="rm-s-stair" points="1066,1006 1081.7,997.5"/>
+<polyline id="stair-7" data-layer="stairs" class="rm-s-stair" points="1068,1010 1085,1002"/>
+<polyline id="stair-8" data-layer="stairs" class="rm-s-stair" points="1070,1030 1092,1036"/>
+<polyline id="stair-9" data-layer="stairs" class="rm-s-stair" points="1068.8,1033.7 1090.6,1040.9"/>
+<polyline id="stair-10" data-layer="stairs" class="rm-s-stair" points="1067.7,1037.5 1089.2,1045.8"/>
+<polyline id="stair-11" data-layer="stairs" class="rm-s-stair" points="1066.5,1041.2 1087.5,1050.6"/>
+<polyline id="stair-12" data-layer="stairs" class="rm-s-stair" points="1065.3,1044.9 1084,1054.4"/>
+<polyline id="stair-13" data-layer="stairs" class="rm-s-stair" points="1062.9,1047.8 1080.5,1058.1"/>
+<polyline id="stair-14" data-layer="stairs" class="rm-s-stair" points="1059.9,1050.4 1077.1,1061.9"/>
+<polyline id="stair-15" data-layer="stairs" class="rm-s-stair" points="1057,1053 1073,1065"/>
+</g>
+<g id="west-way" data-name="West Way">
+</g>
+<g id="north-street" data-name="North Street">
+</g>
+<g id="south-street" data-name="South Street">
+</g>
+<g id="north-hall" data-name="North Hall">
+</g>
+<g id="south-hall" data-name="South Hall">
+<polyline id="wash-floor" data-layer="decorations" class="rm-s-decoration" points="1278,1267 1278,1236 1304,1236 1304,1267"/>
+<polygon id="pump" data-layer="decorations" class="rm-f-paper rm-s-decoration" points="1284,1252 1290,1252 1290,1259 1284,1259"/>
+</g>
+<g id="northeast-hall" data-name="Northeast Hall">
+</g>
+<g id="southeast-hall" data-name="Southeast Hall">
+</g>
+<g id="east-way" data-name="East Way">
+</g>
+<g id="low-way" data-name="Low Way">
+</g>
+<g id="northeast-shop" data-name="Northeast Shop">
+</g>
+<g id="south-shop" data-name="South Shop">
+</g>
+</svg>

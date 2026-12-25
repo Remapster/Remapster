@@ -92,7 +92,7 @@ sources:
   live:
     api: 'windower.ffxi.get_mob_array(); packet 0x00E (id, index, x, height, y, model, name when mask bit 3)'
     npc_filter: 'spawn_type 2 or 34, is_npc'
-    file: 'addons/remapster/metadata/captures/*.json, format remapster-capture/1 (tools/gatherers/README.md); joined to the DAT by entity id'
+    file: 'tools/gatherers/captures/*.json, format remapster-capture/1 (tools/gatherers/README.md); joined to the DAT by entity id'
     has_position: true
 
 icons:

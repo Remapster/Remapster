@@ -11,11 +11,14 @@ pub enum Command {
     /// For developers: whom the map got from the game, from this one on.
     Who(usize),
     Stats,
+    Version,
     Help,
 }
 
-pub const HELP: [&str; 3] = [
-    "rmap: full, close, pin, center, back, in, out, rotate, lock, show, hide, top, under, stats",
+pub const HELP: [&str; 5] = [
+    "rmap: settings, edit, full, close, pin, center, back, in, out, rotate, lock, show, hide, top, under, stats, version",
+    "rmap skin NAME, layout NAME: how the map looks, and what is on it; GUIDE.md in the folder data says how to make one",
+    "rmap reset: undoes what you changed; reset all: also what counts for all characters",
     "rmap layer monsters: shows or hides travel, shops, npcs, monsters, players or party",
     "rmap watch NAME: a ring around the dots of that name; unwatch NAME, or unwatch for all of them",
 ];
@@ -43,6 +46,13 @@ pub fn parse(line: &str) -> Command {
         ("lock", "") => Command::Act(Action::ToggleLock),
         ("top", "") => Command::Act(Action::OnTop(true)),
         ("under", "") => Command::Act(Action::OnTop(false)),
+        ("settings", "") => Command::Act(Action::Settings),
+        ("edit", "") => Command::Act(Action::Edit),
+        ("skin", _) if !name(rest).is_empty() => Command::Act(Action::UseSkin(name(rest))),
+        ("layout", _) if !name(rest).is_empty() => Command::Act(Action::UseLayout(name(rest))),
+        ("share", "") => Command::Act(Action::Share),
+        ("reset", "") => Command::Act(Action::Reset),
+        ("reset", all) if all.eq_ignore_ascii_case("all") => Command::Act(Action::ResetAll),
         ("layer", name) => Layer::from_name(name).map_or(Command::Help, Command::Layer),
         ("watch", _) if !name(rest).is_empty() => Command::Act(Action::Watch(name(rest), true)),
         ("unwatch", _) => Command::Act(Action::Watch(name(rest), false)),
@@ -50,6 +60,7 @@ pub fn parse(line: &str) -> Command {
         ("who", "") => Command::Who(1),
         ("who", n) => n.parse().map_or(Command::Help, Command::Who),
         ("stats", "") => Command::Stats,
+        ("version", "") => Command::Version,
         _ => Command::Help,
     }
 }
@@ -72,11 +83,25 @@ mod tests {
         assert_eq!(parse("  FULL "), Command::Act(Action::ToggleFull));
         assert_eq!(parse("escape"), Command::Act(Action::Escape));
         assert_eq!(parse("Pad  7"), Command::Pad(7));
-        assert_eq!(parse("stats"), Command::Stats);
+        assert_eq!((parse("stats"), parse("version")), (Command::Stats, Command::Version));
+        assert_eq!(parse("Skin Paper"), Command::Act(Action::UseSkin(Name::new("Paper"))));
+        assert_eq!((parse("reset"), parse("RESET All")), (Command::Act(Action::Reset), Command::Act(Action::ResetAll)));
         assert_eq!((parse("who"), parse("who 11")), (Command::Who(1), Command::Who(11)));
-        for wrong in
-            ["", "full map", "pad", "pad x", "pad 300", "who me", "watch", "watch \"\"", "layer", "layer trees"]
-        {
+        for wrong in [
+            "",
+            "reset me",
+            "skin",
+            "edit on",
+            "full map",
+            "pad",
+            "pad x",
+            "pad 300",
+            "who me",
+            "watch",
+            "watch \"\"",
+            "layer",
+            "layer trees",
+        ] {
             assert_eq!(parse(wrong), Command::Help, "{wrong}");
         }
     }

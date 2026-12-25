@@ -1,0 +1,134 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the halls, corridors and small rooms of the whole map with the ceilings off; no walkable floor lies over other floor, so one trim shows it all",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      336,
+      285,
+      342,
+      291
+     ]
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      336,
+      205,
+      342,
+      211
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 1.5,
+     "why": "the ceilings of the halls and corridors, and the upper parts of the leaning walls that hide the edge of the floor"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "gar_funsui01p3",
+      "gar_funsui01p4"
+     ],
+     "why": "the fountain in the middle of the great hall: the game map draws it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      160,
+      180,
+      272,
+      320
+     ],
+     "h": [
+      19.2,
+      24.2
+     ],
+     "why": "ledges, arch tops and pillar feet on the walls, over 3 yalms above the floor at 16 (west and middle): nobody can get onto them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      272,
+      203,
+      297,
+      245
+     ],
+     "h": [
+      19.2,
+      24.2
+     ],
+     "why": "ledges, arch tops and pillar feet on the walls, over 3 yalms above the floor at 16 (north hall): nobody can get onto them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      268,
+      275,
+      287,
+      331
+     ],
+     "h": [
+      19.2,
+      24.2
+     ],
+     "why": "ledges, arch tops and pillar feet on the walls, over 3 yalms above the floor at 16 (room and corridors in the south): nobody can get onto them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      249,
+      320,
+      268,
+      331
+     ],
+     "h": [
+      19.2,
+      24.2
+     ],
+     "why": "ledges, arch tops and pillar feet on the walls, over 3 yalms above the floor at 16 (dead end in the south): nobody can get onto them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      296.5,
+      180,
+      336,
+      315
+     ],
+     "h": [
+      28.8,
+      32.5
+     ],
+     "why": "ledges, arch tops and pillar feet on the walls, over 3 yalms above the floor at 24 (eastern halls): nobody can get onto them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      180,
+      328,
+      205,
+      345
+     ],
+     "h": [
+      28.8,
+      32.5
+     ],
+     "why": "ledges, arch tops and pillar feet on the walls, over 3 yalms above the floor at 24 (first hall): nobody can get onto them"
+    }
+   ]
+  }
+ ]
+}

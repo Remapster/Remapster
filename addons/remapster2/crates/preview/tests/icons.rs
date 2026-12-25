@@ -4,9 +4,8 @@
 //! OUT=<folder> cargo test --release -p rm-preview --test icons -- --ignored
 //! ```
 use rm_core::{
-    Core,
     draw::{Batch, DrawList, Pixels, Rect, Tex, Upload, Vertex, WHITE},
-    state::Snapshot,
+    skin::Skin,
     work::{Art, ArtRequest, Done, Place, Wanted},
 };
 use rm_preview::{Painter, write_png};
@@ -66,12 +65,10 @@ fn quad(list: &mut DrawList, at: Rect, part: Rect) {
 #[ignore = "makes pictures to look at"]
 fn contact_sheets() {
     let out = std::env::var("OUT").expect("OUT names the folder for the pictures");
-    let mut core = Core::new(&std::fs::read_to_string(Path::new(DATA).join("skin.toml")).unwrap()).unwrap();
-    core.frame(0.0, [1920, 1080], &Snapshot::default(), &mut DrawList::default());
-    let css = &core.wanted().unwrap().art.css;
+    let css = Skin::paper().css();
     for (name, scale) in [("720p", 2.0 / 3.0), ("1080p", 1.0), ("4k", 2.0f32)] {
         let cells = cells();
-        let mut worker = Worker::new(Folders { maps: ".".into(), data: DATA.into() });
+        let mut worker = Worker::new(Folders { maps: ".".into(), data: DATA.into(), settings: "".into() });
         let px = |size: f32| (size * scale).round();
         let items =
             cells.iter().flatten().map(|(name, size, _)| Art::Icon { name: name.clone(), size: px(*size) as u32 });

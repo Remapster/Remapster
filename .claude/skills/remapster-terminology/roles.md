@@ -11,7 +11,7 @@ Use these words, and only in this meaning. Quote a remark as it was written.
 - **game map**: the map the game itself shows.
 - **trim**: one of the surveyor's versions of the map, roofs cut away: "the street trim".
 - **layer**: one sheet of data of the map (texturemap, heightmap, navmesh), or a drawing layer in the SVG (walls, labels).
-- **level**: a storey of the floor, by height; 0 is the lowest.
+- **level**: a storey, by height; 0 is the lowest. Of a map's floor (L0, L1), or of a zone: the one a whole map lies on.
 - **cut**: how the zone's geometry is divided into its maps.
 - **cell**: a square of the grid, such as H-8. **Room**: an indoor area the game keeps apart from the street.
 - **exit**: a way out to another zone. **Passage**: the way to another map of this zone. **Link**: only the button on the finished map that opens another map.

@@ -1,0 +1,101 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "03dd2e7b13c027d125d63f2d49d4d9a766a5f52c",
+    "edges.geojson": "cc41d747f100042a3a574585ac838d9c87663404",
+    "features.geojson": "2b33b7cd0d0262a8428fd052d2ca4235d93d6e1b",
+    "frame.json": "7f5506260aaddb5c6c0cef74d58ffde405d5992c",
+    "trim.json": "83041c9a7d0a06af29fad81d7c88f352480e631f",
+    "walkable.geojson": "286e2c0999cb16908e519cf0992f4f8604253f7f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "steps-not-ramps",
+   "text": "The long sloping ways between the heights 16, 24 and 32 are real flights of steps in the 3D view, so they have stair lines. The game map has only thin lines at their ends. The way to Beaucedine Glacier has them only up to where its walls begin to fade, though the steps go on.",
+   "applies_to": {
+    "box": [
+     832,
+     729,
+     1216,
+     1467
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "eighth-basin-water",
+   "text": "The basin at the north-western hall has the same water as the other seven, as the data has it. The game map does not show this one.",
+   "applies_to": {
+    "box": [
+     780,
+     844,
+     811,
+     875
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "exits-not-on-game-map",
+   "text": "The game map names only Beaucedine Glacier. Cloister of Frost and the two Qu'Bia Arena labels come from exits.json. The roads of z5o8 and z5o4 turn north past the zone line, so their arrows point north from the drawn end, not east as exits.json has them. The two exits to Qu'Bia Arena are over 160 px apart, so each has its label.",
+   "applies_to": {
+    "box": [
+     1417,
+     700,
+     1830,
+     1210
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "03dd2e7b13c027d125d63f2d49d4d9a766a5f52c",
+    "edges.geojson": "cc41d747f100042a3a574585ac838d9c87663404",
+    "features.geojson": "2b33b7cd0d0262a8428fd052d2ca4235d93d6e1b",
+    "frame.json": "7f5506260aaddb5c6c0cef74d58ffde405d5992c",
+    "trim.json": "83041c9a7d0a06af29fad81d7c88f352480e631f",
+    "walkable.geojson": "286e2c0999cb16908e519cf0992f4f8604253f7f"
+   },
+   "outputs": {
+    "decor.svg": "d3dc343add2ae243b84ff176e04845ceb004b162",
+    "labels.json": "0b05e9baad8361a5aa043aad39110058e1634632"
+   }
+  }
+ ]
+}

@@ -1,0 +1,133 @@
+{
+ "labels": [
+  {
+   "anchor": {
+    "map": [
+     1037,
+     1274
+    ]
+   },
+   "arrow": {
+    "angle": 90.0,
+    "gap": 8,
+    "length": 84
+   },
+   "id": "exit.zone_line:z700",
+   "label": {
+    "align": "left",
+    "offset": [
+     72,
+     6
+    ],
+    "text": "Sea Serpent Grotto",
+    "valign": "middle",
+    "wrap": 260
+   },
+   "link": {
+    "zone": 176
+   },
+   "note": "exits.json: the exit label compose generates (rid:z700>z4w3)",
+   "style": "label.exit.field",
+   "type": "exit"
+  },
+  {
+   "id": "vault",
+   "type": "region",
+   "anchor": {
+    "map": [
+     858,
+     775.5
+    ]
+   },
+   "label": {
+    "text": "Vault",
+    "offset": [
+     0,
+     0
+    ],
+    "align": "center"
+   },
+   "note": "gamemap: printed at (887, 768), across the cave wall there; one type smaller and moved 29 px west to stand inside"
+  },
+  {
+   "id": "quay",
+   "type": "water_name",
+   "anchor": {
+    "map": [
+     823,
+     1064
+    ]
+   },
+   "label": {
+    "text": "Quay",
+    "offset": [
+     0,
+     0
+    ],
+    "align": "center"
+   },
+   "note": "gamemap: printed at (823, 1064), on the water of the quay"
+  },
+  {
+   "id": "room.buccaneers",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1234,
+     966
+    ]
+   },
+   "label": {
+    "text": "Buccaneers' Quarters",
+    "offset": [
+     62,
+     -158
+    ],
+    "align": "left"
+   },
+   "note": "gamemap: printed at (1518, 808)",
+   "room": 515,
+   "leader": {
+    "points": [
+     [
+      0,
+      -158
+     ]
+    ],
+    "shape": "elbow",
+    "start": "dot"
+   }
+  },
+  {
+   "id": "room.captain",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1444,
+     1062
+    ]
+   },
+   "label": {
+    "text": "Captain's Chamber",
+    "offset": [
+     40,
+     -126
+    ],
+    "align": "left"
+   },
+   "note": "gamemap: printed at (1687, 936)",
+   "room": 514,
+   "leader": {
+    "points": [
+     [
+      0,
+      -126
+     ]
+    ],
+    "shape": "elbow",
+    "start": "dot"
+   }
+  }
+ ],
+ "units": "px"
+}

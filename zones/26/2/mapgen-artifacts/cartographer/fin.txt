@@ -1,0 +1,97 @@
+finish: NOT OK, 3 of 4 checks to look at
+  lint: OK: nothing found
+  reach: NOT OK, 3 problems: no drawn floor at the way to 26/1 at I-9/b2; no drawn floor at the way to 26/3 at I-9/a4; no drawn floor at the way to 26/3 at I-9/a1; 2 more a handoff says is meant
+  doors: NOT OK, 3 doors to look at: _0q0 no line at I-8/a1; _0qk no line at H-8/d1; _0ql no line at I-8/a1
+  drops: NOT OK, 29 beside walked floor with no drawn line, the tallest 2.4 yalm (8 more with a line just off, 4 elsewhere)
+
+== lint ==
+out/drawing.svg: nothing found
+
+== reach ==
+reach: NOT OK, 3 problems: no drawn floor at the way to 26/1 at I-9/b2; no drawn floor at the way to 26/3 at I-9/a4; no drawn floor at the way to 26/3 at I-9/a1; 2 more a handoff says is meant
+  meant: island 623.0 yalm² at G-9/a2 (meant: lower-passages)
+  meant: island 88.5 yalm² at F-9/b3 (meant: west-tunnel)
+out/drawing.svg: reach from the exits (openings under 3.2 px count as shut)
+  way to 26/1: drawn  at 1033,1184 H-9/c4
+  way to 26/1: drawn  at 1102,1210 I-9/a4
+  way to 26/1: drawn  at 1128,1201 I-9/b4
+  way to 26/1: drawn  at 1133,1197 I-9/b4
+  way to 26/1: drawn  at 1137,1193 I-9/b4
+  way to 26/1: drawn  at 1143,1184 I-9/b4
+  way to 26/1: NO drawn floor there  at 1151,1141 I-9/b2
+  way to 26/3: drawn  at 1028,1129 H-9/c2
+  way to 26/3: drawn  at 1038,1111 H-9/c1
+  way to 26/3: drawn  at 1047,1201 H-9/c4
+  way to 26/3: drawn  at 1101,1100 I-9/a1
+  way to 26/3: NO drawn floor there  at 1106,1210 I-9/a4
+  way to 26/3: NO drawn floor there  at 1108,1094 I-9/a1
+  island 623.0 yalm² at G-9/a2, box 789.5 1061 871.5 1243.5, cells F-8 G-8 F-9 G-9 F-10 G-10; walls round it: wall-15, wall-21, wall-22, wall-23, wall-24, wall-25, wall-26, wall-27, wall-28, wall-29, wall-t2613d, wall-t2d0aa and 8 more
+  island 88.5 yalm² at F-9/b3, box 718 1141 761 1163.5, cells F-9; walls round it: wall-12, wall-30, wall-t50561, wall-tb3fb0
+  exit z0q0 to zone 24: reachable  at 1119.7,649.1 I-5/a3
+  exit z0q2 to zone 24: reachable  at 1139.5,780.2 I-6/b3
+  exit z0q4 to zone 25: reachable  at 933,640.1 G-5/d3
+  exit z0q6 to zone 25: reachable  at 962.5,777.6 H-6/a3
+  ink: judged by the width each line gets (preview/map.svg is older than the drawing; ./mg compose <map> --preview makes one)
+  4 exits, 0 not reachable; 2 islands; 0 walls cut a data floor piece (the rooms' floors only: the street's is not in this folder)
+
+== doors ==
+doors: NOT OK, 3 doors to look at: _0q0 no line at I-8/a1; _0qk no line at H-8/d1; _0ql no line at I-8/a1
+door _0q0 at 1088,960.2 I-8/a1: no line, opening 25.6 of 19.2 px; -
+door _0qk at 1079.5,963.8 H-8/d1: no line, opening 15.2 of 8.8 px; -
+door _0ql at 1096.5,963.8 I-8/a1: no line, opening 15.2 of 8.8 px; -
+door _0q2 at 860.1,947.2 G-7/a4: open, opening 7.0 of 8.0 px; wall-9 (walls, along), floor-26 (interiors, across), wall-10 (walls, along)
+door _0q3 at 761.6,958.3 F-7/b4: open, opening 8.0 of 8.0 px; floor-24 (interiors, across), wall-11 (walls, along), wall-tcd74f (walls, along)
+door _0q4 at 713.5,1017.6 F-8/a2: open, opening 8.0 of 8.0 px; wall-tcd74f (walls, along), floor-25 (interiors, across), wall-t50561 (walls, along)
+door _0q5 at 713.5,1286.4 F-10/a3: open, opening 8.0 of 8.0 px; wall-t8de9a (walls, along), floor-27 (interiors, across), wall-13 (walls, along)
+door _0q6 at 761.6,1345.7 F-11/b1: open, opening 8.0 of 8.0 px; wall-13 (walls, along), wall-t2807a (walls, along), floor-28 (interiors, across)
+door _0q7 at 860.1,1356.8 G-11/a1: open, opening 7.0 of 8.0 px; wall-14 (walls, along), floor-29 (interiors, across), wall-ta8deb (walls, along)
+out/drawing.svg: 9 doors: 3 no line, 6 open
+
+== drops ==
+layers street, lower, box 0 0 2048 2048: 41 drops over 1 yalm, 1 yalm or longer, with no drawn line within 2 yalm in out/drawing.svg; beside walked floor 37, 8 of them with a line just off, the tallest other 2.4 yalm
+beside walked floor, tallest first:
+    2.4 yalm down (33.7 to 31.3), 5.6 long  (894, 780) -> (910, 780)  street  traced here, not drawn: wall-tf89b1 (its id is on a line elsewhere)
+    2.2 yalm down (25.0 to 22.8), 4.7 long  (1202, 780) -> (1216, 780)  street  traced here, not drawn: wall-tf89b1 (its id is on a line elsewhere)
+    2.1 yalm down (33.5 to 31.4), 1.2 long  (888, 780) -> (892, 780)  street  traced here, not drawn: wall-tf89b1 (its id is on a line elsewhere)
+    2.0 yalm down (22.0 to 20.0), 4.7 long  (852, 1368) -> (850, 1382)  street  traced here, not drawn: wall-t19548
+    2.0 yalm down (29.1 to 27.1), 4.4 long  (726, 980) -> (724, 992)  street
+    2.0 yalm down (22.0 to 20.0), 2.2 long  (826, 916) -> (826, 922)  street  traced here, not drawn: wall-t2cb4c
+    2.0 yalm down (22.0 to 20.0), 2.2 long  (830, 916) -> (830, 922)  street  traced here, not drawn: wall-t034ae
+    2.0 yalm down (25.0 to 23.0), 1.6 long  (1218, 780) -> (1222, 780)  street  traced here, not drawn: wall-tf89b1 (its id is on a line elsewhere)
+    2.0 yalm down (30.3 to 28.3), 1.2 long  (1190, 660) -> (1194, 660)  street  traced here, not drawn: wall-tf89b1 (its id is on a line elsewhere)
+    1.8 yalm down (24.7 to 22.9), 2.5 long  (1214, 806) -> (1222, 806)  street  traced here, not drawn: wall-tf89b1 (its id is on a line elsewhere)
+    1.8 yalm down (33.3 to 31.5), 2.2 long  (888, 806) -> (894, 806)  street  traced here, not drawn: wall-tf89b1 (its id is on a line elsewhere)
+    1.6 yalm down (28.8 to 27.1), 1.3 long  (780, 1300) -> (780, 1302)  street
+    1.2 yalm down (33.7 to 32.5), 4.4 long  (876, 650) -> (890, 650)  street  traced here, not drawn: wall-tf89b1 (its id is on a line elsewhere)
+    1.1 yalm down (29.6 to 28.3), 1.3 long  (1066, 800) -> (1070, 798)  street
+    1.1 yalm down (14.1 to 13.0), 1.3 long  (802, 1180) -> (802, 1184)  street
+    1.1 yalm down (23.7 to 22.6), 1.2 long  (830, 1286) -> (828, 1288)  street
+    1.0 yalm down (24.4 to 23.4), 5.3 long  (1080, 1258) -> (1096, 1258)  street
+    1.0 yalm down (27.9 to 26.8), 4.3 long  (740, 1326) -> (754, 1326)  street
+    1.0 yalm down (23.8 to 22.8), 2.5 long  (1074, 1244) -> (1074, 1250)  street
+    1.0 yalm down (23.8 to 22.8), 2.5 long  (1102, 1244) -> (1102, 1250)  street
+    1.0 yalm down (21.0 to 20.0), 2.2 long  (820, 1388) -> (826, 1390)  street
+    1.0 yalm down (26.0 to 25.0), 2.1 long  (1074, 934) -> (1070, 938)  street
+    1.0 yalm down (27.9 to 26.8), 2.1 long  (732, 1308) -> (736, 1312)  street
+    1.0 yalm down (21.1 to 20.0), 1.7 long  (814, 924) -> (810, 926)  street
+    1.0 yalm down (29.7 to 28.7), 1.6 long  (1066, 802) -> (1070, 802)  street
+    1.0 yalm down (23.8 to 22.8), 1.3 long  (1078, 1244) -> (1078, 1246)  street
+    1.0 yalm down (23.8 to 22.8), 1.3 long  (1098, 1244) -> (1098, 1246)  street
+    1.0 yalm down (27.9 to 26.8), 1.0 long  (728, 990) -> (728, 992)  street
+    1.0 yalm down (21.2 to 20.2), 1.0 long  (848, 1384) -> (848, 1386)  street
+beside walked floor, but a drawn line runs just off it (often the same bank, drawn at its other edge), tallest first:
+    7.3 yalm down (18.4 to 10.9), 4.6 long  (854, 1072) -> (846, 1082)  street  a drawn line 2.8 yalm off
+    7.3 yalm down (18.2 to 10.9), 4.6 long  (846, 1222) -> (854, 1234)  street  a drawn line 2.6 yalm off
+    3.1 yalm down (15.6 to 12.5), 3.1 long  (750, 1148) -> (750, 1156)  lower  traced here, not drawn: wall-t2d0aa (its id is on a line elsewhere)  a drawn line 2.7 yalm off
+    2.2 yalm down (14.9 to 12.7), 1.6 long  (808, 1118) -> (812, 1118)  street  a drawn line 2.2 yalm off
+    2.0 yalm down (22.0 to 20.0), 4.8 long  (846, 1386) -> (832, 1390)  street  traced here, not drawn: wall-t247a7  a drawn line 2.3 yalm off
+    2.0 yalm down (29.1 to 27.1), 4.4 long  (724, 1314) -> (724, 1326)  street  traced here, not drawn: wall-te7a02  a drawn line 2.3 yalm off
+    2.0 yalm down (29.1 to 27.1), 2.5 long  (742, 1262) -> (736, 1262)  street  a drawn line 2.3 yalm off
+    1.4 yalm down (21.6 to 20.2), 1.2 long  (814, 1388) -> (816, 1388)  street  a drawn line 2.3 yalm off
+elsewhere, tallest first:
+    5.7 yalm down (11.3 to 5.8), 3.1 long  (896, 1148) -> (896, 1158)  street  a drawn line 3.1 yalm off
+    1.0 yalm down (7.7 to 6.7), 1.3 long  (870, 1152) -> (872, 1150)  street
+    1.0 yalm down (9.5 to 8.5), 1.2 long  (934, 1148) -> (936, 1150)  street  traced here, not drawn: wall-t69a02 (its id is on a line elsewhere)
+    1.0 yalm down (9.0 to 8.0), 1.0 long  (866, 1156) -> (868, 1158)  street
+  left out: 30 yalm of drops that an earlier trim shows too
+  104.3 yalm in all
