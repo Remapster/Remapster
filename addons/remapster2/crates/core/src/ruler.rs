@@ -184,7 +184,7 @@ impl Ruler {
     /// leaves them out, as both let show what is below.
     fn between(&self, p: &mut Pictures, style: &Style) {
         let (line, i, a) = (style.line, self.inner, self.around);
-        if line <= 0.0 {
+        if line <= 0.0 || style.between == 0 {
             return;
         }
         let [left, top, right, bottom] = style.widths.map(|w| if w > 0.0 { line } else { 0.0 });
@@ -201,18 +201,25 @@ impl Ruler {
                 if at.round() < from || at.round() > to {
                     continue;
                 }
-                // The first and the last go on from the line around the map, which is outside of the cells. Where there is no
-                // strip beside this one, there is no room for them outside.
-                let out = |side: usize| if style.widths[side] > 0.0 { line / 2.0 } else { -line / 2.0 };
+                // On whole pixels, so that all are as sharp. The first and the last go on from the line around the map, which is
+                // outside of the cells. Where there is no strip beside this one, there is no room for them outside.
+                let strip = |side: usize| style.widths[side] > 0.0;
                 let at = match cell {
-                    0 => at.round() - out(1 - n % 2),
-                    Cell::GRID => at.round() + out(3 - n % 2),
-                    _ => at,
+                    0 if strip(1 - n % 2) => at.round() - line,
+                    0 => at.round(),
+                    Cell::GRID if strip(3 - n % 2) => at.round(),
+                    Cell::GRID => at.round() - line,
+                    _ => (at - line / 2.0).round(),
                 };
                 for [a, b] in [[line, style.bar], [style.bar + line, width]] {
                     if a < b {
-                        let (a, b) = (edge + away * a, edge + away * b);
-                        p.line(at, line, [a.min(b), a.max(b)], upright, style.between);
+                        let (start, long) = ((edge + away * a).min(edge + away * b), b - a);
+                        let part = if upright {
+                            Rect { x: at, y: start, w: line, h: long }
+                        } else {
+                            Rect { x: start, y: at, w: long, h: line }
+                        };
+                        p.fill(part, style.between);
                     }
                 }
             }

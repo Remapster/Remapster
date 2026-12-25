@@ -1224,7 +1224,7 @@ fn the_lines_of_the_grid_go_on_beside_the_letters() {
                 let across = 1 - long;
                 let line = ((q[across][0] + q[across][1]) / 2.0 / scale + zero[across] - Cell::START) / Cell::SIDE;
                 assert!((line - line.round()).abs() * Cell::SIDE * scale < 1.6, "no line of the grid: {line}");
-                *seen.entry((side, line.round() as i32)).or_insert(0.0) += (q[long][1] - q[long][0]) / 2.0;
+                *seen.entry((side, line.round() as i32)).or_insert(0.0) += q[long][1] - q[long][0];
             }
             for side in (0..4).filter(|n| sides[*n]) {
                 let lines: Vec<_> = seen.iter().filter(|(at, _)| at.0 == side).collect();
