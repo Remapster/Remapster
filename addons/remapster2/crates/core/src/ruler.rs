@@ -86,11 +86,10 @@ impl Ruler {
 
     /// `marks`: the cells of the mouse and of the player.
     pub fn draw(&self, p: &mut Pictures, style: &Style, marks: [Option<Cell>; 2]) {
-        let strips = self.strips();
         if self.inner.w <= 0.0 || self.inner.h <= 0.0 {
             return;
         }
-        for (n, strip) in strips.into_iter().enumerate().filter(|(_, strip)| strip.w > 0.0 && strip.h > 0.0) {
+        for (n, strip) in self.strips().into_iter().enumerate().filter(|(_, strip)| strip.w > 0.0 && strip.h > 0.0) {
             p.fill(strip, style.strip);
             // Those above and below have the columns.
             let across = n % 2 == 1;
@@ -130,26 +129,21 @@ impl Ruler {
 
     /// Towards the map, and where the strips end while the window shows more than the map's cells.
     fn lines(&self, p: &mut Pictures, style: &Style) {
-        let (width, [l, t, r, b]) = (style.line, style.widths);
-        if width <= 0.0 {
-            return;
-        }
-        // Around the inner rectangle, and just inside the outer one.
-        let more = |on: f32| if on > 0.0 { width } else { 0.0 };
+        // As thick as this on the sides that have a strip.
+        let [left, top, right, bottom] = style.widths.map(|w| if w > 0.0 { style.line } else { 0.0 });
         let i = self.inner;
-        let edge = Rect { x: i.x - more(l), y: i.y - more(t), w: i.w + more(l) + more(r), h: i.h + more(t) + more(b) };
-        for (r, clip) in [(edge, self.outer), (self.around, self.outer)] {
-            let mut p = Pictures { list: p.list, clip: clip.and(p.clip), sheet: p.sheet };
-            let (right, bottom) = (r.x + r.w, r.y + r.h);
+        let inner = Rect { x: i.x - left, y: i.y - top, w: i.w + left + right, h: i.h + top + bottom };
+        let mut p = Pictures { list: p.list, clip: self.outer.and(p.clip), sheet: p.sheet };
+        for r in [inner, self.around] {
             // The upright ones leave the corners to the others.
-            let (y, h) = (r.y + more(t), r.h - more(t) - more(b));
-            for (on, line) in [
-                (l, Rect { w: width, y, h, ..r }),
-                (t, Rect { h: width, ..r }),
-                (style.widths[2], Rect { x: right - width, w: width, y, h }),
-                (b, Rect { y: bottom - width, h: width, ..r }),
+            let (y, h) = (r.y + top, r.h - top - bottom);
+            for line in [
+                Rect { w: left, y, h, ..r },
+                Rect { h: top, ..r },
+                Rect { x: r.x + r.w - right, y, w: right, h },
+                Rect { y: r.y + r.h - bottom, h: bottom, ..r },
             ] {
-                if on > 0.0 {
+                if line.w > 0.0 && line.h > 0.0 {
                     p.fill(line, style.rule);
                 }
             }
