@@ -1,0 +1,57 @@
+{
+ "format": "remapster-findings/2",
+ "map": "42/3",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-25T06:37Z",
+   "reviewed": {
+    "decor.svg": "662445b22750c89746f7a0ed299f8340f535fdd5",
+    "drawing.svg": "bd537a378c69d9c786f03323a935f45fc77d3a5d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "9230ed1a6bf3af765bd67a0c344b1ae55e47bb0c"
+   },
+   "coverage": {
+    "S1": "wall-7 closes the north tunnel along the end of the floor in the height map and texture, and joins wall-4 and wall-5 with no gap. The covered way beyond is rightly gone, and so is the exit label.",
+    "S2": "The tunnel is open and walkable past the old zone line in the height map and texture, so no wall belongs there; it is closed further south, see S3. The new object in H-8 is a banner on ropes hung high over the hall: it changes no floor, and leaving it out is right.",
+    "S3": "wall-8 closes the south tunnel at y 1280, where the floor data ends, and joins both sides. The game map closes the tunnel at about the same place. This is the end of the way of row 2, so the change has its reason.",
+    "whole": "Apart from the two closed tunnels, their labels and the zone's title and colours, one thing differs: the sides of floor-3 at H-8/a4 are dashed here and solid on the original (raised, low). No road, water or building on the game map or in the texture is missing. The free end of ledge-t54909 lies at the rock, and the drops and rim passages the checks name are drawn as on the approved original; the zones do not differ there."
+   },
+   "summary": "Both tunnels whose exits are gone are closed at the end of the walkable floor, and their labels and arrows are gone. The hall, ramp and rocks are as on the approved original. One low difference is left for compose: the way at H-8/a4 has dashed sides here and solid ones on the original."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "H-8/a4",
+   "box": [
+    955,
+    1066,
+    990,
+    1102
+   ],
+   "ids": [
+    "floor-3"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The way at floor-3 has dashed sides here, solid ones on the original",
+   "text": "drawing.svg sets no data-covered on floor-3. compose made it data-covered=\"yes\" in map.svg, while original.svg has \"no\" on the same shape, so the same way looks different on the two maps, at no place the brief lists. In 3D with the whole zone the way goes through a stone gate into the rock, so dashed fits E-02 and the original may be the one that is off. Right is the same drawing on both maps: decide which, and why compose judges the cover differently.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
