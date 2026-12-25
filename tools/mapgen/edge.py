@@ -4,8 +4,8 @@ A map ends at one outline, traced from Spalose's torn margins (assets/edge/torn.
 is burnt: the outline again, drawn inside itself as strokes from wide and faint to narrow, multiplied over the map, and a dark line
 on the rim. All of it is shapes. Towns keep a straight edge (`torn` says which map has which).
 
-compose does it last (`lay`), and `off` undoes it to the byte. Whoever looks at map.svg for a role or a check calls `off` first:
-they see the whole sheet, and a drawing never has to do with the edge.
+compose does it last (`lay`), and `off` undoes it: to the byte, or in a map that Inkscape saved, to the px. Whoever looks at map.svg
+for a role or a check calls `off` first: they see the whole sheet, and a drawing never has to do with the edge.
 """
 import os
 import re
@@ -19,12 +19,15 @@ LAYER = 'edge'
 OUTLINE, CLIP = 'rm-torn', 'rm-clip-torn'
 # Straight and torn against the type in zone.json, as the hand-drawn maps are (docs/ornaments/survey.md): Outer Ra'Kaznar [U1], and zones
 # that have no zone.json, Heavens Tower and the Dynamis [D] towns; ships, the ferries' and airships' ways, and Leafallia are no towns.
+# Mog Garden (280) has no zone.json either and is torn, since the survey does not name it.
 STRAIGHT = {242, 275, 294, 295, 296, 297}
 TORN = {1, 3, 46, 47, 58, 59, 220, 221, 223, 224, 225, 226, 227, 228, 281}
 SVG = '{http://www.w3.org/2000/svg}'
 INK = '{http://www.inkscape.org/namespaces/inkscape}'
 MAPGEN = '{urn:remapster}mapgen'
 REF = f'url(#{CLIP})'
+ROUND = {'data-for': LAYER}         # a group that only carries the clip
+USES = f'.//*[local-name()="use"][@href="#{OUTLINE}" or @*[local-name()="href"]="#{OUTLINE}"]'
 
 
 def torn(key, repo='.'):
@@ -37,7 +40,7 @@ def torn(key, repo='.'):
 
 def drawn(head):
     """Whether the start of a map.svg, as text, says that it is torn."""
-    return bool(re.search(r'<rm:mapgen [^>]*\bedge="torn"', head))
+    return bool(re.search(r'<rm:mapgen\s[^>]*\bedge="torn"', head))
 
 
 def outline(repo='.'):
@@ -48,11 +51,17 @@ def outline(repo='.'):
 
 def _clip(el, blended):
     """Ends an element at the outline. A clip on a group shuts it off from what lies under it, so where something in the group
-    blends with that, its parts are clipped one by one. What has a clip already ends inside the grid (compose.end_at_grid)."""
-    if not isinstance(el.tag, str) or el.get('display') == 'none' or el.get('clip-path'):
+    blends with that, its parts are clipped one by one. What compose clipped already ends inside the grid (compose.end_at_grid).
+    An editor's own clip and a `transform`, which would move ours, get a group round them."""
+    if not isinstance(el.tag, str) or el.get('display') == 'none' or el.get('clip-path', '').startswith('url(#rm-clip-'):
         return
-    if any(e in blended for e in el.iterdescendants()):
-        for child in el:
+    if el.get('transform') or el.get('clip-path') or 'clip-path' in (el.get('style') or ''):
+        group = etree.Element(f'{SVG}g', {**ROUND, 'clip-path': REF})
+        group.tail, el.tail = el.tail, None
+        el.getparent().replace(el, group)
+        group.append(el)
+    elif any(e in blended for e in el.iterdescendants()):
+        for child in list(el):
             _clip(child, blended)
     else:
         el.set('clip-path', REF)
@@ -81,11 +90,24 @@ def lay(root, tokens, theme, repo='.'):
 
 
 def off(root):
-    """The map before `lay`: the whole sheet."""
+    """The map before `lay`: the whole sheet. Inkscape copies the clip under ids of its own when somebody takes a group apart."""
     for mark in root.iter(MAPGEN):
         mark.attrib.pop('edge', None)
-    for el in root.xpath('//*[@clip-path=$ref]', ref=REF):
-        del el.attrib['clip-path']
-    for el in root.xpath('//*[@id=$a or @id=$b]', a=OUTLINE, b=CLIP) + root.xpath('/*/*[@id=$layer]', layer=LAYER):
+    clips = [c for c in root.iter(f'{SVG}clipPath') if c.xpath(USES)]
+    refs = {f'url(#{c.get("id")})' for c in clips}
+    for el in root.xpath('//*[@clip-path or contains(@style, "clip-path")]'):
+        if el.get('clip-path') in refs:
+            del el.attrib['clip-path']
+        if style := el.get('style'):
+            kept = [s for s in style.split(';') if not (s.strip().startswith('clip-path') and any(r in s.replace('"', '') for r in refs))]
+            if len(kept) < len(style.split(';')):
+                el.set('style', ';'.join(kept))
+    for group in root.xpath(f'//*[@data-for="{LAYER}"]'):
+        for el in list(group):
+            group.addprevious(el)
+            el.tail = group.tail
+        group.tail = None
+        group.getparent().remove(group)
+    for el in clips + root.xpath('//*[@id=$a]', a=OUTLINE) + root.xpath('/*/*[@id=$layer]', layer=LAYER):
         el.getparent().remove(el)
     return root

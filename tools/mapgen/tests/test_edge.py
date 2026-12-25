@@ -117,6 +117,43 @@ class Maps(unittest.TestCase):
         self.assertEqual((by_id(again, 'mine.layer').get('clip-path'), len(by_id(again, 'mine.layer'))), (E.REF, 1))
         self.assertNotIn(b'mine.layer" inkscape:groupmode="layer" clip-path', self.read(self.composed(False)))
 
+    def test_a_moved_layer_and_one_with_its_own_clip_end_at_it_too(self):
+        path = self.composed()
+        clip = '<clipPath id="clipPath7"><path d="M0,0H512V256H0Z"/></clipPath>'
+        bar = '<path d="M-90,240H600V250H-90Z" fill="#00f"/>'
+        for i, more in enumerate(('transform="translate(60 0)"', 'clip-path="url(#clipPath7)"', 'style="display:inline;clip-path:url(#clipPath7)"')):
+            with self.subTest(more):
+                svg = f'<svg xmlns="{E.SVG[1:-1]}" viewBox="0 0 512 512"><defs>{clip}</defs><metadata><m:mapgen xmlns:m="urn:remapster"/></metadata>\n<g id="mine" {more}>{bar}</g>\n</svg>'
+                root = etree.fromstring(svg)
+                was = etree.tostring(root)
+                E.lay(root, TOKENS, paper.Theme(TOKENS, paper.DEFAULT), REPO)
+                row = rgba(root)[980, :, 3]
+                clean = rgba(etree.fromstring(self.read(path), etree.XMLParser(huge_tree=True)))[980, :, 3]
+                self.assertEqual((row > 0).sum(), (clean > 0).sum())
+                self.assertEqual(etree.tostring(E.off(root)), was)
+
+    def test_a_map_that_inkscape_saved(self):
+        """It puts every attribute on a line of its own, and copies the clip for the parts of a group that is taken apart."""
+        flat = self.composed(False)
+        want = rgba(paper.flat(parse(flat)), 512)
+        root = parse(self.composed())
+        defs = root.find(f'{E.SVG}defs')
+        for n, group in enumerate([e for e in root if e.get('clip-path') == E.REF and len(e)][:2]):
+            copy = etree.SubElement(defs, f'{E.SVG}clipPath', id=f'clipPath{n}')
+            etree.SubElement(copy, f'{E.SVG}use', {'{http://www.w3.org/1999/xlink}href' if n else 'href': f'#{E.OUTLINE}'})
+            del group.attrib['clip-path']
+            for e in group:
+                if n:
+                    e.set('style', f'{e.get("style", "")};clip-path:url(#clipPath{n})'.lstrip(';'))
+                else:
+                    e.set('clip-path', f'url(#clipPath{n})')
+        svg = etree.tostring(root, encoding='unicode').replace('<rm:mapgen ', '<rm:mapgen\n     ')
+        self.assertTrue(E.drawn(svg[:4096]))
+        self.assertEqual(picture.render(svg.encode()).mode, 'RGBA')
+        whole = ximap_repo.whole(svg)
+        self.assertNotRegex(whole, r'torn|clipPath\d')
+        self.assertEqual(np.abs(rgba(etree.fromstring(whole.encode(), etree.XMLParser(huge_tree=True)), 512).astype(int) - want).max(), 0)
+
     def test_the_picture_is_transparent_outside_and_has_no_pale_rim(self):
         self.composed(False)
         with Image.open(picture.build(self.b)) as im:

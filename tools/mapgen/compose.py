@@ -1893,7 +1893,7 @@ def hand_arrows(decor):
 
 
 def end_at_grid(root, tokens):
-    """Ends the lines of the drawing, the decor and the leaders at the outer line of the grid: outside it stand the bar and the letters
+    """Ends the lines of the drawing, the decor and the leaders at the outer line of the grid: outside it stand the ruler and the letters
     (SPEC 44). By a clip, so that masks and widths stay as they are, and the addon, whose grid has no such edge, takes it off again
     (addon.whole_lines). Fills go on, and so does what an editor drew by hand; arrows were shortened (draw.past_grid). How many."""
     from . import passage as PA

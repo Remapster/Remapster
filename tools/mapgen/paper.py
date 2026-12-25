@@ -47,7 +47,7 @@ def theme_of(key, repo='.'):
 
 def drawn(head):
     """The theme that the start of a map.svg, as text, says it has."""
-    said = re.search(r'<rm:mapgen [^>]*\btheme="(\w+)"', head)
+    said = re.search(r'<rm:mapgen\s[^>]*\btheme="(\w+)"', head)
     return said[1] if said else DEFAULT
 
 
