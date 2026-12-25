@@ -1,0 +1,215 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-25",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "ba08a6a1feae2176f078fd0ec836846af5bb1162",
+    "features.geojson": "720f734251e9093a51293fb131a1346be6013e0e",
+    "frame.json": "c0c6941d6d191b9ef8b8a8fcb4cbb4b73ca5beb5",
+    "trim.json": "338e9b18e1cf3194a3cb26a2a75f8c436c9cab1a",
+    "walkable.geojson": "d524e324b424763521c712a2797b9ecbf3575726"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "upper-deck",
+   "text": "Table row 2. A round deck at about 19.5 yalm stands over the pool, with a tower on it and a bridge to the east gallery. Three short spurs (north, west, south) end in the air. The octagon is the foot of the tower, not a hole or a room. The ground island below is dashed under the deck. The game map shows only a small round island and a faint way east; the deck and bridge are drawn from the 3D view.",
+   "applies_to": {
+    "box": [
+     1016,
+     952,
+     1122,
+     1032
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "deck-cut-away",
+   "text": "The gallery trim takes the deck and bridge away as not floor (gallery.ops[1], 19.1 to 21.7 yalm). The 3D view shows a deck joined to the gallery by the bridge, and the data says players reach it. The pictures there show what lies under the deck.",
+   "applies_to": {
+    "box": [
+     1016,
+     952,
+     1100,
+     1032
+    ]
+   },
+   "for": [
+    "surveyor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "west-walkway",
+   "text": "Table row 1. New walkway at 16 yalm from the gallery through the door _2rj to a chamber. Drawn as floor with walls, since the game lists no room there. The game map does not show it. The object _2rz stands inside the chamber and needs no opening.",
+   "applies_to": {
+    "box": [
+     851,
+     979,
+     966,
+     1005
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "west-low-way-closed",
+   "text": "Table row 7. The low way west has no exit now: nothing lies beyond x 960 in the zone. Its floor ends there with a wall across. The way runs under the gallery, so its sides are dashed.",
+   "applies_to": {
+    "box": [
+     960,
+     922,
+     980,
+     935
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "bulges",
+   "text": "The rounded shapes along the gallery walls are solid rock bulges. New: one over the north way (row 5). Gone: at H-7 (995 to 1017, row 4), at the west walkway (row 1), and two on the east wall at I-8 (981 to 1003 and 1006 to 1028), which the table does not list. All seen in the 3D view and in the gallery picture.",
+   "applies_to": {
+    "box": [
+     966,
+     896,
+     1146,
+     1031
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "north-way",
+   "text": "The north way stays as in the original, because the game map draws it and the table does not call it gone. In the zone data nothing lies beyond y 896, and the brief lists no passage there. Please decide whether it is to be closed like the west one. The gallery above it is now shut by a bulge, so only the low way leads there.",
+   "applies_to": {
+    "box": [
+     1112,
+     856,
+     1156,
+     915
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "south-drain",
+   "text": "The brief lists a passage to 99/0 here. It is the low arch where the water leaves the garden, and it ends after about 3 px with nothing beyond. The wall stays closed, as in the original.",
+   "applies_to": {
+    "box": [
+     1046,
+     1076,
+     1066,
+     1086
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "garden-below",
+   "text": "The garden lies about 16 yalm under the gallery and is reached by the low ways under it, dashed at the corners. The reach check calls it cut off because it does not follow those.",
+   "applies_to": {
+    "box": [
+     966,
+     922,
+     1126,
+     1082
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "small-changes",
+   "text": "Table row 3 (a lamp) and row 6 (spear barricades on the gallery edge) change no wall or floor, so nothing was redrawn there.",
+   "applies_to": {
+    "box": [
+     924,
+     920,
+     1092,
+     1064
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "ba08a6a1feae2176f078fd0ec836846af5bb1162",
+    "features.geojson": "720f734251e9093a51293fb131a1346be6013e0e",
+    "frame.json": "c0c6941d6d191b9ef8b8a8fcb4cbb4b73ca5beb5",
+    "trim.json": "338e9b18e1cf3194a3cb26a2a75f8c436c9cab1a",
+    "walkable.geojson": "d524e324b424763521c712a2797b9ecbf3575726"
+   },
+   "outputs": {
+    "drawing.svg": "e14598d3b852b685aabfbb7f8c0bd43f6dcfd5db"
+   }
+  }
+ ]
+}
