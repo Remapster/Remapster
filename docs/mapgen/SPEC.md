@@ -1342,6 +1342,7 @@ Added 2026-12-22, the first part of the plan for zones with several maps. It cha
 | `maps[].name` | the map's name, or null | the zone's when it has one map, else people |
 | `maps[].remapster`, `image` | its place, from 1, in `maps` of `addons/remapster/metadata/zones/<zone>.json`, and its picture in `addons/remapster/img/maps`; null without one | `addons/remapster/metadata/zones` |
 | `maps[].linked_by` | what ties the two: the `id` there, its picture's DAT, or both having one map | computed |
+| `maps[].level` | the storey of the zone the map lies on, 0 the lowest (section 43) | computed from the height maps by `mg levels` and a title's step; an editor's where `"level_by_hand": true` stands beside it |
 | `maps[].same_as`, `part_of`, `empty` | drawn once, as that map; drawn as part of that map; no geometry of its own | people |
 | `remapster_only` | Remapster's maps the game has no map for | computed |
 
@@ -1699,6 +1700,45 @@ Asked for by Akaden after the benchmark of 2026-12-23. Nothing is refused, and e
 **Meant.** An entry of `handoff.json` may have `"meant": true` beside an `applies_to` with a `box` or a `feature`. What reach finds there is then listed as meant, with the entry's id, and does not count in its verdict. Only `true` counts: agent-out says so of anything else, and takes the entry as not meant. The brief and `round.json` pass the mark on.
 
 **A map that does not exist.** `mg run`, `wait`, `next`, `setup`, `fresh` and `review` say so at once, with the maps the zone has, before anything is made for it.
+
+## 43. The title: `title.py`, `levels.py`
+
+Added 2026-12-24. Akaden wants the title of the hand-drawn maps on the generated ones: a scroll with the zone's name, the map's number as plain lettering under it, and the levels of the zone as a column of diamonds to its right. The three are one group with one place.
+
+**A step of its own.** `mg title <map or zone>` finds the place and writes the map's `title.json`; compose reads that file and draws, and looks for no place itself. A run takes the step each time just before it composes the finished map, so the place follows the drawing and the labels. When the step fails, the run says so in a line and composes with the `title.json` there is. A map without that file has no title, and its `map.svg` has the same bytes as before. `mg compose` alone runs no title step.
+
+**The place.** `obstacles` collects everything drawn and written: floor, walls, ways past the exits, landmarks, symbols, labels with their leaders and arrows, and the shore of water. A title may lie on open water, not across a coast. It keeps 16 px from all of it (`MARGIN`), and as much from the edge of the grid (`FIELD`), because the strip outside the grid is for the letters of the columns and rows. The first free place counts, in this order:
+
+1. top middle, top left, top right, bottom middle, bottom left, bottom right (`PLACES`);
+2. anywhere along the top edge, else along the bottom edge, at most 128 px from the edge, first where no line of the grid runs through the name, then as near the middle as it can be (`along_edges`);
+3. both again with the whole title at 80 percent, then at 70 (`SIZES`; decided by the coordinator, 2026-12-24).
+
+Then there is no title, and `title.json` says why. Of the 80 maps finished on 2026-12-24, 66 have it at the top middle and 14 at another place. Five of the 14 are smaller: 91/0, 110/0, 235/0 and 239/0 at 80 percent, 116/0 at 70.
+
+**`title.json`** has what the step found under `generated`, and nothing but what the title is drawn by: `title`, `line`, `place`, `at`, `align`, `size`. `by_hand` is the editors': any of these and `hidden`. It goes first in the step and in compose, and the step never changes it. A place by hand is taken also over something, and the step says so. When the file has a mistake in it, the step says what it is, and compose warns and draws no title. It sends no role round again, since none can mend that file. The names that differ on the hand-drawn maps, such as Delkfutt's Tower, are for `by_hand`. The file is not `ornaments.json`, because that one is the map's whole list of exits for compose, setup and the sandboxes.
+
+**The scroll** is `assets/ornaments/title.svg`, in px of the 2048 px map, for Inkscape. Its ids are what compose goes by, and the file says what each is for. The left end is drawn as it is and mirrored for the right one. Only the middle is stretched, and it holds nothing but level lines, so every line keeps its width. The name is in Crimson Pro 400, thinner than the labels: of the weights 600, 500, 450 and 400 it comes nearest to the hand-drawn scrolls (Akaden, 2026-12-24). Its width is the sum of the font's own letter widths and the letter spacing. The middle is at least 180 px, so that "Norg" has a scroll too, and a name too long for the map gets none.
+
+**The map line** is there in zones with several maps to draw: "Map #1", by Remapster's number, and "Map #1 - First Floor" where the map has a name of its own in `zone.json`. A map without a number has no line.
+
+**The levels.** A level is a storey, not a map, and 0 is the lowest. Each map has its `level` on its line in `zones/<zone>/zone.json`, so a person sees all maps of a zone side by side. That is the only place: `title.json` has no copy, and the step and compose read `zone.json`.
+
+To correct one: `mg levels 9/2 9/6 --set 2`, then `mg title` and `mg compose` for the maps it names. The command writes the number with `"level_by_hand": true`, which an editor can also type into the file. No tool changes a level with that mark. `mg levels 9/2 --auto` takes it off.
+
+`mg levels [<zone> ...]` works all the others out from the median height of each map's floor and prints them with the heights, as a table. The title's step does the same for its zone, so nobody has to call it. It always gives its best guess (`levels.propose`):
+
+- When no map lies over another, all are on level 0, whatever the heights. Maps that share less than 5% of their ground only meet at a stair.
+- Else a map less than 6 yalm above the lowest one of a level (`NEAR`) is on that level too, and a higher one begins the next.
+- Round the levels set by hand: a map within 4 yalm of such a one in height goes to its level with it, and the others are numbered to fit between them. So to part two maps of a close call, raise the higher one. To part maps of one height, set each of them.
+- It prints the close calls, and holds nothing back for them: a height between 4 and 8 yalm, two maps over each other on one level, a map that is the higher one on the whole but lies under the other, an overlap near the 5%, a level with no map on it, and each number it changed.
+
+**A partly finished zone.** A map without height maps has no level, unless an editor set one. The floor indicator is there once every map to draw has a level, and in a zone with more levels than one.
+
+**When a level changes**, other maps of the zone may show an old column. compose writes what the title shows into `map.svg` (`<rm:mapgen level="1/5">`), and `levels.late` compares that with `zone.json`. `mg title`, `mg levels` and a run name the finished maps that need `mg title` and `mg compose`; `mg stale` and `ximap` say it of their map. A mistake in a level stops none of them: compose warns and leaves the indicator out. A new level is no reason for a new run or review. A run commits `zone.json` with the map when nothing but levels changed in it, and else says that it is left to commit.
+
+**Finished maps** get a title with `mg title <map>` (or `--finished`) and `mg compose <map>`, then `mg picture <map>`; commit `title.json`, `map.svg` and the picture. They are not out of date before that.
+
+**The addon** shows the zone's name in its header, so `compose-addon` leaves `ornaments.gen` out. `gone` does not compare that layer.
 
 ## Review responses
 

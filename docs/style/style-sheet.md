@@ -123,7 +123,7 @@ The sizes and opacities of areas, buildings, regions, doors and water are Spalos
 
 | label | font | size |
 |---|---|---|
-| zone title (banner) | serif, capitals | 38 px |
+| zone title | serif, capitals | 38 px, the height of the capitals; `assets/ornaments/title.svg` sets them in 62 px type, weight 400 |
 | nation header | serif, capitals | 52 px |
 | exit | serif | 42 px |
 | exit in a town, town side | serif | 48 px |

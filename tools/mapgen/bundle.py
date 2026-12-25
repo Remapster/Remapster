@@ -44,6 +44,7 @@ Written by tools/mapgen (`python -m tools.mapgen workdir` prints this folder). N
 - addon/: what the addon draws maps from (`mapgen compose-addon`, from map.svg alone).
 """
 PUBLISHED = {('frame.json',): 'frame.json',
+             ('title.json',): 'title.json',
              ('geometry', 'walkable.geojson'): 'walkable.geojson',
              ('geometry', 'edges.geojson'): 'edges.geojson',
              ('geometry', 'features.geojson'): 'features.geojson'}

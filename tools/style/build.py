@@ -6,6 +6,7 @@ Writes:
   assets/style/tokens.css            CSS classes for every palette colour, stroke and label (see style-sheet.md)
   assets/stencils/<name>.svg         only the <style id="rm-tokens"> block, refreshed from the tokens
   assets/stencils/patterns.svg       the same block
+  assets/ornaments/title.svg         the same block
   assets/stencils/stencils.svg       every symbol, pattern and filter in one file, with a catalogue to look at
   assets/examples/style/*.jpg        reference crops of the hand-drawn maps
   assets/style/preview.svg           the review sheet
@@ -32,6 +33,7 @@ STYLE = 'assets/style'
 CROPS = 'assets/examples/style'
 HREF = '../examples/style'       # CROPS from the preview's folder
 STENCILS = 'assets/stencils'
+TITLE = 'assets/ornaments/title.svg'
 MAPS = 'addons/remapster/img/maps'
 PX_PER_UNIT = 4
 NS = ('xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:rm="urn:remapster" '
@@ -446,6 +448,7 @@ def main():
     symbols = read_stencils(t, css)
     patterns, _ = read_patterns(css)
     write_stencils_svg(t, css, symbols, patterns)
+    inject(TITLE, css)
     write_refs()
     svg = preview(t, css, symbols, patterns)
     print('wrote tokens.css, %d stencils, stencils.svg, %s' % (len(symbols), svg))

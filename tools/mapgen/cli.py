@@ -4,7 +4,9 @@ Steps: frame, collision, bake, reach, features, walkable, heights, render, textu
 setup (the steps frame to brief in order), and regress (setup + check on the regression set, one table against the
 POC and survey numbers). `compose` builds map.svg from the cartographer's drawing.svg (SPEC 11) and skips maps with no
 drawing; `compose --preview` reads agent-in/out/ and writes only agent-in/preview/map.png. `compose-addon <map>` makes the addon's
-SVG and its labels from a map.svg (SPEC 41, `compose-addon -h`). `check` is a report for the
+SVG and its labels from a map.svg (SPEC 41, `compose-addon -h`). `title <map or zone>` finds the title's place and writes
+title.json, which compose draws it by; a run does that itself (SPEC 43, `title -h`). `levels <zone>` writes the level of each
+map into zone.json, and `levels <map> --set N` sets one by hand (`levels -h`). `check` is a report for the
 editor, made only when asked for; nothing in a run waits on it. `texprobe <map>` runs the texture map
 probe (SPEC 7). `agent-in <map>` fills a role's sandbox (`--role surveyor|cartographer|decorator`, SPEC 9.1, 21) and
 `agent-out <map>` takes its outputs into zones/ (the surveyor's once its cover check passes). `drawsheet <map> <name> [--against map.png ...]` writes the editor's local review sheet
@@ -188,15 +190,19 @@ def pending_lines(bundle):
 
 
 def addon_line(bundle):
-    """What compose found that the addon could not draw, as a line under compose's own; '' for a good map."""
-    problem = bundle.read_json('compose', 'compose.json')['addon_problem']
-    return f'\n  warning: the addon could not draw the map: {problem}' if problem else ''
+    """What compose found that the addon could not draw, and a title.json it could not read, each as a line under compose's own;
+    '' for a good map."""
+    said = bundle.read_json('compose', 'compose.json')
+    return ''.join(f'\n  warning: {what}: {said[k]}' for k, what in (('addon_problem', 'the addon could not draw the map'),
+                                                                   ('title_problem', 'the map has no title'),
+                                                                   ('level_problem', 'its title has no floor indicator')) if said.get(k))
 
 
 def final_compose(bundle):
-    """`mapgen compose <map>`: map.svg from the map's files, recorded for the review loop; a failure is recorded, and
-    the roles it sends round again (review.fail, SPEC 22.7). Returns (ok, line)."""
+    """In a run: the place of the title (title.py), then map.svg from the map's files, recorded for the review loop; a
+    failure is recorded, and the roles it sends round again (review.fail, SPEC 22.7). Returns (ok, line)."""
     from . import compose, review
+    titled = title_step(bundle)
     try:
         r = compose.build(bundle, preview=False, labels=True)
     except SystemExit as e:
@@ -210,7 +216,20 @@ def final_compose(bundle):
     if r:
         review.passed(bundle, 'compose')
         review.step_done(bundle, 'compose')
-    return True, f'{bundle.map}: {r + addon_line(bundle) if r else "no drawing.svg, nothing composed"}'
+    return True, f'{bundle.map}: {r + addon_line(bundle) if r else "no drawing.svg, nothing composed"}{titled}'
+
+
+def title_step(bundle):
+    """The title's place, as a line under compose's own. A map is finished without a title too, so a failure stops nothing;
+    a drawing it cannot read stops compose, which says it to the role."""
+    from . import title
+    t0 = time.time()
+    try:
+        lines = title.step(bundle)
+    except (SystemExit, Exception) as e:
+        lines = [f'title.json stays as it was, {type(e).__name__}: {e}']
+    bundle.log('title', t0, said=json.dumps('; '.join(lines), ensure_ascii=False))
+    return ''.join(f'\n  title: {line}' for line in lines)
 
 
 def findings_main(a, p):
@@ -314,6 +333,12 @@ def main(argv=None):
     if argv[:1] == ['cut']:
         from . import zonecut
         return zonecut.main(argv[1:])
+    if argv[:1] == ['title']:
+        from . import title
+        return title.main(argv[1:])
+    if argv[:1] == ['levels']:
+        from . import levels
+        return levels.main(argv[1:])
     if argv[:1] == ['tone']:
         from . import tone
         return tone.main(argv[1:])
@@ -511,13 +536,16 @@ def main(argv=None):
             bad += len(probs)
         return 1 if bad else 0
     if a.stage == 'stale':
-        from . import notes, review
+        from . import levels, notes, review
         if not a.maps:
             p.error('stale <map> ...: give at least one map key')
         for m in a.maps:
             for role, why in notes.stale(Bundle(m)):
                 print(f'{m}: {role}: ' + (f'stale ({"; ".join(why)})' if why else 'up to date'))
             print(f'{m}: setup: {notes.stale_data(Bundle(m))}')
+            late = levels.late(Bundle(m))
+            if late:
+                print(f'{m}: title: {levels.late_line(m, late)}')
             for line in zonefile.style_lines(Bundle(m)):
                 print(line)
             for line in pending_lines(Bundle(m)):

@@ -171,6 +171,8 @@ def build(path):
     """(the addon's SVG as text, its data) of a map.svg."""
     root = etree.parse(path, etree.XMLParser(huge_tree=True, remove_comments=True)).getroot()
     data = {'format': FORMAT, **projection(root, path)}
+    if (title := by_id(root, 'ornaments.gen')) is not None:      # the addon's full map has the name in its header
+        drop(title)
     one_version(root)
     data['labels'] = labels(root)
     data['leaders'] = leaders(root, {t['id'] for t in data['labels']})
