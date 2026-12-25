@@ -211,7 +211,7 @@ def _told(p):
 def brief_lines(bundle):
     """The brief's section of an alternate; [] of any other map."""
     doc = read(bundle)
-    if not doc or not alternate.original(bundle):
+    if not doc or not alternate.is_one(bundle):
         return []
     of, share = doc['original'], doc['plants']
     out = ['', '## What differs from the original', '',
@@ -283,8 +283,10 @@ def changes(bundle):
 
 def changes_text(bundle):
     """changes.md: the changes by place, those at none, and the places without one."""
-    found, still = changes(bundle)
     doc = read(bundle)
+    if not doc:
+        raise SystemExit(f'{bundle.map}: the list of the places where it differs is not in the cache: `mapgen setup {bundle.map}` makes it')
+    found, still = changes(bundle)
     piece = lambda f: f'{f["what"]} `{f["id"]}` ({f["layer"]})'
     out = [f'# What this map has otherwise than its original, {doc["original"]}', '',
            'mg compared the drawing, the decor and the names piece by piece. The numbers are those of the table "What differs from the '

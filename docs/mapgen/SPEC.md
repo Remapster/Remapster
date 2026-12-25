@@ -1795,9 +1795,9 @@ Added 2026-12-24. Jugner Forest [S] (82/0) is nearly Jugner Forest (104/0). Such
 
 **The files.** `alternate.patch` is a unified diff of `drawing.svg` and `decor.svg` against the original's. Its head names the git blobs of the version it was made from (`from`) and of the files it gives (`gives`). git keeps that version, so the patch always applies, also after the original changed. Nothing brings a change of the original into an alternate yet. The two built files are not in git: the folder's `.gitignore` names them. `labels.json`, `trim.json`, `title.json`, `compass.json`, `map.svg` and the data are the alternate's own, whole.
 
-**The fixed layout** (`svgpatch.layout`): one element to a line, attributes in one order, absolute coordinates with at most two decimals, and nothing of what Inkscape adds. Ids and the drawing order stay. In the patch each point of a shape has its own line, so that a hunk shows the points that moved. A role's output gets this layout when mg takes it. No id may be used twice in an SVG, since Inkscape renames one of the two without a word: agent-out refuses that, for every map.
+**The fixed layout** (`svgpatch.layout`): one element to a line, attributes in one order, absolute coordinates with at most two decimals, and nothing of what Inkscape adds, nor comments. Ids and the drawing order stay. In the patch each point of a shape has its own line, so that a hunk shows the points that moved. A role's output gets this layout when mg takes it. No id may be used twice in an SVG, since Inkscape renames one of the two without a word: agent-out refuses that, for every map.
 
-**An edit is never lost without a word** (`alternate.ready`). Every command that takes a map key calls it first, and so do compose, the title's and the compass's step, taking a role's output, and each commit of a run. The folder has `.built.patch`, not in git: a copy of the patch that the files there were last built from. By it `ready` tells an edit from an older build:
+**mg never overwrites an edit without a word** (`alternate.ready`). Every command that takes a map key calls it first, and so do compose, the title's and the compass's step, taking a role's output, and each commit of a run. The folder has `.built.patch`, not in git: a copy of the patch that the files there were last built from. By it `ready` tells an edit from an older build:
 
 | the built file | the patch | what happens |
 |---|---|---|
@@ -1806,7 +1806,9 @@ Added 2026-12-24. Jugner Forest [S] (82/0) is nearly Jugner Forest (104/0). Such
 | was edited | changed too, by a pull say | mg stops and changes nothing. `mg patch 82` keeps the edit, `mg build 82 --force` the patch; the edited file then goes to `edited-<time>/` in the run folder |
 | as last built | gone, by a change of branch | the built files go too |
 
-git itself does not know of an edit in these files until mg has run once: removing a worktree, or `git clean -x`, still deletes it. After an edit in Inkscape, run `mg patch 82` and commit the patch. Hashes and layout count a CRLF as LF, so git's `autocrlf` changes nothing.
+When `alternate.patch` is gone and git never had it, mg stops too. `mg stop` and `mg workdir` skip all this.
+
+git itself does not know of an edit in these files until mg has run once. Three things then still delete it: removing the worktree, `git clean -x`, and a checkout of a commit that has these two files in git. After an edit in Inkscape, run `mg patch 82` and commit the patch. Hashes and layout count a CRLF as LF, so git's `autocrlf` changes nothing.
 
 **The start** (`alternate.start`, in the first setup): an empty patch, the original's trim, and its names without its exits. A role with nothing to change is recorded as done:
 

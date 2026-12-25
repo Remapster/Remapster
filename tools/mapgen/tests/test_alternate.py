@@ -8,11 +8,12 @@ import os
 import random
 import shutil
 import subprocess
-import tempfile
+import threading
 import unittest
 from unittest import mock
 
-from tools.mapgen import (advance as A, alternate as AL, brief, differs as D, notes as N, ops, prtext, reach, svgpatch as P, zonefile as Z)
+from tools.mapgen import (advance as A, alternate as AL, archive, brief, differs as D, notes as N, ops, osys, prtext, reach, sandbox, svgpatch as P,
+                          zonefile as Z)
 from tools.mapgen.bundle import Bundle
 from tools.mapgen.imgio import json_text
 from tools.mapgen.tests import test_run as TR
@@ -66,6 +67,14 @@ class Layout(unittest.TestCase):
         for part in ('M1,1 L3,1 A1,1 0 0 1 6,1 Q7,2 8,3 Z', 'translate(1.123456,2)', '<g id="b">\n</g>\n<g id="a">', 'id="&lt;y"', '<tspan>words</tspan>', '.a { fill: red }'):
             self.assertIn(part, text)
 
+    def test_numbers_written_close_together(self):
+        for given, want in (('translate(1.5.5)', 'translate(1.5,0.5)'), ('matrix(.5 0 0 .5-3.2.7) rotate(30 5 5)', 'matrix(0.5,0,0,0.5,-3.2,0.7) rotate(30,5,5)')):
+            self.assertIn(f'transform="{want}"', P.layout(f'<svg xmlns="http://www.w3.org/2000/svg"><path d="M1.5.5-2 3" transform="{given}"/></svg>'))
+        self.assertIn('d="M1.5,0.5 L-2,3"', P.layout('<svg xmlns="http://www.w3.org/2000/svg"><path d="M1.5.5-2 3"/></svg>'))
+        text = P.layout('<svg xmlns="http://www.w3.org/2000/svg"><rect style="opacity:0.125" stroke-width="1.2e-3" x="1.2349"/><text><tspan>a</tspan> <tspan>b</tspan></text></svg>')
+        for part in ('opacity:0.125', 'stroke-width="1.2e-3"', 'x="1.23"', '<tspan>a</tspan> <tspan>b</tspan>'):
+            self.assertIn(part, text)
+
     def test_a_patch_gives_the_other_file_again(self):
         rnd = random.Random(7)
         old = P.layout(DRAWING, wrap=True)
@@ -73,7 +82,7 @@ class Layout(unittest.TestCase):
         for _ in range(200):
             new = [r for r in rows if rnd.random() > .1]
             for _ in range(rnd.randrange(4)):
-                new.insert(rnd.randrange(len(new) + 1), rnd.choice(['L5,5', '-- x', '@@ -1 +1 @@', '+++ b/c', '']))
+                new.insert(rnd.randrange(len(new) + 1), rnd.choice(['L5,5', '-- x', 'a\u2028b', 'a\x0cb', '@@ -1 +1 @@', '+++ b/c', '']))
             new = '\n'.join(new) + '\n'
             patch = P.make(old, new, 'a/drawing.svg', 'b/drawing.svg')
             self.assertEqual(P.apply(old, P.hunks('head\n' + patch).get('b/drawing.svg', [])), new)
@@ -366,6 +375,101 @@ class Edits(Alternate):
         self.start()
         self.assertEqual(self.read('drawing.svg'), P.layout(DRAWING))                              # not the old drawing
 
+    def test_two_mg_at_once(self):
+        """One has read the first save when the editor saves again: the other mg cannot take that before the first is done."""
+        self.edit()
+        make, seen = AL._text, []
+
+        def slow(*a):
+            self.write(self.b, 'drawing.svg', self.read('drawing.svg').replace('L888,80', 'L899,80'))
+            other = threading.Thread(target=lambda: seen.append(AL.ready(self.b)))
+            other.start()
+            other.join(.3)
+            self.assertEqual(seen, [])                                 # it waits
+            with mock.patch('tools.mapgen.alternate._text', make):
+                return make(*a)
+        with mock.patch('tools.mapgen.alternate._text', side_effect=slow), self.assertRaisesRegex(SystemExit, 'was saved while'):
+            AL.ready(self.b)
+        for t in threading.enumerate():
+            if t is not threading.current_thread():
+                t.join(5)
+        AL.ready(self.b)
+        self.assertIn('L899,80', self.read('drawing.svg'))
+        self.assertIn('+L899,80', self.read(AL.PATCH))
+
+    def test_a_patch_pulled_while_mg_reads(self):
+        self.edit()
+        make = AL._text
+        theirs = self.read(AL.PATCH) + '\n'
+
+        def slow(*a):
+            self.write(self.b, AL.PATCH, theirs)
+            return make(*a)
+        with mock.patch('tools.mapgen.alternate._text', side_effect=slow), self.assertRaisesRegex(SystemExit, 'was saved while'):
+            AL.ready(self.b)
+        self.assertEqual(self.read(AL.PATCH), theirs)
+        self.assertIn('L888,80', self.read('drawing.svg'))
+
+    def test_a_patch_deleted_that_git_never_had(self):
+        """The edit is in no other file then: nothing is deleted."""
+        self.edit()
+        AL.ready(self.b)
+        before = self.files()
+        for name in (AL.PATCH, AL.IGNORE):
+            os.remove(os.path.join(self.b.zone, name))
+            with self.assertRaisesRegex(SystemExit, 'git does not have it'):
+                AL.ready(self.b)
+        self.assertEqual({**self.files(), AL.PATCH: None}, {**before, AL.PATCH: None})
+
+    def test_a_record_that_cannot_be_read(self):
+        before = self.files()
+        for text in ('', 'alternate 900/0 of 901/0, layout 77\n'):
+            self.write(self.b, AL.BUILT, text)
+            AL.ready(self.b)
+            self.assertEqual(self.files(), before)
+            self.write(self.b, AL.BUILT, text)
+            mine = self.edit()
+            with self.assertRaisesRegex(SystemExit, 'nothing says which'):
+                AL.ready(self.b)
+            self.assertEqual(self.read('drawing.svg'), mine)
+            AL.ready(self.b, force=True)
+
+    def test_a_run_can_be_stopped_with_a_broken_file(self):
+        self.write(self.b, 'drawing.svg', '<svg')
+        self.assertEqual(Z.told('900', self.root, build=False), ALTERNATE)
+        with self.assertRaises(SystemExit):
+            Z.told('900', self.root)
+
+    def test_a_fresh_run_that_is_killed(self):
+        """After any of its deletions a new setup or a second `fresh` goes on, or says what to do; never a run without a patch."""
+        remove = os.remove
+        for n in range(1, 12):
+            left = [n]
+
+            def dying(path):
+                if os.path.dirname(path) == self.b.zone:
+                    left[0] -= 1
+                    if not left[0]:
+                        raise Killed(path)
+                remove(path)
+            with mock.patch('os.remove', side_effect=dying):
+                try:
+                    ops.fresh(self.b, 'x', self.root)
+                    self.assertGreater(n, 5)
+                    return
+                except Killed:
+                    pass
+            with contextlib.suppress(SystemExit):
+                self.start()
+                self.assertTrue(AL.is_one(self.b), n)
+                self.assertEqual([self.read(x) is None for x in ('labels.json', 'trim.json')], [False] * 2, n)
+            self.git('checkout', '-q', '--', 'zones/900')
+            for name in (*AL.FILES, AL.BUILT):
+                with contextlib.suppress(FileNotFoundError):
+                    remove(os.path.join(self.b.zone, name))
+            AL.ready(self.b)
+        self.fail('never without a kill')
+
     def test_a_patch_changed_by_hand(self):
         self.edit()
         AL.ready(self.b)
@@ -546,6 +650,35 @@ class Records(Alternate):
         with self.assertRaisesRegex(SystemExit, r'(?s)commit these first.*alternate\.patch'):
             N.approve(self.b, 'cartographer', 'Akaden', 'good')
 
+    def test_a_merged_run_is_archived(self):
+        self.start()
+        for role, name in (('cartographer', 'drawing.svg'), ('decorator', 'decor.svg'), ('decorator', 'labels.json')):
+            folder = os.path.join(sandbox.folder_of(self.b, role), 'out')
+            os.makedirs(folder, exist_ok=True)
+            with open(os.path.join(folder, name), 'w', encoding='utf-8') as fh:       # as the role wrote it, in no fixed layout
+                fh.write({'drawing.svg': DRAWING, 'decor.svg': DECOR}.get(name) or self.read(name))
+        self.commit('the alternate')
+        self.assertFalse(archive.merged(self.b))
+        self.git('update-ref', 'refs/remotes/origin/master', 'HEAD')
+        self.assertTrue(archive.merged(self.b))
+        with open(os.path.join(sandbox.folder_of(self.b, 'cartographer'), 'out', 'drawing.svg'), 'w') as fh:
+            fh.write(moved(DRAWING))
+        self.assertFalse(archive.merged(self.b))
+
+    def test_a_marked_map_with_a_drawing_of_its_own(self):
+        self.write(self.b, 'drawing.svg', DRAWING)
+        self.assertEqual(self.start(), ['900/0: marked an alternate of 901/0, but it has a drawing of its own and keeps it'])
+        self.assertEqual((self.read('drawing.svg'), self.read(AL.PATCH)), (DRAWING, None))
+        self.assertNotIn('What differs', brief.text(self.b, self.root))
+
+    def test_a_drawing_that_git_does_not_see(self):
+        """A start that was stopped, and an edit after it."""
+        self.write(self.b, 'drawing.svg', DRAWING)
+        self.write(self.b, AL.IGNORE, '/drawing.svg\n')
+        with self.assertRaisesRegex(SystemExit, 'hides from git'):
+            self.start()
+        self.assertEqual(self.read('drawing.svg'), DRAWING)
+
     def test_a_built_file_is_as_old_as_the_patch(self):
         self.start()
         path = os.path.join(self.b.zone, 'drawing.svg')
@@ -590,7 +723,12 @@ class Changes(Alternate):
 
     def test_no_change(self):
         self.start()
+        self.assertEqual(D.changes(self.b)[0], [])
         self.assertEqual(D.changes(self.b), ([], [1, 2]))
+        os.rename(self.b.path(*D.FILE), self.b.path(*D.FILE) + '.away')
+        with self.assertRaisesRegex(SystemExit, 'mapgen setup 900/0'):
+            D.changes_text(self.b)
+        os.rename(self.b.path(*D.FILE) + '.away', self.b.path(*D.FILE))
         self.assertIn('2 of 2. Of them these have new or gone ground, or an exit that is: 1.', D.changes_text(self.b))
 
     def test_the_brief_and_the_pull_request(self):

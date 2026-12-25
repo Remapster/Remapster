@@ -530,7 +530,7 @@ def fresh(bundle, by, repo='.', force=False):
     if gone:
         out.append(f'withdrawn: {", ".join(gone)}')
     drop = sorted({p for n in made(bundle, hand) for p in glob.glob(os.path.join(glob.escape(bundle.zone), n))
-                   if os.path.isfile(p)}, key=lambda p: (os.path.basename(p) == AL.IGNORE, p))       # last: git must not see the others
+                   if os.path.isfile(p)}, key=lambda p: ((AL.PATCH, AL.IGNORE).index(os.path.basename(p)) + 1 if os.path.basename(p) in (AL.PATCH, AL.IGNORE) else 0, p))     # an alternate is one until its files are gone
     for p in drop:
         os.remove(p)
     out.append('removed: ' + (', '.join(os.path.relpath(p, bundle.zone).replace(os.sep, '/') for p in drop) or 'nothing'))

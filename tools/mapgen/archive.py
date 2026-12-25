@@ -394,13 +394,20 @@ def merged(bundle, ref=MAIN):
     zones/ folder: the run's map pull request has merged. The decorator's must all be there; a role that did not run in
     this run has none."""
     from .notes import ROLES as AGENTS
+    from . import alternate as AL
     from .sandbox import ROLES, folder_of, git_blob
+    built = AL.merged(bundle, ref)                # an alternate has these in its patch
     files = [(r, n, os.path.join(folder_of(bundle, r), 'out', n)) for r in AGENTS for n in ROLES[r].outputs]
     if not all(os.path.exists(p) for r, _, p in files if r == 'decorator'):
         return False
     rel = os.path.relpath(bundle.zone, bundle.repo).replace(os.sep, '/')
     for _, n, p in files:
         if not os.path.exists(p):
+            continue
+        if n in built:
+            with open(p, 'rb') as fh:
+                if AL.blob_as_stored(fh.read()) != built[n]:
+                    return False
             continue
         r = subprocess.run(['git', '-C', bundle.repo, 'rev-parse', '--verify', '-q', f'{ref}:{rel}/{n}'],
                            capture_output=True, text=True, encoding='utf-8')

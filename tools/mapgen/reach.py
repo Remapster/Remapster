@@ -426,7 +426,7 @@ def build(bundle, client, settings):
     params = frame['params']
     area = cell_u2(params, frame['s'])
     boxes = rid_boxes(client, frame['zone'])
-    of = alternate.original(bundle)
+    of = None if alternate.of_its_own(bundle) else alternate.original(bundle)
     if of and not any(b.kind == 'z' for b in boxes):          # Dynamis has no zone line to start from: where the original starts
         boxes += rid_boxes(client, int(of.split('/')[0]))
     main = B.load_spans(bundle.path('nav', 'main.spans.npz'))

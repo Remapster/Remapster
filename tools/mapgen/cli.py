@@ -458,7 +458,7 @@ def main(argv=None):
             return zone_main(a, p)
     if a.stage != 'gallery':                      # each map by its one name; what is no key (`add`, F012) stays
         named = a.maps[:1] if a.stage in ('drawsheet', 'accept') else a.maps
-        a.maps = [zonefile.told(m) if zonefile.is_key(m) else m for m in named] + a.maps[len(named):]
+        a.maps = [zonefile.told(m, build=a.stage not in ('stop', 'workdir')) if zonefile.is_key(m) else m for m in named] + a.maps[len(named):]
         if a.stage in ('run', 'wait', 'next', 'setup', 'fresh', 'review'):        # before anything is made for it
             for m in a.maps:
                 why = zonefile.no_such(m) if zonefile.is_key(m) else None

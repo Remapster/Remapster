@@ -18,15 +18,17 @@ in this folder alone: two checkouts share the work root, and one has other files
 - an edited file goes into the patch, unless the patch changed too, by a pull say: then it stops, and changes nothing.
 """
 import argparse
+import hashlib
 import json
 import os
 import re
 import subprocess
 import sys
+import tempfile
 import time
 
+from . import osys, zonefile
 from . import svgpatch as P
-from . import zonefile
 from .imgio import atomic_write, json_text
 
 MARK = 'alternate_of'
@@ -54,6 +56,11 @@ def is_one(bundle):
     return os.path.exists(_path(bundle, PATCH))
 
 
+def of_its_own(bundle):
+    """Whether the map has a drawing or decor in git's sight and no patch: drawn like any other, whatever its mark says."""
+    return not is_one(bundle) and not os.path.exists(_path(bundle, IGNORE)) and any(os.path.exists(_path(bundle, n)) for n in FILES)
+
+
 def original(bundle):
     """The map this one is marked an alternate of, or None. SystemExit when that is no map to take."""
     of = zonefile.entry(bundle.map, bundle.repo).get(MARK)
@@ -73,10 +80,13 @@ def _blob(data):
 
 
 def read(path):
-    """(the original's key, {file: (from, gives)}, {file: hunks}, the text) of a patch file; None when there is none."""
+    """What `parse` finds in a patch file; None when there is none."""
     data = _read(path)
-    if data is None:
-        return None
+    return None if data is None else parse(data, path)
+
+
+def parse(data, path=PATCH):
+    """(the original's key, {file: (from, gives)}, {file: hunks}, the text) of a patch file's bytes."""
     text = data.decode('utf-8').replace('\r\n', '\n')
     lines = text.split('\n')
     m = re.match(r'alternate \S+ of (\d+/\d+), layout (\d+)$', lines[0])
@@ -146,23 +156,51 @@ def stored(bundle, name, data):
         return data
 
 
+def blob_as_stored(data):
+    return _blob(P.layout(data))
+
+
 def dated(bundle, path):
     """The file whose time says when `path` took its content: a built file is as old as the patch, however late it was built."""
     return _path(bundle, PATCH) if os.path.basename(path) in FILES and is_one(bundle) else path
 
 
+def merged(bundle, ref):
+    """{file: the blob it is built to} by the patch at `ref`, {} where there is none."""
+    rel = os.path.relpath(_path(bundle, PATCH), bundle.repo).replace(os.sep, '/')
+    p = subprocess.run(['git', '-C', bundle.repo, 'show', f'{ref}:{rel}'], capture_output=True, stdin=subprocess.DEVNULL)
+    return {} if p.returncode else {n: parse(p.stdout)[1][n][1] for n in FILES}
+
+
 def _put(path, text, was):
-    """Write a built file, unless it is another than `was` by now: somebody saved it meanwhile."""
+    """Write a file, unless it is another than `was` by now: somebody saved it meanwhile."""
     if _read(path) != was:
         raise SystemExit(f'{path} was saved while mapgen read it: run the command again')
     atomic_write(path, text)
+
+
+def _lock(bundle):
+    """One mg at a time brings a folder's files and patch together."""
+    where = hashlib.sha1(os.path.realpath(bundle.zone).encode()).hexdigest()[:12]
+    return osys.lock(os.path.join(tempfile.gettempdir(), f'remapster-alternate-{where}.lock'))
 
 
 def ready(bundle, keep=False, force=False):
     """Bring the built files and the patch together (the module's docstring). `keep`: an edited file goes into the patch, also
     one that changed (`mapgen patch`). `force`: the patch counts, and what was edited is kept in the run folder (`mapgen
     build --force`). Returns [lines] on what it did; SystemExit, with nothing changed, when an editor has to say which counts."""
-    patch, last = read(_path(bundle, PATCH)), read(_path(bundle, BUILT))
+    if not any(os.path.exists(_path(bundle, n)) for n in (PATCH, BUILT)):
+        return []
+    with _lock(bundle):
+        return _ready(bundle, keep, force)
+
+
+def _ready(bundle, keep, force):
+    stored_now, patch = _read(_path(bundle, PATCH)), read(_path(bundle, PATCH))
+    try:
+        last = read(_path(bundle, BUILT))
+    except (SystemExit, UnicodeDecodeError):      # half written, or by another mapgen: no record
+        last = None
     if patch is None:
         return _left_over(bundle, last) if last else []
     of, head, _, text = patch
@@ -204,7 +242,11 @@ def ready(bundle, keep=False, force=False):
                              f'`mapgen build {bundle.map} --force` takes {PATCH} and moves your file to the run folder')
         files = {n: edited.get(n) or write.get(n) or now[n].decode('utf-8') for n in FILES}
         text = _text(bundle, of, {n: h[0] for n, h in head.items()}, files)
-        atomic_write(_path(bundle, PATCH), text)  # first: stopped after it, the next `ready` finds the same drawing
+        for n in FILES:
+            _build(bundle, parse(text.encode('utf-8')), n)      # it gives the files again, or nothing is written
+            if _read(_path(bundle, n)) != now[n]:
+                raise SystemExit(f'{_path(bundle, n)} was saved while mapgen read it: run the command again')
+        _put(_path(bundle, PATCH), text, stored_now)      # first: stopped after it, the next `ready` finds the same drawing
         write.update(edited)
         out.append(f'{bundle.map}: {PATCH} now has the edited {names}')
     for n, new in write.items():
@@ -215,9 +257,13 @@ def ready(bundle, keep=False, force=False):
 
 
 def _left_over(bundle, last):
-    """The built files of a patch that is gone: the checkout moved to a commit without the alternate. They go too, but not one
-    that was edited."""
+    """The built files of a patch that is gone: the checkout moved to a commit without the alternate, or its start was stopped.
+    They go too, but not one that was edited. SystemExit when git never had that patch: they are then all there is of it."""
     from .sandbox import committed_blob
+    if any(last[2].values()) and subprocess.run(['git', '-C', bundle.repo, 'cat-file', '-e', _blob(last[3])], capture_output=True,
+                                                stdin=subprocess.DEVNULL).returncode:
+        raise SystemExit(f'{bundle.map}: {PATCH} is gone, and git does not have it. {BUILT} beside it is a copy: name it {PATCH} again. '
+                         f'Or, to have a map of its own, delete {BUILT} and {IGNORE}')
     for n in FILES:
         data = _read(_path(bundle, n))
         if data is not None and _blob(data) == last[1][n][1] and not committed_blob(_path(bundle, n)):
@@ -247,11 +293,20 @@ def setup(bundle, client):
     from . import differs
     from .bundle import Bundle
     of = Bundle(key, bundle.repo)
-    same_sheet(bundle, of)
     out = ready(bundle)                           # also what a start that was stopped left
+    if of_its_own(bundle):
+        return [f'{bundle.map}: marked an alternate of {key}, but it has a drawing of its own and keeps it']
+    same_sheet(bundle, of)
+    lacks = [n for n in ('labels.json', 'trim.json') if not os.path.exists(_path(bundle, n))]
+    if is_one(bundle) and lacks:
+        raise SystemExit(f'{bundle.map}: {PATCH} is there, but no {" and no ".join(lacks)}: a `mapgen fresh` that was stopped, say. '
+                         f'Restore what git had, `git checkout -- {bundle.zone}`, or run `mapgen fresh` again')
+    if not is_one(bundle) and any(os.path.exists(_path(bundle, n)) for n in FILES):
+        raise SystemExit(f'{bundle.map}: there is a drawing.svg or decor.svg that {IGNORE} hides from git, and no {PATCH}. Move it '
+                         'out of the folder and run the command again; what is yours in it goes in after that')
     found = differs.build(bundle, of, client)
     out.append(f'{bundle.map}: {len(found["places"])} places differ from {key}')
-    if not is_one(bundle) and not any(os.path.exists(_path(bundle, n)) for n in FILES):
+    if not is_one(bundle):
         out += start(bundle, of, found, client)
     return out
 
@@ -276,10 +331,6 @@ def start(bundle, of, found, client=None):
     trim = _read(_path(bundle, 'trim.json'))
     sources = {n: have[n] for n in (*FILES, 'labels.json')}
     files = {n: P.layout(from_git(bundle, sources[n], n, of.map)) for n in FILES}
-    text = _text(bundle, of.map, sources, files)
-    atomic_write(_path(bundle, BUILT), text)
-    for n in FILES:
-        atomic_write(_path(bundle, n), files[n])
     out, done = [], []
     if _shows_all(bundle, json.loads(trim), client, out):
         done.append('surveyor')
@@ -287,9 +338,14 @@ def start(bundle, of, found, client=None):
             done.append('cartographer')
             if not found['places'] and not exits_doc(bundle, bundle.repo)['exits']:
                 done.append('decorator')
-    for role in done:
-        N.record_run(bundle, role, f'nothing to change: as in {of.map}')
-    atomic_write(_path(bundle, PATCH), text)
+    text = _text(bundle, of.map, sources, files)
+    with _lock(bundle):
+        atomic_write(_path(bundle, BUILT), text)
+        for n in FILES:
+            atomic_write(_path(bundle, n), files[n])
+        for role in done:
+            N.record_run(bundle, role, f'nothing to change: as in {of.map}')
+        atomic_write(_path(bundle, PATCH), text)
     out.append(f'{bundle.map}: starts from {of.map}; nothing to change for: {", ".join(done) or "no role"}')
     return out
 

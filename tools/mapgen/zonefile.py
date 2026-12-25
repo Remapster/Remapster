@@ -136,9 +136,10 @@ def key_of(key, repo='.'):
     return '{}/{}'.format(*resolve(key, repo))
 
 
-def told(key, repo='.', say=None):
+def told(key, repo='.', say=None, build=True):
     """`key_of` for a key an editor typed: what it stands for is said (stderr) when it is Remapster's, or of a map with a
-    mark; SystemExit when it names no map. An alternate's files are built here, before any command reads them (alternate.py)."""
+    mark; SystemExit when it names no map. With `build` an alternate's files are
+    built here, before any command reads them (alternate.py)."""
     say = say or (lambda text: print(text, file=sys.stderr))
     try:
         got = key_of(key, repo)
@@ -151,7 +152,7 @@ def told(key, repo='.', say=None):
         say(f'{got} is {mark} (zone.json)' if mark[0] != 'n' else f'{got} has {mark} (zone.json)')
     from . import alternate
     from .bundle import Bundle
-    for line in alternate.ready(Bundle(got, repo)):
+    for line in alternate.ready(Bundle(got, repo)) if build else ():
         say(line)
     return got
 

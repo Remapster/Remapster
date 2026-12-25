@@ -1,7 +1,7 @@
 """The text of drawing.svg and decor.svg in one fixed layout, and a patch between two of them (SPEC 46). Our own code.
 
 `layout`: one element to a line, its attributes in one order, paths in absolute commands with at most two decimals, and
-nothing of what Inkscape adds. Ids and the drawing order stay. A file that only was formatted anew, or saved in Inkscape,
+nothing of what Inkscape adds, nor comments. Ids and the drawing order stay. A file that only was formatted anew, or saved in Inkscape,
 gives the same text, and the text of a text is itself. `wrap` puts each point of a shape on a line of its own: a diff then
 shows the two points that moved, not the 6,000 characters of their path.
 
@@ -17,6 +17,8 @@ from .layout import path_commands
 
 SVG, XLINK = '{http://www.w3.org/2000/svg}', '{http://www.w3.org/1999/xlink}'
 FIRST, LAST = ('id', 'data-layer', 'class'), ('transform', 'points', 'd')
+# what is a length on the map: only these lose their third decimal
+PLACED = {'x', 'y', 'x1', 'y1', 'x2', 'y2', 'cx', 'cy', 'r', 'rx', 'ry', 'width', 'height'}
 NUM = re.compile(r'[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?')
 HUNK = re.compile(r'@@ -(\d+)(?:,(\d+))? \+\d+(?:,(\d+))? @@')
 
@@ -70,10 +72,9 @@ def _value(k, v, wrap):
             rows = [f'{a},{b}' for a, b in zip(n[::2], n[1::2])]
         return '\n' + '\n'.join(rows) + '\n' if wrap and len(rows) > 2 else ' '.join(rows)
     v = ' '.join(v.split())
-    if k in ('id', 'class', 'href') or k.startswith('data-') or '#' in v or 'url' in v:
-        return v
-    places = 6 if k.lower().endswith('transform') else 2
-    return NUM.sub(lambda m: _num(m[0], places) if '.' in m[0] else m[0], v)
+    if k == 'transform':
+        return re.sub(r'\s*\(([^)]*)\)', lambda m: f'({",".join(_num(n, 6) for n in NUM.findall(m[1]))})', v)
+    return NUM.sub(lambda m: _num(m[0]) if '.' in m[0] else m[0], v) if k in PLACED else v
 
 
 def _attrs(e, root, wrap):
@@ -90,7 +91,7 @@ def _attrs(e, root, wrap):
 
 def layout(text, wrap=False):
     """The text of an SVG (str or bytes) in the fixed layout."""
-    parser = etree.XMLParser(remove_blank_text=True, remove_comments=True, huge_tree=True, resolve_entities=False)
+    parser = etree.XMLParser(remove_comments=True, huge_tree=True, resolve_entities=False)
     root = etree.fromstring(text.encode('utf-8') if isinstance(text, str) else text, parser)
     out = []
 
@@ -135,8 +136,8 @@ def twice(text):
 
 def make(old, new, old_name, new_name):
     """The unified diff of two wrapped texts, '' for the same. A hunk's first line names the element it begins in."""
-    a = old.splitlines()
-    out = list(difflib.unified_diff(a, new.splitlines(), old_name, new_name, lineterm=''))
+    a = old.split('\n')[:-1]                      # as `apply`: str.splitlines takes other marks for a line's end too
+    out = list(difflib.unified_diff(a, new.split('\n')[:-1], old_name, new_name, lineterm=''))
     for i, line in enumerate(out):
         m = HUNK.match(line)
         if m:
