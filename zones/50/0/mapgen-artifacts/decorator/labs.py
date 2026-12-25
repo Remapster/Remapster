@@ -1,0 +1,26 @@
+def at(a,p): return [p[0]-a[0],p[1]-a[1]]
+def P(i,t,a,text,p,align='center',note='',pts=None,**k):
+    lab(i,t,a,text,at(a,p),align,note,E1([at(a,q) for q in pts]) if pts else None,**k)
+g='gamemap: printed at '
+P('place.philosophers-alley','place',(736,772),"Philosopher's Alley",(696,734),'right',g+'(586, 705); one line, so that no grid line runs between the two')
+P('place.stoneserpent-square','place',(774,1440),'Stoneserpent Square',(760,1500),'right',g+'(620, 1473); one line, so that no grid line runs between the two')
+P('place.balrahn-way','place',(760,1088),'Balrahn Way',(800,1065),'center',g+'(762, 1088)')
+P('place.way-of-the-devout','region',(1400,1088),'Way of the Devout',(1389,1068),'center',g+'(1390, 1088); one line above the grid line, one size down to clear the ledge at (1510, 1050)')
+P('place.serpentking-square','region',(1148,1060),'Serpentking Square',(1200,780),'left',g+'(1085, 1085); outside, as no size fits between the walls and the fountain',wrap=160,leader2=1)
+P('place.gladiators-alley','place',(1440,1420),"Gladiator's Alley",(1484,1425),'left',g+'(1583, 1470); one line, so that no grid line runs between the two')
+P('place.port-ephramad','place',(1088,690),'Port Ephramad',(1107,472),'center',g+'(1107, 508); up a little for the ferry label')
+P('place.port-al-zahbi','place',(1088,1485),'Port Al Zahbi',(1085,1704),'center',g+'(1085, 1658); down a little for the ferry label')
+P('place.victory-gate','region',(608,1088),'Victory Gate',(552,1050),'right',g+'(524, 1090), upright; level here, as the arrow to Al Zahbi starts at the gate and would run through it')
+P('place.imperial-whitegate','region',(1600,1088),'Imperial Whitegate',(1628,1088),'center',g+'(1628, 1088)',rotate=90)
+P('guild.alchemists','building',(832,665),"Alchemists' Guild",(738,601),'center',g+'(680, 538)',room=567)
+P('auction-house','building',(660,832),'Auction House',(616,858),'right',g+'(464, 830)',room=568)
+P('temple.walahra','building',(1350,925),'Walahra Temple',(1416,753),'left',g+'(1484, 702)',pts=[(1400,738)],wrap=190,room=562)
+P('chamber.passage','building',(1518,918),'Chamber of Passage',(1655,763),'left',g+'(1775, 762)',pts=[(1620,763)],wrap=220,room=560)
+P('commissions-agency','building',(1500,1195),'Commissions Agency',(1660,1258),'left',g+'(1813, 1276)',pts=[(1600,1258)],room=561)
+P('teahouse.shararat','building',(1344,1530),'Shararat Teahouse',(1302,1576),'left',g+'(1418, 1668)',room=565)
+P('way.colosseum','building',(1506,1344),'The Colosseum',(1650,1372),'left',g+'(1822, 1403)',pts=[(1580,1372)])
+P('way.pit','building',(1344,1506),'The Pit',(1470,1506),'left',g+'(1668, 1570)',pts=[(1420,1506)])
+P('exit.low-gate:north','exit',(949,908),'Bhaflau Thickets',(724,933),'right','zone: 52, the marker at the gate; the name as in finding F002',pts=[(938,948),(756,948),(744,933)],link={'zone':52},style='label.exit.field')
+P('exit.low-gate:south','exit',(949,1268),'Wajaom Woodlands',(724,1243),'right','zone: 51, the marker at the gate; the name as in finding F002',pts=[(938,1226),(756,1226),(744,1243)],link={'zone':51},style='label.exit.field')
+for i,a,tx,p,an,zz in(('north',(1127,628),'Nashmau',(1127,538),270.0,53),('south',(1050,1548),'Mhaura',(1050,1638),90.0,249)):
+    lab('exit.ferry:'+i,'exit',a,tx,at(a,p),'center','feedback: ferry-labels; zone: %d, the ferry marker of this port'%zz,link={'zone':zz},style='label.exit.city',arrow={"angle":an,"gap":6,"length":40})

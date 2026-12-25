@@ -1496,7 +1496,7 @@ Added 2026-12-22 (Akaden). The repository was the addon's folder with everything
 - Sections 12 to 15 and the review responses keep the old names: they say what was done then.
 - **The hand-drawn maps stay hidden.** The guards (`sandbox.TRACES`, `sandbox.DRAWN`, `ui.NEVER`) match `img/maps` under any folder, and `assets/examples`, where the crops are. The tests take the folder from `refs.ART_DIR`, so another move that a guard does not follow fails them. The gallery stays the one exception, as in section 9.5.
 - **Nothing is out of date for the move.** A commit whose message has the line `Mapgen-Output: unchanged` (`made.SAME`) changed no output of the code it touches: `mapgen stale` and `ximap`'s OUT OF DATE leave it out. Write it only when the output was compared with the one before. The pull request must be merged with its commits, not squashed.
-- **Out of date in some zones only.** `Mapgen-Output: changed 105 116` (`made.ONLY`, the zones' numbers with spaces between) in a commit to the data stages' code says that it changes the data of those zones and of no other. `mapgen stale` then calls only their data out of date. The same two rules hold: only when it was compared, and no squash. `ximap` does not read it: for a composed map such a commit counts as any other.
+- **Out of date in some zones only.** `Mapgen-Output: changed 105 116` (`made.ONLY`, the zones' numbers with spaces between) in a commit says that it changes the output of those zones and of no other. In the data stages' code that is their data, and `mapgen stale` calls only that out of date. In compose's code it is their finished maps, and `ximap` calls only those out of date (since 2026-12-24). The same two rules hold: only when it was compared, and no squash.
 - **A merge that only joins is no change** (2026-12-23). Where both sides of a merge changed a file, git lists the merge as a change of its own. It counts only when it is not what git makes of its two parents: when somebody solved a conflict by hand, or changed more. The commits it brings count by their own lines. A merge solved by hand takes a line like any other commit. A merge of parents with more than one common ancestor counts too, for git's own result cannot be told from one file.
 - `mapgen stale` needs a map. For a map made under older rules of the cut it cuts the zone again, so it does not go through all of them by itself.
 - A composed map names the tokens' file in a comment of its style and has the tokens' hash in its `<metadata>`. Both change when a map is composed again; its drawing does not.
@@ -1663,7 +1663,7 @@ Added 2026-12-24. Akaden wants the addon to draw the maps from their SVG on the 
 
 1. **From compose's own values.** `vectors.add` gets the shades before they are rounded to 8 bits and get their grain. Nothing is traced from a picture.
 2. **Bands side by side.** A shade is cut into bands of one opacity, about 2 levels of 255 apart (`STEP`), and a pixel lies in one band only. Bands on top of each other were tried first: each rounds to 8 bits, and together they gave the map a tint. The edge between two bands is simplified as one (`coverage_simplify`, 1.6 px), so no gap opens there.
-3. **Fades.** Water that fades out, and the paper round symbols on the ground, are bands of paper on top. Walls, coasts and fills that fade are cut into 16 steps (`FADE`) themselves, because something else may lie under them.
+3. **Fades.** Water that fades out, and the paper round symbols on the ground, are bands of paper on top. Walls, coasts and fills that fade are cut into 16 steps (`FADE`) themselves, because something else may lie under them. These shapes go on past the grid, where the line in `map.svg` ends (section 44).
 4. **What an editor hid** gets no shapes, and what an editor drew in `.art` is never cut or marked.
 
 `mg compose-addon <map or map.svg> [--out DIR]` makes the addon's two files, by default in `addon/` of the work root. It needs only `map.svg`: no game data, cache or run. Nothing of it is committed.
@@ -1749,11 +1749,42 @@ Added 2026-12-24. Akaden wants the letters of the columns and the numbers of the
 - **The bar.** 16 px wide, right outside the grid on all four sides, with a line on its outer edge. The first half of each cell is dark, in the colour of the grid's lines, and the second half is left as it is. The corners are empty.
 - **What the game has and we leave out:** the cell lines through the strip.
 - **What keeps off.** The title stays inside the grid (section 43), and so does the text of labels (`labels`, section 28). The sea goes on into the strip and fades there.
-- **The addon** draws letters of its own at the edges of its window, so `compose-addon` leaves `grid.letters` out.
+- **Lines end at the grid** (`compose.end_at_grid`). A wall, a coast, a decoration or a leader that goes on past the outer line of the grid is clipped at that line's outer edge, so it does not run through the bar and the letters. Only the lines that reach more than 2 px past it get the clip (`rm-clip-grid`), so nothing changes in `map.svg` for the other maps. A line that already has a clip gets this one through a group round it: librsvg 2.58.0, of Ubuntu 24.04, and 2.62.4, which `mg install` puts here, ignore a clip on a clip. `drawing.svg` and `decor.svg` stay as they are. Fills are not cut, and a shape with a fill keeps its outline all round. What an editor drew in `.art` stays too, and so does a line with a `transform`. The arrow of an exit, or one the decorator drew by hand, is not clipped, because half a head looks broken: its tip goes back to the line (`draw.past_grid`), and the arrow gets shorter for it.
+- **The addon** draws letters of its own at the edges of its window, so `compose-addon` leaves `grid.letters` out. Its grid goes on past the 15 cells, with no bar around them, so there a line goes on to the edge of the map with the sea it bounds: `compose-addon` takes the clip off again (`addon.whole_lines`), and the hidden shapes of section 41 are never cut. An arrow is shortened in both.
 
 **The picture** of a map with letters (`picture`, section 21) shows the whole map. Cropped to the drawing as before, it would lose them.
 
 A map composed before this has no letters until it is composed again. The commit has no `Mapgen-Output` line, so `ximap` calls those maps out of date.
+
+## 45. The compass: `compass.py`
+
+Added 2026-12-24. Akaden wants the compass rose of the hand-drawn maps on the generated ones. It works as the title does (section 43), with the same code for finding free room.
+
+**A step of its own.** `mg compass <map or zone>` (or `--finished`) finds the place and writes the map's `compass.json`; compose reads that file and draws, and looks for no place itself. A run takes the step each time just before it composes the finished map, after the title's. The title never moves for the compass. `mg title` places the compass again on a map that has one. A map without the file has no compass, and its `map.svg` has the same bytes as before.
+
+**The place.** The compass keeps off everything the title keeps off, and off the title with its floor indicator, by the same 16 px (`title.obstacles`, `title.free`). The room it needs is the page of its file, 384 x 436 px. The first free place counts:
+
+1. bottom right, bottom left, top left, top right (`PLACES`). The middle of the circle is on a crossing of the grid, two cells from the outer line, so that the grid's lines run through its points. The hand-drawn maps have it so. 302 of 375 have it at the bottom right and 68 at the bottom left;
+2. the same four, each as far into the corner as it may stand (`far bottom right`);
+3. both again at 80, 70 and 60 percent (`SIZES`).
+
+Then there is no compass, and `compass.json` says why.
+
+**Zones without one.** The hand-drawn maps of Promyvion, Apollyon, Walk of Echoes and the cloisters have no compass, and mapgen follows them (Akaden, 2026-12-24). `WITHOUT` in `compass.py` is the list of these zones. The step gives their maps none, and `compass.json` says why. Something under `by_hand` brings it back for a map: a place, a size, or only `"hidden": false`. Run `mg compass` after writing it, since the step finds what is left open. The cloisters' hand-drawn maps are unfinished, with no title either, so they may come off the list again. After a change of the list, run `mg compass`, `mg compose` and `mg picture` for the maps of the zone.
+
+**The finished maps.** Of the 80 maps finished on 2026-12-24, 66 have it at the usual place and 14 at another one. Five of the 14 are smaller: 91/0, 116/0 and 231/0 at 80 percent, 50/0 at 70, 240/0 at 60. None is without one.
+
+**`compass.json`** has what the step found under `generated`: `place`, `at` (the middle of the circle, px of the 2048 px map) and `size`. `by_hand` is the editors': any of these and `hidden`. It goes first in the step and in compose, and the step never changes it. The step finds what an editor leaves open: a place by hand without a size gets the largest size that is free there, and the full size where none is. When the file has a mistake in it, the step says what it is and goes on with the next map, and compose warns and draws no compass.
+
+**After a title was moved by hand,** run `mg title` (or `mg compass`) before `mg compose`: compose does not look for another place. When the title now stands on the compass, compose draws both and warns.
+
+**North is up on every map.** A map's frame only scales and moves the game's positions (`frame.project`), so no map is turned, and the compass never is.
+
+**The shape** is `assets/ornaments/compass.svg`, in px of the 2048 px map, for Inkscape. compose goes by the ids `compass` and `ring` and by the page, and the file says what each is for. It was drawn anew after the crop in `assets/examples/ornaments/`. The light halves have no fill, so the paper or the sea shows through them.
+
+**Finished maps** get one with `mg compass <map>`, then `mg compose <map>` and `mg picture <map>`; commit `compass.json`, `map.svg` and the picture.
+
+**The addon** has a north mark of its own and can turn the map, so `compose-addon` leaves the compass out with the rest of `ornaments.gen`.
 
 ## Review responses
 

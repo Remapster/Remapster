@@ -91,6 +91,15 @@ The lock moves up along the right side of the minimap. The number is an angle: 0
 
 If something does not move, you have probably moved it with the mouse before, and that counts more than the file. `//rmap reset` undoes what you did in the game, also the choice of the skin and the layout. Then type `//rmap skin moss` and `//rmap layout mine` again.
 
+### The letters along the edges of the full map
+
+You change the strips with A to O and 1 to 15 in two files:
+
+- `ruler`, below `[full]` in the layout, says which edges have one. With `ruler = ["left", "top"]` the other two are gone, and with `ruler = []` all four.
+- `[ruler]` in `skin.toml` has their width, the size of the letters, the bar with a dark and a light half for each cell, the thin lines, and how strongly your own cell and the one under the mouse are marked. With `bar = 0` the bar is gone, and with `mouse = 0` or `you = 0` that mark. The colours are `ruler`, `on-ruler`, `bar-dark` and `bar-light` in `[colours]`; your cell has the colour `arrow`.
+
+A skin or layout from before there were such strips still works: it gets them as `paper` and `default` have them.
+
 ## 5. When something is wrong
 
 With a mistake in a file the map stays as it was, and chat says what to do. For example, without the `#` in step 2:

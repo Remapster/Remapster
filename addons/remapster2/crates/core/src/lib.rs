@@ -20,6 +20,7 @@ mod paint;
 mod panel;
 pub mod places;
 pub mod read;
+mod ruler;
 pub mod settings;
 mod sheet;
 pub mod skin;
@@ -46,7 +47,7 @@ use places::{Places, SIZES, Shape, Widget, ZONE_KINDS};
 use settings::Settings;
 use sheet::{Icon, Pictures, Sheet, faint, weather_name};
 use skin::{Skin, Tint, Word};
-use state::{Action, Crowd, Name, Snapshot};
+use state::{Action, Cell, Crowd, Name, Snapshot};
 use std::{collections::BTreeSet, sync::Arc};
 use tiles::{Look, Reach, Tiles};
 use view::{View, Zoom};
@@ -438,7 +439,7 @@ impl Core {
     /// The menu for what is here on the full map, if that shows and nothing of the window lies over it.
     fn menu_at(&self, at: [f32; 2]) -> Option<Menu> {
         let (id, view) = self.full.shown().filter(|_| self.full_visible())?;
-        let window = self.window.as_ref().filter(|w| w.open_map(at))?;
+        let window = self.window.as_ref().filter(|w| w.open_map(at, &view))?;
         let layers = self.places.layers.full;
         let around = |[x, y]: [f32; 2], side: f32| Rect { x: x - side / 2.0, y: y - side / 2.0, w: side, h: side };
 
@@ -801,9 +802,9 @@ impl Core {
             self.map_drawn = true;
             window.grid(&mut picture, view);
             window.shade(&mut picture);
-            on_map = mouse.filter(|m| !self.full.holding() && window.open_map(*m));
+            on_map = mouse.filter(|m| !self.full.holding() && window.open_map(*m, view));
             self.names.labels.draw(list, view, window.map, on_map, &mut self.hits.buttons);
-            window.cut(&mut self.hits.buttons);
+            window.cut(&mut self.hits.buttons, view);
             let mut picture = Pictures { list, clip: window.map, sheet };
             let here = player.filter(|(home, _)| home == id);
             if let Some(map) = of(*id).filter(|_| here.is_some()) {
@@ -813,6 +814,9 @@ impl Core {
             if let Some((_, Some(at))) = here {
                 picture.icon(Icon::Arrow, view.place(at), heading(now), WHITE);
             }
+            let you = here.and_then(|_| zones::cell(of(*id)?, now.at));
+            let over = mouse.filter(|m| window.open_map(*m, view)).and_then(|m| Cell::of(view.units(m)));
+            window.ruler(&mut picture, view, [over, you]);
         } else {
             window.shade(&mut picture);
         }

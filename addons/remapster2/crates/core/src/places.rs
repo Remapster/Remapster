@@ -77,6 +77,8 @@ pub struct Full {
     /// The header is below the map, and the strip at its right.
     pub header_below: bool,
     pub strip_right: bool,
+    /// Which edges of the map have the letters and numbers of its cells: left, top, right and bottom.
+    pub ruler: [bool; 4],
     /// The corner of the map with the zoom and the way back to the player.
     pub controls: Edge,
 }
@@ -195,6 +197,8 @@ const CORNERS: &Names<Edge> = &[
     ("bottom-left", edge(-1, 1)),
 ];
 const SIDES: &Names<bool> = &[("left", false), ("right", true)];
+/// By their place in `Full::ruler`.
+const RULERS: &Names<usize> = &[("left", 0), ("top", 1), ("right", 2), ("bottom", 3)];
 const ENDS: &Names<bool> = &[("top", false), ("bottom", true)];
 
 impl Edge {
@@ -264,6 +268,9 @@ impl Places {
             s.one("header", ENDS, &mut full.header_below);
             s.one("strip", SIDES, &mut full.strip_right);
             s.one("controls", CORNERS, &mut full.controls);
+            let mut sides: Vec<_> = (0..4).filter(|n| full.ruler[*n]).collect();
+            s.many("ruler", RULERS, &mut sides);
+            full.ruler = [0, 1, 2, 3].map(|n| sides.contains(&n));
         });
         r.section("layers", |s| {
             layers(s, "minimap", &mut self.layers.minimap);
@@ -410,6 +417,8 @@ mod tests {
             ("dot =", "dot = [\"watch\", \"watch\"]", "only once"),
             ("open =", "open = \"alt+mm\"", "such as \"alt+m\""),
             ("controls =", "controls = \"top\"", "top-left, top-right, bottom-right, bottom-left"),
+            ("ruler =", "ruler = [\"up\"]", "left, top, right, bottom"),
+            ("ruler =", "ruler = true", "a list such as ruler = [\"left\"]"),
         ] {
             let i = DEFAULT.lines().position(|l| l.starts_with(at)).unwrap();
             let bad: Vec<_> = DEFAULT.lines().enumerate().map(|(n, l)| if n == i { new } else { l }).collect();
@@ -429,6 +438,19 @@ mod tests {
         let left = Place::Edge(Edge { x: -1, y: 0 });
         assert_eq!(places.spot(Widget::Lock), Some(Spot { at: left, shift: [1.0, -2.0], show: true }));
         assert_eq!(places.minimap, Places::standard().minimap);
+    }
+
+    #[test]
+    fn the_ruler_has_the_sides_of_the_list_and_all_in_an_older_file() {
+        for (text, sides) in [
+            ("[full]\nmargin = 9", [true; 4]),
+            ("[full]\nruler = []", [false; 4]),
+            ("[full]\nruler = [\"bottom\", \"left\"]", [true, false, false, true]),
+        ] {
+            let mut places = Places::standard();
+            assert!(places.read(text).0.is_empty());
+            assert_eq!(places.full.ruler, sides);
+        }
     }
 
     #[test]

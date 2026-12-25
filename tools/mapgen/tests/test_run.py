@@ -328,6 +328,7 @@ class Loops(Base):
         """The run folder is new, the map's record is not: its reviewer has seen no cell, and a role's first run may
         come with findings."""
         self.review(1)
+        SN.put(self.b, started='2026-12-01T10:00:00')     # else both runs may begin in one second, which is a run's name in the history
         self.assertEqual(self.go()[0], 0)
         sandbox._unlock(self.b.root)
         osys.rmtree(self.b.root)
