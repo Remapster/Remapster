@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "99/1",
- "next_id": 3,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -89,6 +89,82 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F004",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "I-10",
+   "box": [
+    1172,
+    1069,
+    1196,
+    1376
+   ],
+   "ids": [
+    "floor-7",
+    "wall-te142c",
+    "wall-t0fa1d"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "The tunnel to 99/5 is drawn in another way than its other half",
+   "text": "This tunnel and the stairway on 99/5 are one covered way, 16 to 40 yalms down, that neither game map shows. 99/5 draws its half as a covered way: paper colour and two thin, brown, dashed sides. Here it has laid floor and full solid walls, so it looks like a corridor of the hall level, and the drawing changes at the passage. E-08 asks for the covered way, and Z-01 for one style on both maps. Right: floor-7 as rm-f-paper and its two sides as rm-s-trail from y 1069 to y 1344. The decorator's stairs in it can stay. Also in: I-9, I-11.",
+   "status": "open"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F005",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "I-8",
+   "box": [
+    1168,
+    976,
+    1200,
+    1006
+   ],
+   "ids": [
+    "wall-1",
+    "wall-t57526",
+    "wall-2",
+    "wall-tfe3a4",
+    "wall-4"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "The three small chambers are uneven and round here, straight on the other maps",
+   "text": "The game has one kind of small chamber in the whole castle: a built square with cut corners, 32 px wide. 99/2, 99/4 and 99/5 draw it with straight walls and eight corners, also the one right above the statue room, at (1056, 1120) of 99/2. Here the three are natural lines, uneven and round like a cave, though texture and traced walls show the same straight chamber. Right: the same straight outline as on 99/2, as rm-s-wall_built (W-01, Z-01), joined to the corridors. Also in: I-9 (wall-2, wall-tfe3a4), H-9 (wall-4).",
+   "status": "open"
   }
  ]
 }
