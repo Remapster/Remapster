@@ -1,23 +1,34 @@
-# Aht Urhgan Whitegate, map 50/0: cartographer, round 2
+# Cartographer, map 50/0, round r0
 
-## Notes
-- cartographer:arch-tops: the game's map draws a small bow in the outer wall at the gates, so it is drawn, at all 27 places. At the west gates of both ports and some gates of the south blocks the game map shows it only faintly. The arches in the data that the game's map does not show stay off.
-- cartographer:colosseum-own-map: followed. The hall at (1600,1272) to (1728,1416) is not drawn. The hall at (1478,1293), which joins the streets, is.
+Drawn new from the measured heights, over the game map. The whole drawing comes from `scratch/draw.py`.
 
-## Moved or left out on purpose
-- Walls are ruled straight on the axes of the blocks, within about 3 px of the traced lines. Niches, gate posts, crates and the small lookouts on the outer walls (10 px deep) are left out.
-- Shop buildings and port offices are plain squares, as on the game's map.
-- The fence lines beside the port offices are left out: low rails with a gate.
-- The city wall lines the game's map runs on past the west and east gates are left out: no floor lies along them.
-- The approach past the west gate turns north in the data; only its straight part is drawn.
-- `scratch/build.py` writes the drawing. Its plain numbered ids are lines and pieces no traced line covers.
-- Height tones are left at the map's own: the smallest scale allowed is 120 yalm, too wide to show the 6 yalm between street and walk.
+## Remarks
 
-## Unsure
-- Whether the gates at the end of the ports' low passages are exits: a zone marker stands by each, but the data has no zone line there. They are open now (F006); close them again if F002 is refused with proof.
-- The outlines of rooms 560 and 561 cross the wall walk they lie under.
-- The wall tops past the gate fronts of Way of the Devout are drawn after the game's map; nobody reaches them.
+- **arch-tops**: followed. The walls bow 4 px inwards at the gates where the game map draws the arch top, nowhere else. F007 stays fixed.
+- **colosseum-own-map**: followed. Nothing of the Colosseum is drawn; the low way ends open at its gate.
 
-## Round 2
-- F006: the west ends of both low passages are open; their side walls stay.
-- F007: bows drawn, 4 px deep and 28 px wide with a flat middle of 20 px. The two at the ways under the halls of Gladiator's Alley are 3 px deep, to stay clear of the doors _1e7 and _1e9 just inside. Lines keep their ids from round 1.
+## Earlier findings
+
+- **F006**: kept. Both low ways west of the ports are open at their gates.
+- **F007**: kept, see arch-tops.
+
+## Left out on purpose
+
+- The two ferries (rooms 569 and 570) and their gangways: boats at a quay, not on the game map.
+- Outlines of shops 563 and 564 and of the small buildings on the squares: gold on the game map.
+- Carts, stalls, rails, posts and the fountain's low steps.
+
+## Added from the game map
+
+- The sea walls beside the ports, and the wall lines that run on past the west and east gates.
+
+## Unsure of
+
+- The ways between the blocks are drawn as covered ways, as the game map shows them. In the game some have open sky at their ends.
+- The closed gateways of the upper walk are drawn as small recesses, which the game map leaves out.
+- The three pieces of upper walk nobody reaches, over and beside the temple rooms: light lines, with floor.
+- The ferries, if the editors want them as rooms.
+
+## Checks
+
+`svgq reach` still names corners of the room outlines as islands: it measures an open outline by its hull. `svgq doors` names the doors of the ferries and gold shops, which are not drawn, and _1e7 and _1e9, which lie under the upper walk. The drops it lists are furniture, small buildings and the open pier ends.

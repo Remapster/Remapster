@@ -4,9 +4,9 @@
  "state": "completed",
  "loops": [
   {
-   "loop": 2,
-   "by": "runner",
-   "at": "2026-12-22",
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-24",
    "why": "after the decorator",
    "new_remarks": [
     "cartographer:arch-tops",
@@ -17,62 +17,38 @@
    "rounds": [
     {
      "round": 0,
-     "at": "2026-12-22",
+     "at": "2026-12-24",
      "reviewed": {
-      "decor.svg": "1c0d5c6120bac6198844ab0447960f26197a7818",
-      "drawing.svg": "6c3aa446ef1eb59c9a853da52f82cfb53e016213",
-      "labels.json": "07674fccf404807532f55cd03187d22f8f9c7789",
-      "map.svg": "202303aafaa493de67b55f5c988ae5e2d539b479"
+      "decor.svg": "22525bd038b31e418fd6f40d0ed88e043e422af9",
+      "drawing.svg": "7b61f109fda045d6d3cdc668e2f19ff4bb4b97a2",
+      "labels.json": "b2cfc4ca27a256f7c45ef769ea4fe39cee3e2bc3",
+      "map.svg": "e0e394b0a7d65c5ab2bb32a4a241490d925d24c9"
      },
      "sent_back": true,
      "findings": [
       {
-       "id": "F002",
+       "id": "F009",
        "role": "decorator",
-       "cell": "H-7/a3",
+       "cell": "K-8/a2",
        "severity": "medium",
-       "category": "missing",
-       "title": "No exit signs at the two gates of the low passages (zones 52 and 51)"
+       "category": "wrong",
+       "title": "The three gold fronts on Way of the Devout are drawn as pairs of posts"
       },
       {
-       "id": "F003",
+       "id": "F010",
        "role": "decorator",
-       "cell": "I-6/a3",
-       "severity": "medium",
-       "category": "correctness",
-       "title": "Fence lines close the open ways past both port offices"
-      },
-      {
-       "id": "F004",
-       "role": "decorator",
-       "cell": "B-8/d4",
-       "severity": "low",
-       "category": "readability",
-       "title": "Grid lines run through the Al Zahbi and Residential Area signs"
-      },
-      {
-       "id": "F005",
-       "role": "decorator",
-       "cell": "I-8/c2",
+       "cell": "L-10/b1",
        "severity": "low",
        "category": "design",
-       "title": "Serpentking Square's leader runs through two wall corners"
+       "title": "Commissions Agency's leader leaves the room through its corner"
       },
       {
-       "id": "F006",
-       "role": "cartographer",
-       "cell": "G-7/d3",
+       "id": "F011",
+       "role": "decorator",
+       "cell": "I-10/c3",
        "severity": "low",
-       "category": "correctness",
-       "title": "The low passages are walled shut at their gates"
-      },
-      {
-       "id": "F007",
-       "role": "cartographer",
-       "cell": "I-8/a2",
-       "severity": "low",
-       "category": "missing",
-       "title": "The game's map draws the arch tops at the gates; the walls run straight"
+       "category": "design",
+       "title": "The two gold halls stand a few px beside the walk's wall"
       }
      ],
      "remarks": {
@@ -82,36 +58,25 @@
       "decorator:ferry-labels": "6917d0d5b7f4"
      },
      "redo": [
-      "cartographer",
       "decorator",
       "compose"
      ],
      "done": [
-      "cartographer",
       "decorator",
       "compose"
      ]
     },
     {
      "round": 1,
-     "at": "2026-12-22",
+     "at": "2026-12-24",
      "reviewed": {
-      "decor.svg": "fd50db8a7a007e6fc85c75385e272795c947a584",
-      "drawing.svg": "5826b7eb832e9c804e388db2b1d083b800ac5bda",
-      "labels.json": "66b4fbcabb2aadb82a8f97ee04e073d903c155c1",
-      "map.svg": "9197dd70059a05db823b1daff3800a41b4ae1654"
+      "decor.svg": "3464523d1081b22b02b8052bdc941b2a219c610d",
+      "drawing.svg": "7b61f109fda045d6d3cdc668e2f19ff4bb4b97a2",
+      "labels.json": "b9bf670b21d017987f47fa4a59cf7345c0f6b5a0",
+      "map.svg": "c3c6e32ee90f964a1ef2fabfbbf770f337456cb2"
      },
      "sent_back": false,
-     "findings": [
-      {
-       "id": "F008",
-       "role": "decorator",
-       "cell": "G-7/d3",
-       "severity": "low",
-       "category": "design",
-       "title": "The arrows of the two gate signs run into the block wall"
-      }
-     ],
+     "findings": [],
      "remarks": {
       "cartographer:arch-tops": "0e34b9e71184",
       "cartographer:colosseum-own-map": "864184a04f27",
@@ -121,8 +86,8 @@
     }
    ],
    "end": {
-    "at": "2026-12-22",
-    "how": "review 2: no open med+",
+    "at": "2026-12-24",
+    "how": "r1: no open medium+",
     "seen": [
      "cartographer:arch-tops",
      "cartographer:colosseum-own-map",
@@ -138,25 +103,25 @@
     "inputs": {
      "surveyor": {
       "features.geojson": "a830b55dd24842b3c49c9f15b1f204f66883abdd",
-      "frame.json": "e265f248aa322d21a278b037374d2b2b744466d8",
-      "walkable.geojson": "8572cb68711ea17973a26c92ca092dff99e35b96"
+      "frame.json": "106ab9701c3d0e793fdaae44a3c3e8d677b89fa0",
+      "walkable.geojson": "9a5ea311ac0baf80c3c8bb8252a32b74bfba2c6f"
      },
      "cartographer": {
       "cartographer.feedback.json": "9ae0c4809bd773f401ae05a506659839a5bd53cd",
-      "edges.geojson": "7466e98b488f8324b358ce5cf8997cff739c4c31",
+      "edges.geojson": "52c7b3c1f5adc5d3a6b70e67786d7855b8bf6e65",
       "features.geojson": "a830b55dd24842b3c49c9f15b1f204f66883abdd",
-      "frame.json": "e265f248aa322d21a278b037374d2b2b744466d8",
-      "trim.json": "3f1495f55790b95a14322ac330e5e2e2b3b5889c",
-      "walkable.geojson": "8572cb68711ea17973a26c92ca092dff99e35b96"
+      "frame.json": "106ab9701c3d0e793fdaae44a3c3e8d677b89fa0",
+      "trim.json": "4099806fb269cabc88db0fa038c18d9af71fa301",
+      "walkable.geojson": "9a5ea311ac0baf80c3c8bb8252a32b74bfba2c6f"
      },
      "decorator": {
       "decorator.feedback.json": "cb776fc657317993a21cd32588129fb3e2e559a9",
-      "drawing.svg": "5826b7eb832e9c804e388db2b1d083b800ac5bda",
-      "edges.geojson": "7466e98b488f8324b358ce5cf8997cff739c4c31",
+      "drawing.svg": "7b61f109fda045d6d3cdc668e2f19ff4bb4b97a2",
+      "edges.geojson": "52c7b3c1f5adc5d3a6b70e67786d7855b8bf6e65",
       "features.geojson": "a830b55dd24842b3c49c9f15b1f204f66883abdd",
-      "frame.json": "e265f248aa322d21a278b037374d2b2b744466d8",
-      "trim.json": "3f1495f55790b95a14322ac330e5e2e2b3b5889c",
-      "walkable.geojson": "8572cb68711ea17973a26c92ca092dff99e35b96"
+      "frame.json": "106ab9701c3d0e793fdaae44a3c3e8d677b89fa0",
+      "trim.json": "4099806fb269cabc88db0fa038c18d9af71fa301",
+      "walkable.geojson": "9a5ea311ac0baf80c3c8bb8252a32b74bfba2c6f"
      }
     }
    }
@@ -164,24 +129,24 @@
  ],
  "history": [
   {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "loop 2 started: after the decorator"
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "loop 3 started: after the decorator"
   },
   {
    "by": "reviewer",
-   "at": "2026-12-22",
-   "what": "loop 2 review 1: open for the roles: 2 med, 4 low, sent back from the cartographer"
+   "at": "2026-12-24",
+   "what": "loop 3 r0: open for the roles: 1 medium, 2 low, sent back from the decorator"
   },
   {
    "by": "reviewer",
-   "at": "2026-12-22",
-   "what": "loop 2 review 2: open for the roles: 1 low"
+   "at": "2026-12-24",
+   "what": "loop 3 r1: open for the roles: none"
   },
   {
    "by": "reviewer",
-   "at": "2026-12-22",
-   "what": "loop 2 completed: review 2: no open med+"
+   "at": "2026-12-24",
+   "what": "loop 3 completed: r1: no open medium+"
   }
  ]
 }

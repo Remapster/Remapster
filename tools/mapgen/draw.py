@@ -376,6 +376,13 @@ def arrow_head(x, y, ux, uy, scale=1.0):
     return 'M' + ' L'.join(f'{p:.2f},{q:.2f}' for p, q in pts) + ' Z', at(long - notch - 0.25, 0)
 
 
+def past_grid(x, y, ux, uy):
+    """How far the tip of an arrow at (x, y), which points along (ux, uy), has to go back along it to the outer line of the grid;
+    0 for one inside it. An arrow is shortened there, since a head that is cut off looks broken."""
+    lo, hi = GRID
+    return max(0.0, *((v - hi) / u if u > 0 else (v - lo) / u for v, u in ((x, ux), (y, uy)) if abs(u) > 0.05 and not lo <= v <= hi), 0.0)
+
+
 def label_svg(o, frame, tokens, zone_name):
     """One text ornament (exit, place...) as SVG: its lines at anchor + offset, its leader and its arrow."""
     lay = label_layout(o, frame, tokens, zone_name)
@@ -403,6 +410,9 @@ def label_svg(o, frame, tokens, zone_name):
         ln = min(ln, HOME_ARROW) if home else ln
         b = 0.8 if home else 1.0
         tip = g + ln + 2.0 * b                                    # the head reaches back from it, over the shaft
+        out_by = past_grid(x + ux * tip, y + uy * tip, ux, uy)
+        back = min(out_by, max(0.0, ln - HEAD[0]))                # shorter, and once it is as short as its head, farther back
+        g, ln, tip = g - (out_by - back), ln - back, tip - out_by
         head, (x1, y1) = arrow_head(x + ux * tip, y + uy * tip, ux, uy, min(b, head_scale(ln + 2.0 * b)))
         x0, y0 = x + ux * g, y + uy * g
         out.append(f'<g id={quoteattr(o["id"] + ".arrow")}>'
@@ -412,6 +422,9 @@ def label_svg(o, frame, tokens, zone_name):
 
 
 # ---- grid -----------------------------------------------------------------------------------------------------------
+
+GRID = 16.0, 496.0   # map units: the outer lines of the grid, on every side
+
 
 def grid_lines(cell=32.0, origin=16.0, cols=15, rows=15):
     """Grid lines in map units, the ornament format's defaults (cell, origin, cols, rows)."""

@@ -326,7 +326,7 @@ class Map(unittest.TestCase):
 
     def test_a_fault_in_the_title_stops_no_run(self):
         with mock.patch.object(T, 'step', side_effect=ValueError('x')):
-            self.assertIn('ValueError: x', cli.title_step(self.b))
+            self.assertIn('ValueError: x', cli.ornament_step(self.b, 'title'))
 
 
 class Texts(unittest.TestCase):

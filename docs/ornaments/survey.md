@@ -92,8 +92,8 @@ A column of flat diamonds to the right of the banner, one per level, the current
 
 ![compass](../../assets/examples/ornaments/compass.jpg)
 
-Eight-point star in a double ring, north spike longest. 375 maps: 302 bottom-right, 68 bottom-left, 4 top-left (Bastok Markets [S], Sauromugue Champaign...). None on Promyvion, Walk of Echoes, Apollyon, the cloisters and 292_8. Example: 151_1 (1726, 1740).
-**auto** (`furniture.compass`): bottom-right unless something is there.
+Eight-point star in a double ring, north spike longest. 375 maps: 302 bottom-right, 68 bottom-left, 4 top-left (Bastok Markets [S], Sauromugue Champaign...). None on Promyvion, Walk of Echoes, Apollyon, the cloisters and 292_8. The maps of the cloisters and 292_8 are unfinished, with no banner either. Example: 151_1 (1726, 1740).
+**auto** (`furniture.compass`): bottom-right unless something is there. mapgen draws it since 2026-12-24 ([its spec](../mapgen/SPEC.md), section 45). Its middle is on a crossing of the grid's lines, two cells from the outer line. mapgen follows the hand-drawn maps and gives Promyvion, Walk of Echoes, Apollyon and the cloisters none (Akaden, 2026-12-24).
 
 #### Nation header
 
@@ -321,4 +321,4 @@ For the artist:
 7. Compass and banner placement: any rule beyond "a free corner", for example always bottom-right unless the map is there?
 8. Which decorative elements should a generated map get automatically: terrain stamps by terrain type, scenery mountains outside the map, context ghosts? Or are those always hand-placed?
 9. One-way arrows: are they meant to mark every one-way drop, or only the ones that matter for routing?
-10. Missing compass on Promyvion, Apollyon and Walk of Echoes: deliberate?
+10. Missing compass on Promyvion, Apollyon and Walk of Echoes: deliberate? Answered (Akaden, 2026-12-24): follow the hand-drawn maps, so these zones and the cloisters have none.

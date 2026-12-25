@@ -213,8 +213,11 @@ class Unchanged(Base):
         self.change('look = 2\n', f'Darker ground\n\n{MADE.NEW_LOOK}\n\nCo-Authored-By: x <x@x>', 5400)
         self.assertEqual(XR.code_time(place, ['code/compose.py'], (MADE.NEW_LOOK,)), was)      # finished maps stay
         self.assertGreater(XR.code_time(place, ['code/compose.py']), was)
+        self.change('coast = 3\n', f'Coasts end sooner\n\n{MADE.ONLY} 235 240', 6600)
+        for zone, late in (('235', True), ('236', False), ('23', False)):
+            self.assertEqual(XR.code_time(place, ['code/compose.py'], (MADE.NEW_LOOK,), zone) > was, late, zone)
         self.change('y = 2\n', 'a real change', 7200)
-        self.assertGreater(XR.code_time(place, ['code/compose.py'], (MADE.NEW_LOOK,)), was)
+        self.assertGreater(XR.code_time(place, ['code/compose.py'], (MADE.NEW_LOOK,), '236'), was)
 
     def test_a_new_look_says_nothing_about_the_data(self):
         self.change('look = 2\n', f'Darker ground\n\n{MADE.NEW_LOOK}', 60)
