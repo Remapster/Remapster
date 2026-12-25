@@ -1770,7 +1770,7 @@ Added 2026-12-24. Akaden wants the compass rose of the hand-drawn maps on the ge
 
 Then there is no compass, and `compass.json` says why.
 
-**Zones without one.** The hand-drawn maps of Promyvion, Apollyon, Walk of Echoes and the cloisters have no compass, and mapgen follows them (Akaden, 2026-12-24). `WITHOUT` in `compass.py` is the list of these zones. The step gives their maps none, and `compass.json` says why. Something under `by_hand` brings it back for a map: a place, a size, or only `"hidden": false`. Run `mg compass` after writing it, since the step finds what is left open. The cloisters' hand-drawn maps are unfinished, with no title either, so they may come off the list again. After a change of the list, run `mg compass`, `mg compose` and `mg picture` for the maps of the zone.
+**Zones without one.** The hand-drawn maps of Promyvion, Apollyon and Walk of Echoes have no compass, and mapgen follows them (Akaden, 2026-12-24). `WITHOUT` in `compass.py` is the list of these zones. The step gives their maps none, and `compass.json` says why. Something under `by_hand` brings it back for a map: a place, a size, or only `"hidden": false`. Run `mg compass` after writing it, since the step finds what is left open. The cloisters are not on the list, though their hand-drawn maps have none either: those are unfinished, and Akaden wants a compass there. After a change of the list, run `mg compass`, `mg compose` and `mg picture` for the maps of the zone.
 
 **The finished maps.** Of the 80 maps finished on 2026-12-24, 66 have it at the usual place and 14 at another one. Five of the 14 are smaller: 91/0, 116/0 and 231/0 at 80 percent, 50/0 at 70, 240/0 at 60. None is without one.
 
