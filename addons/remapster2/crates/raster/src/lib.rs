@@ -223,6 +223,8 @@ impl Worker {
             if let Err(why) = &read
                 && self.missing.insert(format!("paper of {theme}"))
             {
+                // Players send us the log, and their name may be in the folder.
+                let why = why.replace(&self.folders.maps.display().to_string(), "maps");
                 self.out.push_back(Done::Log(format!("The paper \"{theme}\" of the maps is flat: {why}")));
             }
             self.paper = Some((theme.into(), read.ok()));

@@ -559,6 +559,7 @@ fn without_its_paper_a_theme_is_flat_and_the_log_says_so_once() {
         }
         assert_eq!(tiles, all, "{name}");
         assert!(log.len() == 1 && log[0].contains("\"default\""), "{name}: {log:?}");
+        assert!(!log[0].contains(&pack.0.display().to_string()), "{log:?}");
     }
 }
 
