@@ -11,6 +11,8 @@ from dataclasses import dataclass
 
 import numpy as np
 
+from tools import zonedata
+
 from . import alternate
 from . import bake as B
 from .imgio import write_npz
@@ -335,8 +337,8 @@ def water_touch(s, reached_dry, climb):
 
 # ---- driver -----------------------------------------------------------------------------------------------------
 
-def flood_bake(s, params, boxes, cell_area, blocks=(), reach_on=True):
-    """Run flood steps 1-8 on one bake. boxes: Box list (seeds: _ m @ e s; stops: z; portals: _).
+def flood_bake(s, params, boxes, cell_area, blocks=(), reach_on=True, starts=()):
+    """Run flood steps 1-8 on one bake. boxes: Box list (seeds: _ m @ e s; stops: z; portals: _). starts: more seeds, (id, spans).
     Returns a dict of per-span arrays and a summary."""
     n = len(s['y'])
     blocked = blocked_spans(s, blocks)
@@ -357,6 +359,9 @@ def flood_bake(s, params, boxes, cell_area, blocks=(), reach_on=True):
                 seeds_info.append({'id': b.id, 'kind': b.kind, 'spans': int(len(sp)),
                                    'h': round(float(np.median(geo[2][sp])), 2) if len(sp) else None,
                                    'box_h': round(b.h, 2)})
+        for name, sp in starts:
+            seeds.append(sp)
+            seeds_info.append({'id': name, 'kind': 'exit', 'spans': int(len(sp)), 'h': round(float(np.median(geo[2][sp])), 2)})
         fallback = None
         if not any(len(sp) for sp in seeds):
             # No door, sub-area, lift, event or capture seed (fields with zone lines only): the player arrives
@@ -420,6 +425,28 @@ def extra_seeds(settings):
     return [Box(f's{k}', 's', d['x'], d['n'], d['h'], (1.0, 2.0, 1.0)) for k, d in enumerate(settings.get('seeds', []))]
 
 
+ENTRANCE = 2.0       # yalms round an exit's marker within which its floor is looked for
+
+
+def entrances(s, params, points):
+    """[(id, spans)] for each (id, x, n) that has floor: the zone's own exits, which carry no height. A ledge or a second layer at the
+    spot is floor too, so only the spans of the largest connected floor there count."""
+    x, n = centres(s)
+    ok = passable(s, params)
+    near = [(name, np.flatnonzero(ok & (np.hypot(x - px, n - pn) <= ENTRANCE))) for name, px, pn in points]
+    near = [(name, at) for name, at in near if len(at)]
+    if not near:
+        return []
+    piece, size = components(s, ok)
+    return [(name, at[piece[at] == piece[at][np.argmax(size[piece[at]])]]) for name, at in near]
+
+
+def own_exits(bundle):
+    """(marker, x, north) of the zone's exits on this map (zones/<zone>/exits.json)."""
+    zone, _, number = bundle.map.partition('/')
+    return [(e['marker'], e['x'], e['y']) for e in zonedata.read(zone, zonedata.EXITS, bundle.repo) if e['map'] == int(number)]
+
+
 def build(bundle, client, settings):
     t0 = time.time()
     frame = bundle.frame()
@@ -427,11 +454,17 @@ def build(bundle, client, settings):
     area = cell_u2(params, frame['s'])
     boxes = rid_boxes(client, frame['zone'])
     of = None if alternate.of_its_own(bundle) else alternate.original(bundle)
-    if of and not any(b.kind == 'z' for b in boxes):          # Dynamis has no zone line to start from: where the original starts
-        boxes += rid_boxes(client, int(of.split('/')[0]))
     main = B.load_spans(bundle.path('nav', 'main.spans.npz'))
+    starts = []
+    if of and not any(b.kind == 'z' for b in boxes):          # Dynamis has no zone line to start from: where the original starts
+        lent = rid_boxes(client, int(of.split('/')[0]))
+        # Its zone lines alone will not do: here they may lie behind rocks, and the flood would reach nothing but the ends behind
+        # them (41/0). The zone's own exits are where a player stands.
+        if params['reach'] == 'on' and not any(b.kind in SEEDS for b in boxes + lent):
+            starts = entrances(main, params, own_exits(bundle))
+        boxes += [] if starts else lent
     arrays, summary = flood_bake(main, params, boxes + extra_seeds(settings), area, settings.get('block', []),
-                                 params['reach'] == 'on')
+                                 params['reach'] == 'on', starts)
     out = {f'main_{k}': v for k, v in arrays.items()}
     summaries = {'main': summary}
     for sa in sorted(int(k) for k in frame['client'].get('sub_area_dats', {})):
