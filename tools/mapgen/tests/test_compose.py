@@ -1013,6 +1013,23 @@ class ComposeTests(unittest.TestCase):
         left = {i: len(SR.element_rings(by_id(root, i))) for i in ('out', 'street', 'both')}
         self.assertEqual(left, {'out': 5, 'street': 4, 'both': 3})
 
+    def test_an_arrow_ends_at_the_outer_line_of_the_grid(self):
+        """SPEC 44: shortened, with a whole head, by hand or not. One inside the grid stays as it is."""
+        o = {'id': 'x', 'type': 'exit', 'anchor': {'map': [30, 200]}, 'label': {'text': 'Out', 'offset': [20, 20]}}
+        fr = {'grid': 2048, 's': 2.0, 'off_x': 0.0, 'off_y': 0.0}
+        for gap, length, angle, tip in ((2, 14, 180, 16.0), (2, 9, 180, 17.0), (2, 14, 0, 48.0)):
+            svg = D.label_svg({**o, 'arrow': {'gap': gap, 'length': length, 'angle': angle}}, fr, TOKENS, lambda z: '')
+            self.assertIn(f'class="rm-f-label" d="M{tip:.2f},200.00 ', svg)
+        for tip in ((8, 200), (200, 8)):
+            u = np.array(tip) - 200
+            u = u / np.abs(u).max()
+            self.assertEqual(D.past_grid(*tip, *u), 8)
+        arrow = '<path id="shaft" class="rm-m-leader" d="M460,100 L500,100"/><path id="head" class="rm-f-label" d="M504,100 L500,98 L500,102 Z"/>'
+        dec = decor('', '').replace('<g id="decorations"/>', f'<g id="decorations">{arrow}</g>')
+        root = parse(compose.build(self.repo.bundle(PLAIN, {0: street(lambda x, y: np.zeros_like(x))}, decor=dec), self.repo.root))
+        self.assertTrue(by_id(root, 'head').get('d').startswith('M496.00,100.00 '))
+        self.assertIsNone(by_id(root, 'shaft').get('clip-path'))
+
     def test_a_hand_drawn_arrow_gets_the_head_of_all(self):
         """123: the second arrow of one label, a leader with a small triangle. A triangle elsewhere stays."""
         deco = ('<g id="decorations"><path id="shaft" class="rm-m-leader" d="M100,100 L110,100"/>'
