@@ -1,5 +1,5 @@
 alternate 99/5 of 151/5, layout 1
-drawing.svg   from c31eec17bfbdbd8f838c79923204682a2bdf1af0 gives 8950cd7d767dfafa6c53ab538e2ec332ccc9ca28
+drawing.svg   from c31eec17bfbdbd8f838c79923204682a2bdf1af0 gives 4e9c40fe2510180eba69c08815f485b170fa8433
 decor.svg     from 4db05edd6e45fe246b830357255527b8d88ff1a7 gives ac137abbc79f5503a5525c4cc0006daa9367d89b
 labels.json   from 64561634fbf1149cbf37aca89803e2878f37d55c
 --- 151/5/drawing.svg
@@ -245,7 +245,7 @@ labels.json   from 64561634fbf1149cbf37aca89803e2878f37d55c
  <path id="wall-3" data-layer="walls" class="rm-s-wall_built" d="
  M994,903
  L996,909
-@@ -620,6 +665,38 @@ <path id="wall-te44c1" data-layer="walls" class="rm-s-wall_built" d="
+@@ -620,6 +665,49 @@ <path id="wall-te44c1" data-layer="walls" class="rm-s-wall_built" d="
  L1037,1070
  L1042,1075
  L1044,1081
@@ -266,21 +266,32 @@ labels.json   from 64561634fbf1149cbf37aca89803e2878f37d55c
 +<path id="floor-8" data-layer="context" class="rm-f-paper" data-covered="yes" d="
 +M985,1088
 +L999,1088
-+L999,1082
-+L985,1082
++L999,1070
++L995,1069
++L990,1070
++L985,1075
++Z
++"/>
++<path id="floor-9" data-layer="context" class="rm-f-floor_built" data-covered="yes" d="
++M985,1075
++L990,1070
++L995,1069
++L999,1070
++L999,1054
++L985,1054
 +Z
 +"/>
 +<path id="wall-7" data-layer="walls" class="rm-s-trail" d="
 +M1063,1082
 +L1063,1127
 +L985,1127
-+L985,1082
++L985,1054
 +"/>
 +<path id="wall-8" data-layer="walls" class="rm-s-trail" d="
 +M1049,1082
 +L1049,1114
 +L999,1114
-+L999,1082
++L999,1054
  "/>
  </g>
  <g id="east-room" data-name="East Room">

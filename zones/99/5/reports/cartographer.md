@@ -12,4 +12,9 @@ Moved on purpose: the island's edge lies 3 to 4 px further in than in the data, 
 Unsure of:
 
 - The game map shows neither the platform nor the west bridge, and still has a gap in the green where the old east bridge was. I followed the data.
-- The way past the passage at (992, 1088) is only 6 px long, not the usual 32, because it runs under the gallery.
+
+## Round r1
+
+- **F002, partly done.** The way past the passage at (992, 1088) now runs on 34 px north under the gallery, with dashed sides. It no longer stops at the gallery's wall.
+- **Not done:** the sides do not fade at the end. compose makes no sides and no fade for this way; I tried other classes and shapes for it, without effect. I drew the sides myself, and the fade is left for compose.
+- Unsure of: the new dashes cross the dashed wall of the west passage at about (992, 1061). Both ways lie under the gallery there, at different heights.

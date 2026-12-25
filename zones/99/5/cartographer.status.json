@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-25",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-25",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "027d763a25f9c6fcafee159800084a4ad2ee0eb5",
+    "features.geojson": "a1eb35b981152a54e7946058e9b6758e0d120989",
+    "frame.json": "8acec564055e8075f0d3c77e1e02330e58614052",
+    "trim.json": "8a23ad1998a8e5b7ba9ca4f1e34f97aaaacb15b2",
+    "walkable.geojson": "8b288b9e5d13c918bb779f0ca0967361353d76af"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -119,15 +136,16 @@
   },
   {
    "id": "stairway-end",
-   "text": "The way beyond the passage runs north right under the gallery and its corner tower. Its piece in context is only 6 px long, up to the gallery's wall, on purpose: a longer one showed as a patch on the gallery floor. The two are not joined; the wall above is closed.",
+   "text": "The way beyond the passage at (992, 1088) runs on north, 16 yalms down, under the gallery and its closed corner tower. Its two dashed sides cross the gallery's floor for 34 px past the passage on purpose, to show that it does not end at the wall (F002). The gallery's floor is whole there and people walk over it; the two are not joined. compose makes no fade at the open end of this way, so the dashes stop at y 1054 at full strength.",
    "applies_to": {
     "box": [
      983,
-     1080,
-     1001,
-     1090
+     1050,
+     1009,
+     1092
     ]
    },
+   "meant": true,
    "for": [
     "decorator",
     "reviewer"
@@ -170,6 +188,21 @@
    },
    "outputs": {
     "drawing.svg": "8950cd7d767dfafa6c53ab538e2ec332ccc9ca28"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "027d763a25f9c6fcafee159800084a4ad2ee0eb5",
+    "features.geojson": "a1eb35b981152a54e7946058e9b6758e0d120989",
+    "frame.json": "8acec564055e8075f0d3c77e1e02330e58614052",
+    "trim.json": "8a23ad1998a8e5b7ba9ca4f1e34f97aaaacb15b2",
+    "walkable.geojson": "8b288b9e5d13c918bb779f0ca0967361353d76af"
+   },
+   "outputs": {
+    "drawing.svg": "4e9c40fe2510180eba69c08815f485b170fa8433"
    }
   }
  ]
