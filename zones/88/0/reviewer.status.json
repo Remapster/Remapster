@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "completed",
+ "state": "review",
  "loops": [
   {
    "loop": 1,
@@ -98,6 +98,23 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "Akaden",
+   "at": "2026-12-24",
+   "why": "the editors added feedback",
+   "new_remarks": [
+    "cartographer:gone-exit-k3",
+    "cartographer:gone-exits-k6"
+   ],
+   "rounds": [],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": []
   }
  ],
  "history": [
@@ -120,6 +137,11 @@
    "by": "reviewer",
    "at": "2026-12-24",
    "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "Akaden",
+   "at": "2026-12-24",
+   "what": "loop 2 started: the editors added feedback; first the cartographer"
   }
  ]
 }
