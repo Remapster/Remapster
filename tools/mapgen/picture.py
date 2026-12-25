@@ -2,7 +2,7 @@
 
 Writes zones/<zone>/<id>/renders/map.webp, the only file of that folder: the composed map (map.svg), whole since it has
 the letters of the grid at its edges, LONG px a side; one composed before that, cropped to the drawing with its labels. It is committed at the end of a run and shown in the map's pull request
-(prtext.py). Only our own composed map goes in, never a picture of the game's.
+(prtext.py). The sheet of paper, which map.svg only links to, is put in here (paper.embed). Only our own composed map goes in, never a picture of the game's.
 """
 import io
 import os
@@ -14,10 +14,11 @@ from PIL import Image
 from .imgio import atomic_write
 
 FILE = 'renders/map.webp'                   # in the map's folder
+QUALITY = 80                                # of the WebP (Akaden, 2026-12-24): the paper's grain makes a lossless one 4.9 MB
 LONG = 2048                                 # px of the longer side
 LOOK = 1024                                 # px of the whole map, to find the drawing in it
 PAD = 8                                     # map units left around the drawing
-AROUND = ('paper', 'grid')                  # map.svg's layers that cover the whole map: no part of the drawing
+AROUND = ('paper', 'grid', 'texture')       # map.svg's layers that cover the whole map: no part of the drawing
 LETTERS = 'grid.letters'                    # draw.grid_letters
 FAINT = 16                                  # of 255: less is the end of a fade
 
@@ -57,13 +58,19 @@ def drawing_box(svg):
     return tuple(max(0, t * k - PAD) for t in seen[:2]) + tuple(min(512, t * k + PAD) for t in seen[2:])
 
 
-def render(svg):
-    """The picture of a composed map (map.svg's bytes)."""
+def render(svg, repo=None):
+    """The picture of a composed map (map.svg's bytes): with the paper files of `repo`, or on flat paper."""
     from lxml import etree
+    from . import paper
+    root = etree.fromstring(svg, etree.XMLParser(huge_tree=True))
+    if repo is None:
+        paper.flat(root)
+    else:
+        paper.embed(root, repo)
     box = drawing_box(svg)
     w, h = box[2] - box[0], box[3] - box[1]
     k = LONG / max(w, h)
-    img = _rsvg(etree.fromstring(svg, etree.XMLParser(huge_tree=True)), box, (max(1, round(w * k)), max(1, round(h * k))))
+    img = _rsvg(root, box, (max(1, round(w * k)), max(1, round(h * k))))
     out = Image.new('RGB', img.size, (255, 255, 255))
     out.paste(img, mask=img.getchannel('A'))
     return out
@@ -75,9 +82,9 @@ def build(bundle):
     if not os.path.exists(src):
         raise SystemExit(f'{src}: no composed map; run compose first')
     with open(src, 'rb') as fh:
-        img = render(fh.read())
+        img = render(fh.read(), bundle.repo)
     data = io.BytesIO()
-    img.save(data, 'WEBP', lossless=True, method=4)
+    img.save(data, 'WEBP', quality=QUALITY, method=6)
     os.makedirs(os.path.dirname(path(bundle)), exist_ok=True)
     atomic_write(path(bundle), data.getvalue())
     return path(bundle)

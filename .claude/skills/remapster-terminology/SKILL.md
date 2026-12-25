@@ -98,6 +98,8 @@ For a role, feedback ranks first, then the style guide, then the role guide. Fin
 | **ledge** | the line drawn at a drop | edge |
 | **landmark** | a thing people find their way by, such as a fountain; the decorator draws it | ornament, for a thing |
 | **ornament** | only the decoration of the finished map, such as the title banner and compass | - |
+| **sheet** | Spalose's old paper behind every map. Roles see flat paper instead | texture, parchment |
+| **theme** | the look of the maps of some zones, all their colours changed: [S], Abyssea, Dynamis, Escha, Walk of Echoes. Not the type | style, filter |
 | **stale** | made from data, feedback or a drawing that has changed since: `mg stale` | outdated |
 
 Positions on a map are in **px** of the 2048 by 2048 map, sizes and heights in the world in **yalms**. The surveyor and some data files use **map units**, 512 to a side: 4 px each.

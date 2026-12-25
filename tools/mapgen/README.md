@@ -57,7 +57,7 @@ Run a map (SPEC 27, 29; the coordinator skill says when):
 | `./mg feedback approve 246 --role R --by WHO --what ANSWER` | an editor's approval by hand; a merged PR needs none (SPEC 21) |
 | `./mg timings 246` | times and costs |
 | `./mg ui` | start the page that shows the runs (below) and print its URL; `run` and `wait` start it too |
-| `./mg picture 246` | the PR's picture of the map, `renders/map.webp` in its folder |
+| `./mg picture 246` | the PR's picture of the map, `renders/map.webp` in its folder, with the sheet of paper that `map.svg` only links to (SPEC 47) |
 | `./mg fresh 246 --by WHO` | start the map over, keeping the editors' feedback and the findings (`--force`, here and for `archive`: its session is dead) |
 | `./mg archive 246`, `./mg archive --sweep` | archive a run; every ended run whose map PR has merged, then prune old archives |
 | `./mg stop 246` | stop a run on purpose: its session is ended and not retried. `./mg run 246` goes on. `./mg stop 9` stops a zone run |
