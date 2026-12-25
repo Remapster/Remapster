@@ -109,7 +109,7 @@ The DLL stays loaded until the game closes, also after an unload. To try a new b
 
 The game's own memory says who is there, in the same way for both launchers. A character gets a dot only when the game shows it: `is_shown` in `game/src/people.rs` has each condition with its reason, and in doubt somebody is left out. If a new version of the game keeps its characters elsewhere, chat says so once and there are no dots.
 
-The letters and numbers of the map's cells stay at the edges of the full map while it moves. They come from the same code as the position (`Cell` in `core/src/state.rs`), and `core/src/ruler.rs` places them. The minimap has none. Your own cell is marked, and so is the one under the mouse.
+The letters and numbers of the map's cells stay at the edges of the full map while it moves. They come from the same code as the position (`Cell` in `core/src/state.rs`), and `core/src/ruler.rs` places them. They look as those on the finished maps ([SPEC 44](../../docs/mapgen/SPEC.md)). The minimap has none. Your own cell is marked, and so is the one under the mouse.
 
 The switches at the left of the full map belong to the full map; `layer` has those of both. `[layers]` in the layout says what shows at the start. `core/tests/dots.rs` holds the rules of the table.
 
@@ -119,7 +119,7 @@ Each zone has a theme, such as that of the [S] zones or of Dynamis ([SPEC 47](..
 
 - **On the map** the tile thread lays the paper over each tile once (`raster/src/paper.rs`). So it turns and zooms with the map and costs the game's thread nothing. It lies over all that is drawn into the tile. Names, markers and dots lie on top of it and stay as clear as before.
 - **Beyond the map**, and until a tile is there, the same sheet is drawn from four tiles without a map, mirrored at each edge so that the edges fit (`core/src/paper.rs`). A zone without a map shows this sheet alone.
-- **The addon's own colours:** `paper`, `grid`, `ruler`, `bar-dark` and `bar-light` follow the theme, and so do the light rims around names. A skin that has another value for one of them keeps it in all zones. With another `paper` the ground beside the maps is flat. Header, panels, markers, exits and dots are the skin's everywhere.
+- **The addon's own colours:** `paper`, `grid`, `ruler`, `on-ruler`, `bar-dark` and `bar-light` follow the theme, and so do the light rims around names. A skin that has another value for one of them keeps it in all zones. With another `paper` the ground beside the maps is flat. Header, panels, markers, exits and dots are the skin's everywhere.
 - **Memory:** only the paper of the theme that shows, 5 MB on the tile thread and four textures of a tile's size, 4 MB together. They go to the graphics card one in a frame, as tiles do.
 - **Without it:** a pack without themes works as before. When a paper is missing or damaged, its maps lie on the flat colour, and `error.log` has one line about it.
 

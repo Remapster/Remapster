@@ -1124,7 +1124,7 @@ fn the_letters_beside_the_map_agree_with_the_position() {
 #[test]
 fn the_bar_is_dark_in_the_first_half_of_each_cell() {
     let mut p = Player::closed(SCREEN, 0.0, 0.0);
-    p.g = Game::new(&SKIN.replace("bar-dark = \"#c9a968\"", "bar-dark = \"#123456\""));
+    p.g = Game::new(&SKIN.replace("bar-dark = \"#a4814c\"", "bar-dark = \"#123456\""));
     p.settle();
     p.act(Action::ToggleFull);
     p.settle();
@@ -1159,11 +1159,64 @@ fn the_bar_is_dark_in_the_first_half_of_each_cell() {
     }
 }
 
+/// Each letter stands in a box: the grid's lines go on through the strips, and where nothing else is drawn.
+#[test]
+fn the_lines_of_the_grid_go_on_beside_the_letters() {
+    let look = [
+        ("rule = 0.5              # how strong those", "rule = 0 #"),
+        ("on-ruler = \"#4e1904", "on-ruler = \"#204060"),
+    ];
+    let look = look.iter().fold(SKIN.to_string(), |s, (from, to)| {
+        assert!(s.contains(from));
+        s.replace(from, to)
+    });
+    let lines = |p: &Player| {
+        let mut all = Vec::new();
+        for q in p.g.list.vertices.chunks(6).filter(|q| q.iter().all(|v| v.color == 0x8010_2030)) {
+            let ends = |f: fn(&Vertex) -> f32| {
+                let all = q.iter().map(f);
+                [all.clone().fold(f32::INFINITY, f32::min), all.fold(f32::NEG_INFINITY, f32::max)]
+            };
+            let (x, y) = (ends(|v| v.x), ends(|v| v.y));
+            let i = usize::from(y[1] - y[0] < x[1] - x[0]);
+            let (at, along) = ([x, y][i], [y, x][i]);
+            let units = at.map(|v| p.units([v; 2])[i]);
+            let line = ((units[0] + units[1]) / 2.0 - Cell::START) / Cell::SIDE;
+            assert!((line - line.round()).abs() * Cell::SIDE * p.view().2 < 1.6, "no line of the grid: {line}");
+            assert!(along[1] - along[0] < ruler(p), "{along:?} is on the map");
+            all.push((i, line.round() as i32));
+        }
+        all
+    };
+    let mut p = Player::closed(SCREEN, 0.0, 0.0);
+    p.g = Game::new(&look);
+    p.settle();
+    p.act(Action::ToggleFull);
+    (0..9).for_each(|_| p.act(Action::ZoomOut));
+    p.settle();
+    for i in [0, 1] {
+        let mut seen: Vec<_> = lines(&p).iter().filter(|l| l.0 == i).map(|l| l.1).collect();
+        seen.sort();
+        seen.dedup();
+        assert_eq!(seen, Vec::from_iter(0..=15));
+    }
+    for _ in 0..4 {
+        p.act(Action::ZoomIn);
+        p.settle();
+        assert!(lines(&p).len() > 8);
+    }
+    p.g = Game::new(&look.replace("cells = 0.5", "cells = 0"));
+    p.settle();
+    p.act(Action::ToggleFull);
+    p.settle();
+    assert!(lines(&p).is_empty());
+}
+
 /// The cells that are marked in the strips are those of the position: the mouse's, and the player's only on their own map.
 #[test]
 fn the_marks_are_the_cells_of_the_mouse_and_of_the_player() {
     let look =
-        [("mouse = 0.16", "mouse = 1"), ("you = 0.38", "you = 1"), ("on-ruler = \"#6b4a2b", "on-ruler = \"#123456")]
+        [("mouse = 0.16", "mouse = 1"), ("you = 0.38", "you = 1"), ("on-ruler = \"#4e1904", "on-ruler = \"#123456")]
             .iter()
             .fold(SKIN.replace("arrow = \"#f0a63c", "arrow = \"#654321"), |s, (from, to)| s.replace(from, to));
     let mut p = Player::closed(SCREEN, 100.0, 60.0);

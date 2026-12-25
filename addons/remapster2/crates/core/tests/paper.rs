@@ -122,6 +122,27 @@ fn another_theme_brings_its_colours_and_its_paper() {
     assert_eq!(g.wanted.paper.theme, Some(Name::new("default")));
 }
 
+/// The letters beside the full map have the colour of the zone, and nothing is drawn again for that.
+#[test]
+fn the_letters_beside_the_map_go_with_the_theme() {
+    let (mut g, here, past) = (Game::themed(SKIN), in_zone(9, 0.0, 0.0), in_zone(10, 0.0, 0.0));
+    let has = |g: &Game, color| g.list.vertices.iter().any(|v| v.color == color);
+    g.settle(&here);
+    g.core.act(Action::ToggleFull);
+    g.settle(&here);
+    let art = g.wanted.art.version;
+    assert!(has(&g, 0xFF4E_1904));
+    g.settle(&past);
+    // Half of each, as the paper's.
+    assert!(has(&g, 0xFF27_0D02) && !has(&g, 0xFF4E_1904));
+    assert_eq!(g.wanted.art.version, art);
+    let mut own = Game::themed(&SKIN.replace("on-ruler = \"#4e1904", "on-ruler = \"#102030"));
+    own.settle(&past);
+    own.core.act(Action::ToggleFull);
+    own.settle(&past);
+    assert!(has(&own, 0xFF10_2030));
+}
+
 #[test]
 fn a_zone_without_a_map_has_its_theme_too() {
     let (mut g, nowhere) = (Game::themed(SKIN), Snapshot { map: None, ..in_zone(11, 0.0, 0.0) });

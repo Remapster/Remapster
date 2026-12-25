@@ -1880,7 +1880,7 @@ Added 2026-12-24. Akaden wants Spalose's old paper behind the generated maps, an
 
 A veil over the [U] maps, when it is built, should take the token `paper` like everything else. If compose draws it before the colours change, it gets the paper of its theme by itself.
 
-**The addon** gets the changed colours with its files (section 41) and no paper: `compose-addon` leaves the layer `texture` out. How it could show the paper is a task of its own.
+**The addon** gets the changed colours with its files (section 41) and without the paper: `compose-addon` leaves the layer `texture` out. The paper is in the map pack once for each theme, and the addon lays it over the maps itself (`addons/remapster2/README.md`, "Paper and colours of the zones").
 
 **Finished maps** get both with `mg compose <map>` and `mg picture <map>`. `ximap` calls a map out of date when its zone has another theme now, or when `paper.py` or the tokens changed. It does not notice a new sheet: after `tools/style/paper.py`, run `mg picture` for every finished map.
 
