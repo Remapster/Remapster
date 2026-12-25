@@ -201,10 +201,12 @@ impl Ruler {
                 if at.round() < from || at.round() > to {
                     continue;
                 }
-                // The first and the last go on from the line around the map, which is outside of the cells.
+                // The first and the last go on from the line around the map, which is outside of the cells. Where there is no
+                // strip beside this one, there is no room for them outside.
+                let out = |side: usize| if style.widths[side] > 0.0 { line / 2.0 } else { -line / 2.0 };
                 let at = match cell {
-                    0 => at.round() - line / 2.0,
-                    Cell::GRID => at.round() + line / 2.0,
+                    0 => at.round() - out(1 - n % 2),
+                    Cell::GRID => at.round() + out(3 - n % 2),
                     _ => at,
                 };
                 for [a, b] in [[line, style.bar], [style.bar + line, width]] {
