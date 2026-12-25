@@ -14,7 +14,7 @@ Nothing here is read by the addon yet.
 - It is in the map's `title.json`, not in `ornaments.json`. compose, setup and the sandboxes take an `ornaments.json` as the map's whole list of exits, so a file made only for a title would drop the exits setup found, and compose writes that file again with every label.
 - Its shape is `assets/ornaments/title.svg`, with the stencils and tokens, not a symbol in the addon's folder.
 - There is one scroll. The map line is lettering under it, so `banner.subtitle` has no ribbon of its own.
-- Scroll, map line and levels are one group with one place. `floor_stack.anchor` is not needed.
+- Scroll, map line and levels are one group with one place, so `floor_stack.anchor` is not needed. A map's level is in its zone's `zone.json`.
 - The place is in px of the 2048 px map, as in `labels.json`.
 
 ## Decisions

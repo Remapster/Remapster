@@ -10,8 +10,11 @@ zones/<zone>/                zone-wide files (npcs.json, icons.json: names reser
   exits.generated.json       the exits tools/gatherers finds in the game's files; a new run replaces it
   seen.json                  what the old addon's debug mode saw in the game
   floors.json                the floor boxes made by hand
-  zone.json                  the zone's maps: the game's id, the name, Remapster's number and picture, or none; and the editors'
-                             marks, "same_as", "part_of", "empty", and "levels" (SPEC 32, 43; `mg zones` writes it and keeps what they wrote)
+  zone.json                  the zone's maps: the game's id, the level, name, Remapster's number and picture, or none; and the
+                             editors' marks, "same_as", "part_of", "empty" (SPEC 32; `mg zones` writes it and keeps what they wrote).
+                             "level" is the storey a map lies on, 0 the lowest. To correct one: `mg levels 9/2 --set 2`, or type the
+                             number and "level_by_hand": true, which no tool changes. Then `mg levels 9` numbers the zone's other maps
+                             to fit and names the maps that need `mg title` and `mg compose` (SPEC 43)
   review.json                the zone review's findings, in a zone with several maps (SPEC 33)
   reports/zone-reviewer.md   the zone reviewer's report: what it is unsure of, for the editors
   debrief.json               what got in the way of each run, one entry per run, for the people who keep mapgen going (SPEC 34)
@@ -38,7 +41,7 @@ zones/<zone>/<id>/           per-map files; <id> is the number the game gives th
   drawing.svg                the cartographer's drawing: 2048 px, pieces grouped by area (SPEC 25; older maps 512, by layer)
   labels.json                the decorator's labels (ornament entries; in px when it says "units": "px")
   ornaments.json             the map's labels and ornaments (docs/ornaments/format.md), for a map that has the file or settings.json
-  title.json                 the map's title: texts, levels, size and place as `mg title` found them, and `by_hand`, which is the
+  title.json                 the map's title: texts, size and place as `mg title` found them, and `by_hand`, which is the
                              editors' and goes first (SPEC 43); map.svg has a title only by this file
   settings.json              the editors' settings for this map: params, hidden, seeds (tools/mapgen/params.py); few maps have one
   map.svg                    the composed map, committed after review

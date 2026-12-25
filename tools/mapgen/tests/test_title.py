@@ -18,8 +18,8 @@ DRAWING = HEAD + f'<g id="floor-L0">{FLOOR}</g><g id="walls">{RING}</g></svg>'  
 FLAT = {0: street(lambda x, y: 0 * x)}
 
 
-def title(name='Norg', size=1, **more):
-    return T.Title({'title': name, **more}, SHAPE, size)
+def title(name='Norg', size=1, floor=(None, None), **more):
+    return T.Title({'title': name, **more}, SHAPE, size, floor)
 
 
 def mask(*boxes):
@@ -102,7 +102,7 @@ class Text(unittest.TestCase):
 
 class Levels(unittest.TestCase):
     def test_a_diamond_a_level_this_maps_dark_and_on_its_height(self):
-        t = title('Castle Oztroja', levels=5, level=1)
+        t = title('Castle Oztroja', floor=(1, 5))
         g = by_id(t.drawn((1024, T.TOP), 'center'), 'title.levels')
         ys = [float(re.findall(T.SR._NUM, e.get('transform'))[1]) + T.Shape.bounds(SHAPE, k)[1]
               for e, k in zip(g, ['level'] * 4 + ['here'])]
@@ -111,13 +111,13 @@ class Levels(unittest.TestCase):
         self.assertAlmostEqual(sorted(ys)[1] - sorted(ys)[0], SHAPE.pitch)
 
     def test_the_box_has_room_for_all_of_it(self):
-        one, five, many = (title('Norg', levels=n, level=0).box() for n in (1, 5, 20))
+        one, five, many = (title('Norg', floor=(0, n)).box() for n in (1, 5, 20))
         self.assertGreater(five[2], one[2])
         self.assertLess(many[1], one[1])
 
-    def test_one_level_and_an_unsettled_zone_have_none(self):
-        for more in ({'levels': 1, 'level': 0}, {'levels': None, 'level': None}, {'levels': 3, 'level': None}):
-            self.assertIsNone(by_id(title(**more).drawn((1024, 76), 'center'), 'title.levels'))
+    def test_one_level_and_a_zone_that_is_not_done_have_none(self):
+        for floor in ((0, 1), (None, None)):
+            self.assertIsNone(by_id(title(floor=floor).drawn((1024, 76), 'center'), 'title.levels'))
 
 
 class Place(unittest.TestCase):
@@ -129,35 +129,32 @@ class Place(unittest.TestCase):
     def test_the_first_free_place_wins(self):
         got = self.at(FREE)
         self.assertEqual((got['place'], got['at'], got['align'], got['size']), ('top', [1024, T.TOP], 'center', 1))
-        self.assertEqual(got['room'], [T.FIELD[0], T.FIELD[0], T.FIELD[1], T.FIELD[1]])
         middle = (900, 60, 1100, 200)
         self.assertEqual(self.at(mask(middle))['place'], 'top left')
         self.assertEqual(self.at(mask(middle, self.LEFT))['place'], 'top right')
         self.assertEqual(self.at(mask(self.TOP))['place'], 'bottom')
 
-    def test_the_box_keeps_off_the_letters_strip_and_the_room_round_it(self):
+    def test_the_box_keeps_off_the_letters_strip(self):
         for size in T.SIZES:
             for name, (at, align) in {n: (p[:2], p[2]) for n, p in T.PLACES.items()}.items():
                 b = title('Jugner Forest', size).box_at(at, align)
                 self.assertTrue(T.free(FREE, b), (size, name))
         self.assertFalse(T.free(FREE, (T.GRID[0], 900, 400, 1000)))          # as near to the strip as this is too near
-        got = self.at(mask((0, 600, 2048, 700)))
-        self.assertEqual((got['room'][1], got['room'][3]), (T.FIELD[0], 600))
 
     def test_beside_the_places_along_the_edge(self):
         """Something stands in the way of all six, and beside it there is room."""
         spots = mask((960, 60, 1000, 300), (100, 60, 140, 300), (1900, 60, 1940, 300), (0, 1500, 2048, 2048))
         got = self.at(spots, sizes=(0.7,))
         self.assertEqual(got['place'], 'along the top')
-        self.assertTrue(T.free(spots, got['box']))
+        self.assertTrue(T.free(spots, title(size=0.7).box_at(got['at'], got['align'])))
 
     def test_no_line_of_the_grid_runs_through_the_name_where_there_is_a_choice(self):
         posts = [(x, 0, x + 40, 2048) for x in (100, 960, 1900)]             # in the way of all six places
         for blocked, place in (((0, 1500, 2048, 2048), 'along the top'), ((0, 0, 2048, 600), 'along the bottom')):
             t = title('Norg', 0.7)
             got = T.place([t], mask(blocked, *posts))
-            a, b = t.name_band()
-            self.assertEqual((got['place'], T.crossed(got['box'][1] + a, got['box'][1] + b)), (place, False))
+            (a, b), top = t.name_band(), t.box_at(got['at'], got['align'])[1]
+            self.assertEqual((got['place'], T.crossed(top + a, top + b)), (place, False))
         low = title('Norg').box()
         h = round(low[3] - low[1])
         tight = mask((0, 0, 2048, 164), (0, 164 + h + 8, 2048, 2048))         # the only rows that are free have a line in them
@@ -180,7 +177,7 @@ class Place(unittest.TestCase):
     def test_the_editors_place_and_size_are_taken_as_they_are(self):
         full = mask((0, 0, 2048, 2048))
         got = self.at(full, {'place': 'bottom right'}, sizes=(1,))
-        self.assertEqual((got['place'], got['at'], got['room']), ('bottom right', [T.RIGHT, T.BOTTOM], None))
+        self.assertEqual((got['place'], got['at']), ('bottom right', [T.RIGHT, T.BOTTOM]))
         got = self.at(FREE, {'at': [700, 900]}, sizes=(1,))
         self.assertEqual((got['place'], got['at'], got['align']), ('by hand', [700, 900], 'center'))
 
@@ -212,8 +209,8 @@ class Map(unittest.TestCase):
     def test_the_step_writes_and_the_title_covers_nothing_drawn(self):
         self.assertEqual(self.build(), 'WAY’S END: top right')                  # the floor is under the top middle and left
         got = self.said()['generated']
-        self.assertEqual((got['title'], got['line'], got['levels'], got['size']), ("Way's End", None, None, 1))
-        self.assertFalse(box(*[v / 4 for v in got['box']]).intersects(T.obstacles(self.b, self.repo.root)))
+        self.assertEqual(got, {'title': "Way's End", 'place': 'top right', 'at': [T.RIGHT, T.TOP], 'align': 'right', 'size': 1})
+        self.assertFalse(box(*[v / 4 for v in title("Way's End").box_at(got['at'], got['align'])]).intersects(T.obstacles(self.b, self.repo.root)))
         before = self.said()
         self.build()
         self.assertEqual(self.said(), before)
@@ -225,27 +222,25 @@ class Map(unittest.TestCase):
         self.assertNotEqual(self.build(), 'WAY’S END: top right')
 
     def test_what_an_editor_wrote_wins_and_stays(self):
-        self.build(title="World's End", line='Map #7', at=[1024, 900], size=0.8, levels=3, level=2)
+        self.build(title="World's End", line='Map #7', at=[1024, 900], size=0.8)
         got = self.said()
-        self.assertEqual(got['by_hand'], {'title': "World's End", 'line': 'Map #7', 'at': [1024, 900], 'size': 0.8, 'levels': 3, 'level': 2})
+        self.assertEqual(got['by_hand'], {'title': "World's End", 'line': 'Map #7', 'at': [1024, 900], 'size': 0.8})
         self.assertEqual((got['generated']['title'], got['generated']['size']), ("Way's End", 0.8))
         self.build()
         self.assertEqual(self.said(), got)
         g = self.drawn()
         self.assertEqual([t.text for t in g.iter(T.SVG + 'text')], ['WORLD’S END', 'Map #7'])
-        self.assertEqual(len(by_id(g, 'title.levels')), 3)
         self.assertRegex(g.get('transform'), r'^matrix\(0\.2 0 0 0\.2 ')
 
-    WRONG = ({'colour': 'red'}, {'place': 'middle'}, {'size': 'big'}, {'at': 'top'}, {'at': [1]}, {'at': [1, '2']}, {'levels': 3, 'level': 3},
-             {'levels': 3, 'level': '1'}, {'levels': 3, 'level': -1}, {'level': 1}, {'title': 7})
+    WRONG = ({'colour': 'red'}, {'place': 'middle'}, {'size': 'big'}, {'at': 'top'}, {'at': [1]}, {'at': [1, '2']}, {'level': 1}, {'title': 7})
 
     def test_a_wrong_word_by_hand_is_said(self):
         for hand in self.WRONG:
             with self.assertRaises(SystemExit, msg=hand):
                 self.build(**hand)
             self.b.write_json({}, T.FILE)
-        with self.assertRaisesRegex(SystemExit, 'level 3 of 3 levels: "level" counts from 0'):
-            self.build(levels=3, level=3)
+        with self.assertRaisesRegex(SystemExit, 'A level is set in zone.json: mapgen levels <map> --set N'):
+            self.build(level=1)
 
     def test_no_name_no_title(self):
         self.zone_json({'maps': [{'id': 0}]})
@@ -292,7 +287,7 @@ class Map(unittest.TestCase):
             return cli.final_compose(self.b)
 
     def test_a_mistake_in_title_json_sends_no_role_round_again(self):
-        for text in ('{"by_hand": {"palce": "x"}}', '{"by_hand": {"levels": 3, "level": 3}}', '{"generated": {"title": "A", "at": "x"}}', 'no json'):
+        for text in ('{"by_hand": {"palce": "x"}}', '{"by_hand": {"level": 3}}', '{"generated": {"title": "A", "at": "x"}}', 'no json'):
             with open(os.path.join(self.b.zone, T.FILE), 'w') as fh:
                 fh.write(text)
             with mock.patch.object(T, 'build', side_effect=lambda b: T.read(b) and None):      # the step leaves the file as it is
@@ -308,36 +303,50 @@ class Map(unittest.TestCase):
         self.assertIn('title: WAY’S END: top right', line)
         self.assertIsNotNone(by_id(parse(os.path.join(self.b.zone, 'map.svg')), 'title'))
 
+    def test_the_levels_are_the_ones_in_zone_json_when_compose_runs(self):
+        self.build()
+        before = self.said()
+        doc = {'name': "Way's End", 'maps': [{'id': 0, 'level': 1, 'level_by_hand': True}, {'id': 1, 'level': 2}]}
+        self.zone_json(doc)
+        g = self.drawn()
+        self.assertEqual([len(by_id(g, 'title.levels')), T.LV.late(self.b)], [3, None])
+        self.assertEqual(self.said(), before)                                 # no second copy of them
+        doc['maps'][1]['level'] = 1
+        self.zone_json(doc)
+        self.assertEqual(T.LV.late(self.b), ('1/3', '1/2'))
+        self.assertEqual(T.LV.late_maps(900, self.repo.root), ['900/0'])
+        doc['maps'][1]['level'] = 'x'
+        self.zone_json(doc)
+        self.assertIsNone(self.drawn())                                       # no title, and compose goes on
+        self.assertIn('"level" is a whole number', self.b.read_json('compose', 'compose.json')['title_problem'])
+
     def test_a_fault_in_the_title_stops_no_run(self):
-        with mock.patch.object(T, 'build', side_effect=ValueError('x')):
+        with mock.patch.object(T, 'step', side_effect=ValueError('x')):
             self.assertIn('ValueError: x', cli.title_step(self.b))
 
 
 class Texts(unittest.TestCase):
     ZONE = {'name': 'Castle', 'maps': [{'id': 1, 'remapster': 3}, {'id': 2, 'remapster': 4, 'name': 'First Floor'}, {'id': 5}]}
 
-    def of(self, i, maps=None, doc=ZONE):
-        found = T.LV.Levels(900, 'Castle', maps, maps and 2, 'why not', {})
-        entry = next(m for m in doc['maps'] if m['id'] == i)
-        with mock.patch.multiple(T.zonefile, resolve=lambda *a: (900, i), load=lambda *a: doc, entry=lambda *a: entry,
-                                 several=lambda *a: len(doc['maps']) > 1):
-            return T.texts(f'900/{i}', REPO, found)
+    def of(self, i, doc=ZONE, levels=()):
+        doc = {**doc, 'maps': [{**m, **({'level': levels[m['id']]} if m['id'] in levels else {})} for m in doc['maps']]}
+        with mock.patch.multiple(T.zonefile, resolve=lambda *a: (900, i), load=lambda *a: doc):
+            return T.texts(f'900/{i}', REPO)
 
     def test_the_map_line(self):
         self.assertEqual(self.of(1)[0]['line'], 'Map #3')
         self.assertEqual(self.of(2)[0]['line'], 'Map #4 - First Floor')
-        said, missing = self.of(5)
-        self.assertIsNone(said['line'])
+        said, _, missing = self.of(5)
+        self.assertNotIn('line', said)
         self.assertIn('no Remapster number', missing[0])
 
     def test_no_line_in_a_zone_with_one_map(self):
-        self.assertEqual(self.of(1, doc={'name': 'Field', 'maps': [{'id': 1, 'remapster': 1}]}),
-                         ({'title': 'Field', 'line': None, 'levels': None, 'level': None}, []))
+        self.assertEqual(self.of(1, doc={'name': 'Field', 'maps': [{'id': 1, 'remapster': 1}]}), ({'title': 'Field'}, (None, None), []))
 
-    def test_the_levels_or_why_there_are_none(self):
-        self.assertEqual({k: self.of(2, {1: 0, 2: 1, 5: 1})[0][k] for k in ('levels', 'level')}, {'levels': 2, 'level': 1})
-        said, missing = self.of(1)
-        self.assertEqual((said['levels'], missing), (None, ['no floor indicator, the levels are not settled: why not']))
+    def test_the_levels_or_which_maps_have_none(self):
+        self.assertEqual(self.of(2, levels={1: 0, 2: 1, 5: 1})[1:], ((1, 2), []))
+        self.assertEqual(self.of(1, levels={1: 0})[1:],
+                         ((None, None), ['no floor indicator until every map of the zone has a level: 900/2, 900/5']))
 
 
 if __name__ == '__main__':

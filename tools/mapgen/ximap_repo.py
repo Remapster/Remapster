@@ -6,7 +6,7 @@ import re
 
 import numpy as np
 
-from . import compose, imgio
+from . import compose, imgio, levels
 from . import made as MADE
 from .bundle import file_hash
 
@@ -349,6 +349,9 @@ def map_late(place, path):
         newer = [place.show(p) for p in parts if os.path.exists(p) and made_at(place, p) > when]
     if newer:
         out.append(f'older than {", ".join(newer)}; run `mapgen compose {place.key}`')
+    late = levels.late(b) if in_zone else None
+    if late:
+        out.append(levels.late_line(place.key, late))
     if code_time(place, COMPOSE_CODE, (MADE.NEW_LOOK,)) > when:
         out.append(f'made by older compose code; run `mapgen compose {place.key}`')
     return out
