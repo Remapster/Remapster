@@ -1,0 +1,85 @@
+{
+ "format": "remapster-findings/2",
+ "map": "99/4",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-25T06:43Z",
+   "reviewed": {
+    "decor.svg": "cd8e25f0e2c235a5714b40d1f004e49fb7125d03",
+    "drawing.svg": "31e2568addd3a6a3e95db789927355e0d9af3408",
+    "labels.json": "0c1a24d0a51eae9faa037ec473753e5a4d33ffcd",
+    "map.svg": "d15b3c9103671bae425ed6d8a830c0086eb92046"
+   },
+   "coverage": {
+    "S1": "North corridor, ring wall, terrace and ramps are as in the original. The data and game map are empty here, but the 3D view of the whole zone shows them standing, so keeping them is right. The shadows on the ramps are gone, see the data finding.",
+    "S2": "The lower arena matches the zone view: bridges, spurs, platform, channels, nests. The two fire stands in the trap room stand where texture and 3D view have them, and the original's ring is rightly gone. The banner hangs on the wall and needs no drawing. The openings at _2r7, _2rx, _kr6 and _kr7 are clear, and _2r8 is the trap door in the floor. The red sign and Trap Floor are the approved original's.",
+    "S3": "Both west rooms and their corridors are as in the original and fit texture and game map. By the handoffs the new objects are ceiling lamps; texture and height show no new floor or wall, so nothing is missing. _kr5 and _kr3 lie in the middle of the rooms, on the platforms, so no wall needs an opening.",
+    "S4": "The south-east room is as in the original and fits texture and game map; the new lamp needs no drawing. _kr2 lies in the middle of the room, away from any wall. H-7's room in S2 is the same case with _kr4.",
+    "whole": "Beside the original: the same ways, walls and rooms, and no road, water or building in the game map or texture that the map lacks. Two things differ outside the drawing: the arena has no shadows, and the passage at H-9 has dashed sides; both are raised. There are no exits to other zones, so no arrows or names to check. The six loose ends lint lists are the arena's ledges, the same as in the original."
+   },
+   "summary": "The map follows its approved original and is clear to read. The one change in the drawing, two fire stands for the ring in the trap room, is right. The arena is kept rightly, but this map's data lacks it, so it has lost the shadows at its drops; the editors need to look at the cut. The passage to 99/3 has dashed sides where the original and the game map have solid ones."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "data",
+   "cell": "H-6/b2",
+   "box": [
+    908,
+    572,
+    1076,
+    876
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The cut leaves the arena out of this map's data, so its drops have no shadow",
+   "text": "The height map, texture and walkable floor of 99/4 are empty north of the trap room, but the 3D view of the whole zone shows the arena standing there, with its ring wall, terrace, ramps, bridges, platform and channels where the drawing has them. The surveyor found its meshes in none of the maps 1, 2, 3, 5 and 6. The drawing keeps it, which is right. Without heights compose cannot shade it: the ramps at (950, 690) and the ground under the terrace at (975, 705) are the plain floor colour, where the original has a clear shadow at both (H-06), so the arena reads as flat. Right would be: the arena, its corridors to the north and south and the shaft under the trap door belong to 99/4 in the cut, as in 151/4, then the surveyor makes the lower trim again and compose shades it. If the editors decide that the arena belongs on no map, the drawing has to change instead. Also in: G-5, H-5, G-6, H-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "H-9/c4",
+   "box": [
+    1024,
+    1176,
+    1060,
+    1192
+   ],
+   "ids": [
+    "floor-17"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The passage to 99/3 has dashed sides, the original solid ones",
+   "text": "From x 1028 on, the sides of the passage are dashed. The original has solid sides that fade out, and the game map draws them solid too. compose took the way as covered (data-covered=\"yes\" on floor-17 in map.svg, \"no\" in original.svg). In the 3D view the corridor goes on east unchanged, under the same ceiling as the part drawn solid, so I see no reason for a change at x 1028. Right looks like the original: put data-covered=\"no\" on floor-17 in the drawing (E-02), and leave its shape as it is.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
