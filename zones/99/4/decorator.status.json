@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-25",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-25",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "7abdfa25adc97c9084c5dd49d54c8ebbd1dfdd99",
+    "edges.geojson": "d51518d94be5907d2383c737cefdc48f7f380687",
+    "features.geojson": "e48510871eba89a179630114024d2993e360f54b",
+    "frame.json": "2f75352d1fd62577e3fd6ad2efaaa46bffb483b9",
+    "trim.json": "5eed39034ccd235c2270769bea13b843c83388a2",
+    "walkable.geojson": "0f30f18555969b695c283846cc16becb0e7e454e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -62,7 +80,7 @@
   },
   {
    "id": "arena-decor-kept",
-   "text": "The arena's decor is kept as in the original, along with the cartographer's floorplan (arena-kept). mg view --of zone shows the channels, their bowls, the bridge and spur stands and the six nests in this zone. If the arena is taken out, its decor goes too: everything in the groups north-corridor, arena and middle-platform.",
+   "text": "The arena's decor is kept as in the original, except for the one-way arrow at the north drop (F003), along with the cartographer's floorplan (arena-kept). mg view --of zone shows the channels, their bowls, the bridge and spur stands and the six nests in this zone. If the arena is taken out, its decor goes too: everything in the groups north-corridor, arena and middle-platform.",
    "applies_to": {
     "box": [
      908,
@@ -113,6 +131,25 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-25"
+  },
+  {
+   "id": "one-way-arrow-past-the-way",
+   "text": "The one-way arrow at the north drop (F003) has its own size, so its head lies past the faded end of the way at y 556. This is known. The way should not be drawn longer for it: map 2's corridor turns east there.",
+   "applies_to": {
+    "box": [
+     976,
+     524,
+     1006,
+     628
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
   }
  ],
  "pending": [
@@ -130,6 +167,23 @@
    },
    "outputs": {
     "decor.svg": "cd8e25f0e2c235a5714b40d1f004e49fb7125d03",
+    "labels.json": "0c1a24d0a51eae9faa037ec473753e5a4d33ffcd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "7abdfa25adc97c9084c5dd49d54c8ebbd1dfdd99",
+    "edges.geojson": "d51518d94be5907d2383c737cefdc48f7f380687",
+    "features.geojson": "e48510871eba89a179630114024d2993e360f54b",
+    "frame.json": "2f75352d1fd62577e3fd6ad2efaaa46bffb483b9",
+    "trim.json": "5eed39034ccd235c2270769bea13b843c83388a2",
+    "walkable.geojson": "0f30f18555969b695c283846cc16becb0e7e454e"
+   },
+   "outputs": {
+    "decor.svg": "a1e0b1887199b046b246afc1ae884c724c5e8d4a",
     "labels.json": "0c1a24d0a51eae9faa037ec473753e5a4d33ffcd"
    }
   }

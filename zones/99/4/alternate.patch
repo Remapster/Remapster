@@ -1,6 +1,6 @@
 alternate 99/4 of 151/4, layout 1
 drawing.svg   from b21a9ee510028fa6c537561326a539575e2a5c8d gives 7abdfa25adc97c9084c5dd49d54c8ebbd1dfdd99
-decor.svg     from 492b01e7dc8c9e30f79b4e4647879dca298bef77 gives cd8e25f0e2c235a5714b40d1f004e49fb7125d03
+decor.svg     from 492b01e7dc8c9e30f79b4e4647879dca298bef77 gives a1e0b1887199b046b246afc1ae884c724c5e8d4a
 labels.json   from 648646670c877fea49b5a8d24c234900fe8bf31d
 --- 151/4/drawing.svg
 +++ 99/4/drawing.svg
@@ -28,7 +28,22 @@ labels.json   from 648646670c877fea49b5a8d24c234900fe8bf31d
  L1060,1190
 --- 151/4/decor.svg
 +++ 99/4/decor.svg
-@@ -131,7 +131,6 @@ <g id="lower-corridor" data-name="Lower Corridor">
+@@ -74,13 +74,7 @@ <style id="rm-tokens">
+ </style>
+ </defs>
+ <g id="north-corridor" data-name="North Corridor">
+-<path id="drop-line" data-layer="decorations" class="rm-s-decoration rm-c-one_way" d="M988.5,588 L995.5,588"/>
+-<path id="drop-arrow" data-layer="decorations" class="rm-f-one_way" d="
+-M989,585
+-L995,585
+-L992,579.5
+-Z
+-"/>
++<use id="drop-arrow" data-layer="decorations" height="40" href="#rm-one-way" width="112" x="948" y="567" transform="rotate(-90,992,588)"/>
+ </g>
+ <g id="arena" data-name="Arena">
+ <path id="water.channel-west" data-layer="water" class="rm-f-water" d="
+@@ -131,7 +125,6 @@ <g id="lower-corridor" data-name="Lower Corridor">
  <g id="lower-corridor" data-name="Lower Corridor">
  </g>
  <g id="trap-room" data-name="Trap Room">
@@ -36,7 +51,7 @@ labels.json   from 648646670c877fea49b5a8d24c234900fe8bf31d
  <path id="trap-floor" data-layer="decorations" class="rm-s-decoration rm-c-one_way" d="
  M988,861
  L996,861
-@@ -145,6 +144,8 @@ <path id="trap-floor-arrow" data-layer="decorations" class="rm-f-one_way" d="
+@@ -145,6 +138,8 @@ <path id="trap-floor-arrow" data-layer="decorations" class="rm-f-one_way" d="
  L992,866.5
  Z
  "/>

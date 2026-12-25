@@ -12,3 +12,10 @@ No remarks and no findings were open. The map is an alternate of 151/4, so only 
 - Whether the arena belongs on this map at all: the data cut leaves it out, and the game map does not draw it.
 - Whether the trap floor's red sign and label should stay: the original has them, the dungeon page (R-07) is against them.
 - Two fire stands on the arena's north terrace show in the 3D view but are not drawn, as in the original. Whether they are new in this zone could not be checked, since the original's geometry is not in this folder.
+
+# Round r1
+
+- **F003**: fixed. The red bar and triangle at the north drop are replaced by the one-way arrow, across the edge at (992, 588) and pointing north.
+- The cartographer's two changes (the longer way past the north drop, the solid sides of the passage to 99/3) touch nothing else of the decor or the label.
+
+Unsure of: the arrow in its own size is longer than the way beyond the drop, so its head lies past the faded end, and the end of its tail touches the east wall. At about 0.4 of its size it would fit, but a stencil keeps its own size.
