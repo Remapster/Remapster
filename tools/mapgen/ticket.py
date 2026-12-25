@@ -13,6 +13,10 @@ them over into its own file, and the reviewer checks it. A shape counts when the
 the files as they are, would not draw it so. What compose alone changed (a new look) is thereby left out. The hand work in a layer's own group
 for it needs none of this, since compose carries it over.
 
+**A ticket opened by hand** (regen.py) names no files. With a reason every role works, from the surveyor on, since it may concern any of
+them, and each has the reason in its message. Without one it goes as with any run of a finished map: first the earliest role whose inputs
+changed since it ran, else compose, then the review. A map that was never drawn, or that `mapgen fresh` cleared, gets all roles anyway.
+
 **An alternate whose original changed** gets the change with `mapgen patch <map> --update` (late.py), which `mapgen q next` runs before the
 run. The decorator then works first, as after any change of the drawing. `begin` warns when the change is not in, and the roles' messages
 say which it is.
@@ -322,6 +326,12 @@ def first_step(entries, changes):
     return next((r for r in AGENTS if r in roles), AFTER[0])
 
 
+def first_asked(bundle, asked):
+    """The first step of a finished map's run for a ticket opened by hand: the surveyor, when there is a reason, else as in any run."""
+    from .review import AGENTS, AFTER, role_done
+    return AGENTS[0] if any(a['why'] for a in asked) else next((r for r in AGENTS if not role_done(bundle, r)), AFTER[0])
+
+
 def begin(bundle, by, out, compose=composed):
     """At the start of a run, once its data is there: take the claimed ticket up, unless a run has begun for it already."""
     from . import review as R
@@ -330,17 +340,25 @@ def begin(bundle, by, out, compose=composed):
     if not doc or doc.get('begun') or any(x.get('runs') for x in SN.load(bundle).get('roles', {}).values()):
         return
     AL.ready(bundle)
+    rec, asked = R.record(bundle), doc.get('asked', [])
+    done, fresh = bool(rec.get('loops')), any(a['fresh'] for a in asked)
+    if fresh and not done:                        # nothing is left of the files that changed
+        doc = {**doc, 'changes': []}
     entries, parts, lost = found(bundle, doc['changes'], compose)
-    first = first_step(entries, doc['changes'])
-    rec = R.record(bundle)
+    firsts = ([first_step(entries, doc['changes'])] if doc['changes'] or not asked else []) + ([first_asked(bundle, asked)] if asked and done else [])
+    first = min(firsts, key=(R.AGENTS + R.AFTER).index, default=R.AGENTS[0])
     if rec.get('loops') and R.active(rec) is None:            # else the roles run anyway
         R.start(bundle, by, f'regeneration ticket #{doc["issue"]}', first)
     lacks = False
     if _originals(doc):
         from . import late
         lacks = AL.is_one(bundle) and late.is_late(bundle)
-    save(bundle.map, {**doc, 'lacks': lacks, 'begun': SN.now(), 'shapes': entries, 'drawn': parts, 'lost': lost}, bundle.repo)
-    out.append(f'{bundle.map}: regeneration ticket #{doc["issue"]}: {len(entries)} changed shapes and labels to keep, first the {first}')
+    save(bundle.map, {**doc, 'done': done, 'lacks': lacks, 'begun': SN.now(), 'shapes': entries, 'drawn': parts, 'lost': lost}, bundle.repo)
+    out.append(f'{bundle.map}: regeneration ticket #{doc["issue"]}: ' + (f'{len(entries)} changed shapes and labels to keep' if doc['changes'] or not asked
+                                                                          else 'opened by hand') + f', first the {first}')
+    if fresh and done:
+        out.append(f'{bundle.map}: warning: the ticket asks for a drawing from nothing, but the map has its old one, and the run goes on from it: '
+                   f'`mapgen fresh {bundle.map}` comes before the run')
     out += [f'{bundle.map}: warning: not kept by itself: {x}' for x in lost]
     out += [f'{bundle.map}: warning: changes of its original {of} are not in this map: `mapgen patch {bundle.map} --update` brings them in, before a run'
             for of in _originals(doc) if lacks]
@@ -360,6 +378,19 @@ def _begun(bundle):
     return doc if doc and doc.get('begun') else None
 
 
+def _asked_lines(doc, role):
+    """What the round message says of what somebody asked for by hand. The reason is quoted: it is their text."""
+    from .review import AGENTS
+    asked = doc.get('asked', [])
+    whys = list(dict.fromkeys(a['why'] for a in asked if a['why']))
+    if not whys:
+        return ['This run is for a regeneration ticket that was opened by hand, without a reason. No file changed for it.'
+                + (' Go on from the files as they are.' if role in AGENTS else '')] if asked and doc.get('done') and not doc['changes'] else []
+    return ['This run is for a regeneration ticket that was opened by hand, for this reason:', *(f'- {json.dumps(w, ensure_ascii=False)}' for w in whys),
+            ((('Go on from the files as they are. ' if doc.get('done') else '') + 'Do what concerns your files, and leave the rest to the other roles.')
+             if role in AGENTS else 'Check that the map has it.') + ' The editors\' feedback and the style guide rank before it.']
+
+
 def lines(bundle, role):
     """What the round message says of the ticket: [] without one."""
     from .review import AGENTS
@@ -371,6 +402,7 @@ def lines(bundle, role):
     out += [f'This run is for a regeneration ticket: the original of this map, {of}, changed on master. ' + (
         'This map does not have the change.' if doc.get('lacks') else 'What it changed in the drawing, decoration and names is in this map already, '
         'and stays, except where the game differs here.') for of in _originals(doc)]
+    out += _asked_lines(doc, role)
     if not files:
         return out
     out.append('Those changes stay. Go on from the files as they are, and take none of the changes back.' if role in AGENTS else

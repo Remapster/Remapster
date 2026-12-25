@@ -1884,7 +1884,7 @@ A veil over the [U] maps, when it is built, should take the token `paper` like e
 
 **Finished maps** get both with `mg compose <map>` and `mg picture <map>`. `ximap` calls a map out of date when its zone has another theme now, or when `paper.py` or the tokens changed. It does not notice a new sheet: after `tools/style/paper.py`, run `mg picture` for every finished map.
 
-## 48. Regeneration tickets: `rendered.py`, `mapqueue.py`, `ticket.py`, `startnext.py`, `compare.py`
+## 48. Regeneration tickets: `rendered.py`, `mapqueue.py`, `regen.py`, `ticket.py`, `startnext.py`, `compare.py`
 
 Added 2026-12-24. When something that a finished map is composed from changes on master, a GitHub issue says so: the map's **regeneration ticket** (Akaden's term). A coordinator takes the oldest ones with `mg q next N`. Nothing starts a run by itself, and no ticket blocks a run or a merge.
 
@@ -1895,7 +1895,7 @@ Added 2026-12-24. When something that a finished map is composed from changes on
 | `zones/<zone>/zone.json` | the finished maps of the zone whose title or floor indicator it changes: the zone's name, a map's name, Remapster number or level. Types, marks and pictures change no finished map |
 | `zones/world.json` | the finished maps of the zones whose `theme` changed |
 | an original's `drawing.svg`, `decor.svg`, `labels.json`, feedback | also its finished alternates (section 46) |
-| `assets/`, the code | nobody. A new look for all maps is a decision of its own |
+| `assets/`, the code | nobody. Whoever changes them opens the tickets by hand (`mg q regen`, below) |
 
 **The workflow** `.github/workflows/mapgen-queue.yml` runs `python3 -m tools.mapgen.mapqueue` on each push to master that touches `zones/`, one run at a time. It needs nothing but Python and `gh`. It goes over the merges and commits of the push one by one and opens a ticket for each map, or comments on the open one. A push that changes a file and changes it back opens nothing. With no usable `before` (a first push, a rewritten branch) it looks at the last commit alone. A map that is gone gets no ticket; an open one gets a comment. Running it again says nothing twice. `--before SHA --after SHA --dry-run` shows what it would do.
 
@@ -1904,6 +1904,27 @@ Added 2026-12-24. When something that a finished map is composed from changes on
 **The ticket** has the label `mapgen-queue` and a hidden marker with the map, by which it is found, so its title is free. A second marker has the commits and files, for the run. The labels are made when they are missing.
 
 **Alternates.** Which maps they are is in one place, the marks `alternate_of` in the zone.json files at the pushed commit; `mg alternates` reads the same list. The ticket of an alternate names the original's change and links the original's ticket. The original's is opened first, so it has the lower number, but the alternate does not wait for it (Akaden): its run takes what is on master when it starts. When the original's own run is merged later and changes its drawing again, the alternate is told again, in its open ticket or in a new one.
+
+**By hand: `mg q regen`** (added 2026-12-25). For what no file of a map says: mapgen itself changed, a map is to be drawn from nothing, or for the first time.
+
+- `mg q regen 9/3 76 --why '...'` opens a ticket for each map in the order typed, or comments on its open one. A zone number means all maps that its `zone.json` has to draw. The maps are looked up on `origin/master`, where runs start. All names are checked first, and one that is wrong stops everything, with the maps there are.
+- `--all`, `--type T,T` and `--event E,E` choose finished maps, alternates too. Values of one flag are "or", type and event together "and". `--type` goes by the type in `zone.json`, `--event` by the `theme` in `zones/world.json`. They go together with named maps. `--except M,M` takes zones and maps out again and always wins.
+- The finished alternates of a map are named in the output and taken with `--alternates`.
+- `--dry-run` shows the maps and what each would get, and writes nothing.
+- A zone without a `zone.json` is refused: the game has no map record of it, and a run takes a map's place and scale from that (`frame.py`). So 156 and 222 cannot run at all.
+- A third marker, `mapgen-asked`, has the reason and `fresh`. A ticket that has the same one already gets nothing more, so a command that broke off can be given again. Two writes are at least a second apart, and a "too much" of GitHub is waited out; GitHub takes about 500 new issues and comments an hour. In the visible text the reason cannot format, mention or link anything, and in the marker it cannot end it. A reason that names the hand-drawn maps is refused, as in feedback.
+- A claimed ticket gets the comment too, but the run under way does not have it, and its merge closes the ticket. The command says so.
+
+Which roles run for a ticket with no changed file:
+
+| | first step |
+|---|---|
+| with a reason | the surveyor, then all roles, since the reason may concern any of them. Each has it in its message, and the reviewer checks it |
+| without one | as for any run of a finished map: the earliest role whose inputs changed since it ran, setup's new data included; else compose and the review alone |
+| `--fresh` | all roles, from nothing: `mg q next` runs `mg fresh` in the map's checkout, which keeps the feedback. Files that changed on master are then nothing to keep |
+| never drawn | all roles, as in a map's first run |
+
+With changed files as well, the earlier of the two first steps counts.
 
 **Claims.** All of us use one GitHub account, so an assignee says nothing. A claim is a comment with `bot` and `editor` of `local.settings.json`; of two at the same moment the lower comment number holds, and the other one is taken back. A claim that lost stays void. `mg q release` gives a ticket back. What was claimed on this computer is in `<work root>/queue/<zone>-<id>.json`.
 

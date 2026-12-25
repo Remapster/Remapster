@@ -50,6 +50,8 @@ Run a map (SPEC 27, 29; the coordinator skill says when):
 | `./mg next 246` | what comes next, and why |
 | `./mg q [--count N]` | the open regeneration tickets, GitHub issues for finished maps whose files, feedback or original changed on master: lowest number first, with map, age and who claimed it (SPEC 48) |
 | `./mg q next N` | claim the N oldest free ones and run them side by side, each in a checkout of its own; in the background |
+| `./mg q regen 9/3 76 [--why T] [--fresh] [--alternates]` | open a ticket by hand for each map (a zone: all its maps, also those never drawn), or comment on its open one. `--why` reaches the roles, `--fresh` draws from nothing |
+| `./mg q regen --all`, `--type dungeon,city`, `--event abyssea` `[--except 222,9/3] [--dry-run]` | the same for finished maps, chosen by type and theme. When a change to mapgen needs it: the skill `map-generation-changes` |
 | `./mg q claim 246`, `./mg q release 246` | claim one ticket and start nothing; give it back |
 | `./mg q tag <pull request>` | put the label `mapgen-pr` on a pull request with maps that mapgen generated: without it their merge opens new tickets |
 | `./mg accept 246 surveyor --by WHO --why W`, `./mg reruns 246 --cap N --by WHO` | the coordinator's: accept a failed trim (`reviewer`: a review of too few cells); set how many extra rounds a failed role or step gets in a review loop |
