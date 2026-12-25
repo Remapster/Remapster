@@ -1,9 +1,10 @@
-# Review r1 of 99/6
+# Review r0 of 99/6, after the zone review
 
-F001 and F002 are fixed, and there are no new findings.
+F003 is fixed. F004 stays open, at low, for one check that cannot be made from this folder. There are no new findings.
 
 ## Unsure
 
-- **The low way north (I-7).** In the 3D view of the whole zone nothing lies beyond y 896, and the brief lists no passage there. The game map draws the way, the original has it, and the table lists only the exit west as gone. So I left it open. If the editors want E-01 to hold here too, it is to be closed at y 896 like the way west, and its floor in `context` (`floor-5`) goes.
-- **The tower deck (H-8).** The game map shows only the low island. The deck and bridge rest on the data and the 3D view, which agree. The surveyor's gallery trim marks the deck as not floor, though the data says players reach it.
-- **The drops check** still lists 36 drops with no line. In r0 I judged most by their place, not each in 3D: palms, tree rings, pillars under the gallery, and the foot of the corner towers.
+- **The west chamber (G-8, F004).** Its cut corners fit this map's data. I could not compare them with the twin on 99/5, as that drawing is not in this folder. The zone reviewer has to do that.
+- **The low way north (I-7, F003).** It is closed now, since the zone has nothing beyond y 896. The game map still draws a way going on there, so a player who compares the two will see a difference. It is meant.
+- **The tower deck (H-8).** The game map shows only the low island. The deck and bridge rest on the data and the 3D view, which agree. The surveyor's gallery trim marks the deck as not floor.
+- **The drops check** still lists 36 drops with no line. In the first review I judged most by their place, not each in 3D.

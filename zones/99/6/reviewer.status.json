@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -99,7 +99,30 @@
    "at": "2026-12-25",
    "why": "zone review r0",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-25",
+     "reviewed": {
+      "decor.svg": "a592f30004c735fb6b95e2c5473314a84fe19125",
+      "drawing.svg": "ccb044b4a059d0752140da985f18fe5943151b12",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "12102bfde62ddc02a2b485c1d99f0c42fc3423f6"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "G-8",
+       "severity": "low",
+       "category": "design",
+       "title": "The west room is a plain square, its twin on 99/5 has cut corners"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -114,7 +137,35 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-25",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "720f734251e9093a51293fb131a1346be6013e0e",
+      "frame.json": "c0c6941d6d191b9ef8b8a8fcb4cbb4b73ca5beb5",
+      "walkable.geojson": "d524e324b424763521c712a2797b9ecbf3575726"
+     },
+     "cartographer": {
+      "edges.geojson": "ba08a6a1feae2176f078fd0ec836846af5bb1162",
+      "features.geojson": "720f734251e9093a51293fb131a1346be6013e0e",
+      "frame.json": "c0c6941d6d191b9ef8b8a8fcb4cbb4b73ca5beb5",
+      "trim.json": "338e9b18e1cf3194a3cb26a2a75f8c436c9cab1a",
+      "walkable.geojson": "d524e324b424763521c712a2797b9ecbf3575726"
+     },
+     "decorator": {
+      "drawing.svg": "ccb044b4a059d0752140da985f18fe5943151b12",
+      "edges.geojson": "ba08a6a1feae2176f078fd0ec836846af5bb1162",
+      "features.geojson": "720f734251e9093a51293fb131a1346be6013e0e",
+      "frame.json": "c0c6941d6d191b9ef8b8a8fcb4cbb4b73ca5beb5",
+      "trim.json": "338e9b18e1cf3194a3cb26a2a75f8c436c9cab1a",
+      "walkable.geojson": "d524e324b424763521c712a2797b9ecbf3575726"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -142,6 +193,16 @@
    "by": "zone-reviewer",
    "at": "2026-12-25",
    "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-25",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-25",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

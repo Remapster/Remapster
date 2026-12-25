@@ -38,6 +38,26 @@
     "I-9": "Unchanged and clean: the corner tower is closed and the passage to the south fades out open."
    },
    "summary": "The low way north now runs on under the gallery to the garden, as the low way west does, and the shore runs on under the bridge."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-25T06:51Z",
+   "reviewed": {
+    "decor.svg": "a592f30004c735fb6b95e2c5473314a84fe19125",
+    "drawing.svg": "ccb044b4a059d0752140da985f18fe5943151b12",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "12102bfde62ddc02a2b485c1d99f0c42fc3423f6"
+   },
+   "coverage": {
+    "G-7": "Empty and clean: the way that led here in the original is gone.",
+    "H-7": "Unchanged and clean: the closed low way west, its dashed sides and the bulges.",
+    "G-8": "The chamber's cut corners fit the notched corners in the data, floor and wall agree, and the walkway is open. _2rz is a small object in the chamber and needs no opening.",
+    "H-8": "Unchanged and clean: deck, spurs, tower foot and pool.",
+    "I-7": "The low way north is closed at y 896, no floor is left beyond it, and its dashed sides still run on to the garden.",
+    "I-8": "Unchanged and clean: the bridge, the shore under it and the passage east."
+   },
+   "summary": "The low way north now ends at a wall like the one west, and the west chamber has cut corners that fit the data. Whether the corners are the same as on 99/5 cannot be seen from this folder. Nothing new was found."
   }
  ],
  "findings": [
@@ -167,6 +187,13 @@
       "floor-5",
       "wall-tba533"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-5 is gone and wall-tba533 closes the way at y 896 without a gap, like the low way west. The data has nothing beyond, so leaving out the way the game map draws there is right."
     }
    ],
    "role": "cartographer",
@@ -184,7 +211,7 @@
    "category": "wrong",
    "title": "The north way leads on, but nothing is behind it",
    "text": "The way out at (1120, 896) is drawn going on north-east and fading, as at a passage. exits.json has no exit on this map and passages.json no passage there. In 3D the tunnel is cut off at y 896 with only sky behind it, just like the west one at (960, 928), which this map closes. A player would look for a map or zone that is not there. Right: treat it as the west one: take floor-5 out of context and draw a wall across the end of the floor at y 896 (E-01, a way whose exit is gone). If the brief does name an exit here, say so and leave it open.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F004",
@@ -213,6 +240,13 @@
       "wall-t28ed5",
       "floor-3"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The plain square is gone: the 7 px cuts run close to the notched corners in this map's data, and floor-3 follows them. Nothing more is to be done from this map's data. What is left is whether the outline is the same as on 99/5, mirrored. That drawing is in neither the cartographer's folder nor mine, so the zone reviewer has to compare the two: wall-t28ed5 has its corners at (877, 998), (870, 1005), (858, 1005), (851, 998), (851, 986), (858, 979), (870, 979) and (877, 986). If they match, this is fixed."
     }
    ],
    "role": "cartographer",
