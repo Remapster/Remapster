@@ -1167,7 +1167,7 @@ fn the_lines_of_the_grid_go_on_beside_the_letters() {
     const RULE: Argb = 0xFF20_4060;
     let look = [
         ("on-ruler = \"#4e1904", "on-ruler = \"#204060"),
-        ("rule = 0.5              # how strong those", "rule = 1 #"),
+        ("rule = 0.5              # how strong the lines", "rule = 1 #"),
     ]
     .iter()
     .fold(SKIN.to_string(), |s, (from, to)| {
@@ -1175,12 +1175,16 @@ fn the_lines_of_the_grid_go_on_beside_the_letters() {
         s.replace(from, to)
     });
     // Which sides have a strip: left, top, right, bottom.
-    for sides in [[true; 4], [false, true, false, false], [true, true, false, false], [false, false, true, true]] {
+    let some = [[true; 4], [false, true, false, false], [true, true, false, false], [false, false, true, true]];
+    // On the larger screen the lines are two pixels thick.
+    for (sides, screen) in some.into_iter().flat_map(|sides| [(sides, SCREEN), (sides, [3840, 2160])]) {
+        let thick = screen[1] as f32 / 1080.0;
         let names = ["left", "top", "right", "bottom"];
         let on: Vec<_> = (0..4).filter(|n| sides[*n]).map(|n| format!("{:?}", names[n])).collect();
         let look = look.replace(r#"["left", "top", "right", "bottom"]"#, &format!("[{}]", on.join(", ")));
         let mut p = Player::closed(SCREEN, 0.0, 0.0);
         p.g = Game::new(&look);
+        p.g.screen = screen;
         p.settle();
         p.act(Action::ToggleFull);
         (0..9).for_each(|_| p.act(Action::ZoomOut));
@@ -1206,7 +1210,8 @@ fn the_lines_of_the_grid_go_on_beside_the_letters() {
             });
             // The letters have that colour too.
             let mut rules = quads(RULE);
-            rules.retain(|q| q.iter().any(|[a, b]| b - a < 1.1));
+            rules.retain(|q| q.iter().any(|[a, b]| b - a < thick + 0.1));
+            assert!(rules.len() >= 2);
             // For each side and line, how much of the strip's width it covers.
             let mut seen = std::collections::BTreeMap::new();
             for q in quads(BETWEEN) {
@@ -1223,7 +1228,7 @@ fn the_lines_of_the_grid_go_on_beside_the_letters() {
                 assert!(sides[side]);
                 let across = 1 - long;
                 let line = ((q[across][0] + q[across][1]) / 2.0 / scale + zero[across] - Cell::START) / Cell::SIDE;
-                assert!((line - line.round()).abs() * Cell::SIDE * scale < 1.6, "no line of the grid: {line}");
+                assert!((line - line.round()).abs() * Cell::SIDE * scale < thick + 0.6, "no line of the grid: {line}");
                 *seen.entry((side, line.round() as i32)).or_insert(0.0) += q[long][1] - q[long][0];
             }
             for side in (0..4).filter(|n| sides[*n]) {
@@ -1236,8 +1241,11 @@ fn the_lines_of_the_grid_go_on_beside_the_letters() {
                     );
                 }
                 assert!(lines.len() >= 2, "{sides:?}: {seen:?}");
-                // All but the three lines along the strip.
-                assert!(lines.iter().all(|(_, long)| **long > ruler(&p) - 4.5), "{sides:?}: {seen:?}");
+                // All but the three lines along the strip, and the bar of 7 where a dark half begins.
+                for (at, long) in lines {
+                    let bar = if [0, 15].contains(&at.1) { 0.0 } else { 7.0 * thick };
+                    assert!((ruler(&p) - bar - 3.0 * thick - *long).abs() < 2.1 * thick, "{sides:?}: {seen:?}");
+                }
             }
             p.act(Action::ZoomIn);
         }

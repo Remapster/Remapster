@@ -211,8 +211,10 @@ impl Ruler {
                     Cell::GRID => at.round() - line,
                     _ => (at - line / 2.0).round(),
                 };
-                for [a, b] in [[line, style.bar], [style.bar + line, width]] {
-                    if a < b {
+                // In the bar a cell's dark half begins there, which is as dark as the line, so only the ends need one.
+                let end = cell == 0 || cell == Cell::GRID;
+                for (a, b, needed) in [(line, style.bar, end), (style.bar + line, width, true)] {
+                    if needed && a < b {
                         let (start, long) = ((edge + away * a).min(edge + away * b), b - a);
                         let part = if upright {
                             Rect { x: at, y: start, w: line, h: long }
