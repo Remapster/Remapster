@@ -1,0 +1,66 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "forest",
+   "why": "the whole forest floor, under the trees",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 4,
+     "why": "tree canopy over the forest floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      154.7,
+      184.0,
+      157.5,
+      189.3
+     ],
+     "h": [
+      3.5,
+      33
+     ],
+     "why": "steep hillside over the cave to Carpenters Landing by Maidens Spring: nobody walks on it, and it hides the cave"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      194.7,
+      160.0,
+      197.5,
+      165.3
+     ],
+     "h": [
+      11.5,
+      41
+     ],
+     "why": "steep hillside over the cave to King Ranperres Tomb: nobody walks on it, and it hides the cave"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      248.0,
+      386.4,
+      253.2,
+      389.4
+     ],
+     "h": [
+      27.5,
+      57
+     ],
+     "why": "steep hillside over the cave at the south end of Vadout Brook: nobody walks on it, and it hides the cave"
+    }
+   ],
+   "tracing": {
+    "shortest_line_yalm": 12
+   }
+  }
+ ]
+}
