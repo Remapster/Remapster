@@ -1,0 +1,65 @@
+{
+ "format": "remapster-findings/2",
+ "map": "134/0",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-25T06:33Z",
+   "reviewed": {
+    "decor.svg": "b8d108b9a830d5aa7c0d92fc10561b22ce68f512",
+    "drawing.svg": "5226f2d5b1fa42b49da974cf8997d490573f99f9",
+    "labels.json": "6bcef819ca28fefd443c5dd987a4d6c8f3f733fd",
+    "map.svg": "21ba92afc07d5d803e198bca4c8b498ae127c10d"
+   },
+   "coverage": {
+    "S1": "wall-27 closes the whole mouth, where the fallen gate lies in the texture; the hall behind is pale. Its sides wall-28 and wall-29 are solid, dashed in the original: low finding. The paler frame in floor-9 is the same in the original",
+    "S2": "wall-26 closes the way at the rockfall from side to side; wall-36, wall-37 and floor-2 keep the original's shape, pale, as nobody gets there, so their change away from the listed place has its reason. Their loose ends at x 706 are where the data's floor ends, faded as in the original. Northwest tower: end line at the grille, fine",
+    "S3": "wall-32 closes the covered way of the middle tower, tower as in the original",
+    "S4": "wall-31 closes the covered way of the north tower, tower as in the original",
+    "S5": "wall-34 closes the covered way of the east tower, within 2 px of the grille in the texture",
+    "S6": "the sea's name reads well and stands as in the original; only its note changed",
+    "S7": "wall-20 closes the way at the rocks from side to side; the piece behind is pale and its dashed tunnel ends closed at x 652, where the data's floor ends",
+    "S8": "wall-33 closes the covered way of the southwest tower, tower as in the original",
+    "S9": "wall-35 closes the covered way of the south tower, within 2 px of the grille in the texture",
+    "S10": "wall-23 closes the way at the rocks and trunk from side to side; the piece behind is pale and its dashed tunnel ends closed at y 1459, where the data's floor ends",
+    "whole": "same walls, ledges, coast, towers and three ponds as the original; exits, arrows and their names are gone. The game map and the texture show no further way, road, water or building that differs. Its colours are the zone's own"
+   },
+   "summary": "The map matches its original, and all ten gone exits are closed: three ways by walls at the rockfalls, the Fei'Yin mouth by a straight wall, the six tower stairs by an end line. No exit label or arrow is left over. One low blemish: the shut hall to Fei'Yin has solid sides where the original has dashed ones."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "J-4/b4",
+   "box": [
+    1238,
+    532,
+    1259,
+    586
+   ],
+   "ids": [
+    "wall-28",
+    "wall-29"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The sides of the shut Fei'Yin hall are solid, not dashed",
+   "text": "wall-28 and wall-29 are solid from y 586 to y 532. The gate building lies over this hall, and the original dashes the same sides from about y 564 north (E-02, L-05), so here the hall reads as an open way between two walls. Right: the part north of about y 564 dashed as in the original, still pale with data-unreached, the part south of it solid. rm-s-trail with data-unreached does this on wall-1 to wall-4. The hall's shape, the closing wall-27 and the pale tone are right and stay.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
