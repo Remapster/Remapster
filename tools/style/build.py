@@ -314,7 +314,7 @@ def preview(t, css, symbols, patterns):
         if isinstance(th, dict):
             o.append('<rect x="%d" y="%d" width="90" height="44" rx="4" style="fill:%s;stroke:#00000033"/>' % (x, y - 10, th['paper']))
             text(x + 100, y + 20, '%s %s' % (n, th['paper']), 'rm-t-door', 'font-size:22px;font-style:normal')
-            x += 400
+            x += 355
     y += 40
 
     # strokes

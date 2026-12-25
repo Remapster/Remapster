@@ -1444,11 +1444,11 @@ def _drawing_files(bundle, repo, R, folder, placed, link):
 
 def without_hand_work(path):
     """map.svg as text with every `.art` group (hand work kept from an older map, SPEC v1 9.4) and the addon's hidden shapes
-    (SPEC 41) taken out, and how many `.art` groups held something. The reviewer judges mapgen's work only and never sees
+    (SPEC 41) and the links to the paper sheet (SPEC 47) taken out, and how many `.art` groups held something. The reviewer judges mapgen's work only and never sees
     the old maps."""
     from lxml import etree
-    from . import vectors
-    root = vectors.without(etree.parse(path, etree.XMLParser(huge_tree=True)).getroot())
+    from . import paper, vectors
+    root = paper.flat(vectors.without(etree.parse(path, etree.XMLParser(huge_tree=True)).getroot()))
     held = 0
     for g in list(root.iter('{http://www.w3.org/2000/svg}g')):
         if (g.get('id') or '').endswith('.art'):

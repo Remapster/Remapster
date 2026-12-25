@@ -3,7 +3,7 @@
 One directory per zone, with fixed file names, so tools and people find a zone's data without a lookup. mapgen's spec defines it: [docs/mapgen/SPEC.md](../docs/mapgen/SPEC.md), sections 4 and 5. Add new names here when a step starts writing them.
 
 ```
-zones/world.json             the tree of regions and the name of every zone (docs/zone-data.md, as the five below)
+zones/world.json             the tree of regions, the name of every zone, and the theme of some (docs/zone-data.md, as the five below)
 zones/<zone>/                zone-wide files (npcs.json, icons.json: names reserved)
   markers.json               what is placed by hand and is not an exit
   exits.json                 the exits placed by hand, and where they lead
