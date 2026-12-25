@@ -21,3 +21,7 @@ No remarks and no findings were open.
 ## Round r1
 
 The drawing changed at the low way north (I-7) and at the shore under the bridge (I-8). Nothing of the decor had to change: the pond's edge still meets the new shore ends, and the join lies under the bridge. No findings were open for this role.
+
+## Round r2
+
+The low way north (I-7) is now closed with a wall, and the west chamber (G-8) has cut corners. Nothing of the decor touches either change, so it stays as it was. No findings were open for this role. The chamber has a twin on 99/5, which this folder does not show: if a dais is drawn there, it should be drawn here too.
