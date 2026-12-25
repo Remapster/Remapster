@@ -165,14 +165,19 @@ def dated(bundle, path):
     return _path(bundle, PATCH) if os.path.basename(path) in FILES and is_one(bundle) else path
 
 
-def merged(bundle, ref):
-    """{file: the blob it is built to} by the patch at `ref`; {} unless that is the patch in the map's folder."""
+def gives(bundle, ref=None):
+    """{file: the blob it is built to, alternate.patch: its own} by the patch at `ref`, or in the map's folder; {} where there is none."""
+    if not ref:
+        data = _read(_path(bundle, PATCH))
+        return _gives(data) if data else {}
     rel = os.path.relpath(_path(bundle, PATCH), bundle.repo).replace(os.sep, '/')
     p = subprocess.run(['git', '-C', bundle.repo, 'show', f'{ref}:{rel}'], capture_output=True, stdin=subprocess.DEVNULL)
-    here = read(_path(bundle, PATCH))
-    if p.returncode or not here or here[3] != p.stdout.decode('utf-8'):
-        return {}
-    return {n: here[1][n][1] for n in FILES}
+    return {} if p.returncode else _gives(p.stdout)
+
+
+def _gives(data):
+    _, head, _, text = parse(data)
+    return {PATCH: _blob(text), **{n: head[n][1] for n in FILES}}
 
 
 def _put(path, text, was):
