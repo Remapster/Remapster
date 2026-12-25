@@ -1,0 +1,26 @@
+{
+ "format": "remapster-findings/2",
+ "map": "135/0",
+ "next_id": 1,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-25T06:23Z",
+   "reviewed": {
+    "decor.svg": "6a8cd9285793a137615f2189cc0ec5282022cbc6",
+    "drawing.svg": "1885528f17e50783642fe495c8777a745043add2",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "7d0d81e87e2eca928fe3b8a03a1b3b2a5d741176"
+   },
+   "coverage": {
+    "S1": "wall-t11ece closes the castle gate at x 526; the 3D view shows a shut portcullis there. The hall behind it (floor-15) is in the data and nobody reaches it; its dashed sides and fade are those of the original. No exit label, rightly.",
+    "S2": "wall-44 closes the tunnel at x 788; the 3D view and the walkable floor end in rock there. The way in under wall-19 and wall-20 is as in the original, so the island reach lists is meant.",
+    "S3": "wall-t9f6fa and wall-tf57b5 meet at 1323,1168 and close the road where the walkable floor ends. road-rocks marks the new rocks, which the 3D view shows filling the way. The road behind is paler as unreached (F-03) and open where the data ends (E-01), so its part in K-9 has its reason.",
+    "whole": "Same walls, floor and covered ways as the original; only the three gone exits, their labels and arrows, the title and the zone colours differ. Game map and texture show no further way, road, water or building to add. There are no exits, so no arrows to check. reach lists the main field as an island only because no exit leads in; its four other unmarked islands are at tunnels and a ledge drawn as in the original. The loose ends lint lists are the original's cliff lines, and the open east end of the unreached road."
+   },
+   "summary": "The map follows its approved original, and the three ways whose exits are gone are closed where the game closes them: the castle gate by its portcullis, the tunnel at its dead end, the east road by rocks. No fault found."
+  }
+ ],
+ "findings": []
+}
