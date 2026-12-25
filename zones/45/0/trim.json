@@ -1,0 +1,97 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "canyon",
+   "why": "the open canyon with its ways to the exits, its two tunnels and the ground under the edge of the Crag of Mea",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "sub"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "box": [
+      345,
+      135,
+      360,
+      150
+     ],
+     "above": 2.5,
+     "why": "roof of the tunnel to the Maze of Shakrami"
+    },
+    {
+     "op": "cut",
+     "box": [
+      154,
+      169,
+      167,
+      177
+     ],
+     "above": 2.5,
+     "why": "roof of the tunnel in the west, by the bones"
+    },
+    {
+     "op": "cut",
+     "box": [
+      274,
+      162,
+      280,
+      198
+     ],
+     "above": 5,
+     "why": "overhanging edge of the Crag of Mea, west: people walk under it; its body and foot stay"
+    },
+    {
+     "op": "cut",
+     "box": [
+      304,
+      162,
+      310,
+      198
+     ],
+     "above": 5,
+     "why": "overhanging edge of the Crag of Mea, east: people walk under it; its body and foot stay"
+    },
+    {
+     "op": "cut",
+     "box": [
+      280,
+      162,
+      290.5,
+      168
+     ],
+     "above": 5,
+     "why": "overhanging edge of the Crag of Mea, north, west of its spine: people walk under it; its body and foot stay"
+    },
+    {
+     "op": "cut",
+     "box": [
+      293.5,
+      162,
+      304,
+      168
+     ],
+     "above": 5,
+     "why": "overhanging edge of the Crag of Mea, north, east of its spine: people walk under it; its body and foot stay"
+    },
+    {
+     "op": "cut",
+     "box": [
+      280,
+      192,
+      304,
+      196
+     ],
+     "above": 5,
+     "why": "overhanging edge of the Crag of Mea, south: people walk under it; its body and foot stay"
+    }
+   ]
+  }
+ ]
+}

@@ -250,7 +250,7 @@ class Composed(Base):
         d = self.write('drawing.svg', '<svg/>\n')
         self.write('decor.svg', '<svg id="decor"/>\n')
         self.write('labels.json', '{"labels": []}\n')
-        self.m = self.write('map.svg', f'<svg drawing="{file_hash(d)}"/>\n')
+        self.m = self.write('map.svg', f'<svg drawing="{file_hash(d)}"/><rm:mapgen map="900/0" edge="torn"/>\n')
         MADE.record(self.b, 'compose', [self.m])
 
     def test_commit_after_compose_is_not_stale(self):

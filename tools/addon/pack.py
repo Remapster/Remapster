@@ -13,6 +13,9 @@ import shapely
 import zstandard
 from shapely.geometry import Point
 
+from tools.mapgen import paper as mapgen_paper
+
+from . import paper
 from .kinds import Kinds
 from .rules import NEAR, PX, UNITS, Atlas, Stop, is_exit
 
@@ -30,7 +33,7 @@ WALLS_NEAR = 90
 ARROW = re.compile(r'<path class="rm-m-leader" d="M([\d.]+),([\d.]+) [^"]*"/><path class="rm-f-label" d="M([\d.]+),([\d.]+) ')
 ARROW_NEAR = 40               # how far a tip can be from the name it belongs to, in map units
 # How many numbers each command of a path takes.
-PATH = {'M': 2, 'L': 2, 'H': 1, 'V': 1, 'C': 6, 'A': 7, 'Z': 0}
+PATH = {'M': 2, 'L': 2, 'H': 1, 'V': 1, 'C': 6, 'Q': 4, 'A': 7, 'Z': 0}
 # The label that stays when two overlap: ways out first, since a click on them leads somewhere, then what covers more ground.
 PRIORITY = {'exit': 6, 'exit_city': 6, 'region': 5, 'area': 4, 'building': 3, 'water': 2, 'door': 1}
 
@@ -120,6 +123,15 @@ def text_box(label):
     return shapely.union_all(boxes)
 
 
+def check_theme(atlas, m, home):
+    """The drawing must have the colours of the zone's theme: its paper goes over it."""
+    theme = atlas.listed.get(m.zone, {}).get('theme', mapgen_paper.DEFAULT)
+    with open(os.path.join(home.folder, 'map.svg'), encoding='utf-8') as svg:
+        drawn = mapgen_paper.drawn(svg.read(1 << 16))
+    if drawn != theme:
+        raise Stop(f'{m.key}: the theme of its zone is {theme}, but {home.key} is drawn in the colours of {drawn}: run `mg compose {home.key}`')
+
+
 def map_data(atlas, m, svg, composed, kinds):
     """MapData of a map."""
     committed = m.read('labels.json')
@@ -182,6 +194,7 @@ def build(atlas, folder):
         name, data = drawn[home.key]
         if home.zone != m.zone and any(e['zone'] == home.zone for e in data['exits']):
             raise Stop(f'{m.key} shows the drawing of {home.key}, whose exits within zone {home.zone} would leave zone {m.zone}')
+        check_theme(atlas, m, home)
         zone = zones.setdefault(m.zone, {'type': atlas.zones[m.zone]['type'], 'maps': {}})
         # zone.json gives the only map of a zone the zone's name, and that one the launcher knows
         own = m.entry['name'] if m.entry['name'] != atlas.zones[m.zone]['name'] else None
@@ -189,7 +202,10 @@ def build(atlas, folder):
                               'box': drawn_part(home, data)}
     if not drawn:
         raise Stop('no composed map, so no pack')
-    files['index.json'] = text({'format': FORMAT, 'zones': zones, 'names': names(atlas, [data for _, data in drawn.values()]),
+    sheet, tokens = paper.read(atlas.repo)
+    files |= paper.make(sheet, tokens)
+    files['index.json'] = text({'format': FORMAT, 'themes': paper.themes(tokens), 'zone_themes': {z: said['theme'] for z, said in sorted(atlas.listed.items()) if 'theme' in said},
+                                'zones': zones, 'names': names(atlas, [data for _, data in drawn.values()]),
                                 'kinds': dict(sorted(kinds.shown.items()))})
     if kinds.left:
         atlas.notes['kinds of markers that are left out'] = [f'{kind}: {n} ({why})' for (kind, why), n in sorted(kinds.left.items())]
@@ -254,6 +270,8 @@ def summary(atlas, files, sizes):
             size = sizes[f'{name}.svg.zst'] + sizes[f'{name}.json.zst']
             yield (f'{m.key}: {size / 1024:.0f} KB ({len(files[f"{name}.svg"]) / 1024:.0f} KB unpacked), {len(data["labels"])} labels, '
                    f'{len(data["exits"])} exits, {len(data["markers"])} markers')
+    papers = [f for f in files if f.startswith('paper-')]
+    yield f'the paper of {len(papers)} themes: {sum(sizes[f"{f}.zst"] for f in papers) / 1024:.0f} KB'
     for what, where in atlas.notes.items():
         yield f'{what}: {len(where)}'
         yield from (f'  {w}' for w in where)

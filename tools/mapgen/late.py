@@ -26,6 +26,7 @@ from . import alternate as AL
 from . import differs as D
 from . import merge
 from . import notes as N
+from . import rendered as RD
 from . import svgpatch as P
 from .agent import svgq
 from .agent import ximap as X
@@ -244,6 +245,16 @@ def update(bundle):
             f'the changes of {patch[0]} out']
 
 
+def is_late(bundle):
+    """Whether the files here, unlike `late`, lack a change of the original that is on origin/master; so too when nobody can tell."""
+    path = lambda n: os.path.join(bundle.zone, n)
+    try:
+        patch = AL.parse(AL._read(path(AL.PATCH)), path(AL.PATCH))
+        return plan(bundle, patch, {n: AL._build(bundle, patch, n) for n in AL.FILES}, json.loads(AL._read(path('labels.json')))['labels']) is not None
+    except (merge.Unclear, SystemExit, TypeError, subprocess.CalledProcessError):
+        return True
+
+
 def late(bundle, draw):
     """What `--json` prints of one alternate as origin/master has it; None when it has all of its original."""
     patch = None
@@ -270,9 +281,8 @@ def main(argv, repo='.'):
     p.add_argument('--late', action='store_true', help='only those whose original has changed since, with what changed')
     p.add_argument('--json', action='store_true', help='for a program, with two pictures of each late one')
     a = p.parse_args(argv)
-    r = subprocess.run(['git', '-C', repo, 'ls-tree', '-r', '--name-only', N.MAIN, '--', 'zones'], capture_output=True, text=True, encoding='utf-8',
-                       stdin=subprocess.DEVNULL, check=True)
-    keys = ['/'.join(x.split('/')[1:3]) for x in r.stdout.splitlines() if x.endswith('/' + AL.PATCH)]
+    at = RD.Repo(repo)                                   # the regeneration tickets find the alternates the same way (SPEC 48)
+    keys = sorted((k for k in at.originals(N.MAIN) if f'zones/{k}/{AL.PATCH}' in at.tree(N.MAIN)), key=RD.key_order)
     rows = {k: late(Bundle(k, repo), a.json) for k in keys}
     if a.json:
         print(json_text({'alternates': [x or {'map': k} for k, x in rows.items() if x or not a.late]}), end='')

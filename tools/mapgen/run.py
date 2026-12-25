@@ -799,6 +799,10 @@ def run(bundle, repo='.', launcher=None, pin=True, done=None, by='coordinator', 
                     return e.code, out
                 if lean:
                     return A.AGAIN, out
+            from . import ticket
+            if ticket.waits(bundle):
+                with A.light(heavy)():            # it may compose the map once
+                    ticket.begin(bundle, by, out)
             launcher = launcher or launcher_of(bundle, repo=repo)
             flight = A.in_flight(bundle)
             e = flight and SN.last_run(bundle, flight[0]) or {}
