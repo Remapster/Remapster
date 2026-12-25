@@ -36,6 +36,14 @@ class TestCellsIn(unittest.TestCase):
         self.assertEqual(L.cells_in(side(-64, -64, 320, 320, ('map', 4))), ['A-1'])              # the same at the edge
         self.assertEqual(L.cells_in({}), [])
 
+    def test_the_spots_of_an_alternate(self):
+        spots = {'S1': {'box': [970, 970, 1100, 1210]}, 'S2': {'box': [1200, 970, 1300, 1000]}, 'whole': {'box': L.ALL}}
+        self.assertEqual(L.cells_in(side(960, 960, 1216, 1216, ('map', 5)), 1, spots), ['H-8', 'I-8', 'H-9', 'I-9', 'S1'])
+        self.assertEqual(L.cells_in(side(970, 970, 1100, 1210, ('map', 5)), 1, spots), ['S1'])                 # its own picture
+        self.assertEqual(L.cells_in(side(970, 970, 1100, 1210, ('map', 3)), 1, spots), [])                     # too small
+        self.assertEqual(L.cells_in(side(832, 832, 1344, 1344, ('map', 4)), 1, spots), [])                     # too wide for one look
+        self.assertEqual(sorted(['whole', 'S10', 'S2', 'B-2', 'A-11'], key=L.order), ['B-2', 'A-11', 'S2', 'S10', 'whole'])
+
 
 class TestTranscript(unittest.TestCase):
     def setUp(self):
@@ -65,6 +73,18 @@ class TestTranscript(unittest.TestCase):
         with open(p, 'w') as fh:
             fh.write(''.join(json.dumps(x) + '\n' for x in self.lines) + '{"type": "assistant", "cut sh')
         return L.opened(p, L._when(since), self.box)
+
+    def test_the_whole_map_beside_its_original(self):
+        """Both pictures, as large as they were made."""
+        for name, scale in (('map', 1), ('original', 1), ('both', .47)):
+            with open(self.pic(name, '.json'), 'w') as fh:
+                json.dump(side(*L.ALL, *((t, scale) for t in ('map', 'original') if name in (t, 'both'))), fh)
+        self.read(self.pic('both'))
+        self.assertEqual(self.opened(), [])
+        self.read(self.pic('map'))
+        self.assertEqual(self.opened(), [])
+        self.read(self.pic('original'))
+        self.assertEqual(self.opened(), ['whole'])
 
     def test_only_pictures_that_were_read(self):
         self.read(self.pic('A-1'))
@@ -181,6 +201,30 @@ class TestNeeded(unittest.TestCase):
         text = '\n'.join(SN._needed({'cells_needed': ['B-2'], 'cells_changed': 'all', 'cells_all': 'the frame changed'}))
         self.assertIn('Every drawn cell counts again: the frame changed.', text)
         self.assertNotIn('Why these', text)
+
+    def test_the_whole_map_is_never_left_out(self):
+        need = [f'S{n}' for n in range(1, 25)] + ['whole']
+        for lacks, says in ((['S3'], 'on'), (['whole'], 'stop'), (['S3', 'S4', 'S5'], 'stop'), ([], 'on')):
+            with mock.patch.object(L, 'of_review', return_value=[{'part': 1 + L.SENDS}]):
+                self.assertEqual(L.verdict(None, {'needed': need, 'missing': lacks, 'problem': None}), says, lacks)
+
+    def test_spots_that_were_numbered_anew(self):
+        """An editor adds a remark within a review: S1 is another place now, and a look at the old one does not count."""
+        old, new = ({'S1': {'box': [n, 0, n + 9, 9]}, 'whole': {}} for n in (0, 500))
+        part = lambda spots: {'start': 'x', 'spots': spots, 'cells_needed': list(spots), 'looked': {'opened': ['S1'], 'transcript': 'old'}}
+        for before, missing in ((old, ['S1']), (new, [])):
+            runs = [part(before), {**part(new), 'looked': None}]
+            with mock.patch.object(L, 'of_review', return_value=runs), mock.patch.object(SN, 'last_run', return_value=runs[-1]), mock.patch.object(
+                    SN, 'load'), mock.patch.object(SN, 'role_doc', return_value={}), mock.patch.object(SN, 'began', return_value=0), mock.patch.object(
+                    SN, 'update_run'), mock.patch('tools.mapgen.sandbox.folder_of', return_value='.'), mock.patch.object(L, 'opened', return_value=['whole']):
+                self.assertEqual(L.count(None, None)['missing'], missing)
+
+    def test_the_message_of_an_alternate(self):
+        e = {'cells_needed': ['S1', 'S2', 'whole'], 'cells_changed': 'all', 'spots': {'S1': {}, 'S2': {}, 'whole': {}}}
+        text = '\n'.join(SN._needed(e))
+        self.assertIn('needs 2 spots and one look at the whole map beside its original, not every cell: S1, S2, whole.', text)
+        self.assertNotIn('Cells this review needs', text)
+        self.assertEqual(SN._needed({**e, 'cells_all': 'the trim changed'})[0], 'All of it counts again: the trim changed.')
 
     def test_a_large_box_counts_only_its_drawn_cells(self):
         """Run fixes 3 (244's F003 made 81 needed cells of 34): an open finding's own cell and the drawn cells in its box;
