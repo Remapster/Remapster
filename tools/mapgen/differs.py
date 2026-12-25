@@ -13,7 +13,7 @@ Points about 1 yalm apart on the two zones' geometry are compared. One without a
 - things: visible objects 0.5 to 10 yalms over the floor. Not the plants (the game's names for them begin with `_`): they
   stand elsewhere everywhere in some zones, so only the share of them that is the same is given;
 - exits: an exit to another zone that only one side has.
-What is close together is one place, the largest first.
+What is close together is one place, the largest first. What stands past an exit is not compared: the floor people walk ends there.
 """
 import collections
 import json
@@ -25,6 +25,7 @@ import shapely
 
 from . import alternate
 from . import zonecut
+from .agent import svgq
 from .bundle import polygons
 from .collision import own
 from .frame import project
@@ -233,19 +234,34 @@ def brief_lines(bundle):
 
 # ---- the changes, against the list -----------------------------------------------------------------------------------------
 
-def _moved(a, b):
-    """The parts of two drawn elements (svgq's Item, None: not there) that the other does not have."""
-    from shapely.ops import unary_union
-    g = [unary_union(x.lines) if x is not None and x.lines else x.geom if x is not None else shapely.Point() for x in (a, b)]
-    parts = [g[0].difference(g[1].buffer(STILL)), g[1].difference(g[0].buffer(STILL))]
-    part = unary_union([p for p in parts if not p.is_empty])
-    return part if not part.is_empty else unary_union(g)           # only its class, its layer or its group
+def _ink(x):
+    return shapely.union_all(x.lines) if x.lines else x.geom
+
+
+def _look(x):
+    """How an element is drawn, but for its shape and its name."""
+    return x.layer, tuple(sorted((k, v) for k, v in x.el.attrib.items() if k not in svgq.SHAPE and k != 'id'))
+
+
+def _inks(items):
+    """{look: all that is drawn so}."""
+    out = collections.defaultdict(list)
+    for x in items:
+        out[_look(x)].append(_ink(x))
+    return {k: shapely.union_all(v).buffer(STILL) for k, v in out.items()}
+
+
+def _moved(a, b, was, now):
+    """What of an element (svgq's Item before and after, None: not there) the other drawing does not have, by `_inks`. By place, not
+    by id: a wall cut in two at a gate is new at the gate alone."""
+    part = shapely.union_all([_ink(x).difference(there.get(_look(x), shapely.Point())) for x, there in ((a, now), (b, was)) if x is not None])
+    same = a is not None and b is not None and _look(a) == _look(b) and _ink(a).equals(_ink(b))
+    return _ink(b) if same else part              # the same: only its group is another
 
 
 def changes(bundle):
     """([{what: new, gone or changed; file, id, layer, cell, box, places: [numbers of the brief's table], beside: the box of what
     lies at none of them nor at an exit, or None}], [numbers of the places nothing changed at])."""
-    from .agent import svgq
     from .criteria import grid_ref
     of, head, _, _ = alternate.read(os.path.join(bundle.zone, alternate.PATCH))
     alternate.ready(bundle)
@@ -254,9 +270,9 @@ def changes(bundle):
     found = []
 
     def add(what, name, i, layer, g):
-        b, out = g.bounds, g.difference(listed)
+        b, out, at = g.bounds, g.difference(listed), g.representative_point()      # not the middle, which may lie between two spots
         found.append({'what': what, 'file': name, 'id': i, 'layer': layer, 'box': [round(v) for v in b],
-                      'cell': grid_ref((b[0] + b[2]) / 2 / PX, (b[1] + b[3]) / 2 / PX),
+                      'cell': grid_ref(at.x / PX, at.y / PX),
                       'places': [n for n, p in enumerate(places, 1) if p.intersects(g)],
                       'beside': None if out.is_empty else [round(v) for v in out.bounds]})
     with tempfile.TemporaryDirectory() as d:
@@ -267,10 +283,12 @@ def changes(bundle):
             was, now = svgq.Doc(path), svgq.Doc(os.path.join(bundle.zone, name))
             r = svgq.diff(was, now)
             old, new = ({it.id: it for it in x.items if it.id} for x in (was, now))
+            inks = _inks(was.items), _inks(now.items)
             for what, rows in (('new', r['added']), ('gone', r['removed']), ('changed', r['changed'])):
                 for x in rows:
-                    a, b = old.get(x['id']), new.get(x['id'])
-                    add(what, name, x['id'], x['layer'], _moved(a, b))
+                    part = _moved(old.get(x['id']), new.get(x['id']), *inks)
+                    if not part.is_empty:
+                        add(what, name, x['id'], x['layer'], part)
     data = json.loads(alternate.blob(bundle, head['labels.json'][0], 'labels.json', of))['labels']
     with open(os.path.join(bundle.zone, 'labels.json'), encoding='utf-8') as fh:
         old, new = ({x['id']: x for x in rows if x.get('type') != 'exit'} for rows in (data, json.load(fh)['labels']))
