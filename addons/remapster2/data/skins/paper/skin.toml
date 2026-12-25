@@ -17,6 +17,8 @@ gold = "#dcb372"        # thin lines around the windows, and what is on
 arrow = "#f0a63c"       # you
 ruler = "#e6c988"       # the strips with the letters and numbers of the cells, along the edges of the full map
 on-ruler = "#6b4a2b"    # those letters and numbers, and the thin lines there
+bar-dark = "#c9a968"    # the bar between them and the map: the first half of each cell
+bar-light = "#edd08e"   # and the second
 panel = "#2b221a"       # the window of the full map, the menu and the notes
 text = "#f4e3bd"        # all writing on that, and the pictures there
 on-ink = "#f4e3bd"      # writing and pictures on ink: the ways out, the position, the clock and what lies on the full map
@@ -119,8 +121,9 @@ quiet = 0.45            # how strong a button is that does nothing now, or a swi
 # The letters A to O and the numbers 1 to 15 of the map's cells, in strips along the edges of the full map. As long as all of the map
 # shows, they are as large as on the game's own maps.
 [ruler]
-width = 26              # of a strip
+width = 28              # of a strip
 letters = 17
+bar = 8                 # how much of the width the bar with the dark and light halves of the cells takes; 0 is no bar
 line = 1                # the thin lines at its edges; 0 is none
 rule = 0.55             # how strong those are
 mouse = 0.16            # how strong the cell under the mouse is marked, in the colour on-ruler; 0 is not at all

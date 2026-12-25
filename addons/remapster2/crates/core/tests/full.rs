@@ -1055,7 +1055,7 @@ fn screens_that_make_no_sense_neither_panic_nor_draw_outside() {
 
 /// How wide the strips with the letters are.
 fn ruler(p: &Player) -> f32 {
-    (26.0 * p.g.screen[1] as f32 / 1080.0).round()
+    (28.0 * p.g.screen[1] as f32 / 1080.0).round()
 }
 
 /// At any size, zoom and place, each letter and number that shows is the one that the position has there, and stands in the
@@ -1114,6 +1114,45 @@ fn the_letters_beside_the_map_agree_with_the_position() {
         }
     }
     assert!(seen.iter().all(|n| *n > 500), "{seen:?}");
+}
+
+/// The bar beside the letters goes with the grid: the first half of each cell is dark.
+#[test]
+fn the_bar_is_dark_in_the_first_half_of_each_cell() {
+    let mut p = Player::closed(SCREEN, 0.0, 0.0);
+    p.g = Game::new(&SKIN.replace("bar-dark = \"#c9a968\"", "bar-dark = \"#123456\""));
+    p.settle();
+    p.act(Action::ToggleFull);
+    p.settle();
+    (0..9).for_each(|_| p.act(Action::ZoomOut));
+    p.settle();
+    for closer in [0, 3] {
+        (0..closer).for_each(|_| p.act(Action::ZoomIn));
+        p.settle();
+        let w = p.window();
+        let inner = [w.x + ruler(&p), w.y + ruler(&p), w.x + w.w - ruler(&p), w.y + w.h - ruler(&p)];
+        let dark = p.g.list.vertices.chunks(6).filter(|q| q.iter().all(|v| v.color == 0xFF12_3456));
+        let mut count = [0; 2];
+        for q in dark {
+            let ends = |f: fn(&Vertex) -> f32| {
+                let all = q.iter().map(f);
+                [all.clone().fold(f32::INFINITY, f32::min), all.fold(f32::NEG_INFINITY, f32::max)]
+            };
+            let (x, y) = (ends(|v| v.x), ends(|v| v.y));
+            // Along the longer side.
+            let i = usize::from(y[1] - y[0] > x[1] - x[0]);
+            let along = [x, y][i];
+            let units = along.map(|v| p.units([v; 2])[i]);
+            let cell = ((units[0] + 0.1 - Cell::START) / Cell::SIDE).floor();
+            let whole = [0.0, 16.0].map(|v| Cell::START + Cell::SIDE * cell + v);
+            for n in [0, 1] {
+                let cut = (along[n] - inner[i + 2 * n]).abs() < 0.6;
+                assert!(cut || (units[n] - whole[n]).abs() < 0.1, "{units:?} is not {whole:?}");
+            }
+            count[i] += 1;
+        }
+        assert!(if closer == 0 { count == [30; 2] } else { count.iter().all(|n| *n >= 4) }, "{count:?}");
+    }
 }
 
 /// What lies under a strip cannot be clicked, a right click there opens nothing, and the map can be dragged from there.

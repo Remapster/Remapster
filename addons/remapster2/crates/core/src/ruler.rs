@@ -1,4 +1,5 @@
-//! The strips along the edges of the full map, with the letters of its columns and the numbers of its rows.
+//! The strips along the edges of the full map, with the letters of its columns and the numbers of its rows. Towards the map each
+//! has a bar, as on the game's own maps: the first half of a cell is dark there, the second one light.
 //!
 //! They lie around the map's cells, and where the window ends before those, at the window's edge. So nothing jumps between the
 //! two while the map is moved and zoomed.
@@ -20,10 +21,14 @@ pub struct Style {
     /// Left, top, right and bottom; 0 for a side without one.
     pub widths: [f32; 4],
     line: f32,
+    /// How much of the width the bar takes.
+    bar: f32,
     letters: f32,
     pad: f32,
     strip: Argb,
     rule: Argb,
+    /// Of the bar: dark, light.
+    halves: [Argb; 2],
     /// Of the mouse's cell and the player's.
     marks: [Argb; 2],
 }
@@ -48,10 +53,13 @@ impl Style {
         Self {
             widths: places.full.ruler.map(|on| if on { width } else { 0.0 }),
             line: if r.line > 0.0 { (r.line * scale).round().max(1.0) } else { 0.0 },
+            // The letters keep half of the strip at least.
+            bar: (r.bar * scale).round().min((width / 2.0).floor()),
             letters: r.letters * scale,
             pad: PAD * scale,
             strip: skin.colour(Tint::Ruler).premultiplied(),
             rule: faint(ink, r.rule),
+            halves: [Tint::BarDark, Tint::BarLight].map(|tint| skin.colour(tint).premultiplied()),
             marks: [faint(ink, r.mouse), faint(skin.colour(Tint::Arrow).premultiplied(), r.you)],
         }
     }
@@ -99,19 +107,31 @@ impl Ruler {
             } else {
                 (self.inner.y, self.inner.y + self.inner.h)
             };
-            let part = |a: f32, b: f32| {
+            // Left and above the map the bar is at the strip's end, else at its start.
+            let (letters, bar) = split(strip, across, n < 2, style.bar);
+            let part = |of: Rect, a: f32, b: f32| {
                 let (a, b) = (a.max(from), b.min(to));
-                if across { Rect { x: a, w: b - a, ..strip } } else { Rect { y: a, h: b - a, ..strip } }
+                if across { Rect { x: a, w: b - a, ..of } } else { Rect { y: a, h: b - a, ..of } }
             };
+            if style.bar > 0.0 {
+                p.fill(part(bar, from, to), style.halves[1]);
+                for cell in 0..Cell::GRID {
+                    let start = self.first[i] + self.cell * cell as f32;
+                    let dark = part(bar, start, start + self.cell / 2.0);
+                    if dark.w > 0.0 && dark.h > 0.0 {
+                        p.fill(dark, style.halves[0]);
+                    }
+                }
+            }
             for (cell, color) in marks.into_iter().zip(style.marks) {
                 let Some(cell) = cell else { continue };
                 let start = self.first[i] + self.cell * f32::from(if across { cell.column } else { cell.row });
-                let mark = part(start, start + self.cell);
+                let mark = part(letters, start, start + self.cell);
                 if mark.w > 0.0 && mark.h > 0.0 {
                     p.fill(mark, color);
                 }
             }
-            let mut p = Pictures { list: p.list, clip: part(from, to), sheet: p.sheet };
+            let mut p = Pictures { list: p.list, clip: part(letters, from, to), sheet: p.sheet };
             for cell in 0..Cell::GRID {
                 let start = self.first[i] + self.cell * cell as f32;
                 let end = start + self.cell;
@@ -119,7 +139,7 @@ impl Ruler {
                     continue;
                 }
                 let half = p.heading_half(across, cell, style.letters)[i] + style.pad;
-                let mut middle = strip.middle();
+                let mut middle = letters.middle();
                 middle[i] = stay((start + end) / 2.0, [from, to], [start, end], half);
                 p.heading(across, cell, middle, style.letters, WHITE);
             }
@@ -127,14 +147,19 @@ impl Ruler {
         self.lines(p, style);
     }
 
-    /// Towards the map, and where the strips end while the window shows more than the map's cells.
+    /// Towards the map, between the bar and the letters, and where the strips end while the window shows more than the map's cells.
     fn lines(&self, p: &mut Pictures, style: &Style) {
         // As thick as this on the sides that have a strip.
         let [left, top, right, bottom] = style.widths.map(|w| if w > 0.0 { style.line } else { 0.0 });
         let i = self.inner;
-        let inner = Rect { x: i.x - left, y: i.y - top, w: i.w + left + right, h: i.h + top + bottom };
+        let around = |more: f32| {
+            // On the sides that have a strip.
+            let [l, t, r, b] = style.widths.map(|w| if w > 0.0 { more } else { 0.0 });
+            Rect { x: i.x - l, y: i.y - t, w: i.w + l + r, h: i.h + t + b }
+        };
         let mut p = Pictures { list: p.list, clip: self.outer.and(p.clip), sheet: p.sheet };
-        for r in [inner, self.around] {
+        let behind_bar = (style.bar > 0.0).then(|| around(style.bar + style.line));
+        for r in [Some(around(style.line)), behind_bar, Some(self.around)].into_iter().flatten() {
             // The upright ones leave the corners to the others.
             let (y, h) = (r.y + top, r.h - top - bottom);
             for line in [
@@ -148,6 +173,17 @@ impl Ruler {
                 }
             }
         }
+    }
+}
+
+/// The part of a strip for the letters and the one for the bar, which is at its end or at its start.
+fn split(s: Rect, across: bool, at_end: bool, bar: f32) -> (Rect, Rect) {
+    let rest = if across { s.h } else { s.w } - bar;
+    let (letters, start) = if at_end { (0.0, rest) } else { (bar, 0.0) };
+    if across {
+        (Rect { y: s.y + letters, h: rest, ..s }, Rect { y: s.y + start, h: bar, ..s })
+    } else {
+        (Rect { x: s.x + letters, w: rest, ..s }, Rect { x: s.x + start, w: bar, ..s })
     }
 }
 

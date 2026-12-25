@@ -52,8 +52,8 @@ macro_rules! named {
 
 named! {
     /// A colour of the skin. The pictures take it by its name: `fill-ink`, `stroke-ink`.
-    Tint, 27:
-    Paper "paper", Grid "grid", Button "button", Ink "ink", Gold "gold", Arrow "arrow", Text "text", OnInk "on-ink", Ruler "ruler", OnRuler "on-ruler", Panel "panel", Cream "cream",
+    Tint, 29:
+    Paper "paper", Grid "grid", Button "button", Ink "ink", Gold "gold", Arrow "arrow", Text "text", OnInk "on-ink", Ruler "ruler", OnRuler "on-ruler", BarDark "bar-dark", BarLight "bar-light", Panel "panel", Cream "cream",
     Party "party", Alliance "alliance", Player "player", Npc "npc", Monster "monster", Target "target", Watched "watched",
     Fire "fire", Earth "earth", Water "water", Wind "wind", Ice "ice", Lightning "lightning", Light "light", Dark "dark",
 }
@@ -205,6 +205,7 @@ numbers! {
     Ruler {
         width "width" 8.0 60.0,
         letters "letters" 6.0 40.0,
+        bar "bar" 0.0 30.0,
         line "line" 0.0 6.0,
         // How strong things are.
         rule "rule" 0.0 1.0,
