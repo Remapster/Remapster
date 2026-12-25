@@ -94,6 +94,14 @@ class Comparison(unittest.TestCase):
         self.assertTrue(near(img, x + 2, C.STRIP + 9, (255, 0, 0)))
         self.assertTrue(near(img, x - 2, C.STRIP + 9, C.PAPER))
 
+    def test_outside_a_torn_edge_is_the_ground(self):
+        im = Image.new('RGBA', (512, 512), (0, 0, 0, 0))
+        im.paste((0, 0, 255, 255), (20, 20, 492, 492))
+        out = io.BytesIO()
+        im.save(out, 'WEBP', lossless=True, exact=True)
+        img = C.side(out.getvalue(), (FULL % 100).encode())[0]
+        self.assertTrue(near(img, 5, 5, C.PAPER) and near(img, 100, 100, (0, 0, 255)))
+
     def test_the_text_shows_it(self):
         base = self.commit(webp((255, 0, 0)))
         self.git('update-ref', 'refs/remotes/origin/master', base)

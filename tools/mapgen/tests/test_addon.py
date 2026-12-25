@@ -12,7 +12,7 @@ import numpy as np
 from lxml import etree
 from PIL import Image
 
-from tools.mapgen import addon, cli, compose, frame, sandbox, vectors as V, ximap_repo
+from tools.mapgen import addon, cli, compose, edge, frame, sandbox, vectors as V, ximap_repo
 from tools.mapgen.tests.test_compose import HAVE_RSVG, HEAD, REPO, TempRepo, by_id, decor, parse, street
 from tools.mapgen.tests.test_ximap import load
 
@@ -72,8 +72,8 @@ class AddonTests(unittest.TestCase):
         self.assertEqual(np.abs(with_them - pixels(V.without(root))).max(), 0)
 
     def test_the_addon_shows_what_the_map_shows(self):
-        """Every shade, fade and soft edge: the map without its labels, leaders and the letters of the grid, and the addon's file."""
-        root = parse(self.path)
+        """Every shade, fade and soft edge: the map without its labels, leaders, the letters of the grid and the torn edge, and the addon's file."""
+        root = edge.off(parse(self.path))
         for i in ('grid.letters', 'labels.glow', 'labels.text', 'labels.on-tint', 'agent:shop.leader'):
             by_id(root, i).getparent().remove(by_id(root, i))
         off = np.abs(pixels(root) - pixels(etree.fromstring(self.svg.encode()))).max(2)
@@ -171,7 +171,7 @@ class AddonTests(unittest.TestCase):
             b = repo.bundle(DRAWING.replace('M150,20 L150,120', 'M150,120 L150,0'), {0: street(lambda x, y: (x - 20) / 20)},
                             decor('', SEA).replace('<g id="decorations"/>', f'<g id="decorations">{things}</g>'), theme='field')
             path = compose.build(b, repo.root)
-            root, (svg, _) = parse(path), addon.build(path)
+            root, (svg, _) = edge.off(parse(path)), addon.build(path)
             made = b.read_json('compose', 'compose.json')
         cut = [e for e in root.iter(f'{SVG}path') if e.get('clip-path') == f'url(#{V.GRID_CLIP})']
         self.assertLessEqual({'shore', 'inked', 'cliff'}, {e.get('id') for e in cut})

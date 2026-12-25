@@ -25,6 +25,7 @@ The hand-drawn maps are 2048 px, and so is everything here: all sizes are **px a
 | decoration | 2 px | ink_deco `#7e522e` | round, round | tufts, hills, mountain outlines |
 | detail | 2 px (Spalose, 2026-12-23) | ink_deco | round, round | fine lines inside buildings and stencils |
 | grid | 2 px, multiplied (Spalose, 2026-12-23) | grid_shade `#d9d0bb` | butt | the grid |
+| ruler | 2 px, multiplied (Akaden, 2026-12-24) | ruler_line `#b0888a` | butt | the ruler, the grid's outer line, the lines in the margin |
 | leader | 2 px | label `#6e4523` | butt | label leader lines |
 | trail | 2 px dashed 5/3, 60% | ink_deco | butt | the two sides of a covered way, and any other covered edge. Measured on trails (Yuhtunga, Western Altepa: two lines 8 px apart over a paper band); a road in the open is now a soft band of `road` instead |
 
@@ -74,7 +75,10 @@ Measured colours are the median of a box of the art; ink colours are the median 
 | sand | `#e6c27c` | | **guess**: Altepa uses the ordinary field fill |
 | lava | `#b5482a` at 0.7 | | **guess**: no hand-drawn map has lava |
 | crystal | `#a9bcc4` | | **guess**: no hand-drawn map has crystals |
-| grid | `#ae8259` | | Oztroja grid |
+| grid | `#ae8259` | | Oztroja grid; `grid_shade` was taken from it |
+| margin | `#541f07`, multiplied | `#4e1904` on the paper | letters and numbers of the hand-drawn sheet |
+| ruler | `#b4a38f`, multiplied | `#a4814c` on the paper | dark half cells of the same sheet |
+| ruler_line | `#b0888a`, multiplied | `#a26d4a` on the paper | lines of the same sheet |
 | compass | `#895d2c` | | Oztroja compass |
 | compass_light | `#c9a46a` | | **guess** |
 
@@ -133,7 +137,7 @@ The sizes and opacities of areas, buildings, regions, doors and water are Spalos
 | door, gate | serif italic, label | 26 px, 50% |
 | river, lake | serif italic, label | 28 px, 60% |
 | sea, bay, strait | uncial, capitals, letter spacing 1.2 em, label_light | 32 px |
-| grid letters | serif, grid colour | 42 px, weight 400: capitals of 24 px, as on the game's maps |
+| grid letters | serif, margin colour | 42 px, weight 500: capitals of 24 px, as on the game's maps; the letters 1.18 times as wide, as on the hand-drawn sheet |
 
 Write capitals into the text itself. rsvg and Inkscape ignore CSS `text-transform`.
 
@@ -162,6 +166,7 @@ Order, bottom to top, with the ids the generator writes:
 | `ornaments` | both | banner, compass, floor stack, legend, nation header |
 | `grid` | generated | grid lines and the letters and numbers of the cells, multiplied over everything, labels too, so that each is a darker shade of what lies under it (Spalose, 2026-12-23) |
 | `texture` | generated | the paper sheet over everything: two pictures of `assets/paper/`, linked (SPEC 47) |
+| `edge` | generated | the burn along the torn edge and its rim, on every map but the towns' (SPEC 49) |
 
 The POC's `walkable` group becomes the walkable fill inside `terrain`; its `walls` and `water` keep their names.
 

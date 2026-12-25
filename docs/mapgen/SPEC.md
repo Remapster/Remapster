@@ -1743,15 +1743,16 @@ To correct one: `mg levels 9/2 9/6 --set 2`, then `mg title` and `mg compose` fo
 
 ## 44. The letters of the grid: `draw.grid_letters`
 
-Added 2026-12-24. Akaden wants the letters of the columns and the numbers of the rows on the generated maps, as on the game's own, and the bar between them and the grid. compose draws them on every map, with or without a title, into the group `grid.letters` of the layer `grid`. No map has anything about them in its JSON.
+Added 2026-12-24. Changed 2026-12-25: darker, as on the hand-drawn maps. Akaden wants the letters of the columns and the numbers of the rows on the generated maps, as on the game's own, and the ruler between them and the grid. compose draws them on every map, with or without a title, into the group `grid.letters` of the layer `grid`. No map has anything about them in its JSON.
 
-- **Where.** A to O at the top and the bottom, 1 to 15 at the left and the right. Each is in the middle of its cell along the edge, and in the middle of the 48 px between the bar and the edge of the map. (H-8) is column H, row 8, as everywhere else in mapgen and in the addon.
-- **How large.** Capitals of 24 px, as high as on the game's maps, in Crimson Pro 400 (`labels.grid` in the tokens). In the layer `grid` they are multiplied over what is there, so they stay readable on the sea.
-- **The bar.** 16 px wide, right outside the grid on all four sides, with a line on its outer edge. The first half of each cell is dark, in the colour of the grid's lines, and the second half is left as it is. The corners are empty.
-- **What the game has and we leave out:** the cell lines through the strip.
+- **Where.** A to O at the top and the bottom, 1 to 15 at the left and the right. Each is in the middle of its cell along the edge. Between the ruler and the edge of the map are 48 px. The numbers stand 4 px nearer to the ruler than the middle of them, and the letters 1.5 px (`labels.grid.in_px`): on the hand-drawn sheet they stand 5 px nearer, and so they keep off the torn edge (section 49). (H-8) is column H, row 8, as everywhere else in mapgen and in the addon.
+- **How large.** Capitals of 24 px, as high as on the game's maps, in Crimson Pro 500 (`labels.grid` in the tokens). The letters are drawn 1.18 times as wide, as on the hand-drawn sheet. The numbers are not: there they are as wide as the font's, 18 px, and 31 px with two digits.
+- **The ruler.** 16 px wide, right outside the grid on all four sides, with a line on its outer edge. The first half of each cell is dark, and the second half is left as it is. The corners are empty.
+- **The lines.** The lines between the cells go on through the ruler and the margin to the edge of the map, so each letter stands in a box. They, the ruler's lines and the outer line of the grid have the same colour. The grid's lines on the map stay as pale as Spalose wants them (`grid_shade`).
+- **Colours.** Measured on the hand-drawn sheet and chosen by Akaden (2026-12-24). On the finished paper the letters are #4e1904, the dark half cells #a4814c and the lines #a26d4a. The layer `grid` multiplies over what is there, so the tokens `margin`, `ruler` and `ruler_line` are lighter: #541f07, #b4a38f and #b0888a. The contrast of a letter with the paper is about 9.7, it was 3.4. A theme changes these colours as it does the grid's (section 47).
 - **What keeps off.** The title stays inside the grid (section 43), and so does the text of labels (`labels`, section 28). The sea goes on into the strip and fades there.
-- **Lines end at the grid** (`compose.end_at_grid`). A wall, a coast, a decoration or a leader that goes on past the outer line of the grid is clipped at that line's outer edge, so it does not run through the bar and the letters. Only the lines that reach more than 2 px past it get the clip (`rm-clip-grid`), so nothing changes in `map.svg` for the other maps. A line that already has a clip gets this one through a group round it: librsvg 2.58.0, of Ubuntu 24.04, and 2.62.4, which `mg install` puts here, ignore a clip on a clip. `drawing.svg` and `decor.svg` stay as they are. Fills are not cut, and a shape with a fill keeps its outline all round. What an editor drew in `.art` stays too, and so does a line with a `transform`. The arrow of an exit, or one the decorator drew by hand, is not clipped, because half a head looks broken: its tip goes back to the line (`draw.past_grid`), and the arrow gets shorter for it.
-- **The addon** draws letters of its own at the edges of its window, so `compose-addon` leaves `grid.letters` out. Its grid goes on past the 15 cells, with no bar around them, so there a line goes on to the edge of the map with the sea it bounds: `compose-addon` takes the clip off again (`addon.whole_lines`), and the hidden shapes of section 41 are never cut. An arrow is shortened in both.
+- **Lines end at the grid** (`compose.end_at_grid`). A wall, a coast, a decoration or a leader that goes on past the outer line of the grid is clipped at that line's outer edge, so it does not run through the ruler and the letters. Only the lines that reach more than 2 px past it get the clip (`rm-clip-grid`), so nothing changes in `map.svg` for the other maps. A line that already has a clip gets this one through a group round it: librsvg 2.58.0, of Ubuntu 24.04, and 2.62.4, which `mg install` puts here, ignore a clip on a clip. `drawing.svg` and `decor.svg` stay as they are. Fills are not cut, and a shape with a fill keeps its outline all round. What an editor drew in `.art` stays too, and so does a line with a `transform`. The arrow of an exit, or one the decorator drew by hand, is not clipped, because half a head looks broken: its tip goes back to the line (`draw.past_grid`), and the arrow gets shorter for it.
+- **The addon** draws letters of its own at the edges of its window, so `compose-addon` leaves `grid.letters` out. Its grid goes on past the 15 cells, with no ruler around them, so there a line goes on to the edge of the map with the sea it bounds: `compose-addon` takes the clip off again (`addon.whole_lines`), and the hidden shapes of section 41 are never cut. An arrow is shortened in both.
 
 **The picture** of a map with letters (`picture`, section 21) shows the whole map. Cropped to the drawing as before, it would lose them.
 
@@ -1858,9 +1859,9 @@ git's own three-way merge will not do: with a line for each point it was wrong w
 
 Added 2026-12-24. Akaden wants Spalose's old paper behind the generated maps, and the colours that the hand-drawn maps of [S], Dynamis, Abyssea, Escha and Walk of Echoes have.
 
-**The paper sheet** is `assets/paper/sheet.webp`, Spalose's blank map without its grid, letters, bar and outer line. It lies over everything at full strength, floors, water, title and compass too. A map times the sheet needs two pictures, since a multiplication only darkens and the sheet also has light spots: `<theme>-dark.jpg`, multiplied, and `<theme>-light.jpg`, a colour dodge. `./mgpy tools/style/paper.py` makes them from the sheet and the tokens; run it after a change of either. All maps share these files, 1.0 to 1.2 MB for each theme.
+**The paper sheet** is `assets/paper/sheet.webp`, Spalose's blank map without its grid, letters, ruler and outer line. It lies over everything at full strength, floors, water, title and compass too. A map times the sheet needs two pictures, since a multiplication only darkens and the sheet also has light spots: `<theme>-dark.jpg`, multiplied, and `<theme>-light.jpg`, a colour dodge. `./mgpy tools/style/paper.py` makes them from the sheet and the tokens; run it after a change of either. All maps share these files, 1.0 to 1.2 MB for each theme.
 
-**In `map.svg`** they are two links in the last layer, `texture`, which is locked in Inkscape. Inkscape and the browsers show the paper. Embedded, it would add 1.6 MB to each of 626 maps.
+**In `map.svg`** they are two links in the layer `texture`, which is locked in Inkscape. Only the torn edge (section 49) lies over it. Inkscape and the browsers show the paper. Embedded, it would add 1.6 MB to each of 626 maps.
 
 **Flat paper for everybody else.** librsvg does not follow a link out of the SVG's folder and says nothing of it. So `map.png`, the checks, the previews and the pictures of the roles show flat paper, which is what they need: a stain could be taken for ground. The reviewers' copy of `map.svg` has no links at all (`sandbox.without_hand_work`), and a preview never gets any. `test_paper.py` holds all this fixed, with the files in reach.
 
@@ -1920,6 +1921,33 @@ Added 2026-12-24. When something that a finished map is composed from changes on
 The roles do this work, not a program: the message and the review are what holds it. The run has the changes that the ticket named when it was claimed. What lands on master later is a new comment on the ticket.
 
 **The pull request** has the usual text (section 21), then `Closes #N`, and the comparison picture: the map's picture on master above, "Before", the new one below, "After", at one scale. A map without an earlier picture shows the new one alone. The hand-drawn maps are never in it. The picture is not in master's files: one commit of the branch adds `renders/compare.webp` and the next one takes it out, and the text links to the first. Merge with a merge commit, as always here: a squash would drop that commit, and with the branch gone the link would break in time. `renders/map.webp` is made as before.
+
+## 49. The torn edge: `edge.py`
+
+Added 2026-12-25. Akaden wants the torn, burnt edge of the hand-drawn maps, as shapes.
+
+**Which maps.** All but the towns, as on the hand-drawn maps (the survey, `docs/ornaments/survey.md`). `edge.torn` goes by the type in `zone.json`: a `city`, and a `battlefield` with the look `city`, stays straight. That covers the [S] towns and the Dynamis versions of towns. The exceptions are named in `edge.py`:
+
+- straight all the same: Outer Ra'Kaznar [U1] (275), and Heavens Tower (242) and the Dynamis [D] towns (294 to 297), which have no `zone.json`;
+- torn all the same: the ships, ferries and airships (1, 3, 46, 47, 58, 59, 220, 221, 223 to 228) and Leafallia (281). They have the type `city`, and the survey does not count them among the clean maps. Mog Garden (280), which has no `zone.json`, is not in the survey either and is torn.
+
+The cloisters were clean only because they were unfinished, so they are torn. An alternate (section 46) goes by its own zone.
+
+**The outline** is `assets/edge/torn.svg`, one path, traced from the transparency of Spalose's torn margins. The four strips meet exactly at the corners. It has 1420 points, half a px apart from the painted edge at most, and 6.5 KB. It is the same on every map. Two things differ from the painted one. Beside sixteen letters and numbers it runs up to 9 px farther out, so that each keeps clear of it. And no notch goes into the grid. To change it, edit that file in Inkscape and keep one path with the id `torn`.
+
+**In `map.svg`** the path is in the definitions once (`rm-torn`) and used from there, about 9 KB in all:
+
+- Everything ends at it. The clip `rm-clip-torn` is on each layer. A clip on a group shuts it off from what lies under it, so where something in a layer blends with that (the paper sheet, the glow of the labels) the parts are clipped one by one. What compose clipped already ends inside the grid. A layer with a `transform` or with a clip an editor made gets a group round it that carries the clip, and its `mix-blend-mode`. One case is left: in a moved layer that does not blend itself, a shape that does is shut off from what lies under the layer in Inkscape and browsers.
+- The layer `edge`, the last one and locked in Inkscape, has the burn: the path as fifteen strokes, from 59 px wide and faint to 5 px, clipped to the inside and multiplied over the map. Their widths and shares (`edge.burn` in the tokens) are fitted to how dark the painted margins are at each distance from their edge. Because it multiplies, a letter in the burn stays as much darker than its ground as elsewhere.
+- Over that, the dark line on the rim (`edge.rim`), 3 px. It covers the half transparent px of the edge, so there is no pale fringe on a dark page and no dark one on a white page.
+
+compose adds the edge last, in the colours of the map's theme. A straight map has nothing of it. `<rm:mapgen edge="torn">` says that a map has it, and `ximap` calls a map out of date whose edge is not the one its zone should have.
+
+**Who does not see it.** `edge.off` takes all of it away again and gives the map as it was before, to the byte. In a map that somebody saved in Inkscape it also finds the copies of the clip that Inkscape makes, and the picture is the same to the px. compose does so with the previous `map.svg`, `compose-addon` with its map, `agent-in` with the reviewers' copy, `ximap` in the repository, and the run of a ticket (section 48) when it looks for changed shapes. `map.png`, which the checks look at, is drawn before the edge is added, and a preview never gets one.
+
+**The finished picture** (`mg picture`) is transparent outside the edge. A straight map's has no transparency. The comparison picture of section 48 shows it on white.
+
+**The renderer.** librsvg 2.58.0, 2.62.4 and 2.63.4 draw the same edge, to the px, and Chromium's looks the same.
 
 ## Review responses
 

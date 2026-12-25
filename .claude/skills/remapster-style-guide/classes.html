@@ -86,6 +86,12 @@
 <p class="how">#d9d0bb, 2 px; sharp corners; multiplied</p>
 <pre>&lt;path class="rm-s-grid" d="M100 200 L300 200"/&gt;</pre>
 </article>
+<article id="rm-s-ruler">
+<svg viewBox="0 0 150 56"><path class="rm-s-ruler" style="mix-blend-mode:multiply" d="M14 28H136"/></svg>
+<p>The ruler and the lines in the margin. mapgen draws them. <a href="labels.html#N-12">N-12</a></p>
+<p class="how">#b0888a, 2 px</p>
+<pre>&lt;path class="rm-s-ruler" d="M100 200 L300 200"/&gt;</pre>
+</article>
 <article id="rm-s-stair">
 <svg viewBox="0 0 150 56"><rect class="rm-f-floor_built" width="150" height="56"/><path class="rm-s-stair" d="M30 8V48"/><path class="rm-s-stair" d="M35 8V48"/><path class="rm-s-stair" d="M40 8V48"/><path class="rm-s-stair" d="M45 8V48"/><path class="rm-s-stair" d="M50 8V48"/><path class="rm-s-stair" d="M55 8V48"/><path class="rm-s-stair" d="M60 8V48"/><path class="rm-s-stair" d="M65 8V48"/><path class="rm-s-stair" d="M70 8V48"/><path class="rm-s-stair" d="M75 8V48"/><path class="rm-s-stair" d="M80 8V48"/><path class="rm-s-stair" d="M85 8V48"/><path class="rm-s-stair" d="M90 8V48"/><path class="rm-s-stair" d="M95 8V48"/><path class="rm-s-stair" d="M100 8V48"/><path class="rm-s-stair" d="M105 8V48"/><path class="rm-s-stair" d="M110 8V48"/><path class="rm-s-stair" d="M115 8V48"/><path class="rm-s-stair" d="M120 8V48"/></svg>
 <p>One line per tread of a stairway, on the decor's <code>stairs</code>. <a href="floor.html#F-08">F-08</a></p>
@@ -263,7 +269,7 @@
 </article>
 <article id="rm-f-grid">
 <svg viewBox="0 0 150 56"><rect class="rm-f-grid" x="14" y="10" width="122" height="36"/></svg>
-<p>Grid letters. <a href="labels.html#N-12">N-12</a></p>
+<p>The measured colour of the grid, which <a href="#rm-f-grid_shade">rm-f-grid_shade</a> was taken from.</p>
 <p class="how">#ae8259</p>
 <pre>&lt;rect class="rm-f-grid" x="100" y="100" width="80" height="60"/&gt;</pre>
 </article>
@@ -272,6 +278,24 @@
 <p>Grid lines, multiplied: the class <a href="#rm-s-grid">rm-s-grid</a> has it.</p>
 <p class="how">#d9d0bb</p>
 <pre>&lt;rect class="rm-f-grid_shade" x="100" y="100" width="80" height="60"/&gt;</pre>
+</article>
+<article id="rm-f-margin">
+<svg viewBox="0 0 150 56"><rect class="rm-f-margin" x="14" y="10" width="122" height="36"/></svg>
+<p>The letters and numbers in the margin, multiplied. <a href="labels.html#N-12">N-12</a></p>
+<p class="how">#541f07</p>
+<pre>&lt;rect class="rm-f-margin" x="100" y="100" width="80" height="60"/&gt;</pre>
+</article>
+<article id="rm-f-ruler">
+<svg viewBox="0 0 150 56"><rect class="rm-f-ruler" x="14" y="10" width="122" height="36"/></svg>
+<p>The dark half cells of the ruler, multiplied. <a href="labels.html#N-12">N-12</a></p>
+<p class="how">#b4a38f</p>
+<pre>&lt;rect class="rm-f-ruler" x="100" y="100" width="80" height="60"/&gt;</pre>
+</article>
+<article id="rm-f-ruler_line">
+<svg viewBox="0 0 150 56"><rect class="rm-f-ruler_line" x="14" y="10" width="122" height="36"/></svg>
+<p>The lines of the ruler, multiplied: the class <a href="#rm-s-ruler">rm-s-ruler</a> has it. <a href="labels.html#N-12">N-12</a></p>
+<p class="how">#b0888a</p>
+<pre>&lt;rect class="rm-f-ruler_line" x="100" y="100" width="80" height="60"/&gt;</pre>
 </article>
 <article id="rm-f-compass">
 <svg viewBox="0 0 150 56"><rect class="rm-f-compass" x="14" y="10" width="122" height="36"/></svg>
@@ -391,7 +415,7 @@
 <article id="rm-t-grid">
 <svg viewBox="0 0 340 66"><text class="rm-t-grid" x="170" y="46" text-anchor="middle">H 8</text></svg>
 <p>The letters and numbers of the grid. mapgen draws them.</p>
-<p class="how">#ae8259, 42 px; Crimson Pro</p>
+<p class="how">#541f07, 42 px</p>
 <pre>&lt;text class="rm-t-grid" x="100" y="200"&gt;H 8&lt;/text&gt;</pre>
 </article>
 </div>
