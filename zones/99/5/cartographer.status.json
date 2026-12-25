@@ -1,0 +1,176 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-25",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "027d763a25f9c6fcafee159800084a4ad2ee0eb5",
+    "features.geojson": "a1eb35b981152a54e7946058e9b6758e0d120989",
+    "frame.json": "8acec564055e8075f0d3c77e1e02330e58614052",
+    "trim.json": "8a23ad1998a8e5b7ba9ca4f1e34f97aaaacb15b2",
+    "walkable.geojson": "8b288b9e5d13c918bb779f0ca0967361353d76af"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "tower-platform",
+   "text": "Row 1 of the brief's table, new against 151/5. The round platform at 19.5 yalms, its three blunt spurs and the bridge from the west gallery are upper floor (floor-L1) with solid edges. The game map draws none of it; the drawing follows the data. The spurs end in the air over the pool, and the east spur does not reach the shore: the pool runs on between them. The octagon in the middle is the tower's closed shaft, drawn with straight corners.",
+   "applies_to": {
+    "box": [
+     984,
+     950,
+     1098,
+     1034
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "east-bridge-gone",
+   "text": "The original has a bridge from the island to the east shore, and the game map still has a pale gap there. In this zone nothing crosses at that place (seen in 3D), so the bridge is taken out and the shore line closed. The pool's water has to fill the place where the bridge was.",
+   "applies_to": {
+    "box": [
+     1076,
+     984,
+     1106,
+     1002
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "island-under-platform",
+   "text": "The island at the tower's foot lies wholly under the platform now, so its edge is dashed. It is drawn 3 to 4 px inside its true edge on purpose: at its true place it runs along the platform's edge and the two lines blur into one. The pool's water goes on under the platform.",
+   "applies_to": {
+    "box": [
+     1030,
+     966,
+     1082,
+     1018
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "garden-under-bridge",
+   "meant": true,
+   "text": "The north-west part of the garden is not cut off: people walk on under the new bridge, which is 16 yalms up. Its solid edges are those of the upper floor.",
+   "applies_to": {
+    "box": [
+     985,
+     920,
+     1054,
+     1000
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "south-stairway",
+   "text": "Row 2 of the table, new against 151/5. A covered stairway from the garden's south wall, down 16 yalms to the passage to 99/1 at (992, 1088), drawn as a covered way with dashed sides (E-08); the game map shows only a faint stub at its mouth. It replaces the stub of the original. All three legs go down; whether stairs show in a covered way is the decorator's to judge.",
+   "applies_to": {
+    "box": [
+     983,
+     1080,
+     1065,
+     1129
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "stairway-end",
+   "text": "The way beyond the passage runs north right under the gallery and its corner tower. Its piece in context is only 6 px long, up to the gallery's wall, on purpose: a longer one showed as a patch on the gallery floor. The two are not joined; the wall above is closed.",
+   "applies_to": {
+    "box": [
+     983,
+     1080,
+     1001,
+     1090
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "rows-3-4-5",
+   "text": "Rows 3, 4 and 5 of the table changed nothing in the drawing. Row 3 is a column hood and row 5 railing on the gallery's edge, both without a change of floor. Row 4 is a low raised octagon with a small round plate in the east room, with no drop over 1 yalm; the door _kr1 stands on that plate, so it has no wall to open.",
+   "applies_to": {
+    "box": [
+     1232,
+     976,
+     1266,
+     1008
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "027d763a25f9c6fcafee159800084a4ad2ee0eb5",
+    "features.geojson": "a1eb35b981152a54e7946058e9b6758e0d120989",
+    "frame.json": "8acec564055e8075f0d3c77e1e02330e58614052",
+    "trim.json": "8a23ad1998a8e5b7ba9ca4f1e34f97aaaacb15b2",
+    "walkable.geojson": "8b288b9e5d13c918bb779f0ca0967361353d76af"
+   },
+   "outputs": {
+    "drawing.svg": "8950cd7d767dfafa6c53ab538e2ec332ccc9ca28"
+   }
+  }
+ ]
+}
