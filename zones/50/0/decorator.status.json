@@ -5,53 +5,53 @@
  "history": [
   {
    "by": "decorator",
-   "at": "2026-12-22",
+   "at": "2026-12-24",
    "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
    "inputs": {
     "decorator.feedback.json": "cb776fc657317993a21cd32588129fb3e2e559a9",
-    "drawing.svg": "6c3aa446ef1eb59c9a853da52f82cfb53e016213",
-    "edges.geojson": "7466e98b488f8324b358ce5cf8997cff739c4c31",
+    "drawing.svg": "7b61f109fda045d6d3cdc668e2f19ff4bb4b97a2",
+    "edges.geojson": "52c7b3c1f5adc5d3a6b70e67786d7855b8bf6e65",
     "features.geojson": "a830b55dd24842b3c49c9f15b1f204f66883abdd",
-    "frame.json": "e265f248aa322d21a278b037374d2b2b744466d8",
-    "trim.json": "3f1495f55790b95a14322ac330e5e2e2b3b5889c",
-    "walkable.geojson": "8572cb68711ea17973a26c92ca092dff99e35b96"
+    "frame.json": "106ab9701c3d0e793fdaae44a3c3e8d677b89fa0",
+    "trim.json": "4099806fb269cabc88db0fa038c18d9af71fa301",
+    "walkable.geojson": "9a5ea311ac0baf80c3c8bb8252a32b74bfba2c6f"
    }
   },
   {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "pending: pipeline run"
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
   },
   {
    "by": "decorator",
-   "at": "2026-12-22",
+   "at": "2026-12-24",
    "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
    "inputs": {
     "decorator.feedback.json": "cb776fc657317993a21cd32588129fb3e2e559a9",
-    "drawing.svg": "5826b7eb832e9c804e388db2b1d083b800ac5bda",
-    "edges.geojson": "7466e98b488f8324b358ce5cf8997cff739c4c31",
+    "drawing.svg": "7b61f109fda045d6d3cdc668e2f19ff4bb4b97a2",
+    "edges.geojson": "52c7b3c1f5adc5d3a6b70e67786d7855b8bf6e65",
     "features.geojson": "a830b55dd24842b3c49c9f15b1f204f66883abdd",
-    "frame.json": "e265f248aa322d21a278b037374d2b2b744466d8",
-    "trim.json": "3f1495f55790b95a14322ac330e5e2e2b3b5889c",
-    "walkable.geojson": "8572cb68711ea17973a26c92ca092dff99e35b96"
+    "frame.json": "106ab9701c3d0e793fdaae44a3c3e8d677b89fa0",
+    "trim.json": "4099806fb269cabc88db0fa038c18d9af71fa301",
+    "walkable.geojson": "9a5ea311ac0baf80c3c8bb8252a32b74bfba2c6f"
    }
   },
   {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "pending: pipeline run"
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "ferry-destinations",
-   "text": "Nashmau and Mhaura are not on the game's map: note ferry-labels asks for them. Which port gets which comes from the ferry markers in features.geojson: the north one (Port Ephramad) leads to zone 53, the south one (Port Al Zahbi) to zone 249. Their arrows start at the ferry, over water, not at a road.",
+   "id": "coast-is-ours",
+   "text": "The coast away from the sea walls is the decorator's. West, north-east and south-east it follows the cliffs of the texture map; between the sea walls and those cliffs the game models no land, only a flat sheet of water that also runs under the Alchemists' Guild and the Shararat Teahouse, which the game map shows on land. There the shore runs round both buildings.",
    "applies_to": {
     "box": [
-     665,
+     600,
      540,
-     1545,
-     1636
+     900,
+     630
     ]
    },
    "for": [
@@ -59,17 +59,17 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-24"
   },
   {
-   "id": "colosseum-label",
-   "text": "The Colosseum is not drawn (note colosseum-own-map). Its name stays, as on the game's map, with a leader to the east gate of Gladiator's Alley where the way there starts. The leaders of The Colosseum and The Pit cross several walls because the game's map points at those same gates.",
+   "id": "breakwaters-left-out",
+   "text": "The two far walls in the sea, north (921,102) to (1203,281) and south (973,1894) to (1254,2048), are not on the game map and are left out.",
    "applies_to": {
     "box": [
-     1334,
-     1330,
-     1900,
-     1590
+     921,
+     102,
+     1203,
+     281
     ]
    },
    "for": [
@@ -77,17 +77,89 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-24"
   },
   {
-   "id": "pit-or-colosseum-way",
-   "text": "The brief and the handoff ways-to-the-pit make the east way (door _1e7) the way to map 50/1, and the group pit-hall is named for the Pit. The game's map points The Colosseum at that east gate and The Pit at the south gate (door _1e9). The labels follow the game's map. Please check which way leads where.",
+   "id": "ferries-not-drawn",
+   "text": "The two ferries are not on the game map, so they are left out (L-01). The arrows at the pier ends stand for them.",
    "applies_to": {
     "box": [
-     1328,
-     1328,
-     1546,
-     1546
+     1118,
+     560,
+     1136,
+     630
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "ferry-names",
+   "text": "Nashmau stands at the north pier and Mhaura at the south one: the hand-placed ferry markers carry the zones 53 and 249. Both names lie on the water because they name where the boats go, as remark decorator:ferry-labels asks.",
+   "applies_to": {
+    "box": [
+     960,
+     510,
+     1230,
+     1670
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "serpentking-outside",
+   "text": "Serpentking Square is named outside: no size fits between the fountain and the walls. Its leader crosses the two walls of the square, away from their corners (F005).",
+   "applies_to": {
+    "box": [
+     1140,
+     750,
+     1360,
+     1070
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "low-gate-leaders",
+   "text": "The leaders of Bhaflau Thickets and Wajaom Woodlands cross the dashed sides of two covered ways each. There is no free ground for the names nearer to the gates. They have no arrow: only 21 px lie between gate and wall (F008).",
+   "applies_to": {
+    "box": [
+     724,
+     896,
+     952,
+     1275
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "ramps-plain",
+   "text": "Six of the handed-on flights show no lines across the climb in the texture map and stay plain floor, as ramps: (667-691,1050-1126), (1498-1523,1050-1126), (1024-1049,781-794), (1127-1152,1382-1395) and the two piers. All others have treads.",
+   "applies_to": {
+    "box": [
+     667,
+     1050,
+     1523,
+     1126
     ]
    },
    "for": [
@@ -96,17 +168,17 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-24"
   },
   {
-   "id": "serpentking-label-outside",
-   "text": "The game's map prints Serpentking Square across the walls and the fountain. The name is wider than the clear floor of the square, so it stands north-east of it with a leader that crosses the square's two walls.",
+   "id": "colosseum-name-only",
+   "text": "The Colosseum is not drawn. Its name, which the game map prints, points at the end of the low way that leads there; The Pit likewise, under the teahouse floor.",
    "applies_to": {
     "box": [
-     1140,
-     745,
-     1360,
-     1040
+     1330,
+     1330,
+     1870,
+     1530
     ]
    },
    "for": [
@@ -114,80 +186,44 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "low-gate-exits",
-   "text": "Bhaflau Thickets (zone 52) and Wajaom Woodlands (zone 51) are signed at the closed gates of the low passages because of the hand-placed zone markers there (F002). The data has no zone line at either gate and the game's map names neither. There is no room between the blocks, so each name stands in the empty ground to the west; its leader crosses the covered passages between the blocks. The names are filled in by compose from the zone number, so svgq cannot measure these two labels.",
-   "applies_to": {
-    "box": [
-     340,
-     892,
-     1011,
-     1284
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "corner-buildings",
-   "text": "The two gold corner buildings are rooms 564 and 563. They are drawn on the rooms' measured outlines, a little smaller than the squares of the game's map.",
-   "applies_to": {
-    "box": [
-     1146,
-     892,
-     1217,
-     1286
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-24"
   }
  ],
  "pending": [
   {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "pipeline run",
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
    "inputs": {
     "decorator.feedback.json": "cb776fc657317993a21cd32588129fb3e2e559a9",
-    "drawing.svg": "6c3aa446ef1eb59c9a853da52f82cfb53e016213",
-    "edges.geojson": "7466e98b488f8324b358ce5cf8997cff739c4c31",
+    "drawing.svg": "7b61f109fda045d6d3cdc668e2f19ff4bb4b97a2",
+    "edges.geojson": "52c7b3c1f5adc5d3a6b70e67786d7855b8bf6e65",
     "features.geojson": "a830b55dd24842b3c49c9f15b1f204f66883abdd",
-    "frame.json": "e265f248aa322d21a278b037374d2b2b744466d8",
-    "trim.json": "3f1495f55790b95a14322ac330e5e2e2b3b5889c",
-    "walkable.geojson": "8572cb68711ea17973a26c92ca092dff99e35b96"
+    "frame.json": "106ab9701c3d0e793fdaae44a3c3e8d677b89fa0",
+    "trim.json": "4099806fb269cabc88db0fa038c18d9af71fa301",
+    "walkable.geojson": "9a5ea311ac0baf80c3c8bb8252a32b74bfba2c6f"
    },
    "outputs": {
-    "decor.svg": "1c0d5c6120bac6198844ab0447960f26197a7818",
-    "labels.json": "07674fccf404807532f55cd03187d22f8f9c7789"
+    "decor.svg": "22525bd038b31e418fd6f40d0ed88e043e422af9",
+    "labels.json": "b2cfc4ca27a256f7c45ef769ea4fe39cee3e2bc3"
    }
   },
   {
-   "by": "runner",
-   "at": "2026-12-22",
-   "what": "pipeline run",
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
    "inputs": {
     "decorator.feedback.json": "cb776fc657317993a21cd32588129fb3e2e559a9",
-    "drawing.svg": "5826b7eb832e9c804e388db2b1d083b800ac5bda",
-    "edges.geojson": "7466e98b488f8324b358ce5cf8997cff739c4c31",
+    "drawing.svg": "7b61f109fda045d6d3cdc668e2f19ff4bb4b97a2",
+    "edges.geojson": "52c7b3c1f5adc5d3a6b70e67786d7855b8bf6e65",
     "features.geojson": "a830b55dd24842b3c49c9f15b1f204f66883abdd",
-    "frame.json": "e265f248aa322d21a278b037374d2b2b744466d8",
-    "trim.json": "3f1495f55790b95a14322ac330e5e2e2b3b5889c",
-    "walkable.geojson": "8572cb68711ea17973a26c92ca092dff99e35b96"
+    "frame.json": "106ab9701c3d0e793fdaae44a3c3e8d677b89fa0",
+    "trim.json": "4099806fb269cabc88db0fa038c18d9af71fa301",
+    "walkable.geojson": "9a5ea311ac0baf80c3c8bb8252a32b74bfba2c6f"
    },
    "outputs": {
-    "decor.svg": "fd50db8a7a007e6fc85c75385e272795c947a584",
-    "labels.json": "66b4fbcabb2aadb82a8f97ee04e073d903c155c1"
+    "decor.svg": "3464523d1081b22b02b8052bdc941b2a219c610d",
+    "labels.json": "b9bf670b21d017987f47fa4a59cf7345c0f6b5a0"
    }
   }
  ]
