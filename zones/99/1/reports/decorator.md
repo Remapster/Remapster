@@ -14,3 +14,8 @@ No findings and no remarks to answer. The map is an alternate of 151/1; only the
 ## Unsure
 - **The two statues** come from the original. This map's data shows none at either spot, but it may leave out figures the game places itself. Kept for the reviewer to decide.
 - **The way east to 99/2** has steps too. The original draws none, so none were added.
+
+## r1
+- No findings for this role. The floorplan changed: the tunnel is a covered way (F003), the three small chambers are straight (F004), two passages have dashed sides (F001).
+- Looked at the new preview: the tunnel's stairs still fit between its sides, the statue symbol stands clear in the straight chamber, and the exit label is untouched. Decor and labels are as in r0.
+- Still open: the two statues, F002, which waits for an editor.

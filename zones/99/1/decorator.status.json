@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,12 +20,25 @@
    "by": "coordinator",
    "at": "2026-12-25",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-25",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "51bcb5496ba9419042385b442acf122109ef0360",
+    "edges.geojson": "bca61efcd5b6044d030c442ef9b4f4e6452928c4",
+    "features.geojson": "e77786dcbc12b002f6a50bdf5534b9179aefb082",
+    "frame.json": "858b12c00bccf39824546c78fffa84a58e55c9b3",
+    "trim.json": "5405abf813d32e0ef077cc95485d2b37b8577f28",
+    "walkable.geojson": "1f4fd911b61c451456a9a253b239a59df1183589"
+   }
   }
  ],
  "handoff": [
   {
    "id": "tunnel-stairs",
-   "text": "New against the original (row 1 of the brief): the tunnel climbs in three long flights of real steps, y 1094-1144, 1157-1207 and 1221-1271, with flat landings between. The height map rises evenly over each whole flight and the 3D view shows treads also outside the six dark bands of the texture, so the flights are drawn longer than those bands. The treads are 4 px apart and stop 2 to 4 px short of the ends of each flight, because compose adds a tread of its own across a shorter gap and the landings would be lost.",
+   "text": "New against the original (row 1 of the brief): the tunnel climbs in three long flights of real steps, y 1094-1144, 1157-1207 and 1221-1271, with flat landings between. The height map rises evenly over each whole flight and the 3D view shows treads also outside the six dark bands of the texture, so the flights are drawn longer than those bands. The treads are 4 px apart and stop 2 to 4 px short of the ends of each flight, because compose adds a tread of its own across a shorter gap and the landings would be lost. The tunnel is now a covered way; the stairs stay in it, as F003 allows.",
    "applies_to": {
     "box": [
      1176,
@@ -45,7 +58,7 @@
   },
   {
    "id": "statues-not-in-data",
-   "text": "Not settled: the two statue symbols of the original, at (930, 1056) and (1056, 1124), are kept. The data of this map shows no statue at either. The first spot is plain floor between two new braziers; in the small round room a brazier stands at (1056, 1120). The geometry may leave out figures the game places itself, and the brief does not list a statue as gone, so I did not remove them. If they are known to be absent in this time, take both out.",
+   "text": "Not settled: the two statue symbols of the original, at (930, 1056) and (1056, 1124), are kept. The data of this map shows no statue at either. The first spot is plain floor between two new braziers; in the small round room a brazier stands at (1056, 1120). The geometry may leave out figures the game places itself, and the brief does not list a statue as gone, so I did not remove them. If they are known to be absent in this time, take both out. F002 now asks an editor this; until it is answered the four shapes stay.",
    "applies_to": {
     "box": [
      920,
