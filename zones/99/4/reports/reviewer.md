@@ -1,14 +1,14 @@
-# Review r0 of 99/4, Castle Oztroja [S]
+# Review r0 (loop 2) of 99/4, Castle Oztroja [S]
 
-The map matches its approved original. The only change in the drawing, two fire stands for the ring in the trap room, is right.
+F002, F003 and F004 are fixed.
 
-Raised:
-- `data`, medium: the cut leaves the arena out of this map's data. It stands in the zone's 3D view, so the drawing keeps it, but its drops have no shadow.
-- `cartographer`, low: the passage to 99/3 has dashed sides, where the original has solid ones.
+Open:
+- F001 (`data`, medium): the cut leaves the arena out of this map's data, so its drops have no shadow. It needs the editors.
+- New (`compose`, low): the light border of the one-way arrow makes the drop line and the walls beside it pale.
 
 What I am unsure of:
-- **The cut.** I saw the arena in the view of the whole zone. That its meshes are in none of the other maps is the surveyor's finding; I did not check it again. The editors decide where it belongs.
-- **The way into the arena.** That people fall through the trap door _2r8 comes from the geometry. Nobody tested it in the game.
-- **The trap floor sign.** The dungeon page (R-07) asks for plain floor and no label here. The approved original has both, so I raised nothing. If the page is to win on alternates, both maps should change.
-- **The passage.** I judged its cover from the 3D view. I do not know why compose marks it covered here and not on the original.
-- **The lamps** in the side rooms: I took from the handoffs that they hang from the ceiling, and did not look at them in 3D.
+- **The arrow's size.** At its own size it is wider than the 12 px corridor, and its head lies on bare paper past the end of the way. I accepted that, as the style guide has one size for the stencil. An editor may prefer a smaller one in narrow ways.
+- **The original and 99/2.** The original, 151/4, still has the small red triangle and the short stub at the north drop. I did not see 99/2, so I cannot say whether its side of this drop matches.
+- **The cut.** That the arena is in none of the other maps is the surveyor's finding; I did not check it again.
+- **The way into the arena.** That people fall through the trap door _2r8 comes from the geometry, not from a test in the game.
+- **The trap floor sign.** The dungeon page (R-07) asks for plain floor and no label. The approved original has both, so I raised nothing.

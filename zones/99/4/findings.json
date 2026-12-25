@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "99/4",
- "next_id": 5,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -21,6 +21,30 @@
     "whole": "Beside the original: the same ways, walls and rooms, and no road, water or building in the game map or texture that the map lacks. Two things differ outside the drawing: the arena has no shadows, and the passage at H-9 has dashed sides; both are raised. There are no exits to other zones, so no arrows or names to check. The six loose ends lint lists are the arena's ledges, the same as in the original."
    },
    "summary": "The map follows its approved original and is clear to read. The one change in the drawing, two fire stands for the ring in the trap room, is right. The arena is kept rightly, but this map's data lacks it, so it has lost the shadows at its drops; the editors need to look at the cut. The passage to 99/3 has dashed sides where the original and the game map have solid ones."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-25T06:53Z",
+   "reviewed": {
+    "decor.svg": "a1e0b1887199b046b246afc1ae884c724c5e8d4a",
+    "drawing.svg": "7abdfa25adc97c9084c5dd49d54c8ebbd1dfdd99",
+    "labels.json": "0c1a24d0a51eae9faa037ec473753e5a4d33ffcd",
+    "map.svg": "f93f904f4f26aba88469d1f7618eac6e507f8a48"
+   },
+   "coverage": {
+    "H-4": "The way past the drop now goes on with solid sides and fades out by y 556. The head of the one-way arrow lies past its end, on bare paper; it is easy to see and points the right way.",
+    "G-5": "Unchanged: ring wall and west ramps as in the original, still without shadows (F001).",
+    "H-5": "The one-way arrow crosses the drop at y 588 and its tail starts on the corridor. The sides go on past the drop. Its light border makes the drop line and the walls beside it paler. The rest is unchanged, without shadows (F001).",
+    "G-6": "Unchanged: ring wall, west bridge and nests as in the original. The free ledge ends lint lists are the original's. Still no shadows at the drops (F001).",
+    "H-6": "Unchanged: platform, bridges, spurs, channels and nests fit the zone view; no shadows at the drops (F001). The free ends of ledge-1 are the original's.",
+    "G-7": "Unchanged: the north-west room fits texture and game map; _kr5 lies in the middle of the room, no wall needs an opening.",
+    "H-7": "Unchanged: the two fire stands are right, the openings at _2r7, _2rx, _kr6 and _kr7 are clear, and _2r8 is the trap door in the floor. _kr4 lies in the middle of the north-east room. The Trap Floor label is clear of all lines.",
+    "G-8": "Unchanged: hall and south-west room fit texture and game map; _kr3 lies in the middle of the room, no wall needs an opening.",
+    "H-8": "Unchanged: the cross hall is open to all its corridors and the fire stands are in place; _kr2 lies in the middle of the south-east room.",
+    "H-9": "The passage to 99/3 is open, with solid sides that fade out as in the original and on the game map. The corridor is unchanged."
+   },
+   "summary": "The three fixes hold: the passage to 99/3 has solid sides again, the north drop has the one-way arrow, and the way past it goes on and fades. The arena is still without shadows, because this map's data lacks it; that is for the editors. New is one blemish: the arrow's light border makes the lines under it pale."
   }
  ],
  "findings": [
@@ -48,6 +72,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Nothing changed: the data of this map still has no arena, so the ramps and the ground under the terrace have no shadow. It waits for the editors' decision on the cut."
     }
    ]
   },
@@ -66,7 +97,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The passage to 99/3 has dashed sides, the original solid ones",
@@ -88,6 +119,13 @@
      "changed": [
       "floor-17"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The sides of the passage are solid now and fade out, as in the original and on the game map."
     }
    ]
   },
@@ -118,6 +156,13 @@
       "drop-arrow",
       "drop-line"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The stencil crosses the edge at (992, 588) and points north, with its tail on the corridor. Its head lies past the faded end of the way and the tail touches the east wall, because the corridor is only 12 px wide. That is fine: a stencil keeps its own size, and the direction is clear."
     }
    ],
    "role": "decorator",
@@ -135,7 +180,7 @@
    "category": "design",
    "title": "The drop to 99/2 has a small red triangle, not the one-way arrow",
    "text": "The one-way drop at the north end, down to the passage of 99/2, is marked by a red bar and a triangle about 6 px wide. It is hard to see and is not the sign the style guide has for this. Right: the stencil rm-one-way across the edge at (992, 588), turned to point north, its tail on the corridor and its head on the lower ground (E-09).",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F004",
@@ -163,6 +208,13 @@
      "changed": [
       "floor-2"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The way goes on 32 px from y 588 to y 556 with solid sides that fade out. The 3D view of the zone shows the corridor going on north there and then turning east."
     }
    ],
    "role": "cartographer",
@@ -180,7 +232,37 @@
    "category": "design",
    "title": "The way on past the north drop is a pale stub without walls",
    "text": "Below the drop the floor in context is only 12 px long, without walls or fade, as on 99/2. Right: at least 32 px north from y 588 with its sides going on and fading (E-02). It is the corridor that 99/2 draws at (992, 766).",
-   "status": "open"
+   "status": "fixed"
+  },
+  {
+   "id": "F005",
+   "role": "compose",
+   "cell": "H-5/b1",
+   "box": [
+    984,
+    560,
+    1000,
+    628
+   ],
+   "ids": [
+    "drop-arrow"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The one-way arrow's light border makes the drop line and walls pale",
+   "text": "The soft light border of the stencil rm-one-way lies over the lines as well as the floor. At (992, 588) the drop line ledge-4 is grey-brown instead of dark, and so are parts of both corridor walls between about y 560 and y 628, so they look worn away beside the arrow. A halo is to lighten the fills and no line (L-06). Right: the border lies under the walls and ledges and the red arrow stays on top, so that the lines keep their full strength right up to it. The arrow's place and size are fine.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
