@@ -279,6 +279,16 @@ class Composed(Base):
                                                           'and `mapgen compose 900`'])
             self.assertTrue(R.composed(self.b))       # said, and no reason to run the map again
 
+    def test_a_map_in_the_colours_of_another_theme(self):
+        place = types.SimpleNamespace(bundle=self.b, base=self.root, key='900',
+                                      show=lambda p: os.path.relpath(p, self.root).replace(os.sep, '/'))
+        with mock.patch.object(XR.paper, 'theme_of', return_value='escha'):
+            self.assertEqual(XR.map_late(place, self.m), ['its colours are those of the theme default, zones/world.json has escha; '
+                                                          'run `mapgen compose 900`'])
+            with open(self.m, 'a', encoding='utf-8') as fh:
+                fh.write('<rm:mapgen map="900/0" theme="escha"/>')
+            self.assertEqual([w for w in XR.map_late(place, self.m) if 'theme' in w], [])
+
 
 class Replays(Base):
     """ximap's OUT OF DATE on the trim.json replay and the game map."""

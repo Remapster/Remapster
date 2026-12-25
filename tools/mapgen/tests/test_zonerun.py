@@ -514,7 +514,7 @@ class Texts(Zone):
     def test_one_map_of_a_zone_that_is_not_cut_has_it_cut_first(self):
         b = self.map(1)
         with mock.patch.object(ZR, 'cut', return_value='cut') as cut, \
-                mock.patch('subprocess.run', return_value=mock.Mock(returncode=0)):
+                mock.patch('subprocess.run', return_value=mock.Mock(returncode=0, stdout='')):
             U.run_setup(b, [], self.root)
             open(os.path.join(os.path.dirname(b.cache), 'geometry.json'), 'w').close()
             U.run_setup(b, [], self.root)

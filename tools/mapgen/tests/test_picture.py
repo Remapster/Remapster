@@ -6,7 +6,7 @@ import unittest
 
 from PIL import Image
 
-from tools.mapgen import picture
+from tools.mapgen import paper, picture
 from tools.mapgen.bundle import Bundle
 
 SVG = ('<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 512 512">'
@@ -42,8 +42,13 @@ class Pictures(unittest.TestCase):
             os.makedirs(b.zone)
             with self.assertRaises(SystemExit):
                 picture.build(b)
+            links = ''
+            os.makedirs(os.path.join(d, paper.FOLDER))
+            for (i, mode, file), colour in zip(paper.files('default'), ('white', 'black')):      # a sheet that changes nothing
+                Image.new('RGB', (8, 8), colour).save(os.path.join(d, file))
+                links += f'<image id="{i}" width="512" height="512" href="{paper.UP + file}" style="mix-blend-mode:{mode}"/>'
             with open(os.path.join(b.zone, 'map.svg'), 'w') as fh:
-                fh.write(SVG)
+                fh.write(SVG.replace('</svg>', f'<g id="texture">{links}</g></svg>'))
             path = picture.build(b)
             self.assertEqual(os.path.relpath(path, d).replace(os.sep, '/'), 'zones/900/2/renders/map.webp')
             self.assertEqual(os.listdir(os.path.dirname(path)), ['map.webp'])
@@ -52,8 +57,9 @@ class Pictures(unittest.TestCase):
         self.assertEqual(img.size, (2048, round(2048 * 66 / 116)))           # the longer side
         k = 2048 / 116
         at = lambda u, v: img.getpixel((int((u - 92) * k), int((v - 92) * k)))
-        self.assertEqual((at(105, 105), at(155, 140), at(95, 95)), ((0, 0, 0), (255, 0, 0), (0, 255, 0)))
-        self.assertEqual(img.getpixel((2047, img.height - 1)), (0, 255, 0))    # no white edge
+        for got, want in ((at(105, 105), (0, 0, 0)), (at(155, 140), (255, 0, 0)), (at(95, 95), (0, 255, 0)),
+                          (img.getpixel((2047, img.height - 1)), (0, 255, 0))):          # the last: no white edge
+            self.assertLess(max(abs(a - b) for a, b in zip(got, want)), 12, (got, want))          # the WebP is not lossless
 
 
 if __name__ == '__main__':

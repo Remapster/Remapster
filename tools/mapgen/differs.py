@@ -1,0 +1,333 @@
+"""Where the game's data of an alternate and of its original differ (SPEC 46): the places its roles work on. Our own code.
+
+Setup writes them to the cache folder (geometry/differences.json) and the brief lists them (`brief_lines`). `changes` holds the
+map against them: what is drawn otherwise than on the original, and at which of the places. The reviewer gets that as changes.md,
+and the pull request lists it. All in px of the 2048 px map:
+
+    {"original": "104/0", "places": [{"cell": "I-12", "box": [x0, y0, x1, y1], "ground": ["gone"], "new": ["gate_a", ...],
+                                      "gone": ["guard_house", ...], "exits": []}, ...], "plants": 0.41}
+
+Points about 1 yalm apart on the two zones' geometry are compared. One without a counterpart within SAME yalms is a difference:
+- ground: where one map has floor people walk and the other has none (walkable.geojson), and the collision agrees: the floor
+  itself is not there, or something solid stands on it, such as the rocks that close a valley on 104/0 and not on 82/0.
+  Of the original only the floor its drawing shows, for its flood may run over cliff tops outside the walls;
+- things: visible objects 0.5 to 10 yalms over the floor. Not the plants (the game's names for them begin with `_`): they
+  stand elsewhere everywhere in some zones, so only the share of them that is the same is given;
+- exits: an exit to another zone that only one side has.
+What is close together is one place, the largest first. What stands past an exit is not compared: the floor people walk ends there.
+"""
+import collections
+import json
+import os
+import tempfile
+
+import numpy as np
+import shapely
+
+from . import alternate
+from . import zonecut
+from .agent import svgq
+from .bundle import polygons
+from .collision import own
+from .frame import project
+from .layout import PX, SIZE
+from .params import DEFAULTS, floor_cos
+
+FILE = ('geometry', 'differences.json')
+WALKED = ('walkable', 'interior', 'water')
+SAME = 2.0                   # yalms: a point this near one of the other side is no difference
+NEAR = 5.0                   # yalms beside the floor
+SQUARE = 4                   # px: the squares places are made of
+FEW, SMALL = 4, 3            # points in a square that make it count, squares that make a place
+EXIT = 24                    # px: two exits this near are the same one
+HUGE = 600                   # yalms: the sky and the sea around are no things
+BESIDE = 24                  # px beside a place or an exit where a change still belongs to it
+STILL = 0.75                 # px: a line that moved less did not change
+MD = 'changes.md'
+
+
+def _thin(tri, step=1.0):
+    """(points about `step` apart on triangles, the triangle of each)."""
+    p, t = zonecut.samples(tri.astype(float), step)
+    q = np.round(p / step).astype(np.int64) + (1 << 19)
+    i = np.unique((q[:, 0] << 40) | (q[:, 1] << 20) | q[:, 2], return_index=True)[1]
+    return p[i], t[i]
+
+
+def _side(bundle, client):
+    """What is compared of one zone: {solid, floor, things, names, plants}, points in the world."""
+    placed, _ = zonecut.scene(bundle, client)
+    solid = zonecut.collision(bundle, client)
+    mine = own(solid, bundle.frame())
+    solid = {k: solid[k][mine] for k in ('a', 'b', 'c', 'normal')}
+    p, t = _thin(np.stack([solid[k] for k in 'abc'], 1))
+    out = {'solid': p, 'floor': p[(solid['normal'][:, 2] >= floor_cos(DEFAULTS))[t]]}
+    placed = [q for q in placed if len(q.tri) and np.ptp(q.xnh[:, :2], axis=0).max() < HUGE]
+    for kind, some in (('things', [q for q in placed if not q.alpha_test]), ('plants', [q for q in placed if q.alpha_test])):
+        if not some:
+            out[kind], of = np.zeros((0, 3)), np.zeros(0, int)
+        else:
+            out[kind], t = _thin(np.concatenate([q.xnh[q.tri] for q in some]), 1.0 if kind == 'things' else 3.0)
+            of = np.repeat(np.arange(len(some)), [len(q.tri) for q in some])[t]
+        if kind == 'things':
+            out['names'] = np.array([q.mesh for q in some] or [''])[of]
+    return out
+
+
+def _mask(areas):
+    """Areas in map units as a mask of the sheet."""
+    from PIL import Image, ImageDraw
+    im = Image.new('1', (SIZE, SIZE))
+    draw = ImageDraw.Draw(im)
+    for area in areas:
+        for g in polygons(area):
+            draw.polygon([(PX * x, PX * y) for x, y in g.exterior.coords], fill=1)
+            for hole in g.interiors:
+                draw.polygon([(PX * x, PX * y) for x, y in hole.coords], fill=0)
+    return np.asarray(im)
+
+
+def _ground(bundle, *kinds):
+    return _mask(f['geometry'] for f in bundle.read_features('geometry', 'walkable.geojson') if f['properties']['kind'] in kinds)
+
+
+def _exits(bundle):
+    """[(x, y)] in px of the ways out to other zones."""
+    return [(PX * f['geometry'].centroid.x, PX * f['geometry'].centroid.y) for f in bundle.read_features('geometry', 'features.geojson')
+            if f['properties']['kind'] == 'zone_line' and f['properties'].get('dest_zone')]
+
+
+def lone_exits(bundle, of):
+    """[(new or gone, x, y)] of the exits that only one of the two maps has."""
+    a, b = _exits(bundle), _exits(of)
+    far = lambda p, other: all(np.hypot(p[0] - q[0], p[1] - q[1]) > EXIT for q in other)
+    return [('new', *p) for p in a if far(p, b)] + [('gone', *p) for p in b if far(p, a)]
+
+
+def compare(bundle, of, client=None):
+    """{places, plants} of the alternate `bundle` against its original (both Bundles)."""
+    from scipy import ndimage as N
+    from scipy.spatial import cKDTree
+    from .compose import Drawing
+    from .criteria import grid_ref
+    frame, n = bundle.frame(), SIZE // SQUARE
+    sides = {'new': _side(bundle, client), 'gone': _side(of, client)}
+    walked = {'new': _ground(bundle, *WALKED), 'gone': _ground(of, *WALKED)}
+    ground = {k: walked[k] | _ground(b, 'unreached') for k, b in (('new', bundle), ('gone', of))}
+    walked['gone'] = walked['gone'] & _mask(Drawing(os.path.join(of.zone, 'drawing.svg'), of.repo).floors.values())
+    other = {'new': 'gone', 'gone': 'new'}
+
+    def squares(p):
+        """(row and column of each point's square, whether it is on the sheet)."""
+        u, v = project(frame, p[:, 0], p[:, 1])
+        at = np.floor(np.stack([v, u], 1) * PX / SQUARE).astype(int)
+        return at, ((at >= 0) & (at < n)).all(1)
+
+    on = N.binary_dilation(walked['new'] | walked['gone'], iterations=3).reshape(n, SQUARE, n, SQUARE).any((1, 3))
+    floors = []
+    for s in sides.values():
+        at, ok = squares(s['floor'])
+        ok[ok] = on[tuple(at[ok].T)]
+        floors.append(s['floor'][ok])
+    floors = np.concatenate(floors)
+    if not len(floors):
+        raise SystemExit(f'{bundle.map}: neither it nor {of.map} has floor to compare')
+    tree = cKDTree(floors[:, :2])
+
+    def beside(p, low, high):
+        """The points this high over floor beside them."""
+        d, j = tree.query(p[:, :2], k=6, distance_upper_bound=NEAR, workers=4)
+        with np.errstate(invalid='ignore'):
+            h = p[:, 2:] - np.append(floors[:, 2], np.nan)[j]
+            return ((h > low) & (h < high)).any(1)
+
+    def lone_points(p, there, low, high):
+        """(which points are this high over the floor and have no counterpart, their squares, the squares with enough of them)."""
+        keep = beside(p, low, high)
+        if len(there):
+            keep[keep] = cKDTree(there).query(p[keep], distance_upper_bound=SAME, workers=4)[0] > SAME
+        at, ok = squares(p[keep])
+        count = np.zeros((n, n), int)
+        np.add.at(count, tuple(at[ok].T), 1)
+        keep[keep] = ok
+        return keep, at[ok], count >= FEW
+
+    found, hit = [], np.zeros((n, n), bool)
+    for what, low, high, against in (('floor', -3, 3, 'solid'), ('things', .5, 10, 'things')):
+        for sign, s in sides.items():
+            keep, at, some = lone_points(s[what], sides[other[sign]][against], low, high)
+            if what == 'floor':                   # also floor that something solid closes on the other map, whatever it looks like
+                some |= lone_points(sides[other[sign]]['solid'], s['solid'], .5, 10)[2]
+                lone = N.binary_opening(walked[sign] & ~ground[other[sign]]).reshape(n, SQUARE, n, SQUARE).sum((1, 3)) >= FEW
+                some = N.binary_dilation(some) & lone
+            found.append((what, sign, some, at, s['names'][keep] if what == 'things' else None))
+            hit |= some
+    exits = [(sign, x, y) for sign, x, y in lone_exits(bundle, of)]
+    label, _ = N.label(N.binary_dilation(hit, np.ones((3, 3)), iterations=2))
+    places = []
+    for k, _ in enumerate(N.find_objects(label), 1):
+        here = hit & (label == k)
+        if here.sum() < SMALL:
+            continue
+        ys, xs = np.nonzero(here)
+        row = {'box': [int(v) for v in (xs.min() * SQUARE, ys.min() * SQUARE, (xs.max() + 1) * SQUARE, (ys.max() + 1) * SQUARE)],
+               'squares': int(here.sum()), 'ground': [], 'new': [], 'gone': [], 'exits': []}
+        for what, sign, some, at, names in found:
+            if (some & here).sum() < SMALL:
+                continue
+            if what == 'floor':
+                row['ground'].append(sign)
+            else:
+                row[sign] = [m for m, _ in collections.Counter(names[label[tuple(at.T)] == k].tolist()).most_common(3)]
+        places.append(row)
+    for sign, x, y in exits:
+        places.append({'box': [int(x) - EXIT, int(y) - EXIT, int(x) + EXIT, int(y) + EXIT], 'squares': 0, 'ground': [], 'new': [],
+                       'gone': [], 'exits': [sign]})
+    for p in places:
+        b = p['box']
+        p['cell'] = grid_ref((b[0] + b[2]) / 2 / PX, (b[1] + b[3]) / 2 / PX)
+    a, b = (s['plants'][beside(s['plants'], .5, 10)] for s in sides.values())
+    share = float((cKDTree(b).query(a, distance_upper_bound=2 * SAME, workers=4)[0] <= 2 * SAME).mean()) if len(a) and len(b) else None
+    return {'original': of.map, 'places': sorted(places, key=lambda p: (-p['squares'], p['box'])),
+            'plants': None if share is None else round(share, 2)}
+
+
+def build(bundle, of, client=None):
+    doc = compare(bundle, of, client)
+    bundle.write_json(doc, *FILE)
+    return doc
+
+
+def read(bundle):
+    """What setup found, or None: no alternate, or no setup of it on this computer."""
+    return bundle.read_json(*FILE) if bundle.exists(*FILE) else None
+
+
+# ---- the list, for the roles ----------------------------------------------------------------------------------------------
+
+def _box(b):
+    return f'({b[0]}, {b[1]}) to ({b[2]}, {b[3]})'
+
+
+def _told(p):
+    """What the game has otherwise at a place."""
+    out = [f'{sign} ground' for sign in p['ground']] + [f'{sign} exit' for sign in p['exits']]
+    return '; '.join(out + [f'{sign}: {", ".join(f"`{n}`" for n in p[sign])}' for sign in ('new', 'gone') if p[sign]])
+
+
+def brief_lines(bundle):
+    """The brief's section of an alternate; [] of any other map."""
+    doc = read(bundle)
+    if not doc or not alternate.is_one(bundle):
+        return []
+    of, share = doc['original'], doc['plants']
+    out = ['', '## What differs from the original', '',
+           f'This map is an alternate of {of}, its original: the same place in another time or state. The original is finished and '
+           f'approved, and your files began as a copy of its files. **Change only what the table lists, and the exits. Everything '
+           'else is finished and approved.** If you see a change of the game that the table lacks, make it and say so in your '
+           'handoff.', '',
+           'mg compared the geometry of the two zones; the names are the game\'s own for its objects. A place is only one where the '
+           'game differs. Whether the map shows that is for you to judge: a crate or a fence too small to draw changes nothing. Say '
+           'in your handoff why a place with new or gone ground stays as it was. The numbers stay the same through the run.', '',
+           '| # | cell | box (px) | what differs in the game |', '|---|---|---|---|']
+    out += [f'| {n} | {p["cell"]} | {_box(p["box"])} | {_told(p)} |' for n, p in enumerate(doc['places'], 1)] or ['| | | | nothing |']
+    if share is not None:
+        out += ['', f'Plants are not in the table: {round(100 * share)} % of them stand where the original has them. The drawn trees '
+                    'stay, unless the game map shows them elsewhere.']
+    return out + ['', 'The traced wall lines are this map\'s own, so they can have other ids than the same walls in the drawing. The '
+                      'drawn walls keep the ids they have: `svgq diff --traced` compares by place.']
+
+
+# ---- the changes, against the list -----------------------------------------------------------------------------------------
+
+def _ink(x):
+    return shapely.union_all(x.lines) if x.lines else x.geom
+
+
+def _look(x):
+    """How an element is drawn, but for its shape and its name. A symbol's shape is only its box, so how it is turned counts."""
+    shape = svgq.SHAPE - {'transform'} if x.tag == 'use' else svgq.SHAPE
+    return x.layer, tuple(sorted((k, v) for k, v in x.el.attrib.items() if k not in shape and k != 'id'))
+
+
+def _inks(items):
+    """{look: (all lines, all areas) drawn so}."""
+    out = collections.defaultdict(list)
+    for x in items:
+        out[_look(x)].append((_ink(x), x.area))
+    return {k: [shapely.union_all(g).buffer(STILL) for g in zip(*v)] for k, v in out.items()}
+
+
+def _moved(a, b, was, now):
+    """What of an element (svgq's Item before and after, None: not there) the other drawing does not have, by `_inks`. By place, not
+    by id: a wall cut in two at a gate is new at the gate alone."""
+    none = shapely.Point(), shapely.Point()
+    part = shapely.union_all([mine.difference(other) for x, there in ((a, now), (b, was)) if x is not None
+                              for mine, other in zip((_ink(x), x.area), there.get(_look(x), none))])
+    same = a is not None and b is not None and _look(a) == _look(b) and _ink(a).equals_exact(_ink(b), .01, normalize=True)
+    return _ink(b) if same else part              # the same: only its group is another
+
+
+def changes(bundle):
+    """([{what: new, gone or changed; file, id, layer, cell, box, places: [numbers of the brief's table], beside: the box of what
+    lies at none of them nor at an exit, or None}], [numbers of the places nothing changed at])."""
+    from .criteria import grid_ref
+    of, head, _, _ = alternate.read(os.path.join(bundle.zone, alternate.PATCH))
+    alternate.ready(bundle)
+    places = [shapely.box(*p['box']).buffer(BESIDE) for p in (read(bundle) or {'places': []})['places']]
+    listed = shapely.union_all([*places, *(shapely.Point(p).buffer(EXIT + BESIDE) for p in _exits(bundle))])
+    found = []
+
+    def add(what, name, i, layer, g):
+        b, out, at = g.bounds, g.difference(listed), g.representative_point()      # not the middle, which may lie between two spots
+        found.append({'what': what, 'file': name, 'id': i, 'layer': layer, 'box': [round(v) for v in b],
+                      'cell': grid_ref(at.x / PX, at.y / PX),
+                      'places': [n for n, p in enumerate(places, 1) if p.intersects(g)],
+                      'beside': None if out.is_empty else [round(v) for v in out.bounds]})
+    with tempfile.TemporaryDirectory() as d:
+        for name in alternate.FILES:
+            path = os.path.join(d, name)
+            with open(path, 'w', encoding='utf-8') as fh:
+                fh.write(alternate.from_git(bundle, head[name][0], name, of))
+            was, now = svgq.Doc(path), svgq.Doc(os.path.join(bundle.zone, name))
+            r = svgq.diff(was, now)
+            old, new = ({it.id: it for it in x.items if it.id} for x in (was, now))
+            inks = _inks(was.items), _inks(now.items)
+            for what, rows in (('new', r['added']), ('gone', r['removed']), ('changed', r['changed'])):
+                for x in rows:
+                    part = _moved(old.get(x['id']), new.get(x['id']), *inks)
+                    if not part.is_empty:
+                        add(what, name, x['id'], x['layer'], part)
+    data = json.loads(alternate.blob(bundle, head['labels.json'][0], 'labels.json', of))['labels']
+    with open(os.path.join(bundle.zone, 'labels.json'), encoding='utf-8') as fh:
+        old, new = ({x['id']: x for x in rows if x.get('type') != 'exit'} for rows in (data, json.load(fh)['labels']))
+    r = svgq.label_diff(list(old.values()), list(new.values()))
+    for what, ids in (('new', r['added']), ('gone', r['removed']), ('changed', [x['id'] for x in r['changed']])):
+        for i in ids:
+            add(what, 'labels.json', i, 'labels', shapely.MultiPoint([x[i]['anchor']['map'] for x in (old, new) if i in x]))
+    return found, [n for n in range(1, len(places) + 1) if not any(n in f['places'] for f in found)]
+
+
+def changes_text(bundle):
+    """changes.md: the changes by place, those at none, and the places without one."""
+    doc = read(bundle)
+    if not doc:
+        raise SystemExit(f'{bundle.map}: the list of the places where it differs is not in the cache: `mapgen setup {bundle.map}` makes it')
+    found, still = changes(bundle)
+    piece = lambda f: f'{f["what"]} `{f["id"]}` ({f["layer"]})'
+    out = [f'# What this map has otherwise than its original, {doc["original"]}', '',
+           'mg compared the drawing, the decor and the names piece by piece. The numbers are those of the table "What differs from the '
+           'original" in brief.md, which has the boxes. Exit labels are not listed, as they are always the map\'s own.', '',
+           '## At the listed places', '', '| # | cell | what differs in the game | changes |', '|---|---|---|---|']
+    out += [f'| {n} | {p["cell"]} | {_told(p)} | {"; ".join(piece(f) for f in found if n in f["places"]) or "none"} |'
+            for n, p in enumerate(doc['places'], 1)]
+    beside = [f for f in found if f['beside']]
+    out += ['', '## Elsewhere', '',
+            f'Changes, or parts of one, more than {BESIDE} px from every listed place and exit. Each needs a reason: a change of the '
+            'game that the list lacks, a remark of the editors, or a finding. One without any is a finding: it goes back to how the original has it.', '']
+    out += [f'- {piece(f)}: {f["cell"]}, the part at {_box(f["beside"])}' for f in beside] or ['None.']
+    ground = [n for n in still if doc['places'][n - 1]['ground'] or doc['places'][n - 1]['exits']]
+    out += ['', '## Places where nothing changed', '',
+            f'{len(still)} of {len(doc["places"])}. Of them these have new or gone ground, or an exit that is: '
+            f'{", ".join(map(str, ground)) or "none"}. Look whether the map should show it. The others differ only in objects, which may be too small to draw.', '']
+    return '\n'.join(out)

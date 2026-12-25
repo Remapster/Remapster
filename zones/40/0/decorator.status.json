@@ -1,0 +1,115 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "review",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "680f9ff75355cd54dbb1774122739df39c1e9034",
+    "edges.geojson": "a2819fc10d451aa59ffa408ae94fa1262e76547c",
+    "features.geojson": "72d0db7d2a071013d9c84a708e49395a7bb5cd61",
+    "frame.json": "c61ca4a5859a841c4e7bdc1780339c9ab3d3f910",
+    "trim.json": "febe111728c6d9b8240fda02ad5169e18a81d423",
+    "walkable.geojson": "1672102a1ef9e83f411ed916c371421e84b1cb8a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "d9c4118e5aa79af56293456741986967f953dbe1",
+    "edges.geojson": "a2819fc10d451aa59ffa408ae94fa1262e76547c",
+    "features.geojson": "72d0db7d2a071013d9c84a708e49395a7bb5cd61",
+    "frame.json": "c61ca4a5859a841c4e7bdc1780339c9ab3d3f910",
+    "trim.json": "febe111728c6d9b8240fda02ad5169e18a81d423",
+    "walkable.geojson": "1672102a1ef9e83f411ed916c371421e84b1cb8a"
+   }
+  }
+ ],
+ "handoff": [
+  {
+   "id": "decor-kept",
+   "text": "decor.svg and labels.json are the original's, unchanged. None of the eight places in the table of differences needs other water, landmarks, decorations or labels: places 1 to 3 are changes of floor and wall, which the drawing has; places 4 to 8 are gone exits, and labels.json has no exit label. The ways now closed at D-7, F-6 and I-9 touch no decor and no label.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "names-from-original",
+   "text": "The game map of this zone prints no place names, only the title Buburimu Peninsula. The five labels (Outpost, Mighoya Dunes, Khoonta Dunes, Kibubu Lighthouse, Gugru Blue) are kept from the original by T-03. Their notes 'gamemap: printed at' can only mean the original's game map, not this one.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "f6-new-rocks-decor",
+   "applies_to": {
+    "box": [
+     756,
+     726,
+     782,
+     750
+    ]
+   },
+   "text": "Place 3: the new rocks are the spur of the wall in the drawing, so no rock decoration is added on them. rock.15 in front of the tunnel mouth is the original's; the walkable floor has a hole there and goes round it to the mouth.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "i9-fence",
+   "applies_to": {
+    "box": [
+     1144,
+     1100,
+     1160,
+     1108
+    ]
+   },
+   "text": "Place 7: the low fence across the way at (1151, 1105) is not drawn as a decoration either. The walkable floor goes through it, it is not in the table of differences, and a line there would read as closing the way too early.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "680f9ff75355cd54dbb1774122739df39c1e9034",
+    "edges.geojson": "a2819fc10d451aa59ffa408ae94fa1262e76547c",
+    "features.geojson": "72d0db7d2a071013d9c84a708e49395a7bb5cd61",
+    "frame.json": "c61ca4a5859a841c4e7bdc1780339c9ab3d3f910",
+    "trim.json": "febe111728c6d9b8240fda02ad5169e18a81d423",
+    "walkable.geojson": "1672102a1ef9e83f411ed916c371421e84b1cb8a"
+   },
+   "outputs": {
+    "decor.svg": "be73eeb2c53421de4834ec47dc3b180c70452840",
+    "labels.json": "17e3949cf53a31b9a0523aa8b752c7e68ebd7e10"
+   }
+  }
+ ]
+}

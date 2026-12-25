@@ -6,7 +6,7 @@ import re
 
 import numpy as np
 
-from . import compose, imgio, levels
+from . import compose, imgio, levels, paper
 from . import made as MADE
 from .bundle import file_hash
 
@@ -181,7 +181,7 @@ def roles(view):
 
 # ---- where a file came from, and whether it is out of date ----------------------------------------------------------------
 
-COMPOSE_CODE = ('tools/mapgen/compose.py', 'tools/mapgen/relief.py', 'tools/mapgen/draw.py', 'assets/style/tokens.json', 'assets/style/tokens.css',
+COMPOSE_CODE = ('tools/mapgen/compose.py', 'tools/mapgen/relief.py', 'tools/mapgen/draw.py', 'tools/mapgen/paper.py', 'assets/style/tokens.json', 'assets/style/tokens.css',
                 'docs/style/tokens.json', 'docs/style/tokens.css')     # where the tokens were until 2026-12-22
 REFS_CODE = ('tools/mapgen/refs.py',)
 ROLE_OF = {'drawing.svg': 'cartographer', 'decor.svg': 'decorator', 'labels.json': 'decorator', 'trim.json': 'surveyor'}
@@ -220,6 +220,8 @@ def git_state(place, path):
 
 def made_at(place, path):
     """When a file took its present content: its commit when it is committed and unchanged, else its mtime."""
+    from .alternate import dated
+    path = dated(place.bundle, path)
     g = git_state(place, path)
     return g[1] if g else os.path.getmtime(path)
 
@@ -352,6 +354,8 @@ def map_late(place, path):
     late = levels.late(b) if in_zone else None
     if late:
         out.append(levels.late_line(place.key, late))
+    if in_zone and (was := paper.drawn(head)) != (now := paper.theme_of(b.map, b.repo)):
+        out.append(f'its colours are those of the theme {was}, zones/world.json has {now}; run `mapgen compose {place.key}`')
     if code_time(place, COMPOSE_CODE, (MADE.NEW_LOOK,), b.map.split('/')[0]) > when:
         out.append(f'made by older compose code; run `mapgen compose {place.key}`')
     return out

@@ -138,7 +138,7 @@ zones/
 
 ## 5. Image formats
 
-**Every image in `zones/` is lossless WebP**, 8 bits per channel, with a sidecar JSON. Nothing is stored lossy. Caches and previews in the work root (R0, `check` images, previews) may be PNG or NumPy files; they are not stored data. Walkability and climb checks do not use a stored image: they read the bake data (`walkable.geojson`, the Recast spans and reach in the cache) directly.
+**Every image in `zones/` is lossless WebP**, 8 bits per channel, with a sidecar JSON. Nothing is stored lossy but the picture of the finished map (section 47). Caches and previews in the work root (R0, `check` images, previews) may be PNG or NumPy files; they are not stored data. Walkability and climb checks do not use a stored image: they read the bake data (`walkable.geojson`, the Recast spans and reach in the cache) directly.
 
 - **Pictures** (texture map, game map, previews): RGB or RGBA.
 - **Height map**: one file per level, stored as RGBA with R = G = B (WebP has no grayscale) and converted back on read.
@@ -860,7 +860,7 @@ The lists are `sandbox.Role.reads` and `made`. A role is stale when it has no ru
 
 **The leak check skips `by`.** In notes and status files, and in the findings a role leaves, the leak check (`sandbox.TRACES`) reads every key and value except the `by` fields, so whoever wrote an entry can sign it. The brief prints no `by`.
 
-**The picture** (2026-12-22, `picture.py`; the review sheets in `docs/mapgen/sheets/` before). `picture <map>` writes `zones/<zone>/<id>/renders/map.webp`, the only file of that folder: `map.svg` cropped to what is drawn and written on it (all but the paper and the grid) with 8 map units around, the longer side 2048 px, lossless WebP. mg makes and commits it at the end of a run, and the map's pull request shows it (section 29). Only our own composed map goes in; texture and game maps (Square Enix renders) and the art stay in the work root, where `drawsheet` still sets them side by side for a local eye check, with a close-up of each `review` note. Since 2026-12-24 a map with the letters of the grid is not cropped (section 44).
+**The picture** (2026-12-22, `picture.py`; the review sheets in `docs/mapgen/sheets/` before). `picture <map>` writes `zones/<zone>/<id>/renders/map.webp`, the only file of that folder: `map.svg` cropped to what is drawn and written on it (all but the paper and the grid) with 8 map units around, the longer side 2048 px, WebP (lossless until 2026-12-24, since then of quality 80, with the paper sheet: section 47). mg makes and commits it at the end of a run, and the map's pull request shows it (section 29). Only our own composed map goes in; texture and game maps (Square Enix renders) and the art stay in the work root, where `drawsheet` still sets them side by side for a local eye check, with a close-up of each `review` note. Since 2026-12-24 a map with the letters of the grid is not cropped (section 44).
 
 **Settings.** The FFXI install folder comes from `--client`, else `$FFXI_DIR`, else `"ffxi_dir"` in `local.settings.json` at the repository root (git ignores it). The same file sets the work root (`workDir`) and its size budget (`workDirCapacity`), section 24. No machine path is committed. `build-recast` fetches the pinned Recast release (checksum checked) into `build/third_party/` and compiles `bake.cpp` with `$CXX`, else with `zig c++` from the pinned PyPI package `ziglang`, through uv. `mg install` also downloads a pinned librsvg and the fonts (docs/mapgen/INSTALL.md).
 
@@ -1344,6 +1344,7 @@ Added 2026-12-22, the first part of the plan for zones with several maps. It cha
 | `maps[].linked_by` | what ties the two: the `id` there, its picture's DAT, or both having one map | computed |
 | `maps[].level` | the storey of the zone the map lies on, 0 the lowest (section 43) | computed from the height maps by `mg levels` and a title's step; an editor's where `"level_by_hand": true` stands beside it |
 | `maps[].same_as`, `part_of`, `empty` | drawn once, as that map; drawn as part of that map; no geometry of its own | people |
+| `maps[].alternate_of` | nearly that map, and stored as its differences from it (section 46) | people |
 | `remapster_only` | Remapster's maps the game has no map for | computed |
 
 A tool that needs Remapster's number as a place in a list takes it from here (`zonefile.py`). A mark stops nothing: `mg run 50/1` works, `50` only means the other one.
@@ -1770,7 +1771,7 @@ Added 2026-12-24. Akaden wants the compass rose of the hand-drawn maps on the ge
 
 Then there is no compass, and `compass.json` says why.
 
-**Zones without one.** The hand-drawn maps of Promyvion, Apollyon, Walk of Echoes and the cloisters have no compass, and mapgen follows them (Akaden, 2026-12-24). `WITHOUT` in `compass.py` is the list of these zones. The step gives their maps none, and `compass.json` says why. Something under `by_hand` brings it back for a map: a place, a size, or only `"hidden": false`. Run `mg compass` after writing it, since the step finds what is left open. The cloisters' hand-drawn maps are unfinished, with no title either, so they may come off the list again. After a change of the list, run `mg compass`, `mg compose` and `mg picture` for the maps of the zone.
+**Zones without one.** The hand-drawn maps of Promyvion, Apollyon and Walk of Echoes have no compass, and mapgen follows them (Akaden, 2026-12-24). `WITHOUT` in `compass.py` is the list of these zones. The step gives their maps none, and `compass.json` says why. Something under `by_hand` brings it back for a map: a place, a size, or only `"hidden": false`. Run `mg compass` after writing it, since the step finds what is left open. The cloisters are not on the list, though their hand-drawn maps have none either: those are unfinished, and Akaden wants a compass there. After a change of the list, run `mg compass`, `mg compose` and `mg picture` for the maps of the zone.
 
 **The finished maps.** Of the 80 maps finished on 2026-12-24, 66 have it at the usual place and 14 at another one. Five of the 14 are smaller: 91/0, 116/0 and 231/0 at 80 percent, 50/0 at 70, 240/0 at 60. None is without one.
 
@@ -1785,6 +1786,73 @@ Then there is no compass, and `compass.json` says why.
 **Finished maps** get one with `mg compass <map>`, then `mg compose <map>` and `mg picture <map>`; commit `compass.json`, `map.svg` and the picture.
 
 **The addon** has a north mark of its own and can turn the map, so `compose-addon` leaves the compass out with the rest of `ornaments.gen`.
+
+## 46. Alternates: `alternate.py`, `svgpatch.py`, `differs.py`
+
+Added 2026-12-24. Jugner Forest [S] (82/0) is nearly Jugner Forest (104/0). Such a map is an alternate, and the other one its original. It is stored as its differences, as Akaden decided, so nobody draws the same walls twice.
+
+**The mark.** An editor writes `"alternate_of": "104/0"` on the map's line in `zones/82/zone.json`, then `mg run 82` as for any map. The original must be finished on `origin/master`, have files of its own, and lie on its sheet as this map does on its own (`same_sheet`). A map with the mark that has a `drawing.svg` in git stays as it is.
+
+**The files.** `alternate.patch` is a unified diff of `drawing.svg` and `decor.svg` against the original's. Its head names the git blobs of the version it was made from (`from`) and of the files it gives (`gives`). git keeps that version, so the patch always applies, also after the original changed. Nothing brings a change of the original into an alternate yet. The two built files are not in git: the folder's `.gitignore` names them. `labels.json`, `trim.json`, `title.json`, `compass.json`, `map.svg` and the data are the alternate's own, whole.
+
+**The fixed layout** (`svgpatch.layout`): one element to a line, attributes in one order, absolute coordinates with at most two decimals, and nothing of what Inkscape adds, nor comments. Ids and the drawing order stay. In the patch each point of a shape has its own line, so that a hunk shows the points that moved. A role's output gets this layout when mg takes it. No id may be used twice in an SVG, since Inkscape renames one of the two without a word: agent-out refuses that, for every map.
+
+**mg never overwrites an edit without a word** (`alternate.ready`). Every command that takes a map key calls it first, and so do compose, the title's and the compass's step, taking a role's output, and each commit of a run. The folder has `.built.patch`, not in git: a copy of the patch that the files there were last built from. By it `ready` tells an edit from an older build:
+
+| the built file | the patch | what happens |
+|---|---|---|
+| is missing, or as last built | changed or not | it is built |
+| was edited | as last built | the edit goes into the patch |
+| was edited | changed too, by a pull say | mg stops and changes nothing. `mg patch 82` keeps the edit, `mg build 82 --force` the patch; the edited file then goes to `edited-<time>/` in the run folder |
+| as last built | gone, by a change of branch | the built files go too |
+
+When `alternate.patch` is gone and git never had it, mg stops too. `mg stop` and `mg workdir` skip all this.
+
+git itself does not know of an edit in these files until mg has run once. Three things then still delete it: removing the worktree, `git clean -x`, and a checkout of a commit that has these two files in git. After an edit in Inkscape, run `mg patch 82` and commit the patch. Hashes and layout count a CRLF as LF, so git's `autocrlf` changes nothing.
+
+**The start** (`alternate.start`, in the first setup): an empty patch, the original's trim, and its names without its exits. A role with nothing to change is recorded as done:
+
+- the surveyor, when the original's trim passes the check here;
+- the cartographer too, when no ground and no exit differs;
+- the decorator too, when no object differs either and the map has no exit.
+
+A zone without zone lines, as the Dynamis ones, has nowhere for the flood of the walkable floor to start. An alternate then takes the original's (`reach.build`).
+
+**What differs** (`differs.py`). Setup compares points of the two zones, 1 yalm apart, near the floor people walk on. A place is where one has ground, an object or an exit that the other has not within 2 yalms. Ground also differs where something solid closes it on one map alone, whatever it looks like: the rocks that shut a valley on 104/0 are drawn as plants, and the first run of 82/0 had to find that way itself. Object names would not do: the two zones build the same cliff from other meshes. The brief lists the places for every role, with the rule to change only those and the exits. Plants are only counted. What stands past an exit is not compared, as the walked floor ends there: on 82/0 the list lacked 12 posts on the way to La Vaule, and the decorator found them.
+
+**The changes** (`differs.changes`) are the drawing, decor and names against the original's, piece by piece. A piece that the original has in the same place, to 0.75 px, and the same look is no change, whatever its id: a gate cuts a wall in two. Those more than 24 px from a listed place or an exit, and the places where nothing changed, go to the reviewer as `changes.md`. The pull request lists them too, and shows both maps.
+
+**The traced walls keep the ids of the alternate's own trace.** The drawing has the original's ids, and they do not all fit: 5 of 20 on 82/0, 56 of 90 on 40/0. Giving the trace the original's ids where a line lies on the same place helps little, 7 more on 82/0 and 17 on 40/0, because the drawn walls were straightened and moved. So `svgq diff --traced` compares by place, and a retrace never renames the walls of an alternate (`sandbox.remap_traced`).
+
+## 47. The paper and the themes: `paper.py`
+
+Added 2026-12-24. Akaden wants Spalose's old paper behind the generated maps, and the colours that the hand-drawn maps of [S], Dynamis, Abyssea, Escha and Walk of Echoes have.
+
+**The paper sheet** is `assets/paper/sheet.webp`, Spalose's blank map without its grid, letters, bar and outer line. It lies over everything at full strength, floors, water, title and compass too. A map times the sheet needs two pictures, since a multiplication only darkens and the sheet also has light spots: `<theme>-dark.jpg`, multiplied, and `<theme>-light.jpg`, a colour dodge. `./mgpy tools/style/paper.py` makes them from the sheet and the tokens; run it after a change of either. All maps share these files, 1.0 to 1.2 MB for each theme.
+
+**In `map.svg`** they are two links in the last layer, `texture`, which is locked in Inkscape. Inkscape and the browsers show the paper. Embedded, it would add 1.6 MB to each of 626 maps.
+
+**Flat paper for everybody else.** librsvg does not follow a link out of the SVG's folder and says nothing of it. So `map.png`, the checks, the previews and the pictures of the roles show flat paper, which is what they need: a stain could be taken for ground. The reviewers' copy of `map.svg` has no links at all (`sandbox.without_hand_work`), and a preview never gets any. `test_paper.py` holds all this fixed, with the files in reach.
+
+**The finished picture** (`mg picture`) has the paper: `paper.embed` puts the two files in place of the links. The grain makes a lossless picture 4.9 MB, so it is a WebP of quality 80 now, about 0.4 MB (Akaden).
+
+**When a file is missing,** `mg compose` and `mg run` warn (`paper_problem` in `compose.json`), and `mg picture` stops and says which. It also stops at a map composed before this.
+
+**The theme of a zone** is `"theme"` with the zone in `zones/world.json`. That file lists every zone, also those that have no `zone.json` yet. The zones are those of the old addon's `style`, and three more (Akaden): 156 is [S], 255 is Abyssea, 298 is Walk of Echoes as 279. [U] zones, Reisenjima, Legion, Provenance and Desuetia have none. An alternate (section 46) has the theme of its own zone, never the original's.
+
+**What a theme does** (`themes` in the tokens). compose draws the map in the normal colours and changes them all at the end (`paper.recolour`), so nothing else has to know of themes, and `map.svg` needs no filter:
+
+- `tint`: twelve numbers, a linear change of every colour. Measured on the margins of the old maps: [S] is 40% less colour and Escha 70% less, exactly, letters and lines included. Dynamis and Walk of Echoes are fitted to theirs. For Abyssea the paper is that of the inside of the old maps, which is less pink than the margins.
+- `ground_step`: under the tint alone the floor of an [S] map stood out about 17% less from the paper than on a normal map (CIE Lab, mean over the floors of 82/0, 85/1, 88/0 and 91/0). So the colours of the ground go so many times farther from the paper, in the same direction (Akaden chose this). The number makes the four grounds stand as far off, on average, as on a normal map. It is large for Escha (1.47) and Abyssea (1.67), and none of their maps is finished, so look again at the first one (style guide F-09). Buildings get the tint alone, and their gold comes closer to the floor: 17.8 on a normal map, 11.9 on [S], 9.8 on Abyssea, 7.9 on Escha. Look at that too.
+- What is multiplied over the map (the layers `shading` and `grid`) gets the colour that gives the same result on the changed paper.
+- Masks stay, and so does what an editor drew (`.art`, layers of their own). Drawn in Inkscape, it already has the colours one saw there.
+- `<rm:mapgen theme="...">` names the theme. A map without one has no such attribute.
+
+A veil over the [U] maps, when it is built, should take the token `paper` like everything else. If compose draws it before the colours change, it gets the paper of its theme by itself.
+
+**The addon** gets the changed colours with its files (section 41) and no paper: `compose-addon` leaves the layer `texture` out. How it could show the paper is a task of its own.
+
+**Finished maps** get both with `mg compose <map>` and `mg picture <map>`. `ximap` calls a map out of date when its zone has another theme now, or when `paper.py` or the tokens changed. It does not notice a new sheet: after `tools/style/paper.py`, run `mg picture` for every finished map.
 
 ## Review responses
 
