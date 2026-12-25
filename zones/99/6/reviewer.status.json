@@ -1,0 +1,64 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-25",
+     "reviewed": {
+      "decor.svg": "a592f30004c735fb6b95e2c5473314a84fe19125",
+      "drawing.svg": "e14598d3b852b685aabfbb7f8c0bd43f6dcfd5db",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "7e2581d63376604c7107fbc39477c32d162b8be6"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "I-7/b3",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The low way north reads as a closed pocket in the bulge"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "I-8/a1",
+       "severity": "low",
+       "category": "design",
+       "title": "The shore stops under the bridge and pokes through its edge"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-25",
+   "what": "loop 1 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
+  }
+ ]
+}

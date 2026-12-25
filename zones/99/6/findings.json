@@ -1,0 +1,88 @@
+{
+ "format": "remapster-findings/2",
+ "map": "99/6",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-25T06:43Z",
+   "reviewed": {
+    "decor.svg": "a592f30004c735fb6b95e2c5473314a84fe19125",
+    "drawing.svg": "e14598d3b852b685aabfbb7f8c0bd43f6dcfd5db",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "7e2581d63376604c7107fbc39477c32d162b8be6"
+   },
+   "coverage": {
+    "S1": "Walkway, door _2rj and chamber match the gallery texture and are open to the gallery. Door _2rz is a small object inside the chamber and needs no opening. The low way west is closed at x 960 and dashed to the garden. The bulges at the west and north walls match the data. The lamp of place 3 is too small to draw.",
+    "S2": "Deck, three spurs, tower foot and bridge match the 3D view, and the bridge is open to the gallery. The barricades of place 6 stand along the gallery's edge and block no way, so leaving them out is right. The low way north is hard to follow under the new bulge, and the shore stops under the bridge: see the findings.",
+    "whole": "Against the original only the listed places, floor-4 and the two bulges at I-8 differ. floor-4 went with the exit west, and the data has no bulges at I-8. No other way, wall, road or water is missing. The zone has no exit here and the game map prints no name, so there is no arrow or label to judge. The drops with no line that I looked at are palms, posts and things under the gallery or bridge."
+   },
+   "summary": "The new west walkway with its chamber, the tower deck with its bridge, and the closed low way west are all drawn at the right place and match the data and the 3D view. The low way north now reads as a closed pocket, because the new bulge covers it and its dashed sides do not go on to the garden. Apart from that only a small blemish at the shore under the bridge is left."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "I-7/b3",
+   "box": [
+    1102,
+    902,
+    1130,
+    940
+   ],
+   "ids": [
+    "wall-tf3baf",
+    "wall-5"
+   ],
+   "severity": "medium",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The low way north reads as a closed pocket in the bulge",
+   "text": "The new bulge wall-t00114 is right, but its solid line now closes round the low way. South of it only two dashes of wall-5 are left on the east side, and none of wall-tf3baf on the west side. Both stop short of the garden's edge, so nobody can see that the way runs on under the gallery into the garden. The original has no bulge here, so its two dashed sides still read as a pair. Right is what the low way west at H-7 has: both dashed sides go on past the bulge and end on the gallery's edge ledge-tfb2bf. Take wall-tf3baf on to that edge near (1105, 928) and wall-5 on to it near (1111, 937). Keep the bulge and the way itself.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "I-8/a1",
+   "box": [
+    1096,
+    984,
+    1106,
+    1000
+   ],
+   "ids": [
+    "wall-1",
+    "wall-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The shore stops under the bridge and pokes through its edge",
+   "text": "The bridge now lies above the pool, so the shore runs on under it, but no line shows it between (1102, 988) and (1098, 997). F-07 asks for a dashed line there. The round end of wall-1 also shows about 1 px inside the bridge, at (1102, 988). End wall-1 and wall-2 on the two edges of the bridge, at y 987 and y 997, and join them by a short dashed line in walls-hidden.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
