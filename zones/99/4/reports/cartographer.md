@@ -1,6 +1,15 @@
-# Report: 99/4 Castle Oztroja [S], round r0
+# Report: 99/4 Castle Oztroja [S], round r1
 
-There was no feedback and there were no findings. `drawing.svg` is unchanged from the original's.
+There is no feedback. Two pieces of `drawing.svg` differ from the original's, both from findings of this round.
+
+## Findings
+
+| finding | what I did |
+|---|---|
+| F002 | `floor-17`, the passage to 99/3: `data-covered="no"`. Its sides are solid again and fade out. |
+| F004 | `floor-2`, the way past the north drop: now 32 px long, y 588 to 556, with solid sides that fade out. It ends where map 2's corridor turns east. |
+
+F001, the arena missing from the cut, is for the data. The drawing keeps the arena until that is decided.
 
 ## Differences in the brief
 

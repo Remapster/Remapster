@@ -1,7 +1,31 @@
 alternate 99/4 of 151/4, layout 1
-drawing.svg   from b21a9ee510028fa6c537561326a539575e2a5c8d gives 31e2568addd3a6a3e95db789927355e0d9af3408
+drawing.svg   from b21a9ee510028fa6c537561326a539575e2a5c8d gives 7abdfa25adc97c9084c5dd49d54c8ebbd1dfdd99
 decor.svg     from 492b01e7dc8c9e30f79b4e4647879dca298bef77 gives cd8e25f0e2c235a5714b40d1f004e49fb7125d03
 labels.json   from 648646670c877fea49b5a8d24c234900fe8bf31d
+--- 151/4/drawing.svg
++++ 99/4/drawing.svg
+@@ -17,9 +17,9 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_built" fill-rule="eve
+ L986,657
+ Z
+ "/>
+-<path id="floor-2" data-layer="context" class="rm-f-floor_built" fill-rule="evenodd" d="
+-M986,576
+-L998,576
++<path id="floor-2" data-layer="context" class="rm-f-floor_built" data-covered="no" fill-rule="evenodd" d="
++M986,556
++L998,556
+ L998,588
+ L986,588
+ Z
+@@ -447,7 +447,7 @@ <path id="floor-16" data-layer="floor-L0" class="rm-f-floor_built" fill-rule="ev
+ L986,1190
+ Z
+ "/>
+-<path id="floor-17" data-layer="context" class="rm-f-floor_built" fill-rule="evenodd" d="
++<path id="floor-17" data-layer="context" class="rm-f-floor_built" data-covered="no" fill-rule="evenodd" d="
+ M1024,1178
+ L1060,1178
+ L1060,1190
 --- 151/4/decor.svg
 +++ 99/4/decor.svg
 @@ -131,7 +131,6 @@ <g id="lower-corridor" data-name="Lower Corridor">

@@ -78,6 +78,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "floor-17 now has data-covered=\"no\"; its shape is the same. In the preview the sides are solid and fade out from about x 1042, close to where the game map's fade. The zone view shows the same corridor going on east under the same ceiling.",
+     "changed": [
+      "floor-17"
+     ]
     }
    ]
   },
@@ -131,6 +141,16 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "floor-2 now runs 32 px north from the drop, from y 588 to y 556, with data-covered=\"no\". In the preview its sides go on solid and fade out. It ends where map 2's corridor turns east, so the straight piece is true to the geometry. The line at the drop (ledge-4) stays.",
+     "changed": [
+      "floor-2"
      ]
     }
    ],

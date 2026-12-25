@@ -19,17 +19,34 @@
    "by": "coordinator",
    "at": "2026-12-25",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-25",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "d51518d94be5907d2383c737cefdc48f7f380687",
+    "features.geojson": "e48510871eba89a179630114024d2993e360f54b",
+    "frame.json": "2f75352d1fd62577e3fd6ad2efaaa46bffb483b9",
+    "trim.json": "5eed39034ccd235c2270769bea13b843c83388a2",
+    "walkable.geojson": "0f30f18555969b695c283846cc16becb0e7e454e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "arena-kept",
    "meant": true,
-   "text": "The brief calls the ground at H-6 gone and this map's data has no floor there, but the arena is kept on purpose, unchanged from the original. mg view --of zone shows it standing in zone 99: ring wall, terrace, ramps, bridges, middle platform, and the corridors to the north and south, where the drawing has them. The views of maps 1, 2, 3, 5 and 6 do not show it, as the surveyor's arena-in-no-map says. So the cut most likely left it out by mistake. Please decide on the cut. If the arena is to go, remove the groups north-corridor, arena, north-terrace, west-ramp, east-ramp, middle-platform and lower-corridor, and nothing else.",
+   "text": "The brief calls the ground at H-6 gone and this map's data has no floor there, but the arena is kept on purpose, as in the original; only the way beyond the north drop is longer (F004). mg view --of zone shows it standing in zone 99: ring wall, terrace, ramps, bridges, middle platform, and the corridors to the north and south, where the drawing has them. The views of maps 1, 2, 3, 5 and 6 do not show it, as the surveyor's arena-in-no-map says. So the cut most likely left it out by mistake. Please decide on the cut. If the arena is to go, remove the groups north-corridor, arena, north-terrace, west-ramp, east-ramp, middle-platform and lower-corridor, and nothing else.",
    "applies_to": {
     "box": [
      908,
-     572,
+     552,
      1076,
      876
     ]
@@ -45,15 +62,16 @@
   },
   {
    "id": "way-to-map-2",
-   "text": "The arena's north corridor meets the end of a corridor of map 99/2 at about (992, 577). The brief lists no passage there, because this map's data lacks the arena. The line across the corridor at y 588 is meant: the zone view shows a drop there, down to map 2's corridor. How tall it is was not measured.",
+   "text": "The arena's north corridor meets the end of a corridor of map 99/2 at about (992, 577). The brief lists no passage there, because this map's data lacks the arena. The line across the corridor at y 588 is meant: the zone view shows a drop there, down to map 2's corridor. How tall it is was not measured. Since F004 the way beyond is drawn from y 588 to y 556, where map 2's corridor turns east. That leaves 32 px of floor north of the line for the head of the one-way arrow of F003.",
    "applies_to": {
     "box": [
      980,
-     572,
+     552,
      1004,
      660
     ]
    },
+   "meant": true,
    "for": [
     "surveyor",
     "decorator",
@@ -135,6 +153,21 @@
    },
    "outputs": {
     "drawing.svg": "31e2568addd3a6a3e95db789927355e0d9af3408"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "d51518d94be5907d2383c737cefdc48f7f380687",
+    "features.geojson": "e48510871eba89a179630114024d2993e360f54b",
+    "frame.json": "2f75352d1fd62577e3fd6ad2efaaa46bffb483b9",
+    "trim.json": "5eed39034ccd235c2270769bea13b843c83388a2",
+    "walkable.geojson": "0f30f18555969b695c283846cc16becb0e7e454e"
+   },
+   "outputs": {
+    "drawing.svg": "7abdfa25adc97c9084c5dd49d54c8ebbd1dfdd99"
    }
   }
  ]
