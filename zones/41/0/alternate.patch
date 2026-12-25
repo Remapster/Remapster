@@ -1,0 +1,192 @@
+alternate 41/0 of 126/0, layout 1
+drawing.svg   from f368803567a7378f64ea34480616a36ef874fe56 gives d2d8e5ab2fdbdb0971f9ceb950bcf7c235200f0e
+decor.svg     from e63f7ef63cde48570c4fe73409a0cbadc56e5ced gives cd0f773d2a1d4bfa422b837e788dc2b95692d161
+labels.json   from bf0ab1c1e4870c0e91e92171fcc1bbfdabc71e7c
+--- 126/0/drawing.svg
++++ 41/0/drawing.svg
+@@ -1,4 +1,4 @@
+-<svg xmlns="http://www.w3.org/2000/svg" height="2048" viewBox="0 0 2048 2048" width="2048">
++<svg xmlns="http://www.w3.org/2000/svg" data-tone-main="20" height="2048" viewBox="0 0 2048 2048" width="2048">
+ <defs>
+ <style id="rm-tokens">
+ .rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+@@ -21,6 +21,7 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="eve
+ L556,652
+ L563,658
+ L565,683
++L575,684
+ L583,684
+ L593,686
+ L597,697
+@@ -134,8 +135,12 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="eve
+ L1163,1346
+ L1150,1358
+ L1140,1374
++L1140,1378
+ L1142,1392
+ L1140,1408
++L1138,1427
++L1131,1427
++L1130,1418
+ L1132,1408
+ L1134,1398
+ L1132,1376
+@@ -246,10 +251,6 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="eve
+ L826,871
+ L818,852
+ L806,844
+-L806,777
+-L792,777
+-L792,759
+-L806,759
+ L806,700
+ L829,694
+ L845,691
+@@ -285,12 +286,17 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="eve
+ L596,742
+ L592,729
+ L588,695
++L575,693
+ L562,692
+ L557,688
+ L556,664
+ L541,660
+ L526,660
+ L510,660
++L476,660
++L460,656
++L462,650
++L494,653
+ Z
+ M874,918
+ L876,910
+@@ -458,8 +464,7 @@ <path id="wall-t14cca" data-layer="walls" class="rm-s-wall" d="
+ L1163,1346
+ L1150,1358
+ L1140,1374
+-L1142,1392
+-L1140,1408
++L1140,1378
+ "/>
+ <path id="wall-tbadb1" data-layer="walls" class="rm-s-wall" d="
+ M1098,1082
+@@ -503,8 +508,6 @@ <path id="wall-tbadb1" data-layer="walls" class="rm-s-wall" d="
+ L1136,1334
+ L1138,1346
+ L1132,1376
+-L1134,1398
+-L1132,1408
+ "/>
+ <path id="wall-t4e779" data-layer="walls" class="rm-s-wall" d="
+ M873,1048
+@@ -1007,21 +1010,27 @@ <path id="ledge-6" data-layer="walls" class="rm-s-wall" data-unreached="1" d="
+ "/>
+ </g>
+ <g id="west-cave" data-name="North-west Cave">
+-<path id="floor-2" data-layer="context" class="rm-f-floor_field" fill-rule="evenodd" d="
+-M510,652
++<path id="wall-15" data-layer="walls" class="rm-s-wall" data-unreached="1" d="
++M575,693
++L562,692
++L557,688
++L556,664
++L541,660
++L526,660
++L510,660
++L476,660
++L460,656
++L462,650
+ L494,653
+-L462,650
+-L460,656
+-L476,660
+-L510,660
+-Z
+-"/>
+-<path id="wall-te125b" data-layer="walls" class="rm-s-wall" d="
+-M510,652
++L510,652
+ L535,651
+ L556,652
+ L563,658
+ L565,683
++L575,684
++"/>
++<path id="wall-te125b" data-layer="walls" class="rm-s-wall" d="
++M575,684
+ L583,684
+ L593,686
+ L597,697
+@@ -1089,40 +1098,46 @@ <path id="wall-t741ad" data-layer="walls" class="rm-s-wall" d="
+ L596,742
+ L592,729
+ L588,695
+-L562,692
+-L557,688
+-L556,664
+-L541,660
+-L526,660
+-L510,660
++L575,693
++"/>
++<path id="wall-17" data-layer="walls" class="rm-s-wall" d="
++M575,684
++L573,688
++L575,693
+ "/>
+ </g>
+ <g id="south-cave" data-name="South Cave">
+-<path id="floor-3" data-layer="context" class="rm-f-floor_field" fill-rule="evenodd" d="
+-M1132,1408
++<path id="wall-18" data-layer="walls" class="rm-s-wall" data-unreached="1" d="
++M1140,1378
++L1142,1392
+ L1140,1408
+-L1140,1444
+-L1131,1444
+-Z
++L1138,1427
++L1131,1427
++L1130,1418
++L1132,1408
++L1134,1398
++L1132,1376
++"/>
++<path id="wall-20" data-layer="walls" class="rm-s-wall" d="
++M1132,1376
++L1136,1379
++L1140,1378
+ "/>
+ </g>
+ <g id="tower" data-name="Delkfutt's Tower">
+-<path id="floor-4" data-layer="context" class="rm-f-floor_built" fill-rule="evenodd" d="
+-M792,759
+-L792,777
+-L758,777
+-L758,759
+-Z
+-"/>
+-<path id="wall-t4f43b" data-layer="walls" class="rm-s-wall_built" d="
+-M806,700
+-L806,759
+-L792,759
+-"/>
+-<path id="wall-14" data-layer="walls" class="rm-s-wall_built" d="
+-M792,777
++<path id="floor-4" data-layer="floor-L0" class="rm-f-floor_built" fill-rule="evenodd" d="
++M806,759
+ L806,777
+-L806,844
++L768,777
++L768,759
++Z
++"/>
++<path id="wall-t4f43b" data-layer="walls" class="rm-s-wall_built" d="M806,700 L806,844"/>
++<path id="wall-14" data-layer="walls" class="rm-s-wall_built" data-unreached="1" d="
++M806,759
++L768,759
++L768,777
++L806,777
+ "/>
+ <path id="wall-t13484" data-layer="walls" class="rm-s-wall_built" d="
+ M821,746
