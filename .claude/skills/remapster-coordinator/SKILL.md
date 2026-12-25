@@ -79,7 +79,9 @@ A regeneration ticket is a GitHub issue, opened by a workflow, that says a finis
 3. If the command ends before the runs, `./mg wait <map>` in the map's checkout goes on.
 4. The pull request as below, from the map's checkout, one for each map. There is no draft yet, so `gh pr create`. Its text closes the ticket and shows the map before and after. First look at the ticket's comments: a change that came to `master` after the claim is not in the run. Tell the editor, who chooses between merging and another run.
 
-To take one certain ticket: `./mg q claim 9/3`, then "Run a map" (an alternate gets `./mg patch 82 --update` first, which `q next` does itself). `./mg q release 9/3` gives one back that you will not finish.
+**Opened by hand**, when an editor wants maps generated again, or drawn for the first time, though no file changed: `./mg q regen 9/3 76 --why "<the reason>"`. A zone number means all its maps. `--fresh` asks for a drawing from nothing, and `q next` then runs `./mg fresh` itself. `--all`, `--type`, `--event` and `--except` choose finished maps, and `--dry-run` shows which. When the reason is a change to mapgen itself, the skill `map-generation-changes` says which maps. A ticket that somebody has claimed gets a comment that the run under way does not have.
+
+To take one certain ticket: `./mg q claim 9/3`, then "Run a map" (an alternate gets `./mg patch 82 --update` first, and a ticket that asks for a drawing from nothing `./mg fresh`, which `q next` does itself). `./mg q release 9/3` gives one back that you will not finish.
 
 Somebody's changes by hand on `master` are kept: the run goes on from them, and mg tells the roles which they are. A `warning: not kept by itself` line is for the editor.
 
