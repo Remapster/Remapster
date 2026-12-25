@@ -9,7 +9,7 @@ import zstandard
 
 from tools.addon import kinds, pack
 from tools.addon.rules import Stop
-from tools.addon.tests.test_rules import Repo, floor, label, mark, square
+from tools.addon.tests.test_rules import Repo, label, mark, square
 
 KINDS = '[ferry]\nicon = "boat"\nlayer = "travel"\nname = "Ferry Dock"\n[hatter]\nicon = "boat"\nlayer = "shops"\nname = "Hatter"\n'
 SVG = '<svg xmlns="http://www.w3.org/2000/svg" data-format="1"/>\n'
@@ -22,8 +22,9 @@ def text(i, cls='rm-mt-exit'):
 class Pack(unittest.TestCase):
     def setUp(self):
         self.repo = Repo(self)
-        self.repo.old(7, floor(mark('zone', 400, 400, 8), mark('hatter', 40, 81), mark('chest', 44, 81), mark('ferry', 80, 120, 6)))
-        self.repo.zone(7, m1=1, m2={'part_of': '7/1'}, m3=None)
+        at = {'off': (-3, 4)}
+        self.repo.hand(7, mark('zone', 100, 100, 8, **at), mark('hatter', 10, 20.25, **at), mark('chest', 11, 20.25, **at), mark('ferry', 20, 30, 6, **at))
+        self.repo.zone(7, m1={}, m2={'part_of': '7/1'}, m3={})
         self.repo.zone(9, m1={'same_as': '7/1'})
         self.repo.drawn(7, 1, square(0, 0, 100, 100), off=(-3, 4), labels=[label('exit', 440, 400, 8)])
         self.repo.text(kinds.TABLE, KINDS)
@@ -59,6 +60,18 @@ class Pack(unittest.TestCase):
         self.assertEqual(pack.walls_near(wall, [leader], [{'label': 'agent:pit'}]), [])
         self.assertEqual(pack.walls_near(SVG, [leader], []), [])
 
+    def test_the_arrow_beside_a_name(self):
+        def arrow(x, y, tip):
+            return f'<path class="rm-m-leader" d="M{x},{y} L{tip - 4},{y}"/><path class="rm-f-label" d="M{tip},{y} L{tip - 7},{y + 2} Z"/>'
+
+        def name(i, x, y):
+            return {**text(i), 'anchor': 'start', 'lines': [{'text': 'Pit', 'x': x, 'y': y}]}
+
+        labels = [name('far', 200, 12), name('near', 60, 12), name('led', 52, 40)]
+        exits = [{'label': 'far'}, {'label': 'near'}, {'label': 'led'}, {'label': None}]
+        pack.add_arrows(arrow(20, 10, 50.5) + arrow(20, 40, 50), labels, [{'label': 'led'}], exits)
+        self.assertEqual([e.get('arrow') for e in exits], [None, [[20, 10], [50.5, 10]], None, None])
+
     def test_lines_of_a_path(self):
         self.assertEqual(pack.path_lines('M1,2L3-4 5.5,6v1H.5zm1 1l2,2a1 1 0 1 0 5 5C0 0 1 1 7,8'),
                          [[(1, 2), (3, -4), (5.5, 6), (5.5, 7), (.5, 7), (1, 2)], [(2, 3), (4, 5), (9, 10), (7, 8)]])
@@ -78,10 +91,10 @@ class Pack(unittest.TestCase):
             self.build()
 
     def test_names_of_zones(self):
-        # zone.json's first, then the old addon's comments. Nothing names 6 and 8, where the exits lead
+        # zone.json's first, then the list of zones. Nothing names 6 and 8, where the exits lead
         self.repo.zone(9, m1={'same_as': '7/1'}, name=None)
         self.repo.zone(10, name=None)
-        self.repo.text('addons/remapster/metadata/world.json', '[{ "zone": 7, }, // Other\n{ "zone": 10, }, // Dragon\'s Aery\n]')
+        self.repo.put('zones/world.json', {'regions': [{'children': [{'zone': 7, 'name': 'Other'}]}], 'other': [{'zone': 10, 'name': "Dragon's Aery"}]})
         atlas = self.repo.atlas()
         files = pack.build(atlas, os.path.join(self.repo.root, 'composed'))
         self.assertEqual(json.loads(files['index.json'])['names'], {'7': 'Z', '10': "Dragon's Aery"})
@@ -95,7 +108,7 @@ class Pack(unittest.TestCase):
                 self.build()
 
     def test_an_exit_within_a_drawing_that_two_zones_show(self):
-        self.repo.old(7, floor(mark('map_a', 4, 4, 7, 1)))
+        self.repo.hand(7, mark('map_a', 1, 1, 7, 1, off=(-3, 4)))
         with self.assertRaisesRegex(Stop, 'would leave zone 9'):
             self.build()
 

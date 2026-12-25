@@ -1,0 +1,137 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "upper",
+   "why": "the deck in the east with its rooms, and the walkways and workshops at 10 to 14 yalms in the west",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      150,
+      215,
+      259,
+      300
+     ],
+     "h": [
+      8.5,
+      21.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      259,
+      215,
+      380,
+      300
+     ],
+     "h": [
+      14,
+      21
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "towers, domes and roofs over the deck and the walkways"
+    }
+   ]
+  },
+  {
+   "name": "gallery",
+   "why": "the ring gallery at 4 to 6 yalms round the furnace, and the hall floor over the sunken room",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      150,
+      215,
+      259.5,
+      300
+     ],
+     "h": [
+      3.2,
+      8.2
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      226,
+      250,
+      240.5,
+      262
+     ],
+     "h": [
+      -1,
+      1
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the walkways and the tower over the gallery"
+    }
+   ]
+  },
+  {
+   "name": "ground",
+   "why": "the guild halls at -2 yalms under the gallery, and the sunken room at -8",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      150,
+      215,
+      259.5,
+      300
+     ],
+     "h": [
+      -9,
+      3.2
+     ]
+    },
+    {
+     "source": "sub",
+     "box": [
+      150,
+      215,
+      259.5,
+      300
+     ],
+     "h": [
+      -9,
+      3.2
+     ]
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      226,
+      250,
+      240.5,
+      262
+     ],
+     "h": [
+      -1,
+      1
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the gallery, the walkways and the tower over the halls"
+    }
+   ]
+  }
+ ]
+}

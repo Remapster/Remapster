@@ -1,19 +1,22 @@
 //! The tile thread's work: reads the map pack and draws tiles, icons and text.
 #![forbid(unsafe_code)]
-use resvg::usvg::{FontdbResolver, Tree};
+use files::Files;
+use resvg::usvg::Tree;
 use rm_core::{
     draw::Pixels,
     pack::Index,
     work::{Done, LEVELS, MapId, TILE, TILE_MAP, TileKey, Wanted},
 };
 use std::{
-    collections::{BTreeMap, VecDeque},
+    collections::{BTreeMap, BTreeSet, VecDeque},
     panic::{AssertUnwindSafe, catch_unwind},
     path::PathBuf,
     sync::Arc,
+    time::Duration,
 };
 
 mod art;
+mod files;
 mod pack;
 mod svg;
 
@@ -21,16 +24,22 @@ mod svg;
 /// has to be asked before. Drawing a tile takes a few MB.
 const SPARE_MEMORY: usize = 32 << 20;
 
+#[derive(Clone)]
 pub struct Folders {
     /// The map pack.
     pub maps: PathBuf,
-    /// Our `data` folder, for `fonts` and `icons`.
+    /// Our `data` folder, with the skins and the layouts.
     pub data: PathBuf,
+    /// The players' settings. An update never touches this one.
+    pub settings: PathBuf,
 }
 
 pub struct Worker {
-    folders: Folders,
-    fonts: FontdbResolver,
+    maps: PathBuf,
+    files: Files,
+    /// Pictures that somebody was told about: there are none.
+    missing: BTreeSet<String>,
+    out: VecDeque<Done>,
     index: Option<Arc<Index>>,
     /// The version of the art that was drawn last.
     art: u32,
@@ -50,8 +59,10 @@ pub struct Worker {
 impl Worker {
     pub fn new(folders: Folders) -> Self {
         Self {
-            fonts: svg::fonts(&folders.data.join("fonts")),
-            folders,
+            maps: folders.maps,
+            files: Files::new(folders.data, folders.settings),
+            missing: BTreeSet::new(),
+            out: VecDeque::new(),
             index: None,
             art: 0,
             labels: 0,
@@ -69,20 +80,23 @@ impl Worker {
         if Vec::<u8>::new().try_reserve_exact(SPARE_MEMORY).is_err() {
             return None;
         }
+        if let Some(done) = self.out.pop_front().or_else(|| self.files.step(wanted)) {
+            return Some(done);
+        }
         let Some(index) = self.index.clone() else {
-            let index = Arc::new(guarded(|| pack::index(&self.folders.maps)).unwrap_or_default());
+            let index = Arc::new(guarded(|| pack::index(&self.maps)).unwrap_or_default());
             self.index = Some(index.clone());
             return Some(Done::Index(index));
         };
         if wanted.art.version != self.art {
             self.art = wanted.art.version;
-            return Some(art::draw(&wanted.art, &self.folders.data, &self.fonts));
+            return Some(self.drawn(art::draw(&wanted.art, &self.files.icons, &self.files.fonts)));
         }
         // A small file, and the names cannot be asked for without it.
         if wanted.data != self.data {
             self.data = wanted.data;
             if let Some(map) = wanted.data {
-                let read = file(&index, map).map(|file| guarded(|| pack::data(&self.folders.maps, file)));
+                let read = file(&index, map).map(|file| guarded(|| pack::data(&self.maps, file)));
                 return Some(Done::Data(map, Arc::new(read.and_then(Result::ok).unwrap_or_default())));
             }
         }
@@ -105,7 +119,7 @@ impl Worker {
         if wanted.labels.version != self.labels && next.is_none_or(|key| key.level > 0) {
             self.labels = wanted.labels.version;
             if self.labels != 0 {
-                return Some(art::labels(&wanted.labels, &self.folders.data, &self.fonts));
+                return Some(self.drawn(art::labels(&wanted.labels, &self.files.icons, &self.files.fonts)));
             }
         }
         let key = *next?;
@@ -123,6 +137,26 @@ impl Worker {
         }
     }
 
+    /// The last step of a session: writes the settings that are not written yet.
+    pub fn finish(&mut self, wanted: &Wanted) {
+        self.files.finish(wanted);
+    }
+
+    /// For tests: how often it looks at the files.
+    pub fn look_every(&mut self, every: Duration) {
+        self.files.look_every(every);
+    }
+
+    /// Tells once about each picture that is not there.
+    fn drawn(&mut self, (done, missing): (Done, Vec<String>)) -> Done {
+        for name in missing {
+            if self.missing.insert(name.clone()) {
+                self.out.push_back(Done::Say(format!("The skin needs a picture {name}.svg in its folder icons.")));
+            }
+        }
+        done
+    }
+
     /// Makes `map` the current one, unless it cannot be drawn.
     fn load(&mut self, index: &Index, map: MapId) -> Option<Done> {
         let Some(file) = file(index, map) else { return Some(self.bad(map)) };
@@ -130,7 +164,7 @@ impl Worker {
             // First, so that two maps are never in memory together.
             self.map = None;
             let read = guarded(|| {
-                let tree = svg::parse(&pack::svg(&self.folders.maps, file)?, "", &self.fonts)?;
+                let tree = svg::parse(&pack::svg(&self.maps, file)?, "", &self.files.fonts)?;
                 if tree.size().width() != tree.size().height() {
                     return Err("not square".into());
                 }
@@ -172,6 +206,7 @@ fn guarded<T>(work: impl FnOnce() -> Result<T, String>) -> Result<T, String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use resvg::usvg::FontdbResolver;
 
     /// How two pictures differ: the largest step of a colour, and the share of pixels with a step above 4 of 255.
     fn compare(a: impl Iterator<Item = u8>, b: impl Iterator<Item = u8>) -> (u8, f64) {

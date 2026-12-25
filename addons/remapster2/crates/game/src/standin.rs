@@ -3,7 +3,7 @@
 use crate::guard::Entry;
 use rm_core::{
     draw::{DrawList, Pixels, Tex, Upload},
-    state::{Action, Crowd, Snapshot, World},
+    state::{Action, Crowd, Name, Snapshot, World},
 };
 use std::{
     alloc::{GlobalAlloc, Layout, System},
@@ -74,12 +74,19 @@ pub fn damage(list: &mut DrawList) {
 }
 
 /// What the drawing thread got from the launcher last: visible, zone, map or -1, east, north, height, heading, menu open, the
-/// mouse or -1, and the target's index or -1.
+/// mouse or -1, the target's index or -1, then the minute, the day and the picture of the moon, or -1, and the weather or -1.
 #[unsafe(no_mangle)]
-pub extern "system" fn standin_snapshot(to: &mut [f32; 11]) {
+pub extern "system" fn standin_snapshot(to: &mut [f32; 15]) {
     *to = std::array::from_fn(|i| f32::from_bits(SNAPSHOT[i].load(SeqCst)));
 }
-static SNAPSHOT: [AtomicU32; 11] = [const { AtomicU32::new(0) }; 11];
+static SNAPSHOT: [AtomicU32; 15] = [const { AtomicU32::new(0) }; 15];
+static ME: Mutex<Name> = Mutex::new(Name([0; 24]));
+
+/// The name of the player's character, as the drawing thread got it.
+#[unsafe(no_mangle)]
+pub extern "system" fn standin_me(to: &mut [u8; 24]) {
+    *to = ME.lock().map(|me| me.0).unwrap_or_default();
+}
 static FRAMES: AtomicU32 = AtomicU32::new(0);
 
 /// How often the core was asked for a frame.
@@ -111,7 +118,13 @@ pub fn note(s: &Snapshot) {
     let [x, y] = s.mouse.unwrap_or([-1.0; 2]);
     let target = s.target.map_or(-1.0, f32::from);
     let World { east, north, height } = s.at;
-    let all = [yes(s.visible), s.zone.into(), map, east, north, height, s.heading, yes(s.menu_open), x, y, target];
+    let [minute, day, moon] = s.time.map_or([-1.0; 3], |t| [t.minute.into(), t.day.into(), t.moon.into()]);
+    let weather = s.weather.map_or(-1.0, |w| w.number() as f32);
+    let place = [yes(s.visible), s.zone.into(), map, east, north, height, s.heading, yes(s.menu_open)];
+    let all = place.into_iter().chain([x, y, target, minute, day, moon, weather]);
+    if let Ok(mut me) = ME.lock() {
+        *me = s.me;
+    }
     for (to, value) in SNAPSHOT.iter().zip(all) {
         to.store(value.to_bits(), SeqCst);
     }

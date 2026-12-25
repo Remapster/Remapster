@@ -1,15 +1,25 @@
 """The `frame` stage: map key -> client map record, bounds and parameters (SPEC.md sections 5 and 6.1)."""
+import json
 import os
+import re
 import time
 
 from tools.gatherers.dat import zone_model_file
-from tools.gatherers.maps import load_lenient
 
 from . import geopatch
 from . import params as P
 from . import zonefile
 
-ZONES_DIR = 'addons/remapster/metadata/zones'
+ZONES_DIR = 'addons/remapster/metadata/zones'      # the old addon's: the floor numbers and pictures of the hand-drawn maps
+
+
+def load_lenient(path):
+    """Remapster JSON allows // comments and trailing commas."""
+    with open(path, encoding='utf-8', errors='replace') as fh:
+        text = fh.read()
+    text = re.sub(r'//[^\n]*', '', text)
+    text = re.sub(r',(\s*[}\]])', r'\1', text)
+    return json.loads(text)
 
 
 def zone_doc(zone, repo='.'):

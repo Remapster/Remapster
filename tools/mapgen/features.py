@@ -22,6 +22,7 @@ from dataclasses import dataclass
 import numpy as np
 from shapely.geometry import Point, Polygon
 
+from tools import zonedata
 from tools.gatherers.gatherers import RidLinks
 
 from . import collision, zonefile
@@ -40,7 +41,6 @@ FRAME_MARGIN = 1.0          # map units (4 px) a label's text keeps inside the f
 TEXT_EM, TEXT_PAD = 0.6, 0.5    # font sizes a glyph, on the safe side (svgq has each letter), and a margin (map units)
 MARKER_PAIR_PX = 250      # 2048 px: a generated marker this close to a hand-placed one of its family is the same one
 ORNAMENTS = 'ornaments.json'          # in the map's folder of zones/
-GENERATED = 'addons/remapster/metadata/generated/markers'
 
 
 def ornaments_path(bundle, repo='.'):
@@ -192,14 +192,12 @@ def load_markers(frame, repo='.'):
     if not entry:
         return [], 2048
     hand = [m for m in entry.get('markers') or () if 'x' in m and 'y' in m]
-    gp = os.path.join(repo, GENERATED, f'{frame["zone"]}.json')
-    gen = []
-    if os.path.exists(gp):
-        with open(gp, encoding='utf-8') as fh:
-            maps = json.load(fh).get('maps', [])
-        if len(maps) >= frame['remapster_map']:
-            gen = maps[frame['remapster_map'] - 1].get('markers', [])
     size = entry.get('width', 2048)
+    gen = []
+    for g in zonedata.generated(frame['zone'], repo):
+        if g['map'] == frame['map_id']:
+            x, y = (round(v * size / 512) for v in project(frame, g['x'], g['y']))
+            gen.append({**g, 'x': x, 'y': y, **({'zone': g['to']['zone']} if 'to' in g else {})})
     return merge_markers(hand, gen), size
 
 

@@ -7,6 +7,7 @@
 
 mod dots;
 pub mod draw;
+mod edit;
 mod full;
 pub mod input;
 pub mod labels;
@@ -16,8 +17,12 @@ mod menu;
 mod names;
 pub mod pack;
 mod paint;
+mod panel;
+pub mod places;
+pub mod read;
+pub mod settings;
 mod sheet;
-mod skin;
+pub mod skin;
 pub mod state;
 pub mod swap;
 mod tiles;
@@ -27,61 +32,91 @@ pub mod work;
 mod zones;
 
 use dots::{Dots, Scene};
-use draw::{DrawList, Rect, Tex, Upload, WHITE};
+use draw::{Argb, DrawList, Rect, Tex, Upload, WHITE};
+use edit::Edit;
 use full::{Full, Pointer};
-use input::{Area, Button, Hits};
-use layout::Layout;
+use input::{Button, Hits};
+use layout::{Drawn, Layout};
 use marks::Marks;
 use menu::{Menu, Thing};
 use names::Names;
 use paint::{Paint, quad};
-use sheet::{Icon, Pictures, Sheet};
-use skin::Skin;
-use state::{Action, Chord, Crowd, Layers, Snapshot, ViewKind};
+use panel::{Panel, widget_name};
+use places::{Places, SIZES, Shape, Widget, ZONE_KINDS};
+use settings::Settings;
+use sheet::{Icon, Pictures, Sheet, faint, weather_name};
+use skin::{Skin, Tint, Word};
+use state::{Action, Crowd, Name, Snapshot};
 use std::{collections::BTreeSet, sync::Arc};
 use tiles::{Look, Reach, Tiles};
 use view::{View, Zoom};
-use window::{Content, Window};
-use work::{ArtRequest, Done, MapId, Wanted};
+use window::{Content, Window, note, note_half, rect};
+use work::{ArtRequest, Done, Files, Keep, MapId, Wanted};
 use zones::Floor;
 
+/// How fast the minimap fades, per second.
+const FADE: f32 = 8.0;
+
+#[derive(Default)]
 pub struct Core {
-    skin: Skin,
+    /// What the files say, but for the settings. `None`: they were not read yet, and nothing shows.
+    files: Option<Files>,
+    /// The skin of the pictures in `sheet`. That of the files may be newer, for which `art` asks.
+    skin: Arc<Skin>,
+    /// The layout with the settings over it.
+    places: Places,
+    /// Of all characters.
+    shared: Settings,
+    /// What the player changed, and which character that is.
+    own: Settings,
+    own_of: Name,
+    /// The player's character. Until its settings are there nothing shows.
+    me: Name,
+    keep: Arc<Keep>,
+    /// Something for the player to read.
+    says: Option<String>,
+
     index: Arc<pack::Index>,
     /// Maps that turned out not to be drawable.
     broken: BTreeSet<MapId>,
     floor: Floor,
     /// The minimap's.
     zoom: Zoom,
+    /// The kind of zone that it is for.
+    zoom_for: Option<usize>,
     full: Full,
-    /// The menu of a right click on the full map.
+    /// The menu of a right click on the full map, or that of the minimap's layers.
     menu: Option<Menu>,
+    panel: Option<Panel>,
+    /// The game had no menu open since the panel opened.
+    panel_free: bool,
+    edit: Option<Edit>,
     /// The last frame of the full map had tiles, and with them names and dots.
     map_drawn: bool,
-    /// The map turns with the player.
-    turns: bool,
-    locked: bool,
-    show: bool,
-    on_top: bool,
+    hidden: bool,
+    /// How strong the minimap is, and whether that is all of it.
+    strength: f32,
     clock: f64,
     /// Of the last snapshot.
     menu_open: bool,
     visible: bool,
+    number: u32,
     dots: Dots,
     marks: Marks,
-    /// Of the minimap and of the full map, as `ViewKind` counts them.
-    layers: [Layers; 2],
 
     screen: [u32; 2],
     layout: Option<Layout>,
     window: Option<Window>,
-    css: String,
     art: Arc<ArtRequest>,
+    /// The pictures of the mask and of the frame that `art` asks for, and those that are in their textures.
+    asked: [Option<Drawn>; 2],
+    drawn: [Option<Drawn>; 2],
     /// There when all pictures of `art` are uploaded or about to be.
     sheet: Option<Sheet>,
-    /// The pictures of `art` that are finished but not uploaded yet, one for each frame, and then their sheet.
+    /// The pictures of `art` that are finished but not uploaded yet, one for each frame, and then their sheet and its skin. The
+    /// last one goes first.
     art_uploads: Vec<Upload>,
-    next_sheet: Option<Sheet>,
+    next_sheet: Option<(Sheet, Arc<Skin>)>,
     names: Names,
     tiles: Tiles,
     /// The textures were lost since the last frame.
@@ -96,63 +131,32 @@ pub struct Core {
 }
 
 impl Core {
-    /// Takes the text of `data/skin.toml`. An error is one line for the chat and names the line of the file.
-    pub fn new(skin: &str) -> Result<Self, String> {
-        let skin = Skin::parse(skin)?;
-        Ok(Self {
-            index: Arc::default(),
-            broken: BTreeSet::new(),
-            floor: Floor::default(),
-            zoom: Zoom::new(skin.zoom),
-            full: Full::default(),
-            menu: None,
-            map_drawn: false,
-            turns: skin.minimap.turns,
-            locked: true,
-            show: true,
-            on_top: false,
-            clock: 0.0,
-            menu_open: false,
-            visible: false,
-            dots: Dots::default(),
-            marks: Marks::default(),
-            layers: [skin.layers.minimap, skin.layers.full],
-            screen: [0; 2],
-            layout: None,
-            window: None,
-            css: skin.css(),
-            art: Arc::default(),
-            sheet: None,
-            art_uploads: Vec::new(),
-            next_sheet: None,
-            names: Names::default(),
-            tiles: Tiles::default(),
-            lost: false,
-            received: 0,
-            told: Wanted::default(),
-            told_hits: Hits::default(),
-            hits: Hits::default(),
-            skin,
-        })
+    /// It shows nothing before `Done::Files`.
+    pub fn new() -> Self {
+        Self { strength: 1.0, ..Self::default() }
     }
 
     /// Takes what the tile thread finished.
     pub fn done(&mut self, done: Done) {
         match done {
+            Done::Files(files) => self.files(*files),
+            Done::Say(_) => {}
             Done::Index(index) => {
                 self.index = index;
                 self.broken.clear();
                 self.marks = Marks::new(&self.index);
                 // With the pictures of its markers.
-                self.ask_for_art();
+                self.ask_for_art(true);
             }
             Done::Art { version, sheet, places, mask, frame } => {
-                // An older one is for another screen size or for textures that are gone.
-                if version == self.art.version {
+                // An older one is for another screen size or another look, or for textures that are gone.
+                if let Some(files) = self.files.as_ref().filter(|_| version == self.art.version) {
                     let size = [sheet.w as f32, sheet.h as f32];
-                    self.next_sheet = Some(Sheet { tex: Tex::Sheet, size, places });
+                    self.next_sheet = Some((Sheet { tex: Tex::Sheet, size, places }, files.skin.clone()));
+                    self.art_uploads.clear();
+                    // The sheet comes last: until then the old one is used, whose pictures are elsewhere on it.
                     self.art_uploads.extend(
-                        [(Tex::Frame, frame), (Tex::Mask, mask), (Tex::Sheet, sheet)]
+                        [(Tex::Sheet, sheet), (Tex::Mask, mask), (Tex::Frame, frame)]
                             .map(|(to, pixels)| Upload { to, pixels }),
                     );
                 }
@@ -175,26 +179,180 @@ impl Core {
         self.dots.take(crowd, |id| index.zones.get(&id.zone).is_some_and(|z| z.maps.contains_key(&id.map)));
     }
 
+    /// Something in the files is new.
+    fn files(&mut self, files: Files) {
+        let first = self.files.is_none();
+        self.shared = files.shared.clone().unwrap_or(std::mem::take(&mut self.shared));
+        if let Some((who, own)) = files.own.clone() {
+            (self.own, self.own_of) = (own, who);
+            // What was open is of another character, or was changed in the file.
+            self.edit = None;
+        }
+        self.files = Some(files);
+        self.put_together();
+        if first {
+            self.ask_for_art(true);
+        }
+    }
+
+    /// The layout with the settings over it, and everything that depends on them.
+    fn put_together(&mut self) {
+        let Some(files) = &self.files else { return };
+        self.places = (*files.places).clone();
+        self.shared.apply(&mut self.places);
+        self.own.apply(&mut self.places);
+        let watched = self.own.watched.as_ref().or(self.shared.watched.as_ref());
+        self.dots.watch_only(watched.map_or(&[], |names| names));
+        self.zoom_for = None;
+        self.lay_out();
+    }
+
+    /// Finds the place of everything on this screen, and asks for its pictures when they are others.
+    fn lay_out(&mut self) {
+        self.layout = Layout::new(&self.places, &self.skin, self.screen);
+        self.window = Window::new(&self.places, &self.skin, self.screen);
+        if let Some(l) = &self.layout {
+            let minimap = Reach::Round(l.reach);
+            self.tiles.resize(minimap, self.window.as_ref().map_or(minimap, Window::reach));
+        }
+        self.ask_for_art(false);
+    }
+
+    /// The player changed something: it counts at once, and the tile thread writes it down.
+    fn change(&mut self, change: impl FnOnce(&mut Settings, &Places)) {
+        let Some(files) = self.files.as_ref().filter(|_| self.known()) else { return };
+        let before = (self.own.clone(), self.zoom_for);
+        change(&mut self.own, &self.places);
+        // What is as it would be without it is not kept, so that a file can still change it.
+        let mut under = (*files.places).clone();
+        self.shared.apply(&mut under);
+        self.own.thin_out(&self.shared, &under);
+        if self.own != before.0 {
+            self.put_together();
+            self.zoom_for = before.1;
+            self.keep(0);
+        }
+    }
+
+    fn keep(&mut self, resets: u32) {
+        self.keep = Arc::new(Keep {
+            version: self.keep.version + 1,
+            who: self.own_of,
+            own: self.own.clone(),
+            shared: self.shared.clone(),
+            resets: self.keep.resets + resets,
+            read: self.files.as_ref().map_or([0; 2], |f| f.read),
+        });
+    }
+
+    /// The settings are those of the character that plays.
+    fn known(&self) -> bool {
+        self.files.is_some() && (self.me.is_empty() || self.me == self.own_of)
+    }
+
+    /// The zoom of this kind of zone from now on.
+    fn keep_zoom(&mut self) {
+        if let Some(kind) = self.zoom_for {
+            let zoom = self.zoom.target();
+            self.change(|own, _| own.zoom[kind] = Some(zoom));
+        }
+    }
+
     pub fn act(&mut self, action: Action) {
         let in_front = self.full_visible();
         // Whatever somebody asks for closes the menu.
         let menu = self.menu.take();
         match action {
             Action::OpenMenu(at) => self.menu = self.menu_at(at),
-            Action::CloseMenu | Action::Copy(_) => {}
-            Action::Escape if menu.is_none() && !self.full.pinned() => self.full.close(),
+            Action::CloseMenu | Action::Copy(_) | Action::Nothing => {}
+            Action::Escape if menu.is_some() => {}
+            Action::Escape if self.edit.is_some() => self.edit = None,
+            Action::Escape if self.panel.is_some() => self.panel = None,
+            Action::Escape if !self.full.pinned() => self.full.close(),
             Action::Escape => {}
             Action::Details => self.menu = menu.and_then(Menu::details),
             Action::CentreOn(units) => self.full.centre_on(units),
             Action::ZoomIn | Action::ZoomOut if in_front => self.full.zoom(action == Action::ZoomIn),
-            Action::ZoomIn | Action::ZoomOut => self.zoom.step(action == Action::ZoomIn),
+            Action::ZoomIn | Action::ZoomOut => {
+                self.zoom.step(action == Action::ZoomIn);
+                self.keep_zoom();
+            }
             Action::ZoomAt { closer, at } => self.full.zoom_at(closer, at),
-            Action::ToggleRotate => self.turns = !self.turns,
-            Action::ToggleLock => self.locked = !self.locked,
-            Action::Show(show) => self.show = show,
-            Action::OnTop(on) => self.on_top = on,
+            Action::ToggleRotate => self.change(|own, now| own.turns = Some(!now.minimap.turns)),
+            Action::ToggleLock => self.change(|own, now| own.locked = Some(!now.minimap.locked)),
+            Action::Show(show) => self.hidden = !show,
+            Action::OnTop(on) => self.change(|own, _| own.over = Some(on)),
+            Action::ToggleOver => self.change(|own, now| own.over = Some(!now.minimap.over)),
+            Action::ToggleFade => self.change(|own, now| own.fades = Some(!now.minimap.fades)),
+            Action::ToggleShape => self.change(|own, now| {
+                own.shape = Some(if now.minimap.shape == Shape::Circle { Shape::Square } else { Shape::Circle });
+            }),
+            Action::Size(larger) => self.change(|own, now| {
+                let steps = now.minimap.size / 10.0;
+                let next = if larger { (steps + 0.01).floor() + 1.0 } else { (steps - 0.01).ceil() - 1.0 };
+                own.size = Some((next * 10.0).clamp(*SIZES.start(), *SIZES.end()));
+            }),
+            Action::ToggleWidget(widget) => self.change(|own, now| {
+                own.widgets[widget as usize].show = Some(now.spot(widget).is_none());
+            }),
+            Action::NextSkin(on) => self.next_name(0, on),
+            Action::NextLayout(on) => self.next_name(1, on),
+            Action::UseSkin(name) => self.use_name(0, name),
+            Action::UseLayout(name) => self.use_name(1, name),
+            Action::Reset | Action::ResetAll => {
+                if self.known() {
+                    self.own = Settings::default();
+                    if action == Action::ResetAll {
+                        self.shared = Settings::default();
+                    }
+                    self.edit = None;
+                    self.put_together();
+                    self.keep(1);
+                }
+            }
+            Action::Share => {
+                if self.known() {
+                    // Who somebody watches is their own affair.
+                    let watched = std::mem::take(&mut self.shared.watched);
+                    let own = Settings { watched: self.own.watched.take(), ..Default::default() };
+                    self.shared = Settings { watched, ..self.own.over(&self.shared) };
+                    self.own = own;
+                    self.put_together();
+                    self.keep(0);
+                }
+            }
+            Action::Settings => {
+                let open = self.panel.is_none() && self.can_show();
+                (self.panel, self.panel_free) = (open.then(Panel::default), false);
+                self.edit = None;
+            }
+            Action::Edit => {
+                let begins = self.edit.is_none() && self.can_show() && self.known();
+                self.edit = begins.then(|| Edit::new(self.own.clone()));
+                if begins {
+                    self.panel = None;
+                    self.full.close();
+                }
+            }
+            Action::Undo => {
+                if let Some(before) = self.edit.as_mut().map(|e| {
+                    e.drop();
+                    e.before.clone()
+                }) {
+                    self.change(|own, _| *own = before);
+                }
+            }
+            // The same button closes it.
+            Action::OpenLayers => {
+                let layers = self.places.layers.minimap;
+                let button = self.layout.as_ref().and_then(|l| l.items.iter().find(|i| i.widget == Widget::Layers));
+                self.menu = button.filter(|_| menu.is_none()).map(|b| Menu::of_layers(layers, rect(b.area())));
+            }
             // Nothing opens for later while everything hides.
-            Action::ToggleFull if self.can_show() => self.full.toggle(),
+            Action::ToggleFull if self.can_show() => {
+                (self.edit, self.panel) = (None, None);
+                self.full.toggle();
+            }
             Action::ToggleFull => {}
             Action::CloseFull => self.full.close(),
             Action::TogglePin => self.full.toggle_pin(),
@@ -202,26 +360,86 @@ impl Core {
             Action::Back => self.full.back(),
             Action::Go(map) => self.full.go(Some(map).filter(|m| self.can_draw(*m)), self.home()),
             Action::GoZone(zone) => self.full.go(self.first_map(zone), self.home()),
-            Action::ToggleLayer(view, layer) => self.layers[view as usize].toggle(layer),
-            Action::Watch(name, on) => self.dots.watch(name, on),
+            Action::ToggleLayer(view, layer) => self.change(|own, now| {
+                let mut shown = [now.layers.minimap, now.layers.full][view as usize];
+                shown.toggle(layer);
+                own.layers[view as usize] = Some(shown);
+            }),
+            Action::Watch(name, on) => {
+                self.dots.watch(name, on);
+                let names = self.dots.watched().to_vec();
+                self.change(|own, _| own.watched = Some(names));
+            }
             Action::Hold(hold, at) => {
-                if let Some(window) = &self.window {
+                if let (Some(edit), Some(layout)) = (&mut self.edit, &self.layout) {
+                    edit.hold(hold, at, layout, self.number);
+                } else if let Some(window) = &self.window {
                     self.full.hold(hold, at, window);
                 }
             }
             Action::Drop(at) => {
-                if let Some(window) = &self.window {
+                if self.edit.is_some() {
+                    self.drag(at, None);
+                    self.edit.iter_mut().for_each(Edit::drop);
+                } else if let Some(window) = &self.window {
                     self.full.drop(at, window);
                 }
             }
         }
     }
 
+    /// The mouse is here while something is held in the edit mode.
+    fn drag(&mut self, at: [f32; 2], number: Option<u32>) {
+        let Some((edit, layout)) = self.edit.as_ref().zip(self.layout.as_ref()) else { return };
+        if !edit.holding() {
+            return;
+        }
+        let mut own = self.own.clone();
+        if edit.drag(at, number, layout, &mut own) {
+            self.change(|to, _| *to = own);
+        }
+    }
+
+    /// The skins or the layouts that there are, and which of them it is now.
+    fn all_names(&self, which: usize) -> Option<(&[Name], Name)> {
+        let files = self.files.as_ref()?;
+        Some(([&files.skins, &files.layouts][which], files.names[which]))
+    }
+
+    fn next_name(&mut self, which: usize, on: bool) {
+        let Some((all, now)) = self.all_names(which).filter(|(all, _)| !all.is_empty()) else { return };
+        // The one that was chosen may not be there yet, so that two fast clicks go two on.
+        let now = [self.own.skin, self.own.layout][which].filter(|n| all.contains(n)).unwrap_or(now);
+        let at = all.iter().position(|n| *n == now).unwrap_or(0);
+        let next = all[(at + if on { 1 } else { all.len() - 1 }) % all.len()];
+        self.use_name(which, next);
+    }
+
+    fn use_name(&mut self, which: usize, name: Name) {
+        let Some((all, _)) = self.all_names(which) else { return };
+        let Some(name) = all.iter().find(|n| n.is(&name)).copied() else {
+            let (what, one) = [("skin", "skins"), ("layout", "layouts")][which];
+            let all: Vec<_> = all.iter().map(Name::text).collect();
+            self.says = Some(format!(
+                "There is no {what} \"{}\" in the folder {one}. There can be: {}.",
+                name.text(),
+                all.join(", ")
+            ));
+            return;
+        };
+        self.change(|own, _| *[&mut own.skin, &mut own.layout][which] = Some(name));
+    }
+
+    /// A line for the player, once.
+    pub fn says(&mut self) -> Option<String> {
+        self.says.take()
+    }
+
     /// The menu for what is here on the full map, if that shows and nothing of the window lies over it.
     fn menu_at(&self, at: [f32; 2]) -> Option<Menu> {
         let (id, view) = self.full.shown().filter(|_| self.full_visible())?;
         let window = self.window.as_ref().filter(|w| w.open_map(at))?;
-        let layers = self.layers[ViewKind::Full as usize];
+        let layers = self.places.layers.full;
         let around = |[x, y]: [f32; 2], side: f32| Rect { x: x - side / 2.0, y: y - side / 2.0, w: side, h: side };
 
         // The dots lie on top of the rest.
@@ -247,8 +465,8 @@ impl Core {
         } else {
             (Thing::Map, String::new(), around(at, 0.0), view.units(at))
         };
-        let now = menu::Now { layers, turns: self.turns, locked: self.locked };
-        Some(Menu::new(&self.skin, &now, id, thing, title, over, place))
+        let now = menu::Now { layers, turns: self.places.minimap.turns, locked: self.places.minimap.locked };
+        Some(Menu::new(&self.places.menu, &now, id, thing, title, over, place))
     }
 
     fn can_draw(&self, id: MapId) -> bool {
@@ -268,7 +486,7 @@ impl Core {
 
     /// Whether the full map has a place now, as far as the last snapshot says.
     fn can_show(&self) -> bool {
-        self.visible && self.show && self.window.is_some()
+        self.visible && !self.hidden && self.window.is_some()
     }
 
     /// Whether the full map is what shows now.
@@ -279,13 +497,12 @@ impl Core {
     /// Whether the next frame's list belongs over everything the game draws, or under its menus. The renderer asks before `frame`,
     /// with the snapshot that `frame` will get. The full map lies over all of it, but under a menu that is open.
     pub fn on_top(&self, now: &Snapshot) -> bool {
-        let full = now.visible && self.show && self.window.is_some() && self.full.visible(now.menu_open);
-        if full { !now.menu_open } else { self.on_top }
-    }
-
-    /// Opens and closes the full map. `None`: the skin names no key.
-    pub fn full_key(&self) -> Option<Chord> {
-        self.skin.full.open.map(|keys| keys.0)
+        let shows = now.visible && !self.hidden && self.known() && self.window.is_some();
+        if shows && self.full.visible(now.menu_open) {
+            return !now.menu_open;
+        }
+        let ours = self.panel.is_some() || self.edit.is_some() || self.menu.is_some();
+        self.places.minimap.over || ours && !now.menu_open
     }
 
     /// Every texture is gone: asks for all of it again.
@@ -304,28 +521,40 @@ impl Core {
 
         if screen != self.screen {
             self.screen = screen;
-            self.layout = Layout::new(&self.skin, screen);
-            self.window = Window::new(&self.skin, screen);
             self.menu = None;
-            if let Some(l) = &self.layout {
-                let minimap = Reach::Round(l.reach);
-                self.tiles.resize(minimap, self.window.as_ref().map_or(minimap, Window::reach));
-            }
-            self.ask_for_art();
+            self.edit.iter_mut().for_each(Edit::drop);
+            self.panel.iter_mut().for_each(Panel::forget);
+            self.ask_for_art(true);
         }
         if std::mem::take(&mut self.lost) {
             self.tiles.forget_places();
-            self.ask_for_art();
+            self.ask_for_art(true);
         }
         if let Some(upload) = self.art_uploads.pop() {
+            for (n, tex) in [Tex::Mask, Tex::Frame].into_iter().enumerate() {
+                if upload.to == tex {
+                    self.drawn[n] = self.asked[n];
+                }
+            }
             list.uploads.push(upload);
         }
-        if self.art_uploads.is_empty() {
-            self.sheet = self.next_sheet.take().or(self.sheet.take());
+        if self.art_uploads.is_empty()
+            && let Some((sheet, skin)) = self.next_sheet.take()
+        {
+            self.sheet = Some(sheet);
+            if skin != self.skin {
+                self.skin = skin;
+                self.lay_out();
+                self.names.draw_again();
+            }
         }
-        self.names.upload(&mut list.uploads);
+        self.names.upload(&mut list.uploads, self.places.layers.full);
 
-        (self.visible, self.menu_open) = (now.visible, now.menu_open);
+        if !now.me.is_empty() {
+            self.me = now.me;
+        }
+        let now = &Snapshot { visible: now.visible && self.known(), ..*now };
+        (self.visible, self.menu_open, self.number) = (now.visible, now.menu_open, now.number);
         self.dots.after(passed, now);
         if now.visible {
             let index = &self.index;
@@ -333,44 +562,154 @@ impl Core {
                 index.zones.get(&id.zone).is_some_and(|z| z.maps.contains_key(&id.map))
             });
         }
+        self.close_what_ended(now);
+        self.hits.opens = self.places.full.open;
         // While a menu hides it, or before it opens, the key would change nothing that can be seen.
         self.hits.toggles = self.can_show() && (!now.menu_open || self.full_visible());
         if self.full_visible() {
             self.full_map(passed, now, list);
         } else {
             self.full.hide();
-            self.menu = None;
-            if now.visible {
+            if now.visible && !self.hidden {
+                if let Some(at) = now.mouse {
+                    self.drag(at, Some(now.number));
+                }
+                let from = list.vertices.len();
                 self.minimap(passed, now, list);
+                self.fade(passed, now, &mut list.vertices[from..]);
+                self.over_minimap(now, list);
+            } else {
+                self.tiles.stop();
             }
+        }
+        self.settings_panel(now, list);
+    }
+
+    /// The menu, the panel and the edit mode end with what they are for. So nothing keeps the mouse that nobody can see.
+    fn close_what_ended(&mut self, now: &Snapshot) {
+        let (shows, full) = (now.visible && !self.hidden, self.full_visible());
+        let game_menu = now.menu_open && !self.full.pinned();
+        if !shows || game_menu || self.menu.as_ref().is_some_and(|m| m.map.is_some() != full) {
+            self.menu = None;
+        }
+        // The command for them is typed in a menu of the game, too.
+        if let Some(edit) = &mut self.edit {
+            edit.free |= !now.menu_open;
+            if !shows || full || now.menu_open && edit.free {
+                self.edit = None;
+            }
+        }
+        self.panel_free |= !now.menu_open;
+        if !shows || now.menu_open && self.panel_free {
+            self.panel = None;
         }
     }
 
+    /// Makes what was drawn of the minimap weaker while the mouse is elsewhere.
+    fn fade(&mut self, passed: f32, now: &Snapshot, drawn: &mut [draw::Vertex]) {
+        let m = &self.places.minimap;
+        let over = |l: &Layout| {
+            now.mouse.is_some_and(|at| l.map_area().has(at) || l.items.iter().any(|item| item.area().has(at)))
+        };
+        let whole = !m.fades
+            || self.edit.is_some()
+            || self.panel.is_some()
+            || self.menu.is_some()
+            || self.layout.as_ref().is_some_and(over);
+        let to = if whole { 1.0 } else { m.faded };
+        self.strength += (to - self.strength) * (1.0 - (-FADE * passed).exp());
+        if (self.strength - to).abs() < 0.004 {
+            self.strength = to;
+        }
+        if self.strength < 1.0 {
+            drawn.iter_mut().for_each(|v| v.color = faint(v.color, self.strength));
+        }
+    }
+
+    /// The colour of the paper under the minimap's tiles. As that shows through a faint tile, it goes away first.
+    fn paper(&self) -> Argb {
+        let (paper, faded) = (self.skin.colour(Tint::Paper).premultiplied(), self.places.minimap.faded);
+        let share = if self.strength < 1.0 { (self.strength - faded) / (1.0 - faded).max(0.01) } else { 1.0 };
+        faint(paper, share)
+    }
+
+    /// The name of what is under the mouse, the menu of the layers, and the edit mode.
+    fn over_minimap(&mut self, now: &Snapshot, list: &mut DrawList) {
+        let (Some(layout), Some(sheet)) = (&self.layout, &self.sheet) else { return };
+        let (scale, clip) = (layout.scale, layout.screen);
+        let mut p = Pictures { list, clip, sheet };
+        if let Some(edit) = &self.edit {
+            self.hits.buttons.clear();
+            return edit.draw(&mut p, &self.skin, layout, now.mouse, &mut self.hits);
+        }
+        if let Some(menu) = &self.menu {
+            return menu.draw(&mut p, &self.skin, scale, clip, now.mouse, &mut self.hits);
+        }
+        let mouse = now.mouse.filter(|at| self.home().is_some() && !self.panel.as_ref().is_some_and(|p| p.has(*at)));
+        let Some(item) = mouse.and_then(|at| layout.items.iter().rfind(|i| i.area().has(at))) else { return };
+        let word = match (item.widget, now.time, now.weather) {
+            (Widget::Position | Widget::Clock, ..) | (Widget::Day, None, _) | (Widget::Weather, _, None) => return,
+            (Widget::Day, Some(time), _) => Word::of_day(time.day),
+            (Widget::Weather, _, Some(weather)) => weather_name(weather),
+            (Widget::Lock, ..) if self.places.minimap.locked => Word::DoUnlock,
+            (widget, ..) => widget_name(widget),
+        };
+        let half = note_half(&p, word, scale);
+        let (edge, away) = (half[0] + 4.0 * scale, item.half[1] + half[1] + 5.0 * scale);
+        let y = item.middle[1] + if item.middle[1] > away + half[1] { -away } else { away };
+        let x = item.middle[0].min(clip.w - edge).max(edge);
+        note(&mut p, word, [x, y].map(f32::round), half, self.skin.text.size.tips * scale);
+    }
+
+    fn settings_panel(&mut self, now: &Snapshot, list: &mut DrawList) {
+        let full = self.full_visible();
+        let names = [0, 1].map(|n| self.all_names(n).map_or(Name::default(), |(_, now)| now));
+        let (Some(panel), Some(layout), Some(sheet)) = (&mut self.panel, &self.layout, &self.sheet) else { return };
+        let mut p = Pictures { list, clip: layout.screen, sheet };
+        let (screen, over) = ([layout.scale, layout.screen.w, layout.screen.h], (!full).then_some(layout.view));
+        panel.draw(&mut p, &self.skin, &self.places, names, screen, over, now.mouse, &mut self.hits);
+        self.hits.closes = true;
+    }
+
     fn minimap(&mut self, passed: f32, now: &Snapshot, list: &mut DrawList) {
+        let home = self.home();
+        if let Some(kind) = home.and_then(|id| self.index.zones.get(&id.zone)).map(|zone| {
+            // Whatever else the pack may say is taken for the open world.
+            ZONE_KINDS.iter().position(|(name, _)| *name == zone.kind).unwrap_or(1)
+        }) && self.zoom_for != Some(kind)
+        {
+            let zoom = &self.places.zoom;
+            self.zoom.limit(zoom.min, zoom.max);
+            self.zoom.jump(zoom.start[kind]);
+            self.zoom_for = Some(kind);
+        }
         let zoom = self.zoom.after(passed);
-        let (Some(layout), Some(id)) = (&self.layout, self.home()) else {
+        let paper = self.paper();
+        let (Some(layout), Some(id)) = (&self.layout, home) else {
             self.tiles.stop();
             return;
         };
-        self.names.want((id.zone, Some(id.map)), false, &self.index, layout.scale, &self.css);
+        self.names.want((id.zone, Some(id.map)), false, &self.index, layout.scale, &self.skin);
         let map = &self.index.zones[&id.zone].maps[&id.map];
-        let Some(at) = map.place(now.at).filter(|_| self.show) else { return };
+        let Some(at) = map.place(now.at) else { return };
 
-        let heading = heading(now);
-        let (turn, arrow) = if self.turns { (-heading, 0.0) } else { (0.0, heading) };
+        let (heading, m) = (heading(now), &self.places.minimap);
+        let (turn, arrow) = if m.turns { (-heading, 0.0) } else { (0.0, heading) };
         let view = View::new(at, layout.view.middle(), zoom * layout.scale, turn);
         self.tiles.look_home(look(id, &view, Reach::Round(layout.reach)), &mut list.uploads);
         // Without the mask there is no telling where the map ends.
-        let Some(sheet) = &self.sheet else { return };
+        let (Some(sheet), [Some(mask), Some(frame)]) = (&self.sheet, self.drawn.map(|d| Some(d?.over(layout.view))))
+        else {
+            return;
+        };
 
         let whole = Rect { x: 0.0, y: 0.0, w: 1.0, h: 1.0 };
         let clip = layout.view.and(layout.screen);
         // The mask itself in the paper's colour is a piece of paper of the view's shape.
-        let paper = Paint { tex: Tex::Mask, part: whole, color: self.skin.colours.paper.premultiplied(), mask: None };
-        quad(list, clip, layout.mask.corners(), paper);
-        draw_tiles(list, clip, &self.tiles, &view, Some(layout.mask));
+        quad(list, clip, mask.corners(), Paint { tex: Tex::Mask, part: whole, color: paper, mask: None });
+        draw_tiles(list, clip, &self.tiles, &view, Some(mask));
         let mut picture = Pictures { list, clip: layout.screen, sheet };
-        let layers = self.layers[ViewKind::Minimap as usize];
+        let layers = self.places.layers.minimap;
         if let Some(data) = self.names.data_of(id) {
             self.marks.see(id, data, &self.index);
         }
@@ -379,29 +718,51 @@ impl Core {
         let scene = Scene { view: &view, id, map, layers, target: now.target, height: now.at.height };
         self.dots.draw(&mut picture, &scene, |at| layout.holds(at, dot / 2.0));
         picture.icon(Icon::Arrow, view.middle, arrow, WHITE);
-        let frame = Paint { tex: Tex::Frame, part: whole, color: WHITE, mask: None };
-        quad(picture.list, layout.screen, layout.frame.corners(), frame);
-        let north = layout.north_spot(turn);
+        let paint = Paint { tex: Tex::Frame, part: whole, color: WHITE, mask: None };
+        quad(picture.list, layout.screen, frame.corners(), paint);
+        let north = layout.north.map(|size| layout.north_spot(turn, size));
         self.dots.draw_edges(&mut picture, &scene, layout, dot, north);
-        picture.icon(Icon::NorthPoint, north, turn, WHITE);
-        picture.icon(Icon::North, north, 0.0, WHITE);
-        for (does, middle) in &layout.buttons {
-            let icon = match does {
-                Action::ZoomIn => Icon::ZoomIn,
-                Action::ZoomOut => Icon::ZoomOut,
-                Action::ToggleFull => Icon::Expand,
-                _ if self.locked => Icon::Lock,
-                _ => Icon::Unlocked,
+        if let Some(north) = north {
+            picture.icon(Icon::NorthPoint, north, turn, WHITE);
+            picture.icon(Icon::North, north, 0.0, WHITE);
+        }
+        let size = self.skin.text.size.position * layout.scale;
+        for item in &layout.items {
+            let middle = item.middle;
+            let mut button = |icon: Icon, does: Action| {
+                picture.icon(icon, middle, 0.0, WHITE);
+                self.hits.buttons.push(Button { does, area: item.area() });
             };
-            picture.icon(icon, *middle, 0.0, WHITE);
-            let area = Area { middle: *middle, half: [layout.button / 2.0; 2], round: true };
-            self.hits.buttons.push(Button { does: *does, area });
+            match item.widget {
+                Widget::ZoomIn => button(Icon::ZoomIn, Action::ZoomIn),
+                Widget::ZoomOut => button(Icon::ZoomOut, Action::ZoomOut),
+                Widget::Lock => button(if m.locked { Icon::Lock } else { Icon::Unlocked }, Action::ToggleLock),
+                Widget::Full => button(Icon::Expand, Action::ToggleFull),
+                Widget::Layers => button(Icon::Layers, Action::OpenLayers),
+                Widget::Settings => button(Icon::Settings, Action::Settings),
+                Widget::North => {}
+                Widget::Position => {
+                    if let Some(cell) = zones::cell(map, now.at) {
+                        picture.icon(Icon::Pill, middle, 0.0, WHITE);
+                        picture.position(middle, size, cell);
+                    }
+                }
+                Widget::Clock => {
+                    if let Some(time) = now.time {
+                        picture.icon(Icon::Pill, middle, 0.0, WHITE);
+                        picture.clock(time, middle, size);
+                    }
+                }
+                Widget::Day => {
+                    if let Some(time) = now.time {
+                        picture.icon(Icon::Pill, middle, 0.0, WHITE);
+                        picture.day(time, middle);
+                    }
+                }
+                Widget::Weather => now.weather.into_iter().for_each(|w| picture.weather(w, middle)),
+            }
         }
-        if let (Some(middle), Some(cell)) = (layout.position, zones::cell(map, now.at)) {
-            picture.icon(Icon::Pill, middle, 0.0, WHITE);
-            picture.position(middle, self.skin.sizes.text * layout.scale, cell);
-        }
-        self.hits.ours = (!self.locked).then(|| layout.map_area());
+        self.hits.ours = (!m.locked).then(|| layout.map_area());
     }
 
     fn full_map(&mut self, passed: f32, now: &Snapshot, list: &mut DrawList) {
@@ -414,17 +775,18 @@ impl Core {
         let shown = self.full.frame(passed, window, player, pointer, there);
 
         // Another map took the place of the one that it was opened on.
-        self.menu.take_if(|menu| shown.is_none_or(|(id, _)| id != menu.map));
+        self.menu.take_if(|menu| shown.is_none_or(|(id, _)| Some(id) != menu.map));
         // While it is open nothing but the menu can be clicked.
-        let mouse = now.mouse.filter(|_| self.menu.is_none());
+        let mouse =
+            now.mouse.filter(|at| self.menu.is_none() && !self.panel.as_ref().is_some_and(|panel| panel.has(*at)));
 
         let subject = shown.map_or((now.zone, None), |(id, _)| (id.zone, Some(id.map)));
-        self.names.want(subject, true, &self.index, window.scale, &self.css);
+        self.names.want(subject, true, &self.index, window.scale, &self.skin);
         match &shown {
             Some((id, view)) => self.tiles.look(look(*id, view, window.reach()), &mut list.uploads),
             None => self.tiles.stop(),
         }
-        let layers = self.layers[ViewKind::Full as usize];
+        let layers = self.places.layers.full;
         self.names.labels.show(layers);
         self.map_drawn = false;
         let Some(sheet) = &self.sheet else { return };
@@ -467,7 +829,7 @@ impl Core {
             self.names.labels.draw_tip(list, view, window.map, mouse);
         }
         let (start, clip) = window.title();
-        self.names.draw(list, subject, start, clip, window.scale);
+        self.names.draw(list, subject, start, clip, [window.scale, window.second()]);
         if let Some(menu) = &self.menu {
             let mut picture = Pictures { list, clip: window.all, sheet };
             menu.draw(&mut picture, &self.skin, window.scale, window.all, now.mouse, &mut self.hits);
@@ -484,6 +846,8 @@ impl Core {
             && told.map == map
             && told.tiles == self.tiles.wanted
             && told.received == self.received
+            && told.me == self.me
+            && told.keep.version == self.keep.version
         {
             return None;
         }
@@ -491,6 +855,8 @@ impl Core {
             art: self.art.clone(),
             labels: self.names.request.clone(),
             map,
+            me: self.me,
+            keep: self.keep.clone(),
             data,
             tiles: self.tiles.wanted.clone(),
             received: self.received,
@@ -509,14 +875,29 @@ impl Core {
         changed
     }
 
-    /// The pictures for this layout are not there: a new version of the request, so that the tile thread draws them again.
-    fn ask_for_art(&mut self) {
-        (self.sheet, self.next_sheet) = (None, None);
-        self.art_uploads.clear();
-        self.names.forget();
-        let version = self.art.version + 1;
-        if let Some(l) = &self.layout {
-            self.art = Arc::new(l.art(&self.skin, version, &self.marks.pictures));
+    /// Asks for the pictures of this layout in the newest skin, if they are not the ones that were asked for last. `lost`: there
+    /// are none, or they are for another screen, so nothing shows until the new ones are there.
+    fn ask_for_art(&mut self, lost: bool) {
+        let Some(files) = &self.files else { return };
+        if lost {
+            (self.sheet, self.next_sheet, self.drawn) = (None, None, [None; 2]);
+            self.art_uploads.clear();
+            self.names.forget();
+            self.skin = files.skin.clone();
+            self.layout = Layout::new(&self.places, &self.skin, self.screen);
+            self.window = Window::new(&self.places, &self.skin, self.screen);
+            if let Some(l) = &self.layout {
+                let minimap = Reach::Round(l.reach);
+                self.tiles.resize(minimap, self.window.as_ref().map_or(minimap, Window::reach));
+            }
+        }
+        let Some(layout) = Layout::new(&self.places, &files.skin, self.screen) else { return };
+        let mut art = layout.art(&files.skin, &self.marks.pictures, files.pictures);
+        art.version = self.art.version;
+        if lost || art != *self.art {
+            art.version += 1;
+            self.art = Arc::new(art);
+            self.asked = layout.drawn().map(Some);
         }
     }
 }

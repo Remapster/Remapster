@@ -113,13 +113,15 @@ def link(src, dst):
 
 
 class TempRepo:
-    """A repo root in a temp dir: docs, assets, tools and the addon's metadata/zones linked from the real repo."""
+    """A repo root in a temp dir: docs, assets, tools, the addon's metadata/zones and zones/world.json linked from the real repo."""
     def __enter__(self):
         self.root = tempfile.mkdtemp()
         for part in ('docs', 'assets', 'tools'):
             link(os.path.join(REPO, part), os.path.join(self.root, part))
         os.makedirs(os.path.join(self.root, os.path.dirname(ZONES_DIR)))
         link(os.path.join(REPO, ZONES_DIR), os.path.join(self.root, ZONES_DIR))
+        os.makedirs(os.path.join(self.root, 'zones'))
+        link(os.path.join(REPO, 'zones', 'world.json'), os.path.join(self.root, 'zones', 'world.json'))
         return self
 
     def code(self):
@@ -227,7 +229,7 @@ class ComposeTests(unittest.TestCase):
                           ('pond', 'water.gen.fill'), ('pond.edge', 'water.gen.edge'), ('house', 'buildings.gen.blocks'),
                           ('wall.out', 'walls.gen.L0'), ('wall.mid', 'walls.gen.L0'), ('wall.walkway', 'walls.gen.L1'),
                           ('hidden.1', 'walls.gen.hidden'), ('context.0', 'context.fills'),
-                          ('decorations.0', 'decorations.gen.stencils.standing'), ('grid.lines', 'grid.gen')):
+                          ('decorations.0', 'decorations.gen.stencils.standing'), ('grid.lines', 'grid.gen'), ('grid.letters', 'grid.gen')):
             self.assertEqual(parent_id(root, el), group, el)
         self.assertEqual({e.get('stroke-opacity') for e in by_id(root, 'walls.gen.hidden')}, {compose.HIDDEN_OPACITY})
         self.assertEqual(by_id(root, 'context.fills').get('opacity'), str(TOKENS['fills']['context']['opacity']))
@@ -363,6 +365,46 @@ class ComposeTests(unittest.TestCase):
             y = D.wobble_line(line, TOKENS, seed)[0][:, 1] * 4
             self.assertLess(np.abs(y).max(), 1.3, seed)
             self.assertLess((np.diff(np.sign(y)) != 0).sum(), 2 * 1600 / 30, seed)        # crossings of the line as drawn
+
+    def test_the_letters_of_the_grid_name_the_cells_of_the_game(self):
+        """(H-8) is column H, row 8: each letter stands in the middle of its cell's column, each number in its row's, on all
+        four sides, between the bar outside the grid and the edge of the map; every other place that names cells says the same."""
+        from lxml import etree
+
+        from tools.mapgen import criteria, gone, progress, title
+        texts = [e for e in etree.fromstring(f'<svg xmlns="{compose.SVG[1:-1]}">{D.grid_letters(TOKENS)}</svg>').iter() if e.get('x')]
+        self.assertEqual(len(texts), 60)
+        half = TOKENS['labels']['grid']['size_px'] / 4 * D.CAPITAL / 2
+        self.assertAlmostEqual(2 * half, 6, delta=0.15)                      # map units, as high as on the maps of the game
+        sides = {}
+        for e in texts:
+            side, said = e.get('id').split('.')[1:]
+            self.assertEqual(e.text, said)
+            sides.setdefault(side, {})[said] = float(e.get('x')), float(e.get('y')) - half     # the middle of the letter
+        for a, b, along in (('top', 'bottom', 0), ('left', 'right', 1)):
+            self.assertEqual([p[along] for p in sides[a].values()], [p[along] for p in sides[b].values()])
+        self.assertEqual({round(p[1], 1) for p in sides['top'].values()} | {p[0] for p in sides['left'].values()}, {6})
+        self.assertEqual({round(p[1], 1) for p in sides['bottom'].values()} | {p[0] for p in sides['right'].values()}, {506})
+        self.assertLess(6 + half, 16 - D.BAR)
+        self.assertLess(16, title.FIELD[0] / 4)
+        for letter, (x, _) in sides['top'].items():
+            for number, (_, y) in sides['left'].items():
+                cell = f'{letter}-{number}'
+                self.assertEqual(criteria.grid_ref(x, y), cell)
+                self.assertEqual(gone.cell_of(4 * x, 4 * y).split('/')[0], cell)
+                self.assertEqual(progress._cell(4 * x, 4 * y), cell)
+        self.assertEqual((sides['top']['H'][0], round(sides['left']['8'][1], 1)), (256, 256))      # as in the addon's Cell
+
+    def test_the_bar_is_dark_along_the_first_half_of_each_cell(self):
+        """On all four sides, right outside the grid's outer line, with nothing in the corners."""
+        from lxml import etree
+        root = etree.fromstring(f'<svg xmlns="{compose.SVG[1:-1]}">{D.grid_letters(TOKENS)}</svg>')
+        boxes = {tuple(v) for v in ((min(x), min(y), max(x), max(y)) for x, y in
+                                    (zip(*ring) for ring, _ in compose.SR.element_rings(by_id(root, 'grid.bar'))))}
+        starts = [16 + 32 * i for i in range(15)]
+        self.assertEqual(boxes, {b for s in starts for b in ((s, 12, s + 16, 16), (s, 496, s + 16, 500), (12, s, 16, s + 16), (496, s, 500, s + 16))})
+        edge = [p for ring, _ in compose.SR.element_rings(by_id(root, 'grid.bar.edge')) for p in ring]
+        self.assertEqual({tuple(p) for p in edge}, {(12, 12), (500, 12), (500, 500), (12, 500)})
 
     def test_the_grid_lies_on_top_and_multiplies(self):
         root = parse(compose.build(self.repo.bundle(PLAIN, {0: street(lambda x, y: np.zeros_like(x))}), self.repo.root))

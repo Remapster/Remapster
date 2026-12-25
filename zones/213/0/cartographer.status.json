@@ -1,0 +1,1053 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "651ed246afca56f17d7fe5def692c3722d58ae52",
+    "features.geojson": "7a68202d34322512334d4ee2a5e521bcf1719329",
+    "frame.json": "9006b5fd91051187d0ec34f8989a2ef0ffce9b38",
+    "trim.json": "bbdfa80aa5470eb2dffd707f3e21bc003d46948b",
+    "walkable.geojson": "b3b7dc43d78b079b31db3d26da944152a6db64c5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pits",
+   "text": "The small closed outlines in the halls are pits, 2 to 5 yalms deep: drops, not rocks or water, though the brief lists many as water. The floor runs on under them. Narrow L-shaped pits are drawn as one simple rounded shape. Pits by a cave wall stand free of it: the wall follows the rock, so the strip behind the pit is floor.",
+   "applies_to": {
+    "box": [
+     700,
+     470,
+     1380,
+     1240
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pools",
+   "text": "Three green pools fill their corridor from wall to wall. The floor is cut out there and needs water; draw it up to both walls. The walkable floor has a gap at each, but it goes on behind them.",
+   "applies_to": {
+    "box": [
+     936,
+     980,
+     1236,
+     1076
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pool-east-loop",
+   "text": "The pool on the way between the east hall and the southeast hall. The game map draws this way as open, so no wall crosses it.",
+   "applies_to": {
+    "box": [
+     1204,
+     980,
+     1228,
+     1004
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "exit-cut",
+   "text": "The map's floor ends at the zone line, y 1427. The tunnel south of it is the way out, in context.",
+   "applies_to": {
+    "box": [
+     905,
+     1415,
+     950,
+     1497
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "shells",
+   "text": "No wall lines are drawn for the giant shells, fossils and bones, or for the small holes in five round shells at (1085,511), (818,779), (1233,707), (733,1051) and (1075,1074). The drops check names some of them.",
+   "applies_to": {
+    "box": [
+     700,
+     470,
+     1380,
+     1240
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "entry-slabs",
+   "text": "The traced line runs round a rock slab west of the entry tunnel; the wall is drawn along the tunnel floor instead.",
+   "applies_to": {
+    "box": [
+     975,
+     1245,
+     1012,
+     1295
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "end-cave-northwest",
+   "text": "Nobody reaches this cave: it lies on a cliff about 5 yalms high, the solid line across the corridor. Not on the game map.",
+   "applies_to": {
+    "box": [
+     740,
+     610,
+     812,
+     690
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "end-cave-southeast",
+   "text": "Nobody reaches this cave: it lies on a cliff about 5 yalms high, the solid line across the corridor. Not on the game map.",
+   "applies_to": {
+    "box": [
+     1298,
+     1122,
+     1372,
+     1194
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "dead-end-north",
+   "text": "Nobody reaches this short corridor: a pit about 8 yalms deep fills its mouth, between the two lines across. Not on the game map.",
+   "applies_to": {
+    "box": [
+     940,
+     596,
+     994,
+     626
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "dead-end-east",
+   "text": "Nobody reaches this short corridor: a pit about 8 yalms deep fills its mouth, between the two lines across. Not on the game map.",
+   "applies_to": {
+    "box": [
+     1246,
+     718,
+     1302,
+     750
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pit-1048-503",
+   "text": "A pit, closed on purpose; see pits.",
+   "applies_to": {
+    "box": [
+     1032,
+     487,
+     1064,
+     519
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pit-1013-524",
+   "text": "A pit, closed on purpose; see pits.",
+   "applies_to": {
+    "box": [
+     997,
+     508,
+     1029,
+     540
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pit-1040-529",
+   "text": "A pit, closed on purpose; see pits.",
+   "applies_to": {
+    "box": [
+     1024,
+     513,
+     1056,
+     545
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pit-1099-627",
+   "text": "A pit, closed on purpose; see pits.",
+   "applies_to": {
+    "box": [
+     1083,
+     611,
+     1115,
+     643
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pit-1243-627",
+   "text": "A pit, closed on purpose; see pits.",
+   "applies_to": {
+    "box": [
+     1227,
+     611,
+     1259,
+     643
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pit-755-629",
+   "text": "A pit, closed on purpose; see pits.",
+   "applies_to": {
+    "box": [
+     739,
+     613,
+     771,
+     645
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pit-1098-665",
+   "text": "A pit, closed on purpose; see pits.",
+   "applies_to": {
+    "box": [
+     1082,
+     649,
+     1114,
+     681
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pit-1012-679",
+   "text": "A pit, closed on purpose; see pits.",
+   "applies_to": {
+    "box": [
+     996,
+     663,
+     1028,
+     695
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pit-1055-681",
+   "text": "A pit, closed on purpose; see pits.",
+   "applies_to": {
+    "box": [
+     1039,
+     665,
+     1071,
+     697
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pit-1203-693",
+   "text": "A pit, closed on purpose; see pits.",
+   "applies_to": {
+    "box": [
+     1187,
+     677,
+     1219,
+     709
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pit-1063-714",
+   "text": "A pit, closed on purpose; see pits.",
+   "applies_to": {
+    "box": [
+     1047,
+     698,
+     1079,
+     730
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pit-844-779",
+   "text": "A pit, closed on purpose; see pits.",
+   "applies_to": {
+    "box": [
+     828,
+     763,
+     860,
+     795
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pit-945-815",
+   "text": "A pit, closed on purpose; see pits.",
+   "applies_to": {
+    "box": [
+     929,
+     799,
+     961,
+     831
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pit-883-821",
+   "text": "A pit, closed on purpose; see pits.",
+   "applies_to": {
+    "box": [
+     867,
+     805,
+     899,
+     837
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pit-970-857",
+   "text": "A pit, closed on purpose; see pits.",
+   "applies_to": {
+    "box": [
+     954,
+     841,
+     986,
+     873
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pit-1228-859",
+   "text": "A pit, closed on purpose; see pits.",
+   "applies_to": {
+    "box": [
+     1212,
+     843,
+     1244,
+     875
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pit-857-873",
+   "text": "A pit, closed on purpose; see pits.",
+   "applies_to": {
+    "box": [
+     841,
+     857,
+     873,
+     889
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pit-927-873",
+   "text": "A pit, closed on purpose; see pits.",
+   "applies_to": {
+    "box": [
+     911,
+     857,
+     943,
+     889
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pit-819-885",
+   "text": "A pit, closed on purpose; see pits.",
+   "applies_to": {
+    "box": [
+     803,
+     869,
+     835,
+     901
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pit-1076-885",
+   "text": "A pit, closed on purpose; see pits.",
+   "applies_to": {
+    "box": [
+     1060,
+     869,
+     1092,
+     901
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pit-935-906",
+   "text": "A pit, closed on purpose; see pits.",
+   "applies_to": {
+    "box": [
+     919,
+     890,
+     951,
+     922
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pit-870-920",
+   "text": "A pit, closed on purpose; see pits.",
+   "applies_to": {
+    "box": [
+     854,
+     904,
+     886,
+     936
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pit-1112-921",
+   "text": "A pit, closed on purpose; see pits.",
+   "applies_to": {
+    "box": [
+     1096,
+     905,
+     1128,
+     937
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pit-822-935",
+   "text": "A pit, closed on purpose; see pits.",
+   "applies_to": {
+    "box": [
+     806,
+     919,
+     838,
+     951
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pit-1078-935",
+   "text": "A pit, closed on purpose; see pits.",
+   "applies_to": {
+    "box": [
+     1062,
+     919,
+     1094,
+     951
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pit-1163-947",
+   "text": "A pit, closed on purpose; see pits.",
+   "applies_to": {
+    "box": [
+     1147,
+     931,
+     1179,
+     963
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pit-1127-970",
+   "text": "A pit, closed on purpose; see pits.",
+   "applies_to": {
+    "box": [
+     1111,
+     954,
+     1143,
+     986
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pit-907-1011",
+   "text": "A pit, closed on purpose; see pits.",
+   "applies_to": {
+    "box": [
+     891,
+     995,
+     923,
+     1027
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pit-1036-1035",
+   "text": "A pit, closed on purpose; see pits.",
+   "applies_to": {
+    "box": [
+     1020,
+     1019,
+     1052,
+     1051
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pit-906-1049",
+   "text": "A pit, closed on purpose; see pits.",
+   "applies_to": {
+    "box": [
+     890,
+     1033,
+     922,
+     1065
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pit-857-1064",
+   "text": "A pit, closed on purpose; see pits.",
+   "applies_to": {
+    "box": [
+     841,
+     1048,
+     873,
+     1080
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pit-1203-1077",
+   "text": "A pit, closed on purpose; see pits.",
+   "applies_to": {
+    "box": [
+     1187,
+     1061,
+     1219,
+     1093
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pit-871-1098",
+   "text": "A pit, closed on purpose; see pits.",
+   "applies_to": {
+    "box": [
+     855,
+     1082,
+     887,
+     1114
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pit-821-1100",
+   "text": "A pit, closed on purpose; see pits.",
+   "applies_to": {
+    "box": [
+     805,
+     1084,
+     837,
+     1116
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pit-1077-1100",
+   "text": "A pit, closed on purpose; see pits.",
+   "applies_to": {
+    "box": [
+     1061,
+     1084,
+     1093,
+     1116
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pit-741-1100",
+   "text": "A pit, closed on purpose; see pits.",
+   "applies_to": {
+    "box": [
+     725,
+     1084,
+     757,
+     1116
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pit-1226-1113",
+   "text": "A pit, closed on purpose; see pits.",
+   "applies_to": {
+    "box": [
+     1210,
+     1097,
+     1242,
+     1129
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pit-1177-1128",
+   "text": "A pit, closed on purpose; see pits.",
+   "applies_to": {
+    "box": [
+     1161,
+     1112,
+     1193,
+     1144
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pit-1035-1139",
+   "text": "A pit, closed on purpose; see pits.",
+   "applies_to": {
+    "box": [
+     1019,
+     1123,
+     1051,
+     1155
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pit-1191-1162",
+   "text": "A pit, closed on purpose; see pits.",
+   "applies_to": {
+    "box": [
+     1175,
+     1146,
+     1207,
+     1178
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pit-1014-1191",
+   "text": "A pit, closed on purpose; see pits.",
+   "applies_to": {
+    "box": [
+     998,
+     1175,
+     1030,
+     1207
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "behind-pool-west",
+   "text": "Floor behind a pool that fills the corridor; the water joins the two parts.",
+   "applies_to": {
+    "box": [
+     934,
+     1040,
+     970,
+     1076
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "behind-pool-north",
+   "text": "Floor behind a pool that fills the corridor; the water joins the two parts.",
+   "applies_to": {
+    "box": [
+     1098,
+     998,
+     1132,
+     1034
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "651ed246afca56f17d7fe5def692c3722d58ae52",
+    "features.geojson": "7a68202d34322512334d4ee2a5e521bcf1719329",
+    "frame.json": "9006b5fd91051187d0ec34f8989a2ef0ffce9b38",
+    "trim.json": "bbdfa80aa5470eb2dffd707f3e21bc003d46948b",
+    "walkable.geojson": "b3b7dc43d78b079b31db3d26da944152a6db64c5"
+   },
+   "outputs": {
+    "drawing.svg": "928194dd2aabb7e95e069abaf7e884bb89eca179"
+   }
+  }
+ ]
+}

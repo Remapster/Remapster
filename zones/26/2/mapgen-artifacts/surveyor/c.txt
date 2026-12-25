@@ -1,0 +1,48 @@
+trim: out/trim.json
+Floor no picture shows: none of 20 m.u.² or more
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+street | 7028.5 | 52.2 | 0.9923 | 0.0076 | 0.0001 | 0.0000 | 232.8
+lower | 1253.6 | 2.4 | 0.9924 | 0.0071 | 0.0005 | 0.0000 | 178.8
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 7206.3 m.u.² (bare 53.3 left out), visible in a layer 0.9951, in no trim's target 0.0000; by bake {'main': 0.9951}; unreached floor visible in a trim 0.6624
+
+street: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:37 tub_2f_rom02_1 7.4 [198.5, 229.1, 204.7, 251.7] floor [14.8, 23.6] surface [19.0, 32.0]
+  0:38 tub_2f_rom02_1 6.9 [198.5, 324.5, 204.7, 347.1] floor [15.2, 23.6] surface [19.0, 31.8]
+  0:38 tub_2f_rom02_1 2.5 [198.7, 321.5, 199.3, 326.3] floor [14.0, 14.9] surface [26.8, 26.9]
+  0:24 tub_2f_rom02 2.4 [178.7, 320.1, 190.7, 336.1] floor [27.3, 28.8] surface [31.0, 34.0]
+  0:37 tub_2f_rom02_1 2.2 [198.7, 249.7, 199.1, 254.7] floor [14.0, 14.9] surface [26.8, 26.9]
+  0:20 tub_2f_rom02 1.9 [178.7, 239.9, 190.3, 255.7] floor [27.3, 28.8] surface [31.0, 33.8]
+  0:129 tb_gate03 1.4 [214.5, 234.7, 215.1, 238.9] floor [20.0, 20.5] surface [24.3, 26.1]
+  0:156 tb_gate03 1.4 [214.5, 337.1, 215.1, 341.3] floor [20.0, 20.5] surface [24.3, 26.1]
+  0:1045 tb_tana 1.4 [182.7, 314.3, 185.3, 315.3] floor [27.0, 27.2] surface [29.1, 29.1]
+  0:6 tub_2f_flor02 1.3 [295.5, 275.5, 296.9, 277.9] floor [22.3, 22.5] surface [28.2, 28.5]
+  0:8 tub_2f_flor04 1.3 [285.7, 288.9, 298.7, 296.1] floor [22.0, 25.5] surface [26.5, 28.6]
+  0:144 tb_gate03 1.3 [188.3, 335.9, 192.5, 336.5] floor [27.0, 27.5] surface [30.7, 33.2]
+  0:498 tb_2f_ind_dmy 1.0 [188.9, 336.7, 191.9, 342.3] floor [27.5, 27.5] surface [30.7, 32.4]
+  0:512 tub_iwa002 1.0 [189.1, 252.3, 192.3, 254.5] floor [27.0, 27.0] surface [29.5, 30.3]
+  0:117 tb_gate03 0.9 [188.3, 239.7, 191.7, 240.1] floor [27.0, 27.5] surface [31.4, 33.2]
+
+lower: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:342 tub_2f_turi00 6.8 [186.9, 277.9, 216.5, 303.1] floor [12.1, 13.7] surface [14.6, 16.6]
+  0:507 tub_iwa002 0.4 [204.5, 237.7, 206.7, 241.1] floor [20.0, 20.3] surface [22.2, 22.8]
+  0:901 tb_tana 0.4 [200.9, 278.3, 201.5, 279.3] floor [12.9, 13.0] surface [14.8, 14.8]
+  0:911 tb_tana 0.4 [212.9, 342.1, 213.9, 344.1] floor [20.0, 20.1] surface [22.0, 22.0]
+  0:919 tb_tana 0.2 [208.1, 347.9, 208.5, 348.1] floor [20.0, 20.0] surface [22.1, 22.1]
+  0:946 tb_box_m01 0.2 [208.1, 347.3, 208.3, 347.5] floor [20.0, 20.0] surface [23.1, 23.1]
+  0:667 tub_iwa004 0.1 [202.7, 231.1, 202.9, 231.1] floor [20.0, 20.0] surface [22.1, 22.1]
+  0:885 tb_tana 0.1 [206.5, 227.7, 206.5, 230.1] floor [20.1, 20.1] surface [22.0, 22.0]
+  0:921 tb_box_m01 0.1 [208.1, 347.7, 208.3, 347.7] floor [20.0, 20.0] surface [22.6, 22.6]
+  0:922 tb_box_m01 0.1 [208.5, 347.3, 208.5, 347.7] floor [20.0, 20.0] surface [22.6, 22.6]
+  0:162 tb_wall00 0.0 [210.9, 303.9, 210.9, 303.9] floor [11.4, 11.4] surface [15.6, 15.6]
+  0:535 tub_iwa003 0.0 [203.9, 340.3, 203.9, 340.3] floor [20.0, 20.0] surface [22.4, 22.4]
+not floor (notfloor ops and exclude remarks; left out of every figure above): by | keys | reached floor taken out m.u.² | why
+  street.ops[1] | box [254, 270, 291, 305] h [28.6, 60] | 58.6 | broken top edge of the rock wall round the bridge shaft, 6 yalms and more over the ring; nobody stands there
+  street.ops[2] | box [267, 313.5, 277, 319] h [28.5, 40] | 14.3 | top of the altar monument, over the altar floor
+  street.ops[3] | h [21.5, 40] names ["tub_iwa00[0-3]"] | 39.1 | tops of the rock pillars and boulders standing in the caves
+  street.ops[4] | box [265.3, 243.5, 267.5, 247.9] h [28.9, 30] | 3.9 | top of the west weapon rack by the gate
+  street.ops[5] | box [276.6, 243.5, 278.9, 247.9] h [28.9, 30] | 4.4 | top of the east weapon rack by the gate
+passed (each layer and all floor at least 0.98): True
+cover run 5 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 5` brings it back); this text is in scratch/cover-history/005/cover.txt: read or grep it there rather than run cover again

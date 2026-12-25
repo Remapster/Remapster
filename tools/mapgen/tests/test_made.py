@@ -268,6 +268,14 @@ class Composed(Base):
         self.assertFalse(R.composed(self.b))
         self.assertEqual(XR.map_late(place, self.m), ['older than zones/900/0/labels.json; run `mapgen compose 900`'])
 
+    def test_a_title_with_old_levels(self):
+        place = types.SimpleNamespace(bundle=self.b, base=self.root, key='900',
+                                      show=lambda p: os.path.relpath(p, self.root).replace(os.sep, '/'))
+        with mock.patch.object(XR.levels, 'late', return_value=('none', '1/3')):
+            self.assertEqual(XR.map_late(place, self.m), ['its title shows no levels, zone.json has level 1 of 3; run `mapgen title 900` '
+                                                          'and `mapgen compose 900`'])
+            self.assertTrue(R.composed(self.b))       # said, and no reason to run the map again
+
 
 class Replays(Base):
     """ximap's OUT OF DATE on the trim.json replay and the game map."""

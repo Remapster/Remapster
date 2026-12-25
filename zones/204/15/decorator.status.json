@@ -1,0 +1,112 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "8c80b534a7de378e9ebdb9346381192e7a96728c",
+    "edges.geojson": "0e4d4d57531d43d54d63946866b0519411ed9f86",
+    "features.geojson": "5926787ab00a009e359943508d2c782513194684",
+    "frame.json": "3609ae16dbdfd76034743382ce6bb946b34835ec",
+    "trim.json": "b7bb966a4df40a2b74bdaa97847571e0708835c1",
+    "walkable.geojson": "7f51fd7fd2517322baffc14d1074ea7b31f4d523"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "b77244031ed51bc4c987cfad5efe401d8fff9f84",
+    "edges.geojson": "0e4d4d57531d43d54d63946866b0519411ed9f86",
+    "features.geojson": "5926787ab00a009e359943508d2c782513194684",
+    "frame.json": "3609ae16dbdfd76034743382ce6bb946b34835ec",
+    "trim.json": "b7bb966a4df40a2b74bdaa97847571e0708835c1",
+    "walkable.geojson": "7f51fd7fd2517322baffc14d1074ea7b31f4d523"
+   }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "5f9cd6e7063ad816ed9aec0b730ff6d5a8933a77",
+    "edges.geojson": "0e4d4d57531d43d54d63946866b0519411ed9f86",
+    "features.geojson": "5926787ab00a009e359943508d2c782513194684",
+    "frame.json": "3609ae16dbdfd76034743382ce6bb946b34835ec",
+    "trim.json": "b7bb966a4df40a2b74bdaa97847571e0708835c1",
+    "walkable.geojson": "7f51fd7fd2517322baffc14d1074ea7b31f4d523"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "basin-water-extent",
+   "text": "The pond colour fills each whole basin, as the game map does, and follows the closed outlines wall-48, wall-49 and wall-50. The water surface in the data covers only the rounded inner end, about 12 px across; the rest of the basin has dry floor at -3.8 yalm in the data. This difference is known.",
+   "applies_to": {
+    "box": [
+     720,
+     655,
+     756,
+     692
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "8c80b534a7de378e9ebdb9346381192e7a96728c",
+    "edges.geojson": "0e4d4d57531d43d54d63946866b0519411ed9f86",
+    "features.geojson": "5926787ab00a009e359943508d2c782513194684",
+    "frame.json": "3609ae16dbdfd76034743382ce6bb946b34835ec",
+    "trim.json": "b7bb966a4df40a2b74bdaa97847571e0708835c1",
+    "walkable.geojson": "7f51fd7fd2517322baffc14d1074ea7b31f4d523"
+   },
+   "outputs": {
+    "decor.svg": "71c4ecee4379718bfcb154177c2ec6775eeec760",
+    "labels.json": "035f43201a2b56ea6fbb0b6c195c17748cc34ce5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "5f9cd6e7063ad816ed9aec0b730ff6d5a8933a77",
+    "edges.geojson": "0e4d4d57531d43d54d63946866b0519411ed9f86",
+    "features.geojson": "5926787ab00a009e359943508d2c782513194684",
+    "frame.json": "3609ae16dbdfd76034743382ce6bb946b34835ec",
+    "trim.json": "b7bb966a4df40a2b74bdaa97847571e0708835c1",
+    "walkable.geojson": "7f51fd7fd2517322baffc14d1074ea7b31f4d523"
+   },
+   "outputs": {
+    "decor.svg": "913d1c310f61c07d41bfddcb3aa772af4cc2970a",
+    "labels.json": "035f43201a2b56ea6fbb0b6c195c17748cc34ce5"
+   }
+  }
+ ]
+}

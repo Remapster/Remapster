@@ -5,13 +5,16 @@ use crate::{
     chat::Line,
     guard,
     parts::{Folders, Worker},
-    win,
+    report, win,
 };
 use rm_core::{
     swap::{Receiver, Sender},
     work::{Done, Wanted},
 };
-use std::{sync::Arc, time::Duration};
+use std::{
+    sync::{Arc, Mutex},
+    time::Duration,
+};
 
 /// One piece of work may need this much memory in one block. A game that is this short of it gets no new tiles.
 const ROOM: usize = 32 << 20;
@@ -36,17 +39,21 @@ pub fn start(session: u32, folders: Folders, ends: Ends) -> Result<(), String> {
             if let Err(why) = guard::caught(guard::Entry::Tiles, || work(session, folders, ends))
                 && addon::end(session)
             {
-                Line::Tiles.say(why);
+                report::off(Line::Tiles, why);
             }
         })
         .map(drop)
         .map_err(|e| format!("The map could not start its thread: {e}"))
 }
 
+/// Held by the thread that uses the players' settings. A new session waits here until the last one has written them.
+static FILES: Mutex<()> = Mutex::new(());
+
 fn work(session: u32, folders: Folders, mut ends: Ends) {
+    let _files = FILES.lock().unwrap_or_else(|e| e.into_inner());
     let mut worker = Worker::new(folders); // here, as it reads files
     let (mut wanted, mut seen, mut short) = (Wanted::default(), 0, false);
-    while addon::is_live(session) {
+    'session: while addon::is_live(session) {
         #[cfg(feature = "standin")]
         crate::standin::panic_if_asked(guard::Entry::Tiles);
         if !win::has_free_block(ROOM) {
@@ -64,12 +71,18 @@ fn work(session: u32, folders: Folders, mut ends: Ends) {
             std::thread::sleep(REST);
             continue;
         };
+        if let Done::Say(line) = done {
+            Line::Tiles.say(line);
+            continue;
+        }
         while let Err(back) = ends.done.send(done) {
             if !addon::is_live(session) {
-                return;
+                break 'session;
             }
             done = back;
             std::thread::sleep(REST);
         }
     }
+    ends.shared.wanted.take(&mut seen, &mut wanted);
+    worker.finish(&wanted);
 }

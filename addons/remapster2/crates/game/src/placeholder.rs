@@ -23,9 +23,11 @@ const CHOICE: Rect = Rect { x: 0.0, y: 10.0, w: 80.0, h: 30.0 };
 const FULL_BATCHES: u32 = 104;
 const FULL_SQUARES: u16 = 60;
 
+#[derive(Clone)]
 pub struct Folders {
     pub maps: PathBuf,
     pub data: PathBuf,
+    pub settings: PathBuf,
 }
 
 pub struct Core {
@@ -56,7 +58,7 @@ fn key(n: u32) -> TileKey {
 }
 
 impl Core {
-    pub fn new(_skin: &str) -> Result<Core, String> {
+    pub fn new() -> Core {
         let mut core = Core {
             art: Arc::default(),
             missing: vec![],
@@ -79,7 +81,7 @@ impl Core {
             frames: 0,
         };
         core.device_lost();
-        Ok(core)
+        core
     }
     pub fn device_lost(&mut self) {
         self.art = Arc::new(ArtRequest { version: self.art.version + 1, ..Default::default() });
@@ -95,8 +97,8 @@ impl Core {
             self.changed = true;
         }
     }
-    pub fn full_key(&self) -> Option<Chord> {
-        Some(Chord { ctrl: false, alt: true, shift: false, key: Key::Letter(b'M') })
+    pub fn says(&mut self) -> Option<String> {
+        None
     }
     fn full_shows(&self, s: &Snapshot) -> bool {
         let open = self.full == Full::Pinned || (self.full == Full::Open && !s.menu_open);
@@ -173,6 +175,7 @@ impl Core {
     pub fn frame(&mut self, seconds: f64, _screen: [u32; 2], s: &Snapshot, list: &mut DrawList) {
         list.clear();
         self.hits.clear();
+        self.hits.opens = Some(Chord { ctrl: false, alt: true, shift: false, key: Key::Letter(b'M') });
         self.visible = s.visible;
         self.ready |= list.uploads.is_empty() && self.pending.is_empty() && self.missing.is_empty();
         self.frames += 1;
@@ -256,11 +259,17 @@ pub struct Worker {
     art: u32,
     labels: u32,
     sent: u64,
+    settings: PathBuf,
 }
 impl Worker {
     pub fn new(folders: Folders) -> Self {
-        let _ = folders.maps;
-        Self { art: 0, labels: 0, sent: 0 }
+        let _ = (folders.maps, folders.data);
+        Self { art: 0, labels: 0, sent: 0, settings: folders.settings }
+    }
+    /// Leaves a file behind, for tests/standin/run.sh.
+    pub fn finish(&mut self, _wanted: &Wanted) {
+        let _ = std::fs::create_dir_all(&self.settings);
+        let _ = std::fs::write(self.settings.join("finished"), "");
     }
     pub fn step(&mut self, wanted: &Wanted, spare: &mut dyn FnMut() -> Vec<u8>) -> Option<Done> {
         if wanted.art.version != self.art {
