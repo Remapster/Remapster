@@ -28,7 +28,7 @@ tools/package.sh         # what players install: a zip for each launcher, in bui
 
 To update, replace the DLL, the Lua file, `data/` and `maps/`. Leave the players' folder alone.
 
-Seven pictures of the whole look are compared with `crates/preview/tests/looks/`. After a change that is meant, look at the new ones and keep them with `KEEP=1 cargo test -p rm-preview --test looks`.
+Eight pictures of the whole look are compared with `crates/preview/tests/looks/`. After a change that is meant, look at the new ones and keep them with `KEEP=1 cargo test -p rm-preview --test looks`.
 
 The script says at its top what each needs. The maps come from [`tools/addon/`](../../tools/addon/README.md).
 

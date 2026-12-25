@@ -106,3 +106,50 @@ fn read_png(file: &Path) -> Pixels {
     let data = data.as_chunks::<3>().0.iter().flat_map(|[r, g, b]| [*b, *g, *r, 255]).collect();
     Pixels { w: info.width, h: info.height, data }
 }
+
+/// What a tile of the real maps costs on this thread, flat and with the old paper, and reading that paper.
+#[test]
+#[ignore = "needs a map pack"]
+fn what_the_paper_costs() {
+    let pack = std::env::var("PACK").unwrap();
+    let mut worker = Worker::new(Folders { maps: (&pack).into(), data: "".into(), settings: "".into() });
+    let index = loop {
+        if let Some(Done::Index(index)) = worker.step(&Wanted::default(), &mut Vec::new) {
+            break index;
+        }
+    };
+    let maps = index.zones.iter().flat_map(|(zone, z)| z.maps.keys().map(|map| MapId { zone: *zone, map: *map }));
+    let (mut times, mut read, mut received, mut last) = ([(); 4].map(|_| [vec![], vec![]]), vec![], 0, None);
+    for map in maps.step_by(6) {
+        // The first tile of a map also reads the map, and the first of a theme its paper.
+        for (level, x, y) in (0..4u8).flat_map(|level| [(level, 0, 0), (level, (1 << level) / 2, (1 << level) / 2)]) {
+            for (round, paper) in [false, true, false, true].into_iter().enumerate() {
+                let key = TileKey { map, level, x, y, paper };
+                let wanted = Wanted { tiles: vec![key], received, ..Default::default() };
+                let mut memory = vec![0; (TILE * TILE * 4) as usize];
+                let start = std::time::Instant::now();
+                let Some(Done::Tile { .. }) = worker.step(&wanted, &mut || std::mem::take(&mut memory)) else {
+                    panic!()
+                };
+                let took = start.elapsed().as_secs_f64() * 1e3;
+                received += 1;
+                if round >= 2 {
+                    times[usize::from(level)][usize::from(paper)].push(took);
+                }
+                let theme = index.theme(map.zone).map(|(name, _)| name);
+                if round == 1 && theme != last {
+                    last = theme;
+                    read.push(took);
+                }
+            }
+        }
+    }
+    let middle = |all: &mut Vec<f64>| {
+        all.sort_by(f64::total_cmp);
+        all[all.len() / 2]
+    };
+    for (level, [flat, paper]) in times.iter_mut().enumerate() {
+        println!("level {level}: {:.2} ms flat, {:.2} ms with the paper", middle(flat), middle(paper));
+    }
+    println!("the first tile of another theme: {read:.1?} ms");
+}
