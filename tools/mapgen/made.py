@@ -17,7 +17,7 @@ from .bundle import atomic_write, json_text
 
 DIR = 'made'
 # Each stage's inputs, as patterns in the map's zones/ folder.
-INPUTS = {'compose': ['drawing.svg', 'decor.svg', 'labels.json', 'title.json', 'heightmap.L*.webp', 'heightmap.L*.json'],
+INPUTS = {'compose': ['drawing.svg', 'decor.svg', 'labels.json', 'title.json', 'compass.json', 'heightmap.L*.webp', 'heightmap.L*.json'],
           'check': ['map.svg'],
           'refs': ['frame.json'],
           'extract': ['trim.json']}             # and the exclude remarks (`_inputs`)
