@@ -967,6 +967,23 @@ class ComposeTests(unittest.TestCase):
             self.assertEqual(compose.covered_exits(b, found, drawing, b.frame(), None, shapely.box(0, 0, 512, 512)), [False])
             self.assertEqual(compose.covered_exits(b, found, drawing, b.frame(), None, shapely.box(0, 0, 1, 1)), [True])
 
+    def test_the_dashed_sides_of_a_way_nobody_can_reach_are_paler(self):
+        """F-03 on a way past an exit: the mark on its floor counts for the sides compose draws, that on a wall for the
+        side that goes on from it, and a wall people do reach stays strong up to the way (135/0, 185/0)."""
+        wall = '<path id="side" class="rm-m-wall_built"%s d="M150,60 L300,60"/>'
+        def faded(under, mark):
+            root = self.exit_of(under, wall % mark, share=[0.9])
+            covered = [e for e in vectors.without(root).iter() if re.fullmatch(r'context\.covered\.\d+', e.get('id') or '')]
+            self.assertEqual(len(covered), 2)
+            half = lambda e: e.get('opacity') == '0.5' or {x.get('opacity') for x in vectors.without(e).iter() if x.tag.endswith('path')} == {'0.5'}
+            return sum(map(half, covered)), half(by_id(root, 'side'))
+        no = ' data-unreached="1"'
+        self.assertEqual(faded('', ''), (0, False))
+        self.assertEqual(faded(no, no), (2, True))
+        self.assertEqual(faded('', no), (1, True))
+        self.assertEqual(faded(no, '')[1], False)
+        self.assertGreaterEqual(faded(no, '')[0], 1)
+
     def test_dashes_are_fitted_to_their_line(self):
         """Spalose, sixth round: one pattern; every dashed line begins and ends on a dash, and a short one still has two."""
         k, (dash, gap) = 4, TOKENS['dashes']['px']

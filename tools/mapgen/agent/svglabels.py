@@ -575,6 +575,18 @@ def leader_problems(r):
     return [x for x in r['notes'] if not x.startswith(ok) and not x.startswith('crosses 1 line:')]
 
 
+def told_before(r):
+    """The problems of a leader that the same label's leader has on the approved original of an alternate too."""
+    was = next((o for o in Q.of_original('leaders') or [] if o['id'] == r['id']), None)
+    if was is None:
+        return []
+    lines = re.compile(r'crosses \d+ lines?: ([^(]*)')
+    plain = lambda x: re.sub(r'\d+(\.\d+)? px', 'px', x)
+    names = lambda x: {n.strip() for n in lines.match(x)[1].split(',')} if lines.match(x) else None
+    old = leader_problems(was)
+    return [x for x in leader_problems(r) if any(plain(x) == plain(o) or names(x) and names(o) and names(x) <= names(o) for o in old)]
+
+
 def cmd_leaders(a):
     labels = Q.read_labels(Q.labels_file(a))
     ds = Q.docs(a)
@@ -611,10 +623,14 @@ def cmd_leaders(a):
     text.append(f'{len(rows)} leaders. Rules: ends on its room\'s data floor; crosses at most one line (its own '
                 f'outline, or the street edge); never along a line (<{ALONG_PX:g} px for >{ALONG_LEN:g} px) nor beside '
                 f'another leader (<{BESIDE_PX:g} px)')
-    bad = [(r['id'], leader_problems(r)) for r in rows]
+    old = {r['id']: told_before(r) for r in rows}
+    text += [f'  {Q.TOO}: {i} {", ".join(p)}' for i, p in old.items() if p]
+    bad = [(r['id'], [x for x in leader_problems(r) if x not in old[r['id']]]) for r in rows]
     bad = [(i, p) for i, p in bad if p]               # verdict first (2026-12-21): every problem on the first line
-    text.insert(0, (f'leaders: NOT OK, {len(bad)} of {len(rows)}: ' + '; '.join(f'{i} {", ".join(p)}' for i, p in bad))
-                if bad else f'leaders: OK: all {len(rows)} leaders keep the rules')
+    n = sum(bool(p) for i, p in old.items() if i not in dict(bad))
+    text.insert(0, (f'leaders: NOT OK, {len(bad)} of {len(rows)}: ' + '; '.join(f'{i} {", ".join(p)}' for i, p in bad)
+                    + (f'; {n} more {Q.TOO}' if n else ''))
+                if bad else f'leaders: OK: nothing but {n} {Q.TOO}' if n else f'leaders: OK: all {len(rows)} leaders keep the rules')
     Q.emit(a, rows, text)
 
 
@@ -1454,13 +1470,14 @@ def cmd_decor_check(a):
     if drawing is None or dec is None:
         raise Q.Wrong('decor-check needs a drawing.svg and a decor.svg: give both with -f')
     rows = decor_check(drawing, dec)
-    text = [(f'{r["id"]}: its fill lies on the wall {r["on"]} for {r["px"]:g} px' if r['kind'] == 'fill' else
+    new, old = Q.too(rows, 'decor-check', lambda r, o: all(r[k] == o[k] for k in ('kind', 'id', 'on')) and r['px'] <= o['px'] + 3)
+    text = [(f'{Q.TOO}: ' if r in old else '') + (f'{r["id"]}: its fill lies on the wall {r["on"]} for {r["px"]:g} px' if r['kind'] == 'fill' else
              f'{r["id"]}: sticks {r["px"]:g} px out of the room outline {r["on"]}')
-            + '  at ' + ' '.join(f'{Q.fmt(x)},{Q.fmt(y)}' for x, y in r['at']) for r in rows]
-    text.append(f'{len(rows)} to look at' if rows else 'nothing lies on a wall or sticks out of its room')
-    text.insert(0, (f'decor-check: NOT OK, {len(rows)} to look at: ' + '; '.join(
-        f'{r["id"]} {"on the wall" if r["kind"] == "fill" else "out of the room"} {r["on"]}' for r in rows)) if rows
-        else 'decor-check: OK')                       # verdict first (2026-12-21)
+            + '  at ' + ' '.join(f'{Q.fmt(x)},{Q.fmt(y)}' for x, y in r['at']) for r in new + old]
+    text.append(f'{len(new)} to look at' if new else 'nothing lies on a wall or sticks out of its room' + (f' but {len(old)} {Q.TOO}' if old else ''))
+    text.insert(0, (f'decor-check: NOT OK, {len(new)} to look at: ' + '; '.join(
+        f'{r["id"]} {"on the wall" if r["kind"] == "fill" else "out of the room"} {r["on"]}' for r in new)
+        + (f'; {len(old)} more {Q.TOO}' if old else '')) if new else f'decor-check: OK: nothing but {len(old)} {Q.TOO}' if old else 'decor-check: OK')                       # verdict first (2026-12-21)
     Q.emit(a, rows, text)
 
 

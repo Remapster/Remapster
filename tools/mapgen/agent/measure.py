@@ -1061,9 +1061,9 @@ def drop_pixels(layer, box, climb, s):
             f.shape, k)
 
 
-def layer_drops(px, off, a, s, floor, tree, traces, layer):
+def layer_drops(px, off, a, s, floor, tree, traces, layer, places=False):
     """The drops of one layer, from its drop pixels `px` that no drawn line covers: [row]. `off`: each pixel's distance
-    to the nearest drawn line (px)."""
+    to the nearest drawn line (px). `places`: each with the places it runs over, 4 px apart."""
     import shapely
     from scipy import ndimage
     pts, hi, lo, rr, cc, shape, k = px
@@ -1094,7 +1094,7 @@ def layer_drops(px, off, a, s, floor, tree, traces, layer):
             ends, length = (p[0], p[0]), 1 / k / s
         if length < a.min:
             continue
-        row = {'layer': layer, 'from': [round(float(v)) for v in ends[0]], 'to': [round(float(v)) for v in ends[1]],
+        row = {'layer': layer, **({'places': np.unique(np.round(p / 4).astype(int) * 4, axis=0).tolist()} if places else {}), 'from': [round(float(v)) for v in ends[0]], 'to': [round(float(v)) for v in ends[1]],
                'len_yalm': round(float(length), 1), 'top': round(float(np.median(hi[ii])), 1),
                'bottom': round(float(np.nanmedian(lo[ii])), 1), 'drop': round(float(np.median(hi[ii] - lo[ii])), 1),
                'box': [round(float(v)) for v in (*p.min(axis=0), *p.max(axis=0))]}
@@ -1116,6 +1116,21 @@ def layer_drops(px, off, a, s, floor, tree, traces, layer):
     return out
 
 
+MOSTLY = 0.75                                      # drops: this share of one within 2 yalm of the original's is the original's too
+
+
+def of_the_original(rows, was, s):
+    """Marks the drops that the approved original has too: over most of its length one about as deep is there."""
+    from scipy.spatial import cKDTree
+    at = np.array([(x, y, o['drop']) for o in was for x, y in o['places']], float)
+    tree = cKDTree(at[:, :2]) if len(at) else None
+    for r in rows:
+        mine = np.array(r.pop('places'), float)
+        if tree is not None:
+            close = tree.query_ball_point(mine, 2 * s)
+            r['original'] = bool(np.mean([any(abs(at[i, 2] - r['drop']) <= max(1, r['drop'] / 4) for i in c) for c in close]) >= MOSTLY)
+
+
 def drops(a):
     import shapely
     s = px_per_yalm()
@@ -1129,6 +1144,7 @@ def drops(a):
     traces = trace_lines(a.drawing or None)
     tree = shapely.STRtree([t[2] for t in traces]) if traces else None
     rows, seen, again = [], [], 0
+    approved = svgq().of_original('drops') if drawn_name and not a.places else None
     for layer in layers:
         pts, hi, lo, rr, cc, shape, k = drop_pixels(layer, a.box, climb, s)
         off = shapely.distance(shapely.points(pts), geo) if geo is not None and len(pts) else None
@@ -1146,19 +1162,24 @@ def drops(a):
         if len(layers) > 1:
             seen.append(np.column_stack([pts, hi, lo]))
         if keep.any():
-            rows += layer_drops(px, off[keep] if off is not None else None, a, s, walked.result(), tree, traces, layer)
+            rows += layer_drops(px, off[keep] if off is not None else None, a, s, walked.result(), tree, traces, layer, a.places or approved is not None)
     floor = walked.result()
     rank = lambda x: 2 if not x.get('beside_floor', True) else 1 if 'line_yalm' in x else 0
     rows.sort(key=lambda x: (rank(x), -x['drop'], -x['len_yalm']))
+    every, old = rows, []
+    if approved is not None:
+        of_the_original(rows, approved, s)
+        rows, old = ([x for x in every if bool(x.get('original')) == y] for y in (False, True))
     near = [x for x in rows if x.get('beside_floor')]
     bare = [x for x in near if rank(x) == 0]
     data = {'layer': ','.join(layers), 'box': list(a.box), 'climb': climb, 'drawing': drawn_name, 'near_yalm': a.near,
-            'beside_floor': len(near) if floor is not None else None, 'drops': rows}
+            'beside_floor': len(near) if floor is not None else None, 'drops': rows + old}
     what = (f'with no drawn line within {a.near:g} yalm in {drawn_name}' if drawn_name
             else 'not compared with a drawing (--drawing)')
     u0, v0, u1, v1 = a.box
     lines = [f'layer{"s" if len(layers) > 1 else ""} {", ".join(layers)}, box {u0:g} {v0:g} {u1:g} {v1:g}: {len(rows)} '
              f'drops over {max(climb, a.tall):g} yalm, {a.min:g} yalm or longer, {what}'
+             + (f'; {len(old)} more {svgq().TOO}' if old else '')
              + (f'; beside walked floor {len(near)}, {len(near) - len(bare)} of them with a line just off, the tallest '
                 f'other {bare[0]["drop"] if bare else 0:g} yalm' if floor is not None else '')]
 
@@ -1174,7 +1195,7 @@ def drops(a):
     rest = [x for x in rows if not x.get('beside_floor')]
     parts = (('beside walked floor', bare), ('beside walked floor, but a drawn line runs just off it (often the same '
              'bank, drawn at its other edge)', [x for x in near if rank(x) == 1]), ('elsewhere', rest))
-    for title, group in ((None, rows),) if floor is None else parts:
+    for title, group in (((None, rows),) if floor is None else parts) + (((svgq().TOO, old),) if old else ()):
         if group and title:
             lines.append(f'{title}, tallest first:')
         lines += [text(x) for x in group[:a.top or None]]
@@ -1454,6 +1475,7 @@ def parser():
     s = sub.add_parser('drops', parents=[boxed, climb, common], help='where the floor drops, with no drawn line: beside '
                        'walked floor first, the tallest first')
     s.add_argument('--trim', help='several, comma-separated, or all (default the first)')
+    s.add_argument('--places', action='store_true', help='with --json: where each drop runs, for mg')
     s.add_argument('--tall', type=float, default=0.0, help='list drops of this many yalm down or more (default all)')
     s.add_argument('--top', type=int, default=0, help='print only this many of each group (default all)')
     s.add_argument('--min', type=float, default=1.0, help='list drops this many yalm long or longer (1)')
