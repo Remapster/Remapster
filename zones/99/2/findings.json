@@ -1,0 +1,57 @@
+{
+ "format": "remapster-findings/2",
+ "map": "99/2",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-25T06:36Z",
+   "reviewed": {
+    "decor.svg": "3ccfdc44c8aef400bf2430e8f9bb87a2c9a60c0c",
+    "drawing.svg": "69c04726a407d42db01dd9bd05b28febfcd82eb3",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "d44a07723ba07454e5067a4f7b89cc1895bcc258"
+   },
+   "coverage": {
+    "S1": "The end wall at y 782 is gone and the way is open, with a short faint piece of floor past the cut at y 768. In 3D with the whole zone the corridor runs on south, so opening it is right (E-01). The piece ends where the game map ends the way, and looks like the pieces at the other passages.",
+    "S2": "Places 2 and 4: both platforms are drawn as floor with a ledge round them, and fit the texture and the walkable floor. In 3D they are smooth slopes with no stairs. Without proof that people can drop there, no one-way arrow is right. Places 1, 6, 7 and 8 are small new objects on unchanged floor that leave the ring open, so leaving them out is right (W-08). The low mounds on the ring that the drops list names have no line in the original either.",
+    "S3": "Place 3: the idol dot is on the pedestal, but the ledge round it is about 4 px too far east, so the dot sits in its open mouth: see the finding. Door _kr0 is that pedestal, not a doorway, so it needs no opening. Place 5 is a small object on unchanged floor; nothing to draw.",
+    "whole": "Same ways, walls and rooms as the original, apart from the north passage and the two platforms. The game map and the texture show no other way, wall, road, water or building that differs. The zone has no exits, so there are no arrows or names to check. Door _2rn is an open doorway in H-10, as in the original."
+   },
+   "summary": "The map matches its approved original, with this zone's changes added: two new platforms over the great hall, and the north passage open to map 99/0. Both follow the data. One blemish is left, in the idol room: the ledge of the stand lies about 4 px too far east of the stand and its pedestal."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "I-8/b1",
+   "box": [
+    1110,
+    982,
+    1134,
+    1002
+   ],
+   "ids": [
+    "ledge-t4d7e6"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "ledge-t4d7e6 lies about 4 px east of the idol's stand",
+   "text": "In the texture the round end of the stand runs from about x 1114 to 1126, centred on the pedestal at (1120, 992). The ledge has its east side at x 1130, so the idol dot, now rightly at (1120, 992), sits in the ledge's open west mouth and nearly fills it. Right would be the ledge 4 px further west, with its east side at x 1126 and the dot in the middle of the round end, still open to the west. The idol dot stays where it is. The line came with the original, 151/2, which has the same offset.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
