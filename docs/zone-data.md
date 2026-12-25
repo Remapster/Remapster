@@ -12,7 +12,7 @@ What stands where in each zone, and where its exits lead. One file per kind of d
 | `zones/<zone>/markers.generated.json` | the same for what is not an exit. No zone has one until there are captures | the gatherers |
 | `zones/<zone>/seen.json` | what the old addon's debug mode saw in the game (`metadata/debug/auto_data.json`) | nobody now |
 | `zones/<zone>/floors.json` | the floor boxes made by hand, where a zone has them | people |
-| `zones/world.json` | the tree of regions, and the zones' names | people |
+| `zones/world.json` | the tree of regions, the zones' names, and the `theme` of a zone whose maps have colours of their own (`shadowreign`, `abyssea`, `dynamis`, `escha`, `woe`; SPEC 47) | people |
 
 A zone without a map to draw has only these files, and no `zone.json`. A zone that has none of a kind has no such file.
 

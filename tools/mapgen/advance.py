@@ -199,7 +199,12 @@ def _several(bundle, repo):
 
 
 def _commit(bundle, what, repo, paths):
+    from . import alternate
     _clear_torn(bundle)
+    try:
+        alternate.ready(bundle)                   # git sees an alternate's drawing and decor in its patch alone
+    except SystemExit as e:
+        raise Stop(str(e)) from None
     from .brief import zone_title
     which = f' {bundle.map}' if _several(bundle, repo) and '/' in bundle.map else ''      # one branch has them all
     return commit_paths(repo, paths, f'Map generation: {zone_title(bundle.frame(), repo)}{which} {what}')
@@ -223,11 +228,12 @@ def commit_paths(repo, paths, msg):
 
 def mark_pending(bundle, by='coordinator'):
     """Record as pending every role's outputs that no pending entry or approval holds. Returns the
-    roles."""
+    roles. An alternate starts with its original's files: a role with no record there has its work before it."""
+    from . import alternate
     out = []
     for role in R.AGENTS:
         now = N.blobs(bundle, S.ROLES[role].made)
-        if not now:
+        if not now or alternate.is_one(bundle) and not R.records(bundle, role):
             continue
         doc = N.status(bundle, role)
         held = [x.get('outputs', {}) for x in doc.get('approvals', [])[-1:] + doc.get('pending', [])[-1:]]

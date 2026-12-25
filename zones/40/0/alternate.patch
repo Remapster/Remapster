@@ -1,0 +1,413 @@
+alternate 40/0 of 118/0, layout 1
+drawing.svg   from 31b1275b87942e92a1462e3a535b5b39c8082e29 gives d9c4118e5aa79af56293456741986967f953dbe1
+decor.svg     from 47f3fe2228dd38517d9ab5a946fea3f07c9481be gives be73eeb2c53421de4834ec47dc3b180c70452840
+labels.json   from 1aeeae12a645b437e00987e454239812aba25d59
+--- 118/0/drawing.svg
++++ 40/0/drawing.svg
+@@ -223,10 +223,7 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" d="
+ L790,1197
+ L793,1208
+ L791,1215
+-L780,1221
+-L778,1229
+-L781,1234
+-L783,1234
++L789,1222
+ L787,1229
+ L792,1227
+ L796,1229
+@@ -284,8 +281,31 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" d="
+ L1148,1127
+ L1150,1132
+ L1154,1135
+-L1156,1142
+-L1188,1142
++L1156,1141
++L1166,1146
++L1171,1152
++L1176,1159
++L1174,1167
++L1177,1178
++L1172,1183
++L1169,1192
++L1161,1195
++L1159,1205
++L1152,1208
++L1152,1216
++L1164,1215
++L1164,1209
++L1167,1202
++L1170,1198
++L1189,1191
++L1192,1186
++L1190,1177
++L1194,1171
++L1194,1167
++L1188,1160
++L1192,1155
++L1193,1150
++L1187,1141
+ L1186,1139
+ L1161,1120
+ L1158,1113
+@@ -597,10 +617,11 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" d="
+ L785,726
+ L781,727
+ L779,731
+-L777,732
+-L771,728
+-L761,727
+-L759,731
++L776,737
++L770,736
++L770,731
++L762,735
++L758,732
+ L755,734
+ L753,741
+ L755,744
+@@ -686,7 +707,31 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" d="
+ L533,817
+ L529,823
+ L525,822
+-L522,824
++L523,823
++L519,825
++L510,824
++L504,828
++L500,831
++L500,840
++L497,849
++L487,854
++L477,856
++L470,857
++L462,854
++L454,855
++L449,855
++L447,858
++L449,862
++L454,863
++L460,864
++L468,866
++L474,870
++L483,872
++L492,866
++L494,857
++L502,854
++L505,844
++L515,843
+ Z
+ M1483,1166
+ L1485,1163
+@@ -1768,27 +1813,6 @@ <path id="wall-54" data-layer="walls" class="rm-s-wall" d="M657,1260 L651,1265"/
+ <path id="wall-54" data-layer="walls" class="rm-s-wall" d="M657,1260 L651,1265"/>
+ </g>
+ <g id="west-road" data-name="West road">
+-<path id="floor-14" data-layer="context" class="rm-f-floor_field" d="
+-M471,867
+-L475,871
+-L482,872
+-L492,866
+-L494,862
+-L502,854
+-L508,845
+-L522,843
+-L522,824
+-L519,825
+-L510,824
+-L504,828
+-L500,830
+-L497,838
+-L482,855
+-L464,854
+-L464,867
+-L471,867
+-Z
+-"/>
+ <path id="wall-tf2ea8" data-layer="walls" class="rm-s-wall" d="
+ M596,921
+ L600,923
+@@ -1817,7 +1841,19 @@ <path id="wall-t2d562" data-layer="walls" class="rm-s-wall" d="
+ L596,921
+ "/>
+ <path id="wall-tccfd0" data-layer="walls" class="rm-s-wall" d="
+-M523,842
++M447,858
++L449,862
++L454,863
++L460,864
++L468,866
++L474,870
++L483,872
++L492,866
++L494,857
++L502,854
++L505,844
++L515,843
++L523,842
+ L526,839
+ L538,842
+ L541,844
+@@ -1872,6 +1908,19 @@ <path id="wall-td1b43" data-layer="walls" class="rm-s-wall" d="
+ L529,823
+ L525,822
+ L523,823
++L519,825
++L510,824
++L504,828
++L500,831
++L500,840
++L497,849
++L487,854
++L477,856
++L470,857
++L462,854
++L454,855
++L449,855
++L447,858
+ "/>
+ <path id="wall-t530b2" data-layer="walls" class="rm-s-wall" d="
+ M708,917
+@@ -1915,26 +1964,6 @@ <path id="wall-tb66f8" data-layer="walls" class="rm-s-wall_built" d="
+ "/>
+ </g>
+ <g id="mhaura-mountains" data-name="Mhaura mountains">
+-<path id="floor-15" data-layer="context" class="rm-f-floor_field" d="
+-M1157,1142
+-L1166,1146
+-L1176,1159
+-L1174,1167
+-L1177,1176
+-L1176,1179
+-L1171,1182
+-L1192,1182
+-L1191,1178
+-L1194,1171
+-L1194,1166
+-L1189,1164
+-L1188,1161
+-L1192,1155
+-L1193,1151
+-L1188,1142
+-L1157,1142
+-Z
+-"/>
+ <path id="wall-te83aa" data-layer="walls" class="rm-s-wall" d="
+ M1158,1108
+ L1162,1105
+@@ -1973,7 +2002,20 @@ <path id="wall-te83aa" data-layer="walls" class="rm-s-wall" d="
+ L1292,1111
+ "/>
+ <path id="wall-tdef4f" data-layer="walls" class="rm-s-wall" d="
+-M1187,1141
++M1152,1216
++L1164,1215
++L1164,1209
++L1167,1202
++L1170,1198
++L1189,1191
++L1192,1186
++L1190,1177
++L1194,1171
++L1194,1167
++L1188,1160
++L1192,1155
++L1193,1150
++L1187,1141
+ L1186,1139
+ L1161,1120
+ L1158,1113
+@@ -2010,6 +2052,17 @@ <path id="wall-tb7e8e" data-layer="walls" class="rm-s-wall" d="
+ L1150,1132
+ L1154,1135
+ L1156,1141
++L1166,1146
++L1171,1152
++L1176,1159
++L1174,1167
++L1177,1178
++L1172,1183
++L1169,1192
++L1161,1195
++L1159,1205
++L1152,1208
++L1152,1216
+ "/>
+ <path id="ledge-t2136c" data-layer="walls" class="rm-s-wall" d="M1297,1049 L1297,1060"/>
+ </g>
+@@ -2019,6 +2072,18 @@ <path id="floor-16" data-layer="floor-L0" class="rm-f-paper" d="
+ L755,710
+ L747,705
+ L737,703
++L727,704
++L720,697
++L717,691
++L718,683
++L721,679
++L722,672
++L716,672
++L710,675
++L708,690
++L710,702
++L718,709
++L725,714
+ L735,712
+ L742,714
+ L749,718
+@@ -2026,20 +2091,6 @@ <path id="floor-16" data-layer="floor-L0" class="rm-f-paper" d="
+ L762,735
+ L770,731
+ L765,721
+-Z
+-"/>
+-<path id="floor-17" data-layer="context" class="rm-f-floor_field" d="
+-M728,704
+-L723,699
+-L719,691
+-L718,680
+-L708,680
+-L710,694
+-L715,706
+-L724,714
+-L737,712
+-L735,703
+-L728,704
+ Z
+ "/>
+ <path id="wall-t9b269" data-layer="walls" class="rm-s-wall" d="
+@@ -2074,9 +2125,9 @@ <path id="wall-tb8434" data-layer="walls" class="rm-s-wall" d="
+ L785,726
+ L781,727
+ L779,731
+-L777,732
+-L771,728
+-L769,728
++L776,737
++L770,736
++L770,731
+ "/>
+ <path id="wall-t99c2b" data-layer="walls" class="rm-s-wall" d="
+ M882,758
+@@ -2131,7 +2182,9 @@ <path id="wall-t94899" data-layer="walls" class="rm-s-wall" d="
+ L729,823
+ "/>
+ <path id="wall-2" data-layer="walls" class="rm-s-wall" d="
+-M755,734
++M762,735
++L758,732
++L755,734
+ L753,741
+ L755,744
+ L755,747
+@@ -2331,6 +2384,12 @@ <path id="wall-16" data-layer="walls" class="rm-s-trail" d="
+ L755,710
+ L746,704
+ L737,703
++L727,704
++L720,697
++L717,691
++L718,683
++L721,679
++L722,672
+ "/>
+ <path id="wall-17" data-layer="walls" class="rm-s-trail" d="
+ M762,735
+@@ -2338,23 +2397,16 @@ <path id="wall-17" data-layer="walls" class="rm-s-trail" d="
+ L749,718
+ L742,714
+ L735,712
++L725,714
++L718,709
++L710,702
++L708,690
++L710,675
++L716,672
++L722,672
+ "/>
+ </g>
+ <g id="khoonta-bays" data-name="Southern bays">
+-<path id="floor-18" data-layer="floor-L1" class="rm-f-paper" d="
+-M780,1217
+-L816,1217
+-L816,1225
+-L780,1225
+-Z
+-"/>
+-<path id="floor-19" data-layer="context" class="rm-f-floor_field" d="
+-M780,1217
+-L780,1225
+-L761,1226
+-L761,1218
+-Z
+-"/>
+ <path id="floor-20" data-layer="floor-L1" class="rm-f-paper" d="
+ M882,1217
+ L914,1217
+@@ -2395,7 +2447,8 @@ <path id="wall-t47443" data-layer="walls" class="rm-s-wall" d="
+ L790,1197
+ L793,1208
+ L791,1215
+-L786,1218
++L789,1222
++L787,1229
+ "/>
+ <path id="wall-t0a180" data-layer="walls" class="rm-s-wall" d="
+ M855,1144
+@@ -2407,9 +2460,7 @@ <path id="wall-t0a180" data-layer="walls" class="rm-s-wall" d="
+ L808,1147
+ "/>
+ <path id="wall-te314c" data-layer="walls" class="rm-s-wall" d="
+-M779,1224
+-L778,1229
+-L781,1234
++M780,1235
+ L783,1234
+ L787,1229
+ L792,1227
+@@ -2445,7 +2496,8 @@ <path id="wall-td64b6" data-layer="walls" class="rm-s-wall" d="
+ L1061,1164
+ "/>
+ <path id="wall-tb4765" data-layer="walls" class="rm-s-wall" d="
+-M816,1217
++M815,1230
++L816,1217
+ L813,1206
+ L816,1200
+ L813,1191
+@@ -2502,9 +2554,7 @@ <path id="wall-t96c40" data-layer="walls" class="rm-s-wall" d="
+ L1012,1213
+ L1013,1230
+ "/>
+-<path id="wall-18" data-layer="walls" class="rm-s-trail" d="M780,1217 L816,1217"/>
+ <path id="wall-19" data-layer="walls" class="rm-s-trail" d="M882,1217 L914,1217"/>
+-<path id="wall-20" data-layer="walls" class="rm-s-trail" d="M780,1225 L816,1225"/>
+ <path id="wall-21" data-layer="walls" class="rm-s-trail" d="M882,1225 L914,1225"/>
+ </g>
+ <g id="mighoya-beach" data-name="Mighoya beach">
+@@ -2513,13 +2563,6 @@ <path id="floor-21" data-layer="floor-L1" class="rm-f-paper" d="
+ L1387,780
+ L1387,816
+ L1378,816
+-Z
+-"/>
+-<path id="floor-22" data-layer="context" class="rm-f-floor_field" d="
+-M1378,780
+-L1387,780
+-L1387,759
+-L1378,759
+ Z
+ "/>
+ <path id="wall-t7ff75" data-layer="walls" class="rm-s-wall" d="
+@@ -2553,7 +2596,11 @@ <path id="wall-tdbaa9.1" data-layer="walls" class="rm-s-wall" d="
+ L1380,914
+ L1391,914
+ "/>
+-<path id="wall-22" data-layer="walls" class="rm-s-trail" d="M1378,780 L1378,816"/>
++<path id="wall-22" data-layer="walls" class="rm-s-trail" d="
++M1378,816
++L1378,780
++L1387,780
++"/>
+ <path id="wall-23" data-layer="walls" class="rm-s-trail" d="M1387,780 L1387,816"/>
+ </g>
+ <g id="east-coast" data-name="East coast">

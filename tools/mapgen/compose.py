@@ -112,6 +112,7 @@ GEN_GROUPS = {
     'labels': [],
     'ornaments': [],
     'grid': [],
+    'texture': [],
 }
 # drawing.svg group -> map.svg group (SPEC 11); `walls` goes to walls.gen.L<k> by the floor it bounds
 GROUP_MAP = {'context': 'terrain.gen.context', 'interiors': 'walls.gen.interiors',
@@ -2812,6 +2813,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     (the walkable drawing step, SPEC 16) no label is drawn, exits included, and the ornament file is left alone."""
     from . import relief as RL
     from . import passage as PA
+    from . import paper as PR
     from . import woods as W
     from .sandbox import folder_of
     with_labels = labels
@@ -2831,6 +2833,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
         MADE.forget(bundle, 'compose')
     frame = bundle.frame()
     tokens = load_tokens(repo)
+    theme = PR.Theme(tokens, PR.theme_of(bundle.map, repo))
     drawing = Drawing(src, repo)
     decor_skipped = [f'drawing.svg {g}' for g in DRAWING_DROPPED
                      if any(etree.QName(el).localname not in ('desc', 'title') for el in drawing.groups.get(g, []))]
@@ -2889,7 +2892,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     defs += [D.symbol(s, repo) for s in sorted(drawing.stencils() | stencils_of(decor))]
     with open(os.path.join(repo, TOKENS_CSS), encoding='utf-8') as fh:
         css = fh.read()
-    meta = {'map': frame['map'], 'zone': frame['zone'], 'map_id': frame['map_id'], **frame['record'],
+    meta = {'map': frame['map'], 'zone': frame['zone'], 'map_id': frame['map_id'], **frame['record'], **({} if theme.name == PR.DEFAULT else {'theme': theme.name}),
             **({} if preview else {'vectors': V.VERSION}), 'tool': 'tools/mapgen compose', 'drawing': file_hash(src), 'tokens': file_hash(os.path.join(repo, TOKENS))}
     root = etree.fromstring(skeleton(meta, levels, css, ''.join(defs), repo).encode('utf-8'),
                             etree.XMLParser(huge_tree=True))
@@ -3015,6 +3018,9 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
                                        ('rm-sea-fade', sea and V.Shade(sea[1], SEA_GRID)), ('rm-halo', symbols)) if v}
         V.add(root, {**shades, 'ways': seams}, tokens)            # last: from what is there, hidden or not
     cut = end_at_grid(root, tokens)               # after them: the addon's lines go on
+    PR.recolour(root, theme, {*copied['layers'], *copied['defs']})       # of all that is there by now
+    if not preview:                               # the roles see flat paper
+        PR.lay(by_id(root, 'texture.gen'), theme.name)
     contract = contract_missing(root, bundle, levels, repo)
     size = png_size or (PREVIEW_PX if preview else frame['grid'])
     if preview:
@@ -3035,7 +3041,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
         out = svg_path
     info = {'preview': preview, 'role': role, 'decor': sum(len(v) for v in decor.values()),
             'decor_skipped': decor_skipped, 'copied': copied, 'hidden_missing': missing,
-            'contract_missing': contract, 'addon_problem': None if preview else addon_problem(svg_path), 'title_problem': no_title, 'level_problem': no_levels, 'compass_problem': no_compass, 'compass_on_title': on_title, 'tone': tone_info, 'labels': len(labels), 'levels': levels,
+            'contract_missing': contract, 'addon_problem': None if preview else addon_problem(svg_path), 'paper_problem': None if preview else PR.missing(theme.name, repo), 'title_problem': no_title, 'level_problem': no_levels, 'compass_problem': no_compass, 'compass_on_title': on_title, 'tone': tone_info, 'labels': len(labels), 'levels': levels,
             'height_range': [round(heights.lo, 2), round(heights.hi, 2)], 'main_floor': round(heights.main, 2),
             'tone_points': {k: round(v, 2) for k, v in heights.points.items()}, 'tone_set': sorted(drawing.tone[0]),
             'tone_notes': heights.notes, 'tone_from_upper_px': upper_px, 'heights_taken_out_px': heights.bared,

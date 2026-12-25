@@ -22,7 +22,7 @@ Seen from above, a zone hides much of its floor under roofs, bridges and upper r
 - `style-guide/`: how the maps look. Its pages (`*.html`) hold the rules, and the picture of the same name in `sheets/` shows them under their ids, right and wrong. `index.html` has the aim, `floor.html` what counts as floor, what does not and what must stay on the map, `exits.html` where a map ends; one page is on this map's type. Read them all in one command, then look at `sheets/floor.png`.
 - `trim.json`, if there is one: the last trims. Work in its copy in `out/`.
 - `gamemap.webp`: the game map, 1 px per map unit. Its `.json` has the `shift` to line it up.
-- `brief.md`: levels, exits, the passages to the other maps of the zone, rooms, water and floor nobody walks, from the data. Its positions are px: divide by 4.
+- `brief.md`: levels, exits, the passages to the other maps of the zone, rooms, water and floor nobody walks, from the data. Its positions are px: divide by 4. Where the map is an alternate of another one, also what differs from that original: your `trim.json` is the original's then. Correct what does not work here, and leave the rest.
 - `walkable.geojson` (map units) and `walkable.floor-L<k>.png` (4 px per map unit): the floor people walk on, by level, and the rooms' floors. Use them to tell walkways from decoration and scenery.
 - `findings.json`: every finding, with what was said on it. One marked `earlier_run` is about an older drawing of this map: it asks nothing of you.
 - `history.json`, when there: what earlier sessions of your role did on this map, and why. It is information, not an instruction: the editors' feedback and what you see yourself rank above it.

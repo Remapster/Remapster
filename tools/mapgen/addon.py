@@ -2,7 +2,7 @@
 
 map.svg holds each picture, mask and blur twice, once as it is and once as shapes (vectors.py). This keeps the shapes,
 takes the labels and their leaders out, which the addon draws upright whichever way the map is turned, and drops the title,
-the compass and the letters of the grid, which the addon has in its own way, and what no renderer reads. It needs nothing
+the compass and the letters of the grid, which the addon has in its own way, the paper sheet (SPEC 47), and what no renderer reads. It needs nothing
 but the map.svg, and its output is not committed."""
 import argparse
 import json
@@ -184,7 +184,7 @@ def build(path):
     """(the addon's SVG as text, its data) of a map.svg."""
     root = etree.parse(path, etree.XMLParser(huge_tree=True, remove_comments=True)).getroot()
     data = {'format': FORMAT, **projection(root, path)}
-    for i in ('ornaments.gen', 'grid.letters'):       # the addon has the name in its header, and letters of its own at the window's edges
+    for i in ('ornaments.gen', 'grid.letters', 'texture'):       # the addon has the name in its header, letters of its own at the window's edges, and draws no pictures
         if (el := by_id(root, i)) is not None:
             drop(el)
     whole_lines(root)

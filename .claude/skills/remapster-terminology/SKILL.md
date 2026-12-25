@@ -80,6 +80,8 @@ For a role, feedback ranks first, then the style guide, then the role guide. Fin
 | **map** | one map of a zone, by the game's number: 151/1. Also its finished drawing | bundle, floor |
 | **Remapster number** | the number the addon uses for a map: `151_2` | - |
 | **game map** | the map the game itself shows | original, client map |
+| **alternate** | a map that shows the place of another map in another time or state, nearly the same: 82/0 of 104/0. Stored as its differences from that one, in `alternate.patch` | variant, copy |
+| **original** | only the map that an alternate is made from, with files of its own | - |
 | **hand-drawn map** | an earlier Remapster map, drawn by an editor. No role ever sees the one of its own map | art |
 | **cut** | dividing a zone's geometry into its maps: `mg cut` | split |
 | **trim** | one of the surveyor's versions of a map, with the roofs over its floor cut away: "the street trim". A map has one or several, all in `trim.json` | layer, cutaway |
@@ -96,6 +98,8 @@ For a role, feedback ranks first, then the style guide, then the role guide. Fin
 | **ledge** | the line drawn at a drop | edge |
 | **landmark** | a thing people find their way by, such as a fountain; the decorator draws it | ornament, for a thing |
 | **ornament** | only the decoration of the finished map, such as the title banner and compass | - |
+| **paper sheet** | Spalose's old paper, laid over every finished map. In `map.svg` it is the drawing layer `texture`. Roles see flat paper instead | parchment |
+| **theme** | the look of the maps of some zones, all their colours changed: [S], Abyssea, Dynamis, Escha, Walk of Echoes. Not the type | style, filter |
 | **stale** | made from data, feedback or a drawing that has changed since: `mg stale` | outdated |
 
 Positions on a map are in **px** of the 2048 by 2048 map, sizes and heights in the world in **yalms**. The surveyor and some data files use **map units**, 512 to a side: 4 px each.

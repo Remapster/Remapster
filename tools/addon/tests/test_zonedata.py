@@ -51,7 +51,7 @@ class Files(unittest.TestCase):
         with open(D.path('', D.WORLD, REPO), encoding='utf-8') as fh:
             self.assertEqual(fh.read().count('{"zone": '), len(listed))
         for zone, e in listed.items():
-            self.assertLessEqual(set(e), {'zone', 'name', 'same_as'})
+            self.assertLessEqual(set(e), {'zone', 'name', 'same_as', 'theme'})
             if 'same_as' in e:                                          # it has the markers of the other, and none of its own
                 self.assertIn(e['same_as'], listed)
                 self.assertEqual(D.placed(zone, REPO), [])
