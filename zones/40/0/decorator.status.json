@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,12 +20,25 @@
    "by": "coordinator",
    "at": "2026-12-24",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "d9c4118e5aa79af56293456741986967f953dbe1",
+    "edges.geojson": "a2819fc10d451aa59ffa408ae94fa1262e76547c",
+    "features.geojson": "72d0db7d2a071013d9c84a708e49395a7bb5cd61",
+    "frame.json": "c61ca4a5859a841c4e7bdc1780339c9ab3d3f910",
+    "trim.json": "febe111728c6d9b8240fda02ad5169e18a81d423",
+    "walkable.geojson": "1672102a1ef9e83f411ed916c371421e84b1cb8a"
+   }
   }
  ],
  "handoff": [
   {
    "id": "decor-kept",
-   "text": "decor.svg and labels.json are the original's, unchanged. None of the eight places in the table of differences needs other water, landmarks, decorations or labels: places 1 to 3 are changes of floor and wall, which the drawing has; places 4 to 8 are gone exits, and labels.json has no exit label.",
+   "text": "decor.svg and labels.json are the original's, unchanged. None of the eight places in the table of differences needs other water, landmarks, decorations or labels: places 1 to 3 are changes of floor and wall, which the drawing has; places 4 to 8 are gone exits, and labels.json has no exit label. The ways now closed at D-7, F-6 and I-9 touch no decor and no label.",
    "for": [
     "reviewer"
    ],
@@ -45,7 +58,6 @@
   },
   {
    "id": "f6-new-rocks-decor",
-   "text": "Place 3: the new rocks are the spur of the wall in the drawing, so no rock decoration is added on them. rock.15 beside them is the original's and still stands in the texture. Seen from the south at (764, 768), the rocks hide the tunnel mouth; I could not see from there whether the gap is open.",
    "applies_to": {
     "box": [
      756,
@@ -54,9 +66,9 @@
      750
     ]
    },
+   "text": "Place 3: the new rocks are the spur of the wall in the drawing, so no rock decoration is added on them. rock.15 in front of the tunnel mouth is the original's; the walkable floor has a hole there and goes round it to the mouth.",
    "for": [
-    "reviewer",
-    "cartographer"
+    "reviewer"
    ],
    "units": "px",
    "by": "decorator",
@@ -64,7 +76,6 @@
   },
   {
    "id": "i9-fence",
-   "text": "Place 7: in the 3D view a low plank fence runs across the whole width of the gate at (1151, 1105). It is not in the table of differences, so I drew nothing. If it is read as closing the way, the line is the cartographer's.",
    "applies_to": {
     "box": [
      1144,
@@ -73,9 +84,9 @@
      1108
     ]
    },
+   "text": "Place 7: the low fence across the way at (1151, 1105) is not drawn as a decoration either. The walkable floor goes through it, it is not in the table of differences, and a line there would read as closing the way too early.",
    "for": [
-    "reviewer",
-    "cartographer"
+    "reviewer"
    ],
    "units": "px",
    "by": "decorator",
