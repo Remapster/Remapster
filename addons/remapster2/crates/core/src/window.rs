@@ -3,7 +3,8 @@ use crate::{
     draw::{Argb, DrawList, Rect, WHITE},
     full::Full,
     input::{Area, Button, Hits},
-    pack::Zone,
+    pack::{UNITS, Zone},
+    paper::darkens,
     places::Places,
     ruler,
     sheet::{Icon, Pictures, Sheet, faint},
@@ -182,8 +183,14 @@ impl Window {
         p.fill(self.map, self.paper);
     }
 
-    /// The map's grid goes on to the window's edges, so that nobody sees where the map ends.
-    pub fn grid(&self, p: &mut Pictures, view: &View) {
+    /// A view with one sheet of paper over all of it.
+    pub fn sheet(&self) -> View {
+        View::new([UNITS / 2.0; 2], self.map.middle(), self.map.w.max(self.map.h) / UNITS, 0.0)
+    }
+
+    /// The map's grid goes on to the window's edges, so that nobody sees where the map ends. `papered`: with the paper's stains.
+    pub fn grid(&self, p: &mut Pictures, view: &View, papered: bool) {
+        let grid = if papered { darkens(self.paper, self.grid) } else { self.grid };
         let (m, last) = (self.map, Cell::START + Cell::SIDE * Cell::GRID as f32);
         let ([left, top], [right, bottom]) = (view.place([Cell::START; 2]), view.place([last; 2]));
         let (width, cell) = (GRID_LINE * view.pixels_per_unit, Cell::SIDE * view.pixels_per_unit);
@@ -196,10 +203,10 @@ impl Window {
                 let at = first + n as f32 * cell;
                 if (0..=Cell::GRID as i32).contains(&n) {
                     // The map has the middle of this one.
-                    p.line(at, width, start, upright, self.grid);
-                    p.line(at, width, end, upright, self.grid);
+                    p.line(at, width, start, upright, grid);
+                    p.line(at, width, end, upright, grid);
                 } else {
-                    p.line(at, width, [start[0], end[1]], upright, self.grid);
+                    p.line(at, width, [start[0], end[1]], upright, grid);
                 }
             }
         }

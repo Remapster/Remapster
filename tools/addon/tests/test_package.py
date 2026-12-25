@@ -73,6 +73,8 @@ class Package(unittest.TestCase):
         }
         self.known = {path: leaks.git_hash(b) for path, b in self.data.items()} | {'README.md': '0'}
         self.maps = {'1-2.svg.zst': packed(SVG), '1-2.json.zst': packed(b'{"a":1}'), 'index.json.zst': packed(b'{}'), 'SHA256SUMS': b'0  x\n'}
+        self.sheets = {'paper-default.jpg': b'\xff\xd8\xffpaper'}
+        self.maps['paper-default.jpg.zst'] = packed(self.sheets['paper-default.jpg'])
         self.legal = {'LICENCES.txt': b'MIT\r\n', 'rust-standard-library.html': b'<p>MIT</p>'}
         self.install = {f'install/{name}.txt': b'Version VERSION\n' for name in ('windower', 'ashita')}
 
@@ -86,7 +88,7 @@ class Package(unittest.TestCase):
             package.write_zip(path, files, (2026, 1, 2, 3, 4, 6))
             if change:
                 change(path)
-            return leaks.check(path, VERSION, self.known, FIND)
+            return leaks.check(path, VERSION, self.known, FIND, self.sheets)
 
     def refused(self, why, files, change=None):
         with self.assertRaises(Stop) as e:
@@ -132,6 +134,8 @@ class Package(unittest.TestCase):
                      'remapster2.map', '../x.txt', 'data/skins/paper/icons/Thumbs.db']:
             self.refused('is not known here', self.files() | {base + name: b'x'})
         self.refused('is a picture', self.files() | {base + 'maps/1-2.svg.zst': packed(b'\x89PNG\r\n\x1a\n')})
+        for name, picture in [('default', b'\xff\xd8\xffmap'), ('other', self.sheets['paper-default.jpg'])]:
+            self.refused('is not the paper', self.files() | {base + f'maps/paper-{name}.jpg.zst': packed(picture)})
         self.refused('is not data/GUIDE.md of the commit', self.files() | {base + 'data/GUIDE.md': b'other'})
         for name in ['data/skins/paper/icons/gear.svg', 'remapster2.lua', 'maps/1-2.svg.zst']:
             files = self.files()

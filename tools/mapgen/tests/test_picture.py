@@ -31,7 +31,7 @@ class Pictures(unittest.TestCase):
 
     def test_a_map_with_the_letters_of_the_grid_is_shown_whole(self):
         from tools.mapgen import draw
-        self.assertIn(f'id="{picture.LETTERS}"', draw.grid_letters({'labels': {'grid': {'size_px': 42}}, 'units': {'px_per_map_unit': 4}}))
+        self.assertIn(f'id="{picture.LETTERS}"', draw.grid_letters({'labels': {'grid': {'size_px': 42, 'wide': 1, 'in_px': [0, 0]}}, 'units': {'px_per_map_unit': 4}}))
         svg = SVG.replace('stroke="#00f"/>', f'stroke="#00f"/><g id="{picture.LETTERS}"/>')
         self.assertEqual(picture.drawing_box(svg.encode()), (0, 0, 512, 512))
         self.assertEqual(picture.render(svg.encode()).size, (2048, 2048))

@@ -31,8 +31,14 @@ const NAMES: &str = r##"{ "format": 3, "labels": [
     "exits": [{ "label": "a", "kind": null, "x": 118, "y": 230, "zone": 2, "map": null }],
     "markers": [{ "kind": "home", "x": 200, "y": 180 }, { "kind": "inn", "x": 280, "y": 330 }] }"##;
 
-/// Each with what the preview tool gets.
-const LOOKS: [(&str, &str); 7] = [
+/// The same maps in a theme, on an old paper of four flat fields.
+const THEME: &str = r##""themes": { "past": { "paper": "#edd08e", "tint": [[0.6, 0, 0, 0.1], [0, 0.6, 0, 0.1], [0, 0, 0.6, 0.2]] } },
+    "zone_themes": { "1": "past" }, "zones": { "1": {"##;
+const SHEET: &[u8] = include_bytes!("../../../tests/paper.jpg.zst");
+
+/// Each with what the preview tool gets. What begins with "old" is in the theme.
+const LOOKS: [(&str, &str); 8] = [
+    ("old-full", "--full --crowd 9"),
     ("paper", "--crowd 9 --mouse 100,100"),
     ("paper-square", "--do shape --do clock --do day --do weather --at 754 --weather 7 --crowd 9"),
     ("paper-settings", "--settings"),
@@ -64,10 +70,15 @@ fn the_looks_are_as_they_were() {
     let _ = fs::remove_dir_all(&folder);
     copy(DATA.as_ref(), &folder.join("data"));
     copy(TEST.as_ref(), &folder.join("data"));
-    fs::create_dir_all(folder.join("pack")).unwrap();
-    for (name, text) in [("index.json", INDEX), ("1-0.svg", MAP), ("1-0.json", NAMES)] {
-        fs::write(folder.join("pack").join(format!("{name}.zst")), compress_to_vec(text.as_bytes(), Fastest)).unwrap();
+    let old = INDEX.replace(r#""zones": { "1": {"#, THEME);
+    for (pack, index) in [("pack", INDEX), ("old", &old)] {
+        fs::create_dir_all(folder.join(pack)).unwrap();
+        for (name, text) in [("index.json", index), ("1-0.svg", MAP), ("1-0.json", NAMES)] {
+            fs::write(folder.join(pack).join(format!("{name}.zst")), compress_to_vec(text.as_bytes(), Fastest))
+                .unwrap();
+        }
     }
+    fs::write(folder.join("old/paper-past.jpg.zst"), SHEET).unwrap();
     let mut wrong = Vec::new();
     std::thread::scope(|s| {
         let all = LOOKS.map(|(name, options)| {
@@ -75,7 +86,9 @@ fn the_looks_are_as_they_were() {
             s.spawn(move || {
                 let new = folder.join(format!("{name}.png"));
                 let mut tool = Command::new(env!("CARGO_BIN_EXE_rm-preview"));
-                tool.arg(folder.join("pack")).args("1-0 -10 10 20 0 960x540".split(' ')).arg(&new);
+                tool.arg(folder.join(if name.starts_with("old") { "old" } else { "pack" }))
+                    .args("1-0 -10 10 20 0 960x540".split(' '))
+                    .arg(&new);
                 let done = tool.arg("--data").arg(folder.join("data")).args(options.split(' ')).output().unwrap();
                 let said = String::from_utf8_lossy(&done.stderr);
                 assert!(done.status.success() && said.is_empty(), "{name}: {said}");

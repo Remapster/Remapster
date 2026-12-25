@@ -6,7 +6,7 @@ import re
 
 import numpy as np
 
-from . import compose, imgio, levels, paper
+from . import compose, edge, imgio, levels, paper
 from . import made as MADE
 from .bundle import file_hash
 
@@ -135,7 +135,7 @@ def role_svg(svg, labels):
     """map.svg with every group tinted by its maker, as text. `labels` is the decorator's labels.json; the other texts
     (the exits with their arrows) are compose's."""
     from lxml import etree
-    root = compose.V.without(etree.parse(svg, etree.XMLParser(huge_tree=True)).getroot())
+    root = edge.off(compose.V.without(etree.parse(svg, etree.XMLParser(huge_tree=True)).getroot()))
     ns = compose.SVG
     own = {compose.agent_ornament(lab)['id'] for lab in labels}
     own |= {f'{i}.{part}' for i in own for part in ('leader', 'arrow')}
@@ -166,6 +166,14 @@ def role_svg(svg, labels):
     return etree.tostring(root, encoding='unicode')
 
 
+def whole(text):
+    """A map.svg as text without its torn edge (SPEC 49): the pictures of ximap are for looking at the map. A sandbox's has none."""
+    from lxml import etree
+    if not edge.drawn(text[:4096]):
+        return text
+    return etree.tostring(edge.off(etree.fromstring(text.encode('utf-8'), etree.XMLParser(huge_tree=True))), encoding='unicode')
+
+
 def roles(view):
     x = _ximap()
     path = view.use(view.place.svg('map.svg'))
@@ -181,7 +189,7 @@ def roles(view):
 
 # ---- where a file came from, and whether it is out of date ----------------------------------------------------------------
 
-COMPOSE_CODE = ('tools/mapgen/compose.py', 'tools/mapgen/relief.py', 'tools/mapgen/draw.py', 'tools/mapgen/paper.py', 'assets/style/tokens.json', 'assets/style/tokens.css',
+COMPOSE_CODE = ('tools/mapgen/compose.py', 'tools/mapgen/relief.py', 'tools/mapgen/draw.py', 'tools/mapgen/paper.py', 'tools/mapgen/edge.py', edge.FILE, 'assets/style/tokens.json', 'assets/style/tokens.css',
                 'docs/style/tokens.json', 'docs/style/tokens.css')     # where the tokens were until 2026-12-22
 REFS_CODE = ('tools/mapgen/refs.py',)
 ROLE_OF = {'drawing.svg': 'cartographer', 'decor.svg': 'decorator', 'labels.json': 'decorator', 'trim.json': 'surveyor'}
@@ -356,6 +364,9 @@ def map_late(place, path):
         out.append(levels.late_line(place.key, late))
     if in_zone and (was := paper.drawn(head)) != (now := paper.theme_of(b.map, b.repo)):
         out.append(f'its colours are those of the theme {was}, zones/world.json has {now}; run `mapgen compose {place.key}`')
+    if in_zone and (was := edge.drawn(head)) != (now := edge.torn(b.map, b.repo)):
+        said = 'straight', 'torn'
+        out.append(f'its edge is {said[was]} and should be {said[now]}; run `mapgen compose {place.key}`')
     if code_time(place, COMPOSE_CODE, (MADE.NEW_LOOK,), b.map.split('/')[0]) > when:
         out.append(f'made by older compose code; run `mapgen compose {place.key}`')
     return out
