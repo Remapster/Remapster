@@ -1,0 +1,31 @@
+{
+ "format": "remapster-findings/2",
+ "map": "187/0",
+ "next_id": 1,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-25T06:25Z",
+   "reviewed": {
+    "decor.svg": "560831e50b0c643f4003a9a2d3aa88913101cd09",
+    "drawing.svg": "5961556b4eac4a5ffbb322dbdfbf1bf9094f6300",
+    "labels.json": "af026e8bb0d9b71cc05c10bffd1500e50107c06d",
+    "map.svg": "f1cc2039028d86c5e790d101a33180ecaa3219b2"
+   },
+   "coverage": {
+    "S1": "Place 9: the covered way is closed at its south-west end by wall-104, where the walkable floor ends; label and arrow are gone. The stone door at its mouth looks shut in 3D from both sides, but the data counts the floor behind it as walkable, so the covered way stays. Place 4: the gone pieces are inside the House of the Hero, which the game map fills with gold (R-06), so nothing shows.",
+    "S2": "Place 5: the gone walls and floor belong to the inside of Yoran-Oran's Manor, gold on the game map (R-06). The shape is as in the original.",
+    "S3": "Place 6: the gone walls and step belong to the inside of Zonpa-Zippa's Manor, gold on the game map (R-06). The shape is as in the original.",
+    "S4": "Places 2 and 3: the gone room pieces, walls and floor are inside the Consulate of Jeuno and Shantotto's Manor, both gold on the game map (R-06). Shapes, porch and court are as in the original.",
+    "S5": "Place 8: wall-101 closes the west road from side to side, where the walkable floor stops at the cloth tunnel. The road behind has paler sides; it joins both walls with no gap.",
+    "S6": "Place 1: the gone walls and floor are inside Koru-Moru's Manor, gold on the game map (R-06). The shape is as in the original.",
+    "S7": "Place 7: wall-tbc5ee runs unbroken across the archway, at the edge of the walkable floor. The sides and steps behind it are paler, which is the reason for the changes listed elsewhere in B-13. The steps in front stay at full strength, as people walk them.",
+    "S8": "Place 10: wall-103 closes the south road from side to side, within a few px of the edge of the walkable floor. The road behind has paler sides and joins without a gap.",
+    "whole": "Beside the original only the four closed ways, the exit labels and arrows, and the title differ. Bridges, isles, water, islets and gold buildings agree with the game map and the texture; no other way, road or building differs. There are no exits, so no arrows to check. The islands reach lists are the closed ways, the covered way and terraces between ledges as in the original; the ways it calls closed by ink are at the gold manors. Loose ends and drops without a line lie on lines kept from the original. Labels, leaders, doors and decor-check are clean."
+   },
+   "summary": "The map follows its approved original, and the four ways whose exits are gone are closed: the west road, the south road, the gate and the canal passage. No exit label, arrow or leader is left over. No finding."
+  }
+ ],
+ "findings": []
+}
