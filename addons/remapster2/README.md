@@ -108,6 +108,8 @@ The DLL stays loaded until the game closes, also after an unload. To try a new b
 
 The game's own memory says who is there, in the same way for both launchers. A character gets a dot only when the game shows it: `is_shown` in `game/src/people.rs` has each condition with its reason, and in doubt somebody is left out. If a new version of the game keeps its characters elsewhere, chat says so once and there are no dots.
 
+The letters and numbers of the map's cells stay at the edges of the full map while it moves. They come from the same code as the position (`Cell` in `core/src/state.rs`), and `core/src/ruler.rs` places them. The minimap has none. Your own cell is marked, and so is the one under the mouse.
+
 The switches at the left of the full map belong to the full map; `layer` has those of both. `[layers]` in the layout says what shows at the start. `core/tests/dots.rs` holds the rules of the table.
 
 ## Right-click menu

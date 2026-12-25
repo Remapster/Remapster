@@ -43,6 +43,7 @@ WET = 1024                # px: the grid of the water's fades
 WET_RIM = 1.0             # map units: how far past the water they reach
 TENTHS, HUNDREDTHS = 10, 100     # whole numbers a map unit is written in: the bands, and what is cut
 WORKERS = 6
+GRID_CLIP = 'rm-clip-grid'       # cuts a line at the outer line of the grid (compose.end_at_grid); the addon's lines go on
 DRAWN = {SVG + t for t in ('path', 'polygon', 'polyline', 'line', 'rect', 'circle', 'ellipse')}
 
 

@@ -576,13 +576,15 @@ fn a_hold_without_its_end_does_no_harm() {
             hide(&mut p, false);
             p.settle();
             assert!(p.is_open());
-            let before = picture(&p);
+            // The mouse alone changes how things look, but not where they are.
+            let lies = |p: &Player| (p.view(), p.hits.clone());
+            let before = lies(&p);
             p.now.mouse = Some([from[0] - 60.0, from[1] - 200.0]);
             p.settle();
-            assert!(picture(&p) == before, "still held");
+            assert!(lies(&p) == before, "still held");
             p.act(Action::Drop([0.0, 0.0]));
             p.settle();
-            assert!(picture(&p) == before, "a release that came late moved it");
+            assert!(lies(&p) == before, "a release that came late moved it");
         }
     }
 }
@@ -1049,6 +1051,180 @@ fn screens_that_make_no_sense_neither_panic_nor_draw_outside() {
             }
         }
     }
+}
+
+/// How wide the strips with the letters are.
+fn ruler(p: &Player) -> f32 {
+    (28.0 * p.g.screen[1] as f32 / 1080.0).round()
+}
+
+/// At any size, zoom and place, each letter and number that shows is the one that the position has there, and stands in the
+/// middle of its cell when all of that shows.
+#[test]
+fn the_letters_beside_the_map_agree_with_the_position() {
+    let mut seen = [0; 2];
+    for screen in SCREENS {
+        let mut p = Player::new(screen, 0.0, 0.0);
+        for step in 0..10 {
+            let (m, side) = (p.middle(), p.window().h);
+            match step {
+                0 => (0..9).for_each(|_| p.act(Action::ZoomOut)),
+                4 | 7 => p.drag(Hold::Map, m, [side * 0.4, side * 0.3]),
+                5 | 8 => p.drag(Hold::Map, m, [-side * 0.9, -side * 0.7]),
+                _ => p.act(Action::ZoomIn),
+            }
+            p.settle();
+            let (w, wide, (_, _, scale)) = (p.window(), ruler(&p), p.view());
+            let inner = [[w.x + wide, w.x + w.w - wide], [w.y + wide, w.y + w.h - wide]];
+            let all = headings(&p.g.list, &p.g.wanted.art);
+            for (text, at) in &all {
+                let units = p.units(*at);
+                let i = usize::from(!text.starts_with(char::is_alphabetic));
+                // Where the letter is along its strip, and somewhere inside the map across it.
+                let mut place = [256.0; 2];
+                place[i] = units[i];
+                let cell = Cell::of(place).unwrap_or_else(|| panic!("{text} is beside the map, at {units:?}"));
+                let position = cell.to_string();
+                let of_position = position.trim_matches(['(', ')']).split('-').nth(i).unwrap();
+                assert_eq!(of_position, text, "{screen:?}, step {step}, {units:?}");
+                let start = Cell::START + Cell::SIDE * [cell.column, cell.row][i] as f32;
+                let ends = [start, start + Cell::SIDE].map(|v| at[i] + (v - units[i]) * scale);
+                if inner[i][0] < ends[0] && ends[1] < inner[i][1] {
+                    let off = at[i] - (ends[0] + ends[1]) / 2.0;
+                    // The base line and the size of a letter are only about right in this test.
+                    assert!(off.abs() < 0.15 * wide + 1.5, "{text} is {off} beside the middle");
+                    seen[i] += 1;
+                }
+            }
+            // Each cell of which enough shows has its letter, on both sides.
+            for i in [0, 1] {
+                for n in 0..Cell::GRID {
+                    let start = Cell::START + Cell::SIDE * n as f32;
+                    let ends = [start, start + Cell::SIDE].map(|v| {
+                        let mut at = [w.x, w.y];
+                        at[i] += (v - p.units(at)[i]) * scale;
+                        at[i].clamp(inner[i][0], inner[i][1])
+                    });
+                    let cell = Cell { column: n as u8, row: n as u8 }.to_string();
+                    let text = cell.trim_matches(['(', ')']).split('-').nth(i).unwrap();
+                    let count = all.iter().filter(|(t, _)| t == text).count();
+                    assert!(ends[1] - ends[0] < 1.5 * wide || count == 2, "{text} shows {count} times");
+                }
+            }
+        }
+    }
+    assert!(seen.iter().all(|n| *n > 500), "{seen:?}");
+}
+
+/// The bar beside the letters goes with the grid: the first half of each cell is dark.
+#[test]
+fn the_bar_is_dark_in_the_first_half_of_each_cell() {
+    let mut p = Player::closed(SCREEN, 0.0, 0.0);
+    p.g = Game::new(&SKIN.replace("bar-dark = \"#c9a968\"", "bar-dark = \"#123456\""));
+    p.settle();
+    p.act(Action::ToggleFull);
+    p.settle();
+    (0..9).for_each(|_| p.act(Action::ZoomOut));
+    p.settle();
+    for closer in [0, 3] {
+        (0..closer).for_each(|_| p.act(Action::ZoomIn));
+        p.settle();
+        let w = p.window();
+        let inner = [w.x + ruler(&p), w.y + ruler(&p), w.x + w.w - ruler(&p), w.y + w.h - ruler(&p)];
+        let dark = p.g.list.vertices.chunks(6).filter(|q| q.iter().all(|v| v.color == 0xFF12_3456));
+        let mut count = [0; 2];
+        for q in dark {
+            let ends = |f: fn(&Vertex) -> f32| {
+                let all = q.iter().map(f);
+                [all.clone().fold(f32::INFINITY, f32::min), all.fold(f32::NEG_INFINITY, f32::max)]
+            };
+            let (x, y) = (ends(|v| v.x), ends(|v| v.y));
+            // Along the longer side.
+            let i = usize::from(y[1] - y[0] > x[1] - x[0]);
+            let along = [x, y][i];
+            let units = along.map(|v| p.units([v; 2])[i]);
+            let cell = ((units[0] + 0.1 - Cell::START) / Cell::SIDE).floor();
+            let whole = [0.0, 16.0].map(|v| Cell::START + Cell::SIDE * cell + v);
+            for n in [0, 1] {
+                let cut = (along[n] - inner[i + 2 * n]).abs() < 0.6;
+                assert!(cut || (units[n] - whole[n]).abs() < 0.1, "{units:?} is not {whole:?}");
+            }
+            count[i] += 1;
+        }
+        assert!(if closer == 0 { count == [30; 2] } else { count.iter().all(|n| *n >= 4) }, "{count:?}");
+    }
+}
+
+/// The cells that are marked in the strips are those of the position: the mouse's, and the player's only on their own map.
+#[test]
+fn the_marks_are_the_cells_of_the_mouse_and_of_the_player() {
+    let look =
+        [("mouse = 0.16", "mouse = 1"), ("you = 0.38", "you = 1"), ("on-ruler = \"#6b4a2b", "on-ruler = \"#123456")]
+            .iter()
+            .fold(SKIN.replace("arrow = \"#f0a63c", "arrow = \"#654321"), |s, (from, to)| s.replace(from, to));
+    let mut p = Player::closed(SCREEN, 100.0, 60.0);
+    p.g = Game::new(&look);
+    p.settle();
+    p.act(Action::ToggleFull);
+    p.settle();
+    p.now.mouse = Some([p.middle()[0] + 230.0, p.middle()[1] + 130.0]);
+    // The columns and the rows of the strips that have this colour.
+    let marked = |p: &Player, color: Argb| {
+        let (_, corner, scale) = p.g.renderer.view(&p.g.list).unwrap();
+        let cell = Cell::SIDE * scale;
+        let mut all = Vec::new();
+        for q in p.g.list.vertices.chunks(6).filter(|q| q.iter().all(|v| v.color == color)) {
+            for i in [0, 1] {
+                let at = q.iter().map(|v| [v.x, v.y][i]);
+                let (from, to) = (at.clone().fold(f32::INFINITY, f32::min), at.fold(f32::NEG_INFINITY, f32::max));
+                if (to - from - cell).abs() < 0.1 {
+                    all.push((i, ((corner[i] + from / scale - Cell::START) / Cell::SIDE).round() as u8));
+                }
+            }
+        }
+        all.sort();
+        all
+    };
+    let twice = |c: Cell| vec![(0, c.column), (0, c.column), (1, c.row), (1, c.row)];
+    p.settle();
+    let mouse = Cell::of(p.units(p.now.mouse.unwrap())).unwrap();
+    assert_eq!(marked(&p, 0xFF12_3456), twice(mouse));
+    // 100 yalms east and 60 north of the middle, at half a unit each.
+    let you = Cell::of([256.0 + 50.0, 256.0 - 30.0]).unwrap();
+    assert!(mouse != you);
+    assert_eq!(marked(&p, 0xFF65_4321), twice(you));
+    p.after(Action::Go(UPSTAIRS));
+    assert_eq!(marked(&p, 0xFF65_4321), vec![]);
+    p.now.mouse = None;
+    p.settle();
+    assert_eq!(marked(&p, 0xFF12_3456), vec![]);
+}
+
+/// What lies under a strip cannot be clicked, a right click there opens nothing, and the map can be dragged from there.
+#[test]
+fn a_click_on_the_strip_is_for_the_map_alone() {
+    let mut p = Player::new(SCREEN, 0.0, 0.0);
+    (0..4).for_each(|_| p.act(Action::ZoomIn));
+    p.settle();
+    let to_jeuno = |p: &Player| p.hits.buttons.iter().find(|b| b.does == Action::Go(JEUNO)).map(|b| rect(b.area));
+    let (w, wide) = (p.window(), ruler(&p));
+    let r = to_jeuno(&p).expect("the exit shows");
+    // Half under the strip, then all of it.
+    p.drag(Hold::Map, p.middle(), [0.0, w.y + wide - r.y - r.h / 2.0]);
+    let half = to_jeuno(&p).unwrap();
+    assert!((half.y - w.y - wide).abs() < 0.1 && (half.h - r.h / 2.0).abs() < 1.5, "{half:?} of {r:?}");
+    p.drag(Hold::Map, p.middle(), [0.0, -r.h]);
+    assert_eq!(to_jeuno(&p), None);
+    for (at, opens) in [([r.x + 2.0, w.y + wide / 2.0], false), ([r.x + 2.0, w.y + wide + 60.0], true)] {
+        p.act(Action::OpenMenu(at));
+        p.frame();
+        assert_eq!(!p.hits.choices.is_empty(), opens, "{at:?}");
+    }
+    p.after(Action::CloseMenu);
+    let before = p.view();
+    p.drag(Hold::Map, [w.x + 700.0, w.y + wide / 2.0], [30.0, 50.0]);
+    let after = p.view();
+    near(after.1, [before.1[0] - 30.0 / before.2, before.1[1] - 50.0 / before.2], 0.5);
 }
 
 /// cargo test --release -p rm-core --test full -- --ignored --nocapture

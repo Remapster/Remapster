@@ -160,6 +160,50 @@ class AddonTests(unittest.TestCase):
             with open(os.path.join(out, '1-0.json')) as fh:
                 self.assertEqual(json.load(fh), self.data)
 
+    def test_lines_end_at_the_grid_and_go_on_in_the_addon(self):
+        """SPEC 44: outside the grid stand the bar and the letters. The sea goes on, and so does the coast in the addon."""
+        line = lambda i, d, more='class="rm-m-decoration"': f'<path id="{i}" {more} d="{d}"/>'
+        things = (line('shore', 'M150,300 L200,303 L260,299 L330,304 L400,300 L512,300') + line('inked', 'M100,0 L103,0 L103,60 L100,60 Z', 'class="rm-f-ink"')
+                  + line('near', 'M15.6,200 L60,200') + line('inside', 'M40,220 L60,220') + line('moved', 'M0,0 L50,0', 'class="rm-m-decoration" transform="translate(5 230)"'))
+        with TempRepo() as repo:
+            repo.ornaments({'format': 'remapster-ornaments/1', 'map': '900/0', 'overrides': {}, 'manual': [],
+                            'generated': [{**EXIT, 'anchor': {'map': [483, 70]}, 'label': {'text': 'Out', 'offset': [-20, 20]}}]})
+            b = repo.bundle(DRAWING.replace('M150,20 L150,120', 'M150,120 L150,0'), {0: street(lambda x, y: (x - 20) / 20)},
+                            decor('', SEA).replace('<g id="decorations"/>', f'<g id="decorations">{things}</g>'), theme='field')
+            path = compose.build(b, repo.root)
+            root, (svg, _) = parse(path), addon.build(path)
+            made = b.read_json('compose', 'compose.json')
+        cut = [e for e in root.iter(f'{SVG}path') if e.get('clip-path') == f'url(#{V.GRID_CLIP})']
+        self.assertLessEqual({'shore', 'inked', 'cliff'}, {e.get('id') for e in cut})
+        self.assertFalse({'near', 'inside', 'moved', 'sea'} & {e.get('id') for e in cut})
+        self.assertEqual(made['ended_at_grid'], len(cut))
+        self.assertTrue(by_id(root, 'shore').get('mask'))                      # it still fades with the sea
+        self.assertFalse([e for g in root.iter(f'{SVG}g') if g.get('data-for') == 'addon' for e in g.iter() if e in cut])
+        tip = max(x for ring, _ in compose.SR.element_rings(by_id(root, 'exit:z1.arrow')[1]) for x, _ in ring)
+        self.assertEqual(tip, 496)
+        self.assertNotIn(V.GRID_CLIP, svg)
+        for e in list(root.iter(f'{SVG}g')):
+            if e.get('id') == 'grid.letters':
+                e.getparent().remove(e)
+        ink = lambda px, x, y: px[2 * y - 8:2 * y + 8, 2 * x].sum(axis=1).min()     # 2 px a map unit
+        for px, there in ((pixels(root), False), (pixels(etree.fromstring(svg.encode())), True)):
+            self.assertLess(ink(px, 487, 300), 300)
+            self.assertEqual(ink(px, 502, 300) < 450, there)
+
+    def test_a_line_cut_under_a_wall_is_cut_at_the_grid_too(self):
+        """passage.thin_under gave it a clip of its own."""
+        root = etree.fromstring(f'<svg xmlns="{SVG[1:-1]}" viewBox="0 0 512 512"><defs><clipPath id="rm-clip-thin-1"><path d="M0,90 H300 V110 H0 Z"/></clipPath></defs>'
+                                '<g id="walls"><g id="walls.gen"><path id="thin" class="rm-m-wall" stroke="#000" stroke-width="4" clip-path="url(#rm-clip-thin-1)" d="M0,100 H512"/></g></g></svg>')
+        self.assertEqual(compose.end_at_grid(root, compose.load_tokens(REPO)), 1)
+        dark = lambda r: [int(x) for x in np.flatnonzero(np.diff(self.alpha(r)[200] > 0))]
+        self.assertEqual(dark(root), [30, 599])                                # 15.75 to 300 map units, 2 px each
+        addon.whole_lines(root)
+        self.assertEqual(dark(root), [599])
+
+    def alpha(self, root):
+        png = subprocess.run(['rsvg-convert', '-w', '1024', '-h', '1024'], input=etree.tostring(root), stdout=subprocess.PIPE, check=True).stdout
+        return np.asarray(Image.open(io.BytesIO(png)).convert('RGBA'))[..., 3]
+
     def test_the_tools_do_not_see_the_hidden_shapes(self):
         plain = self.changed(V.without)
         seen = lambda path: (len(Q.Doc(path).items), set(Q.Doc(path).by_id))
