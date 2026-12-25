@@ -11,3 +11,7 @@ No feedback and no findings were open.
 
 - The original's finished map is not in this folder. That its decor and labels came over whole rests on the brief.
 - `svgq.py reach` lists four problems. I judge them no mistakes; the handoff says why for each.
+
+## Round r1
+
+The floorplan now closes the west way at its end (F001, the cartographer's). None of the decor lies there, and the way needs no exit label, so decor and labels stay as they were. The shut gate the cartographer names at its mouth is not drawn: compose leaves out door symbols. The preview of the changed part looks right.
