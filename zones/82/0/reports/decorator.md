@@ -11,3 +11,9 @@ Unsure of:
 - Whether the orc tower should have a name. No file here gives one; a campaign marker stands beside it.
 - The orc watch platforms are left out. Small landmarks would be possible, if the editors want them.
 - The posts at G-12: gone in the views, but not listed in the brief.
+
+## Round r1
+
+- F002, fixed: rock-3 is taken away; the way to East Ronfaure [S] shows open.
+- F005, fixed: the arrow to Vunkerl Inlet [S] in the south is shorter, and its label stands right below its head, clear of Vadout Brook.
+- The changes of the floorplan (ledge-4 gone, new palisade wall-66, the shut way at D-11) ask for nothing else in the decor.
