@@ -1,20 +1,23 @@
-# Aht Urhgan Whitegate (50/0): trim, round 1
+# Aht Urhgan Whitegate (50/0), surveyor, round r0
 
-## Layers
-- **street**: ground, terraces, halls and all rooms. Everything more than 2.5 yalms over them is cut. The Serpentking Square fountain is kept.
-- **upper**: the upper walk where it crosses the gates. It lies over street floor, so it needs a layer of its own.
+The cover passes: street 99.5 %, upper 100.0 %, all floor 99.0 %.
 
-Cover: street 99.5%, upper 99.9%, all floor 99.4%. No room is under 95%.
+## Trims
 
-## Notes
-- **colosseum-own-map**: the separate hall at (400-432, 318-354), sub-area 566, is dropped from both layers.
-- **arch-tops**: for the cartographer. The walk over the gates is paved and 5 yalms or more wide, so it is kept as floor; only the thin parapets are marked as no floor.
+- **street**: streets, squares, terraces, rooms and the low ways under the upper walk. Everything more than 2.5 yalms over the floor is cut.
+- **upper**: the upper walk at height 6, with the bars and halls that lie over the low ways. These need a trim of their own, as both floors are real.
 
-## No floor
-Hall awnings, roofs over crates, gate parapets, porch roofs at 12.7 yalms, the ledge over the temple door.
+Marked as not floor: the cloth tops of the shop stalls, the wooden lean-to roofs over crates, and the roof slabs at 12.7 over four entrance halls. The cloth tops are removed in both trims, the lean-to roofs in street only.
+
+## Remarks and findings
+
+- No feedback for the surveyor and no open findings.
+- `colosseum-own-map` is a remark to the cartographer. I followed it by leaving room 566 out of the target.
+- `arch-tops` is one too. The arch tops are cut in both trims, so they must come from the game map.
 
 ## Unsure
-- Whether the walk over each gate can be reached on foot. It joins the terraces in the data and looks walkable in 3D, but the arch-tops note may mean some of these should not be drawn.
-- The colosseum marker now stands on no floor.
-- Tower and shop roofs that the game's map draws are cut, leaving holes in street.
-- The far moles and islands (north, south, west and east) are scenery, left in the pictures and still given wall lines.
+
+- The roof slabs at 12.7: the data says players reach them. The 3D views show them behind facades and I saw no stair, but I did not trace how the data gets there.
+- The two ferry cabins (569, 570) are kept as rooms. The style guide does not count a ship's cabin at a quay as floor; the reviewer may see them so.
+- The link from each pier to its cabin has floor but no visible geometry, so no trim shows it.
+- Wall lines are the defaults. In the preview some edges of the upper walk have no line, for example along parts of the port blocks.

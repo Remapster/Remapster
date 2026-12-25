@@ -13,6 +13,7 @@ The rest was tested under Wine. These four need a real computer. Install the pac
 | Walk from Southern San d'Oria through Northern San d'Oria to Port San d'Oria. In Castle Oztroja, or another place with several maps, go up or down. | The map changes with you. Many zones have no new map yet: there the minimap stays away, and that is right. |
 | Talk to somebody, and open a shop. | The map is away during a talk and comes back at its end. |
 | Alt+M, drag, wheel, a click on an exit, a right click, Escape. | The full map opens, moves, zooms, shows the map behind the exit, opens a menu, and closes the menu first and then the map. The camera does not turn meanwhile and works right afterwards. |
+| Zoom the full map in and out and drag it into each corner. Copy the position of a few places with a right click. | The letters and numbers at its edges stay in sight, go with their cells and never jump. They say the same as the copied position. |
 | Alt+Tab out and back, ten times. Once with the full map open, once with a mouse button held. | The game and the map are as before. No key or button stays stuck. |
 | Lock Windows (Win+L) and come back. Let the screen go to sleep once. | The same. |
 | If the game runs in a window: change its size, move it to another screen, one with other scaling if you have it. | Clicks still land on the buttons. The map is not stretched more than the game itself. |

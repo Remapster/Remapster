@@ -209,6 +209,15 @@ impl Cell {
     pub const START: f32 = 16.0;
     pub const SIDE: f32 = 32.0;
 
+    /// How the game writes a column, and a row, counted from 0.
+    pub fn letter(column: u8) -> char {
+        char::from(b'A' + column)
+    }
+
+    pub fn number(row: u8) -> u8 {
+        row + 1
+    }
+
     /// Of a place on a map, in map units; `None` outside the grid.
     pub fn of(at: [f32; 2]) -> Option<Self> {
         debug_assert!(Self::START * 2.0 + Self::SIDE * Self::GRID as f32 == UNITS);
@@ -220,7 +229,7 @@ impl Cell {
 
 impl fmt::Display for Cell {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "({}-{})", char::from(b'A' + self.column), self.row + 1)
+        write!(f, "({}-{})", Self::letter(self.column), Self::number(self.row))
     }
 }
 

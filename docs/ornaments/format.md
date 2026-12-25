@@ -17,6 +17,8 @@ Nothing here is read by the addon yet.
 - Scroll, map line and levels are one group with one place, so `floor_stack.anchor` is not needed. A map's level is in its zone's `zone.json`.
 - The place is in px of the 2048 px map, as in `labels.json`.
 
+**So is the compass** (mapgen's spec, section 45). It takes the place of `compass` below: its place is in the map's `compass.json`, and its shape is `assets/ornaments/compass.svg`. compose draws the group `compass` of that file as it is. The middle of `ring` is the point that `at` names, and the file's page is the room it takes on the map.
+
 ## Decisions
 
 The owner settled three points on 2026-12-14. The rest of this page follows them.
