@@ -8,12 +8,13 @@ and the pull request lists it. All in px of the 2048 px map:
                                       "gone": ["guard_house", ...], "exits": []}, ...], "plants": 0.41}
 
 Points about 1 yalm apart on the two zones' geometry are compared. One without a counterpart within SAME yalms is a difference:
-- ground: where one map has floor people walk and the other has no floor at all (walkable.geojson), and the collision agrees.
+- ground: where one map has floor people walk and the other has none (walkable.geojson), and the collision agrees: the floor
+  itself is not there, or something solid stands on it, such as the rocks that close a valley on 104/0 and not on 82/0.
   Of the original only the floor its drawing shows, for its flood may run over cliff tops outside the walls;
 - things: visible objects 0.5 to 10 yalms over the floor. Not the plants (the game's names for them begin with `_`): they
   stand elsewhere everywhere in some zones, so only the share of them that is the same is given;
 - exits: an exit to another zone that only one side has.
-What is close together is one place, the largest first.
+What is close together is one place, the largest first. What stands past an exit is not compared: the floor people walk ends there.
 """
 import collections
 import json
@@ -25,6 +26,7 @@ import shapely
 
 from . import alternate
 from . import zonecut
+from .agent import svgq
 from .bundle import polygons
 from .collision import own
 from .frame import project
@@ -139,21 +141,26 @@ def compare(bundle, of, client=None):
             h = p[:, 2:] - np.append(floors[:, 2], np.nan)[j]
             return ((h > low) & (h < high)).any(1)
 
+    def lone_points(p, there, low, high):
+        """(which points are this high over the floor and have no counterpart, their squares, the squares with enough of them)."""
+        keep = beside(p, low, high)
+        if len(there):
+            keep[keep] = cKDTree(there).query(p[keep], distance_upper_bound=SAME, workers=4)[0] > SAME
+        at, ok = squares(p[keep])
+        count = np.zeros((n, n), int)
+        np.add.at(count, tuple(at[ok].T), 1)
+        keep[keep] = ok
+        return keep, at[ok], count >= FEW
+
     found, hit = [], np.zeros((n, n), bool)
     for what, low, high, against in (('floor', -3, 3, 'solid'), ('things', .5, 10, 'things')):
         for sign, s in sides.items():
-            p, there = s[what], sides[other[sign]][against]
-            keep = beside(p, low, high)
-            if len(there):
-                keep[keep] = cKDTree(there).query(p[keep], distance_upper_bound=SAME, workers=4)[0] > SAME
-            at, ok = squares(p[keep])
-            count = np.zeros((n, n), int)
-            np.add.at(count, tuple(at[ok].T), 1)
-            some = count >= FEW
-            if what == 'floor':
+            keep, at, some = lone_points(s[what], sides[other[sign]][against], low, high)
+            if what == 'floor':                   # also floor that something solid closes on the other map, whatever it looks like
+                some |= lone_points(sides[other[sign]]['solid'], s['solid'], .5, 10)[2]
                 lone = N.binary_opening(walked[sign] & ~ground[other[sign]]).reshape(n, SQUARE, n, SQUARE).sum((1, 3)) >= FEW
                 some = N.binary_dilation(some) & lone
-            found.append((what, sign, some, at[ok], s['names'][keep][ok] if what == 'things' else None))
+            found.append((what, sign, some, at, s['names'][keep] if what == 'things' else None))
             hit |= some
     exits = [(sign, x, y) for sign, x, y in lone_exits(bundle, of)]
     label, _ = N.label(N.binary_dilation(hit, np.ones((3, 3)), iterations=2))
@@ -233,19 +240,37 @@ def brief_lines(bundle):
 
 # ---- the changes, against the list -----------------------------------------------------------------------------------------
 
-def _moved(a, b):
-    """The parts of two drawn elements (svgq's Item, None: not there) that the other does not have."""
-    from shapely.ops import unary_union
-    g = [unary_union(x.lines) if x is not None and x.lines else x.geom if x is not None else shapely.Point() for x in (a, b)]
-    parts = [g[0].difference(g[1].buffer(STILL)), g[1].difference(g[0].buffer(STILL))]
-    part = unary_union([p for p in parts if not p.is_empty])
-    return part if not part.is_empty else unary_union(g)           # only its class, its layer or its group
+def _ink(x):
+    return shapely.union_all(x.lines) if x.lines else x.geom
+
+
+def _look(x):
+    """How an element is drawn, but for its shape and its name. A symbol's shape is only its box, so how it is turned counts."""
+    shape = svgq.SHAPE - {'transform'} if x.tag == 'use' else svgq.SHAPE
+    return x.layer, tuple(sorted((k, v) for k, v in x.el.attrib.items() if k not in shape and k != 'id'))
+
+
+def _inks(items):
+    """{look: (all lines, all areas) drawn so}."""
+    out = collections.defaultdict(list)
+    for x in items:
+        out[_look(x)].append((_ink(x), x.area))
+    return {k: [shapely.union_all(g).buffer(STILL) for g in zip(*v)] for k, v in out.items()}
+
+
+def _moved(a, b, was, now):
+    """What of an element (svgq's Item before and after, None: not there) the other drawing does not have, by `_inks`. By place, not
+    by id: a wall cut in two at a gate is new at the gate alone."""
+    none = shapely.Point(), shapely.Point()
+    part = shapely.union_all([mine.difference(other) for x, there in ((a, now), (b, was)) if x is not None
+                              for mine, other in zip((_ink(x), x.area), there.get(_look(x), none))])
+    same = a is not None and b is not None and _look(a) == _look(b) and _ink(a).equals_exact(_ink(b), .01, normalize=True)
+    return _ink(b) if same else part              # the same: only its group is another
 
 
 def changes(bundle):
     """([{what: new, gone or changed; file, id, layer, cell, box, places: [numbers of the brief's table], beside: the box of what
     lies at none of them nor at an exit, or None}], [numbers of the places nothing changed at])."""
-    from .agent import svgq
     from .criteria import grid_ref
     of, head, _, _ = alternate.read(os.path.join(bundle.zone, alternate.PATCH))
     alternate.ready(bundle)
@@ -267,10 +292,12 @@ def changes(bundle):
             was, now = svgq.Doc(path), svgq.Doc(os.path.join(bundle.zone, name))
             r = svgq.diff(was, now)
             old, new = ({it.id: it for it in x.items if it.id} for x in (was, now))
+            inks = _inks(was.items), _inks(now.items)
             for what, rows in (('new', r['added']), ('gone', r['removed']), ('changed', r['changed'])):
                 for x in rows:
-                    a, b = old.get(x['id']), new.get(x['id'])
-                    add(what, name, x['id'], x['layer'], _moved(a, b))
+                    part = _moved(old.get(x['id']), new.get(x['id']), *inks)
+                    if not part.is_empty:
+                        add(what, name, x['id'], x['layer'], part)
     data = json.loads(alternate.blob(bundle, head['labels.json'][0], 'labels.json', of))['labels']
     with open(os.path.join(bundle.zone, 'labels.json'), encoding='utf-8') as fh:
         old, new = ({x['id']: x for x in rows if x.get('type') != 'exit'} for rows in (data, json.load(fh)['labels']))
