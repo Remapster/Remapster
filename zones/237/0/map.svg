@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:rm="urn:remapster" width="2048" height="2048" viewBox="0 0 512 512">
-<metadata><rm:mapgen map="237/0" zone="237" map_id="0" file_id="5484" off_x="-256" off_y="-256" scale="4" vectors="1" tool="tools/mapgen compose" drawing="c8efc83799809cb7" tokens="26e9919000a15db0"/></metadata>
+<metadata><rm:mapgen map="237/0" zone="237" map_id="0" file_id="5484" off_x="-256" off_y="-256" scale="4" vectors="1" tool="tools/mapgen compose" drawing="c8efc83799809cb7" tokens="5b88c7d0a992f0c0" level="none"/></metadata>
 <defs><style id="rm-tokens">/* Generated from assets/style/tokens.json by tools/style/build.py. Change the tokens, not this block. */
 /* Strokes in px at 2048, for stencils and the preview: rm-s-NAME */
 .rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
@@ -116,7 +116,7 @@
 .rm-t-door{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:26px;fill:#6e4523;fill-opacity:0.5;font-weight:500;font-style:italic}
 .rm-t-water{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:28px;fill:#6e4523;fill-opacity:0.6;font-weight:500;font-style:italic}
 .rm-t-sea{font-family:'Uncial Antiqua', serif;font-size:32px;fill:#977a54;font-weight:400;font-style:normal;text-transform:uppercase;letter-spacing:1.2em}
-.rm-t-grid{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:24px;fill:#ae8259;font-weight:600;font-style:normal}
+.rm-t-grid{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:42px;fill:#ae8259;font-weight:400;font-style:normal}
 /* The same labels in map units (512 viewBox), for generated maps: rm-mt-NAME */
 .rm-mt-zone_title{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:9.5px;fill:#6e4523;font-weight:600;font-style:normal;text-transform:uppercase}
 .rm-mt-nation{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:13px;fill:#6e4523;font-weight:600;font-style:normal;text-transform:uppercase}
@@ -128,7 +128,7 @@
 .rm-mt-door{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:6.5px;fill:#6e4523;fill-opacity:0.5;font-weight:500;font-style:italic}
 .rm-mt-water{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:7px;fill:#6e4523;fill-opacity:0.6;font-weight:500;font-style:italic}
 .rm-mt-sea{font-family:'Uncial Antiqua', serif;font-size:8px;fill:#977a54;font-weight:400;font-style:normal;text-transform:uppercase;letter-spacing:1.2em}
-.rm-mt-grid{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:6px;fill:#ae8259;font-weight:600;font-style:normal}
+.rm-mt-grid{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:10.5px;fill:#ae8259;font-weight:400;font-style:normal}
 /* Layers */
 #shading{mix-blend-mode:multiply}
 #grid{mix-blend-mode:multiply}
@@ -301,10 +301,51 @@
 <g id="labels.art" inkscape:groupmode="layer" inkscape:label="labels.art"/>
 </g>
 <g id="ornaments" inkscape:groupmode="layer" inkscape:label="ornaments"><g id="ornaments.gen">
-</g>
+<g id="title" transform="matrix(0.25 0 0 0.25 146 17)"><g id="title.scroll"><g transform="matrix(0.75 0 0 1 57.5 0)"><g>
+    <rect class="rm-f-paper" x="230" y="12" width="560" height="105"/>
+    <path class="rm-s-wall rm-c-label" style="stroke-linecap:butt" d="M230,12 H790"/>
+    <path class="rm-s-leader" d="M230,23 H790"/>
+    <path class="rm-s-leader" d="M230,107 H790"/>
+    <path class="rm-s-wall rm-c-label" style="stroke-linecap:butt" d="M230,117 H790"/>
+  </g>
+  </g><g>
+    <path class="rm-f-paper" d="M12,184 C13,193 21,199 30,199 C41,199 48.5,193 48.5,184 V163 L12,163 Z"/>
+    <path class="rm-f-paper" d="M120,91 C102,82 80,74 59,74 C34,74 12,88 12,112 V186 C17,169 43,162 63,162 C98,162 122,182 159,182 C190,182 224,166 227,148 C221,141 209,137 197,137 C176,137 166,156.5 146,156.5 C134,156.5 122,150 120,139 Z"/>
+    <path class="rm-f-compass_light" d="M227,117 H152 C136,117 121,125 120,139 C122,150 134,156.5 146,156.5 C166,156.5 176,137 197,137 C209,137 221,141 227,148 Z"/>
+    <path class="rm-f-paper" d="M230,12 H154 C139,12 120,22 120,34 V139 C121,125 136,117 152,117 H230 Z"/>
+    <g class="rm-s-leader" style="stroke-linecap:round;stroke-linejoin:round">
+      <path d="M230,23 H156 C141,23 124,32 120,45"/>
+      <path d="M230,107 H146 C133,107 122,114 120,125"/>
+      <path d="M222,145 C211,161 184,171.5 159,171.5 C122,171.5 98,151.5 62,151.5 C41,151.5 17,158 12,175"/>
+    </g>
+    <g class="rm-s-wall rm-c-label" style="stroke-linecap:round;stroke-linejoin:round">
+      <path d="M12,186 C13,194 21,199 30,199 C41,199 48.5,193 48.5,184 V163"/>
+      <path d="M120,91 C102,82 80,74 59,74 C34,74 12,88 12,112 V186 C17,169 43,162 63,162 C98,162 122,182 159,182 C190,182 224,166 227,148 V118"/>
+      <path d="M227,148 C221,141 209,137 197,137 C176,137 166,156.5 146,156.5 C134,156.5 122,150 120,139"/>
+      <path style="stroke-linecap:butt" d="M230,12 H154 C139,12 120,22 120,34 V139 C121,125 136,117 152,117 H230"/>
+    </g>
+  </g>
+  <g transform="matrix(-1 0 0 1 880 0)"><g>
+    <path class="rm-f-paper" d="M12,184 C13,193 21,199 30,199 C41,199 48.5,193 48.5,184 V163 L12,163 Z"/>
+    <path class="rm-f-paper" d="M120,91 C102,82 80,74 59,74 C34,74 12,88 12,112 V186 C17,169 43,162 63,162 C98,162 122,182 159,182 C190,182 224,166 227,148 C221,141 209,137 197,137 C176,137 166,156.5 146,156.5 C134,156.5 122,150 120,139 Z"/>
+    <path class="rm-f-compass_light" d="M227,117 H152 C136,117 121,125 120,139 C122,150 134,156.5 146,156.5 C166,156.5 176,137 197,137 C209,137 221,141 227,148 Z"/>
+    <path class="rm-f-paper" d="M230,12 H154 C139,12 120,22 120,34 V139 C121,125 136,117 152,117 H230 Z"/>
+    <g class="rm-s-leader" style="stroke-linecap:round;stroke-linejoin:round">
+      <path d="M230,23 H156 C141,23 124,32 120,45"/>
+      <path d="M230,107 H146 C133,107 122,114 120,125"/>
+      <path d="M222,145 C211,161 184,171.5 159,171.5 C122,171.5 98,151.5 62,151.5 C41,151.5 17,158 12,175"/>
+    </g>
+    <g class="rm-s-wall rm-c-label" style="stroke-linecap:round;stroke-linejoin:round">
+      <path d="M12,186 C13,194 21,199 30,199 C41,199 48.5,193 48.5,184 V163"/>
+      <path d="M120,91 C102,82 80,74 59,74 C34,74 12,88 12,112 V186 C17,169 43,162 63,162 C98,162 122,182 159,182 C190,182 224,166 227,148 V118"/>
+      <path d="M227,148 C221,141 209,137 197,137 C176,137 166,156.5 146,156.5 C134,156.5 122,150 120,139"/>
+      <path style="stroke-linecap:butt" d="M230,12 H154 C139,12 120,22 120,34 V139 C121,125 136,117 152,117 H230"/>
+    </g>
+  </g>
+  </g></g><text id="title.name" x="440.75" y="83" class="rm-t-zone_title" style="font-size:62px;letter-spacing:1.5px;font-weight:400" text-anchor="middle">METALWORKS</text></g></g>
 <g id="ornaments.art" inkscape:groupmode="layer" inkscape:label="ornaments.art"/>
 </g>
 <g id="grid" inkscape:groupmode="layer" inkscape:label="grid"><g id="grid.gen">
-<path id="grid.lines" class="rm-m-grid" fill-rule="evenodd" d="M16.0,16.0 L16.0,496.0 M48.0,16.0 L48.0,496.0 M80.0,16.0 L80.0,496.0 M112.0,16.0 L112.0,496.0 M144.0,16.0 L144.0,496.0 M176.0,16.0 L176.0,496.0 M208.0,16.0 L208.0,496.0 M240.0,16.0 L240.0,496.0 M272.0,16.0 L272.0,496.0 M304.0,16.0 L304.0,496.0 M336.0,16.0 L336.0,496.0 M368.0,16.0 L368.0,496.0 M400.0,16.0 L400.0,496.0 M432.0,16.0 L432.0,496.0 M464.0,16.0 L464.0,496.0 M496.0,16.0 L496.0,496.0 M16.0,16.0 L496.0,16.0 M16.0,48.0 L496.0,48.0 M16.0,80.0 L496.0,80.0 M16.0,112.0 L496.0,112.0 M16.0,144.0 L496.0,144.0 M16.0,176.0 L496.0,176.0 M16.0,208.0 L496.0,208.0 M16.0,240.0 L496.0,240.0 M16.0,272.0 L496.0,272.0 M16.0,304.0 L496.0,304.0 M16.0,336.0 L496.0,336.0 M16.0,368.0 L496.0,368.0 M16.0,400.0 L496.0,400.0 M16.0,432.0 L496.0,432.0 M16.0,464.0 L496.0,464.0 M16.0,496.0 L496.0,496.0"/></g>
+<path id="grid.lines" class="rm-m-grid" fill-rule="evenodd" d="M16.0,16.0 L16.0,496.0 M48.0,16.0 L48.0,496.0 M80.0,16.0 L80.0,496.0 M112.0,16.0 L112.0,496.0 M144.0,16.0 L144.0,496.0 M176.0,16.0 L176.0,496.0 M208.0,16.0 L208.0,496.0 M240.0,16.0 L240.0,496.0 M272.0,16.0 L272.0,496.0 M304.0,16.0 L304.0,496.0 M336.0,16.0 L336.0,496.0 M368.0,16.0 L368.0,496.0 M400.0,16.0 L400.0,496.0 M432.0,16.0 L432.0,496.0 M464.0,16.0 L464.0,496.0 M496.0,16.0 L496.0,496.0 M16.0,16.0 L496.0,16.0 M16.0,48.0 L496.0,48.0 M16.0,80.0 L496.0,80.0 M16.0,112.0 L496.0,112.0 M16.0,144.0 L496.0,144.0 M16.0,176.0 L496.0,176.0 M16.0,208.0 L496.0,208.0 M16.0,240.0 L496.0,240.0 M16.0,272.0 L496.0,272.0 M16.0,304.0 L496.0,304.0 M16.0,336.0 L496.0,336.0 M16.0,368.0 L496.0,368.0 M16.0,400.0 L496.0,400.0 M16.0,432.0 L496.0,432.0 M16.0,464.0 L496.0,464.0 M16.0,496.0 L496.0,496.0"/><g id="grid.letters"><path id="grid.bar" class="rm-f-grid_shade" fill-rule="evenodd" d="M16,12h16v4h-16Z M48,12h16v4h-16Z M80,12h16v4h-16Z M112,12h16v4h-16Z M144,12h16v4h-16Z M176,12h16v4h-16Z M208,12h16v4h-16Z M240,12h16v4h-16Z M272,12h16v4h-16Z M304,12h16v4h-16Z M336,12h16v4h-16Z M368,12h16v4h-16Z M400,12h16v4h-16Z M432,12h16v4h-16Z M464,12h16v4h-16Z M16,496h16v4h-16Z M48,496h16v4h-16Z M80,496h16v4h-16Z M112,496h16v4h-16Z M144,496h16v4h-16Z M176,496h16v4h-16Z M208,496h16v4h-16Z M240,496h16v4h-16Z M272,496h16v4h-16Z M304,496h16v4h-16Z M336,496h16v4h-16Z M368,496h16v4h-16Z M400,496h16v4h-16Z M432,496h16v4h-16Z M464,496h16v4h-16Z M12,16h4v16h-4Z M12,48h4v16h-4Z M12,80h4v16h-4Z M12,112h4v16h-4Z M12,144h4v16h-4Z M12,176h4v16h-4Z M12,208h4v16h-4Z M12,240h4v16h-4Z M12,272h4v16h-4Z M12,304h4v16h-4Z M12,336h4v16h-4Z M12,368h4v16h-4Z M12,400h4v16h-4Z M12,432h4v16h-4Z M12,464h4v16h-4Z M496,16h4v16h-4Z M496,48h4v16h-4Z M496,80h4v16h-4Z M496,112h4v16h-4Z M496,144h4v16h-4Z M496,176h4v16h-4Z M496,208h4v16h-4Z M496,240h4v16h-4Z M496,272h4v16h-4Z M496,304h4v16h-4Z M496,336h4v16h-4Z M496,368h4v16h-4Z M496,400h4v16h-4Z M496,432h4v16h-4Z M496,464h4v16h-4Z"/><path id="grid.bar.edge" class="rm-m-grid" fill-rule="evenodd" d="M12,12H500V500H12Z"/><text id="grid.top.A" class="rm-mt-grid" x="32" y="9.03" text-anchor="middle">A</text><text id="grid.top.B" class="rm-mt-grid" x="64" y="9.03" text-anchor="middle">B</text><text id="grid.top.C" class="rm-mt-grid" x="96" y="9.03" text-anchor="middle">C</text><text id="grid.top.D" class="rm-mt-grid" x="128" y="9.03" text-anchor="middle">D</text><text id="grid.top.E" class="rm-mt-grid" x="160" y="9.03" text-anchor="middle">E</text><text id="grid.top.F" class="rm-mt-grid" x="192" y="9.03" text-anchor="middle">F</text><text id="grid.top.G" class="rm-mt-grid" x="224" y="9.03" text-anchor="middle">G</text><text id="grid.top.H" class="rm-mt-grid" x="256" y="9.03" text-anchor="middle">H</text><text id="grid.top.I" class="rm-mt-grid" x="288" y="9.03" text-anchor="middle">I</text><text id="grid.top.J" class="rm-mt-grid" x="320" y="9.03" text-anchor="middle">J</text><text id="grid.top.K" class="rm-mt-grid" x="352" y="9.03" text-anchor="middle">K</text><text id="grid.top.L" class="rm-mt-grid" x="384" y="9.03" text-anchor="middle">L</text><text id="grid.top.M" class="rm-mt-grid" x="416" y="9.03" text-anchor="middle">M</text><text id="grid.top.N" class="rm-mt-grid" x="448" y="9.03" text-anchor="middle">N</text><text id="grid.top.O" class="rm-mt-grid" x="480" y="9.03" text-anchor="middle">O</text><text id="grid.bottom.A" class="rm-mt-grid" x="32" y="509.03" text-anchor="middle">A</text><text id="grid.bottom.B" class="rm-mt-grid" x="64" y="509.03" text-anchor="middle">B</text><text id="grid.bottom.C" class="rm-mt-grid" x="96" y="509.03" text-anchor="middle">C</text><text id="grid.bottom.D" class="rm-mt-grid" x="128" y="509.03" text-anchor="middle">D</text><text id="grid.bottom.E" class="rm-mt-grid" x="160" y="509.03" text-anchor="middle">E</text><text id="grid.bottom.F" class="rm-mt-grid" x="192" y="509.03" text-anchor="middle">F</text><text id="grid.bottom.G" class="rm-mt-grid" x="224" y="509.03" text-anchor="middle">G</text><text id="grid.bottom.H" class="rm-mt-grid" x="256" y="509.03" text-anchor="middle">H</text><text id="grid.bottom.I" class="rm-mt-grid" x="288" y="509.03" text-anchor="middle">I</text><text id="grid.bottom.J" class="rm-mt-grid" x="320" y="509.03" text-anchor="middle">J</text><text id="grid.bottom.K" class="rm-mt-grid" x="352" y="509.03" text-anchor="middle">K</text><text id="grid.bottom.L" class="rm-mt-grid" x="384" y="509.03" text-anchor="middle">L</text><text id="grid.bottom.M" class="rm-mt-grid" x="416" y="509.03" text-anchor="middle">M</text><text id="grid.bottom.N" class="rm-mt-grid" x="448" y="509.03" text-anchor="middle">N</text><text id="grid.bottom.O" class="rm-mt-grid" x="480" y="509.03" text-anchor="middle">O</text><text id="grid.left.1" class="rm-mt-grid" x="6" y="35.03" text-anchor="middle">1</text><text id="grid.left.2" class="rm-mt-grid" x="6" y="67.03" text-anchor="middle">2</text><text id="grid.left.3" class="rm-mt-grid" x="6" y="99.03" text-anchor="middle">3</text><text id="grid.left.4" class="rm-mt-grid" x="6" y="131.03" text-anchor="middle">4</text><text id="grid.left.5" class="rm-mt-grid" x="6" y="163.03" text-anchor="middle">5</text><text id="grid.left.6" class="rm-mt-grid" x="6" y="195.03" text-anchor="middle">6</text><text id="grid.left.7" class="rm-mt-grid" x="6" y="227.03" text-anchor="middle">7</text><text id="grid.left.8" class="rm-mt-grid" x="6" y="259.03" text-anchor="middle">8</text><text id="grid.left.9" class="rm-mt-grid" x="6" y="291.03" text-anchor="middle">9</text><text id="grid.left.10" class="rm-mt-grid" x="6" y="323.03" text-anchor="middle">10</text><text id="grid.left.11" class="rm-mt-grid" x="6" y="355.03" text-anchor="middle">11</text><text id="grid.left.12" class="rm-mt-grid" x="6" y="387.03" text-anchor="middle">12</text><text id="grid.left.13" class="rm-mt-grid" x="6" y="419.03" text-anchor="middle">13</text><text id="grid.left.14" class="rm-mt-grid" x="6" y="451.03" text-anchor="middle">14</text><text id="grid.left.15" class="rm-mt-grid" x="6" y="483.03" text-anchor="middle">15</text><text id="grid.right.1" class="rm-mt-grid" x="506" y="35.03" text-anchor="middle">1</text><text id="grid.right.2" class="rm-mt-grid" x="506" y="67.03" text-anchor="middle">2</text><text id="grid.right.3" class="rm-mt-grid" x="506" y="99.03" text-anchor="middle">3</text><text id="grid.right.4" class="rm-mt-grid" x="506" y="131.03" text-anchor="middle">4</text><text id="grid.right.5" class="rm-mt-grid" x="506" y="163.03" text-anchor="middle">5</text><text id="grid.right.6" class="rm-mt-grid" x="506" y="195.03" text-anchor="middle">6</text><text id="grid.right.7" class="rm-mt-grid" x="506" y="227.03" text-anchor="middle">7</text><text id="grid.right.8" class="rm-mt-grid" x="506" y="259.03" text-anchor="middle">8</text><text id="grid.right.9" class="rm-mt-grid" x="506" y="291.03" text-anchor="middle">9</text><text id="grid.right.10" class="rm-mt-grid" x="506" y="323.03" text-anchor="middle">10</text><text id="grid.right.11" class="rm-mt-grid" x="506" y="355.03" text-anchor="middle">11</text><text id="grid.right.12" class="rm-mt-grid" x="506" y="387.03" text-anchor="middle">12</text><text id="grid.right.13" class="rm-mt-grid" x="506" y="419.03" text-anchor="middle">13</text><text id="grid.right.14" class="rm-mt-grid" x="506" y="451.03" text-anchor="middle">14</text><text id="grid.right.15" class="rm-mt-grid" x="506" y="483.03" text-anchor="middle">15</text></g></g>
 </g>
 </svg>
