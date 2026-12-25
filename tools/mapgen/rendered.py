@@ -1,0 +1,204 @@
+"""What a finished map is composed from, and which maps a change on master touches (SPEC 48). Our own code.
+
+COMPOSED and BESIDE are the one list of the files in a map's folder that compose reads; `made.py` takes its part from here, and
+`test_rendered.py` holds the list against what compose opens. Files that feed more than one map are looked into, and count only for
+the maps they change:
+
+- zones/<zone>/zone.json: the finished maps whose title or floor indicator it changes (`in_title`). Its other fields, such as the type,
+  are for setup, and a map that is drawn keeps what it was drawn as.
+- zones/world.json: the finished maps of a zone whose `theme` changed. Its names are for the tools; the labels have theirs as text.
+- an original's drawing, decor, labels and feedback: its alternates too (SPEC 46), by the marks `alternate_of` in the zone.json files.
+
+**The editors' feedback** (<role>.feedback.json) is not drawn, but it asks for another map, so it counts too: a remark that is new, gone
+or says something else. What a run writes down about feedback is in other files.
+
+What all maps share (assets/, the code) is no map's file, and counts for none. Only the standard library is used here and in
+mapqueue.py: the workflow runs them with nothing installed.
+"""
+import fnmatch
+import json
+import re
+import subprocess
+from typing import NamedTuple
+
+COMPOSED = ('drawing.svg', 'decor.svg', 'labels.json', 'title.json', 'compass.json', 'heightmap.L*.webp', 'heightmap.L*.json')
+# also read: the map itself (what an editor drew in it stays), an alternate's drawing, the frame, the exits and names, what is hidden
+BESIDE = ('map.svg', 'alternate.patch', 'frame.json', 'ornaments.json', 'settings.json')
+FILES = COMPOSED + BESIDE
+# compose opens it too, but only to say what is missing on the map: nothing on the map comes from it
+CHECKED = ('walkable.geojson',)
+FEEDBACK = '*.feedback.json'
+FROM_ORIGINAL = ('drawing.svg', 'decor.svg', 'labels.json', FEEDBACK)
+PICTURE = 'renders/map.webp'
+WORLD = 'zones/world.json'
+MAP_FILE = re.compile(r'zones/(\d+)/(\d+)/(.+)')
+ZONE_FILE = re.compile(r'zones/(\d+)/zone\.json')
+ORIGINAL = re.compile(r'(\d+)(?:/(\d+))?')
+NOT_DRAWN = ('same_as', 'part_of', 'empty')      # zonefile.MARKS, which needs numpy
+
+
+class Reason(NamedTuple):
+    """Why a map is touched: a file that changed, and for an alternate the original whose file it is."""
+    path: str
+    original: str | None = None
+
+
+def _is(name, patterns):
+    return any(fnmatch.fnmatchcase(name, p) for p in patterns)
+
+
+def is_input(path):
+    """Whether a path is one that `touched` can name."""
+    m = MAP_FILE.fullmatch(path)
+    return bool(m and _is(m[3], (*FILES, FEEDBACK)) or ZONE_FILE.fullmatch(path) or path == WORLD)
+
+
+def key_order(key):
+    return tuple(map(int, key.split('/')))
+
+
+class Repo:
+    """A git repository, read at any commit without a checkout."""
+    def __init__(self, folder='.'):
+        self.folder, self._trees = folder, {}
+
+    def git(self, *args, check=True):
+        p = subprocess.run(['git', '-C', self.folder, *args], capture_output=True, text=True, encoding='utf-8', errors='replace',
+                           stdin=subprocess.DEVNULL)
+        if p.returncode and check:
+            raise RuntimeError(f'git {args[0]} failed: {p.stderr.strip()}')
+        return None if p.returncode else p.stdout
+
+    def commit(self, name):
+        """The hash of a commit that is here, else None: also for the zeros of a push without a `before`."""
+        if not name or not name.strip('0'):
+            return None
+        return (self.git('rev-parse', '-q', '--verify', f'{name}^{{commit}}', check=False) or '').strip() or None
+
+    def changed(self, a, b):
+        """{path under zones/: A, M or D} from commit a (None: from nothing) to b."""
+        if a is None:
+            return dict.fromkeys(self.tree(b), 'A')
+        got = self.git('diff', '--name-status', '--no-renames', '-z', a, b, '--', 'zones').split('\0')
+        return {path: how[0] for how, path in zip(got[::2], got[1::2])}
+
+    def tree(self, at):
+        """The paths under zones/ at a commit."""
+        if at is None:
+            return frozenset()
+        if at not in self._trees:
+            self._trees[at] = frozenset(x for x in self.git('ls-tree', '-r', '-z', '--name-only', at, '--', 'zones/').split('\0') if x)
+        return self._trees[at]
+
+    def text(self, at, path):
+        return self.git('cat-file', 'blob', f'{at}:{path}') if path in self.tree(at) else None
+
+    def doc(self, at, path):
+        """A JSON file at a commit; None when it is not there or cannot be read."""
+        try:
+            got = json.loads(self.text(at, path) or 'null')
+        except ValueError:
+            return None
+        return got if isinstance(got, dict) else None
+
+    def zone(self, at, zone):
+        return self.doc(at, f'zones/{zone}/zone.json')
+
+    def has(self, at, key):
+        return any(p.startswith(f'zones/{key}/') for p in self.tree(at))
+
+    def finished(self, at):
+        """The maps with a map.svg."""
+        return {f'{m[1]}/{m[2]}' for p in self.tree(at) if (m := MAP_FILE.fullmatch(p)) and m[3] == 'map.svg'}
+
+    def drawn_here(self, at, key):
+        """Whether there is such a map to draw: it has a folder, and zone.json, where there is one, does not say it is drawn elsewhere."""
+        zone, mid = key.split('/')
+        doc = self.zone(at, zone)
+        entry = next((m for m in doc.get('maps', []) if str(m.get('id')) == mid), None) if doc else {}
+        return self.has(at, key) and entry is not None and not any(entry.get(k) for k in NOT_DRAWN)
+
+    def originals(self, at):
+        """{alternate: its original}, by the marks `alternate_of` in the zone.json files at a commit: the one list of them there is."""
+        out = {}
+        for line in (self.git('grep', '-l', '-F', '"alternate_of"', at, '--', 'zones/*/zone.json', check=False) or '').split('\n'):
+            m = ZONE_FILE.fullmatch(line.partition(':')[2])
+            for x in (self.zone(at, m[1]) or {}).get('maps', []) if m else ():
+                of = ORIGINAL.fullmatch(str(x.get('alternate_of') or ''))
+                if of:                            # only a zone: its one map
+                    ids = [of[2]] if of[2] else [y.get('id') for y in (self.zone(at, of[1]) or {}).get('maps', [])
+                                                 if not any(y.get(k) for k in NOT_DRAWN)][:1]
+                    out |= {f'{m[1]}/{x.get("id")}': f'{of[1]}/{i}' for i in ids}
+        return out
+
+
+def in_title(doc, mid):
+    """What the title of a map takes from its zone.json: the names, Remapster's number and the levels (title.texts, levels.of)."""
+    maps = [m for m in (doc or {}).get('maps', []) if not any(m.get(k) for k in NOT_DRAWN)]
+    own = next((m for m in maps if str(m.get('id')) == mid), None)
+    if own is None:
+        return None
+    levels = [m.get('level') for m in maps]
+    several = len(maps) > 1
+    return (doc.get('name'), several and (own.get('remapster'), own.get('name')),
+            (own.get('level'), max(levels)) if all(type(x) is int for x in levels) and max(levels) else None)
+
+
+def remarks(doc):
+    """{id: what it says} of a feedback file: who wrote a remark, and when, changes no map."""
+    return {str(x.get('id')): {k: v for k, v in x.items() if k not in ('by', 'at')} for x in (doc or {}).get('remarks', []) if isinstance(x, dict)}
+
+
+def themes(doc):
+    """{zone: its theme} of zones/world.json, for the zones that have one."""
+    out = {}
+
+    def walk(nodes):
+        for n in nodes:
+            if n.get('theme'):
+                out[str(n.get('zone'))] = n['theme']
+            walk(n.get('children', ()))
+    for part in ('regions', 'other'):
+        walk((doc or {}).get(part, ()))
+    return out
+
+
+def touched(repo, a, b):
+    """{map: {Reason}} for what a finished map is composed from, or what the editors want of it, and that differs between two commits."""
+    changed, out = repo.changed(a, b), {}
+
+    def add(key, *reason):
+        out.setdefault(key, set()).add(Reason(*reason))
+    parents = {}                                # {map: its changed files that count for its alternates too}
+    finished = repo.finished(b)
+    for path in changed:
+        m, z = MAP_FILE.fullmatch(path), ZONE_FILE.fullmatch(path)
+        if m:
+            key, said = f'{m[1]}/{m[2]}', _is(m[3], (FEEDBACK,))
+            if said and (key not in finished or remarks(repo.doc(a, path)) == remarks(repo.doc(b, path))):
+                continue                          # the first run of a map reads its feedback anyway
+            if said or _is(m[3], FILES):
+                add(key, path)
+            if _is(m[3], FROM_ORIGINAL):
+                parents.setdefault(key, []).append(path)
+        elif z:
+            was, now = repo.zone(a, z[1]), repo.zone(b, z[1])
+            for key in finished:
+                zone, mid = key.split('/')
+                if zone == z[1] and in_title(was, mid) != in_title(now, mid):
+                    add(key, path)
+        elif path == WORLD:
+            was, now = themes(repo.doc(a, WORLD)), themes(repo.doc(b, WORLD))
+            for key in finished:
+                if was.get(key.split('/')[0]) != now.get(key.split('/')[0]):
+                    add(key, path)
+    for key, of in repo.originals(b).items() if parents else ():
+        for path in parents.get(of, ()) if key in finished else ():
+            add(key, path, of)
+    return out
+
+
+def remade(repo, a, b):
+    """The maps whose picture is another one, or new, at b."""
+    return {f'{m[1]}/{m[2]}' for p, how in repo.changed(a, b).items()
+            if how != 'D' and (m := MAP_FILE.fullmatch(p)) and m[3] == PICTURE}

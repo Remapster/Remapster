@@ -7,6 +7,9 @@ on:
       - tools/addon/**
       - tools/gatherers/**
       - tools/zonedata.py
+      - tools/mapgen/paper.py
+      - assets/paper/sheet.webp
+      - assets/style/tokens.json
       - zones/world.json
       - zones/*/markers*.json
       - zones/*/exits*.json
@@ -34,7 +37,9 @@ jobs:
           sparse-checkout: |
             /*
             !/addons/remapster/img/
-            !/assets/
+            !/assets/*
+            /assets/paper/
+            /assets/style/
           sparse-checkout-cone-mode: false
       - uses: Swatinem/rust-cache@v2
         with:

@@ -21,6 +21,7 @@ import subprocess
 from typing import NamedTuple
 
 from . import alternate as AL
+from . import compare
 from . import findings as F
 from . import history as H
 from . import notes as N
@@ -107,13 +108,22 @@ def picture_md(bundle, name):
         return 'It looks the same as before.'
     folder = _git(bundle, 'rev-parse', '--show-prefix') or ''
     alt = name.replace('[', '(').replace(']', ')')
-    shown = f'![{alt}](../blob/{at}/{folder}{picture.FILE}?raw=true)'
+    both = SN.load(bundle).get('compare') or {}      # of a run for a regeneration ticket (compare.py)
+    shown = f'![{alt}](../blob/{at}/{folder}{picture.FILE}?raw=true)' if (both.get('old'), both.get('new')) != (old, new) else \
+        f'![{alt}, before and after](../blob/{both["commit"]}/{folder}{compare.FILE}?raw=true)'
     if not AL.is_one(bundle):
         return shown
     of = AL.read(os.path.join(bundle.zone, AL.PATCH))[0]
     its = f'zones/{of}/{picture.FILE}'
     at = _git(bundle, 'log', '-1', '--format=%H', '--diff-filter=AM', '--', f':/{its}')
     return shown if not at else (f'| This map | Its original, {of} |\n|---|---|\n| {shown} | ![{of}](../blob/{at}/{its}?raw=true) |')
+
+
+def closes(bundles):
+    """The line that closes the regeneration tickets claimed for these maps when the pull request is merged, or ''."""
+    from . import ticket
+    numbers = [n for n in (ticket.number(b) for b in bundles) if n]
+    return ', '.join(f'{"c" if i else "C"}loses #{n}' for i, n in enumerate(numbers)) + '.' * bool(numbers)
 
 
 def against_original(bundle):
@@ -403,6 +413,7 @@ def write_map(bundle):
     doc = SN.load(bundle)
     name = f'{zone_title(bundle.frame(), bundle.repo)} ({bundle.map})'
     parts = [Part(KEEP, f'The run ended: {flat((doc.get("end") or {}).get("how", "not yet"), 1000)}.'),
+             Part(KEEP, closes([bundle])),
              Part(KEEP, picture_md(bundle, name) if changed(bundle) else 'The map did not change.')]
     parts += sections(bundle, lambda title: f'### {title}')
     t = times([bundle])
@@ -423,7 +434,8 @@ def write_zone(z, maps, state):
     bad = [b for b in maps if of(b).get('state') != FINISHED]
     title = zone_title(z.frame(), z.repo)
     parts = [Part(KEEP, f'{title}{"" if title == f"Zone {z.map}" else f" (zone {z.map})"}: {len(maps) - len(bad)} of '
-                        f'{len(maps)} maps finished.')]
+                        f'{len(maps)} maps finished.'),
+             Part(KEEP, closes([b for b in maps if b not in bad and changed(b)]))]
     if bad:
         parts.append(Part(KEEP, '\n'.join(
             ['### Not finished', '', 'What is there of these maps is a draft; `mapgen run` goes on with them.', ''] +

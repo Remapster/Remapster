@@ -70,6 +70,21 @@ Both commands can be stopped and run again at any time. Never wrap them in the m
 
 **Sessions started by hand** (Codex, no `claude` on PATH): `./mg run <map> --launcher agent-tool` prints a message. Start the agent `remapster-<role>` with exactly that message, in a session you can resume. Record the reviewer's id, `./mg run note <map> --role reviewer --agent-id ID`: mg reads its transcript to count the cells it looked at. Where there is no such transcript (Codex), the run stops after each review for your `accept`. When a session has finished: `./mg advance <map> --done <role>`, which prints the next one.
 
+## Regeneration tickets
+
+A regeneration ticket is a GitHub issue, opened by a workflow, that says a finished map's files or feedback, or its original, changed on `master` and it needs to be generated again (SPEC 48). An editor says when to take some, and how many. Nothing starts by itself.
+
+1. `./mg q` lists them, the oldest first, with who claimed which.
+2. `./mg q next 3`, in the background with a long `timeout`, claims the three oldest free ones and runs them side by side, each in a checkout of its own beside this one (`../mapgen-9-3-1`, the branch `mapgen/9-3-1`). It prints where. Do not start `./mg run` for them as well. When it returns 1, read its lines: a ticket may have been given back because its run could not start, fewer may have been free, a run stopped ("When it stops", in that map's checkout), or an alternate waits for a decision: both it and its original changed a piece. Ask an editor which one counts, put it in the files of that checkout, commit, then `./mg wait <map>` there.
+3. If the command ends before the runs, `./mg wait <map>` in the map's checkout goes on.
+4. The pull request as below, from the map's checkout, one for each map. There is no draft yet, so `gh pr create`. Its text closes the ticket and shows the map before and after. First look at the ticket's comments: a change that came to `master` after the claim is not in the run. Tell the editor, who chooses between merging and another run.
+
+To take one certain ticket: `./mg q claim 9/3`, then "Run a map" (an alternate gets `./mg patch 82 --update` first, which `q next` does itself). `./mg q release 9/3` gives one back that you will not finish.
+
+Somebody's changes by hand on `master` are kept: the run goes on from them, and mg tells the roles which they are. A `warning: not kept by itself` line is for the editor.
+
+**Every pull request with maps that mapgen generated gets the label `mapgen-pr`**, with or without a ticket: `./mg q tag <number>`, before the merge. So does one that only composes many maps again. Without the label the merge opens a ticket for each of its maps.
+
 ## Watch a run
 
 - `./mg ui` prints the address of the watch page: every run on this computer, who works, who waits, the drawing as it grows. `run` and `wait` start it too. Give the address to the editor.
@@ -177,12 +192,13 @@ Never commit anything from the work root: renders are Square Enix data. Tool fix
 
 1. `./mg feedback <map>` must say `clean`. The outputs it lists as pending are those not on `origin/master` yet: before the merge that is as it should be.
 2. Push the branch: the text shows the picture of each changed map from the pushed commit. The text is `<run>/pr/body.md` with a last line that says who wrote it, such as "by <bot> for <editor>": put it in a copy, since mg writes `body.md` again. `<run>` is `$(./mg workdir)/runs/<zone>/<id>`. Then `gh pr edit <number> --body-file <copy>` and `gh pr ready <number>`. With no draft (gh had no answer at the start), `gh pr create --title "Map generation: <zone name> (<map key>)" --body-file <copy>`.
-3. Give the editor the link, with the open findings and what you let through in a sentence or two.
-4. Leave the run folder until the merge: the sweep needs it to see that the run has merged.
+3. `./mg q tag <number>` ("Regeneration tickets"), or its merge opens tickets for the maps it has just generated.
+4. Give the editor the link, with the open findings and what you let through in a sentence or two.
+5. Leave the run folder until the merge: the sweep needs it to see that the run has merged.
 
 Only an editor approves, and merging the pull request is the approval. An editor merges it, or tells you to: `gh pr merge <number> --merge`. Never merge without that word. There is nothing to record. `feedback approve` is the editors' command; do not run it.
 
-**Approved, with remarks.** "Merge it, and next time ...": add the remarks as feedback, commit and push them on the branch, then merge. They are for the next run; start none for them. "Looks good, but ...", with no word on when: ask whether to merge now or draw it again first.
+**Approved, with remarks.** "Merge it, and next time ...": add the remarks as feedback, commit and push them on the branch, then merge. They are for the next run; start none for them. The merge opens a regeneration ticket for them. "Looks good, but ...", with no word on when: ask whether to merge now or draw it again first.
 
 **Changes asked for on the pull request**: add them as feedback (or finding replies), `./mg review <map> --by WHO`, then `run` and `wait`: a new run, whose roles know the last one from its files, the feedback, the handoffs and the role history. Push, and replace the body with the new `pr/body.md` and your last line (`gh pr edit <number> --body-file FILE`). Its issues, history, times and cost are the new run's; the last run's are in `debrief.json` and the history files.
 
