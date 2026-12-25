@@ -1033,7 +1033,7 @@ static void test_packets() {
     untouched &= !launcher->packet(false, 0xF6, begins);
     CHECK(heard(1, "List(true)"), "a list begins");
     untouched &= !launcher->packet(false, 0xF4, found);
-    CHECK(heard(1, "index: 330, kind: Monster, away: [21.0, -40.0]"), "a result");
+    CHECK(heard(1, "index: 330, level: 15, kind: Monster, away: [21.0, -40.0]"), "a result");
     untouched &= !launcher->packet(false, 0xF5, position);
     CHECK(heard(1, "At { index: 9, at: World { east: 1.5, north: 3.5, height: 2.0 } }"), "a position");
     untouched &= !launcher->packet(false, 0x0A, Bytes(256)) && !launcher->packet(false, 0x0B, Bytes(28));
