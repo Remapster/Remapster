@@ -24,6 +24,8 @@ Where each field comes from (`mapgen zones` writes them again; it keeps what the
 - `same_as`, `part_of`, `empty`: an editor's marks. `"same_as": "275/3"`: identical, drawn once, there. `"part_of": "50/0"`:
   drawn as part of that map. `"empty": true`: the game has the map, but no geometry of it. A marked map is not one to draw,
   so `50` is 50/0; naming it whole (`50/1`) still works;
+- `levels`: an editor's, only where the heights of the zone's maps do not settle it or say it wrong (levels.py): the maps of
+  each storey, the lowest first, `[[15], [1, 5, 6], [2]]`;
 - `type`, `look`, `wade`: an editor's (`mapgen zones 85 --type dungeon`), for the zone, and on a map that differs from it.
   `type` is one of TYPES, what the style guide goes by. A `battlefield` has a `look` too: the type whose look it takes.
   `wade`: whether its water can be walked through; `mapgen zones` writes it once for a new zone (`wades`). Only setup reads
@@ -358,7 +360,8 @@ def build(zone, client, repo='.', file_ids=None):
     rest = [{'remapster': n, 'image': e.get('bg')} for n, e in enumerate(entries, 1) if n not in used]
     style = {k: old[k] for k in STYLE if k in old}
     style.setdefault('wade', wades(old.get('look') or old.get('type'), len(records)))
-    return {'format': FORMAT, 'zone': zone, 'name': title, **style, 'maps': maps, **({'remapster_only': rest} if rest else {})}
+    return {'format': FORMAT, 'zone': zone, 'name': title, **style, 'maps': maps, **({'levels': old['levels']} if old.get('levels') else {}),
+            **({'remapster_only': rest} if rest else {})}
 
 
 def text(doc):

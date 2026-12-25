@@ -84,7 +84,7 @@ A scroll ribbon with the zone name in capitals. Multi-map zones add a second, pa
 
 ![floor stack](../../assets/examples/ornaments/floor-stack.jpg)
 
-A column of flat diamonds to the right of the banner, one per level, the current one dark. 95 maps in 18 zones: Castle Oztroja and Oztroja [S], the Delkfutt's Towers, Palborough Mines, Castle Zvahl, Tavnazian Safehold, Pso'Xja, Temenos, Dynamis - Tavnazia, Ra'Kaznar. 1 to 7 levels. Example: 151_1 (1590, 340), 4 levels, bottom one dark. Castle Oztroja has 7 maps but shows 4 levels, so a level is a vertical storey, not a map.
+A column of flat diamonds to the right of the banner, one per level, the current one dark. 95 maps in 18 zones: Castle Oztroja and Oztroja [S], the Delkfutt's Towers, Palborough Mines, Castle Zvahl, Tavnazian Safehold, Pso'Xja, Temenos, Dynamis - Tavnazia, Ra'Kaznar. 1 to 7 levels. Example: 151_1 (1590, 340), 5 levels, the second from the bottom dark (corrected 2026-12-24; it said 4, bottom one dark). Castle Oztroja has 7 maps but shows 5 levels, so a level is a vertical storey, not a map.
 **partial** (`furniture.floor_stack`): the collision mesh gives each map's floor height, so a generator can propose the order and count; whether a zone gets a stack, and how maps group into levels, is the artist's call.
 
 #### Compass rose

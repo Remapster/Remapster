@@ -5,7 +5,7 @@ One directory per zone, with fixed file names, so tools and people find a zone's
 ```
 zones/<zone>/                zone-wide files (npcs.json, icons.json: names reserved)
   zone.json                  the zone's maps: the game's id, the name, Remapster's number and picture, or none; and the editors'
-                             marks, "same_as", "part_of", "empty" (SPEC 32; `mg zones` writes it and keeps what they wrote)
+                             marks, "same_as", "part_of", "empty", and "levels" (SPEC 32, 43; `mg zones` writes it and keeps what they wrote)
   review.json                the zone review's findings, in a zone with several maps (SPEC 33)
   reports/zone-reviewer.md   the zone reviewer's report: what it is unsure of, for the editors
   debrief.json               what got in the way of each run, one entry per run, for the people who keep mapgen going (SPEC 34)
@@ -32,6 +32,8 @@ zones/<zone>/<id>/           per-map files; <id> is the number the game gives th
   drawing.svg                the cartographer's drawing: 2048 px, pieces grouped by area (SPEC 25; older maps 512, by layer)
   labels.json                the decorator's labels (ornament entries; in px when it says "units": "px")
   ornaments.json             the map's labels and ornaments (docs/ornaments/format.md), for a map that has the file or settings.json
+  title.json                 the map's title: texts, levels, size and place as `mg title` found them, and `by_hand`, which is the
+                             editors' and goes first (SPEC 43); map.svg has a title only by this file
   settings.json              the editors' settings for this map: params, hidden, seeds (tools/mapgen/params.py); few maps have one
   map.svg                    the composed map, committed after review
   map.png                    map.svg rendered by compose                not in git (rebuilt)
