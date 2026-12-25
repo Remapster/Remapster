@@ -1,4 +1,113 @@
 alternate 42/1 of 26/1, layout 1
-drawing.svg   from ced40058a186ee8bf88123029b49b449933c6145 gives 30dae1b4be6e2a2c5ca092e7e9c2a5ae34c9793e
+drawing.svg   from ced40058a186ee8bf88123029b49b449933c6145 gives b2f74d621819a6e96e79ca948831f17254894a2b
 decor.svg     from 6e8d3e5c282a4c61c93273d26cd68c7dfb5eae46 gives 654b818f4c392e8d2a21aa0a33c8532adc85eb36
 labels.json   from 64561634fbf1149cbf37aca89803e2878f37d55c
+--- 26/1/drawing.svg
++++ 42/1/drawing.svg
+@@ -589,6 +589,14 @@ <path id="floor-21" data-layer="interiors" class="rm-s-room" data-sub-area="back
+ L1357,831
+ L1354,831
+ "/>
++<path id="floor-19" data-layer="interiors" class="rm-s-room" data-sub-area="back-room_northeast" d="
++M1398,886
++L1398,883
++L1422,883
++L1422,896
++L1398,896
++L1398,894
++"/>
+ </g>
+ <g id="southeast-hall" data-name="Southeast Hall">
+ <polyline id="wall-t8f0cb" data-layer="walls" class="rm-s-wall" points="
+@@ -677,6 +685,14 @@ <path id="floor-22" data-layer="interiors" class="rm-s-room" data-sub-area="back
+ L1422,1165
+ L1398,1165
+ L1398,1162
++"/>
++<path id="floor-20" data-layer="interiors" class="rm-s-room" data-sub-area="back-room_south" d="
++M1346,1217
++L1344,1217
++L1344,1242
++L1357,1242
++L1357,1217
++L1354,1217
+ "/>
+ </g>
+ <g id="east-way" data-name="East Way">
+@@ -810,76 +826,4 @@ <path id="floor-18" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="ev
+ Z
+ "/>
+ </g>
+-<g id="northeast-shop" data-name="Northeast Shop">
+-<path id="floor-19" data-layer="interiors" class="rm-s-room" data-sub-area="northeast-shop" d="
+-M1398,883
+-L1422,883
+-L1422,870
+-L1435,858
+-L1453,858
+-L1453,851
+-L1488,851
+-L1501,864
+-L1501,873
+-M1501,881
+-L1501,884
+-L1492,890
+-L1492,908
+-L1486,915
+-L1455,915
+-M1447,915
+-L1443,915
+-L1443,902
+-L1429,902
+-L1422,896
+-L1398,896
+-"/>
+-<path id="floor-23" data-layer="interiors" class="rm-s-room" data-sub-area="back-room_0qc" d="
+-M1501,873
+-L1501,870
+-L1525,870
+-L1525,883
+-L1501,883
+-L1501,881
+-"/>
+-<path id="floor-24" data-layer="interiors" class="rm-s-room" data-sub-area="back-room_0qb" d="
+-M1447,915
+-L1445,915
+-L1445,939
+-L1458,939
+-L1458,915
+-L1455,915
+-"/>
+-</g>
+-<g id="south-shop" data-name="South Shop">
+-<path id="floor-20" data-layer="interiors" class="rm-s-room" data-sub-area="south-shop" d="
+-M1344,1217
+-L1344,1242
+-L1338,1248
+-L1338,1263
+-L1325,1263
+-L1325,1299
+-L1331,1311
+-L1351,1312
+-L1355,1320
+-L1359,1320
+-M1367,1320
+-L1378,1320
+-L1388,1310
+-L1388,1272
+-L1382,1272
+-L1382,1254
+-L1370,1242
+-L1357,1242
+-L1357,1217
+-"/>
+-<path id="floor-25" data-layer="interiors" class="rm-s-room" data-sub-area="back-room_0qg" d="
+-M1359,1320
+-L1357,1320
+-L1357,1344
+-L1370,1344
+-L1370,1320
+-L1367,1320
+-"/>
+-</g>
+ </svg>
