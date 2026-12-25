@@ -1,0 +1,88 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-24",
+     "reviewed": {
+      "decor.svg": "1b1ed2b8bf8b051d8cd892929f52ede3867749ec",
+      "drawing.svg": "451da13e344446e43654b94f182f8a0eb6154376",
+      "labels.json": "3356fb72185b0a75a98fa0b2b442cedc0fe7cf02",
+      "map.svg": "c8e0829e764acd8c666576dfb30662486df7c78e"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "G-6/d1",
+       "severity": "critical",
+       "category": "wrong",
+       "title": "ledge-4 walls the East Ronfaure exit off"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "G-6/d1",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "rock-3 fills the way to East Ronfaure"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "G-6/c4",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The palisade in the valley at G-6 is not drawn"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "D-11/d1",
+       "severity": "low",
+       "category": "design",
+       "title": "The shut way behind wall-60 looks like an open exit"
+      },
+      {
+       "id": "F005",
+       "role": "decorator",
+       "cell": "I-13/b1",
+       "severity": "low",
+       "category": "readability",
+       "title": "The arrow to Vunkerl Inlet points at Vadout Brook"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-24",
+   "what": "loop 1 r0: open for the roles: 1 critical, 2 medium, 2 low, sent back from the cartographer"
+  }
+ ]
+}
