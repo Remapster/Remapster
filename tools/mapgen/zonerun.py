@@ -29,6 +29,7 @@ import threading
 import time
 
 from . import advance as A
+from . import alternate
 from . import config as C
 from . import debrief as DB
 from . import findings as F
@@ -79,6 +80,7 @@ def finished(b):
     """Whether the map needs no run: its last review loop has ended, nothing it was made from changed, and its run, if
     there is one here, ended too."""
     try:
+        alternate.ready(b)
         return SN.load(b).get('state') == 'ended' or not os.path.exists(SN.path(b)) if A.next_step(b)['step'] == 'done' \
             else False
     except (SystemExit, ValueError):

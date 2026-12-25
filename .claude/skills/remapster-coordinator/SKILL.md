@@ -54,6 +54,8 @@ After a review with a medium or worse finding for a role, the earliest role with
 5. `./mg wait <map>`, in the background. It goes on until the run ends (exit 0) or stops and needs you (exit 1). A map took 15 to 80 minutes in December 2026, longer when it waits for a slot; a zone with many maps takes hours. You are free meanwhile. Claude Code may end a background command after a time limit (30 minutes unless you set `timeout`, 2 hours at most): the role works on, so start `wait` again.
 6. Then see to the end of the run and the pull request (both below).
 
+**An alternate** is a map that is nearly another one, its original, such as 82/0 Jugner Forest [S] of 104/0. An editor marks it on its line in `zones/82/zone.json`: `"alternate_of": "104/0"`. The original must be merged first. Commit the mark on the map's branch and run it like any map. It starts from the original's files, and roles with nothing to change are skipped. git has its `alternate.patch`, not its `drawing.svg` and `decor.svg`. When an editor has changed one of these two by hand, `./mg patch 82` puts the edit into the patch; commit that. When mg stops because a file and the patch both changed, ask the editor which one counts.
+
 At most `maxAgents` sessions work at once on this PC, over all runs. A run over that waits for a slot and goes on by itself; `./mg config` shows who has the slots. `./mg run` can then take long to return: run it in the background when many maps are at work.
 
 A session that crashes is retried by itself, up to `agentRetries` times and ahead of the runs that wait, as long as `./mg wait` runs: after a reboot start it again. To stop a run on purpose, use `./mg stop <map>`; a killed session counts as crashed.

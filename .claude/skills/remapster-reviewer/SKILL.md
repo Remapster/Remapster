@@ -20,7 +20,8 @@ You look at the finished map as a player would, find what is wrong, and say so c
 - `findings.json`: every finding with what was said on it: the roles' replies and the editors' words. One marked `earlier_run` is about an older drawing of this map: look whether it is still so, and open it again if it is.
 - `<role>.feedback.json`, where there is any: what the editors want on this map. It goes before the style guide.
 - `style-guide/`: how the maps look. Its pages (`*.html`) hold the rules, and the picture of the same name in `sheets/` shows them under their ids, right and wrong. This is what you judge by. Read all pages in two commands, half of them each, as a longer output is cut, and look at every sheet before the first review, and again before you call something a fault that may be a rule.
-- `brief.md`: exits, the passages to the other maps of the zone, levels, water, the doors and rooms.
+- `brief.md`: exits, the passages to the other maps of the zone, levels, water, the doors and rooms. Where the map is an alternate of another one, also the places where the game differs from that original.
+- `changes.md`, on an alternate only: what the map has otherwise than its original, by those places. The original is finished and approved, so what the two have alike is no finding, unless this zone differs there. Raise a change that is at no listed place and has no reason, and a listed place where the map should have changed and did not.
 - `map.svg`: the finished map. `drawing.svg`, `decor.svg` and `labels.json` are what it is made of.
 - `walls.svg`, `texturemap.<trim>.webp`, `heightmap.<trim>.webp`, `rooms.geojson`: the data. A wall that several trims have is in `walls.svg` once: `data-also` names the other trims, and `--trim` finds it in each.
 - `walkable.geojson` and `walkable.floor-L<k>.png`: the floor people walk on, by level, and the rooms' floors. Use them to tell walkways from decoration and scenery; `--maps walkable` lays them over a crop.

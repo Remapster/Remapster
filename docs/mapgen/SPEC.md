@@ -1344,6 +1344,7 @@ Added 2026-12-22, the first part of the plan for zones with several maps. It cha
 | `maps[].linked_by` | what ties the two: the `id` there, its picture's DAT, or both having one map | computed |
 | `maps[].level` | the storey of the zone the map lies on, 0 the lowest (section 43) | computed from the height maps by `mg levels` and a title's step; an editor's where `"level_by_hand": true` stands beside it |
 | `maps[].same_as`, `part_of`, `empty` | drawn once, as that map; drawn as part of that map; no geometry of its own | people |
+| `maps[].alternate_of` | nearly that map, and stored as its differences from it (section 46) | people |
 | `remapster_only` | Remapster's maps the game has no map for | computed |
 
 A tool that needs Remapster's number as a place in a list takes it from here (`zonefile.py`). A mark stops nothing: `mg run 50/1` works, `50` only means the other one.
@@ -1785,6 +1786,41 @@ Then there is no compass, and `compass.json` says why.
 **Finished maps** get one with `mg compass <map>`, then `mg compose <map>` and `mg picture <map>`; commit `compass.json`, `map.svg` and the picture.
 
 **The addon** has a north mark of its own and can turn the map, so `compose-addon` leaves the compass out with the rest of `ornaments.gen`.
+
+## 46. Alternates: `alternate.py`, `svgpatch.py`, `differs.py`
+
+Added 2026-12-24. Jugner Forest [S] (82/0) is nearly Jugner Forest (104/0). Such a map is an alternate, and the other one its original. It is stored as its differences, as Akaden decided, so nobody draws the same walls twice.
+
+**The mark.** An editor writes `"alternate_of": "104/0"` on the map's line in `zones/82/zone.json`, then `mg run 82` as for any map. The original must be finished on `origin/master`, have files of its own, and lie on its sheet as this map does on its own (`same_sheet`). A map with the mark that has a `drawing.svg` in git stays as it is.
+
+**The files.** `alternate.patch` is a unified diff of `drawing.svg` and `decor.svg` against the original's. Its head names the git blobs of the version it was made from (`from`) and of the files it gives (`gives`). git keeps that version, so the patch always applies, also after the original changed. Nothing brings a change of the original into an alternate yet. The two built files are not in git: the folder's `.gitignore` names them. `labels.json`, `trim.json`, `title.json`, `compass.json`, `map.svg` and the data are the alternate's own, whole.
+
+**The fixed layout** (`svgpatch.layout`): one element to a line, attributes in one order, absolute coordinates with at most two decimals, and nothing of what Inkscape adds. Ids and the drawing order stay. In the patch each point of a shape has its own line, so that a hunk shows the points that moved. A role's output gets this layout when mg takes it. No id may be used twice in an SVG, since Inkscape renames one of the two without a word: agent-out refuses that, for every map.
+
+**An edit is never lost without a word** (`alternate.ready`). Every command that takes a map key calls it first, and so do compose, the title's and the compass's step, taking a role's output, and each commit of a run. The folder has `.built.patch`, not in git: a copy of the patch that the files there were last built from. By it `ready` tells an edit from an older build:
+
+| the built file | the patch | what happens |
+|---|---|---|
+| is missing, or as last built | changed or not | it is built |
+| was edited | as last built | the edit goes into the patch |
+| was edited | changed too, by a pull say | mg stops and changes nothing. `mg patch 82` keeps the edit, `mg build 82 --force` the patch; the edited file then goes to `edited-<time>/` in the run folder |
+| as last built | gone, by a change of branch | the built files go too |
+
+git itself does not know of an edit in these files until mg has run once: removing a worktree, or `git clean -x`, still deletes it. After an edit in Inkscape, run `mg patch 82` and commit the patch. Hashes and layout count a CRLF as LF, so git's `autocrlf` changes nothing.
+
+**The start** (`alternate.start`, in the first setup): an empty patch, the original's trim, and its names without its exits. A role with nothing to change is recorded as done:
+
+- the surveyor, when the original's trim passes the check here;
+- the cartographer too, when no ground and no exit differs;
+- the decorator too, when no object differs either and the map has no exit.
+
+A zone without zone lines, as the Dynamis ones, has nowhere for the flood of the walkable floor to start. An alternate then takes the original's (`reach.build`).
+
+**What differs** (`differs.py`). Setup compares points of the two zones, 1 yalm apart, near the floor people walk on. A place is where one has ground, an object or an exit that the other has not within 2 yalms. Object names would not do: the two zones build the same cliff from other meshes. The brief lists the places for every role, with the rule to change only those and the exits. Plants are only counted.
+
+**The changes** (`differs.changes`) are the drawing, decor and names against the original's, piece by piece. Those more than 24 px from a listed place or an exit, and the places where nothing changed, go to the reviewer as `changes.md`. The pull request lists them too, and shows both maps.
+
+**The traced walls keep the ids of the alternate's own trace.** The drawing has the original's ids, and they do not all fit: 5 of 20 on 82/0, 56 of 90 on 40/0. Giving the trace the original's ids where a line lies on the same place helps little, 7 more on 82/0 and 17 on 40/0, because the drawn walls were straightened and moved. So `svgq diff --traced` compares by place, and a retrace never renames the walls of an alternate (`sandbox.remap_traced`).
 
 ## Review responses
 

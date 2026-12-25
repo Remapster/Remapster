@@ -220,6 +220,8 @@ def git_state(place, path):
 
 def made_at(place, path):
     """When a file took its present content: its commit when it is committed and unchanged, else its mtime."""
+    from .alternate import dated
+    path = dated(place.bundle, path)
     g = git_state(place, path)
     return g[1] if g else os.path.getmtime(path)
 

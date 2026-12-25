@@ -23,6 +23,7 @@ import sys
 import tempfile
 
 from . import advance as A
+from . import alternate as AL
 from . import artifacts as AF
 from . import config as C
 from . import downloads as D
@@ -449,7 +450,8 @@ def made(bundle, hand=()):
     """Patterns in the map's folder of the files its runs make, not people: the roles' outputs, the composed map and its picture (unless
     the editors drew in it: `hand`), reports/<role>.md and the status files."""
     files = [S.checked_in(bundle, r) for r in N.NOTE_ROLES] + [N.status_path(bundle, r) for r in N.NOTE_ROLES]
-    return [n for r in N.ROLES for n in S.ROLES[r].made] + ([] if hand else ['map.svg', picture.FILE]) + \
+    own = [AL.PATCH, AL.BUILT, AL.IGNORE] if AL.is_one(bundle) or os.path.exists(os.path.join(bundle.zone, AL.IGNORE)) else []
+    return own + [n for r in N.ROLES for n in S.ROLES[r].made] + ([] if hand else ['map.svg', picture.FILE]) + \
         [os.path.relpath(p, bundle.zone).replace(os.sep, '/') for p in files]
 
 
@@ -508,6 +510,7 @@ def fresh(bundle, by, repo='.', force=False):
         raise SystemExit(f'{bundle.zone}: no such map')
     archive.put_back(bundle)
     A._clear_torn(bundle)
+    AL.ready(bundle)                              # an edit that git cannot see goes into the patch, which it can
     dirty = _unexplained(bundle, repo, A.stage_paths(bundle, repo))
     if dirty:
         raise SystemExit('\n'.join([f'{bundle.map}: commit or restore these first, a fresh run drops what the map has:',
@@ -527,7 +530,7 @@ def fresh(bundle, by, repo='.', force=False):
     if gone:
         out.append(f'withdrawn: {", ".join(gone)}')
     drop = sorted({p for n in made(bundle, hand) for p in glob.glob(os.path.join(glob.escape(bundle.zone), n))
-                   if os.path.isfile(p)})
+                   if os.path.isfile(p)}, key=lambda p: (os.path.basename(p) == AL.IGNORE, p))       # last: git must not see the others
     for p in drop:
         os.remove(p)
     out.append('removed: ' + (', '.join(os.path.relpath(p, bundle.zone).replace(os.sep, '/') for p in drop) or 'nothing'))

@@ -36,6 +36,7 @@ import shapely
 from lxml import etree
 from shapely.geometry import box
 
+from . import alternate
 from . import levels as LV
 from . import svgread as SR
 from . import zonefile
@@ -470,6 +471,7 @@ def work_out(bundle, repo='.', zone=None):
 
 def build(bundle, repo='.', zone=None, dry=False):
     """title.json of a map with a drawing. Returns the line that says what it did, None for a map without a drawing."""
+    alternate.ready(bundle)
     if not os.path.exists(os.path.join(bundle.zone, 'drawing.svg')):
         return None
     doc, line = work_out(bundle, repo, zone)

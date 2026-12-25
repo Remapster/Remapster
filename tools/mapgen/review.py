@@ -610,6 +610,8 @@ def accepted_lines(accepts):
 def _made_at(bundle, p):
     """When a file took its content: its commit time when committed and unchanged, else its mtime. Only for stages
     run before the records of `made` were kept: a commit makes a file newer here, never in `made.holds`."""
+    from .alternate import dated
+    p = dated(bundle, p)
     rel = os.path.relpath(p, bundle.zone).replace(os.sep, '/')
     try:
         dirty = N._git(bundle, 'status', '--porcelain', '--', rel)

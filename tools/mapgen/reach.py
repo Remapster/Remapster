@@ -11,6 +11,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
+from . import alternate
 from . import bake as B
 from .imgio import write_npz
 from .params import cell_u2
@@ -425,6 +426,9 @@ def build(bundle, client, settings):
     params = frame['params']
     area = cell_u2(params, frame['s'])
     boxes = rid_boxes(client, frame['zone'])
+    of = alternate.original(bundle)
+    if of and not any(b.kind == 'z' for b in boxes):          # Dynamis has no zone line to start from: where the original starts
+        boxes += rid_boxes(client, int(of.split('/')[0]))
     main = B.load_spans(bundle.path('nav', 'main.spans.npz'))
     arrays, summary = flood_bake(main, params, boxes + extra_seeds(settings), area, settings.get('block', []),
                                  params['reach'] == 'on')
