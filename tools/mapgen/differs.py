@@ -8,7 +8,8 @@ and the pull request lists it. All in px of the 2048 px map:
                                       "gone": ["guard_house", ...], "exits": []}, ...], "plants": 0.41}
 
 Points about 1 yalm apart on the two zones' geometry are compared. One without a counterpart within SAME yalms is a difference:
-- ground: where one map has floor people walk and the other has no floor at all (walkable.geojson), and the collision agrees.
+- ground: where one map has floor people walk and the other has none (walkable.geojson), and the collision agrees: the floor
+  itself is not there, or something solid stands on it, such as the rocks that close a valley on 104/0 and not on 82/0.
   Of the original only the floor its drawing shows, for its flood may run over cliff tops outside the walls;
 - things: visible objects 0.5 to 10 yalms over the floor. Not the plants (the game's names for them begin with `_`): they
   stand elsewhere everywhere in some zones, so only the share of them that is the same is given;
@@ -140,21 +141,26 @@ def compare(bundle, of, client=None):
             h = p[:, 2:] - np.append(floors[:, 2], np.nan)[j]
             return ((h > low) & (h < high)).any(1)
 
+    def lone_points(p, there, low, high):
+        """(which points are this high over the floor and have no counterpart, their squares, the squares with enough of them)."""
+        keep = beside(p, low, high)
+        if len(there):
+            keep[keep] = cKDTree(there).query(p[keep], distance_upper_bound=SAME, workers=4)[0] > SAME
+        at, ok = squares(p[keep])
+        count = np.zeros((n, n), int)
+        np.add.at(count, tuple(at[ok].T), 1)
+        keep[keep] = ok
+        return keep, at[ok], count >= FEW
+
     found, hit = [], np.zeros((n, n), bool)
     for what, low, high, against in (('floor', -3, 3, 'solid'), ('things', .5, 10, 'things')):
         for sign, s in sides.items():
-            p, there = s[what], sides[other[sign]][against]
-            keep = beside(p, low, high)
-            if len(there):
-                keep[keep] = cKDTree(there).query(p[keep], distance_upper_bound=SAME, workers=4)[0] > SAME
-            at, ok = squares(p[keep])
-            count = np.zeros((n, n), int)
-            np.add.at(count, tuple(at[ok].T), 1)
-            some = count >= FEW
-            if what == 'floor':
+            keep, at, some = lone_points(s[what], sides[other[sign]][against], low, high)
+            if what == 'floor':                   # also floor that something solid closes on the other map, whatever it looks like
+                some |= lone_points(sides[other[sign]]['solid'], s['solid'], .5, 10)[2]
                 lone = N.binary_opening(walked[sign] & ~ground[other[sign]]).reshape(n, SQUARE, n, SQUARE).sum((1, 3)) >= FEW
                 some = N.binary_dilation(some) & lone
-            found.append((what, sign, some, at[ok], s['names'][keep][ok] if what == 'things' else None))
+            found.append((what, sign, some, at, s['names'][keep] if what == 'things' else None))
             hit |= some
     exits = [(sign, x, y) for sign, x, y in lone_exits(bundle, of)]
     label, _ = N.label(N.binary_dilation(hit, np.ones((3, 3)), iterations=2))
@@ -239,23 +245,26 @@ def _ink(x):
 
 
 def _look(x):
-    """How an element is drawn, but for its shape and its name."""
-    return x.layer, tuple(sorted((k, v) for k, v in x.el.attrib.items() if k not in svgq.SHAPE and k != 'id'))
+    """How an element is drawn, but for its shape and its name. A symbol's shape is only its box, so how it is turned counts."""
+    shape = svgq.SHAPE - {'transform'} if x.tag == 'use' else svgq.SHAPE
+    return x.layer, tuple(sorted((k, v) for k, v in x.el.attrib.items() if k not in shape and k != 'id'))
 
 
 def _inks(items):
-    """{look: all that is drawn so}."""
+    """{look: (all lines, all areas) drawn so}."""
     out = collections.defaultdict(list)
     for x in items:
-        out[_look(x)].append(_ink(x))
-    return {k: shapely.union_all(v).buffer(STILL) for k, v in out.items()}
+        out[_look(x)].append((_ink(x), x.area))
+    return {k: [shapely.union_all(g).buffer(STILL) for g in zip(*v)] for k, v in out.items()}
 
 
 def _moved(a, b, was, now):
     """What of an element (svgq's Item before and after, None: not there) the other drawing does not have, by `_inks`. By place, not
     by id: a wall cut in two at a gate is new at the gate alone."""
-    part = shapely.union_all([_ink(x).difference(there.get(_look(x), shapely.Point())) for x, there in ((a, now), (b, was)) if x is not None])
-    same = a is not None and b is not None and _look(a) == _look(b) and _ink(a).equals(_ink(b))
+    none = shapely.Point(), shapely.Point()
+    part = shapely.union_all([mine.difference(other) for x, there in ((a, now), (b, was)) if x is not None
+                              for mine, other in zip((_ink(x), x.area), there.get(_look(x), none))])
+    same = a is not None and b is not None and _look(a) == _look(b) and _ink(a).equals_exact(_ink(b), .01, normalize=True)
     return _ink(b) if same else part              # the same: only its group is another
 
 

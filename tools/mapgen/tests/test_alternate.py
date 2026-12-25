@@ -12,6 +12,8 @@ import threading
 import unittest
 from unittest import mock
 
+import numpy as np
+
 from tools.mapgen import (advance as A, alternate as AL, archive, brief, differs as D, notes as N, ops, osys, prtext, reach, sandbox, svgpatch as P,
                           zonefile as Z)
 from tools.mapgen.bundle import Bundle, work_root
@@ -701,6 +703,9 @@ class Records(Alternate):
         self.assertFalse(archive.merged(self.b))
         self.git('update-ref', 'refs/remotes/origin/master', 'HEAD')
         self.assertTrue(archive.merged(self.b))
+        self.git('update-ref', 'refs/remotes/origin/master', 'HEAD~1')
+        self.assertFalse(archive.merged(self.b))
+        self.git('update-ref', 'refs/remotes/origin/master', 'HEAD')
         self.edit()                               # the next run's drawing, not merged
         AL.ready(self.b)
         self.assertFalse(archive.merged(self.b))
@@ -743,6 +748,46 @@ class Records(Alternate):
 
 
 class Changes(Alternate):
+    def test_a_filled_hole_and_a_turned_symbol(self):
+        """Neither has a line or a box that the original lacks."""
+        hole = 'M2000,1500 L1500,1500 L1500,2000 L2000,2000 Z'
+        ring = f'<path id="floor-2" class="rm-f-floor_built" fill-rule="evenodd" d="M1400,1400 L2040,1400 L2040,2040 L1400,2040 Z {hole}"/>'
+        rock = '<use id="rock" href="#rm-rock" data-layer="decorations" x="500.3" y="600" width="40.7" height="40.7"{}/>'
+        self.write(self.of, 'drawing.svg', DRAWING.replace('</g>', ring + '</g>'))
+        self.write(self.of, 'decor.svg', DECOR.replace('</g>', rock.format('') + '</g>'))
+        self.commit('a hole and a rock')
+        self.git('update-ref', 'refs/remotes/origin/master', 'HEAD')
+        self.start()
+        self.assertEqual(D.changes(self.b)[0], [])
+        drawing, decor = self.read('drawing.svg'), self.read('decor.svg')
+        self.write(self.b, 'drawing.svg', drawing.replace('</g>', f'<path id="floor-3" class="rm-f-floor_built" d="{hole}"/></g>'))
+        for turn in ('translate(1041.3,0) scale(-1,1)', 'rotate(90,520.65,620.35)'):
+            self.write(self.b, 'decor.svg', decor.replace('id="rock"', f'id="rock" transform="{turn}"'))
+            AL.ready(self.b)
+            self.assertEqual([(f['what'], f['id']) for f in D.changes(self.b)[0]], [('new', 'floor-3'), ('changed', 'rock')], turn)
+
+    def test_rocks_that_close_a_way(self):
+        """Seen as plants, on floor that both maps have: the way is new where the other map's rocks were."""
+        x, y = np.meshgrid(np.arange(0, 60.), np.arange(0, 60.))
+        floor = np.stack([x.ravel(), y.ravel(), 0 * x.ravel()], 1)
+        rocks = np.array([(u, v, h) for u in np.arange(28, 33, .5) for v in np.arange(10, 41, .5) for h in range(1, 8)])
+        side = lambda *solid: {'solid': np.concatenate([floor, *solid]), 'floor': floor, 'things': np.zeros((0, 3)), 'plants': np.zeros((0, 3)),
+                               'names': np.array([], str)}
+        way = np.zeros((2048, 2048), bool)
+        way[0:480, 0:480] = True
+        shut = way.copy()
+        shut[80:328, 224:264] = False
+        with mock.patch('tools.mapgen.differs.project', side_effect=lambda f, u, v: (2 * u, 2 * v)), \
+                mock.patch('tools.mapgen.compose.Drawing'), mock.patch('tools.mapgen.differs._mask', return_value=np.ones_like(way)), \
+                mock.patch('tools.mapgen.differs.lone_exits', return_value=[]):
+            for mine, other, said in ((way, shut, 'new'), (shut, way, 'gone'), (way, way, None)):
+                closed = {id(way): (), id(shut): (rocks,)}
+                with mock.patch('tools.mapgen.differs._side', side_effect=[side(*closed[id(mine)]), side(*closed[id(other)])]), \
+                        mock.patch('tools.mapgen.differs._ground', side_effect=lambda b, *k: np.zeros_like(way) if k == ('unreached',) else
+                                   mine if b is self.b else other):
+                    places = D.compare(self.b, self.of)['places']
+                self.assertEqual([p['ground'] for p in places], [[said]] if said else [])
+
     def test_each_change_against_the_listed_places(self):
         self.start()
         text = self.read('drawing.svg').replace('L1400,1300', 'L1400,1350').replace(
