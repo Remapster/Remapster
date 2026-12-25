@@ -73,9 +73,9 @@ class Pack(unittest.TestCase):
         self.assertEqual([e.get('arrow') for e in exits], [None, [[20, 10], [50.5, 10]], None, None])
 
     def test_lines_of_a_path(self):
-        self.assertEqual(pack.path_lines('M1,2L3-4 5.5,6v1H.5zm1 1l2,2a1 1 0 1 0 5 5C0 0 1 1 7,8'),
-                         [[(1, 2), (3, -4), (5.5, 6), (5.5, 7), (.5, 7), (1, 2)], [(2, 3), (4, 5), (9, 10), (7, 8)]])
-        for strange in ('M1 2Q3 4 5 6', 'M1 2L3', 'M1 2Z3'):
+        self.assertEqual(pack.path_lines('M1,2L3-4 5.5,6v1H.5zm1 1l2,2a1 1 0 1 0 5 5C0 0 1 1 7,8Q9 9 1,2'),
+                         [[(1, 2), (3, -4), (5.5, 6), (5.5, 7), (.5, 7), (1, 2)], [(2, 3), (4, 5), (9, 10), (7, 8), (1, 2)]])
+        for strange in ('M1 2T3 4', 'M1 2L3', 'M1 2Z3'):
             with self.assertRaisesRegex(Stop, 'does not know'):
                 pack.path_lines(strange)
 
