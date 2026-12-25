@@ -317,8 +317,12 @@ class Map(unittest.TestCase):
         self.assertEqual(T.LV.late_maps(900, self.repo.root), ['900/0'])
         doc['maps'][1]['level'] = 'x'
         self.zone_json(doc)
-        self.assertIsNone(self.drawn())                                       # no title, and compose goes on
-        self.assertIn('"level" is a whole number', self.b.read_json('compose', 'compose.json')['title_problem'])
+        g = self.drawn()                                                      # the title is there, the indicator is not
+        self.assertIsNone(by_id(g, 'title.levels'))
+        self.assertIn('"level" is a whole number', self.b.read_json('compose', 'compose.json')['level_problem'])
+        self.assertEqual(T.LV.late(self.b), None)                              # and no tool stops at it
+        with mock.patch.object(T.zonefile, 'resolve', return_value=(900, 0)):
+            self.assertIn('"level" is a whole number', T.step(self.b, self.repo.root)[1])
 
     def test_a_fault_in_the_title_stops_no_run(self):
         with mock.patch.object(T, 'step', side_effect=ValueError('x')):

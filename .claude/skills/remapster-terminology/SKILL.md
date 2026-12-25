@@ -84,7 +84,7 @@ For a role, feedback ranks first, then the style guide, then the role guide. Fin
 | **cut** | dividing a zone's geometry into its maps: `mg cut` | split |
 | **trim** | one of the surveyor's versions of a map, with the roofs over its floor cut away: "the street trim". A map has one or several, all in `trim.json` | layer, cutaway |
 | **layer** | one sheet of data of a map, generated or loaded: texturemap, heightmap, navmesh, the drawing. Inside the drawing file: a drawing layer, such as walls or labels | - |
-| **level** | a storey of the floor, by height; 0 is the lowest | layer, floor |
+| **level** | a storey, by height; 0 is the lowest. Of a map's own floor: L0, L1. Of a zone: the one a whole map lies on, `level` in `zone.json` | layer, floor |
 | **cell** | a square of the map's grid, such as H-8 | tile, block |
 | **room** | an indoor area that the game keeps apart from the street | sub-area, interior |
 | **exit** | a way out to another zone | zone line |

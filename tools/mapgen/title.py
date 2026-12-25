@@ -454,14 +454,17 @@ def step(bundle, repo='.'):
     if not os.path.exists(os.path.join(bundle.zone, 'drawing.svg')):
         return []
     zone = zonefile.resolve(bundle.map, repo)[0]
-    got = LV.fill(zone, repo)
-    line = build(bundle, repo)
-    return [s for s in (line, *(LV.told(got) + LV.needs(zone, repo, but=[bundle.map]) if got else [])) if s]
+    try:
+        got = LV.fill(zone, repo)
+        more = LV.told(got) + LV.needs(zone, repo, but=[bundle.map]) if got else []
+    except SystemExit as e:                       # the title has a place without them
+        more = [str(e)]
+    return [s for s in (build(bundle, repo), *more) if s]
 
 
 def drawn(bundle, tokens, repo='.'):
-    """(the title as compose draws it, what its floor indicator shows: levels.shown), by title.json and the levels in zone.json;
-    None for a map without one."""
+    """(the title as compose draws it, what its floor indicator shows: levels.shown, what is wrong in the levels or None), by
+    title.json and the levels in zone.json; None for a map without one."""
     doc = read(bundle)
     if not doc:
         return None
@@ -469,9 +472,10 @@ def drawn(bundle, tokens, repo='.'):
     if said.get('hidden') or not said.get('title'):
         return None
     zone, mid = zonefile.resolve(bundle.map, repo)
-    title = Title(said, Shape(repo), said.get('size') or 1, LV.of(zonefile.load(zone, repo) or {'maps': []}, mid))
+    zone = zonefile.load(zone, repo) or {'maps': []}
+    title = Title(said, Shape(repo), said.get('size') or 1, LV.of(zone, mid))
     at, align = by_hand_at(title, doc['by_hand']) or (said.get('at'), said.get('align') or 'center')
-    return (title.drawn(at, align, tokens['units']['px_per_map_unit']), LV.shown(bundle.map, repo)) if at else None
+    return (title.drawn(at, align, tokens['units']['px_per_map_unit']), LV.shown(bundle.map, repo), LV.wrong(zone)) if at else None
 
 
 # ---- the command --------------------------------------------------------------------------------------------------------

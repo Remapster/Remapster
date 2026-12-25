@@ -194,7 +194,8 @@ def addon_line(bundle):
     '' for a good map."""
     said = bundle.read_json('compose', 'compose.json')
     return ''.join(f'\n  warning: {what}: {said[k]}' for k, what in (('addon_problem', 'the addon could not draw the map'),
-                                                                   ('title_problem', 'the map has no title')) if said.get(k))
+                                                                   ('title_problem', 'the map has no title'),
+                                                                   ('level_problem', 'its title has no floor indicator')) if said.get(k))
 
 
 def final_compose(bundle):
