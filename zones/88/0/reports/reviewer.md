@@ -1,10 +1,11 @@
-# Review r1 of map 88/0, North Gustaberg [S]
+# Review r0 of map 88/0, North Gustaberg [S]
 
-The 29 cells of this review looked at. F001, F002 and F003 are fixed; no new finding, none left open.
+All 58 cells looked at. The remarks gone-exit-k3 and gone-exits-k6 are followed: the three caves are closed at the end of their ground. One new finding, low: the south side tunnel at C-8 is open at its end, though its exit is gone and its twin in the north is closed.
 
 ## Unsure
 
-- The game map still draws the original's road through the eastern field and its edge at L-8. This zone's texture and ground have neither, so leaving them out is taken as right.
+- The tunnel at C-8 lies in the gorge, where nobody walks. The rule that a gone exit's way is closed may not be meant for such a place; hence only low.
+- The ways behind the closed gates at E-7, E-11 and H-11 still fade out at their far ends. This is taken as right, as the gate's line closes them where people can walk and the game map draws them.
+- The watchtower at J-9 (1258, 1118) is not drawn: between Obere Creek and the road there is no room for the symbol. Ten others are drawn.
 - Zegham Hill is flagged by the labels tool. On the picture its letters are clear of the ledges, and the original has it so.
-- watchtower.i6 stands about 18 px south of the real tower, to keep the ramp free. watchtower.f9-west touches the soft edge of the road, as there is no more room.
-- The drops tool lists more than 3000 drops without a line beside walked floor. In r0 only the tallest 57 or so were read in the list; the rest was judged from the pictures.
+- The drops tool lists 3165 drops without a line beside walked floor. Only the 40 tallest and the 25 longest of its whole list were read: small things such as plants, the hut at J-3, towers and rock away from the floor. The rest was judged from the pictures.
