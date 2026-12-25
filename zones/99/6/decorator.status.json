@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-25",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e14598d3b852b685aabfbb7f8c0bd43f6dcfd5db",
+    "edges.geojson": "ba08a6a1feae2176f078fd0ec836846af5bb1162",
+    "features.geojson": "720f734251e9093a51293fb131a1346be6013e0e",
+    "frame.json": "c0c6941d6d191b9ef8b8a8fcb4cbb4b73ca5beb5",
+    "trim.json": "338e9b18e1cf3194a3cb26a2a75f8c436c9cab1a",
+    "walkable.geojson": "d524e324b424763521c712a2797b9ecbf3575726"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "tower-foot",
+   "text": "Table row 2. The octagon in the middle of the round deck is the foot of the new tower. It is filled with the paper colour, and the pond stops at it, so that it reads as a solid tower and not as a hole. The small tower fill of the original is gone. The game map shows only a round island here.",
+   "applies_to": {
+    "box": [
+     1042,
+     978,
+     1070,
+     1006
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "west-chamber-plain",
+   "text": "Table row 1. The chamber has a dais under half a yalm high, about 14 px across, with a small object on it, and crystals hanging from above. They are left out as too small to help; the chamber stays plain floor. The game map does not show the chamber.",
+   "applies_to": {
+    "box": [
+     851,
+     979,
+     877,
+     1005
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "no-labels",
+   "text": "The game map prints no name inside this map, and the zone has no exit here, so labels.json is empty on purpose.",
+   "applies_to": {
+    "box": [
+     840,
+     860,
+     1240,
+     1120
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "e14598d3b852b685aabfbb7f8c0bd43f6dcfd5db",
+    "edges.geojson": "ba08a6a1feae2176f078fd0ec836846af5bb1162",
+    "features.geojson": "720f734251e9093a51293fb131a1346be6013e0e",
+    "frame.json": "c0c6941d6d191b9ef8b8a8fcb4cbb4b73ca5beb5",
+    "trim.json": "338e9b18e1cf3194a3cb26a2a75f8c436c9cab1a",
+    "walkable.geojson": "d524e324b424763521c712a2797b9ecbf3575726"
+   },
+   "outputs": {
+    "decor.svg": "a592f30004c735fb6b95e2c5473314a84fe19125",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

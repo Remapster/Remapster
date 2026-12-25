@@ -1,0 +1,19 @@
+# Castle Oztroja [S], map 99/6, round r0
+
+No remarks and no findings were open.
+
+## Changed
+
+- Row 2, the tower over the pool: the drawing's octagon now has a solid fill in the paper colour, and the pond stops at its edge. Before, pond colour and the original's smaller tower showed inside it.
+
+## Left as it was
+
+- Pond, shore and the eight palms: the texture shows them where the original has them.
+- Row 1, the west walkway and chamber: plain floor. A low dais with a small object is left out as too small.
+- Rows 3 to 7: nothing for water, landmarks or decorations. The bridge has no lines across it in the texture, so it is a ramp and has no stairs.
+- No labels: the game map prints no names here, and there are no exits.
+
+## Unsure
+
+- Whether the dais in the west chamber should be drawn.
+- The game map shows a small round island with a faint way east, not the deck, its three spurs and the tower. The drawing follows the game's data.
