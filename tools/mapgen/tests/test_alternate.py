@@ -771,6 +771,18 @@ class Changes(Alternate):
         os.rename(self.b.path(*D.FILE) + '.away', self.b.path(*D.FILE))
         self.assertIn('2 of 2. Of them these have new or gone ground, or an exit that is: 1.', D.changes_text(self.b))
 
+    def test_a_wall_cut_in_two(self):
+        """Its pieces are new at the gate alone; a piece drawn in another way is new as a whole."""
+        self.start()
+        cut = self.read('drawing.svg').replace('L1400,1200', 'L1390,1200').replace('L1400,1300', '')
+        self.assertNotEqual(cut, self.read('drawing.svg'))
+        for look, box in (('', None), (' data-unreached="1"', [1400, 1200, 1400, 1300])):
+            self.write(self.b, 'drawing.svg', cut.replace('</g>', f'<path id="wall-3" class="rm-s-wall_built"{look} d="M1400,1200 L1400,1300"/>\n</g>'))
+            AL.ready(self.b)
+            found = {f['id']: f['box'] for f in D.changes(self.b)[0]}
+            self.assertEqual(found.pop('wall-3', None), box)
+            self.assertEqual(found, {'wall-2': [1391, 1200, 1400, 1300] if look else [1391, 1200, 1399, 1200]})
+
     def test_the_brief_and_the_pull_request(self):
         self.start()
         self.assertIn('| 1 | G-1 | (840, 60) to (900, 120) | new ground; new: `gate_a` |', brief.text(self.b, self.root))
