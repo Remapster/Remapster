@@ -197,7 +197,8 @@ def addon_line(bundle):
     return ''.join(f'\n  warning: {what}: {said[k]}' for k, what in (('addon_problem', 'the addon could not draw the map'),
                                                                    ('title_problem', 'the map has no title'),
                                                                    ('level_problem', 'its title has no floor indicator'),
-                                                                   ('compass_problem', 'the map has no compass')) if said.get(k))
+                                                                   ('compass_problem', 'the map has no compass'),
+                                                                   ('compass_on_title', 'the compass stands on the title')) if said.get(k))
 
 
 def final_compose(bundle):
@@ -226,10 +227,9 @@ def ornament_step(bundle, what):
     nothing; a drawing it cannot read stops compose, which says it to the role."""
     from . import compass, title
     t0 = time.time()
-    try:
-        lines = [f'title: {s}' for s in title.step(bundle)] if what == 'title' else [s for s in [compass.build(bundle)] if s]
-    except (SystemExit, Exception) as e:
-        lines = [f'{what}: {what}.json stays as it was, {type(e).__name__}: {e}']
+    lines, ok = title.tried(what, lambda: [f'title: {s}' for s in title.step(bundle)] if what == 'title' else
+                            [s for s in [compass.build(bundle)] if s])
+    lines = lines if ok else [lines]
     bundle.log(what, t0, said=json.dumps('; '.join(lines), ensure_ascii=False))
     return ''.join(f'\n  {line}' for line in lines)
 

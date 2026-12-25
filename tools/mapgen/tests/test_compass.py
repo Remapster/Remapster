@@ -1,14 +1,17 @@
 """The compass of a map: its file, where it stands, and what compose draws of it (compass.py, SPEC 45)."""
 import json
 import os
+import shutil
 import tempfile
 import unittest
 from unittest import mock
 
 import numpy as np
+import shapely
 from lxml import etree
 
 from tools.mapgen import addon, cli, compass as C, compose, frame, title as T
+from tools.mapgen.bundle import Bundle
 from tools.mapgen.tests.test_compose import FLOOR, HAVE_RSVG, HEAD, REPO, RING, TempRepo, by_id, parse, street
 from tools.mapgen.tests.test_title import FREE, mask
 
@@ -73,7 +76,13 @@ class Place(unittest.TestCase):
     def test_none_is_said_and_a_place_by_hand_is_taken_over_anything(self):
         self.assertIn('at 60% neither', C.place(COMPASS, mask(WHOLE))['why'])
         self.assertEqual(self.spot(mask(WHOLE), {'place': 'top left'}), ('top left', 1))
+        self.assertEqual(C.place(COMPASS, mask(WHOLE), {'at': [900, 900]}), {'place': 'by hand', 'at': [900, 900], 'size': 1})
         self.assertEqual(C.place(COMPASS, mask(WHOLE), {'at': [900, 900], 'size': 0.5}), {'place': 'by hand', 'at': [900, 900], 'size': 0.5})
+
+    def test_a_place_by_hand_without_a_size_gets_the_largest_that_is_free_there(self):
+        x, y = C.PLACES['top left']
+        top = COMPASS.box_at((x, y), 0.8)[1]
+        self.assertEqual(self.spot(mask((0, 0, 2048, top - 20)), {'place': 'top left'}), ('top left', 0.8))
 
 
 class Map(unittest.TestCase):
@@ -110,7 +119,7 @@ class Map(unittest.TestCase):
         self.assertEqual(self.said()['by_hand'], {'at': [256, 256], 'size': 0.5})
         self.build()
         self.assertEqual(self.said()['by_hand'], {'at': [256, 256], 'size': 0.5})
-        for hand in ({'place': 'middle'}, {'align': 'left'}, {'at': [1]}, {'size': 'big'}):
+        for hand in ({'place': 'middle'}, {'align': 'left'}, {'at': [1]}, {'size': 'big'}, {'hidden': 'false'}):
             with self.assertRaises(SystemExit, msg=hand):
                 self.build(**hand)
 
@@ -119,6 +128,22 @@ class Map(unittest.TestCase):
         self.b.write_json({**self.said(), 'by_hand': {'place': 'far top right'}}, C.FILE)
         want = COMPASS.drawn(COMPASS.spots(1)['far top right'], 1).get('transform')
         self.assertEqual(by_id(self.composed()[0], 'compass').get('transform'), want)
+
+    def test_a_size_by_hand_keeps_its_corner_in_compose(self):
+        far, small = COMPASS.spots(0.6)['far top right'], COMPASS.spots(1.2)['far top right']
+        self.b.write_json({'generated': {'place': 'far top right', 'at': far, 'size': 0.6}, 'by_hand': {'size': 1.2}}, C.FILE)
+        self.assertEqual(by_id(self.composed()[0], 'compass').get('transform'), COMPASS.drawn(small, 1.2).get('transform'))
+
+    def test_compose_says_when_a_title_was_moved_onto_it(self):
+        self.build()
+        T.build(self.b, self.repo.root)
+        on = lambda: self.composed() and self.b.read_json('compose', 'compose.json')['compass_on_title']
+        self.assertIsNone(on())
+        self.b.write_json({**T.read(self.b), 'by_hand': {'place': 'bottom right'}}, T.FILE)
+        self.assertIn('mapgen compass', on())
+        self.assertIn('warning: the compass stands on the title: mapgen compass', cli.addon_line(self.b))
+        self.build()
+        self.assertIsNone(on())
 
     def test_compose_draws_by_the_file_alone_and_without_it_as_before(self):
         _, before = self.composed()
@@ -169,6 +194,28 @@ class Map(unittest.TestCase):
         self.build()
         self.b.write_json({'by_hand': {'place': 'bottom right'}}, T.FILE)
         self.assertIn('; compass: bottom left', again())
+        for text in ('{"by_hand": {"palce": "x"}}', '{"by_hand": null}', '{"by_hand": []}', '[]', 'no json'):
+            with open(os.path.join(self.b.zone, C.FILE), 'w') as fh:
+                fh.write(text)
+            self.assertRegex(again(), '^900/0: WAY.*; compass.json stays as it was: .*compass.json: ')
+
+    def test_a_mistake_in_one_map_is_said_and_the_next_one_is_done(self):
+        bad = Bundle('900/1', repo=self.repo.root)
+        os.makedirs(bad.zone)
+        shutil.copy(os.path.join(self.b.zone, 'drawing.svg'), bad.zone)
+        self.addCleanup(os.chdir, os.getcwd())
+        os.chdir(self.repo.root)
+        for module, file in ((C, C.FILE), (T, T.FILE), (T, C.FILE)):
+            for f in (C.FILE, T.FILE):
+                bad.write_json({'by_hand': {'palce': 'x'} if f == file else {}}, f)
+            with mock.patch.object(T, 'asked', return_value=(['900/1', '900/0'], False)), \
+                    mock.patch.object(module, 'Bundle', side_effect=lambda k: {'900/1': bad, '900/0': self.b}[k]), \
+                    mock.patch.object(T, 'obstacles', return_value=shapely.box(0, 0, 1, 1)), mock.patch('builtins.print') as said:
+                code = module.main([])
+            first, second = (c.args[0] for c in said.call_args_list[:2])
+            self.assertEqual(code, 1)
+            self.assertRegex(first, f'^900/1: .*{file} stays as it was: .*{file}: by_hand has palce')
+            self.assertRegex(second, '^900/0: (compass: bottom right|WAY.*: top(; compass: bottom right)?)$')
 
 
 if __name__ == '__main__':

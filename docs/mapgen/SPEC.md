@@ -1770,7 +1770,9 @@ Added 2026-12-24. Akaden wants the compass rose of the hand-drawn maps on the ge
 
 Then there is no compass, and `compass.json` says why. Of the 80 maps finished on 2026-12-24, 66 have it at the usual place and 14 at another one. Five of the 14 are smaller: 91/0, 116/0 and 231/0 at 80 percent, 50/0 at 70, 240/0 at 60. None is without one.
 
-**`compass.json`** has what the step found under `generated`: `place`, `at` (the middle of the circle, px of the 2048 px map) and `size`. `by_hand` is the editors': any of these and `hidden`. It goes first in the step and in compose, and the step never changes it. When the file has a mistake in it, the step says what it is, and compose warns and draws no compass.
+**`compass.json`** has what the step found under `generated`: `place`, `at` (the middle of the circle, px of the 2048 px map) and `size`. `by_hand` is the editors': any of these and `hidden`. It goes first in the step and in compose, and the step never changes it. The step finds what an editor leaves open: a place by hand without a size gets the largest size that is free there, and the full size where none is. When the file has a mistake in it, the step says what it is and goes on with the next map, and compose warns and draws no compass.
+
+**After a title was moved by hand,** run `mg title` (or `mg compass`) before `mg compose`: compose does not look for another place. When the title now stands on the compass, compose draws both and warns.
 
 **North is up on every map.** A map's frame only scales and moves the game's positions (`frame.project`), so no map is turned, and the compass never is.
 

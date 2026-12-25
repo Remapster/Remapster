@@ -387,8 +387,13 @@ def read_json(path, takes, places):
     if not os.path.exists(path):
         return None
     with open(path, encoding='utf-8') as fh:
-        doc = json.load(fh)
-    hand = doc.setdefault('by_hand', {})
+        try:
+            doc = json.load(fh)
+        except ValueError as e:
+            raise SystemExit(f'{path}: it is no JSON: {e}')
+    if not isinstance(doc, dict) or not isinstance(doc.setdefault('by_hand', {}), dict):
+        raise SystemExit(f'{path}: by_hand is an object, such as {{"by_hand": {{"hidden": true}}}}')
+    hand = doc['by_hand']
     wrong = sorted(set(hand) - set(takes))
     if wrong:
         levels = '. A level is set in zone.json: mapgen levels <map> --set N' if {'level', 'levels'} & set(wrong) else ''
@@ -397,6 +402,8 @@ def read_json(path, takes, places):
         raise SystemExit(f'{path}: a place by hand is one of {", ".join(places)}')
     if not isinstance(hand.get('size', 1), (int, float)) or not 0 < hand.get('size', 1) <= 2:
         raise SystemExit(f'{path}: a size by hand is a share of the full size, such as 0.8')
+    if not isinstance(hand.get('hidden', False), bool):
+        raise SystemExit(f'{path}: hidden by hand is true or false')
     number = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)
     at = hand.get('at')
     if at is not None and not (isinstance(at, list) and len(at) == 2 and all(map(number, at))):
@@ -532,15 +539,28 @@ def asked(argv, what):
     return keys, a.dry
 
 
+def tried(what, build):
+    """(what `build` says, whether it worked): a mistake in one map's file is said and stops nothing after it."""
+    try:
+        return build(), True
+    except (SystemExit, Exception) as e:
+        return f'{what}.json stays as it was: {e if isinstance(e, SystemExit) else f"{type(e).__name__}: {e}"}', False
+
+
 def tell(what, lines):
-    """Prints a line for each map of `lines` as they come, (map, line or None), and how many have which place."""
-    count, n = {}, 0
-    for n, (key, line) in enumerate(lines, 1):
+    """Prints a line for each map of `lines` as they come, (map, line or None, whether it worked), and how many have which
+    place. Returns the command's exit code: 1 when one did not work."""
+    count, n, failed = {}, 0, 0
+    for n, (key, line, ok) in enumerate(lines, 1):
         print(f'{key}: {line or f"no drawing.svg, no {what}"}', flush=True)
+        failed += not ok
+        if line and not ok and line.startswith(f'{what}.json'):
+            continue
         where = 'none' if not line or line.startswith(f'no {what}') else re.search(r': ([a-z ]+)', line)[1]
         count[where] = count.get(where, 0) + 1
     if n > 1:
-        print(', '.join(f'{k} {n}' for k, n in sorted(count.items(), key=lambda t: -t[1])))
+        print(', '.join(f'{k} {n}' for k, n in sorted(count.items(), key=lambda t: -t[1])) + (f'; {failed} with a mistake' if failed else ''))
+    return int(failed > 0)
 
 
 def main(argv):
@@ -551,11 +571,12 @@ def main(argv):
     def built():
         for key in keys:
             got, b = zones[int(key.split('/')[0])], Bundle(key)
-            line = build(b, zone=got and got.doc, dry=dry)
-            if line and not dry and os.path.exists(os.path.join(b.zone, compass.FILE)):        # it keeps off the title
-                line += f'; {compass.build(b)}'
-            yield key, line
-    tell('title', built())
+            line, ok = tried('title', lambda: build(b, zone=got and got.doc, dry=dry))
+            if line and ok and not dry and os.path.exists(os.path.join(b.zone, compass.FILE)):        # it keeps off the title
+                more, ok = tried('compass', lambda: compass.build(b))
+                line += f'; {more}'
+            yield key, line, ok
+    code = tell('title', built())
     for line in [s for z, got in zones.items() if got for s in LV.told(got) + ([] if dry else LV.needs(z, but=keys))]:
         print(line)
-    return 0
+    return code

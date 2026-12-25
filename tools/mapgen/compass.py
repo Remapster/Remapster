@@ -10,6 +10,7 @@ compose puts into ornaments.gen. The title never moves for the compass. zones/<z
 
 - `at` is the middle of its circle. `size`: 1, or one of the smaller SIZES where nothing is free for that.
 - `by_hand` is the editors': any of HAND. It goes first, and the step never changes it.
+- What they leave open is the step's: a place by hand without a size gets the largest that is free there.
 - With no compass `generated` has a `why`.
 
 The shape is assets/ornaments/compass.svg, which says itself how it is used. North is up on every map: a map's frame only scales and
@@ -70,15 +71,19 @@ class Compass:
 
 
 def place(compass, mask, hand=None):
-    """{place, at, size}: the editors', else the first that is free in `mask`, the largest first; {'why'} when none is."""
-    hand = hand or {}
+    """{place, at, size}: the first that is free in `mask`, the largest first, of what the editors leave open; {'why'} when none
+    is. A place of theirs is taken in any case, at the largest size when none is free there."""
+    hand, first = hand or {}, None
     for size in (hand['size'],) if hand.get('size') else SIZES:
         spots = compass.spots(size)
         if hand.get('at') or hand.get('place'):
-            return {'place': hand.get('place') or 'by hand', 'at': hand.get('at') or spots[hand['place']], 'size': size}
+            spots = {hand.get('place') or 'by hand': hand.get('at') or spots[hand['place']]}
+            first = first or {'place': next(iter(spots)), 'at': next(iter(spots.values())), 'size': size}
         for name, at in spots.items():
             if T.free(mask, compass.box_at(at, size)):
                 return {'place': name, 'at': at, 'size': size}
+    if first:
+        return first
     return {'why': f'no corner is free for it, at {size:.0%} neither'}
 
 
@@ -110,18 +115,23 @@ def build(bundle, repo='.', dry=False):
     return line
 
 
-def drawn(bundle, tokens, repo='.'):
-    """The compass as compose draws it, by compass.json; None for a map without one."""
+def drawn(bundle, tokens, repo='.', title=None):
+    """(the compass as compose draws it, by compass.json, what is wrong with its place or None); None for a map without one.
+    `title`: title.standing's, for a title that was moved after the compass got its place."""
     doc = read(bundle)
     if not doc or doc['by_hand'].get('hidden'):
         return None
-    compass, hand, said = Compass(repo), doc['by_hand'], {**doc.get('generated', {}), **doc['by_hand']}
-    size = said.get('size') or 1
-    at = hand.get('at') or (compass.spots(size)[hand['place']] if hand.get('place') else said.get('at'))
-    return compass.drawn(at, size, tokens['units']['px_per_map_unit']) if at else None
+    compass, hand, found = Compass(repo), doc['by_hand'], doc.get('generated', {})
+    size = hand.get('size') or found.get('size') or 1
+    name = hand.get('place') or (found.get('place') if hand.get('size') else None)       # another size stands elsewhere in its corner
+    at = hand.get('at') or compass.spots(size).get(name) or found.get('at')
+    if not at:
+        return None
+    on_title = title and box(*compass.box_at(at, size)).intersects(box(*title[0].box_at(*title[1:])))
+    wrong = f'mapgen compass {bundle.map} finds it another place, unless by_hand gives it this one' if on_title else None
+    return compass.drawn(at, size, tokens['units']['px_per_map_unit']), wrong
 
 
 def main(argv):
     keys, dry = T.asked(argv, 'compass')
-    T.tell('compass', ((k, build(Bundle(k), dry=dry)) for k in keys))
-    return 0
+    return T.tell('compass', ((k, *T.tried('compass', lambda: build(Bundle(k), dry=dry))) for k in keys))
