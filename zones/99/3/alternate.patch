@@ -1,4 +1,40 @@
 alternate 99/3 of 151/3, layout 1
-drawing.svg   from 6cc3fa24e8c4030cb716ac0160ced582b837679f gives 110fd73bd6534d5a94427e9bb62e1d73517c3f78
+drawing.svg   from 6cc3fa24e8c4030cb716ac0160ced582b837679f gives 6eb4aa75d653b52d9f1d8e8c3e148a1e09b85034
 decor.svg     from 1b7da13691f6736045515b4417e016cda5c4b7f4 gives a4e6f858bd9cc740f73e102152c64a57315d22e2
 labels.json   from 64561634fbf1149cbf37aca89803e2878f37d55c
+--- 151/3/drawing.svg
++++ 99/3/drawing.svg
+@@ -102,6 +102,14 @@ <path id="floor-3" data-layer="floor-L0" class="rm-f-floor_built" fill-rule="eve
+ A15,15 0 1 0 1039,1152
+ A15,15 0 1 0 1009,1152
+ Z
++M988,1184
++A7,7 0 1 0 1002,1184
++A7,7 0 1 0 988,1184
++Z
++M1048,1127
++A7,7 0 1 0 1062,1127
++A7,7 0 1 0 1048,1127
++Z
+ "/>
+ <path id="wall-t798c4" data-layer="walls" class="rm-s-wall_built" d="
+ M998,1102
+@@ -146,6 +154,18 @@ <path id="wall-t886bc" data-layer="walls" class="rm-s-wall_built" d="
+ Q1024,1205 1030,1200
+ Q1035,1194 1038,1198
+ Q1042,1202 1050,1202
++"/>
++<path id="wall-t5abdb" data-layer="walls" class="rm-s-wall_built" d="
++M988,1184
++A7,7 0 1 0 1002,1184
++A7,7 0 1 0 988,1184
++Z
++"/>
++<path id="wall-t730b8" data-layer="walls" class="rm-s-wall_built" d="
++M1048,1127
++A7,7 0 1 0 1062,1127
++A7,7 0 1 0 1048,1127
++Z
+ "/>
+ <circle id="wall-1" data-layer="walls" class="rm-s-wall_built" cx="1024" cy="1152" r="15"/>
+ </g>
