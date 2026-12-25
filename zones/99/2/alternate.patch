@@ -1,4 +1,109 @@
 alternate 99/2 of 151/2, layout 1
-drawing.svg   from b9e4b15cd37ca07676fc731ae15e47a1521881dc gives d89c1bb9553506569386db5ef7889d5920a9b8ad
+drawing.svg   from b9e4b15cd37ca07676fc731ae15e47a1521881dc gives 69c04726a407d42db01dd9bd05b28febfcd82eb3
 decor.svg     from 19af8afd34a30075435eaaf0c164668de9630a14 gives 283c28f457478b6f90d6b518e855529ba80d59f4
 labels.json   from 64561634fbf1149cbf37aca89803e2878f37d55c
+--- 151/2/drawing.svg
++++ 99/2/drawing.svg
+@@ -11,7 +11,7 @@ <style id="rm-tokens">
+ </defs>
+ <g id="ring" data-name="Ring over the great hall">
+ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_built" fill-rule="evenodd" d="
+-M986,782
++M986,768
+ L986,730
+ L1126,730
+ L1126,915
+@@ -113,7 +113,7 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_built" fill-rule="eve
+ L1114,915
+ L1114,742
+ L998,742
+-L998,782
++L998,768
+ Z
+ M998,967
+ L998,947
+@@ -204,7 +204,13 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_built" fill-rule="eve
+ L924,1124
+ L934,1126
+ L947,1123
+-L960,1126
++L953,1124
++L956,1119
++L956,1107
++L960,1105
++L964,1107
++L965,1120
++L967,1124
+ L973,1123
+ L986,1126
+ L996,1124
+@@ -242,7 +248,13 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_built" fill-rule="eve
+ L934,986
+ L947,989
+ L958,986
+-L973,989
++L966,988
++L968,993
++L968,1006
++L972,1008
++L976,1006
++L976,993
++L980,987
+ L986,986
+ L1011,989
+ L1022,986
+@@ -336,7 +348,13 @@ <path id="ledge-ta99fa" data-layer="walls" class="rm-s-wall" d="
+ L924,1124
+ L934,1126
+ L947,1123
+-L960,1126
++L953,1124
++L956,1119
++L956,1107
++L960,1105
++L964,1107
++L965,1120
++L967,1124
+ L973,1123
+ L986,1126
+ L996,1124
+@@ -376,7 +394,13 @@ <path id="ledge-te9bf9" data-layer="walls" class="rm-s-wall" d="
+ L934,986
+ L947,989
+ L958,986
+-L973,989
++L966,988
++L968,993
++L968,1006
++L972,1008
++L976,1006
++L976,993
++L980,987
+ L986,986
+ L1011,989
+ L1022,986
+@@ -389,15 +413,21 @@ <path id="ledge-te9bf9" data-layer="walls" class="rm-s-wall" d="
+ "/>
+ </g>
+ <g id="north-passage" data-name="North Passage">
++<path id="floor-7" data-layer="context" class="rm-f-floor_built" d="
++M986,768
++L998,768
++L998,782
++L986,782
++Z
++"/>
+ <path id="wall-t1feae" data-layer="walls" class="rm-s-wall_built" d="
+-M998,782
+-L986,782
++M986,768
+ L986,730
+ L1126,730
+ L1126,915
+ "/>
+ <path id="wall-t3dcdf" data-layer="walls" class="rm-s-wall_built" d="
+-M998,782
++M998,768
+ L998,742
+ L1114,742
+ L1114,915

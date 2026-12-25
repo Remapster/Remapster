@@ -1,0 +1,137 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-25",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "2838a5df101f38d38075605687b5eb5e0c287a50",
+    "features.geojson": "f9bedac6cdf81efc2021a4b6c32392c883204356",
+    "frame.json": "a8444d1c2df3e818a9b3f18ac6adf69c94582581",
+    "trim.json": "f03dc3cf9794bba67190672705834d7b4d88c017",
+    "walkable.geojson": "ea8641bf8952d51a42ebd7e80a74404b4a960ab3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "platform-north",
+   "text": "New in this zone (place 4 of the brief): a sloping platform juts out from the ring into the opening over the great hall of map 99/1. It slopes from 16 down to about 13 yalm and ends about 12 yalm above the hall floor, so its end has a ledge line on purpose. The game map does not draw it. The brief calls it stairs to 99/1, but in 3D I saw a smooth slope with posts at the sides, no steps and no ladder: no stairs to draw. If people do jump down here, a one-way arrow (E-09) would fit; I could not prove it from the geometry.",
+   "applies_to": {
+    "box": [
+     964,
+     984,
+     982,
+     1010
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "platform-south",
+   "text": "The same kind of platform, on the south side of the southern opening (place 2 of the brief). Same shape, same open question about a one-way drop to 99/1. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     951,
+     1103,
+     969,
+     1127
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "north-passage-open",
+   "text": "The original's drawing had a wall across the end of this way at y 782, as the game map does. The way goes on to map 99/0, so it is open now (E-01): the map's floor ends at y 768, where the data ends, and the rest up to y 782 is floor past the passage. The original, 151/2, may have the same closed end.",
+   "applies_to": {
+    "box": [
+     984,
+     760,
+     1000,
+     784
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "new-objects-left-out",
+   "text": "Places 1, 5, 6, 7 and 8 of the brief are new objects on unchanged floor. Those I viewed in 3D were plank barricades and a crossbow on a stand; the rest I judged by their names and the pictures from above. They are small and do not close the way, so no line is drawn.",
+   "applies_to": {
+    "box": [
+     896,
+     980,
+     1068,
+     1112
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "idol-room-same",
+   "text": "Place 3 of the brief: the new object is on the raised round stand in this room; in 3D a small stone pedestal stands there. The floor and the ledge are unchanged. Whether it deserves a landmark is the decorator's choice.",
+   "applies_to": {
+    "box": [
+     1110,
+     982,
+     1130,
+     1002
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "2838a5df101f38d38075605687b5eb5e0c287a50",
+    "features.geojson": "f9bedac6cdf81efc2021a4b6c32392c883204356",
+    "frame.json": "a8444d1c2df3e818a9b3f18ac6adf69c94582581",
+    "trim.json": "f03dc3cf9794bba67190672705834d7b4d88c017",
+    "walkable.geojson": "ea8641bf8952d51a42ebd7e80a74404b4a960ab3"
+   },
+   "outputs": {
+    "drawing.svg": "69c04726a407d42db01dd9bd05b28febfcd82eb3"
+   }
+  }
+ ]
+}
