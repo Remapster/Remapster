@@ -19,7 +19,7 @@
       343.5,
       183.5
      ],
-     "why": "the rock roof over the cave mouth to Oldton Movalpolis, west"
+     "why": "the rock roof over the west cave mouth; the cave is still there, but it is no exit in this zone"
     },
     {
      "op": "cut",
@@ -30,7 +30,7 @@
       367.5,
       191.5
      ],
-     "why": "the rock roof over the cave mouth to Oldton Movalpolis, east"
+     "why": "the rock roof over the east cave mouth; the cave is still there, but it is no exit in this zone"
     },
     {
      "op": "cut",
@@ -41,24 +41,35 @@
       351.5,
       95.5
      ],
-     "why": "the rock roof over the cave mouth to the Palborough Mines"
+     "why": "the rock roof over the north cave mouth; the cave is still there, but it is no exit in this zone"
     },
     {
      "op": "cut",
      "above": 3,
      "box": [
-      377.5,
-      265.5,
-      382,
-      273
+      187.5,
+      208,
+      201,
+      221.6
      ],
-     "why": "the gate arch and rock over the way to Port Bastok"
+     "why": "the gate with its walkway and the rock roof over the cave mouth behind it, the way to Grauberg [S]"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      322.5,
+      297.6,
+      326.5,
+      304.7
+     ],
+     "why": "the gate arch and rock over the way to Bastok Markets [S]"
     }
    ]
   },
   {
    "name": "gorge",
-   "why": "the banks at the foot of the gorge, the low bridge at (144, 252), the cave behind the waterfall and the side tunnels at the west end",
+   "why": "the banks at the foot of the gorge, the low bridge at (144, 252), the cave behind the waterfall and the side tunnels at the west end. No path reaches them in this zone, so the cover does not count them; the second target is one ground tile far to the east that only gives the cover something to measure",
    "target": [
     {
      "source": "main",
@@ -72,14 +83,30 @@
       -101,
       -90
      ]
+    },
+    {
+     "source": "main",
+     "box": [
+      377,
+      244,
+      379,
+      246
+     ]
     }
    ],
    "exclude": [],
    "ops": [
     {
      "op": "cut",
-     "above": 2.5,
-     "why": "the overhanging banks, the timber bridge at (180, 244), the cave roof behind the waterfall and the land above the gorge floor"
+     "h": -88,
+     "why": "all land over the gorge floor: its overhanging banks, the timber bridge at (180, 244) and the cave roof behind the waterfall; a fixed height, as no path reaches the gorge floor in this zone"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:562"
+     ],
+     "why": "one flat ground tile far east of the gorge, not part of it: the cover needs some reached floor in every trim"
     }
    ]
   }
