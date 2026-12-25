@@ -14,10 +14,11 @@ import tempfile
 from collections import namedtuple
 
 from .bundle import atomic_write, json_text
+from .rendered import COMPOSED
 
 DIR = 'made'
 # Each stage's inputs, as patterns in the map's zones/ folder.
-INPUTS = {'compose': ['drawing.svg', 'decor.svg', 'labels.json', 'title.json', 'compass.json', 'heightmap.L*.webp', 'heightmap.L*.json'],
+INPUTS = {'compose': list(COMPOSED),           # rendered.py has the list
           'check': ['map.svg'],
           'refs': ['frame.json'],
           'extract': ['trim.json']}             # and the exclude remarks (`_inputs`)

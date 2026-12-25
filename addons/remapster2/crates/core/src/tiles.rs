@@ -25,6 +25,8 @@ pub struct Look {
     /// The width of the whole map on the screen in pixels.
     pub across: f32,
     pub reach: Reach,
+    /// As `TileKey::paper`.
+    pub paper: bool,
 }
 
 /// How far from its middle a view shows anything, in pixels.
@@ -57,6 +59,7 @@ pub struct Tiles {
     places: Vec<Place>,
     frame: u64,
     map: Option<MapId>,
+    paper: bool,
     /// The level the view is drawn from, and its cells that the view shows, nearest first.
     pub level: u8,
     pub cells: Vec<Cell>,
@@ -128,23 +131,23 @@ impl Tiles {
     pub fn look_home(&mut self, look: Look, uploads: &mut Vec<Upload>) {
         self.home.clear();
         self.look(look, uploads);
-        let key = |level: u8, c: &Cell| TileKey { map: look.map, level, x: c.x, y: c.y };
-        self.home.push(TileKey { map: look.map, level: 0, x: 0, y: 0 });
-        self.home.extend(self.cells.iter().map(|c| key(self.level, c)));
+        let key = |level: u8, x: u8, y: u8| TileKey { map: look.map, level, x, y, paper: look.paper };
+        self.home.push(key(0, 0, 0));
+        self.home.extend(self.cells.iter().map(|c| key(self.level, c.x, c.y)));
     }
 
     /// Finds out what the view needs, uploads what has come, and leaves in `wanted` what is still missing.
     pub fn look(&mut self, look: Look, uploads: &mut Vec<Upload>) {
         self.frame += 1;
-        self.map = Some(look.map);
+        (self.map, self.paper) = (Some(look.map), look.paper);
+        let of_map = |t: &TileKey| (t.map, t.paper) == (look.map, look.paper);
         self.level = level(look.across, self.level, look.reach.sharp());
         cells_near(&mut self.cells, self.level, look, look.reach);
         cells_near(&mut self.kept, KEPT, look, Reach::Round(f32::INFINITY));
 
         // What this frame could show is used before a new tile takes a place, so that none of it is thrown out.
         for p in &mut self.places {
-            if p.tile.is_some_and(|t| t.map == look.map && (t.level == 0 || t.level == KEPT) || self.home.contains(&t))
-            {
+            if p.tile.is_some_and(|t| of_map(&t) && (t.level == 0 || t.level == KEPT) || self.home.contains(&t)) {
                 p.used = self.frame;
             }
         }
@@ -157,7 +160,7 @@ impl Tiles {
         let (level, cells) = (self.level, &self.cells);
         self.waiting.retain(|(t, _)| {
             let seen = || t.level == level && cells.iter().any(|c| (c.x, c.y) == (t.x, t.y));
-            t.map == look.map && (t.level == 0 || t.level == KEPT || seen())
+            of_map(t) && (t.level == 0 || t.level == KEPT || seen())
         });
         while uploads.len() < UPLOADS && !self.waiting.is_empty() {
             let oldest =
@@ -183,7 +186,7 @@ impl Tiles {
 
     fn want(&mut self, level: u8, c: Cell) {
         let Some(map) = self.map else { return };
-        let tile = TileKey { map, level, x: c.x, y: c.y };
+        let tile = TileKey { map, level, x: c.x, y: c.y, paper: self.paper };
         if self.place_of(tile).is_none() && !self.waiting.iter().any(|(t, _)| *t == tile) {
             self.wanted.push(tile);
         }
@@ -197,7 +200,8 @@ impl Tiles {
     fn find(&self, c: Cell) -> Option<(usize, Rect)> {
         let map = self.map?;
         (0..=self.level).find_map(|up| {
-            let place = self.place_of(TileKey { map, level: self.level - up, x: c.x >> up, y: c.y >> up })?;
+            let level = self.level - up;
+            let place = self.place_of(TileKey { map, level, x: c.x >> up, y: c.y >> up, paper: self.paper })?;
             // The cell's share of the coarser tile, inside the border of one pixel.
             let share = TILE_MAP as f32 / (1u32 << up) as f32;
             let start = |n: u8| (1.0 + (n & ((1u16 << up) - 1) as u8) as f32 * share) / TILE as f32;
@@ -252,7 +256,7 @@ mod tests {
     const SCREEN: [f32; 2] = [1920.0, 1080.0];
 
     fn look(at: [f32; 2], across: f32) -> Look {
-        Look { map: MAP, at, across, reach: Reach::Round(200.0) }
+        Look { map: MAP, at, across, reach: Reach::Round(200.0), paper: true }
     }
 
     /// Frames in which everything wanted comes and is uploaded, until nothing is wanted.
@@ -296,7 +300,7 @@ mod tests {
         let levels: Vec<_> = t.wanted.iter().map(|w| w.level).collect();
         assert_eq!(levels[..18], [vec![0], vec![2; 16], vec![4]].concat());
         assert!(levels[18..].iter().all(|l| *l == 4));
-        assert_eq!(t.wanted[1], TileKey { map: MAP, level: 2, x: 1, y: 2 });
+        assert_eq!(t.wanted[1], TileKey { map: MAP, level: 2, x: 1, y: 2, paper: true });
         // 0.3 * 16 = 4.8, 0.6 * 16 = 9.6, and 200 pixels are 0.4 tiles.
         let view: Vec<_> = t.wanted[17..].iter().map(|w| (w.x, w.y)).collect();
         assert_eq!(view, [(4, 9), (5, 9), (4, 10)]);
@@ -330,7 +334,7 @@ mod tests {
         let show = |t: &mut Tiles, level: u8| {
             let c = t.cells[0];
             let up = 5 - level;
-            t.done(TileKey { map: MAP, level, x: c.x >> up, y: c.y >> up }, Pixels::default());
+            t.done(TileKey { map: MAP, level, x: c.x >> up, y: c.y >> up, paper: true }, Pixels::default());
             t.look(l, &mut Vec::new());
             t.picture(t.cells[0]).unwrap().1
         };
@@ -362,6 +366,22 @@ mod tests {
     }
 
     #[test]
+    fn tiles_on_paper_and_on_a_flat_colour_are_never_mixed() {
+        let mut t = Tiles::default();
+        t.resize(Reach::Round(200.0), Reach::Box(SCREEN.map(|s| s / 2.0)));
+        let on = look([0.5, 0.5], 4000.0);
+        settle(&mut t, on);
+        let flat = Look { paper: false, ..on };
+        t.look(flat, &mut Vec::new());
+        assert!(t.cells.iter().all(|c| t.picture(*c).is_none()) && t.wanted.iter().all(|w| !w.paper));
+        // One that was still on its way.
+        t.done(TileKey { paper: true, ..t.wanted[0] }, Pixels::default());
+        assert!(t.waiting.is_empty());
+        settle(&mut t, flat);
+        assert!(t.cells.iter().all(|c| t.picture(*c).is_some()));
+    }
+
+    #[test]
     fn what_the_view_shows_always_has_a_place_and_the_oldest_goes_first() {
         // The largest view a skin allows, at the sharpest, all over the map.
         for (screen, reach) in [([1920.0, 1080.0], 425.0), ([640.0, 480.0], 189.0), ([3840.0, 2160.0], 849.0)] {
@@ -373,10 +393,10 @@ mod tests {
                 let f = i as f32;
                 let at = [0.5 + 0.45 * (f * 0.7).sin(), 0.5 + 0.45 * (f * 1.1).cos()];
                 let reach = if i % 2 == 0 { Reach::Round(reach) } else { all };
-                let l = Look { map: MAP, at, across: 4000.0 * 1.09f32.powi(i % 30), reach };
+                let l = Look { map: MAP, at, across: 4000.0 * 1.09f32.powi(i % 30), reach, paper: true };
                 settle(&mut t, l);
                 for c in &t.cells {
-                    let tile = TileKey { map: MAP, level: t.level, x: c.x, y: c.y };
+                    let tile = TileKey { map: MAP, level: t.level, x: c.x, y: c.y, paper: true };
                     assert!(t.place_of(tile).is_some(), "{tile:?} is missing at {l:?}");
                 }
                 let kept = t.places.iter().filter(|p| p.tile.is_some_and(|t| t.level == 0 || t.level == KEPT));
@@ -437,12 +457,12 @@ mod tests {
         assert!(t.wanted.is_empty());
         for i in 0..60 {
             let at = [0.5 + 0.4 * (i as f32).sin(), 0.5 + 0.4 * (i as f32 * 1.7).cos()];
-            settle(&mut t, Look { map: MapId { zone: 10, map: 0 }, at, across: 6000.0, reach: full });
+            settle(&mut t, Look { map: MapId { zone: 10, map: 0 }, at, across: 6000.0, reach: full, paper: true });
         }
         t.look_home(home, &mut Vec::new());
         assert_eq!(t.level, 1);
         for c in &t.cells {
-            assert!(t.place_of(TileKey { map: MAP, level: 1, x: c.x, y: c.y }).is_some());
+            assert!(t.place_of(TileKey { map: MAP, level: 1, x: c.x, y: c.y, paper: true }).is_some());
         }
     }
 

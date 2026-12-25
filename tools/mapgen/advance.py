@@ -210,18 +210,21 @@ def _commit(bundle, what, repo, paths):
     return commit_paths(repo, paths, f'Map generation: {zone_title(bundle.frame(), repo)}{which} {what}')
 
 
+def as_editor(repo, msg):
+    """(the message with the settings' trailer, the environment) of a commit by the editor."""
+    name, email = owner(repo)
+    trailer = local_settings(repo).get('commitTrailer')
+    return msg + (f'\n\n{trailer}' if trailer else ''), {
+        **os.environ, 'GIT_AUTHOR_NAME': name, 'GIT_AUTHOR_EMAIL': email, 'GIT_COMMITTER_NAME': name, 'GIT_COMMITTER_EMAIL': email}
+
+
 def commit_paths(repo, paths, msg):
     """Commit these paths and nothing else of the checkout, whatever else is staged or half written in it, as the editor.
     Under _committing. Returns the short hash, or None when none changed."""
     _git_write(repo, 'add', '-A', '--', *paths)
     if not _git(repo, 'diff', '--cached', '--name-only', '--', *paths).stdout.strip():
         return None
-    name, email = owner(repo)
-    env = {**os.environ, 'GIT_AUTHOR_NAME': name, 'GIT_AUTHOR_EMAIL': email, 'GIT_COMMITTER_NAME': name,
-           'GIT_COMMITTER_EMAIL': email}
-    trailer = local_settings(repo).get('commitTrailer')
-    if trailer:
-        msg += f'\n\n{trailer}'
+    msg, env = as_editor(repo, msg)
     _git_write(repo, 'commit', '-q', '-m', msg, '--', *paths, env=env)
     return _git(repo, 'rev-parse', '--short', 'HEAD').stdout.strip()
 
@@ -670,6 +673,25 @@ def report(bundle, name, repo='.'):
                           text=True, encoding='utf-8', errors='replace', stdin=subprocess.DEVNULL)
 
 
+def before_and_after(bundle, out, repo='.'):
+    """The comparison picture of a run for a regeneration ticket (compare.py). Its failure stops nothing: the text then has the map's
+    own picture."""
+    from . import compare, prtext, ticket
+    from . import session as SN
+    if not ticket.load(bundle.map, bundle.repo):
+        return
+    t0 = time.time()
+    try:
+        made = compare.make(bundle, prtext.base(bundle), repo)
+    except (Exception, Stop) as e:
+        SN.step(bundle, 'compare', t0, ok=False)
+        out.append(f'comparison picture failed: {type(e).__name__}: {e}')
+        return
+    SN.put(bundle, compare=made)
+    SN.step(bundle, 'compare', t0, ok=True)
+    out.append(f'comparison picture: {made["commit"][:8]}' if made else 'comparison picture: none, the map had no other picture before')
+
+
 def wrap_up(bundle, n, out, repo='.', heavy=contextlib.nullcontext):
     """The end of a run (B.4): the map's picture, whose failure stops nothing, the debrief (debrief.py), run.json's end
     and the PR's text in <run>/pr/, which quotes the debrief. Opening the pull request is the coordinator's."""
@@ -685,6 +707,8 @@ def wrap_up(bundle, n, out, repo='.', heavy=contextlib.nullcontext):
     h = commit(bundle, 'picture', repo)
     if h:
         out.append(f'committed {h} as the editor: picture')
+    if r.returncode == 0:
+        before_and_after(bundle, out, repo)
     SN.put(bundle, failed=None)
     more = debrief.of_map(bundle, out, repo)
     SN.set_state(bundle, 'ended', **more, end={'at': SN.now(), 'how': R.record(bundle)['loops'][-1]['end']['how']})

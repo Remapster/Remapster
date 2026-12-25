@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-25",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e354073f5203757d16a075dc518bee05d150b38c",
+    "edges.geojson": "af4520b33a673dd1f17099f6f058dd8e4c174fb0",
+    "features.geojson": "db5a04e9083420d96b69c227ae7d4ad57f72900d",
+    "frame.json": "614737c018dd0dbeb4d8a3d05ec25d7eaed51f06",
+    "trim.json": "b0787f56cc1594534a92c5e29498ee4c43dc83bd",
+    "walkable.geojson": "7f5f71cc9efe743242710c053849696798465cec"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "crag-not-drawn",
+   "text": "The Crag of Mea of the original, landmark and label, is left out: the texture shows plain ground and the game map draws and names nothing there.",
+   "applies_to": {
+    "box": [
+     1088,
+     576,
+     1248,
+     800
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "no-exit-labels",
+   "text": "There are no exit labels: this map has no exits. The one name on the game map is Ahropahgo Pass.",
+   "applies_to": {
+    "box": [
+     620,
+     490,
+     1400,
+     1620
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "changed-ground-no-decor",
+   "text": "The north bay (G-4), the east bay (J-8), the closed tunnel mouths (E-5, K-5) and the pocket at H-13 get no decor: the game map draws nothing in them. The channel's light bands near G-4 and J-8 stay as in the original: the texture shows the dry channel in the same place, and ending there too. Bones lie on the ground at E-5 and K-5; the game map does not show them, so they are not drawn.",
+   "applies_to": {
+    "box": [
+     620,
+     490,
+     1400,
+     1620
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "e354073f5203757d16a075dc518bee05d150b38c",
+    "edges.geojson": "af4520b33a673dd1f17099f6f058dd8e4c174fb0",
+    "features.geojson": "db5a04e9083420d96b69c227ae7d4ad57f72900d",
+    "frame.json": "614737c018dd0dbeb4d8a3d05ec25d7eaed51f06",
+    "trim.json": "b0787f56cc1594534a92c5e29498ee4c43dc83bd",
+    "walkable.geojson": "7f5f71cc9efe743242710c053849696798465cec"
+   },
+   "outputs": {
+    "decor.svg": "2889185cbec6aa3237fdf5dcb1c7c491294f631a",
+    "labels.json": "86e2d8c32bb98f4b89b1bb0ed9d7f0868af2e3cb"
+   }
+  }
+ ]
+}
