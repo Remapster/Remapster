@@ -75,6 +75,10 @@ fn work(session: u32, folders: Folders, mut ends: Ends) {
             Line::Tiles.say(line);
             continue;
         }
+        if let Done::Log(line) = done {
+            report::log(line);
+            continue;
+        }
         while let Err(back) = ends.done.send(done) {
             if !addon::is_live(session) {
                 break 'session;

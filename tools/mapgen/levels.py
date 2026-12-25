@@ -38,7 +38,7 @@ SAME, APART = 4.0, 8.0     # yalm: between the two it is a close call
 CELL = 4.0                 # yalm: the squares in which two maps are compared
 OVER = 0.05                # share of the smaller map: with less of it over or under another they only meet at a stair
 STEP = 4                   # every fourth pixel of a height map is plenty
-DRAWN = re.compile(r'<rm:mapgen [^>]*\blevel="([^"]*)"')      # in map.svg: what its title shows (`shown`)
+DRAWN = re.compile(r'<rm:mapgen\s[^>]*\blevel="([^"]*)"')      # in map.svg: what its title shows (`shown`)
 
 Floor = namedtuple('Floor', 'heights cells')       # every height; {square of the world: the median height in it}
 # doc: zone.json with its levels; heights: {map id: (10th, 50th, 90th percentile)}; close: the close calls; changed: {map id: (was, is)}

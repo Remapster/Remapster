@@ -488,9 +488,19 @@ def _prior(e):
     return out
 
 
+def _ticket(bundle, role):
+    """What changed on master, in a run for a regeneration ticket: in every round, since later findings may touch it."""
+    from . import ticket
+    return ticket.lines(bundle, role)
+
+
 def _needed(e):
     """The line on the cells this review has to look at."""
     need = e.get('cells_needed')
+    if e.get('spots'):
+        return ([f'All of it counts again: {e["cells_all"]}.'] if e.get('cells_all') else []) + [
+            f'This map is an alternate, so this review needs {len(need) - 1} spots and one look at the whole map beside its original, not '
+            f'every cell: {_list(need)}. `./mgpy skill/cells.py pictures` says what is at each and lists the pictures.']
     game = e.get('cells_game_only') or []
     of = f' of {e["cells_drawn"]}' if e.get('cells_drawn') else ''
     return [] if need is None else ([f'Every drawn cell counts again: {e["cells_all"]}.'] if e.get('cells_all') else []) + [
@@ -604,7 +614,7 @@ def round_text(bundle, role, repo='.', cells=None, entry=None):
         again = ' again, the same review' if loop and R.held(loop) else ''
         reran = e.get('roles_reran', [])
         cells = e.get('cells_changed') if cells is None else cells
-        cells_text = ('all drawn cells' if cells == 'all' else 'not known yet' if cells is None else
+        cells_text = ('all drawn cells' if cells == 'all' and not e.get('spots') else 'listed below' if cells == 'all' else 'not known yet' if cells is None else
                       ('listed below' if cells and e.get('cells_needed') is not None and e.get('cells_places') is not None else _list(cells))
                       + (' (`cells.py before CELL` shows one as the last review saw it)' if cells else ''))
         return '\n'.join([
@@ -612,6 +622,7 @@ def round_text(bundle, role, repo='.', cells=None, entry=None):
             *_cut(e),
             *_guide(e),
             *_prior(e),
+            *_ticket(bundle, role),
             *_told(bundle),
             *([e['feedback']] if e.get('part', 1) > 1 else _failed(e)),
             f'Roles that reran: {_list(reran)}{_composed(e)}. Inputs changed: {_list(e.get("changed_inputs", []))}. '
@@ -631,7 +642,7 @@ def round_text(bundle, role, repo='.', cells=None, entry=None):
                      + (', '.join(e['changed_inputs']) + (' (old copies in previous/)' if e.get('previous') or
                                                           e.get('edits') else '') if e.get('changed_inputs')
                         else 'none') + '.')
-    lines += _guide(e) + _prior(e)
+    lines += _guide(e) + _prior(e) + _ticket(bundle, role)
     found = e.get('findings') or []
     lines.append('Open findings for you, verbatim: ' + ('none.' if not found else ''))
     first = ('id', 'role', 'cell', 'box', 'ids', 'severity', 'category', 'status', 'loop', 'raised', 'title', 'text')

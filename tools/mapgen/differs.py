@@ -17,7 +17,9 @@ Points about 1 yalm apart on the two zones' geometry are compared. One without a
 What is close together is one place, the largest first. What stands past an exit is not compared: the floor people walk ends there.
 """
 import collections
+import itertools
 import json
+import math
 import os
 import tempfile
 
@@ -43,6 +45,7 @@ EXIT = 24                    # px: two exits this near are the same one
 HUGE = 600                   # yalms: the sky and the sea around are no things
 BESIDE = 24                  # px beside a place or an exit where a change still belongs to it
 STILL = 0.75                 # px: a line that moved less did not change
+SPOT = 256                   # px: the widest picture of one spot, 2 by 2 cells as in any review
 MD = 'changes.md'
 
 
@@ -269,7 +272,7 @@ def _moved(a, b, was, now):
 
 
 def changes(bundle):
-    """([{what: new, gone or changed; file, id, layer, cell, box, places: [numbers of the brief's table], beside: the box of what
+    """([{what: new, gone or changed; file, id, layer, cell, box, parts: the boxes of its pieces, places: [numbers of the brief's table], beside: the box of what
     lies at none of them nor at an exit, or None}], [numbers of the places nothing changed at])."""
     from .criteria import grid_ref
     of, head, _, _ = alternate.read(os.path.join(bundle.zone, alternate.PATCH))
@@ -281,7 +284,7 @@ def changes(bundle):
     def add(what, name, i, layer, g):
         b, out, at = g.bounds, g.difference(listed), g.representative_point()      # not the middle, which may lie between two spots
         found.append({'what': what, 'file': name, 'id': i, 'layer': layer, 'box': [round(v) for v in b],
-                      'cell': grid_ref(at.x / PX, at.y / PX),
+                      'cell': grid_ref(at.x / PX, at.y / PX), 'parts': [q.bounds for q in shapely.get_parts(g)],
                       'places': [n for n, p in enumerate(places, 1) if p.intersects(g)],
                       'beside': None if out.is_empty else [round(v) for v in out.bounds]})
     with tempfile.TemporaryDirectory() as d:
@@ -306,6 +309,32 @@ def changes(bundle):
         for i in ids:
             add(what, 'labels.json', i, 'labels', shapely.MultiPoint([x[i]['anchor']['map'] for x in (old, new) if i in x]))
     return found, [n for n in range(1, len(places) + 1) if not any(n in f['places'] for f in found)]
+
+
+def spots(bundle, asked=()):
+    """{S1: {box, for: what is there}} what the first review of a run looks at on an alternate, instead of at every cell (SPEC
+    46): the listed places, the exits, each change, and `asked`, [(name, box)] of findings and remarks.
+    What lies close together shares a spot of at most SPOT px a side, as few pictures cost less than small ones; a longer change
+    gets several."""
+    todo = [(f'place {n}', p['box']) for n, p in enumerate(read(bundle)['places'], 1)]
+    todo += [('exit', (x - EXIT, y - EXIT, x + EXIT, y + EXIT)) for x, y in _exits(bundle)] + list(asked)
+    todo += [(f'{f["what"]} {f["id"]}', b) for f in changes(bundle)[0] for b in f['parts']]
+    joined = lambda a, b: (min(a[0], b[0]), min(a[1], b[1]), max(a[2], b[2]), max(a[3], b[3]))
+    area = lambda b: (b[2] - b[0]) * (b[3] - b[1])
+    out = []                                      # [[box, {what is there: None}]]
+    for name, b in todo:
+        b = [*(math.floor(v) - BESIDE for v in b[:2]), *(math.ceil(v) + BESIDE for v in b[2:])]
+        x, y = (np.linspace(a, z, 1 + math.ceil((z - a) / SPOT)).round().astype(int).tolist() for a, z in ((b[0], b[2]), (b[1], b[3])))
+        for b in ((*p, *q) for p, q in zip(itertools.product(x[:-1], y[:-1]), itertools.product(x[1:], y[1:]))):
+            more = lambda s: area(joined(s[0], b)) - area(s[0])
+            near = [s for s in out if more(s) <= area(b) + SPOT ** 2 / 4 and max(np.subtract(joined(s[0], b)[2:], joined(s[0], b)[:2])) <= SPOT]
+            spot = min(near, key=more, default=None)
+            if not spot:
+                out.append(spot := [b, {}])
+            spot[0] = joined(spot[0], b)
+            spot[1][name] = None
+    out.sort(key=lambda s: (s[0][1] // SPOT, s[0][0]))
+    return {f'S{n}': {'box': list(b), 'for': ', '.join(names)} for n, (b, names) in enumerate(out, 1)}
 
 
 def changes_text(bundle):

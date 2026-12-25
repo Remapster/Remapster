@@ -448,7 +448,7 @@ bad = json.loads(sys.argv[1])           # {folder: label, 'all', 'dies' or 'dies
 
 def crop(place, box, zoom, maps, out=None, **k):
     os.makedirs(out, exist_ok=True)
-    at = re.search(r'[A-O]-\\d+_[A-O]-\\d+', out).group()          # the folder's, or the fill pass's
+    at = re.search(r'[A-O]-\\d+_[A-O]-\\d+|S\\d+|whole', out[len(cells.BOX):]).group()       # the folder's, or the fill pass's
     what, written = bad.get(at), []
     if what == 'dies' or (what == 'dies once' and not os.path.exists('died')):
         open('died', 'w').close()
@@ -459,13 +459,14 @@ def crop(place, box, zoom, maps, out=None, **k):
         if what in (label, 'all'):
             raise FileNotFoundError(f'no {label} here')
         p = os.path.join(out, label.replace(':', '.') + '.png')
-        Image.fromarray(np.full((40, 40, 3), int(sys.argv[2]), np.uint8)).save(p)
+        Image.fromarray(np.full(((box[3] - box[1]) // 4, (box[2] - box[0]) // 4, 3), int(sys.argv[2]), np.uint8)).save(p)
         with open(p[:-4] + '.json', 'w') as fh:
             json.dump({'panels': []}, fh)
         written.append((p, (40, 40), label))
     return 0, written, [], None
 cells.X.crop = crop
-cells.labels = lambda place: [('map', 'map'), ('roles', 'roles'), ('height:L0', 'height'), ('texture:L0', 'texture')]
+cells.labels = lambda place: [('map', 'map'), ('roles', 'roles'), ('height:L0', 'height'), ('texture:L0', 'texture')] + [
+    ('original', 'original')] * os.path.exists(os.path.join(cells.BOX, 'original.svg'))
 def _init():
     pass
 cells._init = _init
@@ -581,6 +582,36 @@ if __name__ == '__main__':
                 self.assertFalse([n for n in os.listdir(os.path.join(self.box, 'views', 'blocks')) if n.startswith('.')])
                 r = self.cut({}, 100, 'A-1', 'D-1', 'G-1', '--workers', workers, '--cache', cache)
                 self.assertEqual([label for label, _, _ in self.crops()], ['map'] * 3)
+
+    def test_the_spots_of_an_alternate(self):
+        """Each has a picture of its own box, and `whole` the map and its original; the next review has cells again."""
+        from PIL import Image
+        self.put('views/blocks/index.json', {})
+        self.put('original.svg', '')
+        self.put('views/spots.json', {'S1': {'box': [100, 100, 250, 200], 'for': 'place 1, new wall-3'}, 'S2': {
+            'box': [300, 300, 400, 400], 'for': 'exit'}, 'whole': {'box': [64, 64, 1984, 1984], 'for': 'the whole map beside its original'}})
+        cache = os.path.join(self.box, 'cache')
+        r = self.cut({}, 100, 'S1', 'S2', 'whole', '--workers', '2', '--cache', cache)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn('3 spots in 3 larger pictures', r.stdout)
+        self.assertEqual({box for label, box, _ in self.crops() if label == 'map'}, {(100, 100, 250, 200), (300, 300, 400, 400), (64, 64, 1984, 1984)})
+        with Image.open(os.path.join(self.box, 'views', 'blocks', 'S1', 'sheet.webp')) as im:      # 2 by 2 panels of 37 by 25 px
+            self.assertEqual(im.size, (2 * 37, 2 * (25 + 24)))
+        full = sorted([*self.FULL, 'original.webp'])
+        self.assertEqual(self.there(), {'S1': full, 'S2': full, 'whole': ['map.webp', 'original.webp']})
+        self.put('out/review-delta.json', {'coverage': {'S1': 'the gate stands', 'whole': ''}})
+        self.assertEqual(self.cells('pictures', '--left').splitlines(), [
+            'S2 (exit): views/blocks/S2/map.webp, beside it sheet.webp',
+            'whole (the whole map beside its original): views/blocks/whole/map.webp, beside it original.webp',
+            '2 of 3 spots have no words yet, 2 places'])
+        self.put('views/spots.json', {'S1': {'box': [500, 500, 600, 600], 'for': 'place 2'}})      # another run: another S1
+        self.assertEqual(self.cut({}, 100, 'S1', '--cache', cache).returncode, 0)
+        self.assertEqual({box for _, box, _ in self.crops()}, {(500, 500, 600, 600)})
+        os.remove(os.path.join(self.box, 'views', 'spots.json'))
+        self.put('round.json', {'loop': 1, 'review': 2})
+        self.assertEqual(self.cut({}, 100, 'A-1').returncode, 0)
+        self.assertEqual(list(self.there()), ['A-1_B-2'])
+        self.assertEqual(self.cut({}, 100, 'S1').returncode, 2)                # no cell, and no spot any more
 
     def test_a_fill_that_fails_leaves_it_to_the_pictures(self):
         self.put('views/blocks/index.json', {})
