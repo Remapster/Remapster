@@ -349,7 +349,7 @@ class Grid(Base):
 @unittest.skipUnless(RSVG, 'needs rsvg-convert')
 class Types(Base):
     def test_each_type(self):
-        keys = [k for k, t in X.TYPES.items() if not t.repo and k not in ('map', 'roles')]   # no preview, no reviewer
+        keys = [k for k, t in X.TYPES.items() if not t.repo and k not in ('map', 'roles', 'original')]   # no preview, no reviewer
         out = self.run_x('crop', '900', '0', '960,960', '1056,1056', '--zoom', '2', '--ruler', '--maps', ','.join(keys))
         sizes = {self.image(p).shape for label, p in out.items() if label != 'sheet'}
         self.assertEqual(len(sizes), 1, sizes)                 # with --ruler too: every picture one size

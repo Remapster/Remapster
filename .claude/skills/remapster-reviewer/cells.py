@@ -65,6 +65,7 @@ from PIL import Image, ImageDraw    # noqa: E402
 ZOOM = 4
 BLOCK_ZOOM, SHEET_ZOOM = 5, 3        # of the larger pictures: the map, the data beside it
 TYPES = 'map,roles,height:all,texture:all,gamemap'
+SPOTS = os.path.join('views', 'spots.json')      # {name: {box, for}}: what mg asks for of an alternate instead of cells
 KEPT = {'height': 'heightmap.', 'texture': 'texturemap.', 'gamemap': 'gamemap.'}   # cached type: its files' prefix
 MAX_WORKERS = 6                     # each process may hold decoded 8192 px pictures (ximap.WORKERS threads each)
 LOSSLESS = ('map', 'roles')
@@ -142,7 +143,17 @@ def name(c, r):
 
 def labels(place):
     """The labels of TYPES as ximap names them: [(label, type key)]."""
-    return [(label, t.key) for label, t, _ in X.wanted(place, TYPES)]
+    also = ',original' if os.path.exists(os.path.join(BOX, 'original.svg')) else ''
+    return [(label, t.key) for label, t, _ in X.wanted(place, TYPES + also)]
+
+
+def spots():
+    """{name: {box, for}} of the spots of an alternate that the first review of a run looks at; {} for any other."""
+    try:
+        with open(os.path.join(BOX, SPOTS), encoding='utf-8') as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return {}
 
 
 def file_sha(path, memo={}):
@@ -155,11 +166,11 @@ def file_sha(path, memo={}):
     return memo[path]
 
 
-def key_of(label, kind, cell, zoom=ZOOM):
-    """The cache key of a cached type's picture of a cell: its inputs' contents (of its own layer: height:L1's are
-    heightmap.L1.*, and every layer's sidecar, since all height pictures share one colour scale), the code, the cell
+def key_of(label, kind, box, zoom=ZOOM):
+    """The cache key of a cached type's picture of a box: its inputs' contents (of its own layer: height:L1's are
+    heightmap.L1.*, and every layer's sidecar, since all height pictures share one colour scale), the code, the box
     and the zoom."""
-    h = hashlib.sha256(f'{label}|{cell}|{zoom}|{TYPES}'.encode())
+    h = hashlib.sha256(f'{label}|{box}|{zoom}|{TYPES}'.encode())
     layer = label.partition(':')[2]
     own = KEPT[kind] + (f'{layer}.' if layer else '')
     shared = kind == 'height'
@@ -190,16 +201,16 @@ def sheet(folder, order):
         return
     cols = math.ceil(math.sqrt(len(imgs)))
     rows = math.ceil(len(imgs) / cols)
-    side = min(768, 3072 // cols)
-    head = 24
-    out = Image.new('RGB', (cols * side, rows * (side + head)), X.WHITE)
+    side, head = min(768, 3072 // cols), 24
+    f = min(1, side / max(imgs[0][1].size))       # one box, one zoom: all are of a size
+    wide, high = (round(v * f) for v in imgs[0][1].size)
+    out = Image.new('RGB', (cols * wide, rows * (high + head)), X.WHITE)
     d = ImageDraw.Draw(out)
     panels, side_doc = [], None
     for i, (label, img) in enumerate(imgs):
-        x, y = i % cols * side, i // cols * (side + head)
+        x, y = i % cols * wide, i // cols * (high + head)
         d.text((x + 6, y + 4), label, fill=(0, 0, 0), font=X.font(16))
-        f = side / img.width
-        out.paste(img.convert('RGB').resize((side, side), Image.LANCZOS), (x, y + head))
+        out.paste(img.convert('RGB').resize((wide, high), Image.LANCZOS), (x, y + head))
         img.close()
         try:
             with open(sidecar_of(os.path.join(folder, f'{label.replace(":", ".")}.webp')), encoding='utf-8') as fh:
@@ -238,19 +249,19 @@ def cut(job):
     os.makedirs(folder)
     order = labels(place)
     x, y = X.ORIGIN + (c - 1) * X.CELL, X.ORIGIN + (r - 1) * X.CELL
-    missing, keys, copied = draw(folder, cell, (x, y, x + 3 * X.CELL, y + 3 * X.CELL), order, cache, ids)
+    missing, keys, copied = draw(folder, (x, y, x + 3 * X.CELL, y + 3 * X.CELL), order, cache, ids)
     sheet(folder, [label for label, _ in order])
     return cell, missing, keys, copied
 
 
-def draw(folder, at, box, order, cache, ids, zoom_of=lambda label: ZOOM, failed=None):
+def draw(folder, box, order, cache, ids, zoom_of=lambda label: ZOOM, failed=None):
     """Cut the pictures `order` names of a box into a folder: the cached types from the cache where their key is there, the
     others with ximap. One that a tool fault stops does not take the others along: it is a line in `failed`, or among
     the missing ones without such a list. Returns ([missing lines], [cache keys used], cached pictures copied)."""
     place = _place
     keys, todo, copied = {}, [], 0
     for label, kind in order:
-        k = key_of(label, kind, at, zoom_of(label)) if cache and kind in KEPT else None
+        k = key_of(label, kind, box, zoom_of(label)) if cache and kind in KEPT else None
         dst = os.path.join(folder, f'{label.replace(":", ".")}.webp')
         if k and os.path.exists(os.path.join(cache, f'{k}.webp')) and os.path.exists(os.path.join(cache, f'{k}.json')):
             shutil.copyfile(os.path.join(cache, f'{k}.webp'), dst)
@@ -319,7 +330,7 @@ def review_key():
 
 def order(c):
     m = CELL_RE.match(c)
-    return (int(m.group(2)), m.group(1)) if m else (99, c)
+    return (int(m.group(2)), m.group(1)) if m else (99, f'{c[1:]:>4}')
 
 
 def parse_cell(text):
@@ -415,26 +426,26 @@ def block(job):
     """Cut one larger picture folder beside the one that is there, then put it in its place: a picture that fails leaves
     the others, and what `keep` says still shows this map stays where no new one was made. Returns {name, cells, there:
     whether it has its map, missing: [lines], failed: [lines], keys: [cache keys used]}."""
-    c, r, root, cache, ids, keep = job
-    at = f'{name(c, r)}_{name(c + 1, r + 1)}'
-    x, y = X.ORIGIN + c * X.CELL, X.ORIGIN + r * X.CELL
+    at, box, cells, root, cache, ids, keep = job
+    whole = at == 'whole'                         # the whole map, beside its original
     folder, new = os.path.join(root, at), os.path.join(root, f'.{at}.new')
     shutil.rmtree(new, ignore_errors=True)
     os.makedirs(new)
-    order_ = [(label, kind) for label, kind in labels(_place) if kind != 'roles']
-    missing, keys, _ = draw(new, at, (x, y, x + 2 * X.CELL, y + 2 * X.CELL), order_, cache, ids,
-                            lambda label: BLOCK_ZOOM if label == 'map' else SHEET_ZOOM, failed := [])
+    order_ = [(label, kind) for label, kind in labels(_place) if (kind in ('map', 'original') if whole else kind != 'roles')]
+    missing, keys, _ = draw(new, box, order_, cache, () if whole else ids,
+                            lambda label: 1 if whole else BLOCK_ZOOM if label == 'map' else SHEET_ZOOM, failed := [])
     os.makedirs(folder, exist_ok=True)
     if not keep:
         drop_pictures(folder)
     for f in os.listdir(new):
         os.replace(os.path.join(new, f), os.path.join(folder, f))
     os.rmdir(new)
-    sheet(folder, [label for label, _ in order_ if label != 'map'])
+    if not whole:
+        sheet(folder, [label for label, _ in order_ if label != 'map'])
     there = os.path.exists(os.path.join(folder, 'map.webp'))
     if not os.listdir(folder):
         os.rmdir(folder)
-    return {'name': at, 'cells': block_cells(c, r), 'there': there, 'missing': missing, 'failed': failed, 'keys': keys}
+    return {'name': at, 'cells': cells, 'there': there, 'missing': missing, 'failed': failed, 'keys': keys}
 
 
 def fill(job):
@@ -448,7 +459,7 @@ def fill(job):
             tmp = os.path.join(root, f'.fill.{os.getpid()}.{at}')
             os.makedirs(tmp, exist_ok=True)
             try:
-                draw(tmp, at, box, [(label, kind)], cache, (), lambda _: SHEET_ZOOM, [])
+                draw(tmp, box, [(label, kind)], cache, (), lambda _: SHEET_ZOOM, [])
             finally:
                 shutil.rmtree(tmp, ignore_errors=True)
     finally:
@@ -461,15 +472,13 @@ def fill_cache(jobs, n):
     _init()
     order_ = [(label, kind) for label, kind in labels(_place) if kind in KEPT]
     todo = {}
-    for c, r, _, cache, _, _ in jobs:
-        at = f'{name(c, r)}_{name(c + 1, r + 1)}'
-        x, y = X.ORIGIN + c * X.CELL, X.ORIGIN + r * X.CELL
-        for label, kind in order_:
-            k = key_of(label, kind, at, SHEET_ZOOM)
+    for at, box, _, _, cache, _, _ in jobs:
+        for label, kind in order_ if at != 'whole' else ():
+            k = key_of(label, kind, box, SHEET_ZOOM)
             if not all(os.path.exists(os.path.join(cache, f'{k}.{ext}')) for ext in ('webp', 'json')):
-                todo.setdefault((label, kind), []).append((at, (x, y, x + 2 * X.CELL, y + 2 * X.CELL)))
+                todo.setdefault((label, kind), []).append((at, box))
     k = max(1, -(-2 * n // max(len(todo), 1)))    # each type in parts along the map, for every process at work
-    work = [(label, kind, jobs[0][2], jobs[0][3], places[i * len(places) // k:(i + 1) * len(places) // k])
+    work = [(label, kind, jobs[0][3], jobs[0][4], places[i * len(places) // k:(i + 1) * len(places) // k])
             for (label, kind), places in todo.items() for i in range(min(k, len(places)))]
     if not work:
         return
@@ -486,12 +495,15 @@ def fill_cache(jobs, n):
               file=sys.stderr)
 
 
-def block_cells(c, r):
-    return [name(c + i, r + j) for j in (0, 1) for i in (0, 1)]
+def block_of(c, r):
+    """(name, box, cells) of the larger picture whose first cell is this one."""
+    x, y = X.ORIGIN + c * X.CELL, X.ORIGIN + r * X.CELL
+    return (f'{name(c, r)}_{name(c + 1, r + 1)}', (x, y, x + 2 * X.CELL, y + 2 * X.CELL),
+            [name(c + i, r + j) for j in (0, 1) for i in (0, 1)])
 
 
-OWN = re.compile(r'(map|sheet|gamemap|height\..+|texture\..+)\.(webp|json)$')      # cells.py's own files in a folder
-BLOCK_RE = re.compile(r'([A-O]-\d+)_[A-O]-\d+$')
+OWN = re.compile(r'(map|sheet|gamemap|original|height\..+|texture\..+)\.(webp|json)$')      # cells.py's own files in a folder
+BLOCK_RE = re.compile(r'[A-O]-\d+_[A-O]-\d+$|S\d+$|whole$')
 
 
 def drop_pictures(folder):
@@ -501,14 +513,14 @@ def drop_pictures(folder):
             os.remove(os.path.join(folder, f))
 
 
-SHOWN = ('map.svg', 'drawing.svg', 'decor.svg', 'walls.svg', 'frame.json', 'ximap.py')
+SHOWN = ('map.svg', 'original.svg', 'drawing.svg', 'decor.svg', 'walls.svg', 'frame.json', 'ximap.py')
 
 
 def shown_from():
     """What the larger pictures are drawn from, by content: the map, the SVGs with its ids, the data and the code. A file
     of the reviewer's own beside them changes nothing."""
     names = [n for n in os.listdir(BOX) if n in SHOWN or n.startswith(tuple(KEPT.values()))]
-    names.append(os.path.join('skill', 'cells.py'))
+    names += [os.path.join('skill', 'cells.py')] + [SPOTS] * os.path.exists(os.path.join(BOX, SPOTS))
     return hashlib.sha256('\n'.join(f'{n} {file_sha(os.path.join(BOX, n))}' for n in sorted(names)).encode()).hexdigest()
 
 
@@ -516,12 +528,12 @@ def cut_blocks(jobs, n):
     """block() of every job, by up to n processes. A folder whose cut fails altogether, or takes its process down, is
     an answer too; the ones a dying process took with it are cut again, each on its own."""
     def lost(job, e):
-        at = f'{name(job[0], job[1])}_{name(job[0] + 1, job[1] + 1)}'
-        shutil.rmtree(os.path.join(job[2], f'.{at}.new'), ignore_errors=True)
-        if not job[5] and os.path.isdir(os.path.join(job[2], at)):
-            drop_pictures(os.path.join(job[2], at))                     # they show another map
-        there = job[5] and os.path.exists(os.path.join(job[2], at, 'map.webp'))
-        return {'name': at, 'cells': block_cells(*job[:2]), 'there': there, 'missing': [], 'keys': [],
+        at, _, cells, root, _, _, keep = job
+        shutil.rmtree(os.path.join(root, f'.{at}.new'), ignore_errors=True)
+        if not keep and os.path.isdir(os.path.join(root, at)):
+            drop_pictures(os.path.join(root, at))                       # they show another map
+        there = keep and os.path.exists(os.path.join(root, at, 'map.webp'))
+        return {'name': at, 'cells': cells, 'there': there, 'missing': [], 'keys': [],
                 'failed': [f'all of it: {type(e).__name__}: {e}']}
 
     def in_pool(some, k):
@@ -529,9 +541,9 @@ def cut_blocks(jobs, n):
         with ProcessPoolExecutor(k, initializer=_init) as pool:
             for job in some:
                 try:
-                    got[job[:2]] = pool.submit(block, job)
+                    got[job[0]] = pool.submit(block, job)
                 except BrokenProcessPool as e:    # a process died already
-                    got[job[:2]] = e
+                    got[job[0]] = e
             for at, f in got.items():
                 if not isinstance(f, Exception):
                     got[at] = f.exception() or f.result()
@@ -541,15 +553,15 @@ def cut_blocks(jobs, n):
         out = {}
         for job in jobs:
             try:
-                out[job[:2]] = block(job)
+                out[job[0]] = block(job)
             except Exception as e:
-                out[job[:2]] = e
+                out[job[0]] = e
     else:
         out = in_pool(jobs, n)
         for job in jobs:
-            if isinstance(out[job[:2]], BrokenProcessPool):
+            if isinstance(out[job[0]], BrokenProcessPool):
                 out.update(in_pool([job], 1))
-    return [lost(job, got) if isinstance(got := out[job[:2]], Exception) else got for job in jobs]
+    return [lost(job, got) if isinstance(got := out[job[0]], Exception) else got for job in jobs]
 
 
 CACHE_DAYS = 30                     # a cached picture no review used for this long goes
@@ -581,13 +593,16 @@ def read_blocks():
 
 
 def cmd_blocks(a):
-    cells = []
+    cells, named, known = [], [], spots()
     for text in a.cells:
         got = parse_cell(text)
-        if got is None:
+        if text in known:
+            named.append(text)
+        elif got is None:
             print(f'cells blocks: {text} is not a cell (A-1 to O-15)', file=sys.stderr)
             return 2
-        cells.append(got[:2])
+        else:
+            cells.append(got[:2])
     root, t0 = os.path.join(BOX, 'views', 'blocks'), time.time()
     os.makedirs(root, exist_ok=True)
     if a.cache:
@@ -596,15 +611,16 @@ def cmd_blocks(a):
     was, state = read_blocks(), shown_from()
     same = was.get('review') == review_key() and was.get('of') == state
     old = {b['name']: b for b in was.get('blocks', []) + was.get('failed', [])} if same else {}
-    asked = {name(c, r) for c, r in cells}
+    asked = {name(c, r) for c, r in cells} | set(named)
     places, shown = [], set()
     for b in old.values():
-        if asked & set(b['cells']) - shown:
+        if b['name'] not in known and asked & set(b['cells']) - shown:
             shown |= set(b['cells'])
             places.append(parse_cell(b['name'].partition('_')[0])[:2])
     places += [w for w in windows([cr for cr in cells if name(*cr) not in shown]) if w not in places]
-    jobs = [(c, r, root, a.cache, X.id_sets('all'), same) for c, r in places]
-    n = workers_for(len(places), a.workers)
+    jobs = [(*what, root, a.cache, X.id_sets('all'), same) for what in
+            [(n, tuple(known[n]['box']), [n]) for n in named] + [block_of(c, r) for c, r in places]]
+    n = workers_for(len(jobs), a.workers)
     if a.cache and jobs:
         fill_cache(jobs, n)
     results = cut_blocks(jobs, n)
@@ -631,7 +647,7 @@ def cmd_blocks(a):
     with open(os.path.join(root, INDEX), 'w', encoding='utf-8') as fh:
         json.dump(doc, fh, indent=1)
     lost = [b for b in results if b['failed']]
-    print(f'{len(asked)} cells in {sum(b["there"] for b in results)} larger pictures ({time.time() - t0:.0f} s)'
+    print(f'{len(asked)} {"spots" if named else "cells"} in {sum(b["there"] for b in results)} larger pictures ({time.time() - t0:.0f} s)'
           + ('; FAILED: ' + '; '.join(f'{b["name"]}: {", ".join(b["failed"])}' for b in lost)
              + '. The others are there' if lost else ''))
     return 1 if lost else 0
@@ -642,7 +658,7 @@ def worded():
     try:
         with open(os.path.join(BOX, 'out', 'review-delta.json'), encoding='utf-8') as fh:
             got = json.load(fh)['coverage']
-        return {c.split('/')[0].upper() for c, words in got.items() if words}
+        return {c if c == 'whole' else c.split('/')[0].upper() for c, words in got.items() if words}
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
         return set()
 
@@ -654,12 +670,14 @@ def cmd_pictures(a):
               'larger pictures that show them, `cells.py --cells H-9` one cell with its neighbours')
         return 0
     left = [c for c in doc['needed'] if c not in worded()] if a.left else doc['needed']
-    n = 0
+    n, known = 0, spots()
     for b in doc['blocks']:
         here = [c for c in b['cells'] if c in left]
         if here:
             n += 1
-            print(f'{" ".join(here)}: views/blocks/{b["name"]}/map.webp, beside it sheet.webp'
+            about = f' ({known[b["name"]]["for"]})' if b['name'] in known else ''
+            print(f'{" ".join(here)}{about}: views/blocks/{b["name"]}/map.webp, beside it '
+                  + ('original.webp' if b['name'] == 'whole' else 'sheet.webp')
                   + (f' (FAILED: {"; ".join(b["lost"])})' if b.get('lost') else ''))
     got = {c for b in doc['blocks'] for c in b['cells']}
     for b in doc.get('failed', []):
@@ -667,7 +685,7 @@ def cmd_pictures(a):
         if here:
             print(f'{" ".join(here)}: no picture, it FAILED: {"; ".join(b["lost"])}. `cells.py blocks {" ".join(here)}` '
                   f'tries it again, `cells.py --cells {" ".join(here)}` cuts each cell\'s own')
-    print(f'{len(left)} of {len(doc["needed"])} cells' + (' have no words yet' if a.left else '') + f', {n} places')
+    print(f'{len(left)} of {len(doc["needed"])} {"spots" if known else "cells"}' + (' have no words yet' if a.left else '') + f', {n} places')
     return 0
 
 

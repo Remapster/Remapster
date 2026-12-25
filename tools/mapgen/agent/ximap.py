@@ -361,7 +361,8 @@ STEPS = {'texturemap': REPLAY, 'heightmap': REPLAY, 'water': REPLAY + ' (none wh
          'walls.svg': REPLAY, 'walkable.geojson': 'setup, `mapgen walkable {map}`',
          'gamemap': '`mapgen refs {map}`', 'drawing.svg': 'the cartographer', 'decor.svg': 'the decorator',
          'map.svg': '`mapgen compose {map}`', 'trim.json': 'the surveyor', 'findings.json': 'the review loop',
-         'reach.npz': '`mapgen bake {map}` and `mapgen reach {map}`'}
+         'reach.npz': '`mapgen bake {map}` and `mapgen reach {map}`',
+         'original.svg': 'agent-in, for the reviewer of an alternate'}
 
 
 class Place:
@@ -446,6 +447,7 @@ class Sandbox(Place):
                      'decor.svg': [here('out', 'decor.svg'), here('decor.svg')],
                      # a drawing role's last preview; the reviewer's sandbox holds the composed map and its roles.svg
                      'map.svg': [here('preview', 'map.svg'), here('map.svg')], 'roles.svg': [here('roles.svg')],
+                     'original.svg': [here('original.svg')],
                      'walls.svg': [here('walls.svg')], 'findings.json': [here('findings.json')],
                      'walkable.geojson': [here('walkable.geojson')]}
         self.css, self.stencils = here('style', 'tokens.css'), here('style', 'stencils', 'stencils.svg')
@@ -556,6 +558,7 @@ class Repository(Place):
         self.svgs = {name: [at(b.zone, name)] for name in ('drawing.svg', 'decor.svg', 'map.svg', 'labels.json')}
         self.svgs['walls.svg'] = [at(b.extract, 'walls.svg')]
         self.svgs['findings.json'] = [at(b.zone, 'findings.json')]
+        self.svgs['original.svg'] = [at(b.root, 'review-in', 'original.svg')]
         self.svgs['walkable.geojson'] = [at(b.zone, 'walkable.geojson')]
         if source == 'run':                       # the run's newest work, then what agent-in placed, then zones/
             for name, box in (('drawing.svg', 'agent-in'), ('decor.svg', 'decor-in'), ('labels.json', 'decor-in')):
@@ -1490,12 +1493,18 @@ def off_map(img, box, zoom, inside=(0, 0, SIZE, SIZE)):
 
 # ---- the types -------------------------------------------------------------------------------------------------------
 
-def draw_map(v, _):
-    path = v.use(v.place.svg('map.svg'))
-    v.used['map.svg'] = path
+def draw_map(v, _, name='map.svg'):
+    path = v.use(v.place.svg(name))
+    v.used[name] = path
     with open(path, encoding='utf-8') as fh:
         text = fh.read()
+    if not v.place.sandbox:
+        text = v.place.more.whole(text)
     return Picture(v.paint(rsvg(viewport(text, v.box, v.size), v.size)))
+
+
+def draw_original(v, _):
+    return draw_map(v, _, 'original.svg')
 
 
 def draw_floorplan(v, _):
@@ -1706,6 +1715,7 @@ TYPES = {t.key: t for t in (
     Type('map', 'the composed map with shading, grid and labels; in a drawing role\'s sandbox the last `compose '
          '--preview`',
          ('map.svg',), draw_map),
+    Type('original', 'the finished map of the original, in the sandbox of an alternate\'s reviewer', ('original.svg',), draw_original),
     Type('floorplan', 'the cartographer\'s drawing alone, in its own style', ('drawing.svg',), draw_floorplan),
     Type('decor', 'the decorator\'s decor in its own style over the faded floorplan', ('drawing.svg', 'decor.svg'),
          draw_decor),
@@ -1744,7 +1754,7 @@ def check_needs(place, t, layer=None):
             place.svg_all(name)
         elif name.endswith('.svg'):
             paths = place.svg_all(name)
-            if name not in ('map.svg', 'roles.svg'):
+            if name not in ('map.svg', 'roles.svg', 'original.svg'):
                 if all(empty(p) for p in paths):
                     raise Missing(f'nothing is drawn in {place.show(paths[0])} yet', None)
                 Svg(next(p for p in paths if not empty(p)), place.show(paths[0]))

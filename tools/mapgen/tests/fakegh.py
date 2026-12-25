@@ -1,0 +1,82 @@
+"""A stand-in for the `gh` command: the parts of GitHub that mapqueue.py asks, in memory. Nothing here reaches the network."""
+import json
+import re
+import threading
+from types import SimpleNamespace
+from urllib.parse import parse_qs, urlsplit
+
+WHEN = '2026-12-24T10:00:00Z'
+
+
+class FakeGh:
+    """Give `run` to mapqueue.GitHub. `pulls`: {commit: [pull requests]}; `before(method, path)` is called ahead of each request."""
+    def __init__(self):
+        self.issues, self.said, self.labels, self.pulls, self.calls, self.fail = {}, {}, {}, {}, [], []
+        self.before, self.n, self.lock = lambda method, path: None, 100, threading.RLock()
+
+    def new(self):
+        with self.lock:
+            self.n += 1
+            return self.n
+
+    def issue(self, body, title='t', state='open', labels=('mapgen-queue',)):
+        i = self.new()
+        self.issues[i] = {'number': i, 'title': title, 'body': body, 'state': state, 'labels': list(labels), 'created_at': WHEN}
+        self.said[i] = []
+        return i
+
+    def comment(self, issue, body):
+        x = {'id': self.new(), 'body': body, 'created_at': WHEN}
+        self.said[issue].append(x)
+        return x
+
+    def pr(self, number, commit, labels=(), message_only=False):
+        doc = {'number': number, 'merged_at': WHEN, 'base': {'ref': 'master'}, 'merge_commit_sha': commit, 'labels': [{'name': x} for x in labels]}
+        self.pulls[number] = doc
+        if not message_only:
+            self.pulls.setdefault(commit, []).append(doc)
+
+    def writes(self):
+        return [(m, p) for m, p, _ in self.calls if m != 'GET']
+
+    def run(self, cmd, input='', **kw):
+        assert cmd[:3] == ['gh', 'api', '--method'], cmd
+        method, path = cmd[3], cmd[4].removeprefix('repos/{owner}/{repo}/')
+        body = json.loads(input) if input else None
+        self.before(method, path)
+        with self.lock:
+            self.calls.append((method, path, body))
+            status, got = self.fail.pop(0) if self.fail else self.answer(method, path, body)
+        if status >= 400:
+            return SimpleNamespace(returncode=1, stdout=json.dumps(got), stderr=f'gh: {got} (HTTP {status})')
+        return SimpleNamespace(returncode=0, stdout='' if got is None else json.dumps(got), stderr='')
+
+    def answer(self, method, path, body):
+        at = urlsplit(path)
+        q = {k: v[0] for k, v in parse_qs(at.query).items()}
+        page = lambda xs: xs[(int(q.get('page', 1)) - 1) * int(q.get('per_page', 30)):][:int(q.get('per_page', 30))]
+        if (method, at.path) == ('GET', 'issues'):
+            return 200, page([{**x, 'comments': len(self.said[i])} for i, x in sorted(self.issues.items(), reverse=True)
+                              if x['state'] == q['state'] and q['labels'] in x['labels']])
+        if (method, at.path) == ('POST', 'issues'):
+            return 201, self.issues[self.issue(body['body'], body['title'], labels=body['labels'])]
+        if m := re.fullmatch(r'issues/(\d+)', at.path):
+            return (200, self.issues[int(m[1])]) if int(m[1]) in self.issues else (404, 'Not Found')
+        if m := re.fullmatch(r'issues/(\d+)/comments', at.path):
+            return (200, page(self.said[int(m[1])])) if method == 'GET' else (201, self.comment(int(m[1]), body['body']))
+        if m := re.fullmatch(r'issues/comments/(\d+)', at.path):
+            for xs in self.said.values():
+                xs[:] = [x for x in xs if x['id'] != int(m[1])]
+            return 204, None
+        if m := re.fullmatch(r'issues/(\d+)/labels', at.path):
+            return 200, [{'name': x} for x in body['labels']]
+        if m := re.fullmatch(r'labels/(.+)', at.path):
+            return (200, {'name': m[1]}) if m[1] in self.labels else (404, 'Not Found')
+        if (method, at.path) == ('POST', 'labels'):
+            self.labels[body['name']] = body
+            return 201, body
+        if m := re.fullmatch(r'commits/(\w+)/pulls', at.path):
+            return 200, self.pulls.get(m[1], [])
+        if m := re.fullmatch(r'pulls/(\d+)', at.path):
+            return (200, self.pulls[int(m[1])]) if int(m[1]) in self.pulls else (404, 'Not Found')
+        raise AssertionError(f'{method} {path}')

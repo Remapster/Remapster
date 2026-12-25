@@ -13,6 +13,9 @@ single cell's picture with its 8 neighbours, counts for the cell in its middle. 
 a run, or when there is nothing to compare the map with (sandbox.why_all); in every later one the changed cells and their
 neighbours, and the places of the open findings (a finding's own cell and the drawn cells in its box) and of the editors'
 new remarks. The places of new handoffs are named to the reviewer (`handed`) and not counted (Akaden, 2026-12-23).
+**An alternate** needs spots instead of cells where another map needs every cell (Akaden, 2026-12-24; differs.spots): S1, S2, ...
+are the listed places, the exits, what the roles changed, and the open findings and new remarks. `whole` is one look at the
+whole map beside its original, a picture of each. A spot's name stands wherever a cell's does.
 
 **What follows** (`verdict`). With every needed cell opened the review goes on. The first time one is missing, mg sends the
 same session back with the list. After that ENOUGH of them is enough; below it, or without a transcript, the run stops for
@@ -36,6 +39,9 @@ ENOUGH = 0.9                                # of the needed cells, once the revi
 SHOWS = ('map', 'roles')
 SENDS = 1                                   # times a review is sent back for its cells
 BLOCKS = 'views/blocks'                     # the larger pictures (skill/cells.py)
+SPOTS = 'views/spots.json'                  # {name: {box, for}} of an alternate's first review
+WHOLE = 'whole'
+ALL = [ORIGIN, ORIGIN, ORIGIN + CELLS * CELL, ORIGIN + CELLS * CELL]
 
 
 def _json(path):
@@ -47,7 +53,8 @@ def _json(path):
 
 
 def order(cell):
-    return int(cell[2:]), cell[0]
+    at = cell.partition('-')[2]
+    return (int(at), cell[0]) if at else (99, f'{cell[1:]:>4}')          # the spots of an alternate last
 
 
 # ---- the cells a review needs -----------------------------------------------------------------------------------------
@@ -112,20 +119,31 @@ def needed(folder, drawn, changed):
 
 def places(folder, drawn):
     """{an open finding's id, or a new remark's key: its cells}: what a later review looks at beside the changed cells."""
-    asked, out = _json(os.path.join(folder, 'round.json')) or {}, {}
-    for f in (_json(os.path.join(folder, 'findings.json')) or {}).get('findings', []):
-        if f.get('status') == 'open' and (f.get('box') or f.get('cell')):
-            # its own cell, where something may be missing, and the drawn cells in its box: not the empty paper under a
-            # large box (244's F003 made 81 cells of 34; 2026-12-21)
-            own = set(box_cells(cell_box(f['cell']))) if f.get('cell') else set()
-            inside = set(box_cells(f['box'])) & set(drawn) if f.get('box') else set()
-            out[f.get('id')] = own | inside or set(box_cells(f['box']))
+    out = {}
+    for f in open_findings(folder):
+        # its own cell, where something may be missing, and the drawn cells in its box: not the empty paper under a
+        # large box (244's F003 made 81 cells of 34; 2026-12-21)
+        own = set(box_cells(cell_box(f['cell']))) if f.get('cell') else set()
+        inside = set(box_cells(f['box'])) & set(drawn) if f.get('box') else set()
+        out[f.get('id')] = own | inside or set(box_cells(f['box']))
+    return {**out, **{key: set(box_cells(box)) & set(drawn) for key, box in new_remarks(folder)}}
+
+
+def open_findings(folder):
+    """The open findings that name a place."""
+    return [f for f in (_json(os.path.join(folder, 'findings.json')) or {}).get('findings', [])
+            if f.get('status') == 'open' and (f.get('box') or f.get('cell'))]
+
+
+def new_remarks(folder):
+    """[(key, box)] of the editors' new remarks that name a place."""
+    asked, out = _json(os.path.join(folder, 'round.json')) or {}, []
     for key in asked.get('new_remarks', []):
         role, _, nid = key.partition(':')
         for n in (_json(os.path.join(folder, f'{role}.feedback.json')) or {}).get('remarks', []):
             box = place_of(folder, n) if n.get('id') == nid else None
             if box:
-                out[key] = set(box_cells(box)) & set(drawn)
+                out.append((key, box))
     return out
 
 
@@ -147,15 +165,18 @@ def handoff_key(h):
 
 # ---- the pictures a session opened ---------------------------------------------------------------------------------------
 
-def cells_in(side, shrunk=1.0):
-    """The cells a picture counts for, from its ximap sidecar; `shrunk`: how much smaller it reached the session."""
+def cells_in(side, shrunk=1.0, spots={}):
+    """The cells a picture counts for, from its ximap sidecar, and those of an alternate's `spots` that it shows whole;
+    `shrunk`: how much smaller it reached the session."""
     box, panels = side.get('box'), side.get('panels') or []
     if not box or not any(str(p.get('type', '')).split(':')[0] in SHOWS and p.get('scale', 0) * shrunk >= ZOOM - 0.01
                           for p in panels):
         return []
-    whole = [c for c in box_cells(box) if all(a <= b for a, b in zip(box[:2], cell_box(c)[:2]))
-             and all(a >= b for a, b in zip(box[2:], cell_box(c)[2:]))]
+    shows = lambda b: all(x <= y for x, y in zip(box[:2], b[:2])) and all(x >= y for x, y in zip(box[2:], b[2:]))
+    whole = [c for c in box_cells(box) if shows(cell_box(c))]
     across = [(b - ORIGIN) // CELL - -((ORIGIN - a) // CELL) for a, b in zip(box[:2], box[2:])]      # also off the map's edge
+    if (box[2] - box[0]) * (box[3] - box[1]) <= WIDE * CELL ** 2:
+        whole += [n for n, s in spots.items() if shows(s['box'])]
     if across[0] * across[1] <= WIDE:
         return whole
     u, v = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
@@ -242,12 +263,16 @@ def opened(transcript, since, folder, compacted=None):
     pics, squeezed = got
     if compacted is not None and squeezed:
         compacted.append(True)
-    out = set()
+    out, spots, both = set(), _json(os.path.join(folder, SPOTS)) or {}, set()
     for path, shrunk in pics:
         path = os.path.realpath(path)
         side = _json(os.path.splitext(path)[0] + '.json') if inside(path, folder) else None
         if isinstance(side, dict):
-            out |= set(cells_in(side, shrunk))
+            out |= set(cells_in(side, shrunk, spots))
+            if side.get('box') == ALL:
+                both |= {p.get('type') for p in side.get('panels') or [] if p.get('scale', 0) * shrunk > .9}
+    if {'map', 'original'} <= both:
+        out.add(WHOLE)
     return sorted(out, key=order)
 
 
@@ -282,7 +307,7 @@ def count(bundle, transcript):
         drawn = (_json(os.path.join(folder, 'views', 'cells', 'index.json')) or {}).get('drawn')
         want = needed(folder, drawn, e.get('cells_changed', 'all'))
     session = SN.role_doc(SN.load(bundle), ROLE).get('session')
-    parts = of_review(bundle)
+    parts = [x for x in of_review(bundle) if x.get('spots') == e.get('spots')]      # S1 of another list is another place
     first = min([SN.began(x) for x in parts if x.get('start')] or [SN.began(e)])
     squeezed = []
     now = opened(transcript, first, folder, squeezed) if want != [] else []
@@ -324,7 +349,8 @@ def verdict(bundle, got):
         return 'back'
     if got['problem']:
         return 'stop'
-    return 'on' if not got['missing'] or len(got['needed']) - len(got['missing']) >= ENOUGH * len(got['needed']) else 'stop'
+    # The look at the whole map is the only one at what the list of an alternate's places may lack: no share makes up for it.
+    return 'on' if not got['missing'] or WHOLE not in got['missing'] and len(got['needed']) - len(got['missing']) >= ENOUGH * len(got['needed']) else 'stop'
 
 
 def said(got):
@@ -367,19 +393,20 @@ def blocks_with(folder, cells):
     for b in doc.get('blocks', []):
         if left & set(b['cells']):
             left -= set(b['cells'])
-            out.append(f'{BLOCKS}/{b["name"]}/map.webp')
+            out += [f'{BLOCKS}/{b["name"]}/{n}.webp' for n in (('map', 'original') if b['name'] == WHOLE else ('map',))]
     return out
 
 
 def back_text(bundle, got):
     """What the reviewer is told when it is sent back."""
     from .sandbox import folder_of
+    what = 'spots' if WHOLE in got['needed'] else 'cells'
     if not got['missing']:
-        return f'SENT BACK: {got["problem"]}. Look at every drawn cell again. It is still the same review.'
+        return f'SENT BACK: {got["problem"]}. Look at every {"spot" if what == "spots" else "drawn cell"} again. It is still the same review.'
     pics = blocks_with(folder_of(bundle, ROLE), got['missing'])
     lost = (' Your context was compacted since you read some of them: a picture read before that no longer counts, and '
             'what you noted of it from memory may be wrong.' if got.get('compacted') else '')
-    return (f'SENT BACK: you opened no picture of {len(got["missing"])} of the {len(got["needed"])} cells this review needs: '
+    return (f'SENT BACK: you opened no picture of {len(got["missing"])} of the {len(got["needed"])} {what} this review needs: '
             f'{", ".join(got["missing"])}.{lost}'
             + (f' These show them: {", ".join(pics)}.' if pics else '')
             + ' Read a picture of each, one at a time, and write its cells\' words in out/review-delta.json at once; listing a '
