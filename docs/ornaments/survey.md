@@ -93,7 +93,7 @@ A column of flat diamonds to the right of the banner, one per level, the current
 ![compass](../../assets/examples/ornaments/compass.jpg)
 
 Eight-point star in a double ring, north spike longest. 375 maps: 302 bottom-right, 68 bottom-left, 4 top-left (Bastok Markets [S], Sauromugue Champaign...). None on Promyvion, Walk of Echoes, Apollyon, the cloisters and 292_8. Example: 151_1 (1726, 1740).
-**auto** (`furniture.compass`): bottom-right unless something is there.
+**auto** (`furniture.compass`): bottom-right unless something is there. mapgen draws it since 2026-12-24 ([its spec](../mapgen/SPEC.md), section 45). Its middle is on a crossing of the grid's lines, two cells from the outer line.
 
 #### Nation header
 

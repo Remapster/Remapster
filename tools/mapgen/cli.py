@@ -5,7 +5,8 @@ setup (the steps frame to brief in order), and regress (setup + check on the reg
 POC and survey numbers). `compose` builds map.svg from the cartographer's drawing.svg (SPEC 11) and skips maps with no
 drawing; `compose --preview` reads agent-in/out/ and writes only agent-in/preview/map.png. `compose-addon <map>` makes the addon's
 SVG and its labels from a map.svg (SPEC 41, `compose-addon -h`). `title <map or zone>` finds the title's place and writes
-title.json, which compose draws it by; a run does that itself (SPEC 43, `title -h`). `levels <zone>` writes the level of each
+title.json, which compose draws it by; a run does that itself (SPEC 43, `title -h`), and `compass <map or zone>` does the same for
+the compass and compass.json (SPEC 45). `levels <zone>` writes the level of each
 map into zone.json, and `levels <map> --set N` sets one by hand (`levels -h`). `check` is a report for the
 editor, made only when asked for; nothing in a run waits on it. `texprobe <map>` runs the texture map
 probe (SPEC 7). `agent-in <map>` fills a role's sandbox (`--role surveyor|cartographer|decorator`, SPEC 9.1, 21) and
@@ -190,19 +191,20 @@ def pending_lines(bundle):
 
 
 def addon_line(bundle):
-    """What compose found that the addon could not draw, and a title.json it could not read, each as a line under compose's own;
+    """What compose found that the addon could not draw, and a title.json or compass.json it could not read, each as a line under compose's own;
     '' for a good map."""
     said = bundle.read_json('compose', 'compose.json')
     return ''.join(f'\n  warning: {what}: {said[k]}' for k, what in (('addon_problem', 'the addon could not draw the map'),
                                                                    ('title_problem', 'the map has no title'),
-                                                                   ('level_problem', 'its title has no floor indicator')) if said.get(k))
+                                                                   ('level_problem', 'its title has no floor indicator'),
+                                                                   ('compass_problem', 'the map has no compass')) if said.get(k))
 
 
 def final_compose(bundle):
-    """In a run: the place of the title (title.py), then map.svg from the map's files, recorded for the review loop; a
+    """In a run: the places of the title and the compass, then map.svg from the map's files, recorded for the review loop; a
     failure is recorded, and the roles it sends round again (review.fail, SPEC 22.7). Returns (ok, line)."""
     from . import compose, review
-    titled = title_step(bundle)
+    placed = ornament_step(bundle, 'title') + ornament_step(bundle, 'compass')
     try:
         r = compose.build(bundle, preview=False, labels=True)
     except SystemExit as e:
@@ -216,20 +218,20 @@ def final_compose(bundle):
     if r:
         review.passed(bundle, 'compose')
         review.step_done(bundle, 'compose')
-    return True, f'{bundle.map}: {r + addon_line(bundle) if r else "no drawing.svg, nothing composed"}{titled}'
+    return True, f'{bundle.map}: {r + addon_line(bundle) if r else "no drawing.svg, nothing composed"}{placed}'
 
 
-def title_step(bundle):
-    """The title's place, as a line under compose's own. A map is finished without a title too, so a failure stops nothing;
-    a drawing it cannot read stops compose, which says it to the role."""
-    from . import title
+def ornament_step(bundle, what):
+    """The place of the title or the compass, as lines under compose's own. A map is finished without one too, so a failure stops
+    nothing; a drawing it cannot read stops compose, which says it to the role."""
+    from . import compass, title
     t0 = time.time()
     try:
-        lines = title.step(bundle)
+        lines = [f'title: {s}' for s in title.step(bundle)] if what == 'title' else [s for s in [compass.build(bundle)] if s]
     except (SystemExit, Exception) as e:
-        lines = [f'title.json stays as it was, {type(e).__name__}: {e}']
-    bundle.log('title', t0, said=json.dumps('; '.join(lines), ensure_ascii=False))
-    return ''.join(f'\n  title: {line}' for line in lines)
+        lines = [f'{what}: {what}.json stays as it was, {type(e).__name__}: {e}']
+    bundle.log(what, t0, said=json.dumps('; '.join(lines), ensure_ascii=False))
+    return ''.join(f'\n  {line}' for line in lines)
 
 
 def findings_main(a, p):
@@ -336,6 +338,9 @@ def main(argv=None):
     if argv[:1] == ['title']:
         from . import title
         return title.main(argv[1:])
+    if argv[:1] == ['compass']:
+        from . import compass
+        return compass.main(argv[1:])
     if argv[:1] == ['levels']:
         from . import levels
         return levels.main(argv[1:])

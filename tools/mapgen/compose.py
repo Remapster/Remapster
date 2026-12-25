@@ -20,7 +20,8 @@ for owner `both`, an `.art` sublayer), moves the drawing's groups into it (table
   (`drawn_lines`, joints.py, SPEC 40);
 - a line between treads that lie farther apart than the style guide says (`close_treads`), and the outline of the land as
   a natural wall (`draw_coast`, `land_edges`);
-- the title, by title.json alone (title.py, SPEC 43), in `ornaments.gen`; not in a preview, and no map without that file has one;
+- the title and the compass, by title.json and compass.json alone (title.py, SPEC 43; compass.py, SPEC 45), in `ornaments.gen`; not in
+  a preview, and no map without the file has one;
 - the grid, on top of everything and multiplied, and the labels with leaders and line breaks: the exit ornaments of zones/<zone>/<id>/ornaments.json plus the
   agent's labels, which are written into its `generated` section with the rule `mapgen.agent`. An exit label in
   labels.json (the exit's id, type `exit`; agent-in seeds the missing ones, `exit_labels`) replaces the generated one
@@ -2972,8 +2973,9 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     if doc:
         name = zone_namer(repo)
         add('labels.gen', ''.join(D.label_svg(o, frame, tokens, name) for o in label_items(doc)))
-    no_title = no_levels = None
+    no_title = no_levels = no_compass = None
     if with_labels and not preview:
+        from . import compass
         from . import title as T
         try:
             title = T.drawn(bundle, tokens, repo)
@@ -2983,6 +2985,12 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
                 no_levels = title[2]
         except (SystemExit, Exception) as e:      # a map is finished without a title too, and no role can mend title.json
             no_title = f'{type(e).__name__}: {e}'
+        try:
+            rose = compass.drawn(bundle, tokens, repo)
+            if rose is not None:
+                by_id(root, 'ornaments.gen').append(rose)
+        except (SystemExit, Exception) as e:
+            no_compass = f'{type(e).__name__}: {e}'
     hidden = set() if preview else hidden_ids(bundle.map, repo)
     under = PA.thin_under(root, tokens, hidden)
     trees, tree_symbols = W.fill(root, woods, tokens, zlib.crc32(str(frame['map']).encode()), repo) if woods else ([], [])
@@ -3026,7 +3034,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
         out = svg_path
     info = {'preview': preview, 'role': role, 'decor': sum(len(v) for v in decor.values()),
             'decor_skipped': decor_skipped, 'copied': copied, 'hidden_missing': missing,
-            'contract_missing': contract, 'addon_problem': None if preview else addon_problem(svg_path), 'title_problem': no_title, 'level_problem': no_levels, 'tone': tone_info, 'labels': len(labels), 'levels': levels,
+            'contract_missing': contract, 'addon_problem': None if preview else addon_problem(svg_path), 'title_problem': no_title, 'level_problem': no_levels, 'compass_problem': no_compass, 'tone': tone_info, 'labels': len(labels), 'levels': levels,
             'height_range': [round(heights.lo, 2), round(heights.hi, 2)], 'main_floor': round(heights.main, 2),
             'tone_points': {k: round(v, 2) for k, v in heights.points.items()}, 'tone_set': sorted(drawing.tone[0]),
             'tone_notes': heights.notes, 'tone_from_upper_px': upper_px, 'heights_taken_out_px': heights.bared,

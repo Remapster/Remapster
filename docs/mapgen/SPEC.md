@@ -1756,6 +1756,30 @@ Added 2026-12-24. Akaden wants the letters of the columns and the numbers of the
 
 A map composed before this has no letters until it is composed again. The commit has no `Mapgen-Output` line, so `ximap` calls those maps out of date.
 
+## 45. The compass: `compass.py`
+
+Added 2026-12-24. Akaden wants the compass rose of the hand-drawn maps on the generated ones. It works as the title does (section 43), with the same code for finding free room.
+
+**A step of its own.** `mg compass <map or zone>` (or `--finished`) finds the place and writes the map's `compass.json`; compose reads that file and draws, and looks for no place itself. A run takes the step each time just before it composes the finished map, after the title's. The title never moves for the compass. `mg title` places the compass again on a map that has one. A map without the file has no compass, and its `map.svg` has the same bytes as before.
+
+**The place.** The compass keeps off everything the title keeps off, and off the title with its floor indicator, by the same 16 px (`title.obstacles`, `title.free`). The room it needs is the page of its file, 384 x 436 px. The first free place counts:
+
+1. bottom right, bottom left, top left, top right (`PLACES`). The middle of the circle is on a crossing of the grid, two cells from the outer line, so that the grid's lines run through its points. The hand-drawn maps have it so. 302 of 375 have it at the bottom right and 68 at the bottom left;
+2. the same four, each as far into the corner as it may stand (`far bottom right`);
+3. both again at 80, 70 and 60 percent (`SIZES`).
+
+Then there is no compass, and `compass.json` says why. Of the 80 maps finished on 2026-12-24, 66 have it at the usual place and 14 at another one. Five of the 14 are smaller: 91/0, 116/0 and 231/0 at 80 percent, 50/0 at 70, 240/0 at 60. None is without one.
+
+**`compass.json`** has what the step found under `generated`: `place`, `at` (the middle of the circle, px of the 2048 px map) and `size`. `by_hand` is the editors': any of these and `hidden`. It goes first in the step and in compose, and the step never changes it. When the file has a mistake in it, the step says what it is, and compose warns and draws no compass.
+
+**North is up on every map.** A map's frame only scales and moves the game's positions (`frame.project`), so no map is turned, and the compass never is.
+
+**The shape** is `assets/ornaments/compass.svg`, in px of the 2048 px map, for Inkscape. compose goes by the ids `compass` and `ring` and by the page, and the file says what each is for. It was drawn anew after the crop in `assets/examples/ornaments/`. The light halves have no fill, so the paper or the sea shows through them.
+
+**Finished maps** get one with `mg compass <map>`, then `mg compose <map>` and `mg picture <map>`; commit `compass.json`, `map.svg` and the picture.
+
+**The addon** has a north mark of its own and can turn the map, so `compose-addon` leaves the compass out with the rest of `ornaments.gen`.
+
 ## Review responses
 
 Round 1 (`v2-round-1.md`, verdict revise). Every finding was applied, except where noted below.
