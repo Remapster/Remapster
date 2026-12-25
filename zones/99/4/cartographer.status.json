@@ -1,0 +1,141 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-25",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "d51518d94be5907d2383c737cefdc48f7f380687",
+    "features.geojson": "e48510871eba89a179630114024d2993e360f54b",
+    "frame.json": "2f75352d1fd62577e3fd6ad2efaaa46bffb483b9",
+    "trim.json": "5eed39034ccd235c2270769bea13b843c83388a2",
+    "walkable.geojson": "0f30f18555969b695c283846cc16becb0e7e454e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "arena-kept",
+   "meant": true,
+   "text": "The brief calls the ground at H-6 gone and this map's data has no floor there, but the arena is kept on purpose, unchanged from the original. mg view --of zone shows it standing in zone 99: ring wall, terrace, ramps, bridges, middle platform, and the corridors to the north and south, where the drawing has them. The views of maps 1, 2, 3, 5 and 6 do not show it, as the surveyor's arena-in-no-map says. So the cut most likely left it out by mistake. Please decide on the cut. If the arena is to go, remove the groups north-corridor, arena, north-terrace, west-ramp, east-ramp, middle-platform and lower-corridor, and nothing else.",
+   "applies_to": {
+    "box": [
+     908,
+     572,
+     1076,
+     876
+    ]
+   },
+   "for": [
+    "surveyor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "way-to-map-2",
+   "text": "The arena's north corridor meets the end of a corridor of map 99/2 at about (992, 577). The brief lists no passage there, because this map's data lacks the arena. The line across the corridor at y 588 is meant: the zone view shows a drop there, down to map 2's corridor. How tall it is was not measured.",
+   "applies_to": {
+    "box": [
+     980,
+     572,
+     1004,
+     660
+    ]
+   },
+   "for": [
+    "surveyor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "way-under-trap-room",
+   "text": "The dashed lines in the trap room are the lower corridor from the arena, which runs on under the room to the foot of the trap door _2r8. By the geometry, people get to the arena by falling through that door (not tested in the game), so no drawn way joins the halls and the arena.",
+   "applies_to": {
+    "box": [
+     976,
+     848,
+     1008,
+     880
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "lamps-banners-fire-stands",
+   "text": "Differences 2 to 5 of the brief are hanging lamps in the four side rooms. At H-6 the new objects are a lamp, banners and two fire stands in the trap room. None changes a floor or a wall, so the drawing stays as it was.",
+   "applies_to": {
+    "box": [
+     908,
+     846,
+     1076,
+     1076
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "north-room-off-game-map",
+   "text": "The game map ends the north hall in a short stub. The corridor and the trap room beyond it are walkable in the data and stay, as in the original. The game map does not draw the arena either.",
+   "applies_to": {
+    "box": [
+     976,
+     848,
+     1008,
+     918
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "d51518d94be5907d2383c737cefdc48f7f380687",
+    "features.geojson": "e48510871eba89a179630114024d2993e360f54b",
+    "frame.json": "2f75352d1fd62577e3fd6ad2efaaa46bffb483b9",
+    "trim.json": "5eed39034ccd235c2270769bea13b843c83388a2",
+    "walkable.geojson": "0f30f18555969b695c283846cc16becb0e7e454e"
+   },
+   "outputs": {
+    "drawing.svg": "31e2568addd3a6a3e95db789927355e0d9af3408"
+   }
+  }
+ ]
+}
