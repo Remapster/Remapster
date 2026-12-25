@@ -4,6 +4,7 @@
 |---|---|
 | `stencils/` | One SVG per stencil, `patterns.svg`, and `stencils.svg` with everything (generated). |
 | `ornaments/` | `title.svg`, the shape of a map's title: scroll, map line and levels. Edit it in Inkscape and keep the ids; the file says what each is for (docs/mapgen/SPEC.md, section 43). `compass.svg`, the compass, in the same way (section 45). |
+| `edge/` | `torn.svg`, the outline of the torn edge, one path traced from Spalose's margins. `mg compose` ends every map there but the towns' (docs/mapgen/SPEC.md, section 48). |
 | `paper/` | `sheet.webp`, the paper sheet: Spalose's old paper without its grid, and what `map.svg` links to, two pictures of it for each theme, made with `./mgpy tools/style/paper.py` (docs/mapgen/SPEC.md, section 47). |
 | `style/` | The map style as data: `tokens.json` is the one to edit; `tokens.css` and the preview sheet are built from it with `./mgpy tools/style/build.py --png`. `measured.json` is what `tools/style/measure.py` read off the art. The rules in words: [`docs/style/`](../docs/style/README.md). |
 | `examples/style/`, `examples/ornaments/` | Crops of the hand-drawn maps, for people. mapgen's agents never get them: its guards name `assets/examples`. |
