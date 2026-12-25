@@ -194,10 +194,13 @@ class AddonTests(unittest.TestCase):
         """passage.thin_under gave it a clip of its own."""
         root = etree.fromstring(f'<svg xmlns="{SVG[1:-1]}" viewBox="0 0 512 512"><defs><clipPath id="rm-clip-thin-1"><path d="M0,90 H300 V110 H0 Z"/></clipPath></defs>'
                                 '<g id="walls"><g id="walls.gen"><path id="thin" class="rm-m-wall" stroke="#000" stroke-width="4" clip-path="url(#rm-clip-thin-1)" d="M0,100 H512"/></g></g></svg>')
+        walls = lambda: etree.tostring(by_id(root, 'walls'))
+        was = walls()
         self.assertEqual(compose.end_at_grid(root, compose.load_tokens(REPO)), 1)
         dark = lambda r: [int(x) for x in np.flatnonzero(np.diff(self.alpha(r)[200] > 0))]
         self.assertEqual(dark(root), [30, 599])                                # 15.75 to 300 map units, 2 px each
         addon.whole_lines(root)
+        self.assertEqual(walls(), was)
         self.assertEqual(dark(root), [599])
 
     def alpha(self, root):

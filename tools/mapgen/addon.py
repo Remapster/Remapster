@@ -108,6 +108,11 @@ def whole_lines(root):
     for e in elements(root):
         if e.get('clip-path') == f'url(#{V.GRID_CLIP})':
             del e.attrib['clip-path']
+            if e.tag == f'{SVG}g':                # compose made it only for the clip
+                for line in list(e):
+                    line.tail = e.tail
+                    e.addprevious(line)
+                drop(e)
 
 
 def one_version(root):
