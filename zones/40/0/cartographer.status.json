@@ -1,0 +1,157 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "a2819fc10d451aa59ffa408ae94fa1262e76547c",
+    "features.geojson": "72d0db7d2a071013d9c84a708e49395a7bb5cd61",
+    "frame.json": "c61ca4a5859a841c4e7bdc1780339c9ab3d3f910",
+    "trim.json": "febe111728c6d9b8240fda02ad5169e18a81d423",
+    "walkable.geojson": "1672102a1ef9e83f411ed916c371421e84b1cb8a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "f10-cave-gone",
+   "text": "Place 1 and 6: the west sea cave of the original is solid rock here. Its covered way and the floor past it are gone; the cliff between headland and beach now runs down to the shore. No exit label.",
+   "applies_to": {
+    "box": [
+     776,
+     1195,
+     824,
+     1243
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "k6-cave-blind",
+   "text": "Place 2 and 8: the sea cave is still there, open to the beach in the south, but it ends blind in the rock at about y 779. The covered way stays, with a dashed line across its north end, meant as the closed end. The floor past the old exit is gone. No exit label.",
+   "applies_to": {
+    "box": [
+     1376,
+     776,
+     1392,
+     818
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "f6-new-rocks",
+   "text": "Place 3: new rocks stand beside the tunnel mouth. They are drawn as a spur of the wall. A gap of about 3 yalms stays open between them and the rock west of them, in the walkable data too.",
+   "applies_to": {
+    "box": [
+     764,
+     728,
+     780,
+     748
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "f6-tunnel-kept",
+   "text": "Place 5: the exit is gone, but the tunnel and its floor are still in the data, as far as about (717, 672), where the data ends. It stays a covered way that fades out at that end. The game map does not show it. No exit label.",
+   "applies_to": {
+    "box": [
+     705,
+     672,
+     771,
+     736
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "d7-way-kept",
+   "text": "Place 4: the exit is gone, but nothing closes the way: its floor runs on to the end of the data at about x 448, and the game map draws it. It stays as in the original, open and fading out. No exit label.",
+   "applies_to": {
+    "box": [
+     464,
+     808,
+     547,
+     872
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "i9-way-kept",
+   "text": "Place 7: the exit is gone, but the floor runs on past it to the end of the data, and the game map draws the start of the way. It stays as in the original, open and fading out. The low fence under the gate at (1151, 1105) is not in the table of differences and has no line; if the reviewer reads it as closing the way, the way should end there. No exit label.",
+   "applies_to": {
+    "box": [
+     1144,
+     1100,
+     1198,
+     1182
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "a2819fc10d451aa59ffa408ae94fa1262e76547c",
+    "features.geojson": "72d0db7d2a071013d9c84a708e49395a7bb5cd61",
+    "frame.json": "c61ca4a5859a841c4e7bdc1780339c9ab3d3f910",
+    "trim.json": "febe111728c6d9b8240fda02ad5169e18a81d423",
+    "walkable.geojson": "1672102a1ef9e83f411ed916c371421e84b1cb8a"
+   },
+   "outputs": {
+    "drawing.svg": "680f9ff75355cd54dbb1774122739df39c1e9034"
+   }
+  }
+ ]
+}
