@@ -1768,7 +1768,11 @@ Added 2026-12-24. Akaden wants the compass rose of the hand-drawn maps on the ge
 2. the same four, each as far into the corner as it may stand (`far bottom right`);
 3. both again at 80, 70 and 60 percent (`SIZES`).
 
-Then there is no compass, and `compass.json` says why. Of the 80 maps finished on 2026-12-24, 66 have it at the usual place and 14 at another one. Five of the 14 are smaller: 91/0, 116/0 and 231/0 at 80 percent, 50/0 at 70, 240/0 at 60. None is without one.
+Then there is no compass, and `compass.json` says why.
+
+**Zones without one.** The hand-drawn maps of Promyvion, Apollyon, Walk of Echoes and the cloisters have no compass, and mapgen follows them (Akaden, 2026-12-24). `WITHOUT` in `compass.py` is the list of these zones. The step gives their maps none, and `compass.json` says why. Something under `by_hand` brings it back for a map: a place, a size, or only `"hidden": false`. Run `mg compass` after writing it, since the step finds what is left open. The cloisters' hand-drawn maps are unfinished, with no title either, so they may come off the list again. After a change of the list, run `mg compass`, `mg compose` and `mg picture` for the maps of the zone.
+
+**The finished maps.** Of the 80 maps finished on 2026-12-24, 66 have it at the usual place and 14 at another one. Five of the 14 are smaller: 91/0, 116/0 and 231/0 at 80 percent, 50/0 at 70, 240/0 at 60. None is without one.
 
 **`compass.json`** has what the step found under `generated`: `place`, `at` (the middle of the circle, px of the 2048 px map) and `size`. `by_hand` is the editors': any of these and `hidden`. It goes first in the step and in compose, and the step never changes it. The step finds what an editor leaves open: a place by hand without a size gets the largest size that is free there, and the full size where none is. When the file has a mistake in it, the step says what it is and goes on with the next map, and compose warns and draws no compass.
 

@@ -1,6 +1,7 @@
 """The compass of a map: its file, where it stands, and what compose draws of it (compass.py, SPEC 45)."""
 import json
 import os
+import re
 import shutil
 import tempfile
 import unittest
@@ -122,6 +123,27 @@ class Map(unittest.TestCase):
         for hand in ({'place': 'middle'}, {'align': 'left'}, {'at': [1]}, {'size': 'big'}, {'hidden': 'false'}):
             with self.assertRaises(SystemExit, msg=hand):
                 self.build(**hand)
+
+    def test_a_zone_whose_hand_drawn_maps_have_none_gets_one_only_by_hand(self):
+        with mock.patch.dict(C.WITHOUT, {900: 'Old Moor'}):
+            self.assertEqual(self.build(), 'no compass: the hand-drawn maps of Old Moor have none')
+            self.assertEqual(self.said()['generated'], {'why': 'the hand-drawn maps of Old Moor have none'})
+            self.assertIsNone(by_id(self.composed()[0], 'compass'))
+            for hand, says in (({'hidden': False}, 'compass: bottom right'), ({'place': 'top right'}, 'compass: top right'),
+                               ({'hidden': True}, 'no compass: hidden by hand')):
+                self.assertEqual(self.build(**hand), says)
+                self.assertEqual(by_id(self.composed()[0], 'compass') is not None, not hand.get('hidden'))
+            self.b.write_json({**self.said(), 'by_hand': {}}, C.FILE)            # no longer hidden: still none, without the step too
+            self.assertIsNone(by_id(self.composed()[0], 'compass'))
+        self.b.write_json({**self.said(), 'by_hand': {}}, C.FILE)
+        self.assertEqual(self.build(), 'compass: bottom right')               # off the list
+
+    def test_the_zones_without_one_go_by_their_names(self):
+        with open(os.path.join(REPO, 'zones', 'world.json'), encoding='utf-8') as fh:
+            names = dict(re.findall(r'"zone": (\d+), "name": "([^"]+)"', fh.read()))
+        self.assertEqual({z: names.get(str(z)) for z in C.WITHOUT}, C.WITHOUT)
+        for place in ('Promyvion', 'Apollyon', 'Walk of Echoes', 'Cloister of'):       # all of its zones or none
+            self.assertIn(sum(n.startswith(place) for n in C.WITHOUT.values()), (0, sum(n.startswith(place) for n in names.values())), place)
 
     def test_a_place_by_hand_counts_in_compose_without_the_step(self):
         self.build()
