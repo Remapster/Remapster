@@ -1,5 +1,5 @@
 //! Icons, text, the mask and the frame.
-use crate::{files::Icons, guarded, svg};
+use crate::{files::Icons, guarded, marker, svg};
 use resvg::usvg::{FontdbResolver, Group, Node, Text, Tree};
 use rm_core::{
     draw::Pixels,
@@ -19,7 +19,7 @@ pub fn draw(request: &ArtRequest, icons: &Icons, fonts: &FontdbResolver) -> (Don
         let drawn = icons.get(name).and_then(|svg| guarded(|| icon(svg, *size, &request.css, fonts)));
         match drawn {
             Ok((_, picture)) => lay_over(&mut frame, &picture),
-            Err(_) => missing.push(name.clone()),
+            Err(_) => missing.push(format!("{name}.svg")),
         }
     }
     (Done::Art { version: request.version, sheet, places, mask: whole(&request.mask), frame }, missing)
@@ -58,6 +58,7 @@ fn sheet(request: &ArtRequest, icons: &Icons, fonts: &FontdbResolver) -> (Pixels
         .map(|(n, item)| {
             let key = match item {
                 Art::Icon { name, size } => (name, size.to_string(), ""),
+                Art::Marker { name, size, whole } => (name, format!("{size} {whole}"), ""),
                 Art::Text { text, size, style } => (text, format!("{size} text"), style.as_str()),
             };
             *first.entry(key).or_insert(n)
@@ -72,7 +73,18 @@ fn sheet(request: &ArtRequest, icons: &Icons, fonts: &FontdbResolver) -> (Pixels
             Art::Icon { name, size } => match icons.get(name) {
                 Ok(svg) => guarded(|| icon(svg, *size, css, fonts)),
                 Err(e) => {
-                    missing.push(name.clone());
+                    missing.extend((!e.is_empty()).then(|| format!("{name}.svg")));
+                    Err(e)
+                }
+            },
+            Art::Marker { name, size, whole } => match icons.marker(name) {
+                Ok(png) if marker::is_png(png) => guarded(|| marker::draw(png, *whole)).map(|picture| {
+                    let (w, h) = (picture.w, picture.h);
+                    (Place { w, h, ..Default::default() }, picture)
+                }),
+                Ok(svg) => guarded(|| icon(svg, *size, css, fonts)),
+                Err(e) => {
+                    missing.extend((!e.is_empty()).then(|| format!("{name}.png")));
                     Err(e)
                 }
             },

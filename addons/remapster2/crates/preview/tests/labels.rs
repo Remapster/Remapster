@@ -152,7 +152,7 @@ fn check(labels: &Labels, request: &ArtRequest, sheet: &Pixels, places: &[Place]
     // Where the letters and the plates are on the sheet. The glow may go beyond what a name covers, and lines go anywhere.
     let solid: Vec<_> = (request.items.iter().zip(places))
         .filter(|(art, p)| match art {
-            Art::Icon { name, .. } => name != "label-line",
+            Art::Icon { name, .. } | Art::Marker { name, .. } => name != "label-line",
             Art::Text { style, .. } => !style.contains("stroke-paper") && p.w > 0,
         })
         .map(|(_, p)| (share(p), [p.w as f32 / sheet.w as f32, p.h as f32 / sheet.h as f32]))

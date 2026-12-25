@@ -17,8 +17,8 @@ const TEST: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../tests/looks");
 
 const INDEX: &str = r#"{ "format": 3, "names": { "1": "Old Town", "2": "The Fields" }, "zones": { "1": { "type": "city",
     "maps": { "0": { "file": "1-0", "name": "Harbour", "scale": 0.5, "off_x": -256, "off_y": -256 } } } },
-    "kinds": { "home": { "icon": "crystal", "layer": "travel", "name": "Home Point" },
-        "inn": { "icon": "bag", "layer": "shops", "name": "Inn" } } }"#;
+    "kinds": { "home": { "icon": "homepoint", "layer": "travel", "name": "Home Point", "anchor": [0.5, 0.7907] },
+        "inn": { "icon": "itemshop", "layer": "shops", "name": "Inn" } } }"#;
 const MAP: &str = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path fill='#edd08e' d='M0 0H512V512H0Z'/>\
     <path fill='#f4e0b0' stroke='#4a2a12' stroke-width='3' d='M120 150H230V210H300V130H400V360H250V300H120Z'/>\
     <path fill='#d9b25a' stroke='#4a2a12' stroke-width='2' d='M320 160H370V220H320Z'/></svg>";

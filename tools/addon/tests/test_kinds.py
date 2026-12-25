@@ -1,9 +1,11 @@
 """The table of marker kinds: how it is read, and that it has an answer for every marker git has."""
 import os
 import re
+import struct
 import unittest
 
 from tools import zonedata
+from tools.addon import leaks
 from tools.addon.kinds import ICONS, LEFT_OUT, TABLE, Kinds
 from tools.addon.pack import REPO
 from tools.addon.rules import Stop
@@ -19,6 +21,9 @@ class Table(unittest.TestCase):
         repo = Repo(self)
         repo.text(TABLE, ''.join(entries))
         repo.text(f'{ICONS}/book.svg', '')
+        for name, size in (('pin', (24, 43)), ('gate-3', (30, 40))):
+            with open(os.path.join(repo.root, ICONS, f'{name}.png'), 'wb') as fh:
+                fh.write(b'\x89PNG\r\n\x1a\n' + struct.pack('>I4sII', 13, b'IHDR', *size))
         return Kinds(repo.root)
 
     def test_a_family_and_one_that_is_written_out(self):
@@ -27,6 +32,14 @@ class Table(unittest.TestCase):
             self.assertEqual(k.of_marker(7, {'marker': kind}), kind)
             self.assertEqual(k.shown[kind], {'icon': 'book', 'layer': 'travel', 'name': name})
         self.assertRaises(Stop, k.of_marker, 7, {'marker': 'waypoint'})
+
+    def test_the_point_of_a_picture_and_the_pictures_of_a_family(self):
+        k = self.kinds(entry('home', icon='pin', anchor=[12, 34]), entry('gate_N', icon='gate-{N}', anchor=[15, 40]))
+        self.assertEqual([k.of_marker(7, {'marker': kind}) for kind in ('home', 'gate_3')], ['home', 'gate_3'])
+        self.assertEqual(k.shown['home'], {'icon': 'pin', 'anchor': [0.5, 0.7907], 'layer': 'travel', 'name': 'Name'})
+        self.assertEqual(k.shown['gate_3'], {'icon': 'gate-3', 'anchor': [0.5, 1.0], 'layer': 'travel', 'name': 'Name'})
+        with self.assertRaisesRegex(Stop, 'there is no .*/gate-4.svg or .png'):
+            k.of_marker(7, {'marker': 'gate_4'})
 
     def test_a_marker_that_means_something_else_in_some_zones(self):
         k = self.kinds(entry('gate_N'), entry('ingress_N', name='Ingress #{N}', marker='"gate_N"', zones=[8]))
@@ -52,6 +65,8 @@ class Table(unittest.TestCase):
     def test_mistakes_in_the_table(self):
         for why, text in (('not travel or shops', entry('gate', layer='npcs')), ('there is no .*/moon.svg', entry('gate', icon='moon')),
                           ('needs icon', '[gate]\nicon = "book"\n'), ('needs icon', 'gate = 1\n'), ('needs icon', entry('gate', colour=1)),
+                          ('no pixel of pin.png, 24 by 43', entry('gate', icon='pin', anchor=[12, 44])), ('no pixel', entry('gate', icon='pin', anchor=5)),
+                          ('book is an SVG', entry('gate', anchor=[1, 1])),
                           ('both or not at all', entry('gate', zones=[7])), ('also in the list', entry('chest')),
                           ('line 1', '[gate\n')):
             with self.assertRaisesRegex(Stop, why):
@@ -79,14 +94,16 @@ class AllZones(unittest.TestCase):
     def test_the_geomagnetic_founts(self):
         founts = {z for z, a, kind in self.all if kind == 'geomagnetic_fount'}
         self.assertEqual(founts, {5, 7, 11, 29, 100, 102, 104, 106, 108, 109, 115, 117, 119, 142, 143, 147, 149, 150, 151, 153, 159, 162, 176, 208})
-        self.assertEqual(self.kinds.shown['geomagnetic_fount'], {'icon': 'fount', 'layer': 'travel', 'name': 'Geomagnetic Fount'})
+        self.assertEqual(self.kinds.shown['geomagnetic_fount'], {'icon': 'geomagnetic-fount', 'anchor': [0.5667, 0.7333], 'layer': 'travel', 'name': 'Geomagnetic Fount'})
 
     def test_a_marker_with_a_name_of_its_own_keeps_it(self):
         named = {(a['tooltip'], self.kinds.shown[kind]['name'].replace('#', '')) for _, a, kind in self.all if kind and 'tooltip' in a}
         self.assertGreater(len(named), 10)
         self.assertEqual([pair for pair in named if pair[0] != pair[1]], [])
 
-    def test_the_icons_are_square_and_easy_to_replace(self):
-        for icon in {e['icon'] for e in self.kinds.table.values()}:
-            with open(os.path.join(REPO, ICONS, f'{icon}.svg'), encoding='utf-8') as fh:
-                self.assertIn('viewBox="0 0 64 64"', fh.read(), icon)
+    def test_every_kind_has_a_picture_and_no_picture_is_left_over(self):
+        there = {name[:-4] for name in os.listdir(os.path.join(REPO, ICONS)) if name.endswith('.png')}
+        self.assertEqual({e['icon'] for e in self.kinds.shown.values()}, there)
+        for name in there:
+            with open(os.path.join(REPO, ICONS, f'{name}.png'), 'rb') as fh:
+                leaks.check_png(fh.read())

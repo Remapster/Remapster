@@ -140,7 +140,7 @@ fn the_position_shows_the_cell() {
         let mut x = 0.0;
         let mut text = String::new();
         let width = |a: &Art| match a {
-            Art::Icon { size, .. } => *size,
+            Art::Icon { size, .. } | Art::Marker { size, .. } => *size,
             Art::Text { text, size, .. } => (text.len() as f32 * size * 0.6) as u32 + 1,
         };
         let sheet = request.iter().map(width).sum::<u32>().next_power_of_two() as f32;

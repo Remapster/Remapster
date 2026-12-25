@@ -4,7 +4,7 @@
 //! Each file has its own last good contents. While the map runs, one with a mistake changes nothing; at the start there is nothing
 //! to go on with, so what is right in it counts. A mistake is told when two looks in a row find the same file, as a program may
 //! still be writing it at the first.
-use crate::{guarded, pack, svg};
+use crate::{guarded, marker, pack, svg};
 use resvg::usvg::{
     FontdbResolver,
     fontdb::{Database, Source},
@@ -49,12 +49,26 @@ type Stamps = BTreeMap<PathBuf, Stamp>;
 pub struct Icons {
     folders: Vec<PathBuf>,
     good: BTreeMap<PathBuf, Vec<u8>>,
+    /// Those with a mistake that was told or will be.
+    wrong: BTreeSet<PathBuf>,
 }
 
 impl Icons {
     pub fn get(&self, name: &str) -> Result<&[u8], String> {
-        let mut paths = self.folders.iter().filter_map(|folder| pack::named(folder, name, ".svg").ok());
-        paths.find_map(|path| self.good.get(&path)).map(|svg| &svg[..]).ok_or_else(|| "missing".into())
+        self.find(name, &[".svg"])
+    }
+
+    /// The picture of a marker, an SVG or a PNG. Of two in one folder the SVG counts.
+    pub fn marker(&self, name: &str) -> Result<&[u8], String> {
+        self.find(name, &[".svg", ".png"])
+    }
+
+    /// The mistake is empty when somebody heard of the file's own one.
+    fn find(&self, name: &str, endings: &[&str]) -> Result<&[u8], String> {
+        let paths = || self.folders.iter().flat_map(|f| endings.iter().filter_map(|e| pack::named(f, name, e).ok()));
+        let found = paths().find_map(|path| self.good.get(&path)).map(|b| &b[..]);
+        let known = || paths().any(|path| self.wrong.contains(&path));
+        found.ok_or_else(|| if known() { String::new() } else { "missing".into() })
     }
 }
 
@@ -295,7 +309,7 @@ impl Files {
         let mut all = Stamps::new();
         for folder in self.folders() {
             all.extend(stamp(&folder.join("skin.toml")).map(|s| (folder.join("skin.toml"), s)));
-            all.extend(files(&folder.join("icons"), &["svg"]));
+            all.extend(files(&folder.join("icons"), &["svg", "png"]));
             all.extend(files(&folder.join("fonts"), &["ttf", "otf", "ttc"]));
         }
         let skins = entries(&self.data.join("skins")).map(|folder| folder.join("skin.toml"));
@@ -448,7 +462,9 @@ impl Files {
                 1 => " There is one more mistake below it.".into(),
                 n => format!(" There are {n} more mistakes below it."),
             };
-            self.say(format!("{shown}, line {}: {}{more}", mistake.line, mistake.says));
+            // A PNG has no lines.
+            let line = if mistake.line > 0 { format!(", line {}", mistake.line) } else { String::new() };
+            self.say(format!("{shown}{line}: {}{more}", mistake.says));
         }
         first
     }
@@ -595,7 +611,8 @@ impl Files {
             if !self.is_new(&path, now) {
                 continue;
             }
-            let bytes = match read(&path) {
+            let png = path.extension().is_some_and(|e| e.eq_ignore_ascii_case("png"));
+            let bytes = match bytes(&path, if png { marker::LIMIT } else { pack::FILE_LIMIT as u64 }) {
                 Ok(bytes) => bytes,
                 Err(e) => {
                     self.unreadable(&path, now, &e, start);
@@ -610,7 +627,20 @@ impl Files {
                 let says = "Nobody can see this dot. Draw a larger shape, with colours that are not see-through.";
                 Some(Mistake { line: 1, says: says.into() })
             };
+            // Each picture that is not one of a marker is an SVG in the skin that we ship.
+            let of_marker = || {
+                let svg = path.file_name().map(|n| Path::new(n).with_extension("svg"));
+                !svg.is_some_and(|svg| self.icons.folders.last().is_some_and(|f| now.contains_key(&f.join(svg))))
+            };
             let mistake = guarded(|| {
+                if png {
+                    let says = if of_marker() {
+                        marker::read(&bytes).err()
+                    } else {
+                        Some("This picture has to be an SVG. Only those of the markers can be a PNG.".into())
+                    };
+                    return Ok(says.map(|says| Mistake { line: 0, says }));
+                }
                 let mistake = svg::mistake(&bytes, &css, &self.fonts, &colours);
                 Ok(if mistake.is_none() && dot && !svg::shows(&bytes, &css, &self.fonts)? { hidden() } else { mistake })
             })
@@ -623,6 +653,8 @@ impl Files {
                 new = true;
             }
         }
+        let icons = |path: &&PathBuf| self.icons.folders.iter().any(|f| path.starts_with(f));
+        self.icons.wrong = self.wrong.keys().filter(icons).cloned().collect();
         self.pictures += u32::from(new);
         new
     }

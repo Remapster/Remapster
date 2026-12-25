@@ -174,7 +174,7 @@ fn sheet(request: &ArtRequest) -> (Pixels, Vec<Place>) {
     let (mut places, mut x, mut h) = (Vec::new(), 0, 1);
     for item in &request.items {
         let mut p = match item {
-            Art::Icon { size, .. } => Place { w: *size, h: *size, ..Default::default() },
+            Art::Icon { size, .. } | Art::Marker { size, .. } => Place { w: *size, h: *size, ..Default::default() },
             Art::Text { text, size, .. } => {
                 let w = text.len() as f32 * size * 0.6;
                 Place { w: w as u32 + 1, h: *size as u32 + 1, dy: -0.8 * size, advance: w, ..Default::default() }
@@ -287,7 +287,8 @@ fn tiles(list: &DrawList) -> impl Iterator<Item = &Batch> {
 
 /// The icons that were drawn from one of the two sheets, in their order, with the middle of what shows of each.
 pub fn icons(list: &DrawList, request: &ArtRequest, tex: Tex) -> Vec<(String, [f32; 2])> {
-    let name = |art: &Art| if let Art::Icon { name, .. } = art { Some(name.clone()) } else { None };
+    let name =
+        |art: &Art| if let Art::Icon { name, .. } | Art::Marker { name, .. } = art { Some(name.clone()) } else { None };
     pictures(list, request, tex).into_iter().filter_map(|(art, at)| Some((name(art)?, at))).collect()
 }
 

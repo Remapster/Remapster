@@ -821,7 +821,7 @@ fn the_exits_come_for_the_last_map_however_fast_it_changes() {
 fn names(p: &Player) -> [String; 2] {
     [0, 1].map(|i| match &p.g.wanted.labels.items[i] {
         Art::Text { text, .. } => text.clone(),
-        Art::Icon { .. } => panic!("no text"),
+        Art::Icon { .. } | Art::Marker { .. } => panic!("no text"),
     })
 }
 

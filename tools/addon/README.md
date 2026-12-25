@@ -44,7 +44,7 @@ The markers and exits are in `zones/<zone>/`, each with its place in the world a
 - A marker without a map (`not converted`) is left out, and so is one on a map that `zone.json` marks as `empty`. The build reports how many each zone has.
 - Generated markers are added where the gatherers' report calls them `new`.
 
-**Kinds.** `markers.toml` has an entry for each kind that a player sees: its icon, its layer (`travel` or `shops`) and its tooltip. The index takes over the entries that occur in the pack.
+**Kinds.** `markers.toml` has an entry for each kind that a player sees: its icon, the pixel of it that stands on the place (`anchor`, else the middle), its layer (`travel` or `shops`) and its tooltip. The index takes over the entries that occur in the pack.
 - Travel is what takes you somewhere. The auction house, the guilds and the coalitions of Adoulin count as shops.
 - All other kinds are in `LEFT_OUT` of `kinds.py` with the reason, and the build lists them with their numbers. A kind that is in neither stops the build. So does an icon that does not exist.
 - Six kinds have no definition in the old addon, 122 markers, so it never showed them. All six stay out: `excavating` is gathering, `martello` is something that players repair, `geomantic_reservoir` and `geomagnetic_reservoir` give a geomancer spells, and `unity_arrival` and `voidwatch_arrival` are only the spots where a warp ends.

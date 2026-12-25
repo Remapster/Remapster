@@ -243,8 +243,22 @@ const ENTRIES: usize = NOTES + Word::ALL.len();
 /// space on.
 const LETTERS: usize = ENTRIES + Word::ALL.len();
 const ASCII: std::ops::RangeInclusive<u8> = b' '..=b'~';
-/// The pictures of markers and exits come last.
+/// The pictures of the exits without one of their own, and then those of the kinds of markers, come last.
 pub const MARKS: usize = LETTERS + (*ASCII.end() - *ASCII.start()) as usize + 1;
+
+pub const EXITS: [&str; 2] = ["exit", "portal"];
+/// From so many pixels per pixel of a screen 1080 high on, a large picture of a marker has its own size, and not half of it.
+const WHOLE: f32 = 1.5;
+
+/// The picture of a marker. `size`: of one that can have any, on a screen 1080 high.
+pub fn marker(name: &str, size: f32, scale: f32) -> Art {
+    Art::Marker { name: name.into(), size: (size * scale).round().max(1.0) as u32, whole: scale >= WHOLE }
+}
+
+/// The left upper corner of a marker's picture, in whole pixels from the marker's place. `anchor`: see `pack::Kind`.
+pub fn corner(p: &Place, anchor: [f32; 2]) -> [f32; 2] {
+    [p.w as f32 * anchor[0], p.h as f32 * anchor[1]].map(|v| -(v - 0.5).ceil())
+}
 
 impl Icon {
     /// The switch of a layer on the full map, and the same in a menu.
@@ -264,7 +278,7 @@ pub fn weather_name(weather: Weather) -> Word {
     WEATHERS[weather.number()].1
 }
 
-/// Everything on the sheet. `scale`: pixels per pixel of a screen 1080 high. `marks`: the names of the markers' pictures.
+/// Everything on the sheet. `scale`: pixels per pixel of a screen 1080 high. `marks`: the names of the pictures of the kinds.
 pub fn items(skin: &Skin, scale: f32, marks: &[String]) -> Vec<Art> {
     let px = |size: f32| (even(size * scale) as u32).max(1);
     let icon = |name: &str, size: u32| Art::Icon { name: name.into(), size };
@@ -298,7 +312,8 @@ pub fn items(skin: &Skin, scale: f32, marks: &[String]) -> Vec<Art> {
         Word::ALL.into_iter().map(move |(_, word)| text(skin.word(word).into(), size, normal))
     };
     let letters = ASCII.map(|c| text(char::from(c).to_string(), sizes.menu, &normal));
-    let marks = marks.iter().map(|name| icon(name, px(skin.sizes.markers)));
+    let exits = EXITS.map(|name| icon(name, px(skin.sizes.markers)));
+    let marks = marks.iter().map(|name| marker(name, skin.sizes.markers, scale));
     icons
         .chain(numbered)
         .chain(weathers)
@@ -310,6 +325,7 @@ pub fn items(skin: &Skin, scale: f32, marks: &[String]) -> Vec<Art> {
         .chain(words(sizes.tips))
         .chain(words(sizes.menu))
         .chain(letters)
+        .chain(exits)
         .chain(marks)
         .collect()
 }
@@ -344,10 +360,17 @@ impl Pictures<'_> {
         self.sheet.places[icon as usize].w as f32
     }
 
-    /// The picture of a marker, by its number among them, on whole pixels.
-    pub fn mark(&mut self, n: usize, middle: [f32; 2]) {
-        if let Some(p) = self.sheet.places.get(MARKS + n) {
-            self.turned(*p, middle.map(f32::round), 0.0, WHITE);
+    /// The picture of an exit or a marker by its number among them, on whole pixels, if it is whole where `holds` is true.
+    pub fn mark(&mut self, n: usize, at: [f32; 2], anchor: [f32; 2], holds: impl Fn([f32; 2], f32) -> bool) {
+        let place = |n: usize| self.sheet.places.get(MARKS + n).copied().filter(|p| p.w > 0);
+        // One whose picture is missing has that of an exit, as on the full map.
+        let Some(p) = place(n).or_else(|| place(0)) else { return };
+        let (w, h, by) = (p.w as f32, p.h as f32, corner(&p, anchor));
+        let to = Rect { x: at[0].round() + by[0], y: at[1].round() + by[1], w, h };
+        // An exit fills no corner of its picture.
+        let whole = if n < EXITS.len() { holds(at, w / 2.0) } else { to.corners().iter().all(|c| holds(*c, 0.0)) };
+        if whole {
+            self.put(p, [0.0, 0.0, w, h], to.corners(), WHITE);
         }
     }
 
@@ -521,6 +544,40 @@ mod tests {
     use super::*;
 
     #[test]
+    fn a_marker_stands_on_its_anchor_on_whole_pixels() {
+        let place = |w, h| Place { w, h, ..Default::default() };
+        // The home point and a sign of the old addon, with its numbers. A share has four digits in the pack.
+        assert_eq!(corner(&place(24, 43), [0.5, 0.7907]), [-12.0, -34.0]);
+        assert_eq!(corner(&place(39, 39), [0.5; 2]), [-19.0, -19.0]);
+        for size in 1..=96_u8 {
+            for at in 0..=size {
+                let share = (f32::from(at) / f32::from(size) * 1e4).round() / 1e4;
+                assert_eq!(corner(&place(size.into(), size.into()), [share; 2]), [-f32::from(at); 2], "{at} of {size}");
+            }
+        }
+
+        let sheet = |places: Vec<Place>| Sheet { tex: Tex::Sheet, size: [64.0; 2], places };
+        let mut places = vec![place(0, 0); MARKS];
+        places.extend([place(20, 20), place(20, 20), place(33, 43), place(0, 0)]);
+        let sheet = sheet(places);
+        let mut list = DrawList::default();
+        let clip = Rect { x: 0.0, y: 0.0, w: 200.0, h: 200.0 };
+        let mut p = Pictures { list: &mut list, clip, sheet: &sheet };
+        let in_view = |at: [f32; 2], half: f32| at.iter().all(|v| *v >= half && *v <= 100.0 - half);
+        p.mark(2, [50.4, 60.6], [12.0 / 33.0, 34.0 / 43.0], in_view);
+        let corners = |list: &DrawList| (list.vertices[0].x, list.vertices[0].y, list.vertices.len());
+        assert_eq!(corners(&list), (38.0, 27.0, 6));
+        let mut p = Pictures { list: &mut list, clip, sheet: &sheet };
+        // Its number, on the right, would be cut.
+        p.mark(2, [80.0, 60.0], [12.0 / 33.0, 34.0 / 43.0], in_view);
+        assert_eq!(p.list.vertices.len(), 6);
+        // One without a picture has that of an exit.
+        p.list.vertices.clear();
+        p.mark(3, [50.0, 50.0], [0.5, 1.0], in_view);
+        assert_eq!(corners(&list), (40.0, 30.0, 6));
+    }
+
+    #[test]
     fn the_request_has_the_order_of_the_numbers() {
         for (n, (icon, ..)) in Icon::ALL.iter().enumerate() {
             assert_eq!(*icon as usize, n);
@@ -528,7 +585,7 @@ mod tests {
         let skin = Skin::paper();
         let items = items(&skin, 1.0, &[]);
         let text = |n: usize| match &items[n] {
-            Art::Text { text, .. } | Art::Icon { name: text, .. } => text.as_str(),
+            Art::Text { text, .. } | Art::Icon { name: text, .. } | Art::Marker { name: text, .. } => text.as_str(),
         };
         assert_eq!([text(DAY), text(MOON), text(WEATHER + 19)], ["day-fire", "moon-0", "weather-gloom-strong"]);
         assert_eq!([text(COLUMNS), text(ROWS + 14), text(CLOCK + 10), text(DIGITS + 7)], ["(A-", "15)", ":", "7"]);
@@ -538,7 +595,8 @@ mod tests {
         }
         assert_eq!([NOTES, ENTRIES].map(|n| text(n + Word::NoMap as usize)), ["No map yet"; 2]);
         assert_eq!([text(letter('A')), text(letter('~')), text(letter('\u{e4}'))], ["A", "~", "?"]);
-        assert_eq!(items.len(), MARKS);
+        assert_eq!(items.len(), MARKS + EXITS.len());
+        assert_eq!([0, 1].map(|n| text(MARKS + n)), EXITS);
         for (_, word) in Word::ALL {
             assert_eq!(text(ENTRIES + word as usize), skin.word(word));
         }

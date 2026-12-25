@@ -748,8 +748,8 @@ impl Core {
         if let Some(data) = self.names.data_of(id) {
             self.marks.see(id, data, &self.index);
         }
-        let (dot, mark) = (self.skin.sizes.dots * layout.scale, self.skin.sizes.markers * layout.scale);
-        self.marks.draw(&mut picture, &view, id, layers, |at| layout.holds(at, mark / 2.0));
+        let dot = self.skin.sizes.dots * layout.scale;
+        self.marks.draw(&mut picture, &view, id, layers, |at, half| layout.holds(at, half));
         let scene = Scene { view: &view, id, map, layers, target: now.target, height: now.at.height };
         self.dots.draw(&mut picture, &scene, |at| layout.holds(at, dot / 2.0));
         picture.icon(Icon::Arrow, view.middle, arrow, WHITE);

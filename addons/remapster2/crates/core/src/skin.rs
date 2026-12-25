@@ -401,6 +401,9 @@ mod tests {
         // Whatever class a picture uses must be one the skin gives a colour, or it would come out black.
         for file in std::fs::read_dir(concat!(env!("CARGO_MANIFEST_DIR"), "/../../data/skins/paper/icons")).unwrap() {
             let file = file.unwrap().path();
+            if file.extension().is_some_and(|e| e == "png") {
+                continue; // a marker: its colours are its own
+            }
             let svg = std::fs::read_to_string(&file).unwrap();
             let classes: Vec<_> =
                 svg.split("class=\"").skip(1).flat_map(|s| s.split('"').next().unwrap().split(' ')).collect();

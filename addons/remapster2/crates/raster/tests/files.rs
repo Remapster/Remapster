@@ -650,6 +650,82 @@ fn a_new_skin_comes_with_its_own_pictures() {
     assert!(now == drawn(&mut fresh.worker));
 }
 
+/// The picture of a marker: that of the skin if it is good, else that of the skin that we ship.
+#[test]
+fn a_marker_has_an_svg_or_a_png_and_a_bad_one_is_told_once() {
+    let png = |side: u32, extra: usize| {
+        let mut file = Vec::new();
+        let mut encoder = png::Encoder::new(&mut file, side, side);
+        encoder.set_color(png::ColorType::Rgba);
+        encoder.write_header().unwrap().write_image_data(&vec![255; (side * side * 4) as usize]).unwrap();
+        file.resize(file.len() + extra, 0);
+        file
+    };
+    let here = Here::new("marker");
+    // A copy of the skin from before there were such pictures, with one that nobody needs any more.
+    here.write("data/skins/moss/skin.toml", "");
+    here.write("data/skins/moss/icons/crystal.svg", "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9'/>");
+    here.write(OWN, "skin = \"moss\"\n");
+    let mut run = here.start();
+    assert_eq!(run.go().1, [""; 0]);
+    // The sizes that this name and an unknown one have, and what is said.
+    let mut version = 0;
+    let mut drawn = |run: &mut Run, name: &str| {
+        version += 1;
+        let marker = |name: &str| rm_core::work::Art::Marker { name: name.into(), size: 20, whole: false };
+        let items = vec![marker(name)];
+        run.wanted.art = Arc::new(rm_core::work::ArtRequest { version, items, ..Default::default() });
+        let (mut size, mut said) = (None, Vec::new());
+        for _ in 0..12 {
+            match run.worker.step(&run.wanted, &mut Vec::new) {
+                Some(Done::Art { places, .. }) => size = Some((places[0].w, places[0].h)),
+                Some(Done::Say(line)) => said.push(line),
+                _ => {}
+            }
+        }
+        (size.unwrap(), said)
+    };
+    let (pin, sign, none) = ((24, 43), (39, 39), Vec::<String>::new());
+    assert_eq!(drawn(&mut run, "homepoint"), (pin, none.clone()));
+    assert_eq!(drawn(&mut run, "itemshop"), (sign, none.clone()));
+
+    let own = here.0.join("data/skins/moss/icons/homepoint.png");
+    fs::write(&own, png(30, 0)).unwrap();
+    run.takes(&[]);
+    assert_eq!(drawn(&mut run, "homepoint"), ((30, 30), none.clone()));
+    // Too many pixels, too many bytes, half a file: the last good one stays, as with an SVG.
+    let half = &png(31, 0)[..60];
+    for (bad, why) in [(&png(97, 0)[..], "97 by 97"), (&png(9, 70_000), "more than 64 KB"), (half, "has to be a PNG")] {
+        fs::write(&own, bad).unwrap();
+        run.refuses(&["skins/moss/icons/homepoint.png", why]);
+        assert_eq!(drawn(&mut run, "homepoint"), ((30, 30), none.clone()));
+    }
+    let mut fresh = here.start();
+    let (_, said) = fresh.go();
+    assert!(said.len() == 1 && said[0].starts_with("skins/moss/icons/homepoint.png: "), "{said:?}");
+    assert_eq!(drawn(&mut fresh, "homepoint"), (pin, none.clone()), "that of paper");
+    // An SVG counts before a PNG.
+    here.write("data/skins/moss/icons/homepoint.svg", "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9'/>");
+    fresh.go();
+    assert_eq!(drawn(&mut fresh, "homepoint"), ((20, 20), none.clone()));
+
+    // Those that we ship: one line for one that is not there, and one for one that is damaged.
+    fs::remove_file(here.0.join("data/skins/paper/icons/outpost.png")).unwrap();
+    fresh.go();
+    let (size, said) = drawn(&mut fresh, "outpost");
+    assert!(size == (0, 0) && said.len() == 1 && said[0].contains("outpost.png"), "{said:?}");
+    assert_eq!(drawn(&mut fresh, "outpost"), ((0, 0), none.clone()));
+    fs::write(here.0.join("data/skins/paper/icons/bcnm.png"), half).unwrap();
+    let mut fresh = here.start();
+    let (_, said) = fresh.go();
+    assert!(said.iter().filter(|s| s.contains("paper/icons/bcnm.png")).count() == 1, "{said:?}");
+    assert_eq!(drawn(&mut fresh, "bcnm"), ((0, 0), none));
+    // What is not a marker has a size that the skin says, so it stays an SVG.
+    fs::write(here.0.join("data/skins/moss/icons/gear.png"), png(30, 0)).unwrap();
+    let (_, said) = fresh.go();
+    assert!(said.len() == 1 && said[0].contains("gear.png: This picture has to be an SVG."), "{said:?}");
+}
+
 /// Names that Windows keeps for itself in every folder.
 #[test]
 fn a_character_can_have_the_name_of_a_device() {

@@ -30,6 +30,9 @@ pub struct TileKey {
 pub enum Art {
     /// `icons/<name>.svg`, drawn `size` pixels wide and high.
     Icon { name: String, size: u32 },
+    /// The picture of a marker: `icons/<name>.svg`, drawn as an icon is, or `icons/<name>.png`, pixel for pixel. A large PNG is
+    /// drawn at half its size, unless `whole`.
+    Marker { name: String, size: u32, whole: bool },
     /// One line of text, `size` pixels high (font size). `style` is SVG attributes, such as `font-weight="600"`.
     Text { text: String, size: f32, style: String },
 }
