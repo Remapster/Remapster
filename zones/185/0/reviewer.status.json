@@ -1,0 +1,91 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-25",
+     "reviewed": {
+      "decor.svg": "f46f58efda9845fe4421131a204ce61e58456faa",
+      "drawing.svg": "9db920ad85d09f9c7c7c910518d65be2ab85402b",
+      "labels.json": "48b6ce6c94b8231a5482f6546b96975f20c24ed9",
+      "map.svg": "d3e735f6e234435ef316703667a05ca378095b35"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "D-8/d3",
+       "severity": "low",
+       "category": "missing",
+       "title": "The upper landing of the stairwell runs into the lower hall without a line"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "F-10/d2",
+       "severity": "low",
+       "category": "design",
+       "title": "Behind the closed gates the dashed sides are darker than the solid ones"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-25",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "ae5bd6f49c2148b3bc6f77d959d1fec082f3c57b",
+      "frame.json": "594de7ebfcd69aad1658008437f6e8915118fb86",
+      "walkable.geojson": "3f31700a8e199b025549788457b89fc8c2bff01f"
+     },
+     "cartographer": {
+      "edges.geojson": "a64698b13da8405165b7b0e9fb3104036a853319",
+      "features.geojson": "ae5bd6f49c2148b3bc6f77d959d1fec082f3c57b",
+      "frame.json": "594de7ebfcd69aad1658008437f6e8915118fb86",
+      "trim.json": "459c4d573ea8cc4fee37d1283a372bf8afd8af94",
+      "walkable.geojson": "3f31700a8e199b025549788457b89fc8c2bff01f"
+     },
+     "decorator": {
+      "drawing.svg": "9db920ad85d09f9c7c7c910518d65be2ab85402b",
+      "edges.geojson": "a64698b13da8405165b7b0e9fb3104036a853319",
+      "features.geojson": "ae5bd6f49c2148b3bc6f77d959d1fec082f3c57b",
+      "frame.json": "594de7ebfcd69aad1658008437f6e8915118fb86",
+      "trim.json": "459c4d573ea8cc4fee37d1283a372bf8afd8af94",
+      "walkable.geojson": "3f31700a8e199b025549788457b89fc8c2bff01f"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-25",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-25",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
