@@ -23,6 +23,7 @@ import shapely
 from lxml import etree
 from shapely.geometry import box
 
+from . import alternate
 from . import title as T
 from .bundle import Bundle
 
@@ -104,6 +105,7 @@ def read(bundle):
 def build(bundle, repo='.', dry=False):
     """compass.json of a map with a drawing, by what is on the map and where its title stands. Returns the line that says what it
     did, None for a map without a drawing."""
+    alternate.ready(bundle)
     if not os.path.exists(os.path.join(bundle.zone, 'drawing.svg')):
         return None
     hand = (read(bundle) or {'by_hand': {}})['by_hand']

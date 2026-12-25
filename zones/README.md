@@ -11,7 +11,7 @@ zones/<zone>/                zone-wide files (npcs.json, icons.json: names reser
   seen.json                  what the old addon's debug mode saw in the game
   floors.json                the floor boxes made by hand
   zone.json                  the zone's maps: the game's id, the level, name, Remapster's number and picture, or none; and the
-                             editors' marks, "same_as", "part_of", "empty" (SPEC 32; `mg zones` writes it and keeps what they wrote).
+                             editors' marks, "same_as", "part_of", "empty", "alternate_of" (SPEC 32, 46; `mg zones` writes it and keeps what they wrote).
                              "level" is the storey a map lies on, 0 the lowest. To correct one: `mg levels 9/2 --set 2`, or type the
                              number and "level_by_hand": true, which no tool changes. Then `mg levels 9` numbers the zone's other maps
                              to fit and names the maps that need `mg title` and `mg compose` (SPEC 43)
@@ -39,6 +39,10 @@ zones/<zone>/<id>/           per-map files; <id> is the number the game gives th
   edges.geojson              outline and inner edges
   features.geojson           doors, zone lines, lifts, the rooms' boxes, markers
   drawing.svg                the cartographer's drawing: 2048 px, pieces grouped by area (SPEC 25; older maps 512, by layer)
+  alternate.patch            of an alternate, a map marked "alternate_of" in zone.json: how its drawing.svg and decor.svg differ from
+                             the original's. Those two are built from it (`mg build`) and not in git. After an edit in them:
+                             `mg patch <map>`, then commit the patch (SPEC 46)
+  .gitignore                 of an alternate: names the built files
   labels.json                the decorator's labels (ornament entries; in px when it says "units": "px")
   ornaments.json             the map's labels and ornaments (docs/ornaments/format.md), for a map that has the file or settings.json
   title.json                 the map's title: texts, size and place as `mg title` found them, and `by_hand`, which is the

@@ -60,6 +60,7 @@ import os
 import subprocess
 import time
 
+from . import alternate
 from .imgio import json_text
 
 ROLES = ('surveyor', 'cartographer', 'decorator')
@@ -281,8 +282,8 @@ def on_main(bundle, ref=MAIN):
 
 def pending(bundle):
     """{role: [outputs]} that wait for the editor, who approves by merging the map's pull request: those that are not the
-    files on origin/master, deleted ones too, unless the role's last approval by hand (`approve`) holds them all. Also
-    `compose`: map.svg, which people draw in."""
+    files on origin/master, deleted ones too, unless the role's last approval by hand (`approve`) holds them all. Of an
+    alternate it is the patch, as git has no drawing or decor of it. Also `compose`: map.svg, which people draw in."""
     from .sandbox import ROLES as R
     out, main = {}, on_main(bundle) if os.path.isdir(bundle.zone) else {}
     for role in ROLES:
@@ -290,7 +291,10 @@ def pending(bundle):
         apps = status(bundle, role).get('approvals', [])
         if now and apps and not _diff(_current(apps[-1].get('outputs', {}), R[role].made), now):
             continue
-        was = _current(main, R[role].made)
+        made = R[role].made
+        if alternate.PATCH in main or alternate.is_one(bundle):
+            made = [alternate.PATCH if n in alternate.FILES else n for n in made]
+        now, was = blobs(bundle, made), _current(main, made)
         left = sorted(k for k in set(now) | set(was) if now.get(k) != was.get(k))
         if left:
             out[role] = left
@@ -328,7 +332,7 @@ def approve(bundle, role, by, what=None, pr=None):
     ins, outs = blobs(bundle, R[role].reads), blobs(bundle, R[role].made)
     if not outs:
         raise SystemExit(f'{bundle.map}: the {role} has no outputs in {bundle.zone} to approve')
-    dirty = _git(bundle, 'status', '--porcelain', '--', *sorted(set(ins) | set(outs)))
+    dirty = _git(bundle, 'status', '--porcelain', '--', *sorted({*ins, *outs, alternate.PATCH}))
     if dirty:
         raise SystemExit(f'approve: commit these first, an approval records what is in git:\n{dirty}')
     app = {'by': by, 'at': today(), 'commit': _git(bundle, 'rev-parse', '--short', 'HEAD'), 'inputs': ins,

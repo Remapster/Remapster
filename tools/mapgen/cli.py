@@ -113,6 +113,10 @@ def run_all(map_key, client, told=False):
         t0 = time.time()
         if told:
             SN.put(bundle, setup={**(SN.load(bundle).get('setup') or {}), 'at': part, 'since': SN.stamp(t0), 'parts': took})
+        if part == 'brief':                       # which lists where an alternate differs
+            from . import alternate
+            for line in alternate.setup(bundle, client):
+                print(line)
         for stage in stages:
             result = run_stage(stage, bundle, client)
         took[part] = round(time.time() - t0, 1)
@@ -335,6 +339,9 @@ def main(argv=None):
     if argv[:1] == ['cut']:
         from . import zonecut
         return zonecut.main(argv[1:])
+    if argv[:1] in (['build'], ['patch']):
+        from . import alternate
+        return alternate.main(argv)
     if argv[:1] == ['title']:
         from . import title
         return title.main(argv[1:])
@@ -370,8 +377,8 @@ def main(argv=None):
                                                 'agent-out',
                                                 'gallery', 'extract', 'drawsheet', 'picture', 'feedback', 'stale', 'workdir',
                                                 'archive', 'doctor', 'config', 'stop', 'fresh', 'review', 'next', 'accept', 'reruns', 'advance', 'run', 'wait', 'timings', 'decide', 'findings', 'view', 'tone', 'filters', 'ui',
-                                                'trim', 'zones', 'cut', 'move-names', 'new-terms', 'artifacts', 'compose-addon'],
-                   help='extract: see `extract -h` (SPEC 16); view: see `view -h`; tone: see `tone -h`; filters: see `filters -h`; ui: see `ui -h`; compose-addon: see `compose-addon -h`; trim: see `trim -h` (the '
+                                                'trim', 'zones', 'cut', 'move-names', 'new-terms', 'artifacts', 'compose-addon', 'build', 'patch'],
+                   help='extract: see `extract -h` (SPEC 16); view: see `view -h`; tone: see `tone -h`; filters: see `filters -h`; ui: see `ui -h`; compose-addon: see `compose-addon -h`; build, patch: an alternate\'s files, see `build -h`; trim: see `trim -h` (the '
                    'surveyor\'s schema-checked trim.json edits)')
     p.add_argument('maps', nargs='*', help='feedback: optionally `approve`, `pending` or `add` first; a map: <zone> (its one map) or <zone>/<the game\'s number>; <zone>_<n> is the map with Remapster number n (regress: '
                    f'default {",".join(REGRESS)})')
@@ -451,7 +458,7 @@ def main(argv=None):
             return zone_main(a, p)
     if a.stage != 'gallery':                      # each map by its one name; what is no key (`add`, F012) stays
         named = a.maps[:1] if a.stage in ('drawsheet', 'accept') else a.maps
-        a.maps = [zonefile.told(m) if zonefile.is_key(m) else m for m in named] + a.maps[len(named):]
+        a.maps = [zonefile.told(m, build=a.stage not in ('stop', 'workdir')) if zonefile.is_key(m) else m for m in named] + a.maps[len(named):]
         if a.stage in ('run', 'wait', 'next', 'setup', 'fresh', 'review'):        # before anything is made for it
             for m in a.maps:
                 why = zonefile.no_such(m) if zonefile.is_key(m) else None

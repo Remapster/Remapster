@@ -147,7 +147,7 @@ A trim in `trim.json` may change how, in its optional `tracing` object; the defa
 
 ## Where things go
 
-- **Committed**, in `zones/<zone>/<id>/` ([`zones/README.md`](../../zones/README.md)): the data files, `trim.json`, `drawing.svg`, `decor.svg`, `labels.json`, `map.svg`, `renders/map.webp`, `<role>.feedback.json` (the editors'), `<role>.status.json`, `findings.json`, `reports/<role>.md`. Also the `generated` section of `zones/<zone>/<id>/ornaments.json`, and per-map settings in `zones/<zone>/<id>/settings.json` (`params`, and `hidden`: ids `compose` hides).
+- **Committed**, in `zones/<zone>/<id>/` ([`zones/README.md`](../../zones/README.md)): the data files, `trim.json`, `drawing.svg`, `decor.svg`, `labels.json`, `map.svg`, `renders/map.webp`, `<role>.feedback.json` (the editors'), `<role>.status.json`, `findings.json`, `reports/<role>.md`. An alternate has `alternate.patch` in place of `drawing.svg` and `decor.svg` ([SPEC 46](../../docs/mapgen/SPEC.md)). Also the `generated` section of `zones/<zone>/<id>/ornaments.json`, and per-map settings in `zones/<zone>/<id>/settings.json` (`params`, and `hidden`: ids `compose` hides).
 - **`<cache>`**, rebuilt from the DATs: texture maps, game map, collision, bake, heights, renders and the replay of `trim.json` (`extract/`).
 - **`<run>`**: the sandboxes, `run.json`, `sessions/`, `brief.md`, `check/`, `review/`, `pr/`, `maps/`.
 
