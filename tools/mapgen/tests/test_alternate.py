@@ -703,6 +703,9 @@ class Records(Alternate):
         self.assertFalse(archive.merged(self.b))
         self.git('update-ref', 'refs/remotes/origin/master', 'HEAD')
         self.assertTrue(archive.merged(self.b))
+        self.git('update-ref', 'refs/remotes/origin/master', 'HEAD~1')
+        self.assertFalse(archive.merged(self.b))
+        self.git('update-ref', 'refs/remotes/origin/master', 'HEAD')
         self.edit()                               # the next run's drawing, not merged
         AL.ready(self.b)
         self.assertFalse(archive.merged(self.b))
@@ -745,6 +748,24 @@ class Records(Alternate):
 
 
 class Changes(Alternate):
+    def test_a_filled_hole_and_a_turned_symbol(self):
+        """Neither has a line or a box that the original lacks."""
+        hole = 'M2000,1500 L1500,1500 L1500,2000 L2000,2000 Z'
+        ring = f'<path id="floor-2" class="rm-f-floor_built" fill-rule="evenodd" d="M1400,1400 L2040,1400 L2040,2040 L1400,2040 Z {hole}"/>'
+        rock = '<use id="rock" href="#rm-rock" data-layer="decorations" x="500.3" y="600" width="40.7" height="40.7"{}/>'
+        self.write(self.of, 'drawing.svg', DRAWING.replace('</g>', ring + '</g>'))
+        self.write(self.of, 'decor.svg', DECOR.replace('</g>', rock.format('') + '</g>'))
+        self.commit('a hole and a rock')
+        self.git('update-ref', 'refs/remotes/origin/master', 'HEAD')
+        self.start()
+        self.assertEqual(D.changes(self.b)[0], [])
+        drawing, decor = self.read('drawing.svg'), self.read('decor.svg')
+        self.write(self.b, 'drawing.svg', drawing.replace('</g>', f'<path id="floor-3" class="rm-f-floor_built" d="{hole}"/></g>'))
+        for turn in ('translate(1041.3,0) scale(-1,1)', 'rotate(90,520.65,620.35)'):
+            self.write(self.b, 'decor.svg', decor.replace('id="rock"', f'id="rock" transform="{turn}"'))
+            AL.ready(self.b)
+            self.assertEqual([(f['what'], f['id']) for f in D.changes(self.b)[0]], [('new', 'floor-3'), ('changed', 'rock')], turn)
+
     def test_rocks_that_close_a_way(self):
         """Seen as plants, on floor that both maps have: the way is new where the other map's rocks were."""
         x, y = np.meshgrid(np.arange(0, 60.), np.arange(0, 60.))

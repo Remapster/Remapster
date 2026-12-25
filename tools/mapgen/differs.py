@@ -245,23 +245,26 @@ def _ink(x):
 
 
 def _look(x):
-    """How an element is drawn, but for its shape and its name."""
-    return x.layer, tuple(sorted((k, v) for k, v in x.el.attrib.items() if k not in svgq.SHAPE and k != 'id'))
+    """How an element is drawn, but for its shape and its name. A symbol's shape is only its box, so how it is turned counts."""
+    shape = svgq.SHAPE - {'transform'} if x.tag == 'use' else svgq.SHAPE
+    return x.layer, tuple(sorted((k, v) for k, v in x.el.attrib.items() if k not in shape and k != 'id'))
 
 
 def _inks(items):
-    """{look: all that is drawn so}."""
+    """{look: (all lines, all areas) drawn so}."""
     out = collections.defaultdict(list)
     for x in items:
-        out[_look(x)].append(_ink(x))
-    return {k: shapely.union_all(v).buffer(STILL) for k, v in out.items()}
+        out[_look(x)].append((_ink(x), x.area))
+    return {k: [shapely.union_all(g).buffer(STILL) for g in zip(*v)] for k, v in out.items()}
 
 
 def _moved(a, b, was, now):
     """What of an element (svgq's Item before and after, None: not there) the other drawing does not have, by `_inks`. By place, not
     by id: a wall cut in two at a gate is new at the gate alone."""
-    part = shapely.union_all([_ink(x).difference(there.get(_look(x), shapely.Point())) for x, there in ((a, now), (b, was)) if x is not None])
-    same = a is not None and b is not None and _look(a) == _look(b) and _ink(a).equals(_ink(b))
+    none = shapely.Point(), shapely.Point()
+    part = shapely.union_all([mine.difference(other) for x, there in ((a, now), (b, was)) if x is not None
+                              for mine, other in zip((_ink(x), x.area), there.get(_look(x), none))])
+    same = a is not None and b is not None and _look(a) == _look(b) and _ink(a).equals_exact(_ink(b), .01, normalize=True)
     return _ink(b) if same else part              # the same: only its group is another
 
 

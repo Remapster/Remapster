@@ -391,14 +391,14 @@ def runs(repo='.', asides=False):
 
 def merged(bundle, ref=MAIN):
     """True when every role's outputs in the run's sandboxes (`out/`) are, byte for byte, the files at `ref` in the map's
-    zones/ folder: the run's map pull request has merged. The decorator's must all be there, but for an
-    alternate, where it may have had nothing to do; a role that did not run in this run has none."""
+    zones/ folder: the run's map pull request has merged. The decorator's must all be there. On an
+    alternate it may have had nothing to do: then the map's folder must have the patch that is at `ref`. A role that did not run in this run has none."""
     from .notes import ROLES as AGENTS
     from . import alternate as AL
     from .sandbox import ROLES, folder_of, git_blob
-    built = AL.merged(bundle, ref)                # an alternate has these in its patch
+    built = AL.gives(bundle, ref)                # an alternate has these in its patch
     files = [(r, n, os.path.join(folder_of(bundle, r), 'out', n)) for r in AGENTS for n in ROLES[r].outputs]
-    if not built and not all(os.path.exists(p) for r, _, p in files if r == 'decorator'):
+    if not all(os.path.exists(p) for r, _, p in files if r == 'decorator') and not (built and built == AL.gives(bundle)):
         return False
     rel = os.path.relpath(bundle.zone, bundle.repo).replace(os.sep, '/')
     for _, n, p in files:
