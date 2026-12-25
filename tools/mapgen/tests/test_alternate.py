@@ -14,7 +14,7 @@ from unittest import mock
 
 from tools.mapgen import (advance as A, alternate as AL, archive, brief, differs as D, notes as N, ops, osys, prtext, reach, sandbox, svgpatch as P,
                           zonefile as Z)
-from tools.mapgen.bundle import Bundle
+from tools.mapgen.bundle import Bundle, work_root
 from tools.mapgen.imgio import json_text
 from tools.mapgen.tests import test_run as TR
 from tools.mapgen.tests import test_sandbox as TS
@@ -241,7 +241,7 @@ class Edits(Alternate):
         Z.told('900', b.repo, said.append)                             # what every command does with a key
         self.assertEqual(said, ['900/0: built drawing.svg, decor.svg from alternate.patch and 901/0'])
         self.assertEqual(self.files(b), self.files())
-        self.assertEqual(self.git('-C', b.repo, 'status', '--porcelain'), '')
+        self.assertEqual(self.git('-C', b.repo, 'status', '--porcelain', '--', 'zones'), '')
 
     def test_a_pull_over_an_edited_file(self):
         """Another computer's patch comes in while the file here has an edit nobody put into the patch."""
@@ -397,6 +397,28 @@ class Edits(Alternate):
         self.assertIn('L899,80', self.read('drawing.svg'))
         self.assertIn('+L899,80', self.read(AL.PATCH))
 
+    def test_two_setups_at_once(self):
+        """The second is done, and an editor at work, before the first writes: it writes nothing."""
+        for name in (AL.PATCH, AL.IGNORE, AL.BUILT, *AL.FILES):
+            os.remove(os.path.join(self.b.zone, name))
+        shows = AL._shows_all
+
+        def slow(*a):
+            with mock.patch('tools.mapgen.alternate._shows_all', shows):
+                self.start()
+            self.edit()
+            AL.ready(self.b)
+            return shows(*a)
+        with mock.patch('tools.mapgen.alternate._shows_all', side_effect=slow), self.assertRaisesRegex(SystemExit, 'another setup'):
+            self.start()
+        self.assertIn('L888,80', self.read('drawing.svg'))
+        self.assertIn('+L888,80', self.read(AL.PATCH))
+        self.assertEqual(AL.ready(self.b), [])
+
+    def test_the_lock_is_the_same_for_every_shell(self):
+        with AL._lock(self.b):
+            self.assertEqual(len(glob.glob(os.path.join(work_root(self.root), 'alternate-*.lock'))), 1)
+
     def test_a_patch_pulled_while_mg_reads(self):
         self.edit()
         make = AL._text
@@ -516,6 +538,14 @@ class Edits(Alternate):
         os.remove(os.path.join(self.b.zone, 'drawing.svg'))
         AL.ready(self.b)
         self.assertEqual(self.files(), before)
+
+    def test_a_fresh_run_killed_after_its_deletions(self):
+        self.commit('the alternate')
+        with mock.patch('tools.mapgen.ops.H.mark_fresh', side_effect=Killed), self.assertRaises(Killed):
+            ops.fresh(self.b, 'x', self.root)
+        ops.fresh(self.b, 'x', self.root)
+        self.assertEqual(self.git('status', '--porcelain', '--', 'zones/900'), '')
+        self.assertEqual(set(self.files().values()), {None})
 
 
 class Killed(OSError):
@@ -663,6 +693,16 @@ class Records(Alternate):
         self.assertTrue(archive.merged(self.b))
         with open(os.path.join(sandbox.folder_of(self.b, 'cartographer'), 'out', 'drawing.svg'), 'w') as fh:
             fh.write(moved(DRAWING))
+        self.assertFalse(archive.merged(self.b))
+
+    def test_a_run_without_a_decorator_is_archived(self):
+        self.start()
+        self.commit('the alternate')
+        self.assertFalse(archive.merged(self.b))
+        self.git('update-ref', 'refs/remotes/origin/master', 'HEAD')
+        self.assertTrue(archive.merged(self.b))
+        self.edit()                               # the next run's drawing, not merged
+        AL.ready(self.b)
         self.assertFalse(archive.merged(self.b))
 
     def test_a_marked_map_with_a_drawing_of_its_own(self):
