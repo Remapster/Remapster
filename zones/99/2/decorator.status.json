@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-25",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "69c04726a407d42db01dd9bd05b28febfcd82eb3",
+    "edges.geojson": "2838a5df101f38d38075605687b5eb5e0c287a50",
+    "features.geojson": "f9bedac6cdf81efc2021a4b6c32392c883204356",
+    "frame.json": "a8444d1c2df3e818a9b3f18ac6adf69c94582581",
+    "trim.json": "f03dc3cf9794bba67190672705834d7b4d88c017",
+    "walkable.geojson": "ea8641bf8952d51a42ebd7e80a74404b4a960ab3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "idol-stand-offset",
+   "text": "The ledge of the raised stand in the idol room (ledge-t4d7e6) lies about 4 px too far east: in the texture and in 3D the stand's round end runs from about x 1114 to 1126, centred on (1120, 992), and the drawing has its east side at x 1130. Moving the ledge 4 px west would centre it on the pedestal. The line came with the original, 151/2, which may have the same offset.",
+   "applies_to": {
+    "box": [
+     1110,
+     982,
+     1134,
+     1002
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "idol-moved",
+   "text": "Place 3 of the brief: the idol dot moved from (1124, 992) to (1120, 992), where this zone's pedestal stands in the texture and in 3D. Until the ledge moves too (idol-stand-offset), the dot looks off centre, towards the open west side of the stand.",
+   "applies_to": {
+    "box": [
+     1110,
+     982,
+     1134,
+     1002
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "platforms-no-arrow",
+   "text": "Places 2 and 4: the two new platforms have no stairs, since they are smooth slopes, and no one-way arrow. In 3D each has posts and rails at its sides and an open end about 12 yalm above the floor of map 99/1, which looks made for jumping down. Nothing in the data here proves that the game lets people drop there. If an editor confirms it, each gets a rm-one-way across its open end: north at about (972, 1008) pointing south, south at about (960, 1105) pointing north.",
+   "applies_to": {
+    "box": [
+     948,
+     984,
+     984,
+     1128
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "war-machines-not-drawn",
+   "text": "Places 1, 5, 6, 7 and 8: the new objects seen in 3D are war machines with upright shields, and banners, along the edge of the ring. The game map does not draw them, they are thin at this scale and people walk past them, so nothing is drawn. The floor there is unchanged.",
+   "applies_to": {
+    "box": [
+     900,
+     984,
+     1064,
+     1108
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "69c04726a407d42db01dd9bd05b28febfcd82eb3",
+    "edges.geojson": "2838a5df101f38d38075605687b5eb5e0c287a50",
+    "features.geojson": "f9bedac6cdf81efc2021a4b6c32392c883204356",
+    "frame.json": "a8444d1c2df3e818a9b3f18ac6adf69c94582581",
+    "trim.json": "f03dc3cf9794bba67190672705834d7b4d88c017",
+    "walkable.geojson": "ea8641bf8952d51a42ebd7e80a74404b4a960ab3"
+   },
+   "outputs": {
+    "decor.svg": "3ccfdc44c8aef400bf2430e8f9bb87a2c9a60c0c",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
