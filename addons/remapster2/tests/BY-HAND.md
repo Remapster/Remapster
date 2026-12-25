@@ -60,6 +60,7 @@ It was only tested on a private test server, which has its own rules. The button
 | Look at the farthest dots. Do so with a job of level 1 to 19, one above, a Ranger or Beastmaster, and one of these two as sub job, in a town, a field and a dungeon. | They reach about to the circle and not beyond. Note the job, both levels, the zone and by how much it is wrong. Below level 20 in a field 65 yalms is a guess. |
 | The same with level sync. | The circle goes by the level that you are held to. |
 | Click on a hollow dot, walk around, then click it again. | A crosshair, which moves with the creature. It is gone after the second click. |
+| Scan, then click on the full dot of a creature near you, and click again. Do so once more with "Stop tracking when in sight" on. | A crosshair, gone after the second click. With the setting a ring instead, and the game tracks nobody. |
 | Track somebody with the game's own menu, and stop it there. | The map shows the crosshair and takes it away. |
 | Track with the game's menu, then stop it by a click on our map. | The arrow on the game's compass may stay. Note whether it does, and what the game's Wide Scan says the next time. |
 | Turn on "Stop tracking when in sight", track somebody far away and walk there. | When its own dot shows, the crosshair goes and a ring comes. When the creature is gone, so is the ring. |

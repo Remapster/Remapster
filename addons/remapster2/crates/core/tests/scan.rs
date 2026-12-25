@@ -327,6 +327,76 @@ fn tracking_that_is_older_than_the_addon_shows() {
 }
 
 #[test]
+fn a_live_dot_that_the_last_scan_found_can_be_tracked() {
+    let mut p = Player::new(true);
+    let all = [someone(1, 42.0, 20.0), someone(3, 20.0, 20.0)];
+    p.see(&all);
+    let (found, other) = (p.screen(42.0, 20.0), p.screen(20.0, 20.0));
+    p.click(found);
+    p.click(other);
+    assert_eq!(p.sent, [], "no scan has found them");
+    p.hear(Packet::Sent(Order::Scan));
+    p.results(&TWO);
+    p.see(&all);
+    p.click(other);
+    assert_eq!(p.sent, [], "the scan has not found this one");
+    p.click(found);
+    assert_eq!(p.sent, [Order::Track(1)]);
+    assert!(p.has("tracked", 42.0, 20.0));
+    p.click(found);
+    assert_eq!(p.sent, [Order::Track(1), Order::Stop]);
+    assert_eq!((p.count("tracked"), p.count("watched")), (0, 0));
+    // The scan has faded, but it was the last one.
+    for _ in 0..70 {
+        p.wait(1.0);
+        p.see(&all);
+    }
+    assert_eq!(p.count("found-npc"), 0);
+    p.click(found);
+    assert_eq!(p.sent[2..], [Order::Track(1)]);
+    p.click(found);
+    // Somebody else has that index now.
+    p.see(&[Someone { name: Name::new("Else"), ..all[0] }]);
+    p.click(found);
+    assert_eq!(p.sent.len(), 4);
+    // A new scan that does not find it, and a new zone.
+    for last in [Packet::Sent(Order::Scan), Packet::Zone] {
+        p.see(&all);
+        p.hear(last);
+        p.frames(2);
+        p.click(found);
+        assert_eq!(p.sent.len(), 4, "{last:?}");
+    }
+}
+
+#[test]
+fn a_click_in_sight_sends_nothing_when_tracking_ends_there() {
+    let mut p = Player::new(true);
+    p.g.core.act(Action::ToggleContinuity);
+    p.hear(Packet::Sent(Order::Scan));
+    p.results(&TWO);
+    // Two of the same name.
+    let twin = Someone { name: Name::new("Name1"), ..someone(3, 20.0, 20.0) };
+    p.see(&[someone(1, 42.0, 20.0), twin]);
+    let at = p.screen(42.0, 20.0);
+    p.click(at);
+    assert_eq!((p.count("watched"), p.count("tracked")), (1, 0));
+    assert!(p.has("watched", 42.0, 20.0));
+    p.click(at);
+    assert_eq!(p.count("watched"), 0);
+    p.click(at);
+    assert_eq!(p.count("watched"), 1);
+    // Whoever is out of sight is tracked as ever, and the ring stays where it is.
+    let far = p.screen(TWO[1].2, TWO[1].3);
+    assert_eq!(p.sent, []);
+    p.click(far);
+    assert_eq!((p.sent.as_slice(), p.count("watched"), p.count("tracked")), (&[Order::Track(2)][..], 1, 1));
+    p.see(&[twin]);
+    assert_eq!(p.count("watched"), 0, "gone is gone");
+    assert_eq!(p.g.wanted.keep.own.watched, None);
+}
+
+#[test]
 fn tracking_ends_when_the_game_says_so() {
     for end in [Packet::Lost(1), Packet::Zone, Packet::Sent(Order::Stop)] {
         let mut p = Player::new(false);

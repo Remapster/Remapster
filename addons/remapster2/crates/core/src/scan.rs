@@ -156,6 +156,8 @@ pub struct Sight<'a> {
     pub half: f32,
     /// The player is on this map, so dots show.
     pub here: bool,
+    /// Tracking ends in sight, so it does not begin there either.
+    pub ends: bool,
 }
 
 impl Scan {
@@ -305,8 +307,8 @@ impl Scan {
             self.leave();
         }
         if self.last.is_some() && self.strength(clock) <= 0.0 {
+            // Those whom it has found stay known: their live dots can still be clicked.
             self.last = None;
-            self.found.clear();
         }
     }
 
@@ -351,8 +353,8 @@ impl Scan {
         p.arc(middle, radius, width, [0.0, TAU], faint(color, strength), mask);
     }
 
-    /// Everybody whom the last scan has found, but for those who show anyway. `holds`: whether a dot whose middle is here shows.
-    /// `to`: where the buttons go. Gives the nearest to the mouse.
+    /// Everybody whom the last scan has found. Those with a live dot only get their button on it. `holds`: whether a dot whose
+    /// middle is here shows. `to`: where the buttons go. Gives the nearest to the mouse.
     pub fn draw_found(
         &self,
         p: &mut Pictures,
@@ -361,25 +363,26 @@ impl Scan {
         mouse: Option<[f32; 2]>,
         mut to: Option<&mut Vec<Button>>,
     ) -> Option<Tip> {
-        let last = self.last.as_ref().filter(|l| l.map == s.scene.id)?;
+        let last = self.last.as_ref().filter(|l| l.map == s.scene.id);
         let (look, mut tip) = (faint(WHITE, self.strength(s.clock)), None);
         let tracked = self.track.as_ref().map(|t| t.index);
         for one in &self.found {
-            if !s.scene.layers.has(layer(one.kind))
-                || tracked == Some(one.index)
-                || s.live(one.index, &one.name).is_some()
-            {
+            if tracked == Some(one.index) {
                 continue;
             }
-            let Some(at) = s.scene.map.place(place(last, one)).map(|at| s.scene.view.place(at)) else { continue };
-            if !holds(at) {
-                continue;
+            let live = s.live(one.index, &one.name);
+            let scanned = || {
+                let last = last.filter(|_| s.scene.layers.has(layer(one.kind)))?;
+                Some((one.name, s.scene.view.place(s.scene.map.place(place(last, one))?)))
+            };
+            let Some((name, at)) = live.or_else(scanned).filter(|(_, at)| holds(*at)) else { continue };
+            if live.is_none() {
+                p.icon(icon(one.kind), at, 0.0, look);
             }
-            p.icon(icon(one.kind), at, 0.0, look);
             if let Some(to) = &mut to {
-                to.push(s.button(one.index, at));
+                to.push(s.button(one.index, at, live.is_some()));
             }
-            s.point(mouse, Tip { at, name: one.name, level: one.level }, &mut tip);
+            s.point(mouse, Tip { at, name, level: one.level }, &mut tip);
         }
         tip
     }
@@ -423,7 +426,7 @@ impl Scan {
         if up.abs() > HEIGHT {
             p.floor(up, p.size(Icon::Tracked), at);
         }
-        to.into_iter().for_each(|to| to.push(s.button(track.index, at)));
+        to.into_iter().for_each(|to| to.push(s.button(track.index, at, false)));
         let mut tip = None;
         s.point(mouse, Tip { at, name: track.name, level: track.level }, &mut tip);
         tip
@@ -444,8 +447,9 @@ impl Sight<'_> {
     }
 
     /// A little larger than what shows, as that is small.
-    fn button(&self, index: u16, at: [f32; 2]) -> Button {
-        Button { does: Action::Track(index), area: Area { middle: at, half: [1.5 * self.half; 2], round: true } }
+    fn button(&self, index: u16, at: [f32; 2], live: bool) -> Button {
+        let does = if live && self.ends { Action::Ring(index) } else { Action::Track(index) };
+        Button { does, area: Area { middle: at, half: [1.5 * self.half; 2], round: true } }
     }
 
     /// Takes the one that is nearer to the mouse.
@@ -569,7 +573,7 @@ mod tests {
         scan.after(109.0, Some(9));
         assert_eq!(scan.found.len(), 2);
         scan.after(110.0, None);
-        assert!(scan.found.is_empty() && scan.last.is_none());
+        assert!(scan.found.len() == 2 && scan.last.is_none(), "known for their live dots");
     }
 
     #[test]

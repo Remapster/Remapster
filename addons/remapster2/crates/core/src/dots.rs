@@ -153,6 +153,12 @@ impl Dots {
         self.followed = Some(one);
     }
 
+    /// The one with this index gets the ring as in `follow`, or loses it.
+    pub fn ring(&mut self, index: u16) {
+        let one = self.find(index, &Name::default()).map(|d| (d.index, d.name));
+        self.followed = one.filter(|one| self.followed != Some(*one));
+    }
+
     /// Before each frame, `passed` seconds after the last one.
     pub fn after(&mut self, passed: f32, now: &Snapshot) {
         self.age += passed;

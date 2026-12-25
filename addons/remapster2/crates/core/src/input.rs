@@ -94,7 +94,7 @@ impl Hits {
     fn button(&self, at: [f32; 2]) -> Option<Action> {
         let all = if self.menu.is_some() { &self.choices } else { &self.buttons };
         let under = || all.iter().rev().filter(|b| b.area.has(at));
-        let found = |b: &&Button| matches!(b.does, Action::Track(_));
+        let found = |b: &&Button| matches!(b.does, Action::Track(_) | Action::Ring(_));
         let far = |b: &&Button| (b.area.middle[0] - at[0]).hypot(b.area.middle[1] - at[1]);
         let top = under().next()?;
         let nearest = || under().filter(found).min_by(|a, b| far(a).total_cmp(&far(b)));

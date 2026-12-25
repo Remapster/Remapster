@@ -449,7 +449,8 @@ impl Core {
                 }
             }
             Action::Track(index) if in_front => self.scan.click(self.clock, index),
-            Action::Scan | Action::Track(_) => {}
+            Action::Ring(index) if in_front => self.dots.ring(index),
+            Action::Scan | Action::Track(_) | Action::Ring(_) => {}
             Action::Hold(hold, at) => {
                 if let (Some(edit), Some(layout)) = (&mut self.edit, &self.layout) {
                     edit.hold(hold, at, layout, self.number);
@@ -802,7 +803,8 @@ impl Core {
         if self.places.tracking_continuity {
             hand_over(&mut self.scan, &mut self.dots, &scene, self.clock, holds);
         }
-        let sight = Sight { scene: &scene, dots: &self.dots, clock: self.clock, half: dot / 2.0, here: true };
+        let sight =
+            Sight { scene: &scene, dots: &self.dots, clock: self.clock, half: dot / 2.0, here: true, ends: false };
         let (range, width) = (self.skin.colour(Tint::Scan).premultiplied(), RANGE_LINE * layout.scale);
         self.scan.draw_range(&mut Pictures { list, clip, sheet }, &sight, range, width, Some(mask));
         let mut picture = Pictures { list, clip: layout.screen, sheet };
@@ -913,7 +915,8 @@ impl Core {
                 hand_over(&mut self.scan, &mut self.dots, &scene, self.clock, |at| window.open_map(at, view));
             }
             let (dots, here_too) = (&self.dots, here.is_some());
-            let sight = Sight { scene: &scene, dots, clock: self.clock, half: dot / 2.0, here: here_too };
+            let ends = self.places.tracking_continuity;
+            let sight = Sight { scene: &scene, dots, clock: self.clock, half: dot / 2.0, here: here_too, ends };
             let (range, width) = (self.skin.colour(Tint::Scan).premultiplied(), RANGE_LINE * window.scale);
             self.scan.draw_range(&mut picture, &sight, range, width, None);
             on_map = mouse.filter(|m| !self.full.holding() && window.open_map(*m, view));
@@ -930,7 +933,9 @@ impl Core {
             let far = |t: &Tip| on_map.map_or(0.0, |m| (t.at[0] - m[0]).hypot(t.at[1] - m[1]));
             tip = [tracked, found].into_iter().flatten().min_by(|a, b| far(a).total_cmp(&far(b)));
             // Nor does one of these take a click from what lies over the map.
-            buttons.retain(|b| !matches!(b.does, Action::Track(_)) || window.open_map(b.area.middle, view));
+            buttons.retain(|b| {
+                !matches!(b.does, Action::Track(_) | Action::Ring(_)) || window.open_map(b.area.middle, view)
+            });
             if let Some((_, Some(at))) = here {
                 picture.icon(Icon::Arrow, view.place(at), heading(now), WHITE);
             }
@@ -1031,7 +1036,7 @@ impl Core {
 
 /// Tracking ends when the dot of the tracked one shows. From then on that has the ring of name watch, and nobody else.
 fn hand_over(scan: &mut Scan, dots: &mut Dots, scene: &Scene, clock: f64, holds: impl Fn([f32; 2]) -> bool) {
-    let sight = Sight { scene, dots, clock, half: 0.0, here: true };
+    let sight = Sight { scene, dots, clock, half: 0.0, here: true, ends: true };
     if let Some(one) = scan.met(&sight, holds) {
         scan.arrive(clock);
         dots.follow(one);

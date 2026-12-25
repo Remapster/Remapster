@@ -122,7 +122,7 @@ The full map has a button for the game's widescan, beside "Back to you". **This 
 | packet | when |
 |---|---|
 | `0x0F4`, scan | a click on that button |
-| `0x0F5`, track | a click on somebody whom a scan has found, on the full map. Whoever is near enough for a live dot has no scan dot, and so no click |
+| `0x0F5`, track | a click on somebody whom the last scan has found, on the full map: on the scan dot, or on the live dot that has taken its place |
 | `0x0F6`, stop tracking | a second click on the same one; and once by itself with `tracking_continuity` |
 
 There is no command and no key for it, no timer and no second try. `Order` in `core/src/packets.rs` is the only thing that can be sent, and only `scan`, `click` and `arrive` in `core/src/scan.rs` make one. `core/tests/scan.rs` checks that. Packets are read and never changed or kept.
@@ -130,11 +130,11 @@ There is no command and no key for it, no timer and no second try. `Order` in `c
 | | |
 |---|---|
 | the button | Rests 10 seconds after every scan, whoever made it: we, the game's own menu or another addon. Zoning, closing the map and a reload of the addon do not end that. It does nothing where the game would not open its own map window: a zone that is not in the game's list of maps, a Mog House, or while you stand on something that moves (`lists` and `in_mog_house` in `game/src/client.rs`, `is_moved` in `game/src/crowd.rs`). Nor where this addon has no map yet. |
-| the results | Hollow dots, on the full map and the minimap, also of a scan from the game's own menu. They are placed from where you stood when the scan was sent. A scan says nothing about the height, so they show on the map that you were on, and nothing says on which floor they are. The live dot of the same character takes their place. The switches of the NPCs and monsters count for them too. |
+| the results | Hollow dots, on the full map and the minimap, also of a scan from the game's own menu. They are placed from where you stood when the scan was sent. A scan says nothing about the height, so they show on the map that you were on, and nothing says on which floor they are. The live dot of the same character takes their place, and can be clicked just as well: until the next scan or zone, also when the results have faded. A live dot that the last scan did not find has no click. The switches of the NPCs and monsters count for them too. |
 | the circle | How far the scan reached, where you stood. It stays there. After 10 seconds it fades with the results, and after 60 both are gone; a new scan and zoning end them at once. |
 | how far | The best that the main or the sub job reaches at its present level, from [this table](https://www.bg-wiki.com/ffxi/Wide_Scan), as data in `RANGES` in `core/src/scan.rs`. For fields below level 20 the table has no number: 65 yalms is an assumption. The circle is a help only; the server decides whom it finds. |
 | tracking | The tracked one has a crosshair, on the minimap too, and an arrow at its rim when it is farther away. It moves with the server's packets. It ends when the server says so and with the zone. Tracking from the game's own menu shows the same. |
-| `tracking_continuity` | "Stop tracking when in sight" in the settings, off at the start. When the live dot of the tracked one shows, tracking ends, and that dot has the ring of a watched name until it is gone. Only that one, and it is not written into the list of names. |
+| `tracking_continuity` | "Stop tracking when in sight" in the settings, off at the start. When the live dot of the tracked one shows, tracking ends, and that dot has the ring of a watched name until it is gone. Only that one, and it is not written into the list of names. A click on a live dot gives it that ring at once and sends nothing; another click takes the ring away. |
 
 The game's own compass and menu do not show tracking that began here, as the game only follows what its own menu has started. When a click here ends or replaces tracking from the game's menu, the game does not hear of it either: its arrow stays until its Wide Scan has asked once whether to stop tracking, or until the zone ends.
 

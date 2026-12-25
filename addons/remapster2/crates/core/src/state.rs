@@ -376,6 +376,8 @@ pub enum Action {
     Scan,
     /// Somebody whom a widescan has found was clicked: they are tracked from now on, or not any more.
     Track(u16),
+    /// The live dot of one of them was clicked while tracking ends in sight: it has the ring, or not any more. Nothing is sent.
+    Ring(u16),
     /// The left button went down on something that can be held, here. While it is held, the core follows `Snapshot::mouse`.
     Hold(Hold, [f32; 2]),
     /// And came up again, here.
