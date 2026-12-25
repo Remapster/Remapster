@@ -480,7 +480,7 @@ class Texts(Zone):
         from tools.gatherers.cli import zone_name
         here = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
         self.assertEqual([zone_name(here, z) for z in (173, 9, 172, 99999)], ['Korroloka Tunnel', "Pso'Xja", 'Zeruhn Mines', ''])
-        # svgq has the names of the old addon's files, and corrects those they misspell from its own list: these are the same here
+        # svgq has the names of the old addon's files, and those they misspell or lack from its own list: these are the same here
         with open(os.path.join(here, 'tools', 'gatherers', 'zone_names.json'), encoding='utf-8') as fh:
             ours = json.load(fh)
         for z, name in ours.items():
