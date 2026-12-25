@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-25",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-25",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "306e6e4745770d38ee36683f312f5d355711fc41",
+    "features.geojson": "8ecbe61b898a4653c029e2be830d45768a3c3fc3",
+    "frame.json": "5afdd3ee45d50b5605a63f9af6457f861078ec65",
+    "trim.json": "1cef686db6d58d71c1767844fdbb92b694061bd9",
+    "walkable.geojson": "bdc5b0a035a1241335918ab5378e0ff5e32d091b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -59,6 +76,24 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-25"
+  },
+  {
+   "id": "passage-sides",
+   "applies_to": {
+    "box": [
+     992,
+     1370,
+     1024,
+     1382
+    ]
+   },
+   "text": "The ways past both passages (to 99/4 here, to 99/2 at (816, 1120)) are set as covered by hand, so their sides are dashed: a rock roof lies over both. The one to 99/4 ends at x 992 on purpose, because the way meets a wall at about x 986 and turns north.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
   }
  ],
  "pending": [
@@ -75,6 +110,21 @@
    },
    "outputs": {
     "drawing.svg": "6eb4aa75d653b52d9f1d8e8c3e148a1e09b85034"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "306e6e4745770d38ee36683f312f5d355711fc41",
+    "features.geojson": "8ecbe61b898a4653c029e2be830d45768a3c3fc3",
+    "frame.json": "5afdd3ee45d50b5605a63f9af6457f861078ec65",
+    "trim.json": "1cef686db6d58d71c1767844fdbb92b694061bd9",
+    "walkable.geojson": "bdc5b0a035a1241335918ab5378e0ff5e32d091b"
+   },
+   "outputs": {
+    "drawing.svg": "7dd08f3a3b05e8568a47852a3e38e1689433cdd3"
    }
   }
  ]
