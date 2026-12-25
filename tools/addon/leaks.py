@@ -20,6 +20,7 @@ import zipfile
 
 import zstandard
 
+from . import paper
 from .rules import Stop
 
 REPO = os.path.realpath(os.path.join(os.path.dirname(__file__), '..', '..'))
@@ -34,6 +35,7 @@ KINDS = [
     (r'FOLDER/maps/SHA256SUMS', 'text'),
     (r'FOLDER/maps/(index|\d+-\d+)\.json\.zst', 'json'),
     (r'FOLDER/maps/\d+-\d+\.svg\.zst', 'svg'),
+    (r'FOLDER/maps/paper-[a-z]+\.jpg\.zst', 'paper'),
     (r'FOLDER/data/(GUIDE\.md|[a-z]+\.toml|layouts/default\.toml|skins/paper/skin\.toml|skins/paper/fonts/[\w-]+\.txt)', 'committed'),
     (r'FOLDER/data/skins/paper/icons/[\w-]+\.svg', 'committed svg'),
     (r'FOLDER/data/skins/paper/fonts/[\w\[\]-]+\.ttf', 'committed font'),
@@ -157,13 +159,20 @@ def committed(commit):
     return {path[len(SOURCE) + 1:]: about.split()[2] for about, path in entries}
 
 
+def papers(commit):
+    """{name in the pack: the picture of the paper}, made again from a commit: the only pictures that may leave."""
+    def of(path):
+        return subprocess.run(['git', 'cat-file', 'blob', f'{commit}:{path}'], cwd=REPO, capture_output=True, check=True).stdout
+    return paper.make(of(paper.SHEET), json.loads(of(paper.TOKENS)))
+
+
 def git_hash(data):
     r = subprocess.run(['git', 'hash-object', '--stdin', '--no-filters'], cwd=REPO, input=data, capture_output=True, check=True)
     return r.stdout.decode().strip()
 
 
-def check(path, version, known, find):
-    """Raises Stop at the first thing that must not be in the package. `known`: of `committed`."""
+def check(path, version, known, find, sheets):
+    """Raises Stop at the first thing that must not be in the package. `known`: of `committed`, and `sheets` of `papers`."""
     def look(what, data, with_names=True):
         if found := find(data, with_names):
             raise Stop(f'{what} says something about the computer: {found!r}')
@@ -187,6 +196,10 @@ def check(path, version, known, find):
                 data = z.read(info)
                 if name.endswith('.zst'):
                     data = unpack(data)
+                if kind == 'paper':
+                    if data != sheets.get(name.split('/')[-1].removesuffix('.zst')):
+                        raise Stop('is not the paper that the commit makes')
+                    continue
                 if any(data.startswith(p) for p in PICTURES):
                     raise Stop('is a picture')
                 if kind != 'dll' and 'font' not in kind:
@@ -226,7 +239,7 @@ def main(paths):
             raise Stop(f'{path}: not the name of a package')
         commit = found[2]
         names, folders = about_this_computer()
-        count = check(path, f'{found[1]}+{commit}', committed(commit), finder(private(names, commit), folders))
+        count = check(path, f'{found[1]}+{commit}', committed(commit), finder(private(names, commit), folders), papers(commit))
         print(f'{os.path.basename(path)}: {count} files, nothing in them that must not leave')
 
 

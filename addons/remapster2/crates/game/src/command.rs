@@ -16,7 +16,7 @@ pub enum Command {
 }
 
 pub const HELP: [&str; 5] = [
-    "rmap: settings, edit, full, close, pin, center, back, in, out, rotate, lock, show, hide, top, under, stats, version",
+    "rmap: settings, edit, full, close, pin, center, back, in, out, rotate, lock, paper, show, hide, top, under, stats, version",
     "rmap skin NAME, layout NAME: how the map looks, and what is on it; GUIDE.md in the folder data says how to make one",
     "rmap reset: undoes what you changed; reset all: also what counts for all characters",
     "rmap layer monsters: shows or hides travel, shops, npcs, monsters, players or party",
@@ -44,6 +44,7 @@ pub fn parse(line: &str) -> Command {
         ("out", "") => Command::Act(Action::ZoomOut),
         ("rotate", "") => Command::Act(Action::ToggleRotate),
         ("lock", "") => Command::Act(Action::ToggleLock),
+        ("paper", "") => Command::Act(Action::TogglePaper),
         ("top", "") => Command::Act(Action::OnTop(true)),
         ("under", "") => Command::Act(Action::OnTop(false)),
         ("settings", "") => Command::Act(Action::Settings),

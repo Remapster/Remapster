@@ -30,6 +30,7 @@ from typing import NamedTuple
 from lxml import etree
 
 from . import alternate as AL
+from . import edge
 from . import rendered as RD
 from . import svgpatch as P
 from . import svgread as SR
@@ -115,10 +116,10 @@ def _git(repo, *args):
 
 
 def shapes(svg):
-    """{id: Shape} of an SVG's drawn elements (bytes), those of the addon's hidden shapes left out."""
+    """{id: Shape} of an SVG's drawn elements (bytes), those of the addon's hidden shapes and the torn edge left out."""
     if not svg:
         return {}
-    root = etree.fromstring(svg, etree.XMLParser(huge_tree=True, resolve_entities=False, remove_comments=True))
+    root = edge.off(etree.fromstring(svg, etree.XMLParser(huge_tree=True, resolve_entities=False, remove_comments=True)))
     box = [float(v) for v in NUMBER.findall(root.get('viewBox') or '')]
     unit, out = SIDE / box[2] if len(box) == 4 and box[2] else 1, {}
 
