@@ -503,6 +503,7 @@ impl Core {
                 (self.panel, self.panel_free) = (open.then(Panel::default), false);
                 (self.edit, self.pins.window) = (None, None);
             }
+            Action::Tab(tab) => self.panel.iter_mut().for_each(|panel| panel.tab = tab),
             Action::Edit => {
                 let begins = self.edit.is_none() && self.can_show() && self.known() && self.any_stays();
                 if !self.any_stays() {

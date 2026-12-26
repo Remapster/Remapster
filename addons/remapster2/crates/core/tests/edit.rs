@@ -120,11 +120,17 @@ fn everything_in_the_settings_does_what_it_says() {
         let mut d = Desk::new(look);
         d.act(Action::Settings);
         assert!(d.hits.panel.is_some() && d.hits.escapes());
-        let panel = d.hits.panel.unwrap();
-        let rows = d.hits.buttons.iter().filter(|b| panel.has(b.area.middle)).map(|b| b.area);
-        let below = |a: Area| panel.middle[1] + panel.half[1] - a.middle[1] - a.half[1];
-        let last = rows.filter(|a| a.half != panel.half).map(below).fold(f32::INFINITY, f32::min);
-        assert!((4.0..20.0).contains(&last), "the last row is {last} from the lower edge");
+        for to in [Tab::Compass, Tab::General, Tab::Minimap] {
+            let tabs = |d: &Desk| [Tab::General, Tab::Minimap, Tab::Compass].map(|tab| d.button(Action::Tab(tab)));
+            let before = tabs(&d);
+            d.press(Action::Tab(to));
+            assert_eq!(tabs(&d), before, "they stay under the mouse");
+            let panel = d.hits.panel.unwrap();
+            let rows = d.hits.buttons.iter().filter(|b| panel.has(b.area.middle)).map(|b| b.area);
+            let below = |a: Area| panel.middle[1] + panel.half[1] - a.middle[1] - a.half[1];
+            let last = rows.filter(|a| a.half != panel.half).map(below).fold(f32::INFINITY, f32::min);
+            assert!((4.0..20.0).contains(&last), "{to:?}: the last row is {last} from the lower edge");
+        }
         for (_, part) in Part::ALL {
             let shows = |d: &Desk| d.own().shows[part as usize];
             assert_eq!(shows(&d), None);
@@ -145,19 +151,23 @@ fn everything_in_the_settings_does_what_it_says() {
         d.press(Action::Size(false));
         let compass = |d: &Desk| (d.own().stands[Widget::Compass].size, d.own().stands[Widget::Compass].high);
         let [wide, high] = if square { [808.0, 30.0] } else { [1000.0, 44.0] };
+        d.press(Action::Tab(Tab::Compass));
         d.press(Action::Wide(true));
         d.press(Action::High(false));
         assert_eq!(compass(&d), (Some(if square { 820.0 } else { wide + 20.0 }), Some(high - 2.0)));
-        for does in [
-            Action::ToggleRotate,
-            Action::ToggleLock,
-            Action::ToggleOver,
-            Action::ToggleFade,
-            Action::ToggleByHeight,
-            Action::ToggleByDistance,
-            Action::ToggleWidget(Widget::Compass),
-            Action::ToggleWidget(Widget::Minimap),
+        for (tab, does) in [
+            (Tab::Minimap, Action::ToggleRotate),
+            (Tab::Minimap, Action::ToggleLock),
+            (Tab::Minimap, Action::ToggleOver),
+            (Tab::Minimap, Action::ToggleFade),
+            (Tab::Compass, Action::ToggleByHeight),
+            (Tab::Compass, Action::ToggleByDistance),
+            (Tab::General, Action::ToggleWidget(Widget::Compass)),
+            (Tab::General, Action::ToggleWidget(Widget::Minimap)),
+            (Tab::General, Action::TogglePaper),
+            (Tab::General, Action::ToggleContinuity),
         ] {
+            d.press(Action::Tab(tab));
             let before = d.own().clone();
             d.press(does);
             assert_ne!(*d.own(), before, "{does:?}");
@@ -173,6 +183,48 @@ fn everything_in_the_settings_does_what_it_says() {
         d.did.clear();
         d.press(Action::Settings);
         assert!(d.hits.panel.is_none() && !d.click(panel.middle));
+    }
+}
+
+/// On every screen, over the minimap and over the full map: all of a tab is on the screen, no button is under another, and each
+/// is large enough to be hit.
+#[test]
+fn every_setting_can_be_reached_on_every_screen() {
+    let screens = [[640, 480], [800, 600], [1024, 768], [1280, 720], [1920, 1080], [2560, 1080], [3840, 2160]];
+    for look in [PAPER, CHALK] {
+        for (screen, full) in screens.into_iter().flat_map(|s| [(s, false), (s, true)]) {
+            let mut d = Desk::new(look);
+            d.g.screen = screen;
+            d.wait();
+            if full {
+                d.act(Action::ToggleFull);
+                d.wait();
+            }
+            d.act(Action::Settings);
+            for tab in [Tab::General, Tab::Minimap, Tab::Compass] {
+                let say = format!("{tab:?} on {screen:?}, full map {full}");
+                d.press(Action::Tab(tab));
+                let panel = d.hits.panel.unwrap();
+                let edge = |a: &Area, n: usize| [a.middle[n] - a.half[n], a.middle[n] + a.half[n]];
+                let from = d.hits.buttons.iter().rposition(|b| b.does == Action::Nothing).unwrap();
+                let rows: Vec<Area> = d.hits.buttons[from + 1..].iter().map(|b| b.area).collect();
+                assert!(rows.len() > 10, "{say}");
+                for (i, a) in rows.iter().enumerate() {
+                    for n in [0, 1] {
+                        let ([low, high], [least, most]) = (edge(a, n), edge(&panel, n));
+                        assert!(
+                            low >= least && high <= most && least >= 0.0 && most <= screen[n] as f32,
+                            "{say}: {a:?}"
+                        );
+                        assert!(high - low >= 8.0, "{say}: {a:?}");
+                    }
+                    let apart =
+                        |b: &Area| (0..2).any(|n| edge(a, n)[1] <= edge(b, n)[0] || edge(b, n)[1] <= edge(a, n)[0]);
+                    // The cross of the title is as high as its picture, whatever a row has.
+                    assert!(i == 0 || rows[i + 1..].iter().all(apart), "{say}: something is under {a:?}");
+                }
+            }
+        }
     }
 }
 

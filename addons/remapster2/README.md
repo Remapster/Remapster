@@ -230,11 +230,13 @@ A **theme** is the look of one **widget**: of the minimap, or of the full map, w
 - **What a player did** wins over the theme. Where the minimap is and how large, and which buttons show, goes along to every theme; where a button is, is remembered for each one.
 - **Packages come from anybody**, so they are read with limits. `raster/src/zip.rs` refuses a whole zip for a single wrong thing in it, `raster/src/svg.rs` looks at each picture, and nothing leads out of a package. `raster/tests/fuzz.rs` tries thousands of broken ones, and says how to do that for an hour.
 - **With the same look for both widgets** their pictures are on one texture, as when there was only one look. With two different ones there are two.
-- **A new widget** needs an entry in `core/src/widget.rs`, a folder with a `theme.toml` in our pack, the values and the pictures that only it has (`ONLY` in `core/src/theme.rs`, `Icon::ALL` in `core/src/sheet.rs`), a row in the settings (`core/src/panel.rs`), and its drawing.
+- **A new widget** needs an entry in `core/src/widget.rs`, a folder with a `theme.toml` in our pack, the values and the pictures that only it has (`ONLY` in `core/src/theme.rs`, `Icon::ALL` in `core/src/sheet.rs`), its rows in the settings (`core/src/panel.rs`), and its drawing.
 - **A change shows** within a second or two. The tile thread looks at the times of the files once a second.
 - **With a mistake** in a file the last good version stays, and chat names the file, the line and what to write. When the map starts there is no last good version, so then everything that is right counts.
 - **The settings are written** a second after a change, to a new file that replaces the old one. A file that somebody else changed meanwhile wins. One that cannot be read is never written over, and one with mistakes is copied first.
 - **An update** replaces `data/`, and never touches the settings and the player's `themes/`.
+
+**The settings** have three tabs, for what counts for everything, for the minimap and for the compass, and below them what every tab has. A new option is one more line in `Now::rows` of `core/src/panel.rs`: the panel measures itself, and its rows get lower on a screen where the highest tab would not fit.
 
 **The edit mode** is the only way to move the minimap and its buttons. It ends with "Done", Escape, a zone change, a menu of the game, the full map, a logout and an unload. If a mouse button is still down when the addon is unloaded, the game gets its release: there is nothing left of us that could keep it.
 

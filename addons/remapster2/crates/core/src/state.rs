@@ -347,6 +347,15 @@ impl Key {
     }
 }
 
+/// The parts of the panel of the settings.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub enum Tab {
+    #[default]
+    General,
+    Minimap,
+    Compass,
+}
+
 /// What the player asked for, by mouse or command. Kept in order and never dropped, unlike a snapshot.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Action {
@@ -431,6 +440,8 @@ pub enum Action {
     OpenLayers,
     /// The panel of the settings, or away with it.
     Settings,
+    /// Shows this part of it.
+    Tab(Tab),
     /// Begins the edit mode, or ends it and keeps what was changed.
     Edit,
     /// Puts everything back to where it was when the edit mode began.

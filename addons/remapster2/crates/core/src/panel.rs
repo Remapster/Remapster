@@ -6,7 +6,7 @@ use crate::{
     menu::place,
     places::{Part, Shape},
     sheet::{Icon, Pictures, faint},
-    state::Action,
+    state::{Action, Tab},
     theme::{Theme, Tint},
     widget::{PerWidget, Widget},
     window::area,
@@ -15,16 +15,17 @@ use crate::{
 
 /// Between the panel and the screen's edges, and the map, on a screen 1080 high.
 const AWAY: f32 = 24.0;
-/// The lines across it.
-const RULES: f32 = 6.0;
 /// The least room for a value between its two arrows.
 const VALUE: f32 = 110.0;
 
 #[derive(Default)]
 pub struct Panel {
+    pub tab: Tab,
     /// Where it opened, and how large it was in the last frame. It stays there, or its buttons would run away from the mouse when
     /// the map gets larger.
     at: Option<Rect>,
+    /// What it covers of that: the tab that is open can be lower than the highest.
+    all: Rect,
 }
 
 /// The value of a row, between two arrows.
@@ -48,6 +49,18 @@ pub struct Now<'a> {
     pub one: bool,
 }
 
+/// What a tab is made of. It says what it has, and the panel measures and draws that.
+enum Row<'a> {
+    Rule,
+    Heading(Word),
+    /// What the arrows to the left and to the right do.
+    Choice(Word, Icon, Value<'a>, [Action; 2]),
+    /// It is on or off, or only a button.
+    One(Word, Icon, Option<bool>, Action),
+    /// Two switches beside each other.
+    Two([Option<(Word, bool, Action)>; 2]),
+}
+
 /// Draws one row after the other.
 struct Rows<'a, 'b> {
     p: &'a mut Pictures<'b>,
@@ -58,6 +71,10 @@ struct Rows<'a, 'b> {
     /// Where the next row starts.
     y: f32,
     high: f32,
+    /// How high a line across is, with what is around it.
+    line: f32,
+    /// The longest word that has a value: the arrows of all are in the same place.
+    widest: f32,
     pad: f32,
     beside: f32,
     icon: f32,
@@ -65,15 +82,8 @@ struct Rows<'a, 'b> {
     base: f32,
 }
 
-/// The switches of the map, from top to bottom.
-const SWITCHES: [(Word, Icon, Action); 6] = [
-    (Word::Rotate, Icon::RowRotate, Action::ToggleRotate),
-    (Word::Lock, Icon::RowLock, Action::ToggleLock),
-    (Word::Over, Icon::RowOver, Action::ToggleOver),
-    (Word::Fade, Icon::RowFade, Action::ToggleFade),
-    (Word::Paper, Icon::RowPaper, Action::TogglePaper),
-    (Word::Continuity, Icon::RowTracked, Action::ToggleContinuity),
-];
+const TABS: [(Word, Tab); 3] =
+    [(Word::General, Tab::General), (Word::Minimap, Tab::Minimap), (Word::Compass, Tab::Compass)];
 /// The theme of all widgets, and then of each.
 const THEMES: [(Word, Icon, Option<Widget>); 1 + Widget::ALL.len()] = [
     (Word::Theme, Icon::RowTheme, None),
@@ -81,23 +91,69 @@ const THEMES: [(Word, Icon, Option<Widget>); 1 + Widget::ALL.len()] = [
     (Word::Full, Icon::RowFullmap, Some(Widget::Fullmap)),
     (Word::Compass, Icon::RowCompass, Some(Widget::Compass)),
 ];
-/// What can be there or not.
-const SHOWN: [(Word, Widget); 2] = [(Word::Minimap, Widget::Minimap), (Word::Compass, Widget::Compass)];
-/// What a step to larger or smaller does.
-type Step = fn(bool) -> Action;
-/// Of the compass.
-const SIZES: [(Word, Icon, Step); 2] =
-    [(Word::Width, Icon::RowWide, Action::Wide), (Word::Height, Icon::RowHigh, Action::High)];
-const DOTS: [(Word, Icon, Action); 2] = [
-    (Word::ByHeight, Icon::RowByHeight, Action::ToggleByHeight),
-    (Word::ByDistance, Icon::RowByDistance, Action::ToggleByDistance),
-];
-const CHOICES: [(Word, Icon); 2] = [(Word::Shape, Icon::RowShape), (Word::Size, Icon::RowSize)];
-const ENDS: [(Word, Icon, Action); 3] = [
-    (Word::Edit, Icon::RowEdit, Action::Edit),
-    (Word::Share, Icon::RowShare, Action::Share),
-    (Word::Reset, Icon::RowReset, Action::Reset),
-];
+
+impl Now<'_> {
+    /// Tells what this tab has, from top to bottom.
+    fn rows(&self, tab: Tab, f: &mut dyn FnMut(Row)) {
+        let b = self.behaviour;
+        match tab {
+            Tab::General => {
+                for (word, icon, widget) in THEMES {
+                    let value = match widget {
+                        Some(widget) => Value::Text(self.names[widget]),
+                        None if self.one => Value::Text(self.names[Widget::Minimap]),
+                        None => Value::Word(Word::Mixed),
+                    };
+                    f(Row::Choice(word, icon, value, [false, true].map(|on| Action::NextTheme(widget, on))));
+                }
+                f(Row::Rule);
+                f(Row::Heading(Word::OnScreen));
+                let shown = [(Word::Minimap, b.minimap, Widget::Minimap), (Word::Compass, b.compass, Widget::Compass)];
+                f(Row::Two(shown.map(|(word, on, widget)| Some((word, on, Action::ToggleWidget(widget))))));
+                f(Row::Rule);
+                f(Row::One(Word::Paper, Icon::RowPaper, Some(b.paper), Action::TogglePaper));
+                let on = Some(b.tracking_continuity);
+                f(Row::One(Word::Continuity, Icon::RowTracked, on, Action::ToggleContinuity));
+            }
+            Tab::Minimap => {
+                let stands = &self.minimap.place;
+                let shape = if stands.shape == Shape::Circle { Word::Circle } else { Word::Square };
+                f(Row::Choice(Word::Shape, Icon::RowShape, Value::Word(shape), [Action::ToggleShape; 2]));
+                let size = Value::Number(stands.size as u32);
+                f(Row::Choice(Word::Size, Icon::RowSize, size, [false, true].map(Action::Size)));
+                f(Row::One(Word::Rotate, Icon::RowRotate, Some(b.turns), Action::ToggleRotate));
+                f(Row::One(Word::Lock, Icon::RowLock, Some(b.locked), Action::ToggleLock));
+                f(Row::One(Word::Over, Icon::RowOver, Some(b.over), Action::ToggleOver));
+                f(Row::One(Word::Fade, Icon::RowFade, Some(b.fades), Action::ToggleFade));
+                f(Row::Rule);
+                f(Row::Heading(Word::OnMinimap));
+                // A switch for one without a place in this theme would do nothing that can be seen.
+                let parts = Part::ALL.into_iter().map(|w| w.1);
+                let mut parts = parts
+                    .filter(|part| self.minimap.buttons[*part as usize].is_some())
+                    .map(|part| (part_name(part), self.minimap.spot(part).is_some(), Action::TogglePart(part)));
+                while let Some(left) = parts.next() {
+                    f(Row::Two([Some(left), parts.next()]));
+                }
+            }
+            Tab::Compass => {
+                let [wide, high] = self.compass.map(|size| Value::Number(size.round() as u32));
+                f(Row::Choice(Word::Width, Icon::RowWide, wide, [false, true].map(Action::Wide)));
+                f(Row::Choice(Word::Height, Icon::RowHigh, high, [false, true].map(Action::High)));
+                f(Row::One(Word::ByHeight, Icon::RowByHeight, Some(b.by_height), Action::ToggleByHeight));
+                f(Row::One(Word::ByDistance, Icon::RowByDistance, Some(b.by_distance), Action::ToggleByDistance));
+            }
+        }
+    }
+}
+
+/// What every tab has below its own.
+fn ends(f: &mut dyn FnMut(Row)) {
+    f(Row::Rule);
+    f(Row::One(Word::Edit, Icon::RowEdit, None, Action::Edit));
+    f(Row::One(Word::Share, Icon::RowShare, None, Action::Share));
+    f(Row::One(Word::Reset, Icon::RowReset, None, Action::Reset));
+}
 
 /// What a part is called in the panel and beside the mouse.
 pub fn part_name(part: Part) -> Word {
@@ -119,7 +175,7 @@ pub fn part_name(part: Part) -> Word {
 impl Panel {
     /// Whether the mouse is on it.
     pub fn has(&self, at: [f32; 2]) -> bool {
-        self.at.is_some_and(|r| area(r).has(at))
+        self.at.is_some() && area(self.all).has(at)
     }
 
     /// Another size of the screen: it looks for a new place.
@@ -140,27 +196,49 @@ impl Panel {
         hits: &mut Hits,
     ) {
         let px = |size: f32| (size * scale).round();
-        let (menu, stands, b) = (&theme.menu, &now.minimap.place, now.behaviour);
+        let menu = &theme.menu;
         let (pad, beside, icon) = (px(menu.pad), px(menu.beside), p.size(Icon::Check));
         let line = 2.0 * px(menu.gap) + px(1.0).max(1.0);
-        // A switch for one without a place in this theme would do nothing that can be seen.
-        let parts = || Part::ALL.into_iter().map(|w| w.1).filter(|w| now.minimap.buttons[*w as usize].is_some());
 
-        let widest = |p: &Pictures, words: &mut dyn Iterator<Item = Word>| {
-            words.map(|word| p.entry_width(word)).fold(0.0, f32::max)
+        // It is as wide as the widest of all tabs needs, and has its place by the highest: nothing moves away from the mouse when
+        // somebody goes to another tab.
+        let words = |words: &[Word]| words.iter().map(|word| p.entry_width(*word)).fold(0.0, f32::max);
+        let named = now.names.iter().map(|(_, n)| p.written(n)).fold(px(VALUE), f32::max);
+        let values = words(&[Word::Circle, Word::Square, Word::Mixed]).max(named) + 2.0 * icon + 2.0 * beside;
+        let (mut choice, mut single, mut half) = (0.0f32, 0.0f32, 0.0f32);
+        let mut measure = |row: Row| match row {
+            Row::Rule => {}
+            Row::Heading(word) => single = single.max(p.entry_width(word)),
+            Row::Choice(word, ..) => choice = choice.max(p.entry_width(word)),
+            Row::One(word, ..) => single = single.max(p.entry_width(word) + icon + 2.0 * beside),
+            Row::Two(two) => two.iter().flatten().for_each(|(word, ..)| half = half.max(p.entry_width(*word))),
         };
-        let values = now.names.iter().map(|(_, n)| p.written(n)).fold(px(VALUE), f32::max);
-        let values = widest(p, &mut [Word::Circle, Word::Square, Word::Mixed].into_iter()).max(values);
-        let wide = widest(p, &mut choices()) + values + 2.0 * icon + 4.0 * beside;
-        let single = widest(p, &mut SWITCHES.iter().chain(&DOTS).chain(&ENDS).map(|c| c.0)) + icon + 2.0 * beside;
-        let half = widest(p, &mut parts().map(part_name).chain(SHOWN.map(|s| s.0))) + icon + 2.0 * beside;
-        let w = (2.0 * pad + (icon + beside + wide.max(single)).max(2.0 * half)).round();
-        // With the title, three headings and the row of what is on the screen.
-        let count = 5 + choices().count() + SWITCHES.len() + DOTS.len() + parts().count().div_ceil(2) + ENDS.len();
+        TABS.iter().for_each(|(_, tab)| now.rows(*tab, &mut measure));
+        ends(&mut measure);
+        let row = icon + beside + (choice + 2.0 * beside + values).max(single);
+        let third = words(&TABS.map(|t| t.0)) + 2.0 * beside;
+        let w = (2.0 * pad + row.max(2.0 * (half + icon + 2.0 * beside)).max(TABS.len() as f32 * third)).round();
+
+        // The rows and the lines across, with the title, the tabs and the line below them.
+        let measured = |tab: Tab| {
+            let (mut rows, mut rules) = (2.0, 1.0);
+            let mut count = |row: Row| *if matches!(row, Row::Rule) { &mut rules } else { &mut rows } += 1.0;
+            now.rows(tab, &mut count);
+            ends(&mut count);
+            (rows, rules)
+        };
         let away = px(AWAY);
-        let room = screen_h - 2.0 * (away + pad) - RULES * line;
-        let high = px(menu.row).min((room / count as f32).floor());
-        let h = 2.0 * pad + RULES * line + count as f32 * high;
+        let room = |rules: f32| screen_h - 2.0 * (away + pad) - rules * line;
+        let fits = |tab: Tab| {
+            let (rows, rules) = measured(tab);
+            (room(rules) / rows).floor()
+        };
+        let high = TABS.iter().map(|(_, tab)| fits(*tab)).fold(px(menu.row), f32::min);
+        let height = |tab: Tab| {
+            let (rows, rules) = measured(tab);
+            2.0 * pad + rules * line + rows * high
+        };
+        let h = TABS.iter().map(|(_, tab)| height(*tab)).fold(0.0, f32::max);
 
         let within = Rect { x: away, y: away, w: screen_w - 2.0 * away, h: screen_h - 2.0 * away };
         // With a longer name it grows to the left, and never gets smaller, so that the arrows at the right stay under the mouse.
@@ -171,67 +249,22 @@ impl Panel {
         });
         let into = |v: f32, size: f32, from: f32, room: f32| v.min(from + room - size).max(from).round();
         let (x, y) = (into(start.x, w, within.x, within.w), into(start.y, h, within.y, within.h));
-        let all = Rect { x, y, w, h };
-        self.at = Some(all);
+        self.at = Some(Rect { x, y, w, h });
+        let all = Rect { x, y, w, h: height(self.tab) };
+        self.all = all;
 
         hits.panel = Some(area(all));
         hits.buttons.push(Button { does: Action::Nothing, area: area(all) });
         p.stretch(Icon::Menu, all, false, WHITE);
         let base = theme.text.size.menu * scale * 0.35;
-        let mut rows = Rows { p, hits, mouse, theme, all, y: all.y + pad, high, pad, beside, icon, base };
+        let widest = choice;
+        let mut rows = Rows { p, hits, mouse, theme, all, y: all.y + pad, high, line, widest, pad, beside, icon, base };
         rows.title();
-        rows.rule(line);
-        for (word, icon, widget) in THEMES {
-            let value = match widget {
-                Some(widget) => Value::Text(now.names[widget]),
-                None if now.one => Value::Text(now.names[Widget::Minimap]),
-                None => Value::Word(Word::Mixed),
-            };
-            rows.choice(word, icon, value, [false, true].map(|on| Action::NextTheme(widget, on)));
-        }
-        rows.rule(line);
-        rows.heading(Word::OnScreen);
-        for (n, ((word, widget), on)) in SHOWN.into_iter().zip([b.minimap, b.compass]).enumerate() {
-            rows.row(word, None, Some(on), Action::ToggleWidget(widget), Some(n % 2 == 1));
-        }
-        rows.rule(line);
-        let shape = if stands.shape == Shape::Circle { Word::Circle } else { Word::Square };
-        let values = [Value::Word(shape), Value::Number(stands.size as u32)];
-        let does: [Step; 2] = [|_| Action::ToggleShape, Action::Size];
-        for (((word, icon), value), does) in CHOICES.into_iter().zip(values).zip(does) {
-            rows.choice(word, icon, value, [does(false), does(true)]);
-        }
-        let on = [b.turns, b.locked, b.over, b.fades, b.paper, b.tracking_continuity];
-        for ((word, icon, does), on) in SWITCHES.into_iter().zip(on) {
-            rows.row(word, Some(icon), Some(on), does, None);
-        }
-        rows.rule(line);
-        rows.heading(Word::OnMinimap);
-        for (n, part) in parts().enumerate() {
-            let on = now.minimap.spot(part).is_some();
-            rows.row(part_name(part), None, Some(on), Action::TogglePart(part), Some(n % 2 == 1));
-        }
-        if parts().count() % 2 == 1 {
-            rows.y += high;
-        }
-        rows.rule(line);
-        rows.heading(Word::Compass);
-        for ((word, icon, does), size) in SIZES.into_iter().zip(now.compass) {
-            rows.choice(word, icon, Value::Number(size.round() as u32), [does(false), does(true)]);
-        }
-        for ((word, icon, does), on) in DOTS.into_iter().zip([b.by_height, b.by_distance]) {
-            rows.row(word, Some(icon), Some(on), does, None);
-        }
-        rows.rule(line);
-        for (word, icon, does) in ENDS {
-            rows.row(word, Some(icon), None, does, None);
-        }
+        rows.tabs(self.tab);
+        rows.rule();
+        now.rows(self.tab, &mut |row| rows.draw(row));
+        ends(&mut |row| rows.draw(row));
     }
-}
-
-/// What the rows with a value are called.
-fn choices() -> impl Iterator<Item = Word> {
-    THEMES.iter().map(|c| c.0).chain(CHOICES.iter().map(|c| c.0)).chain(SIZES.iter().map(|c| c.0))
 }
 
 impl Rows<'_, '_> {
@@ -261,13 +294,48 @@ impl Rows<'_, '_> {
         self.y += self.high;
     }
 
-    fn heading(&mut self, word: Word) {
-        let start = [self.all.x + self.pad + self.beside, self.middle() + self.base];
-        self.p.entry(word, start, faint(WHITE, self.theme.text.size.second));
+    fn tabs(&mut self, open: Tab) {
+        let w = ((self.all.w - 2.0 * self.pad) / TABS.len() as f32).floor();
+        for (n, (word, tab)) in TABS.into_iter().enumerate() {
+            let at = Rect { x: self.all.x + self.pad + n as f32 * w, y: self.y, w, h: self.high };
+            self.button(at, Action::Tab(tab));
+            let look = if tab == open { 1.0 } else { self.theme.window.quiet.max(0.6) };
+            let start = [(at.x + (w - self.p.entry_width(word)) / 2.0).round(), self.middle() + self.base];
+            self.p.entry(word, start, faint(WHITE, look));
+            if tab == open {
+                let h = (self.high / 12.0).round().max(2.0);
+                let gold = self.theme.colour(Tint::Gold).premultiplied();
+                self.p.fill(Rect { x: at.x + self.beside, y: at.y + at.h - h, w: w - 2.0 * self.beside, h }, gold);
+            }
+        }
         self.y += self.high;
     }
 
-    fn rule(&mut self, line: f32) {
+    fn draw(&mut self, row: Row) {
+        match row {
+            Row::Rule => return self.rule(),
+            Row::Heading(word) => self.heading(word),
+            Row::Choice(word, icon, value, does) => self.choice(word, icon, value, does),
+            Row::One(word, icon, on, does) => {
+                self.row(word, Some(icon), on, does, self.all.x + self.pad, self.all.w - 2.0 * self.pad);
+            }
+            Row::Two(two) => {
+                let half = ((self.all.w - 2.0 * self.pad) / 2.0).floor();
+                for (n, (word, on, does)) in two.into_iter().enumerate().filter_map(|(n, one)| Some((n, one?))) {
+                    self.row(word, None, Some(on), does, self.all.x + self.pad + n as f32 * half, half);
+                }
+            }
+        }
+        self.y += self.high;
+    }
+
+    fn heading(&mut self, word: Word) {
+        let start = [self.all.x + self.pad + self.beside, self.middle() + self.base];
+        self.p.entry(word, start, faint(WHITE, self.theme.text.size.second));
+    }
+
+    fn rule(&mut self) {
+        let line = self.line;
         let gold = faint(self.theme.colour(Tint::Gold).premultiplied(), self.theme.window.rule);
         let thin = (line - 2.0 * (line / 2.0 - 0.5).floor()).max(1.0);
         let (x, w) = (self.all.x + self.beside, self.all.w - 2.0 * self.beside);
@@ -275,11 +343,8 @@ impl Rows<'_, '_> {
         self.y += line;
     }
 
-    /// All of it is one button. `on`: it is a switch. `right`: which half of the panel it has; the right one ends the row.
-    fn row(&mut self, word: Word, icon: Option<Icon>, on: Option<bool>, does: Action, right: Option<bool>) {
-        let half = ((self.all.w - 2.0 * self.pad) / 2.0).floor();
-        let w = if right.is_some() { half } else { self.all.w - 2.0 * self.pad };
-        let x = self.all.x + self.pad + if right == Some(true) { half } else { 0.0 };
+    /// All of it is one button. `on`: it is a switch.
+    fn row(&mut self, word: Word, icon: Option<Icon>, on: Option<bool>, does: Action, x: f32, w: f32) {
         self.button(Rect { x, y: self.y, w, h: self.high }, does);
         let (y, look) =
             (self.middle(), faint(WHITE, if on == Some(false) { self.theme.window.quiet.max(0.6) } else { 1.0 }));
@@ -293,19 +358,14 @@ impl Rows<'_, '_> {
             let icon = if on { Icon::SwitchOn } else { Icon::SwitchOff };
             self.p.icon(icon, [(x + w - self.icon / 2.0).round(), y], 0.0, WHITE);
         }
-        if right != Some(false) {
-            self.y += self.high;
-        }
     }
 
     fn choice(&mut self, word: Word, icon: Icon, value: Value, does: [Action; 2]) {
         let (x, y, right) = (self.all.x + self.pad, self.middle(), self.all.x + self.all.w - self.pad);
         self.p.icon(icon, [(x + self.icon / 2.0).round(), y], 0.0, WHITE);
         let start = x + self.icon + self.beside;
-        let end = self.p.entry(word, [start, y + self.base], WHITE);
-        // The same place for the arrows of all.
-        let widest = choices().map(|word| self.p.entry_width(word)).fold(end - start, f32::max);
-        let left = (start + widest + self.beside).round();
+        self.p.entry(word, [start, y + self.base], WHITE);
+        let left = (start + self.widest + self.beside).round();
         for (x, icon, does) in [(left, Icon::Left, does[0]), (right - self.icon, Icon::Right, does[1])] {
             self.button(Rect { x, y: self.y, w: self.icon, h: self.high }, does);
             self.p.icon(icon, [(x + self.icon / 2.0).round(), y], 0.0, WHITE);
@@ -315,14 +375,12 @@ impl Rows<'_, '_> {
         let text = match value {
             Value::Word(word) => {
                 self.p.entry(word, [middle - self.p.entry_width(word) / 2.0, y + self.base], WHITE);
-                self.y += self.high;
                 return;
             }
             Value::Text(text) => text,
             Value::Number(n) => written(n, &mut digits),
         };
         self.p.write(text, [middle - self.p.written(text) / 2.0, y + self.base], WHITE);
-        self.y += self.high;
     }
 }
 
