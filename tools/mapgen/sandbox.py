@@ -761,6 +761,11 @@ def _fill(bundle, repo, R, folder, css, home):
     if text:
         atomic_write(os.path.join(folder, H.PLACED), text)
         placed[H.PLACED] = None
+    from . import oldlabels as OL
+    text = OL.for_decorator(bundle, SN.load(bundle).get('started')) if R.name == 'decorator' else None
+    if text:                                      # where the labels were before `mg fresh`
+        atomic_write(os.path.join(folder, OL.FILE), text)
+        placed[OL.FILE] = None
     from . import ticket
     text = ticket.placed(bundle)
     if text and R.in_px:                          # shapes changed on master that the role's own file has not (SPEC 48)

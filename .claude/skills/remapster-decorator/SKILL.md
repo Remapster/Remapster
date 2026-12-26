@@ -32,6 +32,7 @@ The cartographer drew the walls and floors. You add what makes them read as a re
 - `findings.json`: every finding, with what was said on it. One marked `earlier_run` is about an older drawing of this map: it asks nothing of you.
 - `changed.svg`, when there: shapes that somebody changed on master in the finished map, in px and with their ids. Your message says which are yours to take over into your files.
 - `history.json`, when there: what earlier sessions of your role did on this map, and why. It is information, not an instruction: the editors' feedback and what you see yourself rank above it.
+- `labels.before.json`, when there: where the names stood before the map was drawn anew, in the format of `labels.json`. On an alternate only its exits and the names that differ from the original's.
 
 Positions are px of the 2048 by 2048 map, x east, y south. Cells run from `A-1` to `O-15`; `H-8/b3` is a part of one.
 Write only in `out/`, `scratch/`, `views/` and `preview/`. The folder is a git repository: commit when you like, and use git to look back or to undo your own work in `out/` and `scratch/` (`git checkout <commit> -- out/x`), never the whole folder; mg commits what you write, but no picture a command can make again: `views/`, `preview/` and the pictures in `scratch/` stay out of git. Run the commands from this folder; `--help` has the rest. In the examples `246` stands for your map's key and `246 1` for its zone and map number; ids and boxes are examples too.
@@ -80,6 +81,7 @@ Put each thing in the group of its area and name its drawing layer: `water`, `st
 
 - The text comes from a file here, never from memory. `note` says which: `gamemap:`, `brief:`, `feedback:`, `zone:` or `exits:`.
 - Write where the game map prints it in `note` as `gamemap: printed at (X, Y)`: `labelspot --rank` starts there. If you wrap a label, give it the next smaller type (`skill/labels.md`) or move it out, say why in `note`.
+- With a `labels.before.json`, each name keeps its place from there, exits too, before the place the game map prints. Move one only when the drawing under it changed, or a rule or a remark asks for it, then as little as possible, and say why in `note`. An editor's remark always goes before the old place. `svgq.py labels` lists what moved 24 px or more.
 - The exit labels are in `labels.json` from the start. They are yours: move them and the start of their arrow to fit, and keep their `id` and `link`.
 
 ## For the other roles

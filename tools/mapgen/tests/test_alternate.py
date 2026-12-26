@@ -16,7 +16,7 @@ import numpy as np
 import shapely
 from lxml import etree
 
-from tools.mapgen import (advance as A, alternate as AL, archive, brief, differs as D, looked, notes as N, ofchecks, ops, osys, prtext, reach, sandbox, session, svgpatch as P,
+from tools.mapgen import (advance as A, alternate as AL, archive, brief, differs as D, looked, notes as N, ofchecks, oldlabels as OL, ops, osys, prtext, reach, sandbox, session, svgpatch as P,
                           zonefile as Z)
 from tools.mapgen.bundle import Bundle, work_root
 from tools.mapgen.imgio import json_text
@@ -416,6 +416,28 @@ class Edits(Alternate):
         self.assertIn('L888,80', self.git('show', f'{edited}:zones/900/0/alternate.patch'))       # git has it
         self.start()
         self.assertEqual(self.read('drawing.svg'), P.layout(DRAWING))                              # not the old drawing
+
+    def test_a_fresh_run_keeps_the_places_of_its_own_labels(self):
+        """The exits and what differs from the original's; the original's names come back with its files, wherever they are by then."""
+        kept = lambda: [x['id'] for x in json.loads(self.read(OL.FILE))['labels']]
+        old = json.loads(self.read('labels.json'))
+        self.assertIsNone(OL.now(self.b)[0])                                    # the original's names alone
+        gate = {'id': 'exit.zone_line:z1', 'type': 'exit', 'anchor': {'map': [44, 280]}, 'label': {'text': 'Out'}, 'note': 'exits: x'}
+        self.write(self.b, 'labels.json', json_text({**old, 'labels': old['labels'] + [gate]}))
+        self.commit('an exit')
+        ops.fresh(self.b, 'x', self.root)
+        self.assertEqual(kept(), [gate['id']])
+        self.start()
+        self.commit('started, and stopped before the decorator')
+        ops.fresh(self.b, 'x', self.root)
+        self.assertEqual(kept(), [gate['id']])
+        self.start()
+        for x in old['labels']:
+            x['anchor']['map'][0] += 80
+        self.write(self.b, 'labels.json', json_text(old))
+        self.commit('a name moved')
+        ops.fresh(self.b, 'x', self.root)
+        self.assertEqual(kept(), ['fountain'])
 
     def test_two_mg_at_once(self):
         """One has read the first save when the editor saves again: the other mg cannot take that before the first is done."""

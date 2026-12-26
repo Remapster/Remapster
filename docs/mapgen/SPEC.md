@@ -1275,7 +1275,7 @@ Added 2026-12-20: `check` no longer runs at the end of a run: no role read its r
 | `stop <map>` | stop the run on purpose; its agent is not retried. `next` says so until `run` goes on |
 | `config` | the settings in use, the file each comes from, and who has the places now |
 | `doctor [--smoke]` | what this machine lacks for a run |
-| `fresh <map> --by WHO` | start the map over: archive the run, remove what its runs made and commit that. The editors' feedback, hand work in `map.svg` and `findings.json` stay, its open findings withdrawn. The history stays too, but roles get only what comes after. `--force`: its agent is dead |
+| `fresh <map> --by WHO` | start the map over: archive the run, remove what its runs made and commit that. The editors' feedback, hand work in `map.svg` and `findings.json` stay, its open findings withdrawn. The history stays too, but roles get only what comes after. The places of the labels stay as `labels.before.json` (section 34). `--force`: its agent is dead |
 | `debrief <map>` or `<zone>` | debrief a run that stopped and will not go on, and close it (section 34) |
 | `archive <map>`, `archive --sweep` | section 24 |
 
@@ -1465,6 +1465,14 @@ Each copy takes one of the `maxAgents` slots (section 29), in line with the role
 **After the debrief a run is over.** Its sessions are never resumed, on this computer either. Whatever brings the map back begins a new run at the next `mapgen run`: feedback, `review`, changes asked for on the pull request, a zone review of a later zone run. The old folder is archived, setup runs, and the roles get new sessions in sandboxes made from git: the files, the editors' feedback, their own reports and handoffs, and `history.json`. The first review is a full one. Within a run all rounds, and in a zone run the zone review and what it sends back, go on in the same sessions. A map of a zone run that is not over waits for that run's debrief (`debrief.state` `due`), also when it was run by its own key.
 
 **What a role gets**: `history.json` in its sandbox, its own entries since the last `mapgen fresh` (which marks the files and removes nothing), for the zone reviewer those since every drawn map of the zone was made fresh (with only some fresh they stay), without editor, bot, model and cost. It ranks below the editors' feedback and is no instruction; the skills and START.md say so.
+
+**Where the labels were** (Akaden, 2026-12-25: "Yes, keep label positions"; `oldlabels.py`). This is the one thing a drawing from nothing gets from the drawing before. Until then the decorator placed every name anew: on the 28 maps drawn again by that day, 189 of 345 names had moved 24 px or more. `mapgen fresh` writes `labels.before.json` in the map's folder before it deletes: each label's id, type, place and text, without leader, arrow, style and note, and nothing of the drawing.
+
+- **A second `fresh`** writes it again from the newer `labels.json`. When no run has placed labels since, there is none, and the file stays as it is.
+- **The decorator** gets it, in px, in every round of the first run after the `fresh`. Later runs do not: `labels.json` then has the places, with what an editor moved in it. The rule is in its skill: a name keeps its place, unless the drawing under it changed, or a rule or remark asks for a move. An editor's remark goes before the old place.
+- **`svgq labels`** lists the names whose text stands 24 px or more from its old place. It only reports: the list makes no label NOT OK.
+- **An alternate** starts again with its original's names, in the original's places. Its file has only what was its own: the exits, and the names that it had placed or written in another way than the version of the original it was copied from.
+- compose does not read the file, so a change in it opens no ticket (section 48).
 
 **`mapgen-artifacts/`** (Akaden, 2026-12-23: "It doesn't hurt and it should be an optional source of data for future agents rather than enforced"; `artifacts.py`). The debrief also puts into git, in the same commit, what the roles made for themselves and a record of the run: `zones/<zone>/<id>/mapgen-artifacts/<role>/...` and `run.json` beside them, for a zone review in `zones/<zone>/mapgen-artifacts/`. No session is asked for it. It is done for a run that failed and when the debrief itself broke, and it stops nothing: a file that cannot be collected is a line in the log. The files are read before the commit lock is taken; when the record cannot be written, the folder stays as it was.
 
@@ -1929,7 +1937,7 @@ Which roles run for a ticket with no changed file:
 |---|---|
 | with a reason | the surveyor, then all roles, since the reason may concern any of them. Each has it in its message, and the reviewer checks it |
 | without one | as for any run of a finished map: the earliest role whose inputs changed since it ran, setup's new data included; else compose and the review alone |
-| `--fresh` | all roles, from nothing: `mg q next` runs `mg fresh` in the map's checkout, which keeps the feedback. Files that changed on master are then nothing to keep |
+| `--fresh` | all roles, from nothing: `mg q next` runs `mg fresh` in the map's checkout, which keeps the feedback and the places of the labels. Files that changed on master are then nothing to keep |
 | never drawn | all roles, as in a map's first run |
 
 With changed files as well, the earlier of the two first steps counts.

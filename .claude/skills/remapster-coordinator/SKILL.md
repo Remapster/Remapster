@@ -212,7 +212,7 @@ Ask an editor first when the map is already on `master`.
 
 1. Branch first, as in step 1 above. When the last run's pull request has not merged, branch from its branch instead and merge `origin/master` in: the feedback and the findings are there.
 2. Add the feedback the editors have for the new run and commit it: `fresh` refuses while the map has uncommitted changes.
-3. `./mg fresh <map> --by WHO` archives the run and commits, on this branch, the removal of everything its runs made. The feedback, hand work in `map.svg` and the findings stay, the open ones withdrawn. The old files stay in git, but no role gets what is in it from before.
+3. `./mg fresh <map> --by WHO` archives the run and commits, on this branch, the removal of everything its runs made. The feedback, hand work in `map.svg` and the findings stay, the open ones withdrawn. The old files stay in git, but no role gets what is in it from before, with one exception (Akaden, 2026-12-25): the decorator gets `labels.before.json`, the old places, types and texts of the labels, so that names stay where they were.
 4. Go on from step 2 of "Run a map".
 5. When the last run's pull request has not merged, close it once the new one is open, with a comment that names the new one.
 
