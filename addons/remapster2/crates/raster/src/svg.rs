@@ -19,8 +19,10 @@ const WEIGHT: usize = 16 << 20;
 const PICTURE: usize = 1 << 20;
 /// Those that a picture can have of <mask> and <clipPath> together.
 const MASKS: usize = 16;
-/// How often a style rule may be held against an element, or a part of one against those around it.
-const MATCHES: usize = 4_000_000;
+/// How often a style rule may be held against an element, or a part of one against those around it. Each weighs two.
+const MATCHES: usize = 500_000;
+/// The letters of a rule before its {, and of the names in one class.
+const SELECTOR: usize = 200;
 /// The letters of an attribute that is no path. usvg reads some again for each shape below, and the lengths of dashes most of all.
 const VALUE: usize = 2000;
 const DASH_LIST: usize = 400;
@@ -36,8 +38,9 @@ const PAINTED: f32 = 60.0;
 const LAYERS: usize = 3;
 /// How much longer than wide an arc can be.
 const NARROW: f64 = 1000.0;
-/// Of all its paths. Ours have up to 300, and a hundred thousand take a second to draw.
-const POINTS: usize = 10_000;
+/// Of all its paths. Ours have up to 300, and a hundred thousand take a second to draw. A pin is drawn
+/// once for each look that it has.
+const POINTS: usize = 3000;
 /// What a point weighs, and painting over the whole picture once. So the pictures of a theme together can have 30,000 points.
 const POINT_WEIGHT: usize = 500;
 const PAINT_WEIGHT: usize = 25_000;
@@ -106,6 +109,11 @@ pub fn check(svg: &[u8], css: &str, fonts: &FontdbResolver, colours: &[&str]) ->
     let mut sheet = StyleSheet::new();
     texts.iter().for_each(|(_, text)| sheet.parse_more(text));
     let Some(matches) = matches(&sheet) else { return too_much() };
+    // Rules look at those of any language.
+    let mut names = document.descendants().flat_map(|n| n.attributes()).filter(|a| ["class", "id"].contains(&a.name()));
+    if names.any(|a| a.value().len() > SELECTOR) {
+        return too_much();
+    }
     if document.descendants().filter(Node::is_element).count().saturating_mul(matches) > MATCHES {
         return too_much();
     }
@@ -143,7 +151,7 @@ pub fn check(svg: &[u8], css: &str, fonts: &FontdbResolver, colours: &[&str]) ->
             }
             let is_name =
                 ["id", "class", "style"].contains(&name) || name.starts_with("data-") || name.starts_with("aria-");
-            if let Some(number) = if is_name { None } else { huge(value) } {
+            if let Some(number) = if is_name { None } else { huge(value).or_else(|| long(name, value)) } {
                 let number: String = number.chars().take(20).collect();
                 return says(
                     line(node),
@@ -226,10 +234,11 @@ fn price(document: &Document, costs: &HashMap<NodeId, Cost>, matches: usize) -> 
     if nested || masks.into_iter().any(|mask| mask.ancestors().skip(1).any(|around| is_mask(&around))) {
         return Err("a mask or a clip lies in another one".into());
     }
-    if elements.saturating_mul(matches) > MATCHES {
+    let matches = elements.saturating_mul(matches);
+    if matches > MATCHES {
         return Err("too many style rules".into());
     }
-    Ok(weight.saturating_add(copied.saturating_mul(users)))
+    Ok(weight.saturating_add(copied.saturating_mul(users)).saturating_add(2 * matches))
 }
 
 fn is_mask(node: &Node) -> bool {
@@ -273,13 +282,17 @@ fn values<'a>(node: Node<'a, 'a>, sheet: &'a StyleSheet) -> Vec<(&'a str, &'a st
 }
 
 /// How much work it is to hold all rules against one element. Each part of a rule such as "g g path" can be any of the elements
-/// around, so that one of many parts takes minutes. `None`: some rule has too many, or looks at more than names.
+/// around, so that one of many parts takes minutes. `None`: some rule is too long, or looks at more than names. What stands
+/// before an element is no name, and there can be thousands of comments.
 fn matches(sheet: &StyleSheet) -> Option<usize> {
     let one = |rule: &simplecss::Rule| {
         let text = rule.selector.to_string();
-        let names = text.match_indices('[').all(|(at, _)| ["[class", "[id"].iter().any(|n| text[at..].starts_with(n)));
-        let parts = text.split_whitespace().filter(|part| ![">", "+"].contains(part)).count();
-        if names { [1, 1, 16, 120, 560].get(parts).copied() } else { None }
+        let mut names = text.match_indices('[');
+        let is_plain = !text.contains([':', '+'])
+            && names.all(|(at, _)| ["[class", "[id"].iter().any(|n| text[at..].starts_with(n)));
+        let parts = text.split_whitespace().filter(|part| *part != ">").count();
+        let ways = if is_plain && text.len() <= SELECTOR { [1, 1, 16, 120, 560].get(parts) } else { None };
+        ways.map(|ways| ways * text.matches('[').count().max(1))
     };
     sheet.rules.iter().map(one).sum()
 }
@@ -397,6 +410,22 @@ fn huge(text: &str) -> Option<&str> {
         }
     }
     None
+}
+
+/// A length that is too large once it is counted in pixels. Those by the size of the letters multiply from element to element.
+fn long<'a>(name: &str, value: &'a str) -> Option<&'a str> {
+    use svgtypes::LengthUnit::*;
+    let is_by_letters = || ["em", "ex", "%"].iter().any(|unit| value.to_ascii_lowercase().contains(unit));
+    let length = value.trim().parse::<svgtypes::Length>().ok();
+    let most = match length.map(|length| length.unit) {
+        _ if ["font", "font-size"].contains(&name) && is_by_letters() => return Some(value),
+        Some(Em | Ex) => 100.0,
+        Some(Percent) => 200.0,
+        Some(In | Cm | Mm | Pt | Pc) => 1000.0,
+        Some(None | Px) if name == "font-size" => 1000.0,
+        _ => NUMBER,
+    };
+    length.is_some_and(|length| length.number.abs() > most).then_some(value)
 }
 
 /// Whether nothing is far beside the picture, with the width of its lines.
@@ -520,10 +549,10 @@ fn expand<'a>(document: &'a Document<'a>, mut each: impl FnMut(Node<'a, 'a>, boo
         let inside = inside || ["mask", "clipPath"].contains(&name);
         left.extend(node.children().filter(|c| c.is_element()).map(|c| (c, inside)));
         if name == "use" {
-            // `attribute("href")` would take the first of any namespace. A space before the # is no harm to usvg.
+            // `attribute("href")` would take the first of any namespace, and usvg takes some spaces away and others not.
             let href = |space| node.attributes().find(|a| a.name() == "href" && a.namespace() == space);
-            let target = href(None).or_else(|| href(Some(XLINK))).and_then(|a| a.value().trim().strip_prefix('#'));
-            left.extend(target.and_then(|id| ids.get(id)).map(|target| (*target, inside)));
+            let link = href(None).or_else(|| href(Some(XLINK))).and_then(|a| svgtypes::IRI::from_str(a.value()).ok());
+            left.extend(link.and_then(|link| ids.get(link.0)).map(|target| (*target, inside)));
         }
     }
     Ok(weight)
@@ -688,6 +717,19 @@ mod tests {
                 ),
                 "another one",
             ),
+            (
+                "<g id='u\u{a0}'>".to_string()
+                    + &many(rect, 900)
+                    + "</g><g id='u'/>"
+                    + &many("<use href='#u\u{a0}'/>", 20),
+                "too many shapes",
+            ),
+            (many("<g font-size='99999em'>", 6) + "<ellipse rx='99em' ry='.1em'/>" + &many("</g>", 6), "is too large"),
+            ("<g style='font:9999% a'/>".into(), "is too large"),
+            ("<ellipse rx='999em' ry='.1em'/>".into(), "is too large"),
+            (format!("<style>g{} path{{fill:red}}</style>", many(":first-child", 5000)), "too complicated"),
+            (format!("<style>{}{{fill:red}}</style>", many(".a", 500)), "too complicated"),
+            (format!("<g y:class='{}'/>", many("a ", 5000)), "too complicated"),
             ("<path x:d='M0 0A1 1e38 0 0 1 9 9'/>".into(), "is too large"),
             (format!("<style><!-- -->{}</style>", many("g{fill:red}", 9000)), "too complicated"),
             (format!("<g stroke-dasharray='{}'>{}</g>", many("1 ", 9000), many(rect, 9)), "is too long"),
@@ -703,7 +745,7 @@ mod tests {
             (format!("<g {spaces}/>"), "too complicated"),
             (many("<!-- -->", 200_000), "too complicated"),
             (format!("<path d='M0 0{}'/>", many("a2e-5 9e4 0 1 1 9 0", 20)), "too many shapes"),
-            (format!("<path stroke='red' d='M0 0{}'/>", many("V64h.001V0h.001", 9000)), "more than 10000 points"),
+            (format!("<path stroke='red' d='M0 0{}'/>", many("V64h.001V0h.001", 9000)), "more than 3000 points"),
             (many(rect, 100), "large shapes over each other"),
             (format!("{}{rect}{rect}{}", many("<g opacity='.9'>", 5), many("</g>", 5)), "see-through"),
         ] {
@@ -718,6 +760,8 @@ mod tests {
         }
         // What drawing programs write all the time.
         for body in [
+            "<svg width='1em' height='1em' viewBox='0 0 24 24' font-size='16px'><path d='M0 0h9v9z'/></svg>".to_string(),
+            "<rect width='100%' height='100%'/>".into(),
             "<g style='filter:none;mask:none' mask='none'/>".to_string() + rect,
             format!("<clipPath id='c'>{rect}</clipPath><g clip-path='url(#c)'>{rect}</g>"),
             // By rules, as Illustrator does.

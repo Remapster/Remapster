@@ -118,6 +118,7 @@ For pictures of your own:
 - Save them from Inkscape as "Plain SVG", from Illustrator with "Export As" and SVG.
 - Draw on a square, such as 32 by 32 or 64 by 64. Keep everything inside it.
 - Turn text into paths. Blur, filters, patterns and photos do not work. Colour gradients do.
+- Keep them simple. One picture can have up to 3000 points, and all pictures of a theme together about 30,000. The largest one of the addon has 300. If one is too much for the map, chat says so.
 - `class="fill-ink"` fills a shape with the colour `ink` of your theme, and `class="stroke-gold"` draws its line in `gold`. A picture with colours of its own works too, but then it does not change with the theme.
 - A picture in `minimap/icons` is only for the minimap, one in `fullmap/icons` only for the full map.
 - If you delete a picture, you see the one of the addon again.
@@ -147,7 +148,7 @@ The same point of your picture stands on the place as of the one before: the foo
 
 ### Fonts
 
-Put the file of the font, a `.ttf` or `.otf`, into a folder `fonts` of the pack, and write its name into `font` below `[text]`. When you share a theme, you share its fonts: use only those whose licence allows that, and put the licence beside them.
+Put the file of the font, a `.ttf` or `.otf`, into a folder `fonts` of the pack, and write its name into `font` below `[text]`. When you share a theme, you share its fonts: use only those whose licence allows that, and put the licence beside them. Joined letters of a font, such as one shape for "fi", are not used, and a font with coloured letters does not work.
 
 ## 4. Move things
 
