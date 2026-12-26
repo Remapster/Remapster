@@ -42,6 +42,8 @@ pub struct PinFile {
     first: Option<Instant>,
     /// What is in the file of these changes, by their numbers: what they made of the pin by then.
     done: Vec<(u32, Option<Pin>)>,
+    /// The copy of the file with these mistakes, until it is written new: every try would make another.
+    copied: Option<(Option<Stamp>, PathBuf)>,
     /// The file was kept as it was before this session changed it.
     kept: bool,
     cannot_write: bool,
@@ -78,6 +80,7 @@ impl PinFile {
             last: None,
             first: None,
             done: Vec::new(),
+            copied: None,
             kept: false,
             cannot_write: false,
             out: VecDeque::new(),
@@ -174,11 +177,23 @@ impl PinFile {
         format!("{folder}/{name}")
     }
 
+    /// The file as it is, `None` when there is none. An error when nobody can know that.
+    fn there(&self, path: &std::path::Path) -> io::Result<Option<Stamp>> {
+        match stamp(path) {
+            None if path.try_exists()? => Err(io::Error::other("it is not a file")),
+            // Such as a network drive that is gone.
+            None if (self.stamp.is_some() || !self.good) && !self.folder.exists() => {
+                Err(io::Error::other("its folder is gone"))
+            }
+            stamp => Ok(stamp),
+        }
+    }
+
     /// Reads the file if it changed, or if something was wrong with it.
     fn look(&mut self) {
         let first = self.looked.replace(Instant::now()).is_none();
         let path = self.path();
-        let now = if self.folder.as_os_str().is_empty() { Ok(None) } else { there(&path) };
+        let now = if self.folder.as_os_str().is_empty() { Ok(None) } else { self.there(&path) };
         let (now, unreachable) = now.map_or_else(|e| (None, Some(e)), |now| (now, None));
         if !first
             && unreachable.is_none()
@@ -264,27 +279,28 @@ impl PinFile {
         }
         let mut new = now.pins;
         left.iter().for_each(|change| change.apply(&mut new));
+        if there && !now.mistakes.is_empty() {
+            let stamp = stamp(&path);
+            if self.copied.as_ref().is_none_or(|(of, _)| *of != stamp) {
+                let copy = beside(&path, " with mistakes");
+                fs::copy(&path, &copy)?;
+                self.copied = Some((stamp, copy));
+            }
+        } else if there && !self.kept {
+            // For somebody who deletes the wrong pin.
+            fs::copy(&path, self.folder.join("pins before.toml"))?;
+        }
         // Another file first, so that there is always a whole one, whatever happens to the game.
         let next = self.folder.join(next);
         let mut file = File::create(&next)?;
         file.write_all(pins::write(&new, zones).as_bytes())?;
         file.sync_all()?;
         drop(file);
-        if there && !now.mistakes.is_empty() {
-            let copy = beside(&path, " with mistakes");
-            fs::copy(&path, &copy)?;
-            let copy = copy.file_name().unwrap_or_default().to_string_lossy().into_owned();
-            let line = format!(
-                "{} is written new. The one with the mistakes is now {}.",
-                self.shown("pins.toml"),
-                self.shown(&copy)
-            );
-            self.say(line);
-        } else if there && !self.kept {
-            // For somebody who deletes the wrong pin.
-            fs::copy(&path, self.folder.join("pins before.toml"))?;
-        }
         fs::rename(&next, &path)?;
+        if let Some((_, copy)) = self.copied.take() {
+            let copy = self.shown(&copy.file_name().unwrap_or_default().to_string_lossy());
+            self.say(format!("{} is written new. The one with the mistakes is now {copy}.", self.shown("pins.toml")));
+        }
         self.kept = true;
         self.wrong = None;
         self.stamp = stamp(&path);
@@ -316,14 +332,6 @@ fn read(path: &std::path::Path) -> io::Result<pins::Read> {
             pins::Read { broken: true, mistakes: vec![Mistake { line, says }], ..Default::default() }
         }
     })
-}
-
-/// The file as it is, `None` when there is none. An error when nobody can know that.
-fn there(path: &std::path::Path) -> io::Result<Option<Stamp>> {
-    match stamp(path) {
-        None if path.try_exists()? => Err(io::Error::other("it is not a file")),
-        stamp => Ok(stamp),
-    }
 }
 
 #[cfg(test)]
@@ -520,6 +528,14 @@ mod tests {
         fs::remove_dir(&path).unwrap();
         a.rest();
         assert!(a.good && there(&folder).contains(&2));
+        // The drive with the folder goes away and comes back.
+        let away = folder.with_file_name("away");
+        fs::rename(&folder, &away).unwrap();
+        a.rest();
+        assert!(!a.good && a.pins.contains(&2) && !folder.exists());
+        fs::rename(&away, &folder).unwrap();
+        a.rest();
+        assert!(a.good && a.pins.contains(&2));
         fs::remove_dir_all(folder.parent().unwrap()).unwrap();
     }
 
@@ -554,6 +570,22 @@ mod tests {
         assert_eq!((a.rest(), there(&folder)), (vec![1, 3], vec![1, 3]));
         assert_eq!(fs::read_to_string(folder.join("pins with mistakes.toml")).unwrap(), bad);
         assert!(a.said.len() == 2 && a.said[1].contains("pins with mistakes.toml"));
+        // While it cannot be written, one copy is enough, and nobody says that it was written.
+        fs::write(folder.join("pins.toml"), bad).unwrap();
+        fs::create_dir(folder.join("pins.new")).unwrap();
+        a.change(None, Some(3));
+        (0..5).for_each(|_| drop(a.rest()));
+        let copies = || {
+            fs::read_dir(&folder)
+                .unwrap()
+                .flatten()
+                .filter(|e| e.file_name().to_string_lossy().contains("mistakes"))
+                .count()
+        };
+        assert_eq!((copies(), a.said.iter().filter(|s| s.contains("written new")).count()), (2, 1), "{:?}", a.said);
+        fs::remove_dir(folder.join("pins.new")).unwrap();
+        assert_eq!((a.rest(), copies()), (vec![1, 3], 2));
+        assert_eq!(a.said.iter().filter(|s| s.contains("written new")).count(), 2);
         // What the file was before a session changed it is there to go back to.
         let mut b = Game::new(&folder);
         b.change(Some(1), None);

@@ -303,11 +303,11 @@ impl Worker {
         let _ = (folders.maps, folders.data);
         Self { art: 0, labels: 0, sent: 0, settings: folders.settings }
     }
-    /// Leaves a file behind, for tests/standin/run.sh.
     pub fn step_short(&mut self, _: &Wanted) -> Option<Done> {
         None
     }
 
+    /// Leaves a file behind, for tests/standin/run.sh.
     pub fn finish(&mut self, _wanted: &Wanted) {
         let _ = std::fs::create_dir_all(&self.settings);
         let _ = std::fs::write(self.settings.join("finished"), "");

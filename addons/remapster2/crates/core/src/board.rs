@@ -19,7 +19,7 @@ const EACH: usize = 3;
 /// A symbol fills about this much of its picture.
 const FILLS: f32 = 0.8;
 /// Between a symbol and its name, on a screen 1080 high.
-const BESIDE: f32 = 4.0;
+const BESIDE: f32 = 5.5;
 
 #[derive(Default)]
 pub struct Board {
