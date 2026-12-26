@@ -1,0 +1,91 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-26",
+     "reviewed": {
+      "decor.svg": "0e5b302b923d0e35548815ef36a06723cf158a1d",
+      "drawing.svg": "d1c9363d1a8fcfbd85c6e40fbd6985b165c4719c",
+      "labels.json": "e8bc089003498e20956bba60060d69a31baee5c6",
+      "map.svg": "03d148f6ff2a485914c5ec9368419e400a528b5d"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "H-6/a1",
+       "severity": "low",
+       "category": "design",
+       "title": "The four gate arms end square, not tapered"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "H-10/b2",
+       "severity": "low",
+       "category": "wrong",
+       "title": "An extra stair line in each landing of the south hall"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-26",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "128006f8e585444b4e736176c1ad8b817a3afc8f",
+      "frame.json": "cc20f0f77c5f0b093d4151cccd56fb9da034a34a",
+      "walkable.geojson": "4fd7404abf832149d8847cdc35b9b14a9865d743"
+     },
+     "cartographer": {
+      "edges.geojson": "1ad95ccfd040c1df9014ecaf1e4fa947cdca2183",
+      "features.geojson": "128006f8e585444b4e736176c1ad8b817a3afc8f",
+      "frame.json": "cc20f0f77c5f0b093d4151cccd56fb9da034a34a",
+      "trim.json": "459860cbd560e3e7e63f6feae15c6e7f1bea6183",
+      "walkable.geojson": "4fd7404abf832149d8847cdc35b9b14a9865d743"
+     },
+     "decorator": {
+      "drawing.svg": "d1c9363d1a8fcfbd85c6e40fbd6985b165c4719c",
+      "edges.geojson": "1ad95ccfd040c1df9014ecaf1e4fa947cdca2183",
+      "features.geojson": "128006f8e585444b4e736176c1ad8b817a3afc8f",
+      "frame.json": "cc20f0f77c5f0b093d4151cccd56fb9da034a34a",
+      "trim.json": "459860cbd560e3e7e63f6feae15c6e7f1bea6183",
+      "walkable.geojson": "4fd7404abf832149d8847cdc35b9b14a9865d743"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-26",
+   "what": "loop 1 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-26",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-26",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "d1c9363d1a8fcfbd85c6e40fbd6985b165c4719c",
+    "edges.geojson": "1ad95ccfd040c1df9014ecaf1e4fa947cdca2183",
+    "features.geojson": "128006f8e585444b4e736176c1ad8b817a3afc8f",
+    "frame.json": "cc20f0f77c5f0b093d4151cccd56fb9da034a34a",
+    "trim.json": "459860cbd560e3e7e63f6feae15c6e7f1bea6183",
+    "walkable.geojson": "4fd7404abf832149d8847cdc35b9b14a9865d743"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "statue-bases-closed",
+   "text": "The two statue bases are closed landmarks with a rounded front, as the game map draws a closed box there. Their back and sides lie on ledge-901 and ledge-902 on purpose, so decor-check names both.",
+   "applies_to": {
+    "box": [
+     1015,
+     951,
+     1033,
+     1033
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "hall-stairs-joined",
+   "text": "The south hall has six short flights, in three pairs with a landing of about 8 px between the two of a pair. decor.svg leaves the landing free, but compose puts one more line in it, so each pair reads as one flight on the finished map. The flights are only as wide as the treads in the texture map, x 1014 to 1034; the floor beside them is left plain.",
+   "applies_to": {
+    "box": [
+     1001,
+     1236,
+     1047,
+     1540
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "gate-arm-ends",
+   "text": "The four arms of the gates end square on the preview; on the game map they fade out. They are walls of the floorplan, so nothing is drawn over them.",
+   "applies_to": {
+    "box": [
+     984,
+     708,
+     1064,
+     1274
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-26"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "d1c9363d1a8fcfbd85c6e40fbd6985b165c4719c",
+    "edges.geojson": "1ad95ccfd040c1df9014ecaf1e4fa947cdca2183",
+    "features.geojson": "128006f8e585444b4e736176c1ad8b817a3afc8f",
+    "frame.json": "cc20f0f77c5f0b093d4151cccd56fb9da034a34a",
+    "trim.json": "459860cbd560e3e7e63f6feae15c6e7f1bea6183",
+    "walkable.geojson": "4fd7404abf832149d8847cdc35b9b14a9865d743"
+   },
+   "outputs": {
+    "decor.svg": "0e5b302b923d0e35548815ef36a06723cf158a1d",
+    "labels.json": "e8bc089003498e20956bba60060d69a31baee5c6"
+   }
+  }
+ ]
+}
