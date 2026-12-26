@@ -536,11 +536,13 @@ fn own_weight(node: &Node) -> usize {
 /// Roughly the memory of the document in bytes.
 fn weigh(document: &Document) -> Result<usize, String> {
     let mut other = None;
-    let weight = expand(document, |node, _| match node.tag_name().name() {
-        // A marker is drawn once per point of a path, the others make pictures of their own as large as they like. Nothing here
-        // counts either, and no map has any.
-        name @ ("marker" | "pattern" | "filter") => other = Some(format!("a {name}")),
-        _ => {}
+    // A marker is drawn once per point of a path, the others make pictures of their own as large as they like. Nothing here counts
+    // either, and no map has any.
+    let weight = expand(document, |node, _| {
+        let name = node.tag_name().name();
+        if ["marker", "pattern", "filter"].contains(&name) {
+            other = Some(format!("a {name}"));
+        }
     })?;
     if let Some(other) = other {
         return Err(other);
