@@ -94,7 +94,7 @@ Every field is required. [`tests/data/sample_capture.json`](tests/data/sample_ca
 1. The capture's `map_id`.
 2. The boxes of the zone's `floors.json`.
 3. The only map of the zone.
-4. The boxes in [`bounds.json`](bounds.json), when all that hold the place are of one map. They are from the old addon's `metadata/bounds.json`, a community mapping effort, by the game's number of the map, and only for zones with several maps. They are a help to choose a map; no position comes from them.
+4. The boxes in [`bounds.json`](bounds.json), when all that hold the place are of one map. They are from the old addon's `metadata/bounds.json`, a community mapping effort, by the game's number of the map, and only for zones with several maps. They are a help to choose a map; no position comes from them. The numbers were checked on 2026-12-26 against the floor the game itself keeps for each map (the map id in its collision, as `box_map_id` in `tools/mapgen/check.py` reads it), and a few boxes round single exits were added from it.
 
 A place that none of these settles, or that is off the map by the client's record, is written with `map: null` and the reason in `map_by`.
 
