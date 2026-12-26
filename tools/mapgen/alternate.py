@@ -343,7 +343,7 @@ def start(bundle, of, found, client=None):
     out, done = [], []
     if _shows_all(bundle, json.loads(trim), client, out):
         done.append('surveyor')
-        if not any(p['ground'] or p['exits'] for p in found['places']):
+        if not any(p['ground'] or p['exits'] or p.get('cut') for p in found['places']):
             done.append('cartographer')
             if not found['places'] and not exits_doc(bundle, bundle.repo)['exits']:
                 done.append('decorator')

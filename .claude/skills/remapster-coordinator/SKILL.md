@@ -79,7 +79,9 @@ A regeneration ticket is a GitHub issue, opened by a workflow, that says a finis
 3. If the command ends before the runs, `./mg wait <map>` in the map's checkout goes on.
 4. The pull request as below, from the map's checkout, one for each map. There is no draft yet, so `gh pr create`. Its text closes the ticket and shows the map before and after. First look at the ticket's comments: a change that came to `master` after the claim is not in the run. Tell the editor, who chooses between merging and another run.
 
-To take one certain ticket: `./mg q claim 9/3`, then "Run a map" (an alternate gets `./mg patch 82 --update` first, which `q next` does itself). `./mg q release 9/3` gives one back that you will not finish.
+**Opened by hand**, when an editor wants maps generated again, or drawn for the first time, though no file changed: `./mg q regen 9/3 76 --why "<the reason>"`. A zone number means all its maps. `--fresh` asks for a drawing from nothing, and `q next` then runs `./mg fresh` itself. `--all`, `--type`, `--event` and `--except` choose finished maps, and `--dry-run` shows which. When the reason is a change to mapgen itself, the skill `map-generation-changes` says which maps. A ticket that somebody has claimed gets a comment that the run under way does not have.
+
+To take one certain ticket: `./mg q claim 9/3`, then "Run a map" (an alternate gets `./mg patch 82 --update` first, and a ticket that asks for a drawing from nothing `./mg fresh`, which `q next` does itself). `./mg q release 9/3` gives one back that you will not finish.
 
 Somebody's changes by hand on `master` are kept: the run goes on from them, and mg tells the roles which they are. A `warning: not kept by itself` line is for the editor.
 
@@ -210,7 +212,7 @@ Ask an editor first when the map is already on `master`.
 
 1. Branch first, as in step 1 above. When the last run's pull request has not merged, branch from its branch instead and merge `origin/master` in: the feedback and the findings are there.
 2. Add the feedback the editors have for the new run and commit it: `fresh` refuses while the map has uncommitted changes.
-3. `./mg fresh <map> --by WHO` archives the run and commits, on this branch, the removal of everything its runs made. The feedback, hand work in `map.svg` and the findings stay, the open ones withdrawn. The old files stay in git, but no role gets what is in it from before.
+3. `./mg fresh <map> --by WHO` archives the run and commits, on this branch, the removal of everything its runs made. The feedback, hand work in `map.svg` and the findings stay, the open ones withdrawn. The old files stay in git, but no role gets what is in it from before, with one exception (Akaden, 2026-12-25): the decorator gets `labels.before.json`, the old places, types and texts of the labels, so that names stay where they were.
 4. Go on from step 2 of "Run a map".
 5. When the last run's pull request has not merged, close it once the new one is open, with a comment that names the new one.
 

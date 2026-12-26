@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-25",
+     "reviewed": {
+      "decor.svg": "b8d108b9a830d5aa7c0d92fc10561b22ce68f512",
+      "drawing.svg": "5226f2d5b1fa42b49da974cf8997d490573f99f9",
+      "labels.json": "6bcef819ca28fefd443c5dd987a4d6c8f3f733fd",
+      "map.svg": "21ba92afc07d5d803e198bca4c8b498ae127c10d"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "J-4/b4",
+       "severity": "low",
+       "category": "design",
+       "title": "The sides of the shut Fei'Yin hall are solid, not dashed"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-25",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "69e73a21ee3793e6d247ac7a96576114ea842adf",
+      "frame.json": "2a6d3eef67141df2c9af75fbf84381fc137a2d17",
+      "walkable.geojson": "3b18327e18fad9d71f70706467ef07bc52772570"
+     },
+     "cartographer": {
+      "edges.geojson": "7ee8ed5cff3f41c3769cf6e662e7460197473e73",
+      "features.geojson": "69e73a21ee3793e6d247ac7a96576114ea842adf",
+      "frame.json": "2a6d3eef67141df2c9af75fbf84381fc137a2d17",
+      "trim.json": "d95b924f2fa0f62f363f4969c6cb4249e5859242",
+      "walkable.geojson": "3b18327e18fad9d71f70706467ef07bc52772570"
+     },
+     "decorator": {
+      "drawing.svg": "5226f2d5b1fa42b49da974cf8997d490573f99f9",
+      "edges.geojson": "7ee8ed5cff3f41c3769cf6e662e7460197473e73",
+      "features.geojson": "69e73a21ee3793e6d247ac7a96576114ea842adf",
+      "frame.json": "2a6d3eef67141df2c9af75fbf84381fc137a2d17",
+      "trim.json": "d95b924f2fa0f62f363f4969c6cb4249e5859242",
+      "walkable.geojson": "3b18327e18fad9d71f70706467ef07bc52772570"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-25",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-25",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

@@ -56,21 +56,25 @@ fn work(session: u32, folders: Folders, mut ends: Ends) {
     'session: while addon::is_live(session) {
         #[cfg(feature = "standin")]
         crate::standin::panic_if_asked(guard::Entry::Tiles);
-        if !win::has_free_block(ROOM) {
-            if !short {
-                Line::Tiles.say("The game is short of memory: the map draws no new tiles until some is free.");
-            }
-            short = true;
-            std::thread::sleep(REST);
-            continue;
+        let room = win::has_free_block(ROOM);
+        if !room && !short {
+            Line::Tiles.say("The game is short of memory: the map draws no new tiles until some is free.");
         }
-        short = false;
+        short = !room;
         ends.shared.wanted.take(&mut seen, &mut wanted);
-        let Some(mut done) = worker.step(&wanted, &mut || ends.spare.receive().unwrap_or_default()) else {
+        let done = if room {
+            worker.step(&wanted, &mut || ends.spare.receive().unwrap_or_default())
+        } else {
+            worker.step_short(&wanted)
+        };
+        let Some(mut done) = done else {
             while ends.spare.receive().is_some() {} // a rest is long: the game can use this memory better
             std::thread::sleep(REST);
             continue;
         };
+        if let Done::More = done {
+            continue;
+        }
         if let Done::Say(line) = done {
             Line::Tiles.say(line);
             continue;

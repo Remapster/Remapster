@@ -8,6 +8,8 @@ them waits. Nobody else's ticket is touched, also when two computers do this at 
 It stays until every run has ended or stopped, and can be stopped itself at any time: `mapgen wait <map>` in the map's checkout goes on.
 A run that could not start at all, before any role's session, gives its ticket back.
 
+A ticket opened by hand may ask for a drawing from nothing (regen.py): then `mapgen fresh` comes first, in the map's checkout.
+
 An alternate gets the changes of its original first (`bring_over`, SPEC 46). When both maps changed a piece, somebody decides: the run waits for
 that, with its ticket and its checkout.
 """
@@ -117,6 +119,23 @@ def bring_over(key, folder, say):
                      + f'. The alternate\'s own is in the files of {folder}. Change what should be otherwise there, then `./mg wait {key}` there')
 
 
+def from_nothing(key, folder, by, say):
+    """A ticket that asks for a drawing from nothing: `mapgen fresh` in the map's checkout. A map never drawn has nothing to drop."""
+    from . import advance as A
+    from . import ops
+    from . import review as R
+    from .bundle import Bundle
+    b = Bundle(key, folder)
+    if not R.record(b).get('loops'):
+        return
+    try:
+        lines = ops.fresh(b, by, folder)
+    except (SystemExit, A.Stop) as e:
+        raise Cannot(f'`mapgen fresh`: {e}') from None
+    for line in lines[:-1]:                       # the last one says to run it
+        say(line)
+
+
 def began(key, repo='.'):
     """Whether a role's session was started in the map's run."""
     from . import session as SN
@@ -162,7 +181,7 @@ def go(gh, count, by=None, repo='.', start=start, say=print):
         config.values(repo)
     except config.Bad as e:
         raise SystemExit(str(e)) from None
-    Q._me(by, repo)
+    me = Q._me(by, repo)
     if not U.can_start_claude():
         raise SystemExit('q next: the claude command cannot be started here, so no run can go by itself; no ticket was claimed. '
                          '`mapgen q claim <map>` claims one for a run with sessions started by hand')
@@ -204,7 +223,10 @@ def go(gh, count, by=None, repo='.', start=start, say=print):
                 folder = checkout(key, repo)
             branch = _git(folder, 'rev-parse', '--abbrev-ref', 'HEAD').strip()
             told(f'its run begins in {folder}, on the branch {branch}; if this command ends before it: ./mg wait {key} there')
-            bring_over(key, folder, told)
+            if any(x['fresh'] for x in (T.load(key, repo) or {}).get('asked', [])):
+                with making:                      # the archive takes one run at a time
+                    from_nothing(key, folder, me['editor'] or me['by'], told)
+            bring_over(key, folder, told)         # nothing, for one that starts from nothing
             codes[key] = start(key, folder, by, told)
             if codes[key] and not began(key, repo):
                 raise Cannot(next((x for x in reversed(last) if x.startswith('stop:')), last[-1]))

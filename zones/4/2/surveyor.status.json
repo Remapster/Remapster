@@ -1,0 +1,157 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-24",
+   "what": "extract cover passed (island 0.998; all floor 0.998); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "83aaa18422cf6c82f51f9f8a2a7cfa4bc9c65f83",
+    "frame.json": "3a88c1a5608fb250d6befc041e725b4c851107d3",
+    "walkable.geojson": "a90b42f768cd55b13a4876cc55dd44860c199b99"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "covered-paths",
+   "text": "The open hollows and beaches are joined by caves under the rock plateau, which the trim cuts away. The game map draws only the hollows and beaches in gold and leaves the caves out, so each cave is a covered way in the sense of the style guide. Approximate middles, map units: (245,252), (230,261), (229,284), (229,301), (211,300), (229,316), (252,315), (260,308), (252,324), (268,252), (284,260), (291,267), (291,292), (285,300), (285,308), (285,316), (268,324). The view with --trim none shows where the rock lies over each. The rock also overhangs the edges of the hollows and beaches, so their floor is wider here than on the game map.",
+   "applies_to": {
+    "box": [
+     208,
+     248,
+     296,
+     328
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "ferry-deck",
+   "text": "The walking data has a deck of about 32 square map units off the end of the pier, with no model drawn there. By its shape, the ferry marker and the door _04t beside it, I take it for the ferry lying at the pier: marked scenery, so no floor. The pier itself is floor and ends at about y 229. The game map draws neither ferry nor pier.",
+   "applies_to": {
+    "box": [
+     244,
+     220,
+     255,
+     229
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pier-arch",
+   "text": "A cloth arch over the end of the pier is removed. The pier runs on under it. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     248,
+     229,
+     250,
+     231
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "mountain",
+   "text": "Mt. Tokopekko and the hill south of it are kept in the trim at their true place. Nobody walks on them and no path runs under them. The game map draws them as mountains and names them.",
+   "applies_to": {
+    "box": [
+     231,
+     261,
+     285,
+     311
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "Removed though the game map hints at them: the plateau round the mountain, because the caves run under it, and the palms, because they hide beach. The game map draws palms along the coast outside the floor; take their places from it or from the view with --trim none.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "south-islet",
+   "text": "The beach south of the strait is a piece of floor of its own: in the data the shallow water between the two is not floor. The game map draws both beaches as one gold shape.",
+   "applies_to": {
+    "box": [
+     246,
+     330,
+     274,
+     349
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "sea-tiles",
+   "text": "The straight steps in the sea to the north, west and south are the ends of the terrain tiles, not a shore. The lines traced at the lone square of sea at (216-224, 320-328) are such an end too. The shape of the coast is in the game map.",
+   "applies_to": {
+    "box": [
+     144,
+     143,
+     345,
+     350
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "83aaa18422cf6c82f51f9f8a2a7cfa4bc9c65f83",
+    "frame.json": "3a88c1a5608fb250d6befc041e725b4c851107d3",
+    "walkable.geojson": "a90b42f768cd55b13a4876cc55dd44860c199b99"
+   },
+   "outputs": {
+    "trim.json": "6b7cb797be2e9dfa5baa1f48d669e88ebf815b60"
+   }
+  }
+ ]
+}

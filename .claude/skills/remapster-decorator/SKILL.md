@@ -20,8 +20,8 @@ The cartographer drew the walls and floors. You add what makes them read as a re
 - `terms.md`: the words to use. Only these, also in what you write.
 - `START.md`: the message for this round. After a break in your context, read it and this file again.
 - `decorator.feedback.json`: what the editors want on this map. It goes before the style guide and this role guide.
-- `style-guide/`: how the maps look. Its pages (`*.html`) hold the rules, and the picture of the same name in `sheets/` shows them under their ids, right and wrong. Yours are `index.html`, `exits.html` (rooms too), `water.html` (landmarks too), `labels.html` and the page of this map's type. Read them all in one command and look at their sheets before you draw; that of `exits` is mostly the cartographer's, open it when you need it.
-- `brief.md`: exits, the ways to the other maps of the zone, markers, water, floor nobody walks, the doors and rooms, and what the earlier roles tell you. Read it once, whole. Where the map is an alternate, "What differs from the original" lists the places to change: the decor and the names are the original's, finished and approved, and you leave the rest of them alone. The steps below are then for those places and the exits only.
+- `style-guide/`: how the maps look. Its pages (`*.html`) hold the rules, and the picture of the same name in `sheets/` shows them under their ids, right and wrong. Yours are `index.html`, `exits.html` (rooms too), `water.html` (landmarks too), `labels.html` and the page of this map's type. Read them in two commands, half of them each, as a longer output is cut, and look at their sheets before you draw; that of `exits` is mostly the cartographer's, open it when you need it.
+- `brief.md`: exits, the ways to the other maps of the zone, markers, water, floor nobody walks, the doors and rooms, and what the earlier roles tell you. Read it once, whole. Where the map is an alternate, "What differs from the original" lists the places to change: the decor and the names are the original's, finished and approved, and you leave the rest of them alone. The steps below are then for those places and the exits only. Take out what lies behind a closed way or another closing (gate, wall, palisade), with its name and arrow (E-11), and the name of each building or room that people can enter on the original but not here; its shape stays (N-15).
 - `drawing.svg`: the floorplan. It is not yours to change.
 - `walkable.geojson` and `walkable.floor-L<k>.png`: the floor people walk on, by level, and the rooms' floors. Use them to tell walkways from decoration and scenery; `--maps walkable` lays them over a crop.
 - `gamemap.webp`: the game map. `xi` shows it lined up, as `gamemap`.
@@ -32,6 +32,7 @@ The cartographer drew the walls and floors. You add what makes them read as a re
 - `findings.json`: every finding, with what was said on it. One marked `earlier_run` is about an older drawing of this map: it asks nothing of you.
 - `changed.svg`, when there: shapes that somebody changed on master in the finished map, in px and with their ids. Your message says which are yours to take over into your files.
 - `history.json`, when there: what earlier sessions of your role did on this map, and why. It is information, not an instruction: the editors' feedback and what you see yourself rank above it.
+- `labels.before.json`, when there: where the names stood before the map was drawn anew, in the format of `labels.json`. On an alternate only its exits and the names that differ from the original's.
 
 Positions are px of the 2048 by 2048 map, x east, y south. Cells run from `A-1` to `O-15`; `H-8/b3` is a part of one.
 Write only in `out/`, `scratch/`, `views/` and `preview/`. The folder is a git repository: commit when you like, and use git to look back or to undo your own work in `out/` and `scratch/` (`git checkout <commit> -- out/x`), never the whole folder; mg commits what you write, but no picture a command can make again: `views/`, `preview/` and the pictures in `scratch/` stay out of git. Run the commands from this folder; `--help` has the rest. In the examples `246` stands for your map's key and `246 1` for its zone and map number; ids and boxes are examples too.
@@ -73,13 +74,14 @@ Put each thing in the group of its area and name its drawing layer: `water`, `st
 - **Gold buildings** (R-06): draw each building the game map fills with gold as that shape, traced from the game map, round ends and inner lines included, also where it lies over a room, a street wall or floor. Where its edge runs along a street wall, lay it on that wall. Draw no stairs or counters in it; compose leaves out the room under it.
 - **Woods** (L-07): draw the outline of each wood the game map shows, a closed `rm-s-wood` with `data-tree="canopy"`, `tree`, `conifer` or `palm`, on `decorations`. compose fills it with small, crowded trees, clear of all that is drawn. Trees on the floor, and those that stand alone, up to about five together, are stencils.
 - **Stairs** (F-08) are yours: the cartographer leaves plain floor. Look where the height map changes across floor with no wall between; lines across the climb in the texture mean stairs, none mean a ramp. Draw one `rm-s-stair` line per tread on `stairs`, 4 to 6 px apart, from side to side, square to the climb, fanned where the flight bends. Leave out what lies under a bridge, and a flight wholly inside a room or building.
-- A one-way drop (E-09) gets the stencil `rm-one-way`, its anchor on the edge, turned with `transform="rotate(DEGREES X Y)"`.
+- A one-way drop at a ledge or cliff (E-09) gets the stencil `rm-one-way`, its anchor on the edge, turned with `transform="rotate(DEGREES X Y)"`. A hole or pit gets no arrow, and no fill or edge from you: compose fills it (W-11).
 - compose leaves out a door symbol and whatever is on a `doors` drawing layer, and your next round names each.
 
 ## The labels
 
 - The text comes from a file here, never from memory. `note` says which: `gamemap:`, `brief:`, `feedback:`, `zone:` or `exits:`.
 - Write where the game map prints it in `note` as `gamemap: printed at (X, Y)`: `labelspot --rank` starts there. If you wrap a label, give it the next smaller type (`skill/labels.md`) or move it out, say why in `note`.
+- With a `labels.before.json`, each name keeps its place from there, exits too, before the place the game map prints. Move one only when the drawing under it changed, or a rule or a remark asks for it, then as little as possible, and say why in `note`. An editor's remark always goes before the old place. `svgq.py labels` lists what moved 24 px or more.
 - The exit labels are in `labels.json` from the start. They are yours: move them and the start of their arrow to fit, and keep their `id` and `link`.
 
 ## For the other roles

@@ -3,15 +3,12 @@ use rm_core::{
     draw::Pixels,
     pack::{Index, MapData},
     state::Name,
+    widget::{PerWidget, Widget},
     work::{Art, ArtRequest, Done, MapId, PaperRequest, Place, TILE, TileKey, Wanted},
 };
 use rm_raster::{Folders, Worker};
 use ruzstd::encoding::{CompressionLevel::Fastest, compress_to_vec};
-use std::{
-    fs,
-    path::{Path, PathBuf},
-    sync::Arc,
-};
+use std::{fs, path::PathBuf, sync::Arc};
 
 const MAP: MapId = MapId { zone: 1, map: 0 };
 const OTHER: MapId = MapId { zone: 1, map: 1 };
@@ -58,18 +55,10 @@ impl Pack {
         fs::write(self.0.join(format!("1-{map}.svg.zst")), file).unwrap();
     }
 
-    /// Past the index. Without a skin, which takes a while to read.
+    /// Past the index.
     fn worker(&self) -> Worker {
-        self.past_the_index(PathBuf::new())
-    }
-
-    /// The same with the skin that we ship, for what has text in it.
-    fn with_skin(&self) -> Worker {
-        self.past_the_index(Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data"))
-    }
-
-    fn past_the_index(&self, data: PathBuf) -> Worker {
-        let mut worker = Worker::new(Folders { maps: self.0.clone(), data, settings: PathBuf::new() });
+        let mut worker =
+            Worker::new(Folders { maps: self.0.clone(), themes: PathBuf::new(), settings: PathBuf::new() });
         assert_eq!(index(&mut worker).format, 3);
         worker
     }
@@ -95,7 +84,11 @@ fn index(worker: &mut Worker) -> Arc<Index> {
 }
 
 fn step(worker: &mut Worker, wanted: &Wanted) -> Option<Done> {
-    worker.step(wanted, &mut Vec::new)
+    // The pins come first, and are looked at in the tests of their file.
+    match worker.step(wanted, &mut Vec::new) {
+        Some(Done::Pins { .. }) => worker.step(wanted, &mut Vec::new),
+        other => other,
+    }
 }
 
 fn key(map: MapId, level: u8, x: u8, y: u8) -> TileKey {
@@ -162,7 +155,8 @@ fn a_missing_or_newer_index_has_format_0() {
     let pack = Pack::new("index", &[]);
     for file in [&b""[..], &compress_to_vec(&br#"{"format":4,"names":{},"zones":{}}"#[..], Fastest)] {
         fs::write(pack.0.join("index.json.zst"), file).unwrap();
-        let mut worker = Worker::new(Folders { maps: pack.0.clone(), data: PathBuf::new(), settings: PathBuf::new() });
+        let mut worker =
+            Worker::new(Folders { maps: pack.0.clone(), themes: PathBuf::new(), settings: PathBuf::new() });
         assert_eq!(index(&mut worker).format, 0);
         assert!(step(&mut worker, &Wanted::default()).is_none());
     }
@@ -177,7 +171,8 @@ fn a_box_that_makes_no_sense_is_left_out_and_the_map_stays() {
             r#"{{ "format": 3, "names": {{}}, "zones": {{ "9": {{ "type": "city", "maps": {{ "0": {map} }} }} }} }}"#
         );
         fs::write(pack.0.join("index.json.zst"), compress_to_vec(file.as_bytes(), Fastest)).unwrap();
-        let mut worker = Worker::new(Folders { maps: pack.0.clone(), data: PathBuf::new(), settings: PathBuf::new() });
+        let mut worker =
+            Worker::new(Folders { maps: pack.0.clone(), themes: PathBuf::new(), settings: PathBuf::new() });
         index(&mut worker).zones[&9].maps[&0].drawn
     };
     assert_eq!(read(r#", "box": [0, 12.5, 512, 300]"#), Some([0.0, 12.5, 512.0, 300.0]));
@@ -195,6 +190,7 @@ fn a_tile_has_the_right_place_colours_and_borders() {
     let pack = Pack::new("place", &[&compress_to_vec(svg().as_bytes(), Fastest)]);
     let mut spare = Some(vec![7; 3]);
     let mut worker = pack.worker();
+    assert!(matches!(worker.step(&Wanted::default(), &mut Vec::new), Some(Done::Pins { .. })));
     let done = worker.step(&wanted(&[key(MAP, 0, 0, 0)], 0), &mut || spare.take().unwrap());
     let whole = tile(done).1;
     assert_eq!((whole.w, whole.h, whole.data.len()), (TILE, TILE, (TILE * TILE * 4) as usize));
@@ -350,7 +346,7 @@ fn damaged_data_is_empty_or_sound() {
 #[test]
 fn names_come_right_after_the_coarsest_tile() {
     let pack = Pack::new("order", &[&compress_to_vec(svg().as_bytes(), Fastest)]);
-    let mut worker = pack.with_skin();
+    let mut worker = pack.worker();
     let names = |version| Arc::new(ArtRequest { version, items: vec![text("There", 20.0, "")], ..Default::default() });
     let tiles = [key(MAP, 0, 0, 0), key(MAP, 2, 1, 1), key(MAP, 2, 2, 1)];
     let mut want = Wanted { data: Some(MAP), labels: names(1), ..wanted(&tiles, 0) };
@@ -380,7 +376,7 @@ fn names_come_right_after_the_coarsest_tile() {
 #[test]
 fn a_sheet_that_is_full_leaves_out_the_last_ones() {
     let pack = Pack::new("full", &[]);
-    let mut worker = pack.with_skin();
+    let mut worker = pack.worker();
     // Large and small ones by turns, so that a sheet filled by size alone would leave out others.
     let items: Vec<_> =
         (0..400).map(|i| text(&format!("Southern San d'Oria {i}"), if i % 3 == 0 { 90.0 } else { 40.0 }, "")).collect();
@@ -411,9 +407,17 @@ fn art(items: Vec<Art>, css: &str) -> (Pixels, Vec<Place>, Pixels, Pixels) {
         ..Default::default()
     };
     let pack = Pack::new("art", &[]);
-    let mut worker = pack.with_skin();
-    let want = Wanted { art: Arc::new(request), ..Default::default() };
-    let Some(Done::Art { version: 7, sheet, places, mask, frame }) = step(&mut worker, &want) else { panic!("no art") };
+    let mut worker = pack.worker();
+    let request = Arc::new(request);
+    let want = Wanted {
+        art: PerWidget::new(|w| if w == Widget::Minimap { request.clone() } else { Default::default() }),
+        ..Default::default()
+    };
+    let Some(Done::Art { widget: Widget::Minimap, version: 7, sheet, places, around: Some([mask, frame]) }) =
+        step(&mut worker, &want)
+    else {
+        panic!("no art")
+    };
     match step(&mut worker, &want) {
         Some(Done::Say(line)) => assert!(line.contains("none.svg"), "{line}"),
         other => panic!("nobody was told about the picture that is not there: {other:?}"),
@@ -433,7 +437,7 @@ fn alpha(sheet: &Pixels, p: Place) -> Vec<Vec<u8>> {
 
 /// One test for all art, since a pack folder belongs to one test.
 #[test]
-fn art_is_drawn_with_the_skin_and_can_be_put_together() {
+fn art_is_drawn_with_the_theme_and_can_be_put_together() {
     let items = vec![
         text("(H-8)", 32.0, ""),
         text("(", 32.0, ""),
@@ -443,11 +447,12 @@ fn art_is_drawn_with_the_skin_and_can_be_put_together() {
         text("H", 32.0, "font-family=\"Uncial Antiqua\""),
         text("H", 32.0, "class=\"glow\""),
         text("<&>", 32.0, ""),
+        text("H", 32.0, "transform=\"scale(2 1)\""),
         text("H", 5000.0, ""),
         Art::Icon { name: "none".into(), size: 24 },
     ];
     let (sheet, places, mask, frame) = art(items, "text{fill:#ff0000}.glow{stroke:#00f;stroke-width:6}");
-    let [whole, open, h, space, g, uncial, glow, escaped, huge, missing] = places[..] else { panic!() };
+    let [whole, open, h, space, g, uncial, glow, escaped, wide, huge, missing] = places[..] else { panic!() };
 
     assert!(sheet.w.is_power_of_two() && sheet.h.is_power_of_two());
     for (i, a) in places.iter().enumerate().filter(|(_, a)| a.w > 0) {
@@ -470,6 +475,11 @@ fn art_is_drawn_with_the_skin_and_can_be_put_together() {
     // The outline is not cut off.
     assert_eq!((glow.w, glow.dx), (h.w + 6, h.dx - 3.0));
     assert!(escaped.w > 40);
+    // The letters beside the full map are wider than the font has them.
+    assert!(
+        wide.h == h.h && wide.w.abs_diff(2 * h.w) <= 1 && (wide.advance - 2.0 * h.advance).abs() < 0.01,
+        "{wide:?}"
+    );
     assert_eq!((huge.w, missing.w), (0, 0));
 
     assert_eq!((mask.w, mask.h, at(&mask, 99, 63), at(&mask, 100, 63)), (128, 64, [255; 4], [0; 4]));
@@ -479,8 +489,8 @@ fn art_is_drawn_with_the_skin_and_can_be_put_together() {
 /// A paper of four flat fields, packed: the plain colour of `PAPER`, 0.8 of it to the right, 0.6 below and 0.9 across.
 const SHEET: &[u8] = include_bytes!("../../../tests/paper.jpg.zst");
 
-/// Two maps on two papers, `first` and `second`: zone 1 is normal, zone 2 has a theme of its own.
-fn two_themes(name: &str, first: Option<&[u8]>, second: Option<&[u8]>) -> Pack {
+/// Two maps on two papers, `first` and `second`: zone 1 is normal, zone 2 has a tone of its own.
+fn two_tones(name: &str, first: Option<&[u8]>, second: Option<&[u8]>) -> Pack {
     let flat = b"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path fill='#edd08e' d='M0 0H512V512H0Z'/></svg>";
     let pack = Pack::new(name, &[&compress_to_vec(&flat[..], Fastest)]);
     let maps = r#""maps":{"0":{"file":"1-0","name":null,"scale":0.4,"off_x":0,"off_y":0}}"#;
@@ -497,8 +507,8 @@ fn two_themes(name: &str, first: Option<&[u8]>, second: Option<&[u8]>) -> Pack {
     pack
 }
 
-fn asks(theme: &str, version: u32) -> Wanted {
-    Wanted { paper: PaperRequest { version, theme: Some(Name::new(theme)) }, ..Default::default() }
+fn asks(tone: &str, version: u32) -> Wanted {
+    Wanted { paper: PaperRequest { version, tone: Some(Name::new(tone)) }, ..Default::default() }
 }
 
 /// The colours in the middle of the four fields.
@@ -517,23 +527,23 @@ const FIELDS: [f32; 4] = [1.0, 0.8, 0.6, 0.9];
 
 #[test]
 fn a_tile_has_the_paper_in_it_and_the_sheet_comes_once_for_each_version() {
-    let pack = two_themes("paper", Some(SHEET), Some(SHEET));
+    let pack = two_tones("paper", Some(SHEET), Some(SHEET));
     let mut worker = pack.worker();
     let whole = key(MAP, 0, 0, 0);
     has_shares(&tile(step(&mut worker, &wanted(&[whole], 0))).1, FIELDS);
     has_shares(&tile(step(&mut worker, &wanted(&[TileKey { paper: false, ..whole }], 1))).1, [1.0; 4]);
     // All of the tile lies in the field on the right.
     has_shares(&tile(step(&mut worker, &wanted(&[key(MAP, 1, 1, 0)], 2))).1, [0.8; 4]);
-    for (theme, version) in [("default", 1), ("default", 2), ("past", 3)] {
+    for (tone, version) in [("default", 1), ("default", 2), ("past", 3)] {
         for (part, share) in FIELDS.into_iter().enumerate() {
-            let Some(Done::Paper { version: got, part: which, pixels }) = step(&mut worker, &asks(theme, version))
+            let Some(Done::Paper { version: got, part: which, pixels }) = step(&mut worker, &asks(tone, version))
             else {
                 panic!()
             };
             assert_eq!((got, usize::from(which), pixels.w, pixels.h), (version, part, TILE, TILE));
             has_shares(&pixels, [share; 4]);
         }
-        assert!(step(&mut worker, &asks(theme, version)).is_none());
+        assert!(step(&mut worker, &asks(tone, version)).is_none());
     }
 }
 
@@ -543,7 +553,7 @@ fn without_its_paper_a_theme_is_flat_and_the_log_says_so_once() {
     for (name, file) in
         [("none", None), ("bad", Some(&short[..])), ("cut", Some(&SHEET[..60])), ("empty", Some(&[][..]))]
     {
-        let pack = two_themes(name, file, Some(SHEET));
+        let pack = two_tones(name, file, Some(SHEET));
         let mut worker = pack.worker();
         let all = [key(MAP, 0, 0, 0), key(MAP, 1, 0, 0), key(MapId { zone: 2, map: 0 }, 0, 0, 0), key(MAP, 1, 1, 0)];
         let (mut log, mut tiles) = (Vec::new(), Vec::new());
@@ -567,7 +577,7 @@ fn without_its_paper_a_theme_is_flat_and_the_log_says_so_once() {
 fn a_damaged_paper_never_stops_the_thread() {
     let mut sheet = Vec::new();
     std::io::Read::read_to_end(&mut ruzstd::decoding::StreamingDecoder::new(SHEET).unwrap(), &mut sheet).unwrap();
-    let pack = two_themes("damaged-paper", None, None);
+    let pack = two_tones("damaged-paper", None, None);
     let mut random = random();
     for round in 0..20 {
         let mut file = sheet.clone();

@@ -4,6 +4,9 @@
 //! pixel. All pixels and colours are premultiplied, and there is one blend: source + (1 - source alpha) * destination.
 //! Nothing has to be clipped: the core never sends a triangle that leaves its view or the screen.
 
+use crate::widget::Widget;
+use std::ops::Range;
+
 /// A colour as 0xAARRGGBB, premultiplied. Multiplies the texture.
 pub type Argb = u32;
 pub const WHITE: Argb = 0xFFFF_FFFF;
@@ -20,10 +23,12 @@ pub struct Rect {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum Tex {
     Tile(u16),
-    /// Icons and text, all in one.
-    Sheet,
+    /// Icons and text of a widget, all in one.
+    Sheet(Widget),
     /// The names on the full map, and what goes with them.
     Labels,
+    /// The symbols of the pins that show, and what lies around the letters of their names.
+    Pins,
     /// The shape of a map view: white, premultiplied, so its alpha cuts the map.
     Mask,
     /// The border around a map view.
@@ -76,6 +81,9 @@ pub struct DrawList {
     pub uploads: Vec<Upload>,
     pub vertices: Vec<Vertex>,
     pub batches: Vec<Batch>,
+    /// Those of the batches that belong over everything the game draws, wherever the rest of this list does. So they come in the
+    /// same order, but maybe later in the frame.
+    pub over: Range<usize>,
 }
 
 impl DrawList {
@@ -83,5 +91,6 @@ impl DrawList {
     pub fn clear(&mut self) {
         self.vertices.clear();
         self.batches.clear();
+        self.over = 0..0;
     }
 }

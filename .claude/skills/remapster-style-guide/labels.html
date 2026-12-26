@@ -35,7 +35,7 @@
 <img src="pics/label-tint.svg" alt>
 <p>Each kind of label has its own size and strength. <i>(Spalose, 2026-12-23)</i> All of these are the same dark brown. <i>(proposed, 2026-12-23)</i>
 <p>A label mostly on plain paper, gold or anything lighter (laid floor, a road, high ground) has a soft, narrow glow round it in the paper's colour. On anything darker (water, natural ground, a shadow) the paper shines through round it instead, as round symbols (<a href="water.html#L-06">L-06</a>). <i>(Spalose, 2026-12-23)</i>
-<p class="how">compose sets size, strength and glow, and sees what the label lies on; you give each label its type and nothing else. Exit <code>rm-t-exit: #6e4523, 42 px</code>, place <code>rm-t-area: #6e4523, 75 %, 36 px</code>, building <code>rm-t-building: #6e4523, 85 %, 34 px</code>, region <code>rm-t-region: #6e4523, 60 %, 32 px</code>, water <code>rm-t-water: #6e4523, 60 %, 28 px</code>, door <code>rm-t-door: #6e4523, 50 %, 26 px</code>.
+<p class="how">compose sets size, strength and glow, and sees what the label lies on; you give each label its type and nothing else. Exit <code>rm-t-exit: #6e4523, 42 px</code>, place <code>rm-t-area: #6e4523, 75 %, 36 px</code>, building <code>rm-t-building: #6e4523, 85 %, 34 px</code>, region <code>rm-t-region: #6e4523, 60 %, 32 px</code>, water <code>rm-t-water: #6e4523, 60 %, 28 px</code>, sea <code>rm-t-sea: #6e4523, 60 %, 36 px</code>, door <code>rm-t-door: #6e4523, 50 %, 26 px</code>.
 </article>
 <article id="N-10">
 <img src="pics/near.svg" alt>
@@ -61,11 +61,23 @@
 <img src="pics/papers.svg" alt>
 <p>mapgen adds old paper, a torn edge but for towns, other colours for zones such as [S]. You see flat, whole paper. <i>(Akaden, 2026-12-24)</i>
 </article>
+<article id="N-14">
+<img src="pics/sea-name.svg" alt>
+<p>The name of a sea stands in wide, spaced capitals of an old book hand, as on the hand-drawn maps. <i>(Spalose, 2026-12-25)</i> Each word has a line of its own, the lines are centred under each other, and the whole stands in the open water, near the coast and along it: SEA / OF / ZAFMLUG off Valkurm Dunes. Where the water is only a wide strip, the name is one line. Bays and straits that are open sea have the same lettering, such as Bibiki Bay and Pamtam Straits; the hand-drawn maps do it so. <i>(proposed, 2026-12-25)</i> Rivers, lakes, ponds, springs, harbours and docks stay light italic (<a href="world.html#N-08">N-08</a>).
+<p class="check">Do the wide letters cross no wall, no islet and no other name, and does no horizontal grid line run through a word?
+<p class="how">Type <code>sea</code>, with a line break after each word; class <code>rm-t-sea: #6e4523, 60 %, 36 px</code>. compose makes the capitals, their width and their spacing. A line is 64 px high, half a cell, so that two lines fit between two grid lines.
+</article>
+<article id="N-15">
+<img src="pics/nameless.svg" alt>
+<p>On an alternate, a building or room that people enter on the original but not here keeps its shape and loses its name. <i>(Spalose, 2026-12-25)</i> In Dynamis - Bastok nobody can go into Bat's Lair Inn, so its outline stays and its name goes. If its rooms are not drawn there at all, it stays so.
+<p class="check">Can a player here go into every building that has a name for its rooms?
+<p class="how">The decorator takes the label out of <code>labels.json</code>, with its leader. Streets, squares and landmarks keep their names.
+</article>
 
 <h2>Not built yet</h2>
 <p>On no finished map yet. A map without them is complete.
 <article id="P-01">
-<p>The nation header and legend; the lettering for the names of seas; signs for warps and for where a battlefield starts; links to other maps.
+<p>The nation header and legend; signs for warps and for where a battlefield starts; links to other maps.
 </article>
 <article id="P-02">
 <p>The soft shadow under ink lines.

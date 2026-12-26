@@ -1,59 +1,109 @@
-# Changing how the map looks
+# Making a theme for the map
 
-You change the map by editing text files and pictures. Save a file, and the game shows the change within a second or two. You never need to restart the game.
+A theme changes how the map and the compass look: their colours, their pictures, their letters, and where the buttons are. You write a few short text files and draw what you like. Save a file, and the game shows it within a second or two. You never need to restart the game, and you cannot break anything: the look of the addon is always there to go back to.
 
-## Before you start
+## The words in this guide
 
-The files are in the folder `data` of the addon, where this guide is too:
+- A **theme** is the look of one part of the addon. There are three such parts now: the minimap, the full map and the compass.
+- A **theme pack** is a folder with a name, such as `moss`, with themes that go together. Players choose it by this name, for everything or for one part.
+- A **theme package** is what you share: a folder or a zip with one pack or more in it.
 
-| | |
-|---|---|
-| Windower | `Windower/addons/remapster2/data` |
-| Ashita | `Ashita/resources/remapster2/data` |
+## Where things are
 
-| in it | |
-|---|---|
-| `skins/paper/skin.toml` | the colours, sizes and words. Each line says what it is for |
-| `skins/paper/icons` | the pictures, one SVG file each |
-| `skins/paper/fonts` | the fonts |
-| `layouts/default.toml` | what is on the screen, and where |
+Your packages go into the folder `themes`. The addon makes that folder when it runs for the first time, and no update ever touches it.
 
-Any text editor will do, also Notepad. Commands go into the game's chat. This guide writes them for Windower, with `//rmap`. On Ashita it is `/rmap`, with one stroke.
+| | your folder `themes` | the folder `data` of the addon |
+|---|---|---|
+| Windower | `Windower/addons/remapster2/themes` | `Windower/addons/remapster2/data` |
+| Ashita | `Ashita/config/remapster2/themes` | `Ashita/resources/remapster2/data` |
 
-Do not change `paper` and `default` themselves: an update of the addon replaces them. Work in a copy, as in step 1.
+In `data`, where this guide is too, there is `themes/remapster/paper`: the theme that the addon starts with. It is there for you to look things up and to copy pictures from. A change in it does nothing in the game.
 
-## 1. Make a skin of your own
+Any text editor will do, also Notepad. Two things to know if you use Windows:
 
-1. In the folder `skins`, copy the folder `paper` and call the copy `moss`. A name has at most 24 letters: only a to z, 0 to 9, `-` and `_`, and no spaces.
-2. In the game, type `//rmap skin moss`.
+- Windows hides the endings of files. In a folder window, turn on "File name extensions" in the menu "View", or your `theme.toml` may really be a `theme.toml.txt`.
+- Slashes in this guide stand between folders: `moss/theme.toml` is the file `theme.toml` in the folder `moss`.
 
-Nothing looks different yet, because it is a copy. All further changes are in the folder `moss`.
+Commands go into the game's chat. This guide writes them for Windower, with `//rmap`. On Ashita it is `/rmap`, with one stroke.
 
-## 2. Change a colour
+## 1. Make a pack
 
-1. Open `skins/moss/skin.toml`.
-2. Find this line near the top. It is the colour of the arrow that is you:
+This takes four small files. All of them together look like this:
+
+```
+themes
+  moss                    the package
+    package.toml
+    moss                  the pack: it can have the same name
+      theme.toml          for everything
+      minimap
+        theme.toml        only for the minimap
+      fullmap
+        theme.toml        only for the full map
+```
+
+If the game runs meanwhile, chat says what is still missing until all four files are there. That is fine.
+
+1. In the folder `themes`, make the folder `moss`. A name has at most 24 letters: only a to z, 0 to 9, `-` and `_`, and no spaces.
+2. In it, make the file `moss/package.toml` with these lines. The version begins with `1.0`, and `format = 1` is always the same:
 
    ```toml
-   arrow = "#f0a63c"       # you
+   name = "moss"
+   author = "Spalose"
+   version = "1.0"
+   format = 1
    ```
 
-3. Change it to this, and save:
+3. Beside that file, make another folder `moss`, and in it `moss/moss/theme.toml`:
 
    ```toml
-   arrow = "#2f9e5b"       # you
+   [colours]
+   arrow = "#2f9e5b"
    ```
 
-The arrow on the minimap turns green. A colour is `#` and six characters, as a paint program shows it.
+4. In the folder of the pack, make a folder `minimap`, and in it `moss/moss/minimap/theme.toml`:
+
+   ```toml
+   # What only the minimap has.
+   ```
+
+5. Beside that, make a folder `fullmap`, and in it `moss/moss/fullmap/theme.toml`:
+
+   ```toml
+   # What only the full map has.
+   ```
+
+6. In the game, type `//rmap theme moss`.
+
+The arrow that is you is green now. That is a whole theme: whatever you do not write stays as the addon has it. You can also choose it in the settings: type `//rmap settings`. "Theme" changes everything that the pack has a theme for, "Minimap", "Full map" and "Compass" only that part.
+
+A pack needs a folder `minimap`, `fullmap` or `compass` with a `theme.toml` or pictures in it. This is how the game knows what the pack is for. If you only want to make a theme for the minimap, leave out `fullmap`. This one has nothing for the compass yet, so the compass stays as it is; that comes in step 5.
+
+## 2. Change colours
+
+Write more lines below `[colours]` in `moss/moss/theme.toml`, and save:
+
+```toml
+[colours]
+arrow = "#2f9e5b"
+ink = "#24382a"
+gold = "#a8c97f"
+button = "#e6f0d8"
+panel = "#1c2b21"
+```
+
+A colour is `#` and six characters, as a paint program shows it. All colours that there are, and what each is for, are in `data/themes/remapster/paper/theme.toml`. So are the sizes and the fonts. Copy the lines that you want to change, with the line in `[ ]` above them.
 
 The pictures use the same colours. If you change `ink`, every dark line in every icon changes with it.
 
-Five colours are those of the maps and follow the zone: `paper`, `grid`, `ruler`, `bar-dark` and `bar-light`. In Dynamis they are others than in a town. If you give one of them a value of your own, it is the same in every zone. With another `paper`, the old paper of the maps ends where the map ends, and your colour lies around it. To have no old paper at all, write `paper = false` under `[maps]` in your layout, or turn off "Old paper" in the settings.
+Six colours belong to the maps and follow the zone: `paper`, `grid`, `ruler`, `on-ruler`, `bar-dark` and `bar-light`. In Dynamis they are others than in a town. If you give one of them a value of your own, it is the same in every zone. With another `paper`, the old paper ends where the map ends, and your colour lies around it.
 
-## 3. Swap an icon
+The dots of other players cannot be hidden: a dot that is too small or too faint to see is a mistake, and the map says so.
 
-1. In `skins/moss/icons`, find `gear.svg`. It is the picture of the settings in the menu.
-2. Replace it with a picture of yours that has the same name. To try it, open `gear.svg` in the text editor, replace everything in it with this, and save:
+## 3. Draw a picture
+
+1. In the folder of the pack, make a folder `icons`.
+2. Put a picture into it that has the name of the one that you want to replace. All of them are in `data/themes/remapster/paper/icons`. To try it, make the file `moss/moss/icons/gear.svg` with this in it:
 
    ```svg
    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
@@ -65,57 +115,167 @@ Five colours are those of the maps and follow the zone: `paper`, `grid`, `ruler`
 
 For pictures of your own:
 
-- Save them from Inkscape as "Plain SVG", from Illustrator with "Export As" and SVG. A picture or font has at most 4 MB.
-- Draw on a square, such as 32 by 32 or 64 by 64.
-- Turn text into paths. Blur, filters and photos do not work; colour gradients do.
-- `class="fill-ink"` fills a shape with the colour `ink` of the skin, and `class="stroke-gold"` draws its line in `gold`. A picture with colours of its own works too, but then it does not change with the skin.
-- If you delete a picture, the one of `paper` is used.
+- Save them from Inkscape as "Plain SVG", from Illustrator with "Export As" and SVG.
+- Draw on a square, such as 32 by 32 or 64 by 64. Keep everything inside it.
+- Turn text into paths. Blur, filters, patterns and photos do not work. Colour gradients do.
+- Keep them simple. One picture can have up to 3000 points, and all pictures of a theme together about 30,000. The largest one of the addon has 300. If one is too much for the map, chat says so.
+- `class="fill-ink"` fills a shape with the colour `ink` of your theme, and `class="stroke-gold"` draws its line in `gold`. A picture with colours of its own works too, but then it does not change with the theme.
+- A picture in `minimap/icons` is only for the minimap, one in `fullmap/icons` only for the full map, and one in `compass/icons` only for the compass.
+- If you delete a picture, you see the one of the addon again.
 
-## 4. Move something
+Some names: `arrow.svg` is you, `dot-pet.svg` is your pet, the other `dot-*.svg` are everybody else, `zoom-in.svg` and the like are the buttons, `panel.svg` lies under the window of the full map, `menu.svg` under menus and the settings, and `tip.svg` under the small notes. `scan.svg`, `found-*.svg`, `tracked.svg` and `edge-tracked.svg` belong to the widescan.
 
-Players move the minimap and its buttons with the mouse: `//rmap edit`, drag, then "Done". That changes only their own game. To change where things start for everybody, edit the layout:
+`pin-*.svg` are the pins that players put on the maps, and `pin-number-1.svg` to `pin-number-9.svg` their numbers. All of them are on the same square, with the symbol in the middle and the number at the bottom right. `fill-pin` and `stroke-pin` are the colour that the player chose: `pin-red`, `pin-green`, `pin-blue` or `pin-purple` in `[colours]`.
 
-1. In the folder `layouts`, copy `default.toml` and call the copy `mine.toml`.
-2. In the game, type `//rmap layout mine`.
-3. Open `layouts/mine.toml`, and find this line below `[widgets]`:
+### The markers on the map
+
+The home points, shops and all other markers are PNG files, such as `homepoint-1.png` and `itemshop.png`. `markers.toml` in the folder `data` says which marker has which picture. There are two ways to replace one:
+
+- **A PNG with the same name.** It has at most 96 by 96 pixels and 64 KB, and can be see-through. The map draws it pixel for pixel, with its own colours, and never larger than it is. A small picture always has its own size. One with a side of more than 48 pixels is a large one: it has exactly half its size on a screen less than 1620 high, and its own on a higher one, such as 4K.
+
+  | you want at 1080 lines | draw | at 4K it has |
+  |---|---|---|
+  | up to 24 pixels | just that size | the same number of pixels, so it looks half as large |
+  | 25 to 48 pixels | twice that size | twice as many, so it looks the same |
+
+- **An SVG with the same name**, such as `homepoint-1.svg`. It is drawn as large as `markers` below `[sizes]` in the minimap's `theme.toml` and `icons` below `[names]` in the full map's say.
+
+The same point of your picture stands on the place as of the one before: the foot of the crystal for a home point, the middle for a shop. All other pictures have to be SVG files.
+
+### A border around the minimap
+
+`picture = "ring"` below `[border]` in the minimap's `theme.toml` lays your `ring.svg` over the edge of the minimap. The file of the addon says how large the map is inside your picture. With `lines = []` the lines that are there now go away.
+
+### Fonts
+
+Put the file of the font, a `.ttf` or `.otf`, into a folder `fonts` of the pack, and write its name into `font` below `[text]`. When you share a theme, you share its fonts: use only those whose licence allows that, and put the licence beside them. Joined letters of a font, such as one shape for "fi", are not used, and a font with coloured letters does not work.
+
+## 4. Move things
+
+What is on the minimap and where is in the minimap's own file. Put this into `moss/moss/minimap/theme.toml`:
+
+```toml
+[place]
+size = 280
+
+[buttons]
+lock = 110
+clock = { at = "bottom-left", shift = [0, 30] }
+```
+
+The minimap is a little larger, the lock moves up along its right side, and the clock shows. The number is an angle: 0 is the top, 90 the right, 180 the bottom and 270 the left. What else you can write there is in `data/themes/remapster/paper/minimap/theme.toml`.
+
+The full map has its own file for that. Put this into `moss/moss/fullmap/theme.toml`:
+
+```toml
+[place]
+strip = "right"
+ruler = ["top", "left"]
+```
+
+The switches are on the right now, and the letters and numbers of the cells only at two edges.
+
+What a player did in the game counts more than your theme:
+
+- Where they moved the minimap or the compass, and how large they made it, stays with every theme.
+- Where they moved a button is remembered for each theme.
+- A button that they switched on or off stays that way in every theme that has a place for it.
+
+So if something does not move in your game, you have probably moved it yourself before. `//rmap reset` undoes all that, also the choice of the theme. Then type `//rmap theme moss` again.
+
+## 5. The compass
+
+The compass is a bar at the top of the screen, with the directions that the camera looks in and with the enemies, party members and the pet around you. It is off at the start. Type `//rmap compass` to see it.
+
+Put this into `moss/moss/compass/theme.toml`:
+
+```toml
+[place]
+width = 700
+
+[bar]
+letters = 19
+tick = 10
+quiet = 0.5
+```
+
+Then type `//rmap theme moss` once more, as the pack has something for the compass only now. The bar is narrower, its letters are a little smaller and its short lines longer, and it is not as faint while a menu of the game is open. Its colours are those of `moss`: the bar has `panel`, its edge `ink` and `gold`, the letters `text` and the N `arrow`.
+
+- `[place]` says where the bar is and how large. That counts for players who have not moved or resized it.
+- `[bar]` says what is on it. All numbers are for a bar as high as `height` says. When a player makes the bar higher, everything on it grows with it.
+- All that you can write is in `data/themes/remapster/paper/compass/theme.toml`.
+
+The pictures of the compass:
+
+- `compass.svg` is the bar. It is stretched to its width: its left and right end keep their shape, and what is in the middle gets longer.
+- `compass-notch.svg` is the mark in the middle, at the upper edge. That is where the camera looks.
+- `compass-end.svg` is the small arrow at an end, when the creature that you track is farther to that side. Draw it pointing to the right.
+- `dot-monster.svg`, `dot-party.svg` and `dot-pet.svg` are who is around you, and `target.svg`, `watched.svg` and `tracked.svg` the marks around them. They are the same pictures as on the maps. Put one into `compass/icons` to have another one only here.
+
+Whether the compass shows, and whether it shows who is higher up and who is closer, belongs to the player and not to a theme.
+
+## 6. Make a variant
+
+One package can have several packs. A second one does not have to repeat the first: with `base` it goes on from it, and has only what is different.
+
+1. In your package, beside the folder of the first pack, make a folder `moss-square`, and in it `moss/moss-square/theme.toml`:
 
    ```toml
-   lock = 135
+   base = "moss"
    ```
 
-4. Change it to this, and save:
+2. Make a folder `minimap` in it, and in that `moss/moss-square/minimap/theme.toml`:
 
    ```toml
-   lock = 110
+   [place]
+   shape = "square"
+
+   [buttons]
+   zoom-in = "top-left"
+   zoom-out = "top-right"
    ```
 
-The lock moves up along the right side of the minimap. The number is an angle: 0 is the top, 90 the right, 180 the bottom and 270 the left. The file says above `[widgets]` what else you can write there.
+3. In the game, type `//rmap theme moss-square`.
 
-If something does not move, you have probably moved it with the mouse before, and that counts more than the file. `//rmap reset` undoes what you did in the game, also the choice of the skin and the layout. Then type `//rmap skin moss` and `//rmap layout mine` again.
+It has the colours, the green disc, the full map and the compass of `moss`, around a square minimap. If you change a colour in `moss`, it changes here too. `base` is always the first line of the file, above everything in `[ ]`. The pack that it names has to be in the same package, and cannot have a `base` itself.
 
-### The letters along the edges of the full map
+If something is there several times, the nearest one counts: first the folder of the widget in your pack, then the pack itself, then the same two of its base, and then the theme of the addon.
 
-You change the strips with A to O and 1 to 15 in two files:
+## 7. Share it
 
-- `ruler`, below `[full]` in the layout, says which edges have one. With `ruler = ["left", "top"]` the other two are gone, and with `ruler = []` all four.
-- `[ruler]` in `skin.toml` has their width, the size of the letters, the bar with a dark and a light half for each cell, the thin lines, and how strongly your own cell and the one under the mouse are marked. With `bar = 0` the bar is gone, and with `mouse = 0` or `you = 0` that mark. The colours are `ruler`, `on-ruler`, `bar-dark` and `bar-light` in `[colours]`; your cell has the colour `arrow`.
+1. In the game, type `//rmap theme zip moss`, with the name of the package. The addon looks at everything in it, also at packs that you do not use now. If something is wrong, it says what, and makes no zip. It also names pictures that the map does not use, as their names are not right.
+2. The zip is in the folder `themes`, beside your package: `moss-1.0.zip`. Send that file to others.
 
-A skin or layout from before there were such strips still works: it gets them as `paper` and `default` have them.
+They put it into their own folder `themes`, as it is. They do not have to unpack it or restart the game. Then they choose it in the settings, or type `//rmap theme moss`.
 
-## 5. When something is wrong
+When you change something later, write a higher `version` into `package.toml`, such as `1.1`, and make a new zip. The addon never writes over one that is there. If somebody has both zips, the newer file counts.
 
-With a mistake in a file the map stays as it was, and chat says what to do. For example, without the `#` in step 2:
+You can also make the zip yourself, with Windows or any other program. A package has at most 8 MB as a zip and 12 MB unpacked. A single file has at most 4 MB.
 
-> skins/moss/skin.toml, line 19: "arrow" needs a colour in quotes: # and six of 0-9 and a-f, such as arrow = "#f0a63c". Now it is "2f9e5b".
+## 8. When something is wrong
+
+With a mistake in a file the map stays as it was, and chat says what to do. For example, without the `#` in the colour of the arrow:
+
+> themes/moss/moss/theme.toml, line 2: "arrow" needs a colour in quotes: # and six of 0-9 and a-f, such as arrow = "#f0a63c". Now it is "2f9e5b".
 
 Correct that line and save. Chat then says that the file is right again.
 
-## 6. Go back
+If nothing changes and chat says nothing, compare the name of your file with the one in `data`, letter by letter, and look whether it is in the right folder: `icons`, not `icon`.
 
-- To the look of the addon: type `//rmap skin paper` and `//rmap layout default`. Your files stay where they are.
-- To undo one change: copy that line, or that picture, again from `paper` or `default.toml`.
+If your theme does not show in the settings, look at the chat: it says once what is missing. `//rmap theme` lists all themes that there are.
+
+## 9. Go back
+
+- To the look of the addon: type `//rmap theme paper`. Your files stay where they are.
+- To undo one change: delete that line, or that picture.
 - To undo everything you changed with the mouse and in the settings: type `//rmap reset`. The addon keeps what you had in a file, and chat says where.
 
-## Your own choices
+## Other files of yours
 
-What a player changes in the game is not in these files but in the folder `settings` (`config/remapster2` on Ashita), one file per character. An update leaves it alone. "Use for all characters" in the settings makes your choices the start for every character that has none of its own.
+They are in the folder `settings` beside your `themes` on Windower, and in `config/remapster2` on Ashita. An update leaves them alone.
+
+- **Your choices**, one file for each character. `on = false` below `[minimap]` and `on = true` below `[compass]` are the switches of the two. "Use for all characters" in the settings makes them the start for every character that has none of its own. `hide-compass = true` below `[game]` hides the game's own compass, with its clock and position. The line `tracking_continuity = true` is "Stop tracking when in sight": tracking ends when the creature is near enough for its own dot, and that dot has a ring until it is gone.
+- **Your pins**, in `pins.toml`, the same ones for all characters. `//rmap reset` does not change that file either. To give pins to somebody else, copy their lines into the list in the other file; that also works while the game runs. `pins before.toml` is as your pins were before you first changed one since the map was loaded, in case you delete too much.
+- **Your words**, in `my-words.toml`, if you want other ones or another language. Make that file, and copy the lines that you want to change from `words.toml` in the folder `data`.
+
+Skins and layouts from earlier test versions do not work any more. They are themes now. To take one over, make a pack as in step 1 and copy your colours and pictures into it. If you go back to version 0.2.0 of the addon, it calls the new lines in your settings mistakes and uses the rest.

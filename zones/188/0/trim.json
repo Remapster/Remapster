@@ -1,0 +1,300 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "plaza",
+   "why": "the plaza and its courts, the hall's gallery and the palace, as the game map draws them",
+   "target": [
+    {
+     "source": "main"
+    },
+    {
+     "source": "sa438"
+    },
+    {
+     "source": "sa439"
+    },
+    {
+     "source": "sa440"
+    },
+    {
+     "source": "sa441"
+    }
+   ],
+   "exclude": [
+    {
+     "box": [
+      221.5,
+      288.8,
+      240.6,
+      317
+     ],
+     "h": [
+      -13,
+      -2.4
+     ]
+    },
+    {
+     "box": [
+      252.2,
+      307.5,
+      280.5,
+      326
+     ],
+     "h": [
+      -13,
+      -2.4
+     ]
+    },
+    {
+     "box": [
+      273.4,
+      263.5,
+      290.8,
+      295.6
+     ],
+     "h": [
+      -13,
+      -2.4
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      243,
+      176,
+      269,
+      236
+     ],
+     "h": [
+      -5,
+      1.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      272,
+      288,
+      286,
+      302.2
+     ],
+     "h": [
+      -10,
+      -2.4
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "roofs and trees over the plaza, the gallery and the palace"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "en_wa01",
+      "en_wa02",
+      "en_wa03",
+      "en_wa04",
+      "en_tou1",
+      "en_tou2",
+      "en_tou3",
+      "tuuro01",
+      "tuuro02",
+      "tuuro03",
+      "tuuro04",
+      "tuuro05",
+      "tuuro06",
+      "tuuro07",
+      "tuuro08",
+      "tuuro09",
+      "tuuro10",
+      "tuuro11"
+     ],
+     "why": "the outer ring, the arc and the free-standing platforms of the game map: no floor under them"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_ju_w06_h",
+      "_ju_w07_h"
+     ],
+     "why": "the trees and shrubs over the planted beds: the beds stay"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "dammy_01",
+      "dammy_02",
+      "dammy_03",
+      "dammy_04",
+      "dammy_05",
+      "dammy_06",
+      "dammy_08",
+      "dammy_09",
+      "dammy_10",
+      "dammy_11"
+     ],
+     "why": "black boxes round the rooms that cover their floors; each room has its own floor and walls"
+    }
+   ]
+  },
+  {
+   "name": "below",
+   "why": "the embassy rooms under the plaza, and the hall's floor under its gallery",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "sub"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      221.5,
+      288.8,
+      240.6,
+      317
+     ],
+     "h": [
+      -3.5,
+      3
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      252.2,
+      307.5,
+      280.5,
+      326
+     ],
+     "h": [
+      -3.5,
+      3
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      273.4,
+      263.5,
+      290.8,
+      295.6
+     ],
+     "h": [
+      -3.5,
+      3
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      249.5,
+      176,
+      262.5,
+      196
+     ],
+     "h": [
+      4.5,
+      8.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the gallery and the roofs over the lower floor"
+    },
+    {
+     "op": "cut",
+     "h": -3.4,
+     "box": [
+      221.5,
+      288.8,
+      240.6,
+      317
+     ],
+     "why": "the plaza and the ceilings (at -3) over rooms 433 and 434"
+    },
+    {
+     "op": "cut",
+     "h": -3.4,
+     "box": [
+      252.2,
+      307.5,
+      280.5,
+      326
+     ],
+     "why": "the plaza and the ceilings (at -3) over rooms 431 and 432"
+    },
+    {
+     "op": "cut",
+     "h": -3.4,
+     "box": [
+      273.4,
+      263.5,
+      290.8,
+      295.6
+     ],
+     "why": "the plaza and the ceilings (at -3) over rooms 435 and 436"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "en_wa01",
+      "en_wa02",
+      "en_wa03",
+      "en_wa04",
+      "en_tou1",
+      "en_tou2",
+      "en_tou3",
+      "tuuro01",
+      "tuuro02",
+      "tuuro03",
+      "tuuro04",
+      "tuuro05",
+      "tuuro06",
+      "tuuro07",
+      "tuuro08",
+      "tuuro09",
+      "tuuro10",
+      "tuuro11"
+     ],
+     "why": "the outer ring, the arc and the free-standing platforms of the game map: no floor under them"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_ju_w06_h",
+      "_ju_w07_h"
+     ],
+     "why": "the trees and shrubs over the planted beds: the beds stay"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "dammy_01",
+      "dammy_02",
+      "dammy_03",
+      "dammy_04",
+      "dammy_05",
+      "dammy_06",
+      "dammy_08",
+      "dammy_09",
+      "dammy_10",
+      "dammy_11"
+     ],
+     "why": "black boxes round the rooms that cover their floors; each room has its own floor and walls"
+    }
+   ]
+  }
+ ]
+}

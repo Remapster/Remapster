@@ -1,0 +1,32 @@
+# The compass: a bar with the directions that the camera looks in, 90 degrees to each side, and with those who are around you.
+
+# Where it is at the start and how large. A player who moves or resizes it keeps that, whatever the theme.
+[place]
+corner = "top"          # a corner of the screen, or the middle of an edge: top, right, bottom, left
+offset = [0, 17]        # away from there. The game's own bar at the top goes from 17 to 46, and this one lies on it
+width = 808             # from 200 to 1900
+height = 30             # from 16 to 80. When a player makes it higher, all that is on it grows with it
+
+# What is on it, on a bar as high as the line above says. Its ground is compass.svg, stretched: only its ends keep their shape.
+[bar]
+ends = 26               # from each end to where things are that lie exactly at your side
+letters = 21            # N, E, S and W
+between = 15.5          # NE, SE, SW and NW
+between-strength = 0.8  # how strong those are
+tick = 7                # the length of the short lines, one for each 15 degrees
+tick-width = 1.5
+tick-strength = 0.7
+notch = 12              # compass-notch.svg, at the upper edge in the middle: that is where the camera looks
+arrow = 12              # compass-end.svg, at an end: the one that you track is farther to that side
+edge = 3                # how far the dots stay from the upper and the lower edge
+near = 1.23             # how large a dot is right beside you, by the size of the dots
+far = 0.5               # and from 50 yalms on
+least-around = 17       # target.svg, watched.svg and tracked.svg around a dot are never smaller than this
+quiet = 0.3             # how strong all of it is while a menu of the game is open, as the game writes its help there
+
+[text]
+strong = 600            # how bold the letters are; 400 is normal, 700 is bold
+
+[sizes]
+party = 1               # the dot of somebody in your party, by the size of the other dots
+around = 1.75           # target.svg, watched.svg and tracked.svg around a dot, by its size

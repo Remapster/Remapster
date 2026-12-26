@@ -1,0 +1,111 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-25",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "35ad9435a396f417e95486f51d9d104a83778c47",
+    "edges.geojson": "32bd20463497a72b71d4c6f4d5354a652047ee7f",
+    "features.geojson": "c5b4e1ba60fc2bf27b4598b59e344c6efaea5763",
+    "frame.json": "f957048a2e1762f5c836f2cd13e2f3a53605c428",
+    "trim.json": "2209097fa49ce9625468d1f75800d0f499b05fd8",
+    "walkable.geojson": "856340c0781953f69c350c378fefaa2bbcef03a1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "tunnel-mouth-gap",
+   "text": "Place 1 (gone ground, I-6) stays as it was: in the walkable floor it is a sliver about 6 px long and 1 to 2 px wide in the middle of the tunnel. The texture and the 3D view show plain cave floor there, with no hole or object.",
+   "applies_to": {
+    "box": [
+     1116,
+     754,
+     1124,
+     764
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "no-exit-labels",
+   "text": "Places 2 to 5 (gone exits): exits.json is empty, so there are no exit labels or arrows. The tunnels are closed in the floorplan although the game map leaves their ends open.",
+   "applies_to": {
+    "box": [
+     855,
+     610,
+     1240,
+     815
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "names-from-original",
+   "text": "This map's game map prints no place names, only the title. Breakaway Bridge and Altar of the Dawn are the original's labels, kept under T-03 and the brief. Their notes say 'gamemap: printed at'; that cannot be true of this game map and presumably means the original's, which is not in the decorator's sandbox.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "bridge-leader",
+   "text": "The leader of Breakaway Bridge crosses three wall lines, and svgq leaders reports it (N-11 allows one). It came with the original's labels, so it is unchanged.",
+   "applies_to": {
+    "box": [
+     1088,
+     1036,
+     1304,
+     1152
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "35ad9435a396f417e95486f51d9d104a83778c47",
+    "edges.geojson": "32bd20463497a72b71d4c6f4d5354a652047ee7f",
+    "features.geojson": "c5b4e1ba60fc2bf27b4598b59e344c6efaea5763",
+    "frame.json": "f957048a2e1762f5c836f2cd13e2f3a53605c428",
+    "trim.json": "2209097fa49ce9625468d1f75800d0f499b05fd8",
+    "walkable.geojson": "856340c0781953f69c350c378fefaa2bbcef03a1"
+   },
+   "outputs": {
+    "decor.svg": "a441e06f0a3b6c2b274fd7c77e1318619784d419",
+    "labels.json": "8af98d5354523d2be09fce58868708be910cb037"
+   }
+  }
+ ]
+}

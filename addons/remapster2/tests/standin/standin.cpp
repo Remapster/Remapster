@@ -63,6 +63,12 @@ struct State {
     bool menu_open = false, typing = false;
 };
 static State state;
+// A packet as the launcher got it from the DLL for the server, or as it gives one. `bytes` keeps what follows it.
+using Bytes = std::vector<BYTE>;
+static std::vector<std::pair<int, Bytes>> outbox;
+struct Jobs { int main = 11, main_level = 40, sub = 9, sub_level = 20; };
+static Jobs jobs;
+static int jobs_asked = 0;
 
 static bool button = false;
 // The left button itself, whoever hears of it.
@@ -86,6 +92,7 @@ static void spoil(bool it_is, int line) {
 }
 #define SPOIL(it_is) spoil(it_is, __LINE__)
 
+static bool stopped = false; // the launcher's side does not come any more
 struct Launcher {
     HMODULE dll = nullptr;
     std::vector<std::string> chat; // what the DLL said since the last look
@@ -100,6 +107,8 @@ struct Launcher {
         if (kind == 1 || kind == 2 || kind == 3) real_button(kind != 2);
         return mouse_event(kind, x, y, delta);
     }
+    // The game gets or sends a packet. True: the DLL wants to keep or change it.
+    virtual bool packet(bool sent, int id, Bytes data, bool blocked = false) = 0;
     virtual HRESULT reset(D3DPRESENT_PARAMETERS* pp) = 0;
     template <class F> F get(const char* name) {
         auto f = (F)GetProcAddress(dll, name);
@@ -165,9 +174,18 @@ struct Windower : Launcher {
         const State& s = state;
         call("state", {truth(s.visible), number(s.zone), number(s.map), number(s.east), number(s.north), number(-s.height), number(s.facing), truth(s.menu_open),
                        text("Tester"), number(754), number(6), number(71), number(4), number(7)});
+        for (Value v = call("sends"); v.kind == Value::Text; v = call("sends")) outbox.push_back({v.text[0] & 0xFF, Bytes(v.text, v.text + v.length)});
         for (Value v = call("line"); v.kind == Value::Text; v = call("line")) chat.push_back(v.text);
     }
     void command(const char* s) override { call("command", {text(s)}); }
+    bool packet(bool sent, int id, Bytes data, bool) override {
+        Value bytes;
+        bytes.kind = Value::Text, bytes.length = data.size();
+        memcpy(bytes.text, data.data(), data.size());
+        std::vector<Value> all = {truth(sent), number(id), bytes};
+        if (sent && id == 0xF4) ++jobs_asked, all.insert(all.end(), {number(jobs.main), number(jobs.main_level), number(jobs.sub), number(jobs.sub_level)});
+        return call("packet", all).kind != Value::Nil;
+    }
     bool mouse_event(int kind, float x, float y, int delta) override {
         RECT r; // the Lua file makes pixels of the window from Windower's units
         GetClientRect(window, &r);
@@ -211,7 +229,7 @@ struct Object {
 };
 
 struct Ashita_ : Launcher {
-    Object core, properties, chats, input, mice, keyboard, pads, xpads, memory, entity, party, player, target;
+    Object core, properties, chats, input, mice, keyboard, pads, xpads, memory, entity, party, player, target, packets;
     IPlugin* plugin = nullptr;
     mousecallback_f callback = nullptr;
     keyboardcallback_f key_message = nullptr;
@@ -230,6 +248,12 @@ struct Ashita_ : Launcher {
         core.set(&IAshitaCore::GetChatManager, []() { return &self->chats; });
         core.set(&IAshitaCore::GetInputManager, []() { return &self->input; });
         core.set(&IAshitaCore::GetMemoryManager, []() { return &self->memory; });
+        core.set(&IAshitaCore::GetPacketManager, []() { return &self->packets; });
+        packets.set(&IPacketManager::AddOutgoingPacket, [](uint16_t id, uint32_t size, uint8_t* data) { outbox.push_back({id, Bytes(data, data + size)}); });
+        player.set(&IPlayer::GetMainJob, []() { return ++jobs_asked, uint8_t(jobs.main); });
+        player.set(&IPlayer::GetMainJobLevel, []() { return uint8_t(jobs.main_level); });
+        player.set(&IPlayer::GetSubJob, []() { return uint8_t(jobs.sub); });
+        player.set(&IPlayer::GetSubJobLevel, []() { return uint8_t(jobs.sub_level); });
         properties.set(&IProperties::GetFinalFantasyHwnd, []() { return window; });
         chats.set(&IChatManager::Write, [](int32_t, bool, const char* s) { self->chat.push_back(s); });
         input.set(&IInputManager::GetMouse, []() { return &self->mice; });
@@ -269,8 +293,8 @@ struct Ashita_ : Launcher {
         CHECK(get<double(__stdcall*)()>("expGetInterfaceVersion")() == ASHITA_INTERFACE_VERSION, "interface version");
         plugin = get<IPlugin*(__stdcall*)(const char*)>("expCreatePlugin")("");
         if (!plugin) return;
-        const auto flags = uint32_t(Ashita::PluginFlags::UseCommands | Ashita::PluginFlags::UseDirect3D);
-        CHECK(!strcmp(plugin->GetName(), "remapster2") && plugin->GetVersion() == 0.1 && plugin->GetFlags() == flags &&
+        const auto flags = uint32_t(Ashita::PluginFlags::UseCommands | Ashita::PluginFlags::UsePackets | Ashita::PluginFlags::UseDirect3D);
+        CHECK(!strcmp(plugin->GetName(), "remapster2") && plugin->GetVersion() == 0.2 && plugin->GetFlags() == flags &&
                   plugin->GetInterfaceVersion() == ASHITA_INTERFACE_VERSION && plugin->GetPriority() == 0,
               "the plugin's table fits Ashita.h");
         plugin->Initialize((IAshitaCore*)&core, nullptr, 1);
@@ -283,6 +307,14 @@ struct Ashita_ : Launcher {
         CHECK(!callback && !key_message && !key_state && !key_changes && !pad && !xpad, "no callback is left after the unload");
         get<void(__stdcall*)(void*)>("expDestroyPlugin")(p);
         FreeLibrary(dll);
+    }
+    bool packet(bool sent, int id, Bytes data, bool blocked) override {
+        const Bytes before = data;
+        Bytes modified = data;
+        const auto size = uint32_t(data.size());
+        const bool kept = sent ? plugin->HandleOutgoingPacket(uint16_t(id), size, data.data(), modified.data(), size, data.data(), false, blocked)
+                               : plugin->HandleIncomingPacket(uint16_t(id), size, data.data(), modified.data(), size, data.data(), false, blocked);
+        return kept || data != before || modified != before;
     }
     void frame() override {} // its callbacks come from the device below
     void command(const char* s) override {
@@ -390,7 +422,7 @@ struct Ashita_ : Launcher {
     static HRESULT __stdcall begin(void*) { if (self->plugin) self->plugin->Direct3DBeginScene(on_back()); return real->BeginScene(); }
     static HRESULT __stdcall end(void*) { if (self->plugin) self->plugin->Direct3DEndScene(on_back()); return real->EndScene(); }
     static HRESULT __stdcall present(void*, const RECT* a, const RECT* b, HWND w, const RGNDATA* r) {
-        if (self->plugin) self->plugin->Direct3DPresent(a, b, w, r);
+        if (self->plugin && !stopped) self->plugin->Direct3DPresent(a, b, w, r);
         return real->Present(a, b, w, r);
     }
     static HRESULT __stdcall draw(void*, D3DPRIMITIVETYPE t, UINT s, UINT n) {
@@ -479,18 +511,28 @@ static std::string states() {
 static std::vector<DWORD> picture;
 static DWORD at(int x, int y) { return picture[y * pp.BackBufferWidth + x] & 0xFFFFFF; }
 static bool same_states = true, interface_there = true, scaled = false;
+static D3DMATRIX camera; // the game's own, while it draws the world
+
+// A camera that looks this way, 0 is north and growing clockwise, and a little down: x is east, y is down, z is north.
+static void look(float to) {
+    const float s = sinf(to), c = cosf(to), sd = sinf(0.3f), cd = cosf(0.3f);
+    camera = {{{c, s * sd, -s * cd, 0, 0, -cd, -sd, 0, -s, c * sd, -c * cd, 0, 5, 6, 7, 1}}};
+}
 
 // One frame in the game's order: the world to a texture, a copy of it to the back buffer in the middle of a scene, then the
 // interface. The states before the interface's first draw call are right for the interface alone: each would spoil the map, and
 // the map must not change any. A `scaled` interface is drawn to a picture of its own first, which goes to the back buffer in one
 // draw call.
+static short* compass_x = nullptr; // where the game's compass is, if that can be read
+static short drawn_at = 0; // and where it was when the game drew its interface
 static HRESULT frame() {
-    launcher->frame();
+    if (!stopped) launcher->frame();
     IDirect3DSurface8* z;
     dev->GetDepthStencilSurface(&z);
     dev->SetRenderTarget(off, nullptr);
     dev->BeginScene();
     dev->Clear(0, nullptr, D3DCLEAR_TARGET, 0xFF000000 | WORLD, 1, 0);
+    dev->SetTransform(D3DTS_VIEW, &camera);
     dev->EndScene();
     dev->BeginScene();
     dev->SetRenderTarget(back, z);
@@ -529,6 +571,7 @@ static HRESULT frame() {
     dev->SetStreamSource(0, menu, sizeof(V));
     const std::string before = states();
     if (interface_there) dev->DrawPrimitive(D3DPT_TRIANGLESTRIP, 0, 2);
+    if (compass_x) drawn_at = *compass_x;
     same_states &= before == states();
     dev->EndScene();
     same_states &= before == states();
@@ -592,6 +635,12 @@ static void(__stdcall* action)(char*);
 struct Row { int index, kind, group, map; float east, north, height; char name[24]; };
 struct List { UINT number, zone, count; };
 static void(__stdcall* get_crowd)(Row*, List*);
+static UINT(__stdcall* get_heard)(char*);
+static float(__stdcall* scanned)();
+static void(__stdcall* get_names)(char (*)[24]);
+static void(__stdcall* order)(UINT, UINT);
+static void(__stdcall* get_typed)(char*);
+static UINT(__stdcall* can_hide)();
 static void load() {
     launcher->load();
     ask_panic = launcher->get<decltype(ask_panic)>("standin_panic");
@@ -604,6 +653,12 @@ static void load() {
     get_me = launcher->get<decltype(get_me)>("standin_me");
     action = launcher->get<decltype(action)>("standin_action");
     get_crowd = launcher->get<decltype(get_crowd)>("standin_crowd");
+    get_heard = launcher->get<decltype(get_heard)>("standin_heard");
+    scanned = launcher->get<decltype(scanned)>("standin_scanned");
+    get_names = launcher->get<decltype(get_names)>("standin_names");
+    order = launcher->get<decltype(order)>("standin_order");
+    get_typed = launcher->get<decltype(get_typed)>("standin_typed");
+    can_hide = launcher->get<decltype(can_hide)>("standin_can_hide");
 }
 
 static void test_picture() {
@@ -645,11 +700,49 @@ static void test_picture() {
     CHECK(map_comes(), "and back after it");
 }
 
+// What belongs over the interface, and where the camera looks. The green square lies on the menu, the rest of the map under it.
+static bool whole_frames(int n);
+static bool over_menu() { return at(190, 206) == 0x00FF00; }
+static void test_compass() {
+    float s[17];
+    snapshot(s);
+    CHECK(s[16] == -9, "nobody asks for the camera while nothing needs it");
+    look(0.5f);
+    launcher->command("compass");
+    CHECK(whole_frames(3) && over_menu() && menu_over_map(), "one part lies over the interface and the rest under it: %06lx %06lx", at(190, 206), at(190, 190));
+    snapshot(s);
+    CHECK(fabsf(s[16] - 0.5f) < 1e-4f, "the camera looks to %g", s[16]);
+    bool right = true;
+    for (float to = -3; to < 3.1f; to += 0.5f) look(to), right &= whole_frames(1), snapshot(s), right &= fabsf(s[16] - to) < 1e-4f;
+    CHECK(right, "the camera turns, and each frame knows it");
+    camera = {};
+    CHECK(whole_frames(2) && (snapshot(s), fabsf(s[16] - 3) < 1e-4f), "without one the last one counts: %g", s[16]);
+    look(1);
+    launcher->command("top");
+    CHECK(whole_frames(3) && over_menu() && !menu_over_map(), "on top: both lie over the interface");
+    launcher->command("under");
+    scaled = true;
+    CHECK(whole_frames(3) && over_menu() && menu_over_map(), "over a scaled interface too");
+    scaled = false, interface_there = false;
+    CHECK(whole_frames(3) && over_menu() && map_there(), "without an interface all of it is there");
+    interface_there = true;
+    launcher->command("full");
+    CHECK(soon([] { return at(450, 450) != WORLD; }), "the full map is there");
+    launcher->command("full");
+    CHECK(soon([] { return at(450, 450) == WORLD; }) && whole_frames(1) && over_menu(), "and gone, and the square is back");
+    for (UINT way = 1; way <= damage(0); ++way) {
+        damage(way);
+        CHECK(frame() == D3D_OK && map_comes() && whole_frames(1) && over_menu(), "damage %u with two parts: the next frame is good", way);
+    }
+    launcher->command("compass");
+    CHECK(whole_frames(3) && !over_menu() && menu_over_map() && map_there(), "off: only the map");
+}
+
 static void test_state() {
     state = {true, 111, 7, 1.5f, -2.5f, 8.25f, 0.25f};
     const float* asked = set_map(7)->asked;
     frame(), frame();
-    float s[15];
+    float s[17];
     snapshot(s);
     CHECK(s[0] == 1 && s[1] == 111 && s[2] == 7 && s[3] == 1.5f && s[4] == -2.5f && s[5] == 8.25f && fabsf(s[6] - 0.25f - 1.5707964f) < 1e-5f,
           "zone %g, map %g, east %g, north %g, height %g, heading %g", s[1], s[2], s[3], s[4], s[5], s[6]);
@@ -772,7 +865,7 @@ static const Row* find(const std::vector<Row>& all, int index) {
 }
 
 // The player, one of each kind, and all who must not come through.
-static const int SHOWN = 6;
+static const int SHOWN = 7;
 static void add_people() {
     *own_index = ME;
     add(ME, "Myself", 0xD);
@@ -805,7 +898,7 @@ static void add_people() {
     add(37, "a thing").Look.Hair = 0x32;
     add(38, "not ready", 0);
     add(39, "no number").ServerId = 0;
-    add(1800, "own pet", 0x102);
+    add(1800, "Carbuncle", 0x102); // the player's own
 }
 static void clear_people() { std::fill(table, table + 0x900, nullptr), *own_index = 0, *target_object = nullptr; }
 
@@ -821,6 +914,7 @@ static void test_people() {
           "name, kind, place and map of a monster");
     auto is = [&](int index, int kind, int group) { const Row* r = find(all, index); return r && r->kind == kind && r->group == group; };
     CHECK(is(2, 1, 0) && is(1025, 0, 1) && is(1026, 0, 0) && is(1027, 0, 2) && is(2303, 1, 1), "an NPC, a party member, a stranger, one of the alliance, a trust");
+    CHECK(is(1800, 1, 3), "the player's own pet");
 
     launcher->chat.clear();
     launcher->command("who");
@@ -882,7 +976,7 @@ static void test_people() {
 }
 
 static int target_seen() {
-    float s[15];
+    float s[17];
     frame(), frame();
     snapshot(s);
     return int(s[10]);
@@ -943,6 +1037,140 @@ static void test_a_full_town() {
     launcher->chat.clear();
     clear_people();
     frame();
+}
+
+// ---- Widescan ----
+
+// The core has heard so many packets since the last look, and the last one was this.
+static UINT heard_before = 0;
+static bool heard(UINT count, const char* want) {
+    char text[300];
+    frame(), frame();
+    const UINT now = get_heard(text), new_ones = now - heard_before;
+    heard_before = now;
+    const bool ok = new_ones == count && (!count || strstr(text, want));
+    if (!ok) printf("      %u packets, the last: %s\n", new_ones, text);
+    return ok;
+}
+static bool can_scan() {
+    float s[17];
+    frame(), frame();
+    snapshot(s);
+    return s[15] == 1;
+}
+
+static void test_packets() {
+    const Bytes scan = {0xF4, 4, 7, 0, 1, 0, 0, 0}, track = {0xF5, 4, 7, 0, 0x4A, 1, 0, 0}, stop = {0xF6, 4, 7, 0, 0, 0, 0, 0};
+    const Bytes begins = {0xF6, 4, 7, 0, 1, 0, 0, 0};
+    Bytes found(28), position(24);
+    found[0] = 0xF4, found[1] = 0x0E, found[4] = 0x4A, found[5] = 1, found[6] = 15, found[7] = 2, found[8] = 21, found[10] = 0xD8, found[11] = 0xFF;
+    position[0] = 0xF5, position[1] = 0x0C, position[16] = 15, position[18] = 9, position[20] = 1;
+    const float where[3] = {1.5f, -2.0f, 3.5f};
+    memcpy(&position[4], where, sizeof where);
+
+    outbox.clear();
+    for (int i = 0; i < 50; ++i) frame();
+    heard(0, ""), heard_before = get_heard(std::vector<char>(300).data());
+    CHECK(outbox.empty(), "nothing goes to the server by itself");
+    state.east = 5, state.north = -6, state.height = 7;
+    frame();
+    jobs_asked = 0;
+    bool untouched = !launcher->packet(true, 0xF4, scan);
+    CHECK(heard(1, "Sent(Scan)") && jobs_asked == 1, "a scan is heard, and the jobs are asked for once");
+    char text[300];
+    get_heard(text);
+    CHECK(strstr(text, "zone: 245") && strstr(text, "east: 5.0") && strstr(text, "north: -6.0") && strstr(text, "height: 7.0") &&
+              strstr(text, "[Job { number: 11, level: 40 }, Job { number: 9, level: 20 }]"), "with the place and the jobs of that moment: %s", text);
+    untouched &= !launcher->packet(true, 0xF5, track);
+    CHECK(heard(1, "Sent(Track(330))"), "tracking is heard");
+    untouched &= !launcher->packet(true, 0xF6, stop);
+    CHECK(heard(1, "Sent(Stop)"), "its end is heard");
+    untouched &= !launcher->packet(false, 0xF6, begins);
+    CHECK(heard(1, "List(true)"), "a list begins");
+    untouched &= !launcher->packet(false, 0xF4, found);
+    CHECK(heard(1, "index: 330, level: 15, kind: Monster, away: [21.0, -40.0]"), "a result");
+    untouched &= !launcher->packet(false, 0xF5, position);
+    CHECK(heard(1, "At { index: 9, at: World { east: 1.5, north: 3.5, height: 2.0 } }"), "a position");
+    untouched &= !launcher->packet(false, 0x0A, Bytes(256)) && !launcher->packet(false, 0x0B, Bytes(28));
+    CHECK(heard(2, "Zone") && jobs_asked == 1, "a zone begins and ends, and nobody asked for the jobs again");
+
+    for (auto& whole : {found, position, begins}) for (size_t n = 0; n < whole.size(); ++n)
+        untouched &= !launcher->packet(false, whole[0], Bytes(whole.begin(), whole.begin() + n));
+    for (auto& whole : {scan, track, stop}) for (size_t n = 0; n < whole.size(); ++n)
+        untouched &= !launcher->packet(true, whole[0], Bytes(whole.begin(), whole.begin() + n));
+    untouched &= !launcher->packet(false, 0x0D, Bytes(100, 0xFF)) && !launcher->packet(true, 0x15, Bytes(32));
+    CHECK(heard(0, ""), "short ones and others are not");
+    Bytes longer = found;
+    longer.resize(1000, 0xFF);
+    untouched &= !launcher->packet(false, 0xF4, longer);
+    CHECK(heard(1, "index: 330") && untouched, "a long one is, and no packet was changed or kept");
+    if (auto* a = Ashita_::self) {
+        CHECK(!a->packet(true, 0xF4, scan, true) && heard(0, ""), "one that somebody else keeps never got to the server");
+        CHECK(!a->plugin->HandleIncomingPacket(0xF4, 28, nullptr, nullptr, 0, nullptr, false, false) && heard(0, ""), "one without bytes");
+    }
+    // More than there is room for between two frames.
+    for (int i = 0; i < 700; ++i) launcher->packet(false, 0xF4, found);
+    frame(), frame(), frame(), frame();
+    CHECK(heard(700, "index: 330"), "700 between two frames all arrive");
+
+    order(1, 0), order(2, 330), order(3, 0);
+    frame(), frame();
+    const Bytes want[3] = {{0xF4, 4, 0, 0, 1, 0, 0, 0}, {0xF5, 4, 0, 0, 0x4A, 1, 0, 0}, {0xF6, 4, 0, 0, 0, 0, 0, 0}};
+    bool right = outbox.size() == 3;
+    for (int i = 0; right && i < 3; ++i) right &= outbox[i].first == 0xF4 + i && outbox[i].second == want[i];
+    CHECK(right, "what the core wants to send goes out, in order: %zu", outbox.size());
+    for (int i = 0; i < 20; ++i) frame();
+    CHECK(outbox.size() == 3, "once");
+    state.visible = false;
+    frame(), order(1, 0);
+    for (int i = 0; i < 5; ++i) frame();
+    state.visible = true;
+    for (int i = 0; i < 5; ++i) frame();
+    CHECK(outbox.size() == 3, "nothing goes out in a cutscene, nor later");
+    outbox.clear();
+
+    add_people();
+    next_list();
+    char names[3][24];
+    get_names(names);
+    CHECK(!strcmp(names[0], "Goblin Bounty Hunter") && !strcmp(names[1], "too far") && !strcmp(names[2], "Somebody far away"),
+          "the names of all in the zone are known, also of those without a character: %s, %s, %s", names[0], names[1], names[2]);
+    void** zone_names = in_game<void**>("name_list");
+    void* const kept = *zone_names;
+    *zone_names = nullptr;
+    next_list(), get_names(names);
+    CHECK(!strcmp(names[0], "Goblin Bounty Hunter") && !names[2][0], "without that list, only those with a character");
+    *zone_names = kept;
+    // Where the game allows a widescan.
+    CHECK(can_scan(), "zone 245, map 1: a widescan is allowed");
+    static BYTE large[0x600];
+    characters[ME].ActorPointer = (uintptr_t)large;
+    large[0x5E2] = 1;
+    CHECK(!can_scan(), "not on something that moves");
+    large[0x5E2] = 0;
+    CHECK(can_scan(), "and then again");
+    auto set_mog_house = in_game<void (*)(bool)>("set_mog_house");
+    set_mog_house(true);
+    CHECK(!can_scan(), "not in a Mog House");
+    set_mog_house(false);
+    set_map(9), state.map = 9;
+    CHECK(can_scan(), "a map that is not in the list, but the zone has a first one");
+    set_map(1), state.map = 1, state.zone = 100;
+    CHECK(!can_scan(), "one without that");
+    set_map(3), state.map = 3;
+    CHECK(can_scan(), "one that is in the list");
+    state.zone = 102, state.map = 1, set_map(1);
+    CHECK(!can_scan(), "nothing behind the end of the list counts");
+    state = {}, state.facing = -3.14159265f / 2;
+    clear_people();
+    CHECK(!can_scan(), "nor while the player is not in the world");
+
+    launcher->packet(true, 0xF4, scan);
+    launcher->unload(), load();
+    CHECK(map_comes() && scanned() >= 0 && scanned() < 5, "the next start knows of the last scan: %.2f s", scanned());
+    launcher->command("rotate");
+    frame();
+    launcher->chat.clear();
 }
 
 static void hold(Key k, bool down) {
@@ -1111,7 +1339,7 @@ static void test_pads(Ashita_& a) {
 // Everything is where it belongs, in the first frame already: the full map over the interface but under a menu, the minimap under
 // both or, on `top`, over both.
 static bool layered(bool top) {
-    float s[15];
+    float s[17];
     const bool one = whole_frames(1);
     snapshot(s);
     const bool under = at(450, 450) != WORLD ? s[7] == 1 : !top;
@@ -1130,7 +1358,7 @@ static void test_full_map() {
     launcher->command("full");
     CHECK(whole_frames(3) && soon(full_there) && whole_frames(1) && !menu_over_map(), "the full map lies over the interface");
     state.menu_open = true;
-    float s[15];
+    float s[17];
     CHECK(whole_frames(4) && !full_there() && menu_over_map() && (snapshot(s), s[7] == 1), "it leaves for a menu");
     state.menu_open = false;
     CHECK(whole_frames(4) && full_there() && !menu_over_map() && (snapshot(s), s[7] == 0), "and comes back after it");
@@ -1194,6 +1422,118 @@ static void test_full_map() {
     load();
     CHECK(map_comes(), "loaded");
     launcher->command("rotate");
+}
+
+// The keyboard itself, as the game and everybody else sees it.
+static IDirectInputDevice8A* keyboard;
+static int window_keys = 0, hook_keys = 0;
+// The same keyboard for programs with wide characters, which the other hands its calls to, and DirectInput's own function for its
+// state, without whatever the map puts before it.
+static IDirectInputDevice8W* wide;
+static HRESULT(__stdcall* real_state)(IDirectInputDevice8W*, DWORD, void*);
+static LRESULT __stdcall other_hook(int code, WPARAM w, LPARAM l) {
+    if (code == HC_ACTION && !(l >> 31 & 1)) ++hook_keys;
+    return CallNextHookEx(nullptr, code, w, l);
+}
+// Before the map is loaded, which may put its own functions into the table that all keyboards share.
+static void make_keyboard() {
+    IDirectInput8A* input;
+    CHECK(SUCCEEDED(DirectInput8Create(GetModuleHandleA(nullptr), DIRECTINPUT_VERSION, IID_IDirectInput8A, (void**)&input, nullptr)), "DirectInput");
+    input->CreateDevice(GUID_SysKeyboard, &keyboard, nullptr);
+    CHECK(SUCCEEDED(keyboard->QueryInterface(IID_IDirectInputDevice8W, (void**)&wide)), "DirectInput has a keyboard");
+    real_state = (*(decltype(real_state)**)wide)[9];
+}
+static void use_keyboard() {
+    DIPROPDWORD room = {{sizeof room, sizeof room.diph, 0, DIPH_DEVICE}, 32};
+    keyboard->SetDataFormat(&c_dfDIKeyboard), keyboard->SetProperty(DIPROP_BUFFERSIZE, &room.diph);
+    keyboard->SetCooperativeLevel(window, DISCL_NONEXCLUSIVE | DISCL_BACKGROUND);
+    CHECK(SUCCEEDED(keyboard->Acquire()), "a keyboard");
+    SetWindowsHookExA(WH_KEYBOARD, other_hook, nullptr, GetCurrentThreadId());
+}
+// DirectInput hears of a key by a thread of its own, some time after the window. Until then nobody can say whether the map lets it
+// through or keeps it.
+static bool heard(Key k, bool down) {
+    for (const double start = seconds(); seconds() - start < 5; Sleep(1)) {
+        BYTE keys[256] = {};
+        if (SUCCEEDED(real_state(wide, 256, keys)) && !(keys[k.code] & 0x80) == !down) return true;
+        messages();
+    }
+    return false;
+}
+// In how many of the four ways a change of this key arrived.
+static int arrives(Key k, bool down) {
+    window_keys = hook_keys = 0;
+    keybd_event(k.vk, k.code & 0x7F, (down ? 0 : KEYEVENTF_KEYUP) | (k.code >> 7 ? KEYEVENTF_EXTENDEDKEY : 0), 0);
+    messages();
+    if (!heard(k, down)) CHECK(false, "DirectInput never heard of the key %02x", k.code);
+    BYTE keys[256] = {};
+    DIDEVICEOBJECTDATA list[32];
+    DWORD count = 32, n = 0;
+    keyboard->GetDeviceState(256, keys);
+    keyboard->GetDeviceData(sizeof *list, list, &count, 0);
+    for (DWORD i = 0; i < count; ++i) n += list[i].dwOfs == k.code && !(list[i].dwData & 0x80) == !down;
+    return (window_keys > 0) + (hook_keys > 0) + (keys[k.code] != 0) + (n > 0);
+}
+static int tap(Key k) {
+    const int all = arrives(k, true);
+    return all + (arrives(k, false) > 0 ? 10 : 0);
+}
+static const int GAMES = 14; // all four, and the list has the release
+static bool typed(const char* want) {
+    char text[300];
+    frame(), get_typed(text);
+    const bool same = !strcmp(text, want);
+    if (!same) printf("      typed: %s\n", text);
+    return same;
+}
+static void set_clipboard(const wchar_t* text);
+static void begin_to_type() { launcher->command("back"), frame(), frame(), frame(); }
+
+static void test_typing() {
+    static const Key A = {'A', DIK_A}, SHIFT = {VK_LSHIFT, DIK_LSHIFT}, LEFT = {VK_LEFT, DIK_LEFT}, ENTER = {VK_RETURN, DIK_RETURN}, V = {'V', DIK_V}, EIGHT = {VK_UP, DIK_NUMPAD8};
+    auto key = [](Key k, bool down) { return arrives(k, down); };
+    CHECK(tap(A) == GAMES && typed(""), "nobody types: the game gets every key");
+    key(W, true);
+    begin_to_type();
+    CHECK(tap(A) == 0 && typed("Letter('a') "), "a name is typed: the game gets nothing");
+    CHECK(key(W, true) > 0 && key(W, false) > 0 && typed(""), "but it keeps the key that was down before");
+    CHECK(tap(W) == 0 && typed("Letter('w') "), "until the next press");
+    tap(ENTER), typed("Enter "); key(EIGHT, true);
+    begin_to_type();
+    CHECK(key(EIGHT, true) == 3 && key(EIGHT, false) > 0 && typed(""), "also one of the number pad without Num Lock");
+    const bool quiet = !key(SHIFT, true) && !tap(A) && !key(SHIFT, false) && !tap(LEFT) && !tap(M);
+    CHECK(quiet && typed("Letter('A') Left Letter('m') "), "capitals and arrows");
+    set_clipboard(L"Caf\x00e9");
+    const bool kept = !key(CTRL, true) && !tap(V) && !tap(A) && !key(CTRL, false);
+    CHECK(kept && typed("") && (Sleep(200), typed("Pasted(Caf\u00e9) ")), "a text from the clipboard, and no letters while Ctrl is down");
+    CHECK(!key(ALT, true) && !tap(M) && !key(ALT, false) && typed("") && system_menus == 0, "Alt does nothing");
+    const bool passes = !key(ALT, true) && key(ENTER, true) == 2 && !key(ENTER, false) && !key(ALT, false);
+    CHECK(passes && typed(""), "Alt+Enter is for the window, and the game reads no Enter");
+    CHECK(!key(ENTER, true) && typed("Enter ") && !key(ENTER, true) && (frame(), !key(ENTER, true)) && !key(ENTER, false), "Enter ends it, and the game gets nothing of that");
+    CHECK(tap(A) == GAMES && typed(""), "all keys are the game's again");
+    Sleep(600), frame();
+    CHECK(tap(A) == GAMES && tap(ENTER) == GAMES && typed(""), "also later");
+
+    begin_to_type();
+    CHECK(tap(ESCAPE) == 0 && typed("Escape ") && tap(A) == GAMES, "Escape ends it too");
+    begin_to_type();
+    state.visible = false, frame(), frame();
+    CHECK(tap(A) == GAMES && typed(""), "a cutscene ends it");
+    state.visible = true, frame(), frame();
+    begin_to_type();
+    CHECK(tap(A) == 0, "again");
+    Sleep(2000);
+    CHECK(tap(A) == 0 && typed("Letter('a') Letter('a') "), "the game stood still for a while, and nothing is lost");
+    Sleep(3100);
+    CHECK(tap(A) == GAMES, "the map does not come to its turn any more");
+    launcher->command("in"), frame(), frame(), typed("Letter('a') ");
+    begin_to_type();
+    launcher->unload();
+    CHECK(tap(A) == GAMES, "the unload ends it at once");
+    load();
+    CHECK(map_comes(), "and the map comes back");
+    launcher->command("rotate");
+    frame();
 }
 
 static std::string clipboard() {
@@ -1306,9 +1646,176 @@ static void test_event() {
     CHECK(map_comes(), "and comes back after it");
 }
 
+// The game's own compass, as the game makes it, at any place of two pages of which each can have a protection of its own.
+static BYTE* pages = (BYTE*)VirtualAlloc(nullptr, 0x2000, MEM_RESERVE | MEM_COMMIT, PAGE_READWRITE);
+static void** const compass_object = in_game<void**>("compass_object");
+static const int COMPASS = 0x3C;
+static BYTE* make_compass(int at) {
+    DWORD old;
+    VirtualAlloc(pages, 0x2000, MEM_COMMIT, PAGE_READWRITE);
+    VirtualProtect(pages, 0x2000, PAGE_READWRITE, &old);
+    memset(pages, 0xCD, 0x2000);
+    BYTE* c = pages + at;
+    c[0x0D] = 3;
+    *(int*)(c + 0x20) = 0x80;
+    *(float*)(c + 0x24) = 1;
+    *(short*)(c + 0x28) = 88, *(short*)(c + 0x2A) = 538, *(short*)(c + 0x2C) = 0x2A;
+    c[0x2E] = 1, c[0x2F] = 0;
+    *(float*)(c + 0x30) = 1, *(float*)(c + 0x34) = 32, *(float*)(c + 0x38) = 16;
+    compass_x = (short*)(c + 0x28);
+    *compass_object = c;
+    return c;
+}
+static void show_compass(BYTE* c) { *(short*)(c + 0x28) = 88, c[0x0D] = 1; }
+static void frames_of(int n) { for (int i = 0; i < n; ++i) frame(); }
+// All but the one number is as `make_compass` left it, but for the state.
+static bool untouched(BYTE* c) {
+    static BYTE before[0x2000];
+    memcpy(before, pages, 0x2000);
+    const BYTE state = c[0x0D];
+    const int at = c - pages;
+    make_compass(at);
+    c[0x0D] = state;
+    memcpy(c + 0x28, before + at + 0x28, 2);
+    return !memcmp(before, pages, 0x2000);
+}
+
+static void test_hide_compass() {
+    launcher->chat.clear();
+    BYTE* c = make_compass(0x100);
+    frames_of(30);
+    CHECK(*compass_x == 88 && untouched(c), "the game's compass is left alone");
+    CHECK(can_hide(), "and could be hidden");
+    launcher->command("hidecompass");
+    frames_of(3);
+    CHECK(*compass_x == -2000 && untouched(c), "hidden: one number has changed, and nothing around it");
+    bool never = true;
+    for (int i = 0; i < 10; ++i) {
+        c[0x0D] = 4, frame(), c[0x0D] = 0, frame();
+        show_compass(c);
+        frame(), never &= drawn_at == -2000;
+        c[0x0D] = 3, frame(), never &= drawn_at == -2000;
+    }
+    CHECK(never, "the game shows it anew: it is away before the interface is drawn");
+    scaled = true;
+    c[0x0D] = 0, frame(), show_compass(c), frame();
+    CHECK(drawn_at == -2000, "the same with a scaled interface");
+    scaled = false;
+    launcher->command("hide"), frames_of(3);
+    CHECK(*compass_x == -2000, "with our map hidden too");
+    launcher->command("show");
+    launcher->command("hidecompass"), frames_of(3);
+    CHECK(*compass_x == 88 && untouched(c), "switched off it is back");
+
+    auto hide = [] { launcher->command("hidecompass"), frames_of(3); return *compass_x == -2000; };
+    bool ok = hide();
+    launcher->unload(), frame();
+    CHECK(ok && *compass_x == 88 && untouched(c), "unloaded: it is back in the next frame");
+    load();
+    CHECK(map_comes() && *compass_x == 88, "loaded again");
+    ok = hide();
+    launcher->unload(), load(), frame(), frame(); // no frame between the two
+    CHECK(ok && *compass_x == 88, "a quick reload: it is back too");
+    CHECK(map_comes(), "  and the map");
+    ok = hide();
+    ask_panic(10, 0), frame(), frame();
+    CHECK(ok && *compass_x == 88 && panicked(), "after an error it is back");
+    launcher->command("show"), launcher->chat.clear();
+    remove(launcher->log_path());
+    CHECK(map_comes(), "  and the map");
+    ok = hide();
+    Sleep(3200);
+    bool still = true;
+    stopped = true, frame(), stopped = false, still &= *compass_x == -2000; // the launcher comes after the first frame
+    frames_of(3), still &= *compass_x == -2000;
+    CHECK(ok && still, "the game stood still for 3 seconds: it stays away");
+    stopped = true;
+    frames_of(40);
+    ok &= *compass_x == -2000;
+    Sleep(3200);
+    frame();
+    CHECK(ok && *compass_x == 88, "the addon was stopped without a word: it is back after 3 seconds");
+    stopped = false;
+    frames_of(3);
+    CHECK(*compass_x == -2000, "  and away again when the addon goes on");
+
+    // The login screen, and another object after it.
+    *compass_object = nullptr;
+    frames_of(3);
+    CHECK(*compass_x == -2000 && untouched(c), "freed by the game: nothing is written there");
+    c = make_compass(0x800), c[0x0D] = 0;
+    frames_of(3);
+    show_compass(c);
+    frame();
+    CHECK(drawn_at == -2000 && untouched(c), "a new one is hidden");
+
+    // Another addon has another place for it.
+    launcher->chat.clear();
+    bool theirs = true;
+    for (int i = 0; i < 40; ++i) {
+        if (i == 20) c[0x0D] = 0;
+        if (i == 25) show_compass(c);
+        *compass_x = 500;
+        frame(), theirs &= *compass_x == 500;
+    }
+    int lines = 0;
+    for (auto& line : launcher->chat) lines += line.find("Another addon") != std::string::npos;
+    CHECK(theirs && lines == 1 && can_hide(), "another addon moves it: it wins, and chat says so once: %d", lines);
+    launcher->command("hidecompass"), frames_of(2);
+    CHECK(*compass_x == 500, "  and nothing is given back");
+
+    // Memory that is not as it should be. Every time the game goes on, the switch is not available and chat says it once.
+    struct { const char* what; int at; void (*spoil)(BYTE*); bool readable; } const ways[] = {
+        {"a page that can only be read", 0x100, [](BYTE*) { DWORD old; VirtualProtect(pages, 0x1000, PAGE_READONLY, &old); }, true},
+        {"a page that nobody can read", 0x100, [](BYTE*) { DWORD old; VirtualProtect(pages, 0x1000, PAGE_NOACCESS, &old); }, false},
+        {"a page with a guard", 0x100, [](BYTE*) { DWORD old; VirtualProtect(pages, 0x1000, PAGE_READWRITE | PAGE_GUARD, &old); }, false},
+        {"an object that ends in a page that can only be read", 0x1000 - 0x2C, [](BYTE*) { DWORD old; VirtualProtect(pages + 0x1000, 0x1000, PAGE_READONLY, &old); }, true},
+        {"an object that ends in a page that is not there", 0x1000 - 0x2C, [](BYTE*) { VirtualFree(pages + 0x1000, 0x1000, MEM_DECOMMIT); }, true},
+        {"a pointer to nowhere", 0x100, [](BYTE*) { *compass_object = (void*)0x10; }, true},
+        {"a pointer into the game's code", 0x100, [](BYTE*) { *compass_object = (void*)in_game<void*>("present"); }, true},
+        {"an object with other numbers", 0x100, [](BYTE* c) { c[0x2C] = 0x2B; }, true},
+        {"an object that was overwritten", 0x100, [](BYTE* c) { memset(c, 0xDD, 0x28); }, true},
+    };
+    for (auto& way : ways) for (bool before : {true, false}) {
+        launcher->chat.clear();
+        c = make_compass(way.at);
+        compass_x = nullptr;
+        if (!before) {
+            launcher->command("hidecompass"), frames_of(3);
+            if (*(short*)(c + 0x28) != -2000) CHECK(false, "%s: could not hide it first", way.what);
+        }
+        way.spoil(c);
+        if (before) launcher->command("hidecompass");
+        else if (way.readable) { // the game shows it anew, if its page allows that
+            DWORD old;
+            if (VirtualProtect(pages, 0x1000, PAGE_READWRITE, &old)) show_compass(c), VirtualProtect(pages, 0x1000, old, &old);
+        }
+        const HRESULT hr = frame();
+        frames_of(20);
+        const bool can = can_hide();
+        int lines = 0;
+        for (auto& line : launcher->chat) lines += line.find("does not hide the game's compass") != std::string::npos;
+        short x = 88;
+        DWORD old;
+        if (way.at + COMPASS <= 0x1000) VirtualProtect(pages, 0x1000, PAGE_READWRITE, &old), x = *(short*)(c + 0x28);
+        else if (way.at + 0x2A <= 0x1000) x = *(short*)(c + 0x28);
+        // What was hidden before and cannot be reached any more stays as it is.
+        const bool right = before || way.readable ? x == 88 : x == -2000;
+        CHECK(SUCCEEDED(hr) && lines == 1 && !can && right, "%s%s: nothing is written, and chat says so once (%d, %d)", way.what, before ? "" : ", after it was hidden", lines, x);
+        make_compass(0x100);
+        launcher->command("hidecompass"), frames_of(3);
+        if (!can_hide() || *compass_x != 88) CHECK(false, "%s: switched off it can be tried again", way.what);
+    }
+    compass_x = nullptr, *compass_object = nullptr;
+    frames_of(3);
+    launcher->chat.clear();
+    CHECK(map_comes(), "and the map has worked all the time");
+    launcher->command("rotate"); // a new start turns it
+}
+
 // In the order of `Entry` in guard.rs.
-enum Entry { Load, Start, Stop, Update, Mouse, Keys, Pad, Command, Chat, SetTarget, Draw, EndScene, Present, Reset, Tiles };
-static const char* NAMES[] = {"Load", "Start", "Stop", "State", "Mouse", "Keys", "Pad", "Command", "Chat", "SetRenderTarget", "Draw", "EndScene", "Present", "Reset", "Tiles"};
+enum Entry { Load, Start, Stop, Update, Mouse, Keys, Pad, Command, Chat, SetTarget, Draw, EndScene, Present, Reset, Tiles, Packets, Typing };
+static const char* NAMES[] = {"Load", "Start", "Stop", "State", "Mouse", "Keys", "Pad", "Command", "Chat", "SetRenderTarget", "Draw", "EndScene", "Present", "Reset", "Tiles", "Packets", "Typing"};
 
 static void test_panic(Entry entry, UINT kind) {
     launcher->chat.clear();
@@ -1322,6 +1829,11 @@ static void test_panic(Entry entry, UINT kind) {
     }
     if (entry == Pad) Ashita_::self->xinput(5, 1), Ashita_::self->xinput(5, 0);
     if (entry == Command) launcher->command("in");
+    if (entry == Packets) launcher->packet(false, 0x0B, Bytes(28));
+    if (entry == Typing) {
+        begin_to_type();
+        CHECK(tap(M) > 0 && tap(M) == GAMES, "panic %u in Typing: the game gets its keys", kind);
+    }
     if (entry == Reset) hr = reset(kind == 1 ? 1024 : 800, kind == 1 ? 768 : 600);
     if (entry == EndScene) interface_there = false;
     if (entry == Load || entry == Start || entry == Stop) {
@@ -1399,6 +1911,7 @@ static void test_memory() {
 
 // Alt alone opens the window's own menu, which would wait here for the player. A letter with Alt asks for it too, but finds none.
 static LRESULT __stdcall window_procedure(HWND w, UINT message, WPARAM a, LPARAM b) {
+    if (message == WM_KEYDOWN || message == WM_SYSKEYDOWN || message == WM_CHAR) ++window_keys;
     if (message == WM_SYSCOMMAND && (a & 0xFFF0) == SC_KEYMENU) {
         system_menus += b == 0;
         return 0;
@@ -1419,12 +1932,22 @@ static void test_unknown_game() {
     const bool comes = map_comes();
     for (int i = 0; i < 100; ++i) frame(), never &= crowd().empty();
     CHECK(comes && never, "a game that the map does not know: no dots, and the map works");
-    float s[15];
+    float s[17];
     snapshot(s);
     CHECK(s[10] == -1, "and no target");
     int lines = 0;
     for (auto& line : launcher->chat) lines += line.find("no dots") != std::string::npos;
     CHECK(lines == 1, "chat says it once: %d", lines);
+    lines = 0;
+    for (auto& line : launcher->chat) lines += line.find("no widescan") != std::string::npos;
+    CHECK(lines == 1 && !can_scan(), "nor a widescan, which it says once too: %d", lines);
+    BYTE* c = make_compass(0x100);
+    launcher->chat.clear(), frames_of(3);
+    CHECK(!can_hide() && launcher->chat.empty(), "nor can the game's compass be hidden");
+    launcher->command("hidecompass"), frames_of(20);
+    lines = 0;
+    for (auto& line : launcher->chat) lines += line.find("cannot hide the game's compass") != std::string::npos;
+    CHECK(lines == 1 && *compass_x == 88 && untouched(c), "which chat says once when somebody wants it: %d", lines);
     finish();
 }
 
@@ -1457,6 +1980,7 @@ int main(int argc, char** argv) {
     const bool unknown = argc > 2 && !strcmp(argv[2], "unknown");
     if (unknown) in_game<void (*)()>("change_game")();
 
+    make_keyboard();
     const bool windower = argc > 1 && !strcmp(argv[1], "windower");
     if (windower) {
         launcher = new Windower;
@@ -1473,6 +1997,7 @@ int main(int argc, char** argv) {
 
     if (unknown) test_unknown_game();
     test_picture();
+    test_compass();
     test_state();
     test_mouse();
     test_quiet_frames();
@@ -1480,22 +2005,26 @@ int main(int argc, char** argv) {
     test_people();
     test_target();
     test_event();
+    test_hide_compass();
     test_a_full_town();
+    test_packets();
     if (windower) test_binds(*(Windower*)launcher);
     else test_keys(*Ashita_::self), test_pads(*Ashita_::self);
+    use_keyboard();
+    test_typing();
     test_menu();
     test_full_map();
     test_resets();
     CHECK(same_states, "the device's states are as before after every draw");
     test_damaged_lists();
     test_memory();
-    for (int entry = Load; entry <= Tiles; ++entry) for (UINT kind = 0; kind < 3; ++kind) if (entry != Pad || !windower) test_panic(Entry(entry), kind);
+    for (int entry = Load; entry <= Typing; ++entry) for (UINT kind = 0; kind < 3; ++kind) if (entry != Pad || !windower) test_panic(Entry(entry), kind);
     test_unload();
     for (int i = 0; i < 400; ++i) frame();
     launcher->chat.clear();
     launcher->command("stats");
     frame(), frame();
-    CHECK(launcher->chat.size() == 4, "stats");
+    CHECK(launcher->chat.size() == 5, "stats");
     for (auto& line : launcher->chat) printf("      %s\n", line.c_str());
     finish();
 }

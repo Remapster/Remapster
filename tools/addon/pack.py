@@ -35,7 +35,7 @@ ARROW_NEAR = 40               # how far a tip can be from the name it belongs to
 # How many numbers each command of a path takes.
 PATH = {'M': 2, 'L': 2, 'H': 1, 'V': 1, 'C': 6, 'Q': 4, 'A': 7, 'Z': 0}
 # The label that stays when two overlap: ways out first, since a click on them leads somewhere, then what covers more ground.
-PRIORITY = {'exit': 6, 'exit_city': 6, 'region': 5, 'area': 4, 'building': 3, 'water': 2, 'door': 1}
+PRIORITY = {'exit': 6, 'exit_city': 6, 'region': 5, 'area': 4, 'building': 3, 'water': 2, 'sea': 2, 'door': 1}
 
 
 def compose(maps, folder):

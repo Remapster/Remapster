@@ -1,0 +1,35 @@
+# Bibiki Bay, map 4/1
+
+## Round r2
+- F004, fixed: the edges of the pier are built walls, as on 4/2. The pier is wider so that its floor still shows: 8 px at the ferry, 7 px to the square, 6 px round the square. The middle of the square and its walkway lies up to 4 px south and west of its place in the data, the outer edge of the square up to 6 px, clear of the shore line. The mouth to the ferry is open.
+- The decorator's water and the ferry's gangway have to follow the new edges.
+- Nothing else in the drawing changed.
+
+## Round r1
+- F001, fixed: the terrace on the northern path has the missing north piece of its ledge (ledge-1, from the wall at 912,761 to 913,771). The way up at y 771 to 781 stays open. The handoff entry on the terrace was wrong about its north end and is put right.
+- The brief changed only by taking in the handoff of round r0. Nothing else in the drawing changed.
+
+## Round r0
+First drawing. There were no remarks and no findings.
+
+## What is drawn
+- One floor from the exit to Buburimu Peninsula past the Sunset Docks, along the northern and western paths to the south, with natural walls. Only the pier is laid floor.
+- The drop round the docks, open at the slope down to them, and the terrace edge on the northern path.
+- The south end on two levels: the upper way on level 1, the low tunnel under it with dashed sides.
+- The three tunnels as covered ways. The way past the exit goes on in `context`.
+- The coast, the island and the headlands as lines without floor.
+
+## Moved or left out on purpose
+- Narrow ways are 1 to 3 px wider than the traced lines, so that their floor shows between the walls. The pier and the tunnels are widened too.
+- Cliff top and shore are one line where they are 3 to 8 px apart.
+- The straight traced lines on the cliffs and at the ends of the terrain (t09b03, t32761, t9ee97, tb9ddd, tca72b, tdbd46, tf4f94, tf6cbd) are left out: no floor lies beside them. So is ta8cf9, a short stray in the western path.
+- t4f631, a step of 1 to 1.5 yalms and 8 px long at the docks, is left out: people walk round it, and it read as a stray mark.
+- No floor for the ferry: it is a landmark.
+- The rocks in the southern bay are not outlined; the game map shows none.
+- The round blind end of the low tunnel is left out.
+
+## Unsure
+- Whether the north-west and south-west tunnels should be drawn to their ends. The game map shows only their first few px, and the data names no exit there.
+- Whether the lines between headlands and hills should be as strong as the coast.
+- Whether the low tunnel at the south end leads anywhere in the game. The data ends it blind.
+- The two ledges above the docks end in the open on both sides of the slope; the exact upper ends are my reading of the heights.

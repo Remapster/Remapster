@@ -10,16 +10,20 @@ use crate::{
     command::{self, Command},
     crowd::Table,
     d3d8::Device,
-    guard, hooks,
+    guard,
+    hide_compass::{Game, Hider, WRITES},
+    hooks, keys,
     parts::{Core, Folders},
     people::{self, Watcher},
-    present::{Fail, Renderer},
+    present::{Fail, Part, Renderer},
     report, stats, tiles, win,
 };
 use rm_core::{
     draw::DrawList,
     input::{Answer, Full, Hits, KeyEvent, Keyboard, Mouse, MouseEvent, MouseKind, Source, Turn},
-    state::{Action, Chord, Crowd, Key, Snapshot, ViewKind},
+    packets::{self, Order, Packet},
+    scan::{Heard, Job},
+    state::{Action, Chord, Crowd, Key, Snapshot, ViewKind, World},
     swap::{Latest, Receiver, Sender, queue},
     work::{Done, Wanted},
 };
@@ -52,11 +56,16 @@ const NOWHERE: u64 = u64::MAX;
 static PAD_BACK: AtomicU8 = AtomicU8::new(0);
 /// Somebody asked for the list of characters, from this one on; 0 for nobody.
 static WHO: AtomicUsize = AtomicUsize::new(0);
+/// Goes up when the launcher's side was here.
+static HEARD: AtomicU32 = AtomicU32::new(0);
+/// If it does not come for so long and in so many frames, the addon was stopped without a word. It comes with every frame, also while
+/// the game loads. The game itself can stand still for longer, such as while somebody drags its window.
+const SILENT: (Duration, u32) = (Duration::from_secs(3), 30);
 static LAUNCHER: Mutex<Option<Launcher>> = Mutex::new(None);
 static DRAWING: Mutex<Option<Drawing>> = Mutex::new(None);
 
-/// The state of the calling thread. `None` when it is in use, which means that our own call came back in through a hook:
-/// nobody else ever takes it, so nobody ever waits. After a panic it is still good enough to be cleaned up.
+/// The state of the calling thread. `None` when it is in use, which means that our own call came back in through a hook,
+/// or, for the keys, that another thread has it for a moment. Nobody ever waits: that thread may be waiting for us. After a panic it is still good enough to be cleaned up.
 pub fn own<T>(state: &Mutex<T>) -> Option<MutexGuard<'_, T>> {
     match state.try_lock() {
         Ok(guard) => Some(guard),
@@ -114,8 +123,16 @@ struct Session {
     started: Instant,
     shared: Arc<Shared>,
     snapshot: Snapshot,
+    /// Where the camera looked when it was asked for last.
+    camera: Option<f32>,
     seen: u64,
     actions: Receiver<Action>,
+    packets: Receiver<Heard>,
+    orders: Sender<Order>,
+    /// One that could not be handed over yet.
+    order: Option<Order>,
+    /// Whether the game's list of maps has this one, by zone and map.
+    listed: ((u16, Option<u8>), bool),
     done: Receiver<Done>,
     spare: Sender<Vec<u8>>,
     /// Memory that found `spare` full.
@@ -142,6 +159,11 @@ struct Launcher {
     waiting: Option<Box<Session>>,
     link: Option<Link>,
     snapshots: u32,
+    /// The player's zone and place in the last snapshot that had them, and whether that was the last one.
+    place: (u16, World),
+    visible: bool,
+    /// The last widescan, whoever made it. It counts for the next session too.
+    scanned: Option<Instant>,
 }
 
 /// The launcher's side of a session.
@@ -150,6 +172,10 @@ struct Link {
     actions: Sender<Action>,
     /// Actions wait here when the queue is full, so that none is lost.
     outbox: VecDeque<Action>,
+    packets: Sender<Heard>,
+    /// The same for packets.
+    heard: VecDeque<Heard>,
+    orders: Receiver<Order>,
     mouse: Mouse,
     keyboard: Keyboard,
     /// The keys that a file can name for the full map, and Escape, with their scan codes.
@@ -169,7 +195,17 @@ pub fn load(folders: Folders, launcher: report::Launcher) {
     {
         let (new, sessions) = queue(2);
         *drawing = Some(Drawing { sessions, ..Default::default() });
-        *launcher = Some(Launcher { folders, sessions: 0, new, waiting: None, link: None, snapshots: 0 });
+        *launcher = Some(Launcher {
+            folders,
+            sessions: 0,
+            new,
+            waiting: None,
+            link: None,
+            snapshots: 0,
+            place: Default::default(),
+            visible: false,
+            scanned: None,
+        });
     }
 }
 
@@ -185,21 +221,55 @@ pub fn look_for_people() {
     if !(client::knows_people() && client::knows_maps()) {
         Line::Launcher.say("The map shows no dots of characters: it does not know this version of the game.");
     }
+    if !client::knows_widescan() {
+        Line::Launcher.say("The map has no widescan: it does not know this version of the game.");
+    }
 }
 
 /// The game's state, once per frame of the launcher.
 pub fn state(snapshot: Snapshot) {
+    HEARD.fetch_add(1, Relaxed);
     ZONE.store(snapshot.zone.into(), Relaxed);
     let mut launcher = own(&LAUNCHER);
     let Some(l) = launcher.as_deref_mut().and_then(Option::as_mut) else { return };
     if let Some(session) = l.waiting.take() {
         l.waiting = l.new.send(session).err();
     }
+    l.visible = snapshot.visible;
+    if l.visible {
+        l.place = (snapshot.zone, snapshot.at);
+    }
     l.snapshots = l.snapshots.wrapping_add(1);
     if let Some(link) = &mut l.link {
         link.shared.snapshot.put(&mut Snapshot { number: l.snapshots, ..snapshot });
         link.flush();
     }
+}
+
+/// A packet of the game, all of it with its header. `sent`: it goes to the server, whoever sends it. `jobs`: the main and the sub
+/// job, which are only asked for when they count.
+pub fn packet(sent: bool, id: u16, data: &[u8], jobs: impl FnOnce() -> [Job; 2]) {
+    let Some(packet) = packets::read(sent, id, data) else { return };
+    let scan = packet == Packet::Sent(Order::Scan);
+    let jobs = if scan { jobs() } else { Default::default() };
+    let mut launcher = own(&LAUNCHER);
+    let Some(l) = launcher.as_deref_mut().and_then(Option::as_mut) else { return };
+    if scan {
+        l.scanned = Some(Instant::now());
+    }
+    let (zone, at) = l.place;
+    if let Some(link) = l.link.as_mut().filter(|_| !is_live(0)) {
+        link.heard.push_back(Heard { packet, zone, at, jobs });
+        link.flush();
+    }
+}
+
+/// What the launcher has to send to the server now, if anything. Nothing goes out while the player is not in the world.
+pub fn order() -> Option<Order> {
+    let mut launcher = own(&LAUNCHER);
+    let l = launcher.as_deref_mut()?.as_mut()?;
+    let order = l.link.as_mut()?.orders.receive()?;
+    (l.visible && !is_live(0)).then_some(order)
 }
 
 /// Runs `f` with the launcher's side of the session, if there is one.
@@ -315,6 +385,8 @@ pub fn command(line: &str) {
         Command::Stats => {
             stats::report().into_iter().for_each(|line| Line::Launcher.say(line));
             Line::Launcher.say(format!("Resets are seen on {} device(s).", hooks::watched()));
+            Line::Launcher
+                .say(format!("This addon has set the place of the game's compass {} time(s).", WRITES.load(Relaxed)));
             let win::Memory { used, largest_free, handles } = win::memory();
             let [used, free] = [used, largest_free].map(|n| n >> 20);
             Line::Launcher.say(format!(
@@ -363,6 +435,8 @@ impl Launcher {
         let number = self.sessions;
         let shared = Arc::new(Shared::default());
         let (actions, their_actions) = queue(32);
+        let (packets, their_packets) = queue(256); // a whole scan
+        let (their_orders, orders) = queue(8);
         let (done, their_done) = queue(4);
         let (their_spare, spare) = queue(8);
         LIVE.store(number, SeqCst);
@@ -372,20 +446,32 @@ impl Launcher {
             shared: shared.clone(),
             actions,
             outbox: VecDeque::new(),
+            packets,
+            heard: VecDeque::new(),
+            orders,
             mouse: Mouse::default(),
             keyboard: Keyboard::default(),
             keys: (0..=255).filter_map(|code| Some((code, Key::from_scan_code(code)?))).collect(),
             hits: Hits::default(),
             seen: 0,
         });
+        let mut core = Core::new();
+        if let Some(then) = self.scanned {
+            core.scanned(then.elapsed().as_secs_f64());
+        }
         let session = Box::new(Session {
             number,
-            core: Core::new(),
+            core,
             started: Instant::now(),
             shared,
             snapshot: Snapshot::default(),
+            camera: None,
             seen: 0,
             actions: their_actions,
+            packets: their_packets,
+            orders: their_orders,
+            order: None,
+            listed: Default::default(),
             done: their_done,
             spare: their_spare,
             used: Vec::new(),
@@ -448,7 +534,13 @@ impl Link {
     fn flush(&mut self) {
         while let Some(action) = self.outbox.pop_front() {
             if let Err(back) = self.actions.send(action) {
-                return self.outbox.push_front(back);
+                self.outbox.push_front(back);
+                break;
+            }
+        }
+        while let Some(heard) = self.heard.pop_front() {
+            if let Err(back) = self.packets.send(heard) {
+                return self.heard.push_front(back);
             }
         }
     }
@@ -466,6 +558,13 @@ struct Drawing {
     looked: bool,
     /// The map had its turn in this frame.
     drawn: bool,
+    /// But for what belongs over everything the game draws.
+    rest: bool,
+    /// `hider` had its turn in this frame.
+    hid: bool,
+    hider: Hider,
+    /// What `HEARD` was when it last went up, when that was, and the frames since then.
+    heard: (u32, Instant, u32),
     time: Duration,
     uploads: bool,
 }
@@ -479,6 +578,10 @@ impl Default for Drawing {
             lost: false,
             looked: false,
             drawn: false,
+            rest: false,
+            hid: false,
+            hider: Hider::default(),
+            heard: (0, Instant::now(), 0),
             time: Duration::ZERO,
             uploads: false,
         }
@@ -497,8 +600,16 @@ pub enum Place {
 pub fn draw(d: Device, place: Place) {
     let mut drawing = own(&DRAWING);
     let Some(s) = drawing.as_deref_mut().and_then(Option::as_mut) else { return };
+    s.hide_compass();
     let Some(session) = s.session.as_deref_mut().filter(|x| is_live(x.number)) else { return };
     if s.drawn {
+        if place == Place::EndOfScene && std::mem::take(&mut s.rest) && !s.lost {
+            let start = Instant::now();
+            let number = session.number;
+            let result = s.renderer.as_mut().map_or(Ok(()), |renderer| renderer.draw(d, &session.list, Part::Over));
+            s.went(d, number, result);
+            s.time += start.elapsed();
+        }
         return;
     }
     // One snapshot for all of a frame: where the map belongs and what it draws have to agree, and a newer one between the two
@@ -507,6 +618,11 @@ pub fn draw(d: Device, place: Place) {
         session.shared.snapshot.take(&mut session.seen, &mut session.snapshot);
         // The launchers only know the character's status, which some events do not change.
         session.snapshot.visible &= !client::in_event();
+        if session.core.needs_camera() {
+            // For a frame without one the last one is right, or nearly.
+            session.camera = d.camera().or(session.camera);
+        }
+        session.snapshot.camera = session.camera;
     }
     if place == Place::UnderMenus && session.core.on_top(&session.snapshot) {
         return;
@@ -518,35 +634,21 @@ pub fn draw(d: Device, place: Place) {
     s.lost = false;
     let start = Instant::now();
     let number = session.number; // the launcher may start the next one meanwhile, which must not end
-    match session.frame(d, &mut s.renderer) {
-        Ok(uploads) => s.uploads = uploads,
-        Err(Fail::List(mistake)) => {
-            if !std::mem::replace(&mut session.reported, true) {
-                report::log(format!("skipped a frame because of {mistake}"));
-            }
-        }
-        Err(Fail::Hooks(why)) => {
-            if end(number) {
-                report::cannot(Line::Drawing, why);
-            }
-        }
-        Err(Fail::Device(_)) if !d.ready() => {
-            s.free_textures(d);
-            s.lost = true;
-        }
-        Err(Fail::Device(hr)) => {
-            if end(number) {
-                report::off(Line::Drawing, format!("Direct3D gave error {:08X}", hr.0));
-            }
-        }
-    }
+    let part = if place == Place::UnderMenus { Part::Under } else { Part::All };
+    let result = session.frame(d, &mut s.renderer, part).map(|uploads| {
+        s.uploads = uploads;
+        s.rest = part == Part::Under && !session.list.over.is_empty();
+    });
+    s.went(d, number, result);
     s.time += start.elapsed();
 }
 
 /// The end of the game's frame, also when the map is off.
 pub fn present(d: Device) {
+    keys::tidy();
     let mut drawing = own(&DRAWING);
     let Some(s) = drawing.as_deref_mut().and_then(Option::as_mut) else { return };
+    s.hide_compass();
     let start = Instant::now();
     if s.session.as_ref().is_some_and(|x| !is_live(x.number)) {
         s.free_textures(d);
@@ -557,18 +659,22 @@ pub fn present(d: Device) {
         s.session = Some(new);
     }
     if let Some(session) = &mut s.session {
+        while let Some(heard) = session.packets.receive() {
+            session.core.hear(&heard);
+        }
         while let Some(action) = session.actions.receive() {
             session.core.act(action);
             if let Some(line) = session.core.says() {
                 Line::Drawing.say(line);
             }
         }
+        session.pass_orders();
         session.look_around(d);
         if s.drawn {
             stats::frame(s.time + start.elapsed(), s.uploads);
         }
     }
-    (s.looked, s.drawn, s.uploads, s.time) = (false, false, false, Duration::ZERO);
+    (s.looked, s.drawn, s.rest, s.hid, s.uploads, s.time) = (false, false, false, false, false, Duration::ZERO);
 }
 
 /// The game is about to reset the device, which fails while anything of ours is left on it.
@@ -580,6 +686,55 @@ pub fn before_reset(d: Device) {
 }
 
 impl Drawing {
+    /// Before the game draws its interface: a compass that it has just set there would show for a frame. If the frame has no such place
+    /// it is at the end of it. Whatever ends a session also ends what somebody wants of it, so the compass comes back.
+    fn hide_compass(&mut self) {
+        if std::mem::replace(&mut self.hid, true) {
+            return;
+        }
+        let start = Instant::now();
+        let session = self.session.as_mut().filter(|x| is_live(x.number));
+        let (last, since, frames) = self.heard;
+        let heard = HEARD.load(Relaxed);
+        self.heard = if heard == last { (last, since, frames.saturating_add(1)) } else { (heard, start, 0) };
+        let silent = self.heard.2 > SILENT.1 && self.heard.1.elapsed() > SILENT.0;
+        let want = !silent && session.as_ref().is_some_and(|x| x.core.hides_compass());
+        let global = client::compass();
+        if let Some(why) = self.hider.look(want, global, &mut Game) {
+            Line::Drawing.say(why.text());
+        }
+        if let Some(session) = session {
+            session.core.can_hide_compass(self.hider.available(global));
+        }
+        self.time += start.elapsed();
+    }
+
+    /// What drawing for the session with this number came to.
+    fn went(&mut self, d: Device, number: u32, result: Result<(), Fail>) {
+        match result {
+            Ok(()) => {}
+            Err(Fail::List(mistake)) => {
+                if self.session.as_mut().is_some_and(|session| !std::mem::replace(&mut session.reported, true)) {
+                    report::log(format!("skipped a frame because of {mistake}"));
+                }
+            }
+            Err(Fail::Hooks(why)) => {
+                if end(number) {
+                    report::cannot(Line::Drawing, why);
+                }
+            }
+            Err(Fail::Device(_)) if !d.ready() => {
+                self.free_textures(d);
+                self.lost = true;
+            }
+            Err(Fail::Device(hr)) => {
+                if end(number) {
+                    report::off(Line::Drawing, format!("Direct3D gave error {:08X}", hr.0));
+                }
+            }
+        }
+    }
+
     /// The textures go first: if the core then fails, they are gone all the same.
     fn free_textures(&mut self, d: Device) {
         if let Some(renderer) = self.renderer.take() {
@@ -602,6 +757,9 @@ impl Session {
         if self.watcher.look(self.started.elapsed().as_secs_f64(), game, &mut self.crowd) {
             self.core.crowd(&self.crowd);
         }
+        if let Some(table) = &table {
+            self.core.name(|index| table.name(index));
+        }
         stats::crowd(start.elapsed());
         match WHO.swap(0, Relaxed) {
             0 => {}
@@ -609,8 +767,18 @@ impl Session {
         }
     }
 
-    /// Runs the core and draws what it wants. Says whether there were uploads.
-    fn frame(&mut self, d: Device, renderer: &mut Option<Renderer>) -> Result<bool, Fail> {
+    /// Hands what the core has for the server to the launcher.
+    fn pass_orders(&mut self) {
+        while let Some(order) = self.order.take().or_else(|| self.core.order()) {
+            if let Err(back) = self.orders.send(order) {
+                self.order = Some(back);
+                break;
+            }
+        }
+    }
+
+    /// Runs the core and draws this part of what it wants. Says whether there were uploads.
+    fn frame(&mut self, d: Device, renderer: &mut Option<Renderer>, part: Part) -> Result<bool, Fail> {
         let renderer = match renderer {
             Some(r) => r,
             none => {
@@ -621,13 +789,26 @@ impl Session {
         let [w, h] = renderer.screen;
         SCREEN.store(w << 16 | h, Relaxed);
         self.snapshot.mouse = mouse_place(renderer.screen);
-        self.snapshot.target = self.snapshot.visible.then(|| Table::new(d)).flatten().and_then(|t| t.target());
+        let table = self.snapshot.visible.then(|| Table::new(d)).flatten();
+        self.snapshot.target = table.as_ref().and_then(Table::target);
+        let place = (self.snapshot.zone, self.snapshot.map);
+        if self.listed.0 != place {
+            self.listed = (place, client::lists(place.0, place.1));
+        }
+        self.snapshot.can_scan = self.listed.1 && !client::in_mog_house() && table.is_some_and(|t| !t.is_moved());
         #[cfg(feature = "standin")]
         crate::standin::note(&self.snapshot);
         while let Some(done) = self.done.receive() {
             self.core.done(done);
         }
+        let core = std::cell::RefCell::new(&mut self.core);
+        keys::read(|key| core.borrow_mut().typed(key), |text| core.borrow_mut().paste(text));
         self.core.frame(self.started.elapsed().as_secs_f64(), renderer.screen, &self.snapshot, &mut self.list);
+
+        if let Err(why) = keys::focus(self.core.types(), self.number, WINDOW.load(Relaxed)) {
+            self.core.cannot_type();
+            Line::Drawing.say(why);
+        }
 
         self.wanted = self.core.wanted().or(self.wanted.take());
         if self.wanted.as_mut().is_some_and(|w| self.shared.wanted.put(w)) {
@@ -653,7 +834,7 @@ impl Session {
                 break;
             }
         }
-        renderer.draw(d, &self.list)?;
+        renderer.draw(d, &self.list, part)?;
         Ok(uploads)
     }
 }

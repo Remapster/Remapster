@@ -1,0 +1,188 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-25",
+     "reviewed": {
+      "decor.svg": "cbae4faf056e9f7c9e7f36d1043b280205665e7d",
+      "drawing.svg": "e1b99e49afd42d9a3e2fad27f074d587c7d66be2",
+      "labels.json": "828b64e0f056ec517779b635fcd0d5fe37ff53d5",
+      "map.svg": "9800782cd5cee480cb94a7a082993b227b256d15"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "J-8/c2",
+       "severity": "low",
+       "category": "design",
+       "title": "Two of the four passages run on with solid sides, though all are roofed"
+      },
+      {
+       "id": "F002",
+       "role": "data",
+       "cell": "G-8/d4",
+       "severity": "low",
+       "category": "wrong",
+       "title": "Two statues of the original are not in this zone's data"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-25",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "e77786dcbc12b002f6a50bdf5534b9179aefb082",
+      "frame.json": "858b12c00bccf39824546c78fffa84a58e55c9b3",
+      "walkable.geojson": "1f4fd911b61c451456a9a253b239a59df1183589"
+     },
+     "cartographer": {
+      "edges.geojson": "bca61efcd5b6044d030c442ef9b4f4e6452928c4",
+      "features.geojson": "e77786dcbc12b002f6a50bdf5534b9179aefb082",
+      "frame.json": "858b12c00bccf39824546c78fffa84a58e55c9b3",
+      "trim.json": "5405abf813d32e0ef077cc95485d2b37b8577f28",
+      "walkable.geojson": "1f4fd911b61c451456a9a253b239a59df1183589"
+     },
+     "decorator": {
+      "drawing.svg": "e1b99e49afd42d9a3e2fad27f074d587c7d66be2",
+      "edges.geojson": "bca61efcd5b6044d030c442ef9b4f4e6452928c4",
+      "features.geojson": "e77786dcbc12b002f6a50bdf5534b9179aefb082",
+      "frame.json": "858b12c00bccf39824546c78fffa84a58e55c9b3",
+      "trim.json": "5405abf813d32e0ef077cc95485d2b37b8577f28",
+      "walkable.geojson": "1f4fd911b61c451456a9a253b239a59df1183589"
+     }
+    }
+   }
+  },
+  {
+   "loop": 2,
+   "by": "zone-reviewer",
+   "at": "2026-12-25",
+   "why": "zone review r0",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-25",
+     "reviewed": {
+      "decor.svg": "cbae4faf056e9f7c9e7f36d1043b280205665e7d",
+      "drawing.svg": "51bcb5496ba9419042385b442acf122109ef0360",
+      "labels.json": "828b64e0f056ec517779b635fcd0d5fe37ff53d5",
+      "map.svg": "061cc95d7124f9aaa0c765d310b22655a09723d5"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "data",
+       "cell": "G-8/d4",
+       "severity": "low",
+       "category": "wrong",
+       "title": "Two statues of the original are not in this zone's data"
+      },
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "I-10/c4",
+       "severity": "low",
+       "category": "design",
+       "title": "A darker patch with a straight edge lies on the way past the south passage"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "reviews": 1,
+   "zone": [
+    1,
+    0
+   ],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-25",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "e77786dcbc12b002f6a50bdf5534b9179aefb082",
+      "frame.json": "858b12c00bccf39824546c78fffa84a58e55c9b3",
+      "walkable.geojson": "1f4fd911b61c451456a9a253b239a59df1183589"
+     },
+     "cartographer": {
+      "edges.geojson": "bca61efcd5b6044d030c442ef9b4f4e6452928c4",
+      "features.geojson": "e77786dcbc12b002f6a50bdf5534b9179aefb082",
+      "frame.json": "858b12c00bccf39824546c78fffa84a58e55c9b3",
+      "trim.json": "5405abf813d32e0ef077cc95485d2b37b8577f28",
+      "walkable.geojson": "1f4fd911b61c451456a9a253b239a59df1183589"
+     },
+     "decorator": {
+      "drawing.svg": "51bcb5496ba9419042385b442acf122109ef0360",
+      "edges.geojson": "bca61efcd5b6044d030c442ef9b4f4e6452928c4",
+      "features.geojson": "e77786dcbc12b002f6a50bdf5534b9179aefb082",
+      "frame.json": "858b12c00bccf39824546c78fffa84a58e55c9b3",
+      "trim.json": "5405abf813d32e0ef077cc95485d2b37b8577f28",
+      "walkable.geojson": "1f4fd911b61c451456a9a253b239a59df1183589"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-25",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-25",
+   "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-25",
+   "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-25",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-25",
+   "what": "loop 2 completed: r0: no open medium+"
+  }
+ ]
+}

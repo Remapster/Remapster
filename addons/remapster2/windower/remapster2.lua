@@ -2,7 +2,7 @@
 -- game's state is, the mouse and commands, binds the map's keys, and prints what the DLL has to say.
 _addon.name = 'remapster2'
 _addon.author = 'Akaden'
-_addon.version = '0.1.0' -- a package has the commit behind it, as the DLL
+_addon.version = '0.2.0' -- a package has the commit behind it, as the DLL
 _addon.commands = { 'rmap' }
 
 local CUTSCENE = 4 -- a character's status
@@ -80,6 +80,13 @@ windower.register_event('prerender', function()
     bind('full', native.opens())
     bind('escape', native.closes() and '%escape' or nil)
 
+    -- What a click has asked for. Nothing else is ever sent.
+    local packet = native.sends()
+    while packet do
+        windower.packets.inject_outgoing(packet:byte(), packet)
+        packet = native.sends()
+    end
+
     local line = native.line()
     while line do
         say(line)
@@ -87,13 +94,29 @@ windower.register_event('prerender', function()
     end
 end)
 
+-- The packets of a widescan and of tracking. Each has another meaning on its way in. They are only read.
+local SCAN = 0x0F4
+local widescan = { [SCAN] = true, [0x0F5] = true, [0x0F6] = true }
+
 -- The server ends a zone with packet 0x00B and begins the next with 0x00A.
-windower.register_event('incoming chunk', function(id)
+windower.register_event('incoming chunk', function(id, data)
     if id == 0x00B then
         zoning = true
     elseif id == 0x00A then
         zoning = false
+    elseif not widescan[id] then
+        return
     end
+    native.packet(false, id, data)
+end)
+
+-- Those of the game, of other addons, and our own.
+windower.register_event('outgoing chunk', function(id, data, _, _, blocked)
+    if not widescan[id] or blocked then
+        return
+    end
+    local me = id == SCAN and windower.ffxi.get_player() or {}
+    native.packet(true, id, data, me.main_job_id, me.main_job_level, me.sub_job_id, me.sub_job_level)
 end)
 
 -- True keeps an event from the game.

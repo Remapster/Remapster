@@ -5,13 +5,16 @@ use crate::{
     work::MapId,
 };
 
+/// Seconds that nobody is in the air for.
+const JUMP: f64 = 2.0;
+
 /// The zone and the game's number of the map that the player is on.
 #[derive(Clone, Copy, Debug, Default)]
 pub struct Floor {
     zone: Option<u16>,
     map: Option<u8>,
-    /// Another number of the map, and the snapshot that said so first.
-    change: Option<(Option<u8>, u32)>,
+    /// Another number of the map, and the snapshot that said so first, and when.
+    change: Option<(Option<u8>, u32, f64)>,
 }
 
 impl Floor {
@@ -19,9 +22,12 @@ impl Floor {
     /// number now and then for a moment.
     ///
     /// The game says 0 for map 0, but also when there is no floor within reach, as during a jump. When the pack has no
-    /// map 0 for the zone, it is taken for the second, and the map that is shown stays.
-    pub fn see(&mut self, number: u32, zone: u16, map: Option<u8>, in_index: impl Fn(MapId) -> bool) {
-        let there = |map: Option<u8>| map.is_some_and(|map| in_index(MapId { zone, map }));
+    /// map 0 for the zone, it is taken for the second, and the map that is shown stays. `has` says `None` when nobody knows. Then
+    /// it is map 0 if it stays that for longer than a jump.
+    pub fn see(&mut self, clock: f64, number: u32, zone: u16, map: Option<u8>, has: impl Fn(MapId) -> Option<bool>) {
+        let has = |map: Option<u8>| map.map_or(Some(false), |map| has(MapId { zone, map }));
+        let there = |map| has(map) == Some(true);
+        let wait = if map == Some(0) && has(map).is_none() && self.map.is_some() { JUMP } else { 0.0 };
         if self.zone != Some(zone) {
             *self = Self { zone: Some(zone), map, change: None };
         } else if map == self.map {
@@ -30,12 +36,12 @@ impl Floor {
             // Says nothing about the floor, also nothing against a change that was seen once.
         } else {
             match self.change {
-                Some((new, first)) if new == map => {
-                    if first != number {
+                Some((new, first, since)) if new == map => {
+                    if first != number && clock - since >= wait {
                         (self.map, self.change) = (map, None);
                     }
                 }
-                _ => self.change = Some((map, number)),
+                _ => self.change = Some((map, number, clock)),
             }
         }
     }
@@ -56,10 +62,10 @@ pub fn cell(map: &Map, at: World) -> Option<Cell> {
 mod tests {
     use super::*;
 
-    /// Zone 20 has the maps 1 and 2 only, the others have every map.
+    /// Zone 20 has the maps 1 and 2 only, nobody knows about zone 100, the others have every map. Ten snapshots a second.
     fn see(f: &mut Floor, number: u32, zone: u16, map: Option<u8>) -> Option<(u16, u8)> {
-        let in_index = |m: MapId| m.zone != 20 || [1, 2].contains(&m.map);
-        f.see(number, zone, map, in_index);
+        let has = |m: MapId| (m.zone != 100).then(|| m.zone != 20 || [1, 2].contains(&m.map));
+        f.see(f64::from(number) / 10.0, number, zone, map, has);
         f.id().map(|m| (m.zone, m.map))
     }
 
@@ -100,6 +106,18 @@ mod tests {
         see(&mut f, 15, 9, Some(0));
         assert_eq!(see(&mut f, 16, 9, Some(0)), Some((9, 0)));
         assert_eq!(see(&mut f, 17, 20, Some(0)), Some((20, 0)));
+    }
+
+    #[test]
+    fn a_jump_keeps_the_map_where_nobody_knows_of_a_map_0() {
+        let mut f = Floor::default();
+        assert_eq!(see(&mut f, 1, 100, Some(0)), Some((100, 0)));
+        see(&mut f, 2, 100, Some(1));
+        assert_eq!(see(&mut f, 3, 100, Some(1)), Some((100, 1)));
+        assert!((4..=20).all(|n| see(&mut f, n, 100, Some(0)) == Some((100, 1))), "a jump");
+        assert_eq!(see(&mut f, 21, 100, Some(1)), Some((100, 1)));
+        assert!((22..42).all(|n| see(&mut f, n, 100, Some(0)) == Some((100, 1))));
+        assert_eq!(see(&mut f, 43, 100, Some(0)), Some((100, 0)), "really there");
     }
 
     #[test]

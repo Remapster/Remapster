@@ -15,8 +15,7 @@ use std::{fs::File, io::Read, path::Path, process::Command};
 fn real_maps_look_as_librsvg_draws_them() {
     let (pack, rsvg) = (std::env::var("PACK").unwrap(), std::env::var("RSVG").unwrap());
     let pack = Path::new(&pack);
-    let data = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data");
-    let mut worker = Worker::new(Folders { maps: pack.into(), data, settings: "".into() });
+    let mut worker = Worker::new(Folders { maps: pack.into(), themes: "".into(), settings: "".into() });
     let Some(Done::Index(index)) = worker.step(&Wanted::default(), &mut Vec::new) else { panic!("no index") };
     let temporary = std::env::temp_dir().join(format!("remapster2-samples-{}", std::process::id()));
     std::fs::create_dir_all(&temporary).unwrap();
@@ -112,7 +111,7 @@ fn read_png(file: &Path) -> Pixels {
 #[ignore = "needs a map pack"]
 fn what_the_paper_costs() {
     let pack = std::env::var("PACK").unwrap();
-    let mut worker = Worker::new(Folders { maps: (&pack).into(), data: "".into(), settings: "".into() });
+    let mut worker = Worker::new(Folders { maps: (&pack).into(), themes: "".into(), settings: "".into() });
     let index = loop {
         if let Some(Done::Index(index)) = worker.step(&Wanted::default(), &mut Vec::new) {
             break index;
@@ -121,7 +120,7 @@ fn what_the_paper_costs() {
     let maps = index.zones.iter().flat_map(|(zone, z)| z.maps.keys().map(|map| MapId { zone: *zone, map: *map }));
     let (mut times, mut read, mut received, mut last) = ([(); 4].map(|_| [vec![], vec![]]), vec![], 0, None);
     for map in maps.step_by(6) {
-        // The first tile of a map also reads the map, and the first of a theme its paper.
+        // The first tile of a map also reads the map, and the first of a tone its paper.
         for (level, x, y) in (0..4u8).flat_map(|level| [(level, 0, 0), (level, (1 << level) / 2, (1 << level) / 2)]) {
             for (round, paper) in [false, true, false, true].into_iter().enumerate() {
                 let key = TileKey { map, level, x, y, paper };
@@ -136,9 +135,9 @@ fn what_the_paper_costs() {
                 if round >= 2 {
                     times[usize::from(level)][usize::from(paper)].push(took);
                 }
-                let theme = index.theme(map.zone).map(|(name, _)| name);
-                if round == 1 && theme != last {
-                    last = theme;
+                let tone = index.tone(map.zone).map(|(name, _)| name);
+                if round == 1 && tone != last {
+                    last = tone;
                     read.push(took);
                 }
             }
@@ -151,5 +150,5 @@ fn what_the_paper_costs() {
     for (level, [flat, paper]) in times.iter_mut().enumerate() {
         println!("level {level}: {:.2} ms flat, {:.2} ms with the paper", middle(flat), middle(paper));
     }
-    println!("the first tile of another theme: {read:.1?} ms");
+    println!("the first tile of another tone: {read:.1?} ms");
 }

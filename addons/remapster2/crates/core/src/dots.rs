@@ -1,7 +1,7 @@
 //! Who is where: the dots of the characters that the game shows near the player, and their marks on the minimap's rim.
 //!
 //! The rule of this file: a watched name changes the look of a dot that shows without it, and nothing else. It never makes a
-//! dot, moves one, keeps one, or puts anything on the rim.
+//! dot, moves one, keeps one, or puts anything on the rim. The same holds for the one that was tracked.
 use crate::{
     draw::WHITE,
     layout::Layout,
@@ -38,6 +38,8 @@ pub struct Dots {
     /// Those of the list before, only while a new one is taken in.
     old: Vec<Dot>,
     watched: Vec<Name>,
+    /// The one that was tracked until its dot showed, or that was clicked in its place. It has the ring too, until it is gone.
+    followed: Option<(u16, Name)>,
 }
 
 struct Dot {
@@ -54,6 +56,16 @@ struct Dot {
     watched: bool,
 }
 
+/// Somebody who shows, for the compass.
+pub struct Seen {
+    pub index: u16,
+    pub name: Name,
+    pub look: Icon,
+    pub at: World,
+    /// The one of a watched name, or of the one that was tracked.
+    pub ring: bool,
+}
+
 /// The view that the dots are drawn in. Always of the map that the player is on: nobody shows on another floor.
 pub struct Scene<'a> {
     pub view: &'a View,
@@ -65,19 +77,20 @@ pub struct Scene<'a> {
     pub height: f32,
 }
 
-/// From the bottom to the top.
-const ORDER: [Icon; 5] = [Icon::Monster, Icon::Npc, Icon::Player, Icon::Ally, Icon::Member];
+/// From the bottom to the top. `None` is the target, whoever that is. The pins lie between the two.
+const OTHERS: &[Option<Icon>] = &[Some(Icon::Monster), Some(Icon::Npc), Some(Icon::Player)];
+const OURS: &[Option<Icon>] = &[Some(Icon::Ally), Some(Icon::Pet), Some(Icon::Member), None];
 
 impl Default for Dots {
     fn default() -> Self {
         let [all, old] = [(); 2].map(|_| Vec::with_capacity(ROOM));
-        Self { number: None, zone: 0, age: 0.0, glide: GLIDE[0], all, old, watched: Vec::new() }
+        Self { number: None, zone: 0, age: 0.0, glide: GLIDE[0], all, old, watched: Vec::new(), followed: None }
     }
 }
 
 impl Dots {
-    /// `in_index`: whether there is such a map.
-    pub fn take(&mut self, crowd: &Crowd, in_index: impl Fn(MapId) -> bool) {
+    /// `has`: whether there is such a map, `None` when nobody knows.
+    pub fn take(&mut self, crowd: &Crowd, has: impl Fn(MapId) -> Option<bool>) {
         if self.number == Some(crowd.number) {
             return;
         }
@@ -95,6 +108,7 @@ impl Dots {
             let (layer, look) = match (s.group, s.kind) {
                 (Group::Party, _) => (Layer::Party, Icon::Member),
                 (Group::Alliance, _) => (Layer::Party, Icon::Ally),
+                (Group::Pet, _) => (Layer::Party, Icon::Pet),
                 (Group::None, Kind::Player) => (Layer::Players, Icon::Player),
                 (Group::None, Kind::Npc) => (Layer::Npcs, Icon::Npc),
                 (Group::None, Kind::Monster) => (Layer::Monsters, Icon::Monster),
@@ -107,10 +121,19 @@ impl Dots {
             let walked = before.filter(near);
             // The game also says 0 when no floor is within reach, as during a jump. Without a map 0 it says nothing new.
             let (on, in_air) = match s.map.map(|map| MapId { zone: crowd.zone, map }) {
-                Some(id) if id.map == 0 && !in_index(id) => {
+                Some(id) if id.map == 0 && has(id) == Some(false) => {
                     let old = old.filter(|d| walked.is_some() && d.in_air < IN_AIR);
                     old.map_or((None, IN_AIR), |d| (d.on, d.in_air + 1))
                 }
+                // Where nobody knows whether there is one, it is map 0 once it has been that for longer than a jump.
+                Some(id) if id.map == 0 && has(id).is_none() => {
+                    let old = old.filter(|d| walked.is_some() && d.in_air < 2 * IN_AIR);
+                    let old = old.filter(|d| d.on.is_some_and(|on| on.map != 0));
+                    old.map_or((Some(id), 0), |d| (d.on, d.in_air + 1))
+                }
+                // While there is a doubt about the floor of the own pet it is on the last one that it was on. It is always near the
+                // player, and must not flicker.
+                None if s.group == Group::Pet => (old.filter(|_| walked.is_some()).and_then(|d| d.on), 0),
                 on => (on, 0),
             };
             let watched = self.watched.iter().any(|w| w.is(&s.name));
@@ -130,6 +153,36 @@ impl Dots {
         (self.number, self.zone) = (Some(crowd.number), crowd.zone);
         self.glide = self.age.clamp(GLIDE[0], GLIDE[1]);
         self.age = 0.0;
+        self.followed = self.followed.filter(|(index, name)| self.find(*index, name).is_some());
+    }
+
+    fn find(&self, index: u16, name: &Name) -> Option<&Dot> {
+        let dot = &self.all[self.all.binary_search_by_key(&index, |d| d.index).ok()?];
+        (name.is_empty() || dot.name == *name).then_some(dot)
+    }
+
+    /// The dot of the one with this index shows in a view, so here is its name and its place on the screen. `name`: what they are
+    /// called, if that is known, as the game uses an index again for somebody else.
+    pub fn live(&self, s: &Scene, index: u16, name: &Name) -> Option<(Name, [f32; 2])> {
+        let dot = self.find(index, name).filter(|d| d.on == Some(s.id) && s.layers.has(d.layer))?;
+        let at = s.map.place(between(dot.from, dot.to, self.gone()))?;
+        Some((dot.name, s.view.place(at)))
+    }
+
+    /// This one and nobody else of that name has the ring from now on, until its dot is gone.
+    pub fn follow(&mut self, one: (u16, Name)) {
+        self.followed = Some(one);
+    }
+
+    /// Only watched names have a ring from now on.
+    pub fn unring(&mut self) {
+        self.followed = None;
+    }
+
+    /// The one with this index gets the ring as in `follow`, or loses it.
+    pub fn ring(&mut self, index: u16) {
+        let one = self.find(index, &Name::default()).map(|d| (d.index, d.name));
+        self.followed = one.filter(|one| self.followed != Some(*one));
     }
 
     /// Before each frame, `passed` seconds after the last one.
@@ -138,6 +191,7 @@ impl Dots {
         if !now.visible || now.zone != self.zone || self.age > STALE {
             self.number = None;
             self.all.clear();
+            self.followed = None;
         }
     }
 
@@ -147,6 +201,7 @@ impl Dots {
         if on && !name.is_empty() && self.watched.len() < WATCHED {
             self.watched.push(name);
         }
+        self.followed = self.followed.filter(|(_, own)| on || !(name.is_empty() || own.is(&name)));
         self.mark();
     }
 
@@ -182,27 +237,44 @@ impl Dots {
         })
     }
 
-    /// The one here that shows, if any: whoever is the nearest within this many pixels. Its name, whether that is watched, and its
-    /// place on the screen.
-    pub fn at(&self, s: &Scene, [x, y]: [f32; 2], within: f32) -> Option<(Name, bool, [f32; 2])> {
-        let all = self.shown(s).filter(|(d, ..)| !d.name.is_empty());
-        let far = all.map(|(d, at, _)| ((at[0] - x).hypot(at[1] - y), d, at)).filter(|(far, ..)| *far <= within);
-        far.min_by(|a, b| a.0.total_cmp(&b.0)).map(|(_, d, at)| (d.name, d.watched, at))
+    /// Everybody on a map, whatever its layers show.
+    pub fn everybody(&self, on: MapId) -> impl Iterator<Item = Seen> {
+        let t = self.gone();
+        self.all.iter().filter(move |d| d.on == Some(on)).map(move |d| Seen {
+            index: d.index,
+            name: d.name,
+            look: d.look,
+            at: between(d.from, d.to, t),
+            ring: self.has_ring(d),
+        })
     }
 
-    /// `holds`: whether a dot whose middle is here shows.
-    pub fn draw(&self, p: &mut Pictures, s: &Scene, holds: impl Fn([f32; 2]) -> bool) {
+    fn has_ring(&self, d: &Dot) -> bool {
+        d.watched || self.followed == Some((d.index, d.name))
+    }
+
+    /// The one here that shows, if any: whoever is the nearest within this many pixels. Its name, whether that is watched, its
+    /// place on the screen, and whether it lies over the pins.
+    pub fn at(&self, s: &Scene, [x, y]: [f32; 2], within: f32) -> Option<(Name, bool, [f32; 2], bool)> {
+        let all = self.shown(s).filter(|(d, ..)| !d.name.is_empty());
+        let far = all.map(|(d, at, _)| ((at[0] - x).hypot(at[1] - y), d, at)).filter(|(far, ..)| *far <= within);
+        let ours = |d: &Dot| s.target == Some(d.index) || matches!(d.look, Icon::Ally | Icon::Pet | Icon::Member);
+        far.min_by(|a, b| a.0.total_cmp(&b.0)).map(|(_, d, at)| (d.name, d.watched, at, ours(d)))
+    }
+
+    /// The party, the alliance, the own pet and the target if `ours`, else everybody else. `holds`: whether a dot whose middle is here shows.
+    pub fn draw(&self, p: &mut Pictures, s: &Scene, ours: bool, holds: impl Fn([f32; 2]) -> bool) {
         if self.all.is_empty() {
             return;
         }
         let is_target = |d: &Dot| s.target == Some(d.index);
-        for look in ORDER.map(Some).into_iter().chain([None]) {
+        for &look in if ours { OURS } else { OTHERS } {
             for (d, at, height) in self.shown(s) {
                 let here = if is_target(d) { None } else { Some(d.look) };
                 if here != look || !holds(at) {
                     continue;
                 }
-                for (icon, on) in [(Icon::Target, is_target(d)), (Icon::Watched, d.watched)] {
+                for (icon, on) in [(Icon::Target, is_target(d)), (Icon::Watched, self.has_ring(d))] {
                     if on {
                         p.icon(icon, at, 0.0, WHITE);
                     }
@@ -210,9 +282,7 @@ impl Dots {
                 p.icon(d.look, at, 0.0, WHITE);
                 let up = height - s.height;
                 if up.abs() > HEIGHT {
-                    let icon = if up > 0.0 { Icon::Above } else { Icon::Below };
-                    let [dot, arrow] = [p.size(d.look), p.size(icon)];
-                    p.icon(icon, [at[0] + (dot + arrow) / 2.0, at[1] - up.signum() * dot / 4.0], 0.0, WHITE);
+                    p.floor(up, p.size(d.look), at);
                 }
             }
         }
@@ -236,7 +306,7 @@ impl Dots {
     }
 }
 
-fn between(from: World, to: World, t: f32) -> World {
+pub fn between(from: World, to: World, t: f32) -> World {
     let mix = |a: f32, b: f32| a + (b - a) * t;
     World { east: mix(from.east, to.east), north: mix(from.north, to.north), height: mix(from.height, to.height) }
 }
@@ -251,10 +321,27 @@ mod tests {
         let mut dots = Dots::default();
         let on = [1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 7].into_iter().zip(1..).map(|(map, number)| {
             let who = vec![Someone { map: Some(map), ..Default::default() }];
-            dots.take(&Crowd { number, zone: 20, who }, |id| id.map != 0);
+            dots.take(&Crowd { number, zone: 20, who }, |id| Some(id.map != 0));
             dots.all[0].on.map(|id| id.map)
         });
         let [one, none] = [Some(1), None];
         assert_eq!(on.collect::<Vec<_>>(), [one, one, one, one, one, one, one, one, none, none, one, Some(7)]);
+    }
+
+    #[test]
+    fn a_jump_keeps_the_map_where_nobody_knows_of_a_map_0() {
+        let mut dots = Dots::default();
+        let mut number = 0;
+        let mut on = |map| {
+            number += 1;
+            let who = vec![Someone { map: Some(map), ..Default::default() }];
+            dots.take(&Crowd { number, zone: 100, who }, |_| None);
+            dots.all[0].on.map(|id| id.map)
+        };
+        assert_eq!([on(0), on(1)], [Some(0), Some(1)]);
+        assert!((0..9).all(|_| on(0) == Some(1)), "a jump");
+        assert_eq!([on(1), on(0)], [Some(1); 2]);
+        assert_eq!((0..12).map(|_| on(0)).last(), Some(Some(0)), "really there");
+        assert_eq!(on(0), Some(0));
     }
 }

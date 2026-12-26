@@ -1,0 +1,126 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-25",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "2fc69a144d43e373eb06bbbea293ab8360150fcb",
+    "edges.geojson": "05d5d4ff439f5c1870027e3e91f6bbfe733e6afa",
+    "features.geojson": "370f9482b1a8de4d2ecc6c37c4edcae8bcbc8429",
+    "frame.json": "23032c36db8399c9e152260fcc8f88dd503a8aa9",
+    "trim.json": "b2463043fc5525df66c613d0123ba128da105cdc",
+    "walkable.geojson": "fc63780ba6e09bcc4836c4a4559baf31c5111af3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "decor-as-original",
+   "text": "Decor and labels are the original's (234/0), unchanged. The game map of this map draws the same gold buildings, towers and stairs. Its four gone exits need no decor, and there are no exit labels or arrows.",
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "names-from-original",
+   "text": "The game map of this map prints no names inside the town. The nine labels are the original's, kept by T-03; the 'gamemap: printed at' in their notes means the original's game map. The buildings still stand, but the rooms of the shops, the inn and the stables are gone in this map's data: whether 'as far as they are there' still covers their names is for the editors. The room ids in labels.json are the original's too; this map has no rooms.",
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "table-places-unchanged",
+   "text": "Rows 1 to 14 of the brief's table change nothing in the decor. The differences are rooms and furniture under gold buildings or behind street walls, and the water behind the Mog Court, which the drawing never showed. The small pieces of new ground near the shop fronts (rows 1, 2, 3, 7, 11, 12) are at or behind those walls.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "leaders-as-original",
+   "text": "svgq leaders lists six leaders: they cross more than one line on the way out of the crowded street, and five end on a gold building where no floor is drawn. They are the original's, left as they are.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "ore-street-flight",
+   "text": "The texture shows a flight of stairs down into the sunken Ore Street, x 976 to 1011, y 722 to 749, height 0 to -7. The original has no stair lines there, so none were added. If the editors want them, add them on both maps.",
+   "applies_to": {
+    "box": [
+     976,
+     722,
+     1011,
+     749
+    ]
+   },
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "sunken-street-east",
+   "meant": true,
+   "text": "Both parts of the sunken Ore Street join under the walkway at x 1267 to 1293: the lower height map shows one floor at -7 running through. The walkway's edges are drawn over it.",
+   "applies_to": {
+    "box": [
+     1127,
+     819,
+     1386,
+     947
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "2fc69a144d43e373eb06bbbea293ab8360150fcb",
+    "edges.geojson": "05d5d4ff439f5c1870027e3e91f6bbfe733e6afa",
+    "features.geojson": "370f9482b1a8de4d2ecc6c37c4edcae8bcbc8429",
+    "frame.json": "23032c36db8399c9e152260fcc8f88dd503a8aa9",
+    "trim.json": "b2463043fc5525df66c613d0123ba128da105cdc",
+    "walkable.geojson": "fc63780ba6e09bcc4836c4a4559baf31c5111af3"
+   },
+   "outputs": {
+    "decor.svg": "634019016e4efeff91d3a32c55c67cd071d2cd78",
+    "labels.json": "76c735237a364603d765bc804d6eb51b281581c9"
+   }
+  }
+ ]
+}

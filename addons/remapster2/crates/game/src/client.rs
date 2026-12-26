@@ -1,24 +1,19 @@
 //! What the game itself has to tell us: its Direct3D device (for Windower), the map at a position, and where its characters and
 //! the player's target are. All are found by signatures in its code, the same ones for both launchers. Each must lead to exactly
 //! one place: after an update of the game a guess could be anything.
-use crate::{d3d8::Raw, people::PLACES, win};
+use crate::{
+    d3d8::Raw,
+    hide_compass::find_compass,
+    people::PLACES,
+    search::{find, number},
+    win,
+};
 use rm_core::state::{Time, Weather};
 use std::{ffi::c_void, mem::transmute, sync::OnceLock};
 
 /// The game's code: where it starts, and a copy to search. `None` while the game is not loaded.
 fn code() -> Option<(usize, Vec<u8>)> {
     win::code(c"FFXiMain.dll")
-}
-
-/// Every place where the code matches; `??` is any byte.
-fn find(code: &[u8], signature: &str) -> Vec<usize> {
-    let signature: Vec<Option<u8>> = signature.split(' ').map(|b| u8::from_str_radix(b, 16).ok()).collect();
-    let same = |w: &[u8]| w.iter().zip(&signature).all(|(b, s)| s.is_none_or(|s| s == *b));
-    code.windows(signature.len()).enumerate().filter(|(_, w)| same(w)).map(|(i, _)| i).collect()
-}
-
-fn number(code: &[u8], at: usize) -> Option<usize> {
-    Some(u32::from_le_bytes(code.get(at..at + 4)?.try_into().ok()?) as usize)
 }
 
 /// Where the jump or call goes whose distance is at `at`.
@@ -67,6 +62,11 @@ struct Found {
     sky: Option<Sky>,
     /// The address of a byte.
     event: Option<usize>,
+    /// The address of the list of maps, and of the global that `in_mog_house` reads.
+    widescan: Option<(usize, usize)>,
+    names: Option<Names>,
+    /// See `hide_compass`.
+    compass: Option<usize>,
 }
 static FOUND: OnceLock<Found> = OnceLock::new();
 
@@ -80,6 +80,9 @@ fn found() -> Option<&'static Found> {
             people: find_people(&code),
             sky: find_sky(start, &code),
             event: find_event(&code),
+            widescan: find_listed(&code).zip(find_mog_house(&code)),
+            names: find_names(&code),
+            compass: find_compass(&code),
         });
     }
     FOUND.get()
@@ -199,6 +202,93 @@ pub fn in_event() -> bool {
     unsafe { (flag as *const u8).read_volatile() != 0 }
 }
 
+// ---- Where the game allows a widescan ----
+
+/// The game opens its own widescan only from its map window, and that only where its list of maps has one: this function looks
+/// there for a zone and a map in it. It begins with the first entry's `USED`, and has the list's address at `LIST`.
+const FIND_LISTED: &str = "8A 0D ?? ?? ?? ?? 53 33 C0 56 84 C9 57 74 ?? 8A 54 24 18 8B 74 24 14 8B 7C 24 10 B9 ?? ?? ?? ?? \
+                           84 D2 74 ?? 8A 59 03 84 DB 74 ?? 0F BF 19 3B DF 75 ?? 84 D2 75 ?? 0F BE 59 02 3B DE 74 ?? \
+                           8A 59 13 83 C1 0E";
+const LIST: usize = 28;
+/// An entry: the zone in 16 bits, the map in 8, and further on whether there is an entry at all, which ends the list.
+const ENTRY: usize = 14;
+const MAP: usize = 2;
+const USED: usize = 5;
+/// Asks an actor whether it stands on something that moves. The map window does not open there either.
+const MOVED: &str = "8A 81 E2 05 00 00 C3";
+
+fn find_listed(code: &[u8]) -> Option<usize> {
+    let ([find_listed], [_]) = (&find(code, FIND_LISTED)[..], &find(code, MOVED)[..]) else { return None };
+    let list = number(code, find_listed + LIST)?;
+    (number(code, find_listed + 2)? == list + USED).then_some(list)
+}
+
+/// Gives what goes on: a number whose bits the game sets when it arrives in a zone, among them one for a Mog House. There its menu
+/// has no maps, and so no widescan.
+const WHAT_GOES_ON: &str = "A1 ?? ?? ?? ?? 85 C0 75 01 C3 8B 80 0C C4 03 00 C3";
+const BITS: usize = 0x3_C40C;
+const MOG_HOUSE: u32 = 0x100;
+
+/// The address of the global with a pointer to the object that has these bits.
+fn find_mog_house(code: &[u8]) -> Option<usize> {
+    let [at] = find(code, WHAT_GOES_ON)[..] else { return None };
+    number(code, at + 1)
+}
+
+/// Whether the player is in a Mog House. The launchers and the number of the zone say that they are in the town around it.
+pub fn in_mog_house() -> bool {
+    let Some((_, global)) = FOUND.get().and_then(|f| f.widescan) else { return false };
+    // SAFETY: the game's own code reads this global, and these bits of the object that it points to, with the same check.
+    unsafe {
+        let object = (global as *const usize).read_volatile();
+        object != 0 && ((object + BITS) as *const u32).read_volatile() & MOG_HOUSE != 0
+    }
+}
+
+/// False when this version of the game has that elsewhere; `lists` then always says no.
+pub fn knows_widescan() -> bool {
+    found().is_some_and(|f| f.widescan.is_some())
+}
+
+/// Whether the game's list of maps has this one, or at least the first of the zone, which it takes when it does not.
+pub fn lists(zone: u16, map: Option<u8>) -> bool {
+    const LONGEST: usize = 4096;
+    let Some((list, _)) = FOUND.get().and_then(|f| f.widescan) else { return false };
+    // SAFETY: the game's own code goes through this list up to the first entry that is not used, as we do. It lies in the game
+    // itself, which stays loaded, and its zones are aligned as the first one is.
+    let entry = |n: usize| unsafe {
+        let at = list + n * ENTRY;
+        let used = ((at + USED) as *const u8).read_volatile() != 0;
+        used.then(|| ((at as *const u16).read_volatile(), ((at + MAP) as *const u8).read_volatile()))
+    };
+    (0..LONGEST).map_while(entry).any(|(z, m)| z == zone && (m == 0 || Some(m) == map))
+}
+
+// ---- The names of a zone ----
+
+/// Addresses of the game's globals for its list of all in the zone that are not players, near or far. `crowd` reads them.
+#[derive(Clone, Copy)]
+pub struct Names {
+    /// 32 bits: how many there are.
+    pub count: usize,
+    /// A pointer to them: 28 bytes for each name, then the character's number, whose lowest bits are its index.
+    pub list: usize,
+}
+
+/// The function that the game's own list of a widescan asks for a name by its index.
+const NAME_OF: &str = "53 56 8B 35 ?? ?? ?? ?? 33 C0 85 F6 57 7E 27 8B 3D ?? ?? ?? ?? 8B 54 24 10 81 E2 FF 03 00 00 8D 4F 1C \
+                       8B 19 81 E3 FF 03 00 00 3B DA 74 0E 40 83 C1 20 3B C6 7C EC";
+
+fn find_names(code: &[u8]) -> Option<Names> {
+    let [at] = find(code, NAME_OF)[..] else { return None };
+    Some(Names { count: number(code, at + 4)?, list: number(code, at + 17)? })
+}
+
+/// Where the names are, if this version of the game has them where we know them.
+pub fn names() -> Option<Names> {
+    FOUND.get()?.names
+}
+
 // ---- The characters ----
 
 /// Addresses of the game's globals. `crowd` reads them.
@@ -255,4 +345,9 @@ fn find_people(code: &[u8]) -> Option<People> {
 /// Where the characters are, once `knows_people` has said that it knows.
 pub fn people() -> Option<People> {
     FOUND.get()?.people
+}
+
+/// The address of the global with a pointer to the game's compass, if this version of the game has it where we know it.
+pub fn compass() -> Option<usize> {
+    FOUND.get()?.compass
 }

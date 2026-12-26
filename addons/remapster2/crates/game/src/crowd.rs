@@ -8,9 +8,9 @@
 use crate::{
     client::{self, People},
     d3d8::Device,
-    people::{Character, Game, Me, PLACES},
+    people::{Character, Game, Me, PLACES, known_name},
 };
-use rm_core::state::World;
+use rm_core::state::{Name, World};
 
 /// Places in the game's character, `entity_t` in Ashita's entity.h. The game's code uses each of them in the same way.
 mod character {
@@ -31,6 +31,8 @@ mod character {
 }
 /// Two bytes of what is drawn for a character, with bits that hide it.
 const ACTOR_HIDDEN: usize = 0xB2;
+/// A byte of what is drawn for the player: whether it stands on something that moves, such as a lift.
+const ACTOR_MOVED: usize = 0x5E2;
 /// Places in the game's target, `target_t` in Ashita's target.h: two entries, and what holds for both.
 mod target {
     pub const INDEX: usize = 0x00;
@@ -81,6 +83,25 @@ impl Table {
         (at != 0).then_some(at)
     }
 
+    /// What the game calls the one with this index, near or far.
+    pub fn name(&self, index: u16) -> Option<Name> {
+        let of_character = || {
+            let c = self.place(index)?;
+            // SAFETY: `place` gave a character, and its name lies within it.
+            known_name(&unsafe { read(c + character::NAME) })
+        };
+        // The live one first: the server may have given it another name, and its dot has that one.
+        of_character().or_else(|| name_in_zone(index))
+    }
+
+    /// The player stands on something that moves, where the game opens no map window.
+    pub fn is_moved(&self) -> bool {
+        let Some(me) = self.place(self.me.index) else { return false };
+        // SAFETY: as in `new`. The game asks the player's actor for the same byte, see `client::MOVED`.
+        let actor: usize = unsafe { read(me + character::ACTOR) };
+        actor != 0 && unsafe { read::<u8>(actor + ACTOR_MOVED) } != 0
+    }
+
     /// The index of the player's target, while the game shows that it is one: the main one while a sub target is chosen.
     pub fn target(&self) -> Option<u16> {
         // SAFETY: a global of the game, which its own code reads as a pointer.
@@ -95,6 +116,23 @@ impl Table {
         };
         u16::try_from(index).ok().filter(|i| (1..PLACES).contains(&usize::from(*i)) && active != 0)
     }
+}
+
+/// From the game's list for the zone, which has nobody who came later, such as pets.
+fn name_in_zone(index: u16) -> Option<Name> {
+    const ENTRY: usize = 32;
+    const NUMBER: usize = 28;
+    let names = client::names()?;
+    // SAFETY: two globals of the game, which its own code reads in the same way. It makes and frees the list on this thread, and
+    // empties both when it does; `Table` has said that the player is in the world.
+    let (count, list): (u32, usize) = unsafe { (read(names.count), read(names.list)) };
+    if list == 0 {
+        return None;
+    }
+    let mut entries = (0..PLACES.min(count as usize)).map(|n| list + n * ENTRY);
+    // SAFETY: the list has that many entries, as the game's own loop has it, each of a name and a number.
+    let entry = entries.find(|at| unsafe { read::<u32>(at + NUMBER) } & 0xFFF == u32::from(index))?;
+    known_name(&unsafe { read(entry) })
 }
 
 impl Game for Table {

@@ -1,0 +1,145 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-24",
+   "what": "extract cover passed (coast 1.000, undercliff 0.998; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "2cb8f7fe2ef36ba3b50b020d7079c5fa46c3a723",
+    "frame.json": "b7813d146530d690c19f22ab4ec2963e69b41465",
+    "walkable.geojson": "8997629a24b765fc80c3983a206122338806761d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-floors-south",
+   "text": "At the south end two floors lie one above the other. The coast trim shows the upper one, a natural bridge of rock (15 to 28 yalms high). The undercliff trim shows the low beach and the tunnel that runs on west under the bridge (about 0 to 4 yalms) and ends blind in the data. The sloping way from the beach up to the bridge, at 226 to 230, 323 to 332, shows in both trims; draw it once.",
+   "applies_to": {
+    "box": [
+     218,
+     323,
+     233,
+     336
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "ferry-deck",
+   "text": "The data has floor for a deck south of the pier (2.4 to 3.3 yalms high, behind door _04s, with the ferry marker on it), but no model of it. I take it for the ferry lying at the Sunset Docks and marked it as scenery, so it is not counted as floor. The brief lists it as floor behind a door; by the style guide a ship at a quay is a landmark. The pier itself, with its square walkway, is floor.",
+   "applies_to": {
+    "box": [
+     262,
+     226,
+     271,
+     236
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "tunnel-ends",
+   "text": "Three narrow tunnels lead out: north-east to Buburimu Peninsula, north-west and south-west. The rock over them is cut away in the coast trim, which leaves straight cut edges in the cliffs beside them; those edges are not walls. The brief names no exit or passage for the north-west and south-west ones.",
+   "applies_to": {
+    "box": [
+     178,
+     178,
+     310,
+     328
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "cut-edge-beach",
+   "text": "The straight edges at x 226 and y 323.3 in the coast picture are where the cliff was cut away over the sloping way, not walls.",
+   "applies_to": {
+    "box": [
+     225,
+     322,
+     231,
+     333
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "land-without-floor",
+   "text": "The island in the bay and the headlands are left standing in the coast trim because the game map draws them. No walkable floor that players reach lies there, and the wall lines do not follow their shores.",
+   "applies_to": {
+    "box": [
+     230,
+     217,
+     325,
+     300
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "removed-objects",
+   "text": "Removed from the coast trim: the low palms whose crowns hid the floor, and the arch over the end of the pier. The game map draws no palms; the arch is too small on it to tell.",
+   "applies_to": {
+    "box": [
+     205,
+     205,
+     285,
+     340
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "2cb8f7fe2ef36ba3b50b020d7079c5fa46c3a723",
+    "frame.json": "b7813d146530d690c19f22ab4ec2963e69b41465",
+    "walkable.geojson": "8997629a24b765fc80c3983a206122338806761d"
+   },
+   "outputs": {
+    "trim.json": "d309a21cadbbe83919ce4d125671e245a22aeb48"
+   }
+  }
+ ]
+}

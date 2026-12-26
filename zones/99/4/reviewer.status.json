@@ -1,0 +1,188 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-25",
+     "reviewed": {
+      "decor.svg": "cd8e25f0e2c235a5714b40d1f004e49fb7125d03",
+      "drawing.svg": "31e2568addd3a6a3e95db789927355e0d9af3408",
+      "labels.json": "0c1a24d0a51eae9faa037ec473753e5a4d33ffcd",
+      "map.svg": "d15b3c9103671bae425ed6d8a830c0086eb92046"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "data",
+       "cell": "H-6/b2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The cut leaves the arena out of this map's data, so its drops have no shadow"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "H-9/c4",
+       "severity": "low",
+       "category": "design",
+       "title": "The passage to 99/3 has dashed sides, the original solid ones"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-25",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "e48510871eba89a179630114024d2993e360f54b",
+      "frame.json": "2f75352d1fd62577e3fd6ad2efaaa46bffb483b9",
+      "walkable.geojson": "0f30f18555969b695c283846cc16becb0e7e454e"
+     },
+     "cartographer": {
+      "edges.geojson": "d51518d94be5907d2383c737cefdc48f7f380687",
+      "features.geojson": "e48510871eba89a179630114024d2993e360f54b",
+      "frame.json": "2f75352d1fd62577e3fd6ad2efaaa46bffb483b9",
+      "trim.json": "5eed39034ccd235c2270769bea13b843c83388a2",
+      "walkable.geojson": "0f30f18555969b695c283846cc16becb0e7e454e"
+     },
+     "decorator": {
+      "drawing.svg": "31e2568addd3a6a3e95db789927355e0d9af3408",
+      "edges.geojson": "d51518d94be5907d2383c737cefdc48f7f380687",
+      "features.geojson": "e48510871eba89a179630114024d2993e360f54b",
+      "frame.json": "2f75352d1fd62577e3fd6ad2efaaa46bffb483b9",
+      "trim.json": "5eed39034ccd235c2270769bea13b843c83388a2",
+      "walkable.geojson": "0f30f18555969b695c283846cc16becb0e7e454e"
+     }
+    }
+   }
+  },
+  {
+   "loop": 2,
+   "by": "zone-reviewer",
+   "at": "2026-12-25",
+   "why": "zone review r0",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-25",
+     "reviewed": {
+      "decor.svg": "a1e0b1887199b046b246afc1ae884c724c5e8d4a",
+      "drawing.svg": "7abdfa25adc97c9084c5dd49d54c8ebbd1dfdd99",
+      "labels.json": "0c1a24d0a51eae9faa037ec473753e5a4d33ffcd",
+      "map.svg": "f93f904f4f26aba88469d1f7618eac6e507f8a48"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "data",
+       "cell": "H-6/b2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The cut leaves the arena out of this map's data, so its drops have no shadow"
+      },
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "H-5/b1",
+       "severity": "low",
+       "category": "readability",
+       "title": "The one-way arrow's light border makes the drop line and walls pale"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "reviews": 1,
+   "zone": [
+    1,
+    0
+   ],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-25",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "e48510871eba89a179630114024d2993e360f54b",
+      "frame.json": "2f75352d1fd62577e3fd6ad2efaaa46bffb483b9",
+      "walkable.geojson": "0f30f18555969b695c283846cc16becb0e7e454e"
+     },
+     "cartographer": {
+      "edges.geojson": "d51518d94be5907d2383c737cefdc48f7f380687",
+      "features.geojson": "e48510871eba89a179630114024d2993e360f54b",
+      "frame.json": "2f75352d1fd62577e3fd6ad2efaaa46bffb483b9",
+      "trim.json": "5eed39034ccd235c2270769bea13b843c83388a2",
+      "walkable.geojson": "0f30f18555969b695c283846cc16becb0e7e454e"
+     },
+     "decorator": {
+      "drawing.svg": "7abdfa25adc97c9084c5dd49d54c8ebbd1dfdd99",
+      "edges.geojson": "d51518d94be5907d2383c737cefdc48f7f380687",
+      "features.geojson": "e48510871eba89a179630114024d2993e360f54b",
+      "frame.json": "2f75352d1fd62577e3fd6ad2efaaa46bffb483b9",
+      "trim.json": "5eed39034ccd235c2270769bea13b843c83388a2",
+      "walkable.geojson": "0f30f18555969b695c283846cc16becb0e7e454e"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-25",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-25",
+   "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-25",
+   "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-25",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-25",
+   "what": "loop 2 completed: r0: no open medium+"
+  }
+ ]
+}
