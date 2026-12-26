@@ -1,0 +1,10 @@
+A(){ ./mgpy svgq.py add "$1" "$2"; }
+P=$(grep -o 'id="wall-tdf0a6".* d="[^"]*"' drawing.svg | sed 's/.* d="//;s/"//')
+A lily-pool "<path id=\"water-pool\" class=\"rm-f-pond\" data-layer=\"water\" d=\"$P\"/>"
+A lily-pool '<path id="boulder-1" class="rm-f-paper rm-s-decoration" data-layer="decorations" d="M1019,783 L1024,775 L1034,773 L1042,779 L1042,788 L1035,795 L1025,794 Z"/>'
+A lily-pool '<path id="boulder-2" class="rm-f-paper rm-s-decoration" data-layer="decorations" d="M1037,849 L1040,844 L1046,843 L1049,848 L1047,854 L1041,855 Z"/>'
+A lily-pool '<path id="boulder-3" class="rm-f-paper rm-s-decoration" data-layer="decorations" d="M935,840 L938,835 L943,836 L945,840 L942,844 L937,844 Z"/>'
+A lily-pool '<path id="great-tree-foot" class="rm-f-paper rm-s-building" data-layer="landmarks" d="M970,834 L981,828 L980,820 L986,814 L996,813 L1003,819 L1004,827 L1010,827 L1003,833 L1001,842 L996,837 L991,846 L988,837 L981,834 Z"/>'
+A lily-pool '<use id="great-tree" href="#rm-canopy" data-layer="landmarks" x="962" y="776" width="60" height="56"/>'
+A glade '<path id="wood-west" class="rm-s-wood" data-tree="canopy" data-layer="decorations" d="M930,884 L948,892 L962,908 L972,926 L968,948 L952,964 L934,978 L930,998 L916,1012 L916,1034 L920,1054 L934,1072 L956,1080 L974,1098 L990,1104 L1004,1096 L1022,1106 L1034,1124 L1034,1150 L1054,1164 L1058,1180 L1048,1206 L1034,1222 L1032,1244 L1016,1262 L984,1266 L964,1244 L968,1210 L946,1198 L912,1190 L902,1168 L908,1146 L872,1134 L832,1116 L830,1090 L836,1064 L842,1036 L842,1012 L840,984 L826,962 L830,944 L852,922 L870,906 L886,894 L908,896 L916,886 Z"/>'
+A glade '<path id="wood-east" class="rm-s-wood" data-tree="canopy" data-layer="decorations" d="M1084,864 L1112,866 L1130,884 L1130,902 L1146,924 L1146,950 L1162,970 L1176,996 L1174,1032 L1192,1042 L1208,1036 L1226,1054 L1234,1074 L1226,1106 L1196,1126 L1168,1120 L1120,1114 L1100,1098 L1086,1070 L1078,1044 L1080,1006 L1076,980 L1052,966 L1040,944 L1032,918 L1034,890 L1056,880 L1068,880 Z"/>'
