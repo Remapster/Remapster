@@ -62,13 +62,13 @@ def labels(root):
     gen, doc, out = by_id(root, 'labels.gen'), V.Map(root), []
     for t in [] if gen is None else list(gen.iter(f'{SVG}text')):
         look = {k: v for k in TEXT if (v := doc.style(t, k)) is not None and v != AT_REST.get(k)}
-        turn = re.fullmatch(r'rotate\((\S+) (\S+) (\S+)\)', t.get('transform') or 'rotate(0 0 0)')
+        turn = re.fullmatch(r'(?:rotate\((\S+) \S+ \S+\) ?)?(?:matrix\((\S+) 0 0 1 \S+ 0\))?', t.get('transform') or '')
         lines = [{'text': ''.join(s.itertext()), 'x': float(s.get('x')), 'y': float(s.get('y')),
                   **({'font-size': size} if (size := V.Map.style(doc, s, 'font-size')) else {})} for s in t.iter(f'{SVG}tspan')]
         if not turn or not lines:
             raise SystemExit(f'the label {t.get("id")} is written in a way compose-addon does not know')
         out.append({'id': t.get('id'), 'class': t.get('class', '').split()[0], 'anchor': t.get('text-anchor', 'start'),
-                    'rotate': float(turn[1]), 'opacity': float(t.get('opacity') or 1),
+                    'rotate': float(turn[1] or 0), **({'wide': float(turn[2])} if turn[2] else {}), 'opacity': float(t.get('opacity') or 1),
                     'on_tint': t.getparent().get('id') == 'labels.on-tint', 'style': look, 'lines': lines})
         drop(t)
     glow = by_id(root, 'labels.glow')

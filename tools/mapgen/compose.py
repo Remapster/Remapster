@@ -14,7 +14,7 @@ for owner `both`, an `.art` sublayer), moves the drawing's groups into it (table
   isobands in fields;
 - the darker edge of natural ground, the shadow at the foot of drops (SPEC 39, relief.py);
 - roads under the height tone, with a soft edge; the lines of what carries `data-unreached` at half their opacity; the
-  two fades of the open sea (SPEC 39);
+  two fades of the open sea (SPEC 39), and the fill of holes (W-11);
 - the token wobble on natural `rm-m-wall` lines in fields, and on every such line of an area-layout drawing;
 - the tapered ends of wall lines that end in the open (relief.open_ends), and what all lines need where they meet
   (`drawn_lines`, joints.py, SPEC 40);
@@ -102,8 +102,8 @@ SVG = '{%s}' % NS['svg']
 # Fixed .gen groups per layer. Level-numbered groups are added per drawn level.
 GEN_GROUPS = {
     'paper': ['fill'],
-    'terrain': ['walkable-L{level}', 'edge', 'roads', 'tone', 'context'],
-    'shading': ['tone', 'drops'],
+    'terrain': ['walkable-L{level}', 'edge', 'roads', 'tone', 'context', 'holes'],
+    'shading': ['tone', 'drops', 'holes'],
     'water': ['fill', 'edge'],
     'walls': ['L{level}', 'hidden', 'interiors'],
     'steps': ['slopes', 'stairs'],
@@ -150,6 +150,7 @@ UNDER = 6.0               # map units (24 px): how far a wall under a bridge is 
 LAND_NEAR = 1.5           # map units (6 px): gaps in the outline of the land that count as shut
 COAST_RIM = 4.0           # map units (16 px): water that comes this near the outer line of the grid has a coast, no bank
 SEA_GRID = 1024           # px: the grid of the sea's fades, which are wide and soft
+SEA_SOFT = 16             # px of the 2048 map: the distance from the coast is evened out over this, so that no ridge shows between two coasts
 NO_SHORE = {'rm-m-ripple', 'rm-m-trail', 'rm-m-highlight', 'rm-m-grid', 'rm-m-leader'}      # lines that bound nothing
 WAY_SIDE = 'rm-m-trail'   # but among the drawing's walls it is the side of a covered way, a wall (style guide E-08)
 WAY_LEAST = 6.0           # map units: a shorter way past an exit has no room to fade out
@@ -1940,23 +1941,30 @@ def coast_ends(walls, tapers, decor):
                    and Point(ln.coords[-side]).distance(shore) <= SHORE_NEAR and ln.intersection(shore.buffer(SHORE_NEAR)).length > ln.length / 2})
 
 
-def sea_fade(decor, floor, tokens):
-    """The grey picture of the whole map that fades the open sea (style guide S-05) and its shares, None without any: softly towards
-    the square edge of the map, and down to `far_share` the farther it is from where people walk. Other water keeps
-    its strength. The numbers are `fills.water.sea`, px of the 2048 px map."""
+def sea_fade(decor, floor, tokens, lines=()):
+    """The grey picture of the whole map that fades the open sea (style guide S-05) and its shares, None without any: full at the
+    coast, which is the floor and every drawn line of `lines` inside the grid, gone `far_px` out from it, and softly towards the
+    square edge of the map. Other water keeps its strength. The numbers are `fills.water.sea`, px of the 2048 px map."""
     water = water_of(decor)
-    sea = seas(water)
-    if not sea:
+    out = seas(water)
+    sea = shapely.union_all([*out, *open_sea(water)])
+    if sea.is_empty:
         return None
     t, k = tokens['fills']['water']['sea'], SEA_GRID / 2048
     smooth = lambda a: a * a * (3 - 2 * a)
-    side = np.minimum(np.arange(SEA_GRID), np.arange(SEA_GRID)[::-1]) + 0.5
-    rim = smooth(np.clip(np.minimum.outer(side, side) / (t['rim_px'] * k), 0, 1))
-    walked = poly_mask(floor, SEA_GRID)
-    away = ndimage.gaussian_filter(ndimage.distance_transform_edt(~walked), 24 * k) if walked.any() else np.zeros_like(rim)
-    far = smooth(np.clip((away / k - t['near_px']) / (t['far_px'] - t['near_px']), 0, 1))
-    grey = rim * (1 - far * (1 - t['far_share']))
-    inland = water.difference(shapely.union_all(sea).buffer(0.01))
+    lo, hi = 16 + COAST_RIM, 496 - COAST_RIM                  # past it a line only ends the picture (draw_coast)
+    near = sea.buffer(SHORE_NEAR)
+    drawn = [p for ln in lines if ln.intersects(near) for p in shapely.get_parts(ln.intersection(box(lo, lo, hi, hi))) if p.length]
+    land = poly_mask(floor, SEA_GRID) | (line_mask(drawn, SEA_GRID) if drawn else False)
+    grey = np.ones((SEA_GRID, SEA_GRID))
+    if land.any():
+        away = ndimage.gaussian_filter(ndimage.distance_transform_edt(~land), SEA_SOFT * k) / k
+        grey = 1 - smooth(np.clip((away - t['near_px']) / (t['far_px'] - t['near_px']), 0, 1))
+    if out:
+        side = np.minimum(np.arange(SEA_GRID), np.arange(SEA_GRID)[::-1]) + 0.5
+        rim = smooth(np.clip(np.minimum.outer(side, side) / (t['rim_px'] * k), 0, 1))
+        grey = np.where(poly_mask(shapely.union_all(out).buffer(1), SEA_GRID), grey * rim, grey)
+    inland = water.difference(sea.buffer(0.01))
     if not inland.is_empty:
         grey[grow(poly_mask(inland, SEA_GRID), 2)] = 1
     grey = np.where(poly_mask(water.buffer(1), SEA_GRID), grey, 0)
@@ -2421,10 +2429,36 @@ def between(line, ink, least):
     return [ln for ln in parts if ln.length >= least] or parts
 
 
-def fit_dashes(root, tokens):
-    """Gives every dashed line of the finished map its dashes, line by line (`fitted_dash`): the walls under a bridge, the
-    lower of two rooms, covered exits and the sides of covered ways. How many lines."""
+def place_holes(root, drawing, lines, tokens):
+    """The inside of every hole or pit, a line with `data-hole` (style guide W-11), in the colour of a ledge's shadow at full strength:
+    the floor's own colour in `terrain.gen.holes` and the shadow over it in `shading.gen.holes`, which hide the darker edge and the height
+    tones there. Both go to the middle of the outline as it is drawn, uneven as that is, so no gap shows. How many."""
+    field, built = shows(drawing, 'rm-f-floor_field'), shows(drawing, 'rm-f-floor_built')
     n = 0
+    for el, lns in drawing.lines('walls'):
+        if el.get('data-hole') is None:
+            continue
+        rings = [Polygon(g.coords) for key, ln in lines.items() if key[0] == id(el) and len((g := ln.geom()).coords) > 3]
+        inside = shapely.union_all([shapely.make_valid(p) for p in rings])
+        if inside.is_empty:
+            continue
+        rim = inside.buffer(LINE_NEAR * 2)
+        cls = 'rm-f-floor_built' if rim.intersection(built).area > rim.intersection(field).area else 'rm-f-floor_field'
+        name, d = quoteattr(f'{el.get("id")}.hole'), D.poly_d(inside)
+        by_id(root, 'terrain.gen.holes').extend(fragment(f'<path id={name[:-1]}.ground{name[-1]} class="{cls}" fill-rule="evenodd" d="{d}"/>'))
+        by_id(root, 'shading.gen.holes').extend(fragment(
+            f'<path id={name} fill="{colour_of(tokens, tokens["shading"]["drops"]["colour"])}" fill-rule="evenodd" d="{d}"/>'))
+        n += 1
+    return n
+
+
+def fit_dashes(root, tokens, water=None):
+    """Gives every dashed line of the finished map its dashes, line by line (`fitted_dash`): the walls under a bridge, the
+    lower of two rooms, covered exits and the sides of covered ways. A wall under a bridge with no room for two whole dashes is one
+    short, faint line, and the bank of a river or canal, one with `water` at both its ends, is left out (`dashes.short`, style
+    guide L-05). How many lines."""
+    n, short, k = 0, tokens['dashes']['short'], tokens['units']['px_per_map_unit']
+    wet = None if water is None or water.is_empty else water.buffer(SHORE_NEAR)
     hidden = by_id(root, 'walls.gen.hidden')
     for el in [e for e in root.iter() if isinstance(e.tag, str) and etree.QName(e).localname in SR.SHAPES]:
         up = list(el.iterancestors())
@@ -2436,8 +2470,15 @@ def fit_dashes(root, tokens):
             continue
         lines = [ln for ln in SR.lines_of(SR.element_rings(el, 24)) if ln.length > 0]
         inner = ''
+        bridged = under and 'rm-m-trail' not in cls and not (el.get('id') or '').startswith('context.')       # no side of a covered way
         for ln in lines:
             fit = fitted_dash(ln.length, tokens, ln.is_closed)
+            if bridged and not ln.is_closed and ln.length < short['under_px'] / k:
+                if 'rm-m-water_edge' in cls or wet is not None and all(wet.intersects(Point(ln.coords[i])) for i in (0, -1)):
+                    continue
+                inner += (f'<path class="{" ".join(cls)}" style="stroke-dasharray:none;stroke-linecap:butt;stroke-width:{short["width_px"] / k:g};'
+                          f'stroke-opacity:{short["opacity"]:g}" d="M' + ' L'.join(f'{x:.3f},{y:.3f}' for x, y in ln.coords) + '"/>')
+                continue
             style = f'stroke-dasharray:{fit[0]:.4f} {fit[1]:.4f};stroke-linecap:butt' if fit else 'stroke-dasharray:none'
             pts = ln.coords[:-1] if ln.is_closed else ln.coords
             inner += (f'<path class="{" ".join(cls)}" style="{style}" d="M' + ' L'.join(f'{x:.3f},{y:.3f}' for x, y in pts)
@@ -2887,7 +2928,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
         defs.append('<mask id="rm-water-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">'
                     f'<rect x="0" y="0" width="512" height="512" fill="#ffffff"/>'
                     f'<image {image_at(fade[0], fine)} href="{png_uri(fade[1])}"/></mask>')
-    sea = sea_fade(decor, floor_all, tokens)
+    sea = sea_fade(decor, floor_all, tokens, shores)
     if sea is not None:
         defs.append('<mask id="rm-sea-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">'
                     f'<image x="0" y="0" width="512" height="512" preserveAspectRatio="none" href="{png_uri(sea[0])}"/></mask>')
@@ -2953,7 +2994,8 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     place_decor(root, decor)
     unreached = fade_unreached(root, tokens)
     roads = place_roads(root, tokens, frame['params']['theme_kind'] == 'field')
-    dashed = fit_dashes(root, tokens)
+    dashed = fit_dashes(root, tokens, water_of(decor))
+    holes = place_holes(root, drawing, lines, tokens)
     if grey['edge']:
         add('terrain.gen.edge', '<rect id="ground.edge" class="rm-f-floor_edge" x="0" y="0" width="512" height="512" '
             'mask="url(#rm-edge)" clip-path="url(#rm-clip-natural)"/>')
@@ -3056,7 +3098,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
             'height_range': [round(heights.lo, 2), round(heights.hi, 2)], 'main_floor': round(heights.main, 2),
             'tone_points': {k: round(v, 2) for k, v in heights.points.items()}, 'tone_set': sorted(drawing.tone[0]),
             'tone_notes': heights.notes, 'tone_from_upper_px': upper_px, 'heights_taken_out_px': heights.bared,
-            'ways': len(way_fade), 'ways_covered': sum(exits_covered), 'dashed': dashed, 'thin_under': under, 'treads_indoors': indoors, 'drawn_through': through, 'trees': len(trees), 'standing': standing, 'hand_arrows': arrows, 'roads': roads, 'halos': halos, 'labels_on_tint': len(tinted), 'unreached': unreached, 'sea': sea is not None, 'coast': len(coast), 'land_edges': len(land), 'ended_at_grid': cut, 'treads_added': treads, 'rooms_under_gold': under_gold, 'room_floors': len(rooms), 'tapered_ends': sum(sum(v) for v in tapers.values()),
+            'ways': len(way_fade), 'ways_covered': sum(exits_covered), 'dashed': dashed, 'holes': holes, 'thin_under': under, 'treads_indoors': indoors, 'drawn_through': through, 'trees': len(trees), 'standing': standing, 'hand_arrows': arrows, 'roads': roads, 'halos': halos, 'labels_on_tint': len(tinted), 'unreached': unreached, 'sea': sea is not None, 'coast': len(coast), 'land_edges': len(land), 'ended_at_grid': cut, 'treads_added': treads, 'rooms_under_gold': under_gold, 'room_floors': len(rooms), 'tapered_ends': sum(sum(v) for v in tapers.values()),
             'ground_edge': bool(grey['edge']), 'drop_shadow': bool(grey['drops'])}
     bundle.write_json(info, 'compose', 'preview.json' if preview else 'compose.json')
     if final:

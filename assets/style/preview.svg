@@ -124,7 +124,7 @@
 .rm-t-region{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:32px;fill:#6e4523;fill-opacity:0.6;font-weight:500;font-style:italic}
 .rm-t-door{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:26px;fill:#6e4523;fill-opacity:0.5;font-weight:500;font-style:italic}
 .rm-t-water{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:28px;fill:#6e4523;fill-opacity:0.6;font-weight:500;font-style:italic}
-.rm-t-sea{font-family:'Uncial Antiqua', serif;font-size:32px;fill:#977a54;font-weight:400;font-style:normal;text-transform:uppercase;letter-spacing:1.2em}
+.rm-t-sea{font-family:'Uncial Antiqua', serif;font-size:36px;fill:#6e4523;fill-opacity:0.6;font-weight:400;font-style:normal;text-transform:uppercase;letter-spacing:0.4em}
 .rm-t-grid{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:42px;fill:#541f07;font-weight:500;font-style:normal}
 /* The same labels in map units (512 viewBox), for generated maps: rm-mt-NAME */
 .rm-mt-zone_title{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:9.5px;fill:#6e4523;font-weight:600;font-style:normal;text-transform:uppercase}
@@ -136,7 +136,7 @@
 .rm-mt-region{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:8px;fill:#6e4523;fill-opacity:0.6;font-weight:500;font-style:italic}
 .rm-mt-door{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:6.5px;fill:#6e4523;fill-opacity:0.5;font-weight:500;font-style:italic}
 .rm-mt-water{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:7px;fill:#6e4523;fill-opacity:0.6;font-weight:500;font-style:italic}
-.rm-mt-sea{font-family:'Uncial Antiqua', serif;font-size:8px;fill:#977a54;font-weight:400;font-style:normal;text-transform:uppercase;letter-spacing:1.2em}
+.rm-mt-sea{font-family:'Uncial Antiqua', serif;font-size:9px;fill:#6e4523;fill-opacity:0.6;font-weight:400;font-style:normal;text-transform:uppercase;letter-spacing:0.4em}
 .rm-mt-grid{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:10.5px;fill:#541f07;font-weight:500;font-style:normal}
 /* Layers */
 #shading{mix-blend-mode:multiply}
@@ -319,6 +319,28 @@
     <path class="rm-f-crystal rm-s-step" d="M2 30 L1.4 21 L3.6 17.4 L6 21 L7 30 Z"/>
     <path class="rm-f-paper" style="opacity:0.6" d="M9 3 L5 12 L7.6 30 L9 30 L9 12 Z"/>
     <path class="rm-f-mountain_wash" d="M16 13 L19 18 L17 30 L16 30 L16.4 18 Z"/>
+  </symbol>
+<symbol id="rm-two-way" viewBox="0 0 112 40" rm:anchor="56 20" style="overflow:visible">
+    <title>Two-way arrow, for a ledge players go both down and up: the geysers of Dangruf Wadi, nowhere else. A head at both ends; turn it with rotate.</title>
+    <g class="rm-c-one_way_light" fill="none" stroke-linecap="round" stroke-linejoin="round" style="mix-blend-mode:screen">
+      <path stroke-width="14" stroke-opacity="0.05" d="M26.0 18.5 L32.0 17.2 L38.0 16.2 L44.0 15.5 L50.0 15.0 L56.0 14.9 L62.0 15.0 L68.0 15.5 L74.0 16.2 L80.0 17.2 L86.0 18.5 L86.0 23.1 L80.0 21.8 L74.0 20.8 L68.0 20.1 L62.0 19.6 L56.0 19.5 L50.0 19.6 L44.0 20.1 L38.0 20.8 L32.0 21.8 L26.0 23.1 Z M104 24 L80 9.5 Q84.5 16 83 19.5 Q80.5 24 76.5 30.5 Z M8 24 L32 9.5 Q27.5 16 29 19.5 Q31.5 24 35.5 30.5 Z"/>
+      <path stroke-width="12" stroke-opacity="0.06" d="M26.0 18.5 L32.0 17.2 L38.0 16.2 L44.0 15.5 L50.0 15.0 L56.0 14.9 L62.0 15.0 L68.0 15.5 L74.0 16.2 L80.0 17.2 L86.0 18.5 L86.0 23.1 L80.0 21.8 L74.0 20.8 L68.0 20.1 L62.0 19.6 L56.0 19.5 L50.0 19.6 L44.0 20.1 L38.0 20.8 L32.0 21.8 L26.0 23.1 Z M104 24 L80 9.5 Q84.5 16 83 19.5 Q80.5 24 76.5 30.5 Z M8 24 L32 9.5 Q27.5 16 29 19.5 Q31.5 24 35.5 30.5 Z"/>
+      <path stroke-width="10" stroke-opacity="0.075" d="M26.0 18.5 L32.0 17.2 L38.0 16.2 L44.0 15.5 L50.0 15.0 L56.0 14.9 L62.0 15.0 L68.0 15.5 L74.0 16.2 L80.0 17.2 L86.0 18.5 L86.0 23.1 L80.0 21.8 L74.0 20.8 L68.0 20.1 L62.0 19.6 L56.0 19.5 L50.0 19.6 L44.0 20.1 L38.0 20.8 L32.0 21.8 L26.0 23.1 Z M104 24 L80 9.5 Q84.5 16 83 19.5 Q80.5 24 76.5 30.5 Z M8 24 L32 9.5 Q27.5 16 29 19.5 Q31.5 24 35.5 30.5 Z"/>
+      <path stroke-width="8" stroke-opacity="0.09" d="M26.0 18.5 L32.0 17.2 L38.0 16.2 L44.0 15.5 L50.0 15.0 L56.0 14.9 L62.0 15.0 L68.0 15.5 L74.0 16.2 L80.0 17.2 L86.0 18.5 L86.0 23.1 L80.0 21.8 L74.0 20.8 L68.0 20.1 L62.0 19.6 L56.0 19.5 L50.0 19.6 L44.0 20.1 L38.0 20.8 L32.0 21.8 L26.0 23.1 Z M104 24 L80 9.5 Q84.5 16 83 19.5 Q80.5 24 76.5 30.5 Z M8 24 L32 9.5 Q27.5 16 29 19.5 Q31.5 24 35.5 30.5 Z"/>
+      <path stroke-width="6" stroke-opacity="0.11" d="M26.0 18.5 L32.0 17.2 L38.0 16.2 L44.0 15.5 L50.0 15.0 L56.0 14.9 L62.0 15.0 L68.0 15.5 L74.0 16.2 L80.0 17.2 L86.0 18.5 L86.0 23.1 L80.0 21.8 L74.0 20.8 L68.0 20.1 L62.0 19.6 L56.0 19.5 L50.0 19.6 L44.0 20.1 L38.0 20.8 L32.0 21.8 L26.0 23.1 Z M104 24 L80 9.5 Q84.5 16 83 19.5 Q80.5 24 76.5 30.5 Z M8 24 L32 9.5 Q27.5 16 29 19.5 Q31.5 24 35.5 30.5 Z"/>
+      <path stroke-width="4" stroke-opacity="0.15" d="M26.0 18.5 L32.0 17.2 L38.0 16.2 L44.0 15.5 L50.0 15.0 L56.0 14.9 L62.0 15.0 L68.0 15.5 L74.0 16.2 L80.0 17.2 L86.0 18.5 L86.0 23.1 L80.0 21.8 L74.0 20.8 L68.0 20.1 L62.0 19.6 L56.0 19.5 L50.0 19.6 L44.0 20.1 L38.0 20.8 L32.0 21.8 L26.0 23.1 Z M104 24 L80 9.5 Q84.5 16 83 19.5 Q80.5 24 76.5 30.5 Z M8 24 L32 9.5 Q27.5 16 29 19.5 Q31.5 24 35.5 30.5 Z"/>
+    </g>
+    <path class="rm-f-one_way" d="M26.0 18.5 L32.0 17.2 L38.0 16.2 L44.0 15.5 L50.0 15.0 L56.0 14.9 L62.0 15.0 L68.0 15.5 L74.0 16.2 L80.0 17.2 L86.0 18.5 L86.0 23.1 L80.0 21.8 L74.0 20.8 L68.0 20.1 L62.0 19.6 L56.0 19.5 L50.0 19.6 L44.0 20.1 L38.0 20.8 L32.0 21.8 L26.0 23.1 Z"/>
+    <path class="rm-f-one_way" d="M104 24 L80 9.5 Q84.5 16 83 19.5 Q80.5 24 76.5 30.5 Z"/>
+    <path class="rm-f-one_way" d="M8 24 L32 9.5 Q27.5 16 29 19.5 Q31.5 24 35.5 30.5 Z"/>
+  </symbol>
+<symbol id="rm-geyser" viewBox="0 0 32 36" rm:anchor="16 33" style="overflow:visible">
+    <title>Geyser, for Dangruf Wadi: a jet of water that spreads at its top and falls back, over its pool.</title>
+    <ellipse class="rm-f-paper" cx="16" cy="31.6" rx="11.5" ry="3.6"/>
+    <ellipse class="rm-f-water rm-s-step" cx="16" cy="31.6" rx="11.5" ry="3.6"/>
+    <path class="rm-f-paper" d="M13.6 31.5 C14 25 13.8 19 12.4 15.6 C10.6 18.4 7.6 19.2 5.6 17.4 C3 15 4.4 10.8 8 10.6 C8 6 12 3.4 16 3.4 C20 3.4 24 6 24 10.6 C27.6 10.8 29 15 26.4 17.4 C24.4 19.2 21.4 18.4 19.6 15.6 C18.2 19 18 25 18.4 31.5 Z"/>
+    <path class="rm-f-water rm-s-step" d="M13.6 31.5 C14 25 13.8 19 12.4 15.6 C10.6 18.4 7.6 19.2 5.6 17.4 C3 15 4.4 10.8 8 10.6 C8 6 12 3.4 16 3.4 C20 3.4 24 6 24 10.6 C27.6 10.8 29 15 26.4 17.4 C24.4 19.2 21.4 18.4 19.6 15.6 C18.2 19 18 25 18.4 31.5 Z"/>
+    <path class="rm-s-step" style="stroke-width:1.2" d="M16 28 V13 M12.4 15.6 C12.2 13 11 11.4 8 10.6 M19.6 15.6 C19.8 13 21 11.4 24 10.6"/>
   </symbol>
 <symbol id="rm-one-way" viewBox="0 0 112 40" rm:anchor="44 21" style="overflow:visible">
     <title>One-way arrow. Its tail lies where people come from, its head where they get to. It points right; turn it with rotate.</title>
@@ -676,7 +698,7 @@
 <text x="60" y="5358" class="rm-t-water">Zanbibi River</text>
 <text x="1300" y="5358" class="rm-t-door" style="font-size:24px;font-style:normal">water  28 px  Crimson Pro</text>
 <text x="60" y="5414" class="rm-t-sea">SEA OF ZAFMLUG</text>
-<text x="1300" y="5414" class="rm-t-door" style="font-size:24px;font-style:normal">sea  32 px  Uncial Antiqua</text>
+<text x="1300" y="5414" class="rm-t-door" style="font-size:24px;font-style:normal">sea  36 px  Uncial Antiqua</text>
 <text x="60" y="5470" class="rm-t-grid">A B C 1 2 3</text>
 <text x="1300" y="5470" class="rm-t-door" style="font-size:24px;font-style:normal">grid  42 px  Crimson Pro</text>
 <text x="40" y="5580" class="rm-t-exit_city">Stencils</text>
@@ -795,14 +817,24 @@
 <text x="430" y="6922" class="rm-t-building" style="font-size:28px">crystal</text>
 <text x="430" y="6952" class="rm-t-door" style="font-size:20px;font-style:normal">20x32 px, anchor 10,30</text>
 <rect x="820" y="6660" width="220" height="230" rx="6" style="fill:none;stroke:#00000018"/>
-<use href="#rm-one-way" xlink:href="#rm-one-way" x="825" y="6737.5" width="210" height="75"/>
-<path style="stroke:#c0241c;stroke-width:2;fill:none" d="M901.5 6776.875 h12 M907.5 6770.875 v12"/>
-<text x="820" y="6922" class="rm-t-building" style="font-size:28px">one-way</text>
-<text x="820" y="6952" class="rm-t-door" style="font-size:20px;font-style:normal">112x40 px, anchor 44,21</text>
+<use href="#rm-two-way" xlink:href="#rm-two-way" x="825" y="6737.5" width="210" height="75"/>
+<path style="stroke:#c0241c;stroke-width:2;fill:none" d="M924 6775 h12 M930 6769 v12"/>
+<text x="820" y="6922" class="rm-t-building" style="font-size:28px">two-way</text>
+<text x="820" y="6952" class="rm-t-door" style="font-size:20px;font-style:normal">112x40 px, anchor 56,20</text>
 <rect x="1210" y="6660" width="220" height="230" rx="6" style="fill:none;stroke:#00000018"/>
-<use href="#rm-compass" xlink:href="#rm-compass" x="1227.2093" y="6670" width="185.5814" height="210"/>
-<path style="stroke:#c0241c;stroke-width:2;fill:none" d="M1314 6783.3023 h12 M1320 6777.3023 v12"/>
-<image href="../examples/style/compass.jpg" xlink:href="../examples/style/compass.jpg" x="1440" y="6705" width="140" height="140" preserveAspectRatio="xMidYMid slice"/>
-<text x="1210" y="6922" class="rm-t-building" style="font-size:28px">compass</text>
-<text x="1210" y="6952" class="rm-t-door" style="font-size:20px;font-style:normal">380x430 px, anchor 190,232</text>
+<use href="#rm-geyser" xlink:href="#rm-geyser" x="1272" y="6721" width="96" height="108"/>
+<path style="stroke:#c0241c;stroke-width:2;fill:none" d="M1314 6820 h12 M1320 6814 v12"/>
+<text x="1210" y="6922" class="rm-t-building" style="font-size:28px">geyser</text>
+<text x="1210" y="6952" class="rm-t-door" style="font-size:20px;font-style:normal">32x36 px, anchor 16,33</text>
+<rect x="1600" y="6660" width="220" height="230" rx="6" style="fill:none;stroke:#00000018"/>
+<use href="#rm-one-way" xlink:href="#rm-one-way" x="1605" y="6737.5" width="210" height="75"/>
+<path style="stroke:#c0241c;stroke-width:2;fill:none" d="M1681.5 6776.875 h12 M1687.5 6770.875 v12"/>
+<text x="1600" y="6922" class="rm-t-building" style="font-size:28px">one-way</text>
+<text x="1600" y="6952" class="rm-t-door" style="font-size:20px;font-style:normal">112x40 px, anchor 44,21</text>
+<rect x="1990" y="6660" width="220" height="230" rx="6" style="fill:none;stroke:#00000018"/>
+<use href="#rm-compass" xlink:href="#rm-compass" x="2007.2093" y="6670" width="185.5814" height="210"/>
+<path style="stroke:#c0241c;stroke-width:2;fill:none" d="M2094 6783.3023 h12 M2100 6777.3023 v12"/>
+<image href="../examples/style/compass.jpg" xlink:href="../examples/style/compass.jpg" x="2220" y="6705" width="140" height="140" preserveAspectRatio="xMidYMid slice"/>
+<text x="1990" y="6922" class="rm-t-building" style="font-size:28px">compass</text>
+<text x="1990" y="6952" class="rm-t-door" style="font-size:20px;font-style:normal">380x430 px, anchor 190,232</text>
 </svg>

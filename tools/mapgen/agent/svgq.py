@@ -163,11 +163,11 @@ AREA_LAYERS = ('interiors', 'context', 'water')   # closed shapes there are area
 # the class of each type or style, its font size and sub-line size in px, and the average glyph width in font sizes.
 LABEL_SIZE = {'zone_title': (38, None), 'nation': (52, None), 'exit': (42, 28), 'exit_city': (48, None),
               'area': (36, None), 'building': (34, None), 'region': (32, None), 'door': (26, None),
-              'water': (28, None), 'sea': (32, None), 'grid': (42, None)}
+              'water': (28, None), 'sea': (36, None), 'grid': (42, None)}
 STYLE_CLASS = {'label.exit': 'exit', 'label.exit.city': 'exit_city', 'label.exit.field': 'exit',
                'label.exit.residential': 'exit'}
 TYPE_CLASS = {'exit': 'exit', 'place': 'area', 'region': 'region', 'door': 'door', 'building': 'building',
-              'water_name': 'water', 'relief_name': 'region', 'callout': 'building', 'note': 'region',
+              'water_name': 'water', 'sea': 'sea', 'relief_name': 'region', 'callout': 'building', 'note': 'region',
               'floor_link': 'exit'}
 GLYPH_EM = 0.5
 TEXT_PAD = 2.0                  # px the checks add each side of the text
@@ -185,8 +185,13 @@ _ITALIC = ('188 267 438 517 476 761 711 241 358 358 445 527 241 369 241 370 577 
            '523 436 489 466 365 323 308 518 434 667 442 434 397 363 266 363 527 251 251 444 444 488 977 388 388 388 '
            '388 486 486 486 436 518 436 281 281 363 523 551 575')
 UPRIGHT, ITALIC = (dict(zip(GLYPHS, map(int, t.split()))) for t in (_UPRIGHT, _ITALIC))
+# The capitals of Uncial Antiqua, in which the names of seas are set, and what else such a name may have
+UNCIAL = dict(zip("ABCDEFGHIJKLMNOPQRSTUVWXYZ '’-ÉÀ", map(int, (
+    '795 777 736 891 737 668 838 888 405 388 806 606 1278 817 860 838 837 768 704 716 895 796 1110 763 734 700 250 209 230 607 737 795').split())))
 ITALIC_CLASSES, UPPER_CLASSES = ('area', 'region', 'door', 'water'), ('zone_title', 'nation', 'sea')
-SEA_SPACING = 1.2                # em between the letters of a sea's name (assets/style/tokens.json)
+SEA_SPACING, SEA_WIDE, SEA_LINE = 0.4, 1.7, 64   # a sea's name (assets/style/tokens.json): em between its letters, how much
+                                # wider they are drawn, px from line to line
+SEA_EM = 0.75                   # the average width of its capitals before that, in font sizes (tools/mapgen/draw.py)
 LABEL_CLEAR = 3.0               # px a label's text keeps from walls, room outlines and decoration, or it is NOT OK
 FRAME, FRAME_MARGIN = (64, 1984), 4.0    # the grid frame in px, and what a label keeps inside it
 CLEAR_LAYERS = ('walls', 'slopes', 'interiors', 'buildings', 'decorations', 'landmarks')
@@ -1374,7 +1379,7 @@ def text_of(text):
     return None                                    # a text only mapgen knows
 
 
-def wrap(text, width, size):
+def wrap(text, width, size, em=GLYPH_EM):
     out = []
     for para in text.split('\n'):
         if not width:
@@ -1383,7 +1388,7 @@ def wrap(text, width, size):
         lines, cur = [], ''
         for word in para.split():
             trial = f'{cur} {word}'.strip()
-            if cur and len(trial) * GLYPH_EM * size > width:
+            if cur and len(trial) * em * size > width:
                 lines.append(cur)
                 cur = word
             else:
@@ -1396,6 +1401,13 @@ def label_class(lab):
     return STYLE_CLASS.get(lab.get('style')) or TYPE_CLASS.get(lab.get('type'), 'area')
 
 
+def line_wide(text, cls, size):
+    """About how wide compose takes a line of a label to be, in px (draw.py's line_wide)."""
+    if cls != 'sea':
+        return len(text) * GLYPH_EM * size
+    return max(len(text) * (SEA_EM + SEA_SPACING) - SEA_SPACING, 0) * SEA_WIDE * size
+
+
 def label_layout(lab):
     """{x, y, cx, cy, size, lines, box (x0, y0, x1, y1), rotate} of a label in px, as compose lays it out (draw.py's
     label_layout at 4 px a map unit), or None without an anchor or with a text only mapgen knows."""
@@ -1404,7 +1416,9 @@ def label_layout(lab):
         return None
     x, y = a['map']
     lb = lab.get('label') or {}
-    size, sub_px = LABEL_SIZE[label_class(lab)]
+    cls = label_class(lab)
+    size, sub_px = LABEL_SIZE[cls]
+    step, line = (SEA_LINE, SEA_LINE) if cls == 'sea' else (size, size * 1.05)
     sub_size = sub_px if sub_px else size * 0.67
     text = text_of(lb.get('text'))
     sub = text_of(lb.get('sub'))
@@ -1412,16 +1426,16 @@ def label_layout(lab):
         return None
     dx, dy = lb.get('offset', [0, 0])
     cx, cy = x + dx, y + dy
-    lines = wrap(text, lb.get('wrap'), size)
+    lines = wrap(text, lb.get('wrap'), size, line_wide('x' * 99, cls, size) / 99 / size)
     anchor = {'left': 'start', 'right': 'end'}.get(lb.get('align'), 'middle')
     total = len(lines) + (1 if sub else 0)
-    top = {'top': cy + size * 0.8, 'bottom': cy - size * (total - 1) - size * 0.2}.get(
-        lb.get('valign'), cy - size * (total - 1) / 2 + size * 0.35)
-    w = max([len(t) * GLYPH_EM * size for t in lines] + [len(sub) * GLYPH_EM * sub_size if sub else 0])
+    top = {'top': cy + size * 0.8, 'bottom': cy - step * (total - 1) - size * 0.2}.get(
+        lb.get('valign'), cy - step * (total - 1) / 2 + size * 0.35)
+    w = max([line_wide(t, cls, size) for t in lines] + [len(sub) * GLYPH_EM * sub_size if sub else 0])
     x0 = {'start': cx, 'end': cx - w}.get(anchor, cx - w / 2)
     y0 = top - size * 0.8
     return {'x': x, 'y': y, 'cx': cx, 'cy': cy, 'size': size, 'lines': lines, 'rotate': lb.get('rotate'),
-            'box': (x0, y0, x0 + w, y0 + total * size * 1.05), 'align': anchor, 'cls': label_class(lab),
+            'box': (x0, y0, x0 + w, y0 + (total - 1) * line + size * 1.05), 'align': anchor, 'cls': cls, 'line': line,
             'sub': sub, 'sub_size': sub_size}
 
 
@@ -1429,9 +1443,12 @@ def text_width(text, cls, size):
     """The drawn width of one line of a label in px, letter by letter."""
     if cls in UPPER_CLASSES:
         text = text.upper()
+    if cls == 'sea':
+        letters = sum(UNCIAL.get(c, 1000 * SEA_EM) for c in text) / 1000
+        return max(letters + SEA_SPACING * (len(text) - 1), 0) * SEA_WIDE * size
     t = ITALIC if cls in ITALIC_CLASSES else UPRIGHT
     w = sum(t.get(c, 1000 * GLYPH_EM) for c in text) / 1000
-    return (w + (SEA_SPACING * len(text) if cls == 'sea' else 0)) * size
+    return w * size
 
 
 def text_shape(lay):
@@ -1497,6 +1514,17 @@ def grid_lines(y0, y1, upright=False):
                          else f'the line between rows {k} and {k + 1}')
             out.append((y, where))
     return out
+
+
+def grid_through(lay, b):
+    """The grid lines that run through a label's text, whose bounds are `b`, as grid_lines has them. A sea's name stands with its lines so far
+    apart that a grid line may run between two of them: each line of it is looked at on its own."""
+    if turned(lay):
+        return grid_lines(b[0], b[2], True)
+    if lay.get('cls') != 'sea' or lay['rotate']:
+        return grid_lines(b[1], b[3])
+    top, tall = lay['box'][1], lay['size'] * 1.05
+    return [g for i in range(len(lay['lines'])) for g in grid_lines(top + i * lay['line'], top + i * lay['line'] + tall)]
 
 
 def kinks(line):
@@ -1588,7 +1616,7 @@ def label_rows(labels, ds, others=()):
         r = text_shape(lay)
         b = r.bounds
         up = turned(lay)
-        grid = grid_lines(b[0], b[2], True) if up else grid_lines(b[1], b[3])
+        grid = grid_through(lay, b)
         walls = sorted({n for what, n, g in obs if what == 'walls' and r.intersects(g)})
         outlines = sorted({n for what, n, g in obs if what == 'interiors' and r.intersects(g)})
         lines = sorted({f'{what} {n}' for what, n, g in obs if what not in ('walls', 'interiors') and r.intersects(g)})

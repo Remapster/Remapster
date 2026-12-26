@@ -45,7 +45,7 @@ LINE_LAYERS = ('walls', 'walls-hidden', 'slopes', 'interiors', 'buildings', 'dec
 # One label class smaller: the type that gives it (labels.md types), the class, its size.
 PENALTY = {'box': 3, 'grid': 2, 'leader': 1, 'soft': 0.5}   # labelspot --rank: what each crossing costs
 SMALLER = {'area': ('region', 'region'), 'building': ('region', 'region'), 'region': ('door', 'door'),
-           'water': ('door', 'door'), 'sea': ('water_name', 'water'), 'exit_city': (None, 'exit'),
+           'water': ('door', 'door'), 'sea': (None, None), 'exit_city': (None, 'exit'),
            'exit': (None, None), 'door': (None, None)}
 
 
@@ -709,6 +709,8 @@ def variants(lab, allow):
     text = Q.text_of(lb.get('text')) or ''
     size = Q.LABEL_SIZE[Q.label_class(lab)][0]
     words = text.split()
+    if Q.label_class(lab) == 'sea':                          # one word to a line, and never in smaller letters (N-14)
+        return out + ([('one word to a line', _with(lab, {'label.text': '\n'.join(words), 'label.wrap': None}))] if '\n' not in text and len(words) > 1 else [])
     if len(words) > 1 and '\n' not in text and not lb.get('wrap'):
         width = max(max(len(w) for w in words), math.ceil(len(text) / 2)) * Q.GLYPH_EM * size
         while len(Q.wrap(text, width, size)) > 2:
