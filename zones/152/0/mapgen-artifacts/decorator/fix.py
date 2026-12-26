@@ -1,0 +1,10 @@
+import re
+s=open('scratch/add.py').read()
+s=re.sub(r"(\('dark-ground[^']*',)\"decorations\"",r'\1"landmarks"',s)
+s=s.replace('R="rm-f-paper rm-s-decoration"','R="rm-f-paper"')
+s=s.replace("M948,1048 L966,1048 L978,1050 L989,1051 L989,1062 L978,1063 L966,1064 L948,1064 L949,1056 Z","M951,1050 L966,1050 L978,1052 L987,1053 L987,1060 L978,1061 L966,1062 L951,1062 Z")
+s=s.replace("M933,1071 L934,1074 L932,1077","M933,1070 L935,1072 L934,1076 L931,1078 L932,1074 Z")
+s=s.replace("M909,1016 L908,1008 L911,1005 L914,1008 L914,1000 L917,997 L920,1000 L920,1009 L923,1006 L926,1009 L924,1016 Z M914,1008 L914,1016 M920,1009 L920,1016","M914,1016 L914,1003 L917,1000 L921,1003 L921,1016 Z M914,1016 L909,1016 L907,1009 L910,1007 L914,1011 M921,1016 L925,1016 L928,1010 L925,1008 L921,1011")
+s=s.replace('"rm-f-paper rm-s-building"','"rm-f-paper rm-s-decoration"')
+s=s.replace('x="820"','x="821"').replace('864 871','865 871')
+open('scratch/add.py','w').write(s)

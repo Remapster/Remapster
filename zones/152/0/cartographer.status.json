@@ -1,0 +1,178 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-26",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "d2341f25f5ac232b49b8ed5c96efd2619396d352",
+    "features.geojson": "2e6582f2f8fbc9242b17f6ad11af87201b1b88f0",
+    "frame.json": "72bbc81b6b5b8046ba47d1f48733aaa70597d384",
+    "trim.json": "5ece05d374ab84a83435b5f07261affb11383abc",
+    "walkable.geojson": "8d1f14a6b6466e3f93647b93f80a7ad004a7aae8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "north-step",
+   "meant": true,
+   "text": "ledge-1 crosses the whole north tunnel on purpose: a rock step about 4.5 yalm high, high side south (toward the chamber), low side north. People can only go down it, from south to north, so exit z482 is reached only that way. It wants the one-way arrow of E-09, pointing north. Read from the data, not tried in the game.",
+   "applies_to": {
+    "box": [
+     850,
+     860,
+     880,
+     882
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "tube",
+   "text": "The pairs of lines across the chamber are the two sides of one huge hollow pale tube, broken open in the middle; the broken gap is the only way between the north and south halves. Its sides are missing or rough in the traced lines and are drawn from the pictures. It may want something drawn to be understood.",
+   "applies_to": {
+    "box": [
+     876,
+     1044,
+     990,
+     1068
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "tube-east",
+   "meant": true,
+   "text": "The east half of the tube is closed by a honeycomb plate (wall-6), as the walkable data does not reach behind it. The plate in the west half has more room under it and the data does reach behind it, so no line is drawn there. Not tried in the game.",
+   "applies_to": {
+    "box": [
+     946,
+     1046,
+     990,
+     1066
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "tube-west-slot",
+   "text": "The white slot here in the pictures is missing data, not a pit: plain floor is drawn through to the chamber wall.",
+   "applies_to": {
+    "box": [
+     876,
+     1050,
+     898,
+     1062
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "altar-crystals",
+   "text": "The traced loop wall-tddc4c is left out: it is the tall red crystals of the altar on dark ground, a landmark, not a wall or a pit. Floor runs on under them; the crystals need drawing.",
+   "applies_to": {
+    "box": [
+     906,
+     1002,
+     930,
+     1020
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "chamber-extra",
+   "text": "The game map leaves the chamber blank. It is real floor and is drawn on purpose.",
+   "applies_to": {
+    "box": [
+     864,
+     990,
+     990,
+     1122
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "tunnel-ends",
+   "text": "The ways past the exits end at x 1056 (north) and x 1120 (south), as on the game map. The tunnels in the data run on further and are left out, so the markers zone_1 (1142, 1253) and zone_2 (1069, 806) lie past the drawn floor.",
+   "applies_to": {
+    "box": [
+     1016,
+     790,
+     1220,
+     1258
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-26"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "d2341f25f5ac232b49b8ed5c96efd2619396d352",
+    "features.geojson": "2e6582f2f8fbc9242b17f6ad11af87201b1b88f0",
+    "frame.json": "72bbc81b6b5b8046ba47d1f48733aaa70597d384",
+    "trim.json": "5ece05d374ab84a83435b5f07261affb11383abc",
+    "walkable.geojson": "8d1f14a6b6466e3f93647b93f80a7ad004a7aae8"
+   },
+   "outputs": {
+    "drawing.svg": "06e8c3257ce4ac3a48aacadb1c49488cd468eaec"
+   }
+  }
+ ]
+}

@@ -1,0 +1,177 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-26",
+   "what": "extract cover passed (altar 0.996; all floor 0.996); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "2e6582f2f8fbc9242b17f6ad11af87201b1b88f0",
+    "frame.json": "72bbc81b6b5b8046ba47d1f48733aaa70597d384",
+    "walkable.geojson": "8d1f14a6b6466e3f93647b93f80a7ad004a7aae8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "north-tunnel-step",
+   "text": "A rock step crosses the whole north tunnel at v 216.8 to 218.5 (px y 867 to 874). The south side, toward the chamber, is about 4.5 yalm higher: -20.6 at v 216.8, -16.1 at v 218.5. No wall line marks it, and in the top view it is only a faint band. The walkable data breaks into its two pieces here. It needs a ledge; people seem able to go only from south to north, down. That it cannot be climbed is read from the data (about 60 degrees at its steepest), not tried in the game.",
+   "applies_to": {
+    "box": [
+     213.5,
+     216.5,
+     218.5,
+     218.6
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "bone-tube",
+   "text": "The two pale bands across the chamber are the sides of one huge hollow pale tube, about 20 yalm high, lying west to east and broken open in the middle (u 230.3 to 233.7). The trim cuts it 3 yalm over the floor, so its sides show as walls and its inside as floor. North and south halves of the chamber meet only through the break. The preview lines follow the east half roughly and miss most of the west half: take its sides from the texture and height maps.",
+   "applies_to": {
+    "box": [
+     219,
+     261,
+     247.5,
+     267
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "tube-inside",
+   "text": "Inside the tube, honeycomb plates stand across both halves (about u 227 and 237). The data calls the floor in the east half unreached and that in the west half reached, though both look alike in 3D. I could not settle whether people get into the west half. The white slot at u 219 to 224, v 263.2 to 264.8 has no geometry at all: it is a hole in the data, not a pit.",
+   "applies_to": {
+    "box": [
+     219,
+     261,
+     247.5,
+     267
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "chamber-not-on-game-map",
+   "text": "The game map draws only the two tunnels and leaves the chamber between them blank. The chamber is real, reached floor and shows in the trim. The trim removes no shape the game map draws.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "tunnels-past-exits",
+   "text": "The tunnels run on past the exit positions in the brief (z482 at u 254, z480 at u 270) to u 288 in the north and u 304 in the south. The game map ends them at about u 264 and u 280. The trim shows all of it; how far to draw the way past each exit follows the style guide (E-02).",
+   "applies_to": {
+    "box": [
+     250,
+     197,
+     305,
+     316
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "natural-and-built",
+   "text": "The tunnels are uneven rock near the chamber and turn into straight, regular tunnel pieces east of about u 250 (north) and u 267 (south). The small gaps in the lines there are seams between those pieces, not openings.",
+   "applies_to": {
+    "box": [
+     250,
+     197,
+     305,
+     316
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "chamber-line-gap",
+   "text": "The chamber wall runs on unbroken in the south-east, where the preview has no line (about u 245 to 247, v 270 to 275).",
+   "applies_to": {
+    "box": [
+     244,
+     269,
+     248,
+     276
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "altar-crystals",
+   "text": "The black shapes in the north half are dark, solid ground with red crystals on it, not water: the data has no water here. The tallest crystals (u 229.5, v 253) are kept whole. The hole in the walkable floor and the small loop of wall lines there are these crystals, not a wall. The small triangles all over the chamber are the cut tops of standing woven banners.",
+   "applies_to": {
+    "box": [
+     225,
+     250,
+     239,
+     265
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-26"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "2e6582f2f8fbc9242b17f6ad11af87201b1b88f0",
+    "frame.json": "72bbc81b6b5b8046ba47d1f48733aaa70597d384",
+    "walkable.geojson": "8d1f14a6b6466e3f93647b93f80a7ad004a7aae8"
+   },
+   "outputs": {
+    "trim.json": "5ece05d374ab84a83435b5f07261affb11383abc"
+   }
+  }
+ ]
+}

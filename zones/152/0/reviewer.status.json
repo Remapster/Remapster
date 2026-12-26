@@ -1,0 +1,107 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-26",
+     "reviewed": {
+      "decor.svg": "74e8f606c9042e2b692039f7557b993025b65c71",
+      "drawing.svg": "06e8c3257ce4ac3a48aacadb1c49488cd468eaec",
+      "labels.json": "ed65add63f1b1c051f66c2cac77d42eadff7ab94",
+      "map.svg": "c55c994d0074d421be7813895257b4739847262d"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "G-7/b2",
+       "severity": "low",
+       "category": "readability",
+       "title": "The arrow's light border pales the ledge and the tunnel walls"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "G-8/d3",
+       "severity": "low",
+       "category": "design",
+       "title": "Two of the four broken tube ends are blunt"
+      },
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "H-8/a4",
+       "severity": "low",
+       "category": "design",
+       "title": "A sliver of floor tone shows round the paper in the tube"
+      },
+      {
+       "id": "F004",
+       "role": "decorator",
+       "cell": "G-8/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The dark ground has hard, angular corners"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-26",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "2e6582f2f8fbc9242b17f6ad11af87201b1b88f0",
+      "frame.json": "72bbc81b6b5b8046ba47d1f48733aaa70597d384",
+      "walkable.geojson": "8d1f14a6b6466e3f93647b93f80a7ad004a7aae8"
+     },
+     "cartographer": {
+      "edges.geojson": "d2341f25f5ac232b49b8ed5c96efd2619396d352",
+      "features.geojson": "2e6582f2f8fbc9242b17f6ad11af87201b1b88f0",
+      "frame.json": "72bbc81b6b5b8046ba47d1f48733aaa70597d384",
+      "trim.json": "5ece05d374ab84a83435b5f07261affb11383abc",
+      "walkable.geojson": "8d1f14a6b6466e3f93647b93f80a7ad004a7aae8"
+     },
+     "decorator": {
+      "drawing.svg": "06e8c3257ce4ac3a48aacadb1c49488cd468eaec",
+      "edges.geojson": "d2341f25f5ac232b49b8ed5c96efd2619396d352",
+      "features.geojson": "2e6582f2f8fbc9242b17f6ad11af87201b1b88f0",
+      "frame.json": "72bbc81b6b5b8046ba47d1f48733aaa70597d384",
+      "trim.json": "5ece05d374ab84a83435b5f07261affb11383abc",
+      "walkable.geojson": "8d1f14a6b6466e3f93647b93f80a7ad004a7aae8"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-26",
+   "what": "loop 1 r0: open for the roles: 2 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-26",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
