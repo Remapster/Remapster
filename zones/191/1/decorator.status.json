@@ -75,6 +75,25 @@
    "by": "coordinator",
    "at": "2026-12-24",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-26",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "f79815b7c5ad7820b72ca4e10574d0adda0a9f5e",
+    "drawing.svg": "5242c5d927bf82d39e4a1b2c0ac9cdf11d2372bf",
+    "edges.geojson": "9340cab0468d06e3961c226c827cbc16883a05e9",
+    "features.geojson": "74e67966c791f36c674d441e85eaf0b63ad300ef",
+    "frame.json": "d41806631e6502c406bbfec0ce16b9957150db33",
+    "trim.json": "51099db50d4a6ba6237eeaf452338b0a6997e871",
+    "walkable.geojson": "4171f2f29ab0c454cc430d2299d1972b92466ee0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -107,25 +126,15 @@
    "at": "2026-12-24"
   },
   {
-   "id": "geysers-not-drawn",
-   "text": "The brief has three geysers as markers, at (1299,431), (1207,1073) and (1077,1135). They are not drawn: the game map shows none, and markers are not part of the drawing. They do carry players up (remark geyser-ways).",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-24"
-  },
-  {
-   "id": "no-arrows-at-geysers",
-   "text": "ledge-1 (J-3/c4), ledge-2 (H-9/d2) and ledge-3 (I-8/d4) have no one-way arrow on purpose: geysers carry players up there, so the ways go both up and down (remark geyser-ways). This replaces F004. Only ledge-4 (E-10/b3) and ledge-5 (F-12/d2) have one. Without an arrow, the three ledges are drawn like walls and can read as closed ways, at ledge-1 the whole way in from North Gustaberg. I know of no sign in the style guide for a drop that goes both ways, so I added none. The cartographer's handoffs that call all five ledges one way, down, are out of date for these three.",
+   "id": "geyser-ways-drawn",
+   "text": "ledge-1 (J-3/c4), ledge-2 (H-9/d2) and ledge-3 (I-8/d4) each have a red arrow with a head at both ends (two-way.north-east, two-way.middle, two-way.east) and a small geyser (geyser.north-east, geyser.middle, geyser.east), as remark geyser-ways asks for this map: geysers carry players up there. This replaces F004. Sizes and places are those of the remark. The geysers stand 5 to 14 px from the brief's markers on purpose: the remark measured the holes in the 3D model. The game map draws neither. ledge-4 (E-10/b3) and ledge-5 (F-12/d2) have no geyser and keep their one-way arrows. The cartographer's handoffs that call all five ledges one way, down, are out of date for these three. If ledge-1, ledge-2 or ledge-3 moves, the geyser stays on its hole and the arrow has to move.",
    "for": [
     "reviewer",
     "cartographer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-24"
+   "at": "2026-12-26"
   }
  ],
  "pending": [
@@ -195,6 +204,24 @@
    },
    "outputs": {
     "decor.svg": "085b081c144a55766f293349bf99d4ad298626a6",
+    "labels.json": "f31112ceddc9e60c734ff434a2d5024718f17359"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "f79815b7c5ad7820b72ca4e10574d0adda0a9f5e",
+    "drawing.svg": "5242c5d927bf82d39e4a1b2c0ac9cdf11d2372bf",
+    "edges.geojson": "9340cab0468d06e3961c226c827cbc16883a05e9",
+    "features.geojson": "74e67966c791f36c674d441e85eaf0b63ad300ef",
+    "frame.json": "d41806631e6502c406bbfec0ce16b9957150db33",
+    "trim.json": "51099db50d4a6ba6237eeaf452338b0a6997e871",
+    "walkable.geojson": "4171f2f29ab0c454cc430d2299d1972b92466ee0"
+   },
+   "outputs": {
+    "decor.svg": "965c86cf0d2408d4aad82ba2d9e73cbf7055d6be",
     "labels.json": "f31112ceddc9e60c734ff434a2d5024718f17359"
    }
   }
