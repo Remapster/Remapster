@@ -234,7 +234,12 @@ impl Map {
         [self.scale * at.east - self.off_x, -self.scale * at.north - self.off_y]
     }
 
-    /// The same, but `None` for what is farther than any map reaches, or no number at all.
+    /// The other way round: to the east and to the north.
+    pub fn world(&self, [u, v]: [f32; 2]) -> [f32; 2] {
+        [(u + self.off_x) / self.scale, -(v + self.off_y) / self.scale]
+    }
+
+    /// As `units`, but `None` for what is farther than any map reaches, or no number at all.
     pub fn place(&self, at: crate::state::World) -> Option<[f32; 2]> {
         Some(self.units(at)).filter(|at| at.iter().all(|v| v.abs() < 1e5))
     }

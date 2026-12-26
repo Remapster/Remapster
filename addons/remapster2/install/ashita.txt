@@ -24,7 +24,9 @@ Alt+M             opens and closes the full map, Escape closes it
 /rmap hide        turns the map off, /rmap show turns it on
 /rmap reset       undoes all your changes
 /rmap             lists all commands
-A right click on the full map opens a menu.
+A right click on the full map opens a menu. There you can add pins of your own: a symbol, a colour, a
+number and a name. They are the same for all your characters, and /rmap reset keeps them. The file is
+config\remapster2\pins.toml
 The round button at the bottom right of the full map is the game's Wide Scan. A click on
 somebody that it found tracks them, another click stops that. The map sends nothing to the server but these
 clicks. With "Stop tracking when in sight" in the settings it also ends tracking by itself.
@@ -36,14 +38,14 @@ The game has to be closed: a new version only works after a restart of the game.
 1. Close the game.
 2. Unpack the new zip into your Ashita folder, and replace all files when you are asked.
 3. Start the game.
-Your settings stay, and so do skins and layouts that you made under names of your own.
+Your settings and pins stay, and so do skins and layouts that you made under names of your own.
 The skin "paper" and the layout "default" are replaced.
 
 
 REMOVE
 1. Close the game.
 2. Delete the file plugins\remapster2.dll, the folders resources\remapster2 and config\remapster2,
-   and the file remapster2-install.txt. Your settings go with them.
+   and the file remapster2-install.txt. Your settings and pins go with them.
 3. If you added the line to scripts\default.txt, take it out again.
 
 

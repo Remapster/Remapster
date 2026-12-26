@@ -2,7 +2,7 @@
 //! that is one colour with a mark at the mouse, and a menu with one choice that is another. The stand-in game in tests/standin knows this picture.
 use rm_core::{
     draw::{Argb, Batch, DrawList, Pixels, Rect, Tex, Upload, Vertex, WHITE},
-    input::{Area, Button, Full, Hits},
+    input::{Area, Button, Full, Hits, Typed},
     packets::Order,
     scan::Heard,
     state::{Action, Cell, Chord, Crowd, Hold, Key, Name, Snapshot},
@@ -49,6 +49,7 @@ pub struct Core {
     labels_there: bool,
     full: Full,
     held: bool,
+    types: bool,
     menu: Option<[f32; 2]>,
     hits: Hits,
     told_hits: Hits,
@@ -83,6 +84,7 @@ impl Core {
             labels_there: false,
             full: Full::Hidden,
             held: false,
+            types: false,
             menu: None,
             hits: Hits::default(),
             told_hits: Hits::default(),
@@ -118,6 +120,7 @@ impl Core {
     pub fn act(&mut self, a: Action) {
         crate::standin::note_action(a);
         let menu = self.menu.take();
+        self.types = a == Action::Back;
         match a {
             Action::OpenMenu(at) if self.full != Full::Hidden => self.menu = Some(at),
             Action::Escape if menu.is_none() && self.full == Full::Open => self.full = Full::Hidden,
@@ -139,6 +142,20 @@ impl Core {
             Action::ToggleRotate => self.turn = !self.turn,
             _ => {}
         }
+    }
+    /// `rmap back` in the stand-in game begins to type.
+    pub fn types(&self) -> bool {
+        self.types && self.visible
+    }
+    pub fn cannot_type(&mut self) {
+        self.types = false;
+    }
+    pub fn typed(&mut self, typed: Typed) {
+        self.types &= !matches!(typed, Typed::Enter | Typed::Escape);
+        crate::standin::note_typed(&format!("{typed:?} "));
+    }
+    pub fn paste(&mut self, text: &str) {
+        crate::standin::note_typed(&format!("Pasted({text}) "));
     }
     pub fn crowd(&mut self, crowd: &Crowd) {
         crate::standin::note_crowd(crowd);
@@ -286,6 +303,10 @@ impl Worker {
         let _ = (folders.maps, folders.data);
         Self { art: 0, labels: 0, sent: 0, settings: folders.settings }
     }
+    pub fn step_short(&mut self, _: &Wanted) -> Option<Done> {
+        None
+    }
+
     /// Leaves a file behind, for tests/standin/run.sh.
     pub fn finish(&mut self, _wanted: &Wanted) {
         let _ = std::fs::create_dir_all(&self.settings);

@@ -2,7 +2,9 @@
 use rm_core::{
     Core,
     draw::{DrawList, Pixels},
+    input::Hits,
     packets::{Found, Order, Packet},
+    pins::{Look, Pin, PinColour, Symbol},
     places::Widget,
     read::find,
     scan::Heard,
@@ -38,6 +40,9 @@ const USAGE: &str = "rm-preview PACK ZONE-MAP EAST NORTH HEADING ZOOM WIDTHxHEIG
                    but every fourth
   --track INDEX    and one of those is tracked
   --moved X,Y      the player has walked so many yalms to the east and north since the scan
+  --pins COUNT     so many pins around the player, one of each symbol and then again, most of them with a name
+  --pin-at X,Y     opens the window for the pin here on the full map, in pixels, or for a new one
+  --type TEXT      and types a name there
   --layer NAME     switches a layer on or off, in both views";
 
 /// What the game would show behind the map.
@@ -66,6 +71,7 @@ fn run() -> Result<(), String> {
     let (mut arguments, mut then, mut mouse, mut count) = (Vec::new(), Vec::new(), None, 0);
     let (mut data, mut time, mut weather) = (Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data"), None, None);
     let (mut scan, mut track, mut moved) = (None, None, [0.0; 2]);
+    let (mut pins, mut chooses, mut types) = (0, false, None::<String>);
     let mut all = std::env::args().skip(1);
     while let Some(argument) = all.next() {
         match argument.as_str() {
@@ -94,6 +100,12 @@ fn run() -> Result<(), String> {
             "--watch" => then.push(Action::Watch(Name::new(&all.next().ok_or(USAGE)?), true)),
             "--scan" => scan = Some(all.next().ok_or(USAGE)?.parse::<f64>().map_err(|_| USAGE)?),
             "--track" => track = Some(all.next().ok_or(USAGE)?.parse().map_err(|_| USAGE)?),
+            "--pins" => pins = all.next().ok_or(USAGE)?.parse().map_err(|_| USAGE)?,
+            "--pin-at" => {
+                last.push(Action::OpenMenu(place(&all.next().ok_or(USAGE)?)?));
+                chooses = true;
+            }
+            "--type" => types = Some(all.next().ok_or(USAGE)?),
             "--moved" => moved = place(&all.next().ok_or(USAGE)?)?,
             "--layer" => {
                 let layer = Layer::from_name(&all.next().ok_or(USAGE)?).ok_or(USAGE)?;
@@ -149,6 +161,10 @@ fn run() -> Result<(), String> {
         quiet += 1;
         if let Some(done) = worker.step(&wanted, &mut Vec::new) {
             match done {
+                Done::Pins { .. } if pins > 0 => {
+                    let pins = (0..std::mem::take(&mut pins)).map(|n| pin(n, &now)).collect();
+                    core.done(Done::Pins { pins, applied: Vec::new(), good: true });
+                }
                 Done::Say(line) | Done::Log(line) => eprintln!("{line}"),
                 done => core.done(done),
             }
@@ -157,6 +173,19 @@ fn run() -> Result<(), String> {
             && let Some(action) = then.next()
         {
             core.act(action);
+            quiet = 0;
+        } else if quiet > 1 && std::mem::take(&mut chooses) {
+            // The entry of the menu that is open now.
+            let mut hits = Hits::default();
+            core.hits(&mut hits);
+            let entry = hits.choices.iter().find(|c| matches!(c.does, Action::AddPin(_) | Action::EditPin(_)));
+            core.act(entry.ok_or("no pin can be there")?.does);
+            quiet = 0;
+        } else if quiet > 1
+            && let Some(text) = types.take()
+        {
+            core.act(Action::PinName);
+            core.paste(&text);
             quiet = 0;
         } else if quiet > 1
             && let Some(age) = scan.take()
@@ -187,6 +216,22 @@ fn packets(track: Option<u16>) -> impl Iterator<Item = Packet> {
     };
     let begins = [Packet::Sent(Order::Scan), Packet::List(true)].into_iter();
     begins.chain((1..=60).map(one)).chain(track.map(|index| Packet::Sent(Order::Track(index))))
+}
+
+fn pin(n: u16, now: &Snapshot) -> Pin {
+    let (angle, far) = (f32::from(n) * 2.4, 12.0 + 9.0 * f32::from(n).sqrt());
+    let look = Look {
+        symbol: Symbol::ALL[usize::from(n) % Symbol::ALL.len()].1,
+        colour: PinColour::ALL[usize::from(n / 2 % 4)].1,
+        number: (n % 10) as u8,
+    };
+    let names = ["Leaping Lizzy", "", "NM, every 21 hours", "Mining", "Gr\u{fc}ne H\u{f6}hle", "Meet here"];
+    Pin {
+        map: MapId { zone: now.zone, map: now.map.unwrap_or(0) },
+        at: Pin::place([now.at.east + far * angle.sin(), now.at.north + far * angle.cos()]).unwrap_or_default(),
+        look,
+        name: names[usize::from(n) % names.len()].into(),
+    }
 }
 
 /// Within 50 yalms of the player, on their map.

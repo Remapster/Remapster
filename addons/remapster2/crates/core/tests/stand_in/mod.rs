@@ -1,7 +1,17 @@
 //! Plays the tile thread and the renderer with made-up pixels. Each tile's first bytes say which one it is, so a test can ask
 //! what any pixel of the screen shows.
 #![allow(dead_code)] // each test file uses its own part
-use rm_core::{Core, draw::*, input, pack::MapData, places::Places, skin::Skin, state::*, work::*};
+use rm_core::{
+    Core,
+    draw::*,
+    input,
+    pack::MapData,
+    pins::{Change, Pin},
+    places::Places,
+    skin::Skin,
+    state::*,
+    work::*,
+};
 use std::{collections::BTreeMap, sync::Arc};
 
 /// The layout and the skin that we ship, in one text, so that a test can change a value of either.
@@ -106,6 +116,12 @@ pub struct Worker {
     labels: u32,
     paper: u32,
     papers: u8,
+    pin_art: u32,
+    /// The file of the pins: `None` until it was read for the first time. While it is no `good` nothing is written to it.
+    pins: Option<Vec<Pin>>,
+    pub start: Vec<Pin>,
+    pub bad_pins: bool,
+    applied: Vec<(u32, Option<Pin>)>,
     /// The file of the paper is missing.
     pub no_paper: bool,
     data: Option<MapId>,
@@ -115,10 +131,42 @@ pub struct Worker {
 }
 
 impl Worker {
+    /// What the file of the pins has.
+    pub fn pins(&self) -> Vec<Pin> {
+        self.pins.clone().unwrap_or_default()
+    }
+
+    fn pin_file(&mut self, wanted: &Wanted) -> Option<Done> {
+        let done = |all: &[Pin], applied, bad: bool| Done::Pins { pins: all.to_vec(), applied, good: !bad };
+        let Some(all) = &mut self.pins else {
+            self.pins = Some(self.start.clone());
+            return self.pins.as_ref().map(|all| done(all, vec![], self.bad_pins));
+        };
+        let new: Vec<_> =
+            wanted.pins.iter().filter(|c| !self.applied.contains(&(c.id, c.to.clone()))).cloned().collect();
+        if self.bad_pins || new.is_empty() {
+            return None;
+        }
+        for change in &new {
+            let before = self.applied.iter().rfind(|(id, _)| *id == change.id).map(|(_, to)| to.clone());
+            Change { from: before.unwrap_or(change.from.clone()), ..change.clone() }.apply(all);
+            self.applied.push((change.id, change.to.clone()));
+        }
+        Some(done(all, self.applied.clone(), false))
+    }
+
     pub fn step(&mut self, wanted: &Wanted) -> Option<Done> {
+        if let Some(done) = self.pin_file(wanted) {
+            return Some(done);
+        }
         if self.art != wanted.art.version {
             self.art = wanted.art.version;
             return Some(art(&wanted.art));
+        }
+        if self.pin_art != wanted.pin_art.version {
+            self.pin_art = wanted.pin_art.version;
+            let (sheet, places) = sheet(&wanted.pin_art);
+            return Some(Done::PinArt { version: self.pin_art, sheet, places });
         }
         if self.data != wanted.data {
             self.data = wanted.data;
@@ -174,7 +222,9 @@ fn sheet(request: &ArtRequest) -> (Pixels, Vec<Place>) {
     let (mut places, mut x, mut h) = (Vec::new(), 0, 1);
     for item in &request.items {
         let mut p = match item {
-            Art::Icon { size, .. } | Art::Marker { size, .. } => Place { w: *size, h: *size, ..Default::default() },
+            Art::Icon { size, .. } | Art::Marker { size, .. } | Art::Pin { size, .. } => {
+                Place { w: *size, h: *size, ..Default::default() }
+            }
             Art::Text { text, size, .. } => {
                 let w = text.len() as f32 * size * 0.6;
                 Place { w: w as u32 + 1, h: *size as u32 + 1, dy: -0.8 * size, advance: w, ..Default::default() }
@@ -299,6 +349,15 @@ pub fn headings(list: &DrawList, request: &ArtRequest) -> Vec<(String, [f32; 2])
         _ => None,
     };
     pictures(list, request, Tex::Sheet).into_iter().filter_map(|(art, at)| Some((name(art)?, at))).collect()
+}
+
+/// The pins that were drawn, and after them the symbols in the window of one: symbol, colour and number.
+pub fn pins(list: &DrawList, request: &ArtRequest) -> Vec<(String, String, u8)> {
+    let one = |art: &Art| match art {
+        Art::Pin { symbol, css, number, .. } => Some((symbol.clone(), css.clone(), *number)),
+        _ => None,
+    };
+    pictures(list, request, Tex::Pins).into_iter().filter_map(|(art, _)| one(art)).collect()
 }
 
 fn pictures<'a>(list: &DrawList, request: &'a ArtRequest, tex: Tex) -> Vec<(&'a Art, [f32; 2])> {

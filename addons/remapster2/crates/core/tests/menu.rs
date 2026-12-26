@@ -70,7 +70,7 @@ impl Player {
         self.after(Action::OpenMenu(at));
         assert!(self.is_open());
         let all: Vec<_> = self.hits.choices.iter().map(|b| b.does).collect();
-        let (own, always) = all.split_at(all.len() - 9);
+        let (own, always) = all.split_at(all.len() - 10);
         (own.to_vec(), always.to_vec())
     }
 
@@ -119,7 +119,7 @@ fn each_thing_has_its_own_entries_and_the_switches_are_always_there() {
         Layer::ALL.into_iter().map(layer).chain([Action::ToggleRotate, Action::ToggleLock, Action::Settings]).collect();
     let (own, rest) = p.click(EMPTY);
     assert_eq!(rest, always);
-    let [Action::CentreOn(at), Action::Copy(cell)] = own[..] else { panic!("{own:?}") };
+    let [Action::AddPin(_), Action::CentreOn(at), Action::Copy(cell)] = own[..] else { panic!("{own:?}") };
     assert!((0..2).all(|i| (at[i] - EMPTY[i]).abs() < 0.5), "{at:?}");
     assert_eq!(cell.to_string(), "(F-6)");
     for (thing, own) in [
@@ -134,7 +134,7 @@ fn each_thing_has_its_own_entries_and_the_switches_are_always_there() {
     }
     // Outside the grid there is no position to copy.
     let beside = p.click([-60.0, 200.0]).0;
-    assert!(matches!(beside[..], [Action::CentreOn(_)]), "{beside:?}");
+    assert!(matches!(beside[..], [Action::AddPin(_), Action::CentreOn(_)]), "{beside:?}");
     // The strip with the numbers is no place of the map.
     let at = p.screen([14.0, 200.0]);
     assert!(!p.after(Action::CloseMenu).after(Action::OpenMenu(at)).is_open());
@@ -147,10 +147,10 @@ fn a_switch_that_is_on_has_a_check() {
         p.click(EMPTY);
         p.icons().iter().filter(|name| *name == "check").count()
     };
-    // Five layers and the minimap's two.
-    assert_eq!(checks(&mut p), 7);
+    // Six layers and the minimap's two.
+    assert_eq!(checks(&mut p), 8);
     p.after(layer(Layer::Shops)).after(Action::ToggleLock);
-    assert_eq!(checks(&mut p), 5);
+    assert_eq!(checks(&mut p), 6);
 }
 
 #[test]
@@ -165,7 +165,7 @@ fn a_name_can_be_watched_only_at_a_dot_that_shows() {
     p.meet("Rabbit", 3, Kind::Npc, [222.0, 260.0]);
     assert_eq!(p.click([222.5, 260.0]).0, [watch("Rabbit", true)]);
     assert_eq!(p.click(at).0, [watch("Mighty Rarab", true)]);
-    let is_map = |own: Vec<Action>| matches!(own[..], [Action::CentreOn(_), Action::Copy(_)]);
+    let is_map = |own: Vec<Action>| matches!(own[..], [Action::AddPin(_), Action::CentreOn(_), Action::Copy(_)]);
     // Beside it, with its layer off, on another floor, on the map of another zone, and when it is gone.
     assert!(is_map(p.click([212.0, 260.0]).0));
     p.after(layer(Layer::Monsters)).after(layer(Layer::Npcs));
@@ -203,8 +203,8 @@ fn a_choice_does_what_it_says_and_closes_the_menu() {
     // Copying changes nothing here.
     p.after(Action::Back).wait();
     let before = p.g.list.vertices.clone();
-    p.click(EMPTY);
-    let copy = p.hits.choices[1].does;
+    p.click([330.0, 320.0]);
+    let copy = p.hits.choices[2].does;
     assert!(matches!(copy, Action::Copy(_)));
     p.after(copy).frame();
     assert!(p.g.list.vertices == before);
@@ -265,7 +265,7 @@ fn nobody_has_a_name_on_a_map_that_is_not_drawn_yet() {
     for n in -40..=40 {
         // The player is in the middle, and the monster with them.
         p.after(Action::OpenMenu([middle[0] + 4.0 * n as f32, middle[1]]));
-        assert!(p.is_open() && matches!(p.hits.choices[0].does, Action::CentreOn(_)), "{:?}", p.hits.choices);
+        assert!(p.is_open() && matches!(p.hits.choices[0].does, Action::AddPin(_)), "{:?}", p.hits.choices);
         p.after(Action::CloseMenu);
     }
 }

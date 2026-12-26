@@ -24,6 +24,8 @@ pub enum Tex {
     Sheet,
     /// The names on the full map, and what goes with them.
     Labels,
+    /// The symbols of the pins that show, and what lies around the letters of their names.
+    Pins,
     /// The shape of a map view: white, premultiplied, so its alpha cuts the map.
     Mask,
     /// The border around a map view.

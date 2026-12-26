@@ -5,6 +5,7 @@
 //! game's drawing thread, behind `Core`.
 #![forbid(unsafe_code)]
 
+mod board;
 mod dots;
 pub mod draw;
 mod edit;
@@ -20,6 +21,8 @@ pub mod packets;
 mod paint;
 mod panel;
 mod paper;
+mod pin_window;
+pub mod pins;
 pub mod places;
 pub mod read;
 mod ruler;
@@ -35,11 +38,12 @@ mod window;
 pub mod work;
 mod zones;
 
+use board::{Board, Shown};
 use dots::{Dots, Scene};
 use draw::{DrawList, Rect, Tex, Upload, WHITE};
 use edit::Edit;
 use full::{Full, Pointer};
-use input::{Button, Hits};
+use input::{Button, Hits, Typed};
 use layout::{Drawn, Layout};
 use marks::Marks;
 use menu::{Menu, Thing};
@@ -48,12 +52,14 @@ use packets::Order;
 use paint::{Paint, quad};
 use panel::{Panel, widget_name, written};
 use paper::Paper;
+use pin_window::{After, Around, Field};
+use pins::Pin;
 use places::{Places, SIZES, Shape, Widget, ZONE_KINDS};
 use scan::{Heard, Ready, Scan, Sight, Tip};
 use settings::Settings;
 use sheet::{Icon, Pictures, Sheet, faint, weather_name};
 use skin::{Skin, Tint, Word};
-use state::{Action, Cell, Crowd, Name, Snapshot};
+use state::{Action, Cell, Crowd, Hold, Layer, Name, Snapshot};
 use std::{collections::BTreeSet, sync::Arc};
 use tiles::{Look, Reach, Tiles};
 use view::{View, Zoom};
@@ -114,9 +120,11 @@ pub struct Core {
     menu_open: bool,
     visible: bool,
     number: u32,
+    target: Option<u16>,
     dots: Dots,
     marks: Marks,
     scan: Scan,
+    pins: Board,
     /// Of the last snapshot: the game would open its own widescan here.
     can_scan: bool,
 
@@ -184,6 +192,8 @@ impl Core {
                 self.tiles.done(key, pixels);
             }
             Done::Labels { version, sheet, places } => self.names.drawn(version, sheet, places),
+            Done::PinArt { version, sheet, places } => self.pins.drawn(version, sheet, places),
+            Done::Pins { pins, applied, good } => self.pins.read(pins, &applied, good),
             Done::Data(map, data) => self.names.data(map, data),
             Done::NoMap(map) => {
                 self.broken.insert(map);
@@ -233,6 +243,7 @@ impl Core {
             self.edit = None;
         }
         self.files = Some(files);
+        self.pins.draw_again(false);
         self.put_together();
         if first {
             self.ask_for_art(true);
@@ -324,13 +335,19 @@ impl Core {
 
     pub fn act(&mut self, action: Action) {
         let in_front = self.full_visible();
-        // Whatever somebody asks for closes the menu.
+        // Whatever somebody asks for closes the menu, and the name of a pin is as it was typed. The wheel changes nothing there.
         let menu = self.menu.take();
+        if !matches!(action, Action::PinName | Action::ZoomAt { .. })
+            && let Some(window) = &mut self.pins.window
+        {
+            window.field = None;
+        }
         match action {
             Action::OpenMenu(at) => self.menu = self.menu_at(at),
             Action::CloseMenu | Action::Copy(_) | Action::Nothing => {}
             Action::Escape if menu.is_some() => {}
             Action::Escape if self.edit.is_some() => self.edit = None,
+            Action::Escape if self.pins.window.is_some() => self.pins.window = None,
             Action::Escape if self.panel.is_some() => self.panel = None,
             Action::Escape if !self.full.pinned() => self.full.close(),
             Action::Escape => {}
@@ -394,7 +411,7 @@ impl Core {
             Action::Settings => {
                 let open = self.panel.is_none() && self.can_show();
                 (self.panel, self.panel_free) = (open.then(Panel::default), false);
-                self.edit = None;
+                (self.edit, self.pins.window) = (None, None);
             }
             Action::Edit => {
                 let begins = self.edit.is_none() && self.can_show() && self.known();
@@ -421,6 +438,7 @@ impl Core {
             // Nothing opens for later while everything hides.
             Action::ToggleFull if self.can_show() => {
                 (self.edit, self.panel) = (None, None);
+                self.pins.window = None;
                 self.full.toggle();
             }
             Action::ToggleFull => {}
@@ -430,11 +448,16 @@ impl Core {
             Action::Back => self.full.back(),
             Action::Go(map) => self.full.go(Some(map).filter(|m| self.can_draw(*m)), self.home()),
             Action::GoZone(zone) => self.full.go(self.first_map(zone), self.home()),
-            Action::ToggleLayer(view, layer) => self.change(|own, now| {
-                let mut shown = [now.layers.minimap, now.layers.full][view as usize];
-                shown.toggle(layer);
-                own.layers[view as usize] = Some(shown);
-            }),
+            Action::ToggleLayer(view, layer) => {
+                self.change(|own, now| {
+                    let mut shown = [now.layers.minimap, now.layers.full][view as usize];
+                    shown.toggle(layer);
+                    own.layers[view as usize] = Some(shown);
+                });
+                if layer == Layer::Pins && view == state::ViewKind::Full {
+                    self.pins.window = None; // of a pin that nobody sees
+                }
+            }
             Action::Watch(name, on) => {
                 self.dots.watch(name, on);
                 let names = self.dots.watched().to_vec();
@@ -453,6 +476,44 @@ impl Core {
             Action::Track(index) if in_front => self.scan.click(self.clock, index),
             Action::Ring(index) if in_front => self.dots.ring(index),
             Action::Scan | Action::Track(_) | Action::Ring(_) => {}
+            Action::AddPin(units) => {
+                if let Some((id, map)) = self.shown_map()
+                    && let Some(at) = Pin::place(map.world(units))
+                {
+                    self.panel = None;
+                    self.pins.add(id, at);
+                    self.show_pins();
+                }
+            }
+            Action::EditPin(pin) => {
+                self.panel = None;
+                self.pins.edit(pin);
+            }
+            Action::DeletePin(pin) => self.pins.delete(pin),
+            Action::PinSymbol(symbol) => self.pins.change(|pin| pin.look.symbol = symbol),
+            Action::PinColour(colour) => self.pins.change(|pin| pin.look.colour = colour),
+            Action::PinNumber(number) => self.pins.change(|pin| pin.look.number = number.min(9)),
+            Action::PinName => {
+                if let Some(name) = self.edited().map(|pin| pin.name.clone())
+                    && let Some(window) = &mut self.pins.window
+                {
+                    // A click into the text while it is typed moves the caret and nothing else.
+                    match &mut window.field {
+                        Some(field) => field.click(),
+                        None => window.field = Some(Field::new(&name)),
+                    }
+                }
+            }
+            Action::PinDone => self.pins.window = None,
+            Action::Hold(Hold::Pin, at) => {
+                let place = self.shown_map().and_then(|(_, map)| map.place(self.edited()?.world()));
+                if let (Some((_, view)), Some(place)) = (self.full.shown(), place)
+                    && let Some(window) = &mut self.pins.window
+                {
+                    let units = view.units(at);
+                    window.held = Some((self.number, [place[0] - units[0], place[1] - units[1]]));
+                }
+            }
             Action::Hold(hold, at) => {
                 if let (Some(edit), Some(layout)) = (&mut self.edit, &self.layout) {
                     edit.hold(hold, at, layout, self.number);
@@ -461,13 +522,82 @@ impl Core {
                 }
             }
             Action::Drop(at) => {
-                if self.edit.is_some() {
+                if self.pins.window.as_ref().is_some_and(|w| w.held.is_some()) {
+                    self.drag_pin(at, None);
+                    self.pins.window.iter_mut().for_each(|w| w.held = None);
+                } else if self.edit.is_some() {
                     self.drag(at, None);
                     self.edit.iter_mut().for_each(Edit::drop);
                 } else if let Some(window) = &self.window {
                     self.full.drop(at, window);
                 }
             }
+        }
+    }
+
+    /// The map that the full map shows.
+    fn shown_map(&self) -> Option<(MapId, &pack::Map)> {
+        let (id, _) = self.full.shown().filter(|_| self.full_visible())?;
+        Some((id, self.index.zones.get(&id.zone)?.maps.get(&id.map)?))
+    }
+
+    /// The pin whose window is open.
+    fn edited(&self) -> Option<&Pin> {
+        self.pins.get(self.pins.window.as_ref()?.pin)
+    }
+
+    /// Somebody who adds a pin wants to see it.
+    fn show_pins(&mut self) {
+        if !self.places.layers.full.has(Layer::Pins) {
+            self.change(|own, now| {
+                let mut shown = now.layers.full;
+                shown.toggle(Layer::Pins);
+                own.layers[1] = Some(shown);
+            });
+        }
+    }
+
+    /// The mouse is here while a pin is held.
+    fn drag_pin(&mut self, at: [f32; 2], number: Option<u32>) {
+        let held = self.pins.window.as_ref().and_then(|w| w.held).filter(|(before, _)| number != Some(*before));
+        if let Some((_, off)) = held
+            && let Some((_, view)) = self.full.shown()
+            && let Some((_, map)) = self.shown_map()
+        {
+            let (map, [u, v]) = (map.clone(), view.units(at));
+            self.pins.drag(&map, [u + off[0], v + off[1]]);
+        }
+    }
+
+    /// Whether a name is typed now, so that every key is for that.
+    pub fn types(&self) -> bool {
+        self.pins.window.as_ref().is_some_and(|w| w.field.is_some())
+    }
+
+    /// The keys cannot be kept from the game, so nobody types.
+    pub fn cannot_type(&mut self) {
+        self.pins.window.iter_mut().for_each(|w| w.field = None);
+    }
+
+    /// A key for the name.
+    pub fn typed(&mut self, typed: Typed) {
+        self.write(|field, clock| field.typed(typed, clock));
+    }
+
+    /// The text of the clipboard for it.
+    pub fn paste(&mut self, text: &str) {
+        self.write(|field, clock| field.paste(text, clock));
+    }
+
+    fn write(&mut self, write: impl FnOnce(&mut Field, f64) -> After) {
+        let Some(window) = &mut self.pins.window else { return };
+        let Some(field) = &mut window.field else { return };
+        let (after, name) = (write(field, self.clock), field.text());
+        if after == After::Done {
+            window.field = None;
+        }
+        if after != After::Same {
+            self.pins.change(|pin| pin.name = name);
         }
     }
 
@@ -527,13 +657,20 @@ impl Core {
 
         // The dots lie on top of the rest.
         let map = &self.index.zones.get(&id.zone)?.maps.get(&id.map)?;
-        let scene = Scene { view: &view, id, map, layers, target: None, height: 0.0 };
+        let scene = Scene { view: &view, id, map, layers, target: self.target, height: 0.0 };
         let dot = self.skin.sizes.dots * window.scale;
         let dot = self.dots.at(&scene, at, dot).filter(|_| self.map_drawn && self.home() == Some(id));
+        // What lies on top counts: the party and the target, then the pins, then the rest.
+        let pin =
+            self.pins.at(Shown { view: &view, id, map }, at).filter(|_| layers.has(Layer::Pins) && self.map_drawn);
+        let dot = dot.filter(|(.., ours)| *ours || pin.is_none());
         let found = self.names.labels.at(&view, window.map, at).filter(|_| self.map_drawn);
-        let (thing, title, over, place) = if let Some((name, watched, on)) = dot {
+        let (thing, title, over, place) = if let Some((name, watched, on, _)) = dot {
             let over = around(on, 2.0 * self.skin.sizes.dots * window.scale);
             (Thing::Dot(name, watched), name.text(), over, view.units(on))
+        } else if let Some((number, on)) = pin {
+            let title = self.pins.get(number).map(|pin| pin.name.clone()).unwrap_or_default();
+            (Thing::Pin(number), title, around(on, self.skin.sizes.pins * window.scale), view.units(on))
         } else if let Some(found) = found {
             let to = found.does.and_then(|does| match does {
                 Action::GoZone(zone) => self.first_map(zone),
@@ -548,7 +685,12 @@ impl Core {
         } else {
             (Thing::Map, String::new(), around(at, 0.0), view.units(at))
         };
-        let now = menu::Now { layers, turns: self.places.minimap.turns, locked: self.places.minimap.locked };
+        let pins = match (self.pins.good(), self.pins.has_room(id)) {
+            (false, _) => menu::Pins::Closed,
+            (true, false) => menu::Pins::Full,
+            (true, true) => menu::Pins::Room,
+        };
+        let now = menu::Now { layers, turns: self.places.minimap.turns, locked: self.places.minimap.locked, pins };
         Some(Menu::new(&self.places.menu, &now, id, thing, title, over, place))
     }
 
@@ -607,6 +749,7 @@ impl Core {
             self.menu = None;
             self.edit.iter_mut().for_each(Edit::drop);
             self.panel.iter_mut().for_each(Panel::forget);
+            self.pins.window.iter_mut().for_each(pin_window::PinWindow::forget);
             self.ask_for_art(true);
         }
         if std::mem::take(&mut self.lost) {
@@ -630,9 +773,11 @@ impl Core {
                 self.skin = skin;
                 self.lay_out();
                 self.names.draw_again();
+                self.pins.draw_again(false);
             }
         }
         self.names.upload(&mut list.uploads, self.places.layers.full);
+        self.pins.upload(&mut list.uploads);
         self.paper.upload(&mut list.uploads);
 
         if !now.me.is_empty() {
@@ -640,6 +785,7 @@ impl Core {
         }
         let now = &Snapshot { visible: now.visible && self.known(), ..*now };
         (self.visible, self.menu_open, self.number) = (now.visible, now.menu_open, now.number);
+        self.target = now.target;
         self.dots.after(passed, now);
         self.can_scan = now.can_scan;
         self.scan.after(self.clock, now.visible.then_some(now.zone));
@@ -652,7 +798,7 @@ impl Core {
         self.close_what_ended(now);
         self.hits.opens = self.places.full.open;
         // While a menu hides it, or before it opens, the key would change nothing that can be seen.
-        self.hits.toggles = self.can_show() && (!now.menu_open || self.full_visible());
+        self.hits.toggles = !self.types() && self.can_show() && (!now.menu_open || self.full_visible());
         if self.full_visible() {
             self.full_map(passed, now, list);
         } else {
@@ -679,6 +825,8 @@ impl Core {
         if !shows || game_menu || self.menu.as_ref().is_some_and(|m| m.map.is_some() != full) {
             self.menu = None;
         }
+        // The window of a pin is on the full map, and what the game asks for comes before it.
+        self.pins.window.take_if(|_| !full || now.menu_open);
         // The command for them is typed in a menu of the game, too.
         if let Some(edit) = &mut self.edit {
             edit.free |= !now.menu_open;
@@ -799,6 +947,8 @@ impl Core {
         }
         draw_tiles(list, clip, &self.tiles, &view, Some(mask));
         let layers = self.places.layers.minimap;
+        let files = self.files.as_ref().map_or(0, |f| f.pictures);
+        self.pins.want(layers.has(Layer::Pins).then_some((id, false)), &self.skin, layout.scale, files);
         let dot = self.skin.sizes.dots * layout.scale;
         let scene = Scene { view: &view, id, map, layers, target: now.target, height: now.at.height };
         let holds = |at| layout.holds(at, dot / 2.0);
@@ -815,7 +965,12 @@ impl Core {
         }
         self.marks.draw(&mut picture, &view, id, layers, |at, half| layout.holds(at, half));
         self.scan.draw_found(&mut picture, &sight, holds, None, None);
-        self.dots.draw(&mut picture, &scene, holds);
+        self.dots.draw(&mut picture, &scene, false, holds);
+        if layers.has(Layer::Pins) {
+            let shown = Shown { view: &view, id, map };
+            self.pins.draw(picture.list, layout.screen, shown, |at, half| layout.holds(at, half));
+        }
+        self.dots.draw(&mut picture, &scene, true, holds);
         picture.icon(Icon::Arrow, view.middle, arrow, WHITE);
         let paint = Paint { tex: Tex::Frame, part: whole, color: WHITE, mask: None };
         quad(picture.list, layout.screen, frame.corners(), paint);
@@ -877,8 +1032,17 @@ impl Core {
         // Another map took the place of the one that it was opened on.
         self.menu.take_if(|menu| shown.is_none_or(|(id, _)| Some(id) != menu.map));
         // While it is open nothing but the menu can be clicked.
-        let mouse =
-            now.mouse.filter(|at| self.menu.is_none() && !self.panel.as_ref().is_some_and(|panel| panel.has(*at)));
+        if self.edited().map(|pin| pin.map) != shown.map(|(id, _)| id) {
+            self.pins.window = None;
+        }
+        if let Some(at) = now.mouse {
+            self.drag_pin(at, Some(now.number));
+        }
+        let on_window = |at: &[f32; 2]| {
+            self.panel.as_ref().is_some_and(|panel| panel.has(*at))
+                || self.pins.window.as_ref().is_some_and(|w| w.has(*at))
+        };
+        let mouse = now.mouse.filter(|at| self.menu.is_none() && !on_window(at));
 
         let subject = shown.map_or((now.zone, None), |(id, _)| (id.zone, Some(id.map)));
         let on_paper = self.paper_of(subject.0);
@@ -890,6 +1054,10 @@ impl Core {
             None => self.tiles.stop(),
         }
         let layers = self.places.layers.full;
+        let with_pins = layers.has(Layer::Pins);
+        let files = self.files.as_ref().map_or(0, |f| f.pictures);
+        let wanted = shown.as_ref().map(|(id, _)| (*id, true)).filter(|_| with_pins);
+        self.pins.want(wanted, &self.skin, window.scale, files);
         self.names.labels.show(layers);
         self.map_drawn = false;
         let Some(sheet) = &self.sheet else { return };
@@ -921,14 +1089,24 @@ impl Core {
             let sight = Sight { scene: &scene, dots, clock: self.clock, half: dot / 2.0, here: here_too, ends };
             let (range, width) = (self.skin.colour(Tint::Scan).premultiplied(), RANGE_LINE * window.scale);
             self.scan.draw_range(&mut picture, &sight, range, width, None);
-            on_map = mouse.filter(|m| !self.full.holding() && window.open_map(*m, view));
+            let held = self.full.holding() || self.pins.window.as_ref().is_some_and(|w| w.held.is_some());
+            on_map = mouse.filter(|m| !held && window.open_map(*m, view));
             self.names.labels.draw(list, view, window.map, on_map, &mut self.hits.buttons);
             window.cut(&mut self.hits.buttons, view);
             let mut picture = Pictures { list, clip: window.map, sheet };
             let (near, buttons) = (|at| window.near_map(at), &mut self.hits.buttons);
             let found = self.scan.draw_found(&mut picture, &sight, near, on_map, Some(&mut *buttons));
             if here_too {
-                self.dots.draw(&mut picture, &scene, near);
+                self.dots.draw(&mut picture, &scene, false, near);
+            }
+            if with_pins {
+                let on = Shown { view, id: *id, map };
+                self.pins.place_names(&self.names.labels, &picture, on, &self.skin, window.scale);
+                self.pins.draw_names(picture.list, window.map, sheet, on, &self.look, window.scale);
+                self.pins.draw(picture.list, window.map, on, |at, _| window.near_map(at));
+            }
+            if here_too {
+                self.dots.draw(&mut picture, &scene, true, near);
             }
             let tracked = self.scan.draw_tracked(&mut picture, &sight, near, on_map, Some(&mut *buttons), None);
             // The nearer one, as with a click.
@@ -957,16 +1135,50 @@ impl Core {
             scan: self.ready(),
         };
         window.draw(list, sheet, &content, &mut self.hits);
+        let pins = shown.as_ref().filter(|_| with_pins && self.map_drawn);
+        let pins = pins.and_then(|(id, view)| Some(Shown { view, id: *id, map: of(*id)? }));
         if let (Some((_, view)), Some(mouse)) = (&shown, on_map) {
-            match tip {
-                Some(tip) => {
-                    say_who(&mut Pictures { list, clip: window.map, sheet }, &self.skin, window.scale, dot, tip)
+            let mut p = Pictures { list, clip: window.map, sheet };
+            let pin = pins.filter(|_| tip.is_none()).and_then(|on| self.pins.at(on, mouse).zip(Some(on)));
+            match (tip, pin) {
+                (Some(tip), _) => say_who(&mut p, &self.skin, window.scale, dot, tip),
+                (None, Some((_, on))) => {
+                    if let Some((name, at)) = self.pins.tip(on, mouse) {
+                        let (half, width) = (self.skin.sizes.pins * window.scale / 2.0, p.written(name));
+                        let start = say_box(&mut p, &self.skin, window.scale, half, at, width);
+                        p.write(name, start, WHITE);
+                    }
                 }
-                None => self.names.labels.draw_tip(list, view, window.map, mouse),
+                (None, None) => self.names.labels.draw_tip(list, view, window.map, mouse),
             }
         }
         let (start, clip) = window.title();
         self.names.draw(list, subject, start, clip, [window.scale, window.second()]);
+        // Out of the way of the pins that it has to look at.
+        let mut edited = self.pins.window.take();
+        if let (Some(on), Some(edited)) = (pins, &mut edited)
+            && let Some(pin) = self.pins.get(edited.pin)
+            && let Some(at) = on.map.place(pin.world())
+        {
+            let side = self.skin.sizes.pins * window.scale;
+            let [x, y] = on.view.place(at);
+            let over = Rect { x: x - side / 2.0, y: y - side / 2.0, w: side, h: side };
+            // It can be dragged wherever it shows, whatever lies under it.
+            if window.open_map([x, y], on.view) {
+                let seen = over.and(window.map);
+                self.hits.buttons.retain(|b| {
+                    let both = rect(b.area).and(seen);
+                    !matches!(b.does, Action::Go(_) | Action::GoZone(_) | Action::Track(_) | Action::Ring(_))
+                        || both.w * both.h == 0.0
+                });
+                self.hits.holds.push((Hold::Pin, window::area(seen)));
+            }
+            let mouse = now.mouse.filter(|_| self.menu.is_none() && !self.full.holding() && edited.held.is_none());
+            let around = Around { scale: window.scale, within: window.map, over, mouse, clock: self.clock };
+            let mut picture = Pictures { list, clip: window.all, sheet };
+            edited.draw(&mut picture, &self.pins, pin, &self.skin, &around, &mut self.hits);
+        }
+        self.pins.window = edited;
         if let Some(menu) = &self.menu {
             let mut picture = Pictures { list, clip: window.all, sheet };
             menu.draw(&mut picture, &self.skin, window.scale, window.all, now.mouse, &mut self.hits);
@@ -979,6 +1191,8 @@ impl Core {
         let data = self.names.missing().filter(|_| self.visible);
         if told.art.version == self.art.version
             && told.labels.version == self.names.request.version
+            && told.pin_art.version == self.pins.request.version
+            && Arc::ptr_eq(&told.pins, self.pins.changes())
             && told.paper == self.paper.request
             && told.data == data
             && told.map == map
@@ -992,6 +1206,8 @@ impl Core {
         self.told = Wanted {
             art: self.art.clone(),
             labels: self.names.request.clone(),
+            pin_art: self.pins.request.clone(),
+            pins: self.pins.changes().clone(),
             paper: self.paper.request,
             map,
             me: self.me,
@@ -1022,6 +1238,7 @@ impl Core {
             (self.sheet, self.next_sheet, self.drawn) = (None, None, [None; 2]);
             self.art_uploads.clear();
             self.names.forget();
+            self.pins.draw_again(true);
             self.skin = files.skin.clone();
             self.find_places();
         }
@@ -1055,20 +1272,25 @@ fn say_who(p: &mut Pictures, skin: &Skin, scale: f32, dot: f32, tip: Tip) {
     if all <= 0.0 {
         return;
     }
-    let half = [all / 2.0 + 11.0 * scale, 15.0 * scale].map(f32::round);
-    let away = dot + half[1];
-    let (clip, edge) = (p.clip, half[0] + 4.0 * scale);
-    let x = tip.at[0].min(clip.x + clip.w - edge).max(clip.x + edge);
-    let y = tip.at[1] + if tip.at[1] - away - half[1] > clip.y { -away } else { away };
-    let [x, y] = [x, y].map(f32::round);
-    p.stretch(Icon::Tip, Rect { x: x - half[0], y: y - half[1], w: 2.0 * half[0], h: 2.0 * half[1] }, false, WHITE);
-    let (start, base, quiet) = (x - all / 2.0, y + skin.text.size.menu * scale * 0.35, faint(WHITE, 0.8));
+    let ([start, base], quiet) = (say_box(p, skin, scale, dot, tip.at, all), faint(WHITE, 0.8));
     p.write(name, [start, base], WHITE);
     if !level.is_empty() {
         let start = start + named + gap(name, level);
         p.entry(Word::Level, [start, base], quiet);
         p.write(level, [start + word, base], quiet);
     }
+}
+
+/// The box for a text this wide, above something at `at` whose edge is `from` there. Returns where the text starts.
+fn say_box(p: &mut Pictures, skin: &Skin, scale: f32, from: f32, at: [f32; 2], width: f32) -> [f32; 2] {
+    let half = [width / 2.0 + 11.0 * scale, 15.0 * scale].map(f32::round);
+    let away = from + half[1];
+    let (clip, edge) = (p.clip, half[0] + 4.0 * scale);
+    let x = at[0].min(clip.x + clip.w - edge).max(clip.x + edge);
+    let y = at[1] + if at[1] - away - half[1] > clip.y { -away } else { away };
+    let [x, y] = [x, y].map(f32::round);
+    p.stretch(Icon::Tip, Rect { x: x - half[0], y: y - half[1], w: 2.0 * half[0], h: 2.0 * half[1] }, false, WHITE);
+    [x - width / 2.0, y + skin.text.size.menu * scale * 0.35]
 }
 
 fn look(map: MapId, paper: bool, view: &View, reach: Reach) -> Look {

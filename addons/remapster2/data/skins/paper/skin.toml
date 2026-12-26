@@ -45,6 +45,11 @@ ice = "#cfe0d8"
 lightning = "#c48fb4"
 light = "#fbeeb4"
 dark = "#9a869e"
+# The four colours that a pin can have. In a picture whose name begins with pin-, fill-pin and stroke-pin are the one that was chosen.
+pin-red = "#cf3527"
+pin-green = "#4f9a3a"
+pin-blue = "#2f78c4"
+pin-purple = "#8a4bb5"
 
 # All writing besides the names on the maps.
 [text]
@@ -68,6 +73,7 @@ north = 30
 markers = 20            # the ways out, and a marker whose picture is an SVG; a PNG has its own size
 dots = 11
 weather = 30
+pins = 32               # the symbols that players put on the maps
 handles = 22            # what you pull in the edit mode
 # These go with another size: 2 is twice as large.
 party = 1.2             # the dot of somebody in your party, by the size of the other dots
@@ -170,6 +176,7 @@ npcs = "NPCs"
 monsters = "Monsters"
 players = "Other players"
 party = "Party and alliance"
+pins = "Pins"
 on-minimap = "On the minimap"
 # The full map.
 back = "Back"
@@ -195,6 +202,22 @@ watch = "Watch this name"
 unwatch = "Stop watching"
 rotate = "Minimap turns with you"
 lock = "Minimap is locked"
+# The pins.
+add-pin = "Add a pin"
+edit-pin = "Edit the pin"
+delete-pin = "Delete the pin"
+no-room = "No room for more pins"
+no-pins = "The file of the pins has a mistake"
+number = "Number"
+name = "Name"
+# What the game says of a monster when you check it.
+easy-prey = "Easy prey"
+decent-challenge = "Decent challenge"
+even-match = "Even match"
+tough = "Tough"
+very-tough = "Very tough"
+incredibly-tough = "Incredibly tough"
+impossible-to-gauge = "Impossible to gauge"
 # The settings.
 settings = "Settings"
 skin = "Skin"

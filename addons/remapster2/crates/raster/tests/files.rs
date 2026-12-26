@@ -322,6 +322,23 @@ fn settings_are_written_merged_and_reset() {
     assert!(here.read(OWN).unwrap().contains("333"));
 }
 
+/// The pins are the player's work, and no setting.
+#[test]
+fn no_reset_touches_the_pins() {
+    let here = Here::new("pins");
+    let mut run = here.start();
+    run.go();
+    run.keep(0, |k| (k.own.size, k.shared.fades) = (Some(200.0), Some(true)));
+    let text = "# mine\npins = [ { zone = 245, map = 0, at = [1, 2], symbol = \"circle\" } ]\n";
+    here.write("settings/pins.toml", text);
+    run.go();
+    run.keep(1, |k| k.own = Settings::default());
+    run.keep(1, |k| k.shared = Settings::default());
+    run.go();
+    run.worker.finish(&run.wanted);
+    assert_eq!(here.read("settings/pins.toml").as_deref(), Some(text));
+}
+
 /// Such as one that another program holds.
 #[cfg(unix)]
 #[test]

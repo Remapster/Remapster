@@ -1,5 +1,13 @@
 //! What the core asks of the tile thread, and what comes back. The thread does everything slow: files, unpacking, drawing.
-use crate::{draw::Pixels, pack, places::Places, settings::Settings, skin::Skin, state::Name};
+use crate::{
+    draw::Pixels,
+    pack,
+    pins::{Change, Pin},
+    places::Places,
+    settings::Settings,
+    skin::Skin,
+    state::Name,
+};
 use std::sync::Arc;
 
 /// A tile is 512 pixels: 510 of the map and a border of one pixel, which shows the map's next pixel, so that filtering never
@@ -35,6 +43,9 @@ pub enum Art {
     Marker { name: String, size: u32, whole: bool },
     /// One line of text, `size` pixels high (font size). `style` is SVG attributes, such as `font-weight="600"`.
     Text { text: String, size: f32, style: String },
+    /// The symbol of a pin, `size` pixels wide and high. `css`: the rules for its colour. With a number, which is one of the
+    /// pictures `pin-number-1` to `pin-number-9`, it is cut away around that.
+    Pin { symbol: String, css: String, number: u8, size: u32 },
 }
 
 /// Everything drawn at screen size besides tiles. A new one when the size or the look changes, or when its textures are lost;
@@ -113,6 +124,11 @@ pub struct Wanted {
     /// The names of the map that the full map shows; also drawn on a sheet. Its mask and frame are empty. Version 0 asks for
     /// nothing.
     pub labels: Arc<ArtRequest>,
+    /// The pictures of the pins, as with `labels`.
+    pub pin_art: Arc<ArtRequest>,
+    /// What the player did with the pins, in its order, and is not known to be in the file. The same number with something else is the
+    /// same change grown larger.
+    pub pins: Arc<Vec<Change>>,
     pub paper: PaperRequest,
     /// Find out whether this map can be drawn. `None`: none needed.
     pub map: Option<MapId>,
@@ -163,6 +179,19 @@ pub enum Done {
         version: u32,
         sheet: Pixels,
         places: Vec<Place>,
+    },
+    PinArt {
+        version: u32,
+        sheet: Pixels,
+        places: Vec<Place>,
+    },
+    /// All pins that the file has, at the start and whenever that changed, and which changes are among them: their number and what
+    /// they made of the pin.
+    Pins {
+        pins: Vec<Pin>,
+        applied: Vec<(u32, Option<Pin>)>,
+        /// The file can be read, or there is none yet. If not, `pins` are the last ones that were read, and nothing can be written.
+        good: bool,
     },
     /// One of the four tiles of level 1 of an empty map: the two above from the left, then those below. Never sent when the file
     /// is missing or damaged: then all paper is flat.

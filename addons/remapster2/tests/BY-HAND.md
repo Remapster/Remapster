@@ -15,10 +15,12 @@ The rest was tested under Wine. The first four need a real computer, the fifth t
 | Alt+M, drag, wheel, a click on an exit, a right click, Escape. | The full map opens, moves, zooms, shows the map behind the exit, opens a menu, and closes the menu first and then the map. The camera does not turn meanwhile and works right afterwards. |
 | Zoom the full map in and out and drag it into each corner. Copy the position of a few places with a right click. | The letters and numbers at its edges stay in sight, go with their cells and never jump. They say the same as the copied position. |
 | Go from a town to an [S] zone and to Dynamis, with the full map open just before and right after. Then turn "Old paper" off and on in the settings. | The paper and the colours beside the map change with the zone. No edge shows where the map ends, and nothing stalls. |
+| Add a pin by a right click on the full map. Choose another symbol, colour and number, click into the field and type a name with your own keyboard: capitals, accents, @. Paste one with Ctrl+V. Press Alt+Tab twice. With Num Lock off, walk with the number pad while you click into the field. While you type, press keys that you have bound, and the ones that you walk with. | The name is as you typed it. The game does nothing, no bind fires, and you walk on until you let go. After Enter, Escape, "Done" or a click beside the field every key works again. Note each letter that does not come. |
+| Hold a key to walk, click into the name field, and let go. Alt+Tab out while you type, and back. Zone while the field is open. | No key stays stuck. |
 | Alt+Tab out and back, ten times. Once with the full map open, once with a mouse button held. | The game and the map are as before. No key or button stays stuck. |
 | Lock Windows (Win+L) and come back. Let the screen go to sleep once. | The same. |
 | If the game runs in a window: change its size, move it to another screen, one with other scaling if you have it. | Clicks still land on the buttons. The map is not stretched more than the game itself. |
-| Start two clients, both with the map. | Both work. Settings of one character do not show on the other. |
+| Start two clients, both with the map. | Both work. Settings of one character do not show on the other. A pin that one adds shows on the other within a few seconds, and none is lost when both add some. |
 | Play for an evening. `rmap stats` at the start, every hour and at the end. | "The game uses" does not grow hour after hour in the same places. "The largest free piece" stays above 200 MB. The number of handles stays about the same. |
 | Install a second time over the first. | Your settings are as before. |
 

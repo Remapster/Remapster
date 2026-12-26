@@ -1,7 +1,7 @@
 //! What a player changed: only what differs from the layout. One file is for all characters and one for each of them, and the
 //! second goes over the first.
 use crate::{
-    places::{self, EDGES, Edge, FAR, Place, Places, SHAPES, SIZES, Shape, Spot, Widget, ZONE_KINDS, ZOOMS},
+    places::{self, EDGES, Edge, FAR, NO_PINS, Place, Places, SHAPES, SIZES, Shape, Spot, Widget, ZONE_KINDS, ZOOMS},
     read::{Mistake, Reader, find, listed},
     state::{Chord, Layer, Layers, Name},
 };
@@ -260,8 +260,9 @@ impl Settings {
         section(&mut out, "zoom", &mut lines);
         for (key, layers) in ["minimap", "full"].into_iter().zip(self.layers) {
             lines.extend(layers.map(|layers| {
-                let on = Layer::ALL.into_iter().filter(|l| layers.has(*l)).map(|l| format!("\"{}\"", l.name()));
-                format!("{key} = [{}]", on.collect::<Vec<_>>().join(", "))
+                let on = Layer::ALL.into_iter().filter(|l| layers.has(*l)).map(Layer::name);
+                let all = on.chain((!layers.has(Layer::Pins)).then_some(NO_PINS));
+                format!("{key} = [{}]", all.map(|name| format!("\"{name}\"")).collect::<Vec<_>>().join(", "))
             }));
         }
         section(&mut out, "layers", &mut lines);
@@ -318,7 +319,7 @@ fn names(value: &DeValue) -> Result<Vec<Name>, String> {
     all.iter().map(name).collect()
 }
 
-fn quoted(text: &str) -> String {
+pub fn quoted(text: &str) -> String {
     let mut out = String::from("\"");
     for c in text.chars().filter(|c| !c.is_control()) {
         if matches!(c, '"' | '\\') {

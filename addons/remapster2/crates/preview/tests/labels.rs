@@ -33,7 +33,7 @@ fn worker(maps: PathBuf) -> Worker {
 fn next(worker: &mut Worker, wanted: &Wanted) -> Option<Done> {
     loop {
         match worker.step(wanted, &mut Vec::new) {
-            Some(Done::Files(_)) => {}
+            Some(Done::Files(_) | Done::Pins { .. }) => {}
             Some(Done::Say(line) | Done::Log(line)) => panic!("{line}"),
             other => return other,
         }
@@ -153,6 +153,7 @@ fn check(labels: &Labels, request: &ArtRequest, sheet: &Pixels, places: &[Place]
     let solid: Vec<_> = (request.items.iter().zip(places))
         .filter(|(art, p)| match art {
             Art::Icon { name, .. } | Art::Marker { name, .. } => name != "label-line",
+            Art::Pin { .. } => false,
             Art::Text { style, .. } => !style.contains("stroke-paper") && p.w > 0,
         })
         .map(|(_, p)| (share(p), [p.w as f32 / sheet.w as f32, p.h as f32 / sheet.h as f32]))

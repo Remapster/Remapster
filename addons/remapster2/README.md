@@ -58,11 +58,11 @@ After a panic, or an error that it cannot go on with, the map turns itself off. 
 | | |
 |---|---|
 | Alt+M | opens and closes the full map |
-| Escape | closes the right-click menu; without one, the settings or the edit mode; without those, the full map, unless it is pinned |
+| Escape | ends the typing of a name and takes back what was typed; closes the right-click menu; without one, the window of a pin, the settings or the edit mode; without those, the full map, unless it is pinned |
 | right click on the full map | opens a menu for what is under the mouse |
 | the gamepad's back button, only on Ashita | the same as Escape |
 
-The game does not get a key that did something here. While you type in chat, all keys are the game's, and so they are while the map cannot show: in a cutscene, between zones, under an open menu and after `hide`. The layout has the key that opens the map, `open` in `[full]`.
+The game does not get a key that did something here, nor any key while you type the name of a pin. While you type in chat, all keys are the game's, and so they are while the map cannot show: in a cutscene, between zones, under an open menu and after `hide`. The layout has the key that opens the map, `open` in `[full]`.
 
 On Windower the addon binds these keys, as `//bind` does: Alt+M while the full map can open or close, Escape while it would close the menu or the map. If you have bound one of them yourself, your bind is replaced and is gone afterwards. Name another key in the layout to keep it.
 
@@ -77,7 +77,7 @@ On Windower the addon binds these keys, as `//bind` does: Alt+M while the full m
 | `paper` | the maps lie on old paper, or on a flat colour |
 | `lock` | the minimap lets clicks through to the game, or keeps them |
 | `top`, `under` | draws the minimap over the game's interface or under it |
-| `layer monsters` | shows or hides one of `travel`, `shops`, `npcs`, `monsters`, `players` and `party`: in the full map while it is open, else in the minimap |
+| `layer monsters` | shows or hides one of `travel`, `shops`, `npcs`, `monsters`, `players`, `party` and `pins`: in the full map while it is open, else in the minimap |
 | `watch Leaping Lizzy` | puts a ring around the dots with that name, in capitals or not, with quotes or without |
 | `unwatch Leaping Lizzy`, `unwatch` | takes it away from that name, or from all of them |
 | `show`, `hide` | turns the map on and off |
@@ -85,7 +85,7 @@ On Windower the addon binds these keys, as `//bind` does: Alt+M while the full m
 | `edit` | begins the edit mode, or ends it: drag the minimap or a button, pull a corner to resize |
 | `skin paper`, `layout default` | uses another skin or layout |
 | `share` | makes your changes the start for all characters, except whom you watch |
-| `reset`, `reset all` | undoes your changes; with `all` also those for all characters. The old file is kept beside the new one |
+| `reset`, `reset all` | undoes your changes; with `all` also those for all characters. The old file is kept beside the new one. Pins are never touched |
 | `version` | the version and commit of the map, and the launcher |
 | `stats` | the time that the map takes on the game's drawing thread, and the memory and handles that the whole game uses. Counting the memory takes a few milliseconds |
 | `pad 9` | only on Ashita, see below |
@@ -152,11 +152,39 @@ Each zone has a theme, such as that of the [S] zones or of Dynamis ([SPEC 47](..
 
 `paper = false` in `[maps]` of the layout, "Old paper" in the settings and `rmap paper` turn it off. The colours of the theme stay.
 
+## Pins
+
+Players put them on the maps: a symbol in one of four colours, a number from 1 to 9 and a name. "Add a pin" is in the menu of a right click on an empty spot of the full map, "Edit the pin" and "Delete the pin" in that of a pin. The window of a pin has no "Cancel": the pin changes with every choice. While it is open, the pin can be dragged. The minimap shows pins and cannot change them.
+
+| | |
+|---|---|
+| over and under | A pin lies over markers and dots, and under you, the party, the alliance and your target. |
+| its name | Beside it, where there is room at that zoom, after the names of the map; the same rule places both (`Labels::room`). Else it shows under the mouse. The minimap has no names. |
+| how many | 200 on one map, 2000 on all of them. Then "Add a pin" is grey and says that there is no room. |
+| a name | At most 32 letters: those of the western and central European languages, U+0020 to U+017E, which the skin's fonts have. Others are left out when they are typed or pasted, such as Japanese ones. |
+
+**The file** is `pins.toml` in the players' folder, one for all characters. It is meant to be read and changed by hand:
+
+```toml
+pins = [
+    # Lower Jeuno
+    { zone = 245, map = 0, at = [-20.5, 13], symbol = "tough", colour = "red", number = 3, name = "Leaping Lizzy" },
+]
+```
+
+- **The place** is in the game's own coordinates, east and north in yalms, so a map that is drawn again does not move it. `symbol` is the name of the picture without `pin-`; `colour`, `number` and `name` can be left out.
+- **Two games at once:** nobody writes the pins that they have, only what they changed, onto the file as it is at that moment (`core/src/pins.rs`). Between reading and writing the file `pins.lock` is locked, for all games on the computer. When one deletes a pin that the other changes, it stays; when both change the same one, both versions stay.
+- **It is written** a second after a change, to a new file that replaces the old one. While it cannot be read, its last pins show and nothing can be changed. A file that is empty, or that is not UTF-8, counts as that. When it has a mistake, chat names the line, and what is right counts; before the next change it is copied to `pins with mistakes.toml`. `pins before.toml` is as the file was before the first change since the map was loaded. `reset` and updates touch none of them.
+- **The pictures** are `pin-*.svg` in the skin, with the numbers as paths. A symbol is cut out around its number when it is drawn (`raster/src/art.rs`). Only the combinations on the map that shows are made, on a texture of their own; without pins there is none.
+
+**While a name is typed** the game, the launcher and other addons get no key (`game/src/keys.rs`). No launcher can do that for us, so a hook takes the messages of the game's window, and two functions in DirectInput's table empty what is read from the keyboard. Both only work while the drawing thread says in each frame that somebody types. So the keys are the game's again when the window closes, in whatever way, and also when the map fails or is unloaded. Each press belongs to one side until its release: somebody who walks while they click into the field goes on walking. Text comes from Windows, with the player's keyboard layout, accents and AltGr; an input method such as the Japanese one does not work there. Ctrl+V pastes one line. Windows' own keys, Alt+Tab, Alt+F4 and Alt+Enter work as always. When the picture stands still for more than three seconds, the keys go back too. `tests/standin` checks this, but not accents, AltGr and the keys that change the window; they are in `tests/BY-HAND.md`.
+
 ## Right-click menu
 
 | right click on | the menu has |
 |---|---|
-| the map | centre here, copy the position |
+| the map | add a pin, centre here, copy the position |
+| a pin | edit it, delete it |
 | an exit | open that map; grey when there is none yet |
 | a marker | show its details, hide its layer |
 | a dot | watch this name, or stop watching it |

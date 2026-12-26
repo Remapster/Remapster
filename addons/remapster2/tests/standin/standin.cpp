@@ -627,6 +627,7 @@ static UINT(__stdcall* get_heard)(char*);
 static float(__stdcall* scanned)();
 static void(__stdcall* get_names)(char (*)[24]);
 static void(__stdcall* order)(UINT, UINT);
+static void(__stdcall* get_typed)(char*);
 static void load() {
     launcher->load();
     ask_panic = launcher->get<decltype(ask_panic)>("standin_panic");
@@ -643,6 +644,7 @@ static void load() {
     scanned = launcher->get<decltype(scanned)>("standin_scanned");
     get_names = launcher->get<decltype(get_names)>("standin_names");
     order = launcher->get<decltype(order)>("standin_order");
+    get_typed = launcher->get<decltype(get_typed)>("standin_typed");
 }
 
 static void test_picture() {
@@ -1369,6 +1371,98 @@ static void test_full_map() {
     launcher->command("rotate");
 }
 
+// The keyboard itself, as the game and everybody else sees it.
+static IDirectInputDevice8A* keyboard;
+static int window_keys = 0, hook_keys = 0;
+static LRESULT __stdcall other_hook(int code, WPARAM w, LPARAM l) {
+    if (code == HC_ACTION && !(l >> 31 & 1)) ++hook_keys;
+    return CallNextHookEx(nullptr, code, w, l);
+}
+static void make_keyboard() {
+    IDirectInput8A* input;
+    CHECK(SUCCEEDED(DirectInput8Create(GetModuleHandleA(nullptr), DIRECTINPUT_VERSION, IID_IDirectInput8A, (void**)&input, nullptr)), "DirectInput");
+    input->CreateDevice(GUID_SysKeyboard, &keyboard, nullptr);
+    DIPROPDWORD room = {{sizeof room, sizeof room.diph, 0, DIPH_DEVICE}, 32};
+    keyboard->SetDataFormat(&c_dfDIKeyboard), keyboard->SetProperty(DIPROP_BUFFERSIZE, &room.diph);
+    keyboard->SetCooperativeLevel(window, DISCL_NONEXCLUSIVE | DISCL_BACKGROUND);
+    CHECK(SUCCEEDED(keyboard->Acquire()), "a keyboard");
+    SetWindowsHookExA(WH_KEYBOARD, other_hook, nullptr, GetCurrentThreadId());
+}
+// In how many of the four ways a change of this key arrived.
+static int arrives(Key k, bool down) {
+    window_keys = hook_keys = 0;
+    keybd_event(k.vk, k.code & 0x7F, (down ? 0 : KEYEVENTF_KEYUP) | (k.code >> 7 ? KEYEVENTF_EXTENDEDKEY : 0), 0);
+    messages();
+    BYTE keys[256] = {};
+    DIDEVICEOBJECTDATA list[32];
+    DWORD count = 32, n = 0;
+    keyboard->GetDeviceState(256, keys);
+    keyboard->GetDeviceData(sizeof *list, list, &count, 0);
+    for (DWORD i = 0; i < count; ++i) n += list[i].dwOfs == k.code && !(list[i].dwData & 0x80) == !down;
+    return (window_keys > 0) + (hook_keys > 0) + (keys[k.code] != 0) + (n > 0);
+}
+static int tap(Key k) {
+    const int all = arrives(k, true);
+    return all + (arrives(k, false) > 0 ? 10 : 0);
+}
+static const int GAMES = 14; // all four, and the list has the release
+static bool typed(const char* want) {
+    char text[300];
+    frame(), get_typed(text);
+    const bool same = !strcmp(text, want);
+    if (!same) printf("      typed: %s\n", text);
+    return same;
+}
+static void set_clipboard(const wchar_t* text);
+static void begin_to_type() { launcher->command("back"), frame(), frame(), frame(); }
+
+static void test_typing() {
+    static const Key A = {'A', DIK_A}, SHIFT = {VK_LSHIFT, DIK_LSHIFT}, LEFT = {VK_LEFT, DIK_LEFT}, ENTER = {VK_RETURN, DIK_RETURN}, V = {'V', DIK_V}, EIGHT = {VK_UP, DIK_NUMPAD8};
+    auto key = [](Key k, bool down) { return arrives(k, down); };
+    CHECK(tap(A) == GAMES && typed(""), "nobody types: the game gets every key");
+    key(W, true);
+    begin_to_type();
+    CHECK(tap(A) == 0 && typed("Letter('a') "), "a name is typed: the game gets nothing");
+    CHECK(key(W, true) > 0 && key(W, false) > 0 && typed(""), "but it keeps the key that was down before");
+    CHECK(tap(W) == 0 && typed("Letter('w') "), "until the next press");
+    tap(ENTER), typed("Enter "); key(EIGHT, true);
+    begin_to_type();
+    CHECK(key(EIGHT, true) == 3 && key(EIGHT, false) > 0 && typed(""), "also one of the number pad without Num Lock");
+    const bool quiet = !key(SHIFT, true) && !tap(A) && !key(SHIFT, false) && !tap(LEFT) && !tap(M);
+    CHECK(quiet && typed("Letter('A') Left Letter('m') "), "capitals and arrows");
+    set_clipboard(L"Caf\x00e9");
+    const bool kept = !key(CTRL, true) && !tap(V) && !tap(A) && !key(CTRL, false);
+    CHECK(kept && typed("") && (Sleep(200), typed("Pasted(Caf\u00e9) ")), "a text from the clipboard, and no letters while Ctrl is down");
+    CHECK(!key(ALT, true) && !tap(M) && !key(ALT, false) && typed("") && system_menus == 0, "Alt does nothing");
+    const bool passes = !key(ALT, true) && key(ENTER, true) == 2 && !key(ENTER, false) && !key(ALT, false);
+    CHECK(passes && typed(""), "Alt+Enter is for the window, and the game reads no Enter");
+    CHECK(!key(ENTER, true) && typed("Enter ") && !key(ENTER, true) && (frame(), !key(ENTER, true)) && !key(ENTER, false), "Enter ends it, and the game gets nothing of that");
+    CHECK(tap(A) == GAMES && typed(""), "all keys are the game's again");
+    Sleep(600), frame();
+    CHECK(tap(A) == GAMES && tap(ENTER) == GAMES && typed(""), "also later");
+
+    begin_to_type();
+    CHECK(tap(ESCAPE) == 0 && typed("Escape ") && tap(A) == GAMES, "Escape ends it too");
+    begin_to_type();
+    state.visible = false, frame(), frame();
+    CHECK(tap(A) == GAMES && typed(""), "a cutscene ends it");
+    state.visible = true, frame(), frame();
+    begin_to_type();
+    CHECK(tap(A) == 0, "again");
+    Sleep(2000);
+    CHECK(tap(A) == 0 && typed("Letter('a') Letter('a') "), "the game stood still for a while, and nothing is lost");
+    Sleep(3100);
+    CHECK(tap(A) == GAMES, "the map does not come to its turn any more");
+    launcher->command("in"), frame(), frame(), typed("Letter('a') ");
+    begin_to_type();
+    launcher->unload();
+    CHECK(tap(A) == GAMES, "the unload ends it at once");
+    load();
+    CHECK(map_comes(), "and the map comes back");
+    launcher->command("rotate");
+    frame();
+}
+
 static std::string clipboard() {
     std::string text;
     if (OpenClipboard(window)) {
@@ -1480,8 +1574,8 @@ static void test_event() {
 }
 
 // In the order of `Entry` in guard.rs.
-enum Entry { Load, Start, Stop, Update, Mouse, Keys, Pad, Command, Chat, SetTarget, Draw, EndScene, Present, Reset, Tiles, Packets };
-static const char* NAMES[] = {"Load", "Start", "Stop", "State", "Mouse", "Keys", "Pad", "Command", "Chat", "SetRenderTarget", "Draw", "EndScene", "Present", "Reset", "Tiles", "Packets"};
+enum Entry { Load, Start, Stop, Update, Mouse, Keys, Pad, Command, Chat, SetTarget, Draw, EndScene, Present, Reset, Tiles, Packets, Typing };
+static const char* NAMES[] = {"Load", "Start", "Stop", "State", "Mouse", "Keys", "Pad", "Command", "Chat", "SetRenderTarget", "Draw", "EndScene", "Present", "Reset", "Tiles", "Packets", "Typing"};
 
 static void test_panic(Entry entry, UINT kind) {
     launcher->chat.clear();
@@ -1496,6 +1590,10 @@ static void test_panic(Entry entry, UINT kind) {
     if (entry == Pad) Ashita_::self->xinput(5, 1), Ashita_::self->xinput(5, 0);
     if (entry == Command) launcher->command("in");
     if (entry == Packets) launcher->packet(false, 0x0B, Bytes(28));
+    if (entry == Typing) {
+        begin_to_type();
+        CHECK(tap(M) > 0 && tap(M) == GAMES, "panic %u in Typing: the game gets its keys", kind);
+    }
     if (entry == Reset) hr = reset(kind == 1 ? 1024 : 800, kind == 1 ? 768 : 600);
     if (entry == EndScene) interface_there = false;
     if (entry == Load || entry == Start || entry == Stop) {
@@ -1573,6 +1671,7 @@ static void test_memory() {
 
 // Alt alone opens the window's own menu, which would wait here for the player. A letter with Alt asks for it too, but finds none.
 static LRESULT __stdcall window_procedure(HWND w, UINT message, WPARAM a, LPARAM b) {
+    if (message == WM_KEYDOWN || message == WM_SYSKEYDOWN || message == WM_CHAR) ++window_keys;
     if (message == WM_SYSCOMMAND && (a & 0xFFF0) == SC_KEYMENU) {
         system_menus += b == 0;
         return 0;
@@ -1661,13 +1760,15 @@ int main(int argc, char** argv) {
     test_packets();
     if (windower) test_binds(*(Windower*)launcher);
     else test_keys(*Ashita_::self), test_pads(*Ashita_::self);
+    make_keyboard();
+    test_typing();
     test_menu();
     test_full_map();
     test_resets();
     CHECK(same_states, "the device's states are as before after every draw");
     test_damaged_lists();
     test_memory();
-    for (int entry = Load; entry <= Packets; ++entry) for (UINT kind = 0; kind < 3; ++kind) if (entry != Pad || !windower) test_panic(Entry(entry), kind);
+    for (int entry = Load; entry <= Typing; ++entry) for (UINT kind = 0; kind < 3; ++kind) if (entry != Pad || !windower) test_panic(Entry(entry), kind);
     test_unload();
     for (int i = 0; i < 400; ++i) frame();
     launcher->chat.clear();

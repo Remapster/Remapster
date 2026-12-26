@@ -18,7 +18,11 @@ use crate::{
     view::View,
     work::{Art, ArtRequest, MapId, Place},
 };
-use std::{cmp::Reverse, fmt::Write};
+use std::{
+    cmp::Reverse,
+    fmt::Write,
+    sync::atomic::{AtomicU32, Ordering::Relaxed},
+};
 
 /// Pixels per map unit of a name's font size. A map that fits on the screen takes about as much, so there a name looks as on the
 /// composed map.
@@ -59,6 +63,9 @@ const PLATE_ART: usize = 1;
 const EXIT_ART: usize = 2;
 const PORTAL_ART: usize = 3;
 
+/// For `Labels::version`.
+static NEXT: AtomicU32 = AtomicU32::new(1);
+
 /// What is written on one map.
 #[derive(Default)]
 pub struct Labels {
@@ -76,6 +83,8 @@ pub struct Labels {
     /// The most important first.
     items: Vec<Item>,
     layers: Layers,
+    /// Another number whenever the names may have other places.
+    version: u32,
     /// The map's own, see `MapData`.
     walls: Vec<Vec<[f32; 2]>>,
     /// Where the picture that lines and dots are made of is on the sheet.
@@ -109,6 +118,8 @@ struct Item {
     reach: Reach,
     /// Empty for an icon.
     lines: Vec<Line>,
+    /// It is a name of the player's, whose lines are elsewhere.
+    own: bool,
     /// Which part of the text is on `at`: 0 its left end, 1 its right end.
     anchor: f32,
     /// On the composed map the text is turned about `at` by this, in radians. Here it is upright, about the same middle.
@@ -187,6 +198,19 @@ pub struct Found {
     pub layer: Option<Layer>,
 }
 
+/// What a name of the player's has to leave free besides the names of the map.
+#[derive(Default)]
+pub struct Free {
+    items: Vec<Item>,
+}
+
+impl Free {
+    /// This much around a place of the map, at every zoom.
+    pub fn keep(&mut self, of: [f32; 2], covers: Rect) {
+        self.items.push(Item { covers, from: 0.0, ..Item::new(of) });
+    }
+}
+
 struct Tip {
     text: usize,
     covers: Rect,
@@ -224,6 +248,7 @@ impl Labels {
             art: art.collect(),
             items,
             layers,
+            version: 0,
             walls,
             line,
         };
@@ -385,10 +410,37 @@ impl Labels {
 
     fn start_over(&mut self) {
         self.placed = 0;
+        self.version = NEXT.fetch_add(1, Relaxed);
         for item in &mut self.items {
             let shows = item.drawn && item.layer.is_none_or(|l| self.layers.has(l));
             item.from = if shows { 0.0 } else { f32::INFINITY };
         }
+    }
+
+    /// Another number whenever a name may have another place, also those of another map.
+    pub fn version(&self) -> u32 {
+        self.version
+    }
+
+    /// Room for a name of the player's at `of`: which of these places around that is the best, and the zoom from which on it shows
+    /// there. Those of the map itself come before it, and then what `free` has.
+    pub fn room(&self, free: &mut Free, of: [f32; 2], around: [Rect; 4]) -> (usize, f32) {
+        let (gap, mut best) = (GAP * self.scale, (0, f32::INFINITY));
+        for (way, covers) in around.into_iter().enumerate() {
+            let item = Item { covers, own: true, ..Item::new(of) };
+            let from = item.shows_from(&self.items, gap).max(item.shows_from(&free.items, gap));
+            if from < best.1 {
+                best = (way, from);
+            }
+            // When the map opens it is there.
+            if from <= self.opening {
+                break;
+            }
+        }
+        if best.1 < f32::INFINITY {
+            free.items.push(Item { covers: around[best.0], from: best.1, own: true, ..Item::new(of) });
+        }
+        best
     }
 
     /// Finds the zoom from which on each shows, for so many of the next ones. Says whether that was all.
@@ -496,7 +548,7 @@ impl Labels {
         let item = self.items.iter().rfind(|i| i.from <= view.pixels_per_unit && i.lit(view, clip, mouse))?;
         let of = |n: usize| match &self.art[n] {
             Art::Text { text, .. } => text.as_str(),
-            Art::Icon { .. } | Art::Marker { .. } => "",
+            _ => "",
         };
         let title = match &item.tip {
             Some(tip) => of(tip.text).to_string(),
@@ -544,6 +596,7 @@ impl Item {
             icon: EXIT_ART,
             stands: None,
             lines: Vec::new(),
+            own: false,
             anchor: 0.5,
             turned: 0.0,
             leader: None,
@@ -557,6 +610,11 @@ impl Item {
             glows: 0,
             on_walls: [None; NEARBY],
         }
+    }
+
+    /// It is a name, and not an icon.
+    fn is_text(&self) -> bool {
+        self.own || !self.lines.is_empty()
     }
 
     /// Its place on the screen: a whole pixel, so that its text is as sharp as it was drawn.
@@ -726,7 +784,7 @@ impl Item {
     /// The least that has to be free between the two. The pictures of markers are large, and one can be told when a part of it is
     /// hidden, so two of them may lie over each other a little. A text has to be whole.
     fn gap_to(&self, other: &Self, gap: f32) -> f32 {
-        if self.stands.or(other.stands).is_none() || !self.lines.is_empty() || !other.lines.is_empty() {
+        if self.stands.or(other.stands).is_none() || self.is_text() || other.is_text() {
             return gap;
         }
         let ([a, b], share) = ([self, other].map(|i| i.covers.w.min(i.covers.h)), PICTURES_MEET);
@@ -741,7 +799,7 @@ impl Item {
         let mut until = boxes_touch(self, other, self.gap_to(other, gap), within);
         for (line, name) in [(self, other), (other, self)] {
             // A line may end under an icon, or pass there: it names the very lift that the icon stands for.
-            if let Some(leader) = line.leader.as_ref().filter(|_| !name.lines.is_empty()) {
+            if let Some(leader) = line.leader.as_ref().filter(|_| name.is_text()) {
                 for s in leader.points.windows(2) {
                     until = until.max(line_touches(line, [s[0], s[1]], name, gap / 2.0, within));
                 }
@@ -1100,7 +1158,9 @@ mod tests {
     /// Every letter is half as wide as high. All pictures are at the sheet's corner.
     fn places(request: &ArtRequest) -> Vec<Place> {
         let place = |art: &Art| match art {
-            Art::Icon { size, .. } | Art::Marker { size, .. } => Place { w: *size, h: *size, ..Default::default() },
+            Art::Icon { size, .. } | Art::Marker { size, .. } | Art::Pin { size, .. } => {
+                Place { w: *size, h: *size, ..Default::default() }
+            }
             Art::Text { text, size, .. } => {
                 let w = text.len() as f32 * size / 2.0;
                 Place { w: w as u32, h: *size as u32, dy: -0.7 * size, advance: w, ..Default::default() }
