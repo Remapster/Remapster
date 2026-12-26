@@ -5,6 +5,7 @@
 //! Nothing has to be clipped: the core never sends a triangle that leaves its view or the screen.
 
 use crate::widget::Widget;
+use std::ops::Range;
 
 /// A colour as 0xAARRGGBB, premultiplied. Multiplies the texture.
 pub type Argb = u32;
@@ -80,6 +81,9 @@ pub struct DrawList {
     pub uploads: Vec<Upload>,
     pub vertices: Vec<Vertex>,
     pub batches: Vec<Batch>,
+    /// Those of the batches that belong over everything the game draws, wherever the rest of this list does. So they come in the
+    /// same order, but maybe later in the frame.
+    pub over: Range<usize>,
 }
 
 impl DrawList {
@@ -87,5 +91,6 @@ impl DrawList {
     pub fn clear(&mut self) {
         self.vertices.clear();
         self.batches.clear();
+        self.over = 0..0;
     }
 }

@@ -77,7 +77,7 @@ class Package(unittest.TestCase):
     def setUp(self):
         self.data = {
             'data/GUIDE.md': b'# Guide\n', 'data/markers.toml': b'a = 1\n', 'data/themes/remapster/package.toml': b'b = 1\n',
-            'data/themes/remapster/paper/theme.toml': b'c = 1\n', 'data/themes/remapster/paper/icons/gear.svg': SVG, 'data/themes/remapster/paper/icons/inn.png': png(),
+            'data/themes/remapster/paper/theme.toml': b'c = 1\n', 'data/themes/remapster/paper/compass/theme.toml': b'c = 1\n', 'data/themes/remapster/paper/icons/gear.svg': SVG, 'data/themes/remapster/paper/icons/inn.png': png(),
             'data/themes/remapster/paper/fonts/A[wght].ttf': b'\0\1\0\0font', 'data/themes/remapster/paper/fonts/A-OFL.txt': b'OFL\n',
         }
         self.known = {path: leaks.git_hash(b) for path, b in self.data.items()} | {'README.md': '0'}
@@ -140,7 +140,7 @@ class Package(unittest.TestCase):
     def test_only_what_is_known(self):
         base = 'addons/remapster2/'
         for name in ['ref/art.png', 'data/themes/remapster/paper/map.png', 'data/themes/moss/paper/icons/map.png', 'data/themes/moss/package.toml',
-                     'themes/moss.zip', 'themes/remapster/package.toml', 'data/themes/moss-1.0.zip', 'data/themes/remapster/paper/compass/theme.toml', 'maps/231.webp', 'settings/Jojoba.toml',
+                     'themes/moss.zip', 'themes/remapster/package.toml', 'data/themes/moss-1.0.zip', 'data/themes/remapster/paper/radar/theme.toml', 'maps/231.webp', 'settings/Jojoba.toml',
                      'remapster2.map', '../x.txt', 'data/themes/remapster/paper/icons/Thumbs.db']:
             self.refused('is not known here', self.files() | {base + name: b'x'})
         self.refused('is a picture', self.files() | {base + 'maps/1-2.svg.zst': packed(b'\x89PNG\r\n\x1a\n')})

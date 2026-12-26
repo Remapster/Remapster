@@ -37,7 +37,7 @@ KINDS = [
     (r'FOLDER/maps/(index|\d+-\d+)\.json\.zst', 'json'),
     (r'FOLDER/maps/\d+-\d+\.svg\.zst', 'svg'),
     (r'FOLDER/maps/paper-[a-z]+\.jpg\.zst', 'paper'),
-    (r'FOLDER/data/(GUIDE\.md|[a-z]+\.toml|OURS/package\.toml|OURS/paper/((minimap|fullmap)/)?theme\.toml|OURS/paper/fonts/[\w-]+\.txt)', 'committed'),
+    (r'FOLDER/data/(GUIDE\.md|[a-z]+\.toml|OURS/package\.toml|OURS/paper/((minimap|fullmap|compass)/)?theme\.toml|OURS/paper/fonts/[\w-]+\.txt)', 'committed'),
     (r'FOLDER/data/OURS/paper/icons/[\w-]+\.svg', 'committed svg'),
     (r'FOLDER/data/OURS/paper/icons/[\w-]+\.png', 'committed png'),
     (r'FOLDER/data/OURS/paper/fonts/[\w\[\]-]+\.ttf', 'committed font'),

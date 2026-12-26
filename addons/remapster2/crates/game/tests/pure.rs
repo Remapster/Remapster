@@ -6,3 +6,5 @@ mod command;
 mod error_text;
 #[path = "../src/people.rs"]
 mod people;
+#[path = "../src/view.rs"]
+mod view;

@@ -32,6 +32,8 @@ pub struct Snapshot {
     pub at: World,
     /// Where the player looks: radians, 0 is north, growing clockwise (east is pi/2).
     pub heading: f32,
+    /// Where the camera looks, in the same way. `None` while nobody knows.
+    pub camera: Option<f32>,
     /// One of the game's own menus or dialogs is open.
     pub menu_open: bool,
     /// The mouse, in back-buffer pixels.
@@ -114,6 +116,8 @@ pub enum Group {
     None,
     Party,
     Alliance,
+    /// The player's own pet.
+    Pet,
 }
 
 /// A character that the game shows near the player. The launcher part leaves out everybody else, so nothing in the core can
@@ -153,7 +157,7 @@ pub enum Layer {
     Monsters,
     /// Players who are neither in the party nor in the alliance.
     Players,
-    /// The party and the alliance.
+    /// The party, the alliance and the player's own pet.
     Party,
     /// What the players put there themselves.
     Pins,
@@ -179,11 +183,11 @@ pub enum Hold {
     /// The pin whose window is open.
     Pin,
     // In the edit mode.
-    /// The whole minimap.
-    Move,
+    /// A whole widget.
+    Move(Widget),
     /// Its corner: whether it is the right one, and the lower one.
-    Corner(bool, bool),
-    /// What sits on it.
+    Corner(Widget, bool, bool),
+    /// What sits on the minimap.
     Part(Part),
 }
 
@@ -437,9 +441,17 @@ pub enum Action {
     ToggleFade,
     /// Whether tracking ends when the dot of the tracked one shows, and that gets the ring of name watch.
     ToggleContinuity,
+    /// The minimap or the compass shows, or not any more.
+    ToggleWidget(Widget),
+    /// Whether the compass shows who is higher up, and who is closer.
+    ToggleByHeight,
+    ToggleByDistance,
+    /// The next width or height of the compass, larger or smaller.
+    Wide(bool),
+    High(bool),
     /// The old paper behind the maps, or a flat colour.
     TogglePaper,
-    /// The next size, larger or smaller.
+    /// The next size of the minimap, larger or smaller.
     Size(bool),
     TogglePart(Part),
     /// The next theme, or the one before, for a widget or for all of them.

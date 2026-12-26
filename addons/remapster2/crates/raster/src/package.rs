@@ -251,7 +251,7 @@ impl Package {
                 "This file belongs into the folder of a pack, one folder further down.".into(),
             ));
         }
-        let own = |key: &str| -> [bool; 3] {
+        let own = |key: &str| -> [bool; FOLDERS.len()] {
             FOLDERS.map(|widget| {
                 let start = format!("{key}/{widget}/");
                 open.files.keys().any(|file| file.starts_with(&start) && kind(file).is_some())
@@ -309,10 +309,10 @@ impl Package {
                 broken.push(key.clone());
                 continue;
             }
-            let (mine, theirs) = (own(key), base.as_deref().map_or([false; 3], own));
-            let all: [bool; 3] = std::array::from_fn(|n| mine[n] || theirs[n]);
-            if all == [false; 3] {
-                let says = "This pack has no folder minimap or fullmap with a theme.toml or pictures in it, so nobody can choose it.";
+            let (mine, theirs) = (own(key), base.as_deref().map_or([false; FOLDERS.len()], own));
+            let all: [bool; FOLDERS.len()] = std::array::from_fn(|n| mine[n] || theirs[n]);
+            if all == [false; FOLDERS.len()] {
+                let says = "This pack has no folder minimap, fullmap or compass with a theme.toml or pictures in it, so nobody can choose it.";
                 wrong.extend(at(key, says.into()));
             }
             let has = PerWidget::new(|w: Widget| FOLDERS.iter().zip(all).any(|(name, has)| *name == w.name() && has));

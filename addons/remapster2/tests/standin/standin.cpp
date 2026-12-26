@@ -510,6 +510,13 @@ static std::string states() {
 static std::vector<DWORD> picture;
 static DWORD at(int x, int y) { return picture[y * pp.BackBufferWidth + x] & 0xFFFFFF; }
 static bool same_states = true, interface_there = true, scaled = false;
+static D3DMATRIX camera; // the game's own, while it draws the world
+
+// A camera that looks this way, 0 is north and growing clockwise, and a little down: x is east, y is down, z is north.
+static void look(float to) {
+    const float s = sinf(to), c = cosf(to), sd = sinf(0.3f), cd = cosf(0.3f);
+    camera = {{{c, s * sd, -s * cd, 0, 0, -cd, -sd, 0, -s, c * sd, -c * cd, 0, 5, 6, 7, 1}}};
+}
 
 // One frame in the game's order: the world to a texture, a copy of it to the back buffer in the middle of a scene, then the
 // interface. The states before the interface's first draw call are right for the interface alone: each would spoil the map, and
@@ -522,6 +529,7 @@ static HRESULT frame() {
     dev->SetRenderTarget(off, nullptr);
     dev->BeginScene();
     dev->Clear(0, nullptr, D3DCLEAR_TARGET, 0xFF000000 | WORLD, 1, 0);
+    dev->SetTransform(D3DTS_VIEW, &camera);
     dev->EndScene();
     dev->BeginScene();
     dev->SetRenderTarget(back, z);
@@ -686,11 +694,49 @@ static void test_picture() {
     CHECK(map_comes(), "and back after it");
 }
 
+// What belongs over the interface, and where the camera looks. The green square lies on the menu, the rest of the map under it.
+static bool whole_frames(int n);
+static bool over_menu() { return at(190, 206) == 0x00FF00; }
+static void test_compass() {
+    float s[17];
+    snapshot(s);
+    CHECK(s[16] == -9, "nobody asks for the camera while nothing needs it");
+    look(0.5f);
+    launcher->command("compass");
+    CHECK(whole_frames(3) && over_menu() && menu_over_map(), "one part lies over the interface and the rest under it: %06lx %06lx", at(190, 206), at(190, 190));
+    snapshot(s);
+    CHECK(fabsf(s[16] - 0.5f) < 1e-4f, "the camera looks to %g", s[16]);
+    bool right = true;
+    for (float to = -3; to < 3.1f; to += 0.5f) look(to), right &= whole_frames(1), snapshot(s), right &= fabsf(s[16] - to) < 1e-4f;
+    CHECK(right, "the camera turns, and each frame knows it");
+    camera = {};
+    CHECK(whole_frames(2) && (snapshot(s), fabsf(s[16] - 3) < 1e-4f), "without one the last one counts: %g", s[16]);
+    look(1);
+    launcher->command("top");
+    CHECK(whole_frames(3) && over_menu() && !menu_over_map(), "on top: both lie over the interface");
+    launcher->command("under");
+    scaled = true;
+    CHECK(whole_frames(3) && over_menu() && menu_over_map(), "over a scaled interface too");
+    scaled = false, interface_there = false;
+    CHECK(whole_frames(3) && over_menu() && map_there(), "without an interface all of it is there");
+    interface_there = true;
+    launcher->command("full");
+    CHECK(soon([] { return at(450, 450) != WORLD; }), "the full map is there");
+    launcher->command("full");
+    CHECK(soon([] { return at(450, 450) == WORLD; }) && whole_frames(1) && over_menu(), "and gone, and the square is back");
+    for (UINT way = 1; way <= damage(0); ++way) {
+        damage(way);
+        CHECK(frame() == D3D_OK && map_comes() && whole_frames(1) && over_menu(), "damage %u with two parts: the next frame is good", way);
+    }
+    launcher->command("compass");
+    CHECK(whole_frames(3) && !over_menu() && menu_over_map() && map_there(), "off: only the map");
+}
+
 static void test_state() {
     state = {true, 111, 7, 1.5f, -2.5f, 8.25f, 0.25f};
     const float* asked = set_map(7)->asked;
     frame(), frame();
-    float s[16];
+    float s[17];
     snapshot(s);
     CHECK(s[0] == 1 && s[1] == 111 && s[2] == 7 && s[3] == 1.5f && s[4] == -2.5f && s[5] == 8.25f && fabsf(s[6] - 0.25f - 1.5707964f) < 1e-5f,
           "zone %g, map %g, east %g, north %g, height %g, heading %g", s[1], s[2], s[3], s[4], s[5], s[6]);
@@ -813,7 +859,7 @@ static const Row* find(const std::vector<Row>& all, int index) {
 }
 
 // The player, one of each kind, and all who must not come through.
-static const int SHOWN = 6;
+static const int SHOWN = 7;
 static void add_people() {
     *own_index = ME;
     add(ME, "Myself", 0xD);
@@ -846,7 +892,7 @@ static void add_people() {
     add(37, "a thing").Look.Hair = 0x32;
     add(38, "not ready", 0);
     add(39, "no number").ServerId = 0;
-    add(1800, "own pet", 0x102);
+    add(1800, "Carbuncle", 0x102); // the player's own
 }
 static void clear_people() { std::fill(table, table + 0x900, nullptr), *own_index = 0, *target_object = nullptr; }
 
@@ -862,6 +908,7 @@ static void test_people() {
           "name, kind, place and map of a monster");
     auto is = [&](int index, int kind, int group) { const Row* r = find(all, index); return r && r->kind == kind && r->group == group; };
     CHECK(is(2, 1, 0) && is(1025, 0, 1) && is(1026, 0, 0) && is(1027, 0, 2) && is(2303, 1, 1), "an NPC, a party member, a stranger, one of the alliance, a trust");
+    CHECK(is(1800, 1, 3), "the player's own pet");
 
     launcher->chat.clear();
     launcher->command("who");
@@ -923,7 +970,7 @@ static void test_people() {
 }
 
 static int target_seen() {
-    float s[16];
+    float s[17];
     frame(), frame();
     snapshot(s);
     return int(s[10]);
@@ -1000,7 +1047,7 @@ static bool heard(UINT count, const char* want) {
     return ok;
 }
 static bool can_scan() {
-    float s[16];
+    float s[17];
     frame(), frame();
     snapshot(s);
     return s[15] == 1;
@@ -1286,7 +1333,7 @@ static void test_pads(Ashita_& a) {
 // Everything is where it belongs, in the first frame already: the full map over the interface but under a menu, the minimap under
 // both or, on `top`, over both.
 static bool layered(bool top) {
-    float s[16];
+    float s[17];
     const bool one = whole_frames(1);
     snapshot(s);
     const bool under = at(450, 450) != WORLD ? s[7] == 1 : !top;
@@ -1305,7 +1352,7 @@ static void test_full_map() {
     launcher->command("full");
     CHECK(whole_frames(3) && soon(full_there) && whole_frames(1) && !menu_over_map(), "the full map lies over the interface");
     state.menu_open = true;
-    float s[16];
+    float s[17];
     CHECK(whole_frames(4) && !full_there() && menu_over_map() && (snapshot(s), s[7] == 1), "it leaves for a menu");
     state.menu_open = false;
     CHECK(whole_frames(4) && full_there() && !menu_over_map() && (snapshot(s), s[7] == 0), "and comes back after it");
@@ -1374,25 +1421,45 @@ static void test_full_map() {
 // The keyboard itself, as the game and everybody else sees it.
 static IDirectInputDevice8A* keyboard;
 static int window_keys = 0, hook_keys = 0;
+// The same keyboard for programs with wide characters, which the other hands its calls to, and DirectInput's own function for its
+// state, without whatever the map puts before it.
+static IDirectInputDevice8W* wide;
+static HRESULT(__stdcall* real_state)(IDirectInputDevice8W*, DWORD, void*);
 static LRESULT __stdcall other_hook(int code, WPARAM w, LPARAM l) {
     if (code == HC_ACTION && !(l >> 31 & 1)) ++hook_keys;
     return CallNextHookEx(nullptr, code, w, l);
 }
+// Before the map is loaded, which may put its own functions into the table that all keyboards share.
 static void make_keyboard() {
     IDirectInput8A* input;
     CHECK(SUCCEEDED(DirectInput8Create(GetModuleHandleA(nullptr), DIRECTINPUT_VERSION, IID_IDirectInput8A, (void**)&input, nullptr)), "DirectInput");
     input->CreateDevice(GUID_SysKeyboard, &keyboard, nullptr);
+    CHECK(SUCCEEDED(keyboard->QueryInterface(IID_IDirectInputDevice8W, (void**)&wide)), "DirectInput has a keyboard");
+    real_state = (*(decltype(real_state)**)wide)[9];
+}
+static void use_keyboard() {
     DIPROPDWORD room = {{sizeof room, sizeof room.diph, 0, DIPH_DEVICE}, 32};
     keyboard->SetDataFormat(&c_dfDIKeyboard), keyboard->SetProperty(DIPROP_BUFFERSIZE, &room.diph);
     keyboard->SetCooperativeLevel(window, DISCL_NONEXCLUSIVE | DISCL_BACKGROUND);
     CHECK(SUCCEEDED(keyboard->Acquire()), "a keyboard");
     SetWindowsHookExA(WH_KEYBOARD, other_hook, nullptr, GetCurrentThreadId());
 }
+// DirectInput hears of a key by a thread of its own, some time after the window. Until then nobody can say whether the map lets it
+// through or keeps it.
+static bool heard(Key k, bool down) {
+    for (const double start = seconds(); seconds() - start < 5; Sleep(1)) {
+        BYTE keys[256] = {};
+        if (SUCCEEDED(real_state(wide, 256, keys)) && !(keys[k.code] & 0x80) == !down) return true;
+        messages();
+    }
+    return false;
+}
 // In how many of the four ways a change of this key arrived.
 static int arrives(Key k, bool down) {
     window_keys = hook_keys = 0;
     keybd_event(k.vk, k.code & 0x7F, (down ? 0 : KEYEVENTF_KEYUP) | (k.code >> 7 ? KEYEVENTF_EXTENDEDKEY : 0), 0);
     messages();
+    if (!heard(k, down)) CHECK(false, "DirectInput never heard of the key %02x", k.code);
     BYTE keys[256] = {};
     DIDEVICEOBJECTDATA list[32];
     DWORD count = 32, n = 0;
@@ -1692,7 +1759,7 @@ static void test_unknown_game() {
     const bool comes = map_comes();
     for (int i = 0; i < 100; ++i) frame(), never &= crowd().empty();
     CHECK(comes && never, "a game that the map does not know: no dots, and the map works");
-    float s[16];
+    float s[17];
     snapshot(s);
     CHECK(s[10] == -1, "and no target");
     int lines = 0;
@@ -1733,6 +1800,7 @@ int main(int argc, char** argv) {
     const bool unknown = argc > 2 && !strcmp(argv[2], "unknown");
     if (unknown) in_game<void (*)()>("change_game")();
 
+    make_keyboard();
     const bool windower = argc > 1 && !strcmp(argv[1], "windower");
     if (windower) {
         launcher = new Windower;
@@ -1749,6 +1817,7 @@ int main(int argc, char** argv) {
 
     if (unknown) test_unknown_game();
     test_picture();
+    test_compass();
     test_state();
     test_mouse();
     test_quiet_frames();
@@ -1760,7 +1829,7 @@ int main(int argc, char** argv) {
     test_packets();
     if (windower) test_binds(*(Windower*)launcher);
     else test_keys(*Ashita_::self), test_pads(*Ashita_::self);
-    make_keyboard();
+    use_keyboard();
     test_typing();
     test_menu();
     test_full_map();

@@ -9,31 +9,35 @@ pub enum Widget {
     #[default]
     Minimap,
     Fullmap,
+    Compass,
 }
 
-/// Folders of a theme pack that belong to a widget, also to one that comes later. No pack can have such a name.
-pub const FOLDERS: [&str; 3] = ["minimap", "compass", "fullmap"];
+/// In their order. The folders of a theme pack that belong to a widget have these names, so no pack can have one of them.
+pub const FOLDERS: [&str; Widget::ALL.len()] = ["minimap", "fullmap", "compass"];
 
 impl Widget {
-    pub const ALL: [Self; 2] = [Self::Minimap, Self::Fullmap];
+    pub const ALL: [Self; 3] = [Self::Minimap, Self::Fullmap, Self::Compass];
+    /// Those that show the maps. They have one sheet of pictures while they look the same.
+    pub const MAPS: [Self; 2] = [Self::Minimap, Self::Fullmap];
 
     /// In files, folders and commands.
     pub fn name(self) -> &'static str {
-        ["minimap", "fullmap"][self as usize]
+        FOLDERS[self as usize]
     }
 
     /// In a sentence.
     pub fn called(self) -> &'static str {
-        ["minimap", "full map"][self as usize]
+        ["minimap", "full map", "compass"][self as usize]
     }
 
     pub fn from_name(name: &str) -> Option<Self> {
         Self::ALL.into_iter().find(|w| w.name().eq_ignore_ascii_case(name))
     }
 
-    /// Whether players move it and make it larger, for which its section in the settings has a place and a size.
-    pub fn moves(self) -> bool {
-        self == Self::Minimap
+    /// Whether it lies on the game all the time. Players switch it on and off, move it and make it larger, for which it has a section
+    /// in the settings.
+    pub fn stays(self) -> bool {
+        self != Self::Fullmap
     }
 }
 

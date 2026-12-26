@@ -13,7 +13,7 @@ use crate::{
     guard, hooks, keys,
     parts::{Core, Folders},
     people::{self, Watcher},
-    present::{Fail, Renderer},
+    present::{Fail, Part, Renderer},
     report, stats, tiles, win,
 };
 use rm_core::{
@@ -116,6 +116,8 @@ struct Session {
     started: Instant,
     shared: Arc<Shared>,
     snapshot: Snapshot,
+    /// Where the camera looked when it was asked for last.
+    camera: Option<f32>,
     seen: u64,
     actions: Receiver<Action>,
     packets: Receiver<Heard>,
@@ -453,6 +455,7 @@ impl Launcher {
             started: Instant::now(),
             shared,
             snapshot: Snapshot::default(),
+            camera: None,
             seen: 0,
             actions: their_actions,
             packets: their_packets,
@@ -545,6 +548,8 @@ struct Drawing {
     looked: bool,
     /// The map had its turn in this frame.
     drawn: bool,
+    /// But for what belongs over everything the game draws.
+    rest: bool,
     time: Duration,
     uploads: bool,
 }
@@ -558,6 +563,7 @@ impl Default for Drawing {
             lost: false,
             looked: false,
             drawn: false,
+            rest: false,
             time: Duration::ZERO,
             uploads: false,
         }
@@ -578,6 +584,13 @@ pub fn draw(d: Device, place: Place) {
     let Some(s) = drawing.as_deref_mut().and_then(Option::as_mut) else { return };
     let Some(session) = s.session.as_deref_mut().filter(|x| is_live(x.number)) else { return };
     if s.drawn {
+        if place == Place::EndOfScene && std::mem::take(&mut s.rest) && !s.lost {
+            let start = Instant::now();
+            let number = session.number;
+            let result = s.renderer.as_mut().map_or(Ok(()), |renderer| renderer.draw(d, &session.list, Part::Over));
+            s.went(d, number, result);
+            s.time += start.elapsed();
+        }
         return;
     }
     // One snapshot for all of a frame: where the map belongs and what it draws have to agree, and a newer one between the two
@@ -586,6 +599,11 @@ pub fn draw(d: Device, place: Place) {
         session.shared.snapshot.take(&mut session.seen, &mut session.snapshot);
         // The launchers only know the character's status, which some events do not change.
         session.snapshot.visible &= !client::in_event();
+        if session.core.needs_camera() {
+            // For a frame without one the last one is right, or nearly.
+            session.camera = d.camera().or(session.camera);
+        }
+        session.snapshot.camera = session.camera;
     }
     if place == Place::UnderMenus && session.core.on_top(&session.snapshot) {
         return;
@@ -597,28 +615,12 @@ pub fn draw(d: Device, place: Place) {
     s.lost = false;
     let start = Instant::now();
     let number = session.number; // the launcher may start the next one meanwhile, which must not end
-    match session.frame(d, &mut s.renderer) {
-        Ok(uploads) => s.uploads = uploads,
-        Err(Fail::List(mistake)) => {
-            if !std::mem::replace(&mut session.reported, true) {
-                report::log(format!("skipped a frame because of {mistake}"));
-            }
-        }
-        Err(Fail::Hooks(why)) => {
-            if end(number) {
-                report::cannot(Line::Drawing, why);
-            }
-        }
-        Err(Fail::Device(_)) if !d.ready() => {
-            s.free_textures(d);
-            s.lost = true;
-        }
-        Err(Fail::Device(hr)) => {
-            if end(number) {
-                report::off(Line::Drawing, format!("Direct3D gave error {:08X}", hr.0));
-            }
-        }
-    }
+    let part = if place == Place::UnderMenus { Part::Under } else { Part::All };
+    let result = session.frame(d, &mut s.renderer, part).map(|uploads| {
+        s.uploads = uploads;
+        s.rest = part == Part::Under && !session.list.over.is_empty();
+    });
+    s.went(d, number, result);
     s.time += start.elapsed();
 }
 
@@ -652,7 +654,7 @@ pub fn present(d: Device) {
             stats::frame(s.time + start.elapsed(), s.uploads);
         }
     }
-    (s.looked, s.drawn, s.uploads, s.time) = (false, false, false, Duration::ZERO);
+    (s.looked, s.drawn, s.rest, s.uploads, s.time) = (false, false, false, false, Duration::ZERO);
 }
 
 /// The game is about to reset the device, which fails while anything of ours is left on it.
@@ -664,6 +666,32 @@ pub fn before_reset(d: Device) {
 }
 
 impl Drawing {
+    /// What drawing for the session with this number came to.
+    fn went(&mut self, d: Device, number: u32, result: Result<(), Fail>) {
+        match result {
+            Ok(()) => {}
+            Err(Fail::List(mistake)) => {
+                if self.session.as_mut().is_some_and(|session| !std::mem::replace(&mut session.reported, true)) {
+                    report::log(format!("skipped a frame because of {mistake}"));
+                }
+            }
+            Err(Fail::Hooks(why)) => {
+                if end(number) {
+                    report::cannot(Line::Drawing, why);
+                }
+            }
+            Err(Fail::Device(_)) if !d.ready() => {
+                self.free_textures(d);
+                self.lost = true;
+            }
+            Err(Fail::Device(hr)) => {
+                if end(number) {
+                    report::off(Line::Drawing, format!("Direct3D gave error {:08X}", hr.0));
+                }
+            }
+        }
+    }
+
     /// The textures go first: if the core then fails, they are gone all the same.
     fn free_textures(&mut self, d: Device) {
         if let Some(renderer) = self.renderer.take() {
@@ -706,8 +734,8 @@ impl Session {
         }
     }
 
-    /// Runs the core and draws what it wants. Says whether there were uploads.
-    fn frame(&mut self, d: Device, renderer: &mut Option<Renderer>) -> Result<bool, Fail> {
+    /// Runs the core and draws this part of what it wants. Says whether there were uploads.
+    fn frame(&mut self, d: Device, renderer: &mut Option<Renderer>, part: Part) -> Result<bool, Fail> {
         let renderer = match renderer {
             Some(r) => r,
             none => {
@@ -763,7 +791,7 @@ impl Session {
                 break;
             }
         }
-        renderer.draw(d, &self.list)?;
+        renderer.draw(d, &self.list, part)?;
         Ok(uploads)
     }
 }

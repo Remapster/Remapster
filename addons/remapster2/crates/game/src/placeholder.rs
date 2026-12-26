@@ -16,6 +16,8 @@ const SHEET: Tex = Tex::Sheet(Widget::Minimap);
 const VIEW: Rect = Rect { x: 60.0, y: 60.0, w: 260.0, h: 260.0 };
 /// As large as its picture, so that every pixel shows one of the picture's own.
 const BUTTON: Rect = Rect { x: 400.0, y: 60.0, w: 64.0, h: 64.0 };
+/// The stand-in for the compass, where the stand-in game has its interface.
+const OVER: Rect = Rect { x: 184.0, y: 200.0, w: 12.0, h: 12.0 };
 const TILES: u8 = 4;
 /// The full map: over all of the above.
 const FULL: Rect = Rect { x: 40.0, y: 40.0, w: 430.0, h: 430.0 };
@@ -46,6 +48,7 @@ pub struct Core {
     zoomed: bool,
     turn: bool,
     on_top: bool,
+    compass: bool,
     /// Another number for each request for the full map's picture; it is there or it is not.
     labels: Arc<ArtRequest>,
     labels_there: bool,
@@ -82,6 +85,7 @@ impl Core {
             zoomed: false,
             turn: true,
             on_top: false,
+            compass: false,
             labels: Arc::default(),
             labels_there: false,
             full: Full::Hidden,
@@ -119,6 +123,9 @@ impl Core {
     pub fn on_top(&self, s: &Snapshot) -> bool {
         if self.full_shows(s) { !s.menu_open } else { self.on_top }
     }
+    pub fn needs_camera(&self) -> bool {
+        self.compass
+    }
     pub fn act(&mut self, a: Action) {
         crate::standin::note_action(a);
         let menu = self.menu.take();
@@ -137,6 +144,7 @@ impl Core {
             }
             Action::Hold(..) => self.held = true,
             Action::Drop(_) => self.held = false,
+            Action::ToggleWidget(_) => self.compass = !self.compass,
             Action::OnTop(on) => self.on_top = on,
             Action::Show(on) => self.shown = on,
             Action::ZoomIn => self.zoomed = true,
@@ -243,6 +251,10 @@ impl Core {
             quad(list, Tex::Tile(n.into()), Some(VIEW), at, turn + s.heading, WHITE);
         }
         quad(list, Tex::Frame, None, VIEW, 0.0, WHITE);
+        if self.compass {
+            quad(list, SHEET, None, OVER, 0.0, 0xFF00_FF00);
+            list.over = list.batches.len() - 1..list.batches.len();
+        }
         quad(list, SHEET, None, BUTTON, 0.0, if self.zoomed { 0xFFFF_0000 } else { WHITE });
     }
 

@@ -7,6 +7,7 @@
 
 pub mod behaviour;
 mod board;
+mod compass;
 mod dots;
 pub mod draw;
 mod edit;
@@ -44,9 +45,10 @@ mod zones;
 
 use behaviour::{Behaviour, ZONE_KINDS};
 use board::{Board, Shown};
+use compass::{Compass, Strip};
 use dots::{Dots, Scene};
 use draw::{DrawList, Rect, Tex, Upload, WHITE};
-use edit::Edit;
+use edit::{Desk, Edit};
 use full::{Full, Pointer};
 use input::{Button, Hits, Typed};
 use layout::{Drawn, Layout};
@@ -59,12 +61,12 @@ use panel::{Panel, part_name, written};
 use paper::Paper;
 use pin_window::{After, Around, Field};
 use pins::Pin;
-use places::{Part, SIZES, Shape};
+use places::{HEIGHTS, Part, SIZES, Shape, WIDTHS};
 use scan::{Heard, Ready, Scan, Sight, Tip};
 use settings::{Choice, Settings};
 use sheet::{Icon, Pictures, Sheet, faint, weather_name};
 use state::{Action, Cell, Crowd, Hold, Layer, Name, Snapshot};
-use std::{collections::BTreeSet, sync::Arc};
+use std::{collections::BTreeSet, ops::RangeInclusive, sync::Arc};
 use theme::{Theme, Tint};
 use tiles::{Look, Reach, Tiles};
 use view::{View, Zoom};
@@ -87,7 +89,7 @@ pub struct Core {
     worn: PerWidget<Worn>,
     /// The theme that we ship.
     ours: PerWidget<Theme>,
-    /// Whose pins each widget shows.
+    /// Whose pins each of the two that show the maps has.
     pins_of: PerWidget<Widget>,
     /// `worn` with what the player changed, in the colours of the tone of the map that shows: what everything is drawn with.
     themes: PerWidget<Theme>,
@@ -146,13 +148,15 @@ pub struct Core {
     screen: [u32; 2],
     layout: Option<Layout>,
     window: Option<Window>,
+    strip: Option<Strip>,
+    compass: Compass,
     art: PerWidget<Arc<ArtRequest>>,
     /// The pictures of the mask and of the frame that `art` asks for, and those that are in their textures.
     asked: [Option<Drawn>; 2],
     drawn: [Option<Drawn>; 2],
     /// What each widget needs of the pictures.
     items: PerWidget<Vec<Art>>,
-    /// Whether both have one sheet, which is that of the minimap: as `art` asks for it, and as it is now.
+    /// Whether the two that show the maps have one sheet, which is that of the minimap: as `art` asks for it, and as it is now.
     joined: [bool; 2],
     /// There when all pictures of `art` are uploaded or about to be.
     sheets: PerWidget<Option<Sheet>>,
@@ -231,13 +235,14 @@ impl Core {
     /// Everybody near the player, when there is a new list.
     pub fn crowd(&mut self, crowd: &Crowd) {
         let index = &self.index;
-        self.dots.take(crowd, |id| index.zones.get(&id.zone).is_some_and(|z| z.maps.contains_key(&id.map)));
+        self.dots.take(crowd, |id| index.has(id));
     }
 
     /// A packet about a widescan or tracking.
     pub fn hear(&mut self, heard: &Heard) {
         let in_town = self.index.zones.get(&heard.zone).is_some_and(|zone| zone.kind == "city");
-        self.scan.hear(self.clock, heard, self.home(), in_town);
+        // Also in a zone without a map here: the compass shows who is tracked.
+        self.scan.hear(self.clock, heard, self.floor.id(), in_town);
     }
 
     /// Somebody scanned this many seconds ago, before this core was there.
@@ -301,6 +306,7 @@ impl Core {
     fn find_places(&mut self) {
         self.dress();
         self.layout = Layout::new(&self.themes[Widget::Minimap], self.screen);
+        self.strip = Strip::new(&self.themes[Widget::Compass], self.screen);
         if let Some(l) = &self.layout {
             let minimap = Reach::Round(l.reach);
             self.tiles.resize(minimap, self.window.as_ref().map_or(minimap, Window::reach));
@@ -323,8 +329,8 @@ impl Core {
             tone.map_or_else(|| theme.clone(), |tone| theme.on(&tone, &self.ours[widget]))
         });
         self.window = Window::new(&self.themes[Widget::Fullmap], self.screen);
-        // Most widgets have the same pins, and then nothing is drawn again when another one shows.
-        let [a, b] = Widget::ALL.map(|w| (&self.themes[w], self.worn[w].pictures));
+        // Most often both have the same pins, and then nothing is drawn again when another one shows.
+        let [a, b] = Widget::MAPS.map(|w| (&self.themes[w], self.worn[w].pictures));
         let same = a.1 == b.1 && a.0.pins_as(b.0);
         self.pins_of = PerWidget::new(|w| if same { Widget::Minimap } else { w });
     }
@@ -342,7 +348,7 @@ impl Core {
             // The edges of their numbers have the colour of the paper.
             self.pins.draw_again(false);
         }
-        self.paper.ask(Widget::ALL.into_iter().any(|widget| self.papered(widget)));
+        self.paper.ask(Widget::MAPS.into_iter().any(|widget| self.papered(widget)));
         self.behaviour.paper && tone.is_some()
     }
 
@@ -352,9 +358,9 @@ impl Core {
             return;
         }
         let before = (self.own.clone(), self.zoom_for);
-        let minimap = &self.themes[Widget::Minimap];
+        let [minimap, compass] = [Widget::Minimap, Widget::Compass].map(|w| &self.themes[w]);
         let of = self.worn[Widget::Minimap].of;
-        change(&mut self.own, &Now { behaviour: &self.behaviour, minimap, of });
+        change(&mut self.own, &Now { behaviour: &self.behaviour, minimap, compass, of });
         // What is as it would be without it is not kept, so that a file can still change it.
         let (mut behaviour, mut theme) = (Behaviour::default(), (*self.worn[Widget::Minimap].theme).clone());
         self.shared.behave(&mut behaviour);
@@ -429,14 +435,39 @@ impl Core {
                 // With the setting off a click would not take it away.
                 self.dots.unring();
             }
+            Action::ToggleWidget(widget) => {
+                self.change(|own, now| {
+                    let b = now.behaviour;
+                    let on = [b.minimap, true, b.compass][widget as usize];
+                    own.on[widget] = widget.stays().then_some(!on);
+                });
+                if !self.any_stays() {
+                    self.edit = None;
+                }
+            }
+            Action::ToggleByHeight => self.change(|own, now| own.by_height = Some(!now.behaviour.by_height)),
+            Action::ToggleByDistance => self.change(|own, now| own.by_distance = Some(!now.behaviour.by_distance)),
+            Action::Wide(larger) => {
+                // Never wider than the screen, where another step would show nothing.
+                let most = self
+                    .strip
+                    .as_ref()
+                    .map_or(f32::MAX, |s| s.screen.w / s.scale)
+                    .clamp(*WIDTHS.start(), *WIDTHS.end());
+                self.change(|own, now| {
+                    let width = now.compass.place.width.min(most);
+                    own.stands[Widget::Compass].size = Some(stepped(width, 20.0, larger, *WIDTHS.start()..=most));
+                });
+            }
+            Action::High(larger) => self.change(|own, now| {
+                own.stands[Widget::Compass].high = Some(stepped(now.compass.place.height, 2.0, larger, HEIGHTS));
+            }),
             Action::ToggleShape => self.change(|own, now| {
                 let shape = if now.minimap.place.shape == Shape::Circle { Shape::Square } else { Shape::Circle };
                 own.buttons.entry(now.of).or_default().shape = Some(shape);
             }),
             Action::Size(larger) => self.change(|own, now| {
-                let steps = now.minimap.place.size / 10.0;
-                let next = if larger { (steps + 0.01).floor() + 1.0 } else { (steps - 0.01).ceil() - 1.0 };
-                own.stands[Widget::Minimap].size = Some((next * 10.0).clamp(*SIZES.start(), *SIZES.end()));
+                own.stands[Widget::Minimap].size = Some(stepped(now.minimap.place.size, 10.0, larger, SIZES));
             }),
             Action::TogglePart(part) => self.change(|own, now| {
                 own.shows[part as usize] = Some(now.minimap.spot(part).is_none());
@@ -473,7 +504,10 @@ impl Core {
                 (self.edit, self.pins.window) = (None, None);
             }
             Action::Edit => {
-                let begins = self.edit.is_none() && self.can_show() && self.known();
+                let begins = self.edit.is_none() && self.can_show() && self.known() && self.any_stays();
+                if !self.any_stays() {
+                    self.says = Some("Switch on the minimap or the compass first, there is nothing to move.".into());
+                }
                 self.edit = begins.then(|| Edit::new(self.own.clone()));
                 if begins {
                     self.panel = None;
@@ -491,7 +525,9 @@ impl Core {
             Action::OpenLayers => {
                 let layers = self.behaviour.layers.minimap;
                 let button = self.layout.as_ref().and_then(|l| l.items.iter().find(|i| i.part == Part::Layers));
-                self.menu = button.filter(|_| menu.is_none()).map(|b| Menu::of_layers(layers, rect(b.area())));
+                self.menu = button
+                    .filter(|_| menu.is_none() && self.behaviour.minimap)
+                    .map(|b| Menu::of_layers(layers, rect(b.area())));
             }
             // Nothing opens for later while everything hides.
             Action::ToggleFull if self.can_show() => {
@@ -573,8 +609,8 @@ impl Core {
                 }
             }
             Action::Hold(hold, at) => {
-                if let (Some(edit), Some(layout)) = (&mut self.edit, &self.layout) {
-                    edit.hold(hold, at, layout, self.number);
+                if let Some(edit) = &mut self.edit {
+                    edit.hold(hold, at, desk(&self.behaviour, &self.layout, &self.strip), self.number);
                 } else if let Some(window) = &self.window {
                     self.full.hold(hold, at, window);
                 }
@@ -661,12 +697,13 @@ impl Core {
 
     /// The mouse is here while something is held in the edit mode.
     fn drag(&mut self, at: [f32; 2], number: Option<u32>) {
-        let Some((edit, layout)) = self.edit.as_ref().zip(self.layout.as_ref()) else { return };
+        let Some(edit) = &self.edit else { return };
         if !edit.holding() {
             return;
         }
         let mut own = self.own.clone();
-        if edit.drag(at, number, layout, self.worn[Widget::Minimap].of, &mut own) {
+        let desk = desk(&self.behaviour, &self.layout, &self.strip);
+        if edit.drag(at, number, desk, self.worn[Widget::Minimap].of, &mut own) {
             self.change(|to, _| *to = own);
         }
     }
@@ -804,6 +841,16 @@ impl Core {
         self.home().filter(|home| home.zone == zone).or_else(|| maps.into_iter().find(|id| self.can_draw(*id)))
     }
 
+    /// Whether the minimap or the compass is on.
+    fn any_stays(&self) -> bool {
+        self.behaviour.minimap || self.behaviour.compass
+    }
+
+    /// Whether the next frame does something with `Snapshot::camera`. Asked before `frame`.
+    pub fn needs_camera(&self) -> bool {
+        self.behaviour.compass && !self.hidden
+    }
+
     /// Whether the full map has a place now, as far as the last snapshot says.
     fn can_show(&self) -> bool {
         self.visible && !self.hidden && self.window.is_some()
@@ -868,9 +915,7 @@ impl Core {
         self.scan.after(self.clock, now.visible.then_some(now.zone));
         if now.visible {
             let index = &self.index;
-            self.floor.see(now.number, now.zone, now.map, |id| {
-                index.zones.get(&id.zone).is_some_and(|z| z.maps.contains_key(&id.map))
-            });
+            self.floor.see(self.clock, now.number, now.zone, now.map, |id| index.has(id));
         }
         self.close_what_ended(now);
         self.hits.opens = self.behaviour.open;
@@ -884,10 +929,21 @@ impl Core {
                 if let Some(at) = now.mouse {
                     self.drag(at, Some(now.number));
                 }
-                let from = list.vertices.len();
-                self.minimap(passed, now, list);
-                self.fade(passed, now, &mut list.vertices[from..]);
-                self.over_minimap(now, list);
+                if self.behaviour.minimap {
+                    let from = list.vertices.len();
+                    self.minimap(passed, now, list);
+                    self.fade(passed, now, &mut list.vertices[from..]);
+                    self.say_button(now, list);
+                } else {
+                    self.tiles.stop();
+                }
+                let from = list.batches.len();
+                self.compass(passed, now, list);
+                // What opens over the widgets lies over the compass too, so then all of it is drawn at one place.
+                if self.panel.is_none() && self.edit.is_none() && self.menu.is_none() {
+                    list.over = from..list.batches.len();
+                }
+                self.over_widgets(now, list);
             } else {
                 self.tiles.stop();
             }
@@ -944,22 +1000,34 @@ impl Core {
         if self.strength < 1.0 { (self.strength - faded) / (1.0 - faded).max(0.01) } else { 1.0 }
     }
 
-    /// The name of what is under the mouse, the menu of the layers, and the edit mode.
-    fn over_minimap(&mut self, now: &Snapshot, list: &mut DrawList) {
-        let Some(layout) = &self.layout else { return };
-        let (scale, clip) = (layout.scale, layout.screen);
+    /// The edit mode, or the menu of the minimap's layers.
+    fn over_widgets(&mut self, now: &Snapshot, list: &mut DrawList) {
+        let Some(Layout { scale, screen: clip, .. }) = self.layout else { return };
         if let Some(edit) = &self.edit {
             self.hits.buttons.clear();
             let Some(sheet) = &self.sheets[Widget::Fullmap] else { return };
             let mut p = Pictures { list, clip, sheet };
-            return edit.draw(&mut p, &self.themes[Widget::Fullmap], layout, now.mouse, &mut self.hits);
+            let desk = desk(&self.behaviour, &self.layout, &self.strip);
+            edit.draw(&mut p, &self.themes[Widget::Fullmap], desk, (scale, clip), now.mouse, &mut self.hits);
+        } else if let (Some(menu), Some(sheet)) = (&self.menu, &self.sheets[Widget::Minimap]) {
+            let mut p = Pictures { list, clip, sheet };
+            menu.draw(&mut p, &self.themes[Widget::Minimap], scale, clip, now.mouse, &mut self.hits);
         }
+    }
+
+    /// The mouse, when it points at what lies on the game and not at something over that.
+    fn pointing(&self, now: &Snapshot) -> Option<[f32; 2]> {
+        let covered = |at: &[f32; 2]| self.panel.as_ref().is_some_and(|p| p.has(*at));
+        now.mouse.filter(|at| self.edit.is_none() && self.menu.is_none() && !covered(at))
+    }
+
+    /// The name of the button that is under the mouse.
+    fn say_button(&self, now: &Snapshot, list: &mut DrawList) {
+        let Some(layout) = &self.layout else { return };
+        let (scale, clip) = (layout.scale, layout.screen);
         let (Some(sheet), theme) = (&self.sheets[Widget::Minimap], &self.themes[Widget::Minimap]) else { return };
         let mut p = Pictures { list, clip, sheet };
-        if let Some(menu) = &self.menu {
-            return menu.draw(&mut p, theme, scale, clip, now.mouse, &mut self.hits);
-        }
-        let mouse = now.mouse.filter(|at| self.home().is_some() && !self.panel.as_ref().is_some_and(|p| p.has(*at)));
+        let mouse = self.pointing(now).filter(|_| self.home().is_some());
         let Some(item) = mouse.and_then(|at| layout.items.iter().rfind(|i| i.area().has(at))) else { return };
         let word = match (item.part, now.time, now.weather) {
             (Part::Position | Part::Clock, ..) | (Part::Day, None, _) | (Part::Weather, _, None) => return,
@@ -975,9 +1043,40 @@ impl Core {
         note(&mut p, word, [x, y].map(f32::round), half, theme.text.size.tips * scale);
     }
 
+    fn compass(&mut self, passed: f32, now: &Snapshot, list: &mut DrawList) {
+        let mouse = self.pointing(now);
+        let (Some(strip), Some(sheet)) = (&self.strip, &self.sheets[Widget::Compass]) else { return };
+        // It has no pictures while it is off, nor right after somebody switched it on.
+        if !self.behaviour.compass || sheet.places.is_empty() {
+            return;
+        }
+        let theme = &self.themes[Widget::Compass];
+        let around = compass::Around {
+            now,
+            camera: now.camera.filter(|c| c.is_finite()).unwrap_or(heading(now)),
+            map: self.floor.id(),
+            dots: &self.dots,
+            scan: &self.scan,
+            clock: self.clock,
+            behaviour: &self.behaviour,
+        };
+        let mut p = Pictures { list, clip: strip.screen, sheet };
+        self.compass.draw(&mut p, theme, strip, &around, passed);
+        // Under a menu of the game the bar is faint, and a name would not be.
+        if let Some(tip) = mouse.filter(|_| !now.menu_open).and_then(|at| self.compass.at(strip, at)) {
+            // Beside the bar, so that it covers nobody.
+            let [_, middle] = strip.all.middle();
+            say_who(&mut p, theme, strip.scale, strip.all.h / 2.0, Tip { at: [tip.at[0], middle], ..tip });
+        }
+        if let Some(one) = self.compass.met().filter(|_| self.behaviour.tracking_continuity) {
+            self.scan.arrive(self.clock);
+            self.dots.follow(one);
+        }
+    }
+
     /// Whose sheet the pictures of a widget are on, as `art` asks for them.
     fn sheet_of(&self, widget: Widget) -> Widget {
-        if self.joined[0] { Widget::Minimap } else { widget }
+        if self.joined[0] && Widget::MAPS.contains(&widget) { Widget::Minimap } else { widget }
     }
 
     /// Hands out one picture for each frame, those of the widget that shows first. A theme is worn when all of its pictures are there.
@@ -988,8 +1087,9 @@ impl Core {
         if asked == now {
             let next = order.into_iter().find_map(|w| self.coming[w].uploads.pop().map(|upload| (w, upload)));
             next.into_iter().for_each(|(widget, upload)| self.hand_out(widget, upload, to));
-        } else if self.coming.iter().all(|(_, coming)| !coming.uploads.is_empty()) {
+        } else if Widget::MAPS.into_iter().all(|w| !self.coming[w].uploads.is_empty()) {
             // One sheet becomes two or the other way round, so both of them change in the same frame.
+            let order = order.filter(|w| Widget::MAPS.contains(w));
             let around = order.clone().find(|w| self.coming[*w].uploads.len() > 1);
             for widget in order.filter(|w| around.is_none_or(|around| around == *w)) {
                 let upload = self.coming[widget].uploads.pop();
@@ -998,6 +1098,8 @@ impl Core {
             if around.is_none() {
                 self.joined[1] = asked;
             }
+        } else if let Some(upload) = self.coming[Widget::Compass].uploads.pop() {
+            self.hand_out(Widget::Compass, upload, to);
         }
         let Some(files) = &self.files else { return };
         let mut changed = false;
@@ -1036,29 +1138,32 @@ impl Core {
     }
 
     fn settings_panel(&mut self, now: &Snapshot, list: &mut DrawList) {
-        let full = self.full_visible();
+        let shows = self.behaviour.minimap && !self.full_visible();
         if self.panel.is_none() {
             return;
         }
-        let one = {
-            let mut all = self.files.iter().flat_map(|f| f.worn.iter().map(|(_, worn)| worn.of));
-            let first = all.next();
-            all.all(|of| Some(of) == first)
-        };
+        let one = self.files.as_ref().is_some_and(|files| {
+            let [minimap, full, compass] = Widget::ALL.map(|w| files.worn[w].of);
+            // A pack without a compass leaves that as it is.
+            let has_none = || files.packs.iter().any(|p| p.choice() == minimap && !p.has[Widget::Compass]);
+            minimap == full && (compass == minimap || has_none())
+        });
         let names = &self.names_of_themes;
         let names = PerWidget::new(|w| names[w].as_str());
         let minimap = &self.themes[Widget::Minimap];
-        let what = panel::Now { behaviour: &self.behaviour, minimap, names, one };
+        let place = &self.themes[Widget::Compass].place;
+        let compass = [place.width, place.height];
+        let what = panel::Now { behaviour: &self.behaviour, minimap, compass, names, one };
         let sheet = &self.sheets[Widget::Fullmap];
         let (Some(panel), Some(layout), Some(sheet)) = (&mut self.panel, &self.layout, sheet) else { return };
         let mut p = Pictures { list, clip: layout.screen, sheet };
-        let (screen, over) = ([layout.scale, layout.screen.w, layout.screen.h], (!full).then_some(layout.view));
+        let (screen, over) = ([layout.scale, layout.screen.w, layout.screen.h], shows.then_some(layout.view));
         panel.draw(&mut p, &self.themes[Widget::Fullmap], &what, screen, over, now.mouse, &mut self.hits);
         self.hits.closes = true;
     }
 
     fn minimap(&mut self, passed: f32, now: &Snapshot, list: &mut DrawList) {
-        let home = self.home();
+        let (home, mouse) = (self.home(), self.pointing(now));
         if let Some(kind) = home.and_then(|id| self.index.zones.get(&id.zone)).map(|zone| {
             // Whatever else the pack may say is taken for the open world.
             ZONE_KINDS.iter().position(|(name, _)| *name == zone.kind).unwrap_or(1)
@@ -1119,7 +1224,8 @@ impl Core {
             self.marks.see(id, data, &self.index);
         }
         self.marks.draw(&mut picture, &view, id, layers, |at, half| layout.holds(at, half));
-        self.scan.draw_found(&mut picture, &sight, holds, None, None);
+        let mouse = mouse.filter(|at| holds(*at) && !layout.items.iter().any(|item| item.area().has(*at)));
+        let found = self.scan.draw_found(&mut picture, &sight, holds, mouse, None);
         self.dots.draw(&mut picture, &scene, false, holds);
         if layers.has(Layer::Pins) {
             let shown = Shown { view: &view, id, map };
@@ -1131,7 +1237,10 @@ impl Core {
         quad(picture.list, layout.screen, frame.corners(), paint);
         let north = layout.north.map(|size| layout.north_spot(turn, size));
         self.dots.draw_edges(&mut picture, &scene, layout, dot, north);
-        self.scan.draw_tracked(&mut picture, &sight, holds, None, None, Some((layout, north)));
+        let tracked = self.scan.draw_tracked(&mut picture, &sight, holds, mouse, None, Some((layout, north)));
+        // Nothing here takes a click, so the name comes a little before the mouse is on the dot.
+        let on_dot = mouse.and_then(|at| self.dots.at(&scene, at, dot)).filter(|(.., at, _)| holds(*at));
+        let on_dot = on_dot.map(|(name, _, at, _)| Tip { at, name, level: 0 });
         if let Some(north) = north {
             picture.icon(Icon::NorthPoint, north, turn, WHITE);
             picture.icon(Icon::North, north, 0.0, WHITE);
@@ -1171,6 +1280,9 @@ impl Core {
                 }
                 Part::Weather => now.weather.into_iter().for_each(|w| picture.weather(w, middle)),
             }
+        }
+        if let Some(tip) = nearest([tracked, found, on_dot], mouse) {
+            say_who(&mut picture, theme, layout.scale, dot, tip);
         }
         self.hits.ours = (!m.locked).then(|| layout.map_area());
     }
@@ -1264,9 +1376,13 @@ impl Core {
                 self.dots.draw(&mut picture, &scene, true, near);
             }
             let tracked = self.scan.draw_tracked(&mut picture, &sight, near, on_map, Some(&mut *buttons), None);
-            // The nearer one, as with a click.
-            let far = |t: &Tip| on_map.map_or(0.0, |m| (t.at[0] - m[0]).hypot(t.at[1] - m[1]));
-            tip = [tracked, found].into_iter().flatten().min_by(|a, b| far(a).total_cmp(&far(b)));
+            // A pin lies over those who are not ours.
+            let pin = |at| with_pins && self.pins.at(Shown { view, id: *id, map }, at).is_some();
+            let on_dot = on_map.filter(|_| here_too).and_then(|at| {
+                let (name, _, on, ours) = self.dots.at(&scene, at, 0.75 * dot)?;
+                (ours || !pin(at)).then_some(Tip { at: on, name, level: 0 })
+            });
+            tip = nearest([tracked, found, on_dot], on_map);
             // Nor does one of these take a click from what lies over the map.
             buttons.retain(|b| {
                 !matches!(b.does, Action::Track(_) | Action::Ring(_)) || window.open_map(b.area.middle, view)
@@ -1412,7 +1528,9 @@ impl Core {
         }
         let Some(files) = &self.files else { return };
         let minimap = self.arranged(Widget::Minimap, &files.worn[Widget::Minimap]);
+        let compass = self.arranged(Widget::Compass, &files.worn[Widget::Compass]);
         let Some(layout) = Layout::new(&minimap, self.screen) else { return };
+        let shows_compass = self.behaviour.compass;
         let mut all = Widget::ALL.map(|widget| {
             let Worn { theme, pictures, .. } = &files.worn[widget];
             match widget {
@@ -1424,14 +1542,22 @@ impl Core {
                     items: sheet::items(widget, theme, &files.words, layout.scale, &self.marks.pictures),
                     ..Default::default()
                 },
+                Widget::Compass if shows_compass => ArtRequest {
+                    widget,
+                    files: *pictures,
+                    css: compass.css(),
+                    items: sheet::items(widget, &compass, &files.words, layout.scale, &[]),
+                    ..Default::default()
+                },
+                Widget::Compass => ArtRequest { widget, ..Default::default() },
             }
         });
         for art in &all {
             self.items[art.widget].clone_from(&art.items);
         }
-        // Most players have one theme for both, and then nothing is drawn or kept twice.
-        let [first, second] = &mut all;
-        let joined = first.join(second);
+        // Most players have one theme for both that show the maps, and then nothing is drawn or kept twice.
+        let [minimap, full, _] = &mut all;
+        let joined = minimap.join(full);
         let flips = std::mem::replace(&mut self.joined[0], joined) != joined;
         if lost {
             self.joined[1] = joined;
@@ -1439,7 +1565,10 @@ impl Core {
         for mut art in all {
             let widget = art.widget;
             art.version = self.art[widget].version;
-            if lost || flips || art != *self.art[widget] {
+            let off = widget == Widget::Compass && !shows_compass;
+            let missing = lost || flips && Widget::MAPS.contains(&widget);
+            // One that is off asks for nothing, but once more after it was on, which makes its texture small.
+            if if off { !self.art[widget].items.is_empty() } else { missing || art != *self.art[widget] } {
                 art.version += 1;
                 self.art[widget] = Arc::new(art);
                 // Older ones, or those of a sheet that nobody wants any more.
@@ -1447,6 +1576,10 @@ impl Core {
                 if widget == Widget::Minimap {
                     self.asked = layout.drawn().map(Some);
                 }
+            }
+            // Nothing waits for those pictures.
+            if off {
+                self.uploaded[widget] = self.art[widget].version;
             }
         }
     }
@@ -1456,8 +1589,27 @@ impl Core {
 struct Now<'a> {
     behaviour: &'a Behaviour,
     minimap: &'a Theme,
-    /// Which theme that is.
+    compass: &'a Theme,
+    /// Which theme the minimap has.
     of: Choice,
+}
+
+/// The next multiple of `step`.
+fn stepped(size: f32, step: f32, larger: bool, sizes: RangeInclusive<f32>) -> f32 {
+    let steps = size / step;
+    let next = if larger { (steps + 0.01).floor() + 1.0 } else { (steps - 0.01).ceil() - 1.0 };
+    (next * step).clamp(*sizes.start(), *sizes.end())
+}
+
+/// What there is to move.
+fn desk<'a>(b: &Behaviour, layout: &'a Option<Layout>, strip: &'a Option<Strip>) -> Desk<'a> {
+    Desk { minimap: layout.as_ref().filter(|_| b.minimap), compass: strip.as_ref().filter(|_| b.compass) }
+}
+
+/// The one that is nearest to the mouse, as with a click. Of two that are as near the first.
+fn nearest(tips: [Option<Tip>; 3], mouse: Option<[f32; 2]>) -> Option<Tip> {
+    let far = |t: &Tip| mouse.map_or(0.0, |m| (t.at[0] - m[0]).hypot(t.at[1] - m[1]));
+    tips.into_iter().flatten().min_by(|a, b| far(a).total_cmp(&far(b)))
 }
 
 /// The name of a pack, with that of its package only when another one has the same.

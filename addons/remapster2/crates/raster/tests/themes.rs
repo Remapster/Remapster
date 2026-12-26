@@ -123,14 +123,15 @@ impl Run {
     }
 
     fn choose(&mut self, minimap: &str, fullmap: &str) {
+        self.choose_all([minimap, fullmap, OURS]);
+    }
+
+    fn choose_all(&mut self, all: [&str; 3]) {
         let choice = |text: &str| {
             let (package, pack) = text.split_once('/').unwrap();
             Choice { package: Name::new(package), pack: Name::new(pack) }
         };
-        let own = Settings {
-            themes: PerWidget::new(|w| Some(choice(if w == Widget::Minimap { minimap } else { fullmap }))),
-            ..Default::default()
-        };
+        let own = Settings { themes: PerWidget::new(|w| Some(choice(all[w as usize]))), ..Default::default() };
         let version = self.wanted.keep.version + 1;
         let read = self.files.as_ref().map_or([0; 2], |f| f.read);
         self.wanted.keep = Arc::new(Keep { version, who: self.wanted.me, own, read, ..Default::default() });
@@ -154,7 +155,7 @@ impl Run {
     }
 
     fn worn(&self) -> [String; 2] {
-        Widget::ALL.map(|w| self.now().worn[w].of.to_string())
+        Widget::MAPS.map(|w| self.now().worn[w].of.to_string())
     }
 
     fn packs(&self) -> Vec<String> {
@@ -283,7 +284,7 @@ fn our_examples_work_zipped_and_not() {
         assert_eq!(run.go().1, [""; 0]);
         assert_eq!(run.packs(), [OURS, "lantern/lantern", "moonlight/moonlight", "moonlight/moonlight-square"]);
         let has: Vec<_> = run.now().packs.iter().map(|p| Widget::ALL.map(|w| p.has[w])).collect();
-        assert_eq!(has, [[true; 2], [true, false], [true; 2], [true; 2]]);
+        assert_eq!(has, [[true; 3], [true, false, false], [true; 3], [true; 3]]);
         let mut seen = Vec::new();
         for (minimap, fullmap) in [
             ("moonlight/moonlight", "moonlight/moonlight"),
@@ -300,6 +301,15 @@ fn our_examples_work_zipped_and_not() {
                 })
             );
             seen.push((Widget::ALL.map(|w| run.theme(w).clone()), Widget::ALL.map(|w| run.icon(w, "arrow"))));
+        }
+        // The compass of the moon, also through the base, and ours beside the other themes of the moon.
+        assert!(seen.iter().all(|s| s.0[2] == Theme::ours(Widget::Compass)));
+        for pack in ["moonlight/moonlight", "moonlight/moonlight-square"] {
+            run.choose_all([OURS, OURS, pack]);
+            assert_eq!((run.go().1, run.worn()), (vec![], [OURS; 2].map(String::from)));
+            let theme = run.theme(Widget::Compass).clone();
+            assert!(theme.place.width == 960.0 && theme.colour(Tint::Gold) == seen[0].0[0].colour(Tint::Gold));
+            assert!(run.icon(Widget::Compass, "compass") != run.icon(MINI, "compass"));
         }
         // Both packs of the moon have one arrow, from the base; the lantern has ours.
         assert!(seen[0].1[0] == seen[1].1[0] && seen[0].1[0] == seen[2].1[1] && seen[1].1[1] != seen[0].1[1]);
@@ -461,7 +471,7 @@ fn packs_that_cannot_be_chosen() {
         (&[("moon/theme.toml", "base = 3"), ("moon/minimap/theme.toml", "")], "theme.toml, line 1:"),
         (&[("minimap/theme.toml", "")], "belongs into the folder of a pack"),
         (&[("theme.toml", "")], "one folder further down"),
-        (&[("moon/theme.toml", "")], "no folder minimap or fullmap"),
+        (&[("moon/theme.toml", "")], "no folder minimap, fullmap or compass"),
         (&[("m\u{f6}nd/minimap/theme.toml", "")], "needs another name"),
         (&[("moon/theme.toml", &long), ("moon/minimap/theme.toml", "")], "more than 256 KB"),
         (&[], "There is no theme pack in it"),
@@ -634,7 +644,7 @@ fn the_guide_says_what_is_there() {
         }
     }
     let count = |end: &str| files.iter().filter(|(name, _)| name.ends_with(end)).count();
-    assert_eq!((files.len(), count("package.toml"), count(".svg")), (10, 1, 1));
+    assert_eq!((files.len(), count("package.toml"), count(".svg")), (11, 1, 1));
     for (n, (name, text)) in files.iter().enumerate() {
         here.write(name, text);
         if n == 3 {
@@ -647,6 +657,12 @@ fn the_guide_says_what_is_there() {
             assert_eq!(run.worn(), ["moss/moss"; 2], "{name}");
         }
     }
+    // The compass came later, so it is chosen then.
+    run.choose_all(["moss/moss"; 3]);
+    run.says(&[]);
+    let compass = run.theme(Widget::Compass).clone();
+    assert_eq!((compass.place.width, compass.bar.letters, compass.bar.quiet), (700.0, 19.0, 0.5));
+    assert_eq!(compass.colour(Tint::Panel).0[..3], [0x1c, 0x2b, 0x21]);
     let green = [0x2f, 0x9e, 0x5b];
     assert_eq!(run.theme(FULL).colour(Tint::Arrow).0[..3], green);
     assert_eq!(run.theme(MINI).colour(Tint::Panel).0[..3], [0x1c, 0x2b, 0x21]);

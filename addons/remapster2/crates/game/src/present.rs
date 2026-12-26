@@ -1,5 +1,5 @@
 //! Draws a core `DrawList` on the game's device. Nothing in a list can make it read out of range: every index is checked
-//! first, and a list with a mistake draws nothing at all.
+//! first, and a part of a list with a mistake draws nothing at all.
 use crate::{
     d3d8::{Block, Device, Hr, MAX_TRIANGLES, Res, Staging, Texture, Vertex},
     hooks,
@@ -25,6 +25,16 @@ impl From<Hr> for Fail {
     fn from(hr: Hr) -> Self {
         Fail::Device(hr)
     }
+}
+
+/// What of a list is drawn.
+#[derive(Clone, Copy, PartialEq)]
+pub enum Part {
+    All,
+    /// What belongs over everything the game draws, see `DrawList::over`.
+    Over,
+    /// The rest of it.
+    Under,
 }
 
 pub struct Renderer {
@@ -213,19 +223,27 @@ impl Renderer {
         Ok(())
     }
 
-    pub fn draw(&mut self, d: Device, list: &DrawList) -> Result<(), Fail> {
+    pub fn draw(&mut self, d: Device, list: &DrawList, part: Part) -> Result<(), Fail> {
         self.vertices.clear();
-        for batch in &list.batches {
+        let over = list.batches.get(list.over.clone()).ok_or(Fail::List("a part that is not there"))?;
+        let (before, after) = (&list.batches[..list.over.start], &list.batches[list.over.end..]);
+        let batches = match part {
+            Part::All => [before, over, after],
+            Part::Over => [over, &[], &[]],
+            Part::Under => [before, &[], after],
+        };
+        let batches = || batches.into_iter().flatten();
+        for batch in batches() {
             self.check(list, batch).map_err(Fail::List)?;
         }
-        if list.batches.is_empty() {
+        if self.vertices.is_empty() {
             return Ok(());
         }
         d.capture(&self.games)?;
         let _restore = Restore(d, &self.games);
         d.apply(&self.ours)?;
         let mut left = self.vertices.as_slice();
-        for batch in &list.batches {
+        for batch in batches() {
             #[cfg(feature = "standin")]
             crate::standin::panic_if_asked(crate::guard::Entry::Draw);
             let (vertices, rest) = left.split_at(batch.count as usize);

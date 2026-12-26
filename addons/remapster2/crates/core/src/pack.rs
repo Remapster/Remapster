@@ -12,6 +12,7 @@
 use crate::{
     read::Colour,
     state::{Layer, Name},
+    work::MapId,
 };
 use serde::Deserialize;
 use std::collections::BTreeMap;
@@ -37,6 +38,13 @@ pub struct Index {
     /// Of every zone that has another tone than the normal one, with or without a map.
     #[serde(default, rename = "zone_themes")]
     pub zone_tones: BTreeMap<u16, String>,
+}
+
+impl Index {
+    /// Whether there is such a map. `None` of a zone without any map here, as nobody knows which it has.
+    pub fn has(&self, id: MapId) -> Option<bool> {
+        self.zones.get(&id.zone).map(|z| z.maps.contains_key(&id.map))
+    }
 }
 
 /// The paper that a zone's maps lie on, and how the colours of a normal map become those of the tone.

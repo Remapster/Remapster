@@ -8,11 +8,15 @@ use toml::de::DeValue;
 /// Where the widget is and how its parts lie, in the section [place]. Each widget has only some of it: see `theme::ONLY`.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct Arrangement {
-    // Of the minimap. The first three are where it is at the start: a player who moves it keeps that.
+    // Of the minimap and the compass: where they are at the start. A player who moves one keeps that, and the same goes for sizes.
     pub corner: Edge,
     pub offset: [f32; 2],
+    // Of the minimap.
     pub size: f32,
     pub shape: Shape,
+    // Of the compass.
+    pub width: f32,
+    pub height: f32,
     // Of the full map.
     /// From the screen's edges.
     pub margin: f32,
@@ -155,9 +159,12 @@ impl Edge {
     }
 }
 
-/// How far from its corner the minimap can be, on a screen 1080 high.
+/// How far from its corner a widget can be, on a screen 1080 high.
 pub const FAR: f32 = 4000.0;
 pub const SIZES: std::ops::RangeInclusive<f32> = 60.0..=600.0;
+/// Of the compass.
+pub const WIDTHS: std::ops::RangeInclusive<f32> = 200.0..=1900.0;
+pub const HEIGHTS: std::ops::RangeInclusive<f32> = 16.0..=80.0;
 
 impl Arrangement {
     pub fn read(&mut self, s: &mut Section) {
@@ -168,6 +175,8 @@ impl Arrangement {
         s.pair("offset", -FAR..=FAR, &mut self.offset);
         s.number("size", SIZES, &mut self.size);
         s.one("shape", SHAPES, &mut self.shape);
+        s.number("width", WIDTHS, &mut self.width);
+        s.number("height", HEIGHTS, &mut self.height);
         s.number("margin", 0.0..=300.0, &mut self.margin);
         s.one("header", ENDS, &mut self.header_below);
         s.one("strip", SIDES, &mut self.strip_right);

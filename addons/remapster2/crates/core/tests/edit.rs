@@ -16,6 +16,7 @@ use std::sync::Arc;
 
 /// The minimap of our theme.
 const MIDDLE: [f32; 2] = [1762.0, 218.0];
+const MOVE: Hold = Hold::Move(Widget::Minimap);
 const EMPTY: [f32; 2] = [300.0, 800.0];
 
 /// The core with somebody at the mouse, and the game behind it that gets what is left.
@@ -119,6 +120,11 @@ fn everything_in_the_settings_does_what_it_says() {
         let mut d = Desk::new(look);
         d.act(Action::Settings);
         assert!(d.hits.panel.is_some() && d.hits.escapes());
+        let panel = d.hits.panel.unwrap();
+        let rows = d.hits.buttons.iter().filter(|b| panel.has(b.area.middle)).map(|b| b.area);
+        let below = |a: Area| panel.middle[1] + panel.half[1] - a.middle[1] - a.half[1];
+        let last = rows.filter(|a| a.half != panel.half).map(below).fold(f32::INFINITY, f32::min);
+        assert!((4.0..20.0).contains(&last), "the last row is {last} from the lower edge");
         for (_, part) in Part::ALL {
             let shows = |d: &Desk| d.own().shows[part as usize];
             assert_eq!(shows(&d), None);
@@ -137,7 +143,21 @@ fn everything_in_the_settings_does_what_it_says() {
         d.press(Action::Size(true));
         assert_eq!(size(&d), Some(if square { 270.0 } else { 330.0 }));
         d.press(Action::Size(false));
-        for does in [Action::ToggleRotate, Action::ToggleLock, Action::ToggleOver, Action::ToggleFade] {
+        let compass = |d: &Desk| (d.own().stands[Widget::Compass].size, d.own().stands[Widget::Compass].high);
+        let [wide, high] = if square { [808.0, 30.0] } else { [1000.0, 44.0] };
+        d.press(Action::Wide(true));
+        d.press(Action::High(false));
+        assert_eq!(compass(&d), (Some(if square { 820.0 } else { wide + 20.0 }), Some(high - 2.0)));
+        for does in [
+            Action::ToggleRotate,
+            Action::ToggleLock,
+            Action::ToggleOver,
+            Action::ToggleFade,
+            Action::ToggleByHeight,
+            Action::ToggleByDistance,
+            Action::ToggleWidget(Widget::Compass),
+            Action::ToggleWidget(Widget::Minimap),
+        ] {
             let before = d.own().clone();
             d.press(does);
             assert_ne!(*d.own(), before, "{does:?}");
@@ -164,17 +184,17 @@ fn the_edit_mode_moves_and_resizes_with_the_mouse_alone() {
     d.press(Action::Edit);
     assert!(d.hits.panel.is_some() && d.icons().contains(&"handle".into()), "it shows that it is on");
     d.drag(MIDDLE, [1000.0, 600.0]);
-    let map = d.hold(Hold::Move);
+    let map = d.hold(MOVE);
     assert!((map.middle[0] - 1000.0).abs() <= 2.0 && (map.middle[1] - 600.0).abs() <= 2.0, "{map:?}");
-    let corner = d.hold(Hold::Corner(true, true)).middle;
+    let corner = d.hold(Hold::Corner(Widget::Minimap, true, true)).middle;
     d.drag(corner, [corner[0] + 40.0, corner[1] + 40.0]);
     assert_eq!(d.own().stands[Widget::Minimap].size, Some(300.0));
     let zoom = d.hold(Hold::Part(Part::ZoomIn)).middle;
-    d.drag(zoom, d.hold(Hold::Move).middle);
+    d.drag(zoom, d.hold(MOVE).middle);
     let moved: &Moved = &d.own().buttons[&Choice::default()];
     assert!(moved.at[Part::ZoomIn as usize].is_some());
     // A drag with the right button is the camera's.
-    let map = d.hold(Hold::Move).middle;
+    let map = d.hold(MOVE).middle;
     assert!(!d.event(MouseKind::RightDown, map) && !d.event(MouseKind::RightUp, map));
     d.press(Action::Undo);
     assert_eq!(*d.own(), Settings::default());
@@ -335,14 +355,14 @@ fn one_sheet_becomes_two_and_one_again() {
         [(PAPER, CHALK), (CHALK, CHALK), (CHALK, PAPER), (PAPER, PAPER)].into_iter().enumerate()
     {
         let mut new = read(minimap, fullmap);
-        let pictures = PerWidget::new(|w| if [minimap, fullmap][w as usize] == PAPER { 1 } else { 2 });
+        let pictures = PerWidget::new(|w| if [minimap, fullmap, fullmap][w as usize] == PAPER { 1 } else { 2 });
         new.worn.iter_mut().for_each(|(w, worn)| worn.pictures = pictures[w]);
         d.g.core.done(Done::Files(Box::new(new)));
         let mut sheets = Vec::new();
         for _ in 0..90 {
             d.frame();
             assert!(d.g.list.vertices.len() > 60, "a frame without the map");
-            sheets.push(Widget::ALL.map(|w| d.g.renderer.came.contains(&Tex::Sheet(w))));
+            sheets.push(Widget::MAPS.map(|w| d.g.renderer.came.contains(&Tex::Sheet(w))));
         }
         assert_eq!(empty(&d), n % 2 == 1);
         sheets.retain(|s| *s != [false; 2]);
@@ -423,7 +443,7 @@ fn what_counts_for_all_characters_goes_under_what_is_of_one() {
 }
 
 /// A pack in its place in the list.
-fn pack(name: &str, has: [bool; 2]) -> Pack {
+fn pack(name: &str, has: [bool; 3]) -> Pack {
     let (package, pack) = name.split_once('/').unwrap();
     Pack { package: Name::new(package), name: Name::new(pack), has: PerWidget::new(|w| has[w as usize]) }
 }
@@ -437,34 +457,37 @@ fn a_theme_is_chosen_by_name_for_one_widget_or_for_all() {
     let mut d = Desk::new(PAPER);
     let mut more = boxed(files(PAPER));
     let packs = [
-        pack("remapster/paper", [true; 2]),
-        pack("Chalk/chalk", [true; 2]),
-        pack("moon/night", [true, false]),
-        pack("moon/paper", [true; 2]),
+        pack("remapster/paper", [true; 3]),
+        pack("Chalk/chalk", [true; 3]),
+        pack("moon/night", [true, false, false]),
+        pack("moon/paper", [true, true, false]),
     ];
     more.packs = Arc::new(packs);
     d.g.core.done(Done::Files(more));
-    let both = |d: &Desk| Widget::ALL.map(|w| theme(d, w));
+    let all = |d: &Desk| Widget::ALL.map(|w| theme(d, w));
     let one = |name: &str| Some(name.to_string());
     d.act(Action::UseTheme(None, None, Name::new("CHALK")));
-    assert_eq!(both(&d), [one("chalk/chalk"), one("chalk/chalk")]);
+    assert_eq!(all(&d), ["chalk/chalk"; 3].map(one));
     d.act(Action::UseTheme(Some(Widget::Fullmap), Some(Name::new("Moon")), Name::new("paper")));
-    assert_eq!(both(&d), [one("chalk/chalk"), one("moon/paper")]);
+    assert_eq!(all(&d), ["chalk/chalk", "moon/paper", "chalk/chalk"].map(one));
     assert_eq!(d.g.core.says(), None);
-    // One that has nothing for the full map leaves that as it is.
+    // One that has nothing for the full map and the compass leaves them as they are.
     d.act(Action::UseTheme(None, None, Name::new("night")));
-    assert_eq!(both(&d), [one("moon/night"), one("moon/paper")]);
+    assert_eq!(all(&d), ["moon/night", "moon/paper", "chalk/chalk"].map(one));
     d.act(Action::UseTheme(None, Some(Name::new("remapster")), Name::new("paper")));
-    assert_eq!(both(&d), [None, None], "ours is what there is without a choice");
+    assert_eq!(all(&d), [const { None }; 3], "ours is what there is without a choice");
     d.g.core.says();
     // Nothing changes for a name that nobody has, that two have, or that has no theme for this widget.
-    for (widget, name, says) in
-        [(None, "chalc", "\"chalc\""), (None, "paper", "moon/paper"), (Some(Widget::Fullmap), "night", "full map")]
-    {
+    for (widget, name, says) in [
+        (None, "chalc", "\"chalc\""),
+        (None, "paper", "moon/paper"),
+        (Some(Widget::Fullmap), "night", "full map"),
+        (Some(Widget::Compass), "night", "compass"),
+    ] {
         d.act(Action::UseTheme(widget, None, Name::new(name)));
         let said = d.g.core.says().unwrap_or_default();
         assert!(said.contains(says), "{name}: {said}");
-        assert_eq!(both(&d), [None, None]);
+        assert_eq!(all(&d), [const { None }; 3]);
     }
 }
 
@@ -472,8 +495,11 @@ fn a_theme_is_chosen_by_name_for_one_widget_or_for_all() {
 fn the_pickers_go_through_all_that_a_widget_can_have() {
     let mut d = Desk::new(PAPER);
     let mut more = boxed(files(PAPER));
-    more.packs =
-        Arc::new([pack("remapster/paper", [true; 2]), pack("a/minimap-only", [true, false]), pack("b/two", [true; 2])]);
+    more.packs = Arc::new([
+        pack("remapster/paper", [true; 3]),
+        pack("a/minimap-only", [true, false, false]),
+        pack("b/two", [true, true, false]),
+    ]);
     d.g.core.done(Done::Files(more.clone()));
     d.act(Action::Settings);
     let mut seen = |does: Action, of: Widget| {
@@ -501,8 +527,12 @@ fn the_pickers_go_through_all_that_a_widget_can_have() {
 /// Also when some are for one widget only, and leave the other as it is.
 #[test]
 fn the_picker_for_everything_never_gets_stuck() {
-    let packs =
-        [("remapster/paper", [true; 2]), ("a/full", [false, true]), ("b/mini", [true, false]), ("c/two", [true; 2])];
+    let packs = [
+        ("remapster/paper", [true; 3]),
+        ("a/full", [false, true, false]),
+        ("b/mini", [true, false, false]),
+        ("c/bar", [true, true, true]),
+    ];
     for on in [true, false] {
         let mut d = Desk::new(PAPER);
         let mut more = boxed(files(PAPER));

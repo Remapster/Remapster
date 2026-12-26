@@ -28,7 +28,7 @@ tools/package.sh         # what players install: a zip for each launcher, in bui
 
 To update, replace the DLL, the Lua file, `data/` and `maps/`. Leave the players' folder alone.
 
-Eight pictures of the whole look are compared with `crates/preview/tests/looks/`. After a change that is meant, look at the new ones and keep them with `KEEP=1 cargo test -p rm-preview --test looks`.
+Nine pictures of the whole look are compared with `crates/preview/tests/looks/`. After a change that is meant, look at the new ones and keep them with `KEEP=1 cargo test -p rm-preview --test looks`.
 
 The script says at its top what each needs. The maps come from [`tools/addon/`](../../tools/addon/README.md).
 
@@ -75,6 +75,7 @@ On Windower the addon binds these keys, as `//bind` does: Alt+M while the full m
 | `in`, `out` | zooms the map that you see |
 | `rotate` | the minimap turns with you, or north stays up |
 | `paper` | the maps lie on old paper, or on a flat colour |
+| `compass`, `minimap` | shows it or not |
 | `lock` | the minimap lets clicks through to the game, or keeps them |
 | `top`, `under` | draws the minimap over the game's interface or under it |
 | `layer monsters` | shows or hides one of `travel`, `shops`, `npcs`, `monsters`, `players`, `party` and `pins`: in the full map while it is open, else in the minimap |
@@ -82,10 +83,10 @@ On Windower the addon binds these keys, as `//bind` does: Alt+M while the full m
 | `unwatch Leaping Lizzy`, `unwatch` | takes it away from that name, or from all of them |
 | `show`, `hide` | turns the map on and off |
 | `settings` | opens and closes the settings |
-| `edit` | begins the edit mode, or ends it: drag the minimap or a button, pull a corner to resize |
+| `edit` | begins the edit mode, or ends it: drag the minimap, the compass or a button, pull a corner to resize |
 | `theme` | which themes there are |
 | `theme moss`, `theme mine/moss` | uses this pack for each widget that it has a theme for; with the name of the package when several have a pack `moss` |
-| `theme minimap moss`, `theme fullmap moss` | the same for one widget |
+| `theme minimap moss`, also `fullmap` or `compass` | the same for one widget |
 | `theme zip mine` | makes a zip of the package `mine` that lies in the folder `themes`, if nothing in it is wrong |
 | `share` | makes your changes the start for all characters, except whom you watch |
 | `reset`, `reset all` | undoes your changes; with `all` also those for all characters. The old file is kept beside the new one. Pins are never touched |
@@ -105,7 +106,8 @@ The DLL stays loaded until the game closes, also after an unload. To try a new b
 
 | | |
 |---|---|
-| on the map | Everybody whom the game shows near you and who is on your own map. When the full map shows another floor, it has no dots. A small arrow beside a dot: more than 6 yalms above or below you. |
+| on the map | Everybody whom the game shows near you and who is on your own map. When the full map shows another floor, it has no dots. A small arrow beside a dot: more than 6 yalms above or below you. The mouse over a dot says the name. |
+| your own pet | A light triangle, just below your arrow, so a pet at your feet does not hide where you are. |
 | on the minimap's rim | Party members and your target, when they are farther away. Nobody else. |
 | gone | Whoever is on another floor, or may be: a floor counts when the game has said it twice in a row. And whoever is not in the newest list. All of them, when no list came for a second. |
 | a watched name, or the one that `tracking_continuity` hands over | A ring around a dot that shows without it. No sound, no message, no mark on the rim, no dot of its own. |
@@ -117,6 +119,22 @@ The letters and numbers of the map's cells stay at the edges of the full map whi
 The switches at the left of the full map belong to the full map; `layer` has those of both. `[layers]` in the settings says what shows at the start. `core/tests/dots.rs` holds the rules of the table.
 
 **The pictures of markers** are those of the old addon, one PNG for each kind, drawn pixel for pixel: `raster/src/marker.rs`. The shop signs (76 to 78 pixels) have half their size below 1620 lines and their own above, all others always their own. The half is made once, with the sheet. `data/markers.toml` says which kind has which picture and which pixel of it stands on the place, and the pack takes that over as a share of the picture's size. A marker whose picture is missing or damaged has that of an exit, and chat says so once.
+
+## Compass
+
+A bar with the directions 90 degrees to each side of where the camera looks (`core/src/compass.rs`). It is off at the start: "Compass" in the settings, or `//rmap compass`. The minimap can be switched off in the same way. With both off nothing is drawn.
+
+| | |
+|---|---|
+| who is on it | Monsters, the party and your own pet, by the rules of the dots above: only who has a dot on the map that you are on. NPCs, other players and the alliance never, also not with a watched name or as the target, only while you track one. The switches of the layers do not count here. |
+| the target, a watched name, the tracked one | The same marks as on the maps. Whoever has one lies above the others, then whoever is closer. |
+| tracked | Shows at any distance. When it is not in front of the camera it waits at the nearer end, with a small arrow. Nobody else does. With `tracking_continuity` tracking ends when its live dot shows here, too. |
+| higher and lower | Near the upper edge is 10 yalms or more above you, near the lower edge below. Of the tracked one nobody knows the height before the server's first packet. |
+| closer | Larger. From 50 yalms on nobody gets smaller. |
+| the mouse | Says the name. The compass never takes a click, but in the edit mode. |
+| where it is | Over the game's interface, also while the minimap is under it: the renderer draws it at the end of the scene (`DrawList::over`). It is faint while a menu of the game is open, and away while the full map is. |
+
+**The camera** is the view that the game gives Direct3D to draw the world with (`Device::camera` in `game/src/d3d8.rs`, `game/src/view.rs`). It is read once a frame, only while the compass is on, and asks nothing of the game's own code. Without it, the compass shows where the character looks.
 
 ## Widescan and tracking
 

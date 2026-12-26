@@ -19,6 +19,7 @@ The rest was tested under Wine. The first four need a real computer, the fifth t
 | Hold a key to walk, click into the name field, and let go. Alt+Tab out while you type, and back. Zone while the field is open. | No key stays stuck. |
 | Alt+Tab out and back, ten times. Once with the full map open, once with a mouse button held. | The game and the map are as before. No key or button stays stuck. |
 | Lock Windows (Win+L) and come back. Let the screen go to sleep once. | The same. |
+| Turn on the compass in the settings. Turn the camera while the character stands still, look through its eyes, walk with a monster near you, and go through an event. | North on the compass is north, whatever the character does. A monster in the middle of the picture is in the middle of the compass. Nothing jumps. |
 | If the game runs in a window: change its size, move it to another screen, one with other scaling if you have it. | Clicks still land on the buttons. The map is not stretched more than the game itself. |
 | Start two clients, both with the map. | Both work. Settings of one character do not show on the other. A pin that one adds shows on the other within a few seconds, and none is lost when both add some. |
 | Play for an evening. `rmap stats` at the start, every hour and at the end. | "The game uses" does not grow hour after hour in the same places. "The largest free piece" stays above 200 MB. The number of handles stays about the same. |
