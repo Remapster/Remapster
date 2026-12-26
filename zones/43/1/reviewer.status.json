@@ -1,0 +1,213 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-24",
+     "reviewed": {
+      "decor.svg": "6cd1a6242b37239a275a9845d62ab4a47f5d28f9",
+      "drawing.svg": "977097f3342ca51ec8e21a9d85e4913291a39444",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "37f31ab2f66c8c0e6ced0e642eb3451054a8fda5"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "I-6/c4",
+       "severity": "high",
+       "category": "wrong",
+       "title": "The pillar's rim closes the south rope bridge"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "I-6/c1",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "Rim ends inside the north rope bridge"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "E-8/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "Outer lines of the unreached river banks are at full strength"
+      },
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "G-8/a2",
+       "severity": "medium",
+       "category": "readability",
+       "title": "Shore lines under both plank bridges show as solid bars"
+      },
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "I-7/b4",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "The rock face east of the plateau is drawn as valley floor"
+      },
+      {
+       "id": "F006",
+       "role": "cartographer",
+       "cell": "H-8/a4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Two hooks in the river's west line"
+      },
+      {
+       "id": "F007",
+       "role": "cartographer",
+       "cell": "I-9/b2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Two lines run side by side where the south-east valley begins"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-24",
+     "reviewed": {
+      "decor.svg": "6244e589c03ca418655b7625290865a3212a623e",
+      "drawing.svg": "cfc08c219fab6ee7de4c19036950f133dfdb09bf",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "9a30cedfecfbaefd38bb2e3003dc1775b36a8c99"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "G-8/a2",
+       "severity": "medium",
+       "category": "readability",
+       "title": "Shore lines under both plank bridges show as solid bars"
+      },
+      {
+       "id": "F008",
+       "role": "cartographer",
+       "cell": "H-8/a1",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The ledge stops short of the rock and shows a way down that is not there"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 2,
+     "at": "2026-12-24",
+     "reviewed": {
+      "decor.svg": "6244e589c03ca418655b7625290865a3212a623e",
+      "drawing.svg": "107bf02dfa5e35eb82aa9b7df325a3787fe23f67",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "c17038e9cfeadb6f0d7cafbf0b938954d8727be8"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "G-8/a2",
+       "severity": "medium",
+       "category": "readability",
+       "title": "Shore lines under both plank bridges show as solid bars"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-24",
+    "how": "r2: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "9da4bed94913a60525abf12a795b60c856dea4a2",
+      "frame.json": "9a53cfeadc40c4aae20ecca0db1df6f698c1618a",
+      "walkable.geojson": "14f16f28440ce2a19161364deb736033986bf605"
+     },
+     "cartographer": {
+      "edges.geojson": "2b26aa3da851c9f713063af6da79be2e4dc40e23",
+      "features.geojson": "9da4bed94913a60525abf12a795b60c856dea4a2",
+      "frame.json": "9a53cfeadc40c4aae20ecca0db1df6f698c1618a",
+      "trim.json": "23aa10fabb04cc7cbf154c9e932fd3da5d6d50bf",
+      "walkable.geojson": "14f16f28440ce2a19161364deb736033986bf605"
+     },
+     "decorator": {
+      "drawing.svg": "107bf02dfa5e35eb82aa9b7df325a3787fe23f67",
+      "edges.geojson": "2b26aa3da851c9f713063af6da79be2e4dc40e23",
+      "features.geojson": "9da4bed94913a60525abf12a795b60c856dea4a2",
+      "frame.json": "9a53cfeadc40c4aae20ecca0db1df6f698c1618a",
+      "trim.json": "23aa10fabb04cc7cbf154c9e932fd3da5d6d50bf",
+      "walkable.geojson": "14f16f28440ce2a19161364deb736033986bf605"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-24",
+   "what": "loop 1 r0: open for the roles: 1 high, 2 medium, 3 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-24",
+   "what": "loop 1 r1: open for the roles: 1 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-24",
+   "what": "loop 1 r2: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-24",
+   "what": "loop 1 completed: r2: no open medium+"
+  }
+ ]
+}

@@ -1,0 +1,160 @@
+finish: NOT OK, 3 of 4 checks to look at
+  lint: NOT OK, 1 gap, 1 loose end
+  reach: NOT OK, 1 problem: island 73244.7 yalm² at F-8/b2 (on the brief's floor behind a door (1866.9 yalm² at 726 1233 814 1322); bounded by lines changed this round: ledge-tfa91e.1); 7 more a handoff says is meant
+  doors: OK: all 2 doors open
+  drops: NOT OK, 227 beside walked floor with no drawn line, the tallest 4.9 yalm (28 more with a line just off, 160 elsewhere)
+
+== lint ==
+gap: wall-te65b9.4 ends 3.2 px from wall-te65b9.1: they nearly meet (join them, or open it to a door's width)  at 1135,629
+loose end: ledge-tb89e5.1: a free end at 1149,784, no other wall within 13 px and no exit, door or walkway join near it  at 1149,784
+out/drawing.svg: 1 gap, 1 loose end
+
+== reach ==
+reach: NOT OK, 1 problem: island 73244.7 yalm² at F-8/b2 (on the brief's floor behind a door (1866.9 yalm² at 726 1233 814 1322); bounded by lines changed this round: ledge-tfa91e.1); 7 more a handoff says is meant
+  meant: island 943.4 yalm² at I-5/b2 (meant: north-tunnel-drawn)
+  meant: island 611.5 yalm² at J-11/b4 (meant: palisade-east)
+  meant: island 608.0 yalm² at H-11/d4 (meant: palisade-west)
+  meant: island 573.9 yalm² at F-8/c1 (meant: river-bank-terrace)
+  meant: island 244.3 yalm² at E-8/b2 (meant: river-banks)
+  meant: island 146.3 yalm² at F-8/a1 (meant: river-banks)
+  meant: island 38.7 yalm² at F-8/b2 (meant: river-banks)
+out/drawing.svg: reach from the exits (openings under 1.6 px count as shut)
+  island 73244.7 yalm² at F-8/b2, box 724 641 1320.5 1452.5, cells F-5 G-5 H-5 I-5 J-5 F-6 G-6 H-6 I-6 J-6 F-7 G-7 H-7 I-7 J-7 F-8 G-8 H-8 I-8 J-8 F-9 G-9 H-9 I-9 J-9 F-10 G-10 H-10 I-10 J-10 F-11 G-11 H-11 I-11 J-11; walls round it: floor-200, floor-201, floor-202, floor-203, ledge-13, ledge-t4f154.2, ledge-tb89e5.1, ledge-tfa91e.1, wall-10, wall-17, wall-18, wall-19 and 82 more; on the brief's floor behind a door (1866.9 yalm² at 726 1233 814 1322); bounded by lines changed this round: ledge-tfa91e.1
+  island 943.4 yalm² at I-5/b2, box 1094 585 1145.5 665.5, cells I-5; walls round it: wall-t5213e.1, wall-t5213e.2, wall-te65b9.1, wall-te65b9.2, wall-te65b9.4
+  island 611.5 yalm² at J-11/b4, box 1243 1383 1272.5 1536.5, cells J-11 J-12; walls round it: wall-6, wall-7, wall-tfcd61.2
+  island 608.0 yalm² at H-11/d4, box 961 1435 1111.5 1464.5, cells H-11 I-11; walls round it: wall-4, wall-5, wall-t9bb95.5, wall-tfcd61.1
+  island 573.9 yalm² at F-8/c1, box 748 966 840.5 988.5, cells F-8 G-8; walls round it: ledge-13, wall-10
+  island 244.3 yalm² at E-8/b2, box 556 996 730 1008, cells D-8 E-8 F-8; walls round it: wall-t674ad.1, wall-t90857.2, wall-t90857.3
+  island 146.3 yalm² at F-8/a1, box 555 980.5 730.5 993.5, cells D-8 E-8 F-8; walls round it: wall-t004e8.1, wall-t004e8.2, wall-t674ad.1, wall-t90857.2, wall-t96fa5.1
+  island 38.7 yalm² at F-8/b2, box 745 1000 757.5 1010.5, cells F-8; walls round it: wall-t1e0aa.2, wall-t68f59.1, wall-tee829.2
+  ink: judged by ../preview/map.svg; 2 gaps no wider than a line closed too (--json lists them)
+  the ink also closes gaps under 4 px wide and floor of under 400 px², often a strip between two lines, now and then part of a way: G-9/d2 (938,1131)
+  not a split: wall-14, the edge of an upper floor drawn over lower floor
+  not a split: wall-15, the edge of an upper floor drawn over lower floor
+  not a split: wall-t4f154.5, the edge of an upper floor drawn over lower floor
+  not a split: wall-16, the edge of an upper floor drawn over lower floor
+  0 exits, 0 not reachable; 8 islands; 0 walls cut a data floor piece (the rooms' floors only: the street's is not in this folder); 4 lines of another level split nothing
+
+== doors ==
+doors: OK: all 2 doors open
+door _170 at 823.2,1219.8 F-10/d1: open, opening 5.8 of 5.1 px; floor-200 (interiors, along), floor-201 (interiors, along)
+door _171 at 789.6,1233.6 F-10/c1: open, opening 13.6 of 10.4 px; wall-t90857.1 (walls, across)
+out/drawing.svg: 2 doors: 2 open
+
+== drops ==
+layers field, caves, box 0 0 2048 2048: 415 drops over 1 yalm, 1 yalm or longer, with no drawn line within 2 yalm in out/drawing.svg; beside walked floor 255, 28 of them with a line just off, the tallest other 4.9 yalm
+beside walked floor, tallest first:
+    4.9 yalm down (7.1 to 2.3), 4.7 long  (853, 976) -> (846, 977)  caves
+    4.6 yalm down (4.5 to -0.1), 3.2 long  (1084, 1307) -> (1081, 1310)  caves
+    4.6 yalm down (4.7 to -0.1), 3.1 long  (1113, 1349) -> (1114, 1353)  caves
+    4.6 yalm down (4.5 to -0.1), 3.0 long  (1122, 1221) -> (1118, 1224)  caves
+    4.6 yalm down (4.7 to -0.1), 3.0 long  (1093, 1363) -> (1097, 1361)  caves
+    4.4 yalm down (4.5 to 0.1), 3.3 long  (1101, 1233) -> (1097, 1232)  caves
+    4.4 yalm down (4.5 to -0.1), 3.1 long  (1084, 1186) -> (1082, 1190)  caves
+    4.4 yalm down (4.7 to 0.3), 3.1 long  (1132, 1234) -> (1130, 1238)  caves
+    4.4 yalm down (4.5 to -0.1), 3.1 long  (1092, 1286) -> (1088, 1286)  caves
+    4.4 yalm down (4.3 to -0.1), 3.1 long  (1077, 1340) -> (1076, 1344)  caves
+    4.4 yalm down (4.7 to -0.1), 3.0 long  (1005, 1291) -> (1003, 1295)  caves
+    4.4 yalm down (4.5 to -0.1), 3.0 long  (1084, 1377) -> (1080, 1378)  caves
+    4.2 yalm down (4.3 to -0.1), 3.2 long  (1109, 1270) -> (1105, 1268)  caves
+    4.2 yalm down (4.5 to 0.1), 3.1 long  (1053, 1212) -> (1052, 1216)  caves
+    4.0 yalm down (4.2 to 0.1), 3.1 long  (1122, 1372) -> (1117, 1372)  caves
+    3.5 yalm down (13.5 to 10.0), 4.7 long  (830, 908) -> (831, 915)  caves
+    3.5 yalm down (4.3 to 0.5), 2.6 long  (1062, 1371) -> (1064, 1374)  caves
+    3.1 yalm down (13.1 to 10.0), 4.7 long  (883, 1202) -> (888, 1207)  field
+    3.1 yalm down (35.3 to 32.2), 4.5 long  (1187, 802) -> (1193, 806)  field
+    3.0 yalm down (6.3 to 3.5), 2.0 long  (1027, 1175) -> (1026, 1173)  field  traced here, not drawn: wall-tfa6ca (its id is on a line elsewhere)
+    2.8 yalm down (13.1 to 10.3), 6.2 long  (824, 911) -> (820, 919)  field
+    2.8 yalm down (33.3 to 29.9), 5.8 long  (1178, 718) -> (1186, 720)  field
+    2.8 yalm down (-0.0 to -2.9), 4.4 long  (557, 987) -> (558, 994)  field
+    2.8 yalm down (35.6 to 32.5), 3.4 long  (1167, 814) -> (1164, 818)  field
+    2.6 yalm down (35.3 to 33.0), 4.3 long  (1118, 890) -> (1114, 894)  field  traced here, not drawn: wall-t4f154 (its id is on a line elsewhere)
+    2.6 yalm down (35.1 to 32.5), 3.5 long  (1172, 818) -> (1170, 823)  field  traced here, not drawn: wall-t0ed0b
+    2.6 yalm down (3.7 to 0.7), 1.0 long  (1114, 1119) -> (1113, 1119)  caves
+    2.3 yalm down (2.3 to -0.0), 3.6 long  (1015, 1257) -> (1011, 1261)  field
+    2.3 yalm down (16.2 to 13.9), 1.6 long  (743, 945) -> (745, 945)  field  traced here, not drawn: wall-tfeb84
+    2.3 yalm down (16.2 to 13.9), 1.6 long  (807, 1201) -> (809, 1201)  field  traced here, not drawn: wall-tca71d
+    2.1 yalm down (12.1 to 10.0), 3.7 long  (766, 871) -> (761, 873)  field
+    2.1 yalm down (12.1 to 10.0), 3.7 long  (766, 874) -> (764, 879)  field
+    2.1 yalm down (12.1 to 10.0), 3.6 long  (759, 875) -> (756, 879)  field
+    2.1 yalm down (12.1 to 10.0), 3.4 long  (829, 875) -> (832, 879)  field
+    2.1 yalm down (22.2 to 20.1), 1.3 long  (808, 700) -> (808, 701)  field
+    1.9 yalm down (28.1 to 25.5), 10.3 long  (1019, 661) -> (1035, 660)  field
+    1.9 yalm down (1.9 to -0.0), 3.6 long  (1011, 1296) -> (1014, 1301)  field
+    1.8 yalm down (13.4 to 11.6), 4.2 long  (809, 1225) -> (814, 1221)  field
+    1.8 yalm down (-1.3 to -3.2), 3.8 long  (981, 1006) -> (984, 1011)  field  traced here, not drawn: wall-t54555
+    1.8 yalm down (21.9 to 20.1), 3.7 long  (815, 716) -> (818, 720)  field
+  and 187 more, 1.8 yalm down or less (--top 0: all)
+beside walked floor, but a drawn line runs just off it (often the same bank, drawn at its other edge), tallest first:
+   28.9 yalm down (28.1 to -0.5), 8.0 long  (1108, 594) -> (1097, 600)  field  a drawn line 4.7 yalm off
+   28.8 yalm down (29.4 to -0.3), 2.4 long  (1098, 619) -> (1100, 622)  field  a drawn line 2.2 yalm off
+   24.3 yalm down (24.2 to -0.5), 1.4 long  (1132, 587) -> (1134, 588)  field  a drawn line 2.1 yalm off
+   20.6 yalm down (52.6 to 32.0), 3.1 long  (1137, 640) -> (1141, 640)  field  traced here, not drawn: wall-t81827  a drawn line 2.8 yalm off
+   16.5 yalm down (16.5 to -0.3), 5.9 long  (1097, 604) -> (1097, 613)  field  a drawn line 2.3 yalm off
+    8.3 yalm down (27.8 to 18.6), 1.0 long  (1005, 794) -> (1006, 795)  field  a drawn line 2.7 yalm off
+    7.9 yalm down (13.5 to 5.6), 1.6 long  (957, 973) -> (959, 973)  caves  a drawn line 2 yalm off
+    4.8 yalm down (28.1 to 22.3), 1.2 long  (1002, 794) -> (1004, 794)  field  a drawn line 2.5 yalm off
+    4.8 yalm down (4.7 to -0.1), 1.0 long  (1121, 1084) -> (1122, 1085)  caves  a drawn line 2.2 yalm off
+    4.1 yalm down (35.8 to 31.7), 1.9 long  (1182, 780) -> (1185, 780)  field  a drawn line 2.3 yalm off
+    2.8 yalm down (22.9 to 20.4), 4.1 long  (1188, 1056) -> (1182, 1057)  field  traced here, not drawn: wall-t5e963 (its id is on a line elsewhere)  a drawn line 2.3 yalm off
+    2.8 yalm down (37.7 to 34.8), 3.1 long  (956, 932) -> (958, 936)  field  a drawn line 2.7 yalm off
+    2.8 yalm down (37.7 to 34.8), 2.8 long  (962, 932) -> (964, 936)  field  a drawn line 2.6 yalm off
+    2.8 yalm down (14.4 to 11.6), 2.1 long  (803, 1217) -> (801, 1220)  field  a drawn line 2.3 yalm off
+    2.6 yalm down (3.1 to 0.5), 2.8 long  (1254, 1357) -> (1254, 1361)  field  traced here, not drawn: wall-t4ce9d  a drawn line 2.5 yalm off
+    2.6 yalm down (3.1 to 0.5), 2.8 long  (1139, 1446) -> (1135, 1446)  field  traced here, not drawn: wall-tab9db  a drawn line 2.3 yalm off
+    2.1 yalm down (48.8 to 46.0), 1.7 long  (1123, 691) -> (1121, 692)  field  a drawn line 2.5 yalm off
+    1.8 yalm down (40.0 to 38.2), 3.2 long  (1131, 662) -> (1135, 661)  field  a drawn line 2.3 yalm off
+    1.8 yalm down (36.6 to 34.0), 1.6 long  (1068, 1028) -> (1067, 1030)  field  a drawn line 2.4 yalm off
+    1.5 yalm down (17.3 to 15.2), 13.2 long  (940, 886) -> (937, 907)  field  a drawn line 2.3 yalm off
+    1.5 yalm down (2.3 to 0.5), 4.7 long  (1155, 793) -> (1156, 800)  field  traced here, not drawn: wall-t943e2  a drawn line 2.3 yalm off
+    1.3 yalm down (35.3 to 34.0), 1.6 long  (1077, 998) -> (1079, 1000)  field  a drawn line 2.2 yalm off
+    1.3 yalm down (35.1 to 33.8), 1.4 long  (1052, 1004) -> (1050, 1005)  field  traced here, not drawn: wall-t20e72 (its id is on a line elsewhere)  a drawn line 2.3 yalm off
+    1.1 yalm down (7.1 to 6.0), 2.5 long  (1131, 830) -> (1131, 834)  caves  traced here, not drawn: wall-t3ad78 (its id is on a line elsewhere)  a drawn line 2 yalm off
+    1.0 yalm down (24.6 to 23.6), 2.5 long  (1142, 605) -> (1142, 608)  field  a drawn line 2.2 yalm off
+    1.0 yalm down (35.3 to 34.3), 1.9 long  (1065, 995) -> (1067, 996)  field  a drawn line 2.1 yalm off
+    1.0 yalm down (11.6 to 10.6), 1.3 long  (807, 1238) -> (809, 1239)  field  a drawn line 2 yalm off
+    1.0 yalm down (35.3 to 34.3), 1.2 long  (1057, 999) -> (1056, 1000)  field  traced here, not drawn: wall-t0c6f5 (its id is on a line elsewhere)  a drawn line 2.2 yalm off
+elsewhere, tallest first:
+   32.0 yalm down (32.0 to -0.0), 40.3 long  (1152, 576) -> (1148, 640)  field  traced here, not drawn: wall-tc336d  a drawn line 4.7 yalm off
+   21.7 yalm down (53.7 to 32.0), 26.2 long  (1088, 640) -> (1130, 640)  field  traced here, not drawn: wall-t81827  a drawn line 5.3 yalm off
+   11.9 yalm down (9.5 to -2.3), 1.9 long  (1237, 618) -> (1240, 619)  field  a drawn line 2.3 yalm off
+    9.3 yalm down (6.2 to -3.1), 2.2 long  (1244, 640) -> (1247, 640)  field  a drawn line 2.5 yalm off
+    9.3 yalm down (32.5 to 23.2), 1.6 long  (1233, 666) -> (1233, 668)  field
+    8.0 yalm down (5.1 to -3.1), 1.9 long  (1383, 1183) -> (1383, 1186)  field  traced here, not drawn: wall-tbe8bd  a drawn line 2.3 yalm off
+    7.7 yalm down (4.9 to -2.9), 2.5 long  (1248, 665) -> (1251, 665)  field  traced here, not drawn: wall-t6bac6  a drawn line 2.5 yalm off
+    6.2 yalm down (6.4 to -0.0), 4.3 long  (1408, 1194) -> (1405, 1200)  field  traced here, not drawn: wall-t5713c
+    6.2 yalm down (6.4 to -0.0), 3.5 long  (1232, 641) -> (1237, 640)  field  traced here, not drawn: wall-tc336d
+    6.2 yalm down (3.8 to -2.4), 1.6 long  (1297, 806) -> (1299, 807)  caves  a drawn line 2.1 yalm off
+    5.7 yalm down (44.9 to 39.2), 1.9 long  (1225, 653) -> (1225, 655)  field
+    5.4 yalm down (5.1 to -0.3), 10.4 long  (1069, 1442) -> (1054, 1448)  field  a drawn line 2.9 yalm off
+    5.4 yalm down (5.1 to -0.3), 3.4 long  (1016, 1457) -> (1014, 1461)  field  a drawn line 2.8 yalm off
+    5.3 yalm down (5.1 to -0.2), 13.8 long  (1267, 1461) -> (1266, 1483)  caves  a drawn line 2.5 yalm off
+    5.3 yalm down (5.1 to -0.2), 10.4 long  (1256, 1502) -> (1250, 1517)  caves  a drawn line 2.9 yalm off
+    5.3 yalm down (5.1 to -0.2), 9.1 long  (1250, 1427) -> (1254, 1441)  caves  a drawn line 2.8 yalm off
+    5.3 yalm down (4.9 to -0.4), 3.7 long  (976, 1442) -> (981, 1441)  caves  a drawn line 2.4 yalm off
+    5.3 yalm down (5.1 to -0.2), 3.6 long  (1251, 1417) -> (1246, 1419)  caves  a drawn line 2.7 yalm off
+    5.3 yalm down (4.9 to -0.4), 3.2 long  (1006, 1454) -> (1003, 1458)  caves  a drawn line 2.7 yalm off
+    5.3 yalm down (5.1 to -0.2), 3.1 long  (1246, 1403) -> (1250, 1403)  caves  a drawn line 2.7 yalm off
+    5.3 yalm down (4.9 to -0.4), 3.1 long  (1042, 1454) -> (1042, 1458)  caves  a drawn line 2.6 yalm off
+    5.3 yalm down (5.1 to -0.2), 2.8 long  (1246, 1525) -> (1250, 1526)  caves  a drawn line 2.7 yalm off
+    5.3 yalm down (4.9 to -0.4), 2.6 long  (1008, 1455) -> (1012, 1456)  caves  a drawn line 2.6 yalm off
+    5.3 yalm down (4.9 to -0.4), 2.2 long  (1039, 1456) -> (1036, 1456)  caves  a drawn line 2.6 yalm off
+    5.3 yalm down (4.9 to -0.4), 2.1 long  (1096, 1439) -> (1094, 1442)  caves  a drawn line 2.6 yalm off
+    5.3 yalm down (4.9 to -0.4), 2.1 long  (1070, 1440) -> (1072, 1442)  caves  a drawn line 2.6 yalm off
+    5.2 yalm down (4.9 to -0.3), 3.8 long  (1045, 1451) -> (1045, 1457)  field  a drawn line 2.8 yalm off
+    5.2 yalm down (4.9 to -0.3), 3.6 long  (1077, 1438) -> (1076, 1443)  field  a drawn line 2.7 yalm off
+    5.1 yalm down (2.4 to -2.6), 4.8 long  (1230, 611) -> (1236, 615)  caves  a drawn line 2.4 yalm off
+    5.1 yalm down (4.9 to -0.2), 3.7 long  (973, 1438) -> (971, 1443)  caves  a drawn line 2.7 yalm off
+    5.1 yalm down (4.9 to -0.2), 2.2 long  (1010, 1460) -> (1013, 1460)  caves  a drawn line 2.4 yalm off
+    4.9 yalm down (4.9 to -0.1), 6.8 long  (997, 1450) -> (987, 1447)  caves  a drawn line 2.7 yalm off
+    4.9 yalm down (4.9 to -0.0), 6.2 long  (1256, 1435) -> (1256, 1444)  field  a drawn line 2.9 yalm off
+    4.9 yalm down (5.1 to 0.1), 2.8 long  (1246, 1385) -> (1250, 1385)  caves  a drawn line 2.3 yalm off
+    4.9 yalm down (4.9 to -0.1), 2.6 long  (1052, 1449) -> (1055, 1451)  caves  a drawn line 2.8 yalm off
+    3.9 yalm down (9.0 to 5.1), 3.4 long  (735, 1295) -> (735, 1300)  field  a drawn line 2.3 yalm off
+    3.9 yalm down (4.6 to 0.8), 1.0 long  (1243, 677) -> (1243, 678)  field  a drawn line 2.8 yalm off
+    3.5 yalm down (18.8 to 15.6), 6.1 long  (810, 670) -> (819, 674)  field  a drawn line 2.8 yalm off
+    3.1 yalm down (35.3 to 32.5), 3.5 long  (1229, 660) -> (1230, 665)  field
+    2.8 yalm down (38.2 to 35.3), 2.5 long  (1088, 660) -> (1092, 660)  field
+  and 120 more, 2.1 yalm down or less (--top 0: all)
+  left out: 430 yalm of drops that an earlier trim shows too
+  1589.0 yalm in all
