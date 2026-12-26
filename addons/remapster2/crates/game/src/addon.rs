@@ -56,10 +56,11 @@ const NOWHERE: u64 = u64::MAX;
 static PAD_BACK: AtomicU8 = AtomicU8::new(0);
 /// Somebody asked for the list of characters, from this one on; 0 for nobody.
 static WHO: AtomicUsize = AtomicUsize::new(0);
-/// When the launcher's side was here last, by `win::milliseconds`.
+/// Goes up when the launcher's side was here.
 static HEARD: AtomicU32 = AtomicU32::new(0);
-/// If it does not come for so long, the addon was stopped without a word. It comes with every frame, also while the game loads.
-const SILENT: u32 = 3000;
+/// If it does not come for so long and in so many frames, the addon was stopped without a word. It comes with every frame, also while
+/// the game loads. The game itself can stand still for longer, such as while somebody drags its window.
+const SILENT: (Duration, u32) = (Duration::from_secs(3), 30);
 static LAUNCHER: Mutex<Option<Launcher>> = Mutex::new(None);
 static DRAWING: Mutex<Option<Drawing>> = Mutex::new(None);
 
@@ -227,7 +228,7 @@ pub fn look_for_people() {
 
 /// The game's state, once per frame of the launcher.
 pub fn state(snapshot: Snapshot) {
-    HEARD.store(win::milliseconds(), Relaxed);
+    HEARD.fetch_add(1, Relaxed);
     ZONE.store(snapshot.zone.into(), Relaxed);
     let mut launcher = own(&LAUNCHER);
     let Some(l) = launcher.as_deref_mut().and_then(Option::as_mut) else { return };
@@ -384,7 +385,8 @@ pub fn command(line: &str) {
         Command::Stats => {
             stats::report().into_iter().for_each(|line| Line::Launcher.say(line));
             Line::Launcher.say(format!("Resets are seen on {} device(s).", hooks::watched()));
-            Line::Launcher.say(format!("This addon has set the place of the game's compass {} time(s).", WRITES.load(Relaxed)));
+            Line::Launcher
+                .say(format!("This addon has set the place of the game's compass {} time(s).", WRITES.load(Relaxed)));
             let win::Memory { used, largest_free, handles } = win::memory();
             let [used, free] = [used, largest_free].map(|n| n >> 20);
             Line::Launcher.say(format!(
@@ -561,6 +563,8 @@ struct Drawing {
     /// `hider` had its turn in this frame.
     hid: bool,
     hider: Hider,
+    /// What `HEARD` was when it last went up, when that was, and the frames since then.
+    heard: (u32, Instant, u32),
     time: Duration,
     uploads: bool,
 }
@@ -577,6 +581,7 @@ impl Default for Drawing {
             rest: false,
             hid: false,
             hider: Hider::default(),
+            heard: (0, Instant::now(), 0),
             time: Duration::ZERO,
             uploads: false,
         }
@@ -689,7 +694,10 @@ impl Drawing {
         }
         let start = Instant::now();
         let session = self.session.as_mut().filter(|x| is_live(x.number));
-        let silent = win::milliseconds().wrapping_sub(HEARD.load(Relaxed)) > SILENT;
+        let (last, since, frames) = self.heard;
+        let heard = HEARD.load(Relaxed);
+        self.heard = if heard == last { (last, since, frames.saturating_add(1)) } else { (heard, start, 0) };
+        let silent = self.heard.2 > SILENT.1 && self.heard.1.elapsed() > SILENT.0;
         let want = !silent && session.as_ref().is_some_and(|x| x.core.hides_compass());
         let global = client::compass();
         if let Some(why) = self.hider.look(want, global, &mut Game) {

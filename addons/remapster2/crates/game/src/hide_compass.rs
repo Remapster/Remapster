@@ -120,8 +120,8 @@ impl Hider {
         }
         let result = self.look_at(want, global, memory);
         if let Err(why) = result {
-            // From here on nothing is written until somebody switches it off and on.
-            (self.moved, self.stopped) = (None, want.then_some(why));
+            // From here on nothing is written until somebody switches it off. Then it is given back, if all is right again.
+            self.stopped = want.then_some(why);
         }
         self.stopped
     }
@@ -138,7 +138,7 @@ impl Hider {
             return Ok(());
         }
         let mut bytes = [0; SIZE];
-        if object % 4 != 0 || !memory.read(object, &mut bytes) {
+        if !object.is_multiple_of(4) || !memory.read(object, &mut bytes) {
             return Err(Why::Wrong);
         }
         let now = Compass::from(&bytes).ok_or(Why::Wrong)?;
@@ -147,16 +147,18 @@ impl Hider {
         match self.moved.as_mut().filter(|m| m.object == object) {
             Some(moved) if now.x == AWAY && want => moved.state = now.state,
             Some(moved) if now.x == AWAY => {
-                let before = moved.before;
+                put(moved.before)?;
                 self.moved = None;
-                put(before)?;
             }
             // Somebody has set it since. Then what was there before us does not count any more.
             _ if !want => self.moved = None,
             // Somebody else has put it there.
             None if now.x == AWAY => self.moved = None,
             // The game sets it only when it shows the compass anew, and then the states begin again.
-            Some(moved) if moved.state != 0 && now.state >= moved.state => return Err(Why::Another),
+            Some(moved) if moved.state != 0 && now.state >= moved.state => {
+                self.moved = None;
+                return Err(Why::Another);
+            }
             Some(moved) if now.state == 0 => moved.state = 0,
             // It is hidden anyway, and the game will set the number before it shows it.
             None if now.state == 0 => self.moved = None,
@@ -515,6 +517,25 @@ mod tests {
         assert_eq!(hider.look(true, Some(GLOBAL), &mut game), Some(Why::Wrong));
         assert_eq!((game.x(), game.writes.len()), (88, 0));
         looks(&mut hider, &mut game, false, None, 88, 0);
+    }
+
+    #[test]
+    fn given_back_when_what_was_wrong_is_right_again() {
+        for wrong in broken() {
+            let (mut hider, good) = hidden();
+            let mut game = wrong;
+            assert_eq!(hider.look(true, Some(GLOBAL), &mut game), Some(Why::Wrong));
+            let mut game = good.clone();
+            looks(&mut hider, &mut game, true, None, AWAY, 1); // not while it is wanted
+            looks(&mut hider, &mut game, false, None, 88, 2);
+            looks(&mut hider, &mut game, false, None, 88, 2);
+        }
+        // The page could not be written for a while.
+        let (mut hider, mut game) = hidden();
+        game.writable = false;
+        looks(&mut hider, &mut game, false, None, AWAY, 1);
+        game.writable = true;
+        looks(&mut hider, &mut game, false, None, 88, 2);
     }
 
     /// Ours has a number of bytes that a compass can have, whatever is there: nothing random passes for one.

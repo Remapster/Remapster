@@ -92,6 +92,7 @@ static void spoil(bool it_is, int line) {
 }
 #define SPOIL(it_is) spoil(it_is, __LINE__)
 
+static bool stopped = false; // the launcher's side does not come any more
 struct Launcher {
     HMODULE dll = nullptr;
     std::vector<std::string> chat; // what the DLL said since the last look
@@ -421,7 +422,7 @@ struct Ashita_ : Launcher {
     static HRESULT __stdcall begin(void*) { if (self->plugin) self->plugin->Direct3DBeginScene(on_back()); return real->BeginScene(); }
     static HRESULT __stdcall end(void*) { if (self->plugin) self->plugin->Direct3DEndScene(on_back()); return real->EndScene(); }
     static HRESULT __stdcall present(void*, const RECT* a, const RECT* b, HWND w, const RGNDATA* r) {
-        if (self->plugin) self->plugin->Direct3DPresent(a, b, w, r);
+        if (self->plugin && !stopped) self->plugin->Direct3DPresent(a, b, w, r);
         return real->Present(a, b, w, r);
     }
     static HRESULT __stdcall draw(void*, D3DPRIMITIVETYPE t, UINT s, UINT n) {
@@ -524,7 +525,6 @@ static void look(float to) {
 // draw call.
 static short* compass_x = nullptr; // where the game's compass is, if that can be read
 static short drawn_at = 0; // and where it was when the game drew its interface
-static bool stopped = false; // the launcher's side does not come any more
 static HRESULT frame() {
     if (!stopped) launcher->frame();
     IDirect3DSurface8* z;
@@ -1724,8 +1724,13 @@ static void test_hide_compass() {
     remove(launcher->log_path());
     CHECK(map_comes(), "  and the map");
     ok = hide();
+    Sleep(3200);
+    bool still = true;
+    stopped = true, frame(), stopped = false, still &= *compass_x == -2000; // the launcher comes after the first frame
+    frames_of(3), still &= *compass_x == -2000;
+    CHECK(ok && still, "the game stood still for 3 seconds: it stays away");
     stopped = true;
-    frames_of(20);
+    frames_of(40);
     ok &= *compass_x == -2000;
     Sleep(3200);
     frame();
