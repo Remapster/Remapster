@@ -124,6 +124,11 @@ const PIECES: &[&str] = &[
     r#"<g opacity=".9" transform="scale(1e-5 1e5)">"#,
     r#"<path stroke="red" stroke-width="9" d="M0 0a.01 9 0 1 1 9 0V64h.001V0h.001V64"/>"#,
     r##"<linearGradient id="l"><stop/><stop offset="1"/></linearGradient><rect rx="9" fill="url(#l)" stroke="url(#l)" width="64" height="64"/>"##,
+    r#"<g fill="none" stroke="red" transform="scale(.00001 99999)">"#,
+    r#"<path stroke="red" stroke-dasharray="1" pathLength="1" d="M0 0c99999 99999-99999 99999 0 9"/>"#,
+    r#"<g font-size="99em" y:class="a"><ellipse stroke="red" rx="99em" ry="200%" transform="scale(1e-5)"/></g>"#,
+    r#"<style>g > g .a[class~="a"], g:first-child { fill: red; stroke-width: 9em }</style>"#,
+    r#"<svg viewBox="0 0 99999 1" preserveAspectRatio="none" width="200%"><circle r="100%" stroke="red"/></svg>"#,
     "<![CDATA[",
     "<!--",
 ];

@@ -159,7 +159,20 @@ pub fn check(svg: &[u8], css: &str, fonts: &FontdbResolver, colours: &[&str]) ->
                 );
             }
             cost.is_masked |= ["mask", "clip-path"].contains(&name) && used;
-            cost.weight += 16 + value.len() + if name == "d" { arcs(value) } else { 0 };
+            cost.weight += 16 + value.len();
+            cost.points += match name {
+                "d" => {
+                    let (points, curves) = path(value);
+                    cost.weight = cost.weight.saturating_add(curves);
+                    points
+                }
+                "points" => svgtypes::PointsParser::from(value).count(),
+                "r" | "rx" | "ry" => {
+                    cost.weight = cost.weight.saturating_add(round(value));
+                    12
+                }
+                _ => 0,
+            };
         }
         costs.insert(node.id(), cost);
         let classes = node.attribute("class").unwrap_or_default().split_whitespace();
@@ -212,6 +225,7 @@ pub fn check(svg: &[u8], css: &str, fonts: &FontdbResolver, colours: &[&str]) ->
 #[derive(Default)]
 struct Cost {
     weight: usize,
+    points: usize,
     /// It is drawn through a mask or a clip.
     is_masked: bool,
 }
@@ -220,6 +234,7 @@ struct Cost {
 /// each other would multiply, so there can be none.
 fn price(document: &Document, costs: &HashMap<NodeId, Cost>, matches: usize) -> Result<usize, String> {
     let (mut elements, mut users, mut copied, mut weight) = (0_usize, 0_usize, 0_usize, 0_usize);
+    let (mut points, mut copied_points) = (0_usize, 0_usize);
     let mut nested = false;
     expand(document, |node, inside| {
         elements += 1;
@@ -229,10 +244,15 @@ fn price(document: &Document, costs: &HashMap<NodeId, Cost>, matches: usize) -> 
         nested |= inside && cost.is_masked;
         copied = copied.saturating_add(if inside { cost.weight } else { 0 });
         weight = weight.saturating_add(cost.weight);
+        copied_points += if inside { cost.points } else { 0 };
+        points += cost.points;
     })?;
     let masks = document.descendants().filter(is_mask);
     if nested || masks.into_iter().any(|mask| mask.ancestors().skip(1).any(|around| is_mask(&around))) {
         return Err("a mask or a clip lies in another one".into());
+    }
+    if points.saturating_add(copied_points.saturating_mul(users)) > POINTS {
+        return Err(format!("its paths have more than {POINTS} points"));
     }
     let matches = elements.saturating_mul(matches);
     if matches > MATCHES {
@@ -245,17 +265,51 @@ fn is_mask(node: &Node) -> bool {
     ["mask", "clipPath"].contains(&node.tag_name().name())
 }
 
-/// What the arcs of a path weigh. usvg makes curves of them.
-fn arcs(path: &str) -> usize {
-    let one = |part| match part {
-        svgtypes::PathSegment::EllipticalArc { rx, ry, .. } => {
-            let (short, long) = (rx.abs().min(ry.abs()), rx.abs().max(ry.abs()));
-            // With one that is nothing it is a line.
-            if short > 0.0 && long > short * NARROW { PICTURE } else { 256 }
-        }
-        _ => 0,
+/// The points of a path, and what its curves weigh. While it reads a picture usvg makes the outline of each line, in steps of the
+/// same length whatever a `transform` makes of it: a curve of 100,000 has 160 KB then.
+fn path(path: &str) -> (usize, usize) {
+    use svgtypes::SimplePathSegment::*;
+    // One that is long and narrow makes curves without an end. With a side that is nothing it is a line.
+    let is_narrow = |part: svgtypes::PathSegment| {
+        let svgtypes::PathSegment::EllipticalArc { rx, ry, .. } = part else { return false };
+        let (short, long) = (rx.abs().min(ry.abs()), rx.abs().max(ry.abs()));
+        short > 0.0 && long > short * NARROW
     };
-    svgtypes::PathParser::from(path).map_while(Result::ok).map(one).sum()
+    if svgtypes::PathParser::from(path).map_while(Result::ok).any(is_narrow) {
+        return (0, PICTURE);
+    }
+    let (mut points, mut weight, mut from) = (0_usize, 0_usize, [0.0; 2]);
+    for part in svgtypes::SimplifyingPathParser::from(path).map_while(Result::ok) {
+        let mut curve = |handles: &[[f64; 2]]| {
+            let far = handles
+                .iter()
+                .flat_map(|to| [to[0] - from[0], to[1] - from[1]])
+                .fold(0.0, |far: f64, d| far.max(d.abs()));
+            (points, weight) = (points + handles.len(), weight.saturating_add(far as usize));
+            from = handles[handles.len() - 1];
+        };
+        match part {
+            MoveTo { x, y } | LineTo { x, y } => (points, from) = (points + 1, [x, y]),
+            CurveTo { x1, y1, x2, y2, x, y } => curve(&[[x1, y1], [x2, y2], [x, y]]),
+            Quadratic { x1, y1, x, y } => curve(&[[x1, y1], [x, y]]),
+            ClosePath => points += 1,
+        }
+    }
+    (points, weight)
+}
+
+/// What the curves of a circle or a round corner weigh, from its radius.
+fn round(radius: &str) -> usize {
+    use svgtypes::LengthUnit::*;
+    let Ok(length) = radius.trim().parse::<svgtypes::Length>() else { return 0 };
+    let most = match length.unit {
+        // Of something that has up to 100,000.
+        Percent => 1000.0,
+        Em | Ex => 1000.0,
+        In | Cm | Mm | Pt | Pc => 96.0,
+        None | Px => 1.0,
+    };
+    (4.0 * most * length.number.abs()) as usize
 }
 
 /// Whether usvg reads elements and attributes of this language. It takes an attribute by its name alone, so there can be two of
@@ -441,6 +495,12 @@ fn is_near(tree: &Tree) -> bool {
                 let mut handles = path.data().points().to_vec();
                 place.map_points(&mut handles);
                 let near = |at: f32| at.abs() <= far;
+                // Lines are measured in steps by the larger scale. One made small across and large down has millions of them.
+                let size = path.data().bounds();
+                let scale = f32::max(place.sx.hypot(place.ky), place.kx.hypot(place.sy));
+                if path.stroke().is_some() && !near(size.width().max(size.height()) * scale / 10.0) {
+                    return false;
+                }
                 handles.iter().all(|at| near(at.x) && near(at.y))
                     && path
                         .abs_stroke_bounding_box()
@@ -730,6 +790,16 @@ mod tests {
             (format!("<style>g{} path{{fill:red}}</style>", many(":first-child", 5000)), "too complicated"),
             (format!("<style>{}{{fill:red}}</style>", many(".a", 500)), "too complicated"),
             (format!("<g y:class='{}'/>", many("a ", 5000)), "too complicated"),
+            (
+                "<g transform='scale(.00001)' fill='none' stroke='red'>".to_string()
+                    + &many("<path d='M0 0c99999 99999-99999 99999 0 9'/>", 100) + "</g>",
+                "too many shapes",
+            ),
+            ("<g transform='scale(.00001)' stroke='red'>".to_string() + &many("<circle r='99999'/>", 100) + "</g>", "too many shapes"),
+            (
+                "<path transform='scale(.0001 9999)' stroke='red' stroke-dasharray='1' pathLength='1' d='M0 0c9999 0 9999 0 0 .0001'/>".into(),
+                "much larger",
+            ),
             ("<path x:d='M0 0A1 1e38 0 0 1 9 9'/>".into(), "is too large"),
             (format!("<style><!-- -->{}</style>", many("g{fill:red}", 9000)), "too complicated"),
             (format!("<g stroke-dasharray='{}'>{}</g>", many("1 ", 9000), many(rect, 9)), "is too long"),
