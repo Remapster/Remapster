@@ -8,7 +8,8 @@ processors. It writes nothing, and only what it checked before 2026-12-22 can be
 files go, and what the editors made stays: every <role>.feedback.json, findings.json, whose open findings are withdrawn
 (`fresh run`), so a note that cites F012 still finds it and no id is used again, and a map.svg with hand work in it, which
 the next compose carries over. The next run gets nothing of the old agents' work: no handoffs or reports of
-theirs, and not what they answered to a finding (findings.for_agents). The map's history (history.py) stays in git, with a
+theirs, and not what they answered to a finding (findings.for_agents). One thing it does get (Akaden, 2026-12-25): where
+the labels were, labels.before.json (oldlabels.py). The map's history (history.py) stays in git, with a
 mark at its end: roles get only what comes after it. Stopped part way, it goes on when it is run again.
 """
 import fnmatch
@@ -29,10 +30,12 @@ from . import config as C
 from . import downloads as D
 from . import history as H
 from . import notes as N
+from . import oldlabels as OL
 from . import osys
 from . import picture
 from . import sandbox as S
 from .bundle import SETTINGS, WORK_KEY, local_settings, work_root
+from .imgio import atomic_write
 
 NEED_GB = 8                                 # free memory for a heavy step: 7.0 GB at the most (2026-12-23), and some room
 SMALL_GB = 4                                # the same for a city or a dungeon: 3.3 GB at the most
@@ -462,7 +465,7 @@ def _head(repo, path):
 
 def _unexplained(bundle, repo, paths):
     """The map's uncommitted changes, as git status gives them, that a `fresh` stopped part way did not make: it deletes
-    what `made` names, withdraws the open findings and marks the history."""
+    what `made` names, writes the labels' old places, withdraws the open findings and marks the history."""
     from . import findings as F
     from .compose import hand_work
     said = A._git(repo, 'status', '--porcelain', '--no-renames', '--untracked-files=all', '-z', '--', *paths).stdout
@@ -483,6 +486,13 @@ def _unexplained(bundle, repo, paths):
             continue
         elif how == 'D' and any(fnmatch.fnmatch(name, n) for n in made(bundle)):
             continue
+        elif how in ('??', 'A', 'M') and name == OL.FILE:
+            with open(os.path.join(bundle.zone, name), encoding='utf-8') as fh:
+                try:
+                    if fh.read() == OL.text(bundle, lambda n: _head(repo, f'{zone}/{n}')):
+                        continue
+                except OL.BROKEN:
+                    pass
         elif how == 'M' and name == F.FILE:
             was, now_ = json.loads(_head(repo, path) or b'{"findings": []}'), F.load(bundle)
             F.withdraw_open(was, '', '')
@@ -518,6 +528,8 @@ def fresh(bundle, by, repo='.', force=False):
         A.owner(repo)                             # who the commit is by: asked before anything goes
     except A.Stop as e:
         raise SystemExit(str(e)) from None
+    places, said = OL.now(bundle)
+    old = os.path.join(bundle.zone, OL.FILE)
     doc, composed = F.load(bundle), os.path.join(bundle.zone, 'map.svg')
     hand = hand_work(composed, repo) if os.path.exists(composed) else []
     worked = os.path.isdir(bundle.root) and set(os.listdir(bundle.root)) - {'run.lock'}
@@ -530,6 +542,8 @@ def fresh(bundle, by, repo='.', force=False):
         out.append(f'withdrawn: {", ".join(gone)}')
     drop = sorted({p for n in made(bundle, hand) for p in glob.glob(os.path.join(glob.escape(bundle.zone), n))
                    if os.path.isfile(p)}, key=lambda p: ((AL.PATCH, AL.IGNORE).index(os.path.basename(p)) + 1 if os.path.basename(p) in (AL.PATCH, AL.IGNORE) else 0, p))     # an alternate is one until its files are gone
+    if places:
+        atomic_write(old, places)
     for p in drop:
         os.remove(p)
     out.append('removed: ' + (', '.join(os.path.relpath(p, bundle.zone).replace(os.sep, '/') for p in drop) or 'nothing'))
@@ -549,6 +563,7 @@ def fresh(bundle, by, repo='.', force=False):
     kept = sum(len(N.notes(bundle, r)) for r in N.NOTE_ROLES)
     out.append(f'kept: {kept} remarks of the editors and {len(doc["findings"])} findings'
                + (f', and map.svg for the hand work in it ({", ".join(hand)})' if hand else ''))
+    out += said + ([f'kept: {OL.FILE}, where the labels were'] if os.path.exists(old) else [])
     try:
         c = A.commit(bundle, 'fresh run: the outputs and status files removed', repo, more)
     except A.Stop as e:

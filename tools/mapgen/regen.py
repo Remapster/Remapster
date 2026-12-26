@@ -154,7 +154,7 @@ def text(master, key, why, fresh, by, parent=''):
 
 
 def _wish(fresh):
-    return 'This map is to be drawn again from nothing. The feedback stays.' if fresh else \
+    return 'This map is to be drawn again from nothing. The feedback stays, and the labels keep their places where they can.' if fresh else \
         'This map is to be generated again. The run goes on from the drawing it has.'
 
 
@@ -203,7 +203,7 @@ def main(argv, gh=None, repo='.'):
                                 'The maps named, and those that --all, --type and --event choose, together. No run starts.')
     p.add_argument('maps', nargs='*', metavar='map or zone', help='9/3, or 9 for all maps of the zone; also maps that were never drawn')
     p.add_argument('--why', metavar='TEXT', help='the reason, for the ticket and for the roles of the run')
-    p.add_argument('--fresh', action='store_true', help='draw them from nothing (`mapgen fresh`: the feedback stays); else the run goes on from the drawing')
+    p.add_argument('--fresh', action='store_true', help='draw them from nothing (`mapgen fresh`: the feedback and the places of the labels stay); else the run goes on from the drawing')
     p.add_argument('--alternates', action='store_true', help='also the finished alternates of the maps chosen')
     p.add_argument('--all', action='store_true', help='every finished map')
     p.add_argument('--type', action='append', metavar='T,T', help=f'the finished maps of these types: {", ".join(Z.TYPES)}')

@@ -1662,6 +1662,13 @@ def cmd_labels(a):
     look = [f'{r["id"]} {x}' for r in rows for x in r.get('look') or []]
     if look:                                         # a note, not a verdict: the role decides
         text[0] += '. To look at: ' + '; '.join(look)
+    L, by_id = _labels_mod(), {r['id']: r for r in rows}
+    gone = [m for m in L.moved(labels_all, labels_file(a)) if m['id'] in by_id]
+    for m in gone:
+        by_id[m['id']]['moved'] = {k: m[k] for k in ('px', 'from', 'to')}
+    if gone:                                         # a note too: a move may have its reason
+        text.insert(1, f'moved {L.MOVED_PX:g} px or more from {L.BEFORE}, say why in `note`: ' + '; '.join(
+            f'{m["id"]} {m["px"]} px, from {m["from"][0]},{m["from"][1]} to {m["to"][0]},{m["to"][1]}' for m in gone))
     emit(a, rows, text)
 
 

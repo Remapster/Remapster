@@ -35,7 +35,7 @@ writes zones/<zone>/zone.json, the list of a zone's maps, again from the client 
 them, and the zones/ files of a branch, the terms of 2026-12-22 (`new-terms -h`). `workdir` prints
 the work root
 (`workDir` in local.settings.json, default build/), `archive <map>` archives the map's run and `archive --sweep` every
-run that has ended and whose map pull request has merged, `fresh <map> --by WHO` drops a map's run and outputs and keeps the editors' feedback and the findings,
+run that has ended and whose map pull request has merged, `fresh <map> --by WHO` drops a map's run and outputs and keeps the editors' feedback, the findings and the places of the labels,
 `stop <map>` ends a run's session on purpose, `doctor` says what this machine lacks for a run, `install [fonts] [rsvg] [recast]`
 downloads and installs what needs no administrator (docs/mapgen/INSTALL.md), and `config` shows mapgen's settings and who has the slots. Writes under the work root,
 zones/, plus the generated section of zones/<zone>/<id>/ornaments.json for maps with a settings
@@ -502,7 +502,7 @@ def main(argv=None):
     if a.stage == 'fresh':
         from . import ops
         if len(a.maps) != 1 or not a.by:
-            p.error('fresh <map> --by WHO [--force]: drop the map\'s run and outputs, keep the feedback and the findings')
+            p.error('fresh <map> --by WHO [--force]: drop the map\'s run and outputs, keep the feedback, the findings and the places of the labels')
         print('\n'.join(ops.fresh(Bundle(a.maps[0]), a.by, force=a.force)))
         return 0
     if a.stage == 'build-recast':

@@ -10,7 +10,7 @@ import tempfile
 import unittest
 from unittest import mock
 
-from tools.mapgen import advance, archive, cli, findings as F, notes as N, ops, review as R, run as U, sandbox, session as SN
+from tools.mapgen import advance, archive, cli, findings as F, notes as N, oldlabels as OL, ops, review as R, run as U, sandbox, session as SN
 from tools.mapgen.tests.test_advance import ME
 from tools.mapgen.tests.test_run import DECOR, FIXED, LABELS, LOW, MED, TRIM, Base
 from tools.mapgen.tests.test_sandbox import PX_DRAWING
@@ -517,6 +517,7 @@ class Fresh(Base):
             self.tearDown()
             self.doCleanups()
             self.setUp()
+            self.can('decorator', 2, **{'decor.svg': DECOR, 'labels.json': self.labels(('fountain', 400))})
             self.drawn()
             with mock.patch.object(os, 'remove', step(os.remove)), mock.patch.object(os, 'replace', step(os.replace)), \
                     mock.patch.object(shutil, 'rmtree', step(shutil.rmtree)), \
@@ -532,6 +533,7 @@ class Fresh(Base):
             self.assertEqual(ops._unexplained(self.b, self.root, ['zones']), [])
             self.assertFalse(os.path.exists(os.path.join(self.b.zone, 'drawing.svg')))
             self.assertFalse(os.path.exists(self.b.root))
+            self.assertEqual(self.kept(), {'fountain': 400}, k)
             self.assertEqual([[h.get('fresh') for h in f['history']].count(True) for f in F.load(self.b)['findings']], [1, 1])
         self.assertGreater(k, 8)
 
@@ -568,6 +570,70 @@ class Fresh(Base):
         self.review(3, remarks={'decorator:gate': 'followed'})
         self.assertEqual(self.go()[0], 0, self.said)
         self.assertEqual(SN.load(self.b)['state'], 'ended')
+
+    def labels(self, *names):
+        """What a decorator may write: each (id, x) with all that a label can have."""
+        return json.dumps({'units': 'px', 'labels': [
+            {'id': i, 'type': 'place', 'anchor': {'map': [x, 300]}, 'label': {'text': i.title(), 'offset': [8, 0], 'align': 'left'}, 'room': 4,
+             'leader': {'points': [[4, 0]]}, 'style': 'label.exit', 'note': 'gamemap: OLDWORK'} for i, x in names]})
+
+    def kept(self, folder=None):
+        """{id: x} of labels.before.json in the map's folder, or in the decorator's sandbox; None without one."""
+        path = os.path.join(folder or self.b.zone, OL.FILE)
+        if not os.path.exists(path):
+            return None
+        with open(path) as fh:
+            return {x['id']: x['anchor']['map'][0] for x in json.load(fh)['labels']}
+
+    def test_the_labels_places_stay(self):
+        """Akaden, 2026-12-25: the decorator of the next run gets where the names stood, and nothing else; the run after that does not."""
+        box = os.path.join(self.b.root, 'decor-in')
+        self.can('decorator', 1, **{'decor.svg': DECOR, 'labels.json': self.labels(('fountain', 400), ('market', 600))})
+        self.can('decorator', 2, **{'decor.svg': DECOR, 'labels.json': self.labels(('fountain', 400), ('market', 600))})
+        self.drawn()
+        self.assertIsNone(self.kept(box))
+        self.assertIn(f'kept: {OL.FILE}', '\n'.join(ops.fresh(self.b, 'owner', self.root)))
+        self.assertEqual(self.git('status', '--porcelain', '--', 'zones'), '')
+        with open(os.path.join(self.b.zone, OL.FILE)) as fh:
+            doc = json.load(fh)
+        self.assertEqual(doc, {'units': 'px', 'labels': [
+            {'id': i, 'type': 'place', 'anchor': {'map': [x, 300]}, 'label': {'text': i.title(), 'offset': [8, 0], 'align': 'left'}}
+            for i, x in (('fountain', 400), ('market', 600))]})
+        ops.fresh(self.b, 'owner', self.root)                                       # no run between: they are not lost
+        self.assertEqual(self.kept(), {'fountain': 400, 'market': 600})
+
+        for k in (1, 2):
+            self.can('decorator', k, **{'decor.svg': DECOR, 'labels.json': self.labels(('fountain', 700))})
+        self.review(1, [MED], remarks={'decorator:gate': 'followed'})
+        self.review(2, changes=[{'id': 'F003', 'status': 'fixed', 'why': 'drawn'}])
+        self.assertEqual(self.go()[0], 0, self.said)
+        self.assertEqual(self.ran().count('decorator2'), 1)
+        self.assertEqual(self.kept(box), {'fountain': 400, 'market': 600})          # in the second round too
+        with open(os.path.join(self.b.root, 'decor-in', 'MANIFEST.txt')) as fh:
+            self.assertIn(OL.FILE, fh.read())
+        self.assertFalse(os.path.exists(os.path.join(self.b.root, 'agent-in', OL.FILE)))
+        self.assertIsNotNone(OL.for_decorator(self.b, SN.load(self.b)['started']))
+        self.assertIsNone(OL.for_decorator(self.b, 'a later run'))                  # labels.json has them now
+        ops.fresh(self.b, 'owner', self.root)
+        self.assertEqual(self.kept(), {'fountain': 700})                            # of the newer map
+        self.assertIsNotNone(OL.for_decorator(self.b))
+
+    def test_an_edit_of_the_old_places_is_not_dropped(self):
+        self.can('decorator', 2, **{'decor.svg': DECOR, 'labels.json': self.labels(('fountain', 400))})
+        self.drawn()
+        with open(os.path.join(self.b.zone, OL.FILE), 'w') as fh:
+            fh.write('{"labels": []}')
+        with self.assertRaisesRegex(SystemExit, OL.FILE):
+            ops.fresh(self.b, 'owner', self.root)
+
+    def test_labels_nobody_can_read_stop_no_fresh(self):
+        self.drawn()
+        with open(os.path.join(self.b.zone, 'labels.json'), 'w') as fh:
+            fh.write('<<<<<<<')
+        self.git('add', '-A', '--', 'zones')
+        self.git('commit', '-q', '-m', 'broken', env={**os.environ, **ME})
+        self.assertIn('places are not kept', '\n'.join(ops.fresh(self.b, 'owner', self.root)))
+        self.assertIsNone(self.kept())
 
     def test_hand_work_stays(self):
         """What the editors drew in map.svg is in no other file: compose carries it over from there."""

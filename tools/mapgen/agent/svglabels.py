@@ -677,6 +677,39 @@ def full_rows(rows, labels, labels_all, exits, ds, a):
     return out
 
 
+BEFORE = 'labels.before.json'                # the labels' places before `mg fresh` (oldlabels.py)
+MOVED_PX = 24.0                              # a name whose text stands this far from its old place moved
+
+
+def moved(labels, path):
+    """[{id, px, from, to}] the labels that stand MOVED_PX or more from their place in labels.before.json beside `path`, by the middle of
+    the text; [] without that file. An old label is the same one by its id and text, else by its text, the nearest first, else by its id."""
+    old = beside(BEFORE, [path])
+    if not old:
+        return []
+    name = lambda lab: re.sub(r'\W', '', json.dumps((lab.get('label') or {}).get('text'), ensure_ascii=False).replace('\\n', '')).lower()
+
+    def middle(a, b):
+        lays = [Q.label_layout(x) for x in (a, b)]
+        if all(lays):
+            return [Q.text_shape(x).centroid.coords[0] for x in lays]
+        return [[p + q for p, q in zip(x['anchor']['map'], x['label'].get('offset') or (0, 0))] for x in (a, b)]     # a text only mapgen knows
+    pairs = []
+    for i, a in enumerate(Q.read_labels(old)):
+        for j, b in enumerate(labels):
+            ids, names = a.get('id') == b.get('id'), name(a) == name(b)
+            if (ids or names) and all((x.get('anchor') or {}).get('map') and x.get('label') for x in (a, b)):
+                p, q = middle(a, b)
+                pairs.append((0 if ids and names else 1 if names else 2, math.dist(p, q), i, j, p, q))
+    out, done = {}, set()
+    for _, d, i, j, p, q in sorted(pairs, key=lambda x: x[:4]):
+        if i in done or j in out:
+            continue
+        done.add(i)
+        out[j] = {'id': labels[j].get('id'), 'px': round(d), 'from': [round(v) for v in p], 'to': [round(v) for v in q]}
+    return [out[j] for j in sorted(out) if out[j]['px'] >= MOVED_PX]
+
+
 def full_text(r):
     if r.get('box') is None:
         return []
