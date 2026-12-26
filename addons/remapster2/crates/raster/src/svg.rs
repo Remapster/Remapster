@@ -185,7 +185,9 @@ pub fn check(svg: &[u8], css: &str, fonts: &FontdbResolver, colours: &[&str]) ->
         }
     }
     let draws = |why: String| {
-        let says = format!("The map cannot draw this picture: {why}. Save it again as \"Plain SVG\".");
+        // What no other way of saving can help.
+        let hint = if why.contains("points") { "Make them simpler." } else { "Save it again as \"Plain SVG\"." };
+        let says = format!("The map cannot draw this picture: {why}. {hint}");
         Err(Mistake { line: 1, says })
     };
     let weight = match weigh(&document).and_then(|_| price(&document, &costs, matches)) {
