@@ -396,9 +396,8 @@ impl<K> Default for Presses<K> {
 }
 
 impl<K: PartialEq> Presses<K> {
-    /// Whether the press that this belongs to is kept from the game. `None`: it belongs to none that is known.
-    fn known(&mut self, key: &K, turn: Turn, source: Source, time: u32) -> Option<bool> {
-        let source = 1 << source as u8;
+    /// Whether the press that this belongs to is kept from the game. `None`: it belongs to none that is known. `source`: its bit.
+    fn known(&mut self, key: &K, turn: Turn, source: u8, time: u32) -> Option<bool> {
         let press = self.0.iter_mut().find(|p| p.key == *key)?;
         // Above 0: after the last news.
         let since = time.wrapping_sub(press.time) as i32;
@@ -451,7 +450,7 @@ impl Keyboard {
     /// `taken`: somebody else gets this press, such as the game's chat line.
     pub fn event(&mut self, hits: &Hits, taken: bool, e: KeyEvent) -> Answer {
         let (key, opens) = (e.chord.key, hits.opens);
-        if let Some(used) = self.presses.known(&key, e.turn, e.source, e.time) {
+        if let Some(used) = self.presses.known(&key, e.turn, 1 << e.source as u8, e.time) {
             return Answer { used, action: None };
         }
         if e.turn == Turn::Up || !(matches!(key, Key::Escape | Key::PadBack) || opens.is_some_and(|o| o.key == key)) {
@@ -476,25 +475,38 @@ impl Keyboard {
 #[derive(Debug, Default)]
 pub struct Capture(Presses<u8>);
 
+/// Who tells `Capture` about a key: the window, or one of several devices that read the keyboard, counted from 1 to 7. The game and
+/// the launcher each have their own, and one can be a frame behind the other.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Teller(pub u8);
+
+impl Teller {
+    pub const WINDOW: Self = Self(0);
+
+    fn bit(self) -> u8 {
+        1 << self.0.min(7)
+    }
+}
+
 impl Capture {
     /// This key is down as the typing begins, for example because somebody walks. The game keeps it until it comes up.
     pub fn held(&mut self, code: u8, time: u32) {
         // Those that still belong to the last name stay ours.
         if !self.0.0.iter().any(|p| p.key == code && p.used && p.down != 0) {
-            self.0.begin(code, false, 1 << Source::Messages as u8 | 1 << Source::Keyboard as u8, time);
+            self.0.begin(code, false, u8::MAX, time);
         }
     }
 
     /// Whether the game must not get it. `typing`: a name is typed now.
-    pub fn event(&mut self, typing: bool, code: u8, turn: Turn, source: Source, time: u32) -> bool {
-        if let Some(used) = self.0.known(&code, turn, source, time) {
+    pub fn event(&mut self, typing: bool, code: u8, turn: Turn, by: Teller, time: u32) -> bool {
+        if let Some(used) = self.0.known(&code, turn, by.bit(), time) {
             return used;
         }
         // A window hears of each press at once. One that goes on, but that nobody knows, began before the typing.
-        let goes_on = turn == Turn::Down && source == Source::Messages;
+        let goes_on = turn == Turn::Down && by == Teller::WINDOW;
         let used = typing && !goes_on;
         if turn != Turn::Up {
-            self.0.begin(code, used, 1 << source as u8, time);
+            self.0.begin(code, used, by.bit(), time);
         }
         used && turn != Turn::Up
     }
@@ -957,8 +969,8 @@ mod tests {
         assert!(acted > 1000 && kept > acted, "{acted} of {kept}: the sequences do not test much");
     }
 
-    const KEYS: Source = Source::Keyboard;
-    const WINDOW: Source = Source::Messages;
+    const KEYS: Teller = Teller(1);
+    const WINDOW: Teller = Teller::WINDOW;
 
     #[test]
     fn a_name_gets_whole_presses() {
@@ -988,6 +1000,22 @@ mod tests {
         assert!(c.event(false, 1, Turn::Down, KEYS, 130), "the list of changes comes after that");
         assert!(c.event(false, 1, Turn::Up, KEYS, 140));
         assert!(!c.event(false, 1, Turn::Down, KEYS, 500));
+    }
+
+    /// As seen in the game: the launcher's keyboard still says "up" when the game's says "down", and the press goes on after Enter.
+    #[test]
+    fn two_devices_do_not_agree_for_a_moment() {
+        use Turn::{Down, Pressed, Up};
+        const LAUNCHERS: Teller = Teller(2);
+        let mut c = Capture::default();
+        assert!(c.event(true, 28, Pressed, WINDOW, 0) && c.event(true, 28, Down, KEYS, 3));
+        assert!(!c.event(true, 28, Up, LAUNCHERS, 4));
+        for time in [35, 70, 105] {
+            assert!(c.event(false, 28, Down, KEYS, time) && c.event(false, 28, Down, LAUNCHERS, time + 1), "{time}");
+        }
+        assert!(c.event(false, 28, Up, LAUNCHERS, 130));
+        assert!(c.event(false, 28, Down, KEYS, 131) && c.event(false, 28, Up, KEYS, 160) && c.holds(|_| true));
+        assert!(c.event(false, 28, Up, WINDOW, 165) && !c.holds(|_| true));
     }
 
     #[test]

@@ -12,7 +12,7 @@ use crate::{
     guard::{Entry, run},
     win,
 };
-use rm_core::input::{Capture, Source, Turn, Typed};
+use rm_core::input::{Capture, Teller, Turn, Typed};
 use std::{
     ffi::c_void,
     mem::transmute,
@@ -40,6 +40,7 @@ static SAID: AtomicU32 = AtomicU32::new(0);
 static ACTIVE: AtomicBool = AtomicBool::new(false);
 static KEYS: Mutex<Keys> = Mutex::new(Keys {
     capture: None,
+    devices: [0; 7],
     hook: 0,
     turn: 0,
     typed: Vec::new(),
@@ -50,7 +51,10 @@ static KEYS: Mutex<Keys> = Mutex::new(Keys {
 });
 
 struct Keys {
+    /// Only while the hook is there.
     capture: Option<Capture>,
+    /// Those that have read the keyboard meanwhile, by their addresses. Usually the game has one and the launcher another.
+    devices: [usize; 7],
     /// 0 for none.
     hook: usize,
     /// Counts the times that somebody began to type.
@@ -128,6 +132,7 @@ pub fn tidy() {
     }
     ACTIVE.store(false, SeqCst);
     keys.typed.clear();
+    (keys.capture, keys.devices) = (None, [0; 7]);
     let hook = std::mem::take(&mut keys.hook);
     if hook != 0 {
         // SAFETY: our own hook, which nobody else takes away.
@@ -202,11 +207,19 @@ impl Keys {
         }
         let types = typing();
         let used =
-            self.capture.as_mut().is_some_and(|c| c.event(types, code, turn, Source::Messages, win::milliseconds()));
+            self.capture.as_mut().is_some_and(|c| c.event(types, code, turn, Teller::WINDOW, win::milliseconds()));
         if used && types && turn != Turn::Up {
             self.text(key, l >> 16 & 0x1FF);
         }
         used
+    }
+
+    /// Whether nobody else must get this, which a device tells about.
+    fn device(&mut self, device: usize, code: u8, down: bool, time: u32) -> bool {
+        let known = self.devices.iter().position(|d| *d == device || *d == 0).unwrap_or(self.devices.len() - 1);
+        self.devices[known] = device;
+        let (types, turn) = (typing(), if down { Turn::Down } else { Turn::Up });
+        self.capture.as_mut().is_some_and(|c| c.event(types, code, turn, Teller(known as u8 + 1), time))
     }
 
     /// A key that goes to the text.
@@ -309,15 +322,8 @@ unsafe fn is_keyboard(d: P) -> bool {
     hr >= 0 && about[2] & 0xFF == KEYBOARD
 }
 
-fn ours(code: u8, down: bool, time: u32) -> bool {
-    let turn = if down { Turn::Down } else { Turn::Up };
-    let types = typing();
-    addon::own(&KEYS)
-        .and_then(|mut k| Some(k.capture.as_mut()?.event(types, code, turn, Source::Keyboard, time)))
-        .unwrap_or(false)
-}
-
-/// GetDeviceState: a byte for each key.
+/// GetDeviceState: a byte for each key. Windower also answers GetAsyncKeyState this way, and our own calls of that have to know how
+/// the keys really are. We only make them while we own `KEYS`, and then nothing is changed here.
 unsafe extern "system" fn state<const N: usize>(d: P, size: u32, to: *mut u8) -> i32 {
     // SAFETY: `STATE` was set before this function went into the table: the method that was in this place. It gets the arguments
     // that the caller gave.
@@ -334,9 +340,10 @@ unsafe extern "system" fn state<const N: usize>(d: P, size: u32, to: *mut u8) ->
                 }
                 std::slice::from_raw_parts_mut(to, 256)
             };
+            let Some(mut ours) = addon::own(&KEYS) else { return };
             let time = win::milliseconds();
             for (code, key) in (0..=255).zip(keys) {
-                if ours(code, *key & 0x80 != 0, time) {
+                if ours.device(d as usize, code, *key & 0x80 != 0, time) {
                     *key = 0;
                 }
             }
@@ -362,10 +369,12 @@ unsafe extern "system" fn data<const N: usize>(d: P, size: u32, list: *mut Chang
                 }
                 (std::slice::from_raw_parts_mut(list, *count as usize), &mut *count)
             };
+            let Some(mut ours) = addon::own(&KEYS) else { return };
             let mut left = 0;
             for n in 0..list.len() {
                 let change = list[n];
-                if !u8::try_from(change.code).is_ok_and(|code| ours(code, change.data & 0x80 != 0, change.time)) {
+                let down = change.data & 0x80 != 0;
+                if !u8::try_from(change.code).is_ok_and(|code| ours.device(d as usize, code, down, change.time)) {
                     list[left] = change;
                     left += 1;
                 }
