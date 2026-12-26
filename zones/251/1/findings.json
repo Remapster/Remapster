@@ -1,0 +1,98 @@
+{
+ "format": "remapster-findings/2",
+ "map": "251/1",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-26T19:57Z",
+   "reviewed": {
+    "decor.svg": "0e5b302b923d0e35548815ef36a06723cf158a1d",
+    "drawing.svg": "d1c9363d1a8fcfbd85c6e40fbd6985b165c4719c",
+    "labels.json": "e8bc089003498e20956bba60060d69a31baee5c6",
+    "map.svg": "03d148f6ff2a485914c5ec9368419e400a528b5d"
+   },
+   "coverage": {
+    "H-4": "Water ring, shrine floor and round platform sit on the data and match the game map; the platform is open at its steps. Clean.",
+    "H-5": "Water ends where the shrine floor meets the outer wall, curved stairs and long flight are right, the way is open to the south. Clean.",
+    "H-6": "Gate top reads as a bridge with the way dashed under it, long flight right. The arm lines wall-911 and wall-921 end square at y 712 (finding).",
+    "H-7": "South edge of the gate top, the steps below it and the narrow way match the data; the way under the gate is open. Clean.",
+    "H-8": "Round platform, its side stairs and the two closed statue bases are where the data and the game map have them; people pass on both sides. The bases lie on ledge-901 and ledge-902 on purpose. Clean.",
+    "H-9": "Steps, south gate top and the dashed way under it are right and open to the hall. The arm lines wall-912 and wall-922 start here; their ends are in H-10.",
+    "H-10": "Hall walls and stairs sit on the data. wall-912 and wall-922 end square at y 1272 (finding); compose adds a line in the landing between the two flights (finding).",
+    "H-11": "Hall walls straight as on the game map; ceiling shapes in the walls data are rightly left out. Same extra line in the landing at y 1388.",
+    "H-12": "Hall walls right, floor lies open. Same extra line in the landing at y 1516; diamonds in the walls data are ceiling and rightly left out.",
+    "H-13": "Hall ends at y 1644 as on the game map; the way past it is open and fades, the arrow starts at its end and Ro'Maeve stands below the tip. Clean."
+   },
+   "summary": "A clear, faithful map: the way runs open from Ro'Maeve to the shrine, and walls, gates, water and stairs sit on the data and match the game map. Two blemishes remain, both from compose: the gate arms end square, and the landings in the south hall have one stair line too many."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "H-6/a1",
+   "box": [
+    980,
+    706,
+    1068,
+    746
+   ],
+   "ids": [
+    "wall-911",
+    "wall-921",
+    "wall-912",
+    "wall-922"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The four gate arms end square, not tapered",
+   "text": "wall-911 and wall-921 end at y 712, wall-912 and wall-922 at y 1272, all in the open with no other line within 6 px. On the finished map each is cut off square at full width. By W-10 such an end tapers to a point over its last 28 px, and the game map lets these lines fade out. drawing.svg has them as plain lines, as the guide asks, so the taper is missing in compose. Also in: H-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "H-10/b2",
+   "box": [
+    1012,
+    1254,
+    1036,
+    1266
+   ],
+   "ids": [
+    "tread.half0",
+    "tread.half1",
+    "tread.half2"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "An extra stair line in each landing of the south hall",
+   "text": "decor.svg leaves the landing between the two flights of a pair free, and the texture map shows it flat. The finished map has one more line in it, at y 1260, 1388 and 1516 (tread.half0, tread.half1, tread.half2, only in map.svg), so each pair reads as one long flight. The landing should stay plain floor. Also in: H-11, H-12.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
