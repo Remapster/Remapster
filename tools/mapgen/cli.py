@@ -7,8 +7,8 @@ drawing; `compose --preview` reads agent-in/out/ and writes only agent-in/previe
 SVG and its labels from a map.svg (SPEC 41, `compose-addon -h`). `title <map or zone>` finds the title's place and writes
 title.json, which compose draws it by; a run does that itself (SPEC 43, `title -h`), and `compass <map or zone>` does the same for
 the compass and compass.json (SPEC 45). `levels <zone>` writes the level of each
-map into zone.json, and `levels <map> --set N` sets one by hand (`levels -h`). `q` lists the regeneration tickets and `q next N` claims
-the oldest free ones and starts their runs (SPEC 48, `q -h`). `check` is a report for the
+map into zone.json, and `levels <map> --set N` sets one by hand (`levels -h`). `q` lists the regeneration tickets, `q next N` claims
+the oldest free ones and starts their runs, and `q regen <maps>` opens some by hand (SPEC 48, `q -h`, `q regen -h`). `check` is a report for the
 editor, made only when asked for; nothing in a run waits on it. `texprobe <map>` runs the texture map
 probe (SPEC 7). `agent-in <map>` fills a role's sandbox (`--role surveyor|cartographer|decorator`, SPEC 9.1, 21) and
 `agent-out <map>` takes its outputs into zones/ (the surveyor's once its cover check passes). `drawsheet <map> <name> [--against map.png ...]` writes the editor's local review sheet
@@ -35,7 +35,7 @@ writes zones/<zone>/zone.json, the list of a zone's maps, again from the client 
 them, and the zones/ files of a branch, the terms of 2026-12-22 (`new-terms -h`). `workdir` prints
 the work root
 (`workDir` in local.settings.json, default build/), `archive <map>` archives the map's run and `archive --sweep` every
-run that has ended and whose map pull request has merged, `fresh <map> --by WHO` drops a map's run and outputs and keeps the editors' feedback and the findings,
+run that has ended and whose map pull request has merged, `fresh <map> --by WHO` drops a map's run and outputs and keeps the editors' feedback, the findings and the places of the labels,
 `stop <map>` ends a run's session on purpose, `doctor` says what this machine lacks for a run, `install [fonts] [rsvg] [recast]`
 downloads and installs what needs no administrator (docs/mapgen/INSTALL.md), and `config` shows mapgen's settings and who has the slots. Writes under the work root,
 zones/, plus the generated section of zones/<zone>/<id>/ornaments.json for maps with a settings
@@ -204,7 +204,12 @@ def addon_line(bundle):
                                                                    ('title_problem', 'the map has no title'),
                                                                    ('level_problem', 'its title has no floor indicator'),
                                                                    ('compass_problem', 'the map has no compass'),
-                                                                   ('compass_on_title', 'the compass stands on the title')) if said.get(k))
+                                                                   ('compass_on_title', 'the compass stands on the title')) if said.get(k)) + hole_lines(said)
+
+
+def hole_lines(said):
+    """The holes compose could not fill as they should (`hole_problems` of compose.json or preview.json), as lines under its own."""
+    return ''.join(f'\n  warning: {x}' for x in said.get('hole_problems') or ())
 
 
 def final_compose(bundle):
@@ -502,7 +507,7 @@ def main(argv=None):
     if a.stage == 'fresh':
         from . import ops
         if len(a.maps) != 1 or not a.by:
-            p.error('fresh <map> --by WHO [--force]: drop the map\'s run and outputs, keep the feedback and the findings')
+            p.error('fresh <map> --by WHO [--force]: drop the map\'s run and outputs, keep the feedback, the findings and the places of the labels')
         print('\n'.join(ops.fresh(Bundle(a.maps[0]), a.by, force=a.force)))
         return 0
     if a.stage == 'build-recast':
@@ -769,7 +774,8 @@ def main(argv=None):
                     print(f'{m}: compose failed, recorded as {f["id"]}')
                     print_next(Bundle(m))
                 raise
-            print(f'{m}: {r or "no drawing.svg, nothing composed"}' + (addon_line(Bundle(m)) if r and not a.preview else ''))
+            print(f'{m}: {r or "no drawing.svg, nothing composed"}' + (addon_line(Bundle(m)) if r and not a.preview else '')
+                  + (hole_lines(Bundle(m).read_json('compose', 'preview.json')) if r and a.preview else ''))
             if r:                                 # tone points pushed apart (tone.py): said, never refused
                 info = Bundle(m).read_json('compose', 'preview.json' if a.preview else 'compose.json')
                 print(''.join(f'  {x}\n' for x in info['tone_notes']), end='')

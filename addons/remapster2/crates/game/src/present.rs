@@ -1,11 +1,12 @@
 //! Draws a core `DrawList` on the game's device. Nothing in a list can make it read out of range: every index is checked
-//! first, and a list with a mistake draws nothing at all.
+//! first, and a part of a list with a mistake draws nothing at all.
 use crate::{
     d3d8::{Block, Device, Hr, MAX_TRIANGLES, Res, Staging, Texture, Vertex},
     hooks,
 };
 use rm_core::{
     draw::{Batch, DrawList, Rect, Tex, Upload},
+    widget::PerWidget,
     work::{PAPER_PARTS, TILE},
 };
 
@@ -26,13 +27,24 @@ impl From<Hr> for Fail {
     }
 }
 
+/// What of a list is drawn.
+#[derive(Clone, Copy, PartialEq)]
+pub enum Part {
+    All,
+    /// What belongs over everything the game draws, see `DrawList::over`.
+    Over,
+    /// The rest of it.
+    Under,
+}
+
 pub struct Renderer {
     pub screen: [u32; 2],
     tiles: Vec<Option<Texture>>,
-    sheet: Option<Texture>,
+    sheets: PerWidget<Option<Texture>>,
     labels: Option<Texture>,
     mask: Option<Texture>,
     frame: Option<Texture>,
+    pins: Option<Texture>,
     paper: [Option<Texture>; PAPER_PARTS as usize],
     /// Every tile goes through one of these, in turn. A new one each time costs several times as much, most of it for fresh
     /// memory, and managed textures would keep a second copy of every tile in the game's 2 GB. With a single one the next write
@@ -129,10 +141,11 @@ impl Renderer {
         Ok(Renderer {
             screen,
             tiles: Vec::new(),
-            sheet: None,
+            sheets: Default::default(),
             labels: None,
             mask: None,
             frame: None,
+            pins: None,
             paper: Default::default(),
             staging: vec![staging],
             turn: 0,
@@ -158,10 +171,11 @@ impl Renderer {
                 }
                 &mut self.tiles[n]
             }
-            Tex::Sheet => &mut self.sheet,
+            Tex::Sheet(widget) => &mut self.sheets[widget],
             Tex::Labels => &mut self.labels,
             Tex::Mask => &mut self.mask,
             Tex::Frame => &mut self.frame,
+            Tex::Pins => &mut self.pins,
             Tex::Paper(n) => &mut self.paper[usize::from(n % PAPER_PARTS)],
         }
     }
@@ -169,10 +183,11 @@ impl Renderer {
     fn texture(&self, tex: Tex) -> Option<&Texture> {
         match tex {
             Tex::Tile(n) => self.tiles.get(usize::from(n))?.as_ref(),
-            Tex::Sheet => self.sheet.as_ref(),
+            Tex::Sheet(widget) => self.sheets[widget].as_ref(),
             Tex::Labels => self.labels.as_ref(),
             Tex::Mask => self.mask.as_ref(),
             Tex::Frame => self.frame.as_ref(),
+            Tex::Pins => self.pins.as_ref(),
             Tex::Paper(n) => self.paper.get(usize::from(n))?.as_ref(),
         }
     }
@@ -208,19 +223,27 @@ impl Renderer {
         Ok(())
     }
 
-    pub fn draw(&mut self, d: Device, list: &DrawList) -> Result<(), Fail> {
+    pub fn draw(&mut self, d: Device, list: &DrawList, part: Part) -> Result<(), Fail> {
         self.vertices.clear();
-        for batch in &list.batches {
+        let over = list.batches.get(list.over.clone()).ok_or(Fail::List("a part that is not there"))?;
+        let (before, after) = (&list.batches[..list.over.start], &list.batches[list.over.end..]);
+        let batches = match part {
+            Part::All => [before, over, after],
+            Part::Over => [over, &[], &[]],
+            Part::Under => [before, &[], after],
+        };
+        let batches = || batches.into_iter().flatten();
+        for batch in batches() {
             self.check(list, batch).map_err(Fail::List)?;
         }
-        if list.batches.is_empty() {
+        if self.vertices.is_empty() {
             return Ok(());
         }
         d.capture(&self.games)?;
         let _restore = Restore(d, &self.games);
         d.apply(&self.ours)?;
         let mut left = self.vertices.as_slice();
-        for batch in &list.batches {
+        for batch in batches() {
             #[cfg(feature = "standin")]
             crate::standin::panic_if_asked(crate::guard::Entry::Draw);
             let (vertices, rest) = left.split_at(batch.count as usize);

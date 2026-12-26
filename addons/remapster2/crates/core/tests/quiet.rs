@@ -1,11 +1,11 @@
 //! A frame in which nothing new is needed asks for no memory and gives none back. Counting that needs an allocator of its own,
 //! which is unsafe code and so not part of the library.
 mod stand_in;
-use rm_core::skin::Skin;
 use rm_core::{
     input::Hits,
     state::{Action, Crowd, Hold, Snapshot, Someone},
 };
+use rm_core::{theme::Theme, widget::Widget, words::Words};
 use stand_in::*;
 use std::{
     alloc::{GlobalAlloc, Layout, System},
@@ -61,15 +61,15 @@ fn quiet(g: &mut Game, frames: impl Iterator<Item = Snapshot> + Clone) -> usize 
 fn a_quiet_frame_allocates_nothing() {
     // Standing still, then turning on the spot.
     let turned = |i: usize| snapshot(1, 40.0, 30.0, i as f32 * 0.05);
-    assert_eq!(quiet(&mut Game::new(SKIN), (0..100).map(|_| 0).chain(0..200).map(turned)), 0);
+    assert_eq!(quiet(&mut Game::new(PAPER), (0..100).map(|_| 0).chain(0..200).map(turned)), 0);
     // On the old paper, at a corner of the map.
     let turned = |i: usize| snapshot(1, 500.0, 500.0, i as f32 * 0.05);
-    assert_eq!(quiet(&mut Game::themed(SKIN), (0..200).map(turned)), 0);
+    assert_eq!(quiet(&mut Game::themed(PAPER), (0..200).map(turned)), 0);
 }
 
 #[test]
 fn nor_does_one_of_the_full_map() {
-    let mut g = Game::themed(SKIN);
+    let mut g = Game::themed(PAPER);
     let still = snapshot(1, 40.0, 30.0, 0.0);
     g.settle(&still);
     g.core.act(Action::ToggleFull);
@@ -103,7 +103,7 @@ fn nor_does_one_of_the_full_map() {
 #[test]
 fn nor_does_one_with_the_settings_or_the_edit_mode() {
     use rm_core::state::{Time, Weather};
-    for look in [SKIN, CHALK] {
+    for look in [PAPER, CHALK] {
         let mut g = Game::new(&look.replace("show = false", "show = true").replace("fades = false", "fades = true"));
         let still = Snapshot { time: Time::new(754, 6, 30), weather: Weather::new(7), ..snapshot(1, 40.0, 30.0, 0.0) };
         g.settle(&still);
@@ -118,6 +118,36 @@ fn nor_does_one_with_the_settings_or_the_edit_mode() {
     }
 }
 
+/// The camera turns, with a crowd and somebody tracked, and the mouse goes along the compass.
+#[test]
+fn nor_does_the_compass() {
+    use rm_core::{packets::Packet, scan::Heard};
+    let look = PAPER.replacen("[layers]", "[compass]\non = true\n[layers]", 1);
+    for look in [look.replacen("[minimap]", "[minimap]\non = false", 1), look] {
+        let mut g = Game::new(&look);
+        let still = Snapshot { camera: Some(0.0), target: Some(980), ..snapshot(1, 0.0, 0.0, 0.0) };
+        g.settle(&still);
+        let packet = Packet::At { index: 7, at: rm_core::state::World { east: 300.0, ..still.at } };
+        g.core.hear(&Heard { packet, zone: 9, at: still.at, jobs: Default::default() });
+        let list = |number| Crowd { number, zone: 9, who: crowd(200, 0.0) };
+        // The first round is that of a list that nobody has seen.
+        for round in 0..3 {
+            g.core.crowd(&list(round));
+            for i in 0..50 {
+                let camera = Some(i as f32 * 0.13);
+                let now = Snapshot { camera, mouse: Some([560.0 + 16.0 * i as f32, 32.0]), ..still };
+                g.clock += 1.0 / 60.0;
+                let before = COUNT.get();
+                g.core.frame(g.clock, g.screen, &now, &mut g.list);
+                g.core.wanted();
+                assert!(round < 2 || COUNT.get() == before, "in frame {i}");
+                assert!(!g.list.over.is_empty());
+                g.renderer.draw(&mut g.list, usize::MAX);
+            }
+        }
+    }
+}
+
 /// With a new list of 200 characters five times a second, who all walk, and some of them to another floor.
 #[test]
 fn nor_does_a_crowd() {
@@ -126,7 +156,7 @@ fn nor_does_a_crowd() {
     let who: Vec<&[Someone]> = lists.iter().map(|l| &l.who[..]).collect();
     assert!(who.windows(2).all(|w| w[0] != w[1]));
     for full in [false, true] {
-        let mut g = Game::new(SKIN);
+        let mut g = Game::new(PAPER);
         let now = |i: usize| Snapshot { target: Some(100 + (i / 50) as u16), ..snapshot(i as u32, 40.0, 30.0, 0.0) };
         g.settle(&now(0));
         if full {
@@ -150,6 +180,34 @@ fn nor_does_a_crowd() {
         (0..60).for_each(|_| _ = g.frame(&now(0)));
         round(&mut g, false);
         round(&mut g, true);
+    }
+}
+
+/// The last scan while it fades, with the mouse on one that it has found, and another one tracked.
+#[test]
+fn nor_does_a_scan() {
+    use rm_core::{
+        packets::{Found, Order, Packet},
+        scan::Heard,
+        state::{Kind, Name},
+    };
+    for full in [false, true] {
+        let mut g = Game::new(PAPER);
+        let still = Snapshot { can_scan: true, ..snapshot(1, 40.0, 30.0, 0.0) };
+        g.settle(&still);
+        if full {
+            g.core.act(Action::ToggleFull);
+            (0..60).for_each(|_| _ = g.frame(&still));
+        }
+        let one =
+            |index| Found { index, level: 42, kind: Kind::Monster, away: [f32::from(index); 2], ..Default::default() };
+        let packets = [Packet::Sent(Order::Scan), Packet::List(true)].into_iter();
+        for packet in packets.chain((1..300).map(|n| Packet::Found(one(n)))).chain([Packet::Sent(Order::Track(50))]) {
+            g.core.hear(&Heard { packet, zone: 9, at: still.at, jobs: Default::default() });
+        }
+        g.core.name(|_| Some(Name::new("Leaping Lizzy")));
+        let over = move |i: usize| Snapshot { mouse: Some([900.0 + (i % 100) as f32 * 4.0, 400.0]), ..still };
+        quiet(&mut g, (0..300).map(over));
     }
 }
 
@@ -197,7 +255,14 @@ fn names_that_were_drawn_once_allocate_nothing() {
         exits: (0..9).map(exit).collect(),
         ..Default::default()
     };
-    let mut labels = Labels::new(MapId { zone: 1, map: 0 }, &data, &Index::default(), 1.0, &Skin::paper());
+    let mut labels = Labels::new(
+        MapId { zone: 1, map: 0 },
+        &data,
+        &Index::default(),
+        1.0,
+        &Theme::ours(Widget::Fullmap),
+        &Words::ours(),
+    );
     let place = Place { w: 30, h: 12, advance: 30.0, ..Default::default() };
     let places = vec![place; labels.request(1, "").items.len()];
     labels.drawn([256.0; 2], places);

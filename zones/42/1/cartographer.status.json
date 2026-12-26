@@ -1,0 +1,151 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-25",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "3e79c6b887d8133af6b8c8a5189047ca18c68c18",
+    "features.geojson": "39f54d9a48470747266b9eeb827fafd13b0c1e50",
+    "frame.json": "12ef58ebc069c57c4d7d100bce7640c50ddf7256",
+    "trim.json": "1bc19518eb4c6154e4393062790c6498a1443152",
+    "walkable.geojson": "c1ddccc36aa7a67e70f8e94e747bf8395f015b34"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-25",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "3e79c6b887d8133af6b8c8a5189047ca18c68c18",
+    "features.geojson": "39f54d9a48470747266b9eeb827fafd13b0c1e50",
+    "frame.json": "12ef58ebc069c57c4d7d100bce7640c50ddf7256",
+    "trim.json": "1bc19518eb4c6154e4393062790c6498a1443152",
+    "walkable.geojson": "c1ddccc36aa7a67e70f8e94e747bf8395f015b34"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "northeast-shop-gone",
+   "text": "Row 2 of the brief's table. The original has a shop here with two back rooms. In this zone the data has none of them: behind the door is a stub of 24 px that ends in black, like those at the other back rooms. The shop is taken out and the stub drawn as they are. Remove any decor and label of the shop. The table names only the missing furniture; the floor is gone too.",
+   "applies_to": {
+    "box": [
+     1396,
+     849,
+     1527,
+     941
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "south-shop-gone",
+   "text": "Row 1 of the brief's table. As at the northeast shop: the shop and its back room are not in this zone's data, only the stub behind the door is. Remove any decor and label of the shop.",
+   "applies_to": {
+    "box": [
+     1323,
+     1215,
+     1390,
+     1346
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "new-ground-h9",
+   "text": "Row 3 of the brief's table, new ground at 32.3 yalm. It is the outside of a tunnel roof on the level below (map 42/2), seen in mg view with --of zone. It lies past the ring's wall, nobody walks there and the game map shows nothing, so no floor is drawn.",
+   "applies_to": {
+    "box": [
+     1012,
+     1130,
+     1036,
+     1146
+    ]
+   },
+   "for": [
+    "reviewer",
+    "surveyor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "west-way-closed",
+   "text": "The west way is closed at its end (F001): no exit or passage leads on from it in this zone, so it gets no exit label. Known difference from the game map: that draws a line across the mouth, where a shut wooden gate stands from about (942, 1097) to (951, 1106). The drawing leaves the mouth open, as F001 asks for the way to stay walkable floor.",
+   "applies_to": {
+    "box": [
+     880,
+     1094,
+     956,
+     1168
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "3e79c6b887d8133af6b8c8a5189047ca18c68c18",
+    "features.geojson": "39f54d9a48470747266b9eeb827fafd13b0c1e50",
+    "frame.json": "12ef58ebc069c57c4d7d100bce7640c50ddf7256",
+    "trim.json": "1bc19518eb4c6154e4393062790c6498a1443152",
+    "walkable.geojson": "c1ddccc36aa7a67e70f8e94e747bf8395f015b34"
+   },
+   "outputs": {
+    "drawing.svg": "b2f74d621819a6e96e79ca948831f17254894a2b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "3e79c6b887d8133af6b8c8a5189047ca18c68c18",
+    "features.geojson": "39f54d9a48470747266b9eeb827fafd13b0c1e50",
+    "frame.json": "12ef58ebc069c57c4d7d100bce7640c50ddf7256",
+    "trim.json": "1bc19518eb4c6154e4393062790c6498a1443152",
+    "walkable.geojson": "c1ddccc36aa7a67e70f8e94e747bf8395f015b34"
+   },
+   "outputs": {
+    "drawing.svg": "40457f3fa44b5756e930b1ac1261354886df9b69"
+   }
+  }
+ ]
+}

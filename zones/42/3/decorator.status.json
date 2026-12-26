@@ -1,0 +1,114 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-25",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "bd537a378c69d9c786f03323a935f45fc77d3a5d",
+    "edges.geojson": "1c42f388917c49c1308be1861b376f05f1dff3b3",
+    "features.geojson": "ddddbe4a6c24618faa7f3c2197f2268f28a13f78",
+    "frame.json": "e788a88a4e3959039a3542d92fd706e661700e79",
+    "trim.json": "a115f075bc7e0d213b2d0d985223b4585d0c7b91",
+    "walkable.geojson": "8a74f8525b1cc47849e066ad7daf3d9a80466a10"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "decor-unchanged",
+   "text": "decor.svg and labels.json are as the original has them: three rocks, no label. None of the three rows of the brief's table asks for decor, and the game map prints no name on this map but its title.",
+   "applies_to": {
+    "sub_area": "hall"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "banner-not-drawn",
+   "text": "Row 1 of the table (tb_hata02, tb_h_rope06) is a banner on ropes. In 3D it hangs in the air above the hall's south-east edge, one of several like it. It stands on no floor and the game map does not show it, so nothing is drawn.",
+   "applies_to": {
+    "box": [
+     1036,
+     1060,
+     1052,
+     1076
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "closed-tunnels-no-label",
+   "text": "Rows 2 and 3: both exits are gone, so there is no exit label or arrow at either tunnel, and the floorplan has a wall across each. In 3D neither end shows a rock face: the south one is an open hole where the data ends, the north one is black. The game map closes the south tunnel with a line, and shows no clear line at the north one.",
+   "applies_to": {
+    "box": [
+     1004,
+     812,
+     1140,
+     1286
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "rim-passages",
+   "text": "svgq reach reports no drawn floor at four passages: (1052, 1078), (964, 1001), (974, 983) and (1044, 966). All four are at about 22 yalm, on the rim above the hall and ramp. At the first three other surfaces lie 4 to 8 yalm below them; the fourth is just outside the hall's wall. The game map shows no way there. The way it does show, at (983, 1073), is drawn and open. The floorplan has the rest of the hall as in the original, so I read these as no mistake, but I have not marked them as meant.",
+   "applies_to": {
+    "box": [
+     958,
+     960,
+     1058,
+     1086
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "bd537a378c69d9c786f03323a935f45fc77d3a5d",
+    "edges.geojson": "1c42f388917c49c1308be1861b376f05f1dff3b3",
+    "features.geojson": "ddddbe4a6c24618faa7f3c2197f2268f28a13f78",
+    "frame.json": "e788a88a4e3959039a3542d92fd706e661700e79",
+    "trim.json": "a115f075bc7e0d213b2d0d985223b4585d0c7b91",
+    "walkable.geojson": "8a74f8525b1cc47849e066ad7daf3d9a80466a10"
+   },
+   "outputs": {
+    "decor.svg": "662445b22750c89746f7a0ed299f8340f535fdd5",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

@@ -1,20 +1,64 @@
 //! Plays the tile thread and the renderer with made-up pixels. Each tile's first bytes say which one it is, so a test can ask
 //! what any pixel of the screen shows.
 #![allow(dead_code)] // each test file uses its own part
-use rm_core::{Core, draw::*, input, pack::MapData, places::Places, skin::Skin, state::*, work::*};
+use rm_core::{
+    Core,
+    draw::*,
+    input,
+    pack::MapData,
+    pins::{Change, Pin},
+    settings::{Choice, Settings},
+    state::*,
+    theme::Theme,
+    widget::{PerWidget, Widget},
+    words::Words,
+    work::*,
+};
 use std::{collections::BTreeMap, sync::Arc};
 
-/// The layout and the skin that we ship, in one text, so that a test can change a value of either.
-pub const SKIN: &str = concat!(
-    include_str!("../../../../data/layouts/default.toml"),
-    "\n# skin.toml\n",
-    include_str!("../../../../data/skins/paper/skin.toml")
+/// The settings as they are at the start and the files of the theme that we ship, in one text, so that a test can change a value
+/// of any of them.
+pub const PAPER: &str = concat!(
+    r#"open = "alt+m"
+[minimap]
+turns = true
+locked = true
+over-menus = false
+fades = false
+[layers]
+minimap = ["travel", "shops", "npcs", "monsters", "party", "pins"]
+full = ["travel", "shops", "npcs", "monsters", "party", "pins"]
+# next file
+"#,
+    include_str!("../../../../data/themes/remapster/paper/theme.toml"),
+    "\n# next file\n",
+    include_str!("../../../../data/themes/remapster/paper/minimap/theme.toml"),
+    "\n# next file\n",
+    include_str!("../../../../data/themes/remapster/paper/fullmap/theme.toml"),
+    "\n# next file\n",
+    include_str!("../../../../data/themes/remapster/paper/compass/theme.toml"),
 );
-/// The other look, which is as far from ours as it gets.
+/// The other look, which is as far from ours as it gets, and with everything set in another way.
 pub const CHALK: &str = concat!(
-    include_str!("../../../../tests/looks/layouts/corners.toml"),
-    "\n# skin.toml\n",
-    include_str!("../../../../tests/looks/skins/chalk/skin.toml")
+    r#"open = "f9"
+[minimap]
+turns = false
+locked = false
+over-menus = true
+[zoom]
+city = 4
+world = 1.4
+[layers]
+minimap = ["travel", "players", "party"]
+# next file
+"#,
+    include_str!("../../../../tests/themes/chalk/chalk/theme.toml"),
+    "\n# next file\n",
+    include_str!("../../../../tests/themes/chalk/chalk/minimap/theme.toml"),
+    "\n# next file\n",
+    include_str!("../../../../tests/themes/chalk/chalk/fullmap/theme.toml"),
+    "\n# next file\n",
+    include_str!("../../../../tests/themes/chalk/chalk/compass/theme.toml"),
 );
 pub const SCREEN: [u32; 2] = [1920, 1080];
 
@@ -27,7 +71,7 @@ pub fn index() -> Done {
     index_of("")
 }
 
-/// The same with two themes: zone 9 is in the colours as we ship them, and the zones 10 and 11 in half of them.
+/// The same with two tones: zone 9 is in the colours as we ship them, and the zones 10 and 11 in half of them.
 pub fn themed() -> Done {
     index_of(
         r##""themes": { "default": { "paper": "#edd08e" },
@@ -36,7 +80,7 @@ pub fn themed() -> Done {
     )
 }
 
-fn index_of(themes: &str) -> Done {
+fn index_of(tones: &str) -> Done {
     let map = r#"{ "file": "a", "name": null, "scale": 0.5, "off_x": -256, "off_y": -256 }"#;
     let part = |drawn: [f32; 4]| map.replace(" }", &format!(r#", "box": {drawn:?} }}"#));
     let [corner, tiny, all] = DRAWN.map(part);
@@ -47,7 +91,7 @@ fn index_of(themes: &str) -> Done {
     );
     Done::Index(
         serde_json::from_str(&format!(
-            r#"{{ "format": 3, {themes} "zones": {zones}, "names": {{ "9": "Pso'Xja", "10": "Jeuno", "11": "Nowhere" }},
+            r#"{{ "format": 3, {tones} "zones": {zones}, "names": {{ "9": "Pso'Xja", "10": "Jeuno", "11": "Nowhere" }},
                 "kinds": {{ "homepoint_1": {{ "icon": "home", "layer": "travel", "name": "Home Point #1" }},
                     "inn": {{ "icon": "bed", "layer": "shops", "name": "Inn" }} }} }}"#
         ))
@@ -78,20 +122,39 @@ fn data(map: MapId) -> MapData {
     serde_json::from_str(&text).unwrap()
 }
 
-/// What the tile thread reads at the start. `text`: as `SKIN`.
+/// The settings and the theme of a widget, from a text such as `PAPER`.
+pub fn parts(text: &str, widget: Widget) -> (Settings, Theme) {
+    let files: Vec<_> = text.split("\n# next file\n").collect();
+    let (mut settings, mut theme) = (Settings::default(), Theme::ours(widget));
+    assert_eq!(settings.read(files[0]), (vec![], false));
+    assert_eq!(theme.read(files[1], None).0, []);
+    assert_eq!(theme.read(files[2 + widget as usize], Some(widget)).0, []);
+    (settings, theme)
+}
+
+/// What the tile thread reads at the start. `text`: as `PAPER`.
 pub fn files(text: &str) -> Done {
-    let (layout, look) = text.split_once("\n# skin.toml\n").unwrap();
-    let (mut places, mut skin) = (Places::standard(), Skin::paper());
-    assert_eq!((places.read(layout).0, skin.read(look).0), (vec![], vec![]));
-    let one = |name| -> Arc<[Name]> { [Name::new(name)].into() };
-    Done::Files(Box::new(Files {
-        skin: Arc::new(skin),
-        places: Arc::new(places),
-        skins: one("paper"),
-        layouts: one("default"),
-        names: ["paper", "default"].map(Name::new),
-        ..Default::default()
-    }))
+    Done::Files(Box::new(read(text, text)))
+}
+
+/// The same with another look for the full map and the compass.
+pub fn read(minimap: &str, fullmap: &str) -> Files {
+    let worn = PerWidget::new(|w| {
+        let text = if w == Widget::Minimap { minimap } else { fullmap };
+        let of = if text.contains("Uncial") { choice("chalk/chalk") } else { Choice::default() };
+        Worn { of, theme: Arc::new(parts(text, w).1), pictures: 1 + u32::from(!of.is_ours()) }
+    });
+    let settings = parts(minimap, Widget::Minimap).0;
+    let packs = ["remapster/paper", "chalk/chalk"].map(|name| {
+        let Choice { package, pack } = choice(name);
+        Pack { package, name: pack, has: PerWidget::new(|_| true) }
+    });
+    let words = Arc::new(Words::ours());
+    Files { worn, words, packs: Arc::new(packs), shared: Some(settings), ..Default::default() }
+}
+
+pub fn choice(name: &str) -> Choice {
+    Choice::read(name).unwrap()
 }
 
 pub fn snapshot(number: u32, east: f32, north: f32, heading: f32) -> Snapshot {
@@ -102,10 +165,16 @@ pub fn snapshot(number: u32, east: f32, north: f32, heading: f32) -> Snapshot {
 /// Makes one thing at a time from the newest list, as the real one does.
 #[derive(Default)]
 pub struct Worker {
-    art: u32,
+    art: PerWidget<u32>,
     labels: u32,
     paper: u32,
     papers: u8,
+    pin_art: u32,
+    /// The file of the pins: `None` until it was read for the first time. While it is no `good` nothing is written to it.
+    pins: Option<Vec<Pin>>,
+    pub start: Vec<Pin>,
+    pub bad_pins: bool,
+    applied: Vec<(u32, Option<Pin>)>,
     /// The file of the paper is missing.
     pub no_paper: bool,
     data: Option<MapId>,
@@ -115,10 +184,45 @@ pub struct Worker {
 }
 
 impl Worker {
+    /// What the file of the pins has.
+    pub fn pins(&self) -> Vec<Pin> {
+        self.pins.clone().unwrap_or_default()
+    }
+
+    fn pin_file(&mut self, wanted: &Wanted) -> Option<Done> {
+        let done = |all: &[Pin], applied, bad: bool| Done::Pins { pins: all.to_vec(), applied, good: !bad };
+        let Some(all) = &mut self.pins else {
+            self.pins = Some(self.start.clone());
+            return self.pins.as_ref().map(|all| done(all, vec![], self.bad_pins));
+        };
+        let new: Vec<_> =
+            wanted.pins.iter().filter(|c| !self.applied.contains(&(c.id, c.to.clone()))).cloned().collect();
+        if self.bad_pins || new.is_empty() {
+            return None;
+        }
+        for change in &new {
+            let before = self.applied.iter().rfind(|(id, _)| *id == change.id).map(|(_, to)| to.clone());
+            Change { from: before.unwrap_or(change.from.clone()), ..change.clone() }.apply(all);
+            self.applied.push((change.id, change.to.clone()));
+        }
+        Some(done(all, self.applied.clone(), false))
+    }
+
     pub fn step(&mut self, wanted: &Wanted) -> Option<Done> {
-        if self.art != wanted.art.version {
-            self.art = wanted.art.version;
-            return Some(art(&wanted.art));
+        if let Some(done) = self.pin_file(wanted) {
+            return Some(done);
+        }
+        let front = wanted.front;
+        for widget in [front].into_iter().chain(Widget::ALL.into_iter().filter(|w| *w != front)) {
+            if self.art[widget] != wanted.art[widget].version {
+                self.art[widget] = wanted.art[widget].version;
+                return Some(art(&wanted.art[widget]));
+            }
+        }
+        if self.pin_art != wanted.pin_art.version {
+            self.pin_art = wanted.pin_art.version;
+            let (sheet, places) = sheet(&wanted.pin_art);
+            return Some(Done::PinArt { version: self.pin_art, sheet, places });
         }
         if self.data != wanted.data {
             self.data = wanted.data;
@@ -133,7 +237,7 @@ impl Worker {
         }
         if self.paper != wanted.paper.version {
             self.paper = wanted.paper.version;
-            self.papers = if wanted.paper.theme.is_some() && !self.no_paper { PAPER_PARTS } else { 0 };
+            self.papers = if wanted.paper.tone.is_some() && !self.no_paper { PAPER_PARTS } else { 0 };
         }
         self.sent.retain(|(n, _)| *n > wanted.received);
         let next = wanted.tiles.iter().find(|t| !self.sent.iter().any(|(_, s)| s == *t));
@@ -161,11 +265,11 @@ fn art(request: &ArtRequest) -> Done {
     };
     let (sheet, places) = sheet(request);
     Done::Art {
+        widget: request.widget,
         version: request.version,
         sheet,
         places,
-        mask: document(&request.mask),
-        frame: document(&request.frame),
+        around: (!request.mask.is_empty()).then(|| [&request.mask, &request.frame].map(|svg| document(svg))),
     }
 }
 
@@ -174,7 +278,10 @@ fn sheet(request: &ArtRequest) -> (Pixels, Vec<Place>) {
     let (mut places, mut x, mut h) = (Vec::new(), 0, 1);
     for item in &request.items {
         let mut p = match item {
-            Art::Icon { size, .. } => Place { w: *size, h: *size, ..Default::default() },
+            Art::None => Place::default(),
+            Art::Icon { size, .. } | Art::Marker { size, .. } | Art::Pin { size, .. } => {
+                Place { w: *size, h: *size, ..Default::default() }
+            }
             Art::Text { text, size, .. } => {
                 let w = text.len() as f32 * size * 0.6;
                 Place { w: w as u32 + 1, h: *size as u32 + 1, dy: -0.8 * size, advance: w, ..Default::default() }
@@ -191,6 +298,8 @@ fn sheet(request: &ArtRequest) -> (Pixels, Vec<Place>) {
 #[derive(Default)]
 pub struct Renderer {
     textures: BTreeMap<Tex, Pixels>,
+    /// What came with the last frame.
+    pub came: Vec<Tex>,
 }
 
 impl Renderer {
@@ -202,6 +311,7 @@ impl Renderer {
     pub fn draw(&mut self, list: &mut DrawList, uploads: usize) {
         let tiles = list.uploads.iter().filter(|u| matches!(u.to, Tex::Tile(_))).count();
         assert!(tiles <= 2, "{tiles} tiles in one frame");
+        self.came = list.uploads.iter().map(|u| u.to).collect();
         for u in list.uploads.drain(..uploads.min(list.uploads.len())) {
             assert!(u.pixels.w.is_power_of_two() && u.pixels.h.is_power_of_two());
             self.textures.insert(u.to, u.pixels);
@@ -209,6 +319,7 @@ impl Renderer {
         if !list.uploads.is_empty() {
             return; // cut short: nothing is drawn
         }
+        assert!(list.over.start <= list.over.end && list.over.end <= list.batches.len());
         let mut next = 0;
         for b in &list.batches {
             assert!(b.first == next && b.count > 0 && b.count % 3 == 0, "{b:?}");
@@ -286,34 +397,74 @@ fn tiles(list: &DrawList) -> impl Iterator<Item = &Batch> {
 }
 
 /// The icons that were drawn from one of the two sheets, in their order, with the middle of what shows of each.
-pub fn icons(list: &DrawList, request: &ArtRequest, tex: Tex) -> Vec<(String, [f32; 2])> {
-    let name = |art: &Art| if let Art::Icon { name, .. } = art { Some(name.clone()) } else { None };
+pub fn icons_of(list: &DrawList, request: &ArtRequest, tex: Tex) -> Vec<(String, [f32; 2])> {
+    let name =
+        |art: &Art| if let Art::Icon { name, .. } | Art::Marker { name, .. } = art { Some(name.clone()) } else { None };
     pictures(list, request, tex).into_iter().filter_map(|(art, at)| Some((name(art)?, at))).collect()
 }
 
+/// Those from the sheets of the widgets.
+pub fn icons(list: &DrawList, wanted: &Wanted) -> Vec<(String, [f32; 2])> {
+    wanted.art.iter().flat_map(|(w, art)| icons_of(list, art, Tex::Sheet(w))).collect()
+}
+
+/// The request that the pictures of the full map are in, and its texture. The minimap has the same one while they look the same.
+pub fn of_full(wanted: &Wanted) -> (&ArtRequest, Tex) {
+    let one = wanted.art[Widget::Fullmap].items.is_empty();
+    let widget = if one { Widget::Minimap } else { Widget::Fullmap };
+    (&wanted.art[widget], Tex::Sheet(widget))
+}
+
 /// The letters and numbers beside the cells of the full map, in the same way.
-pub fn headings(list: &DrawList, request: &ArtRequest) -> Vec<(String, [f32; 2])> {
+pub fn headings(list: &DrawList, wanted: &Wanted) -> Vec<(String, [f32; 2])> {
     let name = |art: &Art| match art {
-        Art::Text { text, style, .. } if style.contains("fill-on-ruler") => Some(text.clone()),
+        Art::Text { text, style, .. } if style.contains("fill-white") => Some(text.clone()),
         _ => None,
     };
-    pictures(list, request, Tex::Sheet).into_iter().filter_map(|(art, at)| Some((name(art)?, at))).collect()
+    let (request, tex) = of_full(wanted);
+    pictures(list, request, tex).into_iter().filter_map(|(art, at)| Some((name(art)?, at))).collect()
+}
+
+/// The pins that were drawn, and after them the symbols in the window of one: symbol, colour and number.
+pub fn pins(list: &DrawList, request: &ArtRequest) -> Vec<(String, String, u8)> {
+    let one = |art: &Art| match art {
+        Art::Pin { symbol, css, number, .. } => Some((symbol.clone(), css.clone(), *number)),
+        _ => None,
+    };
+    pictures(list, request, Tex::Pins).into_iter().filter_map(|(art, _)| one(art)).collect()
+}
+
+/// Everything from the sheet of a widget in its order: the name of the picture or the text, where it is, and its colour.
+pub fn shapes(list: &DrawList, wanted: &Wanted, of: Widget) -> Vec<(String, Rect, Argb)> {
+    let name = |art: &Art| match art {
+        Art::Icon { name, .. } | Art::Marker { name, .. } => name.clone(),
+        Art::Text { text, .. } => text.clone(),
+        _ => String::new(),
+    };
+    all_of(list, &wanted.art[of], Tex::Sheet(of)).into_iter().map(|(art, at, color)| (name(art), at, color)).collect()
 }
 
 fn pictures<'a>(list: &DrawList, request: &'a ArtRequest, tex: Tex) -> Vec<(&'a Art, [f32; 2])> {
+    let middle = |r: Rect| [r.x + r.w / 2.0, r.y + r.h / 2.0];
+    all_of(list, request, tex).into_iter().map(|(art, at, _)| (art, middle(at))).collect()
+}
+
+fn all_of<'a>(list: &DrawList, request: &'a ArtRequest, tex: Tex) -> Vec<(&'a Art, Rect, Argb)> {
     let (pixels, places) = sheet(request);
     let mut all = Vec::new();
     for b in list.batches.iter().filter(|b| b.tex == tex) {
         let corners = &list.vertices[b.first as usize..(b.first + b.count) as usize];
         // Each is a fan of triangles around its first corner.
         for fan in corners.as_chunks::<3>().0.chunk_by(|a, b| a[0] == b[0] && a[2] == b[1]) {
-            let middle = |f: fn(&Vertex) -> f32| {
+            let ends = |f: fn(&Vertex) -> f32| {
                 let all = fan.iter().flatten().map(f);
-                (all.clone().fold(f32::INFINITY, f32::min) + all.fold(f32::NEG_INFINITY, f32::max)) / 2.0
+                (all.clone().fold(f32::INFINITY, f32::min), all.fold(f32::NEG_INFINITY, f32::max))
             };
-            let u = middle(|v| v.u) * pixels.w as f32;
+            let ((from, to), x, y) = (ends(|v| v.u), ends(|v| v.x), ends(|v| v.y));
+            let u = (from + to) / 2.0 * pixels.w as f32;
             let n = places.iter().position(|p| (p.x as f32..(p.x + p.w) as f32).contains(&u)).unwrap();
-            all.push((&request.items[n], [middle(|v| v.x), middle(|v| v.y)]));
+            let at = Rect { x: x.0, y: y.0, w: x.1 - x.0, h: y.1 - y.0 };
+            all.push((&request.items[n], at, fan[0][0].color));
         }
     }
     all
@@ -347,9 +498,9 @@ pub struct Game {
 }
 
 impl Game {
-    pub fn new(skin: &str) -> Self {
+    pub fn new(look: &str) -> Self {
         let mut core = Core::new();
-        core.done(files(skin));
+        core.done(files(look));
         core.done(index());
         Self {
             core,
@@ -364,9 +515,9 @@ impl Game {
         }
     }
 
-    /// With a pack that has themes.
-    pub fn themed(skin: &str) -> Self {
-        let mut game = Self::new(skin);
+    /// With a pack that has tones.
+    pub fn themed(look: &str) -> Self {
+        let mut game = Self::new(look);
         game.core.done(themed());
         game
     }

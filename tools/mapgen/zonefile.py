@@ -95,16 +95,16 @@ def _list(zone, maps):
                      (f' (Remapster\'s map {m["remapster"]})' if m.get('remapster') else '') for m in maps)
 
 
-def resolve(key, repo='.'):
+def resolve(key, repo='.', read=None):
     """(zone, game map id) of a key: `9/3`, `9-3`, `9` or Remapster's `9_3`. NoMap when it is none, or not of one map. A
-    zone with no zone.json has no map of the game's to look up: `900` is then 900/0."""
+    zone with no zone.json has no map of the game's to look up: `900` is then 900/0. `read`: gives a zone's zone.json from elsewhere."""
     m = KEY.fullmatch(str(key).strip())
     if not m:
         raise NoMap(f'map key {key!r} is not <zone>, <zone>/<game map id> or Remapster\'s <zone>_<n>')
     zone, how, n = int(m[1]), m[2], int(m[3] or 0)
     if how in ('/', '-'):
         return zone, n
-    doc = load(zone, repo)
+    doc = read(zone) if read else load(zone, repo)
     if doc is None:
         if how and n != 1:
             raise NoMap(f'{key}: no {path(zone, repo)} says which map of the game Remapster\'s map {n} is')
@@ -198,8 +198,7 @@ def style_of(key, repo='.'):
     zone, mid = resolve(key, repo)
     doc = load(zone, repo) or {'maps': []}
     own = next((m for m in doc['maps'] if m['id'] == mid), {})
-    by = own if own.get('type') else doc
-    kind, look = by.get('type'), own.get('look') or doc.get('look')
+    kind, look = own.get('type') or doc.get('type'), own.get('look') or doc.get('look')
     if kind not in TYPES:
         why = f'has the unknown type {kind!r}' if kind else 'has no type'
         return DEFAULT, DEFAULT, f'zone {zone} {why} in zone.json: drawn as a {DEFAULT} (`mapgen zones {zone} --type ...`)'

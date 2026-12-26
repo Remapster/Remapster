@@ -95,7 +95,7 @@ pub fn utc() -> [u16; 6] {
     [t.wYear, t.wMonth, t.wDay, t.wHour, t.wMinute, t.wSecond]
 }
 
-fn read_into(address: usize, to: &mut [u8]) -> Option<()> {
+pub fn read_into(address: usize, to: &mut [u8]) -> Option<()> {
     let mut got = 0;
     // SAFETY: writes at most `to.len()` bytes to `to`. A bad address makes the call fail; it does not fault.
     let ok = unsafe {

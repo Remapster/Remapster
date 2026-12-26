@@ -37,9 +37,9 @@ pub fn svg(maps: &Path, file: &str) -> Result<Vec<u8>, String> {
     unpack(&read(&named(maps, file, ".svg.zst")?)?)
 }
 
-/// The picture of a theme's paper, a JPEG.
-pub fn paper(maps: &Path, theme: &str) -> Result<Vec<u8>, String> {
-    unpack(&read(&named(maps, &format!("paper-{theme}"), ".jpg.zst")?)?)
+/// The picture of a tone's paper, a JPEG.
+pub fn paper(maps: &Path, tone: &str) -> Result<Vec<u8>, String> {
+    unpack(&read(&named(maps, &format!("paper-{tone}"), ".jpg.zst")?)?)
 }
 
 /// The labels and exits of a map. The core works with what they say as it is, so all of it is checked here.

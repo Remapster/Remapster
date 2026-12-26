@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "d2d8e5ab2fdbdb0971f9ceb950bcf7c235200f0e",
+    "edges.geojson": "2a7c7553463845012aebfc9a19b9ee504a6c6e6f",
+    "features.geojson": "aa4b5015de23872ce95910b03bdeb9d5894f4c2a",
+    "frame.json": "ed479f3fafc61659db497ee24d8e4ac564465552",
+    "trim.json": "06fc27bc2eb3b65430db238f6cb550f0a86cb4c9",
+    "walkable.geojson": "573e5185d262ea549b9f2bcacfe78e42c6955c8e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "names-from-original",
+   "text": "The game map of 41/0 prints no place names, only its title. Both labels come from the original 126/0 and are kept, since an event has the names of the place it copies (battlefield page). The old notes said 'gamemap: printed at'; that is not so here, and I corrected them. No file in this sandbox but the inherited labels has the name Sea of Shumeyo, so I could not check it.",
+   "applies_to": {
+    "box": [
+     589,
+     357,
+     1462,
+     573
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "closed-ways-no-decor",
+   "text": "The three blocks of the table (roots at the tower gate, rocks in the south-east cave, and the rocks in the north-west cave the table lacks) get no decor. The game map draws none of them, they are some 5 to 13 px in size, and the floorplan already closes each way with a wall line. Their three exits are gone, so there are no exit labels or arrows.",
+   "applies_to": {
+    "box": [
+     458,
+     646,
+     816,
+     781
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "tower-leader",
+   "text": "svgq leaders reports the leader of Delkfutt's Tower: it crosses both walls of the north-west cave and ends on the tower, not on floor. It is unchanged from the finished original: the cave lies between label and tower.",
+   "applies_to": {
+    "box": [
+     690,
+     575,
+     710,
+     750
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "conduits-over-walls",
+   "text": "svgq decor-check reports the conduits, the great wall and the tower on walls. They are unchanged from the original and lie there in the texture maps too.",
+   "applies_to": {
+    "box": [
+     577,
+     688,
+     1248,
+     1358
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "d2d8e5ab2fdbdb0971f9ceb950bcf7c235200f0e",
+    "edges.geojson": "2a7c7553463845012aebfc9a19b9ee504a6c6e6f",
+    "features.geojson": "aa4b5015de23872ce95910b03bdeb9d5894f4c2a",
+    "frame.json": "ed479f3fafc61659db497ee24d8e4ac564465552",
+    "trim.json": "06fc27bc2eb3b65430db238f6cb550f0a86cb4c9",
+    "walkable.geojson": "573e5185d262ea549b9f2bcacfe78e42c6955c8e"
+   },
+   "outputs": {
+    "decor.svg": "cd0f773d2a1d4bfa422b837e788dc2b95692d161",
+    "labels.json": "f483bb39152b1fa1ecf95c96976c7454bd67f79e"
+   }
+  }
+ ]
+}

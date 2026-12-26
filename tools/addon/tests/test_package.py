@@ -5,6 +5,7 @@ import struct
 import tempfile
 import unittest
 import zipfile
+import zlib
 
 import zstandard
 
@@ -14,6 +15,14 @@ from tools.addon.rules import Stop
 VERSION = '1.2.3+abcdef012'
 FIND = leaks.finder({'jo', 'josmith', 'Big-Computer'}, {'/data/work/checkout'})
 SVG = b'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8"><path d="M0 0h8v8z"/></svg>'
+
+
+def png(side=24, more=b'', end=b'', hidden=b'', behind=b''):
+    """A picture without a colour. `more`: another part of it, `end`: what comes after, `hidden`: after the last pixel, `behind`: after
+    all that is compressed."""
+    parts = [(b'IHDR', struct.pack('>IIBBBBB', side, side, 8, 6, 0, 0, 0)), *([(b'tEXt', more)] if more else []),
+             (b'IDAT', zlib.compress((b'\0' + bytes(4 * side)) * side + hidden) + behind), (b'IEND', b'')]
+    return b'\x89PNG\r\n\x1a\n' + b''.join(struct.pack('>I', len(d)) + n + d + struct.pack('>I', zlib.crc32(n + d)) for n, d in parts) + end
 
 
 def dll(text=b'', debug=None):
@@ -67,9 +76,9 @@ class Licences(unittest.TestCase):
 class Package(unittest.TestCase):
     def setUp(self):
         self.data = {
-            'data/GUIDE.md': b'# Guide\n', 'data/markers.toml': b'a = 1\n', 'data/layouts/default.toml': b'b = 1\n',
-            'data/skins/paper/skin.toml': b'c = 1\n', 'data/skins/paper/icons/gear.svg': SVG,
-            'data/skins/paper/fonts/A[wght].ttf': b'\0\1\0\0font', 'data/skins/paper/fonts/A-OFL.txt': b'OFL\n',
+            'data/GUIDE.md': b'# Guide\n', 'data/markers.toml': b'a = 1\n', 'data/themes/remapster/package.toml': b'b = 1\n',
+            'data/themes/remapster/paper/theme.toml': b'c = 1\n', 'data/themes/remapster/paper/compass/theme.toml': b'c = 1\n', 'data/themes/remapster/paper/icons/gear.svg': SVG, 'data/themes/remapster/paper/icons/inn.png': png(),
+            'data/themes/remapster/paper/fonts/A[wght].ttf': b'\0\1\0\0font', 'data/themes/remapster/paper/fonts/A-OFL.txt': b'OFL\n',
         }
         self.known = {path: leaks.git_hash(b) for path, b in self.data.items()} | {'README.md': '0'}
         self.maps = {'1-2.svg.zst': packed(SVG), '1-2.json.zst': packed(b'{"a":1}'), 'index.json.zst': packed(b'{}'), 'SHA256SUMS': b'0  x\n'}
@@ -130,17 +139,28 @@ class Package(unittest.TestCase):
 
     def test_only_what_is_known(self):
         base = 'addons/remapster2/'
-        for name in ['ref/art.png', 'data/skins/paper/icons/map.png', 'data/skins/moss/skin.toml', 'maps/231.webp', 'settings/Jojoba.toml',
-                     'remapster2.map', '../x.txt', 'data/skins/paper/icons/Thumbs.db']:
+        for name in ['ref/art.png', 'data/themes/remapster/paper/map.png', 'data/themes/moss/paper/icons/map.png', 'data/themes/moss/package.toml',
+                     'themes/moss.zip', 'themes/remapster/package.toml', 'data/themes/moss-1.0.zip', 'data/themes/remapster/paper/radar/theme.toml', 'maps/231.webp', 'settings/Jojoba.toml',
+                     'remapster2.map', '../x.txt', 'data/themes/remapster/paper/icons/Thumbs.db']:
             self.refused('is not known here', self.files() | {base + name: b'x'})
         self.refused('is a picture', self.files() | {base + 'maps/1-2.svg.zst': packed(b'\x89PNG\r\n\x1a\n')})
         for name, picture in [('default', b'\xff\xd8\xffmap'), ('other', self.sheets['paper-default.jpg'])]:
             self.refused('is not the paper', self.files() | {base + f'maps/paper-{name}.jpg.zst': packed(picture)})
         self.refused('is not data/GUIDE.md of the commit', self.files() | {base + 'data/GUIDE.md': b'other'})
-        for name in ['data/skins/paper/icons/gear.svg', 'remapster2.lua', 'maps/1-2.svg.zst']:
+        for name in ['data/themes/remapster/paper/icons/gear.svg', 'remapster2.lua', 'maps/1-2.svg.zst']:
             files = self.files()
             del files[base + name]
             self.refused('is missing' if 'data' in name else 'nothing is like', files)
+
+    def test_the_pictures_of_markers(self):
+        name = 'data/themes/remapster/paper/icons/inn.png'
+        self.refused('is not data/themes', self.files() | {'addons/remapster2/' + name: png(25)})
+        self.refused('is not data/themes', self.files() | {'addons/remapster2/data/themes/remapster/paper/icons/map.png': png()})
+        for why, data in [('is no PNG', b'x'), ('more in it than', png(more=b'by somebody')), ('more in it than', png(end=b'\0' * 12)),
+                          ('unpack_from', png(end=b'x')), ('larger than 96', png(97)),
+                          ('than its pixels', png(hidden=b'x')), ('than its pixels', png(behind=b'x'))]:
+            self.known[name] = leaks.git_hash(data)
+            self.refused(why, self.files() | {'addons/remapster2/' + name: data})
 
     def test_no_picture_inside_a_map(self):
         for inside, why in [('<image href="#a"/>', '<image>'), ('<use href="other.svg#a"/>', 'leads somewhere else'),

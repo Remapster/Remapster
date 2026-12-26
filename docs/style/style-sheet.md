@@ -136,7 +136,7 @@ The sizes and opacities of areas, buildings, regions, doors and water are Spalos
 | region, outpost | serif italic, label | 32 px, 60% |
 | door, gate | serif italic, label | 26 px, 50% |
 | river, lake | serif italic, label | 28 px, 60% |
-| sea, bay, strait | uncial, capitals, letter spacing 1.2 em, label_light | 32 px |
+| sea, bay, strait | uncial, capitals, 1.7 times as wide, letter spacing 0.4 em, lines 64 px apart, label at 60% | 36 px |
 | grid letters | serif, margin colour | 42 px, weight 500: capitals of 24 px, as on the game's maps; the letters 1.18 times as wide, as on the hand-drawn sheet |
 
 Write capitals into the text itself. rsvg and Inkscape ignore CSS `text-transform`.

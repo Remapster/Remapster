@@ -1,6 +1,12 @@
 //! What a launcher tells the core. Each launcher part turns its own conventions into these.
 
-use crate::{pack::UNITS, places::Widget, work::MapId};
+use crate::{
+    pack::UNITS,
+    pins::{PinColour, Symbol},
+    places::Part,
+    widget::Widget,
+    work::MapId,
+};
 use std::fmt;
 
 /// A position in the world, in yalms. The launcher parts know which of the game's axes is which; nobody else does.
@@ -26,6 +32,8 @@ pub struct Snapshot {
     pub at: World,
     /// Where the player looks: radians, 0 is north, growing clockwise (east is pi/2).
     pub heading: f32,
+    /// Where the camera looks, in the same way. `None` while nobody knows.
+    pub camera: Option<f32>,
     /// One of the game's own menus or dialogs is open.
     pub menu_open: bool,
     /// The mouse, in back-buffer pixels.
@@ -37,6 +45,8 @@ pub struct Snapshot {
     /// `None`: not known.
     pub time: Option<Time>,
     pub weather: Option<Weather>,
+    /// The game would open its own widescan here.
+    pub can_scan: bool,
 }
 
 /// The game's own time.
@@ -106,6 +116,8 @@ pub enum Group {
     None,
     Party,
     Alliance,
+    /// The player's own pet.
+    Pet,
 }
 
 /// A character that the game shows near the player. The launcher part leaves out everybody else, so nothing in the core can
@@ -123,7 +135,7 @@ pub struct Someone {
 }
 
 /// As the game has it, filled up with zeros. In place, so that a crowd is one block of memory.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct Name(pub [u8; 24]);
 
 /// Everybody near the player, five times a second. Another list than `Snapshot`, as it is large and changes less often.
@@ -145,8 +157,10 @@ pub enum Layer {
     Monsters,
     /// Players who are neither in the party nor in the alliance.
     Players,
-    /// The party and the alliance.
+    /// The party, the alliance and the player's own pet.
     Party,
+    /// What the players put there themselves.
+    Pins,
 }
 
 /// The layers that one view shows.
@@ -166,13 +180,15 @@ pub enum Hold {
     Map,
     /// The knob of the full map's zoom.
     Zoom,
+    /// The pin whose window is open.
+    Pin,
     // In the edit mode.
-    /// The whole minimap.
-    Move,
+    /// A whole widget.
+    Move(Widget),
     /// Its corner: whether it is the right one, and the lower one.
-    Corner(bool, bool),
-    /// What sits on it.
-    Widget(Widget),
+    Corner(Widget, bool, bool),
+    /// What sits on the minimap.
+    Part(Part),
 }
 
 /// A cell of a map's grid, as the game writes it: column 7 and row 7 are "(H-8)".
@@ -233,7 +249,7 @@ impl fmt::Display for Cell {
     }
 }
 
-/// As a skin or a command writes it: "alt+m".
+/// As a file or a command writes it: "alt+m".
 impl fmt::Display for Chord {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
         for (_, name) in [(self.ctrl, "ctrl+"), (self.alt, "alt+"), (self.shift, "shift+")].iter().filter(|(on, _)| *on)
@@ -284,11 +300,12 @@ impl Name {
 }
 
 impl Layer {
-    pub const ALL: [Layer; 6] = [Self::Travel, Self::Shops, Self::Npcs, Self::Monsters, Self::Players, Self::Party];
+    pub const ALL: [Layer; 7] =
+        [Self::Travel, Self::Shops, Self::Npcs, Self::Monsters, Self::Players, Self::Party, Self::Pins];
 
-    /// As in the skin and in commands.
+    /// As in files and in commands.
     pub fn name(self) -> &'static str {
-        ["travel", "shops", "npcs", "monsters", "players", "party"][self as usize]
+        ["travel", "shops", "npcs", "monsters", "players", "party", "pins"][self as usize]
     }
 
     pub fn from_name(name: &str) -> Option<Layer> {
@@ -328,6 +345,15 @@ impl Key {
                 .map(|k| Key::Letter(*k)),
         }
     }
+}
+
+/// The parts of the panel of the settings.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub enum Tab {
+    #[default]
+    General,
+    Minimap,
+    Compass,
 }
 
 /// What the player asked for, by mouse or command. Kept in order and never dropped, unlike a snapshot.
@@ -370,6 +396,12 @@ pub enum Action {
     /// Marks the dots of everybody with this name, or does not any more; an empty name is all of them. It only ever changes the
     /// look of a dot that shows anyway.
     Watch(Name, bool),
+    /// The button for a widescan, on the full map.
+    Scan,
+    /// Somebody whom a widescan has found was clicked: they are tracked from now on, or not any more.
+    Track(u16),
+    /// The live dot of one of them was clicked while tracking ends in sight: it has the ring, or not any more. Nothing is sent.
+    Ring(u16),
     /// The left button went down on something that can be held, here. While it is held, the core follows `Snapshot::mouse`.
     Hold(Hold, [f32; 2]),
     /// And came up again, here.
@@ -385,6 +417,20 @@ pub enum Action {
     Details,
     /// This place of the map that shows, in map units, comes to the middle.
     CentreOn([f32; 2]),
+    /// A new pin at this place of the map that shows, in map units, and the window for it.
+    AddPin([f32; 2]),
+    /// The window for a pin, and away with a pin. By its number, see `Board`.
+    EditPin(u32),
+    DeletePin(u32),
+    /// In that window: the pin has this from now on.
+    PinSymbol(Symbol),
+    PinColour(PinColour),
+    /// 0 is none.
+    PinNumber(u8),
+    /// Its name can be typed.
+    PinName,
+    /// Closes the window.
+    PinDone,
     /// Puts the cell's name on the clipboard. The launcher part does it.
     Copy(Cell),
 
@@ -394,6 +440,8 @@ pub enum Action {
     OpenLayers,
     /// The panel of the settings, or away with it.
     Settings,
+    /// Shows this part of it.
+    Tab(Tab),
     /// Begins the edit mode, or ends it and keeps what was changed.
     Edit,
     /// Puts everything back to where it was when the edit mode began.
@@ -402,16 +450,31 @@ pub enum Action {
     /// Whether the minimap is over the game's menus.
     ToggleOver,
     ToggleFade,
+    /// Whether tracking ends when the dot of the tracked one shows, and that gets the ring of name watch.
+    ToggleContinuity,
+    /// The minimap or the compass shows, or not any more.
+    ToggleWidget(Widget),
+    /// The game's own compass is away, or not any more.
+    ToggleHideCompass,
+    /// Whether the compass shows who is higher up, and who is closer.
+    ToggleByHeight,
+    ToggleByDistance,
+    /// The next width or height of the compass, larger or smaller.
+    Wide(bool),
+    High(bool),
     /// The old paper behind the maps, or a flat colour.
     TogglePaper,
-    /// The next size, larger or smaller.
+    /// The next size of the minimap, larger or smaller.
     Size(bool),
-    ToggleWidget(Widget),
-    /// The next skin or layout, or the one before.
-    NextSkin(bool),
-    NextLayout(bool),
-    UseSkin(Name),
-    UseLayout(Name),
+    TogglePart(Part),
+    /// The next theme, or the one before, for a widget or for all of them.
+    NextTheme(Option<Widget>, bool),
+    /// A pack by its name, for a widget or for all that it has. Without a package it is the one that has such a pack.
+    UseTheme(Option<Widget>, Option<Name>, Name),
+    /// Says which themes there are, and which these are.
+    Themes,
+    /// Makes a zip of an unpacked package.
+    ZipTheme(Name),
     /// All that this character changed is forgotten.
     Reset,
     /// What all characters share, too.

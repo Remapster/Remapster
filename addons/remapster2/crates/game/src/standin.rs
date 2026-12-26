@@ -3,11 +3,15 @@
 use crate::guard::Entry;
 use rm_core::{
     draw::{DrawList, Pixels, Tex, Upload},
+    packets::Order,
+    scan::Heard,
     state::{Action, Crowd, Name, Snapshot, World},
+    widget::Widget,
 };
 use std::{
     alloc::{GlobalAlloc, Layout, System},
     cell::Cell,
+    collections::VecDeque,
     hint::black_box,
     sync::{
         Mutex,
@@ -54,7 +58,7 @@ pub extern "system" fn standin_damage(way: u32) -> u32 {
     DAMAGE.store(way, SeqCst);
     DAMAGES
 }
-const DAMAGES: u32 = 9;
+const DAMAGES: u32 = 10;
 
 pub fn damage(list: &mut DrawList) {
     let Some(b) = list.batches.last_mut() else { return };
@@ -67,19 +71,25 @@ pub fn damage(list: &mut DrawList) {
         (5, _) => b.tex = Tex::Tile(u16::MAX),
         (6, Some(v)) => v.x = f32::NAN,
         (7, Some(v)) => v.y = 1.0e30,
-        (8, _) => list.uploads.push(Upload { to: Tex::Sheet, pixels: Pixels { w: 64, h: 64, data: vec![0; 100] } }),
-        (9, _) => list.uploads.push(Upload { to: Tex::Sheet, pixels: Pixels { w: 60, h: 0, data: vec![] } }),
+        (8, _) => list
+            .uploads
+            .push(Upload { to: Tex::Sheet(Widget::Minimap), pixels: Pixels { w: 64, h: 64, data: vec![0; 100] } }),
+        (10, _) => list.over = 1..usize::MAX,
+        (9, _) => {
+            list.uploads.push(Upload { to: Tex::Sheet(Widget::Minimap), pixels: Pixels { w: 60, h: 0, data: vec![] } })
+        }
         _ => {}
     }
 }
 
 /// What the drawing thread got from the launcher last: visible, zone, map or -1, east, north, height, heading, menu open, the
-/// mouse or -1, the target's index or -1, then the minute, the day and the picture of the moon, or -1, and the weather or -1.
+/// mouse or -1, the target's index or -1, then the minute, the day and the picture of the moon, or -1, the weather or -1,
+/// whether the game allows a widescan, and the camera or -9.
 #[unsafe(no_mangle)]
-pub extern "system" fn standin_snapshot(to: &mut [f32; 15]) {
+pub extern "system" fn standin_snapshot(to: &mut [f32; 17]) {
     *to = std::array::from_fn(|i| f32::from_bits(SNAPSHOT[i].load(SeqCst)));
 }
-static SNAPSHOT: [AtomicU32; 15] = [const { AtomicU32::new(0) }; 15];
+static SNAPSHOT: [AtomicU32; 17] = [const { AtomicU32::new(0) }; 17];
 static ME: Mutex<Name> = Mutex::new(Name([0; 24]));
 
 /// The name of the player's character, as the drawing thread got it.
@@ -111,6 +121,92 @@ pub fn note_action(action: Action) {
     }
 }
 
+/// Everything that was typed since the last call, as text, cut to what fits.
+#[unsafe(no_mangle)]
+pub extern "system" fn standin_typed(to: &mut [u8; 300]) {
+    *to = [0; 300];
+    let typed = TYPED.lock().map(|mut t| std::mem::take(&mut *t)).unwrap_or_default();
+    let length = typed.len().min(to.len() - 1);
+    to[..length].copy_from_slice(&typed.as_bytes()[..length]);
+}
+static TYPED: Mutex<String> = Mutex::new(String::new());
+
+pub fn note_typed(text: &str) {
+    if let Ok(mut typed) = TYPED.lock() {
+        *typed += text;
+    }
+}
+
+/// The last packet that the core heard of, as text, cut to what fits, and how many there were.
+#[unsafe(no_mangle)]
+pub extern "system" fn standin_heard(to: &mut [u8; 300]) -> u32 {
+    *to = [0; 300];
+    let Ok(heard) = HEARD.lock() else { return 0 };
+    let text = heard.1.map_or(String::new(), |h| format!("{h:?}"));
+    let length = text.len().min(to.len() - 1);
+    to[..length].copy_from_slice(&text.as_bytes()[..length]);
+    heard.0
+}
+static HEARD: Mutex<(u32, Option<Heard>)> = Mutex::new((0, None));
+
+pub fn note_heard(heard: &Heard) {
+    if let Ok(mut last) = HEARD.lock() {
+        *last = (last.0 + 1, Some(*heard));
+    }
+}
+
+/// Whether the core knows that the game's compass can be hidden.
+#[unsafe(no_mangle)]
+pub extern "system" fn standin_can_hide() -> u32 {
+    CAN_HIDE.load(SeqCst)
+}
+static CAN_HIDE: AtomicU32 = AtomicU32::new(0);
+
+pub fn note_can_hide(can: bool) {
+    CAN_HIDE.store(can.into(), SeqCst);
+}
+
+/// How many seconds before the last start somebody scanned, or -1.
+#[unsafe(no_mangle)]
+pub extern "system" fn standin_scanned() -> f32 {
+    f32::from_bits(SCANNED.load(SeqCst))
+}
+static SCANNED: AtomicU32 = AtomicU32::new((-1.0f32).to_bits());
+
+pub fn note_scanned(ago: f64) {
+    SCANNED.store((ago as f32).to_bits(), SeqCst);
+}
+
+/// What the game calls the characters 1, 21 and 24, whether they show or not.
+#[unsafe(no_mangle)]
+pub extern "system" fn standin_names(to: &mut [[u8; 24]; 3]) {
+    *to = NAMES.lock().map(|names| names.map(|n| n.0)).unwrap_or_default();
+}
+static NAMES: Mutex<[Name; 3]> = Mutex::new([Name([0; 24]); 3]);
+
+pub fn note_names(names: [Option<Name>; 3]) {
+    if let Ok(mut last) = NAMES.lock() {
+        *last = names.map(Option::unwrap_or_default);
+    }
+}
+
+/// The core wants to send this: 1 a scan, 2 tracking of `index`, 3 its end. It does so as many times as this is called.
+#[unsafe(no_mangle)]
+pub extern "system" fn standin_order(kind: u32, index: u32) {
+    if let Ok(mut orders) = ORDERS.lock() {
+        orders.push_back(match kind {
+            1 => Order::Scan,
+            2 => Order::Track(index as u16),
+            _ => Order::Stop,
+        });
+    }
+}
+static ORDERS: Mutex<VecDeque<Order>> = Mutex::new(VecDeque::new());
+
+pub fn order() -> Option<Order> {
+    ORDERS.lock().ok()?.pop_front()
+}
+
 pub fn note(s: &Snapshot) {
     FRAMES.fetch_add(1, SeqCst);
     let map = s.map.map_or(-1.0, f32::from);
@@ -121,7 +217,8 @@ pub fn note(s: &Snapshot) {
     let [minute, day, moon] = s.time.map_or([-1.0; 3], |t| [t.minute.into(), t.day.into(), t.moon.into()]);
     let weather = s.weather.map_or(-1.0, |w| w.number() as f32);
     let place = [yes(s.visible), s.zone.into(), map, east, north, height, s.heading, yes(s.menu_open)];
-    let all = place.into_iter().chain([x, y, target, minute, day, moon, weather]);
+    let all =
+        place.into_iter().chain([x, y, target, minute, day, moon, weather, yes(s.can_scan), s.camera.unwrap_or(-9.0)]);
     if let Ok(mut me) = ME.lock() {
         *me = s.me;
     }

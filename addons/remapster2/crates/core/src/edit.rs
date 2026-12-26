@@ -1,17 +1,22 @@
-//! The edit mode: the minimap is moved by dragging it, resized at its corners, and what sits on it goes where it is dragged to.
+//! The edit mode: the minimap and the compass are moved by dragging them, resized at their corners, and what sits on the minimap goes
+//! where it is dragged to.
 //! It only works out new settings; the core applies them, so all that a file can say and all that the mouse can do is the same.
 use crate::{
+    compass::Strip,
     draw::{Rect, WHITE},
     input::{Button, Hits},
     layout::{Layout, even},
     panel::around,
-    places::{EDGES, Edge, Place, SIZES},
-    settings::Settings,
+    places::{EDGES, Edge, HEIGHTS, Place, SIZES, WIDTHS},
+    settings::{Choice, Settings, Stand},
     sheet::{Icon, Pictures},
-    skin::{Skin, Word},
     state::{Action, Hold},
+    theme::Theme,
+    widget::Widget,
     window::{area, rect},
+    words::Word,
 };
+use std::ops::RangeInclusive;
 
 /// On a screen 1080 high: how near something has to come to a line to jump to it.
 const SNAP: f32 = 10.0;
@@ -19,15 +24,52 @@ const SNAP: f32 = 10.0;
 const STEP: usize = 5;
 /// Between the map with what sits on it and the outline of the edit mode.
 const OUTSIDE: f32 = 4.0;
+/// The same for the compass, which is so low that the corners would lie on each other.
+const BESIDE: f32 = 10.0;
 /// The outline does not go farther out than this for something that sits far away.
 const FARTHEST: f32 = 60.0;
 
 pub struct Edit {
     /// As they were when it began.
-    pub before: Settings,
+    before: Settings,
     held: Option<Held>,
     /// The game had no menu open since it began. The command for it is typed in one.
     pub free: bool,
+}
+
+/// What shows, and so can be changed.
+#[derive(Clone, Copy)]
+pub struct Desk<'a> {
+    pub minimap: Option<&'a Layout>,
+    pub compass: Option<&'a Strip>,
+}
+
+/// One of the two, as far as moving it goes.
+#[derive(Clone, Copy)]
+struct Body {
+    view: Rect,
+    screen: Rect,
+    scale: f32,
+    /// How far its border goes beyond it.
+    around: f32,
+}
+
+impl Desk<'_> {
+    fn body(&self, widget: Widget) -> Option<Body> {
+        match widget {
+            Widget::Minimap => self.minimap.map(Body::of),
+            Widget::Compass => {
+                self.compass.map(|s| Body { view: s.all, screen: s.screen, scale: s.scale, around: 0.0 })
+            }
+            Widget::Fullmap => None,
+        }
+    }
+}
+
+impl Body {
+    fn of(l: &Layout) -> Self {
+        Self { view: l.view, screen: l.screen, scale: l.scale, around: l.around() }
+    }
 }
 
 struct Held {
@@ -35,9 +77,9 @@ struct Held {
     from: [f32; 2],
     /// The snapshot from before the press: where it says the mouse is does not count.
     number: u32,
-    /// The map as it was.
+    /// The widget as it was.
     view: Rect,
-    /// The middle of the widget.
+    /// The middle of the part.
     middle: [f32; 2],
 }
 
@@ -57,13 +99,15 @@ impl Edit {
         self.held.is_some()
     }
 
-    pub fn hold(&mut self, hold: Hold, at: [f32; 2], layout: &Layout, number: u32) {
-        let middle = match hold {
-            Hold::Move | Hold::Corner(..) => Some(layout.view.middle()),
-            Hold::Widget(widget) => layout.items.iter().find(|i| i.widget == widget).map(|i| i.middle),
-            Hold::Map | Hold::Zoom => None,
+    pub fn hold(&mut self, hold: Hold, at: [f32; 2], desk: Desk, number: u32) {
+        let what = match hold {
+            Hold::Move(widget) | Hold::Corner(widget, ..) => desk.body(widget).map(|b| (b.view, b.view.middle())),
+            Hold::Part(part) => {
+                desk.minimap.and_then(|l| Some((l.view, l.items.iter().find(|i| i.part == part)?.middle)))
+            }
+            Hold::Map | Hold::Zoom | Hold::Pin => None,
         };
-        let held = middle.map(|middle| Held { hold, from: at, number, view: layout.view, middle });
+        let held = what.map(|(view, middle)| Held { hold, from: at, number, view, middle });
         self.held = held.filter(|_| at.iter().all(|v| v.is_finite()));
     }
 
@@ -71,76 +115,112 @@ impl Edit {
         self.held = None;
     }
 
-    /// The mouse is here: changes the settings, and says whether it did. `number`: of the snapshot that says so, if one does.
-    pub fn drag(&self, at: [f32; 2], number: Option<u32>, layout: &Layout, own: &mut Settings) -> bool {
+    /// Gives back what this mode can change.
+    pub fn undo(&self, own: &mut Settings) {
+        (own.stands, own.buttons) = (self.before.stands, self.before.buttons.clone());
+    }
+
+    /// The mouse is here: changes the settings for what shows and the minimap's theme `of`, and says whether it did. `number`: of the
+    /// snapshot that says so, if one does.
+    pub fn drag(&self, at: [f32; 2], number: Option<u32>, desk: Desk, of: Choice, own: &mut Settings) -> bool {
         let Some(held) = self.held.as_ref().filter(|h| number != Some(h.number)) else { return false };
         if !at.iter().all(|v| v.is_finite()) {
             return false;
         }
         let (by, old) = ([at[0] - held.from[0], at[1] - held.from[1]], own.clone());
         match held.hold {
-            Hold::Move => own.place = Some(placed(moved(held.view, by, layout), layout)),
-            Hold::Corner(right, below) => {
-                let view = resized(held.view, by, right, below, layout);
-                own.size = Some((view.w / layout.scale).round().clamp(*SIZES.start(), *SIZES.end()));
-                own.place = Some(placed(view, layout));
+            Hold::Move(widget) => {
+                let Some(body) = desk.body(widget) else { return false };
+                own.stands[widget].place = Some(placed(moved(held.view, by, &body), &body));
             }
-            Hold::Widget(widget) => {
-                let Some(item) = layout.items.iter().find(|i| i.widget == widget) else { return false };
+            Hold::Corner(widget, right, below) => {
+                let Some(body) = desk.body(widget) else { return false };
+                let units = |pixels: f32, sizes: &RangeInclusive<f32>| {
+                    Some((pixels / body.scale).round().clamp(*sizes.start(), *sizes.end()))
+                };
+                own.stands[widget] = if widget == Widget::Compass {
+                    let view = pulled(held.view, by, right, below, &body);
+                    let (size, high) = (units(view.w, &WIDTHS), units(view.h, &HEIGHTS));
+                    Stand { place: Some(placed(view, &body)), size, high }
+                } else {
+                    let view = resized(held.view, by, right, below, &body);
+                    Stand { place: Some(placed(view, &body)), size: units(view.w, &SIZES), high: None }
+                };
+            }
+            Hold::Part(part) => {
+                let Some(layout) = desk.minimap else { return false };
+                let Some(item) = layout.items.iter().find(|i| i.part == part) else { return false };
                 let at = [held.middle[0] + by[0], held.middle[1] + by[1]];
-                own.widgets[widget as usize].at = Some(nearest(layout, item.half.map(|h| 2.0 * h), at));
+                let place = nearest(layout, item.half.map(|h| 2.0 * h), at);
+                own.buttons.entry(of).or_default().at[part as usize] = Some(place);
             }
-            Hold::Map | Hold::Zoom => {}
+            Hold::Map | Hold::Zoom | Hold::Pin => {}
         }
         *own != old
     }
 
-    /// Shows that the mode is on, and what can be done.
-    pub fn draw(&self, p: &mut Pictures, skin: &Skin, layout: &Layout, mouse: Option<[f32; 2]>, hits: &mut Hits) {
-        let s = layout.scale;
+    /// Shows that the mode is on, and what can be done. `scale` and `screen`: as in the layouts.
+    pub fn draw(
+        &self,
+        p: &mut Pictures,
+        theme: &Theme,
+        desk: Desk,
+        (scale, screen): (f32, Rect),
+        mouse: Option<[f32; 2]>,
+        hits: &mut Hits,
+    ) {
         let half = p.size(Icon::Handle) / 2.0;
-        let around_view = outline(layout, half);
-        p.stretch(Icon::Outline, around_view, true, WHITE);
-        hits.holds.push((Hold::Move, area(layout.view)));
-        hits.ours = Some(area(around_view));
-        for (right, below) in CORNERS {
-            let at = corner(around_view, right, below);
-            p.icon(Icon::Handle, at, 0.0, WHITE);
-            // Easier to hit than it looks.
-            hits.holds.push((Hold::Corner(right, below), around(at, half + 3.0 * s)));
+        let mut around_all = [Rect::default(); 2];
+        for (widget, all) in [Widget::Minimap, Widget::Compass].into_iter().zip(&mut around_all) {
+            let Some(body) = desk.body(widget) else { continue };
+            let around_view = match desk.minimap {
+                Some(layout) if widget == Widget::Minimap => outline(layout, half),
+                _ => grown(body.view, (BESIDE * scale).round()).and(grown(screen, -half.ceil())),
+            };
+            *all = grown(around_view, half);
+            p.stretch(Icon::Outline, around_view, true, WHITE);
+            hits.holds.push((Hold::Move(widget), area(body.view)));
+            if widget == Widget::Minimap {
+                hits.ours = Some(area(around_view));
+            }
+            for (right, below) in CORNERS {
+                let at = corner(around_view, right, below);
+                p.icon(Icon::Handle, at, 0.0, WHITE);
+                // Easier to hit than it looks.
+                hits.holds.push((Hold::Corner(widget, right, below), around(at, half + 3.0 * scale)));
+            }
         }
-        for item in &layout.items {
-            hits.holds.push((Hold::Widget(item.widget), item.area()));
+        for item in desk.minimap.iter().flat_map(|layout| &layout.items) {
+            hits.holds.push((Hold::Part(item.part), item.area()));
         }
         hits.closes = true;
-        self.banner(p, skin, layout, grown(around_view, half), mouse, hits);
+        self.banner(p, theme, (scale, screen), around_all, mouse, hits);
     }
 
     fn banner(
         &self,
         p: &mut Pictures,
-        skin: &Skin,
-        layout: &Layout,
-        map: Rect,
+        theme: &Theme,
+        (s, screen): (f32, Rect),
+        widgets: [Rect; 2],
         mouse: Option<[f32; 2]>,
         hits: &mut Hits,
     ) {
-        let (s, screen) = (layout.scale, layout.screen);
         let px = |size: f32| (size * s).round();
-        let (row, pad, beside) = (px(skin.menu.row), px(skin.menu.pad + 5.0), px(skin.menu.beside));
+        let (row, pad, beside) = (px(theme.menu.row), px(theme.menu.pad + 5.0), px(theme.menu.beside));
         let buttons = [(Word::Done, Action::Edit), (Word::Undo, Action::Undo)];
         let widths = buttons.map(|(word, _)| (p.entry_width(word) + 4.0 * beside).round());
         let w = (p.entry_width(Word::EditHelp).max(widths[0] + widths[1] + beside) + 2.0 * pad).round();
         let h = 2.0 * row + beside + 2.0 * pad;
-        // In the middle of the screen, or above or below that when the map is there.
+        // In the middle of the screen, or above or below that when something is there.
         let x = (screen.middle()[0] - w / 2.0).round();
         let at = |share: f32| Rect { x, y: (screen.h * share - h / 2.0).round(), w, h };
-        let free = |r: &Rect| r.and(map).w * r.and(map).h == 0.0;
+        let free = |r: &Rect| widgets.iter().all(|w| r.and(*w).w * r.and(*w).h == 0.0);
         let all = [at(0.5), at(0.2), at(0.85)].into_iter().find(free).unwrap_or(at(0.5));
         p.stretch(Icon::Menu, all, false, WHITE);
         hits.buttons.push(Button { does: Action::Nothing, area: area(all) });
         hits.panel = Some(area(all));
-        let base = (row / 2.0 + skin.text.size.menu * s * 0.35).round();
+        let base = (row / 2.0 + theme.text.size.menu * s * 0.35).round();
         let middle = all.middle()[0];
         p.entry(Word::EditHelp, [middle - p.entry_width(Word::EditHelp) / 2.0, all.y + pad + base], WHITE);
         let y = all.y + pad + row + beside;
@@ -171,42 +251,71 @@ fn grown(r: Rect, by: f32) -> Rect {
     rect(a)
 }
 
-/// Where the map can be: with its border on the screen.
+/// Where it can be: with its border on the screen.
 fn within(size: f32, screen: f32, around: f32) -> [f32; 2] {
     [around, (screen - size - around).max(around)]
 }
 
-fn moved(view: Rect, by: [f32; 2], layout: &Layout) -> Rect {
+fn moved(view: Rect, by: [f32; 2], body: &Body) -> Rect {
     let along = |from: f32, by: f32, size: f32, screen: f32| {
-        let [least, most] = within(size, screen, layout.around());
+        let [least, most] = within(size, screen, body.around);
         let (to, middle) = (from + by, ((screen - size) / 2.0).round());
-        let near = [least, middle, most].into_iter().find(|line| (to - line).abs() < SNAP * layout.scale);
+        let near = [least, middle, most].into_iter().find(|line| (to - line).abs() < SNAP * body.scale);
         near.unwrap_or(to).clamp(least, most).round()
     };
-    let screen = layout.screen;
+    let screen = body.screen;
     Rect { x: along(view.x, by[0], view.w, screen.w), y: along(view.y, by[1], view.h, screen.h), ..view }
 }
 
 /// The corner on the other side stays where it is.
-fn resized(view: Rect, by: [f32; 2], right: bool, below: bool, layout: &Layout) -> Rect {
-    let (screen, around) = (layout.screen, layout.around());
+fn resized(view: Rect, by: [f32; 2], right: bool, below: bool, body: &Body) -> Rect {
+    let (screen, around, scale) = (body.screen, body.around, body.scale);
     let grows = [if right { by[0] } else { -by[0] }, if below { by[1] } else { -by[1] }];
     let [x, y] = corner(view, !right, !below);
     let room = [if right { screen.w - x } else { x }, if below { screen.h - y } else { y }].map(|r| r - around);
-    let most = (SIZES.end() * layout.scale).min(room[0]).min(room[1]);
-    let least = SIZES.start() * layout.scale;
+    let most = (SIZES.end() * scale).min(room[0]).min(room[1]);
+    let least = SIZES.start() * scale;
     // In whole pixels of a screen 1080 high, as the settings have it.
-    let units = ((view.w + grows[0].max(grows[1])).min(most).max(least) / layout.scale).round();
-    let size = even(units * layout.scale);
+    let units = ((view.w + grows[0].max(grows[1])).min(most).max(least) / scale).round();
+    let size = even(units * scale);
     Rect { x: if right { x } else { x - size }, y: if below { y } else { y - size }, w: size, h: size }
 }
 
-/// The nearest corner of the screen and how far from it, so that the map stays there on another screen; or the middle, when it is
-/// exactly there.
-fn placed(view: Rect, layout: &Layout) -> (Edge, [f32; 2]) {
+/// The same for one whose width and height change on their own. In the middle of the screen it stays there and grows to both sides.
+fn pulled(view: Rect, by: [f32; 2], right: bool, below: bool, body: &Body) -> Rect {
+    let (screen, scale, centred) = (body.screen, body.scale, is_centred(view.x, view.w, body.screen.w));
+    let [x, y] = corner(view, !right, !below);
+    let size = |old: f32, grows: f32, room: f32, sizes: &RangeInclusive<f32>| {
+        let units = (old + grows).min(room).max(sizes.start() * scale).min(sizes.end() * scale) / scale;
+        even(units.round() * scale)
+    };
+    let grows = if right { by[0] } else { -by[0] };
+    let (grows, room) = match right {
+        _ if centred => (2.0 * grows, screen.w),
+        true => (grows, screen.w - x),
+        false => (grows, x),
+    };
+    let w = size(view.w, grows, room, &WIDTHS);
+    let room = if below { screen.h - y } else { y };
+    let h = size(view.h, if below { by[1] } else { -by[1] }, room, &HEIGHTS);
+    let x = match right {
+        _ if centred => ((screen.w - w) / 2.0).round(),
+        true => x,
+        false => x - w,
+    };
+    Rect { x, y: if below { y } else { y - h }, w, h }
+}
+
+fn is_centred(from: f32, size: f32, screen: f32) -> bool {
+    (from - (screen - size) / 2.0).abs() <= 0.5
+}
+
+/// The nearest corner of the screen and how far from it, so that it stays there on another screen; or the middle, when it is exactly
+/// there.
+fn placed(view: Rect, body: &Body) -> (Edge, [f32; 2]) {
     let along = |from: f32, size: f32, screen: f32, middle: bool| {
-        let far = |pixels: f32| (pixels / layout.scale * 10.0).round() / 10.0;
-        if middle && (from - (screen - size) / 2.0).abs() <= 0.5 {
+        let far = |pixels: f32| (pixels / body.scale * 10.0).round() / 10.0;
+        if middle && is_centred(from, size, screen) {
             (0, 0.0)
         } else if from + size / 2.0 < screen / 2.0 {
             (-1, far(from))
@@ -214,8 +323,8 @@ fn placed(view: Rect, layout: &Layout) -> (Edge, [f32; 2]) {
             (1, far(screen - size - from))
         }
     };
-    let (x, dx) = along(view.x, view.w, layout.screen.w, true);
-    let (y, dy) = along(view.y, view.h, layout.screen.h, false);
+    let (x, dx) = along(view.x, view.w, body.screen.w, true);
+    let (y, dy) = along(view.y, view.h, body.screen.h, false);
     (Edge { x, y }, [dx, dy])
 }
 
@@ -233,21 +342,28 @@ fn nearest(layout: &Layout, size: [f32; 2], to: [f32; 2]) -> Place {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::places::{Places, Shape, Widget};
+    use crate::places::{Part, Shape};
 
     /// What the settings make of the layout on a screen.
     fn layout(own: &Settings, screen: [u32; 2]) -> Layout {
-        let mut places = Places::standard();
-        own.apply(&mut places);
-        Layout::new(&places, &Skin::paper(), screen).unwrap()
+        let mut theme = Theme::ours(Widget::Minimap);
+        own.arrange(Widget::Minimap, Choice::default(), &mut theme);
+        Layout::new(&theme, screen).unwrap()
+    }
+
+    fn on(layout: &Layout) -> Desk<'_> {
+        Desk { minimap: Some(layout), compass: None }
     }
 
     fn drag(hold: Hold, by: [f32; 2], own: &mut Settings, screen: [u32; 2]) {
         let l = layout(own, screen);
         let mut edit = Edit::new(own.clone());
-        edit.hold(hold, [500.0, 500.0], &l, 1);
-        assert!(!edit.drag([500.0 + by[0], 500.0 + by[1]], Some(1), &l, own), "a snapshot from before the press");
-        edit.drag([500.0 + by[0], 500.0 + by[1]], Some(2), &l, own);
+        edit.hold(hold, [500.0, 500.0], on(&l), 1);
+        assert!(
+            !edit.drag([500.0 + by[0], 500.0 + by[1]], Some(1), on(&l), Choice::default(), own),
+            "a snapshot from before the press"
+        );
+        edit.drag([500.0 + by[0], 500.0 + by[1]], Some(2), on(&l), Choice::default(), own);
     }
 
     #[test]
@@ -257,7 +373,7 @@ mod tests {
             for by in [[-300.0, 200.0], [40.0, -700.0], [-5000.0, 5000.0], [9000.0, 10.0], [-1.0, 0.0]] {
                 let mut own = Settings::default();
                 let before = layout(&own, screen);
-                drag(Hold::Move, by, &mut own, screen);
+                drag(Hold::Move(Widget::Minimap), by, &mut own, screen);
                 let after = layout(&own, screen);
                 let (v, a) = (after.view, after.around());
                 assert_eq!(v.w, before.view.w);
@@ -277,14 +393,18 @@ mod tests {
                 for by in [-5000.0, -90.0, -11.0, 0.0, 17.0, 160.0, 5000.0] {
                     let mut own = Settings::default();
                     // Somewhere with room on all sides.
-                    drag(Hold::Move, [-400.0 * screen[0] as f32 / 1920.0, 120.0], &mut own, screen);
+                    drag(Hold::Move(Widget::Minimap), [-400.0 * screen[0] as f32 / 1920.0, 120.0], &mut own, screen);
                     let before = layout(&own, screen).view;
                     let by = [if right { by } else { -by }, if below { by } else { -by }];
-                    drag(Hold::Corner(right, below), by, &mut own, screen);
+                    drag(Hold::Corner(Widget::Minimap, right, below), by, &mut own, screen);
                     let l = layout(&own, screen);
                     let (from, to) = (corner(before, !right, !below), corner(l.view, !right, !below));
                     assert!((0..2).all(|i| (from[i] - to[i]).abs() <= 1.0), "{screen:?} {by:?}: {from:?} {to:?}");
-                    assert!(l.view.x >= 0.0 && l.view.y >= 0.0 && SIZES.contains(&own.size.unwrap()));
+                    assert!(
+                        l.view.x >= 0.0
+                            && l.view.y >= 0.0
+                            && SIZES.contains(&own.stands[Widget::Minimap].size.unwrap())
+                    );
                     let screen = l.screen;
                     assert!(l.view.x + l.view.w <= screen.w && l.view.y + l.view.h <= screen.h);
                 }
@@ -293,10 +413,50 @@ mod tests {
     }
 
     #[test]
-    fn a_widget_goes_to_the_rim_a_corner_or_along_the_border() {
+    fn the_compass_grows_to_both_sides_while_it_is_in_the_middle() {
+        let strip = |own: &Settings, screen| {
+            let mut theme = Theme::ours(Widget::Compass);
+            own.arrange(Widget::Compass, Choice::default(), &mut theme);
+            Strip::new(&theme, screen).unwrap()
+        };
+        for screen in [[1920, 1080], [3840, 2160], [1280, 720], [1024, 768]] {
+            let pull = |own: &mut Settings, hold: Hold, by: [f32; 2]| {
+                let before = strip(own, screen);
+                let desk = Desk { minimap: None, compass: Some(&before) };
+                let mut edit = Edit::new(own.clone());
+                edit.hold(hold, [500.0; 2], desk, 1);
+                edit.drag([500.0 + by[0], 500.0 + by[1]], Some(2), desk, Choice::default(), own);
+                let after = strip(own, screen);
+                let (a, s) = (after.all, after.screen);
+                assert!(a.x >= 0.0 && a.y >= 0.0 && a.x + a.w <= s.w && a.y + a.h <= s.h, "{screen:?} {by:?} {a:?}");
+                (before.all, after.all)
+            };
+            let corner_of = |right, below| Hold::Corner(Widget::Compass, right, below);
+            let mut own = Settings::default();
+            let (a, b) = pull(&mut own, corner_of(false, true), [50.0, 12.0]);
+            assert!((b.w - (a.w - 100.0)).abs() <= 2.0 && (b.h - a.h - 12.0).abs() <= 2.0, "{screen:?} {a:?} {b:?}");
+            assert_eq!((b.middle()[0], b.y), (screen[0] as f32 / 2.0, a.y));
+            assert_eq!(own.stands[Widget::Compass].place.unwrap().0, Edge { x: 0, y: -1 });
+            // Elsewhere the corner on the other side stays.
+            pull(&mut own, Hold::Move(Widget::Compass), [-60.0, 200.0]);
+            let (a, b) = pull(&mut own, corner_of(true, false), [30.0, -9.0]);
+            assert!((b.x - a.x).abs() <= 1.0 && (b.y + b.h - a.y - a.h).abs() <= 1.0, "{screen:?} {a:?} {b:?}");
+            for by in [[9e3, 9e3], [-9e3, -9e3], [f32::NAN, 0.0]] {
+                for (right, below) in CORNERS {
+                    pull(&mut own, corner_of(right, below), by);
+                    let Stand { size, high, .. } = own.stands[Widget::Compass];
+                    assert!(WIDTHS.contains(&size.unwrap()) && HEIGHTS.contains(&high.unwrap()));
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn a_part_goes_to_the_rim_a_corner_or_along_the_border() {
         let screen = [1920, 1080];
         for shape in [Shape::Circle, Shape::Square] {
-            let start = Settings { shape: Some(shape), ..Default::default() };
+            let mut start = Settings::default();
+            start.buttons.entry(Choice::default()).or_default().shape = Some(shape);
             let l = layout(&start, screen);
             let zoom = l.items[0];
             let size = zoom.half.map(|h| 2.0 * h);
@@ -304,7 +464,7 @@ mod tests {
                 let to = l.spot(place, size);
                 let mut own = start.clone();
                 drag(
-                    Hold::Widget(Widget::ZoomIn),
+                    Hold::Part(Part::ZoomIn),
                     [to[0] - zoom.middle[0] + 2.0, to[1] - zoom.middle[1]],
                     &mut own,
                     screen,
@@ -320,7 +480,9 @@ mod tests {
         for (screen, size) in [([1920, 1080], 260.0), ([1280, 720], 600.0), ([3840, 2160], 60.0)] {
             for x in [-1, 0, 1] {
                 let place = Some((Edge { x, y: x }, [8.0, 8.0]));
-                let l = layout(&Settings { size: Some(size), place, ..Default::default() }, screen);
+                let mut own = Settings::default();
+                own.stands[Widget::Minimap] = Stand { place, size: Some(size), high: None };
+                let l = layout(&own, screen);
                 let (r, half) = (outline(&l, 11.0), 11.0);
                 assert!(r.x >= half && r.y >= half, "{r:?}");
                 assert!(r.x + r.w <= l.screen.w - half && r.y + r.h <= l.screen.h - half, "{r:?}");
@@ -334,10 +496,10 @@ mod tests {
         for bad in [f32::NAN, f32::INFINITY, f32::NEG_INFINITY] {
             let mut own = Settings::default();
             let mut edit = Edit::new(own.clone());
-            edit.hold(Hold::Move, [1700.0, 200.0], &l, 1);
-            assert!(!edit.drag([bad, 100.0], Some(2), &l, &mut own));
-            edit.hold(Hold::Move, [bad, 200.0], &l, 1);
-            assert!(!edit.drag([100.0, 100.0], Some(2), &l, &mut own) && !edit.holding());
+            edit.hold(Hold::Move(Widget::Minimap), [1700.0, 200.0], on(&l), 1);
+            assert!(!edit.drag([bad, 100.0], Some(2), on(&l), Choice::default(), &mut own));
+            edit.hold(Hold::Move(Widget::Minimap), [bad, 200.0], on(&l), 1);
+            assert!(!edit.drag([100.0, 100.0], Some(2), on(&l), Choice::default(), &mut own) && !edit.holding());
             assert_eq!(own, Settings::default());
         }
     }

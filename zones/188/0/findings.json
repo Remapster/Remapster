@@ -1,0 +1,29 @@
+{
+ "format": "remapster-findings/2",
+ "map": "188/0",
+ "next_id": 1,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-25T06:34Z",
+   "reviewed": {
+    "decor.svg": "b62715d2bfc6a350d43f07c1457938791698fa9c",
+    "drawing.svg": "b0706614eac0a42f3cbb047dab306217e21fa3b9",
+    "labels.json": "315e456eb0cd11b5a1ad4d50350532aa3d6672e1",
+    "map.svg": "88aef56b7c6613f9cb41d311875a405b8156cc22"
+   },
+   "coverage": {
+    "S1": "Place 1: nothing changed, rightly. The 3D view shows the palace front, its shut door and its roof still standing, and the game map fills it with gold (R-06).",
+    "S2": "Places 5, 7 and 8: the corridor from the palace garden to the hall lies open with solid walls that meet the garden and the hall, no line across it. The gallery ends in a closed wall, and the ring meets the corridor. The three stair lines sit on the steps of the texture. The east room is gone: from outside, the 3D view shows a shut door with open air behind it.",
+    "S3": "Place 6: the west room is gone, as the 3D view shows a shut door over open air. The recess in front of it keeps its floor and is closed.",
+    "S4": "Place 2: the embassy room, its label and leader are gone. The dashed balcony edge closes at the shut door; planters stay as on the original.",
+    "S5": "Places 4, 9 and 10: the embassy room, both exit arrows and labels are gone. The south gate is closed at y 1362, where the walkable floor ends. The lift building keeps its gold, closed all round, over the two walkable cages (R-06).",
+    "S6": "Place 3: the embassy room, its label and leader are gone, the dashed balcony edge closes. The tall drop measured at 1154,1056 is only in the below trim; the plaza there is flat.",
+    "whole": "Beside the original only the listed places differ. Game map and texture show no other way, wall or building of this zone's own. No exits, so no arrows. The three loose wall ends and the auction house leader over the two outer ring lines are as on the original."
+   },
+   "summary": "The map follows its approved original and shows what Dynamis changes: the embassy rooms, the room over the north corridor, the two rooms beside the hall and both exits are gone, and the ways that led out are closed. No fault found at the listed places, and nothing else differs from the original."
+  }
+ ],
+ "findings": []
+}

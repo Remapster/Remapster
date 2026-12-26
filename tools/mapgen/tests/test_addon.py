@@ -28,7 +28,8 @@ THINGS = ('<path id="road" class="rm-f-road" d="M30,66 L220,66 L220,74 L30,74 Z"
           '<path id="farm" class="rm-f-vegetation" d="M90,80 L130,80 L130,110 L90,110 Z"/><path id="coast" class="rm-m-decoration" d="M150,300 L200,303 L260,299 L330,304 L400,300 L496,302"/>')
 LABELS = [{'id': 'shop', 'type': 'building', 'anchor': {'map': [60, 50]}, 'label': {'text': 'Shop', 'offset': [40, 100], 'align': 'left'},
            'leader': {'points': [[10, 0]], 'shape': 'elbow', 'start': 'dot'}, 'note': 'brief: x'},
-          {'id': 'sea', 'type': 'place', 'anchor': {'map': [190, 340]}, 'label': {'text': 'Mmmm\nMmmm'}, 'note': 'brief: x'}]
+          {'id': 'sea', 'type': 'place', 'anchor': {'map': [190, 340]}, 'label': {'text': 'Mmmm\nMmmm'}, 'note': 'brief: x'},
+          {'id': 'deep', 'type': 'sea', 'anchor': {'map': [330, 400]}, 'label': {'text': 'Sea\nof\nReeds', 'rotate': 10}, 'note': 'brief: x'}]
 EXIT = {'id': 'exit:z1', 'type': 'exit', 'anchor': {'map': [305, 70]}, 'label': {'text': 'Way out', 'offset': [40, 0]},
         'arrow': {'angle': 0, 'gap': 2, 'length': 14}, 'source': {'kind': 'generated', 'rule': 'exit.zone_line'}}
 
@@ -93,9 +94,16 @@ class AddonTests(unittest.TestCase):
         self.assertIsNotNone(by_id(parse(self.path), 'grid.letters'))      # the addon draws letters of its own
         self.assertEqual([''.join(t.itertext()) for t in root.iter(f'{SVG}text')], ['By hand'])
         labels = {t['id']: t for t in self.data['labels']}
-        self.assertEqual(set(labels), {'exit:z1', 'agent:shop', 'agent:sea'})
+        self.assertEqual(set(labels), {'exit:z1', 'agent:shop', 'agent:sea', 'agent:deep'})
+        deep = labels['agent:deep']                    # the name of a sea is drawn wider than its font (N-14)
+        self.assertEqual(([n['text'] for n in deep['lines']], deep['wide'], deep['rotate']), (['SEA', 'OF', 'REEDS'], 1.7, 10))
+        self.assertEqual({n['x'] for n in deep['lines']}, {330})
+        name = by_id(parse(self.path), 'agent:deep')   # no space after the last letter: centred in every program that draws it
+        self.assertEqual([[c.get('dx') for c in line] for line in name], [['3.6'] * 2, ['3.6'], ['3.6'] * 4])
+        self.assertTrue(all(line.get('style') == 'letter-spacing:0' for line in name))
+        self.assertNotIn('wide', labels['agent:sea'])
         self.assertEqual([n['text'] for n in labels['agent:sea']['lines']], ['Mmmm', 'Mmmm'])
-        self.assertEqual({i: t['on_tint'] for i, t in labels.items()}, {'exit:z1': False, 'agent:shop': False, 'agent:sea': True})
+        self.assertEqual({i: t['on_tint'] for i, t in labels.items()}, {'exit:z1': False, 'agent:shop': False, 'agent:sea': True, 'agent:deep': False})   # the sea has faded there
         self.assertTrue(labels['agent:shop']['style']['font-size'].endswith('px'))
         leader, = self.data['leaders']
         self.assertEqual((leader['label'], leader['points'][:2], leader['start']['r']), ('agent:shop', [[60, 50], [70, 50]], 0.6))

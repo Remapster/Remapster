@@ -128,7 +128,7 @@ Type-specific parts:
 | `nation_header` | `anchor`, `pre`, `title`, `crest` |
 | `legend` | `anchor`, `entries[{symbol, text, sub}]` |
 | `backdrop`, `context` | `asset` + `rect`, or `geometry {zone, map_id, mode}` to ghost another floor from the collision data, `opacity` |
-| `exit`, `floor_link`, `callout`, `door`, `building`, `place`, `region`, `water_name`, `relief_name` | `anchor`, `label`, `leader`, `arrow`, `glyph` |
+| `exit`, `floor_link`, `callout`, `door`, `building`, `place`, `region`, `water_name`, `sea`, `relief_name` | `anchor`, `label`, `leader`, `arrow`, `glyph` |
 | `passage_stub` | `anchor`, `angle`, `length` |
 | `one_way`, `pictogram` | `anchor`, `glyph` |
 | `terrain_stamp` | `glyph`, and `anchors[]` or `scatter {terrain, density, seed}` |

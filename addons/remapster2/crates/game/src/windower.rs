@@ -16,6 +16,7 @@ use crate::{
 };
 use rm_core::{
     input::MouseKind,
+    scan::Job,
     state::{Chord, Key, Name, Snapshot, Time, Weather, World},
 };
 use std::{
@@ -128,12 +129,13 @@ unsafe extern "C" fn start(l: State) -> c_int {
                 return true;
             }
         };
+        // Before anything can draw, which is on another thread here.
+        addon::look_for_people();
         // SAFETY: the game's own pointer to its device, which it keeps until it closes.
         match unsafe { hooks::install(d, hooks::Set::All) } {
             Ok(()) => addon::start(),
             Err(why) => report::cannot(Line::Launcher, why),
         }
-        addon::look_for_people();
         true
     });
     // SAFETY: Lua's own state.
@@ -223,7 +225,7 @@ fn write_key(c: Chord, to: &mut impl Write) -> std::io::Result<()> {
     match c.key {
         Key::Letter(letter) => write!(to, "{}", char::from(letter).to_ascii_lowercase()),
         Key::F(n) => write!(to, "f{n}"),
-        Key::Escape | Key::PadBack => Err(std::io::ErrorKind::Unsupported.into()), // the skin allows neither
+        Key::Escape | Key::PadBack => Err(std::io::ErrorKind::Unsupported.into()), // the settings allow neither
     }
 }
 
@@ -262,6 +264,28 @@ unsafe extern "C" fn line(l: State) -> c_int {
     1
 }
 
+/// `packet(sent, id, data, main job, its level, sub job, its level)`: a packet of the game with its header. The jobs are only there
+/// for one that is sent.
+unsafe extern "C" fn packet(l: State) -> c_int {
+    run(Entry::Packets, (), || {
+        // SAFETY: Lua's own state.
+        let Some(c) = (unsafe { Call::new(l) }) else { return };
+        let job = |i| Job { number: c.small(i).unwrap_or(0), level: c.small(i + 1).unwrap_or(0) };
+        addon::packet(c.truth(1), c.number(2) as u16, c.bytes(3).unwrap_or_default(), || [job(4), job(6)]);
+    });
+    0
+}
+
+/// `sends()`: the next packet for the server, or nothing.
+unsafe extern "C" fn sends(l: State) -> c_int {
+    let packet = run(Entry::Packets, None, || addon::order().map(|order| order.bytes()));
+    // SAFETY: Lua's own state.
+    let (Some(c), Some(packet)) = (unsafe { Call::new(l) }, packet) else { return 0 };
+    // SAFETY: as in `line`.
+    unsafe { (c.1.pushlstring)(l, packet.as_ptr(), packet.len()) };
+    1
+}
+
 /// `stop()`, when the addon unloads. Switches off and nothing more: this is Windower's Lua thread, and the drawing thread may be
 /// waiting for it, so waiting for the drawing thread would freeze the game.
 unsafe extern "C" fn stop(_: State) -> c_int {
@@ -275,13 +299,13 @@ extern "C" fn luaopen_remapster2(l: State) -> c_int {
     let ready = run(Entry::Load, false, || {
         let folder = win::own_folder().unwrap_or_default();
         let folders =
-            Folders { maps: folder.join("maps"), data: folder.join("data"), settings: folder.join("settings") };
+            Folders { maps: folder.join("maps"), themes: folder.join("themes"), settings: folder.join("settings") };
         addon::load(folders, LAUNCHER);
         LUA.get_or_init(find_lua).is_some()
     });
     // SAFETY: Lua's own state.
     let (true, Some(c)) = (ready, unsafe { Call::new(l) }) else { return 0 };
-    let functions: [(&CStr, Function); 8] = [
+    let functions: [(&CStr, Function); 10] = [
         (c"start", start),
         (c"state", state),
         (c"mouse", mouse),
@@ -289,6 +313,8 @@ extern "C" fn luaopen_remapster2(l: State) -> c_int {
         (c"closes", closes),
         (c"command", command),
         (c"line", line),
+        (c"packet", packet),
+        (c"sends", sends),
         (c"stop", stop),
     ];
     // SAFETY: the state is live, there is room on its stack, and each `setfield` finds the new table right below the value.

@@ -1,0 +1,167 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "review",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-25",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "8950cd7d767dfafa6c53ab538e2ec332ccc9ca28",
+    "edges.geojson": "027d763a25f9c6fcafee159800084a4ad2ee0eb5",
+    "features.geojson": "a1eb35b981152a54e7946058e9b6758e0d120989",
+    "frame.json": "8acec564055e8075f0d3c77e1e02330e58614052",
+    "trim.json": "8a23ad1998a8e5b7ba9ca4f1e34f97aaaacb15b2",
+    "walkable.geojson": "8b288b9e5d13c918bb779f0ca0967361353d76af"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-25",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "4e9c40fe2510180eba69c08815f485b170fa8433",
+    "edges.geojson": "027d763a25f9c6fcafee159800084a4ad2ee0eb5",
+    "features.geojson": "a1eb35b981152a54e7946058e9b6758e0d120989",
+    "frame.json": "8acec564055e8075f0d3c77e1e02330e58614052",
+    "trim.json": "8a23ad1998a8e5b7ba9ca4f1e34f97aaaacb15b2",
+    "walkable.geojson": "8b288b9e5d13c918bb779f0ca0967361353d76af"
+   }
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pool-filled",
+   "text": "The game map shows a pale gap in the pool east of the island, a bridge of the original. Nothing crosses there in this zone, so the pool runs on through it, and under the platform.",
+   "applies_to": {
+    "box": [
+     1076,
+     984,
+     1106,
+     1002
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "old-tower-mark-gone",
+   "text": "The original's small tower mark on the island is taken out: that tower is gone (row 1 of the brief's table). The closed shaft the cartographer drew is the new tower and has the paper colour inside.",
+   "applies_to": {
+    "box": [
+     1042,
+     978,
+     1070,
+     1006
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "bridge-is-a-ramp",
+   "text": "The bridge from the west gallery climbs about 3 yalms as a smooth slope, without treads in the texture or in 3D, so it has no stair lines.",
+   "applies_to": {
+    "box": [
+     986,
+     986,
+     1032,
+     998
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "south-stairs",
+   "text": "The covered stairway has stair lines on all three legs, with plain landings at the two corners: the height map and 3D show steps from 0 down to -16. It is a covered way and no room or building, so I read F-08 as allowing them.",
+   "applies_to": {
+    "box": [
+     983,
+     1080,
+     1065,
+     1129
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "east-room-fire-stand",
+   "text": "The original's two braziers at (1254, 984) and (1254, 1000) are taken out: 3D shows nothing standing there in this zone. The table does not list them as gone. In their place is one dot at (1248, 992), the stone stand with a fire bowl of row 4. The octagon under it is only about half a yalm high and is left out.",
+   "applies_to": {
+    "box": [
+     1232,
+     976,
+     1266,
+     1008
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "rows-3-5-no-decor",
+   "text": "Rows 3 and 5 (a column hood gone, railing on the gallery's edge) are too small to draw and change nothing in the decor.",
+   "applies_to": {
+    "box": [
+     968,
+     1028,
+     1048,
+     1072
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-25"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "8950cd7d767dfafa6c53ab538e2ec332ccc9ca28",
+    "edges.geojson": "027d763a25f9c6fcafee159800084a4ad2ee0eb5",
+    "features.geojson": "a1eb35b981152a54e7946058e9b6758e0d120989",
+    "frame.json": "8acec564055e8075f0d3c77e1e02330e58614052",
+    "trim.json": "8a23ad1998a8e5b7ba9ca4f1e34f97aaaacb15b2",
+    "walkable.geojson": "8b288b9e5d13c918bb779f0ca0967361353d76af"
+   },
+   "outputs": {
+    "decor.svg": "ac137abbc79f5503a5525c4cc0006daa9367d89b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

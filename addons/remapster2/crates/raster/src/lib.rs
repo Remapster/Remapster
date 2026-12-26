@@ -1,12 +1,15 @@
 //! The tile thread's work: reads the map pack and draws tiles, icons and text.
 #![forbid(unsafe_code)]
 use files::Files;
+use look::Look;
 use paper::Paper;
-use resvg::usvg::Tree;
+use pins::PinFile;
+use resvg::usvg::{FontdbResolver, Tree};
 use rm_core::{
     draw::Pixels,
     pack::Index,
-    work::{Done, LEVELS, MapId, PAPER_PARTS, PaperRequest, TILE, TILE_MAP, TileKey, Wanted},
+    widget::{PerWidget, Widget},
+    work::{ArtRequest, Done, LEVELS, MapId, PAPER_PARTS, PaperRequest, TILE, TILE_MAP, TileKey, Wanted},
 };
 use std::{
     collections::{BTreeMap, BTreeSet, VecDeque},
@@ -18,9 +21,16 @@ use std::{
 
 mod art;
 mod files;
+mod font;
+mod look;
+mod marker;
 mod pack;
+mod package;
 mod paper;
+mod pins;
 mod svg;
+mod themes;
+pub mod zip;
 
 /// Free memory that must be there before a piece of work, in one block. Rust ends the program when memory runs out, so this
 /// has to be asked before. Drawing a tile takes a few MB.
@@ -30,30 +40,35 @@ const SPARE_MEMORY: usize = 32 << 20;
 pub struct Folders {
     /// The map pack.
     pub maps: PathBuf,
-    /// Our `data` folder, with the skins and the layouts.
-    pub data: PathBuf,
-    /// The players' settings. An update never touches this one.
+    /// The theme packages of the players. An update never touches this one, nor the next.
+    pub themes: PathBuf,
+    /// The players' settings.
     pub settings: PathBuf,
 }
 
 pub struct Worker {
     folders: Folders,
     files: Files,
+    pins: PinFile,
     /// Pictures and papers that somebody was told about: there are none.
     missing: BTreeSet<String>,
     out: VecDeque<Done>,
     index: Option<Arc<Index>>,
     /// The version of the art that was drawn last.
-    art: u32,
+    art: PerWidget<u32>,
+    /// The maps have a look of their own, which no theme changes.
+    fonts: FontdbResolver,
     /// The same for the names.
     labels: u32,
+    /// And for the pins.
+    pin_art: u32,
     /// The map whose data was sent last, while it is still wanted.
     data: Option<MapId>,
     /// Maps that were read once: whether they can be drawn.
     good: BTreeMap<MapId, bool>,
     /// The map that is being drawn, by its file.
     map: Option<(String, Tree)>,
-    /// The paper of the last theme that was needed. `None` when it cannot be read: then its tiles are flat.
+    /// The paper of the last tone that was needed. `None` when it cannot be read: then its tiles are flat.
     paper: Option<(String, Option<Paper>)>,
     /// The version of the paper that was sent last, and which part of it comes next.
     papered: (u32, u8),
@@ -65,13 +80,16 @@ pub struct Worker {
 impl Worker {
     pub fn new(folders: Folders) -> Self {
         Self {
-            files: Files::new(folders.data.clone(), folders.settings.clone()),
+            files: Files::new(folders.themes.clone(), folders.settings.clone()),
+            pins: PinFile::new(folders.settings.clone()),
             folders,
             missing: BTreeSet::new(),
             out: VecDeque::new(),
             index: None,
-            art: 0,
+            art: PerWidget::default(),
+            fonts: look::compose(Widget::Fullmap, None).1.fonts,
             labels: 0,
+            pin_art: 0,
             data: None,
             good: BTreeMap::new(),
             map: None,
@@ -86,8 +104,14 @@ impl Worker {
     /// deliver every `Done`, as a tile counts as on its way until the core has counted it. Needs a stack of 512 KB.
     pub fn step(&mut self, wanted: &Wanted, spare: &mut dyn FnMut() -> Vec<u8>) -> Option<Done> {
         if Vec::<u8>::new().try_reserve_exact(SPARE_MEMORY).is_err() {
-            return None;
+            return self.step_short(wanted);
         }
+        // A file of a new theme and a tile in turn, so that the map goes on meanwhile.
+        let worked = self.files.themes.step();
+        self.other_step(wanted, spare).or_else(|| worked.then_some(Done::More))
+    }
+
+    fn other_step(&mut self, wanted: &Wanted, spare: &mut dyn FnMut() -> Vec<u8>) -> Option<Done> {
         if let Some(done) = self.out.pop_front().or_else(|| self.files.step(wanted)) {
             return Some(done);
         }
@@ -96,9 +120,22 @@ impl Worker {
             self.index = Some(index.clone());
             return Some(Done::Index(index));
         };
-        if wanted.art.version != self.art {
-            self.art = wanted.art.version;
-            return Some(self.drawn(art::draw(&wanted.art, &self.files.icons, &self.files.fonts)));
+        if let Some(done) = self.pins.step(&wanted.pins, &index.names) {
+            return Some(done);
+        }
+        let mut widgets = Widget::ALL;
+        widgets.sort_by_key(|widget| *widget != wanted.front);
+        for widget in widgets {
+            let art = &wanted.art[widget];
+            if art.version != self.art[widget] {
+                self.art[widget] = art.version;
+                return Some(self.drawn(art, art::draw));
+            }
+        }
+        // Small, and somebody who chooses a symbol waits for it.
+        if wanted.pin_art.version != self.pin_art {
+            self.pin_art = wanted.pin_art.version;
+            return Some(self.drawn(&wanted.pin_art, art::pins));
         }
         // A small file, and the names cannot be asked for without it.
         if wanted.data != self.data {
@@ -125,15 +162,15 @@ impl Worker {
             .find(|key| self.good.get(&key.map) != Some(&false) && valid(key) && !self.on_the_way.contains(key));
         // The map itself comes first, however coarse, then the paper around it and its names, then what makes it sharper.
         let coarse_is_there = next.is_none_or(|key| key.level > 0);
-        let PaperRequest { version, theme } = wanted.paper;
+        let PaperRequest { version, tone } = wanted.paper;
         if version != self.papered.0 {
             self.papered = (version, 0);
         }
         let part = self.papered.1;
         if part < PAPER_PARTS && coarse_is_there {
             self.papered.1 += 1;
-            if let Some(theme) = theme
-                && let Some(paper) = self.paper(&index, theme.as_str())
+            if let Some(tone) = tone
+                && let Some(paper) = self.paper(&index, tone.as_str())
             {
                 return Some(Done::Paper { version, part, pixels: paper.part(part, spare()) });
             }
@@ -141,7 +178,7 @@ impl Worker {
         if wanted.labels.version != self.labels && coarse_is_there {
             self.labels = wanted.labels.version;
             if self.labels != 0 {
-                return Some(self.drawn(art::labels(&wanted.labels, &self.files.icons, &self.files.fonts)));
+                return Some(self.drawn(&wanted.labels, art::labels));
             }
         }
         let key = *next?;
@@ -149,9 +186,9 @@ impl Worker {
             return Some(bad);
         }
         if key.paper
-            && let Some(theme) = index.theme(key.map.zone).map(|(name, _)| name)
+            && let Some(tone) = index.tone(key.map.zone).map(|(name, _)| name)
         {
-            self.paper(&index, theme.as_str());
+            self.paper(&index, tone.as_str());
         }
         let (_, tree) = self.map.as_ref()?;
         let paper = self.paper.as_ref().and_then(|(_, paper)| paper.as_ref()).filter(|_| key.paper);
@@ -170,21 +207,33 @@ impl Worker {
         }
     }
 
-    /// The last step of a session: writes the settings that are not written yet.
+    /// In place of `step` when the game is short of memory: the players' pins are still written, and nothing else is done.
+    pub fn step_short(&mut self, wanted: &Wanted) -> Option<Done> {
+        let none = BTreeMap::new();
+        self.pins.step(&wanted.pins, self.index.as_ref().map_or(&none, |index| &index.names))
+    }
+
+    /// The last step of a session: writes the settings and the pins that are not written yet.
     pub fn finish(&mut self, wanted: &Wanted) {
         self.files.finish(wanted);
+        let none = BTreeMap::new();
+        self.pins.finish(&wanted.pins, self.index.as_ref().map_or(&none, |index| &index.names));
     }
 
     /// For tests: how often it looks at the files.
     pub fn look_every(&mut self, every: Duration) {
         self.files.look_every(every);
+        self.pins.look_every(every);
     }
 
-    /// Tells once about each picture that is not there.
-    fn drawn(&mut self, (done, missing): (Done, Vec<String>)) -> Done {
+    /// Draws with the theme of the widget that it is for, and tells once about each picture that is not there.
+    fn drawn(&mut self, art: &ArtRequest, draw: fn(&ArtRequest, &Look) -> (Done, Vec<String>)) -> Done {
+        let (done, missing) = draw(art, self.files.look_of(art.widget));
         for name in missing {
             if self.missing.insert(name.clone()) {
-                self.out.push_back(Done::Say(format!("The skin needs a picture {name}.svg in its folder icons.")));
+                let of = art.widget.called();
+                self.out
+                    .push_back(Done::Say(format!("The theme of the {of} needs a picture {name} in its folder icons.")));
             }
         }
         done
@@ -197,7 +246,7 @@ impl Worker {
             // First, so that two maps are never in memory together.
             self.map = None;
             let read = guarded(|| {
-                let tree = svg::parse(&pack::svg(&self.folders.maps, file)?, "", &self.files.fonts)?;
+                let tree = svg::parse(&pack::svg(&self.folders.maps, file)?, "", &self.fonts)?;
                 if tree.size().width() != tree.size().height() {
                     return Err("not square".into());
                 }
@@ -210,24 +259,24 @@ impl Worker {
         None
     }
 
-    /// The paper of a theme, read if it is not the last one. When that does not go, the log says so, once.
-    fn paper(&mut self, index: &Index, theme: &str) -> Option<&Paper> {
-        if self.paper.as_ref().is_none_or(|(name, _)| name != theme) {
+    /// The paper of a tone, read if it is not the last one. When that does not go, the log says so, once.
+    fn paper(&mut self, index: &Index, tone: &str) -> Option<&Paper> {
+        if self.paper.as_ref().is_none_or(|(name, _)| name != tone) {
             // First, so that two are never in memory together.
             self.paper = None;
             let read = guarded(|| {
-                let about = index.themes.get(theme).ok_or("not in the index")?;
+                let about = index.tones.get(tone).ok_or("not in the index")?;
                 let [r, g, b, _] = about.paper.0;
-                Paper::read(&self.folders, theme, [r, g, b])
+                Paper::read(&self.folders, tone, [r, g, b])
             });
             if let Err(why) = &read
-                && self.missing.insert(format!("paper of {theme}"))
+                && self.missing.insert(format!("paper of {tone}"))
             {
                 // Players send us the log, and their name may be in the folder.
                 let why = why.replace(&self.folders.maps.display().to_string(), "maps");
-                self.out.push_back(Done::Log(format!("The paper \"{theme}\" of the maps is flat: {why}")));
+                self.out.push_back(Done::Log(format!("The paper \"{tone}\" of the maps is flat: {why}")));
             }
-            self.paper = Some((theme.into(), read.ok()));
+            self.paper = Some((tone.into(), read.ok()));
         }
         self.paper.as_ref()?.1.as_ref()
     }

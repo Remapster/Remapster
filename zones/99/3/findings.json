@@ -1,0 +1,101 @@
+{
+ "format": "remapster-findings/2",
+ "map": "99/3",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-25T06:38Z",
+   "reviewed": {
+    "decor.svg": "a4e6f858bd9cc740f73e102152c64a57315d22e2",
+    "drawing.svg": "6eb4aa75d653b52d9f1d8e8c3e148a1e09b85034",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "73a8959533125f378aeecf3a194d77e9ce19dcc5"
+   },
+   "coverage": {
+    "S1": "Places 1 and 2: wall-t730b8 and wall-t5abdb are closed rings 14 px wide, on the pillars in the height map and texture. At about 60 square yalms each they are well over the 9 of W-08, so drawing them is right although the game map does not. Paper colour inside, not floor; the way round both is open. The drops listed here are the four thin posts and the low rim round the pool, which need no line (W-05) and are as on the original; the two at the hall's wall have its line about 2 yalm off.",
+    "whole": "Walls, ways, hall and pool are as on the original; game map and texture show no other way, wall, road, water or building. No exits, so no arrows or names to check. Both passages are open. Their floor past the end is 20 px long, faint and without side walls (handoff passage-ends-no-walls): exactly so on the approved original, so no finding. Title and compass are clear of the drawing."
+   },
+   "summary": "The map is its approved original plus two rubble pillars in the hall, which this zone has in place of two thin posts. Both stand at the right spot in the right size, and people can walk round them. No fault found."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-25T06:52Z",
+   "reviewed": {
+    "decor.svg": "a4e6f858bd9cc740f73e102152c64a57315d22e2",
+    "drawing.svg": "7dd08f3a3b05e8568a47852a3e38e1689433cdd3",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "a0f870a6f5d3df39f7b96604cd07607b23194b0d"
+   },
+   "coverage": {
+    "F-9": "The way past the west passage now runs 32 px, to x 800, with dashed sides that go on in line with the walls and fade out with the floor. No hard end is left.",
+    "G-9": "The walls run on into the dashed sides without a gap or a step; the way is open. The rest is as before.",
+    "G-8": "Unchanged, the corner of the west passage is clean.",
+    "H-8": "Unchanged, the way is open down into the hall.",
+    "H-9": "Both ways still join the hall without a gap; the walls differ by no more than the shape of their line ends there. The two pillars, the pool and the hall are as before. The drops listed here are the thin posts and the low rim round the pool, which need no line (W-05), and two at the wall of the hall, whose line runs about 2 yalm off.",
+    "H-10": "Unchanged, walls join and the way is open.",
+    "I-10": "Unchanged, the bend of the south passage is clean.",
+    "H-11": "The way past the south passage now runs 32 px, to x 992, with dashed sides in line with the walls, and fades out. No hard end and no line across."
+   },
+   "summary": "Both ways past the passages now run on for 32 px with dashed sides and fade out, so F001 is fixed. Nothing else changed that a player would see, and no new fault was found."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Both ways now run 32 px past the passage: floor-2 to x 800, floor-5 to x 992. In the preview their sides go on, dashed, and fade out with the floor. I set data-covered=\"yes\" on both, because a rock roof lies over both ways and compose judged them differently (west covered, south not). It also matches the 99/4 side as you describe it. floor-5 is not longer because the way meets a wall at about x 986 and turns north there.",
+     "changed": [
+      "floor-2",
+      "floor-5"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both floor-2 (F-9) and floor-5 (H-11) are 32 px long, their sides go on from the walls, dashed, and all of it fades out at the open end, as E-02 asks. Dashed fits, as rock lies over both ways, and it is how the finding describes the 99/4 side."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-11",
+   "box": [
+    1004,
+    1370,
+    1024,
+    1382
+   ],
+   "ids": [
+    "floor-2",
+    "floor-5"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "The ways on past both passages are pale stubs without walls",
+   "text": "The same fault as on 99/2: the floor in context is only 20 px long and shows as a pale patch with a hard end, without walls or fade. The other side of this passage, on 99/4 at (1024, 1184), has the walls going on, dashed and fading. Right: at least 32 px of way past each passage (E-02), and on the finished map its sides go on and fade out. Also in: F-9 (floor-2, to 99/2).",
+   "status": "fixed"
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+# A wide silver ring with a soft glow, and the clock with the day below the map.
+[border]
+around = 14
+lines = [
+    { colour = "gold", width = 28, strength = 0.10, inside = 0 },
+    { colour = "gold", width = 20, strength = 0.14, inside = 0 },
+    { colour = "ink", width = 11, strength = 1, inside = 0 },
+    { colour = "gold", width = 1.5, strength = 1, inside = -4 },
+    { colour = "gold", width = 1.5, strength = 1, inside = 4 },
+]
+
+[buttons]
+clock = { at = "bottom-left", shift = [20, 36] }
+day = { at = "bottom-right", shift = [-20, 36] }

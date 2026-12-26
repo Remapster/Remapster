@@ -2,36 +2,56 @@
 use rm_core::{
     Core,
     draw::{DrawList, Pixels},
-    places::Widget,
+    input::Hits,
+    packets::{Found, Order, Packet},
+    pins::{Look, Pin, PinColour, Symbol},
+    places::Part,
     read::find,
-    state::{Action, Crowd, Group, Kind, Layer, Name, Snapshot, Someone, Time, ViewKind, Weather, World},
+    scan::Heard,
+    state::{Action, Crowd, Group, Kind, Layer, Name, Snapshot, Someone, Tab, Time, ViewKind, Weather, World},
+    widget::Widget,
     work::{Done, MapId, Wanted},
 };
 use rm_preview::{Painter, write_png};
 use rm_raster::{Folders, Worker};
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 const USAGE: &str = "rm-preview PACK ZONE-MAP EAST NORTH HEADING ZOOM WIDTHxHEIGHT OUT.png [OPTIONS]
   PACK         folder of the map pack
   EAST NORTH   where the player stands, in yalms
   HEADING      where the player looks, in degrees: 0 north, 90 east
   ZOOM         clicks on zoom in; below 0 on zoom out
-  --data FOLDER    the folder with the skins and the layouts, instead of data
-  --skin NAME      another skin of it
-  --layout NAME    another layout
+  --themes FOLDER  the folder with theme packages
+  --theme NAME     a theme of it for everything: package/pack, or the pack alone
+  --minimap NAME   one only for the minimap
+  --fullmap NAME   one only for the full map
+  --compass NAME   one only for the compass
+  --player FOLDER  the folder with a player's settings
   --at MINUTE      the game's time of day; the day is Lightsday and the moon nearly full
   --weather N      by the game's numbers, 0 to 19
   --settings       opens the panel of the settings
+  --tab NAME       and shows this part of it: general, minimap or compass
   --edit           begins the edit mode
-  --do ACTION      shape, fade, paper, larger, smaller, or the name of a widget to switch
+  --do ACTION      shape, fade, paper, larger, smaller, themes, compass, minimap, by-height, by-distance, wider, narrower,
+                   higher, lower, or the name of a part to switch
+  --camera ANGLE   where the camera looks, in degrees; without it that is HEADING
+  --menu-open      a menu of the game is open
   --full           opens the full map; ZOOM is then its zoom
   --pin            and pins it
   --go ZONE-MAP    and goes to another map; several times for several maps
   --mouse X,Y      where the mouse is, in pixels
   --menu X,Y       opens the menu for what is there on the full map
   --details        and then shows the details of that marker
-  --crowd COUNT    made-up characters around the player; the first four are the party, and the eighth is the target
+  --crowd COUNT    made-up characters around the player; the first four are the party, the seventh
+                   is the pet, and the ninth the target
   --watch NAME     watches a name; those of the crowd are Name0, Name1 and so on
+  --scan AGE       a widescan so many seconds ago, from where the player stands, with made-up results: 1 to 60, all monsters
+                   but every fourth
+  --track INDEX    and one of those is tracked
+  --moved X,Y      the player has walked so many yalms to the east and north since the scan
+  --pins COUNT     so many pins around the player, one of each symbol and then again, most of them with a name
+  --pin-at X,Y     opens the window for the pin here on the full map, in pixels, or for a new one
+  --type TEXT      and types a name there
   --layer NAME     switches a layer on or off, in both views";
 
 /// What the game would show behind the map.
@@ -58,33 +78,69 @@ fn run() -> Result<(), String> {
     // The menu closes with whatever comes after it.
     let mut last = Vec::new();
     let (mut arguments, mut then, mut mouse, mut count) = (Vec::new(), Vec::new(), None, 0);
-    let (mut data, mut time, mut weather) = (Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data"), None, None);
+    let (mut themes, mut player, mut time, mut weather) = (PathBuf::new(), PathBuf::new(), None, None);
+    let (mut scan, mut track, mut moved) = (None, None, [0.0; 2]);
+    let (mut camera, mut menu_open) = (None, false);
+    let (mut pins, mut chooses, mut types) = (0, false, None::<String>);
     let mut all = std::env::args().skip(1);
     while let Some(argument) = all.next() {
         match argument.as_str() {
-            "--data" => data = all.next().ok_or(USAGE)?.into(),
-            "--skin" => then.push(Action::UseSkin(Name::new(&all.next().ok_or(USAGE)?))),
-            "--layout" => then.push(Action::UseLayout(Name::new(&all.next().ok_or(USAGE)?))),
+            "--themes" => themes = all.next().ok_or(USAGE)?.into(),
+            "--player" => player = all.next().ok_or(USAGE)?.into(),
+            "--theme" | "--minimap" | "--fullmap" | "--compass" => {
+                let of = all.next().ok_or(USAGE)?;
+                let (package, pack) = of.split_once('/').map_or((None, &of[..]), |(a, b)| (Some(Name::new(a)), b));
+                then.push(Action::UseTheme(Widget::from_name(&argument[2..]), package, Name::new(pack)));
+            }
             "--at" => time = Time::new(all.next().ok_or(USAGE)?.parse().map_err(|_| USAGE)?, 6, 20),
             "--weather" => weather = Weather::new(all.next().ok_or(USAGE)?.parse().map_err(|_| USAGE)?),
             "--settings" => last.push(Action::Settings),
+            "--tab" => last.push(Action::Tab(match all.next().ok_or(USAGE)?.as_str() {
+                "general" => Tab::General,
+                "minimap" => Tab::Minimap,
+                "compass" => Tab::Compass,
+                _ => return Err(USAGE.into()),
+            })),
             "--edit" => last.push(Action::Edit),
             "--do" => then.push(match all.next().ok_or(USAGE)?.as_str() {
                 "shape" => Action::ToggleShape,
                 "fade" => Action::ToggleFade,
                 "paper" => Action::TogglePaper,
+                "themes" => Action::Themes,
+                "compass" => Action::ToggleWidget(Widget::Compass),
+                "minimap" => Action::ToggleWidget(Widget::Minimap),
+                "by-height" => Action::ToggleByHeight,
+                "by-distance" => Action::ToggleByDistance,
+                "wider" => Action::Wide(true),
+                "narrower" => Action::Wide(false),
+                "higher" => Action::High(true),
+                "lower" => Action::High(false),
                 "larger" => Action::Size(true),
                 "smaller" => Action::Size(false),
-                name => Action::ToggleWidget(find(&Widget::ALL, name).ok_or(USAGE)?),
+                name => Action::TogglePart(find(&Part::ALL, name).ok_or(USAGE)?),
             }),
             "--full" => then.push(Action::ToggleFull),
             "--pin" => then.push(Action::TogglePin),
             "--go" => then.push(Action::Go(map_id(&all.next().ok_or(USAGE)?)?)),
+            "--camera" => {
+                let angle: f32 = all.next().ok_or(USAGE)?.parse().map_err(|_| USAGE)?;
+                camera = Some(angle.to_radians());
+            }
+            "--menu-open" => menu_open = true,
             "--mouse" => mouse = Some(place(&all.next().ok_or(USAGE)?)?),
             "--menu" => last.push(Action::OpenMenu(place(&all.next().ok_or(USAGE)?)?)),
             "--details" => last.push(Action::Details),
             "--crowd" => count = all.next().ok_or(USAGE)?.parse().map_err(|_| USAGE)?,
             "--watch" => then.push(Action::Watch(Name::new(&all.next().ok_or(USAGE)?), true)),
+            "--scan" => scan = Some(all.next().ok_or(USAGE)?.parse::<f64>().map_err(|_| USAGE)?),
+            "--track" => track = Some(all.next().ok_or(USAGE)?.parse().map_err(|_| USAGE)?),
+            "--pins" => pins = all.next().ok_or(USAGE)?.parse().map_err(|_| USAGE)?,
+            "--pin-at" => {
+                last.push(Action::OpenMenu(place(&all.next().ok_or(USAGE)?)?));
+                chooses = true;
+            }
+            "--type" => types = Some(all.next().ok_or(USAGE)?),
+            "--moved" => moved = place(&all.next().ok_or(USAGE)?)?,
             "--layer" => {
                 let layer = Layer::from_name(&all.next().ok_or(USAGE)?).ok_or(USAGE)?;
                 then.extend([ViewKind::Minimap, ViewKind::Full].map(|view| Action::ToggleLayer(view, layer)));
@@ -106,10 +162,13 @@ fn run() -> Result<(), String> {
         map: Some(id.map),
         at: World { east: number(east)?, north: number(north)?, height: 0.0 },
         heading: number(heading)?.to_radians(),
+        camera,
+        menu_open,
         mouse,
-        target: Some(7),
+        target: Some(8),
         time,
         weather,
+        can_scan: true,
         ..Default::default()
     };
 
@@ -120,17 +179,17 @@ fn run() -> Result<(), String> {
     then.append(&mut last);
 
     let who: Vec<_> = (0..count).map(|i| someone(i, &now)).collect();
-    let mut worker = Worker::new(Folders { maps: pack.into(), data, settings: "".into() });
+    let mut worker = Worker::new(Folders { maps: pack.into(), themes, settings: player });
     let (mut list, mut painter, mut wanted) = (DrawList::default(), Painter::default(), Wanted::default());
     // Painting takes long, and only the last frame is looked at. The others give the painter their uploads.
     let mut nothing = Pixels::default();
     // One action after the other, each when the last one shows. In the end until the zoom has settled and nothing is left to do;
     // the frames are 1/30 s apart.
-    let (mut quiet, mut then) = (0, then.into_iter());
+    let (mut quiet, mut then, mut clock) = (0, then.into_iter(), 0.0);
     while quiet < 60 {
         now.number += 1;
         core.crowd(&Crowd { number: now.number, zone: now.zone, who: who.clone() });
-        core.frame(now.number as f64 / 30.0, screen, &now, &mut list);
+        core.frame(now.number as f64 / 30.0 + clock, screen, &now, &mut list);
         painter.paint(&list, &mut nothing)?;
         list.uploads.clear();
         core.says().into_iter().for_each(|line| eprintln!("{line}"));
@@ -138,6 +197,11 @@ fn run() -> Result<(), String> {
         quiet += 1;
         if let Some(done) = worker.step(&wanted, &mut Vec::new) {
             match done {
+                Done::Pins { .. } if pins > 0 => {
+                    let pins = (0..std::mem::take(&mut pins)).map(|n| pin(n, &now)).collect();
+                    core.done(Done::Pins { pins, applied: Vec::new(), good: true });
+                }
+                Done::More => {}
                 Done::Say(line) | Done::Log(line) => eprintln!("{line}"),
                 done => core.done(done),
             }
@@ -147,6 +211,31 @@ fn run() -> Result<(), String> {
         {
             core.act(action);
             quiet = 0;
+        } else if quiet > 1 && std::mem::take(&mut chooses) {
+            // The entry of the menu that is open now.
+            let mut hits = Hits::default();
+            core.hits(&mut hits);
+            let entry = hits.choices.iter().find(|c| matches!(c.does, Action::AddPin(_) | Action::EditPin(_)));
+            core.act(entry.ok_or("no pin can be there")?.does);
+            quiet = 0;
+        } else if quiet > 1
+            && let Some(text) = types.take()
+        {
+            core.act(Action::PinName);
+            core.paste(&text);
+            quiet = 0;
+        } else if quiet > 1
+            && let Some(age) = scan.take()
+        {
+            for packet in packets(track) {
+                core.hear(&Heard { packet, zone: now.zone, at: now.at, jobs: Default::default() });
+            }
+            core.name(|index| {
+                Some(Name::new(["Goblin Digger", "Leaping Lizzy", "Orcish Fodder"][usize::from(index % 3)]))
+            });
+            clock = age;
+            (now.at.east, now.at.north) = (now.at.east + moved[0], now.at.north + moved[1]);
+            quiet = 0;
         }
     }
     let mut picture = Pixels { w: screen[0], h: screen[1], data: BACKGROUND.repeat((screen[0] * screen[1]) as usize) };
@@ -154,14 +243,43 @@ fn run() -> Result<(), String> {
     write_png(&picture, Path::new(out))
 }
 
+/// A widescan with its results, as the game would tell of it.
+fn packets(track: Option<u16>) -> impl Iterator<Item = Packet> {
+    let one = |i: u16| {
+        let (angle, far) = (f32::from(i) * 2.4, 12.0 + f32::from(i * 11 % 53));
+        let kind = if i.is_multiple_of(4) { Kind::Npc } else { Kind::Monster };
+        let away = [far * angle.sin(), far * angle.cos()].map(f32::round);
+        Packet::Found(Found { index: i, level: 10 + i as u8 % 9, kind, away, ..Default::default() })
+    };
+    let begins = [Packet::Sent(Order::Scan), Packet::List(true)].into_iter();
+    begins.chain((1..=60).map(one)).chain(track.map(|index| Packet::Sent(Order::Track(index))))
+}
+
+fn pin(n: u16, now: &Snapshot) -> Pin {
+    let (angle, far) = (f32::from(n) * 2.4, 12.0 + 9.0 * f32::from(n).sqrt());
+    let look = Look {
+        symbol: Symbol::ALL[usize::from(n) % Symbol::ALL.len()].1,
+        colour: PinColour::ALL[usize::from(n / 2 % 4)].1,
+        number: (n % 10) as u8,
+    };
+    let names = ["Leaping Lizzy", "", "NM, every 21 hours", "Mining", "Gr\u{fc}ne H\u{f6}hle", "Meet here"];
+    Pin {
+        map: MapId { zone: now.zone, map: now.map.unwrap_or(0) },
+        at: Pin::place([now.at.east + far * angle.sin(), now.at.north + far * angle.cos()]).unwrap_or_default(),
+        look,
+        name: names[usize::from(n) % names.len()].into(),
+    }
+}
+
 /// Within 50 yalms of the player, on their map.
 fn someone(i: u16, now: &Snapshot) -> Someone {
     let (angle, far) = (f32::from(i) * 2.4, 8.0 + f32::from(i * 7 % 42));
     let World { east, north, height } = now.at;
-    let kind = [Kind::Player, Kind::Npc, Kind::Monster][usize::from(i % 3)];
+    let kind = if i == 6 { Kind::Npc } else { [Kind::Player, Kind::Npc, Kind::Monster][usize::from(i % 3)] };
     let group = match i {
         0..=3 => Group::Party,
         4..=5 => Group::Alliance,
+        6 => Group::Pet,
         _ => Group::None,
     };
     let at = World {

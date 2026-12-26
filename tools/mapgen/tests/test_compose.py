@@ -18,9 +18,9 @@ import numpy as np
 import shapely
 from PIL import Image
 from scipy import ndimage
-from shapely.geometry import LineString, box
+from shapely.geometry import LineString, Polygon, box
 
-from tools.mapgen import compose, edge, draw as D, imgio, osys, svgread as SR, vectors
+from tools.mapgen import cli, compose, edge, draw as D, imgio, osys, svgread as SR, vectors
 from tools.mapgen.bundle import Bundle, feature, zone_dir
 from tools.mapgen.frame import ZONES_DIR
 from tools.mapgen.tests import soup
@@ -484,19 +484,47 @@ class ComposeTests(unittest.TestCase):
         order = [g.get('id') for g in by_id(root, 'terrain.gen')]
         self.assertLess(order.index('terrain.gen.roads'), order.index('terrain.gen.tone'))
 
-    def test_open_sea_fades_at_the_edge_and_far_from_the_floor(self):
-        """Style guide S-05: water that reaches the square edge of the map is sea; a lake keeps its strength."""
+    def test_open_sea_fades_out_from_the_coast(self):
+        """Style guide S-05: water that reaches the square edge of the map is sea, full at every drawn coast, the floor's or not, and
+        gone a short way out; a lake keeps its strength, and so does a narrow sea."""
         sea = '<path id="sea" class="rm-f-water" d="M0,140 L512,140 L512,512 L0,512 Z"/>'
-        lake = '<path id="lake" class="rm-f-water" d="M300,20 L340,20 L340,60 L300,60 Z"/>'
-        grey, _ = compose.sea_fade(self.water(sea + lake), box(20, 20, 220, 120), TOKENS)
+        lake = '<path id="lake" class="rm-f-water" d="M300,40 L340,40 L340,80 L300,80 Z"/>'
+        floor, coast = box(20, 20, 220, 120), [LineString([(20, 140), (492, 140)])]
+        fade = lambda lines, water=sea + lake: compose.sea_fade(self.water(water), floor, TOKENS, lines)
+        grey, _ = fade(coast)
         at = lambda x, y: grey[int(y * 2):int(y * 2) + 4, int(x * 2):int(x * 2) + 4].mean() / 255    # over its grain
-        self.assertGreater(at(120, 150), 0.99)                 # beside the floor
-        self.assertGreater(at(120, 150), at(120, 300) + 0.1)   # farther out
-        self.assertGreater(at(120, 300), at(120, 430) + 0.1)
-        self.assertLess(at(120, 510), 0.05)                    # at the edge of the map
-        self.assertEqual(at(320, 40), 1)
-        self.assertGreater(at(470, 470), TOKENS['fills']['water']['sea']['far_share'] - 0.02)
-        self.assertIsNone(compose.sea_fade(self.water(lake), box(20, 20, 220, 120), TOKENS))
+        t = TOKENS['fills']['water']['sea']
+        near, far = t['near_px'] / 4, t['far_px'] / 4
+        for x in (120, 400):                                   # beside the floor, and beside land nobody walks on
+            self.assertGreater(at(x, 141), 0.99)
+            self.assertAlmostEqual(at(x, 140 + (near + far) / 2), 0.5, delta=0.05)
+            self.assertLess(at(x, 142 + far), 0.02)
+        self.assertLess(at(1, 145), 0.05)                      # at the edge of the map, coast or not
+        self.assertEqual(at(320, 60), 1)
+        grey, _ = fade(coast + [LineString([(250, 300), (260, 300), (260, 310), (250, 310), (250, 300)])])
+        self.assertGreater(at(255, 318), 0.99)                 # round an islet as well
+        grey, _ = fade(coast + [LineString([(16, 160), (496, 160)])])
+        self.assertGreater(at(256, 150), 0.99)
+        grey, _ = fade(coast + [LineString([(494, 140), (494, 500)])])
+        self.assertLess(at(485, 400), 0.02)                    # the line that only ends the picture is no coast
+        self.assertIsNone(fade([], lake))
+
+    def test_a_river_is_no_open_sea(self):
+        """Style guide S-05 (235, 236): a river keeps its colour out to the edge of the map, and so does a lake it joins to it; a wide one
+        that flows into the sea has it back a short way up; a small end of a sea at the map's edge is still sea (103)."""
+        path = lambda d: f'<path class="rm-f-water" d="{d}"/>'
+        share = lambda *ds: compose.sea_fade(self.water(''.join(map(path, ds))), box(20, 20, 60, 30), TOKENS, [])
+        self.assertIsNone(share('M0,200 L512,200 L512,310 L0,310 Z'))                      # 440 px wide
+        lake = 'M150,150 L350,150 L350,240 L512,240 L512,250 L350,250 L350,350 L150,350 Z'
+        self.assertIsNone(share(lake))
+        self.assertIsNotNone(share('M0,184 L44,184 L44,254 L0,254 Z'))
+        grey = share('M0,300 L200,300 L200,0 L310,0 L310,300 L512,300 L512,512 L0,512 Z')[1]
+        self.assertGreater(grey[2:200, 420:600].min(), 0.99)                                 # the river, up to the edge
+        self.assertLess(grey[900:, 300:700].max(), 0.02)                                     # the sea
+        self.assertLess(np.abs(np.diff(grey[200:1000, 510])).max(), 0.02)                    # with no edge between them
+
+    def test_open_sea_is_masked_on_the_map(self):
+        sea = '<path id="sea" class="rm-f-water" d="M0,140 L512,140 L512,512 L0,512 Z"/>'
         b = self.repo.bundle(PLAIN, {0: street(lambda x, y: np.zeros_like(x))}, decor=decor('', sea))
         root = parse(compose.build(b, self.repo.root))
         self.assertEqual(by_id(root, 'water.gen.fill').get('mask'), 'url(#rm-sea-fade)')
@@ -687,7 +715,7 @@ class ComposeTests(unittest.TestCase):
         self.assertEqual(by_id(root, 'cliff').get('class'), 'rm-f-ink')          # wobbled natural wall
         self.assertEqual([e.tag.rpartition('}')[2] for e in by_id(root, 'rm-tone-light')], ['image'])        # no steps
         self.assertIsNone(by_id(root, 'hillshade'))
-        self.assertEqual([el.get('id') for el in by_id(root, 'shading.gen')], ['shading.gen.tone', 'shading.gen.drops'])
+        self.assertEqual([el.get('id') for el in by_id(root, 'shading.gen')], ['shading.gen.tone', 'shading.gen.drops', 'shading.gen.holes'])
 
     def test_lower_ground_in_the_open_is_no_darker(self):
         """shading.height.darker (a proposal of 2026-12-23): in a field the floor below the main floor keeps its colour, in
@@ -967,6 +995,23 @@ class ComposeTests(unittest.TestCase):
             self.assertEqual(compose.covered_exits(b, found, drawing, b.frame(), None, shapely.box(0, 0, 512, 512)), [False])
             self.assertEqual(compose.covered_exits(b, found, drawing, b.frame(), None, shapely.box(0, 0, 1, 1)), [True])
 
+    def test_the_dashed_sides_of_a_way_nobody_can_reach_are_paler(self):
+        """F-03 on a way past an exit: the mark on its floor counts for the sides compose draws, that on a wall for the
+        side that goes on from it, and a wall people do reach stays strong up to the way (135/0, 185/0)."""
+        wall = '<path id="side" class="rm-m-wall_built"%s d="M150,60 L300,60"/>'
+        def faded(under, mark):
+            root = self.exit_of(under, wall % mark, share=[0.9])
+            covered = [e for e in vectors.without(root).iter() if re.fullmatch(r'context\.covered\.\d+', e.get('id') or '')]
+            self.assertEqual(len(covered), 2)
+            half = lambda e: e.get('opacity') == '0.5' or {x.get('opacity') for x in vectors.without(e).iter() if x.tag.endswith('path')} == {'0.5'}
+            return sum(map(half, covered)), half(by_id(root, 'side'))
+        no = ' data-unreached="1"'
+        self.assertEqual(faded('', ''), (0, False))
+        self.assertEqual(faded(no, no), (2, True))
+        self.assertEqual(faded('', no), (1, True))
+        self.assertEqual(faded(no, '')[1], False)
+        self.assertGreaterEqual(faded(no, '')[0], 1)
+
     def test_dashes_are_fitted_to_their_line(self):
         """Spalose, sixth round: one pattern; every dashed line begins and ends on a dash, and a short one still has two."""
         k, (dash, gap) = 4, TOKENS['dashes']['px']
@@ -984,9 +1029,9 @@ class ComposeTests(unittest.TestCase):
         a, b = compose.fitted_dash(100 / k, TOKENS, True)
         self.assertAlmostEqual(100 / k / (a + b) % 1, 0, places=5)
 
-    def test_a_wall_under_a_bridge_shows_two_dashes(self):
+    def test_a_wall_under_a_bridge_runs_through_and_a_short_one_is_faint(self):
         """248, the walkway of the guild houses: the covered piece stopped halfway, 5 px long, and read as a fault. It runs
-        on to the wall beyond, and two whole dashes show between the edges of the bridge, from edge to edge."""
+        on to the wall beyond, from edge to edge of the bridge. With no room there for two whole dashes it is one faint line (L-05)."""
         walls = ('<path id="n" class="rm-m-wall_built" d="M100,50 L140,50"/><path id="s" class="rm-m-wall_built" d="M100,53.25 L140,53.25"/>'
                  '<path id="above" class="rm-m-wall_built" d="M120,40 L120,50"/><path id="below" class="rm-m-wall_built" d="M120,54.75 L120,58"/>'
                  '<path id="posts" class="rm-m-wall_built" d="M150,30 L150,45 M170,30 L170,45 M161,30 L161,36.8"/>')
@@ -1002,8 +1047,57 @@ class ComposeTests(unittest.TestCase):
             (pts, _), = SR.element_rings(part)
             self.assertAlmostEqual(pts[0][1], 50.3, places=2)
             self.assertAlmostEqual(pts[-1][1], 52.95, places=2)
-            dash, gap = map(float, part.get('style').split(':')[1].split(';')[0].split())
-            self.assertAlmostEqual(2 * dash + gap, pts[-1][1] - pts[0][1], places=2)
+            self.assertIn('stroke-dasharray:none', part.get('style'))
+            self.assertIn(f'stroke-opacity:{TOKENS["dashes"]["short"]["opacity"]:g}', part.get('style'))
+
+    def test_short_covered_lines(self):
+        """L-05 (43, Spalose, 2026-12-25): under a narrow bridge the wall of a walkway is one short, faint line, the bank of a river is left
+        out. A longer one has its dashes, and so has the side of a covered way, however short."""
+        hidden = ('<g id="walls-hidden"><path id="walk" class="rm-m-wall" d="M60,40 L62.5,40"/><path id="bank" class="rm-m-wall" d="M60,80 L62.5,80"/>'
+                  '<path id="long" class="rm-m-wall" d="M60,84 L64,84"/><path id="way" class="rm-m-trail" d="M60,60 L62.5,60"/>'
+                  '<path id="edge" class="rm-m-water_edge" d="M90,40 L92,40"/></g>')
+        river = '<path id="river" class="rm-f-water" d="M30,80 L60,80 L60,84 L30,84 Z M62.5,80 L90,80 L90,84 L62.5,84 Z"/>'
+        b = self.repo.bundle(PLAIN.replace('</svg>', hidden + '</svg>'), {0: street(lambda x, y: 0 * x)}, decor=decor('', river))
+        root = parse(compose.build(b, self.repo.root))
+        dashes = {i: [p.get('style').split(';')[0].split(':')[1] for p in by_id(root, i)] for i in ('walk', 'bank', 'long', 'way', 'edge')}
+        self.assertEqual([dashes[i] for i in ('walk', 'bank', 'edge')], [['none'], [], []])
+        self.assertTrue(all(' ' in dashes[i][0] for i in ('long', 'way')))
+
+    def test_a_hole_is_filled_up_to_its_outline(self):
+        """W-11 (213, Spalose, 2026-12-25): the shadow of a ledge over the floor's plain colour, to the middle of the line as it is drawn,
+        so that nothing else shows inside; no other closed line is filled."""
+        ring = 'M80,50 L90,48 L97,56 L93,66 L82,64 Z'
+        walls = f'<path id="hole" data-hole="1" class="rm-m-wall" d="{ring}"/><path id="post" class="rm-m-wall" d="M150,50 L156,50 L156,56 Z"/>'
+        for text, cls in ((FIELD, 'rm-f-floor_field'), (PLAIN, 'rm-f-floor_built')):
+            b = self.repo.bundle(text.replace('</g>\n</svg>', walls + '</g>\n</svg>'), {0: street(lambda x, y: 0 * x)}, theme='field')
+            root = parse(compose.build(b, self.repo.root))
+            fill, ground = by_id(root, 'hole.hole'), by_id(root, 'hole.hole.ground')
+            self.assertEqual((parent_id(root, 'hole.hole'), parent_id(root, 'hole.hole.ground')), ('shading.gen.holes', 'terrain.gen.holes'))
+            self.assertEqual((fill.get('fill'), ground.get('class'), fill.get('d')), (TOKENS['shading']['drops']['colour'], cls, ground.get('d')))
+            self.assertIsNone(by_id(root, 'post.hole'))
+            self.assertEqual(b.read_json('compose', 'compose.json')['holes'], 1)
+            inside = SR.area_of(SR.element_rings(fill))
+            ink = shapely.make_valid(SR.area_of(SR.element_rings(by_id(root, 'hole')), True))            # a ring as wide as the line
+            within = shapely.union_all([Polygon(g.exterior) for g in shapely.get_parts(ink)]).difference(ink)
+            self.assertGreater(within.area, 50)
+            self.assertLess(within.difference(inside).area, 1e-6)                    # no gap
+            self.assertLess(inside.difference(shapely.union_all([within, ink])).area, 1e-6)          # nor outside
+
+    def test_a_hole_that_is_not_closed_is_said(self):
+        """W-11 (review of #350): an open outline, a mark on a group, on a water's edge and outside the walls; a closed one is fine."""
+        ring = 'M80,50 L90,48 L97,56 L93,66 L82,64'
+        walls = (f'<path id="open" data-hole="1" class="rm-m-wall" d="{ring}"/><path id="shut" data-hole="1" class="rm-m-wall_built" d="{ring} Z"/>'
+                 f'<path id="back" data-hole="1" class="rm-m-wall" d="{ring} L80,50"/><path id="wet" data-hole="1" class="rm-m-water_edge" d="{ring} Z"/>'
+                 f'<g id="many" data-hole="1"><path id="one" class="rm-m-wall" d="{ring} Z"/></g>')
+        b = self.repo.bundle(PLAIN.replace('</g>\n</svg>', walls + '</g>\n</svg>'), {0: street(lambda x, y: 0 * x)})
+        root = parse(compose.build(b, self.repo.root))
+        info = b.read_json('compose', 'compose.json')
+        said = info['hole_problems']
+        self.assertEqual([x.split(' has ')[0] for x in said], ['open', 'wet', 'many'])
+        self.assertIn('ends, at 320,200 and 328,256 px, are 57 px apart', said[0])
+        self.assertEqual([by_id(root, f'{i}.hole') is not None for i in ('open', 'shut', 'back', 'wet', 'one')], [True, True, True, False, False])
+        self.assertEqual(cli.hole_lines(info).count('\n  warning: '), 3)
+        self.assertEqual(cli.hole_lines({}), '')
 
     def test_a_bent_tread_has_its_middle_line_at_the_same_distance(self):
         """F-08, sixth round (236, Beligen Square): the line put between two treads bends where they bend."""

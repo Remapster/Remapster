@@ -39,6 +39,7 @@ converted from map units, and so is a drawing from before that. Their sandboxes 
   geometry (extract/walls.svg, SPEC 30), when the replay has one;
 - the reviewer: walls.svg too, the composed map (map.svg without hand work, and roles.svg), and where origin/master
   has a generated map of this map, what that one had and this one has nothing near (gone.md and two pictures, gone.py);
+- on an alternate: original.json, what svgq's checks and `measure.py drops` say of its approved original (ofchecks.py, SPEC 46);
 - the decorator: the approved drawing.svg (its input, never its output), the water seen from
   above (extract/water.webp, SPEC 23) when there is any, and its previous decor.svg and labels.json, or prepared ones
   (the canvas with the drawing's areas, no labels).
@@ -711,6 +712,9 @@ def _fill(bundle, repo, R, folder, css, home):
         brief.build(bundle, repo)
         link(brief.path(bundle), 'brief.md')
     _walkable_files(bundle, R, folder, placed)
+    if R.in_px:
+        from . import ofchecks
+        placed.update(dict.fromkeys(ofchecks.place(bundle, folder, repo)))
     if R.name == REVIEWER:
         _review_maps(bundle, folder, placed, repo)
     for name in sorted(os.listdir(bundle.cache)) if os.path.isdir(bundle.cache) else []:
@@ -757,6 +761,11 @@ def _fill(bundle, repo, R, folder, css, home):
     if text:
         atomic_write(os.path.join(folder, H.PLACED), text)
         placed[H.PLACED] = None
+    from . import oldlabels as OL
+    text = OL.for_decorator(bundle, SN.load(bundle).get('started')) if R.name == 'decorator' else None
+    if text:                                      # where the labels were before `mg fresh`
+        atomic_write(os.path.join(folder, OL.FILE), text)
+        placed[OL.FILE] = None
     from . import ticket
     text = ticket.placed(bundle)
     if text and R.in_px:                          # shapes changed on master that the role's own file has not (SPEC 48)

@@ -13,8 +13,10 @@ import unittest
 from unittest import mock
 
 import numpy as np
+import shapely
+from lxml import etree
 
-from tools.mapgen import (advance as A, alternate as AL, archive, brief, differs as D, looked, notes as N, ops, osys, prtext, reach, sandbox, session, svgpatch as P,
+from tools.mapgen import (advance as A, alternate as AL, archive, brief, differs as D, looked, notes as N, ofchecks, oldlabels as OL, ops, osys, prtext, reach, sandbox, session, svgpatch as P,
                           zonefile as Z)
 from tools.mapgen.bundle import Bundle, work_root
 from tools.mapgen.imgio import json_text
@@ -184,6 +186,9 @@ class Files(Alternate):
                          ['nothing to change: as in 901/0'] * 2 + [None])
         shutil.rmtree(self.b.zone)
         self.git('checkout', '-q', '--', 'zones/900')
+        self.assertEqual(self.start([{**OBJECT, 'cut': ['new']}])[-1], '900/0: starts from 901/0; nothing to change for: surveyor')
+        shutil.rmtree(self.b.zone)
+        self.git('checkout', '-q', '--', 'zones/900')
         self.cover[:] = [TS.COVER_FAILS]
         self.assertIn('nothing to change for: no role', self.start()[-1])
 
@@ -209,6 +214,40 @@ class Files(Alternate):
         with self.assertRaisesRegex(SystemExit, '901/0 is not finished on origin/master'):
             self.start()
         self.assertEqual([n for n in self.files().values() if n], [])
+
+
+class OriginalChecks(Alternate):
+    """ofchecks.place: the answers of the checks on the original, in the sandbox of an alternate alone."""
+    def place(self, b, name='box'):
+        folder = os.path.join(self.canned.name, name)
+        os.makedirs(folder, exist_ok=True)
+        return ofchecks.place(b, folder, TR.REPO), folder
+
+    def test_they_are_made_once_and_go_into_the_sandbox(self):
+        self.start()
+        with mock.patch.object(ofchecks, 'answers', return_value={'lint': []}) as made, mock.patch.object(ofchecks, '_key', side_effect=['a', 'a', 'b']):
+            for _ in range(3):
+                put, folder = self.place(self.b)
+                self.assertEqual(put, [ofchecks.FILE])
+            self.assertEqual(made.call_count, 2)                       # again when a file of the original or a tool changed
+            self.assertEqual(self.place(self.of, 'other')[0], [])      # no alternate
+        with open(os.path.join(folder, ofchecks.FILE), encoding='utf-8') as fh:
+            self.assertEqual(json.load(fh), {'key': 'b', 'original': ORIGINAL, 'lint': []})
+
+    def test_the_tools_run_on_the_original(self):
+        self.start()
+        shutil.copy(os.path.join(self.b.zone, 'features.geojson'), self.of.zone)
+        self.of.write_features([], 'geometry', 'walkable.geojson')
+        doc = ofchecks.answers(self.of, TR.REPO, [])
+        self.assertEqual(set(doc), {'reach', 'lint', 'doors', 'leaders', 'decor-check', 'drops'})
+        self.assertEqual(len(doc['reach']['islands']), 0 if doc['reach']['exits'] else 1)
+
+    def test_a_failure_stops_nothing(self):
+        self.start()
+        with mock.patch.object(ofchecks, 'answers', side_effect=RuntimeError('no such file')):
+            self.assertEqual(self.place(self.b)[0], [])
+        with open(os.path.join(self.b.root, 'log.txt'), encoding='utf-8') as fh:
+            self.assertIn('original-checks-failed', fh.read())
 
 
 class Edits(Alternate):
@@ -377,6 +416,28 @@ class Edits(Alternate):
         self.assertIn('L888,80', self.git('show', f'{edited}:zones/900/0/alternate.patch'))       # git has it
         self.start()
         self.assertEqual(self.read('drawing.svg'), P.layout(DRAWING))                              # not the old drawing
+
+    def test_a_fresh_run_keeps_the_places_of_its_own_labels(self):
+        """The exits and what differs from the original's; the original's names come back with its files, wherever they are by then."""
+        kept = lambda: [x['id'] for x in json.loads(self.read(OL.FILE))['labels']]
+        old = json.loads(self.read('labels.json'))
+        self.assertIsNone(OL.now(self.b)[0])                                    # the original's names alone
+        gate = {'id': 'exit.zone_line:z1', 'type': 'exit', 'anchor': {'map': [44, 280]}, 'label': {'text': 'Out'}, 'note': 'exits: x'}
+        self.write(self.b, 'labels.json', json_text({**old, 'labels': old['labels'] + [gate]}))
+        self.commit('an exit')
+        ops.fresh(self.b, 'x', self.root)
+        self.assertEqual(kept(), [gate['id']])
+        self.start()
+        self.commit('started, and stopped before the decorator')
+        ops.fresh(self.b, 'x', self.root)
+        self.assertEqual(kept(), [gate['id']])
+        self.start()
+        for x in old['labels']:
+            x['anchor']['map'][0] += 80
+        self.write(self.b, 'labels.json', json_text(old))
+        self.commit('a name moved')
+        ops.fresh(self.b, 'x', self.root)
+        self.assertEqual(kept(), ['fountain'])
 
     def test_two_mg_at_once(self):
         """One has read the first save when the editor saves again: the other mg cannot take that before the first is done."""
@@ -747,6 +808,40 @@ class Records(Alternate):
                     reach.build(self.b, client, {})
         self.assertEqual(seen, [['_', 'z'], ['z'], ['z']])
 
+    def test_the_flood_starts_at_the_zone_s_own_exits(self):
+        """The original has zone lines alone, and rocks shut them off here: 41/0. A lone ledge lies over the exit's spot."""
+        client, seen = mock.Mock(), []
+        box = lambda kind: reach.Box(kind, kind, 0, 0, 0, (1, 1, 1))
+        # a field of 8 by 8 cells at height 0, a ledge of 2 by 2 at height 5 over its cells (3..4, 3..4)
+        cells = sorted([(j, i, 0) for j in range(8) for i in range(8)] + [(j, i, 5) for j in (3, 4) for i in (3, 4)])
+        at = {c: k for k, c in enumerate(cells)}
+        j, i, y = np.array(cells).T
+        nbr = np.array([[at.get((b + dj, a + di, h), -1) for di, dj in reach.DIRS] for b, a, h in cells])
+        spans = {'i': i, 'j': j, 'y': y, 'area': np.full(len(y), reach.B.AREA_FLOOR), 'nbr': nbr, 'bmin': np.array([0., 0., 0.]),
+                 'cs': 1.0, 'ch': 1.0, 'width': 8, 'height': 8}
+        frame = {**self.b.frame(), 'params': {'reach': 'on', 'wade': True}}
+        exits = [{'marker': 'dynamis_threshold', 'map': 0, 'x': 4., 'y': 4.}, {'marker': 'far', 'map': 0, 'x': 90., 'y': 4.},
+                 {'marker': 'other map', 'map': 1, 'x': 4., 'y': 4.}]
+        lent = {901: [box('z')]}
+        for own, original, want in ((exits, 'z', []), (exits[1:], 'z', ['z']), ([], 'z', ['z']), (exits, '_', ['_'])):
+            lent[901] = [box(original)]
+            with open(os.path.join(self.root, 'zones', '900', 'exits.json'), 'w') as fh:
+                json.dump({'format': 'remapster-exits/1', 'zone': 900, 'exits': own}, fh)
+            with mock.patch('tools.mapgen.reach.rid_boxes', side_effect=lambda c, z: list(lent.get(z, []))), \
+                    mock.patch.object(Bundle, 'frame', return_value=frame), mock.patch('tools.mapgen.reach.cell_u2', return_value=1), \
+                    mock.patch('tools.mapgen.reach.B.load_spans', return_value=spans), \
+                    mock.patch('tools.mapgen.reach.flood_bake', side_effect=lambda m, p, b, *a: seen.append((b, a[-1])) or (_ for _ in ()).throw(Killed())), \
+                    self.assertRaises(Killed):
+                reach.build(self.b, client, {})
+            self.assertEqual([b.kind for b in seen[-1][0]], want)
+            self.assertEqual(len(seen[-1][1]), 0 if want else 1)
+        (name, at), = seen[0][1]
+        self.assertEqual((name, set(y[at])), ('dynamis_threshold', {0}))           # the field, not the ledge
+        params = {'wade': True, 'climb': 1, 'agent_height': 2, 'min_piece': 1, 'min_unreached': 1}
+        spans.update(h=np.full(len(y), 9), oi=[], oj=[], obot=[], otop=[])
+        out, told = reach.flood_bake(spans, params, [], 1, (), True, [(name, at)])
+        self.assertEqual((set(y[out['reached']]), int(out['reached'].sum()), told['fallback']), ({0}, 64, None))
+
 
 class Changes(Alternate):
     def test_a_filled_hole_and_a_turned_symbol(self):
@@ -788,6 +883,81 @@ class Changes(Alternate):
                                    mine if b is self.b else other):
                     places = D.compare(self.b, self.of)['places']
                 self.assertEqual([p['ground'] for p in places], [[said]] if said else [])
+
+    def compared(self, mine, other, whole=(None, None), walked=None, shown=None, scale=.4, cut=(False, False)):
+        """The places of two sides, each given as the points of (its solids that are floor, those that stand on it); `whole` the same of their
+        zones. 2 px a yalm. `walked`: the walked floor of both; `shown`: what the original's drawing shows."""
+        def side(floor, *solid):
+            return {'solid': np.concatenate([floor, *solid]), 'floor': floor, 'things': np.zeros((0, 3)), 'plants': np.zeros((0, 3)), 'names': np.array([], str)}
+        everywhere = np.zeros((2048, 2048), bool)
+        everywhere[:480, :480] = True
+        walked = walked or (everywhere, everywhere)
+        frames = [{'s': scale, 'cut': {'whole': not c}} for c in cut]
+        sides = {(k, w): side(*x) for w, row in ((False, (mine, other)), (True, whole)) for k, x in enumerate(row) if x}
+        asked = []
+
+        def get(b, client, whole=False):
+            asked.append((b.map, whole))
+            return sides[int(b is not self.b), whole]
+        with mock.patch('tools.mapgen.differs.project', side_effect=lambda f, u, v: (.5 * u, .5 * v)), \
+                mock.patch.object(self.b, 'frame', return_value=frames[0]), mock.patch.object(self.of, 'frame', return_value=frames[1]), \
+                mock.patch('tools.mapgen.compose.Drawing', return_value=shown or mock.MagicMock()), \
+                mock.patch('tools.mapgen.differs.lone_exits', return_value=[]), mock.patch('tools.mapgen.differs._side', side_effect=get), \
+                mock.patch('tools.mapgen.differs._ground', side_effect=lambda b, *k: np.zeros_like(everywhere) if k == ('unreached',) else
+                           walked[int(b is not self.b)]):
+            if shown is None:
+                with mock.patch('tools.mapgen.differs._mask', return_value=np.ones_like(everywhere)):
+                    return D.compare(self.b, self.of)['places'], asked
+            return D.compare(self.b, self.of)['places'], asked
+
+    @staticmethod
+    def grid(x0, x1, y0=0, y1=240):
+        x, y = np.meshgrid(np.arange(x0, x1, 1.), np.arange(y0, y1, 1.))
+        return np.stack([x.ravel(), y.ravel(), 0 * x.ravel()], 1)
+
+    @staticmethod
+    def part(x0, x1, y0=0, y1=480):
+        out = np.zeros((2048, 2048), bool)
+        out[y0:y1, x0:x1] = True
+        return out
+
+    def test_floor_that_only_the_cut_leaves_out(self):
+        """The floor right of 120 yalms is on another map of the zone here: not gone, if the zone has it; gone, if not."""
+        full, left = self.grid(0, 240), self.grid(0, 120)
+        walked = self.part(0, 240), self.part(0, 480)
+        for zone, ground, cut in ((full, [], ['gone']), (left, ['gone'], None)):
+            places, asked = self.compared((left,), (full,), ((zone,), None), walked, cut=(True, False))
+            self.assertEqual([(p['ground'], p.get('cut')) for p in places], [(ground, cut)])
+            self.assertLessEqual(abs(places[0]['box'][0] - 240), 8)
+            self.assertEqual(asked, [(self.b.map, False), (self.of.map, False), (self.b.map, True)])       # an uncut zone is read once
+        places, _ = self.compared((full,), (left,), (None, (full,)), walked[::-1], cut=(False, True))
+        self.assertEqual([(p['ground'], p['cut']) for p in places], [([], ['new'])])
+        self.assertIn('ground the game has in both, here on this map', D._told(places[0]))
+        self.start([{**OBJECT, 'cut': ['new']}])
+        self.assertIn('neither new nor gone', brief.text(self.b, self.root))
+        self.assertIn('At 1 the game has the same ground in both', D.changes_text(self.b))
+
+    def test_a_room_and_a_shaded_way_of_the_original_are_floor_it_shows(self):
+        """Not only what its floor shows: else a house that is gone is listed by its furniture, or not at all."""
+        full, less = self.grid(0, 240), self.grid(0, 240)
+        less = less[~((less[:, 0] >= 100) & (less[:, 0] < 140) & (less[:, 1] >= 100) & (less[:, 1] < 140))]
+        walked = self.part(0, 480) & ~self.part(200, 280, 200, 280), self.part(0, 480)
+        room = etree.fromstring('<path xmlns="http://www.w3.org/2000/svg" d="M50,50 L70,50 L70,70 L50,70 Z"/>')
+        for group in ('interiors', 'context', None):
+            shown = mock.MagicMock()
+            shown.floors = {0: shapely.box(0, 0, 120, 120) - shapely.box(50, 50, 70, 70)}
+            shown.lines.side_effect = lambda g: [(room, [])] if g == group else []
+            places, _ = self.compared((less,), (full,), walked=walked, shown=shown)
+            self.assertEqual([p['ground'] for p in places], [['gone']] if group else [], group)
+
+    def test_a_small_place_on_a_map_of_a_small_scale(self):
+        """Two squares: enough where they cover 45 square yalms, and too few where they are only a crate."""
+        floor = self.grid(0, 240)
+        rocks = np.array([(u, v, h) for u in np.arange(100.5, 103.5, .5) for v in np.arange(100.5, 101.5, .5) for h in range(1, 6)])
+        walked = self.part(0, 480), self.part(0, 480) & ~self.part(200, 208, 200, 204)
+        for scale, n in ((.2, 1), (.8, 0)):
+            places, _ = self.compared((floor,), (floor, rocks), walked=walked, scale=scale)
+            self.assertEqual(len(places), n, (scale, places))
 
     def test_each_change_against_the_listed_places(self):
         self.start()

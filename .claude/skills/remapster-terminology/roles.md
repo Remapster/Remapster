@@ -8,7 +8,7 @@ Use these words, and only in this meaning. Quote a remark as it was written.
 - **handoff**: what you tell the other roles. **Report**: what you write for people after your work.
 - **mapgen**: everything from the game's data to the pull request; its command is `mg`.
 - **round**: one visit of a role in this run: r0 is the first, r1 the first time it is sent back.
-- **regeneration ticket**: says that files of a finished map changed on master. A run for one keeps those changes.
+- **regeneration ticket**: says that files of a finished map changed on master, or, opened by hand, why the map is to be generated again. A run for one keeps those changes.
 - **game map**: the map the game itself shows.
 - **alternate**: a map that is nearly another one, in another time or state. **Original**: that other map, finished and approved.
 - **trim**: one of the surveyor's versions of the map, roofs cut away: "the street trim".

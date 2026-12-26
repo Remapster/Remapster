@@ -1,0 +1,81 @@
+# The full map with its window, and with it the settings and the edit mode: where things are, and what only they have of the look.
+
+[place]
+margin = 43             # from the edges of the screen
+header = "top"          # the names of the zone and the map: top or bottom
+strip = "left"          # the switches of the layers, and the floors: left or right
+controls = "bottom-right"   # the corner of the map with the zoom
+ruler = ["left", "top", "right", "bottom"]  # the edges of the map with the letters and numbers of its cells; [] is none
+
+# The menu of a right click on the full map. What is in it depends on what is under the mouse: the map alone, an exit, a marker,
+# a dot or a pin. Below a line it always has the last list. The order here is the order there, and what is left out is not shown.
+# Everywhere: centre, copy (the position, such as "(H-8)"), the names of the layers, rotate, lock and settings.
+# For an exit also open, for a marker details and hide (its layer), for a dot watch (or stop watching its name),
+# for the map alone add-pin, for a pin edit-pin and delete-pin.
+[entries]
+map = ["add-pin", "centre", "copy"]
+exit = ["open"]
+marker = ["details", "hide"]
+dot = ["watch"]
+pin = ["edit-pin", "delete-pin"]
+always = ["travel", "shops", "npcs", "monsters", "players", "party", "pins", "rotate", "lock", "settings"]
+
+[text]
+title = 34              # the zone, in the header of the full map
+map = 22                # the map, beside it
+numbers = 22            # the numbers of the floors
+icons = 15              # what an icon on the map is
+
+[sizes]
+handles = 22            # what you pull in the edit mode
+
+# The window. Its ground and border are panel.svg, stretched to its size: only the corners of the picture keep their size. shade.svg
+# lies on the map's edges in the same way.
+[window]
+header = 50             # the height of the part with the names
+strip = 62              # the width of the part with the switches
+band = 6                # the dark band between the border and the map
+inset = 20              # from the map's edges to the buttons that lie on it
+track = 122             # the length of the zoom's line
+beside = 24             # between that line and the minus and the plus
+gap = 7                 # between two switches
+tools = 42              # chosen.svg and floor.svg, around a button of the header or the strip
+bar = 34                # the height of what lies under the zoom: disc.svg, stretched
+disc = 46               # the size of what lies under the buttons beside the zoom: disc.svg and ring.svg
+knob = 18
+icons = 32              # the pictures in the header and the strip
+centre = 34             # centre.svg and scan.svg
+steps = 24              # minus.svg and plus.svg
+here = 22               # the small arrow at the number of your own floor
+line = 1.5              # the thickness of the gold line under the header
+panel = 32              # the size of panel.svg before it is stretched; half of it is a corner
+shade = 64              # the same for shade.svg
+hover = 0.6             # how strong chosen.svg is around what is under the mouse
+quiet = 0.45            # how strong a button is that does nothing now, or a switch that is off
+
+# The letters A to O and the numbers 1 to 15 of the map's cells, in strips along the edges of the map. They keep one size, which is
+# that of the game's own maps when all of the map shows.
+[ruler]
+width = 28              # of a strip
+letters = 19
+wide = 1.18             # how wide the letters are; 1 is as the font has them. The numbers do not change
+bar = 7                 # how much of the width the bar with the dark and light halves of the cells takes; 0 is no bar
+line = 1                # how thick all thin lines here are; 0 is none, also between the cells
+rule = 0.5              # how strong the lines along the strips are
+cells = 0.5             # the same for the lines between the cells, which go on from the map to the edge; 0 is none
+mouse = 0.16            # how strong the cell under the mouse is marked, in the colour on-ruler; 0 is not at all
+you = 0.38              # the same for your own cell, in the colour arrow
+
+# The names on the map. Their colours belong to the maps.
+[names]
+font = ""               # the name of a font in the folder fonts for all of them; "" leaves each as the map has it
+pad = [8, 6]            # what label-plate.svg, under the ways out, adds beside its text and above it
+smallest = 13           # the font sizes that they stay within
+largest = 40
+plate = 24              # the size of label-plate.svg before it is stretched
+icons = 22              # the ways out, and a marker whose picture is an SVG; a PNG has its own size
+line = 1.2              # the thinnest line from a name to its place
+glow = 2                # how far the paper's colour goes around the letters
+glow-strength = 0.5
+quiet = 0.6             # how strong the plate is of a way out whose map is not there yet
+quiet-text = 0.85       # and its text

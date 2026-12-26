@@ -1,0 +1,283 @@
+{
+ "format": "remapster-findings/2",
+ "map": "4/1",
+ "next_id": 5,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-24T19:46Z",
+   "reviewed": {
+    "decor.svg": "0d3bc1b5de2b7c4b13c7d2b19ae573d59a3cd49d",
+    "drawing.svg": "99aa862e06d274417bb7058085c756594e3ced75",
+    "labels.json": "aa99b37f06be254f61bc6150824c250023b03764",
+    "map.svg": "82e029fe3a0b21831e1e7f3f449a4c767a8fe573"
+   },
+   "coverage": {
+    "F-6": "north-west tunnel dashed and open at its blind end, walls join; clean",
+    "G-6": "ledge-ta1ab9 stands on the terrace edge, but a 9 px piece of the drop between it and the north wall has no line: finding",
+    "F-7": "way round the rock wall-t4f47f is open on both sides; the rock has no hills, see the decorator's handoff",
+    "G-7": "walls and coast join, hills in place",
+    "H-6": "walls join; the leader of Sunset Docks crosses one wall, as N-11 allows",
+    "I-6": "walls join, the tunnel to Buburimu Peninsula is dashed and open; arrow starts at its end",
+    "H-7": "docks, ledges and slope agree with the heights, ferry in paper colour; the pier's east edge is drawn as a full wall: finding",
+    "I-7": "ledge and lookout right, the slope at 1081 to 1097, 846 is open; the coast wall-13 pales from about 1190,914: finding",
+    "J-7": "hill line wall-22 ends in the open where the data ends; the coast below it is very pale: finding under I-7",
+    "F-8": "both ways round the rock are open, walls join; clean",
+    "G-8": "the way ends at the shore with a line, hill line and coast join; clean",
+    "H-8": "open sea and the north shore of the headland; clean",
+    "I-8": "the island is closed and placed as on the game map; clean",
+    "F-9": "walls join, the way is open; clean",
+    "G-9": "walls join, hills in place; clean",
+    "H-9": "headland coast and hill lines join; clean",
+    "F-10": "south-west tunnel dashed and open at its blind end; clean",
+    "G-10": "bridge over the low tunnel, beach, sloping way and the ledge between them agree with the heights; the tunnel's blind end is cut short as the handoff says, which is fine",
+    "H-10": "two of the three sea rocks stand on real ones; clean",
+    "G-11": "coast and hill line join; clean",
+    "H-11": "the coast wall-12 pales toward its end as in I-7: see that finding"
+   },
+   "summary": "The map follows the game map well: the paths, docks, tunnels, headlands and sea are all there, and every spot can be reached. One piece of ledge is missing at the north end of the terrace in G-6. The rest are blemishes in how compose draws the pier's east edge and the far coast."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-24T19:50Z",
+   "reviewed": {
+    "decor.svg": "0d3bc1b5de2b7c4b13c7d2b19ae573d59a3cd49d",
+    "drawing.svg": "a5c83e65b09ab16dd62edeea93fec576ebadc2da",
+    "labels.json": "aa99b37f06be254f61bc6150824c250023b03764",
+    "map.svg": "dfb8346ecde94786bd13958a92aeb07b48d7f93d"
+   },
+   "coverage": {
+    "F-6": "unchanged, tunnel and walls clean",
+    "G-6": "ledge-1 joins the north wall and ends at 913,771; the way between it and ledge-ta1ab9 is open",
+    "H-6": "unchanged, walls and leader clean",
+    "F-7": "unchanged, both ways round the rock open",
+    "G-7": "unchanged, walls and coast join",
+    "H-7": "the pier's east edge is still a full wall (F002), the rest is clean",
+    "I-7": "the coast still pales beside the dark hill line (F003), the rest is clean",
+    "J-7": "the coast is still very pale (F003), the rest is clean"
+   },
+   "summary": "The missing piece of the terrace's ledge in G-6 is drawn and right; nothing else on the map changed. Two low blemishes in how compose draws the pier's east edge and the far coast stay open."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-24T20:00Z",
+   "reviewed": {
+    "decor.svg": "cbb9d776f36bdeda99ce8e8e80a45894fb39a769",
+    "drawing.svg": "9c561bc3300f4241a19968821fc4fbccceed1814",
+    "labels.json": "aa99b37f06be254f61bc6150824c250023b03764",
+    "map.svg": "7a09ad1c1d79ecb19dbfb387bf10a37fac0dd0f0"
+   },
+   "coverage": {
+    "G-6": "unchanged, both terrace ledges and the way between them right",
+    "H-6": "unchanged, walls and leader clean",
+    "I-6": "unchanged, tunnel and exit arrow clean",
+    "G-7": "unchanged, walls and coast join",
+    "H-7": "pier with built walls on all sides, floor and the ring's water show, way to the ferry open; clean",
+    "I-7": "the coast still pales beside the dark hill line (F003), the rest is clean",
+    "J-7": "the coast is still very pale (F003), the rest is clean",
+    "G-8": "unchanged, coast and walls join",
+    "H-8": "unchanged, open sea and headland shore clean",
+    "I-8": "unchanged, island clean"
+   },
+   "summary": "The pier now has built walls on all sides, wide enough to show its floor, and the ferry's gangway meets its mouth. Nothing else on the map changed. The pale far coast, a low finding for compose, is all that stays open."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "G-6/c3",
+   "box": [
+    908,
+    758,
+    920,
+    784
+   ],
+   "ids": [
+    "ledge-ta1ab9"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The north piece of the terrace's ledge has no line",
+   "text": "Between the north wall at 912,761 and about 913,771 the terrace drops about 4.5 yalms within 2 px (35.0 at x 912, 30.3 at x 914, at y 764 to 770), and walkable.geojson has a gap in the floor there. The map draws nothing, so people seem able to walk past the whole 20 px north of ledge-ta1ab9. Only the part from about y 771 to 781 is floor people can walk. Right: a short ledge from the wall at 912,761 down to about 913,771, open below it as far as the north end of ledge-ta1ab9 at 916,781. The rest of ledge-ta1ab9 stays as it is.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Right: the floor in the data has a gap there from the wall to y 771. A short ledge, ledge-1, now runs from the north wall at 912,761 to 913,771. The way from y 771 to 781 stays open, and ledge-ta1ab9 is as it was. The handoff entry terrace-ledge said that people walk round both ends; it now names the two real openings.",
+     "changed": [
+      "ledge-1"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-1 runs from the north wall to 913,771, where the floor in the data has its gap, and the way from y 771 to 781 stays open"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "H-7/d3",
+   "box": [
+    1062,
+    884,
+    1076,
+    910
+   ],
+   "ids": [
+    "wall-t6b3e1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The pier's east edge is drawn as a full wall",
+   "text": "wall-t6b3e1 has the class rm-s-water_edge in drawing.svg, like wall-t265a6 on the west side, but map.svg shows it as a dark, full-width wall. The two sides of one pier look different. Right: the thin, lighter water edge on both sides, as drawn.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "map.svg still shows wall-t6b3e1 as a dark, full-width wall, while the west side is a thin water edge"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "all edges of the pier are now rm-s-wall_built and look the same in map.svg, so the east side no longer differs"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "compose",
+   "cell": "I-7/d3",
+   "box": [
+    1186,
+    900,
+    1300,
+    955
+   ],
+   "ids": [
+    "wall-13",
+    "wall-12"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The coast fades while the hill line beside it stays dark",
+   "text": "From about 1190,914 on, wall-13 gets pale, and in J-7 it is hardly visible, while the hill line wall-22 beside it keeps its full ink. The shore then reads as less than the line inland. The style guide lets the sea's colour fade with distance (S-05), but the coast is to look like a natural wall (S-04). Right: the coast keeps its ink and only tapers at its open end. Also in: J-7, H-11 (wall-12).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "wall-13 is still pale from about 1190,914 on, beside the dark wall-22; the end of wall-12 in H-11 did not change either"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "wall-13 is still pale from about 1190,914 on, beside the dark wall-22; the cells of wall-12 did not change either"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "All three lines are rm-s-wall_built now. They would have left only 2 px of floor, so the pier is wider: the walkway to the ferry is 8 px, the walkway to the square 7 px, the square ring 6 px. The mouth to the ferry is open from 1060 to 1068 at y 906, with its middle where it was, so the gangway still meets it; the handoff entry pier-size tells the decorator. The middle of the square and its walkway moved up to 4 px south and west, the outer edge of the square up to 6 px, to stay clear of the shore line.",
+     "changed": [
+      "wall-t265a6",
+      "wall-t6b3e1",
+      "wall-3",
+      "floor-6"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-t265a6, wall-t6b3e1 and wall-3 are full built walls; the walkways still show floor, the mouth to the ferry is open from 1060 to 1068 and the gangway meets it"
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-7",
+   "box": [
+    1032,
+    887,
+    1073,
+    906
+   ],
+   "ids": [
+    "wall-t265a6",
+    "wall-t6b3e1",
+    "wall-3"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The edges of the docks are fainter than those of the pier on 4/2",
+   "text": "The docks have rm-s-water_edge, the thin, lighter line for ponds and basins inside the floor. The pier on 4/2, the same kind of planks over the sea, has rm-s-wall_built (wall-301, wall-302 there). One kind of thing has one style on all maps (Z-01), and beside planks a wall is built (W-01). Right: rm-s-wall_built on these three lines. The walkway to the ferry is only 5 px wide; if the stronger lines close it, widen it to about 8 px, as 4/2 does, with its mouth to the ferry (1061 to 1066, 906) still open and the ferry's gangway meeting it.",
+   "status": "fixed"
+  }
+ ]
+}

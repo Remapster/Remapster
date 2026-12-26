@@ -21,4 +21,4 @@
 | `room` | the room's id, for a label on a room |
 | `link` | on exits: the zone it leads to. Keep it |
 
-Types, each with its size: `place` for squares and streets; `building` for shops and buildings; `region` for districts; `door` for named doors; `exit`, where you keep `id`, `link` and style; `water_name`; `relief_name` for hills and cliffs; `callout` and `note` for a short comment on the map. A label that does not fit where the game map prints it may take the next smaller type: `building` or `place` becomes `region`, `region` becomes `door`.
+Types, each with its size: `place` for squares and streets; `building` for shops and buildings; `region` for districts; `door` for named doors; `exit`, where you keep `id`, `link` and style; `water_name` for rivers, lakes, ponds, harbours and docks; `sea` for seas, bays and straits, with a line break after each word (N-14); `relief_name` for hills and cliffs; `callout` and `note` for a short comment on the map. A label that does not fit where the game map prints it may take the next smaller type: `building` or `place` becomes `region`, `region` becomes `door`.

@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-25",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "1c42f388917c49c1308be1861b376f05f1dff3b3",
+    "features.geojson": "ddddbe4a6c24618faa7f3c2197f2268f28a13f78",
+    "frame.json": "e788a88a4e3959039a3542d92fd706e661700e79",
+    "trim.json": "a115f075bc7e0d213b2d0d985223b4585d0c7b91",
+    "walkable.geojson": "8a74f8525b1cc47849e066ad7daf3d9a80466a10"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "north-tunnel-closed",
+   "text": "The exit at I-7 is gone in this zone (row 3 of the brief's table). The floor now ends where the walkable floor ends, with a wall across; the original has an open way there. No exit label. In 3D the end is plain black, not a rock face, and the game map draws no clear line there: the wall follows E-01.",
+   "applies_to": {
+    "box": [
+     1088,
+     812,
+     1140,
+     880
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "south-tunnel-closed",
+   "text": "The exit at H-9 is gone (row 2 of the table). Its zone line was at y 1158, but the tunnel stays open and walkable beyond it, down to y 1280, where the data ends. So the wall stands at y 1280 and not at the old zone line. No exit label.",
+   "applies_to": {
+    "box": [
+     1004,
+     1130,
+     1070,
+     1286
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "banner-not-drawn",
+   "text": "Row 1 of the table (tb_hata02, tb_h_rope06) is a banner on ropes, hung high over the hall's south-east edge. It changes no floor or wall, so the walls and floors stay as in the original.",
+   "applies_to": {
+    "box": [
+     1036,
+     1060,
+     1052,
+     1076
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "original-kept",
+   "text": "Everything else is the approved original's, unchanged: the free end of ledge-t54909, the drops with no line and the ways to 42/1 and 42/2 with no drawn floor that lint, drops and reach name were there before this round.",
+   "applies_to": {
+    "box": [
+     955,
+     955,
+     1090,
+     1105
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "1c42f388917c49c1308be1861b376f05f1dff3b3",
+    "features.geojson": "ddddbe4a6c24618faa7f3c2197f2268f28a13f78",
+    "frame.json": "e788a88a4e3959039a3542d92fd706e661700e79",
+    "trim.json": "a115f075bc7e0d213b2d0d985223b4585d0c7b91",
+    "walkable.geojson": "8a74f8525b1cc47849e066ad7daf3d9a80466a10"
+   },
+   "outputs": {
+    "drawing.svg": "bd537a378c69d9c786f03323a935f45fc77d3a5d"
+   }
+  }
+ ]
+}

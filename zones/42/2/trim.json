@@ -1,0 +1,198 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "street",
+   "why": "the caves, the hall and the shops of this map from above, roofs away",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "cave roofs and ceilings over the floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      254,
+      270,
+      291,
+      305
+     ],
+     "h": [
+      28.6,
+      60
+     ],
+     "why": "broken top edge of the rock wall round the bridge shaft, 6 yalms and more over the ring; nobody stands there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      267,
+      313.5,
+      277,
+      319
+     ],
+     "h": [
+      28.5,
+      40
+     ],
+     "why": "top of the altar monument, over the altar floor"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "tub_iwa00[0-3]"
+     ],
+     "h": [
+      21.5,
+      40
+     ],
+     "why": "tops of the rock pillars and boulders standing in the caves"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      265.3,
+      243.5,
+      267.5,
+      247.9
+     ],
+     "h": [
+      28.9,
+      30
+     ],
+     "why": "top of the west weapon rack by the gate"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      276.6,
+      243.5,
+      278.9,
+      247.9
+     ],
+     "h": [
+      28.9,
+      30
+     ],
+     "why": "top of the east weapon rack by the gate"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      202,
+      257,
+      214.5,
+      271.5
+     ],
+     "h": [
+      10,
+      19.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      202,
+      304.5,
+      214.5,
+      318.5
+     ],
+     "h": [
+      10,
+      19.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      184,
+      284,
+      198,
+      294
+     ],
+     "h": [
+      10,
+      14.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "lower",
+   "why": "the lower way: the fishing cave, its two passages under the ramps and the pits they climb to",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      184,
+      226,
+      236,
+      350
+     ],
+     "h": [
+      10,
+      21
+     ]
+    }
+   ],
+   "exclude": [],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the walkway, ramps and cave roofs over the lower way"
+    },
+    {
+     "op": "drop",
+     "box": [
+      204.8,
+      243.5,
+      250,
+      262
+     ],
+     "h": [
+      20.9,
+      60
+     ],
+     "why": "the ramp and the way east from the north shops: upper floor, the street trim shows it"
+    },
+    {
+     "op": "drop",
+     "box": [
+      204.8,
+      314,
+      250,
+      332.5
+     ],
+     "h": [
+      20.9,
+      60
+     ],
+     "why": "the ramp and the way east from the south shops: upper floor, the street trim shows it"
+    },
+    {
+     "op": "drop",
+     "box": [
+      240,
+      140,
+      320,
+      330
+     ],
+     "h": [
+      -50,
+      100
+     ],
+     "why": "leftovers of the exit tunnel, the gate and the altar, far from the lower way: the street trim shows them"
+    }
+   ]
+  }
+ ]
+}

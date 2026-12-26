@@ -5,8 +5,10 @@ use crate::{
     labels::Labels,
     pack::{Index, MapData},
     sheet::{Pictures, Sheet, faint},
-    skin::{Skin, Tint, Word},
     state::Layers,
+    theme::{Theme, Tint},
+    widget::Widget,
+    words::{Word, Words},
     work::{Art, ArtRequest, MapId, Place},
 };
 use std::sync::Arc;
@@ -56,7 +58,7 @@ impl Names {
 
     /// What is wanted now. The names are drawn before the full map opens, so that they are there when it does; the labels are
     /// only drawn once their map was shown there, so `full` says whether it shows.
-    pub fn want(&mut self, subject: Subject, full: bool, index: &Index, scale: f32, skin: &Skin) {
+    pub fn want(&mut self, subject: Subject, full: bool, index: &Index, scale: f32, theme: &Theme, words: &Words) {
         let id = subject.1.map(|map| MapId { zone: subject.0, map });
         let data = self.data.as_ref().filter(|(of, _)| full && Some(*of) == id);
         let same = self.subject == Some(subject) && (self.labelled || data.is_none());
@@ -64,11 +66,11 @@ impl Names {
             return;
         }
         self.old = false;
-        let css = skin.css();
+        let css = theme.css();
         let version = self.request.version + 1;
         let mut request = match data {
             Some((map, data)) => {
-                let labels = Labels::new(*map, data, index, scale, skin);
+                let labels = Labels::new(*map, data, index, scale, theme, words);
                 let request = labels.request(version, &css);
                 if same && self.labels.count() > 0 {
                     self.coming = Some(labels);
@@ -79,16 +81,16 @@ impl Names {
             }
             None => {
                 (self.labels, self.coming) = Default::default();
-                ArtRequest { version, css, ..Default::default() }
+                ArtRequest { version, widget: Widget::Fullmap, css, ..Default::default() }
             }
         };
         (self.subject, self.labelled, self.waiting) = (Some(subject), data.is_some(), None);
         self.placing = false;
-        let (sizes, style) = (&skin.text.size, skin.style(skin.text.size.weight, Tint::Text));
+        let (sizes, style) = (&theme.text.size, theme.style(theme.text.size.weight, Tint::Text));
         let text = |text: String, size: f32| Art::Text { text, size: (size * scale).max(1.0), style: style.clone() };
         let name =
-            index.names.get(&subject.0).cloned().unwrap_or_else(|| format!("{} {}", skin.word(Word::Zone), subject.0));
-        let map = text(id.and_then(|id| map_name(index, id, skin.word(Word::Map))).unwrap_or_default(), sizes.map);
+            index.names.get(&subject.0).cloned().unwrap_or_else(|| format!("{} {}", words.get(Word::Zone), subject.0));
+        let map = text(id.and_then(|id| map_name(index, id, words.get(Word::Map))).unwrap_or_default(), sizes.map);
         // First, as a sheet that is full leaves out the last ones.
         request.items.splice(0..0, [text(name, sizes.title), map]);
         self.request = Arc::new(request);
@@ -131,7 +133,7 @@ impl Names {
         {
             self.labels = self.coming.take().unwrap_or_default();
             self.placing = false;
-            self.title = Some((subject, Sheet { tex: Tex::Labels, size, places }));
+            self.title = Some((subject, Sheet::new(Tex::Labels, size, places, &[])));
             uploads.push(Upload { to: Tex::Labels, pixels });
         }
     }

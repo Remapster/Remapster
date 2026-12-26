@@ -22,7 +22,7 @@ cd "$here" # clang-cl takes a path that begins with / for an option
 clang-cl "${flags[@]}" /LD /DLUA fake.cpp "/Fo$work/obj/lua.obj" "/Fe$work/run/LuaCore.dll" "${link[@]}"
 clang-cl "${flags[@]}" /LD fake.cpp "/Fo$work/obj/game.obj" "/Fe$work/run/FFXiMain.dll" "${link[@]}"
 ln -sf "$XWIN_DIR/sdk/lib/um/x86/psapi.lib" "$work/obj/Psapi.lib" # Ashita's Memory.h asks for it in this spelling
-clang-cl "${flags[@]}" standin.cpp "/Fo$work/obj/standin.obj" "/Fe$work/run/standin.exe" "${link[@]}" "/libpath:$work/obj" "$ASHITA_SDK/d3d8/lib/d3d8.lib" user32.lib
+clang-cl "${flags[@]}" standin.cpp "/Fo$work/obj/standin.obj" "/Fe$work/run/standin.exe" "${link[@]}" "/libpath:$work/obj" "$ASHITA_SDK/d3d8/lib/d3d8.lib" user32.lib dinput8.lib dxguid.lib
 
 export WINEPREFIX="${STANDIN_WINEPREFIX:-$work/wineprefix}" WINEDEBUG=-all LIBGL_ALWAYS_SOFTWARE=1
 export WINEDLLOVERRIDES="mscoree,mshtml=;winemenubuilder.exe=d;winedbg.exe=d"

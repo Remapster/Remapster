@@ -1,0 +1,154 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "2a7c7553463845012aebfc9a19b9ee504a6c6e6f",
+    "features.geojson": "aa4b5015de23872ce95910b03bdeb9d5894f4c2a",
+    "frame.json": "ed479f3fafc61659db497ee24d8e4ac564465552",
+    "trim.json": "06fc27bc2eb3b65430db238f6cb550f0a86cb4c9",
+    "walkable.geojson": "573e5185d262ea549b9f2bcacfe78e42c6955c8e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "closed-tower-gate",
+   "text": "The gate to Delkfutt's Tower is closed by roots (zil_in_hani_m), so the great wall runs on across it on purpose. The way behind it is laid floor with paler lines, nobody reaches it, and it ends where the game's floor ends, at the foot of the tower. The original draws it as an open exit. No exit label and no arrow here. The roots are not drawn; the decorator may show them if the game map's look allows it.",
+   "applies_to": {
+    "box": [
+     756,
+     755,
+     816,
+     781
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "closed-north-west-cave",
+   "text": "Six new rocks lie across the cave at (573, 688); the line there is on purpose. The way west of them is drawn with paler lines, nobody reaches it, and it is closed at its end, since the exit in D-5 is gone. The brief's table lacks the rocks. No exit label here.",
+   "applies_to": {
+    "box": [
+     458,
+     646,
+     580,
+     696
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "closed-south-east-cave",
+   "text": "Five new rocks lie across the cave at (1136, 1379); the line there is on purpose. The way south of them has paler lines, nobody reaches it, and it is closed where the game's floor ends, at y 1427. The original's way went on to y 1444, past the data, as an exit. No exit label here.",
+   "applies_to": {
+    "box": [
+     1126,
+     1373,
+     1146,
+     1430
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "field-is-the-map",
+   "text": "The map has no exit left, so svgq reach calls the whole snow field with its caves an island. It is the floor players are on: it keeps full strength.",
+   "applies_to": {
+    "box": [
+     574,
+     588,
+     1238,
+     1380
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "gate-pillars",
+   "text": "The two small closed squares before the gate are pillars, unchanged from the original.",
+   "applies_to": {
+    "box": [
+     820,
+     741,
+     830,
+     795
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "main-floor-20",
+   "text": "The main floor of the height tone is set to 20 yalms by hand: the snow field, the middle height of the drawn floor. mg's own value, -6.5, came from the three far ends only, since the data counts the field as not reached. The low south-east cave has the plain colour as well.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "2a7c7553463845012aebfc9a19b9ee504a6c6e6f",
+    "features.geojson": "aa4b5015de23872ce95910b03bdeb9d5894f4c2a",
+    "frame.json": "ed479f3fafc61659db497ee24d8e4ac564465552",
+    "trim.json": "06fc27bc2eb3b65430db238f6cb550f0a86cb4c9",
+    "walkable.geojson": "573e5185d262ea549b9f2bcacfe78e42c6955c8e"
+   },
+   "outputs": {
+    "drawing.svg": "d2d8e5ab2fdbdb0971f9ceb950bcf7c235200f0e"
+   }
+  }
+ ]
+}

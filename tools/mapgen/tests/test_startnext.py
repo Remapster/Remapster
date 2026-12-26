@@ -10,6 +10,7 @@ from tools.mapgen import mapqueue as Q, session as SN, startnext as S, ticket as
 from tools.mapgen.bundle import Bundle, work_root
 from tools.mapgen.tests import test_alternate as TA, test_late as TL
 from tools.mapgen.tests.test_mapqueue import Queue
+from tools.mapgen.tests.test_rendered import REPO
 
 
 class Next(Queue):
@@ -134,6 +135,51 @@ class Next(Queue):
         with mock.patch('tools.mapgen.run.can_start_claude', return_value=False), self.assertRaises(SystemExit):
             self.go(1)
         self.assertEqual(self.gh.writes(), [])
+
+    def test_a_ticket_that_asks_for_a_drawing_from_nothing(self):
+        self.commit('a review', {'zones/900/0/reviewer.status.json': json.dumps({'loops': [{'loop': 1, 'end': {'how': 'x'}}]})})
+        self.git('fetch', '-q', 'origin')
+        for key, fresh in (('900/0', True), ('900/1', True), ('901/0', False)):       # 900/1 was never drawn by a run
+            self.gh.comment(self.ticket(key), Q.asked_note(None, fresh))
+        with mock.patch('tools.mapgen.ops.fresh', return_value=['removed: drawing.svg', 'next: run']) as fresh:
+            code, text = self.go(3)
+        self.assertEqual((code, len(self.ran)), (0, 3), text)
+        [(b, by, folder)] = [c.args for c in fresh.call_args_list]
+        self.assertEqual((b.map, by, os.path.basename(folder)), ('900/0', 'Akaden', 'mapgen-900-0-1'))
+        self.assertIn('900/0: removed: drawing.svg', text)
+        self.assertNotIn('next: run', text)
+
+    def test_fresh_refuses(self):
+        self.commit('a review', {'zones/900/0/reviewer.status.json': json.dumps({'loops': [{'loop': 1, 'end': {'how': 'x'}}]})})
+        self.git('fetch', '-q', 'origin')
+        self.gh.comment(self.ticket('900/0'), Q.asked_note(None, True))
+        with mock.patch('tools.mapgen.ops.fresh', side_effect=SystemExit('a session is at work')):
+            code, text = self.go(1)
+        self.assertEqual((code, self.ran), (1, []))
+        self.assertIn('the run could not start: `mapgen fresh`: a session is at work', text)
+        self.assertIsNone(Q.holder(self.hub.comments(self.hub.tickets()['900/0']['number'])))
+
+    def test_fresh_in_a_checkout(self):
+        """`mapgen fresh` itself, in the checkout: the drawing goes there, the feedback stays, and this checkout keeps all."""
+        with open(os.path.join(REPO, 'assets', 'style', 'tokens.json'), encoding='utf-8') as fh:
+            tokens = fh.read()
+        self.commit('a review', {'zones/900/0/reviewer.status.json': json.dumps({'loops': [{'loop': 1, 'end': {'how': 'x'}}]}),
+                                 'zones/900/0/decorator.feedback.json': json.dumps({'format': 'remapster-feedback/1', 'role': 'decorator', 'remarks': []}),
+                                 'zones/900/0/frame.json': json.dumps({'map': '900/0', 'zone': 900, 'map_id': 0}),
+                                 'assets/style/tokens.json': tokens})
+        self.git('fetch', '-q', 'origin')
+        with open(os.path.join(self.root, 'local.settings.json')) as fh:
+            st = json.load(fh)
+        with open(os.path.join(self.root, 'local.settings.json'), 'w') as fh:
+            json.dump({**st, 'editorName': 'A', 'editorEmail': 'a@example.org'}, fh)
+        folder, said = S.checkout('900/0', self.root), []
+        S.from_nothing('900/0', folder, 'Akaden', said.append)
+        there = sorted(os.listdir(os.path.join(folder, 'zones', '900', '0')))
+        self.assertIn('decorator.feedback.json', there)
+        self.assertNotIn('drawing.svg', there)
+        self.assertEqual(self.git('-C', folder, 'status', '--porcelain', '--', 'zones'), '')
+        self.assertTrue(os.path.exists(os.path.join(self.root, 'zones', '900', '0', 'drawing.svg')))
+        self.assertTrue(any(x.startswith('kept:') for x in said), said)
 
     def test_the_checkout(self):
         self.commit('art', {'addons/remapster/img/maps/900.webp': 'x', 'tools/x.py': 'x'})

@@ -1,0 +1,62 @@
+alternate 99/4 of 151/4, layout 1
+drawing.svg   from b21a9ee510028fa6c537561326a539575e2a5c8d gives 7abdfa25adc97c9084c5dd49d54c8ebbd1dfdd99
+decor.svg     from 492b01e7dc8c9e30f79b4e4647879dca298bef77 gives a1e0b1887199b046b246afc1ae884c724c5e8d4a
+labels.json   from 648646670c877fea49b5a8d24c234900fe8bf31d
+--- 151/4/drawing.svg
++++ 99/4/drawing.svg
+@@ -17,9 +17,9 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_built" fill-rule="eve
+ L986,657
+ Z
+ "/>
+-<path id="floor-2" data-layer="context" class="rm-f-floor_built" fill-rule="evenodd" d="
+-M986,576
+-L998,576
++<path id="floor-2" data-layer="context" class="rm-f-floor_built" data-covered="no" fill-rule="evenodd" d="
++M986,556
++L998,556
+ L998,588
+ L986,588
+ Z
+@@ -447,7 +447,7 @@ <path id="floor-16" data-layer="floor-L0" class="rm-f-floor_built" fill-rule="ev
+ L986,1190
+ Z
+ "/>
+-<path id="floor-17" data-layer="context" class="rm-f-floor_built" fill-rule="evenodd" d="
++<path id="floor-17" data-layer="context" class="rm-f-floor_built" data-covered="no" fill-rule="evenodd" d="
+ M1024,1178
+ L1060,1178
+ L1060,1190
+--- 151/4/decor.svg
++++ 99/4/decor.svg
+@@ -74,13 +74,7 @@ <style id="rm-tokens">
+ </style>
+ </defs>
+ <g id="north-corridor" data-name="North Corridor">
+-<path id="drop-line" data-layer="decorations" class="rm-s-decoration rm-c-one_way" d="M988.5,588 L995.5,588"/>
+-<path id="drop-arrow" data-layer="decorations" class="rm-f-one_way" d="
+-M989,585
+-L995,585
+-L992,579.5
+-Z
+-"/>
++<use id="drop-arrow" data-layer="decorations" height="40" href="#rm-one-way" width="112" x="948" y="567" transform="rotate(-90,992,588)"/>
+ </g>
+ <g id="arena" data-name="Arena">
+ <path id="water.channel-west" data-layer="water" class="rm-f-water" d="
+@@ -131,7 +125,6 @@ <g id="lower-corridor" data-name="Lower Corridor">
+ <g id="lower-corridor" data-name="Lower Corridor">
+ </g>
+ <g id="trap-room" data-name="Trap Room">
+-<circle id="trap-shrine" data-layer="landmarks" class="rm-s-detail" cx="992" cy="856" r="2"/>
+ <path id="trap-floor" data-layer="decorations" class="rm-s-decoration rm-c-one_way" d="
+ M988,861
+ L996,861
+@@ -145,6 +138,8 @@ <path id="trap-floor-arrow" data-layer="decorations" class="rm-f-one_way" d="
+ L992,866.5
+ Z
+ "/>
++<circle id="bowl-trap-1" data-layer="decorations" class="rm-f-ink_deco" cx="988" cy="856" r="1.6"/>
++<circle id="bowl-trap-2" data-layer="decorations" class="rm-f-ink_deco" cx="996" cy="856" r="1.6"/>
+ </g>
+ <g id="cross-halls" data-name="Cross Halls">
+ <circle id="bowl-hall-1" data-layer="decorations" class="rm-f-ink_deco" cx="992" cy="960" r="2.5"/>
