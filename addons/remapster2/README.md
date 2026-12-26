@@ -102,7 +102,7 @@ An XInput gamepad needs no setup. Any other one sends its buttons as numbers, an
 
 The map is away during an event: a talk, a question of the game, a cutscene. The launchers do not know all of them, so the DLL reads the flag that the game itself uses (`in_event` in `game/src/client.rs`). A shop is no event for the game, so the map stays (seen in the game; no test covers it).
 
-The DLL stays loaded until the game closes, also after an unload. To try a new build, restart the game.
+The DLL stays loaded until the game closes, also after an unload. To try a new build, close the game, copy the files and start it again. Never write over the DLL while the game runs. Windows does not allow that, but Wine does, and then the loaded DLL loses its addresses and the game crashes, also after an unload.
 
 ## Dots and markers
 
