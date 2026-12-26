@@ -74,7 +74,7 @@ On Windower the addon binds these keys, as `//bind` does: Alt+M while the full m
 | `pin` | keeps the full map open, or lets it go again; menus lie over a pinned map |
 | `center`, `back` | shows where you are in the full map, or the map that it showed before |
 | `in`, `out` | zooms the map that you see |
-| `rotate`, `rotate camera` | what is up on the minimap: `north`, `you` for where you look, or `camera` for where the camera looks. Alone it goes to the next one |
+| `rotate`, `rotate camera` | what is up on the minimap: `north`, `you` for where you face, or `camera` for where the camera looks. Alone it goes to the next one |
 | `cone`, `cone you` | shows the view cone on both maps or not; `cone camera` and `cone you` say where it starts |
 | `paper` | the maps lie on old paper, or on a flat colour |
 | `compass`, `minimap` | shows it or not |
@@ -125,7 +125,7 @@ The switches at the left of the full map belong to the full map; `layer` has tho
 
 ## Turning and the view cone
 
-**What is up on the minimap** is the player's choice: north, where the character looks, or where the camera looks. It is north at the start. It is on the page "Minimap" of the settings, in the menu of the minimap's button "Layers", in the right-click menu and in `//rmap rotate`. The arrow always shows where the character looks, so with the camera it can point to any side. The full map always has north up. The settings file has it as `turns` below `[minimap]`: `"north"`, `"you"` or `"camera"`. The `true` and `false` of earlier versions still count, as `"you"` and `"north"`.
+**What is up on the minimap** is the player's choice: north, where the character faces, or where the camera looks. It is north at the start. It is on the page "Minimap" of the settings, in the menu of the minimap's button "Layers" (our theme has that button off, and the settings turn it on), in the right-click menu and in `//rmap rotate`. The arrow always shows where the character looks, so with the camera it can point to any side. The full map always has north up. The settings file has it as `turns` below `[minimap]`: `"north"`, `"you"` or `"camera"`. The `true` and `false` of earlier versions still count, as `"you"` and `"north"`.
 
 **The view cone** shows on both maps what the game's picture has in it (`core/src/cone.rs`). It lies on the map and under everything else, and walls do not end it.
 

@@ -167,7 +167,7 @@ length = 60
 edge = 0
 ```
 
-On the full map the cone is fainter now, ends after 60 yalms and has no lines along its sides. How wide it is follows the game's picture. Keep it faint: it lies over the walls and names that are drawn on the map. The player switches it on and off and chooses where it starts, so a theme cannot.
+On the full map the cone is fainter now, ends after 60 yalms and has no lines along its sides. How wide it is follows the game's picture. Keep it faint: it lies over the walls. The player switches it on and off and chooses where it starts, so a theme cannot.
 
 ### The markers on the map
 
