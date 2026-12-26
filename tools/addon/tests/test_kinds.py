@@ -104,7 +104,7 @@ class AllZones(unittest.TestCase):
     def test_every_kind_has_a_picture_and_no_picture_is_left_over(self):
         there = {name[:-4] for name in os.listdir(os.path.join(REPO, ICONS)) if name.endswith('.png')}
         self.assertEqual({e['icon'] for e in self.kinds.shown.values()}, there)
-        # A skin that was copied from 0.2.0 or older has the markers that were drawn in ink. One with the name of a picture would hide it.
+        # Pictures made for 0.2.0 or older have the markers that were drawn in ink. One with the name of a picture would hide it.
         ink = 'airship anvil arch bag boat bone book crystal crystals feather fish flag fount gavel gem hide hourglass house ladder loaf maw ' \
               'medal note potion saw scroll shield shirt signpost spool sword swords vortex'
         self.assertEqual(there & set(ink.split()), set())

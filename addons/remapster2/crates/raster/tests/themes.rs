@@ -240,7 +240,7 @@ fn a_value_a_picture_and_a_font_come_from_the_nearest_place() {
         let drawn = run.icon(MINI, "gear");
         assert_eq!((red(&drawn), drawn == ours), (shade, false), "{place}");
         let now = letters(&mut run);
-        assert_eq!(now.w >= before.w && now != before, true, "{place}");
+        assert!(now.w >= before.w && now != before, "{place}");
         // The other widget has only what is for both.
         let of_both = if n < 2 { 60 } else { 180 };
         assert_eq!(run.theme(FULL).colour(Tint::Gold).0[0], of_both);
@@ -561,4 +561,77 @@ fn a_zip_is_made_of_a_folder_that_has_no_mistake() {
     let mut run = there.wearing("moonlight/moonlight-square", "moonlight/moonlight");
     run.says(&[]);
     assert!(run.worn() == worn && Widget::ALL.map(|w| run.theme(w).clone()) == mine);
+}
+
+/// The steps of GUIDE.md: each file in it is written as it is there, in the order of the guide.
+#[test]
+fn the_guide_says_what_is_there() {
+    let guide = include_str!("../../../data/GUIDE.md");
+    let here = Here::new("guide");
+    let mut run = here.start();
+    run.says(&[]);
+    // What stands between two of them, and each second one is a text for a file whose name was the last one before it.
+    let (mut before, mut files) = (String::new(), Vec::new());
+    for (n, part) in guide.split("```").enumerate() {
+        if n % 2 == 0 {
+            before = part.into();
+        } else if let Some(text) = part.strip_prefix("toml\n").or(part.strip_prefix("svg\n")) {
+            let is_file = |name: &&str| name.starts_with("moss/") && name.contains('.');
+            let name = before.split('`').rfind(is_file).unwrap_or_else(|| panic!("a file has no name: {text}"));
+            let text: String = text.lines().map(|l| format!("{}\n", l.trim())).collect();
+            files.push((name.to_string(), text));
+        }
+    }
+    let count = |end: &str| files.iter().filter(|(name, _)| name.ends_with(end)).count();
+    assert_eq!((files.len(), count("package.toml"), count(".svg")), (10, 1, 1));
+    for (n, (name, text)) in files.iter().enumerate() {
+        here.write(name, text);
+        if n == 3 {
+            run.says(&[]);
+            assert_eq!(run.packs(), [OURS, "moss/moss"]);
+            run.choose("moss/moss", "moss/moss");
+        }
+        if n > 3 {
+            run.says(&[]);
+            assert_eq!(run.worn(), ["moss/moss"; 2], "{name}");
+        }
+    }
+    let green = [0x2f, 0x9e, 0x5b];
+    assert_eq!(run.theme(FULL).colour(Tint::Arrow).0[..3], green);
+    assert_eq!(run.theme(MINI).colour(Tint::Panel).0[..3], [0x1c, 0x2b, 0x21]);
+    let gear = run.icon(FULL, "gear");
+    assert_eq!(gear.data[(16 * gear.w as usize + 16) * 4..][..3], [0x5b, 0x9e, 0x2f]);
+    let theme = run.theme(MINI);
+    assert!(theme.place.size == 280.0 && theme.buttons != Theme::ours(MINI).buttons);
+    run.choose("moss/moss-square", "moss/moss-square");
+    run.says(&[]);
+    assert_eq!(run.worn(), ["moss/moss-square"; 2]);
+    assert_eq!(run.theme(FULL).colour(Tint::Arrow).0[..3], green);
+
+    // What a mistake looks like.
+    let theme = "moss/moss/theme.toml";
+    let good = files.iter().rfind(|(name, _)| name == theme).unwrap().1.clone();
+    here.write(theme, good.replace("\"#2f9e5b\"", "\"2f9e5b\""));
+    let (_, said) = run.go();
+    assert!(said.len() == 1 && guide.contains(&format!("> {}", said[0])), "{said:?}");
+    here.write(theme, good);
+    run.says(&["right again"]);
+
+    run.wanted.zip = (1, Name::new("moss"));
+    run.says(&["themes/moss-1.0.zip is there now"]);
+}
+
+/// As Notepad and PowerShell write them.
+#[test]
+fn a_text_can_begin_with_a_mark() {
+    let here = Here::new("mark");
+    here.write("a/package.toml", format!("\u{feff}{}", about("a", "1").replace('\n', "\r\n")));
+    here.write("a/moon/minimap/theme.toml", "\u{feff}[sizes]\r\nnorth = 40\r\n");
+    here.write("a/moon/theme.toml", "\u{feff}# x\r\n[sizes]\r\ndots = 12\r\n");
+    let mut run = here.wearing("a/moon", OURS);
+    run.says(&[]);
+    assert_eq!((run.theme(MINI).sizes.north, run.theme(MINI).sizes.dots), (40.0, 12.0));
+    let wide: Vec<u8> = "\u{feff}[sizes]\r\n".encode_utf16().flat_map(|c| c.to_le_bytes()).collect();
+    here.write("a/moon/theme.toml", wide);
+    run.says(&["theme.toml, line 1: This line cannot be read"]);
 }

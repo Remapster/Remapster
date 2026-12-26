@@ -334,7 +334,7 @@ mod tests {
             assert!(key.starts_with(&format!("{PACK}/")) && kind(key).is_some(), "{key}");
             if key.ends_with(".png") {
                 assert!(marker::read(bytes).is_ok() && bytes.len() <= marker::LIMIT, "{key}");
-                let svg = format!("{}.svg", &key[..key.len() - 4]);
+                let svg = key.replace(".png", ".svg");
                 assert!(OURS.iter().all(|(other, _)| *other != svg), "{key} is there twice");
             } else {
                 assert!(check(key, bytes).is_ok(), "{key}: {:?}", check(key, bytes));

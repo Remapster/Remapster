@@ -383,7 +383,7 @@ mod tests {
 
     #[test]
     fn what_the_view_shows_always_has_a_place_and_the_oldest_goes_first() {
-        // The largest view a skin allows, at the sharpest, all over the map.
+        // The largest view a theme allows, at the sharpest, all over the map.
         for (screen, reach) in [([1920.0, 1080.0], 425.0), ([640.0, 480.0], 189.0), ([3840.0, 2160.0], 849.0)] {
             let mut t = Tiles::default();
             let all = Reach::Box(screen.map(|s| s / 2.0));
@@ -473,7 +473,7 @@ mod tests {
             t.resize(Reach::Round(minimap), Reach::Box(full));
             t.places.len()
         };
-        // The skin we ship, at 1080p and at 4K.
+        // The theme we ship, at 1080p and at 4K.
         assert_eq!((count(130.0, [883.0, 466.0]), count(260.0, [1766.0, 932.0])), (66, 158));
     }
 }

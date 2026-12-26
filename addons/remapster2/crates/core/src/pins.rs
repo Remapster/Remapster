@@ -132,7 +132,7 @@ impl Pin {
     }
 }
 
-/// A letter that the skin's fonts have: those of the western and the central European languages.
+/// A letter that our fonts have: those of the western and the central European languages.
 pub fn writable(c: char) -> bool {
     matches!(c, ' '..='~' | '\u{a1}'..='\u{ac}' | '\u{ae}'..='\u{17e}')
 }

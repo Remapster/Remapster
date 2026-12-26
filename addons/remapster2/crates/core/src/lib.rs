@@ -714,7 +714,7 @@ impl Core {
     fn about_themes(&self) -> String {
         let Some(files) = &self.files else { return String::new() };
         let now: Vec<_> = files.worn.iter().map(|(w, _)| format!("{}: {}", w.name(), self.name_of(w))).collect();
-        format!("Now {}. There can be: {}.", now.join(", "), listed(&files.packs))
+        format!("The themes now: {}. There can be: {}.", now.join(", "), listed(&files.packs))
     }
 
     /// What the theme of a widget is called.

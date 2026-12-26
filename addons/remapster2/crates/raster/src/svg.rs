@@ -18,6 +18,9 @@ const WEIGHT: usize = 16 << 20;
 const PICTURE: usize = 1 << 20;
 /// Those that a picture can have of <mask> and <clipPath> together. Each that uses the next takes a picture as large as the whole.
 const MASKS: usize = 16;
+/// How far beside the picture a shape may be, by the size of the picture. The numbers that tiny-skia counts with run over far out,
+/// and it can end the program then instead of telling us.
+const BESIDE: f32 = 10.0;
 /// The dashes of all its lines.
 const DASHES: f32 = 10_000.0;
 const XLINK: &str = "http://www.w3.org/1999/xlink";
@@ -64,6 +67,10 @@ pub fn check(svg: &[u8], css: &str, fonts: &FontdbResolver, colours: &[&str]) ->
         if ["marker", "pattern", "filter", "image"].contains(&name) {
             return says(line(node), format!("The map cannot draw a <{name}>. Use plain shapes instead of it."));
         }
+        if name == "text" {
+            let what = "The map cannot draw letters in a picture. Turn them into paths in your drawing program.";
+            return says(line(node), what.into());
+        }
         masks += usize::from(["mask", "clipPath"].contains(&name));
         if masks > MASKS {
             return says(line(node), format!("The picture has more than {MASKS} masks and clips. Use fewer of them."));
@@ -94,6 +101,9 @@ pub fn check(svg: &[u8], css: &str, fonts: &FontdbResolver, colours: &[&str]) ->
         Err(why) => return draws(why),
     };
     match parse(svg, css, fonts) {
+        Ok(tree) if !is_near(&tree) => {
+            says(1, "A shape or a line of this picture is much larger than the picture. Make it smaller.".into())
+        }
         Ok(tree) if dashes(&tree) > DASHES => {
             says(1, format!("The dashed lines of this picture have more than {DASHES} dashes. Make them longer."))
         }
@@ -114,6 +124,32 @@ fn address(text: &str) -> Option<&str> {
     let import = lower.find("@import").map(|at| &text[at..]);
     let mut links = lower.match_indices("url").filter_map(|(at, _)| text[at + 3..].trim_start().strip_prefix('('));
     links.find_map(|link| outside(link.split(')').next()?.trim().trim_matches(['"', '\'']))).or(import)
+}
+
+/// Whether nothing is far beside the picture, with the width of its lines.
+fn is_near(tree: &Tree) -> bool {
+    fn all(group: &Group, far: f32) -> bool {
+        group.children().iter().all(|node| match node {
+            Drawn::Group(group) => all(group, far),
+            Drawn::Text(text) => all(text.flattened(), far),
+            Drawn::Image(_) => true,
+            Drawn::Path(path) => {
+                // The handles of its curves too, which can be farther out than the curve.
+                let place = path.abs_transform();
+                let mut handles = path.data().points().to_vec();
+                place.map_points(&mut handles);
+                let near = |at: f32| at.abs() <= far;
+                handles.iter().all(|at| near(at.x) && near(at.y))
+                    && path
+                        .abs_stroke_bounding_box()
+                        .is_some_and(|b| near(b.left()) && near(b.top()) && near(b.right()) && near(b.bottom()))
+            }
+        })
+    }
+    let far = tree.size().width().max(tree.size().height()) * BESIDE;
+    all(tree.root(), far)
+        && tree.clip_paths().iter().all(|clip| all(clip.root(), far))
+        && tree.masks().iter().all(|mask| all(mask.root(), far))
 }
 
 /// How many dashes all lines have, or a few more.
@@ -298,7 +334,7 @@ mod tests {
         for body in [
             "<use href='#a'/><rect id='a' fill='url(#b)' width='9' height='9'/>",
             "<g style='fill: url( \"#b\" )'/><use x:href=' #a'/>",
-            "<g id='curl'/><text>an url</text>",
+            "<g id='curl'/><title>an url</title>",
         ] {
             assert!(checked(body).is_ok(), "{body}: {:?}", checked(body));
         }
@@ -330,9 +366,18 @@ mod tests {
         let shapes = |n: usize| format!("<rect id='r'/>{}", "<use href='#r'/>".repeat(n));
         assert!(checked(&shapes(1500)).is_ok());
         assert!(checked(&shapes(3000)).unwrap_err().contains("too many shapes"));
-        let line = |more: &str| format!("<path fill='none' stroke='#fff' d='M0 0H1000z' stroke-dasharray='{more}'/>");
+        let line = |more: &str| format!("<path fill='none' stroke='#fff' d='M0 0H600z' stroke-dasharray='{more}'/>");
         assert!(checked(&line("1 1")).is_ok());
         assert!(checked(&line("0.1 0.09")).unwrap_err().contains("10000 dashes"));
+        for far in [
+            "<path d='M0 0H1e9V9z'/>",
+            "<path stroke='#fff' stroke-width='1e20' d='M0 0H9'/>",
+            "<rect x='-900' width='9' height='9'/>",
+        ] {
+            assert!(checked(far).unwrap_err().contains("much larger"), "{far}");
+        }
+        assert!(checked("<rect x='-90' width='200' height='99'/>").is_ok());
+        assert!(checked("<text>A</text>").unwrap_err().contains("Turn them into paths"));
         let mask = |body: &str| format!("<mask id='m'>{body}</mask><path mask='url(#m)' d='M0 0h9v9z'/>");
         assert!(checked(&mask(&line("0.1 0.09"))).unwrap_err().contains("10000 dashes"));
         assert!(checked(&line("1e-30")).unwrap_err().contains("10000 dashes"));
