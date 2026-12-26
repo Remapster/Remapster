@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -258,7 +258,32 @@
    "new_remarks": [
     "decorator:geyser-ways"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-26",
+     "reviewed": {
+      "decor.svg": "965c86cf0d2408d4aad82ba2d9e73cbf7055d6be",
+      "drawing.svg": "5242c5d927bf82d39e4a1b2c0ac9cdf11d2372bf",
+      "labels.json": "f31112ceddc9e60c734ff434a2d5024718f17359",
+      "map.svg": "5334d1fa4103dac35e47f52db9a8695136645150"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "F-12/d2",
+       "severity": "low",
+       "category": "readability",
+       "title": "The one-way arrow's light border pales the ledge and walls"
+      }
+     ],
+     "remarks": {
+      "decorator:geyser-ways": "4c7617cf311c"
+     }
+    }
+   ],
    "redo": [
     "decorator",
     "compose"
@@ -266,7 +291,40 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-26",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:geyser-ways"
+    ],
+    "remarks": {
+     "decorator:geyser-ways": "4c7617cf311c"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "74e67966c791f36c674d441e85eaf0b63ad300ef",
+      "frame.json": "d41806631e6502c406bbfec0ce16b9957150db33",
+      "walkable.geojson": "4171f2f29ab0c454cc430d2299d1972b92466ee0"
+     },
+     "cartographer": {
+      "edges.geojson": "9340cab0468d06e3961c226c827cbc16883a05e9",
+      "features.geojson": "74e67966c791f36c674d441e85eaf0b63ad300ef",
+      "frame.json": "d41806631e6502c406bbfec0ce16b9957150db33",
+      "trim.json": "51099db50d4a6ba6237eeaf452338b0a6997e871",
+      "walkable.geojson": "4171f2f29ab0c454cc430d2299d1972b92466ee0"
+     },
+     "decorator": {
+      "decorator.feedback.json": "f79815b7c5ad7820b72ca4e10574d0adda0a9f5e",
+      "drawing.svg": "5242c5d927bf82d39e4a1b2c0ac9cdf11d2372bf",
+      "edges.geojson": "9340cab0468d06e3961c226c827cbc16883a05e9",
+      "features.geojson": "74e67966c791f36c674d441e85eaf0b63ad300ef",
+      "frame.json": "d41806631e6502c406bbfec0ce16b9957150db33",
+      "trim.json": "51099db50d4a6ba6237eeaf452338b0a6997e871",
+      "walkable.geojson": "4171f2f29ab0c454cc430d2299d1972b92466ee0"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -324,6 +382,16 @@
    "by": "coordinator",
    "at": "2026-12-26",
    "what": "loop 4 started: feedback changed since the last loop; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-26",
+   "what": "loop 4 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-26",
+   "what": "loop 4 completed: r0: no open medium+"
   }
  ]
 }
