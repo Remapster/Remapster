@@ -14,7 +14,7 @@ for owner `both`, an `.art` sublayer), moves the drawing's groups into it (table
   isobands in fields;
 - the darker edge of natural ground, the shadow at the foot of drops (SPEC 39, relief.py);
 - roads under the height tone, with a soft edge; the lines of what carries `data-unreached` at half their opacity; the
-  two fades of the open sea (SPEC 39), and the fill of holes (W-11);
+  two fades of the open sea (SPEC 39), and the fill of holes (W-11) and pits (W-12);
 - the token wobble on natural `rm-m-wall` lines in fields, and on every such line of an area-layout drawing;
 - the tapered ends of wall lines that end in the open (relief.open_ends), and what all lines need where they meet
   (`drawn_lines`, joints.py, SPEC 40);
@@ -2471,21 +2471,26 @@ def between(line, ink, least):
 HOLE_SHUT = 0.5           # map units (2 px): ends of a hole's outline this near each other are closed
 
 
+def hole_mark(el):
+    """'data-pit' or 'data-hole' (style guide W-12, W-11), whichever the line carries, None for neither. With both it is a pit."""
+    return next((m for m in ('data-pit', 'data-hole') if el.get(m) is not None), None)
+
+
 def hole_problems(drawing):
-    """What keeps a `data-hole` (style guide W-11) of the drawing from being filled as it should, a sentence each: an outline that is
-    not closed, whose fill ends in a straight line between its ends and leaves a gap, and a mark that fills nothing, on a group,
-    outside `walls` or on a line that is no wall."""
+    """What keeps a `data-hole` or `data-pit` (style guide W-11, W-12) of the drawing from being filled as it should, a sentence each:
+    an outline that is not closed, whose fill ends in a straight line between its ends and leaves a gap, and a mark that fills nothing,
+    on a group, outside `walls` or on a line that is no wall."""
     out, walls = [], {id(el): lns for el, lns in drawing.lines('walls')}
     for el in drawing.root.iter():
-        if not isinstance(el.tag, str) or el.get('data-hole') is None:
+        if not isinstance(el.tag, str) or (mark := hole_mark(el)) is None:
             continue
-        name = f'{el.get("id") or "a line without an id"} has data-hole'
+        name = f'{el.get("id") or "a line without an id"} has {mark}'
         if etree.QName(el).localname not in SR.SHAPES:
             out.append(f'{name} but is a group, so nothing is filled: mark each outline itself')
         elif id(el) not in walls:
             out.append(f'{name} but is not in the layer walls, so nothing is filled')
         elif not {'rm-m-wall', 'rm-m-wall_built'} & set(cls_of(el)):
-            out.append(f'{name} but is no wall ({" ".join(cls_of(el)) or "no class"}), so nothing is filled: W-11 wants rm-s-wall or rm-s-wall_built')
+            out.append(f'{name} but is no wall ({" ".join(cls_of(el)) or "no class"}), so nothing is filled: {'W-12' if mark == 'data-pit' else 'W-11'} wants rm-s-wall or rm-s-wall_built')
         else:
             for a, b in ((ln.coords[0], ln.coords[-1]) for ln in walls[id(el)] if ln.length):
                 if (apart := math.dist(a, b)) > HOLE_SHUT:
@@ -2495,26 +2500,32 @@ def hole_problems(drawing):
 
 
 def place_holes(root, drawing, lines, tokens):
-    """The inside of every hole or pit, a line with `data-hole` (style guide W-11), in the colour of a ledge's shadow at full strength:
-    the floor's own colour in `terrain.gen.holes` and the shadow over it in `shading.gen.holes`, which hide the darker edge and the height
-    tones there. Both go to the middle of the outline as it is drawn, uneven as that is, so no gap shows. How many."""
+    """The inside of every hole people can drop through (`data-hole`, style guide W-11) and of every pit nobody can enter (`data-pit`,
+    W-12): the floor's own colour in `terrain.gen.holes` and over it the hole's shade, multiplied, in `shading.gen.holes`, or the pit's
+    fill, which hide the darker edge and the height tones there. Both go to the middle of the outline as it is drawn, uneven as that is,
+    so no gap shows. An outline inside another of the same line is an island, such as the platform in a lift's shaft, and stays free.
+    (How many holes, how many pits)."""
     field, built = shows(drawing, 'rm-f-floor_field'), shows(drawing, 'rm-f-floor_built')
-    n = 0
+    n = {'data-hole': 0, 'data-pit': 0}
     for el, lns in drawing.lines('walls'):
-        if el.get('data-hole') is None:
+        if (mark := hole_mark(el)) is None:
             continue
         rings = [Polygon(g.coords) for key, ln in lines.items() if key[0] == id(el) and len((g := ln.geom()).coords) > 3]
-        inside = shapely.union_all([shapely.make_valid(p) for p in rings])
+        inside = functools.reduce(shapely.symmetric_difference, [shapely.make_valid(p) for p in rings], Polygon())
         if inside.is_empty:
             continue
         rim = inside.buffer(LINE_NEAR * 2)
         cls = 'rm-f-floor_built' if rim.intersection(built).area > rim.intersection(field).area else 'rm-f-floor_field'
-        name, d = quoteattr(f'{el.get("id")}.hole'), D.poly_d(inside)
-        by_id(root, 'terrain.gen.holes').extend(fragment(f'<path id={name[:-1]}.ground{name[-1]} class="{cls}" fill-rule="evenodd" d="{d}"/>'))
-        by_id(root, 'shading.gen.holes').extend(fragment(
-            f'<path id={name} fill="{colour_of(tokens, tokens["shading"]["drops"]["colour"])}" fill-rule="evenodd" d="{d}"/>'))
-        n += 1
-    return n
+        d, ground, shade = f'fill-rule="evenodd" d="{D.poly_d(inside)}"', by_id(root, 'terrain.gen.holes'), by_id(root, 'shading.gen.holes')
+        name = lambda end: quoteattr(f'{el.get("id")}.{mark[5:]}{end}')
+        ground.extend(fragment(f'<path id={name(".ground")} class="{cls}" {d}/>'))
+        if mark == 'data-pit':                    # the shading is multiplied over the ground: white there leaves the fill as it is
+            ground.extend(fragment(f'<path id={name("")} class="rm-f-pit" {d}/>'))
+            shade.extend(fragment(f'<path id={name(".clear")} fill="#ffffff" {d}/>'))
+        else:
+            shade.extend(fragment(f'<path id={name("")} fill="{colour_of(tokens, tokens["shading"]["hole"]["colour"])}" {d}/>'))
+        n[mark] += 1
+    return n['data-hole'], n['data-pit']
 
 
 def fit_dashes(root, tokens, water=None):
@@ -3060,7 +3071,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     unreached = fade_unreached(root, tokens)
     roads = place_roads(root, tokens, frame['params']['theme_kind'] == 'field')
     dashed = fit_dashes(root, tokens, water_of(decor))
-    holes, bad_holes = place_holes(root, drawing, lines, tokens), hole_problems(drawing)
+    (holes, pits), bad_holes = place_holes(root, drawing, lines, tokens), hole_problems(drawing)
     if grey['edge']:
         add('terrain.gen.edge', '<rect id="ground.edge" class="rm-f-floor_edge" x="0" y="0" width="512" height="512" '
             'mask="url(#rm-edge)" clip-path="url(#rm-clip-natural)"/>')
@@ -3163,7 +3174,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
             'height_range': [round(heights.lo, 2), round(heights.hi, 2)], 'main_floor': round(heights.main, 2),
             'tone_points': {k: round(v, 2) for k, v in heights.points.items()}, 'tone_set': sorted(drawing.tone[0]),
             'tone_notes': heights.notes, 'tone_from_upper_px': upper_px, 'heights_taken_out_px': heights.bared,
-            'ways': len(way_fade), 'ways_covered': sum(exits_covered), 'dashed': dashed, 'holes': holes, 'hole_problems': bad_holes, 'thin_under': under, 'treads_indoors': indoors, 'drawn_through': through, 'trees': len(trees), 'standing': standing, 'hand_arrows': arrows, 'roads': roads, 'halos': halos, 'labels_on_tint': len(tinted), 'unreached': unreached, 'sea': sea is not None, 'coast': len(coast), 'land_edges': len(land), 'ended_at_grid': cut, 'treads_added': treads, 'rooms_under_gold': under_gold, 'room_floors': len(rooms), 'tapered_ends': sum(sum(v) for v in tapers.values()),
+            'ways': len(way_fade), 'ways_covered': sum(exits_covered), 'dashed': dashed, 'holes': holes, 'pits': pits, 'hole_problems': bad_holes, 'thin_under': under, 'treads_indoors': indoors, 'drawn_through': through, 'trees': len(trees), 'standing': standing, 'hand_arrows': arrows, 'roads': roads, 'halos': halos, 'labels_on_tint': len(tinted), 'unreached': unreached, 'sea': sea is not None, 'coast': len(coast), 'land_edges': len(land), 'ended_at_grid': cut, 'treads_added': treads, 'rooms_under_gold': under_gold, 'room_floors': len(rooms), 'tapered_ends': sum(sum(v) for v in tapers.values()),
             'ground_edge': bool(grey['edge']), 'drop_shadow': bool(grey['drops'])}
     bundle.write_json(info, 'compose', 'preview.json' if preview else 'compose.json')
     if final:

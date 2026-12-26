@@ -57,6 +57,7 @@ Measured colours are the median of a box of the art; ink colours are the median 
 | floor_field | `#eac883` | | Spalose, 2026-12-23, after Rolanberry Fields; Valkurm Dunes measured `#f0d396` |
 | floor_edge | `#e3bd73` | | the same, at the wall |
 | road | `#f5e1b1` | | roads in the open (Spalose, 2026-12-23: brighter than laid floor) |
+| pit | `#926332` at 0.8 | `#a57b49` | the pits of our Korroloka Tunnel (Spalose, 2026-12-26) |
 | edge_glow | `#926332` at 0.8 | `#a47944` at the wall | Beaucedine Glacier, Bibiki Bay. No longer offered |
 | ink | `#432206` | | Oztroja walls (Valkurm coast: `#4e2209`) |
 | ink_deco | `#7e522e` | | Mount Yuhtunga outlines |

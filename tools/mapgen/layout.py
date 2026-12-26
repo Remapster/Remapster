@@ -379,8 +379,8 @@ def _piece_from_px(piece, doc, wrong):
 
 # ---- writing ---------------------------------------------------------------------------------------------------------
 
-# No role draws with them (style guide): compose's, the stencils', and two that only older decor has.
-SHADES = ('floor_edge', 'mountain_wash', 'edge_glow', 'water_city')
+# No role draws with them (style guide): compose's two, the stencils', and two that only older decor has.
+SHADES = ('floor_edge', 'pit', 'mountain_wash', 'edge_glow', 'water_city')
 
 
 def role_css(css, had=''):

@@ -74,7 +74,7 @@ Put each thing in the group of its area and name its drawing layer: `water`, `st
 - **Gold buildings** (R-06): draw each building the game map fills with gold as that shape, traced from the game map, round ends and inner lines included, also where it lies over a room, a street wall or floor. Where its edge runs along a street wall, lay it on that wall. Draw no stairs or counters in it; compose leaves out the room under it.
 - **Woods** (L-07): draw the outline of each wood the game map shows, a closed `rm-s-wood` with `data-tree="canopy"`, `tree`, `conifer` or `palm`, on `decorations`. compose fills it with small, crowded trees, clear of all that is drawn. Trees on the floor, and those that stand alone, up to about five together, are stencils.
 - **Stairs** (F-08) are yours: the cartographer leaves plain floor. Look where the height map changes across floor with no wall between; lines across the climb in the texture mean stairs, none mean a ramp. Draw one `rm-s-stair` line per tread on `stairs`, 4 to 6 px apart, from side to side, square to the climb, fanned where the flight bends. Leave out what lies under a bridge, and a flight wholly inside a room or building.
-- A one-way drop at a ledge or cliff (E-09) gets the stencil `rm-one-way`, its anchor on the edge, turned with `transform="rotate(DEGREES X Y)"`. A hole or pit gets no arrow, and no fill or edge from you: compose fills it (W-11).
+- A one-way drop at a ledge or cliff (E-09) gets the stencil `rm-one-way`, its anchor on the edge, turned with `transform="rotate(DEGREES X Y)"`. A hole or pit gets no arrow, and no fill or edge from you: compose fills it (W-11, W-12).
 - compose leaves out a door symbol and whatever is on a `doors` drawing layer, and your next round names each.
 
 ## The labels
