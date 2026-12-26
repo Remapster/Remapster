@@ -1,0 +1,173 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-26",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f8fe835a15a39d53042f22ed3b7b6c9edea089e8",
+    "features.geojson": "65d7ec3e62823147faaa842e62014bfa36da5134",
+    "frame.json": "5bd01cd193d34be43140befb10487705a7042e8b",
+    "trim.json": "cdb036207ac76bd10f1ba88b49dfbcc7dd6bacda",
+    "walkable.geojson": "900937373834de7907dd00721b6586105e74e43b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lily-pool",
+   "text": "The game map does not draw this pool; it is drawn because the way north ends at it and it is the sight of the zone. The closed line wall-tdf0a6 is its shore: fill it with water right up to the line. It needs the great tree in the middle, at about (992, 826), to make sense. Boulders stand in the water at about (1030, 784), (1044, 848) and (938, 839); the shore line runs on behind the first two. Nobody gets down there, so it has no floor.",
+   "applies_to": {
+    "box": [
+     928,
+     764,
+     1056,
+     900
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "pool-lip",
+   "text": "The line across the end of the way north is meant: the ground drops there about 12 yalms to the pool. Between x 968 and 1015 the shore line is drawn up to this lip, up to about 10 px south of the water's real edge, so that lip and shore are one line instead of two close together.",
+   "applies_to": {
+    "box": [
+     966,
+     878,
+     1016,
+     902
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "door-7t0",
+   "text": "svgq doors reports _7t0 as walled through. It is a box of 140 by 110 yalm over the whole pool, not a door in a wall, so nothing is opened for it. The brief's floor behind it is the grass bank on the glade's east side, drawn as part of the glade and not as a room.",
+   "applies_to": {
+    "box": [
+     904,
+     740,
+     1080,
+     964
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "glade-edge",
+   "text": "The edge follows the outer edge of the bank in the pictures, as the game map does, with its points in the west, south and east. The bank inside it climbs steeply; the drops measured there are its folds and have no line. In the south-west the traced line was moved out to the foot of the rock.",
+   "applies_to": {
+    "box": [
+     924,
+     960,
+     1062,
+     1090
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "boulders",
+   "text": "Three low mossy boulders, up to 4 yalms high. The data counts them as walkable, so they are floor with a faint arch to the north (H-03) and no closed line. The rim is 1.2 to 1.8 yalms steep in places. If the decorator draws rocks there, the arches can go.",
+   "applies_to": {
+    "box": [
+     954,
+     980,
+     1028,
+     1058
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "glade-trees",
+   "text": "Nine trees stand in the glade, their trunks at about (985, 988), (1021, 991), (1007, 1001), (963, 1007), (957, 1024), (995, 1029), (1024, 1032), (982, 1049) and (999, 1053), and a stump at (979, 997). They have no line, as each trunk is under 9 square yalms. The dark stream across the glade is walked through, and is plain floor here. The game map draws woods round the glade on both sides.",
+   "applies_to": {
+    "box": [
+     924,
+     960,
+     1060,
+     1088
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "way-to-kamihr",
+   "text": "The way past the exit is drawn to about x 1110, as far as the game map draws it. compose dashes its sides, as rock lies over it; the game map draws them solid.",
+   "applies_to": {
+    "box": [
+     1044,
+     1120,
+     1114,
+     1158
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-26"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f8fe835a15a39d53042f22ed3b7b6c9edea089e8",
+    "features.geojson": "65d7ec3e62823147faaa842e62014bfa36da5134",
+    "frame.json": "5bd01cd193d34be43140befb10487705a7042e8b",
+    "trim.json": "cdb036207ac76bd10f1ba88b49dfbcc7dd6bacda",
+    "walkable.geojson": "900937373834de7907dd00721b6586105e74e43b"
+   },
+   "outputs": {
+    "drawing.svg": "e0b454646baa4bc0c84538a3582fe0e1aca08695"
+   }
+  }
+ ]
+}
