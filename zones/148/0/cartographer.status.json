@@ -19,12 +19,29 @@
    "by": "coordinator",
    "at": "2026-12-26",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-26",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "e320528e86d9e63ebca25db97e69bf303dfc4448",
+    "features.geojson": "aea183fbef323cac8fc4000acd5edef41586b142",
+    "frame.json": "0b1d781001f5f74d56b11e0bcad590522539ff09",
+    "trim.json": "bdaac73009e66de6f1d01f559fd8e348300e328b",
+    "walkable.geojson": "755165e382b7a5354e48e5691adbef17d8868fc9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "two-halves",
-   "text": "The map is two separate halves, west (exit z444) and east. In the east the pond cuts the north-east hall in two, so exits z442 and z440 are not joined on foot. That is how the game's data has it.",
+   "text": "The map is two separate halves, west (exit z444) and east. In the east the pond cuts the north-east hall in two, so exits z442 and z440 are not joined on foot. That is how the game's data has it. Two ledges also cross the tunnels beside the hall (see ledges-one-way).",
    "applies_to": {
     "box": [
      1176,
@@ -222,6 +239,26 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-26"
+  },
+  {
+   "id": "ledges-one-way",
+   "text": "Two ledges run across a whole tunnel, from wall to wall. ledge-t89063 at y 877: the hall is the higher side, the tunnel to exit z442 is 1.3 to 1.7 yalm lower. ledge-12 from (1242, 870) to (1251, 865): the tunnel to door _441 is the higher side, the hall is 1.3 yalm lower. The way is cut there only for people coming from the lower side. At the sides (x 1179 to 1180, and x 1249) the rise is split into two steps of 0.6 to 1.1 yalm within about 0.6 yalm, which may be why the walkable data runs on across both. It is steep rock all the way across, with no ramp, but whether nobody can climb it at the sides is not proven.",
+   "applies_to": {
+    "box": [
+     1176,
+     796,
+     1256,
+     900
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-26"
   }
  ],
  "pending": [
@@ -238,6 +275,21 @@
    },
    "outputs": {
     "drawing.svg": "f08faf2bfbe29af6595f6c9aff25c319e26b3d3e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "e320528e86d9e63ebca25db97e69bf303dfc4448",
+    "features.geojson": "aea183fbef323cac8fc4000acd5edef41586b142",
+    "frame.json": "0b1d781001f5f74d56b11e0bcad590522539ff09",
+    "trim.json": "bdaac73009e66de6f1d01f559fd8e348300e328b",
+    "walkable.geojson": "755165e382b7a5354e48e5691adbef17d8868fc9"
+   },
+   "outputs": {
+    "drawing.svg": "63f82f390fe94da112685b97e4d0b872f53d57b2"
    }
   }
  ]
