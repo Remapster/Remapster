@@ -1,0 +1,148 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-24",
+   "what": "extract cover passed (cavern 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "c865e14221bb0c148e41a31cf4c20344e8e3b0bb",
+    "frame.json": "3f694bfdfe2f01b93fbccc3be5578d1432444fea",
+    "walkable.geojson": "46848373535aa6487eda2a347c3319edff55bc7b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "tunnel-under-bridge",
+   "text": "Two ways cross here, one above the other: the tunnel to the chamber (floor about 4 yalms) runs over the lower north-south tunnel (floor about -4). The trim keeps the upper floor, so the lower floor is hidden from about y 357.6 to 362.4. It runs straight on below, about x 166.4 to 169.7. Draw it as the style guide says in F-07: the upper way solid, the lower walls dashed under it. The traced lines of the lower tunnel run through the upper way near x 166.5 and 169.5: they belong to the lower tunnel and must not close the upper way.",
+   "applies_to": {
+    "box": [
+     165,
+     357,
+     171,
+     363
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "hole-to-lower-tunnel",
+   "text": "The round spot in the upper floor, about 3.5 yalms wide, is a hole, not a rock: through it one sees the lower tunnel 7 to 8 yalms down. The walkable floor is open there too. It looks like a way down that works one way only (E-09); this is read from the models, not tried in the game. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     166.5,
+     358.5,
+     169.5,
+     361.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "lower-tunnel-is-floor",
+   "text": "The lower tunnel, with its arms to the west (y about 344) and to the east (y about 376), is in no level of the walkable floor: the data counts it as floor no path reaches. The game map draws it, and both arms end at passages to map 191/1. Draw it as floor, open at both ends. I would not lighten its lines as for a closed-off part (F-03), since the passages lead into it. The cover does not count it in its share.",
+   "applies_to": {
+    "box": [
+     159,
+     341,
+     177,
+     379
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "chamber-line-gap",
+   "text": "The wall lines miss the north-east arc of the round chamber, from about (152.8, 353.5) to (159, 358.7). The wall is there: the picture shows it, and it mirrors the south-east arc. The chamber opens to the east only, into the small room before the door.",
+   "applies_to": {
+    "box": [
+     152,
+     352,
+     160,
+     359
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "chamber-device",
+   "text": "The grey shape in the middle of the chamber is a large machine of stone (mesh dupricater), about 4 by 4 map units, with a basin on its east side. People walk round it. The trim cuts off its top. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     149.5,
+     357.5,
+     154.2,
+     362.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "door-to-chamber",
+   "text": "A door stands between the tunnel and the small room before the chamber, at x about 165.4. The roof cut removes its upper part. It is an opening in the wall.",
+   "applies_to": {
+    "box": [
+     165,
+     357.8,
+     166,
+     362.2
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "c865e14221bb0c148e41a31cf4c20344e8e3b0bb",
+    "frame.json": "3f694bfdfe2f01b93fbccc3be5578d1432444fea",
+    "walkable.geojson": "46848373535aa6487eda2a347c3319edff55bc7b"
+   },
+   "outputs": {
+    "trim.json": "57cec6bd9f39efd99e27f3139607bbe90f774642"
+   }
+  }
+ ]
+}

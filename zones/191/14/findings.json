@@ -1,0 +1,97 @@
+{
+ "format": "remapster-findings/2",
+ "map": "191/14",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-24T19:38Z",
+   "reviewed": {
+    "decor.svg": "aafd1313ed10d7c37778d508313441113825fd23",
+    "drawing.svg": "dcc024769b1fef3fe900650743a46bb13f1fa93f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "fa9990e8717e26677fc02110a506c662ea105b15"
+   },
+   "coverage": {
+    "E-11": "Chamber, small room, crossing and north arm are right. The upper way is solid, the lower walls dashed under it. Door _5b0 is open. Door _5b1 is a small box at the machine's basin, not a doorway, so it needs no opening. The six drops beside walked floor are the machine's own sides, and its outline stands for them. The ring at the crossing is a hole about 8 yalm deep, seen in the heights and in 3D; it has no one-way arrow, see the report. The ground is paved and the walls are brick, so straight walls fit.",
+    "F-11": "The upper tunnel runs straight east to its passage, open and fading out; its fall is a slope without treads, so no stairs.",
+    "E-12": "The lower tunnel and its south corner fit the floor in the texture. The drops listed here are fallen blocks, rightly left out as clutter.",
+    "F-12": "The south arm runs to its passage, open and fading out; the rest is bare paper."
+   },
+   "summary": "A small, clear map: a round chamber with its machine, the upper tunnel running east, and the lower tunnel crossing under it. All three passages to map 191/1 are open, and walls, floors and the crossing agree with the heights, the texture and the game map. No findings."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-24T19:55Z",
+   "reviewed": {
+    "decor.svg": "6c8af3426641160354edc1259728f86c7b7cfc08",
+    "drawing.svg": "dcc024769b1fef3fe900650743a46bb13f1fa93f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "08cba5ec1cb2fb4bc08b708932345cb938e1722b"
+   },
+   "coverage": {
+    "E-11": "The new arrow hole-drop starts on the upper tunnel east of the hole, crosses its rim and ends on the lower tunnel's floor, clear of both walls. The ring, the dashed walls and the crossing still read. Door _5b0 is open; _5b1 is a small box at the machine's basin, not a doorway. The six drops beside walked floor are the machine's own sides.",
+    "F-11": "Unchanged: the upper tunnel runs straight east to its passage, open and fading out.",
+    "E-12": "Unchanged: the lower tunnel and its south corner fit the floor; the drops listed here are fallen blocks, rightly left out.",
+    "F-12": "Unchanged: the south arm runs to its passage, open and fading out."
+   },
+   "summary": "A small, clear map: a round chamber with its machine, the upper tunnel running east, and the lower tunnel crossing under it. A small red arrow now shows that the hole at the crossing drops into the lower tunnel. Nothing else changed, and there are no new findings."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "One rm-one-way now crosses the south-east edge of the hole: tail on the upper tunnel's floor east of it, head on the lower tunnel just south of the crossing. It is drawn at 23 % of the stencil's size, about 22 px long, to fit tunnels 13 px wide, and mirrored so that it bows round the hole. The head points south only because the lower tunnel shows there; one lands right under the hole and can go either way. The ring and the walls are unchanged.",
+     "changed": [
+      "hole-drop"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "One red arrow, hole-drop, now crosses the south-east rim of the hole. Its tail is on the upper tunnel's floor east of the hole, its head on the lower tunnel's floor just south of the crossing, clear of the walls. It is far smaller than the stencil's own size, as the finding asked, and still reads at zoom 4. The ring and the walls are as they were."
+    }
+   ],
+   "role": "decorator",
+   "cell": "E-11",
+   "box": [
+    664,
+    1433,
+    680,
+    1447
+   ],
+   "ids": [
+    "ledge-1"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "Nothing shows that the hole drops into the lower tunnel",
+   "text": "ledge-1 is a hole in the floor of the upper tunnel. The height map has about 4 at its rim and -3.4 to -4 inside it, the floor of the lower tunnel; mg view at (684, 1440), yaw 270, shows it open. It is the only link on this map between the upper tunnel and the lower one, which leads to the two stairs and one-way drops of 191/1 (one-way.west, one-way.south-west). Drawn as a small ring it reads as a post, and a player does not see how the two tunnels join. E-09 asks for the red arrow at a one-way drop, as on 191/1. Right: one rm-one-way across the edge of the hole, tail on the upper tunnel's floor east of it, head on the lower tunnel, small enough to stay readable in tunnels 13 px wide. The ring and the walls stay as they are.",
+   "status": "fixed"
+  }
+ ]
+}

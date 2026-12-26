@@ -1,0 +1,397 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-24",
+     "reviewed": {
+      "decor.svg": "aeab9991eb28db39a4f1be33220399e67f900095",
+      "drawing.svg": "d53a9353d6b12dbc1d90cf28ae0ef49930d45f67",
+      "labels.json": "acb608f4c53372916b2d3e8eaaad523d55ccc7d6",
+      "map.svg": "6c417cfed68e2472e07151e2455f92700b659754"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "J-3/c4",
+       "severity": "high",
+       "category": "missing",
+       "title": "No line at the 3 yalm drops at five chamber mouths"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "E-10/b3",
+       "severity": "medium",
+       "category": "missing",
+       "title": "No one-way arrow at the two drops without a geyser"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-24",
+     "reviewed": {
+      "decor.svg": "085b081c144a55766f293349bf99d4ad298626a6",
+      "drawing.svg": "5242c5d927bf82d39e4a1b2c0ac9cdf11d2372bf",
+      "labels.json": "acb608f4c53372916b2d3e8eaaad523d55ccc7d6",
+      "map.svg": "807ac24be6aac184acc4d5bf9c8c0e0cb2927e59"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "F-12/d2",
+       "severity": "low",
+       "category": "readability",
+       "title": "The one-way arrow's light border pales the ledge and walls"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-24",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "74e67966c791f36c674d441e85eaf0b63ad300ef",
+      "frame.json": "d41806631e6502c406bbfec0ce16b9957150db33",
+      "walkable.geojson": "4171f2f29ab0c454cc430d2299d1972b92466ee0"
+     },
+     "cartographer": {
+      "edges.geojson": "9340cab0468d06e3961c226c827cbc16883a05e9",
+      "features.geojson": "74e67966c791f36c674d441e85eaf0b63ad300ef",
+      "frame.json": "d41806631e6502c406bbfec0ce16b9957150db33",
+      "trim.json": "51099db50d4a6ba6237eeaf452338b0a6997e871",
+      "walkable.geojson": "4171f2f29ab0c454cc430d2299d1972b92466ee0"
+     },
+     "decorator": {
+      "drawing.svg": "5242c5d927bf82d39e4a1b2c0ac9cdf11d2372bf",
+      "edges.geojson": "9340cab0468d06e3961c226c827cbc16883a05e9",
+      "features.geojson": "74e67966c791f36c674d441e85eaf0b63ad300ef",
+      "frame.json": "d41806631e6502c406bbfec0ce16b9957150db33",
+      "trim.json": "51099db50d4a6ba6237eeaf452338b0a6997e871",
+      "walkable.geojson": "4171f2f29ab0c454cc430d2299d1972b92466ee0"
+     }
+    }
+   }
+  },
+  {
+   "loop": 2,
+   "by": "zone-reviewer",
+   "at": "2026-12-24",
+   "why": "zone review r0",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-24",
+     "reviewed": {
+      "decor.svg": "03963d5a86702bc095489388949659efa7b4d103",
+      "drawing.svg": "5242c5d927bf82d39e4a1b2c0ac9cdf11d2372bf",
+      "labels.json": "acb608f4c53372916b2d3e8eaaad523d55ccc7d6",
+      "map.svg": "46f982bf2021afd9707ad37f3e056e38888ccabb"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "F-12/d2",
+       "severity": "low",
+       "category": "readability",
+       "title": "The one-way arrow's light border pales the ledge and walls"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "reviews": 1,
+   "zone": [
+    1,
+    0
+   ],
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-24",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "74e67966c791f36c674d441e85eaf0b63ad300ef",
+      "frame.json": "d41806631e6502c406bbfec0ce16b9957150db33",
+      "walkable.geojson": "4171f2f29ab0c454cc430d2299d1972b92466ee0"
+     },
+     "cartographer": {
+      "edges.geojson": "9340cab0468d06e3961c226c827cbc16883a05e9",
+      "features.geojson": "74e67966c791f36c674d441e85eaf0b63ad300ef",
+      "frame.json": "d41806631e6502c406bbfec0ce16b9957150db33",
+      "trim.json": "51099db50d4a6ba6237eeaf452338b0a6997e871",
+      "walkable.geojson": "4171f2f29ab0c454cc430d2299d1972b92466ee0"
+     },
+     "decorator": {
+      "drawing.svg": "5242c5d927bf82d39e4a1b2c0ac9cdf11d2372bf",
+      "edges.geojson": "9340cab0468d06e3961c226c827cbc16883a05e9",
+      "features.geojson": "74e67966c791f36c674d441e85eaf0b63ad300ef",
+      "frame.json": "d41806631e6502c406bbfec0ce16b9957150db33",
+      "trim.json": "51099db50d4a6ba6237eeaf452338b0a6997e871",
+      "walkable.geojson": "4171f2f29ab0c454cc430d2299d1972b92466ee0"
+     }
+    }
+   }
+  },
+  {
+   "loop": 3,
+   "by": "Akaden",
+   "at": "2026-12-24",
+   "why": "Akaden: the geysers carry players up, so the three one-way arrows there are wrong",
+   "new_remarks": [
+    "decorator:geyser-ways"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-24",
+     "reviewed": {
+      "decor.svg": "085b081c144a55766f293349bf99d4ad298626a6",
+      "drawing.svg": "5242c5d927bf82d39e4a1b2c0ac9cdf11d2372bf",
+      "labels.json": "f31112ceddc9e60c734ff434a2d5024718f17359",
+      "map.svg": "807ac24be6aac184acc4d5bf9c8c0e0cb2927e59"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "F-12/d2",
+       "severity": "low",
+       "category": "readability",
+       "title": "The one-way arrow's light border pales the ledge and walls"
+      }
+     ],
+     "remarks": {
+      "decorator:geyser-ways": "2a2e2f938167"
+     }
+    }
+   ],
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-24",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:geyser-ways"
+    ],
+    "remarks": {
+     "decorator:geyser-ways": "2a2e2f938167"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "74e67966c791f36c674d441e85eaf0b63ad300ef",
+      "frame.json": "d41806631e6502c406bbfec0ce16b9957150db33",
+      "walkable.geojson": "4171f2f29ab0c454cc430d2299d1972b92466ee0"
+     },
+     "cartographer": {
+      "edges.geojson": "9340cab0468d06e3961c226c827cbc16883a05e9",
+      "features.geojson": "74e67966c791f36c674d441e85eaf0b63ad300ef",
+      "frame.json": "d41806631e6502c406bbfec0ce16b9957150db33",
+      "trim.json": "51099db50d4a6ba6237eeaf452338b0a6997e871",
+      "walkable.geojson": "4171f2f29ab0c454cc430d2299d1972b92466ee0"
+     },
+     "decorator": {
+      "decorator.feedback.json": "73ca3c2560f7a021a2dee7df224f2ebfcde86fff",
+      "drawing.svg": "5242c5d927bf82d39e4a1b2c0ac9cdf11d2372bf",
+      "edges.geojson": "9340cab0468d06e3961c226c827cbc16883a05e9",
+      "features.geojson": "74e67966c791f36c674d441e85eaf0b63ad300ef",
+      "frame.json": "d41806631e6502c406bbfec0ce16b9957150db33",
+      "trim.json": "51099db50d4a6ba6237eeaf452338b0a6997e871",
+      "walkable.geojson": "4171f2f29ab0c454cc430d2299d1972b92466ee0"
+     }
+    }
+   }
+  },
+  {
+   "loop": 4,
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "why": "feedback changed since the last loop",
+   "new_remarks": [
+    "decorator:geyser-ways"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-26",
+     "reviewed": {
+      "decor.svg": "965c86cf0d2408d4aad82ba2d9e73cbf7055d6be",
+      "drawing.svg": "5242c5d927bf82d39e4a1b2c0ac9cdf11d2372bf",
+      "labels.json": "f31112ceddc9e60c734ff434a2d5024718f17359",
+      "map.svg": "5334d1fa4103dac35e47f52db9a8695136645150"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "F-12/d2",
+       "severity": "low",
+       "category": "readability",
+       "title": "The one-way arrow's light border pales the ledge and walls"
+      }
+     ],
+     "remarks": {
+      "decorator:geyser-ways": "4c7617cf311c"
+     }
+    }
+   ],
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-26",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:geyser-ways"
+    ],
+    "remarks": {
+     "decorator:geyser-ways": "4c7617cf311c"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "74e67966c791f36c674d441e85eaf0b63ad300ef",
+      "frame.json": "d41806631e6502c406bbfec0ce16b9957150db33",
+      "walkable.geojson": "4171f2f29ab0c454cc430d2299d1972b92466ee0"
+     },
+     "cartographer": {
+      "edges.geojson": "9340cab0468d06e3961c226c827cbc16883a05e9",
+      "features.geojson": "74e67966c791f36c674d441e85eaf0b63ad300ef",
+      "frame.json": "d41806631e6502c406bbfec0ce16b9957150db33",
+      "trim.json": "51099db50d4a6ba6237eeaf452338b0a6997e871",
+      "walkable.geojson": "4171f2f29ab0c454cc430d2299d1972b92466ee0"
+     },
+     "decorator": {
+      "decorator.feedback.json": "f79815b7c5ad7820b72ca4e10574d0adda0a9f5e",
+      "drawing.svg": "5242c5d927bf82d39e4a1b2c0ac9cdf11d2372bf",
+      "edges.geojson": "9340cab0468d06e3961c226c827cbc16883a05e9",
+      "features.geojson": "74e67966c791f36c674d441e85eaf0b63ad300ef",
+      "frame.json": "d41806631e6502c406bbfec0ce16b9957150db33",
+      "trim.json": "51099db50d4a6ba6237eeaf452338b0a6997e871",
+      "walkable.geojson": "4171f2f29ab0c454cc430d2299d1972b92466ee0"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-24",
+   "what": "loop 1 r0: open for the roles: 1 high, 1 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-24",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-24",
+   "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-24",
+   "what": "loop 2 started: zone review r0; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-24",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-24",
+   "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "Akaden",
+   "at": "2026-12-24",
+   "what": "loop 3 started: Akaden: the geysers carry players up, so the three one-way arrows there are wrong; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-24",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-24",
+   "what": "loop 3 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "what": "loop 4 started: feedback changed since the last loop; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-26",
+   "what": "loop 4 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-26",
+   "what": "loop 4 completed: r0: no open medium+"
+  }
+ ]
+}
