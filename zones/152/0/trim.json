@@ -1,0 +1,32 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "altar",
+   "why": "the altar chamber and its two tunnels, all on one level",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock ceiling over the chamber and the tunnels"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:109"
+     ],
+     "why": "the tall red crystals of the altar, a landmark: the cut would leave hollow stumps, and no floor people reach lies under them"
+    }
+   ],
+   "tracing": {
+    "waist_yalm": 0.5
+   }
+  }
+ ]
+}
