@@ -1,0 +1,128 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-26",
+   "what": "extract cover passed (pass 0.997; all floor 0.997); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "b86181b3f091de85e277cf3bea943991fa706b52",
+    "frame.json": "95ca386277026205e85b594705e2cb128a272a23",
+    "walkable.geojson": "4ffd2cfaf47f329f3995ae7abb6beb6bc6777f73"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "halls-are-street",
+   "text": "The two stone halls (px 580-636 x 1229-1267 and 717-755 x 1220-1276) have doors, but every way from the East Ronfaure exit to the rest of the map leads through one of them, and the game map draws them as part of the way. So they are floor with walls, open at both short ends, not interiors. This goes against the brief's warning 'Floor behind a door', which takes the whole south loop (px 526-829 x 1059-1482) for a back area: that is the main way. The halls are laid stone with straight walls; the tunnels outside are natural rock.",
+   "applies_to": {
+    "box": [
+     131,
+     264,
+     208,
+     371
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "dark-sheets",
+   "text": "The dark shapes in the three big chambers, and two small ones in the round chamber at (256,176), are see-through dark sheets in shallow dips, flagged as water in the data. The game map shows none. In the three big chambers one reaches from wall to wall, and the walkable floor is split there. At (200,272) the main way crosses it, so people must walk through it, at least there: do not close the chamber or put a wall across. Whether to colour them as water is open.",
+   "applies_to": {
+    "feature": "water"
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "north-west-hole",
+   "text": "A dark hollow in the corner of the north-west chamber, down to about 37 to 40 yalms where the chamber floor is at about 46. Its bottom counts as unreached floor. The rings of wall lines here are its rim and sides: one edge is enough. I do not know if people can drop in.",
+   "applies_to": {
+    "box": [
+     135,
+     151,
+     143,
+     158
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "north-way-beyond-cut",
+   "text": "The tunnel north of the north-west chamber ends straight at y 144 because the data of this map is cut there, not at a wall: leave it open. In the zone's data it runs on to a door (_4m6, px 608,534) and a round pale chamber that is on no map. The game map does not draw this tunnel at all.",
+   "applies_to": {
+    "box": [
+     147,
+     143,
+     156,
+     157
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "ends-at-exits",
+   "text": "The wall lines stop at both exits, though the tunnels run on: at (200,370) towards East Ronfaure and at (379,136) towards Beaucedine Glacier. The floor beyond is visible in the picture.",
+   "applies_to": {
+    "feature": "exits"
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "Nothing the game map draws is removed. The one cut takes only the rock and stone ceilings and the upper parts of the walls, more than 3 yalms over the floor.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-26"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "b86181b3f091de85e277cf3bea943991fa706b52",
+    "frame.json": "95ca386277026205e85b594705e2cb128a272a23",
+    "walkable.geojson": "4ffd2cfaf47f329f3995ae7abb6beb6bc6777f73"
+   },
+   "outputs": {
+    "trim.json": "143aad5878bf387f4a4d8d0a668801d28b524786"
+   }
+  }
+ ]
+}
