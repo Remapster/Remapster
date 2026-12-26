@@ -75,16 +75,8 @@ impl Layout {
         let (scale, m, border) = (h / 1080.0, &theme.place, &theme.border.size);
         let around = (border.around * scale).ceil().min(LARGEST / 4.0);
         let size = even((m.size * scale).min(LARGEST - 2.0 * around)).max(2.0);
-        let along = |edge: i8, screen: f32, offset: f32| {
-            let offset = offset * scale;
-            match edge {
-                -1 => offset,
-                0 => (screen - size) / 2.0 + offset,
-                _ => screen - size - offset,
-            }
-            .round()
-        };
-        let (x, y) = (along(m.corner.x, w, m.offset[0]), along(m.corner.y, h, m.offset[1]));
+        let x = along(m.corner.x, w, size, m.offset[0] * scale);
+        let y = along(m.corner.y, h, size, m.offset[1] * scale);
         let mut layout = Self {
             screen: Rect { x: 0.0, y: 0.0, w, h },
             view: Rect { x, y, w: size, h: size },
@@ -259,6 +251,16 @@ impl Layout {
 fn document(side: f32, content: &str) -> String {
     let ns = "http://www.w3.org/2000/svg";
     format!(r#"<svg xmlns="{ns}" width="{side}" height="{side}" viewBox="0 0 {side} {side}">{content}</svg>"#)
+}
+
+/// Where something begins that is this far away from an edge of the screen: from the first one, the middle or the last one.
+pub fn along(edge: i8, screen: f32, size: f32, offset: f32) -> f32 {
+    match edge {
+        -1 => offset,
+        0 => (screen - size) / 2.0 + offset,
+        _ => screen - size - offset,
+    }
+    .round()
 }
 
 /// So that its middle is on a whole pixel.

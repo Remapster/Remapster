@@ -78,6 +78,8 @@ pub enum Icon {
     Ally,
     /// Of the party.
     Member,
+    /// The player's own.
+    Pet,
     /// Beside a dot: higher up than the player, or farther down.
     Above,
     Below,
@@ -138,6 +140,33 @@ pub enum Icon {
     Right,
     SwitchOn,
     SwitchOff,
+    RowCompass,
+    RowWide,
+    RowHigh,
+    RowByHeight,
+    RowByDistance,
+    /// The compass itself, stretched, and the mark where the camera looks.
+    Compass,
+    CompassNotch,
+    /// At an end, pointing outward: the tracked one is farther to that side.
+    CompassEnd,
+    /// Who is there, each as large as it gets and then smaller, see `Pictures::small`.
+    CompassMonster,
+    CompassMonsterSmall,
+    CompassNpc,
+    CompassNpcSmall,
+    CompassMember,
+    CompassMemberSmall,
+    CompassPet,
+    CompassPetSmall,
+    CompassFoundMonster,
+    CompassFoundMonsterSmall,
+    CompassFoundNpc,
+    CompassFoundNpcSmall,
+    /// Around them.
+    CompassTarget,
+    CompassWatched,
+    CompassTracked,
 }
 
 /// On a screen 1080 high.
@@ -146,11 +175,25 @@ type Size = fn(&Theme) -> f32;
 /// Who has a use for a picture.
 const M: &[Widget] = &[Widget::Minimap];
 const F: &[Widget] = &[Widget::Fullmap];
+const C: &[Widget] = &[Widget::Compass];
+const MAPS: &[Widget] = &Widget::MAPS;
 const ALL: &[Widget] = &Widget::ALL;
+
+/// How large the smaller picture of a dot on the compass is, by the larger one.
+const SMALL: f32 = 0.62;
+
+/// A dot of the compass at its largest, and what is around one.
+fn near(s: &Theme) -> f32 {
+    s.sizes.dots * s.bar.near
+}
+
+fn around(s: &Theme) -> f32 {
+    (near(s) * s.sizes.around).max(s.bar.least)
+}
 
 impl Icon {
     /// The file, the size and who needs it.
-    const ALL: [(Self, &str, Size, &[Widget]); 92] = [
+    const ALL: [(Self, &str, Size, &[Widget]); 116] = [
         (Self::ZoomIn, "zoom-in", |s| s.sizes.buttons, M),
         (Self::ZoomOut, "zoom-out", |s| s.sizes.buttons, M),
         (Self::Lock, "lock", |s| s.sizes.buttons, M),
@@ -158,7 +201,7 @@ impl Icon {
         (Self::Expand, "expand", |s| s.sizes.buttons, M),
         (Self::Settings, "settings", |s| s.sizes.buttons, M),
         (Self::Layers, "layers", |s| s.sizes.buttons, M),
-        (Self::Arrow, "arrow", |s| s.sizes.arrow, ALL),
+        (Self::Arrow, "arrow", |s| s.sizes.arrow, MAPS),
         (Self::North, "north", |s| s.sizes.north, M),
         (Self::NorthPoint, "north-point", |s| s.sizes.north, M),
         (Self::Pill, "pill", |s| s.text.size.position * s.sizes.pill, M),
@@ -188,38 +231,39 @@ impl Icon {
         (Self::Players, "layer-players", |s| s.window.icons, F),
         (Self::Party, "layer-party", |s| s.window.icons, F),
         (Self::Pins, "layer-pins", |s| s.window.icons, F),
-        (Self::Npc, "dot-npc", |s| s.sizes.dots, ALL),
-        (Self::Monster, "dot-monster", |s| s.sizes.dots, ALL),
-        (Self::Player, "dot-player", |s| s.sizes.dots, ALL),
-        (Self::Ally, "dot-alliance", |s| s.sizes.dots * s.sizes.party, ALL),
-        (Self::Member, "dot-party", |s| s.sizes.dots * s.sizes.party, ALL),
-        (Self::Above, "above", |s| s.sizes.dots * s.sizes.floors, ALL),
-        (Self::Below, "below", |s| s.sizes.dots * s.sizes.floors, ALL),
-        (Self::Target, "target", |s| s.sizes.dots * s.sizes.around, ALL),
-        (Self::Watched, "watched", |s| s.sizes.dots * s.sizes.around, ALL),
+        (Self::Npc, "dot-npc", |s| s.sizes.dots, MAPS),
+        (Self::Monster, "dot-monster", |s| s.sizes.dots, MAPS),
+        (Self::Player, "dot-player", |s| s.sizes.dots, MAPS),
+        (Self::Ally, "dot-alliance", |s| s.sizes.dots * s.sizes.party, MAPS),
+        (Self::Member, "dot-party", |s| s.sizes.dots * s.sizes.party, MAPS),
+        (Self::Pet, "dot-pet", |s| s.sizes.dots, MAPS),
+        (Self::Above, "above", |s| s.sizes.dots * s.sizes.floors, MAPS),
+        (Self::Below, "below", |s| s.sizes.dots * s.sizes.floors, MAPS),
+        (Self::Target, "target", |s| s.sizes.dots * s.sizes.around, MAPS),
+        (Self::Watched, "watched", |s| s.sizes.dots * s.sizes.around, MAPS),
         (Self::Edge, "edge", |s| s.sizes.dots * s.sizes.edge, M),
         (Self::EdgeTarget, "edge-target", |s| s.sizes.dots * s.sizes.edge, M),
-        (Self::FoundNpc, "found-npc", |s| s.sizes.dots, ALL),
-        (Self::FoundMonster, "found-monster", |s| s.sizes.dots, ALL),
-        (Self::Tracked, "tracked", |s| s.sizes.dots * s.sizes.around, ALL),
+        (Self::FoundNpc, "found-npc", |s| s.sizes.dots, MAPS),
+        (Self::FoundMonster, "found-monster", |s| s.sizes.dots, MAPS),
+        (Self::Tracked, "tracked", |s| s.sizes.dots * s.sizes.around, MAPS),
         (Self::EdgeTracked, "edge-tracked", |s| s.sizes.dots * s.sizes.edge, M),
         (Self::Scan, "scan", |s| s.window.centre, F),
-        (Self::Menu, "menu", |s| s.menu.corners, ALL),
-        (Self::MenuRow, "menu-row", |s| s.menu.row_corners, ALL),
-        (Self::Check, "check", |s| s.menu.icons, ALL),
+        (Self::Menu, "menu", |s| s.menu.corners, MAPS),
+        (Self::MenuRow, "menu-row", |s| s.menu.row_corners, MAPS),
+        (Self::Check, "check", |s| s.menu.icons, MAPS),
         (Self::RowCentre, "centre-here", |s| s.menu.icons, F),
         (Self::RowCopy, "copy", |s| s.menu.icons, F),
         (Self::RowOpen, "open-map", |s| s.menu.icons, F),
         (Self::RowDetails, "details", |s| s.menu.icons, F),
         (Self::RowHide, "eye-closed", |s| s.menu.icons, F),
         (Self::RowWatch, "eye", |s| s.menu.icons, F),
-        (Self::RowTravel, "layer-travel", |s| s.menu.icons, ALL),
-        (Self::RowShops, "layer-shops", |s| s.menu.icons, ALL),
-        (Self::RowNpcs, "layer-npcs", |s| s.menu.icons, ALL),
-        (Self::RowMonsters, "layer-monsters", |s| s.menu.icons, ALL),
-        (Self::RowPlayers, "layer-players", |s| s.menu.icons, ALL),
-        (Self::RowParty, "layer-party", |s| s.menu.icons, ALL),
-        (Self::RowPins, "layer-pins", |s| s.menu.icons, ALL),
+        (Self::RowTravel, "layer-travel", |s| s.menu.icons, MAPS),
+        (Self::RowShops, "layer-shops", |s| s.menu.icons, MAPS),
+        (Self::RowNpcs, "layer-npcs", |s| s.menu.icons, MAPS),
+        (Self::RowMonsters, "layer-monsters", |s| s.menu.icons, MAPS),
+        (Self::RowPlayers, "layer-players", |s| s.menu.icons, MAPS),
+        (Self::RowParty, "layer-party", |s| s.menu.icons, MAPS),
+        (Self::RowPins, "layer-pins", |s| s.menu.icons, MAPS),
         (Self::RowRotate, "rotate", |s| s.menu.icons, F),
         (Self::RowLock, "padlock", |s| s.menu.icons, F),
         (Self::RowSettings, "gear", |s| s.menu.icons, F),
@@ -243,6 +287,29 @@ impl Icon {
         (Self::Right, "right", |s| s.menu.icons, F),
         (Self::SwitchOn, "switch-on", |s| s.menu.icons, F),
         (Self::SwitchOff, "switch-off", |s| s.menu.icons, F),
+        (Self::RowCompass, "row-compass", |s| s.menu.icons, F),
+        (Self::RowWide, "width", |s| s.menu.icons, F),
+        (Self::RowHigh, "height", |s| s.menu.icons, F),
+        (Self::RowByHeight, "by-height", |s| s.menu.icons, F),
+        (Self::RowByDistance, "by-distance", |s| s.menu.icons, F),
+        (Self::Compass, "compass", |s| s.place.height, C),
+        (Self::CompassNotch, "compass-notch", |s| s.bar.notch, C),
+        (Self::CompassEnd, "compass-end", |s| s.bar.arrow, C),
+        (Self::CompassMonster, "dot-monster", near, C),
+        (Self::CompassMonsterSmall, "dot-monster", |s| near(s) * SMALL, C),
+        (Self::CompassNpc, "dot-npc", near, C),
+        (Self::CompassNpcSmall, "dot-npc", |s| near(s) * SMALL, C),
+        (Self::CompassMember, "dot-party", |s| near(s) * s.sizes.party, C),
+        (Self::CompassMemberSmall, "dot-party", |s| near(s) * s.sizes.party * SMALL, C),
+        (Self::CompassPet, "dot-pet", near, C),
+        (Self::CompassPetSmall, "dot-pet", |s| near(s) * SMALL, C),
+        (Self::CompassFoundMonster, "found-monster", near, C),
+        (Self::CompassFoundMonsterSmall, "found-monster", |s| near(s) * SMALL, C),
+        (Self::CompassFoundNpc, "found-npc", near, C),
+        (Self::CompassFoundNpcSmall, "found-npc", |s| near(s) * SMALL, C),
+        (Self::CompassTarget, "target", around, C),
+        (Self::CompassWatched, "watched", around, C),
+        (Self::CompassTracked, "tracked", around, C),
     ];
 }
 
@@ -281,8 +348,10 @@ const LETTERS: usize = ENTRIES + Word::ALL.len();
 const ASCII: RangeInclusive<char> = ' '..='~';
 const LATIN: RangeInclusive<char> = '\u{a1}'..='\u{17e}';
 const LATIN_AT: usize = *ASCII.end() as usize - *ASCII.start() as usize + 1;
+/// The eight directions of the compass, clockwise from north.
+const DIRECTIONS: usize = LETTERS + LATIN_AT + (*LATIN.end() as usize - *LATIN.start() as usize) + 1;
 /// The pictures of the exits without one of their own, and then those of the kinds of markers, come last.
-pub const MARKS: usize = LETTERS + LATIN_AT + (*LATIN.end() as usize - *LATIN.start() as usize) + 1;
+pub const MARKS: usize = DIRECTIONS + 8;
 
 pub const EXITS: [&str; 2] = ["exit", "portal"];
 /// From so many pixels per pixel of a screen 1080 high on, a large picture of a marker has its own size, and not half of it.
@@ -324,15 +393,20 @@ fn says(widget: Widget, word: Word) -> [bool; 2] {
     // Of the clock's day and the weather, which only the minimap has.
     let sky = is(Word::Clear, Word::Gloom) || is(Word::Firesday, Word::Darksday);
     match widget {
-        Widget::Minimap => [sky || is(Word::ZoomIn, Word::Weather) || word == Word::Settings, layer],
-        Widget::Fullmap => [layer || is(Word::Back, Word::NoMap) || is(Word::Scan, Word::NoScan), !sky],
+        Widget::Minimap => {
+            [sky || is(Word::ZoomIn, Word::Weather) || word == Word::Settings, layer || word == Word::Level]
+        }
+        Widget::Fullmap => {
+            [layer || is(Word::Back, Word::NoMap) || is(Word::Scan, Word::NoScan), !sky && !is(Word::N, Word::NW)]
+        }
+        Widget::Compass => [false, word == Word::Level],
     }
 }
 
 /// Everything on the sheet of a widget. `scale`: pixels per pixel of a screen 1080 high. `marks`: the names of the pictures of the
 /// kinds.
 pub fn items(widget: Widget, theme: &Theme, words: &Words, scale: f32, marks: &[String]) -> Vec<Art> {
-    let on_minimap = widget == Widget::Minimap;
+    let [on_minimap, on_fullmap, on_compass] = Widget::ALL.map(|w| w == widget);
     let only = |needed: bool, art: Art| if needed { art } else { Art::None };
     let px = |size: f32| (even(size * scale) as u32).max(1);
     let icon = |name: &str, size: u32| Art::Icon { name: name.into(), size };
@@ -356,18 +430,26 @@ pub fn items(widget: Widget, theme: &Theme, words: &Words, scale: f32, marks: &[
     // White, and coloured when they are drawn: their colour goes with the zone, and the sheet stays.
     let beside = theme.written(sizes.weight, "white");
     let wide = format!(r#"{beside} transform="scale({} 1)""#, theme.ruler.wide);
-    let heading = |t: String, style: &String| only(!on_minimap, text(t, theme.ruler.letters, style));
+    let heading = |t: String, style: &String| only(on_fullmap, text(t, theme.ruler.letters, style));
     let headings = (0..Cell::GRID as u8).map(|n| heading(Cell::letter(n).into(), &wide));
     let headings = headings.chain((0..Cell::GRID as u8).map(|n| heading(Cell::number(n).to_string(), &beside)));
     let clock = "0123456789:".chars().map(|c| position(c.into()));
-    let digits = (0..10).map(|n| only(!on_minimap, text(n.to_string(), sizes.numbers, &normal)));
+    let digits = (0..10).map(|n| only(on_fullmap, text(n.to_string(), sizes.numbers, &normal)));
+    let all_words = words;
     let words = |size: f32, menu: bool| {
         let (text, normal) = (&text, &normal);
         Word::ALL.into_iter().map(move |(_, word)| {
             only(says(widget, word)[usize::from(menu)], text(words.get(word).into(), size, normal))
         })
     };
-    let letters = ASCII.chain(LATIN).map(|c| only(!on_minimap, text(c.to_string(), sizes.menu, &normal)));
+    // The names of characters have nothing beyond ASCII.
+    let letters =
+        ASCII.chain(LATIN).map(|c| only(on_fullmap || c.is_ascii(), text(c.to_string(), sizes.menu, &normal)));
+    let directions = Word::ALL[Word::N as usize..=Word::NW as usize].iter().enumerate().map(|(n, (_, word))| {
+        let size = if n % 2 == 0 { theme.bar.letters } else { theme.bar.between };
+        let style = theme.style(sizes.strong, if n == 0 { Tint::Arrow } else { Tint::Text });
+        only(on_compass, text(all_words.get(*word).into(), size, &style))
+    });
     let exits = EXITS.map(|name| icon(name, px(theme.sizes.markers)));
     let marks = marks.iter().map(|name| marker(name, theme.sizes.markers, scale));
     icons
@@ -380,6 +462,7 @@ pub fn items(widget: Widget, theme: &Theme, words: &Words, scale: f32, marks: &[
         .chain(words(sizes.tips, false))
         .chain(words(sizes.menu, true))
         .chain(letters)
+        .chain(directions)
         .chain(exits.into_iter().chain(marks).map(|art| only(on_minimap, art)))
         .collect()
 }
@@ -409,7 +492,7 @@ impl Sheet {
 
     /// The font of a theme may not have it.
     fn letter(&self, c: char) -> usize {
-        Some(letter(c)).filter(|n| self.place(*n).advance > 0.0).unwrap_or(letter('?'))
+        Some(letter(c)).filter(|n| self.places[*n].advance > 0.0).unwrap_or(letter('?'))
     }
 }
 
@@ -429,6 +512,24 @@ impl Pictures<'_> {
     /// At the size it has on the sheet. `turn`: clockwise, about its middle.
     pub fn icon(&mut self, icon: Icon, middle: [f32; 2], turn: f32, color: Argb) {
         self.turned(self.sheet.place(icon as usize), middle, turn, color);
+    }
+
+    /// The same in another size.
+    pub fn sized(&mut self, icon: Icon, middle: [f32; 2], size: f32, turn: f32, color: Argb) {
+        let p = self.sheet.place(icon as usize);
+        let (w, h) = (p.w as f32, p.h as f32);
+        if w > 0.0 {
+            let view = View::new([w / 2.0, h / 2.0], middle, size / w, turn);
+            self.put(p, [0.0, 0.0, w, h], Rect { x: 0.0, y: 0.0, w, h }.corners().map(|c| view.place(c)), color);
+        }
+    }
+
+    /// A dot of the compass in any size up to its own, from the picture that has to shrink less.
+    pub fn small(&mut self, icon: Icon, middle: [f32; 2], size: f32, color: Argb) {
+        let party =
+            if icon == Icon::CompassMember { self.size(icon) / self.size(Icon::CompassMonster).max(1.0) } else { 1.0 };
+        let (size, second) = (size * party, Icon::ALL[icon as usize + 1].0);
+        self.sized(if size <= self.size(second) { second } else { icon }, middle, size, 0.0, color);
     }
 
     /// How wide it is.
@@ -561,6 +662,11 @@ impl Pictures<'_> {
     pub fn heading_half(&self, column: bool, n: usize) -> [f32; 2] {
         let [this, first] = [n, 0].map(|n| self.sheet.place(heading(column, n)));
         [this.advance / 2.0, -first.dy / 2.0]
+    }
+
+    /// One of the eight directions, clockwise from north.
+    pub fn direction(&mut self, n: usize, middle: [f32; 2], size: f32, color: Argb) {
+        self.texts(&[DIRECTIONS + n], middle, size, color);
     }
 
     pub fn number(&mut self, n: u8, middle: [f32; 2], size: f32) {
@@ -735,9 +841,9 @@ mod tests {
             assert_eq!(*icon as usize, n);
         }
         let words = Words::ours();
-        let [minimap, fullmap] = Widget::ALL.map(|w| items(w, &Theme::ours(w), &words, 1.0, &[]));
+        let [minimap, fullmap, compass] = Widget::ALL.map(|w| items(w, &Theme::ours(w), &words, 1.0, &[]));
         // Of the minimap, and what that has no use for of the full map.
-        let text = |n: usize| match [&minimap[n], &fullmap[n]].into_iter().find(|art| **art != Art::None) {
+        let text = |n: usize| match [&minimap[n], &fullmap[n], &compass[n]].into_iter().find(|art| **art != Art::None) {
             Some(Art::Text { text, .. } | Art::Icon { name: text, .. } | Art::Marker { name: text, .. }) => {
                 text.as_str()
             }
@@ -754,13 +860,14 @@ mod tests {
             ['A', '~', '\u{e4}', '\u{17e}', '\u{3042}'].map(|c| text(letter(c))),
             ["A", "~", "\u{e4}", "\u{17e}", "?"]
         );
-        assert_eq!([minimap.len(), fullmap.len()], [MARKS + EXITS.len(); 2]);
+        assert_eq!([&minimap, &fullmap, &compass].map(|all| all.len()), [MARKS + EXITS.len(); 3]);
+        assert_eq!([0, 1, 7].map(|n| text(DIRECTIONS + n)), ["N", "NE", "NW"]);
         assert_eq!([0, 1].map(|n| text(MARKS + n)), EXITS);
         for (_, word) in Word::ALL.into_iter().filter(|(_, w)| says(Widget::Fullmap, *w)[1]) {
             assert_eq!(text(ENTRIES + word as usize), words.get(word));
         }
         // Neither is drawn for nothing.
-        for items in [&minimap, &fullmap] {
+        for items in [&minimap, &fullmap, &compass] {
             assert!(items.iter().filter(|art| **art == Art::None).count() > 100);
         }
         for layer in Layer::ALL {

@@ -25,19 +25,24 @@ const USAGE: &str = "rm-preview PACK ZONE-MAP EAST NORTH HEADING ZOOM WIDTHxHEIG
   --theme NAME     a theme of it for everything: package/pack, or the pack alone
   --minimap NAME   one only for the minimap
   --fullmap NAME   one only for the full map
+  --compass NAME   one only for the compass
   --player FOLDER  the folder with a player's settings
   --at MINUTE      the game's time of day; the day is Lightsday and the moon nearly full
   --weather N      by the game's numbers, 0 to 19
   --settings       opens the panel of the settings
   --edit           begins the edit mode
-  --do ACTION      shape, fade, paper, larger, smaller, themes, or the name of a part to switch
+  --do ACTION      shape, fade, paper, larger, smaller, themes, compass, minimap, by-height, by-distance, wider, narrower,
+                   higher, lower, or the name of a part to switch
+  --camera ANGLE   where the camera looks, in degrees; without it that is HEADING
+  --menu-open      a menu of the game is open
   --full           opens the full map; ZOOM is then its zoom
   --pin            and pins it
   --go ZONE-MAP    and goes to another map; several times for several maps
   --mouse X,Y      where the mouse is, in pixels
   --menu X,Y       opens the menu for what is there on the full map
   --details        and then shows the details of that marker
-  --crowd COUNT    made-up characters around the player; the first four are the party, and the eighth is the target
+  --crowd COUNT    made-up characters around the player; the first four are the party, the seventh
+                   is the pet, and the ninth the target
   --watch NAME     watches a name; those of the crowd are Name0, Name1 and so on
   --scan AGE       a widescan so many seconds ago, from where the player stands, with made-up results: 1 to 60, all monsters
                    but every fourth
@@ -74,13 +79,14 @@ fn run() -> Result<(), String> {
     let (mut arguments, mut then, mut mouse, mut count) = (Vec::new(), Vec::new(), None, 0);
     let (mut themes, mut player, mut time, mut weather) = (PathBuf::new(), PathBuf::new(), None, None);
     let (mut scan, mut track, mut moved) = (None, None, [0.0; 2]);
+    let (mut camera, mut menu_open) = (None, false);
     let (mut pins, mut chooses, mut types) = (0, false, None::<String>);
     let mut all = std::env::args().skip(1);
     while let Some(argument) = all.next() {
         match argument.as_str() {
             "--themes" => themes = all.next().ok_or(USAGE)?.into(),
             "--player" => player = all.next().ok_or(USAGE)?.into(),
-            "--theme" | "--minimap" | "--fullmap" => {
+            "--theme" | "--minimap" | "--fullmap" | "--compass" => {
                 let of = all.next().ok_or(USAGE)?;
                 let (package, pack) = of.split_once('/').map_or((None, &of[..]), |(a, b)| (Some(Name::new(a)), b));
                 then.push(Action::UseTheme(Widget::from_name(&argument[2..]), package, Name::new(pack)));
@@ -94,6 +100,14 @@ fn run() -> Result<(), String> {
                 "fade" => Action::ToggleFade,
                 "paper" => Action::TogglePaper,
                 "themes" => Action::Themes,
+                "compass" => Action::ToggleWidget(Widget::Compass),
+                "minimap" => Action::ToggleWidget(Widget::Minimap),
+                "by-height" => Action::ToggleByHeight,
+                "by-distance" => Action::ToggleByDistance,
+                "wider" => Action::Wide(true),
+                "narrower" => Action::Wide(false),
+                "higher" => Action::High(true),
+                "lower" => Action::High(false),
                 "larger" => Action::Size(true),
                 "smaller" => Action::Size(false),
                 name => Action::TogglePart(find(&Part::ALL, name).ok_or(USAGE)?),
@@ -101,6 +115,11 @@ fn run() -> Result<(), String> {
             "--full" => then.push(Action::ToggleFull),
             "--pin" => then.push(Action::TogglePin),
             "--go" => then.push(Action::Go(map_id(&all.next().ok_or(USAGE)?)?)),
+            "--camera" => {
+                let angle: f32 = all.next().ok_or(USAGE)?.parse().map_err(|_| USAGE)?;
+                camera = Some(angle.to_radians());
+            }
+            "--menu-open" => menu_open = true,
             "--mouse" => mouse = Some(place(&all.next().ok_or(USAGE)?)?),
             "--menu" => last.push(Action::OpenMenu(place(&all.next().ok_or(USAGE)?)?)),
             "--details" => last.push(Action::Details),
@@ -136,8 +155,10 @@ fn run() -> Result<(), String> {
         map: Some(id.map),
         at: World { east: number(east)?, north: number(north)?, height: 0.0 },
         heading: number(heading)?.to_radians(),
+        camera,
+        menu_open,
         mouse,
-        target: Some(7),
+        target: Some(8),
         time,
         weather,
         can_scan: true,
@@ -247,10 +268,11 @@ fn pin(n: u16, now: &Snapshot) -> Pin {
 fn someone(i: u16, now: &Snapshot) -> Someone {
     let (angle, far) = (f32::from(i) * 2.4, 8.0 + f32::from(i * 7 % 42));
     let World { east, north, height } = now.at;
-    let kind = [Kind::Player, Kind::Npc, Kind::Monster][usize::from(i % 3)];
+    let kind = if i == 6 { Kind::Npc } else { [Kind::Player, Kind::Npc, Kind::Monster][usize::from(i % 3)] };
     let group = match i {
         0..=3 => Group::Party,
         4..=5 => Group::Alliance,
+        6 => Group::Pet,
         _ => Group::None,
     };
     let at = World {

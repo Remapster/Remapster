@@ -16,7 +16,7 @@ use rm_core::{
 };
 use std::{collections::BTreeMap, sync::Arc};
 
-/// The settings as they are at the start and the three files of the theme that we ship, in one text, so that a test can change a value
+/// The settings as they are at the start and the files of the theme that we ship, in one text, so that a test can change a value
 /// of any of them.
 pub const PAPER: &str = concat!(
     r#"open = "alt+m"
@@ -35,6 +35,8 @@ full = ["travel", "shops", "npcs", "monsters", "party", "pins"]
     include_str!("../../../../data/themes/remapster/paper/minimap/theme.toml"),
     "\n# next file\n",
     include_str!("../../../../data/themes/remapster/paper/fullmap/theme.toml"),
+    "\n# next file\n",
+    include_str!("../../../../data/themes/remapster/paper/compass/theme.toml"),
 );
 /// The other look, which is as far from ours as it gets, and with everything set in another way.
 pub const CHALK: &str = concat!(
@@ -55,6 +57,8 @@ minimap = ["travel", "players", "party"]
     include_str!("../../../../tests/themes/chalk/chalk/minimap/theme.toml"),
     "\n# next file\n",
     include_str!("../../../../tests/themes/chalk/chalk/fullmap/theme.toml"),
+    "\n# next file\n",
+    include_str!("../../../../tests/themes/chalk/chalk/compass/theme.toml"),
 );
 pub const SCREEN: [u32; 2] = [1920, 1080];
 
@@ -133,7 +137,7 @@ pub fn files(text: &str) -> Done {
     Done::Files(Box::new(read(text, text)))
 }
 
-/// The same with another look for the full map.
+/// The same with another look for the full map and the compass.
 pub fn read(minimap: &str, fullmap: &str) -> Files {
     let worn = PerWidget::new(|w| {
         let text = if w == Widget::Minimap { minimap } else { fullmap };
@@ -315,6 +319,7 @@ impl Renderer {
         if !list.uploads.is_empty() {
             return; // cut short: nothing is drawn
         }
+        assert!(list.over.start <= list.over.end && list.over.end <= list.batches.len());
         let mut next = 0;
         for b in &list.batches {
             assert!(b.first == next && b.count > 0 && b.count % 3 == 0, "{b:?}");
@@ -403,7 +408,7 @@ pub fn icons(list: &DrawList, wanted: &Wanted) -> Vec<(String, [f32; 2])> {
     wanted.art.iter().flat_map(|(w, art)| icons_of(list, art, Tex::Sheet(w))).collect()
 }
 
-/// The request that the pictures of the full map are in, and its texture. Both widgets have one while they look the same.
+/// The request that the pictures of the full map are in, and its texture. The minimap has the same one while they look the same.
 pub fn of_full(wanted: &Wanted) -> (&ArtRequest, Tex) {
     let one = wanted.art[Widget::Fullmap].items.is_empty();
     let widget = if one { Widget::Minimap } else { Widget::Fullmap };
@@ -429,20 +434,37 @@ pub fn pins(list: &DrawList, request: &ArtRequest) -> Vec<(String, String, u8)> 
     pictures(list, request, Tex::Pins).into_iter().filter_map(|(art, _)| one(art)).collect()
 }
 
+/// Everything from the sheet of a widget in its order: the name of the picture or the text, where it is, and its colour.
+pub fn shapes(list: &DrawList, wanted: &Wanted, of: Widget) -> Vec<(String, Rect, Argb)> {
+    let name = |art: &Art| match art {
+        Art::Icon { name, .. } | Art::Marker { name, .. } => name.clone(),
+        Art::Text { text, .. } => text.clone(),
+        _ => String::new(),
+    };
+    all_of(list, &wanted.art[of], Tex::Sheet(of)).into_iter().map(|(art, at, color)| (name(art), at, color)).collect()
+}
+
 fn pictures<'a>(list: &DrawList, request: &'a ArtRequest, tex: Tex) -> Vec<(&'a Art, [f32; 2])> {
+    let middle = |r: Rect| [r.x + r.w / 2.0, r.y + r.h / 2.0];
+    all_of(list, request, tex).into_iter().map(|(art, at, _)| (art, middle(at))).collect()
+}
+
+fn all_of<'a>(list: &DrawList, request: &'a ArtRequest, tex: Tex) -> Vec<(&'a Art, Rect, Argb)> {
     let (pixels, places) = sheet(request);
     let mut all = Vec::new();
     for b in list.batches.iter().filter(|b| b.tex == tex) {
         let corners = &list.vertices[b.first as usize..(b.first + b.count) as usize];
         // Each is a fan of triangles around its first corner.
         for fan in corners.as_chunks::<3>().0.chunk_by(|a, b| a[0] == b[0] && a[2] == b[1]) {
-            let middle = |f: fn(&Vertex) -> f32| {
+            let ends = |f: fn(&Vertex) -> f32| {
                 let all = fan.iter().flatten().map(f);
-                (all.clone().fold(f32::INFINITY, f32::min) + all.fold(f32::NEG_INFINITY, f32::max)) / 2.0
+                (all.clone().fold(f32::INFINITY, f32::min), all.fold(f32::NEG_INFINITY, f32::max))
             };
-            let u = middle(|v| v.u) * pixels.w as f32;
+            let ((from, to), x, y) = (ends(|v| v.u), ends(|v| v.x), ends(|v| v.y));
+            let u = (from + to) / 2.0 * pixels.w as f32;
             let n = places.iter().position(|p| (p.x as f32..(p.x + p.w) as f32).contains(&u)).unwrap();
-            all.push((&request.items[n], [middle(|v| v.x), middle(|v| v.y)]));
+            let at = Rect { x: x.0, y: y.0, w: x.1 - x.0, h: y.1 - y.0 };
+            all.push((&request.items[n], at, fan[0][0].color));
         }
     }
     all

@@ -16,16 +16,21 @@ const OURS: &str = include_str!("../../../data/themes/remapster/paper/theme.toml
 const OURS_OF: [&str; Widget::ALL.len()] = [
     include_str!("../../../data/themes/remapster/paper/minimap/theme.toml"),
     include_str!("../../../data/themes/remapster/paper/fullmap/theme.toml"),
+    include_str!("../../../data/themes/remapster/paper/compass/theme.toml"),
 ];
 
 /// What not every widget has: the section, its keys, or none for all of it, and who has them. Everything else is for all.
 #[rustfmt::skip]
-const ONLY: [(&str, &[&str], &[Widget]); 12] = [
-    ("place", &["corner", "offset", "size", "shape"], &[Widget::Minimap]),
+const ONLY: [(&str, &[&str], &[Widget]); 16] = [
+    ("place", &["corner", "offset"], &[Widget::Minimap, Widget::Compass]),
+    ("place", &["size", "shape"], &[Widget::Minimap]),
+    ("place", &["width", "height"], &[Widget::Compass]),
+    ("bar", &[], &[Widget::Compass]),
     ("place", &["margin", "header", "strip", "controls", "ruler"], &[Widget::Fullmap]),
     ("buttons", &[], &[Widget::Minimap]),
     ("border", &[], &[Widget::Minimap]),
-    ("text", &["strong", "position"], &[Widget::Minimap]),
+    ("text", &["strong"], &[Widget::Minimap, Widget::Compass]),
+    ("text", &["position"], &[Widget::Minimap]),
     ("sizes", &["buttons", "north", "markers", "weather", "pill", "pill-high", "in-pill"], &[Widget::Minimap]),
     ("text", &["title", "map", "numbers", "icons"], &[Widget::Fullmap]),
     ("sizes", &["handles"], &[Widget::Fullmap]),
@@ -59,6 +64,7 @@ pub struct Theme {
     pub border: Border,
     pub window: Window,
     pub ruler: Ruler,
+    pub bar: Bar,
     pub menu: Menu,
     pub names: Names,
     pub place: Arrangement,
@@ -83,9 +89,9 @@ pub(crate) use named;
 
 named! {
     /// A colour of the theme. The pictures take it by its name: `fill-ink`, `stroke-ink`.
-    Tint, 35:
+    Tint, 36:
     Paper "paper", Grid "grid", Button "button", Ink "ink", Gold "gold", Arrow "arrow", Text "text", OnInk "on-ink", Ruler "ruler", OnRuler "on-ruler", BarDark "bar-dark", BarLight "bar-light", Panel "panel", Cream "cream",
-    Party "party", Alliance "alliance", Player "player", Npc "npc", Monster "monster", Target "target", Watched "watched", Scan "scan", Tracked "tracked",
+    Party "party", Alliance "alliance", Pet "pet", Player "player", Npc "npc", Monster "monster", Target "target", Watched "watched", Scan "scan", Tracked "tracked",
     Fire "fire", Earth "earth", Water "water", Wind "wind", Ice "ice", Lightning "lightning", Light "light", Dark "dark",
     PinRed "pin-red", PinGreen "pin-green", PinBlue "pin-blue", PinPurple "pin-purple",
 }
@@ -229,6 +235,54 @@ numbers! {
 }
 
 numbers! {
+    /// The compass. The pixels are those of one as high as the theme has it: all of it grows with its height.
+    Bar {
+        /// From an end to where what is right beside the player lies.
+        ends "ends" 0.0 200.0,
+        /// The letters of north, east, south and west, and of what is between them.
+        letters "letters" 6.0 60.0,
+        between "between" 6.0 60.0,
+        between_strength "between-strength" 0.0 1.0,
+        tick "tick" 0.0 60.0,
+        tick_width "tick-width" 0.0 10.0,
+        tick_strength "tick-strength" 0.0 1.0,
+        notch "notch" 4.0 60.0,
+        /// The arrow at an end.
+        arrow "arrow" 4.0 60.0,
+        /// How far the dots stay from the upper and the lower edge.
+        edge "edge" 0.0 20.0,
+        // Multiples of a dot: whoever is right here, and 50 yalms away or more.
+        near "near" 0.6 4.0,
+        far "far" 0.4 4.0,
+        /// What is around a dot is never smaller than this.
+        least "least-around" 4.0 60.0,
+        /// How strong all of it is while the game has a menu open.
+        quiet "quiet" 0.0 1.0,
+    }
+}
+
+impl Bar {
+    /// Everything that is measured in pixels, for a bar so many times as high.
+    fn grown(&self, by: f32) -> Self {
+        let mut bar = *self;
+        for size in [
+            &mut bar.ends,
+            &mut bar.letters,
+            &mut bar.between,
+            &mut bar.tick,
+            &mut bar.tick_width,
+            &mut bar.notch,
+            &mut bar.arrow,
+            &mut bar.edge,
+            &mut bar.least,
+        ] {
+            *size *= by;
+        }
+        bar
+    }
+}
+
+numbers! {
     /// The menu and the panel of the settings.
     Menu {
         row "row" 16.0 44.0,
@@ -310,7 +364,8 @@ impl Theme {
         r.section("colours", |s| {
             for ((name, tint), colour) in Tint::ALL.into_iter().zip(&mut self.colours) {
                 // Else a theme could hide the dots and leave the rings around those that somebody watches.
-                let dot = matches!(tint, Tint::Party | Tint::Alliance | Tint::Player | Tint::Npc | Tint::Monster);
+                let dot =
+                    matches!(tint, Tint::Party | Tint::Alliance | Tint::Pet | Tint::Player | Tint::Npc | Tint::Monster);
                 s.colour(name, if dot { Self::LEAST_ALPHA } else { 0 }, colour);
             }
         });
@@ -326,6 +381,7 @@ impl Theme {
         });
         r.section("window", |s| self.window.read(s));
         r.section("ruler", |s| self.ruler.read(s));
+        r.section("bar", |s| self.bar.read(s));
         r.section("menu", |s| self.menu.read(s));
         r.section("names", |s| {
             s.text("font", 60, &mut self.names.font);
@@ -345,6 +401,13 @@ impl Theme {
         });
         r.section("entries", |s| self.entries.read(s));
         r.end()
+    }
+
+    /// The compass is this high now, and what is on it grows with it.
+    pub fn grow(&mut self, height: f32) {
+        let by = height / self.place.height.max(1.0);
+        (self.place.height, self.bar) = (height, self.bar.grown(by));
+        self.sizes.dots *= by;
     }
 
     /// Where something sits on the widget, if it shows.
@@ -446,8 +509,7 @@ mod tests {
 
     #[test]
     fn the_theme_we_ship_has_every_value_and_every_colour_of_its_pictures() {
-        let sections =
-            "[colours]\n[text]\n[sizes]\n[border]\n[window]\n[ruler]\n[menu]\n[names]\n[place]\n[buttons]\n[entries]\n";
+        let sections = "[colours]\n[text]\n[sizes]\n[border]\n[window]\n[ruler]\n[bar]\n[menu]\n[names]\n[place]\n[buttons]\n[entries]\n";
         let (none, all) = Theme::default().read(sections, None);
         assert!(none.is_empty() && all.len() > 140, "{none:?}, {}", all.len());
         for widget in Widget::ALL {

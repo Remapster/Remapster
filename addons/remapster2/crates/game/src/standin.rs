@@ -58,7 +58,7 @@ pub extern "system" fn standin_damage(way: u32) -> u32 {
     DAMAGE.store(way, SeqCst);
     DAMAGES
 }
-const DAMAGES: u32 = 9;
+const DAMAGES: u32 = 10;
 
 pub fn damage(list: &mut DrawList) {
     let Some(b) = list.batches.last_mut() else { return };
@@ -74,6 +74,7 @@ pub fn damage(list: &mut DrawList) {
         (8, _) => list
             .uploads
             .push(Upload { to: Tex::Sheet(Widget::Minimap), pixels: Pixels { w: 64, h: 64, data: vec![0; 100] } }),
+        (10, _) => list.over = 1..usize::MAX,
         (9, _) => {
             list.uploads.push(Upload { to: Tex::Sheet(Widget::Minimap), pixels: Pixels { w: 60, h: 0, data: vec![] } })
         }
@@ -83,12 +84,12 @@ pub fn damage(list: &mut DrawList) {
 
 /// What the drawing thread got from the launcher last: visible, zone, map or -1, east, north, height, heading, menu open, the
 /// mouse or -1, the target's index or -1, then the minute, the day and the picture of the moon, or -1, the weather or -1,
-/// and whether the game allows a widescan.
+/// whether the game allows a widescan, and the camera or -9.
 #[unsafe(no_mangle)]
-pub extern "system" fn standin_snapshot(to: &mut [f32; 16]) {
+pub extern "system" fn standin_snapshot(to: &mut [f32; 17]) {
     *to = std::array::from_fn(|i| f32::from_bits(SNAPSHOT[i].load(SeqCst)));
 }
-static SNAPSHOT: [AtomicU32; 16] = [const { AtomicU32::new(0) }; 16];
+static SNAPSHOT: [AtomicU32; 17] = [const { AtomicU32::new(0) }; 17];
 static ME: Mutex<Name> = Mutex::new(Name([0; 24]));
 
 /// The name of the player's character, as the drawing thread got it.
@@ -205,7 +206,8 @@ pub fn note(s: &Snapshot) {
     let [minute, day, moon] = s.time.map_or([-1.0; 3], |t| [t.minute.into(), t.day.into(), t.moon.into()]);
     let weather = s.weather.map_or(-1.0, |w| w.number() as f32);
     let place = [yes(s.visible), s.zone.into(), map, east, north, height, s.heading, yes(s.menu_open)];
-    let all = place.into_iter().chain([x, y, target, minute, day, moon, weather, yes(s.can_scan)]);
+    let all =
+        place.into_iter().chain([x, y, target, minute, day, moon, weather, yes(s.can_scan), s.camera.unwrap_or(-9.0)]);
     if let Ok(mut me) = ME.lock() {
         *me = s.me;
     }

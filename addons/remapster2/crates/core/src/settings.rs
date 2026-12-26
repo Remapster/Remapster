@@ -5,7 +5,7 @@
 //! belongs to one theme, as each arranges them its own way.
 use crate::{
     behaviour::{self, Behaviour, NO_PINS, ZONE_KINDS, ZOOMS},
-    places::{self, EDGES, Edge, FAR, Part, Place, SHAPES, SIZES, Shape, Spot},
+    places::{self, EDGES, Edge, FAR, HEIGHTS, Part, Place, SHAPES, SIZES, Shape, Spot, WIDTHS},
     read::{Mistake, Reader, find, listed},
     state::{Chord, Layer, Layers, Name},
     theme::Theme,
@@ -18,6 +18,11 @@ use toml::de::DeValue;
 pub struct Settings {
     pub themes: PerWidget<Option<Choice>>,
     pub stands: PerWidget<Stand>,
+    /// Whether the minimap and the compass show.
+    pub on: PerWidget<Option<bool>>,
+    /// Of the compass.
+    pub by_height: Option<bool>,
+    pub by_distance: Option<bool>,
     /// In the order of `Part`: whether the player switched it on or off.
     pub shows: [Option<bool>; Part::ALL.len()],
     pub buttons: BTreeMap<Choice, Moved>,
@@ -51,7 +56,10 @@ pub struct Choice {
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct Stand {
     pub place: Option<(Edge, [f32; 2])>,
+    /// Of the compass it is the width.
     pub size: Option<f32>,
+    /// Only of the compass.
+    pub high: Option<f32>,
 }
 
 /// What a player moved in one theme.
@@ -101,6 +109,10 @@ impl Settings {
     /// Puts these over how the map behaves.
     pub fn behave(&self, b: &mut Behaviour) {
         let over = |to: &mut bool, from: Option<bool>| *to = from.unwrap_or(*to);
+        over(&mut b.minimap, self.on[Widget::Minimap]);
+        over(&mut b.compass, self.on[Widget::Compass]);
+        over(&mut b.by_height, self.by_height);
+        over(&mut b.by_distance, self.by_distance);
         over(&mut b.turns, self.turns);
         over(&mut b.locked, self.locked);
         over(&mut b.over, self.over);
@@ -127,9 +139,14 @@ impl Settings {
         if let Some((corner, offset)) = self.stands[widget].place {
             (place.corner, place.offset) = (corner, offset);
         }
-        place.size = self.stands[widget].size.unwrap_or(place.size);
-        if widget != Widget::Minimap {
-            return; // nothing else sits on one that players can move
+        let Stand { size, high, .. } = self.stands[widget];
+        match widget {
+            Widget::Minimap => place.size = size.unwrap_or(place.size),
+            Widget::Compass => {
+                place.width = size.unwrap_or(place.width);
+                return high.into_iter().for_each(|high| theme.grow(high));
+            }
+            Widget::Fullmap => return,
         }
         let moved = self.buttons.get(&of).copied().unwrap_or_default();
         place.shape = moved.shape.unwrap_or(place.shape);
@@ -152,6 +169,7 @@ impl Settings {
             let (own, under) = (&mut self.stands[widget], &under.stands[widget]);
             own.place.take_if(|own| Some(*own) == under.place);
             own.size.take_if(|own| Some(*own) == under.size);
+            own.high.take_if(|own| Some(*own) == under.high);
         }
         self.shows.iter_mut().zip(under.shows).for_each(|(own, under)| _ = own.take_if(|own| Some(*own) == under));
         if let Some(moved) = self.buttons.get_mut(&of) {
@@ -163,6 +181,10 @@ impl Settings {
         self.buttons.retain(|_, moved| *moved != Moved::default());
         self.watched.take_if(|own| own[..] == *under.watched.as_deref().unwrap_or_default());
         let b = behaviour;
+        same(&mut self.on[Widget::Minimap], &b.minimap);
+        same(&mut self.on[Widget::Compass], &b.compass);
+        same(&mut self.by_height, &b.by_height);
+        same(&mut self.by_distance, &b.by_distance);
         same(&mut self.turns, &b.turns);
         same(&mut self.locked, &b.locked);
         same(&mut self.over, &b.over);
@@ -191,7 +213,11 @@ impl Settings {
             stands: PerWidget::new(|w| Stand {
                 place: self.stands[w].place.or(under.stands[w].place),
                 size: self.stands[w].size.or(under.stands[w].size),
+                high: self.stands[w].high.or(under.stands[w].high),
             }),
+            on: PerWidget::new(|w| self.on[w].or(under.on[w])),
+            by_height: self.by_height.or(under.by_height),
+            by_distance: self.by_distance.or(under.by_distance),
             shows: std::array::from_fn(|n| self.shows[n].or(under.shows[n])),
             buttons,
             open: self.open.or(under.open),
@@ -241,8 +267,9 @@ impl Settings {
         });
         // Of ours, from the time when there was one of each for all looks.
         let mut before = Moved::default();
-        for (widget, stand) in self.stands.iter_mut().filter(|(w, _)| w.moves()) {
+        for (widget, stand) in self.stands.iter_mut().filter(|(w, _)| w.stays()) {
             r.section(widget.name(), |s| {
+                s.value("on", &mut self.on[widget], some(flag));
                 let (mut corner, mut offset) = (stand.place.map(|p| p.0), stand.place.map(|p| p.1));
                 let needs = || format!("one of these, in quotes: {}", listed(EDGES));
                 s.value("corner", &mut corner, some(|v| v.as_str().and_then(|v| find(EDGES, v)).ok_or_else(needs)));
@@ -252,8 +279,13 @@ impl Settings {
                     offset = Some(pair);
                 }
                 stand.place = corner.zip(offset);
-                s.maybe("size", SIZES, 260.0, &mut stand.size);
-                if widget == Widget::Minimap {
+                if widget == Widget::Compass {
+                    s.maybe("width", WIDTHS, 808.0, &mut stand.size);
+                    s.maybe("height", HEIGHTS, 30.0, &mut stand.high);
+                    s.value("by-height", &mut self.by_height, some(flag));
+                    s.value("by-distance", &mut self.by_distance, some(flag));
+                } else {
+                    s.maybe("size", SIZES, 260.0, &mut stand.size);
                     s.value("turns", &mut self.turns, some(flag));
                     s.value("locked", &mut self.locked, some(flag));
                     s.value("over-menus", &mut self.over, some(flag));
@@ -346,10 +378,18 @@ impl Settings {
         }
         section(&mut out, "themes", &mut lines);
         for (widget, stand) in self.stands.iter() {
+            lines.extend(self.on[widget].map(|on| format!("on = {on}")));
             if let Some((corner, [x, y])) = stand.place {
                 lines.push(format!("corner = \"{}\"\noffset = [{x}, {y}]", corner.name()));
             }
-            lines.extend(stand.size.map(|size| format!("size = {size}")));
+            let (size, compass) = if widget == Widget::Compass { ("width", true) } else { ("size", false) };
+            lines.extend(stand.size.map(|to| format!("{size} = {to}")));
+            lines.extend(stand.high.map(|high| format!("height = {high}")));
+            if compass {
+                for (key, value) in [("by-height", self.by_height), ("by-distance", self.by_distance)] {
+                    lines.extend(value.map(|value| format!("{key} = {value}")));
+                }
+            }
             if widget == Widget::Minimap {
                 for (key, value) in
                     [("turns", self.turns), ("locked", self.locked), ("over-menus", self.over), ("fades", self.fades)]
@@ -468,7 +508,11 @@ mod tests {
             ..Default::default()
         };
         s.themes[Widget::Minimap] = Some(moonlight());
-        s.stands[Widget::Minimap] = Stand { place: Some((Edge { x: -1, y: 1 }, [12.5, -3.0])), size: Some(312.0) };
+        let place = Some((Edge { x: -1, y: 1 }, [12.5, -3.0]));
+        s.stands[Widget::Minimap] = Stand { place, size: Some(312.0), high: None };
+        s.stands[Widget::Compass] = Stand { place, size: Some(640.0), high: Some(44.0) };
+        (s.on[Widget::Minimap], s.on[Widget::Compass]) = (Some(false), Some(true));
+        (s.by_height, s.by_distance) = (Some(false), Some(false));
         (s.shows[Part::Clock as usize], s.shows[Part::ZoomIn as usize]) = (Some(true), Some(false));
         let mut moved = Moved { shape: Some(Shape::Square), ..Default::default() };
         moved.at[1] = Some(Place::Rim(72.5));
@@ -581,7 +625,7 @@ mod tests {
         assert_eq!((mistakes, old), (vec![], false));
         assert_eq!(
             s.stands[Widget::Minimap],
-            Stand { place: Some((Edge { x: -1, y: 0 }, [1.0, 2.0])), size: Some(200.0) }
+            Stand { place: Some((Edge { x: -1, y: 0 }, [1.0, 2.0])), size: Some(200.0), high: None }
         );
         let moved = s.buttons[&Choice::default()];
         assert_eq!(
@@ -611,6 +655,10 @@ mod tests {
             ("[buttons.\"a/b\"]\nclok = 3", "Did you mean \"clock\"?"),
             ("[buttons]\nclock = 3", "such as \"remapster/paper\""),
             ("[shows]\nclock = 3", "true or false"),
+            ("[compass]\non = 1", "true or false"),
+            ("[compass]\nsize = 300", "size"),
+            ("[compass]\nheight = 300", "a number from 16 to 80"),
+            ("[minimap]\nwidth = 300", "width"),
             ("[zoom]\nmin = 5\nmax = 3", "has to be smaller"),
             ("[zoom]\ncity = 100", "a number from 0.1 to 64"),
         ] {

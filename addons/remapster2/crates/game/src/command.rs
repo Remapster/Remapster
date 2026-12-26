@@ -18,9 +18,10 @@ pub enum Command {
     Help,
 }
 
-pub const HELP: [&str; 6] = [
+pub const HELP: [&str; 7] = [
     "rmap: settings, edit, full, close, pin, center, back, in, out, rotate, lock, paper, show, hide, top, under, stats, version",
-    "rmap theme: which themes there are; theme NAME: that one for all; theme minimap NAME, theme fullmap NAME: only for that",
+    "rmap compass, rmap minimap: shows it or not",
+    "rmap theme: which themes there are; theme NAME: that one for all; theme minimap NAME, also fullmap or compass: only for that",
     "rmap theme zip NAME: makes a zip to share of a theme package; GUIDE.md in the folder data says how to make one",
     "rmap reset: undoes what you changed; reset all: also what counts for all characters",
     "rmap layer monsters: shows or hides travel, shops, npcs, monsters, players, party or pins",
@@ -49,6 +50,8 @@ pub fn parse(line: &str) -> Command {
         ("rotate", "") => Command::Act(Action::ToggleRotate),
         ("lock", "") => Command::Act(Action::ToggleLock),
         ("paper", "") => Command::Act(Action::TogglePaper),
+        ("compass", "") => Command::Act(Action::ToggleWidget(Widget::Compass)),
+        ("minimap", "") => Command::Act(Action::ToggleWidget(Widget::Minimap)),
         ("top", "") => Command::Act(Action::OnTop(true)),
         ("under", "") => Command::Act(Action::OnTop(false)),
         ("settings", "") => Command::Act(Action::Settings),
@@ -104,6 +107,8 @@ mod tests {
         assert_eq!(parse("  FULL "), Command::Act(Action::ToggleFull));
         assert_eq!(parse("escape"), Command::Act(Action::Escape));
         assert_eq!(parse("Pad  7"), Command::Pad(7));
+        assert_eq!(parse("Compass"), Command::Act(Action::ToggleWidget(Widget::Compass)));
+        assert_eq!(parse("minimap"), Command::Act(Action::ToggleWidget(Widget::Minimap)));
         assert_eq!((parse("stats"), parse("version")), (Command::Stats, Command::Version));
         assert_eq!((parse("reset"), parse("RESET All")), (Command::Act(Action::Reset), Command::Act(Action::ResetAll)));
         assert_eq!((parse("who"), parse("who 11")), (Command::Who(1), Command::Who(11)));
@@ -111,6 +116,7 @@ mod tests {
             "",
             "reset me",
             "edit on",
+            "compass on",
             "full map",
             "pad",
             "pad x",
@@ -135,6 +141,7 @@ mod tests {
         assert_eq!(parse("theme \"moon/night-2\""), theme(None, Some("moon"), "night-2"));
         assert_eq!(parse("theme MINIMAP moon/night"), theme(Some(Widget::Minimap), Some("moon"), "night"));
         assert_eq!(parse("theme fullmap  night"), theme(Some(Widget::Fullmap), None, "night"));
+        assert_eq!(parse("theme compass night"), theme(Some(Widget::Compass), None, "night"));
         assert_eq!(parse("theme full night"), theme(Some(Widget::Fullmap), None, "night"));
         assert_eq!(parse("theme zip moon"), Command::Act(Action::ZipTheme(Name::new("moon"))));
         assert_eq!(parse("theme zip"), theme(None, None, "zip"));

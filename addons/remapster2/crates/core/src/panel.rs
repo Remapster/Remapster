@@ -15,6 +15,8 @@ use crate::{
 
 /// Between the panel and the screen's edges, and the map, on a screen 1080 high.
 const AWAY: f32 = 24.0;
+/// The lines across it.
+const RULES: f32 = 6.0;
 /// The least room for a value between its two arrows.
 const VALUE: f32 = 110.0;
 
@@ -38,9 +40,11 @@ pub struct Now<'a> {
     pub behaviour: &'a Behaviour,
     /// Of the minimap, with what the player changed.
     pub minimap: &'a Theme,
+    /// The width and the height of the compass.
+    pub compass: [f32; 2],
     /// What the themes are called.
     pub names: PerWidget<&'a str>,
-    /// All widgets have the same.
+    /// All widgets have the same one, but for those that it is not for.
     pub one: bool,
 }
 
@@ -75,6 +79,18 @@ const THEMES: [(Word, Icon, Option<Widget>); 1 + Widget::ALL.len()] = [
     (Word::Theme, Icon::RowTheme, None),
     (Word::Minimap, Icon::RowMinimap, Some(Widget::Minimap)),
     (Word::Full, Icon::RowFullmap, Some(Widget::Fullmap)),
+    (Word::Compass, Icon::RowCompass, Some(Widget::Compass)),
+];
+/// What can be there or not.
+const SHOWN: [(Word, Widget); 2] = [(Word::Minimap, Widget::Minimap), (Word::Compass, Widget::Compass)];
+/// What a step to larger or smaller does.
+type Step = fn(bool) -> Action;
+/// Of the compass.
+const SIZES: [(Word, Icon, Step); 2] =
+    [(Word::Width, Icon::RowWide, Action::Wide), (Word::Height, Icon::RowHigh, Action::High)];
+const DOTS: [(Word, Icon, Action); 2] = [
+    (Word::ByHeight, Icon::RowByHeight, Action::ToggleByHeight),
+    (Word::ByDistance, Icon::RowByDistance, Action::ToggleByDistance),
 ];
 const CHOICES: [(Word, Icon); 2] = [(Word::Shape, Icon::RowShape), (Word::Size, Icon::RowSize)];
 const ENDS: [(Word, Icon, Action); 3] = [
@@ -136,14 +152,15 @@ impl Panel {
         let values = now.names.iter().map(|(_, n)| p.written(n)).fold(px(VALUE), f32::max);
         let values = widest(p, &mut [Word::Circle, Word::Square, Word::Mixed].into_iter()).max(values);
         let wide = widest(p, &mut choices()) + values + 2.0 * icon + 4.0 * beside;
-        let single = widest(p, &mut SWITCHES.iter().chain(&ENDS).map(|c| c.0)) + icon + 2.0 * beside;
-        let half = widest(p, &mut parts().map(part_name)) + icon + 2.0 * beside;
+        let single = widest(p, &mut SWITCHES.iter().chain(&DOTS).chain(&ENDS).map(|c| c.0)) + icon + 2.0 * beside;
+        let half = widest(p, &mut parts().map(part_name).chain(SHOWN.map(|s| s.0))) + icon + 2.0 * beside;
         let w = (2.0 * pad + (icon + beside + wide.max(single)).max(2.0 * half)).round();
-        let count = 2 + choices().count() + SWITCHES.len() + parts().count().div_ceil(2) + ENDS.len();
+        // With the title, three headings and the row of what is on the screen.
+        let count = 5 + choices().count() + SWITCHES.len() + DOTS.len() + parts().count().div_ceil(2) + ENDS.len();
         let away = px(AWAY);
-        let room = screen_h - 2.0 * (away + pad) - 3.0 * line;
+        let room = screen_h - 2.0 * (away + pad) - RULES * line;
         let high = px(menu.row).min((room / count as f32).floor());
-        let h = 2.0 * pad + 3.0 * line + count as f32 * high;
+        let h = 2.0 * pad + RULES * line + count as f32 * high;
 
         let within = Rect { x: away, y: away, w: screen_w - 2.0 * away, h: screen_h - 2.0 * away };
         // With a longer name it grows to the left, and never gets smaller, so that the arrows at the right stay under the mouse.
@@ -172,9 +189,15 @@ impl Panel {
             };
             rows.choice(word, icon, value, [false, true].map(|on| Action::NextTheme(widget, on)));
         }
+        rows.rule(line);
+        rows.heading(Word::OnScreen);
+        for (n, ((word, widget), on)) in SHOWN.into_iter().zip([b.minimap, b.compass]).enumerate() {
+            rows.row(word, None, Some(on), Action::ToggleWidget(widget), Some(n % 2 == 1));
+        }
+        rows.rule(line);
         let shape = if stands.shape == Shape::Circle { Word::Circle } else { Word::Square };
         let values = [Value::Word(shape), Value::Number(stands.size as u32)];
-        let does: [fn(bool) -> Action; 2] = [|_| Action::ToggleShape, Action::Size];
+        let does: [Step; 2] = [|_| Action::ToggleShape, Action::Size];
         for (((word, icon), value), does) in CHOICES.into_iter().zip(values).zip(does) {
             rows.choice(word, icon, value, [does(false), does(true)]);
         }
@@ -192,6 +215,14 @@ impl Panel {
             rows.y += high;
         }
         rows.rule(line);
+        rows.heading(Word::Compass);
+        for ((word, icon, does), size) in SIZES.into_iter().zip(now.compass) {
+            rows.choice(word, icon, Value::Number(size.round() as u32), [does(false), does(true)]);
+        }
+        for ((word, icon, does), on) in DOTS.into_iter().zip([b.by_height, b.by_distance]) {
+            rows.row(word, Some(icon), Some(on), does, None);
+        }
+        rows.rule(line);
         for (word, icon, does) in ENDS {
             rows.row(word, Some(icon), None, does, None);
         }
@@ -200,7 +231,7 @@ impl Panel {
 
 /// What the rows with a value are called.
 fn choices() -> impl Iterator<Item = Word> {
-    THEMES.iter().map(|c| c.0).chain(CHOICES.iter().map(|c| c.0))
+    THEMES.iter().map(|c| c.0).chain(CHOICES.iter().map(|c| c.0)).chain(SIZES.iter().map(|c| c.0))
 }
 
 impl Rows<'_, '_> {

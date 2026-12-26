@@ -314,6 +314,7 @@ fn a_pin_lies_over_the_others_and_under_the_party_and_the_target() {
                 vertices: p.g.list.vertices.clone(),
                 batches: batches.to_vec(),
                 uploads: vec![],
+                over: 0..0,
             };
             icons(&list, &p.g.wanted).into_iter().map(|(n, _)| n).collect::<Vec<_>>()
         };

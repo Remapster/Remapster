@@ -9,6 +9,7 @@ players = "Other players"
 party = "Party and alliance"
 pins = "Pins"
 on-minimap = "On the minimap"
+on-screen = "On the screen"
 # The full map.
 back = "Back"
 pin = "Keep open"
@@ -53,7 +54,8 @@ impossible-to-gauge = "Impossible to gauge"
 settings = "Settings"
 theme = "Theme"
 minimap = "Minimap"
-mixed = "Mixed"           # when the minimap and the full map have different themes
+compass = "Compass"
+mixed = "Mixed"           # when not all of them have the same theme
 shape = "Shape"
 circle = "Round"
 square = "Square"
@@ -76,8 +78,21 @@ weather = "Weather"
 edit = "Move and resize"
 share = "Use for all characters"
 reset = "Undo all changes"
+width = "Width"           # of the compass, as the next three
+height = "Height"
+by-height = "Higher or lower than you"  # a switch: whoever is above you is nearer to its upper edge
+by-distance = "Larger when closer"      # a switch, for the dots
+# What is written on the compass.
+n = "N"
+ne = "NE"
+e = "E"
+se = "SE"
+s = "S"
+sw = "SW"
+w = "W"
+nw = "NW"
 # The edit mode.
-edit-help = "Drag the map or a button. Pull a corner to resize."
+edit-help = "Drag what you want to move. Pull a corner to resize."
 done = "Done"
 undo = "Undo"
 # The weather.

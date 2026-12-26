@@ -8,6 +8,12 @@ use toml::de::DeValue;
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Behaviour {
+    /// Whether they show.
+    pub minimap: bool,
+    pub compass: bool,
+    /// On the compass, whoever is higher up is nearer to its upper edge, and whoever is closer is larger.
+    pub by_height: bool,
+    pub by_distance: bool,
     /// The key that opens and closes the full map.
     pub open: Option<Chord>,
     /// The minimap turns with the player.
@@ -32,6 +38,10 @@ impl Default for Behaviour {
         use Layer::*;
         let layers = [Travel, Shops, Npcs, Monsters, Party, Pins].into_iter().collect();
         Self {
+            minimap: true,
+            compass: false,
+            by_height: true,
+            by_distance: true,
             open: Some(Chord { ctrl: false, alt: true, shift: false, key: Key::Letter(b'M') }),
             turns: true,
             locked: true,

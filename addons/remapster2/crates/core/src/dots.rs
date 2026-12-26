@@ -56,6 +56,16 @@ struct Dot {
     watched: bool,
 }
 
+/// Somebody who shows, for the compass.
+pub struct Seen {
+    pub index: u16,
+    pub name: Name,
+    pub look: Icon,
+    pub at: World,
+    /// The one of a watched name, or of the one that was tracked.
+    pub ring: bool,
+}
+
 /// The view that the dots are drawn in. Always of the map that the player is on: nobody shows on another floor.
 pub struct Scene<'a> {
     pub view: &'a View,
@@ -68,8 +78,8 @@ pub struct Scene<'a> {
 }
 
 /// From the bottom to the top. `None` is the target, whoever that is. The pins lie between the two.
-const OTHERS: [Option<Icon>; 3] = [Some(Icon::Monster), Some(Icon::Npc), Some(Icon::Player)];
-const OURS: [Option<Icon>; 3] = [Some(Icon::Ally), Some(Icon::Member), None];
+const OTHERS: &[Option<Icon>] = &[Some(Icon::Monster), Some(Icon::Npc), Some(Icon::Player)];
+const OURS: &[Option<Icon>] = &[Some(Icon::Ally), Some(Icon::Pet), Some(Icon::Member), None];
 
 impl Default for Dots {
     fn default() -> Self {
@@ -98,6 +108,7 @@ impl Dots {
             let (layer, look) = match (s.group, s.kind) {
                 (Group::Party, _) => (Layer::Party, Icon::Member),
                 (Group::Alliance, _) => (Layer::Party, Icon::Ally),
+                (Group::Pet, _) => (Layer::Party, Icon::Pet),
                 (Group::None, Kind::Player) => (Layer::Players, Icon::Player),
                 (Group::None, Kind::Npc) => (Layer::Npcs, Icon::Npc),
                 (Group::None, Kind::Monster) => (Layer::Monsters, Icon::Monster),
@@ -114,6 +125,9 @@ impl Dots {
                     let old = old.filter(|d| walked.is_some() && d.in_air < IN_AIR);
                     old.map_or((None, IN_AIR), |d| (d.on, d.in_air + 1))
                 }
+                // While there is a doubt about the floor of the own pet it is on the last one that it was on. It is always near the
+                // player, and must not flicker.
+                None if s.group == Group::Pet => (old.filter(|_| walked.is_some()).and_then(|d| d.on), 0),
                 on => (on, 0),
             };
             let watched = self.watched.iter().any(|w| w.is(&s.name));
@@ -217,29 +231,44 @@ impl Dots {
         })
     }
 
+    /// Everybody on a map, whatever its layers show.
+    pub fn everybody(&self, on: MapId) -> impl Iterator<Item = Seen> {
+        let t = self.gone();
+        self.all.iter().filter(move |d| d.on == Some(on)).map(move |d| Seen {
+            index: d.index,
+            name: d.name,
+            look: d.look,
+            at: between(d.from, d.to, t),
+            ring: self.has_ring(d),
+        })
+    }
+
+    fn has_ring(&self, d: &Dot) -> bool {
+        d.watched || self.followed == Some((d.index, d.name))
+    }
+
     /// The one here that shows, if any: whoever is the nearest within this many pixels. Its name, whether that is watched, its
     /// place on the screen, and whether it lies over the pins.
     pub fn at(&self, s: &Scene, [x, y]: [f32; 2], within: f32) -> Option<(Name, bool, [f32; 2], bool)> {
         let all = self.shown(s).filter(|(d, ..)| !d.name.is_empty());
         let far = all.map(|(d, at, _)| ((at[0] - x).hypot(at[1] - y), d, at)).filter(|(far, ..)| *far <= within);
-        let ours = |d: &Dot| s.target == Some(d.index) || matches!(d.look, Icon::Ally | Icon::Member);
+        let ours = |d: &Dot| s.target == Some(d.index) || matches!(d.look, Icon::Ally | Icon::Pet | Icon::Member);
         far.min_by(|a, b| a.0.total_cmp(&b.0)).map(|(_, d, at)| (d.name, d.watched, at, ours(d)))
     }
 
-    /// The party, the alliance and the target if `ours`, else everybody else. `holds`: whether a dot whose middle is here shows.
+    /// The party, the alliance, the own pet and the target if `ours`, else everybody else. `holds`: whether a dot whose middle is here shows.
     pub fn draw(&self, p: &mut Pictures, s: &Scene, ours: bool, holds: impl Fn([f32; 2]) -> bool) {
         if self.all.is_empty() {
             return;
         }
         let is_target = |d: &Dot| s.target == Some(d.index);
-        for look in if ours { OURS } else { OTHERS } {
+        for &look in if ours { OURS } else { OTHERS } {
             for (d, at, height) in self.shown(s) {
                 let here = if is_target(d) { None } else { Some(d.look) };
                 if here != look || !holds(at) {
                     continue;
                 }
-                let ring = d.watched || self.followed == Some((d.index, d.name));
-                for (icon, on) in [(Icon::Target, is_target(d)), (Icon::Watched, ring)] {
+                for (icon, on) in [(Icon::Target, is_target(d)), (Icon::Watched, self.has_ring(d))] {
                     if on {
                         p.icon(icon, at, 0.0, WHITE);
                     }

@@ -165,6 +165,7 @@ mod tests {
             uploads: vec![Upload { to: SHEET, pixels: texture }],
             vertices,
             batches: vec![Batch { tex: SHEET, mask: None, first: 0, count }],
+            over: 0..0,
         }
     }
 

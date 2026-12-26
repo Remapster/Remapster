@@ -43,6 +43,7 @@ mod report;
 mod standin;
 mod stats;
 mod tiles;
+mod view;
 #[allow(unsafe_code)]
 mod win;
 #[allow(unsafe_code)]

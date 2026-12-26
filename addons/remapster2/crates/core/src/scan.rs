@@ -149,6 +149,18 @@ pub struct Tip {
     pub level: u8,
 }
 
+/// The one that is tracked, for the compass.
+pub struct Tracked {
+    pub index: u16,
+    pub level: u8,
+    pub name: Name,
+    pub kind: Kind,
+    /// Not a number while nobody knows.
+    pub at: World,
+    /// The height is known too.
+    pub exact: bool,
+}
+
 /// What a view says about what is drawn in it.
 pub struct Sight<'a> {
     pub scene: &'a Scene<'a>,
@@ -434,6 +446,12 @@ impl Scan {
         let mut tip = None;
         s.point(mouse, Tip { at, name: track.name, level: track.level }, &mut tip);
         tip
+    }
+
+    /// The tracked one, wherever it is.
+    pub fn whom(&self, clock: f64) -> Option<Tracked> {
+        let Track { index, level, name, kind, exact, .. } = *self.track.as_ref()?;
+        Some(Tracked { index, level, name, kind, at: self.track.as_ref()?.at(clock), exact })
     }
 
     /// The tracked one, if its own dot shows here.

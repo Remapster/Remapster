@@ -118,6 +118,36 @@ fn nor_does_one_with_the_settings_or_the_edit_mode() {
     }
 }
 
+/// The camera turns, with a crowd and somebody tracked, and the mouse goes along the compass.
+#[test]
+fn nor_does_the_compass() {
+    use rm_core::{packets::Packet, scan::Heard};
+    let look = PAPER.replacen("[layers]", "[compass]\non = true\n[layers]", 1);
+    for look in [look.replacen("[minimap]", "[minimap]\non = false", 1), look] {
+        let mut g = Game::new(&look);
+        let still = Snapshot { camera: Some(0.0), target: Some(980), ..snapshot(1, 0.0, 0.0, 0.0) };
+        g.settle(&still);
+        let packet = Packet::At { index: 7, at: rm_core::state::World { east: 300.0, ..still.at } };
+        g.core.hear(&Heard { packet, zone: 9, at: still.at, jobs: Default::default() });
+        let list = |number| Crowd { number, zone: 9, who: crowd(200, 0.0) };
+        // The first round is that of a list that nobody has seen.
+        for round in 0..3 {
+            g.core.crowd(&list(round));
+            for i in 0..50 {
+                let camera = Some(i as f32 * 0.13);
+                let now = Snapshot { camera, mouse: Some([560.0 + 16.0 * i as f32, 32.0]), ..still };
+                g.clock += 1.0 / 60.0;
+                let before = COUNT.get();
+                g.core.frame(g.clock, g.screen, &now, &mut g.list);
+                g.core.wanted();
+                assert!(round < 2 || COUNT.get() == before, "in frame {i}");
+                assert!(!g.list.over.is_empty());
+                g.renderer.draw(&mut g.list, usize::MAX);
+            }
+        }
+    }
+}
+
 /// With a new list of 200 characters five times a second, who all walk, and some of them to another floor.
 #[test]
 fn nor_does_a_crowd() {
