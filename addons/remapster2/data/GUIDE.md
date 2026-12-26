@@ -42,6 +42,8 @@ themes
         theme.toml        only for the full map
 ```
 
+If the game runs meanwhile, chat says what is still missing until all four files are there. That is fine.
+
 1. In the folder `themes`, make the folder `moss`. A name has at most 24 letters: only a to z, 0 to 9, `-` and `_`, and no spaces.
 2. In it, make the file `moss/package.toml` with these lines. The version begins with `1.0`, and `format = 1` is always the same:
 
@@ -209,7 +211,7 @@ If something is there several times, the nearest one counts: first the folder of
 
 ## 6. Share it
 
-1. In the game, type `//rmap theme zip moss`, with the name of the package. The addon looks at everything in it, also at packs that you do not use now. If something is wrong, it says what, and makes no zip.
+1. In the game, type `//rmap theme zip moss`, with the name of the package. The addon looks at everything in it, also at packs that you do not use now. If something is wrong, it says what, and makes no zip. It also names pictures that the map does not use, as their names are not right.
 2. The zip is in the folder `themes`, beside your package: `moss-1.0.zip`. Send that file to others.
 
 They put it into their own folder `themes`, as it is. They do not have to unpack it or restart the game. Then they choose it in the settings, or type `//rmap theme moss`.
@@ -225,6 +227,8 @@ With a mistake in a file the map stays as it was, and chat says what to do. For 
 > themes/moss/moss/theme.toml, line 2: "arrow" needs a colour in quotes: # and six of 0-9 and a-f, such as arrow = "#f0a63c". Now it is "2f9e5b".
 
 Correct that line and save. Chat then says that the file is right again.
+
+If nothing changes and chat says nothing, compare the name of your file with the one in `data`, letter by letter, and look whether it is in the right folder: `icons`, not `icon`.
 
 If your theme does not show in the settings, look at the chat: it says once what is missing. `//rmap theme` lists all themes that there are.
 
@@ -242,4 +246,4 @@ They are in the folder `settings` beside your `themes` on Windower, and in `conf
 - **Your pins**, in `pins.toml`, the same ones for all characters. `//rmap reset` does not change that file either. To give pins to somebody else, copy their lines into the list in the other file; that also works while the game runs. `pins before.toml` is as your pins were before you first changed one since the map was loaded, in case you delete too much.
 - **Your words**, in `my-words.toml`, if you want other ones or another language. Make that file, and copy the lines that you want to change from `words.toml` in the folder `data`.
 
-Skins and layouts from earlier test versions do not work any more. They are themes now. To take one over, make a pack as in step 1 and copy your colours and pictures into it.
+Skins and layouts from earlier test versions do not work any more. They are themes now. To take one over, make a pack as in step 1 and copy your colours and pictures into it. If you go back to version 0.2.0 of the addon, it calls the new lines in your settings mistakes and uses the rest.

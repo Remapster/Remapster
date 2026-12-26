@@ -145,7 +145,7 @@ A name watch ignores all of this: no ring, no sound, no other look for results o
 
 ## Paper and colours of the zones
 
-Each zone has a tone, such as that of the [S] zones or of Dynamis ([SPEC 47](../../docs/mapgen/SPEC.md)). The colours of a map are in its file. The paper is in the pack, one picture for each theme, and the index says which zone has which theme and how it changes the colours.
+Each zone has a tone, such as that of the [S] zones or of Dynamis ([SPEC 47](../../docs/mapgen/SPEC.md)). The colours of a map are in its file. The paper is in the pack, one picture for each tone, and the index says which zone has which tone and how it changes the colours.
 
 - **On the map** the tile thread lays the paper over each tile once (`raster/src/paper.rs`). So it turns and zooms with the map and costs the game's thread nothing. It lies over all that is drawn into the tile. Names, markers and dots lie on top of it and stay as clear as before.
 - **Beyond the map**, and until a tile is there, the same sheet is drawn from four tiles without a map, mirrored at each edge so that the edges fit (`core/src/paper.rs`). A zone without a map shows this sheet alone.
@@ -212,7 +212,7 @@ A **theme** is the look of one **widget**: of the minimap, or of the full map, w
 - **What a player did** wins over the theme. Where the minimap is and how large, and which buttons show, goes along to every theme; where a button is, is remembered for each one.
 - **Packages come from anybody**, so they are read with limits. `raster/src/zip.rs` refuses a whole zip for a single wrong thing in it, `raster/src/svg.rs` looks at each picture, and nothing leads out of a package. `raster/tests/fuzz.rs` tries thousands of broken ones, and says how to do that for an hour.
 - **With the same look for both widgets** their pictures are on one texture, as when there was only one look. With two different ones there are two.
-- **A new widget** needs an entry in `core/src/widget.rs`, a folder with a `theme.toml` in our pack, the pictures it needs in `core/src/sheet.rs`, and its drawing.
+- **A new widget** needs an entry in `core/src/widget.rs`, a folder with a `theme.toml` in our pack, the values and the pictures that only it has (`ONLY` in `core/src/theme.rs`, `Icon::ALL` in `core/src/sheet.rs`), a row in the settings (`core/src/panel.rs`), and its drawing.
 - **A change shows** within a second or two. The tile thread looks at the times of the files once a second.
 - **With a mistake** in a file the last good version stays, and chat names the file, the line and what to write. When the map starts there is no last good version, so then everything that is right counts.
 - **The settings are written** a second after a change, to a new file that replaces the old one. A file that somebody else changed meanwhile wins. One that cannot be read is never written over, and one with mistakes is copied first.

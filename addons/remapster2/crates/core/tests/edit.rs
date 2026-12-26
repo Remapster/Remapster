@@ -498,6 +498,31 @@ fn the_pickers_go_through_all_that_a_widget_can_have() {
     assert_eq!(seen(Action::NextTheme(None, false), Widget::Fullmap), ["b/two", "b/two", "ours"]);
 }
 
+/// Also when some are for one widget only, and leave the other as it is.
+#[test]
+fn the_picker_for_everything_never_gets_stuck() {
+    let packs =
+        [("remapster/paper", [true; 2]), ("a/full", [false, true]), ("b/mini", [true, false]), ("c/two", [true; 2])];
+    for on in [true, false] {
+        let mut d = Desk::new(PAPER);
+        let mut more = boxed(files(PAPER));
+        more.packs = Arc::new(packs.map(|(name, has)| pack(name, has)));
+        d.g.core.done(Done::Files(more));
+        d.act(Action::Settings);
+        let mut order: Vec<_> = (0..8).map(|n| packs[(n + 1) % 4]).collect();
+        if !on {
+            order = (0..8).map(|n| packs[(7 - n) % 4]).collect();
+        }
+        for (name, has) in order {
+            d.press(Action::NextTheme(None, on));
+            for (widget, _) in Widget::ALL.into_iter().zip(has).filter(|(_, has)| *has) {
+                let now = theme(&d, widget).unwrap_or_else(|| "remapster/paper".into());
+                assert_eq!(now, name, "{on}");
+            }
+        }
+    }
+}
+
 /// Akaden's rule: what somebody switched stays that way in all themes, and where the parts are is each theme's own.
 #[test]
 fn another_theme_keeps_what_shows_and_not_where_it_is() {

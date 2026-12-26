@@ -87,7 +87,7 @@ impl Content {
 }
 
 /// Where the name of a file begins, and its name without the ending.
-fn stem(key: &str) -> &str {
+pub fn stem(key: &str) -> &str {
     let file = key.rsplit('/').next().unwrap_or(key);
     file.rsplit_once('.').map_or(file, |(stem, _)| stem)
 }
@@ -118,6 +118,11 @@ fn check(key: &str, bytes: &[u8]) -> Result<usize, Mistake> {
         })
     });
     checked.unwrap_or_else(|_| whole("The map cannot read this file.".into()))
+}
+
+/// Whether the map has a picture with the name of this one, so that it can take its place.
+pub fn replaces(key: &str) -> bool {
+    OURS.iter().any(|(ours, _)| ours.contains("/icons/") && stem(ours).eq_ignore_ascii_case(stem(key)))
 }
 
 /// Pictures by their names, each from the nearest folder that has it: the SVG, and the PNG that a marker can have.

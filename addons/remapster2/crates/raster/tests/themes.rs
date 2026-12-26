@@ -424,6 +424,17 @@ fn a_mistake_changes_nothing_and_is_told_once() {
     run.says(&[]);
     here.write("a/moon/theme.toml", "[colours]\nplayer = \"#ffffff10\"\n");
     run.says(&["themes/a/moon/theme.toml, line 2:"]);
+    // With a wrong base nobody can choose the pack, but who wears it keeps it.
+    here.write("a/moon/theme.toml", good);
+    run.says(&["right again"]);
+    here.write("a/moon/theme.toml", format!("base = \"mos\"\n{good}"));
+    run.says(&["themes/a/moon/theme.toml, line 1: \"base\" is \"mos\""]);
+    assert_eq!((run.worn(), run.theme(MINI)), (["a/moon".into(), OURS.into()], &before));
+    here.write("a/moon/theme.toml", "base = 3");
+    run.says(&["themes/a/moon/theme.toml, line 1:"]);
+    assert_eq!(run.theme(MINI), &before);
+    here.write("a/moon/theme.toml", good);
+    run.says(&["right again"]);
     // At the start what is right in it counts.
     here.write("a/moon/theme.toml", "[sizes]\ndots = 12\ndotts = 3\n");
     let mut again = here.start();
@@ -545,6 +556,23 @@ fn a_zip_is_made_of_a_folder_that_has_no_mistake() {
     assert!(!here.is_there("moonlight-1.0.zip"));
     here.write(bad, good);
     assert!(zip(&mut run, "Moonlight").contains("themes/moonlight-1.0.zip is there now"));
+    // It says what nobody will ever see.
+    let more = |files: &[&str]| {
+        let there = Here::new("zip3");
+        there.package("a", &[("moon/minimap/theme.toml", "[border]\npicture = \"Ring\"\n")]);
+        for name in
+            ["moon/icons/ring.svg", "moon/icons/Gear.svg", "moon/readme.txt", "moon/preview.png"].iter().chain(files)
+        {
+            there.write(&format!("a/{name}"), square("#500000"));
+        }
+        let mut run = there.start();
+        run.says(&[]);
+        zip(&mut run, "a")
+    };
+    assert!(more(&[]).ends_with("you can share it."), "{}", more(&[]));
+    assert!(more(&["moon/icons/geer.svg"]).contains("uses no themes/a/moon/icons/geer.svg."));
+    let said = more(&["moon/icon/gear.svg", "moon/theme.toml.txt"]);
+    assert!(said.contains("2 files in it") && said.contains("themes/a/moon/icon/gear.svg"), "{said}");
     let made = fs::read(here.0.join("themes/moonlight-1.0.zip")).unwrap();
     let names: Vec<_> = zip::Zip::open(made.clone()).unwrap().files.iter().map(|f| f.name.clone()).collect();
     assert!(names.contains(&"package.toml".into()) && names.contains(&"README.txt".into()), "{names:?}");

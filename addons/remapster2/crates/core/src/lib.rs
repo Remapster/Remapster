@@ -105,6 +105,8 @@ pub struct Core {
     names_of_themes: PerWidget<String>,
     /// Something for the player to read.
     says: Option<String>,
+    /// The pack that somebody last chose for everything.
+    last: Option<Choice>,
     /// A package that somebody wants as a zip, see `Wanted`.
     zip: (u32, Name),
 
@@ -676,8 +678,12 @@ impl Core {
         let packs: Vec<_> = files.packs.iter().filter(|p| widget.is_none_or(|w| p.has[w])).copied().collect();
         // The one that was chosen may not be there yet, so that two fast clicks go two on.
         let of = widget.unwrap_or_default();
-        let now = self.own.themes[of].or(self.shared.themes[of]).unwrap_or_default();
-        let at = packs.iter().position(|p| p.choice() == now).unwrap_or(0);
+        let now = PerWidget::new(|w| self.own.themes[w].or(self.shared.themes[w]).unwrap_or_default());
+        // For everything it is one that all of its widgets wear. When several are, as each is for another widget, the last one.
+        let is_now = |p: &Pack| p.has.iter().all(|(w, has)| !has || now[w] == p.choice());
+        let last = packs.iter().position(|p| widget.is_none() && Some(p.choice()) == self.last && is_now(p));
+        let all = || packs.iter().position(|p| widget.is_none() && is_now(p));
+        let at = last.or_else(all).or_else(|| packs.iter().position(|p| p.choice() == now[of])).unwrap_or(0);
         if let Some(next) = packs.get((at + if on { 1 } else { packs.len().max(1) - 1 }) % packs.len().max(1)) {
             self.wear(widget, next);
         }
@@ -685,6 +691,9 @@ impl Core {
 
     /// For each widget that the pack has. The others keep what they have.
     fn wear(&mut self, widget: Option<Widget>, pack: &Pack) {
+        if widget.is_none() {
+            self.last = Some(pack.choice());
+        }
         self.change(|own, _| {
             for (_, theme) in own.themes.iter_mut().filter(|(w, _)| pack.has[*w] && widget.is_none_or(|of| of == *w)) {
                 *theme = Some(pack.choice());
@@ -966,7 +975,6 @@ impl Core {
         note(&mut p, word, [x, y].map(f32::round), half, theme.text.size.tips * scale);
     }
 
-    /// The widget that shows.
     /// Whose sheet the pictures of a widget are on, as `art` asks for them.
     fn sheet_of(&self, widget: Widget) -> Widget {
         if self.joined[0] { Widget::Minimap } else { widget }

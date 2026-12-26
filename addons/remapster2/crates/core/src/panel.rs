@@ -146,7 +146,9 @@ impl Panel {
         let h = 2.0 * pad + 3.0 * line + count as f32 * high;
 
         let within = Rect { x: away, y: away, w: screen_w - 2.0 * away, h: screen_h - 2.0 * away };
-        let start = self.at.unwrap_or_else(|| match over {
+        // With a longer name it grows to the left, and never gets smaller, so that the arrows at the right stay under the mouse.
+        let w = self.at.map_or(w, |at| w.max(at.w));
+        let start = self.at.map(|at| Rect { x: at.x + at.w - w, ..at }).unwrap_or_else(|| match over {
             Some(over) => place(over, [w, h], within, away),
             None => Rect { x: (screen_w - w) / 2.0, y: (screen_h - h) / 2.0, w, h },
         });

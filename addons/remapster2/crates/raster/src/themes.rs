@@ -5,7 +5,7 @@
 use crate::{
     files::{Stamp, stamp},
     guarded,
-    look::{Content, Contents, Look, Of, compose},
+    look::{Content, Contents, Look, Of, compose, replaces, stem},
     marker,
     package::{Kind, Open, Pack, Package, TEXT, Wrong, kind},
     zip,
@@ -333,9 +333,12 @@ impl Themes {
             self.missing.remove(&(widget, of));
             return Some(new);
         }
-        // It is there but cannot be used now, so the one from before stays.
+        // It is there but cannot be used now, the package or only this pack, so the one from before stays.
         let before = self.uses[widget].clone().filter(|before| before.of == of);
-        if before.as_ref().and_then(|before| self.found.get(&before.package)).is_some_and(|f| f.package.is_none()) {
+        let is_broken = |found: &Found| {
+            found.package.as_ref().is_none_or(|package| package.broken.iter().any(|key| key == of.pack.as_str()))
+        };
+        if before.as_ref().and_then(|before| self.found.get(&before.package)).is_some_and(is_broken) {
             return before;
         }
         // The next look decides, as somebody may just put a new one in its place.
@@ -387,13 +390,17 @@ impl Themes {
         }
         for (path, open) in &loading.open {
             let read = self.contents.get(path);
+            let broken = self.found.get(path).and_then(|found| found.package.as_ref()).map(|package| &package.broken);
             for (key, item) in open.files.iter().filter(|(key, _)| kind(key).is_some()) {
                 let used = loading
                     .uses
                     .iter()
                     .any(|(widget, of)| of.as_ref().is_some_and(|of| of.package == *path && has(of, widget, key)));
                 let same = read.is_some_and(|(stamps, _)| stamps.iter().any(|(k, s)| k == key && *s == item.stamp));
-                if used && !same {
+                // With a mistake that keeps anybody from choosing the pack, its text stays as it was for those who wear it.
+                let stays = read.is_some_and(|(_, contents)| contents.contains_key(key))
+                    && broken.is_some_and(|all| all.iter().any(|pack| *key == format!("{pack}/theme.toml")));
+                if used && !same && !stays {
                     loading.left.push((path.clone(), key.clone()));
                 }
             }
@@ -514,12 +521,23 @@ impl Themes {
             return format!("There is no package \"{}\" as a folder in the folder themes. {all}.", name.text());
         };
         match self.zip_of(path) {
-            Ok(file) => format!("{} is there now. Nothing is wrong with it, and you can share it.", self.shown(&file)),
+            Ok((file, unused)) => {
+                let more = match unused.len() {
+                    0 => String::new(),
+                    1 => format!(" But the map uses no {}. Is that its right name and place?", unused[0]),
+                    n => format!(
+                        " But there are {n} files in it that the map does not use, such as {}. Do they have the right names?",
+                        unused[0]
+                    ),
+                };
+                format!("{} is there now. Nothing is wrong with it, and you can share it.{more}", self.shown(&file))
+            }
             Err(why) => why,
         }
     }
 
-    fn zip_of(&self, path: &Path) -> Result<PathBuf, String> {
+    /// Also gives the files that somebody made for a theme, by their looks, and that no theme uses.
+    fn zip_of(&self, path: &Path) -> Result<(PathBuf, Vec<String>), String> {
         let first = |(path, mistake): &Wrong| {
             let line = if mistake.line > 0 { format!(", line {}", mistake.line) } else { String::new() };
             format!("There is no zip yet. {}{line}: {}", self.shown(path), mistake.says)
@@ -538,14 +556,26 @@ impl Themes {
             }
             contents.insert(key.clone(), content);
         }
+        let mut borders = BTreeSet::new();
         for pack in &about.packs {
             for widget in Widget::ALL.into_iter().filter(|widget| pack.has[*widget]) {
                 let of = Of { files: &contents, pack: &pack.key, base: pack.base.as_deref() };
-                if let Some(wrong) = compose(widget, Some(of)).2.first() {
+                let (theme, _, wrong, _) = compose(widget, Some(of));
+                if let Some(wrong) = wrong.first() {
                     return Err(first(wrong));
                 }
+                borders.insert(theme.border.picture.to_lowercase());
             }
         }
+        let is_unused = |key: &&String| match kind(key) {
+            Some(Kind::Svg | Kind::Png) => !replaces(key) && !borders.contains(stem(key)),
+            Some(_) => false,
+            None => {
+                let ending = |ends: &[&str]| ends.iter().any(|end| key.ends_with(end));
+                key.contains('/') && ending(&[".toml", ".toml.txt", ".svg", ".ttf", ".otf", ".ttc"])
+            }
+        };
+        let unused = open.files.keys().filter(is_unused).map(|key| self.shown(&open.shown(key))).collect();
         let mut files = Vec::new();
         for (key, item) in &open.files {
             // Without an outer folder.
@@ -580,7 +610,7 @@ impl Themes {
         drop(new);
         let written = written.and_then(|()| fs::read(&file)).map_err(|e| e.to_string());
         if written.as_ref().is_ok_and(|there| *there == data) {
-            return Ok(file);
+            return Ok((file, unused));
         }
         _ = fs::remove_file(&file); // it is ours, and only half of it
         Err(format!(

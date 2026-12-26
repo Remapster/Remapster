@@ -196,6 +196,8 @@ pub struct Package {
     pub about: About,
     /// Those that can be chosen, in the order of their names.
     pub packs: Vec<Pack>,
+    /// The folders, in small letters, of those that cannot, as something in them is wrong.
+    pub broken: Vec<String>,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -229,7 +231,7 @@ impl Package {
             let written = inside.into_iter().find(|part| part.to_lowercase() == key).unwrap_or(key);
             folders.insert(key, written);
         }
-        let mut wrong = Vec::new();
+        let (mut wrong, mut broken) = (Vec::new(), Vec::new());
         if folders.len() > PACKS {
             return Err(at("", format!("There are more than {PACKS} theme packs in it.")));
         }
@@ -265,6 +267,7 @@ impl Package {
                     Ok(base) => base,
                     Err(mistakes) => {
                         wrong.extend(mistakes);
+                        broken.push(key.to_string());
                         continue;
                     }
                 }
@@ -293,6 +296,7 @@ impl Package {
                     1 + text.lines().position(|l| l.trim_start().starts_with("base")).unwrap_or(0)
                 });
                 wrong.extend(one(theme, Mistake { line, says }));
+                broken.push(key.clone());
                 continue;
             }
             let (mine, theirs) = (own(key), base.as_deref().map_or([false; 3], own));
@@ -309,6 +313,6 @@ impl Package {
         if found.is_empty() && wrong.is_empty() {
             return Err(at("", "There is no theme pack in it: a folder with a theme.toml.".into()));
         }
-        Ok((Self { about, packs }, wrong))
+        Ok((Self { about, packs, broken }, wrong))
     }
 }
