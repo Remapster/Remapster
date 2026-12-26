@@ -206,7 +206,7 @@
     "type": {
       "enum": [
         "parchment", "edge", "grid", "banner", "floor_stack", "compass", "nation_header", "legend", "backdrop", "context",
-        "exit", "passage_stub", "floor_link", "callout", "door", "building", "place", "region", "water_name", "relief_name",
+        "exit", "passage_stub", "floor_link", "callout", "door", "building", "place", "region", "water_name", "sea", "relief_name",
         "one_way", "pictogram", "terrain_stamp", "note", "route"
       ]
     },
@@ -319,10 +319,10 @@
     },
     "o_labelled": {
       "type": "object",
-      "description": "Text tied to a place: exit, floor_link, callout, door, building, place, region, water_name, relief_name.",
+      "description": "Text tied to a place: exit, floor_link, callout, door, building, place, region, water_name, sea, relief_name.",
       "required": ["type", "anchor", "label"],
       "properties": {
-        "type": { "enum": ["exit", "floor_link", "callout", "door", "building", "place", "region", "water_name", "relief_name"] },
+        "type": { "enum": ["exit", "floor_link", "callout", "door", "building", "place", "region", "water_name", "sea", "relief_name"] },
         "anchor": { "$ref": "#/$defs/anchor" },
         "label": { "$ref": "#/$defs/label" },
         "leader": { "$ref": "#/$defs/leader" },

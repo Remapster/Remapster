@@ -23,7 +23,7 @@
 </article>
 <article id="F-03">
 <img src="pics/court.svg" alt>
-<p>A whole part of a map that players cannot reach is drawn too, but steps back: its lines have half their opacity, its floor stays as it is. <i>(Spalose, 2026-12-23)</i> A remark can leave it out.
+<p>A whole part of a map that players cannot reach is drawn too, but steps back: its lines have half their opacity, its floor stays as it is. <i>(Spalose, 2026-12-23)</i> A remark can leave it out. On an alternate this does not hold for what people can no longer reach behind a closing: it is left out (<a href="exits.html#E-11">E-11</a>).
 <p class="how">Draw it with the usual classes and put <code>data-unreached="1"</code> on each of its walls and rooms. compose lightens the lines.
 </article>
 <article id="F-04">
@@ -41,6 +41,9 @@
 <article id="F-07">
 <img src="pics/bridge.svg" alt>
 <p>A bridge is plain floor on the upper level, with solid edges. What lies below runs on under it, its walls dashed there and solid beside it. A whole level above another is drawn the same way. <i>(Spalose, 2026-12-23)</i>
+<img src="pics/narrow.svg" alt>
+<p>Under a narrow bridge, such as a footbridge of one or two planks, there is no room for two dashes. There the wall of a walkway is one short, faint line, and the bank of a river or canal is left out. <i>(Spalose, 2026-12-25)</i>
+<p class="how">Draw the covered line on <code>walls-hidden</code> as always. Under 13 px, compose makes it <code>2 px, 50 %</code>, or leaves it out where water lies along it.
 </article>
 <article id="F-08">
 <img src="pics/stairs.svg" alt>

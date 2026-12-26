@@ -204,7 +204,12 @@ def addon_line(bundle):
                                                                    ('title_problem', 'the map has no title'),
                                                                    ('level_problem', 'its title has no floor indicator'),
                                                                    ('compass_problem', 'the map has no compass'),
-                                                                   ('compass_on_title', 'the compass stands on the title')) if said.get(k))
+                                                                   ('compass_on_title', 'the compass stands on the title')) if said.get(k)) + hole_lines(said)
+
+
+def hole_lines(said):
+    """The holes compose could not fill as they should (`hole_problems` of compose.json or preview.json), as lines under its own."""
+    return ''.join(f'\n  warning: {x}' for x in said.get('hole_problems') or ())
 
 
 def final_compose(bundle):
@@ -769,7 +774,8 @@ def main(argv=None):
                     print(f'{m}: compose failed, recorded as {f["id"]}')
                     print_next(Bundle(m))
                 raise
-            print(f'{m}: {r or "no drawing.svg, nothing composed"}' + (addon_line(Bundle(m)) if r and not a.preview else ''))
+            print(f'{m}: {r or "no drawing.svg, nothing composed"}' + (addon_line(Bundle(m)) if r and not a.preview else '')
+                  + (hole_lines(Bundle(m).read_json('compose', 'preview.json')) if r and a.preview else ''))
             if r:                                 # tone points pushed apart (tone.py): said, never refused
                 info = Bundle(m).read_json('compose', 'preview.json' if a.preview else 'compose.json')
                 print(''.join(f'  {x}\n' for x in info['tone_notes']), end='')

@@ -221,9 +221,10 @@ STYLE_CLASS = {
     'label.exit.residential': ('exit', 'rm-f-label_residential'),
 }
 TYPE_CLASS = {'exit': 'exit', 'place': 'area', 'region': 'region', 'door': 'door', 'building': 'building',
-              'water_name': 'water', 'relief_name': 'region', 'callout': 'building', 'note': 'region',
+              'water_name': 'water', 'sea': 'sea', 'relief_name': 'region', 'callout': 'building', 'note': 'region',
               'floor_link': 'exit'}
 GLYPH_EM = 0.5            # average glyph width, in font sizes
+SEA_EM = 0.75             # the same of the capitals of a sea's name, before they are drawn wider (`wide`)
 LEVEL_EM = 0.35           # how far round the text's middle a leader may meet it, in font sizes
 HEAD = (7.0, 5.0, 2.0)      # map units: an arrowhead's length (28 px), width (20) and notch (8), as on the hand-drawn maps
 HEAD_LEAST = 0.75           # the smallest head of a short arrow, as a share of HEAD (21 x 15 px)
@@ -267,6 +268,14 @@ def wrap(text, width, size, em=GLYPH_EM):
     return out
 
 
+def line_wide(text, size, look):
+    """About how wide a line of a label is, in the unit of `size`: with the spaces between its letters where its class has some."""
+    if 'wide' not in look:
+        return len(text) * GLYPH_EM * size
+    space = look['letter_spacing_em']
+    return max(len(text) * (SEA_EM + space) - space, 0) * look['wide'] * size
+
+
 def label_layout(o, frame, tokens, zone_name):
     """Where a text ornament goes: anchor, font class, size, lines, sub line, text anchor, first baseline and the
     text block's box (x0, y0, x1, y1), all in map units. None without an anchor."""
@@ -284,19 +293,21 @@ def label_layout(o, frame, tokens, zone_name):
     size = tokens['labels'][name]['size_px'] / k
     dx, dy = lb.get('offset', [0, 0])
     cx, cy = x + dx, y + dy
-    lines = wrap(resolve_text(lb.get('text'), zone_name), lb.get('wrap'), size)
+    look = tokens['labels'][name]
+    step, line = (look['line_px'] / k,) * 2 if 'line_px' in look else (size, size * 1.05)
+    lines = wrap(resolve_text(lb.get('text'), zone_name), lb.get('wrap'), size, line_wide('x' * 99, size, look) / 99 / size)
     sub = resolve_text(lb.get('sub'), zone_name)
     sub_size = tokens['labels'][name].get('sub_size_px', tokens['labels'][name]['size_px'] * 0.67) / k
     anchor = {'left': 'start', 'right': 'end'}.get(lb.get('align'), 'middle')
     total = len(lines) + (1 if sub else 0)
-    top = {'top': cy + size * 0.8, 'bottom': cy - size * (total - 1) - size * 0.2}.get(
-        lb.get('valign'), cy - size * (total - 1) / 2 + size * 0.35)
-    w = max([len(t) * GLYPH_EM * size for t in lines] + [len(sub) * GLYPH_EM * sub_size if sub else 0])
+    top = {'top': cy + size * 0.8, 'bottom': cy - step * (total - 1) - size * 0.2}.get(
+        lb.get('valign'), cy - step * (total - 1) / 2 + size * 0.35)
+    w = max([line_wide(t, size, look) for t in lines] + [len(sub) * GLYPH_EM * sub_size if sub else 0])
     x0 = {'start': cx, 'end': cx - w}.get(anchor, cx - w / 2)
     y0 = top - size * 0.8
     return {'x': x, 'y': y, 'cx': cx, 'cy': cy, 'name': name, 'fill': fill, 'size': size, 'lines': lines, 'sub': sub,
-            'sub_size': sub_size, 'anchor': anchor, 'top': top, 'rotate': lb.get('rotate'),
-            'box': (x0, y0, x0 + w, y0 + total * size * 1.05)}
+            'sub_size': sub_size, 'anchor': anchor, 'top': top, 'line': line, 'look': look, 'rotate': lb.get('rotate'),
+            'box': (x0, y0, x0 + w, y0 + (total - 1) * line + size * 1.05)}
 
 
 def label_box(o, frame, tokens, zone_name):
@@ -383,6 +394,13 @@ def past_grid(x, y, ux, uy):
     return max(0.0, *((v - hi) / u if u > 0 else (v - lo) / u for v, u in ((x, ux), (y, uy)) if abs(u) > 0.05 and not lo <= v <= hi), 0.0)
 
 
+def letters(text, space):
+    """A line whose letters each stand `space` from the one before. With letter-spacing, a browser counts a space after the last letter
+    too and rsvg-convert half of one on both sides, so a centred line stood in two places."""
+    parts = re.findall(r'.[\u0300-\u036f]*', text)          # an accent of its own stays with its letter
+    return escape(parts[0]) + ''.join(f'<tspan dx="{space:g}">{escape(c)}</tspan>' for c in parts[1:]) if parts else ''
+
+
 def label_svg(o, frame, tokens, zone_name):
     """One text ornament (exit, place...) as SVG: its lines at anchor + offset, its leader and its arrow."""
     lay = label_layout(o, frame, tokens, zone_name)
@@ -390,14 +408,20 @@ def label_svg(o, frame, tokens, zone_name):
         return ''
     x, y, cx, cy, size, top = lay['x'], lay['y'], lay['cx'], lay['cy'], lay['size'], lay['top']
     fill = lay['fill']
-    rot = f' transform="rotate({lay["rotate"]} {cx:.2f} {cy:.2f})"' if lay['rotate'] else ''
+    turn = [f'rotate({lay["rotate"]} {cx:.2f} {cy:.2f})'] if lay['rotate'] else []
+    wide, spaced, plain = lay['look'].get('wide'), escape, ''
+    if wide:                                      # wider, about its own anchor
+        turn.append(f'matrix({wide:g} 0 0 1 {cx * (1 - wide):.3f} 0)')
+        spaced, plain = lambda text: letters(text, lay['look']['letter_spacing_em'] * size), ' style="letter-spacing:0"'
+        lay['lines'] = [t.upper() for t in lay['lines']]          # rsvg-convert knows no text-transform
+    rot = f' transform="{" ".join(turn)}"' if turn else ''
     cls = f'rm-mt-{lay["name"]}' + (f' {fill}' if fill else '')
     # .rm-mt-* sets fill after .rm-f-* in tokens.css, so the colour of a styled exit goes inline to win
     colour = f' style="fill:{tokens["palette"][fill[5:]]["value"]}"' if fill else ''
-    spans = ''.join(f'<tspan x="{cx:.2f}" y="{top + i * size * 1.05:.2f}">{escape(t)}</tspan>'
+    spans = ''.join(f'<tspan x="{cx:.2f}" y="{top + i * lay["line"]:.2f}"{plain}>{spaced(t)}</tspan>'
                     for i, t in enumerate(lay['lines']))
     if lay['sub']:
-        spans += (f'<tspan x="{cx:.2f}" y="{top + len(lay["lines"]) * size * 1.05:.2f}" '
+        spans += (f'<tspan x="{cx:.2f}" y="{top + len(lay["lines"]) * lay["line"]:.2f}" '
                   f'style="font-size:{lay["sub_size"]:.2f}px">{escape(lay["sub"])}</tspan>')
     out = [leader_svg(o, lay),
            f'<text id={quoteattr(o["id"])} class="{cls}" text-anchor="{lay["anchor"]}"{colour}{rot}>{spans}</text>']

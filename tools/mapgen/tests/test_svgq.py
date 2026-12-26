@@ -376,7 +376,7 @@ class LabelTests(Folder):
         self.assertEqual((Q.GLYPH_EM, Q.LEVEL_EM, Q.STRINGS), (draw.GLYPH_EM, draw.LEVEL_EM, draw.STRINGS))
         frame = {'zone': 1, 'remapster_map': 1}
         cases = []
-        for t in ('place', 'building', 'region', 'door', 'water_name', 'exit'):
+        for t in ('place', 'building', 'region', 'door', 'water_name', 'sea', 'exit'):
             for align in ('left', 'center', 'right'):
                 for valign in ('top', 'middle', 'bottom'):
                     cases.append({'type': t, 'anchor': {'map': [400, 600]}, 'label': {
@@ -436,7 +436,7 @@ class LabelTests(Folder):
         self.assertAlmostEqual(Q.text_shape(lay).bounds[2] - Q.text_shape(lay).bounds[0],
                                (0.636 + 0.486 + 0.308 + 0.388) * 36 + 2 * Q.TEXT_PAD)        # G, a, t, e in the italic
         self.assertAlmostEqual(Q.text_width('Ill', 'building', 100), 88.2)                    # not three wide letters
-        self.assertAlmostEqual(Q.text_width('ab', 'sea', 100), 355.3)                        # capitals, spaced
+        self.assertAlmostEqual(Q.text_width('ab', 'sea', 100), 335.24)                      # capitals, spaced
         self.assertEqual(r['walls'], [])
         self.assertFalse(r['ok'])
         self.assertLess(r['close'][0]['px'], Q.LABEL_CLEAR)
@@ -480,6 +480,14 @@ class LabelTests(Folder):
         self.assertLess(found[0]['distance'], 20)
         for s in found:
             self.assertEqual(Q.grid_lines(s['box'][0], s['box'][2], True), [])
+
+    def test_gridlines_of_a_seas_name(self):
+        """N-14: the lines of a sea's name stand half a cell apart, so grid lines may run between them, never through one."""
+        row = lambda y, t='Sea\nof\nReeds': Q.label_rows([{'id': 'sea', 'type': 'sea', 'anchor': {'map': [1000, y]}, 'label': {'text': t}}], [])[0]
+        self.assertTrue(row(1056)['ok'])                                      # y = 1088 runs between two of the three lines
+        self.assertEqual([g['y'] for g in row(1024)['gridlines']], [960, 1088])
+        self.assertTrue(row(1024, 'Reed\nBay')['ok'])
+        self.assertEqual([g['y'] for g in row(1056, 'Reed\nBay')['gridlines']], [1088])
 
     def test_leaders_are_level(self):
         """245's F021: from a bend at the text's own height the leader runs level; a step or a slight slant is told."""

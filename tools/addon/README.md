@@ -58,6 +58,6 @@ The markers and exits are in `zones/<zone>/`, each with its place in the world a
 - All other markers that lead somewhere are exits with an icon (`kind`). Those of the ordinary ways (`zone`, `map_*`, `drop_*`, `land_*`) and the reward chests of Apollyon have no entry in the index's `kinds`; the map has an icon of its own for them. One that is more than a grid cell (32 units) from the drawn floor is left out and listed: an icon may stand at the end of a passage, but not on empty paper.
 - The target map is `map` in the exit's `to`. Without one, it is the only map of the target zone, or the only one with a way back. An exit to an `old_floor` has no target map.
 
-**Labels.** When two overlap, the higher priority stays: exit 6, region 5, area 4, building 3, water 2, door 1. Exits are first because a click on them leads somewhere, then what covers more ground.
+**Labels.** When two overlap, the higher priority stays: exit 6, region 5, area 4, building 3, water and sea 2, door 1. Exits are first because a click on them leads somewhere, then what covers more ground.
 
 **Frame.** Each `frame.json` must put its own `bounds` on the corners of the map. Every home point, survival guide and waypoint must be within 24 px of the drawn floor. The repository has no captured world positions of them; the tests compare the lifts of Pso'Xja, whose places come from the game, with the hand-placed markers.
