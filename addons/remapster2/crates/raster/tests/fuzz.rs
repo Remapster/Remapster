@@ -5,6 +5,7 @@
 //!
 //! which prints how far it is. A package that fails is kept in the folder for temporary files, and its name is printed. `FROM`
 //! is the first round, to see one again, and `ALL=1` prints every panic, also those that are caught.
+//! `SLOW=1` keeps each package that takes longer than all before it.
 use rm_core::{
     settings::{Choice, Settings},
     state::Name,
@@ -304,7 +305,12 @@ fn fuzz(what: &str, changed: impl Fn(&mut Chance, &[(String, Vec<u8>)]) -> Vec<u
         // Four times that in a build without optimizing.
         let limit = Duration::from_secs(if cfg!(debug_assertions) { 20 } else { 5 });
         assert!(run.slowest < limit, "{what} {rounds}: one step took {:?}", run.slowest);
-        std::mem::forget(kept);
+        if run.slowest > slowest && std::env::var_os("SLOW").is_some() {
+            println!("{what} {rounds}: {:?}", run.slowest);
+            drop(kept);
+        } else {
+            std::mem::forget(kept);
+        }
         slowest = slowest.max(run.slowest);
         worn += u64::from(run.files.as_ref().is_some_and(|f| !f.worn[Widget::Minimap].of.is_ours()));
         rounds += 1;

@@ -21,6 +21,8 @@ const MASKS: usize = 16;
 /// How far beside the picture a shape may be, by the size of the picture. The numbers that tiny-skia counts with run over far out,
 /// and it can end the program then instead of telling us.
 const BESIDE: f32 = 10.0;
+/// No number in it can be larger. Of a long and narrow arc usvg makes the more curves the longer it is, without an end.
+const NUMBER: f64 = 1e6;
 /// The dashes of all its lines.
 const DASHES: f32 = 10_000.0;
 const XLINK: &str = "http://www.w3.org/1999/xlink";
@@ -82,6 +84,11 @@ pub fn check(svg: &[u8], css: &str, fonts: &FontdbResolver, colours: &[&str]) ->
             let what = "A picture can only use what is in the same file.";
             return says(line(node), format!("This leads out of the picture: \"{to}\". {what}"));
         }
+        let numbers = node.attributes().filter(|a| a.namespace().is_none() && !["id", "class"].contains(&a.name()));
+        if let Some(number) = numbers.map(|a| a.value()).chain(node.text()).find_map(huge) {
+            let number: String = number.chars().take(20).collect();
+            return says(line(node), format!("The number {number} is too large. Draw everything inside the picture."));
+        }
         let classes = node.attribute("class").unwrap_or_default().split_whitespace();
         for class in classes {
             let colour = class.strip_prefix("fill-").or_else(|| class.strip_prefix("stroke-"));
@@ -124,6 +131,37 @@ fn address(text: &str) -> Option<&str> {
     let import = lower.find("@import").map(|at| &text[at..]);
     let mut links = lower.match_indices("url").filter_map(|(at, _)| text[at + 3..].trim_start().strip_prefix('('));
     links.find_map(|link| outside(link.split(')').next()?.trim().trim_matches(['"', '\'']))).or(import)
+}
+
+/// The first number that is too large. What follows a # is a colour or a name.
+fn huge(text: &str) -> Option<&str> {
+    let run = |from: usize, of: fn(&u8) -> bool| from + text.as_bytes()[from..].iter().take_while(|b| of(b)).count();
+    let next = |at: usize, of: &[u8]| text.as_bytes().get(at).is_some_and(|b| of.contains(b));
+    let mut at = 0;
+    while at < text.len() {
+        let start = at;
+        if next(at, b"#") {
+            at = run(at + 1, |b| b.is_ascii_alphanumeric() || b"-_".contains(b));
+            continue;
+        }
+        at = run(at, u8::is_ascii_digit);
+        if next(at, b".") {
+            at = run(at + 1, u8::is_ascii_digit);
+        }
+        if at == start {
+            at += 1;
+            continue;
+        }
+        if next(at, b"eE") {
+            let power = at + 1 + usize::from(next(at + 1, b"+-"));
+            let end = run(power, u8::is_ascii_digit);
+            at = if end > power { end } else { at };
+        }
+        if text[start..at].parse().is_ok_and(|number: f64| number > NUMBER) {
+            return Some(&text[start..at]);
+        }
+    }
+    None
 }
 
 /// Whether nothing is far beside the picture, with the width of its lines.
@@ -370,12 +408,26 @@ mod tests {
         assert!(checked(&line("1 1")).is_ok());
         assert!(checked(&line("0.1 0.09")).unwrap_err().contains("10000 dashes"));
         for far in [
-            "<path d='M0 0H1e9V9z'/>",
-            "<path stroke='#fff' stroke-width='1e20' d='M0 0H9'/>",
+            "<path d='M0 0H9e5V9z'/>",
+            "<path stroke='#fff' stroke-width='999999' d='M0 0H9'/>",
             "<rect x='-900' width='9' height='9'/>",
         ] {
             assert!(checked(far).unwrap_err().contains("much larger"), "{far}");
         }
+        // The first of these would never end.
+        for (body, number) in [
+            ("<path d='M0 0A1 1e300 0 0 1 9 9'/>", "1e300"),
+            ("<path d='M0 0a1-1e30 0 0 1 9 9'/>", "1e30"),
+            ("<path d='M0 0A1.5.5e+99 0 0 1 9 9'/>", ".5e+99"),
+            ("<rect rx='1E30' ry='1' width='9' height='9'/>", "1E30"),
+            ("<path style='stroke-width:1000001' d='M0 0H9'/>", "1000001"),
+            ("<style>path { stroke-width: 1e9px }</style>", "1e9"),
+        ] {
+            let why = checked(body).unwrap_err();
+            assert!(why.contains(&format!("The number {number} is too large")), "{body}: {why}");
+        }
+        let fine = "<path id='p1e99' fill='#9e9999' stroke='url(#a-1e99)' d='M0 0L1e1.5e1L1e-9 9z'/>";
+        assert_eq!(checked(fine).err(), None);
         assert!(checked("<rect x='-90' width='200' height='99'/>").is_ok());
         assert!(checked("<text>A</text>").unwrap_err().contains("Turn them into paths"));
         let mask = |body: &str| format!("<mask id='m'>{body}</mask><path mask='url(#m)' d='M0 0h9v9z'/>");
