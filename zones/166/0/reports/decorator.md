@@ -13,3 +13,7 @@ There was no feedback and there were no findings.
 
 - Whether the editors want the dark pools drawn although the game map leaves them out. The floor would have to be cut out for them.
 - The red arrow is wider than the tunnel, and its head and glow lie over both walls. A smaller one would read better, but the style guide keeps stencils in their own size.
+
+# Round r1
+
+The cartographer drew the way to East Ronfaure on to (864, 1546), open to the south. The exit's arrow now starts there and points south, as on the game map. Its label stays in its place. Nothing else of the decor was touched by the change. The points under "Unsure" still hold.
