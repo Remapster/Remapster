@@ -235,13 +235,14 @@ impl Core {
     /// Everybody near the player, when there is a new list.
     pub fn crowd(&mut self, crowd: &Crowd) {
         let index = &self.index;
-        self.dots.take(crowd, |id| index.zones.get(&id.zone).is_some_and(|z| z.maps.contains_key(&id.map)));
+        self.dots.take(crowd, |id| index.can_be(id.zone, id.map));
     }
 
     /// A packet about a widescan or tracking.
     pub fn hear(&mut self, heard: &Heard) {
         let in_town = self.index.zones.get(&heard.zone).is_some_and(|zone| zone.kind == "city");
-        self.scan.hear(self.clock, heard, self.home(), in_town);
+        // Also in a zone without a map here: the compass shows who is tracked.
+        self.scan.hear(self.clock, heard, self.floor.id(), in_town);
     }
 
     /// Somebody scanned this many seconds ago, before this core was there.
@@ -905,9 +906,7 @@ impl Core {
         self.scan.after(self.clock, now.visible.then_some(now.zone));
         if now.visible {
             let index = &self.index;
-            self.floor.see(now.number, now.zone, now.map, |id| {
-                index.zones.get(&id.zone).is_some_and(|z| z.maps.contains_key(&id.map))
-            });
+            self.floor.see(now.number, now.zone, now.map, |id| index.can_be(id.zone, id.map));
         }
         self.close_what_ended(now);
         self.hits.opens = self.behaviour.open;
@@ -1226,7 +1225,8 @@ impl Core {
         let north = layout.north.map(|size| layout.north_spot(turn, size));
         self.dots.draw_edges(&mut picture, &scene, layout, dot, north);
         let tracked = self.scan.draw_tracked(&mut picture, &sight, holds, mouse, None, Some((layout, north)));
-        let on_dot = mouse.and_then(|at| self.dots.at(&scene, at, 0.75 * dot)).filter(|(.., at, _)| holds(*at));
+        // Nothing here takes a click, so the name comes a little before the mouse is on the dot.
+        let on_dot = mouse.and_then(|at| self.dots.at(&scene, at, dot)).filter(|(.., at, _)| holds(*at));
         let on_dot = on_dot.map(|(name, _, at, _)| Tip { at, name, level: 0 });
         if let Some(north) = north {
             picture.icon(Icon::NorthPoint, north, turn, WHITE);

@@ -39,6 +39,13 @@ pub struct Index {
     pub zone_tones: BTreeMap<u16, String>,
 }
 
+impl Index {
+    /// Whether the game can mean this map. Of a zone without a map here nobody knows which it has, so each number counts.
+    pub fn can_be(&self, zone: u16, map: u8) -> bool {
+        self.zones.get(&zone).is_none_or(|z| z.maps.contains_key(&map))
+    }
+}
+
 /// The paper that a zone's maps lie on, and how the colours of a normal map become those of the tone.
 #[derive(Clone, Copy, Debug, Deserialize, PartialEq)]
 pub struct Tone {

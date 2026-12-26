@@ -290,6 +290,21 @@ fn the_mouse_finds_names_and_the_game_keeps_every_click() {
     assert!(nothing && !hits.closes, "{hits:?}");
 }
 
+/// The compass needs no picture of the map, and many zones have none yet.
+#[test]
+fn a_zone_without_a_map_in_the_pack() {
+    let mut p = Player::new();
+    p.now.zone = 100;
+    p.see(&[around(1, 0.4, 10.0), Someone { map: Some(1), ..around(2, 0.8, 10.0) }]);
+    assert_eq!(p.names(), ["dot-monster"]);
+    p.now.map = Some(1);
+    p.see(&[around(1, 0.4, 10.0), Someone { map: Some(1), ..around(2, 0.8, 10.0) }]);
+    assert_eq!(p.names(), ["dot-monster"]);
+    near(middle(p.one("dot-monster"))[0], MIDDLE[0] + 0.8 / FRAC_PI_2 * REACH);
+    p.see(&[Someone { map: None, ..around(1, 0.4, 10.0) }]);
+    assert!(p.names().is_empty());
+}
+
 #[test]
 fn only_the_tracked_one_waits_at_an_end() {
     let mut p = Player::new();
@@ -489,4 +504,35 @@ fn the_pet_does_not_flicker() {
     }
     p.see(&pet(Some(1)));
     assert_eq!(p.names(), [""; 0], "it is on another floor");
+}
+
+/// cargo test --release -p rm-core --test compass -- --ignored --nocapture
+#[test]
+#[ignore = "measures, checks nothing"]
+fn time_of_a_crowd() {
+    for (what, minimap, compass) in
+        [("off", false, false), ("compass", false, true), ("minimap", true, false), ("both", true, true)]
+    {
+        let mut p = Player::with(PAPER, minimap);
+        if !compass {
+            p.act(Action::ToggleWidget(Widget::Compass));
+        }
+        p.now.target = Some(9);
+        let (mut times, mut hits) = (Vec::new(), Hits::default());
+        for i in 0..6000_u32 {
+            let turn = i as f32 / 600.0;
+            let who = (0..200).map(|n| around(n, f32::from(n) * 0.1 + turn, 5.0 + f32::from(n) / 5.0)).collect();
+            let list = (i % 12 == 0).then_some(Crowd { number: 100 + i, zone: 9, who });
+            (p.now.number, p.now.camera, p.g.clock) = (p.now.number + 1, Some(turn), p.g.clock + 1.0 / 60.0);
+            let start = std::time::Instant::now();
+            list.iter().for_each(|l| p.g.core.crowd(l));
+            p.g.core.frame(p.g.clock, p.g.screen, &p.now, &mut p.g.list);
+            p.g.core.wanted();
+            p.g.core.hits(&mut hits);
+            times.push(start.elapsed().as_nanos() as f32 / 1000.0);
+        }
+        times.sort_by(f32::total_cmp);
+        let [median, late, most] = [3000, 5940, 5999].map(|n| times[n]);
+        println!("{what}: median {median:.1} us, 99% {late:.1} us, most {most:.1} us");
+    }
 }

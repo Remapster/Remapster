@@ -89,7 +89,7 @@ impl Default for Dots {
 }
 
 impl Dots {
-    /// `in_index`: whether there is such a map.
+    /// `in_index`: whether there can be such a map.
     pub fn take(&mut self, crowd: &Crowd, in_index: impl Fn(MapId) -> bool) {
         if self.number == Some(crowd.number) {
             return;
