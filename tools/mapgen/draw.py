@@ -394,6 +394,13 @@ def past_grid(x, y, ux, uy):
     return max(0.0, *((v - hi) / u if u > 0 else (v - lo) / u for v, u in ((x, ux), (y, uy)) if abs(u) > 0.05 and not lo <= v <= hi), 0.0)
 
 
+def letters(text, space):
+    """A line whose letters each stand `space` from the one before. With letter-spacing, a browser counts a space after the last letter
+    too and rsvg-convert half of one on both sides, so a centred line stood in two places."""
+    parts = re.findall(r'.[\u0300-\u036f]*', text)          # an accent of its own stays with its letter
+    return escape(parts[0]) + ''.join(f'<tspan dx="{space:g}">{escape(c)}</tspan>' for c in parts[1:]) if parts else ''
+
+
 def label_svg(o, frame, tokens, zone_name):
     """One text ornament (exit, place...) as SVG: its lines at anchor + offset, its leader and its arrow."""
     lay = label_layout(o, frame, tokens, zone_name)
@@ -402,16 +409,16 @@ def label_svg(o, frame, tokens, zone_name):
     x, y, cx, cy, size, top = lay['x'], lay['y'], lay['cx'], lay['cy'], lay['size'], lay['top']
     fill = lay['fill']
     turn = [f'rotate({lay["rotate"]} {cx:.2f} {cy:.2f})'] if lay['rotate'] else []
-    wide, back = lay['look'].get('wide'), 0.0
-    if wide:                                      # wider, about its own anchor, and without the space after the last letter
+    wide, spaced, plain = lay['look'].get('wide'), escape, ''
+    if wide:                                      # wider, about its own anchor
         turn.append(f'matrix({wide:g} 0 0 1 {cx * (1 - wide):.3f} 0)')
-        back = {'middle': 0.5, 'end': 1.0}.get(lay['anchor'], 0.0) * lay['look']['letter_spacing_em'] * size
+        spaced, plain = lambda text: letters(text, lay['look']['letter_spacing_em'] * size), ' style="letter-spacing:0"'
         lay['lines'] = [t.upper() for t in lay['lines']]          # rsvg-convert knows no text-transform
     rot = f' transform="{" ".join(turn)}"' if turn else ''
     cls = f'rm-mt-{lay["name"]}' + (f' {fill}' if fill else '')
     # .rm-mt-* sets fill after .rm-f-* in tokens.css, so the colour of a styled exit goes inline to win
     colour = f' style="fill:{tokens["palette"][fill[5:]]["value"]}"' if fill else ''
-    spans = ''.join(f'<tspan x="{cx + back:.2f}" y="{top + i * lay["line"]:.2f}">{escape(t)}</tspan>'
+    spans = ''.join(f'<tspan x="{cx:.2f}" y="{top + i * lay["line"]:.2f}"{plain}>{spaced(t)}</tspan>'
                     for i, t in enumerate(lay['lines']))
     if lay['sub']:
         spans += (f'<tspan x="{cx:.2f}" y="{top + len(lay["lines"]) * lay["line"]:.2f}" '

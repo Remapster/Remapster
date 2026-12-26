@@ -150,6 +150,7 @@ UNDER = 6.0               # map units (24 px): how far a wall under a bridge is 
 LAND_NEAR = 1.5           # map units (6 px): gaps in the outline of the land that count as shut
 COAST_RIM = 4.0           # map units (16 px): water that comes this near the outer line of the grid has a coast, no bank
 SEA_GRID = 1024           # px: the grid of the sea's fades, which are wide and soft
+SEA_CELL = 8              # px of the 2048 map: the cells `sea_share` measures in
 SEA_SOFT = 16             # px of the 2048 map: the distance from the coast is evened out over this, so that no ridge shows between two coasts
 NO_SHORE = {'rm-m-ripple', 'rm-m-trail', 'rm-m-highlight', 'rm-m-grid', 'rm-m-leader'}      # lines that bound nothing
 WAY_SIDE = 'rm-m-trail'   # but among the drawing's walls it is the side of a covered way, a wall (style guide E-08)
@@ -1941,16 +1942,52 @@ def coast_ends(walls, tapers, decor):
                    and Point(ln.coords[-side]).distance(shore) <= SHORE_NEAR and ln.intersection(shore.buffer(SHORE_NEAR)).length > ln.length / 2})
 
 
+def sea_share(sea, far):
+    """How much of each cell of SEA_CELL px is open sea and no river, 0 to 1, for the water `sea` that reaches the outer line of the grid.
+    Open sea lies in a circle of `far` px in radius with no land in it, and goes on over the grid's outer line; so a lake that only a
+    river joins to that line is none. From there its share falls to 0 over `far` px of water, up a river or a narrow bay. A
+    piece without such a circle at the square edge of the map that is wider than deep is the end of a sea as well (103)."""
+    n, pad = 2048 // SEA_CELL, far // SEA_CELL + 2
+    lo, hi = (int(round(v * n / 512)) for v in (16 + COAST_RIM, 496 - COAST_RIM))
+    wet = poly_mask(sea.buffer(SEA_GAP).buffer(-SEA_GAP), n)          # whole under a bridge
+    wide = np.pad(wet[lo:hi, lo:hi], pad + lo, mode='edge')          # what crosses the line goes on past it as wide as it is there
+    middle = ndimage.distance_transform_edt(wide) * SEA_CELL >= far
+    whole = wide & (ndimage.distance_transform_edt(~middle) * SEA_CELL <= far) if middle.any() else middle
+    names, _ = ndimage.label(whole, np.ones((3, 3)))
+    past = np.ones_like(whole)
+    past[pad + lo:-pad - lo, pad + lo:-pad - lo] = False
+    part = np.isin(names, np.setdiff1d(names[past], [0]))[pad:pad + n, pad:pad + n] & wet
+    for p in seas(sea):
+        m = poly_mask(p, n)
+        if (part & m).any():
+            continue
+        for side in (m, m[::-1], m.T, m.T[::-1]):                     # rows from the edge inward
+            if side[0].any() and np.flatnonzero(side.any(1))[-1] < np.count_nonzero(side[0]):
+                part |= m
+    share, steps = part.astype(float), far // SEA_CELL
+    for i in range(1, steps):                                        # along the water, not across land
+        grown = ndimage.binary_dilation(part, ndimage.generate_binary_structure(2, 1 + i % 2), mask=wet) | part
+        share[grown & ~part] = 1 - i / steps
+        part = grown
+    if not wet.any():
+        return share
+    nearest = ndimage.distance_transform_edt(~wet, return_distances=False, return_indices=True)
+    return share[tuple(nearest)]                                     # on land that of the water beside it, for cells across a shore
+
+
 def sea_fade(decor, floor, tokens, lines=()):
     """The grey picture of the whole map that fades the open sea (style guide S-05) and its shares, None without any: full at the
     coast, which is the floor and every drawn line of `lines` inside the grid, gone `far_px` out from it, and softly towards the
-    square edge of the map. Other water keeps its strength. The numbers are `fills.water.sea`, px of the 2048 px map."""
+    square edge of the map. Other water keeps its strength, rivers too (`sea_share`). The numbers are `fills.water.sea`, px of the 2048 px map."""
     water = water_of(decor)
     out = seas(water)
     sea = shapely.union_all([*out, *open_sea(water)])
     if sea.is_empty:
         return None
     t, k = tokens['fills']['water']['sea'], SEA_GRID / 2048
+    share = sea_share(sea, t['far_px'])
+    if not share.any():
+        return None
     smooth = lambda a: a * a * (3 - 2 * a)
     lo, hi = 16 + COAST_RIM, 496 - COAST_RIM                  # past it a line only ends the picture (draw_coast)
     near = sea.buffer(SHORE_NEAR)
@@ -1964,6 +2001,8 @@ def sea_fade(decor, floor, tokens, lines=()):
         side = np.minimum(np.arange(SEA_GRID), np.arange(SEA_GRID)[::-1]) + 0.5
         rim = smooth(np.clip(np.minimum.outer(side, side) / (t['rim_px'] * k), 0, 1))
         grey = np.where(poly_mask(shapely.union_all(out).buffer(1), SEA_GRID), grey * rim, grey)
+    share = ndimage.zoom(share, SEA_GRID * SEA_CELL // 2048, order=1, grid_mode=True, mode='nearest')
+    grey = 1 - (1 - grey) * share
     inland = water.difference(sea.buffer(0.01))
     if not inland.is_empty:
         grey[grow(poly_mask(inland, SEA_GRID), 2)] = 1
@@ -2427,6 +2466,32 @@ def between(line, ink, least):
         return [line]
     parts = [ln for ln in shapely.get_parts(shapely.line_merge(line.difference(ink))) if ln.geom_type == 'LineString' and ln.length > 0.25]
     return [ln for ln in parts if ln.length >= least] or parts
+
+
+HOLE_SHUT = 0.5           # map units (2 px): ends of a hole's outline this near each other are closed
+
+
+def hole_problems(drawing):
+    """What keeps a `data-hole` (style guide W-11) of the drawing from being filled as it should, a sentence each: an outline that is
+    not closed, whose fill ends in a straight line between its ends and leaves a gap, and a mark that fills nothing, on a group,
+    outside `walls` or on a line that is no wall."""
+    out, walls = [], {id(el): lns for el, lns in drawing.lines('walls')}
+    for el in drawing.root.iter():
+        if not isinstance(el.tag, str) or el.get('data-hole') is None:
+            continue
+        name = f'{el.get("id") or "a line without an id"} has data-hole'
+        if etree.QName(el).localname not in SR.SHAPES:
+            out.append(f'{name} but is a group, so nothing is filled: mark each outline itself')
+        elif id(el) not in walls:
+            out.append(f'{name} but is not in the layer walls, so nothing is filled')
+        elif not {'rm-m-wall', 'rm-m-wall_built'} & set(cls_of(el)):
+            out.append(f'{name} but is no wall ({" ".join(cls_of(el)) or "no class"}), so nothing is filled: W-11 wants rm-s-wall or rm-s-wall_built')
+        else:
+            for a, b in ((ln.coords[0], ln.coords[-1]) for ln in walls[id(el)] if ln.length):
+                if (apart := math.dist(a, b)) > HOLE_SHUT:
+                    out.append(f'{name} but is not closed: its ends, at {a[0] * 4:.0f},{a[1] * 4:.0f} and {b[0] * 4:.0f},{b[1] * 4:.0f} px, are '
+                               f'{apart * 4:.0f} px apart, and the fill leaves a gap there')
+    return out
 
 
 def place_holes(root, drawing, lines, tokens):
@@ -2995,7 +3060,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     unreached = fade_unreached(root, tokens)
     roads = place_roads(root, tokens, frame['params']['theme_kind'] == 'field')
     dashed = fit_dashes(root, tokens, water_of(decor))
-    holes = place_holes(root, drawing, lines, tokens)
+    holes, bad_holes = place_holes(root, drawing, lines, tokens), hole_problems(drawing)
     if grey['edge']:
         add('terrain.gen.edge', '<rect id="ground.edge" class="rm-f-floor_edge" x="0" y="0" width="512" height="512" '
             'mask="url(#rm-edge)" clip-path="url(#rm-clip-natural)"/>')
@@ -3098,7 +3163,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
             'height_range': [round(heights.lo, 2), round(heights.hi, 2)], 'main_floor': round(heights.main, 2),
             'tone_points': {k: round(v, 2) for k, v in heights.points.items()}, 'tone_set': sorted(drawing.tone[0]),
             'tone_notes': heights.notes, 'tone_from_upper_px': upper_px, 'heights_taken_out_px': heights.bared,
-            'ways': len(way_fade), 'ways_covered': sum(exits_covered), 'dashed': dashed, 'holes': holes, 'thin_under': under, 'treads_indoors': indoors, 'drawn_through': through, 'trees': len(trees), 'standing': standing, 'hand_arrows': arrows, 'roads': roads, 'halos': halos, 'labels_on_tint': len(tinted), 'unreached': unreached, 'sea': sea is not None, 'coast': len(coast), 'land_edges': len(land), 'ended_at_grid': cut, 'treads_added': treads, 'rooms_under_gold': under_gold, 'room_floors': len(rooms), 'tapered_ends': sum(sum(v) for v in tapers.values()),
+            'ways': len(way_fade), 'ways_covered': sum(exits_covered), 'dashed': dashed, 'holes': holes, 'hole_problems': bad_holes, 'thin_under': under, 'treads_indoors': indoors, 'drawn_through': through, 'trees': len(trees), 'standing': standing, 'hand_arrows': arrows, 'roads': roads, 'halos': halos, 'labels_on_tint': len(tinted), 'unreached': unreached, 'sea': sea is not None, 'coast': len(coast), 'land_edges': len(land), 'ended_at_grid': cut, 'treads_added': treads, 'rooms_under_gold': under_gold, 'room_floors': len(rooms), 'tapered_ends': sum(sum(v) for v in tapers.values()),
             'ground_edge': bool(grey['edge']), 'drop_shadow': bool(grey['drops'])}
     bundle.write_json(info, 'compose', 'preview.json' if preview else 'compose.json')
     if final:

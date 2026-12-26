@@ -97,6 +97,10 @@ class AddonTests(unittest.TestCase):
         self.assertEqual(set(labels), {'exit:z1', 'agent:shop', 'agent:sea', 'agent:deep'})
         deep = labels['agent:deep']                    # the name of a sea is drawn wider than its font (N-14)
         self.assertEqual(([n['text'] for n in deep['lines']], deep['wide'], deep['rotate']), (['SEA', 'OF', 'REEDS'], 1.7, 10))
+        self.assertEqual({n['x'] for n in deep['lines']}, {330})
+        name = by_id(parse(self.path), 'agent:deep')   # no space after the last letter: centred in every program that draws it
+        self.assertEqual([[c.get('dx') for c in line] for line in name], [['3.6'] * 2, ['3.6'], ['3.6'] * 4])
+        self.assertTrue(all(line.get('style') == 'letter-spacing:0' for line in name))
         self.assertNotIn('wide', labels['agent:sea'])
         self.assertEqual([n['text'] for n in labels['agent:sea']['lines']], ['Mmmm', 'Mmmm'])
         self.assertEqual({i: t['on_tint'] for i, t in labels.items()}, {'exit:z1': False, 'agent:shop': False, 'agent:sea': True, 'agent:deep': False})   # the sea has faded there

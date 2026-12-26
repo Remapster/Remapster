@@ -20,7 +20,7 @@ from PIL import Image
 from scipy import ndimage
 from shapely.geometry import LineString, Polygon, box
 
-from tools.mapgen import compose, edge, draw as D, imgio, osys, svgread as SR, vectors
+from tools.mapgen import cli, compose, edge, draw as D, imgio, osys, svgread as SR, vectors
 from tools.mapgen.bundle import Bundle, feature, zone_dir
 from tools.mapgen.frame import ZONES_DIR
 from tools.mapgen.tests import soup
@@ -508,6 +508,23 @@ class ComposeTests(unittest.TestCase):
         grey, _ = fade(coast + [LineString([(494, 140), (494, 500)])])
         self.assertLess(at(485, 400), 0.02)                    # the line that only ends the picture is no coast
         self.assertIsNone(fade([], lake))
+
+    def test_a_river_is_no_open_sea(self):
+        """Style guide S-05 (235, 236): a river keeps its colour out to the edge of the map, and so does a lake it joins to it; a wide one
+        that flows into the sea has it back a short way up; a small end of a sea at the map's edge is still sea (103)."""
+        path = lambda d: f'<path class="rm-f-water" d="{d}"/>'
+        share = lambda *ds: compose.sea_fade(self.water(''.join(map(path, ds))), box(20, 20, 60, 30), TOKENS, [])
+        self.assertIsNone(share('M0,200 L512,200 L512,310 L0,310 Z'))                      # 440 px wide
+        lake = 'M150,150 L350,150 L350,240 L512,240 L512,250 L350,250 L350,350 L150,350 Z'
+        self.assertIsNone(share(lake))
+        self.assertIsNotNone(share('M0,184 L44,184 L44,254 L0,254 Z'))
+        grey = share('M0,300 L200,300 L200,0 L310,0 L310,300 L512,300 L512,512 L0,512 Z')[1]
+        self.assertGreater(grey[2:200, 420:600].min(), 0.99)                                 # the river, up to the edge
+        self.assertLess(grey[900:, 300:700].max(), 0.02)                                     # the sea
+        self.assertLess(np.abs(np.diff(grey[200:1000, 510])).max(), 0.02)                    # with no edge between them
+
+    def test_open_sea_is_masked_on_the_map(self):
+        sea = '<path id="sea" class="rm-f-water" d="M0,140 L512,140 L512,512 L0,512 Z"/>'
         b = self.repo.bundle(PLAIN, {0: street(lambda x, y: np.zeros_like(x))}, decor=decor('', sea))
         root = parse(compose.build(b, self.repo.root))
         self.assertEqual(by_id(root, 'water.gen.fill').get('mask'), 'url(#rm-sea-fade)')
@@ -1065,6 +1082,22 @@ class ComposeTests(unittest.TestCase):
             self.assertGreater(within.area, 50)
             self.assertLess(within.difference(inside).area, 1e-6)                    # no gap
             self.assertLess(inside.difference(shapely.union_all([within, ink])).area, 1e-6)          # nor outside
+
+    def test_a_hole_that_is_not_closed_is_said(self):
+        """W-11 (review of #350): an open outline, a mark on a group, on a water's edge and outside the walls; a closed one is fine."""
+        ring = 'M80,50 L90,48 L97,56 L93,66 L82,64'
+        walls = (f'<path id="open" data-hole="1" class="rm-m-wall" d="{ring}"/><path id="shut" data-hole="1" class="rm-m-wall_built" d="{ring} Z"/>'
+                 f'<path id="back" data-hole="1" class="rm-m-wall" d="{ring} L80,50"/><path id="wet" data-hole="1" class="rm-m-water_edge" d="{ring} Z"/>'
+                 f'<g id="many" data-hole="1"><path id="one" class="rm-m-wall" d="{ring} Z"/></g>')
+        b = self.repo.bundle(PLAIN.replace('</g>\n</svg>', walls + '</g>\n</svg>'), {0: street(lambda x, y: 0 * x)})
+        root = parse(compose.build(b, self.repo.root))
+        info = b.read_json('compose', 'compose.json')
+        said = info['hole_problems']
+        self.assertEqual([x.split(' has ')[0] for x in said], ['open', 'wet', 'many'])
+        self.assertIn('ends, at 320,200 and 328,256 px, are 57 px apart', said[0])
+        self.assertEqual([by_id(root, f'{i}.hole') is not None for i in ('open', 'shut', 'back', 'wet', 'one')], [True, True, True, False, False])
+        self.assertEqual(cli.hole_lines(info).count('\n  warning: '), 3)
+        self.assertEqual(cli.hole_lines({}), '')
 
     def test_a_bent_tread_has_its_middle_line_at_the_same_distance(self):
         """F-08, sixth round (236, Beligen Square): the line put between two treads bends where they bend."""

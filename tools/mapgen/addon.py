@@ -64,7 +64,7 @@ def labels(root):
         look = {k: v for k in TEXT if (v := doc.style(t, k)) is not None and v != AT_REST.get(k)}
         turn = re.fullmatch(r'(?:rotate\((\S+) \S+ \S+\) ?)?(?:matrix\((\S+) 0 0 1 \S+ 0\))?', t.get('transform') or '')
         lines = [{'text': ''.join(s.itertext()), 'x': float(s.get('x')), 'y': float(s.get('y')),
-                  **({'font-size': size} if (size := V.Map.style(doc, s, 'font-size')) else {})} for s in t.iter(f'{SVG}tspan')]
+                  **({'font-size': size} if (size := V.Map.style(doc, s, 'font-size')) else {})} for s in t.iterchildren(f'{SVG}tspan')]      # a sea's name has one for each letter inside
         if not turn or not lines:
             raise SystemExit(f'the label {t.get("id")} is written in a way compose-addon does not know')
         out.append({'id': t.get('id'), 'class': t.get('class', '').split()[0], 'anchor': t.get('text-anchor', 'start'),
