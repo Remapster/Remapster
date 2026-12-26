@@ -71,10 +71,14 @@ struct Keys {
     locks: [bool; 2],
 }
 
+/// So long after the last frame a name is still typed. Longer than the game usually stands still, for example to load something, as
+/// it reads the keys of that time afterwards.
+const STILL: u32 = 3000;
+
 /// Every key is ours now.
 fn typing() -> bool {
     let session = SESSION.load(Relaxed);
-    session != 0 && addon::is_live(session) && win::milliseconds().wrapping_sub(SAID.load(Relaxed)) < 1000
+    session != 0 && addon::is_live(session) && win::milliseconds().wrapping_sub(SAID.load(Relaxed)) < STILL
 }
 
 /// Once per frame of the drawing thread: whether a name is typed in this session. An error means that the keys would also reach the
@@ -148,15 +152,7 @@ impl Keys {
         self.typed.clear();
         let capture = self.capture.get_or_insert_default();
         let time = win::milliseconds();
-        // Not the buttons of the mouse, nor the codes that mean either Shift.
-        for key in (8..=255).filter(|k| !(VK_SHIFT..=VK_MENU).contains(k)) {
-            // SAFETY: both take any key code.
-            let (down, code) =
-                unsafe { (GetAsyncKeyState(key.into()) < 0, MapVirtualKeyW(key.into(), MAPVK_VK_TO_VSC_EX)) };
-            if down && code != 0 {
-                capture.held(code as u8 & 0x7F | if code & 0xFF00 == 0 { 0 } else { 0x80 }, time);
-            }
-        }
+        (0..=255).filter(|code| is_down(*code)).for_each(|code| capture.held(code, time));
         if self.hook == 0 {
             // SAFETY: the function stays, as the DLL does. A window that is gone has no thread, and then this is not done, or
             // every program on the computer would be meant.
@@ -267,11 +263,32 @@ impl Keys {
     }
 }
 
-/// Whether the key with this scan code is down now.
+/// Whether the key with this scan code is down now. One of the number pad also is when the arrow or the like with the same meaning is,
+/// as Windows does not tell them apart while Num Lock is off.
 fn is_down(code: u8) -> bool {
+    /// What the keys from 0x47 to 0x53 are with Num Lock.
+    const PAD: [VIRTUAL_KEY; 13] = [
+        VK_NUMPAD7,
+        VK_NUMPAD8,
+        VK_NUMPAD9,
+        VK_SUBTRACT,
+        VK_NUMPAD4,
+        VK_NUMPAD5,
+        VK_NUMPAD6,
+        VK_ADD,
+        VK_NUMPAD1,
+        VK_NUMPAD2,
+        VK_NUMPAD3,
+        VK_NUMPAD0,
+        VK_DECIMAL,
+    ];
+    let pad = code.checked_sub(0x47).and_then(|n| PAD.get(usize::from(n)));
     let code = u32::from(code & 0x7F) | if code & 0x80 == 0 { 0 } else { 0xE000 };
     // SAFETY: both take any number. A code without a key gives key 0, which is never down.
-    unsafe { GetAsyncKeyState(MapVirtualKeyW(code, MAPVK_VSC_TO_VK_EX) as i32) < 0 }
+    unsafe {
+        GetAsyncKeyState(MapVirtualKeyW(code, MAPVK_VSC_TO_VK_EX) as i32) < 0
+            || pad.is_some_and(|key| GetAsyncKeyState((*key).into()) < 0)
+    }
 }
 
 /// The hook on the window's thread, in front of all that were set before.

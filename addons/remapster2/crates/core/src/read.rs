@@ -54,6 +54,11 @@ impl<'a> Reader<'a> {
         self.all.is_empty() && !self.mistakes.is_empty()
     }
 
+    /// Whether the file has anything with this name.
+    pub fn has(&self, name: &str) -> bool {
+        self.all.contains_key(name)
+    }
+
     pub fn section(&mut self, name: &'static str, read: impl FnOnce(&mut Section)) {
         self.known.push(name);
         let values = match take(&mut self.all, name) {

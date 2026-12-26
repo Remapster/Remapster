@@ -219,9 +219,16 @@ pub struct Read {
 
 pub fn read(text: &str) -> Read {
     let mut r = Reader::new(text);
-    let broken = r.unreadable();
+    let (broken, empty) = (r.unreadable(), !r.has("pins"));
     let (pins, listed) = r.list("pins", one);
-    Read { pins, mistakes: r.end().0, broken: broken || !listed }
+    let mut mistakes = r.end().0;
+    if empty && !broken {
+        // The game always writes the list, so somebody or something has emptied the file.
+        let says =
+            "There is no list \"pins\". Put \"pins before.toml\" in its place, or delete it to begin without pins.";
+        mistakes.insert(0, Mistake { line: 1, says: says.into() });
+    }
+    Read { pins, mistakes, broken: broken || empty || !listed }
 }
 
 /// `None` when it cannot be known where it is. Anything else that is wrong is as if it was left out.
@@ -279,7 +286,6 @@ mod tests {
         pins.sort_by_key(|p| p.map);
         assert_eq!(read(&text), Read { pins, ..Default::default() }, "{text}");
         assert_eq!(read(&write(&[], &BTreeMap::new())), Read::default());
-        assert_eq!(read(""), Read { broken: false, ..Default::default() });
     }
 
     #[test]
@@ -300,7 +306,7 @@ mod tests {
             assert!(!read.mistakes.is_empty() && read.mistakes[0].line == 3, "{bad}: {:?}", read.mistakes);
             assert!(read.mistakes.iter().any(|m| m.says.contains(says)), "{bad}: {:?}", read.mistakes);
         }
-        for broken in ["pins = [", "pins = 3", "pins = [{ zone = 1 ]"] {
+        for broken in ["", "# mine", "pins = [", "pins = 3", "pins = [{ zone = 1 ]"] {
             assert!(read(broken).broken && read(broken).mistakes.len() == 1, "{broken}");
         }
     }

@@ -52,6 +52,8 @@ pub struct PinFile {
 enum Not {
     /// Another game writes just now.
     Now,
+    /// Somebody has to put the file right first. The next look tells about it.
+    Broken,
     Because(String),
 }
 
@@ -104,6 +106,7 @@ impl PinFile {
                     Ok(()) => (self.first, self.cannot_write) = (None, false),
                     // Not at once again, so that nobody waits for this thread.
                     Err(Not::Now) => self.last = Some(Instant::now() - every + AGAIN.min(every)),
+                    Err(Not::Broken) => (self.last, self.first) = (Some(Instant::now()), None),
                     Err(Not::Because(why)) => {
                         self.last = Some(Instant::now());
                         self.first = self.last;
@@ -115,13 +118,13 @@ impl PinFile {
         self.out.pop_front()
     }
 
-    /// The last step: writes what is not written yet.
+    /// The last step: writes what is not written yet. A virus scanner may hold the file for a moment, so it tries that again too.
     pub fn finish(&mut self, changes: &Arc<Vec<Change>>, zones: &BTreeMap<u16, String>) {
         self.take(changes);
         let began = Instant::now();
         while self.waits() && self.looked.is_some() {
             match self.save(zones) {
-                Err(Not::Now) if began.elapsed() < AT_THE_END => std::thread::sleep(AGAIN),
+                Err(Not::Now | Not::Because(_)) if began.elapsed() < AT_THE_END => std::thread::sleep(AGAIN),
                 _ => break,
             }
         }
@@ -175,13 +178,19 @@ impl PinFile {
     fn look(&mut self) {
         let first = self.looked.replace(Instant::now()).is_none();
         let path = self.path();
-        let now = if self.folder.as_os_str().is_empty() { None } else { stamp(&path) };
-        if !first && now == self.stamp && self.good && self.wrong.as_ref().is_none_or(|(_, told)| *told) {
+        let now = if self.folder.as_os_str().is_empty() { Ok(None) } else { there(&path) };
+        let (now, unreachable) = now.map_or_else(|e| (None, Some(e)), |now| (now, None));
+        if !first
+            && unreachable.is_none()
+            && now == self.stamp
+            && self.good
+            && self.wrong.as_ref().is_none_or(|(_, told)| *told)
+        {
             return;
         }
         let same = now == self.stamp;
         self.stamp = now;
-        let (read, unread) = match now.map(|_| read(&path)) {
+        let (read, unread) = match unreachable.map(Err).or_else(|| now.map(|_| read(&path))) {
             None => (pins::Read::default(), false),
             Some(Ok(read)) => (read, false),
             // Deleted between the two.
@@ -239,23 +248,24 @@ impl PinFile {
         }
         fs::create_dir_all(&self.folder)?;
         let lock = File::options().create(true).truncate(false).write(true).open(self.folder.join("pins.lock"))?;
+        let mut next = "pins.new".to_string();
         match lock.try_lock() {
             Ok(()) => {}
             Err(TryLockError::WouldBlock) => return Err(Not::Now),
-            // A folder on a network drive may know no locks. Writing without one is better than not at all.
-            Err(TryLockError::Error(_)) => {}
+            // A folder on a network drive may know no locks. Writing without one is better than not at all, but not into the same
+            // new file as another game.
+            Err(TryLockError::Error(_)) => next = format!("pins {}.new", std::process::id()),
         }
         let path = self.path();
         let there = path.try_exists()?;
         let now = if there { read(&path)? } else { pins::Read::default() };
         if now.broken {
-            // The next look tells about it.
-            return Err(Not::Because("it cannot be read".into()));
+            return Err(Not::Broken);
         }
         let mut new = now.pins;
         left.iter().for_each(|change| change.apply(&mut new));
         // Another file first, so that there is always a whole one, whatever happens to the game.
-        let next = self.folder.join("pins.new");
+        let next = self.folder.join(next);
         let mut file = File::create(&next)?;
         file.write_all(pins::write(&new, zones).as_bytes())?;
         file.sync_all()?;
@@ -296,7 +306,24 @@ impl PinFile {
 }
 
 fn read(path: &std::path::Path) -> io::Result<pins::Read> {
-    Ok(pins::read(&String::from_utf8_lossy(&bytes(path, FILE)?)))
+    Ok(match String::from_utf8(bytes(path, FILE)?) {
+        Ok(text) => pins::read(&text),
+        // Read as something else it would lose letters, and the next change would write it that way.
+        Err(e) => {
+            let before = &e.as_bytes()[..e.utf8_error().valid_up_to()];
+            let line = 1 + before.iter().filter(|b| **b == b'\n').count();
+            let says = "This is not UTF-8. Save the file again with that encoding.".into();
+            pins::Read { broken: true, mistakes: vec![Mistake { line, says }], ..Default::default() }
+        }
+    })
+}
+
+/// The file as it is, `None` when there is none. An error when nobody can know that.
+fn there(path: &std::path::Path) -> io::Result<Option<Stamp>> {
+    match stamp(path) {
+        None if path.try_exists()? => Err(io::Error::other("it is not a file")),
+        stamp => Ok(stamp),
+    }
 }
 
 #[cfg(test)]
@@ -459,6 +486,58 @@ mod tests {
         }
         assert_eq!(a.said.len(), 4, "{:?}", a.said);
         assert!(a.said[0].starts_with("settings/pins.toml, line 1: ") && a.said[1].ends_with("is right again."));
+        fs::remove_dir_all(folder.parent().unwrap()).unwrap();
+    }
+
+    #[test]
+    fn a_file_that_is_empty_or_has_other_letters_or_is_out_of_reach_is_not_written_over() {
+        let folder = folder("strange");
+        fs::create_dir_all(&folder).unwrap();
+        let path = folder.join("pins.toml");
+        let mut a = Game::new(&folder);
+        a.change(None, Some(1));
+        a.rest();
+        // As an editor saves it that does not know UTF-8.
+        let latin = b"pins = [\n{ zone = 1, map = 0, at = [0.01, 0], name = \"Gr\xfcn\" } ]";
+        for (bytes, says) in [(&b""[..], "line 1: There is no list"), (latin, "line 2: This is not UTF-8")] {
+            fs::write(&path, bytes).unwrap();
+            for game in [&mut a, &mut Game::new(&folder)] {
+                game.change(None, Some(2));
+                game.rest();
+                assert!(!game.good && game.said.last().is_some_and(|s| s.contains(says)), "{:?}", game.said);
+            }
+            assert!(a.pins.contains(&1) && fs::read(&path).unwrap() == bytes);
+        }
+        // Not a file, as a folder that cannot be read answers too.
+        fs::remove_file(&path).unwrap();
+        fs::create_dir(&path).unwrap();
+        a.rest();
+        assert!(
+            !a.good && a.pins.contains(&1) && a.said.last().unwrap().contains("cannot read this file"),
+            "{:?}",
+            a.said
+        );
+        fs::remove_dir(&path).unwrap();
+        a.rest();
+        assert!(a.good && there(&folder).contains(&2));
+        fs::remove_dir_all(folder.parent().unwrap()).unwrap();
+    }
+
+    #[test]
+    fn the_end_of_a_session_waits_for_somebody_who_holds_the_file() {
+        let folder = folder("held");
+        fs::create_dir_all(folder.join("pins.new")).unwrap(); // in the way of the new file
+        let mut a = Game::new(&folder);
+        a.rest();
+        a.change(None, Some(1));
+        std::thread::scope(|s| {
+            s.spawn(|| {
+                std::thread::sleep(Duration::from_millis(60));
+                fs::remove_dir(folder.join("pins.new")).unwrap();
+            });
+            a.file.finish(&a.changes.clone(), &BTreeMap::new());
+        });
+        assert_eq!(there(&folder), [1]);
         fs::remove_dir_all(folder.parent().unwrap()).unwrap();
     }
 

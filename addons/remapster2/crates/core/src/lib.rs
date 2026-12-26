@@ -448,11 +448,16 @@ impl Core {
             Action::Back => self.full.back(),
             Action::Go(map) => self.full.go(Some(map).filter(|m| self.can_draw(*m)), self.home()),
             Action::GoZone(zone) => self.full.go(self.first_map(zone), self.home()),
-            Action::ToggleLayer(view, layer) => self.change(|own, now| {
-                let mut shown = [now.layers.minimap, now.layers.full][view as usize];
-                shown.toggle(layer);
-                own.layers[view as usize] = Some(shown);
-            }),
+            Action::ToggleLayer(view, layer) => {
+                self.change(|own, now| {
+                    let mut shown = [now.layers.minimap, now.layers.full][view as usize];
+                    shown.toggle(layer);
+                    own.layers[view as usize] = Some(shown);
+                });
+                if layer == Layer::Pins && view == state::ViewKind::Full {
+                    self.pins.window = None; // of a pin that nobody sees
+                }
+            }
             Action::Watch(name, on) => {
                 self.dots.watch(name, on);
                 let names = self.dots.watched().to_vec();

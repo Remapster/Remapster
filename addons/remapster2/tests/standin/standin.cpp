@@ -1417,7 +1417,7 @@ static void set_clipboard(const wchar_t* text);
 static void begin_to_type() { launcher->command("back"), frame(), frame(), frame(); }
 
 static void test_typing() {
-    static const Key A = {'A', DIK_A}, SHIFT = {VK_LSHIFT, DIK_LSHIFT}, LEFT = {VK_LEFT, DIK_LEFT}, ENTER = {VK_RETURN, DIK_RETURN}, V = {'V', DIK_V}, F4 = {VK_F4, DIK_F4};
+    static const Key A = {'A', DIK_A}, SHIFT = {VK_LSHIFT, DIK_LSHIFT}, LEFT = {VK_LEFT, DIK_LEFT}, ENTER = {VK_RETURN, DIK_RETURN}, V = {'V', DIK_V}, EIGHT = {VK_UP, DIK_NUMPAD8};
     auto key = [](Key k, bool down) { return arrives(k, down); };
     CHECK(tap(A) == GAMES && typed(""), "nobody types: the game gets every key");
     key(W, true);
@@ -1425,12 +1425,17 @@ static void test_typing() {
     CHECK(tap(A) == 0 && typed("Letter('a') "), "a name is typed: the game gets nothing");
     CHECK(key(W, true) > 0 && key(W, false) > 0 && typed(""), "but it keeps the key that was down before");
     CHECK(tap(W) == 0 && typed("Letter('w') "), "until the next press");
+    tap(ENTER), typed("Enter "); key(EIGHT, true);
+    begin_to_type();
+    CHECK(key(EIGHT, true) == 3 && key(EIGHT, false) > 0 && typed(""), "also one of the number pad without Num Lock");
     const bool quiet = !key(SHIFT, true) && !tap(A) && !key(SHIFT, false) && !tap(LEFT) && !tap(M);
     CHECK(quiet && typed("Letter('A') Left Letter('m') "), "capitals and arrows");
     set_clipboard(L"Caf\x00e9");
     const bool kept = !key(CTRL, true) && !tap(V) && !tap(A) && !key(CTRL, false);
     CHECK(kept && typed("") && (Sleep(200), typed("Pasted(Caf\u00e9) ")), "a text from the clipboard, and no letters while Ctrl is down");
     CHECK(!key(ALT, true) && !tap(M) && !key(ALT, false) && typed("") && system_menus == 0, "Alt does nothing");
+    const bool passes = !key(ALT, true) && key(ENTER, true) == 2 && !key(ENTER, false) && !key(ALT, false);
+    CHECK(passes && typed(""), "Alt+Enter is for the window, and the game reads no Enter");
     CHECK(!key(ENTER, true) && typed("Enter ") && !key(ENTER, true) && (frame(), !key(ENTER, true)) && !key(ENTER, false), "Enter ends it, and the game gets nothing of that");
     CHECK(tap(A) == GAMES && typed(""), "all keys are the game's again");
     Sleep(600), frame();
@@ -1440,11 +1445,13 @@ static void test_typing() {
     CHECK(tap(ESCAPE) == 0 && typed("Escape ") && tap(A) == GAMES, "Escape ends it too");
     begin_to_type();
     state.visible = false, frame(), frame();
-    CHECK(tap(A) == GAMES && typed(""), "a cutscene and another zone end it");
+    CHECK(tap(A) == GAMES && typed(""), "a cutscene ends it");
     state.visible = true, frame(), frame();
     begin_to_type();
     CHECK(tap(A) == 0, "again");
-    Sleep(1100);
+    Sleep(2000);
+    CHECK(tap(A) == 0 && typed("Letter('a') Letter('a') "), "the game stood still for a while, and nothing is lost");
+    Sleep(3100);
     CHECK(tap(A) == GAMES, "the map does not come to its turn any more");
     launcher->command("in"), frame(), frame(), typed("Letter('a') ");
     begin_to_type();

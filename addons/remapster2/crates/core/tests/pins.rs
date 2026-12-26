@@ -339,3 +339,26 @@ fn pins_ask_for_nothing_when_nothing_happens() {
         assert!(!p.g.frame(&p.now));
     }
 }
+
+#[test]
+fn a_click_beside_the_field_ends_the_typing_and_a_hidden_layer_the_window() {
+    let mut p = Player::new(vec![], true);
+    p.add(EMPTY);
+    p.press(Action::PinName);
+    let field = p.hits.buttons.iter().rfind(|b| b.does == Action::PinName).unwrap().area.middle;
+    p.click(field);
+    assert!(p.g.core.types());
+    // The title, which is no button.
+    let window = p.hits.buttons.iter().rfind(|b| b.does == Action::Nothing).unwrap().area;
+    assert!(p.click([window.middle[0], window.middle[1] - window.half[1] + 8.0]));
+    assert!(!p.g.core.types() && p.is_open());
+    p.act(Action::ToggleLayer(ViewKind::Minimap, Layer::Pins));
+    assert!(p.is_open());
+    p.act(Action::ToggleLayer(ViewKind::Full, Layer::Pins));
+    assert!(!p.is_open());
+    // So Escape closes the map, and no window that nobody sees.
+    p.act(Action::Escape);
+    p.act(Action::ToggleFull);
+    p.act(Action::ToggleLayer(ViewKind::Full, Layer::Pins));
+    assert!(!p.is_open());
+}

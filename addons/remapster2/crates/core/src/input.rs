@@ -188,8 +188,10 @@ pub struct Mouse {
 impl Mouse {
     pub fn event(&mut self, hits: &Hits, e: MouseEvent) -> Answer {
         let mut answer = self.answer(hits, e);
-        // Whoever clicks into the game does not type any more. The map has to hear of it, though the click is not for it.
-        if hits.typing && !answer.used && matches!(e.kind, MouseKind::LeftDown | MouseKind::RightDown) {
+        // Whoever clicks elsewhere does not type any more. The map has to hear of it, though the click may not be for it. A button
+        // acts when it is let go.
+        let press = matches!(e.kind, MouseKind::LeftDown | MouseKind::RightDown);
+        if hits.typing && press && !matches!(self.press, Press::Button(_)) {
             answer.action = answer.action.or(Some(Action::Nothing));
         }
         answer

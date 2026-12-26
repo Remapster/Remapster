@@ -94,7 +94,7 @@ impl Worker {
     /// deliver every `Done`, as a tile counts as on its way until the core has counted it. Needs a stack of 512 KB.
     pub fn step(&mut self, wanted: &Wanted, spare: &mut dyn FnMut() -> Vec<u8>) -> Option<Done> {
         if Vec::<u8>::new().try_reserve_exact(SPARE_MEMORY).is_err() {
-            return None;
+            return self.step_short(wanted);
         }
         if let Some(done) = self.out.pop_front().or_else(|| self.files.step(wanted)) {
             return Some(done);
@@ -184,6 +184,12 @@ impl Worker {
             }
             Err(_) => Some(self.bad(key.map)),
         }
+    }
+
+    /// In place of `step` when the game is short of memory: the players' pins are still written, and nothing else is done.
+    pub fn step_short(&mut self, wanted: &Wanted) -> Option<Done> {
+        let none = BTreeMap::new();
+        self.pins.step(&wanted.pins, self.index.as_ref().map_or(&none, |index| &index.names))
     }
 
     /// The last step of a session: writes the settings and the pins that are not written yet.

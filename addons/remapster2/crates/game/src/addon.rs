@@ -57,8 +57,8 @@ static WHO: AtomicUsize = AtomicUsize::new(0);
 static LAUNCHER: Mutex<Option<Launcher>> = Mutex::new(None);
 static DRAWING: Mutex<Option<Drawing>> = Mutex::new(None);
 
-/// The state of the calling thread. `None` when it is in use, which means that our own call came back in through a hook:
-/// nobody else ever takes it, so nobody ever waits. After a panic it is still good enough to be cleaned up.
+/// The state of the calling thread. `None` when it is in use, which means that our own call came back in through a hook,
+/// or, for the keys, that another thread has it for a moment. Nobody ever waits: that thread may be waiting for us. After a panic it is still good enough to be cleaned up.
 pub fn own<T>(state: &Mutex<T>) -> Option<MutexGuard<'_, T>> {
     match state.try_lock() {
         Ok(guard) => Some(guard),
