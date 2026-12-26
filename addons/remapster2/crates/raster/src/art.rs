@@ -3,8 +3,6 @@ use crate::{files::Icons, guarded, marker, svg};
 use resvg::usvg::{FontdbResolver, Group, Node, Text, Tree};
 use rm_core::{
     draw::Pixels,
-    read::Colour,
-    skin::rules,
     work::{Art, ArtRequest, Done, Place},
 };
 use std::collections::HashMap;
@@ -37,13 +35,6 @@ pub fn pins(request: &ArtRequest, icons: &Icons, fonts: &FontdbResolver) -> (Don
     (Done::PinArt { version: request.version, sheet, places }, missing)
 }
 
-/// Both have their colours multiplied by their alpha. Where `shape` is, nothing stays.
-fn cut_out(picture: &mut Pixels, shape: &Pixels) {
-    for (to, by) in picture.data.as_chunks_mut::<4>().0.iter_mut().zip(shape.data.as_chunks::<4>().0) {
-        *to = to.map(|c| ((u32::from(c) * (255 - u32::from(by[3])) + 127) / 255) as u8);
-    }
-}
-
 fn pin(
     symbol: &[u8],
     number: Option<&[u8]>,
@@ -54,8 +45,6 @@ fn pin(
     let css = format!("{css}{own}");
     let (place, mut picture) = icon(symbol, size, &css, fonts)?;
     if let Some(number) = number {
-        let shape = rules("cut", Colour([0xFF; 4]));
-        cut_out(&mut picture, &icon(number, size, &format!("{css}{shape}"), fonts)?.1);
         lay_over(&mut picture, &icon(number, size, &css, fonts)?.1);
     }
     Ok((place, picture))

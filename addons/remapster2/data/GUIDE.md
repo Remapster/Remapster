@@ -73,7 +73,7 @@ For pictures of your own:
 
 These belong to the widescan: `scan.svg` is on its button, `found-npc.svg` and `found-monster.svg` are whom it found, `tracked.svg` is the crosshair around the one that you track, `edge-tracked.svg` the arrow to it at the rim of the minimap, and `track.svg` is in the settings. The colours `scan` and `tracked` are the circle and the crosshair. A skin from before there was a widescan has those of `paper`.
 
-The pins that players put on the maps are `pin-*.svg`, one for each symbol, and `pin-number-1.svg` to `pin-number-9.svg`. All of them are on the same square, with the symbol in the middle and the number at the bottom right. `fill-pin` and `stroke-pin` are the colour that the player chose, which is one of `pin-red`, `pin-green`, `pin-blue` and `pin-purple` in `[colours]`. What a number draws with the class `stroke-cut` is cut out of the symbol. `pins`, below `[sizes]`, is how large they are.
+The pins that players put on the maps are `pin-*.svg`, one for each symbol, and `pin-number-1.svg` to `pin-number-9.svg`. All of them are on the same square, with the symbol in the middle and the number at the bottom right. `fill-pin` and `stroke-pin` are the colour that the player chose, which is one of `pin-red`, `pin-green`, `pin-blue` and `pin-purple` in `[colours]`. A number has an edge in the colour of the paper (`stroke-paper`), so that it can be read on walls, signs and other pins. `pins`, below `[sizes]`, is how large they are.
 
 ### The markers on the map
 

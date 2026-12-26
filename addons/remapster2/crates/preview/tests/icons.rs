@@ -58,6 +58,51 @@ fn quad(list: &mut DrawList, at: Rect, part: Rect) {
     list.vertices.extend([c[0], c[1], c[2], c[0], c[2], c[3]]);
 }
 
+/// The number of a pin can be read on every ground: between it and the map there is always some of its edge, also at the borders of
+/// the picture.
+#[test]
+fn the_numbers_of_the_pins_have_an_edge_all_around() {
+    let css = Skin::paper().css();
+    for size in [21, 32, 64] {
+        let pin = |number| Art::Pin { symbol: "square".into(), css: String::new(), number, size };
+        let items = (0..=9).map(pin).collect();
+        let pin_art = Arc::new(ArtRequest { version: 1, css: css.clone(), items, ..Default::default() });
+        let mut worker = Worker::new(Folders { maps: ".".into(), data: DATA.into(), settings: "".into() });
+        let wanted = Wanted { pin_art, ..Default::default() };
+        let (sheet, places) = std::iter::from_fn(|| worker.step(&wanted, &mut Vec::new))
+            .find_map(|done| match done {
+                Done::PinArt { sheet, places, .. } => Some((sheet, places)),
+                _ => None,
+            })
+            .unwrap();
+        let pixel = |n: usize, x: u32, y: u32| {
+            let at = ((places[n].y + y) * sheet.w + places[n].x + x) as usize * 4;
+            <[u8; 4]>::try_from(&sheet.data[at..at + 4]).unwrap()
+        };
+        let all = || (0..size).flat_map(|y| (0..size).map(move |x| (x, y)));
+        for n in 1..=9 {
+            let (mut ink, mut edge) = (0, 0);
+            for (x, y) in all().filter(|(x, y)| pixel(n, *x, *y) != pixel(0, *x, *y)) {
+                let [_, green, _, alpha] = pixel(n, x, y);
+                let last = x == size - 1 || y == size - 1;
+                assert!(!last || alpha < 0xFF, "{n} is cut off at {size}: {x}, {y}");
+                edge += u32::from(alpha == 0xFF && green > 0x90);
+                // Not the line around the symbol, which was there before.
+                let new = pixel(0, x, y)[1] > 0x40 || pixel(0, x, y)[3] < 0x40;
+                if alpha == 0xFF && green < 0x40 && new && !last {
+                    ink += 1;
+                    let beside = [(x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)];
+                    assert!(
+                        beside.iter().all(|(x, y)| pixel(n, *x, *y)[3] > 0xC0),
+                        "{n} at {size} is bare at {x}, {y}"
+                    );
+                }
+            }
+            assert!(ink > 0 && edge > size / 3, "{n} at {size}: {ink} of ink, {edge} of its edge");
+        }
+    }
+}
+
 #[test]
 #[ignore = "makes pictures to look at"]
 fn contact_sheets() {
