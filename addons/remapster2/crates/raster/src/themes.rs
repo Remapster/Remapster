@@ -455,9 +455,8 @@ impl Themes {
     fn report(&mut self, of: Choice) {
         let ours = Choice::default();
         let why = |of: Choice| {
-            // Of its own package, or of all those whose names nobody knows as they cannot be read.
-            let named = self.named();
-            let its = named.get(of.package.as_str()).map(|(path, ..)| *path);
+            // Of its own package, or of all those that cannot be read, as nobody knows their names.
+            let its = self.named().get(of.package.as_str()).map(|(path, ..)| *path).or_else(|| self.damaged(of));
             let is_about = |file: &Path| match its {
                 Some(path) => file.starts_with(path),
                 None => self.found.iter().any(|(path, found)| found.package.is_none() && file.starts_with(path)),
@@ -515,25 +514,27 @@ impl Themes {
         self.console.extend(console);
     }
 
-    /// Chat hears which file of this theme is damaged, and that is enough. Nobody can read the name of a damaged package, so there the
-    /// name of the zip or folder has to do: that of the package, maybe with a version.
-    fn is_told(&self, of: Choice) -> bool {
-        let named = self.named();
+    /// The package of this theme that cannot be read. So nobody knows its name, and that of the zip or folder has to do, maybe with a
+    /// version.
+    fn damaged(&self, of: Choice) -> Option<&Path> {
         let is_its = |path: &Path| {
             let file = path.file_name().unwrap_or_default().to_string_lossy().to_lowercase();
             let more = file.strip_prefix(&of.package.text().to_lowercase()).map(str::to_string);
             more.is_some_and(|more| more.is_empty() || more.starts_with(['-', '.']))
         };
-        let damaged = match named.get(of.package.as_str()) {
+        self.found.iter().find(|(path, found)| found.package.is_none() && is_its(path)).map(|(path, _)| path.as_path())
+    }
+
+    /// Chat hears which file of this theme is damaged, and that is enough.
+    fn is_told(&self, of: Choice) -> bool {
+        let its = match self.named().get(of.package.as_str()) {
             Some((path, _, package)) => {
                 let is_it = |key: &String| key.split('/').next() == Some(of.pack.as_str());
                 package.broken.iter().any(is_it).then_some(*path)
             }
-            None => {
-                self.found.iter().find(|(path, f)| f.package.is_none() && is_its(path)).map(|(path, _)| path.as_path())
-            }
+            None => self.damaged(of),
         };
-        damaged.is_some_and(|package| self.wrong.keys().any(|file| file.starts_with(package)))
+        its.is_some_and(|package| self.wrong.keys().any(|file| file.starts_with(package)))
     }
 
     fn start(&mut self) {

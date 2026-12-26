@@ -531,6 +531,12 @@ fn what_stands_in_for_a_theme() {
     assert!(run.console.len() == 3 && run.console[1].contains("themes/paper.zip: The map cannot use this zip"));
     assert_eq!(said.iter().filter(|line| line.contains("paper.zip")).count(), 1, "{said:?}");
     assert!(fs::read(here.0.join("themes/paper.zip")).unwrap() == own[..own.len() / 2]);
+    // Each line has the fault of its own package only.
+    here.write("moss/package.toml", "name = ");
+    let mut run = here.start();
+    run.go();
+    let both = |line: &&String| line.contains("package.toml") && line.contains("paper.zip");
+    assert!(run.console.len() == 3 && !run.console.iter().any(|line| both(&line)), "{:?}", run.console);
     // Deleted: the map goes on, and the next start brings the first one back.
     here.remove("paper.zip");
     here.remove("moss");
