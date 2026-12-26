@@ -1374,25 +1374,45 @@ static void test_full_map() {
 // The keyboard itself, as the game and everybody else sees it.
 static IDirectInputDevice8A* keyboard;
 static int window_keys = 0, hook_keys = 0;
+// The same keyboard for programs with wide characters, which the other hands its calls to, and DirectInput's own function for its
+// state, without whatever the map puts before it.
+static IDirectInputDevice8W* wide;
+static HRESULT(__stdcall* real_state)(IDirectInputDevice8W*, DWORD, void*);
 static LRESULT __stdcall other_hook(int code, WPARAM w, LPARAM l) {
     if (code == HC_ACTION && !(l >> 31 & 1)) ++hook_keys;
     return CallNextHookEx(nullptr, code, w, l);
 }
+// Before the map is loaded, which may put its own functions into the table that all keyboards share.
 static void make_keyboard() {
     IDirectInput8A* input;
     CHECK(SUCCEEDED(DirectInput8Create(GetModuleHandleA(nullptr), DIRECTINPUT_VERSION, IID_IDirectInput8A, (void**)&input, nullptr)), "DirectInput");
     input->CreateDevice(GUID_SysKeyboard, &keyboard, nullptr);
+    CHECK(SUCCEEDED(keyboard->QueryInterface(IID_IDirectInputDevice8W, (void**)&wide)), "DirectInput has a keyboard");
+    real_state = (*(decltype(real_state)**)wide)[9];
+}
+static void use_keyboard() {
     DIPROPDWORD room = {{sizeof room, sizeof room.diph, 0, DIPH_DEVICE}, 32};
     keyboard->SetDataFormat(&c_dfDIKeyboard), keyboard->SetProperty(DIPROP_BUFFERSIZE, &room.diph);
     keyboard->SetCooperativeLevel(window, DISCL_NONEXCLUSIVE | DISCL_BACKGROUND);
     CHECK(SUCCEEDED(keyboard->Acquire()), "a keyboard");
     SetWindowsHookExA(WH_KEYBOARD, other_hook, nullptr, GetCurrentThreadId());
 }
+// DirectInput hears of a key by a thread of its own, some time after the window. Until then nobody can say whether the map lets it
+// through or keeps it.
+static bool heard(Key k, bool down) {
+    for (const double start = seconds(); seconds() - start < 5; Sleep(1)) {
+        BYTE keys[256] = {};
+        if (SUCCEEDED(real_state(wide, 256, keys)) && !(keys[k.code] & 0x80) == !down) return true;
+        messages();
+    }
+    return false;
+}
 // In how many of the four ways a change of this key arrived.
 static int arrives(Key k, bool down) {
     window_keys = hook_keys = 0;
     keybd_event(k.vk, k.code & 0x7F, (down ? 0 : KEYEVENTF_KEYUP) | (k.code >> 7 ? KEYEVENTF_EXTENDEDKEY : 0), 0);
     messages();
+    if (!heard(k, down)) CHECK(false, "DirectInput never heard of the key %02x", k.code);
     BYTE keys[256] = {};
     DIDEVICEOBJECTDATA list[32];
     DWORD count = 32, n = 0;
@@ -1733,6 +1753,7 @@ int main(int argc, char** argv) {
     const bool unknown = argc > 2 && !strcmp(argv[2], "unknown");
     if (unknown) in_game<void (*)()>("change_game")();
 
+    make_keyboard();
     const bool windower = argc > 1 && !strcmp(argv[1], "windower");
     if (windower) {
         launcher = new Windower;
@@ -1760,7 +1781,7 @@ int main(int argc, char** argv) {
     test_packets();
     if (windower) test_binds(*(Windower*)launcher);
     else test_keys(*Ashita_::self), test_pads(*Ashita_::self);
-    make_keyboard();
+    use_keyboard();
     test_typing();
     test_menu();
     test_full_map();
