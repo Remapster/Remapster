@@ -427,6 +427,14 @@ fn it_is_faint_under_a_menu_of_the_game() {
     assert!((78..255).contains(&strong(&p)), "it fades");
     p.frames(60);
     assert_eq!(strong(&p), 77);
+    p.see(&[around(1, 0.0, 10.0)]);
+    assert_eq!(p.says(middle(p.one("dot-monster"))), "", "a name would be as strong as ever");
+    assert!(!p.g.list.over.is_empty());
+    p.act(Action::Settings);
+    p.frames(1);
+    assert!(p.g.list.over.is_empty(), "the panel lies over it");
+    p.act(Action::Settings);
+    p.see(&[]);
     p.now.menu_open = false;
     p.frames(60);
     assert_eq!(strong(&p), 255);
@@ -461,6 +469,20 @@ fn width_and_height_are_the_players_in_every_theme() {
     assert_eq!(bar(&p), [200.0, 16.0]);
     p.act(Action::Reset);
     assert_eq!(p.g.wanted.keep.own, Settings::default());
+}
+
+/// There every step to larger or smaller can be seen.
+#[test]
+fn it_is_never_wider_than_the_screen() {
+    let mut p = Player::new();
+    p.g.screen = [1440, 1080];
+    let width = |p: &Player| p.all("compass").iter().map(|r| r.x + r.w).fold(0.0, f32::max) * 2.0 - 1440.0;
+    (0..90).for_each(|_| p.g.core.act(Action::Wide(true)));
+    p.frames(60);
+    assert_eq!(width(&p), 1440.0);
+    p.act(Action::Wide(false));
+    p.frames(60);
+    assert_eq!(width(&p), 1420.0);
 }
 
 /// A name shows for a dot of the minimap too, and the game keeps the click while that is locked.

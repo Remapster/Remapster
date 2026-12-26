@@ -126,7 +126,7 @@ A bar with the directions 90 degrees to each side of where the camera looks (`co
 
 | | |
 |---|---|
-| who is on it | Monsters, the party and your own pet, by the rules of the dots above: only who has a dot on the map that you are on. NPCs, other players and the alliance never, unless you track one. The switches of the layers do not count here. |
+| who is on it | Monsters, the party and your own pet, by the rules of the dots above: only who has a dot on the map that you are on. NPCs, other players and the alliance never, also not with a watched name or as the target, only while you track one. The switches of the layers do not count here. |
 | the target, a watched name, the tracked one | The same marks as on the maps. Whoever has one lies above the others, then whoever is closer. |
 | tracked | Shows at any distance. When it is not in front of the camera it waits at the nearer end, with a small arrow. Nobody else does. With `tracking_continuity` tracking ends when its live dot shows here, too. |
 | higher and lower | Near the upper edge is 10 yalms or more above you, near the lower edge below. Of the tracked one nobody knows the height before the server's first packet. |

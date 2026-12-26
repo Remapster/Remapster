@@ -89,8 +89,8 @@ impl Default for Dots {
 }
 
 impl Dots {
-    /// `in_index`: whether there can be such a map.
-    pub fn take(&mut self, crowd: &Crowd, in_index: impl Fn(MapId) -> bool) {
+    /// `has`: whether there is such a map, `None` when nobody knows.
+    pub fn take(&mut self, crowd: &Crowd, has: impl Fn(MapId) -> Option<bool>) {
         if self.number == Some(crowd.number) {
             return;
         }
@@ -121,9 +121,15 @@ impl Dots {
             let walked = before.filter(near);
             // The game also says 0 when no floor is within reach, as during a jump. Without a map 0 it says nothing new.
             let (on, in_air) = match s.map.map(|map| MapId { zone: crowd.zone, map }) {
-                Some(id) if id.map == 0 && !in_index(id) => {
+                Some(id) if id.map == 0 && has(id) == Some(false) => {
                     let old = old.filter(|d| walked.is_some() && d.in_air < IN_AIR);
                     old.map_or((None, IN_AIR), |d| (d.on, d.in_air + 1))
+                }
+                // Where nobody knows whether there is one, it is map 0 once it has been that for longer than a jump.
+                Some(id) if id.map == 0 && has(id).is_none() => {
+                    let old = old.filter(|d| walked.is_some() && d.in_air < 2 * IN_AIR);
+                    let old = old.filter(|d| d.on.is_some_and(|on| on.map != 0));
+                    old.map_or((Some(id), 0), |d| (d.on, d.in_air + 1))
                 }
                 // While there is a doubt about the floor of the own pet it is on the last one that it was on. It is always near the
                 // player, and must not flicker.
@@ -315,10 +321,27 @@ mod tests {
         let mut dots = Dots::default();
         let on = [1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 7].into_iter().zip(1..).map(|(map, number)| {
             let who = vec![Someone { map: Some(map), ..Default::default() }];
-            dots.take(&Crowd { number, zone: 20, who }, |id| id.map != 0);
+            dots.take(&Crowd { number, zone: 20, who }, |id| Some(id.map != 0));
             dots.all[0].on.map(|id| id.map)
         });
         let [one, none] = [Some(1), None];
         assert_eq!(on.collect::<Vec<_>>(), [one, one, one, one, one, one, one, one, none, none, one, Some(7)]);
+    }
+
+    #[test]
+    fn a_jump_keeps_the_map_where_nobody_knows_of_a_map_0() {
+        let mut dots = Dots::default();
+        let mut number = 0;
+        let mut on = |map| {
+            number += 1;
+            let who = vec![Someone { map: Some(map), ..Default::default() }];
+            dots.take(&Crowd { number, zone: 100, who }, |_| None);
+            dots.all[0].on.map(|id| id.map)
+        };
+        assert_eq!([on(0), on(1)], [Some(0), Some(1)]);
+        assert!((0..9).all(|_| on(0) == Some(1)), "a jump");
+        assert_eq!([on(1), on(0)], [Some(1); 2]);
+        assert_eq!((0..12).map(|_| on(0)).last(), Some(Some(0)), "really there");
+        assert_eq!(on(0), Some(0));
     }
 }

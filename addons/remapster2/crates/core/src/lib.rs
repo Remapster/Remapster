@@ -235,7 +235,7 @@ impl Core {
     /// Everybody near the player, when there is a new list.
     pub fn crowd(&mut self, crowd: &Crowd) {
         let index = &self.index;
-        self.dots.take(crowd, |id| index.can_be(id.zone, id.map));
+        self.dots.take(crowd, |id| index.has(id));
     }
 
     /// A packet about a widescan or tracking.
@@ -447,9 +447,18 @@ impl Core {
             }
             Action::ToggleByHeight => self.change(|own, now| own.by_height = Some(!now.behaviour.by_height)),
             Action::ToggleByDistance => self.change(|own, now| own.by_distance = Some(!now.behaviour.by_distance)),
-            Action::Wide(larger) => self.change(|own, now| {
-                own.stands[Widget::Compass].size = Some(stepped(now.compass.place.width, 20.0, larger, WIDTHS));
-            }),
+            Action::Wide(larger) => {
+                // Never wider than the screen, where another step would show nothing.
+                let most = self
+                    .strip
+                    .as_ref()
+                    .map_or(f32::MAX, |s| s.screen.w / s.scale)
+                    .clamp(*WIDTHS.start(), *WIDTHS.end());
+                self.change(|own, now| {
+                    let width = now.compass.place.width.min(most);
+                    own.stands[Widget::Compass].size = Some(stepped(width, 20.0, larger, *WIDTHS.start()..=most));
+                });
+            }
             Action::High(larger) => self.change(|own, now| {
                 own.stands[Widget::Compass].high = Some(stepped(now.compass.place.height, 2.0, larger, HEIGHTS));
             }),
@@ -906,7 +915,7 @@ impl Core {
         self.scan.after(self.clock, now.visible.then_some(now.zone));
         if now.visible {
             let index = &self.index;
-            self.floor.see(now.number, now.zone, now.map, |id| index.can_be(id.zone, id.map));
+            self.floor.see(self.clock, now.number, now.zone, now.map, |id| index.has(id));
         }
         self.close_what_ended(now);
         self.hits.opens = self.behaviour.open;
@@ -930,7 +939,10 @@ impl Core {
                 }
                 let from = list.batches.len();
                 self.compass(passed, now, list);
-                list.over = from..list.batches.len();
+                // What opens over the widgets lies over the compass too, so then all of it is drawn at one place.
+                if self.panel.is_none() && self.edit.is_none() && self.menu.is_none() {
+                    list.over = from..list.batches.len();
+                }
                 self.over_widgets(now, list);
             } else {
                 self.tiles.stop();
@@ -1050,7 +1062,8 @@ impl Core {
         };
         let mut p = Pictures { list, clip: strip.screen, sheet };
         self.compass.draw(&mut p, theme, strip, &around, passed);
-        if let Some(tip) = mouse.and_then(|at| self.compass.at(strip, at)) {
+        // Under a menu of the game the bar is faint, and a name would not be.
+        if let Some(tip) = mouse.filter(|_| !now.menu_open).and_then(|at| self.compass.at(strip, at)) {
             // Beside the bar, so that it covers nobody.
             let [_, middle] = strip.all.middle();
             say_who(&mut p, theme, strip.scale, strip.all.h / 2.0, Tip { at: [tip.at[0], middle], ..tip });

@@ -12,6 +12,7 @@
 use crate::{
     read::Colour,
     state::{Layer, Name},
+    work::MapId,
 };
 use serde::Deserialize;
 use std::collections::BTreeMap;
@@ -40,9 +41,9 @@ pub struct Index {
 }
 
 impl Index {
-    /// Whether the game can mean this map. Of a zone without a map here nobody knows which it has, so each number counts.
-    pub fn can_be(&self, zone: u16, map: u8) -> bool {
-        self.zones.get(&zone).is_none_or(|z| z.maps.contains_key(&map))
+    /// Whether there is such a map. `None` of a zone without any map here, as nobody knows which it has.
+    pub fn has(&self, id: MapId) -> Option<bool> {
+        self.zones.get(&id.zone).map(|z| z.maps.contains_key(&id.map))
     }
 }
 
