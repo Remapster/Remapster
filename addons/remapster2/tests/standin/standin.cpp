@@ -96,6 +96,7 @@ static bool stopped = false; // the launcher's side does not come any more
 struct Launcher {
     HMODULE dll = nullptr;
     std::vector<std::string> chat; // what the DLL said since the last look
+    std::vector<std::string> console; // and what it wrote to the launcher's console, or to its log
     virtual const char* path() = 0;
     virtual void load() = 0;
     virtual void unload() = 0;
@@ -176,6 +177,7 @@ struct Windower : Launcher {
                        text("Tester"), number(754), number(6), number(71), number(4), number(7)});
         for (Value v = call("sends"); v.kind == Value::Text; v = call("sends")) outbox.push_back({v.text[0] & 0xFF, Bytes(v.text, v.text + v.length)});
         for (Value v = call("line"); v.kind == Value::Text; v = call("line")) chat.push_back(v.text);
+        for (Value v = call("console"); v.kind == Value::Text; v = call("console")) console.push_back(v.text);
     }
     void command(const char* s) override { call("command", {text(s)}); }
     bool packet(bool sent, int id, Bytes data, bool) override {
@@ -229,7 +231,7 @@ struct Object {
 };
 
 struct Ashita_ : Launcher {
-    Object core, properties, chats, input, mice, keyboard, pads, xpads, memory, entity, party, player, target, packets;
+    Object core, log, properties, chats, input, mice, keyboard, pads, xpads, memory, entity, party, player, target, packets;
     IPlugin* plugin = nullptr;
     mousecallback_f callback = nullptr;
     keyboardcallback_f key_message = nullptr;
@@ -255,6 +257,11 @@ struct Ashita_ : Launcher {
         player.set(&IPlayer::GetSubJob, []() { return uint8_t(jobs.sub); });
         player.set(&IPlayer::GetSubJobLevel, []() { return uint8_t(jobs.sub_level); });
         properties.set(&IProperties::GetFinalFantasyHwnd, []() { return window; });
+        log.set(&ILogManager::Log, [](uint32_t level, const char* source, const char* s) {
+            CHECK(level == uint32_t(Ashita::LogLevel::Error) && !strcmp(source, "remapster2"), "a line of Ashita's log says whose it is");
+            self->console.push_back(s);
+            return true;
+        });
         chats.set(&IChatManager::Write, [](int32_t, bool, const char* s) { self->chat.push_back(s); });
         input.set(&IInputManager::GetMouse, []() { return &self->mice; });
         mice.set(&IMouse::AddCallback, [](const char*, mousecallback_f f) { self->callback = f; });
@@ -297,7 +304,7 @@ struct Ashita_ : Launcher {
         CHECK(!strcmp(plugin->GetName(), "remapster2") && plugin->GetVersion() == 0.2 && plugin->GetFlags() == flags &&
                   plugin->GetInterfaceVersion() == ASHITA_INTERFACE_VERSION && plugin->GetPriority() == 0,
               "the plugin's table fits Ashita.h");
-        plugin->Initialize((IAshitaCore*)&core, nullptr, 1);
+        plugin->Initialize((IAshitaCore*)&core, (ILogManager*)&log, 1);
         plugin->Direct3DInitialize(dev);
     }
     void unload() override {
@@ -1997,6 +2004,8 @@ int main(int argc, char** argv) {
 
     if (unknown) test_unknown_game();
     test_picture();
+    CHECK(launcher->console.size() == 1 && launcher->console[0] == "standin_console", "a line for the console gets there, and not into chat");
+    for (auto& line : launcher->chat) CHECK(line.find("standin_console") == std::string::npos, "no line for the console in chat");
     test_compass();
     test_state();
     test_mouse();

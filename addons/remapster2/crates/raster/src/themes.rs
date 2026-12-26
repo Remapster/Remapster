@@ -5,9 +5,10 @@
 use crate::{
     files::{Stamp, stamp},
     guarded,
-    look::{Content, Contents, Look, Of, compose, replaces, stem},
+    look::{self, Content, Contents, Look, Of, compose, replaces, stem},
     marker,
     package::{Kind, Open, Pack, Package, TEXT, Wrong, kind},
+    ship::{self, Others},
     zip,
 };
 use rm_core::{
@@ -42,6 +43,8 @@ struct Found {
     mark: u64,
     /// `None`: it cannot be used.
     package: Option<Package>,
+    /// It is the zip that we wrote, and nobody changed it. Any other package with its name goes before it.
+    is_ours: bool,
     /// Another program holds it, so each look tries again.
     later: bool,
 }
@@ -56,7 +59,7 @@ struct Use {
     base: Option<String>,
 }
 
-/// `None` is ours.
+/// `None` is what we have in memory.
 type Uses = PerWidget<Option<Use>>;
 
 /// The files of the next themes that are still to be read, last one first.
@@ -81,6 +84,11 @@ struct Told {
 
 pub struct Themes {
     folder: PathBuf,
+    settings: PathBuf,
+    /// Our package is still to be put into the folder.
+    ships: bool,
+    /// That did not work, and the console says why.
+    not_shipped: bool,
     found: BTreeMap<PathBuf, Found>,
     /// Still to be looked at.
     left: VecDeque<PathBuf>,
@@ -107,6 +115,8 @@ pub struct Themes {
     twice: BTreeSet<[PathBuf; 2]>,
     /// Lines for chat.
     pub says: Vec<String>,
+    /// And for the console of the launcher.
+    pub console: Vec<String>,
     /// All that can be chosen. Ours is the first.
     pub packs: Arc<[work::Pack]>,
     /// The themes or the list are others than the last time that somebody asked.
@@ -114,8 +124,8 @@ pub struct Themes {
 }
 
 impl Themes {
-    /// `folder`: may be empty, and then there is only ours.
-    pub fn new(folder: PathBuf) -> Self {
+    /// `folder`: may be empty, and then there is only ours. `settings`: where to keep what we know of our package in it.
+    pub fn new(folder: PathBuf, settings: PathBuf) -> Self {
         let ours = PerWidget::new(|widget| {
             let (theme, look, ..) = compose(widget, None);
             (Worn { of: Choice::default(), theme: Arc::new(theme), pictures: 1 }, Rc::new(look))
@@ -123,7 +133,10 @@ impl Themes {
         let choice = Choice::default();
         let pack = work::Pack { package: choice.package, name: choice.pack, has: PerWidget::new(|_| true) };
         Self {
+            ships: !folder.as_os_str().is_empty(),
+            not_shipped: false,
             folder,
+            settings,
             found: BTreeMap::new(),
             left: VecDeque::new(),
             turn: 0,
@@ -141,6 +154,7 @@ impl Themes {
             wrong: BTreeMap::new(),
             twice: BTreeSet::new(),
             says: Vec::new(),
+            console: Vec::new(),
             packs: Arc::new([pack]),
             is_new: false,
         }
@@ -167,7 +181,7 @@ impl Themes {
 
     /// Nothing is on its way: what is worn is what was chosen, or what there is instead of it.
     pub fn settled(&self) -> bool {
-        self.waits || !self.changed && self.left.is_empty() && self.loading.is_none()
+        self.waits || !self.changed && !self.ships && self.left.is_empty() && self.loading.is_none()
     }
 
     // ---- What there is ----
@@ -221,11 +235,14 @@ impl Themes {
 
     /// One step of the work. False when there is none.
     pub fn step(&mut self) -> bool {
-        if self.waits {
+        // Not before the first look, or nobody knows what is there.
+        if self.waits || self.turn == 0 {
             return false;
         }
         if let Some(path) = self.left.pop_front() {
             self.look_into(&path);
+        } else if std::mem::take(&mut self.ships) {
+            self.ship();
         } else if let Some(mut loading) = self.loading.take() {
             if let Some((package, key)) = loading.left.pop() {
                 self.read(&loading.open[&package], &key);
@@ -242,13 +259,43 @@ impl Themes {
         true
     }
 
+    /// Puts our package into the folder, once and when all that is there was looked at. The next step finds it.
+    fn ship(&mut self) {
+        let ours = Choice::default().package;
+        let is_other = |path: &Path| path.file_name().is_none_or(|name| !name.eq_ignore_ascii_case(ship::FILE));
+        let others = self.found.iter().filter(|(path, _)| is_other(path));
+        let others: Vec<_> =
+            others.filter(|(_, f)| f.package.as_ref().is_some_and(|package| package.about.name.is(&ours))).collect();
+        let others = if self.folder.join(ours.as_str()).exists() || others.iter().any(|(_, found)| !found.is_zip) {
+            Others::Folder
+        } else if others.is_empty() {
+            Others::None
+        } else {
+            Others::Zip
+        };
+        match ship::ship(&self.folder, &self.settings, look::ZIP, others) {
+            Ok(true) => self.left.push_back(self.folder.join(ship::FILE)),
+            Ok(false) => {}
+            Err(why) => {
+                self.not_shipped = true;
+                self.console.push(format!(
+                    "The map cannot write themes/{}: {why}. Until it can, it uses the one that is inside the addon.",
+                    ship::FILE
+                ));
+            }
+        }
+    }
+
     /// Finds out what a package has.
     fn look_into(&mut self, path: &Path) {
         let is_zip = path.is_file();
-        let mut found = Found { is_zip, stamp: stamp(path), mark: 0, package: None, later: false };
+        let mut found = Found { is_zip, stamp: stamp(path), mark: 0, package: None, is_ours: false, later: false };
         let whole = |says: String| vec![(path.into(), Mistake { line: 0, says })];
         let looked = guarded(|| {
-            Ok(Open::new(path, is_zip).map(|open| (if is_zip { 0 } else { open.mark() }, Package::new(&open))))
+            Ok(Open::new(path, is_zip).map(|open| {
+                found.is_ours = open.is(look::ZIP);
+                (if is_zip { 0 } else { open.mark() }, Package::new(&open))
+            }))
         });
         let wrong = match looked {
             Ok(Ok((mark, Ok((package, wrong))))) => {
@@ -277,7 +324,7 @@ impl Themes {
         let mut all = BTreeMap::<String, (&Path, &Found, &Package)>::new();
         for (path, found) in &self.found {
             let Some(package) = &found.package else { continue };
-            let rank = |found: &Found| (!found.is_zip, found.stamp.and_then(|s| s.time));
+            let rank = |found: &Found| (!found.is_ours, !found.is_zip, found.stamp.and_then(|s| s.time));
             let key = package.about.name.text().to_lowercase();
             if all.get(&key).is_none_or(|(_, other, _)| rank(other) < rank(found)) {
                 all.insert(key, (path, found, package));
@@ -292,7 +339,9 @@ impl Themes {
         let mut packs: Vec<_> = self.packs[..1].to_vec();
         for (.., package) in named.values() {
             let of = package.about.name;
-            packs.extend(package.packs.iter().map(|pack| work::Pack { package: of, name: pack.name, has: pack.has }));
+            // That of ours is there already, and for every widget: what the player's one lacks comes from the one in memory.
+            let others = package.packs.iter().filter(|pack| !Choice::new(of, pack.name).is_ours());
+            packs.extend(others.map(|pack| work::Pack { package: of, name: pack.name, has: pack.has }));
         }
         let mut twice = BTreeSet::new();
         for (path, found) in &self.found {
@@ -300,7 +349,7 @@ impl Themes {
             let (first, winner, of) = named[&package.about.name.text().to_lowercase()];
             // A folder and the zip that was made of it are no surprise.
             let version = |package: &Package| parts(&package.about.version);
-            if first != path && (winner.is_zip || version(of) < version(package)) {
+            if first != path && !found.is_ours && (winner.is_zip || version(of) < version(package)) {
                 twice.insert([path.clone(), first.to_path_buf()]);
             }
         }
@@ -323,22 +372,27 @@ impl Themes {
 
     // ---- Reading what was chosen ----
 
-    /// The theme for a widget, if nothing is in the way. `None` in it is ours.
+    fn usable(&self, of: Choice, widget: Widget) -> Option<Use> {
+        let (path, found, pack) = self.find(of).filter(|(.., pack)| pack.has[widget])?;
+        Some(Use { of, package: path.into(), is_zip: found.is_zip, pack: pack.key.clone(), base: pack.base.clone() })
+    }
+
+    /// The theme for a widget: the chosen one, or else `paper` of the player's folder, or else the one in memory.
     fn resolve(&mut self, widget: Widget) -> Option<Use> {
         let of = self.chosen[widget];
-        if of.is_ours() {
-            return None;
-        }
-        if let Some((path, found, pack)) = self.find(of).filter(|(.., pack)| pack.has[widget]) {
-            let new =
-                Use { of, package: path.into(), is_zip: found.is_zip, pack: pack.key.clone(), base: pack.base.clone() };
+        if let Some(new) = self.usable(of, widget) {
             self.missing.remove(&(widget, of));
             return Some(new);
         }
         // It is there but cannot be used now, the package or only this pack, so the one from before stays.
         let before = self.uses[widget].clone().filter(|before| before.of == of);
         let is_broken = |found: &Found| {
-            found.package.as_ref().is_none_or(|package| package.broken.iter().any(|key| key == of.pack.as_str()))
+            let base = before.as_ref().and_then(|before| before.base.as_deref());
+            let is_it = |key: &String| {
+                let (pack, inside) = key.split_once('/').unwrap_or((key, widget.name()));
+                (pack == of.pack.as_str() || Some(pack) == base) && inside == widget.name()
+            };
+            found.package.as_ref().is_none_or(|package| package.broken.iter().any(is_it))
         };
         if before.as_ref().and_then(|before| self.found.get(&before.package)).is_some_and(is_broken) {
             return before;
@@ -347,9 +401,9 @@ impl Themes {
         match self.missing.get(&(widget, of)) {
             None => _ = self.missing.insert((widget, of), false),
             Some(_) if before.is_none() => {}
-            Some(_) => return None,
+            Some(_) => return self.usable(Choice::default(), widget),
         }
-        before
+        before.or_else(|| self.usable(Choice::default(), widget))
     }
 
     /// Chat hears of what is missing at the second look. `all_seen`: nothing new is there that nobody looked into.
@@ -358,13 +412,12 @@ impl Themes {
             self.missing.iter().filter(|(_, told)| all_seen && !**told).map(|((_, of), _)| *of).collect();
         self.missing.values_mut().for_each(|told| *told |= all_seen);
         for of in missing {
-            self.says.push(match self.find(of) {
-                Some(_) => format!("The theme \"{of}\" is not for every widget that was to have it. Ours stands in for it."),
-                None => format!(
-                    "There is no theme \"{of}\" in the folder themes that the map can use. Ours stands in for it until it is there."
-                ),
-            });
             self.changed = true;
+            // The console heard of it already.
+            if of.is_ours() && self.not_shipped {
+                continue;
+            }
+            self.report(of);
         }
         let mut more = 0;
         for told in self.wrong.values_mut().filter(|told| !told.told && stamp(&told.file) == told.stamp) {
@@ -377,6 +430,66 @@ impl Themes {
         if more > LINES {
             self.says.push(format!("{} more files in the folder themes have a mistake.", more - LINES));
         }
+    }
+
+    /// Something else stands in for a theme. Chat hears that in short, and the console also why.
+    fn report(&mut self, of: Choice) {
+        let ours = Choice::default();
+        let why = |of: Choice| {
+            // Of its own package, or of all those whose names nobody knows as they cannot be read.
+            let named = self.named();
+            let its = named.get(of.package.as_str()).map(|(path, ..)| *path);
+            let is_about = |file: &Path| match its {
+                Some(path) => file.starts_with(path),
+                None => self.found.iter().any(|(path, found)| found.package.is_none() && file.starts_with(path)),
+            };
+            let wrong = self.wrong.iter().filter(|(file, told)| told.of_package && is_about(file));
+            let wrong: Vec<_> = wrong.map(|(_, told)| told.line.trim_end_matches('.')).collect();
+            match (wrong.is_empty(), self.find(of)) {
+                (false, _) => wrong.join(". "),
+                (true, Some((path, ..))) => format!("{} is not for every widget that was to have it", self.shown(path)),
+                (true, None) => "no package in the folder themes has it".into(),
+            }
+        };
+        let of_ours = "The one that is inside the addon stands in for it.";
+        let file = self.folder.join(ship::FILE);
+        let there = self.named().get(ours.package.as_str()).map(|(path, ..)| path.to_path_buf());
+        let there = there.or_else(|| file.exists().then_some(file));
+        let again = match &there {
+            Some(file) => format!("Delete {} and reload the addon", self.shown(file)),
+            None => "Reload the addon".into(),
+        };
+        let (mut says, mut console) = (None, Vec::new());
+        if of.is_ours() {
+            // One that is damaged has its own line in chat.
+            if !there.is_some_and(|there| self.wrong.keys().any(|path| path.starts_with(&there))) {
+                says = Some(format!(
+                    "The map cannot find all of its theme \"{of}\" in the folder themes. {of_ours} {again} to get it back."
+                ));
+            }
+        } else {
+            says = Some(match self.find(of) {
+                Some(_) => {
+                    format!(
+                        "The map cannot use the theme \"{of}\" for every widget that was to have it. Paper stands in for it."
+                    )
+                }
+                None => format!(
+                    "There is no theme \"{of}\" in the folder themes that the map can use. Paper stands in for it until it is there."
+                ),
+            });
+            console.push(format!("The map cannot use the theme \"{of}\": {}. Paper stands in for it.", why(of)));
+        }
+        if of.is_ours() || self.find(ours).is_none() {
+            console.push(format!(
+                "The map cannot use the theme \"{ours}\": {}. {of_ours} {again} to get a good one.",
+                why(ours)
+            ));
+        }
+        self.says.extend(says);
+        // More than one theme can fall as far as ours.
+        console.retain(|line| !self.console.contains(line));
+        self.console.extend(console);
     }
 
     fn start(&mut self) {

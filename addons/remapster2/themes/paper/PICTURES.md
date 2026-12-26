@@ -1,0 +1,94 @@
+# The pictures of paper
+
+All of them are in `paper/icons`. A picture of the same name in your own pack takes the place of the one here. Those that you leave out stay as they are here, so draw only what you want to change.
+
+Every picture in these tables is an SVG file. The markers at the end are PNG files.
+
+## On the maps
+
+| Picture | What it is |
+|---|---|
+| `arrow` | you, and beside the number of the floor that you are on |
+| `dot-party`, `dot-alliance`, `dot-player` | people in your party, in your alliance, and all others |
+| `dot-pet`, `dot-npc`, `dot-monster` | your pet, NPCs and monsters |
+| `above`, `below` | beside a dot: it is higher up or farther down than you |
+| `target`, `watched`, `tracked` | around a dot: your target, a name that you watch, and the one that you track |
+| `edge`, `edge-target`, `edge-tracked` | at the rim of the minimap: somebody farther away. It points up in the picture |
+| `scan` | the button of the widescan |
+| `found-npc`, `found-monster` | what a widescan found |
+| `exit`, `portal` | a way to another map |
+| `label-plate` | under the name of a way out, stretched |
+| `label-line` | from a name to its place |
+
+## The pins of players
+
+| Picture | What it is |
+|---|---|
+| `pin-circle`, `pin-diamond`, `pin-square`, `pin-triangle` | the symbols |
+| `pin-circle-outline`, `pin-diamond-outline`, `pin-square-outline`, `pin-triangle-outline` | the same, not filled |
+| `pin-easy-prey`, `pin-decent-challenge`, `pin-even-match`, `pin-tough`, `pin-very-tough`, `pin-incredibly-tough`, `pin-impossible-to-gauge` | how hard a monster is |
+| `pin-number-1` to `pin-number-9` | the number at the bottom right of a symbol |
+
+## Around the minimap
+
+| Picture | What it is |
+|---|---|
+| `zoom-in`, `zoom-out` | the buttons for the zoom |
+| `lock`, `unlocked` | the minimap is locked, or can be moved |
+| `expand` | opens the full map |
+| `settings`, `layers` | open the settings and the switches of the layers |
+| `north`, `north-point` | where north is. `north` keeps upright, and `north-point` turns around it |
+| `pill` | under the position, the clock and the day, stretched |
+
+## The full map
+
+| Picture | What it is |
+|---|---|
+| `panel` | the ground and the border of the window, stretched |
+| `shade` | on the edges of the map, stretched |
+| `tip` | under the small notes, stretched |
+| `back`, `pin`, `close` | the buttons in the header |
+| `centre`, `minus`, `plus`, `knob` | back to you, and the zoom with its line |
+| `disc`, `ring` | under those, and around one of them |
+| `chosen`, `floor` | around a switch or a floor that is on or under the mouse, and around a floor that is not |
+| `layer-travel`, `layer-shops`, `layer-npcs`, `layer-monsters`, `layer-players`, `layer-party`, `layer-pins` | the switches of the layers |
+| `dot` | a plain white square. Lines and plain grounds are made of it, so leave it as it is |
+
+## The menu and the settings
+
+| Picture | What it is |
+|---|---|
+| `menu`, `menu-row` | under a menu, and under the entry below the mouse, both stretched |
+| `check` | an entry that is on |
+| `centre-here`, `copy`, `open-map`, `details`, `eye`, `eye-closed` | centre here, copy the position, open the map, show details, watch, hide |
+| `add-pin`, `edit-pin`, `delete-pin` | the entries for pins |
+| `rotate`, `padlock`, `gear` | the minimap turns, it is locked, the settings |
+| `theme`, `minimap`, `fullmap`, `row-compass` | the rows for the themes and for each part |
+| `shape`, `size`, `width`, `height` | shape and size of the minimap, width and height of the compass |
+| `over`, `fade`, `paper`, `track` | over the menus of the game, fades without the mouse, old paper, stop tracking when in sight |
+| `by-height`, `by-distance`, `row-hide-compass` | the switches of the compass |
+| `edit`, `save-all`, `reset` | move and resize, use for all characters, undo all changes |
+| `left`, `right`, `switch-on`, `switch-off` | the arrows beside a choice, and a switch |
+| `outline`, `handle` | around what can be moved, and what you pull |
+
+## The compass
+
+| Picture | What it is |
+|---|---|
+| `compass` | the bar, stretched |
+| `compass-notch` | the mark in its middle |
+| `compass-end` | the one that you track is farther to that side. It points to the right |
+
+## The day and the weather
+
+| Picture | What it is |
+|---|---|
+| `day-fire`, `day-earth`, `day-water`, `day-wind`, `day-ice`, `day-lightning`, `day-light`, `day-dark` | the days of the week |
+| `moon-0` to `moon-7` | the moon, from new to full and back |
+| `weather-clear`, `weather-sunny`, `weather-clouds`, `weather-fog` | weather without an element |
+| `weather-heat`, `weather-rain`, `weather-dust`, `weather-wind`, `weather-snow`, `weather-thunder`, `weather-aurora`, `weather-gloom` | weather with an element |
+| `weather-heat-strong`, `weather-rain-strong`, `weather-dust-strong`, `weather-wind-strong`, `weather-snow-strong`, `weather-thunder-strong`, `weather-aurora-strong`, `weather-gloom-strong` | the same, twice as strong |
+
+## The markers
+
+Home points, shops and the like are PNG files. Their names say what they are, and `markers.toml` in the folder `data` of the addon has the name that players see for each.

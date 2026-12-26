@@ -12,7 +12,7 @@ use std::{
 };
 
 const HERE: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/looks");
-const THEMES: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../tests/themes");
+const CHALK: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../tests/themes/chalk");
 /// What goes with the look for tests: it is set in another way, and has some other words.
 const SETTINGS: &str = "[themes]\nminimap = \"chalk/chalk\"\nfullmap = \"chalk/chalk\"\n[minimap]\nturns = false\nlocked = false\n\
     over-menus = true\n[zoom]\ncity = 4\nworld = 1.4\n[layers]\nminimap = [\"travel\", \"players\", \"party\"]\n";
@@ -65,6 +65,14 @@ fn pixels(file: &Path) -> (u32, u32, Vec<u8>) {
     (about.width, about.height, data)
 }
 
+fn copy(from: &Path, to: &Path) {
+    fs::create_dir_all(to).unwrap();
+    for entry in fs::read_dir(from).unwrap().flatten() {
+        let (path, to) = (entry.path(), to.join(entry.file_name()));
+        if path.is_dir() { copy(&path, &to) } else { _ = fs::copy(path, to).unwrap() }
+    }
+}
+
 #[test]
 fn the_looks_are_as_they_were() {
     let folder = PathBuf::from(env!("CARGO_TARGET_TMPDIR")).join("looks");
@@ -72,6 +80,7 @@ fn the_looks_are_as_they_were() {
     fs::create_dir_all(folder.join("settings")).unwrap();
     fs::write(folder.join("settings/default.toml"), SETTINGS).unwrap();
     fs::write(folder.join("settings/my-words.toml"), WORDS).unwrap();
+    copy(Path::new(CHALK), &folder.join("themes/chalk")); // the map writes its own theme beside it
     let old = INDEX.replace(r#""zones": { "1": {"#, TONE);
     for (pack, index) in [("pack", INDEX), ("old", &old)] {
         fs::create_dir_all(folder.join(pack)).unwrap();
@@ -92,7 +101,8 @@ fn the_looks_are_as_they_were() {
                     .args("1-0 -10 10 20 0 960x540".split(' '))
                     .arg(&new);
                 if name.starts_with("test") {
-                    tool.args(["--themes", THEMES, "--player"]).arg(folder.join("settings"));
+                    tool.arg("--themes").arg(folder.join("themes"));
+                    tool.arg("--player").arg(folder.join("settings"));
                 }
                 let done = tool.args(options.split(' ')).output().unwrap();
                 let said = String::from_utf8_lossy(&done.stderr);

@@ -92,6 +92,11 @@ windower.register_event('prerender', function()
         say(line)
         line = native.line()
     end
+    line = native.console()
+    while line do
+        print('Remapster: ' .. line)
+        line = native.console()
+    end
 end)
 
 -- The packets of a widescan and of tracking. Each has another meaning on its way in. They are only read.

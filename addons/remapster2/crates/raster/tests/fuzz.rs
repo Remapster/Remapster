@@ -194,7 +194,7 @@ fn change(chance: &mut Chance, name: &str, data: &mut Vec<u8>) {
 
 /// With one file of each kind.
 fn good() -> Vec<(String, Vec<u8>)> {
-    let data = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data/themes/remapster/paper");
+    let data = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../themes/paper/paper");
     let ours = |name: &str| fs::read(data.join(name)).unwrap();
     let about = "name = \"a\"\nauthor = \"b\"\nversion = \"1.0\"\nformat = 1\n";
     let mut files = vec![

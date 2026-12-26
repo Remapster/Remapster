@@ -249,9 +249,18 @@ unsafe extern "C" fn command(l: State) -> c_int {
 
 /// `line()`: the next line for chat, or nothing.
 unsafe extern "C" fn line(l: State) -> c_int {
+    hand_over(l, chat::next)
+}
+
+/// `console()`: the same for the console of Windower.
+unsafe extern "C" fn console(l: State) -> c_int {
+    hand_over(l, chat::next_of_console)
+}
+
+fn hand_over(l: State, next: fn() -> Option<String>) -> c_int {
     let mut text = [0u8; 1000];
     let length = run(Entry::Chat, None, || {
-        let line = chat::next()?;
+        let line = next()?;
         let length = line.len().min(text.len());
         text[..length].copy_from_slice(&line.as_bytes()[..length]);
         Some(length)
@@ -305,7 +314,7 @@ extern "C" fn luaopen_remapster2(l: State) -> c_int {
     });
     // SAFETY: Lua's own state.
     let (true, Some(c)) = (ready, unsafe { Call::new(l) }) else { return 0 };
-    let functions: [(&CStr, Function); 10] = [
+    let functions: [(&CStr, Function); 11] = [
         (c"start", start),
         (c"state", state),
         (c"mouse", mouse),
@@ -313,6 +322,7 @@ extern "C" fn luaopen_remapster2(l: State) -> c_int {
         (c"closes", closes),
         (c"command", command),
         (c"line", line),
+        (c"console", console),
         (c"packet", packet),
         (c"sends", sends),
         (c"stop", stop),

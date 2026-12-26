@@ -13,7 +13,7 @@ use rm_preview::{Painter, write_png};
 use rm_raster::{Folders, Worker};
 use std::{path::Path, sync::Arc};
 
-const ICONS: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../data/themes/remapster/paper/icons");
+const ICONS: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../themes/paper/paper/icons");
 /// Paper, water and the panel: blue, green, red, alpha.
 const GROUNDS: [[u8; 4]; 3] = [[0x8E, 0xD0, 0xED, 0xFF], [0x7A, 0xB0, 0xBF, 0xFF], [0x1A, 0x22, 0x2B, 0xFF]];
 /// How many of its pixels each pixel of an icon takes in the large picture beside it.

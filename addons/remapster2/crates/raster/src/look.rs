@@ -1,8 +1,9 @@
 //! The theme of a widget, put together from the files of a pack, of the one it goes on from, and of ours.
 use crate::{
+    files::Stamp,
     font, guarded, marker,
-    package::{Kind, Wrong, kind},
-    svg,
+    package::{Kind, Open, Wrong, kind},
+    svg, zip,
 };
 use resvg::usvg::{
     FontdbResolver,
@@ -15,12 +16,21 @@ use rm_core::{
 };
 use std::{
     collections::{BTreeMap, BTreeSet},
-    path::PathBuf,
-    sync::Arc,
+    path::{Path, PathBuf},
+    sync::{Arc, LazyLock},
 };
 
-/// The pictures and the fonts of the built-in package, by their names in small letters.
-static OURS: &[(&str, &[u8])] = include!(concat!(env!("OUT_DIR"), "/ours.rs"));
+/// The package `paper` as it is inside the program. The addon writes the same into the folder `themes`, for players to change.
+pub static ZIP: &[u8] = include_bytes!("../../../themes/paper.zip");
+/// The files of its pack, by their names in small letters. Whatever a theme leaves out comes from here, and no file on the
+/// player's computer can break it.
+static OURS: LazyLock<BTreeMap<String, Vec<u8>>> = LazyLock::new(|| {
+    let stamp = Stamp { time: None, size: 0 };
+    let open =
+        Open::in_memory(Path::new("paper.zip"), ZIP.to_vec(), stamp).unwrap_or_else(|why| panic!("{}", why.says));
+    let read = |key: &String| open.read(key, zip::FILE).unwrap_or_else(|why| panic!("{key}: {}", why.says));
+    open.files.keys().filter(|key| kind(key).is_some()).map(|key| (key.clone(), read(key))).collect()
+});
 /// Its only pack.
 const PACK: &str = "paper";
 /// What the pictures of one theme weigh together at most, as `svg::check` counts.
@@ -70,7 +80,14 @@ impl Content {
     pub fn new(key: &str, shown: PathBuf, read: Result<Vec<u8>, String>, before: Option<&Self>) -> Self {
         let good = before.and_then(|before| before.good.clone());
         let mut content = Self { shown, good, now: None, mistake: None, weight: before.map_or(0, |b| b.weight) };
+        let same = |bytes: &Vec<u8>| ours(key).filter(|ours| *ours == bytes);
         let bytes = match read {
+            // One of ours that nobody changed, in our package or in a copy: it is in memory already, and nothing is wrong with it.
+            Ok(bytes) if let Some(ours) = same(&bytes) => {
+                (content.good, content.weight) = (Some(Bytes::Ours(ours)), 0);
+                content.now = (kind(key) == Some(Kind::Theme)).then_some(Bytes::Ours(ours));
+                return content;
+            }
             Ok(bytes) if kind(key) == Some(Kind::Font) => match guarded(|| Ok(font::tamed(bytes))) {
                 Ok(bytes) => Bytes::Read(Arc::new(bytes)),
                 Err(says) => return Self { mistake: Some(Mistake { line: 0, says }), ..content },
@@ -90,6 +107,11 @@ impl Content {
     }
 }
 
+/// What we have at the same place of our pack.
+fn ours(key: &str) -> Option<&'static Vec<u8>> {
+    OURS.get(&format!("{PACK}/{}", key.split_once('/')?.1))
+}
+
 /// Where the name of a file begins, and its name without the ending.
 pub fn stem(key: &str) -> &str {
     let file = key.rsplit('/').next().unwrap_or(key);
@@ -106,7 +128,7 @@ fn check(key: &str, bytes: &Bytes) -> Result<usize, Mistake> {
                 svg::check(bytes.as_ref(), &Theme::ours(Widget::Minimap).css(), &FontdbResolver::default(), &colours)
             }
             // Each picture that is not one of a marker is an SVG in the theme that we ship.
-            Some(Kind::Png) if OURS.iter().any(|(ours, _)| ours.ends_with(&format!("/icons/{}.svg", stem(key)))) => {
+            Some(Kind::Png) if OURS.keys().any(|ours| ours.ends_with(&format!("/icons/{}.svg", stem(key)))) => {
                 whole("This picture has to be an SVG. Only those of the markers can be a PNG.".into())
             }
             Some(Kind::Png) => marker::read(bytes.as_ref()).map(|_| 0).or_else(whole),
@@ -122,7 +144,7 @@ fn check(key: &str, bytes: &Bytes) -> Result<usize, Mistake> {
 
 /// Whether the map has a picture with the name of this one, so that it can take its place.
 pub fn replaces(key: &str) -> bool {
-    OURS.iter().any(|(ours, _)| ours.contains("/icons/") && stem(ours).eq_ignore_ascii_case(stem(key)))
+    OURS.keys().any(|ours| ours.contains("/icons/") && stem(ours).eq_ignore_ascii_case(stem(key)))
 }
 
 /// Pictures by their names, each from the nearest folder that has it: the SVG, and the PNG that a marker can have.
@@ -200,7 +222,7 @@ pub fn compose(widget: Widget, of: Option<Of>) -> (Theme, Look, Vec<Wrong>, Vec<
     let (mut fonts, mut sources, mut families) = (Database::new(), Vec::new(), BTreeSet::new());
     let ours = |what: &str| {
         let places = [format!("{PACK}/{}/{what}/", widget.name()), format!("{PACK}/{what}/")];
-        places.map(|place| OURS.iter().filter(move |(key, _)| key.to_ascii_lowercase().starts_with(&place)))
+        places.map(|place| OURS.iter().filter(move |(key, _)| key.starts_with(&place)))
     };
     let mut levels: Vec<Vec<Bytes>> = Vec::new();
     for pack in &folders {
@@ -300,7 +322,7 @@ pub fn compose(widget: Widget, of: Option<Of>) -> (Theme, Look, Vec<Wrong>, Vec<
             // The dots, which nobody may hide: the ring around a watched name belongs to a dot that shows.
             if name.starts_with("dot-")
                 && replaces(key)
-                && let Some(svg) = &bytes
+                && let Some(svg @ Bytes::Read(_)) = &bytes
                 && !guarded(|| svg::shows(svg.as_ref(), &css, &fonts)).unwrap_or(false)
             {
                 let says = "Nobody can see this dot. Draw a larger shape, with colours that are not see-through.";
@@ -336,13 +358,13 @@ mod tests {
     #[test]
     fn nothing_is_wrong_with_what_is_built_in() {
         assert!(OURS.len() > 150);
-        for (key, bytes) in OURS {
+        for (key, bytes) in OURS.iter() {
             assert!(key.starts_with(&format!("{PACK}/")) && kind(key).is_some(), "{key}");
             if key.ends_with(".png") {
                 assert!(marker::read(bytes).is_ok() && bytes.len() <= marker::LIMIT, "{key}");
                 let svg = key.replace(".png", ".svg");
-                assert!(OURS.iter().all(|(other, _)| *other != svg), "{key} is there twice");
-            } else {
+                assert!(!OURS.contains_key(&svg), "{key} is there twice");
+            } else if kind(key) != Some(Kind::Theme) {
                 let bytes = Bytes::Read(Arc::new(bytes.to_vec()));
                 assert!(check(key, &bytes).is_ok(), "{key}: {:?}", check(key, &bytes));
             }

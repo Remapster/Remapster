@@ -30,13 +30,13 @@ minimap = ["travel", "shops", "npcs", "monsters", "party", "pins"]
 full = ["travel", "shops", "npcs", "monsters", "party", "pins"]
 # next file
 "#,
-    include_str!("../../../../data/themes/remapster/paper/theme.toml"),
+    include_str!("../../../../themes/paper/paper/theme.toml"),
     "\n# next file\n",
-    include_str!("../../../../data/themes/remapster/paper/minimap/theme.toml"),
+    include_str!("../../../../themes/paper/paper/minimap/theme.toml"),
     "\n# next file\n",
-    include_str!("../../../../data/themes/remapster/paper/fullmap/theme.toml"),
+    include_str!("../../../../themes/paper/paper/fullmap/theme.toml"),
     "\n# next file\n",
-    include_str!("../../../../data/themes/remapster/paper/compass/theme.toml"),
+    include_str!("../../../../themes/paper/paper/compass/theme.toml"),
 );
 /// The other look, which is as far from ours as it gets, and with everything set in another way.
 pub const CHALK: &str = concat!(
@@ -145,7 +145,7 @@ pub fn read(minimap: &str, fullmap: &str) -> Files {
         Worn { of, theme: Arc::new(parts(text, w).1), pictures: 1 + u32::from(!of.is_ours()) }
     });
     let settings = parts(minimap, Widget::Minimap).0;
-    let packs = ["remapster/paper", "chalk/chalk"].map(|name| {
+    let packs = ["paper/paper", "chalk/chalk"].map(|name| {
         let Choice { package, pack } = choice(name);
         Pack { package, name: pack, has: PerWidget::new(|_| true) }
     });

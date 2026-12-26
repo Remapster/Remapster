@@ -325,10 +325,11 @@ fn a_write_that_fails_leaves_nothing_behind() {
     for _ in 0..3 {
         run.go();
     }
-    assert_eq!(fs::read_dir(here.0.join("settings")).unwrap().count(), 2);
+    // With shipped-themes.toml, which says what the addon wrote into the folder themes.
+    assert_eq!(fs::read_dir(here.0.join("settings")).unwrap().count(), 3);
     fs::remove_dir(here.0.join("settings/Tester.new")).unwrap();
     run.go();
-    assert_eq!(fs::read_dir(here.0.join("settings")).unwrap().count(), 2);
+    assert_eq!(fs::read_dir(here.0.join("settings")).unwrap().count(), 3);
     assert!(here.read("settings/Tester with mistakes.toml").unwrap().contains("sise"));
 }
 
@@ -456,10 +457,7 @@ fn settings_of_0_2_0_survive() {
     assert_eq!(here.read("settings/Tester before themes.toml").as_deref(), Some(own));
     assert_eq!(here.read(SHARED).as_deref(), Some(shared), "nothing in it says anything else now");
     let new = here.read(OWN).unwrap();
-    assert!(
-        !new.contains("skin") && !new.contains("widgets") && new.contains("[buttons.\"remapster/paper\"]"),
-        "{new}"
-    );
+    assert!(!new.contains("skin") && !new.contains("widgets") && new.contains("[buttons.\"paper/paper\"]"), "{new}");
     let check = |run: &Run| {
         assert_eq!(run.shared.stands[Widget::Minimap].size, Some(300.0));
         assert_eq!((run.shared.shows[Part::Clock as usize], run.own.fades), (Some(true), Some(true)));
@@ -472,7 +470,7 @@ fn settings_of_0_2_0_survive() {
     let mut again = here.start();
     assert_eq!(again.go().1, [""; 0]);
     check(&again);
-    assert_eq!(fs::read_dir(here.0.join("settings")).unwrap().count(), 3);
+    assert_eq!(fs::read_dir(here.0.join("settings")).unwrap().count(), 4);
 
     // One with a mistake as well stays as it is until the player changes something.
     here.write(OWN, "skin = \"moss\"\nopen = 7\n");

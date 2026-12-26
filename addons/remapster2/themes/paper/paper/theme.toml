@@ -1,8 +1,8 @@
 # How the maps look: the theme that the addon starts with, for the minimap, the full map and the compass together. What only one
-# of them has is in the folders minimap, fullmap and compass beside this file.
+# of them has is in the folders minimap, fullmap and compass beside this file. A value there goes over the one here.
 #
-# The game does not read this file, it has all of this inside. It is here to be copied: GUIDE.md, three folders up, has step by step
-# how to make a theme of your own. What yours leaves out is as in here, so a theme with three colours is a whole one.
+# This theme is made like any other, and it has everything that a theme can change. GUIDE.md in the folder data/themes of the addon
+# has step by step how to make one of your own. What yours leaves out is as in here, so a theme with three colours is a whole one.
 #
 # Sizes are pixels on a screen 1080 pixels high; they grow and shrink with the screen. A strength goes from 0, which cannot be
 # seen, to 1, which is all of it.
@@ -11,6 +11,10 @@
 # class="fill-ink" fills a shape with ink, class="stroke-gold" draws its line in gold. So a colour changes everywhere at once.
 # paper, grid, ruler, on-ruler, bar-dark and bar-light follow the zone: Dynamis has other ones than a town. If you change one of them
 # here, it is the same in all zones.
+#
+# A second pack in one package can go on from the first. Then its theme.toml begins with the name of that one, above everything in [ ]:
+# base = "paper"
+
 [colours]
 paper = "#edd08e"       # the maps' own, for where a map ends or is not drawn yet. With another colour the old paper ends with the map
 grid = "#c9a968"        # the lines of the grid beside the map; the maps draw their own in this colour

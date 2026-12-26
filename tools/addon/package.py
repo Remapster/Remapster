@@ -102,7 +102,9 @@ def main(argv=None):
     version = f'{number}+{commit[:9]}'
     when = time.gmtime(int(git('show', '-s', '--format=%ct', commit)))[:6]
 
-    data = of_commit(commit, 'data')
+    # Our themes with their guide, for people to read. The folder themes beside the DLL is the player's, so these are in data. The zip
+    # is in the DLL.
+    data = of_commit(commit, 'data') | {f'data/{path}': b for path, b in of_commit(commit, 'themes').items() if leaks.ships(path)}
     fonts = [(os.path.basename(p).removesuffix('-OFL.txt'), b.decode()) for p, b in data.items() if p.endswith('-OFL.txt')]
     legal = {'LICENCES.txt': lines_of_windows(licences.collect(WORKSPACE, fonts)), 'rust-standard-library.html': licences.of_rust(WORKSPACE)}
     dll = build_dll(version)

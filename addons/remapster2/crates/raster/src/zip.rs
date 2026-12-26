@@ -25,7 +25,7 @@ const LATER: u16 = 1 << 3;
 const UTF_8: u16 = 1 << 11;
 
 pub struct Zip {
-    data: Vec<u8>,
+    pub data: Vec<u8>,
     pub files: Vec<File>,
 }
 

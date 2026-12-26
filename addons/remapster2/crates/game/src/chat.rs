@@ -1,4 +1,4 @@
-//! Lines for the game's chat. Every thread has its own queue to the launcher's thread, so none of them waits for another.
+//! Lines for the game's chat, and for the console of the launcher. Every thread has its own queue to the launcher's thread, so none of them waits for another.
 use crate::addon::own;
 use rm_core::swap::{Receiver, Sender, queue};
 use std::sync::{Mutex, OnceLock};
@@ -9,6 +9,8 @@ pub enum Line {
     Launcher,
     Drawing,
     Tiles,
+    /// Of the same thread as the tiles, and not for chat: what the launcher keeps for those who look for a mistake.
+    Console,
 }
 
 struct Ends {
@@ -16,7 +18,7 @@ struct Ends {
     hear: Mutex<Receiver<String>>,
 }
 
-static LINES: OnceLock<[Ends; 3]> = OnceLock::new();
+static LINES: OnceLock<[Ends; 4]> = OnceLock::new();
 
 /// Once, at load, before any other thread of ours runs.
 pub fn open() {
@@ -37,7 +39,12 @@ impl Line {
     }
 }
 
-/// The next line to print, on the launcher's thread.
+/// The next line for chat, on the launcher's thread.
 pub fn next() -> Option<String> {
-    LINES.get()?.iter().find_map(|l| own(&l.hear)?.receive())
+    LINES.get()?[..Line::Console as usize].iter().find_map(|l| own(&l.hear)?.receive())
+}
+
+/// The next one for the console, on the same thread.
+pub fn next_of_console() -> Option<String> {
+    own(&LINES.get()?[Line::Console as usize].hear)?.receive()
 }
