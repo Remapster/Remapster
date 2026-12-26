@@ -1,0 +1,22 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "field",
+   "why": "the whole coast: all its floor is one level, in the open, with caves and ways under the rock",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "tree crowns over the open ground, and the rock over the caves and tunnel ways"
+    }
+   ]
+  }
+ ]
+}

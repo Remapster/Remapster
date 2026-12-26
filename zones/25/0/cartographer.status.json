@@ -1,0 +1,267 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "be752c3e59406637d856ab4f1f2fd670372d99b8",
+    "features.geojson": "da94f014be1732b5524ca2d72b766718c06ff074",
+    "frame.json": "35b0d7d150fa41d2680e84bf0ad1266c557cbc45",
+    "trim.json": "ccd629d51e9e7da596c83293ebaef4b968ec31a3",
+    "walkable.geojson": "6d05bee27180ae51879fc4f3c5a0a20f4eb9bfb3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "be752c3e59406637d856ab4f1f2fd670372d99b8",
+    "features.geojson": "da94f014be1732b5524ca2d72b766718c06ff074",
+    "frame.json": "35b0d7d150fa41d2680e84bf0ad1266c557cbc45",
+    "trim.json": "ccd629d51e9e7da596c83293ebaef4b968ec31a3",
+    "walkable.geojson": "6d05bee27180ae51879fc4f3c5a0a20f4eb9bfb3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hills-left-out",
+   "text": "The walkable data runs on over the hills to the straight ends of the terrain blocks. The floor here stops at the foot of the steep banks instead, as on the game map; the land beyond stays paper, for the mountains the game map draws. The many drops that 'drops' lists are on those hills.",
+   "applies_to": {
+    "box": [
+     640,
+     480,
+     1480,
+     1480
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "ledge-gaps",
+   "text": "The gaps in the ledges inside the valleys are ramps, not missing wall: at (941,849), (1104,880), (977,1102), (1328,876), (1296,911), (1296,1007), (1329,1360), (1296,1392) and (1231,1425).",
+   "applies_to": {
+    "box": [
+     930,
+     840,
+     1340,
+     1430
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "ravine",
+   "text": "The ravine the game map hatches in brown. Nobody reaches it, so its lines are at half opacity. The broken rope bridge over it, from about (1225,1095) to (1270,1118), is not drawn: it is a landmark for the decorator.",
+   "applies_to": {
+    "box": [
+     1160,
+     1060,
+     1304,
+     1144
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "west-lookout",
+   "text": "Open ground on the west cliffs with a tunnel toward door _0p3. The game map does not draw it. Drawn as natural floor and a covered way, not as a room outline, since it is outdoors. The tunnel ends where the data ends.",
+   "applies_to": {
+    "box": [
+     484,
+     752,
+     644,
+     856
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "south-lookout",
+   "text": "The same kind of place behind door _0p1, drawn the same way.",
+   "applies_to": {
+    "box": [
+     784,
+     1300,
+     932,
+     1400
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "tunnel-doors",
+   "text": "Doors _0p1, _0p2, _0p3 and _0p8 stand across a tunnel or a narrow way, which is open through them; so no line is at them.",
+   "applies_to": {
+    "box": [
+     600,
+     490,
+     980,
+     1364
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "river-outline",
+   "text": "The Cascade Edellaine pool and the Rafeloux River have their banks drawn on both sides. No floor lies in them: the water goes between these lines. The banks end open and tapering at (1301,784) and (1317,767), a little before the data ends at (1310,799), as the game map lets the river fade there: let the water fade out between them, not cut off straight.",
+   "applies_to": {
+    "box": [
+     752,
+     528,
+     1318,
+     812
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "coast",
+   "text": "The coast follows the data, also north of (560,1140), where the game map draws land farther west and no sea. Between (838,1700) and (1219,1650) the data has no land, so the line there follows the game map. The sea lies west and south of it; it ends open at (586,396) and (1634,1853). The label Cascade Edellaine on the game map would lie over this line. In the south-east it goes round the headland whose tip is at about (1668,1752); the edge of the sea has to follow wall-63 there.",
+   "applies_to": {
+    "box": [
+     360,
+     390,
+     1712,
+     1860
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "beach-lookout",
+   "text": "The wooden lookout on the beach is left as plain floor: a landmark for the decorator.",
+   "applies_to": {
+    "box": [
+     1518,
+     1466,
+     1542,
+     1486
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "huts",
+   "text": "Two small huts with a door each, at (679,943) and (1277,1347); the game map draws neither.",
+   "applies_to": {
+    "box": [
+     670,
+     934,
+     1288,
+     1354
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "be752c3e59406637d856ab4f1f2fd670372d99b8",
+    "features.geojson": "da94f014be1732b5524ca2d72b766718c06ff074",
+    "frame.json": "35b0d7d150fa41d2680e84bf0ad1266c557cbc45",
+    "trim.json": "ccd629d51e9e7da596c83293ebaef4b968ec31a3",
+    "walkable.geojson": "6d05bee27180ae51879fc4f3c5a0a20f4eb9bfb3"
+   },
+   "outputs": {
+    "drawing.svg": "730db1b36eb3fb038085ca894ebeb6df4216d345"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "be752c3e59406637d856ab4f1f2fd670372d99b8",
+    "features.geojson": "da94f014be1732b5524ca2d72b766718c06ff074",
+    "frame.json": "35b0d7d150fa41d2680e84bf0ad1266c557cbc45",
+    "trim.json": "ccd629d51e9e7da596c83293ebaef4b968ec31a3",
+    "walkable.geojson": "6d05bee27180ae51879fc4f3c5a0a20f4eb9bfb3"
+   },
+   "outputs": {
+    "drawing.svg": "2e69fd8dd441a28d62039b9615c68bd158b0b0ae"
+   }
+  }
+ ]
+}

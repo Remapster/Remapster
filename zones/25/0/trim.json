@@ -1,0 +1,97 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "field",
+   "why": "the whole coast: all its floor is one level, in the open, with caves and tunnel ways under the rock",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_tab_w01*",
+      "_tab_sugi*",
+      "_rat_w05p_m"
+     ],
+     "why": "the trees, whose crowns lie over the ground people walk on"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock over the tunnels, the roofs of the two huts, and the high ground that leans over the floor"
+    },
+    {
+     "op": "cut",
+     "h": 12,
+     "box": [
+      253.5,
+      314.4,
+      256.5,
+      317.4
+     ],
+     "why": "rock arch over the tunnel mouth at H-10, the way to the south"
+    },
+    {
+     "op": "cut",
+     "h": 12,
+     "box": [
+      346.4,
+      261.6,
+      349.4,
+      264.3
+     ],
+     "why": "rock arch over the tunnel mouth at K-8, to Tavnazian Safehold"
+    },
+    {
+     "op": "cut",
+     "h": 36,
+     "box": [
+      210.7,
+      221.7,
+      213.7,
+      224.3
+     ],
+     "why": "rock arch over the tunnel mouth at G-7, by the swirling vortex"
+    },
+    {
+     "op": "cut",
+     "h": 28,
+     "box": [
+      237.7,
+      122.6,
+      240.3,
+      125.6
+     ],
+     "why": "rock arch over the tunnel mouth at G-4, to Sacrarium"
+    },
+    {
+     "op": "cut",
+     "h": -12,
+     "box": [
+      354.5,
+      319.7,
+      357.4,
+      322.4
+     ],
+     "why": "rock arch over the tunnel mouth at K-10, to Tavnazian Safehold"
+    },
+    {
+     "op": "cut",
+     "h": 36,
+     "box": [
+      175.7,
+      210.6,
+      178.4,
+      213.6
+     ],
+     "why": "rock arch over the tunnel mouth at F-7, behind the door _0p2"
+    }
+   ]
+  }
+ ]
+}
