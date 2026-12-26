@@ -1,6 +1,6 @@
 //! The panel of the settings: what a player can change with the mouse, without a file.
 use crate::{
-    behaviour::Behaviour,
+    behaviour::{Behaviour, ConeFrom},
     draw::{Rect, WHITE},
     input::{Area, Button, Hits},
     menu::place,
@@ -86,6 +86,17 @@ struct Rows<'a, 'b> {
     base: f32,
 }
 
+/// All that a choice can say.
+const VALUES: [Word; 8] = [
+    Word::Circle,
+    Word::Square,
+    Word::Mixed,
+    Word::NorthUp,
+    Word::WithYou,
+    Word::WithCamera,
+    Word::TheCamera,
+    Word::You,
+];
 const TABS: [(Word, Tab); 3] =
     [(Word::General, Tab::General), (Word::Minimap, Tab::Minimap), (Word::Compass, Tab::Compass)];
 /// The theme of all widgets, and then of each.
@@ -116,6 +127,10 @@ impl Now<'_> {
                 f(Row::Two(shown.map(|(word, on, widget)| Some((word, on, Action::ToggleWidget(widget))))));
                 f(Row::Rule);
                 f(Row::One(Word::Paper, Icon::RowPaper, Some(b.paper), Action::TogglePaper));
+                f(Row::One(Word::Cone, Icon::RowCone, Some(b.cone), Action::ToggleCone));
+                let from = if b.cone_from == ConeFrom::Camera { Word::TheCamera } else { Word::You };
+                let does = [Action::ConeFrom(b.cone_from.other()); 2];
+                f(Row::Choice(Word::ConeFrom, Icon::RowConeFrom, Value::Word(from), does));
                 let on = Some(b.tracking_continuity);
                 f(Row::One(Word::Continuity, Icon::RowTracked, on, Action::ToggleContinuity));
             }
@@ -125,7 +140,9 @@ impl Now<'_> {
                 f(Row::Choice(Word::Shape, Icon::RowShape, Value::Word(shape), [Action::ToggleShape; 2]));
                 let size = Value::Number(stands.size as u32);
                 f(Row::Choice(Word::Size, Icon::RowSize, size, [false, true].map(Action::Size)));
-                f(Row::One(Word::Rotate, Icon::RowRotate, Some(b.turns), Action::ToggleRotate));
+                let turns = [Word::NorthUp, Word::WithYou, Word::WithCamera][b.turns as usize];
+                let does = [false, true].map(|on| Action::Turn(Some(b.turns.next(on))));
+                f(Row::Choice(Word::Turning, Icon::RowRotate, Value::Word(turns), does));
                 f(Row::One(Word::Lock, Icon::RowLock, Some(b.locked), Action::ToggleLock));
                 f(Row::One(Word::Over, Icon::RowOver, Some(b.over), Action::ToggleOver));
                 f(Row::One(Word::Fade, Icon::RowFade, Some(b.fades), Action::ToggleFade));
@@ -218,7 +235,7 @@ impl Panel {
         // somebody goes to another tab.
         let words = |words: &[Word]| words.iter().map(|word| p.entry_width(*word)).fold(0.0, f32::max);
         let named = now.names.iter().map(|(_, n)| p.written(n)).fold(px(VALUE), f32::max);
-        let values = words(&[Word::Circle, Word::Square, Word::Mixed]).max(named) + 2.0 * icon + 2.0 * beside;
+        let values = words(&VALUES).max(named) + 2.0 * icon + 2.0 * beside;
         let (mut choice, mut single, mut half) = (0.0f32, 0.0f32, 0.0f32);
         let mut measure = |row: Row| match row {
             Row::Rule => {}

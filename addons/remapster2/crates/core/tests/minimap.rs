@@ -75,10 +75,27 @@ fn north_stays_up_when_the_map_does_not_turn_and_the_arrow_turns_instead() {
     g.settle(&now);
     check(&g, &now, 0.0, false, ZOOM);
     assert_eq!(tip(&g), [15.0, 0.0], "looks east");
-    g.core.act(Action::ToggleRotate);
+    g.core.act(Action::Turn(None));
     g.settle(&now);
     check(&g, &now, -now.heading, false, ZOOM);
     assert_eq!(tip(&g), [0.0, -15.0], "looks up");
+    // With the camera, which looks south: the player goes to the left of the screen.
+    g.core.act(Action::Turn(None));
+    assert!(g.core.needs_camera());
+    let south = Snapshot { camera: Some(std::f32::consts::PI), ..now };
+    g.settle(&south);
+    check(&g, &south, std::f32::consts::PI, false, ZOOM);
+    assert_eq!(tip(&g), [-15.0, 0.0], "against the camera");
+    // However it is written, and without one as with the player.
+    for (camera, turn) in [(Some(-3.0), 3.0), (Some(40.0), -40.0), (Some(f32::NAN), -now.heading), (None, -now.heading)]
+    {
+        let now = Snapshot { camera, ..now };
+        g.settle(&now);
+        check(&g, &now, turn, false, ZOOM);
+    }
+    g.core.act(Action::Turn(None));
+    g.settle(&south);
+    check(&g, &south, 0.0, false, ZOOM);
 }
 
 #[test]
@@ -364,7 +381,7 @@ fn numbers_that_make_no_sense_neither_panic_nor_draw_nonsense() {
                 list.uploads.clear();
                 wanted = core.wanted().unwrap_or(wanted);
                 worker.step(&wanted).into_iter().for_each(|d| core.done(d));
-                core.act([Action::ZoomIn, Action::ZoomOut, Action::ToggleRotate][i / 7 % 3]);
+                core.act([Action::ZoomIn, Action::ZoomOut, Action::Turn(None)][i / 7 % 3]);
             }
             // The last frame has a good position; only its heading is bad.
             let usable = screen.iter().all(|s| (1..=16384).contains(s));

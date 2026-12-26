@@ -62,7 +62,9 @@ Every picture in these tables is an SVG file. The markers at the end are PNG fil
 | `check` | an entry that is on |
 | `centre-here`, `copy`, `open-map`, `details`, `eye`, `eye-closed` | centre here, copy the position, open the map, show details, watch, hide |
 | `add-pin`, `edit-pin`, `delete-pin` | the entries for pins |
-| `rotate`, `padlock`, `gear` | the minimap turns, it is locked, the settings |
+| `rotate`, `padlock`, `gear` | how the minimap turns, it is locked, the settings |
+| `turn-north`, `turn-you`, `turn-camera` | the three ways that it can turn: not at all, with you, with the camera |
+| `cone`, `cone-from` | the view cone, and where it starts |
 | `theme`, `minimap`, `fullmap`, `row-compass` | the rows for the themes and for each part |
 | `shape`, `size`, `width`, `height` | shape and size of the minimap, width and height of the compass |
 | `over`, `fade`, `paper`, `track` | over the menus of the game, fades without the mouse, old paper, stop tracking when in sight |

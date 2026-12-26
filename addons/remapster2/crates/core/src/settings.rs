@@ -4,9 +4,9 @@
 //! size go for every theme, and so does whether a part shows, but only when a player switched it. Where parts are, and the shape,
 //! belongs to one theme, as each arranges them its own way.
 use crate::{
-    behaviour::{self, Behaviour, NO_PINS, ZONE_KINDS, ZOOMS},
+    behaviour::{self, Behaviour, CONE_FROM, ConeFrom, NO_PINS, TURNINGS, Turning, ZONE_KINDS, ZOOMS},
     places::{self, EDGES, Edge, FAR, HEIGHTS, Part, Place, SHAPES, SIZES, Shape, Spot, WIDTHS},
-    read::{Mistake, Reader, find, listed},
+    read::{Mistake, Names, Reader, find, listed},
     state::{Chord, Layer, Layers, Name},
     theme::Theme,
     widget::{PerWidget, Widget},
@@ -28,13 +28,15 @@ pub struct Settings {
     pub buttons: BTreeMap<Choice, Moved>,
     /// `Some(None)`: no key.
     pub open: Option<Option<Chord>>,
-    pub turns: Option<bool>,
+    pub turns: Option<Turning>,
     pub locked: Option<bool>,
     pub over: Option<bool>,
     pub fades: Option<bool>,
     pub faded: Option<f32>,
     /// The old paper behind the maps.
     pub paper: Option<bool>,
+    pub cone: Option<bool>,
+    pub cone_from: Option<ConeFrom>,
     pub tracking_continuity: Option<bool>,
     /// The game's own compass.
     pub hides_compass: Option<bool>,
@@ -118,13 +120,15 @@ impl Settings {
         over(&mut b.compass, self.on[Widget::Compass]);
         over(&mut b.by_height, self.by_height);
         over(&mut b.by_distance, self.by_distance);
-        over(&mut b.turns, self.turns);
         over(&mut b.locked, self.locked);
         over(&mut b.over, self.over);
         over(&mut b.fades, self.fades);
         over(&mut b.paper, self.paper);
+        over(&mut b.cone, self.cone);
         over(&mut b.tracking_continuity, self.tracking_continuity);
         over(&mut b.hides_compass, self.hides_compass);
+        b.turns = self.turns.unwrap_or(b.turns);
+        b.cone_from = self.cone_from.unwrap_or(b.cone_from);
         b.faded = self.faded.unwrap_or(b.faded);
         b.open = self.open.unwrap_or(b.open);
         let [minimap, full] = self.layers;
@@ -197,6 +201,8 @@ impl Settings {
         same(&mut self.fades, &b.fades);
         same(&mut self.faded, &b.faded);
         same(&mut self.paper, &b.paper);
+        same(&mut self.cone, &b.cone);
+        same(&mut self.cone_from, &b.cone_from);
         same(&mut self.tracking_continuity, &b.tracking_continuity);
         same(&mut self.hides_compass, &b.hides_compass);
         same(&mut self.open, &b.open);
@@ -234,6 +240,8 @@ impl Settings {
             fades: self.fades.or(under.fades),
             faded: self.faded.or(under.faded),
             paper: self.paper.or(under.paper),
+            cone: self.cone.or(under.cone),
+            cone_from: self.cone_from.or(under.cone_from),
             tracking_continuity: self.tracking_continuity.or(under.tracking_continuity),
             hides_compass: self.hides_compass.or(under.hides_compass),
             layers: std::array::from_fn(|n| self.layers[n].or(under.layers[n])),
@@ -253,6 +261,15 @@ impl Settings {
         }
         fn flag(value: &DeValue) -> Result<bool, String> {
             value.as_bool().ok_or_else(|| "true or false, without quotes".into())
+        }
+        fn named<T: Copy>(names: &Names<T>) -> impl FnOnce(&DeValue) -> Result<Option<T>, String> {
+            let needs = || format!("one of these, in quotes: {}", listed(names));
+            move |value| value.as_str().and_then(|v| find(names, v)).map(Some).ok_or_else(needs)
+        }
+        // It was a switch: with the player, or north up.
+        fn turns(value: &DeValue) -> Result<Option<Turning>, String> {
+            let switch = value.as_bool().map(|with| Some(if with { Turning::You } else { Turning::North }));
+            switch.map_or_else(|| named(TURNINGS)(value), Ok)
         }
         fn shape(value: &DeValue) -> Result<Shape, String> {
             let found = value.as_str().and_then(|v| find(SHAPES, v));
@@ -294,7 +311,7 @@ impl Settings {
                     s.value("by-distance", &mut self.by_distance, some(flag));
                 } else {
                     s.maybe("size", SIZES, 260.0, &mut stand.size);
-                    s.value("turns", &mut self.turns, some(flag));
+                    s.value("turns", &mut self.turns, turns);
                     s.value("locked", &mut self.locked, some(flag));
                     s.value("over-menus", &mut self.over, some(flag));
                     s.value("fades", &mut self.fades, some(flag));
@@ -309,7 +326,11 @@ impl Settings {
             }
         });
         r.section("game", |s| s.value("hide-compass", &mut self.hides_compass, some(flag)));
-        r.section("maps", |s| s.value("paper", &mut self.paper, some(flag)));
+        r.section("maps", |s| {
+            s.value("paper", &mut self.paper, some(flag));
+            s.value("cone", &mut self.cone, some(flag));
+            s.value("cone-from", &mut self.cone_from, named(CONE_FROM));
+        });
         r.section("zoom", |s| {
             for (key, to) in ["min", "max"].into_iter().zip(&mut self.limits) {
                 s.maybe(key, ZOOMS, 2.0, to);
@@ -400,9 +421,8 @@ impl Settings {
                 }
             }
             if widget == Widget::Minimap {
-                for (key, value) in
-                    [("turns", self.turns), ("locked", self.locked), ("over-menus", self.over), ("fades", self.fades)]
-                {
+                lines.extend(self.turns.map(|turns| format!("turns = \"{}\"", TURNINGS[turns as usize].0)));
+                for (key, value) in [("locked", self.locked), ("over-menus", self.over), ("fades", self.fades)] {
                     lines.extend(value.map(|value| format!("{key} = {value}")));
                 }
                 lines.extend(self.faded.map(|faded| format!("faded = {faded}")));
@@ -426,6 +446,8 @@ impl Settings {
         lines.extend(self.hides_compass.map(|hides| format!("hide-compass = {hides}")));
         section(&mut out, "game", &mut lines);
         lines.extend(self.paper.map(|paper| format!("paper = {paper}")));
+        lines.extend(self.cone.map(|cone| format!("cone = {cone}")));
+        lines.extend(self.cone_from.map(|from| format!("cone-from = \"{}\"", CONE_FROM[from as usize].0)));
         section(&mut out, "maps", &mut lines);
         let limits = ["min", "max"].into_iter().zip(self.limits);
         for (name, zoom) in limits.chain(ZONE_KINDS.iter().map(|(name, _)| *name).zip(self.zoom)) {
@@ -505,12 +527,14 @@ mod tests {
     fn full() -> Settings {
         let mut s = Settings {
             open: Some(Some(Chord { ctrl: true, alt: false, shift: true, key: Key::F(11) })),
-            turns: Some(false),
+            turns: Some(Turning::Camera),
             locked: Some(false),
             over: Some(true),
             fades: Some(true),
             faded: Some(0.25),
             paper: Some(false),
+            cone: Some(false),
+            cone_from: Some(ConeFrom::You),
             tracking_continuity: Some(true),
             hides_compass: Some(true),
             layers: [Some([Layer::Travel, Layer::Party].into_iter().collect()), Some(Layers::default())],
@@ -561,7 +585,8 @@ mod tests {
         full().arrange(Widget::Minimap, moonlight(), &mut theme);
         assert_eq!((theme.place.size, theme.place.shape), (312.0, Shape::Square));
         assert_eq!((b.zoom.start, b.zoom.max, b.faded), ([2.0, 5.656854, 0.71, 2.0], 12.0, 0.25));
-        assert!(theme.spot(Part::Clock).is_some() && theme.spot(Part::ZoomIn).is_none() && !b.turns);
+        assert!(theme.spot(Part::Clock).is_some() && theme.spot(Part::ZoomIn).is_none());
+        assert_eq!((b.turns, b.cone, b.cone_from), (Turning::Camera, false, ConeFrom::You));
         // Of what a player puts back to how it is, only that stays which goes for other themes as well.
         let mut same = full();
         same.thin_out(&Settings::default(), &b, moonlight(), &theme);
@@ -658,6 +683,19 @@ mod tests {
     }
 
     #[test]
+    fn the_old_switch_for_turning_keeps_its_meaning() {
+        for (text, turns) in [("true", Turning::You), ("false", Turning::North), ("\"camera\"", Turning::Camera)] {
+            let (s, mistakes, _) = read(&format!("[minimap]\nturns = {text}\n"));
+            assert_eq!((s.turns, mistakes), (Some(turns), vec![]));
+            assert_eq!(read(&s.write().unwrap()).0, s, "written in the new way");
+        }
+        // Who never touched it gets the new start.
+        let mut b = Behaviour::default();
+        read("[minimap]\nlocked = false\n").0.behave(&mut b);
+        assert_eq!(b.turns, Turning::North);
+    }
+
+    #[test]
     fn mistakes_are_told() {
         for (text, says) in [
             ("[themes]\nminimap = \"moonlight\"", "such as \"paper/paper\""),
@@ -670,6 +708,9 @@ mod tests {
             ("[compass]\non = 1", "true or false"),
             ("[compass]\nsize = 300", "size"),
             ("[game]\nhide-compass = 1", "true or false"),
+            ("[minimap]\nturns = \"up\"", "north, you, camera"),
+            ("[minimap]\nturns = 1", "north, you, camera"),
+            ("[maps]\ncone-from = \"me\"", "camera, you"),
             ("[compass]\nheight = 300", "a number from 16 to 80"),
             ("[minimap]\nwidth = 300", "width"),
             ("[zoom]\nmin = 5\nmax = 3", "has to be smaller"),

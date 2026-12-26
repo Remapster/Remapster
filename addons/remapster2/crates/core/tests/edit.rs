@@ -3,6 +3,7 @@
 mod stand_in;
 use rm_core::{
     Core,
+    behaviour::{ConeFrom, Turning},
     draw::Tex,
     input::{Area, Full, Hits, Mouse, MouseEvent, MouseKind},
     places::{Part, Shape},
@@ -156,7 +157,6 @@ fn everything_in_the_settings_does_what_it_says() {
         d.press(Action::High(false));
         assert_eq!(compass(&d), (Some(if square { 820.0 } else { wide + 20.0 }), Some(high - 2.0)));
         for (tab, does) in [
-            (Tab::Minimap, Action::ToggleRotate),
             (Tab::Minimap, Action::ToggleLock),
             (Tab::Minimap, Action::ToggleOver),
             (Tab::Minimap, Action::ToggleFade),
@@ -167,6 +167,7 @@ fn everything_in_the_settings_does_what_it_says() {
             (Tab::General, Action::ToggleWidget(Widget::Minimap)),
             (Tab::General, Action::TogglePaper),
             (Tab::General, Action::ToggleContinuity),
+            (Tab::General, Action::ToggleCone),
         ] {
             d.press(Action::Tab(tab));
             let before = d.own().clone();
@@ -174,6 +175,19 @@ fn everything_in_the_settings_does_what_it_says() {
             assert_ne!(*d.own(), before, "{does:?}");
             d.press(does);
             assert_eq!(*d.own(), before);
+        }
+        // The three ways to turn go round, forward and back, and the cone has two starts.
+        d.press(Action::Tab(Tab::Minimap));
+        let first = if look == PAPER { 1 } else { 0 };
+        let ways = |n: usize| [Turning::North, Turning::You, Turning::Camera][(first + n) % 3];
+        for n in [1, 2, 3, 2, 1, 0] {
+            d.press(Action::Turn(Some(ways(n))));
+            assert_eq!(d.own().turns, (n % 3 != 0).then_some(ways(n)));
+        }
+        d.press(Action::Tab(Tab::General));
+        for (from, kept) in [(ConeFrom::You, Some(ConeFrom::You)), (ConeFrom::Camera, None)] {
+            d.press(Action::ConeFrom(from));
+            assert_eq!(d.own().cone_from, kept);
         }
         // Beside the buttons, and with the right button or the wheel, nothing goes through to the game.
         let panel = d.hits.panel.unwrap();
@@ -813,13 +827,18 @@ fn top(hits: &Hits, [x, y]: [f32; 2]) -> Option<Action> {
 }
 
 #[test]
-fn the_minimaps_layers_have_a_menu_of_their_own() {
+fn the_minimap_has_a_menu_of_its_own() {
     let mut d = Desk::new(CHALK);
     d.press(Action::OpenLayers);
     let choices: Vec<_> = d.hits.choices.iter().map(|b| b.does).collect();
-    assert_eq!(choices, Layer::ALL.map(|l| Action::ToggleLayer(ViewKind::Minimap, l)));
+    let turns = [Turning::North, Turning::You, Turning::Camera].map(|to| Action::Turn(Some(to)));
+    let layers = Layer::ALL.map(|l| Action::ToggleLayer(ViewKind::Minimap, l));
+    assert_eq!(choices, layers.into_iter().chain(turns).collect::<Vec<_>>());
     d.press(choices[1]);
     assert!(d.own().layers[0].is_some_and(|l| l.has(Layer::Shops)) && d.hits.menu.is_none());
+    d.press(Action::OpenLayers);
+    d.press(turns[2]);
+    assert_eq!((d.own().turns, d.hits.menu.is_none()), (Some(Turning::Camera), true));
 }
 
 /// What the core wants is what the tile thread gets, also of the settings.

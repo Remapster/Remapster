@@ -618,10 +618,13 @@ pub fn draw(d: Device, place: Place) {
         session.shared.snapshot.take(&mut session.seen, &mut session.snapshot);
         // The launchers only know the character's status, which some events do not change.
         session.snapshot.visible &= !client::in_event();
-        if session.core.needs_camera() {
-            // For a frame without one the last one is right, or nearly.
-            session.camera = d.camera().or(session.camera);
+        session.snapshot.eye = None;
+        if session.core.needs_camera()
+            && let Some((to, eye)) = d.camera()
+        {
+            (session.camera, session.snapshot.eye) = (Some(to), eye);
         }
+        // For a frame without one the last direction is right, or nearly.
         session.snapshot.camera = session.camera;
     }
     if place == Place::UnderMenus && session.core.on_top(&session.snapshot) {

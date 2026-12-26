@@ -6,6 +6,43 @@ use crate::{
 };
 use toml::de::DeValue;
 
+/// Which way is up on the minimap. The full map always has north there.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum Turning {
+    #[default]
+    North,
+    /// Where the player looks.
+    You,
+    /// Where the camera looks.
+    Camera,
+}
+
+pub const TURNINGS: &Names<Turning> = &[("north", Turning::North), ("you", Turning::You), ("camera", Turning::Camera)];
+
+impl Turning {
+    /// The one after it, or the one before.
+    pub fn next(self, on: bool) -> Self {
+        let step = if on { 1 } else { TURNINGS.len() - 1 };
+        TURNINGS[(self as usize + step) % TURNINGS.len()].1
+    }
+}
+
+/// Where the view cone begins.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum ConeFrom {
+    #[default]
+    Camera,
+    You,
+}
+
+pub const CONE_FROM: &Names<ConeFrom> = &[("camera", ConeFrom::Camera), ("you", ConeFrom::You)];
+
+impl ConeFrom {
+    pub fn other(self) -> Self {
+        if self == Self::Camera { Self::You } else { Self::Camera }
+    }
+}
+
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Behaviour {
     /// Whether they show.
@@ -16,8 +53,7 @@ pub struct Behaviour {
     pub by_distance: bool,
     /// The key that opens and closes the full map.
     pub open: Option<Chord>,
-    /// The minimap turns with the player.
-    pub turns: bool,
+    pub turns: Turning,
     /// Clicks on it go to the game.
     pub locked: bool,
     /// Over the game's menus.
@@ -29,6 +65,9 @@ pub struct Behaviour {
     pub layers: Shown,
     /// The maps lie on old paper, not on a flat colour.
     pub paper: bool,
+    /// What the camera sees shows on the maps.
+    pub cone: bool,
+    pub cone_from: ConeFrom,
     /// Tracking ends when the dot of the tracked one shows. It changes what is sent to the server.
     pub tracking_continuity: bool,
     /// The game's own compass is away, with its clock and position. The part for the game does that.
@@ -45,7 +84,7 @@ impl Default for Behaviour {
             by_height: true,
             by_distance: true,
             open: Some(Chord { ctrl: false, alt: true, shift: false, key: Key::Letter(b'M') }),
-            turns: true,
+            turns: Turning::North,
             locked: true,
             over: false,
             fades: false,
@@ -54,6 +93,8 @@ impl Default for Behaviour {
             zoom: Zoom { min: 0.71, max: 16.0, start: [2.0; 4] },
             layers: Shown { minimap: layers, full: layers },
             paper: true,
+            cone: true,
+            cone_from: ConeFrom::Camera,
             tracking_continuity: false,
             hides_compass: false,
         }
