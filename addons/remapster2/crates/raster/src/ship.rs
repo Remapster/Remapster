@@ -3,12 +3,13 @@
 //!
 //! The file `shipped-themes.toml` beside the settings has the hash of the one that we wrote last. It is not part of the settings: the
 //! folder `themes` is one for all characters, and a reset leaves it alone.
+use crate::zip;
 use std::{
     fs,
     io::{self, Write},
     path::{Path, PathBuf},
     process,
-    time::Duration,
+    time::{Duration, SystemTime},
 };
 
 /// Other packages with its name in the folder `themes`.
@@ -34,6 +35,9 @@ pub fn hash(data: &[u8]) -> u64 {
 }
 
 /// Writes `ours` if it is missing or the one that is there is an older one of ours. Says whether the file is new.
+///
+/// The hash goes first, beside the one before it, and alone only at the end. So a game can stop at any step, and the next one still
+/// knows whose the file is.
 pub fn ship(themes: &Path, settings: &Path, ours: &[u8], others: Others) -> io::Result<bool> {
     let (path, kept) = (themes.join(FILE), settings.join(KEPT));
     clean(themes);
@@ -41,74 +45,117 @@ pub fn ship(themes: &Path, settings: &Path, ours: &[u8], others: Others) -> io::
     if others == Others::Folder {
         return Ok(false);
     }
+    // A folder with this name, a link, which can lead to where nothing is now, and what is too large for a package are not ours.
+    let is_other = |about: fs::Metadata| !about.is_file() || about.len() > zip::ZIP as u64;
+    if fs::symlink_metadata(&path).is_ok_and(is_other) {
+        return Ok(false);
+    }
     let there = read(&path)?.map(|data| hash(&data));
     if there.is_none() && others == Others::Zip {
         return Ok(false);
     }
     let new = hash(ours);
-    let last = read(&kept)?.and_then(|text| hash_in(&String::from_utf8_lossy(&text)));
-    if there.is_some_and(|there| there != new && Some(there) != last) {
+    let mut last = match read(&kept) {
+        Ok(text) => hashes(&String::from_utf8_lossy(&text.unwrap_or_default())),
+        Err(e) if there.is_some_and(|there| there != new) => return Err(e),
+        Err(_) => Vec::new(),
+    };
+    if there.is_some_and(|there| there != new && !last.contains(&there)) {
         return Ok(false); // the player's own
     }
     let writes = there != Some(new);
     if writes {
+        last.retain(|hash| Some(*hash) == there);
+        last.push(new);
+        put(&kept, &about(&last), Place::Any)?;
         // Somebody may have put another one there meanwhile, and then that one stays.
-        put(&path, ours, || Ok(read(&path)?.map(|data| hash(&data)) == there))?;
+        put(&path, ours, there.map_or(Place::Free, Place::Has))?;
         if read(&path)?.is_none_or(|data| hash(&data) != new) {
             return Ok(false);
         }
     }
-    if last != Some(new) {
-        let text = format!(
-            "# The addon wrote themes/{FILE}, and this is how it knows that nobody changed it since. Leave this file alone.\n\
-             paper = \"{new:016x}\"\n"
-        );
-        put(&kept, text.as_bytes(), || Ok(true))?;
+    if last != [new] {
+        put(&kept, &about(&[new]), Place::Any)?;
     }
     Ok(writes)
 }
 
-fn hash_in(text: &str) -> Option<u64> {
-    let value = text.lines().find_map(|line| line.trim().strip_prefix("paper = \"")?.strip_suffix('"'))?;
-    u64::from_str_radix(value, 16).ok()
+/// What `shipped-themes.toml` has in it.
+fn about(hashes: &[u64]) -> Vec<u8> {
+    let hashes: Vec<_> = hashes.iter().map(|hash| format!("{hash:016x}")).collect();
+    let head = format!(
+        "# The addon wrote themes/{FILE}, and this is how it knows that nobody changed it since. Leave this file alone."
+    );
+    format!("{head}\npaper = \"{}\"\n", hashes.join(" ")).into_bytes()
 }
 
-/// `None`: there is no such file.
+fn hashes(text: &str) -> Vec<u64> {
+    let value = text.lines().find_map(|line| line.trim().strip_prefix("paper = \"")?.strip_suffix('"'));
+    value.unwrap_or_default().split(' ').filter_map(|hash| u64::from_str_radix(hash, 16).ok()).collect()
+}
+
+/// `None`: there is no such file. A mistake names the file.
 fn read(path: &Path) -> io::Result<Option<Vec<u8>>> {
     match fs::read(path) {
         Ok(data) => Ok(Some(data)),
         Err(e) if e.kind() == io::ErrorKind::NotFound => Ok(None),
-        Err(e) => Err(e),
+        Err(e) => Err(named(path, "read", &e)),
     }
 }
 
-/// Another file first, so that there is always a whole one, whatever happens to the game. Its name is that of this game alone, as
-/// two can start at once. `still`: whether it may take the place, asked when all is written.
-fn put(path: &Path, data: &[u8], still: impl Fn() -> io::Result<bool>) -> io::Result<()> {
+fn named(path: &Path, what: &str, e: &io::Error) -> io::Error {
+    let file = path.file_name().unwrap_or_default().to_string_lossy();
+    io::Error::new(e.kind(), format!("The map cannot {what} the file {file}: {e}."))
+}
+
+/// What has to be in the place of a file, or it is not written.
+#[derive(Clone, Copy)]
+enum Place {
+    Any,
+    Free,
+    /// One with this hash.
+    Has(u64),
+}
+
+/// Another file first, so that there is always a whole one, whatever happens to the game. No other game has one with its name, as two
+/// can start at once.
+fn put(path: &Path, data: &[u8], place: Place) -> io::Result<()> {
     let folder = path.parent().unwrap_or(path);
-    fs::create_dir_all(folder)?;
-    let new = beside(path, process::id());
+    let new = beside(path);
     let write = || {
-        let mut file = fs::File::create(&new)?;
+        fs::create_dir_all(folder)?;
+        let mut file = fs::File::create_new(&new)?;
         file.write_all(data)?;
         file.sync_all()?;
         drop(file);
-        if still()? { fs::rename(&new, path) } else { fs::remove_file(&new) }
+        match place {
+            Place::Any => fs::rename(&new, path),
+            Place::Has(hash_of_it) => match read(path)? {
+                Some(there) if hash(&there) == hash_of_it => fs::rename(&new, path),
+                _ => Ok(()),
+            },
+            // This one never takes the place of another. Not every disk can do it.
+            Place::Free => match fs::hard_link(&new, path) {
+                Err(e) if e.kind() != io::ErrorKind::AlreadyExists && fs::symlink_metadata(path).is_err() => {
+                    fs::rename(&new, path)
+                }
+                _ => Ok(()),
+            },
+        }
     };
     let done = write();
-    if done.is_err() {
-        _ = fs::remove_file(&new);
-        // The other game was faster, and has it open now.
-        if read(path).is_ok_and(|there| there.as_deref() == Some(data)) {
-            return Ok(());
-        }
-    }
-    done
+    _ = fs::remove_file(&new); // if it is still there
+    // The other game may have been faster, and has it open now.
+    let is_there = || read(path).is_ok_and(|there| there.as_deref() == Some(data));
+    done.or_else(|e| if is_there() { Ok(()) } else { Err(named(path, "write", &e)) })
 }
 
 /// Begins with a dot, so that nobody takes it for a package.
-fn beside(path: &Path, id: u32) -> PathBuf {
-    path.with_file_name(format!(".{}-{id}.new", path.file_name().unwrap_or_default().to_string_lossy()))
+fn beside(path: &Path) -> PathBuf {
+    // Two games can have the same number, each in a Windows of its own.
+    let time = SystemTime::now().duration_since(SystemTime::UNIX_EPOCH).map_or(0, |t| t.as_nanos());
+    let name = path.file_name().unwrap_or_default().to_string_lossy();
+    path.with_file_name(format!(".{name}-{}-{time}.new", process::id()))
 }
 
 fn clean(folder: &Path) {
@@ -163,12 +210,17 @@ mod tests {
             }
         }
 
-        fn kept(&self) -> Option<u64> {
-            hash_in(&String::from_utf8(read(&self.0.join("settings").join(KEPT)).unwrap()?).unwrap())
+        fn kept(&self) -> Vec<u64> {
+            let text = read(&self.0.join("settings").join(KEPT)).unwrap().unwrap_or_default();
+            hashes(&String::from_utf8(text).unwrap())
+        }
+
+        fn files_of(&self, folder: &str) -> usize {
+            fs::read_dir(self.0.join(folder)).unwrap().count()
         }
 
         fn files(&self) -> usize {
-            ["themes", "settings"].iter().flat_map(|f| fs::read_dir(self.0.join(f)).unwrap()).count()
+            self.files_of("themes") + self.files_of("settings")
         }
     }
 
@@ -210,11 +262,15 @@ mod tests {
         ] {
             here.left(there, kept);
             // Half of a file, as a game that stopped leaves it.
-            let half = beside(&here.0.join("themes").join(FILE), 1);
+            let half = beside(&here.0.join("themes").join(FILE));
             fs::write(&half, &TWO[..4]).unwrap();
             let row = format!("{there:?} {kept:?} {others:?}");
             assert_eq!(here.ship(TWO, others).unwrap(), new, "{row}");
-            assert_eq!((here.has().as_deref(), here.kept()), (after, hashes.map(hash)), "{row}");
+            assert_eq!(
+                (here.has().as_deref(), here.kept()),
+                (after, hashes.map(hash).into_iter().collect::<Vec<_>>()),
+                "{row}"
+            );
             assert!(half.exists(), "maybe another game writes it now");
             fs::remove_file(half).unwrap();
             assert!(!here.ship(TWO, others).unwrap(), "{row}: and then it is done");
@@ -225,7 +281,7 @@ mod tests {
     #[test]
     fn what_was_left_behind_goes() {
         let here = Here::new("old");
-        let old = beside(&here.0.join("themes").join(FILE), 1);
+        let old = beside(&here.0.join("themes").join(FILE));
         fs::write(&old, "x").unwrap();
         let time = std::time::SystemTime::now() - 2 * OLD;
         fs::File::options().write(true).open(&old).unwrap().set_modified(time).unwrap();
@@ -233,17 +289,39 @@ mod tests {
         assert!(!old.exists() && here.files() == 2);
     }
 
-    /// A file that comes while we write stays.
+    /// A file that comes while we write stays, and so does what only has the name of ours.
     #[test]
     fn nothing_is_written_over() {
         let here = Here::new("meanwhile");
         let path = here.0.join("themes").join(FILE);
-        put(&path, ONE, || {
+        for place in [Place::Free, Place::Has(hash(TWO))] {
             fs::write(&path, MINE).unwrap();
-            Ok(false)
-        })
-        .unwrap();
-        assert_eq!((here.has().as_deref(), fs::read_dir(here.0.join("themes")).unwrap().count()), (Some(MINE), 1));
+            put(&path, ONE, place).unwrap();
+            assert_eq!((here.has().as_deref(), here.files_of("themes")), (Some(MINE), 1));
+        }
+        fs::write(&path, vec![0; zip::ZIP + 1]).unwrap();
+        assert!(!here.ship(ONE, Others::None).unwrap() && here.has().unwrap().len() == zip::ZIP + 1);
+        fs::remove_file(&path).unwrap();
+        fs::create_dir(&path).unwrap();
+        assert!(!here.ship(ONE, Others::None).unwrap() && path.is_dir());
+        #[cfg(unix)]
+        {
+            fs::remove_dir(&path).unwrap();
+            std::os::unix::fs::symlink(here.0.join("away.zip"), &path).unwrap();
+            assert!(!here.ship(ONE, Others::None).unwrap() && path.is_symlink());
+        }
+    }
+
+    /// The hash of the old and of the new one are there while the file changes, so a stop costs no later update.
+    #[test]
+    fn a_stop_between_two_versions() {
+        let here = Here::new("versions");
+        for there in [ONE, TWO] {
+            here.left(Some(there), None);
+            fs::write(here.0.join("settings").join(KEPT), about(&[hash(ONE), hash(TWO)])).unwrap();
+            assert!(here.ship(b"the third paper", Others::None).unwrap());
+            assert_eq!(here.kept(), [hash(b"the third paper")]);
+        }
     }
 
     /// The folder cannot be written, or the settings cannot.
@@ -256,7 +334,6 @@ mod tests {
         fs::remove_dir(here.0.join("themes")).unwrap();
         fs::write(here.0.join("themes"), "x").unwrap();
         assert!(here.ship(ONE, Others::None).is_err());
-        assert_eq!(here.kept(), None);
     }
 
     /// The test starts itself: each of these is a game of its own.
@@ -285,7 +362,7 @@ mod tests {
             for mut game in games {
                 assert!(game.wait().unwrap().success());
             }
-            assert!(here.has() == Some(large(TWO)) && here.kept() == Some(hash(&large(TWO))) && here.files() == 2);
+            assert!(here.has() == Some(large(TWO)) && here.kept() == [hash(&large(TWO))] && here.files() == 2);
         }
     }
 }

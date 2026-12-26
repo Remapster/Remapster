@@ -49,6 +49,15 @@ impl Here {
         if path.is_dir() { fs::remove_dir_all(path).unwrap() } else { fs::remove_file(path).unwrap() }
     }
 
+    /// Nobody can write into the folder, or everybody again.
+    fn lock(&self, locked: bool) {
+        let themes = self.0.join("themes");
+        fs::create_dir_all(&themes).unwrap();
+        let mut may = fs::metadata(&themes).unwrap().permissions();
+        may.set_readonly(locked);
+        fs::set_permissions(&themes, may).unwrap();
+    }
+
     fn is_there(&self, file: &str) -> bool {
         self.0.join("themes").join(file).exists()
     }
@@ -493,8 +502,10 @@ fn what_stands_in_for_a_theme() {
     assert_eq!((sizes(&run, MINI), sizes(&run, FULL)), ((11.0, 41.0), (15.0, 30.0)));
     assert_eq!(
         run.console,
-        ["The map cannot use the theme \"paper/paper\": themes/paper.zip is not for every widget that was to \
-        have it. The one that is inside the addon stands in for it. Delete themes/paper.zip and reload the addon to get a good one."]
+        [
+            "The map cannot use the theme \"paper/paper\": themes/paper.zip is not for every widget that was to have it.",
+            "The one that is inside the addon stands in for it. Move themes/paper.zip to another folder and reload the addon to get a good one."
+        ]
     );
     // A theme that cannot be read at the start: the player's paper has its place.
     for (file, text, reason) in [
@@ -516,7 +527,7 @@ fn what_stands_in_for_a_theme() {
     let mut run = here.start();
     let said = run.go().1;
     assert_eq!((run.worn()[0].as_str(), run.theme(MINI)), (OURS, &Theme::ours(MINI)));
-    assert!(run.console.len() == 2 && run.console[1].contains("themes/paper.zip: The map cannot use this zip"));
+    assert!(run.console.len() == 3 && run.console[1].contains("themes/paper.zip: The map cannot use this zip"));
     assert_eq!(said.iter().filter(|line| line.contains("paper.zip")).count(), 1, "{said:?}");
     assert!(fs::read(here.0.join("themes/paper.zip")).unwrap() == own[..own.len() / 2]);
     // Deleted: the map goes on, and the next start brings the first one back.
@@ -534,19 +545,104 @@ fn what_stands_in_for_a_theme() {
 #[test]
 fn a_folder_that_cannot_be_written() {
     let here = Here::new("read-only");
-    here.write("x.txt", "");
-    let themes = here.0.join("themes");
-    let may = |writes: bool| {
-        let mut may = fs::metadata(&themes).unwrap().permissions();
-        may.set_readonly(!writes);
-        fs::set_permissions(&themes, may).unwrap();
-    };
-    may(false);
+    here.lock(true);
     let mut run = here.start();
     let said = run.go().1;
-    may(true);
+    here.lock(false);
     assert_eq!((said, run.theme(MINI)), (vec![], &Theme::ours(MINI)));
-    assert!(run.console.len() == 1 && run.console[0].contains("cannot write themes/paper.zip"), "{:?}", run.console);
+    assert!(run.console.len() == 1 && run.console[0].contains("cannot write the file paper.zip"), "{:?}", run.console);
+}
+
+/// Another program held the folder for a moment only: nobody hears of it, and the package is there.
+#[test]
+fn a_folder_that_can_be_written_a_moment_later() {
+    let here = Here::new("moment");
+    here.lock(true);
+    let mut run = here.start();
+    // Each step has a look of its own here, and so one try.
+    assert!((0..4).all(|_| !matches!(run.worker.step(&run.wanted, &mut Vec::new), Some(Done::Console(_)))));
+    here.lock(false);
+    assert!(!here.is_there("paper.zip"));
+    assert_eq!((run.go().1, run.console.len()), (vec![], 0));
+    assert!(here.is_there("paper.zip"));
+}
+
+/// The player works on a folder `paper`, with our zip beside it, and saves half of it. What they see stays, whether they chose it
+/// or it stands in for a theme that is gone.
+#[test]
+fn a_paper_that_breaks_stays_worn() {
+    let here = Here::new("breaks");
+    assert_eq!(here.start().go().1, [""; 0]);
+    let own = [
+        ("paper/theme.toml", "[sizes]\ndots = 15\n"),
+        ("paper/minimap/theme.toml", ""),
+        ("paper/fullmap/theme.toml", ""),
+        ("paper/compass/theme.toml", ""),
+    ];
+    here.package("paper", &own);
+    here.package("moss", &[("moss/minimap/theme.toml", "[sizes]\narrow = 41\n")]);
+    let mut run = here.wearing("moss/moss", OURS);
+    run.says(&[]);
+    here.remove("moss");
+    run.says(&["There is no theme \"moss/moss\""]);
+    let dots = |run: &Run| [MINI, FULL].map(|widget| run.theme(widget).sizes.dots);
+    assert_eq!(dots(&run), [15.0; 2]);
+    for (file, half) in [("paper/package.toml", "name = "), ("paper/paper/theme.toml", "[sizes]\ndots = \"")] {
+        let good = fs::read(here.0.join("themes").join(file)).unwrap();
+        here.write(file, half);
+        run.go();
+        assert_eq!(dots(&run), [15.0; 2], "{file}");
+        here.write(file, good);
+        run.go();
+        assert_eq!(dots(&run), [15.0; 2], "{file}");
+    }
+}
+
+/// The zip is ours and good, but the player's folder goes before it, and nobody can read that one at the start.
+#[test]
+fn a_folder_of_the_player_that_cannot_be_read() {
+    let here = Here::new("folder");
+    here.write("paper/package.toml", "name = ");
+    let mut run = here.start();
+    run.go();
+    assert_eq!(run.theme(MINI), &Theme::ours(MINI));
+    assert!(!here.is_there("paper.zip"));
+    assert!(
+        run.console.iter().any(|line| line.contains("Give the folder themes/paper another name")),
+        "{:?}",
+        run.console
+    );
+}
+
+/// One package is held by another program. The other widget gets its new theme all the same.
+#[cfg(unix)]
+#[test]
+fn a_held_package_stops_no_other() {
+    use std::os::unix::fs::PermissionsExt;
+    let here = Here::new("held");
+    let one = |name: &str, dots: u32| {
+        let theme = format!("[sizes]\ndots = {dots}\n");
+        zipped(&[
+            ("package.toml", &about(name, "1")),
+            ("moon/theme.toml", &theme),
+            ("moon/minimap/theme.toml", ""),
+            ("moon/fullmap/theme.toml", ""),
+        ])
+    };
+    here.write("a.zip", one("a", 14));
+    here.write("b.zip", one("b", 16));
+    let mut run = here.wearing("a/moon", OURS);
+    run.says(&[]);
+    let a = here.0.join("themes/a.zip");
+    fs::set_permissions(&a, fs::Permissions::from_mode(0o0)).unwrap();
+    run.choose("a/moon", "b/moon");
+    // Each look tries the held one again, and here each step has one, so this never comes to rest.
+    for _ in 0..50 {
+        if let Some(Done::Files(files)) = run.worker.step(&run.wanted, &mut Vec::new) {
+            run.files = Some(files);
+        }
+    }
+    assert_eq!([MINI, FULL].map(|widget| run.theme(widget).sizes.dots), [14.0, 16.0]);
 }
 
 /// Of a friend, with the name of ours and older than ours.
@@ -565,8 +661,15 @@ fn another_package_can_be_called_paper() {
     let file = fs::File::options().write(true).open(here.0.join("themes/paper-0.9.zip")).unwrap();
     file.set_modified(old).unwrap();
     let mut run = here.start();
-    run.go();
+    let said = run.go().1;
     assert_eq!(run.theme(FULL).sizes.dots, 16.0);
+    // Everybody has ours, so only the console tells which one counts.
+    assert!(!said.iter().any(|line| line.contains("same name")), "{said:?}");
+    assert!(
+        run.console.iter().any(|line| line.contains("themes/paper-0.9.zip is the one that counts")),
+        "{:?}",
+        run.console
+    );
 }
 
 /// Each with one thing that is wrong, and what chat says of it. None of them can be chosen.

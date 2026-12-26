@@ -24,6 +24,8 @@ use std::{
 
 /// Between two looks at the files, and from a player's last change to its writing.
 const EVERY: Duration = Duration::from_secs(1);
+/// So long the map waits for its theme. A package can take for ever, such as one on a disk that is not there now.
+const LONGEST: Duration = Duration::from_secs(5);
 /// The longest text file. Nobody writes a longer one by hand.
 const TEXT_LIMIT: u64 = 256 << 10;
 /// The longest line for chat, in bytes.
@@ -55,6 +57,8 @@ pub struct Files {
     words: Arc<Words>,
     /// Whose settings the core still has to hear of: they wait for the themes that they name.
     later: Option<[bool; 2]>,
+    /// Since when.
+    waits: Instant,
     /// The number of the last zip that somebody asked for.
     zips: u32,
 
@@ -89,6 +93,7 @@ impl Files {
             themes,
             words: Arc::new(Words::ours()),
             later: None,
+            waits: Instant::now(),
             zips: 0,
             me: Name::default(),
             own: Settings::default(),
@@ -143,7 +148,7 @@ impl Files {
         if std::mem::take(&mut self.themes.is_new) {
             self.tell(false, false);
         }
-        if let Some([shared, own]) = self.later.take_if(|_| self.themes.settled()) {
+        if let Some([shared, own]) = self.later.take_if(|_| self.themes.settled() || self.waits.elapsed() > LONGEST) {
             self.tell(shared, own);
         }
         self.out.pop_front()
@@ -160,6 +165,12 @@ impl Files {
     /// A line for chat.
     fn say(&mut self, line: String) {
         self.out.push_back(Done::Say(plain(line)));
+    }
+
+    fn wait(&mut self) {
+        if self.later.is_none() {
+            (self.later, self.waits) = (Some([false; 2]), Instant::now());
+        }
     }
 
     fn tell(&mut self, shared: bool, own: bool) {
@@ -224,7 +235,7 @@ impl Files {
             }
             self.choose();
             // So that nobody sees another theme first than their own.
-            self.later = self.later.or(Some([false; 2]));
+            self.wait();
             self.tell(false, true);
         }
     }
@@ -271,7 +282,7 @@ impl Files {
         self.choose();
         self.themes.look();
         // Nobody sees another look first than their own, and each of them is a package.
-        self.later = Some([false; 2]);
+        self.wait();
         self.tell(true, false);
     }
 

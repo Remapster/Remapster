@@ -50,7 +50,7 @@ themes
 
 If you use Windows: it hides the endings of files. In a folder window, turn on "File name extensions" in the menu "View", or your `theme.toml` may really be a `theme.toml.txt`.
 
-If you would rather draw first, go to step 3.
+If you would rather draw first, do step 1 and go on with step 3.
 
 ## The full example: paper
 

@@ -30,6 +30,8 @@ use std::{
 
 /// The packages that are looked at. More of them than anybody has.
 const PACKAGES: usize = 100;
+/// So often we try to put our package into the folder, once for each look.
+const TRIES: u32 = 5;
 /// Of the mistakes that chat hears of at once.
 const LINES: usize = 5;
 /// Of a file that makes us stumble. It costs that file, and not the map.
@@ -87,8 +89,8 @@ pub struct Themes {
     settings: PathBuf,
     /// Our package is still to be put into the folder.
     ships: bool,
-    /// That did not work, and the console says why.
-    not_shipped: bool,
+    /// So often that did not work. Another program can hold a file for a moment.
+    failed: u32,
     found: BTreeMap<PathBuf, Found>,
     /// Still to be looked at.
     left: VecDeque<PathBuf>,
@@ -134,7 +136,7 @@ impl Themes {
         let pack = work::Pack { package: choice.package, name: choice.pack, has: PerWidget::new(|_| true) };
         Self {
             ships: !folder.as_os_str().is_empty(),
-            not_shipped: false,
+            failed: 0,
             folder,
             settings,
             found: BTreeMap::new(),
@@ -194,6 +196,7 @@ impl Themes {
         let settled = self.settled();
         self.waits = false;
         self.changed |= std::mem::take(&mut self.unread);
+        self.ships |= (1..TRIES).contains(&self.failed);
         self.wrong.retain(|_, told| told.file.exists());
         let mut there = BTreeMap::new();
         for entry in fs::read_dir(&self.folder).into_iter().flatten().flatten().take(10 * PACKAGES) {
@@ -266,7 +269,8 @@ impl Themes {
         let others = self.found.iter().filter(|(path, _)| is_other(path));
         let others: Vec<_> =
             others.filter(|(_, f)| f.package.as_ref().is_some_and(|package| package.about.name.is(&ours))).collect();
-        let others = if self.folder.join(ours.as_str()).exists() || others.iter().any(|(_, found)| !found.is_zip) {
+        let folder = self.folder.join(ours.as_str());
+        let others = if folder.exists() || others.iter().any(|(_, found)| !found.is_zip) {
             Others::Folder
         } else if others.is_empty() {
             Others::None
@@ -274,14 +278,20 @@ impl Themes {
             Others::Zip
         };
         match ship::ship(&self.folder, &self.settings, look::ZIP, others) {
-            Ok(true) => self.left.push_back(self.folder.join(ship::FILE)),
-            Ok(false) => {}
+            Ok(is_new) => {
+                self.failed = 0;
+                self.left.extend(is_new.then(|| self.folder.join(ship::FILE)));
+            }
             Err(why) => {
-                self.not_shipped = true;
-                self.console.push(format!(
-                    "The map cannot write themes/{}: {why}. Until it can, it uses the one that is inside the addon.",
-                    ship::FILE
-                ));
+                self.failed += 1;
+                if self.failed == TRIES {
+                    let ours = if self.find(Choice::default()).is_none() {
+                        " Until it can, it uses the theme that is inside the addon."
+                    } else {
+                        ""
+                    };
+                    self.console.push(format!("{why}{ours}"));
+                }
             }
         }
     }
@@ -349,14 +359,16 @@ impl Themes {
             let (first, winner, of) = named[&package.about.name.text().to_lowercase()];
             // A folder and the zip that was made of it are no surprise.
             let version = |package: &Package| parts(&package.about.version);
-            if first != path && !found.is_ours && (winner.is_zip || version(of) < version(package)) {
+            if first != path && (winner.is_zip || version(of) < version(package)) {
                 twice.insert([path.clone(), first.to_path_buf()]);
             }
         }
-        for [path, first] in twice.difference(&self.twice) {
-            let [path, first] = [path, first].map(|path| self.shown(path));
-            self.says
-                .push(format!("{first} and {path} are packages with the same name. {first} is the one that counts."));
+        for [other, first] in twice.difference(&self.twice) {
+            let [path, first] = [other, first].map(|path| self.shown(path));
+            let line = format!("{first} and {path} are packages with the same name. {first} is the one that counts.");
+            // Everybody has ours, so chat says nothing of it.
+            let is_ours = self.found.get(other).is_some_and(|found| found.is_ours);
+            if is_ours { &mut self.console } else { &mut self.says }.push(line);
         }
         self.twice = twice;
         if packs[..] != self.packs[..] {
@@ -380,30 +392,37 @@ impl Themes {
     /// The theme for a widget: the chosen one, or else `paper` of the player's folder, or else the one in memory.
     fn resolve(&mut self, widget: Widget) -> Option<Use> {
         let of = self.chosen[widget];
+        // It is there but cannot be used now, the package or only this pack, so the one from before stays.
+        let before = self.uses[widget].clone().filter(|before| before.of == of);
+        if before.as_ref().is_some_and(|before| self.is_broken(before, widget)) {
+            return before;
+        }
         if let Some(new) = self.usable(of, widget) {
             self.missing.remove(&(widget, of));
             return Some(new);
         }
-        // It is there but cannot be used now, the package or only this pack, so the one from before stays.
-        let before = self.uses[widget].clone().filter(|before| before.of == of);
-        let is_broken = |found: &Found| {
-            let base = before.as_ref().and_then(|before| before.base.as_deref());
-            let is_it = |key: &String| {
-                let (pack, inside) = key.split_once('/').unwrap_or((key, widget.name()));
-                (pack == of.pack.as_str() || Some(pack) == base) && inside == widget.name()
-            };
-            found.package.as_ref().is_none_or(|package| package.broken.iter().any(is_it))
-        };
-        if before.as_ref().and_then(|before| self.found.get(&before.package)).is_some_and(is_broken) {
-            return before;
-        }
         // The next look decides, as somebody may just put a new one in its place.
-        match self.missing.get(&(widget, of)) {
-            None => _ = self.missing.insert((widget, of), false),
-            Some(_) if before.is_none() => {}
-            Some(_) => return self.usable(Choice::default(), widget),
+        let told = self.missing.contains_key(&(widget, of));
+        if !told {
+            self.missing.insert((widget, of), false);
         }
+        before.filter(|_| !told).or_else(|| self.stand_in(widget))
+    }
+
+    /// `paper` of the player's folder, and also when it breaks while it is worn.
+    fn stand_in(&self, widget: Widget) -> Option<Use> {
+        let before = self.uses[widget].clone().filter(|before| before.of.is_ours() && self.is_broken(before, widget));
         before.or_else(|| self.usable(Choice::default(), widget))
+    }
+
+    /// The package of a theme that is worn is still there, and nobody can use it now, or that pack of it.
+    fn is_broken(&self, worn: &Use, widget: Widget) -> bool {
+        let is_it = |key: &String| {
+            let (pack, inside) = key.split_once('/').unwrap_or((key, widget.name()));
+            (pack == worn.pack || Some(pack) == worn.base.as_deref()) && inside == widget.name()
+        };
+        let broken = |found: &Found| found.package.as_ref().is_none_or(|package| package.broken.iter().any(is_it));
+        self.found.get(&worn.package).is_some_and(broken)
     }
 
     /// Chat hears of what is missing at the second look. `all_seen`: nothing new is there that nobody looked into.
@@ -413,8 +432,8 @@ impl Themes {
         self.missing.values_mut().for_each(|told| *told |= all_seen);
         for of in missing {
             self.changed = true;
-            // The console heard of it already.
-            if of.is_ours() && self.not_shipped {
+            // It never was there, as nobody could write it. The console hears why.
+            if of.is_ours() && self.failed > 0 && self.uses.iter().all(|(_, of)| of.is_none()) {
                 continue;
             }
             self.report(of);
@@ -456,7 +475,10 @@ impl Themes {
         let there = self.named().get(ours.package.as_str()).map(|(path, ..)| path.to_path_buf());
         let there = there.or_else(|| file.exists().then_some(file));
         let again = match &there {
-            Some(file) => format!("Delete {} and reload the addon", self.shown(file)),
+            Some(file) => format!("Move {} to another folder and reload the addon", self.shown(file)),
+            None if self.folder.join(ours.package.as_str()).exists() => {
+                "Give the folder themes/paper another name and reload the addon".into()
+            }
             None => "Reload the addon".into(),
         };
         let (mut says, mut console) = (None, Vec::new());
@@ -481,10 +503,9 @@ impl Themes {
             console.push(format!("The map cannot use the theme \"{of}\": {}. Paper stands in for it.", why(of)));
         }
         if of.is_ours() || self.find(ours).is_none() {
-            console.push(format!(
-                "The map cannot use the theme \"{ours}\": {}. {of_ours} {again} to get a good one.",
-                why(ours)
-            ));
+            // Two lines, as the console of Windower breaks none.
+            console.push(format!("The map cannot use the theme \"{ours}\": {}.", why(ours)));
+            console.push(format!("{of_ours} {again} to get a good one."));
         }
         self.says.extend(says);
         // More than one theme can fall as far as ours.
@@ -504,6 +525,15 @@ impl Themes {
                 continue;
             }
             let Ok(open) = Open::new(&of.package, of.is_zip) else {
+                // What is worn of it already can stay, so that nothing else has to wait.
+                let is_worn = |(widget, new): (Widget, &Option<Use>)| {
+                    new.as_ref().is_none_or(|new| new.package != of.package) || *new == self.uses[widget]
+                };
+                if loading.uses.iter().all(is_worn) {
+                    loading.kept.insert(of.package);
+                    self.unread = true;
+                    continue;
+                }
                 // It changed since somebody looked. The next look finds that.
                 (self.changed, self.waits) = (true, true);
                 return;
