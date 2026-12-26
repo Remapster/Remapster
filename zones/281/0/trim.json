@@ -1,0 +1,120 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "glade",
+   "why": "the glade, the way north to the pool and the way out to Kamihr Drifts",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      222,
+      224,
+      286,
+      312
+     ],
+     "why": "the leaf canopy, the tree crowns and the rock vault over the glade and the two ways"
+    },
+    {
+     "op": "cut",
+     "h": 20,
+     "box": [
+      222,
+      184,
+      272,
+      224
+     ],
+     "why": "the leaf roof and upper cliffs over the pool; the fixed height keeps the shell of the great tree, the boulders and the foot of the cliffs whole"
+    },
+    {
+     "op": "cut",
+     "h": 0,
+     "box": [
+      276,
+      284,
+      283.5,
+      295
+     ],
+     "why": "the tunnel vault over the way on to Kamihr Drifts: its floor falls to -5 to -9 here, past the walkable floor, so the first cut leaves the vault standing"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      226,
+      186,
+      269,
+      224
+     ],
+     "h": [
+      -2,
+      21
+     ],
+     "why": "ledges on the cliffs round the pool, three boulders in it and the shell of the great tree: the way from the glade ends about 12 yalms over the water and no path leads down to them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      245.7,
+      229.8,
+      247.1,
+      236.2
+     ],
+     "h": [
+      11.8,
+      19.5
+     ],
+     "why": "moss and root bulges in the rock sides of the way north, 2 to 8 yalms over the way itself: no ledge anyone walks"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      245.7,
+      233,
+      247.1,
+      239.3
+     ],
+     "h": [
+      9.3,
+      13
+     ],
+     "why": "moss and root bulges in the rock sides of the way north, 2 to 8 yalms over the way itself: no ledge anyone walks"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      249.1,
+      230.9,
+      250.4,
+      236.1
+     ],
+     "h": [
+      11.3,
+      17
+     ],
+     "why": "moss and root bulges in the rock sides of the way north, 2 to 8 yalms over the way itself: no ledge anyone walks"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      248.7,
+      235.6,
+      249.9,
+      238.1
+     ],
+     "h": [
+      6,
+      10.3
+     ],
+     "why": "moss and root bulges in the rock sides of the way north, 2 to 8 yalms over the way itself: no ledge anyone walks"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,114 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-26",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e0b454646baa4bc0c84538a3582fe0e1aca08695",
+    "edges.geojson": "f8fe835a15a39d53042f22ed3b7b6c9edea089e8",
+    "features.geojson": "65d7ec3e62823147faaa842e62014bfa36da5134",
+    "frame.json": "5bd01cd193d34be43140befb10487705a7042e8b",
+    "trim.json": "cdb036207ac76bd10f1ba88b49dfbcc7dd6bacda",
+    "walkable.geojson": "900937373834de7907dd00721b6586105e74e43b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "exit-name",
+   "text": "The game map prints 'Kamihr Piedmont' at the exit; exits.json and the zone line z7t0 say Kamihr Drifts (267). The label follows exits.json.",
+   "applies_to": {
+    "feature": "zone_line.z7t0"
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "pool-added",
+   "text": "The game map does not draw the lily pool. Its water, the great tree on its roots and the three boulders come from the texture map and the 3D view. The tree is a stencil, much smaller than the real crown, with its foot at the real trunk. The boulders beside the shore stand 2 to 6 px further in than they really do, so that their line does not run on the shore line.",
+   "applies_to": {
+    "box": [
+     928,
+     764,
+     1056,
+     900
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "glade-open",
+   "text": "Left out on purpose: the nine trees, the stump and the shallow dark stream inside the glade. The game map shows the glade empty, people walk through the stream, and nine tree stencils would fill the whole floor. The faint arches of the mossy boulders stay as the cartographer drew them.",
+   "applies_to": {
+    "box": [
+     924,
+     960,
+     1060,
+     1088
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "woods-from-gamemap",
+   "text": "Both woods are traced from the game map; the 3D data has none there. The game map may lie some px off the data.",
+   "applies_to": {
+    "box": [
+     810,
+     860,
+     1240,
+     1270
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-26"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "e0b454646baa4bc0c84538a3582fe0e1aca08695",
+    "edges.geojson": "f8fe835a15a39d53042f22ed3b7b6c9edea089e8",
+    "features.geojson": "65d7ec3e62823147faaa842e62014bfa36da5134",
+    "frame.json": "5bd01cd193d34be43140befb10487705a7042e8b",
+    "trim.json": "cdb036207ac76bd10f1ba88b49dfbcc7dd6bacda",
+    "walkable.geojson": "900937373834de7907dd00721b6586105e74e43b"
+   },
+   "outputs": {
+    "decor.svg": "95d88c8f7866c535ee332346181ea3056729b9ce",
+    "labels.json": "37e49be6d775ef8e0479acd33651a19444830439"
+   }
+  }
+ ]
+}
