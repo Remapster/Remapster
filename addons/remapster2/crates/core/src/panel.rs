@@ -3,7 +3,7 @@ use crate::{
     draw::{Rect, WHITE},
     input::{Area, Button, Hits},
     menu::place,
-    places::{Places, Shape, Widget},
+    places::{Part, Places, Shape},
     sheet::{Icon, Pictures, faint},
     skin::{Skin, Tint, Word},
     state::{Action, Name},
@@ -67,20 +67,20 @@ const ENDS: [(Word, Icon, Action); 3] = [
     (Word::Reset, Icon::RowReset, Action::Reset),
 ];
 
-/// What a widget is called in the panel and beside the mouse.
-pub fn widget_name(widget: Widget) -> Word {
-    match widget {
-        Widget::ZoomIn => Word::ZoomIn,
-        Widget::ZoomOut => Word::ZoomOut,
-        Widget::Layers => Word::Layers,
-        Widget::Lock => Word::DoLock,
-        Widget::Full => Word::Full,
-        Widget::Settings => Word::Settings,
-        Widget::North => Word::North,
-        Widget::Position => Word::Position,
-        Widget::Clock => Word::Clock,
-        Widget::Day => Word::Day,
-        Widget::Weather => Word::Weather,
+/// What a part is called in the panel and beside the mouse.
+pub fn part_name(part: Part) -> Word {
+    match part {
+        Part::ZoomIn => Word::ZoomIn,
+        Part::ZoomOut => Word::ZoomOut,
+        Part::Layers => Word::Layers,
+        Part::Lock => Word::DoLock,
+        Part::Full => Word::Full,
+        Part::Settings => Word::Settings,
+        Part::North => Word::North,
+        Part::Position => Word::Position,
+        Part::Clock => Word::Clock,
+        Part::Day => Word::Day,
+        Part::Weather => Word::Weather,
     }
 }
 
@@ -112,7 +112,7 @@ impl Panel {
         let (menu, m) = (&skin.menu, &places.minimap);
         let (pad, beside, icon) = (px(menu.pad), px(menu.beside), p.size(Icon::Check));
         let line = 2.0 * px(menu.gap) + px(1.0).max(1.0);
-        let widgets = || Widget::ALL.into_iter().map(|w| w.1).filter(|w| places.widgets[*w as usize].is_some());
+        let parts = || Part::ALL.into_iter().map(|w| w.1).filter(|w| places.parts[*w as usize].is_some());
 
         let names = [0, 1].map(|n| names[n].as_str());
         let widest = |p: &Pictures, words: &mut dyn Iterator<Item = Word>| {
@@ -122,9 +122,9 @@ impl Panel {
         let values = widest(p, &mut [Word::Circle, Word::Square].into_iter()).max(values);
         let choices = widest(p, &mut CHOICES.iter().map(|c| c.0)) + values + 2.0 * icon + 4.0 * beside;
         let single = widest(p, &mut SWITCHES.iter().chain(&ENDS).map(|c| c.0)) + icon + 2.0 * beside;
-        let half = widest(p, &mut widgets().map(widget_name)) + icon + 2.0 * beside;
+        let half = widest(p, &mut parts().map(part_name)) + icon + 2.0 * beside;
         let w = (2.0 * pad + (icon + beside + choices.max(single)).max(2.0 * half)).round();
-        let count = 2 + CHOICES.len() + SWITCHES.len() + widgets().count().div_ceil(2) + ENDS.len();
+        let count = 2 + CHOICES.len() + SWITCHES.len() + parts().count().div_ceil(2) + ENDS.len();
         let away = px(AWAY);
         let room = screen_h - 2.0 * (away + pad) - 3.0 * line;
         let high = px(menu.row).min((room / count as f32).floor());
@@ -160,11 +160,11 @@ impl Panel {
         }
         rows.rule(line);
         rows.heading(Word::OnMinimap);
-        for (n, widget) in widgets().enumerate() {
-            let on = places.spot(widget).is_some();
-            rows.row(widget_name(widget), None, Some(on), Action::ToggleWidget(widget), Some(n % 2 == 1));
+        for (n, part) in parts().enumerate() {
+            let on = places.spot(part).is_some();
+            rows.row(part_name(part), None, Some(on), Action::TogglePart(part), Some(n % 2 == 1));
         }
-        if widgets().count() % 2 == 1 {
+        if parts().count() % 2 == 1 {
             rows.y += high;
         }
         rows.rule(line);

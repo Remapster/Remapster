@@ -4,7 +4,7 @@ mod stand_in;
 use rm_core::{
     Core,
     input::{Area, Full, Hits, Mouse, MouseEvent, MouseKind},
-    places::{Shape, Widget},
+    places::{Part, Shape},
     settings::Settings,
     state::*,
     work::{Done, Files, Wanted},
@@ -117,12 +117,12 @@ fn everything_in_the_settings_does_what_it_says() {
         let mut d = Desk::new(look);
         d.act(Action::Settings);
         assert!(d.hits.panel.is_some() && d.hits.escapes());
-        for (_, widget) in Widget::ALL {
-            let shows = |d: &Desk| d.own().widgets[widget as usize].show;
+        for (_, part) in Part::ALL {
+            let shows = |d: &Desk| d.own().parts[part as usize].show;
             let before = shows(&d);
-            d.press(Action::ToggleWidget(widget));
-            assert!(shows(&d).is_some() && shows(&d) != before, "{widget:?}");
-            d.press(Action::ToggleWidget(widget));
+            d.press(Action::TogglePart(part));
+            assert!(shows(&d).is_some() && shows(&d) != before, "{part:?}");
+            d.press(Action::TogglePart(part));
             assert_eq!(shows(&d), None, "as in the layout again: nothing is kept");
         }
         d.press(Action::ToggleShape);
@@ -164,9 +164,9 @@ fn the_edit_mode_moves_and_resizes_with_the_mouse_alone() {
     let corner = d.hold(Hold::Corner(true, true)).middle;
     d.drag(corner, [corner[0] + 40.0, corner[1] + 40.0]);
     assert_eq!(d.own().size, Some(300.0));
-    let zoom = d.hold(Hold::Widget(Widget::ZoomIn)).middle;
+    let zoom = d.hold(Hold::Part(Part::ZoomIn)).middle;
     d.drag(zoom, d.hold(Hold::Move).middle);
-    assert!(d.own().widgets[Widget::ZoomIn as usize].at.is_some());
+    assert!(d.own().parts[Part::ZoomIn as usize].at.is_some());
     // A drag with the right button is the camera's.
     let map = d.hold(Hold::Move).middle;
     assert!(!d.event(MouseKind::RightDown, map) && !d.event(MouseKind::RightUp, map));

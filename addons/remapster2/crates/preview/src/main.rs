@@ -5,7 +5,7 @@ use rm_core::{
     input::Hits,
     packets::{Found, Order, Packet},
     pins::{Look, Pin, PinColour, Symbol},
-    places::Widget,
+    places::Part,
     read::find,
     scan::Heard,
     state::{Action, Crowd, Group, Kind, Layer, Name, Snapshot, Someone, Time, ViewKind, Weather, World},
@@ -27,7 +27,7 @@ const USAGE: &str = "rm-preview PACK ZONE-MAP EAST NORTH HEADING ZOOM WIDTHxHEIG
   --weather N      by the game's numbers, 0 to 19
   --settings       opens the panel of the settings
   --edit           begins the edit mode
-  --do ACTION      shape, fade, paper, larger, smaller, or the name of a widget to switch
+  --do ACTION      shape, fade, paper, larger, smaller, or the name of a part to switch
   --full           opens the full map; ZOOM is then its zoom
   --pin            and pins it
   --go ZONE-MAP    and goes to another map; several times for several maps
@@ -88,7 +88,7 @@ fn run() -> Result<(), String> {
                 "paper" => Action::TogglePaper,
                 "larger" => Action::Size(true),
                 "smaller" => Action::Size(false),
-                name => Action::ToggleWidget(find(&Widget::ALL, name).ok_or(USAGE)?),
+                name => Action::TogglePart(find(&Part::ALL, name).ok_or(USAGE)?),
             }),
             "--full" => then.push(Action::ToggleFull),
             "--pin" => then.push(Action::TogglePin),

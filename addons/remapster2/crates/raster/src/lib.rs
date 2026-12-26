@@ -59,7 +59,7 @@ pub struct Worker {
     good: BTreeMap<MapId, bool>,
     /// The map that is being drawn, by its file.
     map: Option<(String, Tree)>,
-    /// The paper of the last theme that was needed. `None` when it cannot be read: then its tiles are flat.
+    /// The paper of the last tone that was needed. `None` when it cannot be read: then its tiles are flat.
     paper: Option<(String, Option<Paper>)>,
     /// The version of the paper that was sent last, and which part of it comes next.
     papered: (u32, u8),
@@ -141,15 +141,15 @@ impl Worker {
             .find(|key| self.good.get(&key.map) != Some(&false) && valid(key) && !self.on_the_way.contains(key));
         // The map itself comes first, however coarse, then the paper around it and its names, then what makes it sharper.
         let coarse_is_there = next.is_none_or(|key| key.level > 0);
-        let PaperRequest { version, theme } = wanted.paper;
+        let PaperRequest { version, tone } = wanted.paper;
         if version != self.papered.0 {
             self.papered = (version, 0);
         }
         let part = self.papered.1;
         if part < PAPER_PARTS && coarse_is_there {
             self.papered.1 += 1;
-            if let Some(theme) = theme
-                && let Some(paper) = self.paper(&index, theme.as_str())
+            if let Some(tone) = tone
+                && let Some(paper) = self.paper(&index, tone.as_str())
             {
                 return Some(Done::Paper { version, part, pixels: paper.part(part, spare()) });
             }
@@ -165,9 +165,9 @@ impl Worker {
             return Some(bad);
         }
         if key.paper
-            && let Some(theme) = index.theme(key.map.zone).map(|(name, _)| name)
+            && let Some(tone) = index.tone(key.map.zone).map(|(name, _)| name)
         {
-            self.paper(&index, theme.as_str());
+            self.paper(&index, tone.as_str());
         }
         let (_, tree) = self.map.as_ref()?;
         let paper = self.paper.as_ref().and_then(|(_, paper)| paper.as_ref()).filter(|_| key.paper);
@@ -235,24 +235,24 @@ impl Worker {
         None
     }
 
-    /// The paper of a theme, read if it is not the last one. When that does not go, the log says so, once.
-    fn paper(&mut self, index: &Index, theme: &str) -> Option<&Paper> {
-        if self.paper.as_ref().is_none_or(|(name, _)| name != theme) {
+    /// The paper of a tone, read if it is not the last one. When that does not go, the log says so, once.
+    fn paper(&mut self, index: &Index, tone: &str) -> Option<&Paper> {
+        if self.paper.as_ref().is_none_or(|(name, _)| name != tone) {
             // First, so that two are never in memory together.
             self.paper = None;
             let read = guarded(|| {
-                let about = index.themes.get(theme).ok_or("not in the index")?;
+                let about = index.tones.get(tone).ok_or("not in the index")?;
                 let [r, g, b, _] = about.paper.0;
-                Paper::read(&self.folders, theme, [r, g, b])
+                Paper::read(&self.folders, tone, [r, g, b])
             });
             if let Err(why) = &read
-                && self.missing.insert(format!("paper of {theme}"))
+                && self.missing.insert(format!("paper of {tone}"))
             {
                 // Players send us the log, and their name may be in the folder.
                 let why = why.replace(&self.folders.maps.display().to_string(), "maps");
-                self.out.push_back(Done::Log(format!("The paper \"{theme}\" of the maps is flat: {why}")));
+                self.out.push_back(Done::Log(format!("The paper \"{tone}\" of the maps is flat: {why}")));
             }
-            self.paper = Some((theme.into(), read.ok()));
+            self.paper = Some((tone.into(), read.ok()));
         }
         self.paper.as_ref()?.1.as_ref()
     }

@@ -4,7 +4,7 @@
 //! maps/index.json.zst     Index
 //! maps/245-0.svg.zst      the map, from `mg compose-addon`
 //! maps/245-0.json.zst     MapData
-//! maps/paper-default.jpg.zst  the paper of a theme
+//! maps/paper-default.jpg.zst  the paper of a tone
 //! maps/SHA256SUMS
 //! ```
 //! Every file is one zstd frame with its checksum, so a damaged file is found when it is unpacked.
@@ -32,16 +32,16 @@ pub struct Index {
     #[serde(default)]
     pub kinds: BTreeMap<String, Kind>,
     /// By the name that zones have. A pack from before has none, and its maps no paper.
-    #[serde(default)]
-    pub themes: BTreeMap<String, Theme>,
-    /// Of every zone that has another theme than the normal one, with or without a map.
-    #[serde(default)]
-    pub zone_themes: BTreeMap<u16, String>,
+    #[serde(default, rename = "themes")]
+    pub tones: BTreeMap<String, Tone>,
+    /// Of every zone that has another tone than the normal one, with or without a map.
+    #[serde(default, rename = "zone_themes")]
+    pub zone_tones: BTreeMap<u16, String>,
 }
 
-/// The paper that a zone's maps lie on, and how the colours of a normal map become those of the theme.
+/// The paper that a zone's maps lie on, and how the colours of a normal map become those of the tone.
 #[derive(Clone, Copy, Debug, Deserialize, PartialEq)]
-pub struct Theme {
+pub struct Tone {
     /// The colour of the paper without its stains, on which the maps are drawn.
     #[serde(deserialize_with = "colour")]
     pub paper: Colour,
@@ -54,7 +54,7 @@ fn colour<'de, D: serde::Deserializer<'de>>(from: D) -> Result<Colour, D::Error>
     Colour::new(&text).ok_or_else(|| serde::de::Error::custom("no colour"))
 }
 
-impl Theme {
+impl Tone {
     pub const NORMAL: &str = "default";
 
     pub fn change(&self, colour: Colour) -> Colour {
@@ -69,10 +69,10 @@ impl Theme {
 }
 
 impl Index {
-    /// Of a zone, whether it has a map or not. `None` in a pack from before there were themes.
-    pub fn theme(&self, zone: u16) -> Option<(Name, Theme)> {
-        let name = self.zone_themes.get(&zone).map_or(Theme::NORMAL, |name| name);
-        self.themes.get(name).map(|theme| (Name::new(name), *theme))
+    /// Of a zone, whether it has a map or not. `None` in a pack from before there were tones.
+    pub fn tone(&self, zone: u16) -> Option<(Name, Tone)> {
+        let name = self.zone_tones.get(&zone).map_or(Tone::NORMAL, |name| name);
+        self.tones.get(name).map(|tone| (Name::new(name), *tone))
     }
 }
 

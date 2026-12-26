@@ -2,7 +2,7 @@
 use crate::{
     draw::Rect,
     input::Area,
-    places::{Edge, Place, Places, Shape, Spot, Widget},
+    places::{Edge, Part, Place, Places, Shape, Spot},
     sheet,
     skin::Skin,
     work::ArtRequest,
@@ -33,7 +33,7 @@ pub struct Layout {
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Item {
-    pub widget: Widget,
+    pub part: Part,
     pub middle: [f32; 2],
     pub half: [f32; 2],
     /// Of its corners.
@@ -89,33 +89,33 @@ impl Layout {
             reach: if m.shape == Shape::Circle { size / 2.0 } else { size * std::f32::consts::FRAC_1_SQRT_2 },
             scale,
             items: Vec::new(),
-            north: places.spot(Widget::North).map(|_| even(skin.sizes.north * scale)),
+            north: places.spot(Part::North).map(|_| even(skin.sizes.north * scale)),
             shape: m.shape,
             around,
             radius: border.radius * scale,
             gap: border.gap * scale,
             marks: border.marks * scale,
         };
-        for (_, widget) in Widget::ALL {
-            let spot = places.spot(widget).filter(|_| widget != Widget::North);
-            layout.items.extend(spot.map(|spot| layout.item(widget, spot, skin)));
+        for (_, part) in Part::ALL {
+            let spot = places.spot(part).filter(|_| part != Part::North);
+            layout.items.extend(spot.map(|spot| layout.item(part, spot, skin)));
         }
         Some(layout)
     }
 
-    pub fn item(&self, widget: Widget, spot: Spot, skin: &Skin) -> Item {
+    pub fn item(&self, part: Part, spot: Spot, skin: &Skin) -> Item {
         let (sizes, scale) = (&skin.sizes, self.scale);
-        let (size, round) = match widget {
-            Widget::Position | Widget::Clock | Widget::Day => {
+        let (size, round) = match part {
+            Part::Position | Part::Clock | Part::Day => {
                 let wide = skin.text.size.position * scale * sizes.pill;
                 ([wide, wide * sizes.pill_high], wide * sizes.pill_high / 2.0)
             }
-            Widget::Weather => ([even(sizes.weather * scale); 2], even(sizes.weather * scale) / 2.0),
+            Part::Weather => ([even(sizes.weather * scale); 2], even(sizes.weather * scale) / 2.0),
             _ => ([even(sizes.buttons * scale); 2], even(sizes.buttons * scale) / 2.0),
         };
         let [x, y] = self.spot(spot.at, size);
         let middle = [x + spot.shift[0] * scale, y + spot.shift[1] * scale].map(f32::round);
-        Item { widget, middle, half: size.map(|s| s / 2.0), round }
+        Item { part, middle, half: size.map(|s| s / 2.0), round }
     }
 
     /// The middle of something of this size at a place of the view. On the rim of a circle it sits on the line; on a square,
@@ -326,7 +326,7 @@ mod tests {
                         assert!(far >= n + b.half[0], "{shape} {step}");
                     }
                     let p = l.items[4];
-                    assert_eq!(p.widget, Widget::Position);
+                    assert_eq!(p.part, Part::Position);
                     let (x, y) = ((at[0] - p.middle[0]).abs() - p.half[0], (at[1] - p.middle[1]).abs() - p.half[1]);
                     assert!(x.max(0.0).hypot(y.max(0.0)) >= n - 5.0 * l.scale, "{shape} {step}: behind the position");
                     // Still that way from the middle, and no jump.

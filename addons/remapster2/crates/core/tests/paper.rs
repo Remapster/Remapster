@@ -1,4 +1,4 @@
-//! The old paper of the maps and the colours of the themes, in both views.
+//! The old paper of the maps and the colours of the tones, in both views.
 mod stand_in;
 use rm_core::{
     draw::*,
@@ -110,23 +110,23 @@ fn another_theme_brings_its_colours_and_its_paper() {
     let (mut g, here, past) = (Game::themed(SKIN), in_zone(9, 0.0, 0.0), in_zone(10, 0.0, 0.0));
     g.settle(&here);
     let asked = g.wanted.paper;
-    assert_eq!(asked.theme, Some(Name::new("default")));
+    assert_eq!(asked.tone, Some(Name::new("default")));
     assert!(has_paper(&g));
     // Until the other paper is there, the colour of it, and never the old one.
     g.frame(&past);
     assert!(!has_paper(&g));
     assert_eq!(colour(&g, Tex::Mask), Some(PAST));
-    assert_eq!(g.wanted.paper, PaperRequest { version: asked.version + 1, theme: Some(Name::new("past")) });
+    assert_eq!(g.wanted.paper, PaperRequest { version: asked.version + 1, tone: Some(Name::new("past")) });
     g.settle(&past);
     assert!(has_paper(&g) && !has(&g, Tex::Mask));
     // One that was asked for before, and comes too late.
     g.core.done(Done::Paper { version: asked.version, part: 0, pixels: Pixels::default() });
     assert!(!g.frame(&past));
-    // Zone 12 is of no theme, so of the normal one.
+    // Zone 12 is of no tone, so of the normal one.
     g.settle(&Snapshot { map: None, ..past });
-    assert_eq!(g.wanted.paper.theme, Some(Name::new("past")));
+    assert_eq!(g.wanted.paper.tone, Some(Name::new("past")));
     g.settle(&in_zone(12, 0.0, 0.0));
-    assert_eq!(g.wanted.paper.theme, Some(Name::new("default")));
+    assert_eq!(g.wanted.paper.tone, Some(Name::new("default")));
 }
 
 /// The number of a pin has an edge in the colour of the paper that it lies on, in both views.
@@ -157,7 +157,7 @@ fn the_edges_of_the_numbers_on_pins_follow_the_zone() {
 
 /// The letters beside the full map have the colour of the zone, and nothing is drawn again for that.
 #[test]
-fn the_letters_beside_the_map_go_with_the_theme() {
+fn the_letters_beside_the_map_go_with_the_tone() {
     let (mut g, here, past) = (Game::themed(SKIN), in_zone(9, 0.0, 0.0), in_zone(10, 0.0, 0.0));
     let has = |g: &Game, color| g.list.vertices.iter().any(|v| v.color == color);
     g.settle(&here);
@@ -184,7 +184,7 @@ fn a_zone_without_a_map_has_its_theme_too() {
     g.core.act(Action::ToggleFull);
     g.settle(&nowhere);
     assert!(has_paper(&g));
-    assert_eq!(g.wanted.paper.theme, Some(Name::new("past")));
+    assert_eq!(g.wanted.paper.tone, Some(Name::new("past")));
 }
 
 #[test]
@@ -195,7 +195,7 @@ fn the_setting_takes_it_away_and_leaves_the_colours() {
     let flat = tiles(&mut g, &now);
     assert!(!flat.is_empty() && flat.iter().all(|t| !t.paper));
     assert!(!has_paper(&g));
-    assert_eq!((g.wanted.paper.theme, colour(&g, Tex::Mask)), (None, Some(PAST)));
+    assert_eq!((g.wanted.paper.tone, colour(&g, Tex::Mask)), (None, Some(PAST)));
     g.core.act(Action::TogglePaper);
     assert!(tiles(&mut g, &now).iter().all(|t| t.paper));
     assert!(has_paper(&g));
@@ -205,14 +205,14 @@ fn the_setting_takes_it_away_and_leaves_the_colours() {
 fn an_old_pack_and_a_skin_with_a_paper_of_its_own_have_a_flat_one() {
     let (mut old, now) = (Game::new(SKIN), in_zone(9, 500.0, 0.0));
     assert!(tiles(&mut old, &now).iter().all(|t| !t.paper));
-    assert!(!has_paper(&old) && old.wanted.paper.theme.is_none());
+    assert!(!has_paper(&old) && old.wanted.paper.tone.is_none());
     assert_eq!(colour(&old, Tex::Mask), Some(0xFFED_D08E));
     // The maps themselves keep theirs.
     let mut own = Game::themed(&SKIN.replace("paper = \"#edd08e\"", "paper = \"#102030\""));
     for zone in [9, 10] {
         let now = in_zone(zone, 500.0, 0.0);
         assert!(tiles(&mut own, &now).iter().all(|t| t.paper));
-        assert!(!has_paper(&own) && own.wanted.paper.theme.is_none());
+        assert!(!has_paper(&own) && own.wanted.paper.tone.is_none());
         assert_eq!(colour(&own, Tex::Mask), Some(0xFF10_2030));
     }
 }
@@ -235,5 +235,5 @@ fn a_paper_that_never_comes_leaves_the_colour() {
     let (mut g, now) = (Game::themed(SKIN), in_zone(9, 500.0, 0.0));
     g.worker.no_paper = true;
     g.settle(&now);
-    assert!(g.wanted.paper.theme.is_some() && !has_paper(&g) && has(&g, Tex::Mask));
+    assert!(g.wanted.paper.tone.is_some() && !has_paper(&g) && has(&g, Tex::Mask));
 }

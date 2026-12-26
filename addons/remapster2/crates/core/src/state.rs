@@ -3,7 +3,7 @@
 use crate::{
     pack::UNITS,
     pins::{PinColour, Symbol},
-    places::Widget,
+    places::Part,
     work::MapId,
 };
 use std::fmt;
@@ -183,7 +183,7 @@ pub enum Hold {
     /// Its corner: whether it is the right one, and the lower one.
     Corner(bool, bool),
     /// What sits on it.
-    Widget(Widget),
+    Part(Part),
 }
 
 /// A cell of a map's grid, as the game writes it: column 7 and row 7 are "(H-8)".
@@ -440,7 +440,7 @@ pub enum Action {
     TogglePaper,
     /// The next size, larger or smaller.
     Size(bool),
-    ToggleWidget(Widget),
+    TogglePart(Part),
     /// The next skin or layout, or the one before.
     NextSkin(bool),
     NextLayout(bool),

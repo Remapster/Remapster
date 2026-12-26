@@ -37,7 +37,7 @@ struct Held {
     number: u32,
     /// The map as it was.
     view: Rect,
-    /// The middle of the widget.
+    /// The middle of the part.
     middle: [f32; 2],
 }
 
@@ -60,7 +60,7 @@ impl Edit {
     pub fn hold(&mut self, hold: Hold, at: [f32; 2], layout: &Layout, number: u32) {
         let middle = match hold {
             Hold::Move | Hold::Corner(..) => Some(layout.view.middle()),
-            Hold::Widget(widget) => layout.items.iter().find(|i| i.widget == widget).map(|i| i.middle),
+            Hold::Part(part) => layout.items.iter().find(|i| i.part == part).map(|i| i.middle),
             Hold::Map | Hold::Zoom | Hold::Pin => None,
         };
         let held = middle.map(|middle| Held { hold, from: at, number, view: layout.view, middle });
@@ -85,10 +85,10 @@ impl Edit {
                 own.size = Some((view.w / layout.scale).round().clamp(*SIZES.start(), *SIZES.end()));
                 own.place = Some(placed(view, layout));
             }
-            Hold::Widget(widget) => {
-                let Some(item) = layout.items.iter().find(|i| i.widget == widget) else { return false };
+            Hold::Part(part) => {
+                let Some(item) = layout.items.iter().find(|i| i.part == part) else { return false };
                 let at = [held.middle[0] + by[0], held.middle[1] + by[1]];
-                own.widgets[widget as usize].at = Some(nearest(layout, item.half.map(|h| 2.0 * h), at));
+                own.parts[part as usize].at = Some(nearest(layout, item.half.map(|h| 2.0 * h), at));
             }
             Hold::Map | Hold::Zoom | Hold::Pin => {}
         }
@@ -110,7 +110,7 @@ impl Edit {
             hits.holds.push((Hold::Corner(right, below), around(at, half + 3.0 * s)));
         }
         for item in &layout.items {
-            hits.holds.push((Hold::Widget(item.widget), item.area()));
+            hits.holds.push((Hold::Part(item.part), item.area()));
         }
         hits.closes = true;
         self.banner(p, skin, layout, grown(around_view, half), mouse, hits);
@@ -233,7 +233,7 @@ fn nearest(layout: &Layout, size: [f32; 2], to: [f32; 2]) -> Place {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::places::{Places, Shape, Widget};
+    use crate::places::{Part, Places, Shape};
 
     /// What the settings make of the layout on a screen.
     fn layout(own: &Settings, screen: [u32; 2]) -> Layout {
@@ -293,7 +293,7 @@ mod tests {
     }
 
     #[test]
-    fn a_widget_goes_to_the_rim_a_corner_or_along_the_border() {
+    fn a_part_goes_to_the_rim_a_corner_or_along_the_border() {
         let screen = [1920, 1080];
         for shape in [Shape::Circle, Shape::Square] {
             let start = Settings { shape: Some(shape), ..Default::default() };
@@ -304,7 +304,7 @@ mod tests {
                 let to = l.spot(place, size);
                 let mut own = start.clone();
                 drag(
-                    Hold::Widget(Widget::ZoomIn),
+                    Hold::Part(Part::ZoomIn),
                     [to[0] - zoom.middle[0] + 2.0, to[1] - zoom.middle[1]],
                     &mut own,
                     screen,

@@ -37,7 +37,7 @@ pub fn index() -> Done {
     index_of("")
 }
 
-/// The same with two themes: zone 9 is in the colours as we ship them, and the zones 10 and 11 in half of them.
+/// The same with two tones: zone 9 is in the colours as we ship them, and the zones 10 and 11 in half of them.
 pub fn themed() -> Done {
     index_of(
         r##""themes": { "default": { "paper": "#edd08e" },
@@ -46,7 +46,7 @@ pub fn themed() -> Done {
     )
 }
 
-fn index_of(themes: &str) -> Done {
+fn index_of(tones: &str) -> Done {
     let map = r#"{ "file": "a", "name": null, "scale": 0.5, "off_x": -256, "off_y": -256 }"#;
     let part = |drawn: [f32; 4]| map.replace(" }", &format!(r#", "box": {drawn:?} }}"#));
     let [corner, tiny, all] = DRAWN.map(part);
@@ -57,7 +57,7 @@ fn index_of(themes: &str) -> Done {
     );
     Done::Index(
         serde_json::from_str(&format!(
-            r#"{{ "format": 3, {themes} "zones": {zones}, "names": {{ "9": "Pso'Xja", "10": "Jeuno", "11": "Nowhere" }},
+            r#"{{ "format": 3, {tones} "zones": {zones}, "names": {{ "9": "Pso'Xja", "10": "Jeuno", "11": "Nowhere" }},
                 "kinds": {{ "homepoint_1": {{ "icon": "home", "layer": "travel", "name": "Home Point #1" }},
                     "inn": {{ "icon": "bed", "layer": "shops", "name": "Inn" }} }} }}"#
         ))
@@ -181,7 +181,7 @@ impl Worker {
         }
         if self.paper != wanted.paper.version {
             self.paper = wanted.paper.version;
-            self.papers = if wanted.paper.theme.is_some() && !self.no_paper { PAPER_PARTS } else { 0 };
+            self.papers = if wanted.paper.tone.is_some() && !self.no_paper { PAPER_PARTS } else { 0 };
         }
         self.sent.retain(|(n, _)| *n > wanted.received);
         let next = wanted.tiles.iter().find(|t| !self.sent.iter().any(|(_, s)| s == *t));
@@ -424,7 +424,7 @@ impl Game {
         }
     }
 
-    /// With a pack that has themes.
+    /// With a pack that has tones.
     pub fn themed(skin: &str) -> Self {
         let mut game = Self::new(skin);
         game.core.done(themed());

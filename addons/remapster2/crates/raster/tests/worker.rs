@@ -490,8 +490,8 @@ fn art_is_drawn_with_the_skin_and_can_be_put_together() {
 /// A paper of four flat fields, packed: the plain colour of `PAPER`, 0.8 of it to the right, 0.6 below and 0.9 across.
 const SHEET: &[u8] = include_bytes!("../../../tests/paper.jpg.zst");
 
-/// Two maps on two papers, `first` and `second`: zone 1 is normal, zone 2 has a theme of its own.
-fn two_themes(name: &str, first: Option<&[u8]>, second: Option<&[u8]>) -> Pack {
+/// Two maps on two papers, `first` and `second`: zone 1 is normal, zone 2 has a tone of its own.
+fn two_tones(name: &str, first: Option<&[u8]>, second: Option<&[u8]>) -> Pack {
     let flat = b"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path fill='#edd08e' d='M0 0H512V512H0Z'/></svg>";
     let pack = Pack::new(name, &[&compress_to_vec(&flat[..], Fastest)]);
     let maps = r#""maps":{"0":{"file":"1-0","name":null,"scale":0.4,"off_x":0,"off_y":0}}"#;
@@ -508,8 +508,8 @@ fn two_themes(name: &str, first: Option<&[u8]>, second: Option<&[u8]>) -> Pack {
     pack
 }
 
-fn asks(theme: &str, version: u32) -> Wanted {
-    Wanted { paper: PaperRequest { version, theme: Some(Name::new(theme)) }, ..Default::default() }
+fn asks(tone: &str, version: u32) -> Wanted {
+    Wanted { paper: PaperRequest { version, tone: Some(Name::new(tone)) }, ..Default::default() }
 }
 
 /// The colours in the middle of the four fields.
@@ -528,23 +528,23 @@ const FIELDS: [f32; 4] = [1.0, 0.8, 0.6, 0.9];
 
 #[test]
 fn a_tile_has_the_paper_in_it_and_the_sheet_comes_once_for_each_version() {
-    let pack = two_themes("paper", Some(SHEET), Some(SHEET));
+    let pack = two_tones("paper", Some(SHEET), Some(SHEET));
     let mut worker = pack.worker();
     let whole = key(MAP, 0, 0, 0);
     has_shares(&tile(step(&mut worker, &wanted(&[whole], 0))).1, FIELDS);
     has_shares(&tile(step(&mut worker, &wanted(&[TileKey { paper: false, ..whole }], 1))).1, [1.0; 4]);
     // All of the tile lies in the field on the right.
     has_shares(&tile(step(&mut worker, &wanted(&[key(MAP, 1, 1, 0)], 2))).1, [0.8; 4]);
-    for (theme, version) in [("default", 1), ("default", 2), ("past", 3)] {
+    for (tone, version) in [("default", 1), ("default", 2), ("past", 3)] {
         for (part, share) in FIELDS.into_iter().enumerate() {
-            let Some(Done::Paper { version: got, part: which, pixels }) = step(&mut worker, &asks(theme, version))
+            let Some(Done::Paper { version: got, part: which, pixels }) = step(&mut worker, &asks(tone, version))
             else {
                 panic!()
             };
             assert_eq!((got, usize::from(which), pixels.w, pixels.h), (version, part, TILE, TILE));
             has_shares(&pixels, [share; 4]);
         }
-        assert!(step(&mut worker, &asks(theme, version)).is_none());
+        assert!(step(&mut worker, &asks(tone, version)).is_none());
     }
 }
 
@@ -554,7 +554,7 @@ fn without_its_paper_a_theme_is_flat_and_the_log_says_so_once() {
     for (name, file) in
         [("none", None), ("bad", Some(&short[..])), ("cut", Some(&SHEET[..60])), ("empty", Some(&[][..]))]
     {
-        let pack = two_themes(name, file, Some(SHEET));
+        let pack = two_tones(name, file, Some(SHEET));
         let mut worker = pack.worker();
         let all = [key(MAP, 0, 0, 0), key(MAP, 1, 0, 0), key(MapId { zone: 2, map: 0 }, 0, 0, 0), key(MAP, 1, 1, 0)];
         let (mut log, mut tiles) = (Vec::new(), Vec::new());
@@ -578,7 +578,7 @@ fn without_its_paper_a_theme_is_flat_and_the_log_says_so_once() {
 fn a_damaged_paper_never_stops_the_thread() {
     let mut sheet = Vec::new();
     std::io::Read::read_to_end(&mut ruzstd::decoding::StreamingDecoder::new(SHEET).unwrap(), &mut sheet).unwrap();
-    let pack = two_themes("damaged-paper", None, None);
+    let pack = two_tones("damaged-paper", None, None);
     let mut random = random();
     for round in 0..20 {
         let mut file = sheet.clone();

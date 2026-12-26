@@ -2,7 +2,7 @@
 //!
 //! What a skin leaves out is as in the paper skin, so one from before an update still works after it.
 use crate::{
-    pack::Theme,
+    pack::Tone,
     read::{Colour, Mistake, Reader, Section, find, listed, number},
     state::Layer,
 };
@@ -324,17 +324,17 @@ impl Skin {
         self.colours.get(tint as usize).copied().unwrap_or_default()
     }
 
-    /// This skin on the maps of a theme: the colours that are those of the maps change with them. One that the skin has of its own
+    /// This skin on the maps of a tone: the colours that are those of the maps change with them. One that the skin has of its own
     /// stays as it is. `ours`: the skin that we ship.
-    pub fn on(&self, theme: &Theme, ours: &Self) -> Self {
+    pub fn on(&self, tone: &Tone, ours: &Self) -> Self {
         let mut skin = self.clone();
         for tint in OF_THE_MAPS.map(|tint| tint as usize) {
             if self.colours[tint] == ours.colours[tint] {
-                skin.colours[tint] = theme.change(self.colours[tint]);
+                skin.colours[tint] = tone.change(self.colours[tint]);
             }
         }
         if self.on_our_paper(ours) {
-            skin.colours[Tint::Paper as usize] = theme.paper;
+            skin.colours[Tint::Paper as usize] = tone.paper;
         }
         skin
     }

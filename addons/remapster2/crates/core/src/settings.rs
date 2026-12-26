@@ -1,7 +1,7 @@
 //! What a player changed: only what differs from the layout. One file is for all characters and one for each of them, and the
 //! second goes over the first.
 use crate::{
-    places::{self, EDGES, Edge, FAR, NO_PINS, Place, Places, SHAPES, SIZES, Shape, Spot, Widget, ZONE_KINDS, ZOOMS},
+    places::{self, EDGES, Edge, FAR, NO_PINS, Part, Place, Places, SHAPES, SIZES, Shape, Spot, ZONE_KINDS, ZOOMS},
     read::{Mistake, Reader, find, listed},
     state::{Chord, Layer, Layers, Name},
 };
@@ -28,8 +28,8 @@ pub struct Settings {
     pub layers: [Option<Layers>; 2],
     /// The minimap's, in the order of `ZoneKind`.
     pub zoom: [Option<f32>; 4],
-    /// In the order of `Widget`: where it was moved to, and whether it was switched on or off.
-    pub widgets: [Moved; Widget::ALL.len()],
+    /// In the order of `Part`: where it was moved to, and whether it was switched on or off.
+    pub parts: [Moved; Part::ALL.len()],
     /// The names whose dots have a ring.
     pub watched: Option<Vec<Name>>,
 }
@@ -70,7 +70,7 @@ impl Settings {
         for (start, own) in places.zoom.start.iter_mut().zip(self.zoom) {
             *start = own.unwrap_or(*start).clamp(places.zoom.min, places.zoom.max);
         }
-        for (spot, own) in places.widgets.iter_mut().zip(self.widgets) {
+        for (spot, own) in places.parts.iter_mut().zip(self.parts) {
             // One that the layout does not have stays away.
             if let Some(spot) = spot {
                 if let Some(at) = own.at {
@@ -104,7 +104,7 @@ impl Settings {
         same(&mut self.layers[0], &places.layers.minimap);
         same(&mut self.layers[1], &places.layers.full);
         self.zoom.iter_mut().zip(&places.zoom.start).for_each(|(own, start)| same(own, start));
-        for (own, spot) in self.widgets.iter_mut().zip(&places.widgets) {
+        for (own, spot) in self.parts.iter_mut().zip(&places.parts) {
             if let Some(Spot { at, shift, show }) = spot {
                 own.at.take_if(|own| own == at && *shift == [0.0; 2]);
                 same(&mut own.show, show);
@@ -114,8 +114,8 @@ impl Settings {
 
     /// These, and for what they do not say the others.
     pub fn over(&self, under: &Self) -> Self {
-        let widget = |n: usize| {
-            let (own, under) = (self.widgets[n], under.widgets[n]);
+        let part = |n: usize| {
+            let (own, under) = (self.parts[n], under.parts[n]);
             Moved { at: own.at.or(under.at), show: own.show.or(under.show) }
         };
         Self {
@@ -133,7 +133,7 @@ impl Settings {
             tracking_continuity: self.tracking_continuity.or(under.tracking_continuity),
             layers: [0, 1].map(|n| self.layers[n].or(under.layers[n])),
             zoom: std::array::from_fn(|n| self.zoom[n].or(under.zoom[n])),
-            widgets: std::array::from_fn(widget),
+            parts: std::array::from_fn(part),
             watched: self.watched.clone().or_else(|| under.watched.clone()),
         }
     }
@@ -199,7 +199,7 @@ impl Settings {
             }
         });
         r.section("widgets", |s| {
-            for ((name, _), to) in Widget::ALL.into_iter().zip(&mut self.widgets) {
+            for ((name, _), to) in Part::ALL.into_iter().zip(&mut self.parts) {
                 s.value(name, to, |value| {
                     let needs = || "{ at = 315, show = true }, or one of the two".to_string();
                     let table = value.as_table().ok_or_else(needs)?;
@@ -266,7 +266,7 @@ impl Settings {
             }));
         }
         section(&mut out, "layers", &mut lines);
-        for ((name, _), Moved { at, show }) in Widget::ALL.into_iter().zip(self.widgets) {
+        for ((name, _), Moved { at, show }) in Part::ALL.into_iter().zip(self.parts) {
             let at = at.map(|at| match at {
                 Place::Rim(angle) => format!("at = {angle}"),
                 Place::Edge(edge) => format!("at = \"{}\"", edge.name()),
@@ -351,11 +351,11 @@ mod tests {
             tracking_continuity: Some(true),
             layers: [Some([Layer::Travel, Layer::Party].into_iter().collect()), Some(Layers::default())],
             zoom: [None, Some(5.656854), Some(0.71), None],
-            widgets: Default::default(),
+            parts: Default::default(),
             watched: Some(vec![Name::new("Leaping Lizzy"), Name::new("a \"b\" \\ c")]),
         };
-        s.widgets[1].at = Some(Place::Rim(72.5));
-        s.widgets[8] = Moved { at: Some(Place::Edge(Edge { x: 0, y: -1 })), show: Some(true) };
+        s.parts[1].at = Some(Place::Rim(72.5));
+        s.parts[8] = Moved { at: Some(Place::Edge(Edge { x: 0, y: -1 })), show: Some(true) };
         s
     }
 
@@ -381,7 +381,7 @@ mod tests {
         full().apply(&mut places);
         assert_eq!((places.minimap.size, places.minimap.shape), (312.0, Shape::Square));
         assert_eq!(places.zoom.start, [2.0, 5.656854, 0.71, 2.0]);
-        assert!(places.spot(Widget::Clock).is_some() && !places.minimap.turns);
+        assert!(places.spot(Part::Clock).is_some() && !places.minimap.turns);
         // Nothing is left when a player puts all back to what the layout has.
         let mut same = full();
         same.thin_out(&Settings::default(), &places);

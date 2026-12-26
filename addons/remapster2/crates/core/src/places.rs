@@ -1,6 +1,6 @@
 //! A layout, `data/layouts/<name>.toml`: what there is and where. The file explains its own values. How it looks is in `skin`.
 //!
-//! What a layout leaves out is as in the default one, but for the widgets: one that is left out is not there.
+//! What a layout leaves out is as in the default one, but for the parts: one that is left out is not there.
 use crate::{
     read::{Mistake, Names, Reader, Section, find, listed, number},
     state::{Chord, Key, Layer, Layers},
@@ -16,8 +16,8 @@ pub struct Places {
     pub full: Full,
     pub layers: Shown,
     pub menu: Menu,
-    /// In the order of `Widget`. `None`: this layout does not have it.
-    pub widgets: [Option<Spot>; Widget::ALL.len()],
+    /// In the order of `Part`. `None`: this layout does not have it.
+    pub parts: [Option<Spot>; Part::ALL.len()],
     /// The maps lie on old paper, not on a flat colour.
     pub paper: bool,
     /// Tracking ends when the dot of the tracked one shows. Not in a layout: it changes what is sent to the server.
@@ -124,7 +124,7 @@ pub enum Entry {
 
 /// What sits on the minimap.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Widget {
+pub enum Part {
     ZoomIn,
     ZoomOut,
     Layers,
@@ -140,7 +140,7 @@ pub enum Widget {
     Weather,
 }
 
-impl Widget {
+impl Part {
     pub const ALL: [(&'static str, Self); 11] = [
         ("zoom-in", Self::ZoomIn),
         ("zoom-out", Self::ZoomOut),
@@ -232,7 +232,7 @@ impl Places {
     pub fn read(&mut self, text: &str) -> (Vec<Mistake>, Vec<String>) {
         let mut r = Reader::new(text);
         if !r.unreadable() {
-            self.widgets = Default::default();
+            self.parts = Default::default();
         }
         r.section("minimap", |s| {
             let m = &mut self.minimap;
@@ -247,12 +247,12 @@ impl Places {
             s.number("faded", 0.1..=1.0, &mut m.faded);
         });
         r.section("widgets", |s| {
-            for ((name, _), widget) in Widget::ALL.into_iter().zip(&mut self.widgets) {
+            for ((name, _), part) in Part::ALL.into_iter().zip(&mut self.parts) {
                 let mut spot = Spot { at: Place::Rim(0.0), shift: [0.0; 2], show: true };
                 s.value(name, &mut spot, spot_from);
                 // One with a mistake is there too, at the top.
                 if s.has(name) {
-                    *widget = Some(spot);
+                    *part = Some(spot);
                 }
             }
         });
@@ -310,9 +310,9 @@ impl Places {
         r.end()
     }
 
-    /// Where a widget sits, if it shows.
-    pub fn spot(&self, widget: Widget) -> Option<Spot> {
-        self.widgets[widget as usize].filter(|spot| spot.show)
+    /// Where a part sits, if it shows.
+    pub fn spot(&self, part: Part) -> Option<Spot> {
+        self.parts[part as usize].filter(|spot| spot.show)
     }
 }
 
@@ -413,8 +413,8 @@ mod tests {
     fn the_layout_we_ship_has_every_value() {
         let mut places = Places::default();
         assert_eq!(places.read(DEFAULT), (vec![], vec![]));
-        assert!(places.widgets.iter().all(Option::is_some));
-        assert_eq!(places.spot(Widget::ZoomIn).unwrap().at, Place::Rim(315.0));
+        assert!(places.parts.iter().all(Option::is_some));
+        assert_eq!(places.spot(Part::ZoomIn).unwrap().at, Place::Rim(315.0));
     }
 
     #[test]
@@ -448,12 +448,12 @@ mod tests {
     }
 
     #[test]
-    fn a_widget_that_is_left_out_is_not_there() {
+    fn a_part_that_is_left_out_is_not_there() {
         let mut places = Places::standard();
         places.read("[widgets]\nlock = { at = \"left\", shift = [1, -2] }\n");
-        assert_eq!(places.widgets.iter().flatten().count(), 1);
+        assert_eq!(places.parts.iter().flatten().count(), 1);
         let left = Place::Edge(Edge { x: -1, y: 0 });
-        assert_eq!(places.spot(Widget::Lock), Some(Spot { at: left, shift: [1.0, -2.0], show: true }));
+        assert_eq!(places.spot(Part::Lock), Some(Spot { at: left, shift: [1.0, -2.0], show: true }));
         assert_eq!(places.minimap, Places::standard().minimap);
     }
 

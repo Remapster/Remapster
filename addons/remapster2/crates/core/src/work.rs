@@ -29,7 +29,7 @@ pub struct TileKey {
     pub level: u8,
     pub x: u8,
     pub y: u8,
-    /// On the paper of its zone's theme. Else on a flat colour.
+    /// On the paper of its zone's tone. Else on a flat colour.
     pub paper: bool,
 }
 
@@ -150,12 +150,12 @@ pub struct Wanted {
 /// How many tiles the paper without a map has.
 pub const PAPER_PARTS: u8 = 4;
 
-/// The paper of a theme, to be drawn where there is no tile. A new version when it is another theme, or when the texture is lost.
+/// The paper of a tone, to be drawn where there is no tile. A new version when it is another tone, or when the texture is lost.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct PaperRequest {
     pub version: u32,
     /// `None`: none needed.
-    pub theme: Option<Name>,
+    pub tone: Option<Name>,
 }
 
 #[derive(Clone, Debug)]

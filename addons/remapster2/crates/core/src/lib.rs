@@ -50,11 +50,11 @@ use menu::{Menu, Thing};
 use names::Names;
 use packets::Order;
 use paint::{Paint, quad};
-use panel::{Panel, widget_name, written};
+use panel::{Panel, part_name, written};
 use paper::Paper;
 use pin_window::{After, Around, Field};
 use pins::Pin;
-use places::{Places, SIZES, Shape, Widget, ZONE_KINDS};
+use places::{Part, Places, SIZES, Shape, ZONE_KINDS};
 use scan::{Heard, Ready, Scan, Sight, Tip};
 use settings::Settings;
 use sheet::{Icon, Pictures, Sheet, faint, weather_name};
@@ -78,7 +78,7 @@ pub struct Core {
     files: Option<Files>,
     /// The skin of the pictures in `sheet`. That of the files may be newer, for which `art` asks.
     skin: Arc<Skin>,
-    /// The skin that we ship, and the newest one of `skin` in the colours of the theme of the map that shows.
+    /// The skin that we ship, and the newest one of `skin` in the colours of the tone of the map that shows.
     ours: Skin,
     look: Skin,
     paper: Paper,
@@ -277,22 +277,22 @@ impl Core {
         }
     }
 
-    /// Puts the window and the names in the colours of the theme.
+    /// Puts the window and the names in the colours of the tone.
     fn dress(&mut self) {
-        self.look = self.paper.theme().map_or_else(|| (*self.skin).clone(), |theme| self.skin.on(&theme, &self.ours));
+        self.look = self.paper.tone().map_or_else(|| (*self.skin).clone(), |tone| self.skin.on(&tone, &self.ours));
         self.window = Window::new(&self.places, &self.look, self.screen);
     }
 
     /// The map that shows now is one of this zone. Says whether its tiles lie on paper.
     fn paper_of(&mut self, zone: u16) -> bool {
-        let theme = self.index.theme(zone);
-        if self.paper.turn_to(theme) {
+        let tone = self.index.tone(zone);
+        if self.paper.turn_to(tone) {
             self.dress();
             // The edges of their numbers have the colour of the paper.
             self.pins.draw_again(false);
         }
         self.paper.ask(self.places.paper && self.skin.on_our_paper(&self.ours));
-        self.places.paper && theme.is_some()
+        self.places.paper && tone.is_some()
     }
 
     /// The player changed something: it counts at once, and the tile thread writes it down.
@@ -381,8 +381,8 @@ impl Core {
                 let next = if larger { (steps + 0.01).floor() + 1.0 } else { (steps - 0.01).ceil() - 1.0 };
                 own.size = Some((next * 10.0).clamp(*SIZES.start(), *SIZES.end()));
             }),
-            Action::ToggleWidget(widget) => self.change(|own, now| {
-                own.widgets[widget as usize].show = Some(now.spot(widget).is_none());
+            Action::TogglePart(part) => self.change(|own, now| {
+                own.parts[part as usize].show = Some(now.spot(part).is_none());
             }),
             Action::NextSkin(on) => self.next_name(0, on),
             Action::NextLayout(on) => self.next_name(1, on),
@@ -434,7 +434,7 @@ impl Core {
             // The same button closes it.
             Action::OpenLayers => {
                 let layers = self.places.layers.minimap;
-                let button = self.layout.as_ref().and_then(|l| l.items.iter().find(|i| i.widget == Widget::Layers));
+                let button = self.layout.as_ref().and_then(|l| l.items.iter().find(|i| i.part == Part::Layers));
                 self.menu = button.filter(|_| menu.is_none()).map(|b| Menu::of_layers(layers, rect(b.area())));
             }
             // Nothing opens for later while everything hides.
@@ -883,12 +883,12 @@ impl Core {
         }
         let mouse = now.mouse.filter(|at| self.home().is_some() && !self.panel.as_ref().is_some_and(|p| p.has(*at)));
         let Some(item) = mouse.and_then(|at| layout.items.iter().rfind(|i| i.area().has(at))) else { return };
-        let word = match (item.widget, now.time, now.weather) {
-            (Widget::Position | Widget::Clock, ..) | (Widget::Day, None, _) | (Widget::Weather, _, None) => return,
-            (Widget::Day, Some(time), _) => Word::of_day(time.day),
-            (Widget::Weather, _, Some(weather)) => weather_name(weather),
-            (Widget::Lock, ..) if self.places.minimap.locked => Word::DoUnlock,
-            (widget, ..) => widget_name(widget),
+        let word = match (item.part, now.time, now.weather) {
+            (Part::Position | Part::Clock, ..) | (Part::Day, None, _) | (Part::Weather, _, None) => return,
+            (Part::Day, Some(time), _) => Word::of_day(time.day),
+            (Part::Weather, _, Some(weather)) => weather_name(weather),
+            (Part::Lock, ..) if self.places.minimap.locked => Word::DoUnlock,
+            (part, ..) => part_name(part),
         };
         let half = note_half(&p, word, scale);
         let (edge, away) = (half[0] + 4.0 * scale, item.half[1] + half[1] + 5.0 * scale);
@@ -990,33 +990,33 @@ impl Core {
                 picture.icon(icon, middle, 0.0, WHITE);
                 self.hits.buttons.push(Button { does, area: item.area() });
             };
-            match item.widget {
-                Widget::ZoomIn => button(Icon::ZoomIn, Action::ZoomIn),
-                Widget::ZoomOut => button(Icon::ZoomOut, Action::ZoomOut),
-                Widget::Lock => button(if m.locked { Icon::Lock } else { Icon::Unlocked }, Action::ToggleLock),
-                Widget::Full => button(Icon::Expand, Action::ToggleFull),
-                Widget::Layers => button(Icon::Layers, Action::OpenLayers),
-                Widget::Settings => button(Icon::Settings, Action::Settings),
-                Widget::North => {}
-                Widget::Position => {
+            match item.part {
+                Part::ZoomIn => button(Icon::ZoomIn, Action::ZoomIn),
+                Part::ZoomOut => button(Icon::ZoomOut, Action::ZoomOut),
+                Part::Lock => button(if m.locked { Icon::Lock } else { Icon::Unlocked }, Action::ToggleLock),
+                Part::Full => button(Icon::Expand, Action::ToggleFull),
+                Part::Layers => button(Icon::Layers, Action::OpenLayers),
+                Part::Settings => button(Icon::Settings, Action::Settings),
+                Part::North => {}
+                Part::Position => {
                     if let Some(cell) = zones::cell(map, now.at) {
                         picture.icon(Icon::Pill, middle, 0.0, WHITE);
                         picture.position(middle, size, cell);
                     }
                 }
-                Widget::Clock => {
+                Part::Clock => {
                     if let Some(time) = now.time {
                         picture.icon(Icon::Pill, middle, 0.0, WHITE);
                         picture.clock(time, middle, size);
                     }
                 }
-                Widget::Day => {
+                Part::Day => {
                     if let Some(time) = now.time {
                         picture.icon(Icon::Pill, middle, 0.0, WHITE);
                         picture.day(time, middle);
                     }
                 }
-                Widget::Weather => now.weather.into_iter().for_each(|w| picture.weather(w, middle)),
+                Part::Weather => now.weather.into_iter().for_each(|w| picture.weather(w, middle)),
             }
         }
         self.hits.ours = (!m.locked).then(|| layout.map_area());
