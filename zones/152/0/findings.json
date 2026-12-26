@@ -1,0 +1,159 @@
+{
+ "format": "remapster-findings/2",
+ "map": "152/0",
+ "next_id": 5,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-26T19:58Z",
+   "reviewed": {
+    "decor.svg": "74e8f606c9042e2b692039f7557b993025b65c71",
+    "drawing.svg": "06e8c3257ce4ac3a48aacadb1c49488cd468eaec",
+    "labels.json": "ed65add63f1b1c051f66c2cac77d42eadff7ab94",
+    "map.svg": "c55c994d0074d421be7813895257b4739847262d"
+   },
+   "coverage": {
+    "G-6": "tunnel bend and walls follow the data and the game map; the tone changes in one faint step at x 905, where the ground climbs from about -10 to 0; the arrow's head touches both walls, as the stencil keeps its size",
+    "H-6": "exit z482 is open, the way fades out at x 1056 as on the game map, arrow and name are clear",
+    "G-7": "ledge-1 stands on the break in the walkable floor, the arrow points north, down the step; its light border pales the ledge and the walls",
+    "G-8": "chamber walls, crystals, dark ground, tube and its gap are at their places; two of the four tube ends are blunt, the dark ground is angular; the small drops listed here are crystals, banners and low mounds and need no line",
+    "H-8": "east half of the tube is closed as in the walkable data; a sliver of floor tone shows round its paper fill; the mound south of it is about 1 yalm and needs no line",
+    "G-9": "south wall of the chamber and the tunnel mouth follow the data, the tunnel is open all the way",
+    "H-9": "south-east corner of the chamber is closed and follows the data",
+    "G-10": "tunnel bend follows the data and the game map, no wall across it",
+    "H-10": "tunnel walls keep the bumps of the game map, way open to the exit",
+    "I-10": "exit z480 is open, the way fades out at x 1120 as on the game map, arrow starts at its end, name clear; the tunnel the data has further on is rightly left out"
+   },
+   "summary": "The map is right and easy to follow: both tunnels and the chamber sit on the data, both exits are open and named, and the rock step and the broken tube are explained. Only small blemishes in the drawing are left. Whether the rock step and the two halves of the tube are as closed as drawn is read from the data and not tried in the game."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "G-7/b2",
+   "box": [
+    853,
+    822,
+    877,
+    900
+   ],
+   "ids": [
+    "one-way-north",
+    "ledge-1",
+    "wall-tab009",
+    "wall-t7ccd8"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The arrow's light border pales the ledge and the tunnel walls",
+   "text": "The light border of one-way-north lies over the lines: ledge-1, the edge the arrow is there to explain, shows at about half its strength over its whole length, and so do parts of both tunnel walls. At normal size the ledge is hard to see. A halo takes nothing away from a line (L-06). Right: the border lightens the floor only, and ledge-1 and the walls keep their full ink beside the arrow. Also in: G-6.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "G-8/d3",
+   "box": [
+    917,
+    1048,
+    940,
+    1064
+   ],
+   "ids": [
+    "wall-3",
+    "wall-5"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Two of the four broken tube ends are blunt",
+   "text": "wall-3 ends at (921, 1052) and wall-5 at (936, 1052) in full width with a round end, while wall-4 and wall-t9c383, the matching ends south of them, taper to a point. All four end in the open at the gap in the tube, so all four should taper (W-10). A guess at the cause: rubble-1, rubble-2 or dark-ground, within a few px of the two ends, is counted as a line they meet.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "decorator",
+   "cell": "H-8/a4",
+   "box": [
+    948,
+    1048,
+    990,
+    1064
+   ],
+   "ids": [
+    "tube-east-inside"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "A sliver of floor tone shows round the paper in the tube",
+   "text": "tube-east-inside stops short of the lines round it, so a thin darker strip of floor shows along wall-5, wall-t9c383 and wall-6, widest at the east end near (985, 1052) and (985, 1061). Zoomed in, it looks like a fill that missed its outline. Right: the paper reaches up to the wall lines on all four sides, with its edge hidden under them. Also in: G-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "decorator",
+   "cell": "G-8/c3",
+   "box": [
+    900,
+    1002,
+    955,
+    1059
+   ],
+   "ids": [
+    "dark-ground",
+    "dark-ground-west",
+    "dark-ground-east"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The dark ground has hard, angular corners",
+   "text": "The three patches are drawn with straight sides and sharp corners, so dark-ground-west and dark-ground-east look like shards beside the uneven natural walls. In the texture map they are rounded, uneven patches, joined to nothing in the west and the east. Right: the same places and sizes, with a few more points or curves so that the outlines bend softly, still flat and without an edge line.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
