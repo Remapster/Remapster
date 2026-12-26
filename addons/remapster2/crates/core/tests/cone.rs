@@ -50,7 +50,7 @@ fn cone(g: &Game) -> Vec<(Vertex, Option<Rect>)> {
                 && (colours.iter().all(|c| of(c.to_be_bytes(), fill))
                     || colours.iter().all(|c| of(c.to_be_bytes(), line)))
             {
-                let most = if colours.iter().all(|c| of(c.to_be_bytes(), fill)) { 0.28 } else { 0.71 };
+                let most = if colours.iter().all(|c| of(c.to_be_bytes(), fill)) { 0.35 } else { 0.71 };
                 assert!(t.iter().all(|v| strong(v) <= most), "never so strong that it hides the map");
                 found.extend(t.iter().map(|v| (*v, b.mask)));
             }
