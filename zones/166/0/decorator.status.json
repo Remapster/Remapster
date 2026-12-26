@@ -1,0 +1,91 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-26",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "64f0e46abcec526a8a3db9e226024939ff6675b7",
+    "edges.geojson": "ce8d276b853ee34defc36a7aa2644efa21cbbd0b",
+    "features.geojson": "b86181b3f091de85e277cf3bea943991fa706b52",
+    "frame.json": "95ca386277026205e85b594705e2cb128a272a23",
+    "trim.json": "143aad5878bf387f4a4d8d0a668801d28b524786",
+    "walkable.geojson": "4ffd2cfaf47f329f3995ae7abb6beb6bc6777f73"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "dark-sheets-no-water",
+   "applies_to": {
+    "feature": "water"
+   },
+   "text": "No water is drawn, on purpose. In the 3D view the dark sheets in the chambers at (704,800), (800,1088) and (1248,1280) look like shallow, still, see-through pools, but the game map shows plain ground there, and water is drawn where the game map shows it. Keep the floor whole. If an editor wants the pools, the floor has to be cut out first.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "one-way-in-narrow-tunnel",
+   "applies_to": {
+    "box": [
+     648,
+     1264,
+     692,
+     1376
+    ]
+   },
+   "text": "The red arrow over ledge-tfe22d points south, down the drop (the height map gives about -1.9 to -3.8 yalm at x 671). The tunnel is about 14 px wide and bends soon after, so the arrow in its own size covers part of both walls. It is turned to 82 degrees and slid 8 px back along its axis, so its anchor lies 8 px north of the edge; its shaft still crosses the edge and the tip stays inside the tunnel. A smaller arrow (about 0.6) would fit between the walls, but the style guide keeps a stencil in its own size.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "exit-anchors-at-road-ends",
+   "applies_to": {
+    "feature": "exits"
+   },
+   "text": "The anchors of both exit labels are moved from the zone lines to the ends of the drawn roads, (859,1519) and (1551,542), so that the arrows start there and point as on the game map. Ids and links are unchanged.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-26"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "64f0e46abcec526a8a3db9e226024939ff6675b7",
+    "edges.geojson": "ce8d276b853ee34defc36a7aa2644efa21cbbd0b",
+    "features.geojson": "b86181b3f091de85e277cf3bea943991fa706b52",
+    "frame.json": "95ca386277026205e85b594705e2cb128a272a23",
+    "trim.json": "143aad5878bf387f4a4d8d0a668801d28b524786",
+    "walkable.geojson": "4ffd2cfaf47f329f3995ae7abb6beb6bc6777f73"
+   },
+   "outputs": {
+    "decor.svg": "997c0ee07a9a81d2ac332aeb827a343c03cc6b71",
+    "labels.json": "3dd1da119dfbd6835ea236f46c059d579eb8f111"
+   }
+  }
+ ]
+}
