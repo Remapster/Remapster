@@ -60,7 +60,7 @@ pub fn quad(list: &mut DrawList, clip: Rect, corners: [[f32; 2]; 4], paint: Pain
     for i in 1..n - 1 {
         for p in [shape[0], shape[i], shape[i + 1]] {
             // Rounding may leave a cut corner a hair outside.
-            let (x, y) = (p.x.clamp(clip.x, right), p.y.clamp(clip.y, bottom));
+            let (x, y) = (p.x.min(right).max(clip.x), p.y.min(bottom).max(clip.y));
             list.vertices.push(Vertex { x, y, u: p.u, v: p.v, color: paint.color });
         }
     }

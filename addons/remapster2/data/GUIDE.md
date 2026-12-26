@@ -218,7 +218,7 @@ They put it into their own folder `themes`, as it is. They do not have to unpack
 
 When you change something later, write a higher `version` into `package.toml`, such as `1.1`, and make a new zip. The addon never writes over one that is there. If somebody has both zips, the newer file counts.
 
-You can also make the zip yourself, with Windows or any other program. A package has at most 16 MB as a zip and 32 MB unpacked. A single file has at most 4 MB.
+You can also make the zip yourself, with Windows or any other program. A package has at most 8 MB as a zip and 12 MB unpacked. A single file has at most 4 MB.
 
 ## 7. When something is wrong
 

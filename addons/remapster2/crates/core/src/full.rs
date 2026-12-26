@@ -439,7 +439,7 @@ fn framed(window: &Window, zoom: f32, drawn: Bounds, player: Option<[f32; 2]>) -
         // Beside the floor, where nothing is drawn, the arrow should show too.
         let (from, to) = (start.min(player), end.max(player));
         let hidden = (to - from - side).max(0.0);
-        let far = hidden / 2.0 + room.min(hidden);
+        let far = (hidden / 2.0 + room.min(hidden)).max(0.0);
         let at = player.clamp((from + to) / 2.0 - far, (from + to) / 2.0 + far);
         // No more empty space past the sheet's edge than the names need.
         let (from, to) = ((from - room).min(0.0), (to + room).max(UNITS));

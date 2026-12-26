@@ -437,7 +437,7 @@ impl Window {
             let edge = half[0] + 8.0 * s;
             // To where there is more room.
             let up = button[1] > all.middle()[1];
-            [button[0].clamp(all.x + edge, all.x + all.w - edge), button[1] + if up { -away } else { away }]
+            [button[0].min(all.x + all.w - edge).max(all.x + edge), button[1] + if up { -away } else { away }]
         };
         note(&mut c.p, word, middle.map(f32::round), half, self.note);
     }

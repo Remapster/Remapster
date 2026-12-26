@@ -8,7 +8,7 @@ use crate::{
 use rm_core::{
     package::{self, About},
     read::Mistake,
-    settings::folder,
+    settings::{folder, is_device},
     state::Name,
     widget::{FOLDERS, PerWidget, Widget},
 };
@@ -84,6 +84,8 @@ pub struct Item {
 pub struct Open {
     pub path: PathBuf,
     zip: Option<Zip>,
+    /// The length of the name of an outer folder, with its slash.
+    outer: usize,
     /// By their names in small letters, without an outer folder.
     pub files: BTreeMap<String, Item>,
 }
@@ -110,6 +112,9 @@ impl Open {
             if seen > 4 * FILES || all.len() > FILES {
                 return Err(format!("There are more than {FILES} files in this folder.").into());
             }
+            if all.iter().map(|(_, stamp, _)| stamp.size).sum::<u64>() > zip::ALL as u64 {
+                return Err(format!("There are more than {} MB in this folder.", zip::ALL >> 20).into());
+            }
             None
         };
         all.retain(|(name, ..)| counts(name));
@@ -125,10 +130,15 @@ impl Open {
             all.retain(|(name, ..)| name.starts_with(&outer));
             let files =
                 all.into_iter().map(|(name, stamp, n)| (name[outer.len()..].to_lowercase(), Item { name, stamp, n }));
-            return Ok(Self { path: path.into(), zip, files: files.collect() });
+            return Ok(Self { path: path.into(), zip, outer: outer.len(), files: files.collect() });
         }
         let files = all.into_iter().map(|(name, stamp, n)| (name.to_lowercase(), Item { name, stamp, n }));
-        Ok(Self { path: path.into(), zip, files: files.collect() })
+        Ok(Self { path: path.into(), zip, outer: 0, files: files.collect() })
+    }
+
+    /// How a file is called in the package, as it is written.
+    pub fn name<'a>(&self, item: &'a Item) -> &'a str {
+        &item.name[self.outer..]
     }
 
     /// Where somebody finds a file, for chat. In a zip that is no path for a program.
@@ -181,7 +191,7 @@ fn walk(folder: &Path, inside: &str, deep: usize, seen: &mut usize, to: &mut Vec
         }
         let (Ok(about), Ok(name)) = (entry.metadata(), entry.file_name().into_string()) else { continue };
         let whole = format!("{inside}{name}");
-        if is_hidden(&name) || about.is_symlink() {
+        if is_hidden(&name) || about.is_symlink() || is_device(name.split('.').next().unwrap_or_default().trim_end()) {
         } else if about.is_dir() && deep < DEEP {
             walk(&entry.path(), &format!("{whole}/"), deep + 1, seen, to);
         } else if about.is_file() && counts(&name) {

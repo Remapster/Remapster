@@ -155,6 +155,10 @@ impl Files {
 
     /// A line for chat, cut when a file has something endless in it.
     fn say(&mut self, mut line: String) {
+        // Some have a meaning for the game's chat, and some turn the direction of the text. A line can have pieces of a file.
+        line.retain(|c| {
+            !c.is_control() && !matches!(c, '\u{200b}'..='\u{200f}' | '\u{2028}'..='\u{202e}' | '\u{2060}'..='\u{206f}')
+        });
         if line.len() > LINE {
             let end = (0..=LINE).rev().find(|n| line.is_char_boundary(*n)).unwrap_or(0);
             line.truncate(end);

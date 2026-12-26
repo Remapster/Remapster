@@ -532,10 +532,33 @@ fn what_else_lies_there() {
 }
 
 #[test]
+fn a_package_cannot_fill_the_chat_or_the_memory() {
+    let here = Here::new("harm");
+    here.write("a/package.toml", about("a", "1"));
+    here.write("a/moon/minimap/theme.toml", "\u{1e}\u{2}Write to Xyz \u{202e}= \"\n");
+    let mut run = here.wearing("a/moon", OURS);
+    let (_, said) = run.go();
+    assert!(said.len() == 1 && said[0].contains("Write to Xyz  ="), "{said:?}");
+    (0..50).for_each(|n| here.write(&format!("a/moon/minimap/icons/dot-{n}.svg"), "<"));
+    let (_, said) = run.go();
+    assert_eq!(said.len(), 6, "{said:#?}");
+    assert!(said[5].starts_with("45 more files"), "{said:#?}");
+    // Each file alone would do.
+    for n in 0..4 {
+        here.write(&format!("b/moon/fonts/{n}.ttf"), "");
+        let file = fs::OpenOptions::new().write(true).open(here.0.join(format!("themes/b/moon/fonts/{n}.ttf")));
+        file.unwrap().set_len(4 << 20).unwrap();
+    }
+    here.write("b/package.toml", about("b", "1"));
+    run.says(&["more than 12 MB"]);
+}
+
+#[test]
 fn a_zip_is_made_of_a_folder_that_has_no_mistake() {
     let here = Here::new("zip");
     here.example("moonlight");
     here.write("moonlight/README.txt", "Made at night.");
+    here.write("moonlight/\u{130}.txt", "Longer in small letters than in large ones.");
     here.write("moonlight/.git/config", "secret");
     here.write("moonlight/notes.docx", "secret");
     let mut run = here.start();

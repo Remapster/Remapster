@@ -71,6 +71,10 @@ impl Content {
         let good = before.and_then(|before| before.good.clone());
         let mut content = Self { shown, good, now: None, mistake: None, weight: before.map_or(0, |b| b.weight) };
         let bytes = match read {
+            Ok(bytes) if kind(key) == Some(Kind::Font) => match guarded(|| Ok(font::tamed(bytes))) {
+                Ok(bytes) => Bytes::Read(Arc::new(bytes)),
+                Err(says) => return Self { mistake: Some(Mistake { line: 0, says }), ..content },
+            },
             Ok(bytes) => Bytes::Read(Arc::new(bytes)),
             Err(says) => return Self { mistake: Some(Mistake { line: 0, says }), ..content },
         };
@@ -78,7 +82,7 @@ impl Content {
             content.now = Some(bytes); // whether that is good depends on what is below it
             return content;
         }
-        match check(key, bytes.as_ref()) {
+        match check(key, &bytes) {
             Ok(weight) => (content.good, content.weight) = (Some(bytes), weight),
             Err(mistake) => content.mistake = Some(mistake),
         }
@@ -93,27 +97,23 @@ pub fn stem(key: &str) -> &str {
 }
 
 /// What is wrong with a picture or a font, or how much a picture weighs.
-fn check(key: &str, bytes: &[u8]) -> Result<usize, Mistake> {
+fn check(key: &str, bytes: &Bytes) -> Result<usize, Mistake> {
     let whole = |says: String| Err(Mistake { line: 0, says });
     let checked = guarded(|| {
         Ok(match kind(key) {
             Some(Kind::Svg) => {
                 let colours: Vec<_> = Tint::ALL.iter().map(|(name, _)| *name).chain(MORE_COLOURS).collect();
-                svg::check(bytes, &Theme::ours(Widget::Minimap).css(), &FontdbResolver::default(), &colours)
+                svg::check(bytes.as_ref(), &Theme::ours(Widget::Minimap).css(), &FontdbResolver::default(), &colours)
             }
             // Each picture that is not one of a marker is an SVG in the theme that we ship.
             Some(Kind::Png) if OURS.iter().any(|(ours, _)| ours.ends_with(&format!("/icons/{}.svg", stem(key)))) => {
                 whole("This picture has to be an SVG. Only those of the markers can be a PNG.".into())
             }
-            Some(Kind::Png) => marker::read(bytes).map(|_| 0).or_else(whole),
-            Some(Kind::Font) => match font::mistake(bytes) {
-                Some(says) => whole(says),
-                None => {
-                    let mut fonts = Database::new();
-                    let good = !fonts.load_font_source(Source::Binary(Arc::new(bytes.to_vec()))).is_empty();
-                    if good { Ok(0) } else { whole("This is no font that the map can read.".into()) }
-                }
-            },
+            Some(Kind::Png) => marker::read(bytes.as_ref()).map(|_| 0).or_else(whole),
+            Some(Kind::Font) => {
+                let letters = || if let Bytes::Read(bytes) = bytes { font::letters(bytes) } else { None };
+                font::mistake(bytes.as_ref()).or_else(letters).map_or(Ok(0), whole)
+            }
             _ => Ok(0),
         })
     });
@@ -342,7 +342,8 @@ mod tests {
                 let svg = key.replace(".png", ".svg");
                 assert!(OURS.iter().all(|(other, _)| *other != svg), "{key} is there twice");
             } else {
-                assert!(check(key, bytes).is_ok(), "{key}: {:?}", check(key, bytes));
+                let bytes = Bytes::Read(Arc::new(bytes.to_vec()));
+                assert!(check(key, &bytes).is_ok(), "{key}: {:?}", check(key, &bytes));
             }
         }
         for widget in Widget::ALL {

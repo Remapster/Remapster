@@ -29,6 +29,8 @@ use std::{
 
 /// The packages that are looked at. More of them than anybody has.
 const PACKAGES: usize = 100;
+/// Of the mistakes that chat hears of at once.
+const LINES: usize = 5;
 /// Of a file that makes us stumble. It costs that file, and not the map.
 const BROKEN: &str = "The map cannot read this file.";
 
@@ -364,9 +366,16 @@ impl Themes {
             });
             self.changed = true;
         }
+        let mut more = 0;
         for told in self.wrong.values_mut().filter(|told| !told.told && stamp(&told.file) == told.stamp) {
             told.told = true;
-            self.says.push(told.line.clone());
+            more += 1;
+            if more <= LINES {
+                self.says.push(told.line.clone());
+            }
+        }
+        if more > LINES {
+            self.says.push(format!("{} more files in the folder themes have a mistake.", more - LINES));
         }
     }
 
@@ -520,7 +529,7 @@ impl Themes {
                 if all.is_empty() { "There is none now".into() } else { format!("There can be: {}", all.join(", ")) };
             return format!("There is no package \"{}\" as a folder in the folder themes. {all}.", name.text());
         };
-        match self.zip_of(path) {
+        match guarded(|| self.zip_of(path)) {
             Ok((file, unused)) => {
                 let more = match unused.len() {
                     0 => String::new(),
@@ -579,7 +588,7 @@ impl Themes {
         let mut files = Vec::new();
         for (key, item) in &open.files {
             // Without an outer folder.
-            let name = item.name[item.name.len() - key.len()..].to_string();
+            let name = open.name(item).to_string();
             files.push((
                 name,
                 open.read(key, zip::FILE).map_err(|t| format!("{}: {}", self.shown(&open.shown(key)), t.says))?,

@@ -6,9 +6,9 @@ use rm_core::settings::is_device;
 use std::collections::BTreeSet;
 
 /// The largest zip, the largest file in one, and all of them together.
-pub const ZIP: usize = 16 << 20;
+pub const ZIP: usize = 8 << 20;
 pub const FILE: usize = 4 << 20;
-pub const ALL: usize = 32 << 20;
+pub const ALL: usize = 12 << 20;
 /// So many files, and as many folders.
 pub const FILES: usize = 1000;
 /// The list of what is in it.
@@ -387,7 +387,7 @@ mod tests {
     fn each_rule_refuses_the_whole_zip() {
         refused(vec![], "no zip");
         refused(b"PK".repeat(40), "no zip");
-        refused(vec![0; ZIP + 1], "more than 16 MB");
+        refused(vec![0; ZIP + 1], "more than 8 MB");
         let good = write(&files());
         for end in 0..good.len() {
             assert!(Zip::open(good[..end].to_vec()).is_err(), "cut at {end}");
@@ -497,8 +497,8 @@ mod tests {
         };
         assert!(bomb(1, FILE + 1).len() < 10_000);
         refused(bomb(1, FILE + 1), "too large");
-        refused(bomb(9, FILE), "too large");
-        assert!(Zip::open(bomb(8, FILE)).is_ok());
+        refused(bomb(ALL / FILE + 1, FILE), "too large");
+        assert!(Zip::open(bomb(ALL / FILE, FILE)).is_ok());
     }
 
     /// Files whose places lie over each other can hold a thousand times what the zip has.

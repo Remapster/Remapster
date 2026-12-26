@@ -14,17 +14,33 @@ const NODES: u32 = 50_000;
 const DEPTH: u32 = 16;
 const STYLE: usize = 64 << 10;
 const WEIGHT: usize = 16 << 20;
-/// The same for one picture of a theme, of which ours reach 30 KB.
+/// The same for one picture of a theme, of which ours reach 5 KB, with what `price` adds.
 const PICTURE: usize = 1 << 20;
-/// Those that a picture can have of <mask> and <clipPath> together. Each that uses the next takes a picture as large as the whole.
+/// Those that a picture can have of <mask> and <clipPath> together, and of them when a style rule says which shape has one.
 const MASKS: usize = 16;
+const MASKS_BY_RULE: usize = 2;
+/// Of the colours of a gradient.
+const STOPS: usize = 64;
+/// Names of other languages in the file, such as those of a drawing program. Each element can have a copy of all.
+const SPACES: usize = 50;
+/// The long side of a picture by the short one.
+const LONG: f32 = 10.0;
+/// So often may the whole picture be painted over, and so many layers lie in each other. Each layer is a picture as large as all of
+/// it, and a border on a large screen takes 16 MB.
+const PAINTED: f32 = 60.0;
+const LAYERS: usize = 3;
+/// How much longer than wide an arc can be.
+const NARROW: f64 = 1000.0;
+/// Of all its paths. Ours have up to 300, and a hundred thousand take a second to draw.
+const POINTS: usize = 10_000;
 /// How far beside the picture a shape may be, by the size of the picture. The numbers that tiny-skia counts with run over far out,
 /// and it can end the program then instead of telling us.
 const BESIDE: f32 = 10.0;
 /// No number in it can be larger. Of a long and narrow arc usvg makes the more curves the longer it is, without an end.
-const NUMBER: f64 = 1e6;
+const NUMBER: f64 = 1e5;
 /// The dashes of all its lines.
 const DASHES: f32 = 10_000.0;
+const FILTER: &str = "The map cannot draw blur and other filters. Use plain shapes instead of them.";
 const XLINK: &str = "http://www.w3.org/1999/xlink";
 
 /// Our own fonts and never the system's, so that a map looks the same on every PC.
@@ -41,6 +57,10 @@ pub fn check(svg: &[u8], css: &str, fonts: &FontdbResolver, colours: &[&str]) ->
     let Ok(text) = std::str::from_utf8(svg) else {
         return says(1, "This is not the text of an SVG. Save the picture as \"Plain SVG\".".into());
     };
+    // Before anything reads it, as reading so much takes seconds.
+    if text.len() > PICTURE || text.matches("xmlns").count() > SPACES {
+        return says(1, "The picture is too complicated. Save it as \"Plain SVG\".".into());
+    }
     let xml = ParsingOptions { allow_dtd: false, nodes_limit: NODES, ..Default::default() };
     let document = match Document::parse_with_options(text, xml) {
         Ok(document) => document,
@@ -77,12 +97,21 @@ pub fn check(svg: &[u8], css: &str, fonts: &FontdbResolver, colours: &[&str]) ->
         if masks > MASKS {
             return says(line(node), format!("The picture has more than {MASKS} masks and clips. Use fewer of them."));
         }
+        if node.children().filter(|n| n.has_tag_name((n.tag_name().namespace().unwrap_or(""), "stop"))).count() > STOPS
+        {
+            return says(line(node), format!("This gradient has more than {STOPS} colours. Use fewer of them."));
+        }
         let mut texts =
             node.attributes().map(|a| (a.name() == "href", a.value())).chain(node.text().map(|t| (false, t)));
         if let Some(to) = texts.find_map(|(link, text)| if link { outside(text) } else { address(text) }) {
             let to: String = to.chars().filter(|c| !c.is_control()).take(40).collect();
             let what = "A picture can only use what is in the same file.";
             return says(line(node), format!("This leads out of the picture: \"{to}\". {what}"));
+        }
+        // Also seen below, but usvg takes a second to read a list of thousands.
+        let styles = node.attributes().filter(|a| a.name() == "style").map(|a| a.value()).chain(node.text());
+        if node.attribute("filter").is_some_and(|f| f.trim() != "none") || styles.into_iter().any(filters) {
+            return says(line(node), FILTER.into());
         }
         let numbers = node.attributes().filter(|a| a.namespace().is_none() && !["id", "class"].contains(&a.name()));
         if let Some(number) = numbers.map(|a| a.value()).chain(node.text()).find_map(huge) {
@@ -102,21 +131,124 @@ pub fn check(svg: &[u8], css: &str, fonts: &FontdbResolver, colours: &[&str]) ->
         let says = format!("The map cannot draw this picture: {why}. Save it again as \"Plain SVG\".");
         Err(Mistake { line: 1, says })
     };
-    let weight = match weigh(&document) {
+    let weight = match weigh(&document).and_then(|weight| Ok(weight + price(&document)?)) {
         Ok(weight) if weight <= PICTURE => weight,
         Ok(_) => return draws("too many shapes".into()),
         Err(why) => return draws(why),
     };
     match parse(svg, css, fonts) {
+        Ok(tree) if !is_square(&tree) => {
+            says(1, format!("The picture is more than {LONG} times as long as wide. Draw it on a square."))
+        }
+        Ok(tree) if has_filter(tree.root()) => {
+            says(1, FILTER.into())
+        }
         Ok(tree) if !is_near(&tree) => {
             says(1, "A shape or a line of this picture is much larger than the picture. Make it smaller.".into())
+        }
+        Ok(tree) if points(&tree) > POINTS => {
+            says(1, format!("The paths of this picture have more than {POINTS} points. Make them simpler."))
         }
         Ok(tree) if dashes(&tree) > DASHES => {
             says(1, format!("The dashed lines of this picture have more than {DASHES} dashes. Make them longer."))
         }
+        Ok(tree) if painted(tree.root(), &tree, LAYERS) > PAINTED => says(
+            1,
+            "This picture has too many large shapes over each other, or too many groups that are see-through. Use fewer.".into(),
+        ),
         Ok(_) => Ok(weight),
         Err(why) => draws(why),
     }
+}
+
+/// What usvg copies besides the shapes themselves, by the weight of that: the style rules for each shape, and what is in a mask or a
+/// clip for each shape that has one. Those inside each other would multiply, so there can be none.
+fn price(document: &Document) -> Result<usize, String> {
+    let masks = |node: &Node| ["mask", "clipPath"].contains(&node.tag_name().name());
+    let names = |text: &str| {
+        let text = text.to_ascii_lowercase();
+        text.contains("mask") || text.contains("clip")
+    };
+    let has_one = |node: &Node| {
+        ["mask", "clip-path"].iter().any(|name| node.attribute(*name).is_some_and(|to| to.trim() != "none"))
+            || node.attribute("style").is_some_and(names)
+    };
+    let (mut elements, mut users, mut copied, mut arcs) = (0, 0, 0, 0);
+    let mut nested = false;
+    expand(document, |node, inside| {
+        elements += 1;
+        users += usize::from(has_one(&node));
+        nested |= inside && (masks(&node) || has_one(&node)) || masks(&node) && has_one(&node);
+        copied += if inside || masks(&node) { own_weight(&node) } else { 0 };
+        for part in svgtypes::PathParser::from(node.attribute("d").unwrap_or_default()).map_while(Result::ok) {
+            if let svgtypes::PathSegment::EllipticalArc { rx, ry, .. } = part {
+                let (short, long) = (rx.abs().min(ry.abs()), rx.abs().max(ry.abs()));
+                // With one that is nothing it is a line.
+                arcs += if short > 0.0 && long > short * NARROW { PICTURE } else { 256 };
+            }
+        }
+    })?;
+    if nested {
+        return Err("a mask or a clip lies in another one".into());
+    }
+    let style = |n: &Node| n.tag_name().name() == "style";
+    let rules: Vec<_> = document.descendants().filter(style).filter_map(|n| n.text()).collect();
+    let by_rule = rules.iter().any(|rule| names(rule));
+    let all = document.descendants().filter(masks).count();
+    if by_rule && all > MASKS_BY_RULE {
+        return Err(format!("more than {MASKS_BY_RULE} masks or clips with style rules"));
+    }
+    // By a rule one can lie in the other after all.
+    let copies = if by_rule { elements * (1 + copied / 256) } else { users };
+    let rules = rules.iter().map(|rule| rule.len()).sum::<usize>();
+    Ok(copied.saturating_mul(copies).saturating_add(elements.saturating_mul(rules) / 4).saturating_add(arcs))
+}
+
+/// Whether a style has a filter.
+fn filters(style: &str) -> bool {
+    let style = style.to_ascii_lowercase();
+    let after = style.match_indices("filter").map(|(at, name)| style[at + name.len()..].trim_start());
+    after.filter_map(|rest| rest.strip_prefix(':')).any(|value| !value.trim_start().starts_with("none"))
+}
+
+fn is_square(tree: &Tree) -> bool {
+    let (w, h) = (tree.size().width(), tree.size().height());
+    w.min(h) >= 0.1 && w.max(h) <= w.min(h) * LONG
+}
+
+fn has_filter(group: &Group) -> bool {
+    group.children().iter().any(|node| match node {
+        Drawn::Group(group) => !group.filters().is_empty() || has_filter(group),
+        _ => false,
+    })
+}
+
+/// How often the whole picture is painted over, about. More than all with too many layers in each other.
+fn painted(group: &Group, tree: &Tree, layers: usize) -> f32 {
+    let all = tree.size().width() * tree.size().height();
+    let one = |node: &Drawn| match node {
+        Drawn::Group(group) => {
+            let under = [group.clip_path().map(|c| c.root()), group.mask().map(|m| m.root())];
+            if !group.should_isolate() {
+                return painted(group, tree, layers);
+            }
+            let Some(layers) = layers.checked_sub(1) else { return f32::INFINITY };
+            // A layer is laid over the rest, and so are a mask and a clip.
+            let under = under.into_iter().flatten().map(|under| 1.0 + painted(under, tree, layers)).sum::<f32>();
+            1.0 + under + painted(group, tree, layers)
+        }
+        Drawn::Path(path) => {
+            let Some(shape) = path.abs_stroke_bounding_box() else { return 0.0 };
+            let side = |from: f32, to: f32, most: f32| (to.min(most) - from.max(0.0)).max(0.0);
+            let (w, h) = (tree.size().width(), tree.size().height());
+            let area = side(shape.left(), shape.right(), w) * side(shape.top(), shape.bottom(), h);
+            let times = u8::from(path.fill().is_some()) + u8::from(path.stroke().is_some());
+            area / all * f32::from(times)
+        }
+        Drawn::Text(text) => painted(text.flattened(), tree, layers),
+        Drawn::Image(_) => 0.0,
+    };
+    group.children().iter().map(one).sum()
 }
 
 /// What a link leads to, unless that is in the picture itself.
@@ -190,6 +322,11 @@ fn is_near(tree: &Tree) -> bool {
         && tree.masks().iter().all(|mask| all(mask.root(), far))
 }
 
+fn points(tree: &Tree) -> usize {
+    let clips = tree.clip_paths().iter().map(|clip| crate::font::points(clip.root())).sum::<usize>();
+    crate::font::points(tree.root()) + clips + tree.masks().iter().map(|m| crate::font::points(m.root())).sum::<usize>()
+}
+
 /// How many dashes all lines have, or a few more.
 fn dashes(tree: &Tree) -> f32 {
     fn of(group: &Group) -> f32 {
@@ -257,9 +394,9 @@ pub fn shows(svg: &[u8], css: &str, fonts: &FontdbResolver) -> Result<bool, Stri
     Ok(seen >= (SIZE * SIZE / 20) as usize)
 }
 
-/// Roughly the memory of the document in bytes once every <use> is replaced by what it shows. A few hundred bytes of nested
-/// ones are enough for millions of shapes, and running out of memory would end the game.
-fn weigh(document: &Document) -> Result<usize, String> {
+/// Goes through the document as it is once every <use> is replaced by what it shows. `inside`: in a mask or a clip. A few hundred
+/// bytes of nested ones are enough for millions of shapes, and running out of memory would end the game, so it stops at a weight.
+fn expand<'a>(document: &'a Document<'a>, mut each: impl FnMut(Node<'a, 'a>, bool)) -> Result<usize, String> {
     // Of two elements with the same id usvg takes the first, and of two hrefs the one without a namespace.
     let mut ids = HashMap::new();
     for node in document.descendants() {
@@ -267,28 +404,44 @@ fn weigh(document: &Document) -> Result<usize, String> {
             ids.entry(id).or_insert(node);
         }
     }
-    let (mut weight, mut style) = (0, 0);
-    let mut left = vec![document.root_element()];
-    while let Some(node) = left.pop() {
-        weight += 256 + node.attributes().map(|a| a.value().len()).sum::<usize>();
+    let mut weight = 0;
+    let mut left = vec![(document.root_element(), false)];
+    while let Some((node, inside)) = left.pop() {
+        weight += own_weight(&node);
         // Also ends a <use> that shows itself.
         if weight > WEIGHT {
             return Err("too many shapes".into());
         }
-        left.extend(node.children().filter(|c| c.is_element()));
-        match node.tag_name().name() {
-            "use" => {
-                // `attribute("href")` would take the first of any namespace.
-                let href = |space| node.attributes().find(|a| a.name() == "href" && a.namespace() == space);
-                let target = href(None).or_else(|| href(Some(XLINK))).and_then(|a| a.value().strip_prefix('#'));
-                left.extend(target.and_then(|id| ids.get(id)));
-            }
-            "style" => style += node.text().map_or(0, str::len),
-            // A marker is drawn once per point of a path, the others make pictures of their own as large as they like. Nothing
-            // here counts either, and no map has any.
-            name @ ("marker" | "pattern" | "filter") => return Err(format!("a {name}")),
-            _ => {}
+        each(node, inside);
+        let name = node.tag_name().name();
+        let inside = inside || ["mask", "clipPath"].contains(&name);
+        left.extend(node.children().filter(|c| c.is_element()).map(|c| (c, inside)));
+        if name == "use" {
+            // `attribute("href")` would take the first of any namespace. A space before the # is no harm to usvg.
+            let href = |space| node.attributes().find(|a| a.name() == "href" && a.namespace() == space);
+            let target = href(None).or_else(|| href(Some(XLINK))).and_then(|a| a.value().trim().strip_prefix('#'));
+            left.extend(target.and_then(|id| ids.get(id)).map(|target| (*target, inside)));
         }
+    }
+    Ok(weight)
+}
+
+fn own_weight(node: &Node) -> usize {
+    256 + node.attributes().map(|a| a.value().len()).sum::<usize>()
+}
+
+/// Roughly the memory of the document in bytes.
+fn weigh(document: &Document) -> Result<usize, String> {
+    let (mut style, mut other) = (0, None);
+    let weight = expand(document, |node, _| match node.tag_name().name() {
+        "style" => style += node.text().map_or(0, str::len),
+        // A marker is drawn once per point of a path, the others make pictures of their own as large as they like. Nothing here
+        // counts either, and no map has any.
+        name @ ("marker" | "pattern" | "filter") => other = Some(format!("a {name}")),
+        _ => {}
+    })?;
+    if let Some(other) = other {
+        return Err(other);
     }
     if style > STYLE { Err("too many style rules".into()) } else { Ok(weight) }
 }
@@ -392,15 +545,81 @@ mod tests {
         }
     }
 
+    /// Pictures that somebody made to stop the map for minutes, or to take all of the memory.
+    #[test]
+    fn what_was_made_to_do_harm_is_refused_at_once() {
+        let rect = "<rect width='64' height='64'/>";
+        let many = |piece: &str, times: usize| piece.repeat(times);
+        let shapes = |n: usize, of: &str| format!("<rect width='64' height='64' {of}/>").repeat(n);
+        // Each shape of a mask has the next mask.
+        let chain = |kind: &str, name: &str| {
+            let one = |n: usize| {
+                let users = shapes(4, &format!("{name}='url(#m{})'", n + 1));
+                format!("<{kind} id='m{n}'>{users}</{kind}>")
+            };
+            (0..15).map(one).collect::<String>() + &shapes(1, &format!("{name}='url(#m0)'"))
+        };
+        let spaces: String = (0..30_000).map(|n| format!("xmlns:a{n}='{n}' ")).collect();
+        let stops = many("<stop/>", STOPS + 1);
+        let mut links = "<rect id='u0' width='9' height='9'/>".to_string();
+        for n in 1..5 {
+            links += &format!("<g id='u{n}'>{}</g>", format!("<use href=' #u{}'/>", n - 1).repeat(30));
+        }
+        let start = std::time::Instant::now();
+        for (body, why) in [
+            (chain("mask", "mask"), "lies in another one"),
+            (chain("clipPath", "clip-path"), "lies in another one"),
+            (format!("<mask id='m'>{}</mask>{}", many(rect, 900), shapes(900, "mask='url(#m)'")), "too many shapes"),
+            (format!("<style>rect{{mask:url(#m)}}</style>{}", many("<mask id='m'/>", 3)), "with style rules"),
+            (links, "too many shapes"),
+            (shapes(1, &format!("filter='{}'", many("blur(9) ", 100_000))), "cannot draw blur"),
+            (shapes(1, &format!("style='Filter : {}'", many("blur(9) ", 100_000))), "cannot draw blur"),
+            (format!("<style>* {{ filter: blur(9) }}</style>{rect}"), "cannot draw blur"),
+            (
+                format!("<style>*{{stroke-dasharray:{}}}</style>{}", many("1 ", 30_000), shapes(900, "")),
+                "too many shapes",
+            ),
+            (format!("<style>*{{font-family:{}}}</style>{}", many("a", 60_000), shapes(900, "")), "too many shapes"),
+            (format!("<linearGradient id='g'>{stops}</linearGradient>"), "64 colours"),
+            (format!("<g {spaces}/>"), "too complicated"),
+            (many("<!-- -->", 200_000), "too complicated"),
+            (format!("<path d='M0 0{}'/>", many("a2e-5 9e4 0 1 1 9 0", 20)), "too many shapes"),
+            (format!("<path stroke='red' d='M0 0{}'/>", many("V64h.001V0h.001", 9000)), "more than 10000 points"),
+            (many(rect, 100), "large shapes over each other"),
+            (format!("{}{rect}{rect}{}", many("<g opacity='.9'>", 5), many("</g>", 5)), "see-through"),
+        ] {
+            let told = checked(&body).expect_err(why);
+            assert!(told.contains(why), "{why}: {told}");
+        }
+        let taken = start.elapsed().as_secs_f32();
+        assert!(taken < if cfg!(debug_assertions) { 20.0 } else { 1.0 }, "{taken} s");
+        for size in ["width='1' height='1000'", "width='.001' height='.001'"] {
+            let svg = format!("<svg xmlns='http://www.w3.org/2000/svg' {size}><path d='M0 0h9v9z'/></svg>");
+            assert!(check(svg.as_bytes(), "", &FontdbResolver::default(), &[]).is_err(), "{size}");
+        }
+        // What drawing programs write all the time.
+        for body in [
+            "<g style='filter:none;mask:none' mask='none'/>".to_string() + rect,
+            format!("<clipPath id='c'>{rect}</clipPath><g clip-path='url(#c)'>{rect}</g>"),
+            format!("<clipPath id='c'>{rect}</clipPath><style>.a{{clip-path:url(#c)}}</style><g class='a'>{rect}</g>"),
+        ] {
+            assert!(checked(&body).is_ok(), "{body}: {:?}", checked(&body));
+        }
+    }
+
     #[test]
     fn a_picture_that_takes_too_long_or_too_much_is_refused() {
         let clips = |n: usize| {
-            let one =
-                |n: usize| format!("<clipPath id='c{n}' clip-path='url(#c{})'><path d='M0 0h9v9z'/></clipPath>", n + 1);
-            (0..n).map(one).collect::<String>() + "<path clip-path='url(#c0)' d='M0 0h9v9z'/>"
+            let one = |n: usize| format!("<clipPath id='c{n}'><path d='M0 0h9v9z'/></clipPath>");
+            let users: String = (0..n).map(|n| format!("<path clip-path='url(#c{n})' d='M0 0h9v9z'/>")).collect();
+            (0..n).map(one).collect::<String>() + &users
         };
-        assert!(checked(&clips(MASKS)).is_ok());
+        assert!(checked(&clips(MASKS)).is_ok(), "{:?}", checked(&clips(MASKS)));
         assert!(checked(&clips(MASKS + 1)).unwrap_err().contains("more than 16 masks and clips"));
+        // One inside the other is drawn again for each user: sixteen of them never end.
+        let nested = "<clipPath id='a' clip-path='url(#b)'><path d='M0 0h9v9z'/></clipPath>\
+                      <clipPath id='b'><path d='M0 0h9v9z'/></clipPath><path clip-path='url(#a)' d='M0 0h9v9z'/>";
+        assert!(checked(nested).is_err());
         let shapes = |n: usize| format!("<rect id='r'/>{}", "<use href='#r'/>".repeat(n));
         assert!(checked(&shapes(1500)).is_ok());
         assert!(checked(&shapes(3000)).unwrap_err().contains("too many shapes"));
@@ -408,8 +627,8 @@ mod tests {
         assert!(checked(&line("1 1")).is_ok());
         assert!(checked(&line("0.1 0.09")).unwrap_err().contains("10000 dashes"));
         for far in [
-            "<path d='M0 0H9e5V9z'/>",
-            "<path stroke='#fff' stroke-width='999999' d='M0 0H9'/>",
+            "<path d='M0 0H9e4V9z'/>",
+            "<path stroke='#fff' stroke-width='99999' d='M0 0H9'/>",
             "<rect x='-900' width='9' height='9'/>",
         ] {
             assert!(checked(far).unwrap_err().contains("much larger"), "{far}");

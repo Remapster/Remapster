@@ -1,6 +1,6 @@
 //! Icons, text, the mask and the frame.
 use crate::{
-    guarded,
+    font, guarded,
     look::{Icons, Look},
     marker, svg,
 };
@@ -13,6 +13,8 @@ use std::collections::HashMap;
 
 /// The largest side of a picture. Old graphics cards take no more than this without asking.
 const SIDE: u32 = 2048;
+/// The points of all letters of a line.
+const POINTS: usize = 40_000;
 
 /// Also the names of the pictures that there are none of.
 pub fn draw(request: &ArtRequest, Look { icons, fonts, .. }: &Look) -> (Done, Vec<String>) {
@@ -184,6 +186,9 @@ fn line(text: &str, size: f32, style: &str, css: &str, fonts: &FontdbResolver) -
         let advance = with.zip(without).ok_or("no font")?;
         return Ok((Place { advance: advance.0 - advance.1, ..Default::default() }, Pixels::default()));
     };
+    if advance > SIDE as f32 || font::points(tree.root()) > POINTS {
+        return Err("its letters are too large".into());
+    }
     // With outlines and glow.
     let ink = tree.root().abs_layer_bounding_box().ok_or("nothing to see")?;
     let (left, top) = (ink.left().floor(), ink.top().floor());

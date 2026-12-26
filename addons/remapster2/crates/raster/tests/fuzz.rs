@@ -118,6 +118,12 @@ const PIECES: &[&str] = &[
     r#"<style>@import "x"; * { fill: url(x) }</style>"#,
     r#"<svg viewBox="0 0 0 0"><rect width="100%" height="100%"/></svg>"#,
     "<!DOCTYPE svg [<!ENTITY a \"aaaaaaaaaa\"><!ENTITY b \"&a;&a;&a;&a;&a;&a;&a;&a;&a;\"><!ENTITY c \"&b;&b;&b;&b;&b;&b;&b;&b;\">]>&c;&c;",
+    r##"<mask id="m"><rect width="64" height="64"/></mask><style>* { mask: url(#m) }</style>"##,
+    r##"<clipPath id="k"><path d="M0 0H9V9Z"/></clipPath><g clip-path="url( #k )" opacity=".9"><use href=" #a"/></g>"##,
+    r#"<style>* { stroke-dasharray: 1 1 1 1 1 1 1 1; font-family: aaaaaaaaaaaaaaaaaaaa }</style>"#,
+    r#"<g opacity=".9" transform="scale(1e-5 1e5)">"#,
+    r#"<path stroke="red" stroke-width="9" d="M0 0a.01 9 0 1 1 9 0V64h.001V0h.001V64"/>"#,
+    r##"<linearGradient id="l"><stop/><stop offset="1"/></linearGradient><rect rx="9" fill="url(#l)" stroke="url(#l)" width="64" height="64"/>"##,
     "<![CDATA[",
     "<!--",
 ];
