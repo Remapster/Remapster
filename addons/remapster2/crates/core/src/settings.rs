@@ -36,6 +36,8 @@ pub struct Settings {
     /// The old paper behind the maps.
     pub paper: Option<bool>,
     pub tracking_continuity: Option<bool>,
+    /// The game's own compass.
+    pub hides_compass: Option<bool>,
     /// Of the minimap and of the full map, as `ViewKind` counts them.
     pub layers: [Option<Layers>; 2],
     /// The least and the most of the minimap, and in the order of `ZoneKind` where it starts.
@@ -119,6 +121,7 @@ impl Settings {
         over(&mut b.fades, self.fades);
         over(&mut b.paper, self.paper);
         over(&mut b.tracking_continuity, self.tracking_continuity);
+        over(&mut b.hides_compass, self.hides_compass);
         b.faded = self.faded.unwrap_or(b.faded);
         b.open = self.open.unwrap_or(b.open);
         let [minimap, full] = self.layers;
@@ -192,6 +195,7 @@ impl Settings {
         same(&mut self.faded, &b.faded);
         same(&mut self.paper, &b.paper);
         same(&mut self.tracking_continuity, &b.tracking_continuity);
+        same(&mut self.hides_compass, &b.hides_compass);
         same(&mut self.open, &b.open);
         same(&mut self.layers[0], &b.layers.minimap);
         same(&mut self.layers[1], &b.layers.full);
@@ -228,6 +232,7 @@ impl Settings {
             faded: self.faded.or(under.faded),
             paper: self.paper.or(under.paper),
             tracking_continuity: self.tracking_continuity.or(under.tracking_continuity),
+            hides_compass: self.hides_compass.or(under.hides_compass),
             layers: std::array::from_fn(|n| self.layers[n].or(under.layers[n])),
             limits: std::array::from_fn(|n| self.limits[n].or(under.limits[n])),
             zoom: std::array::from_fn(|n| self.zoom[n].or(under.zoom[n])),
@@ -300,6 +305,7 @@ impl Settings {
                 s.value(name, to, some(flag));
             }
         });
+        r.section("game", |s| s.value("hide-compass", &mut self.hides_compass, some(flag)));
         r.section("maps", |s| s.value("paper", &mut self.paper, some(flag)));
         r.section("zoom", |s| {
             for (key, to) in ["min", "max"].into_iter().zip(&mut self.limits) {
@@ -414,6 +420,8 @@ impl Settings {
             }
             section(&mut out, &format!("buttons.\"{of}\""), &mut lines);
         }
+        lines.extend(self.hides_compass.map(|hides| format!("hide-compass = {hides}")));
+        section(&mut out, "game", &mut lines);
         lines.extend(self.paper.map(|paper| format!("paper = {paper}")));
         section(&mut out, "maps", &mut lines);
         let limits = ["min", "max"].into_iter().zip(self.limits);
@@ -501,6 +509,7 @@ mod tests {
             faded: Some(0.25),
             paper: Some(false),
             tracking_continuity: Some(true),
+            hides_compass: Some(true),
             layers: [Some([Layer::Travel, Layer::Party].into_iter().collect()), Some(Layers::default())],
             limits: [None, Some(12.0)],
             zoom: [None, Some(5.656854), Some(0.71), None],
@@ -657,6 +666,7 @@ mod tests {
             ("[shows]\nclock = 3", "true or false"),
             ("[compass]\non = 1", "true or false"),
             ("[compass]\nsize = 300", "size"),
+            ("[game]\nhide-compass = 1", "true or false"),
             ("[compass]\nheight = 300", "a number from 16 to 80"),
             ("[minimap]\nwidth = 300", "width"),
             ("[zoom]\nmin = 5\nmax = 3", "has to be smaller"),

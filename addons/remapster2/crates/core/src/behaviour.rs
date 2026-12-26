@@ -31,6 +31,8 @@ pub struct Behaviour {
     pub paper: bool,
     /// Tracking ends when the dot of the tracked one shows. It changes what is sent to the server.
     pub tracking_continuity: bool,
+    /// The game's own compass is away, with its clock and position. The part for the game does that.
+    pub hides_compass: bool,
 }
 
 impl Default for Behaviour {
@@ -53,6 +55,7 @@ impl Default for Behaviour {
             layers: Shown { minimap: layers, full: layers },
             paper: true,
             tracking_continuity: false,
+            hides_compass: false,
         }
     }
 }

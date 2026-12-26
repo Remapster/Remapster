@@ -40,11 +40,13 @@ const TONE: &str = r##""themes": { "past": { "paper": "#edd08e", "tint": [[0.6, 
 const SHEET: &[u8] = include_bytes!("../../../tests/paper.jpg.zst");
 
 /// Each with what the preview tool gets. What begins with "old" has the tone, and what begins with "test" the look for tests.
-const LOOKS: [(&str, &str); 9] = [
+const LOOKS: [(&str, &str); 11] = [
     ("old-full", "--full --crowd 9"),
     ("paper", "--crowd 9 --mouse 100,100"),
     ("paper-square", "--do shape --do clock --do day --do weather --at 754 --weather 7 --crowd 9"),
     ("paper-settings", "--settings"),
+    ("paper-settings-minimap", "--settings --tab minimap"),
+    ("paper-settings-compass", "--settings --tab compass"),
     ("paper-edit", "--edit"),
     ("paper-full", "--full --crowd 9 --menu 520,330"),
     (

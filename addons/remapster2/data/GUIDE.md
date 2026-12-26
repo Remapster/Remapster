@@ -274,7 +274,7 @@ If your theme does not show in the settings, look at the chat: it says once what
 
 They are in the folder `settings` beside your `themes` on Windower, and in `config/remapster2` on Ashita. An update leaves them alone.
 
-- **Your choices**, one file for each character. `on = false` below `[minimap]` and `on = true` below `[compass]` are the switches of the two. "Use for all characters" in the settings makes them the start for every character that has none of its own. The line `tracking_continuity = true` is "Stop tracking when in sight": tracking ends when the creature is near enough for its own dot, and that dot has a ring until it is gone.
+- **Your choices**, one file for each character. `on = false` below `[minimap]` and `on = true` below `[compass]` are the switches of the two. "Use for all characters" in the settings makes them the start for every character that has none of its own. `hide-compass = true` below `[game]` hides the game's own compass, with its clock and position. The line `tracking_continuity = true` is "Stop tracking when in sight": tracking ends when the creature is near enough for its own dot, and that dot has a ring until it is gone.
 - **Your pins**, in `pins.toml`, the same ones for all characters. `//rmap reset` does not change that file either. To give pins to somebody else, copy their lines into the list in the other file; that also works while the game runs. `pins before.toml` is as your pins were before you first changed one since the map was loaded, in case you delete too much.
 - **Your words**, in `my-words.toml`, if you want other ones or another language. Make that file, and copy the lines that you want to change from `words.toml` in the folder `data`.
 

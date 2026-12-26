@@ -8,7 +8,7 @@ use rm_core::{
     places::Part,
     read::find,
     scan::Heard,
-    state::{Action, Crowd, Group, Kind, Layer, Name, Snapshot, Someone, Time, ViewKind, Weather, World},
+    state::{Action, Crowd, Group, Kind, Layer, Name, Snapshot, Someone, Tab, Time, ViewKind, Weather, World},
     widget::Widget,
     work::{Done, MapId, Wanted},
 };
@@ -30,6 +30,7 @@ const USAGE: &str = "rm-preview PACK ZONE-MAP EAST NORTH HEADING ZOOM WIDTHxHEIG
   --at MINUTE      the game's time of day; the day is Lightsday and the moon nearly full
   --weather N      by the game's numbers, 0 to 19
   --settings       opens the panel of the settings
+  --tab NAME       and shows this part of it: general, minimap or compass
   --edit           begins the edit mode
   --do ACTION      shape, fade, paper, larger, smaller, themes, compass, minimap, by-height, by-distance, wider, narrower,
                    higher, lower, or the name of a part to switch
@@ -94,6 +95,12 @@ fn run() -> Result<(), String> {
             "--at" => time = Time::new(all.next().ok_or(USAGE)?.parse().map_err(|_| USAGE)?, 6, 20),
             "--weather" => weather = Weather::new(all.next().ok_or(USAGE)?.parse().map_err(|_| USAGE)?),
             "--settings" => last.push(Action::Settings),
+            "--tab" => last.push(Action::Tab(match all.next().ok_or(USAGE)?.as_str() {
+                "general" => Tab::General,
+                "minimap" => Tab::Minimap,
+                "compass" => Tab::Compass,
+                _ => return Err(USAGE.into()),
+            })),
             "--edit" => last.push(Action::Edit),
             "--do" => then.push(match all.next().ok_or(USAGE)?.as_str() {
                 "shape" => Action::ToggleShape,

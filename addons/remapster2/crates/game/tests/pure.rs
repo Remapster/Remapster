@@ -4,7 +4,11 @@
 mod command;
 #[path = "../src/error_text.rs"]
 mod error_text;
+#[path = "../src/hide_compass.rs"]
+mod hide_compass;
 #[path = "../src/people.rs"]
 mod people;
+#[path = "../src/search.rs"]
+mod search;
 #[path = "../src/view.rs"]
 mod view;

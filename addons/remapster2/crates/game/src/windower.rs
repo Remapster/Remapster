@@ -129,12 +129,13 @@ unsafe extern "C" fn start(l: State) -> c_int {
                 return true;
             }
         };
+        // Before anything can draw, which is on another thread here.
+        addon::look_for_people();
         // SAFETY: the game's own pointer to its device, which it keeps until it closes.
         match unsafe { hooks::install(d, hooks::Set::All) } {
             Ok(()) => addon::start(),
             Err(why) => report::cannot(Line::Launcher, why),
         }
-        addon::look_for_people();
         true
     });
     // SAFETY: Lua's own state.

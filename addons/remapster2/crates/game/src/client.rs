@@ -1,24 +1,19 @@
 //! What the game itself has to tell us: its Direct3D device (for Windower), the map at a position, and where its characters and
 //! the player's target are. All are found by signatures in its code, the same ones for both launchers. Each must lead to exactly
 //! one place: after an update of the game a guess could be anything.
-use crate::{d3d8::Raw, people::PLACES, win};
+use crate::{
+    d3d8::Raw,
+    hide_compass::find_compass,
+    people::PLACES,
+    search::{find, number},
+    win,
+};
 use rm_core::state::{Time, Weather};
 use std::{ffi::c_void, mem::transmute, sync::OnceLock};
 
 /// The game's code: where it starts, and a copy to search. `None` while the game is not loaded.
 fn code() -> Option<(usize, Vec<u8>)> {
     win::code(c"FFXiMain.dll")
-}
-
-/// Every place where the code matches; `??` is any byte.
-fn find(code: &[u8], signature: &str) -> Vec<usize> {
-    let signature: Vec<Option<u8>> = signature.split(' ').map(|b| u8::from_str_radix(b, 16).ok()).collect();
-    let same = |w: &[u8]| w.iter().zip(&signature).all(|(b, s)| s.is_none_or(|s| s == *b));
-    code.windows(signature.len()).enumerate().filter(|(_, w)| same(w)).map(|(i, _)| i).collect()
-}
-
-fn number(code: &[u8], at: usize) -> Option<usize> {
-    Some(u32::from_le_bytes(code.get(at..at + 4)?.try_into().ok()?) as usize)
 }
 
 /// Where the jump or call goes whose distance is at `at`.
@@ -70,6 +65,8 @@ struct Found {
     /// The address of the list of maps, and of the global that `in_mog_house` reads.
     widescan: Option<(usize, usize)>,
     names: Option<Names>,
+    /// See `hide_compass`.
+    compass: Option<usize>,
 }
 static FOUND: OnceLock<Found> = OnceLock::new();
 
@@ -85,6 +82,7 @@ fn found() -> Option<&'static Found> {
             event: find_event(&code),
             widescan: find_listed(&code).zip(find_mog_house(&code)),
             names: find_names(&code),
+            compass: find_compass(&code),
         });
     }
     FOUND.get()
@@ -347,4 +345,9 @@ fn find_people(code: &[u8]) -> Option<People> {
 /// Where the characters are, once `knows_people` has said that it knows.
 pub fn people() -> Option<People> {
     FOUND.get()?.people
+}
+
+/// The address of the global with a pointer to the game's compass, if this version of the game has it where we know it.
+pub fn compass() -> Option<usize> {
+    FOUND.get()?.compass
 }

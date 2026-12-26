@@ -155,6 +155,17 @@ pub fn note_heard(heard: &Heard) {
     }
 }
 
+/// Whether the core knows that the game's compass can be hidden.
+#[unsafe(no_mangle)]
+pub extern "system" fn standin_can_hide() -> u32 {
+    CAN_HIDE.load(SeqCst)
+}
+static CAN_HIDE: AtomicU32 = AtomicU32::new(0);
+
+pub fn note_can_hide(can: bool) {
+    CAN_HIDE.store(can.into(), SeqCst);
+}
+
 /// How many seconds before the last start somebody scanned, or -1.
 #[unsafe(no_mangle)]
 pub extern "system" fn standin_scanned() -> f32 {

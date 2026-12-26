@@ -145,6 +145,7 @@ pub enum Icon {
     RowHigh,
     RowByHeight,
     RowByDistance,
+    RowHideCompass,
     /// The compass itself, stretched, and the mark where the camera looks.
     Compass,
     CompassNotch,
@@ -193,7 +194,7 @@ fn around(s: &Theme) -> f32 {
 
 impl Icon {
     /// The file, the size and who needs it.
-    const ALL: [(Self, &str, Size, &[Widget]); 116] = [
+    const ALL: [(Self, &str, Size, &[Widget]); 117] = [
         (Self::ZoomIn, "zoom-in", |s| s.sizes.buttons, M),
         (Self::ZoomOut, "zoom-out", |s| s.sizes.buttons, M),
         (Self::Lock, "lock", |s| s.sizes.buttons, M),
@@ -292,6 +293,7 @@ impl Icon {
         (Self::RowHigh, "height", |s| s.menu.icons, F),
         (Self::RowByHeight, "by-height", |s| s.menu.icons, F),
         (Self::RowByDistance, "by-distance", |s| s.menu.icons, F),
+        (Self::RowHideCompass, "row-hide-compass", |s| s.menu.icons, F),
         (Self::Compass, "compass", |s| s.place.height, C),
         (Self::CompassNotch, "compass-notch", |s| s.bar.notch, C),
         (Self::CompassEnd, "compass-end", |s| s.bar.arrow, C),

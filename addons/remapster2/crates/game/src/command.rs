@@ -18,9 +18,10 @@ pub enum Command {
     Help,
 }
 
-pub const HELP: [&str; 7] = [
+pub const HELP: [&str; 8] = [
     "rmap: settings, edit, full, close, pin, center, back, in, out, rotate, lock, paper, show, hide, top, under, stats, version",
     "rmap compass, rmap minimap: shows it or not",
+    "rmap hidecompass: hides the game's own compass with its clock and position, or gives it back",
     "rmap theme: which themes there are; theme NAME: that one for all; theme minimap NAME, also fullmap or compass: only for that",
     "rmap theme zip NAME: makes a zip to share of a theme package; GUIDE.md in the folder data says how to make one",
     "rmap reset: undoes what you changed; reset all: also what counts for all characters",
@@ -51,6 +52,7 @@ pub fn parse(line: &str) -> Command {
         ("lock", "") => Command::Act(Action::ToggleLock),
         ("paper", "") => Command::Act(Action::TogglePaper),
         ("compass", "") => Command::Act(Action::ToggleWidget(Widget::Compass)),
+        ("hidecompass", "") => Command::Act(Action::ToggleHideCompass),
         ("minimap", "") => Command::Act(Action::ToggleWidget(Widget::Minimap)),
         ("top", "") => Command::Act(Action::OnTop(true)),
         ("under", "") => Command::Act(Action::OnTop(false)),
@@ -108,6 +110,7 @@ mod tests {
         assert_eq!(parse("escape"), Command::Act(Action::Escape));
         assert_eq!(parse("Pad  7"), Command::Pad(7));
         assert_eq!(parse("Compass"), Command::Act(Action::ToggleWidget(Widget::Compass)));
+        assert_eq!(parse("HideCompass"), Command::Act(Action::ToggleHideCompass));
         assert_eq!(parse("minimap"), Command::Act(Action::ToggleWidget(Widget::Minimap)));
         assert_eq!((parse("stats"), parse("version")), (Command::Stats, Command::Version));
         assert_eq!((parse("reset"), parse("RESET All")), (Command::Act(Action::Reset), Command::Act(Action::ResetAll)));
@@ -117,6 +120,7 @@ mod tests {
             "reset me",
             "edit on",
             "compass on",
+            "hidecompass on",
             "full map",
             "pad",
             "pad x",

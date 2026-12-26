@@ -107,6 +107,10 @@ pub struct Core {
     names_of_themes: PerWidget<String>,
     /// Something for the player to read.
     says: Option<String>,
+    /// The game's own compass is not one that can be hidden.
+    cannot_hide: bool,
+    /// Chat has said that the game's clock goes with it.
+    told_of_clock: bool,
     /// The pack that somebody last chose for everything.
     last: Option<Choice>,
     /// A package that somebody wants as a zip, see `Wanted`.
@@ -373,6 +377,46 @@ impl Core {
         }
     }
 
+    /// Off always goes, so that a player can try it again.
+    fn toggle_hide_compass(&mut self) {
+        if self.cannot_hide && !self.behaviour.hides_compass {
+            self.says = Some(
+                "The map cannot hide the game's compass: it does not know this version of the game, or another addon has changed \
+                 it."
+                    .into(),
+            );
+            return;
+        }
+        self.change(|own, now| own.hides_compass = Some(!now.behaviour.hides_compass));
+        let (minimap, theme) = (self.behaviour.minimap, &self.themes[Widget::Minimap]);
+        let off = |part: Part| theme.buttons[part as usize].is_some() && theme.spot(part).is_none();
+        let seen = minimap && theme.spot(Part::Clock).is_some();
+        if self.behaviour.hides_compass && !seen && !std::mem::replace(&mut self.told_of_clock, true) {
+            // Only what is off: a switch that is on already would go off.
+            let switches = [
+                (!minimap, "\"Minimap\" on the page \"General\""),
+                (off(Part::Clock), "\"Clock\" on the page \"Minimap\""),
+                (off(Part::Position), "\"Position\" on the page \"Minimap\""),
+            ];
+            let switches: Vec<_> = switches.into_iter().filter(|s| s.0).map(|s| s.1).collect();
+            let mut says = String::from("The game's clock and position are hidden with its compass.");
+            if !switches.is_empty() {
+                says += &format!(" To see ours, turn on in the settings: {}.", switches.join(", "));
+            }
+            self.says = Some(says);
+        }
+    }
+
+    /// Whether the game's own compass has to be away. Not while the settings of the character are not known.
+    pub fn hides_compass(&self) -> bool {
+        self.known() && self.behaviour.hides_compass
+    }
+
+    /// Whether there is a compass that can be hidden, as we know it.
+    pub fn can_hide_compass(&mut self, can: bool) {
+        self.cannot_hide = !can;
+    }
+
     fn keep(&mut self, resets: u32) {
         self.keep = Arc::new(Keep {
             version: self.keep.version + 1,
@@ -435,6 +479,7 @@ impl Core {
                 // With the setting off a click would not take it away.
                 self.dots.unring();
             }
+            Action::ToggleHideCompass => self.toggle_hide_compass(),
             Action::ToggleWidget(widget) => {
                 self.change(|own, now| {
                     let b = now.behaviour;
@@ -503,6 +548,7 @@ impl Core {
                 (self.panel, self.panel_free) = (open.then(Panel::default), false);
                 (self.edit, self.pins.window) = (None, None);
             }
+            Action::Tab(tab) => self.panel.iter_mut().for_each(|panel| panel.tab = tab),
             Action::Edit => {
                 let begins = self.edit.is_none() && self.can_show() && self.known() && self.any_stays();
                 if !self.any_stays() {
@@ -1153,7 +1199,7 @@ impl Core {
         let minimap = &self.themes[Widget::Minimap];
         let place = &self.themes[Widget::Compass].place;
         let compass = [place.width, place.height];
-        let what = panel::Now { behaviour: &self.behaviour, minimap, compass, names, one };
+        let what = panel::Now { behaviour: &self.behaviour, minimap, compass, names, one, can_hide: !self.cannot_hide };
         let sheet = &self.sheets[Widget::Fullmap];
         let (Some(panel), Some(layout), Some(sheet)) = (&mut self.panel, &self.layout, sheet) else { return };
         let mut p = Pictures { list, clip: layout.screen, sheet };
