@@ -427,10 +427,14 @@ impl Board {
         (self.placed, self.placing) = (Some(stamp), None);
     }
 
-    /// The pictures of the symbols that can be chosen, for the window. `None` for one that is not there yet.
+    /// The pictures of the symbols that can be chosen, for the window: in the colour of its pin, or in another until that is there.
     pub fn symbols(&self) -> Option<(&Sheet, impl Fn(Symbol) -> Option<usize>)> {
         let (sheet, keys) = self.there.as_ref()?;
-        let find = |symbol| keys.looks.iter().position(|look| look.symbol == symbol && look.number == 0);
+        let colour = self.window.as_ref().and_then(|w| self.get(w.pin)).map(|pin| pin.look.colour);
+        let find = move |symbol| {
+            let exact = colour.and_then(|colour| keys.look(&Look { symbol, colour, number: 0 }));
+            exact.or_else(|| keys.looks.iter().position(|look| look.symbol == symbol && look.number == 0))
+        };
         Some((sheet, find))
     }
 
@@ -550,6 +554,10 @@ mod tests {
         board.edit(board.all[1].number);
         // Both pins, all symbols in blue, and two letters.
         assert_eq!(ask(&mut board, MAP, true), (3, 2 + 15 + 2));
+        // The window has them in the colour of its pin, also a circle, which another pin has in red.
+        board.there = Some((Sheet { tex: Tex::Pins, size: [1.0; 2], places: Vec::new() }, board.asked.clone()));
+        let found = Symbol::ALL.map(|(_, symbol)| board.symbols().unwrap().1(symbol).map(|n| board.asked.looks[n]));
+        assert_eq!(found, Symbol::ALL.map(|(_, symbol)| Some(Look { symbol, colour: PinColour::Blue, number: 0 })));
         board.draw_again(true);
         assert_eq!(ask(&mut board, MAP, true).0, 4);
     }
