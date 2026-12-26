@@ -10,7 +10,9 @@ use crate::{
     command::{self, Command},
     crowd::Table,
     d3d8::Device,
-    guard, hooks, keys,
+    guard,
+    hide_compass::{Game, Hider, WRITES},
+    hooks, keys,
     parts::{Core, Folders},
     people::{self, Watcher},
     present::{Fail, Part, Renderer},
@@ -54,6 +56,10 @@ const NOWHERE: u64 = u64::MAX;
 static PAD_BACK: AtomicU8 = AtomicU8::new(0);
 /// Somebody asked for the list of characters, from this one on; 0 for nobody.
 static WHO: AtomicUsize = AtomicUsize::new(0);
+/// When the launcher's side was here last, by `win::milliseconds`.
+static HEARD: AtomicU32 = AtomicU32::new(0);
+/// If it does not come for so long, the addon was stopped without a word. It comes with every frame, also while the game loads.
+const SILENT: u32 = 3000;
 static LAUNCHER: Mutex<Option<Launcher>> = Mutex::new(None);
 static DRAWING: Mutex<Option<Drawing>> = Mutex::new(None);
 
@@ -221,6 +227,7 @@ pub fn look_for_people() {
 
 /// The game's state, once per frame of the launcher.
 pub fn state(snapshot: Snapshot) {
+    HEARD.store(win::milliseconds(), Relaxed);
     ZONE.store(snapshot.zone.into(), Relaxed);
     let mut launcher = own(&LAUNCHER);
     let Some(l) = launcher.as_deref_mut().and_then(Option::as_mut) else { return };
@@ -377,6 +384,7 @@ pub fn command(line: &str) {
         Command::Stats => {
             stats::report().into_iter().for_each(|line| Line::Launcher.say(line));
             Line::Launcher.say(format!("Resets are seen on {} device(s).", hooks::watched()));
+            Line::Launcher.say(format!("This addon has set the place of the game's compass {} time(s).", WRITES.load(Relaxed)));
             let win::Memory { used, largest_free, handles } = win::memory();
             let [used, free] = [used, largest_free].map(|n| n >> 20);
             Line::Launcher.say(format!(
@@ -550,6 +558,9 @@ struct Drawing {
     drawn: bool,
     /// But for what belongs over everything the game draws.
     rest: bool,
+    /// `hider` had its turn in this frame.
+    hid: bool,
+    hider: Hider,
     time: Duration,
     uploads: bool,
 }
@@ -564,6 +575,8 @@ impl Default for Drawing {
             looked: false,
             drawn: false,
             rest: false,
+            hid: false,
+            hider: Hider::default(),
             time: Duration::ZERO,
             uploads: false,
         }
@@ -582,6 +595,7 @@ pub enum Place {
 pub fn draw(d: Device, place: Place) {
     let mut drawing = own(&DRAWING);
     let Some(s) = drawing.as_deref_mut().and_then(Option::as_mut) else { return };
+    s.hide_compass();
     let Some(session) = s.session.as_deref_mut().filter(|x| is_live(x.number)) else { return };
     if s.drawn {
         if place == Place::EndOfScene && std::mem::take(&mut s.rest) && !s.lost {
@@ -629,6 +643,7 @@ pub fn present(d: Device) {
     keys::tidy();
     let mut drawing = own(&DRAWING);
     let Some(s) = drawing.as_deref_mut().and_then(Option::as_mut) else { return };
+    s.hide_compass();
     let start = Instant::now();
     if s.session.as_ref().is_some_and(|x| !is_live(x.number)) {
         s.free_textures(d);
@@ -654,7 +669,7 @@ pub fn present(d: Device) {
             stats::frame(s.time + start.elapsed(), s.uploads);
         }
     }
-    (s.looked, s.drawn, s.rest, s.uploads, s.time) = (false, false, false, false, Duration::ZERO);
+    (s.looked, s.drawn, s.rest, s.hid, s.uploads, s.time) = (false, false, false, false, false, Duration::ZERO);
 }
 
 /// The game is about to reset the device, which fails while anything of ours is left on it.
@@ -666,6 +681,26 @@ pub fn before_reset(d: Device) {
 }
 
 impl Drawing {
+    /// Before the game draws its interface: a compass that it has just set there would show for a frame. If the frame has no such place
+    /// it is at the end of it. Whatever ends a session also ends what somebody wants of it, so the compass comes back.
+    fn hide_compass(&mut self) {
+        if std::mem::replace(&mut self.hid, true) {
+            return;
+        }
+        let start = Instant::now();
+        let session = self.session.as_mut().filter(|x| is_live(x.number));
+        let silent = win::milliseconds().wrapping_sub(HEARD.load(Relaxed)) > SILENT;
+        let want = !silent && session.as_ref().is_some_and(|x| x.core.hides_compass());
+        let global = client::compass();
+        if let Some(why) = self.hider.look(want, global, &mut Game) {
+            Line::Drawing.say(why.text());
+        }
+        if let Some(session) = session {
+            session.core.can_hide_compass(self.hider.available(global));
+        }
+        self.time += start.elapsed();
+    }
+
     /// What drawing for the session with this number came to.
     fn went(&mut self, d: Device, number: u32, result: Result<(), Fail>) {
         match result {

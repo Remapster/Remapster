@@ -1,6 +1,6 @@
 # What people have to test
 
-The rest was tested under Wine. The first four need a real computer, the fifth the retail server. Install the package by the text inside it, `remapster2-install.txt`; if that text is unclear anywhere, note that first. On Windower type `//rmap`, on Ashita `/rmap`.
+The rest was tested under Wine. The first four need a real computer, the fifth and the sixth the retail server. Install the package by the text inside it, `remapster2-install.txt`; if that text is unclear anywhere, note that first. On Windower type `//rmap`, on Ashita `/rmap`.
 
 **Note for each test:** what `rmap version` says, the launcher, the version of Windows, the graphics card, the size of the game's picture and whether the game is in a window or fills the screen. After anything odd: a screenshot, and `error.log` if there is one.
 
@@ -69,3 +69,22 @@ It was only tested on a private test server, which has its own rules. The button
 | Turn on "Stop tracking when in sight", track somebody far away and walk there. | When its own dot shows, the crosshair goes and a ring comes. When the creature is gone, so is the ring. |
 | Open the full map on a ship or a lift while it moves, and in a zone where the game says "There is no map for this area." | The button is grey wherever the game does not open its own map. Note each place where the two differ. |
 | Scan, zone at once, and open the map. | No dots and no circle from the zone before. The button still counts down. |
+
+## 6. The game's own compass (20 minutes)
+
+On the retail server, and on a real Windows with each launcher that you have. This is the only thing that the addon writes into the game. If the game closes at any time, note what you did last and whether it also happens with the switch off.
+
+| do | should happen |
+|---|---|
+| Load the map and do nothing else. | The game's compass is at the lower left as always. |
+| In the settings, on the page "Compass", turn on "Hide the game's compass". | The compass, its clock and its position are gone at once. If the clock on the minimap is off, chat says where to turn it on. |
+| If the switch says "Not available": | Note the line in chat and what `rmap version` says. The compass has to be there and work as always. |
+| Turn it off and on ten times. | Off, the compass is where it was, to the pixel. On, it is gone. |
+| Zone five times, once into a Mog House. Talk to somebody, watch a cutscene, open and close menus and the log. | The compass never shows, not even for a moment. |
+| Track somebody with the game's own Wide Scan, then stop. | Tracking works, and the map shows it. No arrow of the game stays on the screen. |
+| `rmap hide`, then `rmap show`. | The game's compass stays away. |
+| Unload the addon while the compass is hidden. Load it again. | The compass is back within a moment, and away again after the load. |
+| Log out to the character list and take another character that has the switch off, then the first one again. | Each has the compass as that character chose. |
+| Change the size of the game's window and of its interface, if you can. | The compass stays away, and is at the right place when you switch it off. |
+| With FancyCompass or CompassLoc loaded, turn the switch on, and zone. | The other addon wins: the compass is where that one puts it, and chat says so once. Nothing flickers. |
+| Play for an evening with the switch on, then close the game as always. | No error, and the game closes as always. |

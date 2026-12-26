@@ -49,6 +49,7 @@ pub struct Core {
     turn: bool,
     on_top: bool,
     compass: bool,
+    hides: bool,
     /// Another number for each request for the full map's picture; it is there or it is not.
     labels: Arc<ArtRequest>,
     labels_there: bool,
@@ -86,6 +87,7 @@ impl Core {
             turn: true,
             on_top: false,
             compass: false,
+            hides: false,
             labels: Arc::default(),
             labels_there: false,
             full: Full::Hidden,
@@ -123,6 +125,12 @@ impl Core {
     pub fn on_top(&self, s: &Snapshot) -> bool {
         if self.full_shows(s) { !s.menu_open } else { self.on_top }
     }
+    pub fn hides_compass(&self) -> bool {
+        self.hides
+    }
+    pub fn can_hide_compass(&mut self, can: bool) {
+        crate::standin::note_can_hide(can);
+    }
     pub fn needs_camera(&self) -> bool {
         self.compass
     }
@@ -145,6 +153,7 @@ impl Core {
             Action::Hold(..) => self.held = true,
             Action::Drop(_) => self.held = false,
             Action::ToggleWidget(_) => self.compass = !self.compass,
+            Action::ToggleHideCompass => self.hides = !self.hides,
             Action::OnTop(on) => self.on_top = on,
             Action::Show(on) => self.shown = on,
             Action::ZoomIn => self.zoomed = true,

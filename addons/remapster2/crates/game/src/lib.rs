@@ -22,6 +22,8 @@ mod d3d8;
 mod error_text;
 mod guard;
 #[allow(unsafe_code)]
+mod hide_compass;
+#[allow(unsafe_code)]
 mod hooks;
 #[allow(unsafe_code)]
 mod keys;
@@ -38,6 +40,7 @@ mod parts;
 mod people;
 mod present;
 mod report;
+mod search;
 #[cfg(feature = "standin")]
 #[allow(unsafe_code)]
 mod standin;

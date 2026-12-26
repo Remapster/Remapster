@@ -45,6 +45,8 @@ pub struct Now<'a> {
     pub compass: [f32; 2],
     /// What the themes are called.
     pub names: PerWidget<&'a str>,
+    /// The game's own compass can be hidden.
+    pub can_hide: bool,
     /// All widgets have the same one, but for those that it is not for.
     pub one: bool,
 }
@@ -57,6 +59,8 @@ enum Row<'a> {
     Choice(Word, Icon, Value<'a>, [Action; 2]),
     /// It is on or off, or only a button.
     One(Word, Icon, Option<bool>, Action),
+    /// It would be a switch, but there is nothing that it could do.
+    Not(Word, Icon),
     /// Two switches beside each other.
     Two([Option<(Word, bool, Action)>; 2]),
 }
@@ -142,6 +146,13 @@ impl Now<'_> {
                 f(Row::Choice(Word::Height, Icon::RowHigh, high, [false, true].map(Action::High)));
                 f(Row::One(Word::ByHeight, Icon::RowByHeight, Some(b.by_height), Action::ToggleByHeight));
                 f(Row::One(Word::ByDistance, Icon::RowByDistance, Some(b.by_distance), Action::ToggleByDistance));
+                f(Row::Rule);
+                f(if self.can_hide {
+                    let on = Some(b.hides_compass);
+                    Row::One(Word::HideCompass, Icon::RowHideCompass, on, Action::ToggleHideCompass)
+                } else {
+                    Row::Not(Word::HideCompass, Icon::RowHideCompass)
+                });
             }
         }
     }
@@ -211,6 +222,9 @@ impl Panel {
             Row::Heading(word) => single = single.max(p.entry_width(word)),
             Row::Choice(word, ..) => choice = choice.max(p.entry_width(word)),
             Row::One(word, ..) => single = single.max(p.entry_width(word) + icon + 2.0 * beside),
+            Row::Not(word, _) => {
+                single = single.max(words(&[word]) + icon + 3.0 * beside + words(&[Word::NotAvailable]));
+            }
             Row::Two(two) => two.iter().flatten().for_each(|(word, ..)| half = half.max(p.entry_width(*word))),
         };
         TABS.iter().for_each(|(_, tab)| now.rows(*tab, &mut measure));
@@ -318,6 +332,14 @@ impl Rows<'_, '_> {
             Row::Choice(word, icon, value, does) => self.choice(word, icon, value, does),
             Row::One(word, icon, on, does) => {
                 self.row(word, Some(icon), on, does, self.all.x + self.pad, self.all.w - 2.0 * self.pad);
+            }
+            Row::Not(word, icon) => {
+                let (x, look) = (self.all.x + self.pad, faint(WHITE, self.theme.window.quiet.max(0.6)));
+                let (y, right) = (self.middle(), self.all.x + self.all.w - self.pad - self.beside);
+                self.p.icon(icon, [(x + self.icon / 2.0).round(), y], 0.0, look);
+                self.p.entry(word, [x + self.icon + self.beside, y + self.base], look);
+                let start = (right - self.p.entry_width(Word::NotAvailable)).round();
+                self.p.entry(Word::NotAvailable, [start, y + self.base], look);
             }
             Row::Two(two) => {
                 let half = ((self.all.w - 2.0 * self.pad) / 2.0).floor();

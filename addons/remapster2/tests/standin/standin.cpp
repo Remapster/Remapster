@@ -522,8 +522,11 @@ static void look(float to) {
 // interface. The states before the interface's first draw call are right for the interface alone: each would spoil the map, and
 // the map must not change any. A `scaled` interface is drawn to a picture of its own first, which goes to the back buffer in one
 // draw call.
+static short* compass_x = nullptr; // where the game's compass is, if that can be read
+static short drawn_at = 0; // and where it was when the game drew its interface
+static bool stopped = false; // the launcher's side does not come any more
 static HRESULT frame() {
-    launcher->frame();
+    if (!stopped) launcher->frame();
     IDirect3DSurface8* z;
     dev->GetDepthStencilSurface(&z);
     dev->SetRenderTarget(off, nullptr);
@@ -568,6 +571,7 @@ static HRESULT frame() {
     dev->SetStreamSource(0, menu, sizeof(V));
     const std::string before = states();
     if (interface_there) dev->DrawPrimitive(D3DPT_TRIANGLESTRIP, 0, 2);
+    if (compass_x) drawn_at = *compass_x;
     same_states &= before == states();
     dev->EndScene();
     same_states &= before == states();
@@ -636,6 +640,7 @@ static float(__stdcall* scanned)();
 static void(__stdcall* get_names)(char (*)[24]);
 static void(__stdcall* order)(UINT, UINT);
 static void(__stdcall* get_typed)(char*);
+static UINT(__stdcall* can_hide)();
 static void load() {
     launcher->load();
     ask_panic = launcher->get<decltype(ask_panic)>("standin_panic");
@@ -653,6 +658,7 @@ static void load() {
     get_names = launcher->get<decltype(get_names)>("standin_names");
     order = launcher->get<decltype(order)>("standin_order");
     get_typed = launcher->get<decltype(get_typed)>("standin_typed");
+    can_hide = launcher->get<decltype(can_hide)>("standin_can_hide");
 }
 
 static void test_picture() {
@@ -1640,6 +1646,168 @@ static void test_event() {
     CHECK(map_comes(), "and comes back after it");
 }
 
+// The game's own compass, as the game makes it, at any place of two pages of which each can have a protection of its own.
+static BYTE* pages = (BYTE*)VirtualAlloc(nullptr, 0x2000, MEM_RESERVE | MEM_COMMIT, PAGE_READWRITE);
+static void** const compass_object = in_game<void**>("compass_object");
+static const int COMPASS = 0x3C;
+static BYTE* make_compass(int at) {
+    DWORD old;
+    VirtualAlloc(pages, 0x2000, MEM_COMMIT, PAGE_READWRITE);
+    VirtualProtect(pages, 0x2000, PAGE_READWRITE, &old);
+    memset(pages, 0xCD, 0x2000);
+    BYTE* c = pages + at;
+    c[0x0D] = 3;
+    *(int*)(c + 0x20) = 0x80;
+    *(float*)(c + 0x24) = 1;
+    *(short*)(c + 0x28) = 88, *(short*)(c + 0x2A) = 538, *(short*)(c + 0x2C) = 0x2A;
+    c[0x2E] = 1, c[0x2F] = 0;
+    *(float*)(c + 0x30) = 1, *(float*)(c + 0x34) = 32, *(float*)(c + 0x38) = 16;
+    compass_x = (short*)(c + 0x28);
+    *compass_object = c;
+    return c;
+}
+static void show_compass(BYTE* c) { *(short*)(c + 0x28) = 88, c[0x0D] = 1; }
+static void frames_of(int n) { for (int i = 0; i < n; ++i) frame(); }
+// All but the one number is as `make_compass` left it, but for the state.
+static bool untouched(BYTE* c) {
+    static BYTE before[0x2000];
+    memcpy(before, pages, 0x2000);
+    const BYTE state = c[0x0D];
+    const int at = c - pages;
+    make_compass(at);
+    c[0x0D] = state;
+    memcpy(c + 0x28, before + at + 0x28, 2);
+    return !memcmp(before, pages, 0x2000);
+}
+
+static void test_hide_compass() {
+    launcher->chat.clear();
+    BYTE* c = make_compass(0x100);
+    frames_of(30);
+    CHECK(*compass_x == 88 && untouched(c), "the game's compass is left alone");
+    CHECK(can_hide(), "and could be hidden");
+    launcher->command("hidecompass");
+    frames_of(3);
+    CHECK(*compass_x == -2000 && untouched(c), "hidden: one number has changed, and nothing around it");
+    bool never = true;
+    for (int i = 0; i < 10; ++i) {
+        c[0x0D] = 4, frame(), c[0x0D] = 0, frame();
+        show_compass(c);
+        frame(), never &= drawn_at == -2000;
+        c[0x0D] = 3, frame(), never &= drawn_at == -2000;
+    }
+    CHECK(never, "the game shows it anew: it is away before the interface is drawn");
+    scaled = true;
+    c[0x0D] = 0, frame(), show_compass(c), frame();
+    CHECK(drawn_at == -2000, "the same with a scaled interface");
+    scaled = false;
+    launcher->command("hide"), frames_of(3);
+    CHECK(*compass_x == -2000, "with our map hidden too");
+    launcher->command("show");
+    launcher->command("hidecompass"), frames_of(3);
+    CHECK(*compass_x == 88 && untouched(c), "switched off it is back");
+
+    auto hide = [] { launcher->command("hidecompass"), frames_of(3); return *compass_x == -2000; };
+    bool ok = hide();
+    launcher->unload(), frame();
+    CHECK(ok && *compass_x == 88 && untouched(c), "unloaded: it is back in the next frame");
+    load();
+    CHECK(map_comes() && *compass_x == 88, "loaded again");
+    ok = hide();
+    launcher->unload(), load(), frame(), frame(); // no frame between the two
+    CHECK(ok && *compass_x == 88, "a quick reload: it is back too");
+    CHECK(map_comes(), "  and the map");
+    ok = hide();
+    ask_panic(10, 0), frame(), frame();
+    CHECK(ok && *compass_x == 88 && panicked(), "after an error it is back");
+    launcher->command("show"), launcher->chat.clear();
+    remove(launcher->log_path());
+    CHECK(map_comes(), "  and the map");
+    ok = hide();
+    stopped = true;
+    frames_of(20);
+    ok &= *compass_x == -2000;
+    Sleep(3200);
+    frame();
+    CHECK(ok && *compass_x == 88, "the addon was stopped without a word: it is back after 3 seconds");
+    stopped = false;
+    frames_of(3);
+    CHECK(*compass_x == -2000, "  and away again when the addon goes on");
+
+    // The login screen, and another object after it.
+    *compass_object = nullptr;
+    frames_of(3);
+    CHECK(*compass_x == -2000 && untouched(c), "freed by the game: nothing is written there");
+    c = make_compass(0x800), c[0x0D] = 0;
+    frames_of(3);
+    show_compass(c);
+    frame();
+    CHECK(drawn_at == -2000 && untouched(c), "a new one is hidden");
+
+    // Another addon has another place for it.
+    launcher->chat.clear();
+    bool theirs = true;
+    for (int i = 0; i < 40; ++i) {
+        if (i == 20) c[0x0D] = 0;
+        if (i == 25) show_compass(c);
+        *compass_x = 500;
+        frame(), theirs &= *compass_x == 500;
+    }
+    int lines = 0;
+    for (auto& line : launcher->chat) lines += line.find("Another addon") != std::string::npos;
+    CHECK(theirs && lines == 1 && can_hide(), "another addon moves it: it wins, and chat says so once: %d", lines);
+    launcher->command("hidecompass"), frames_of(2);
+    CHECK(*compass_x == 500, "  and nothing is given back");
+
+    // Memory that is not as it should be. Every time the game goes on, the switch is not available and chat says it once.
+    struct { const char* what; int at; void (*spoil)(BYTE*); bool readable; } const ways[] = {
+        {"a page that can only be read", 0x100, [](BYTE*) { DWORD old; VirtualProtect(pages, 0x1000, PAGE_READONLY, &old); }, true},
+        {"a page that nobody can read", 0x100, [](BYTE*) { DWORD old; VirtualProtect(pages, 0x1000, PAGE_NOACCESS, &old); }, false},
+        {"a page with a guard", 0x100, [](BYTE*) { DWORD old; VirtualProtect(pages, 0x1000, PAGE_READWRITE | PAGE_GUARD, &old); }, false},
+        {"an object that ends in a page that can only be read", 0x1000 - 0x2C, [](BYTE*) { DWORD old; VirtualProtect(pages + 0x1000, 0x1000, PAGE_READONLY, &old); }, true},
+        {"an object that ends in a page that is not there", 0x1000 - 0x2C, [](BYTE*) { VirtualFree(pages + 0x1000, 0x1000, MEM_DECOMMIT); }, true},
+        {"a pointer to nowhere", 0x100, [](BYTE*) { *compass_object = (void*)0x10; }, true},
+        {"a pointer into the game's code", 0x100, [](BYTE*) { *compass_object = (void*)in_game<void*>("present"); }, true},
+        {"an object with other numbers", 0x100, [](BYTE* c) { c[0x2C] = 0x2B; }, true},
+        {"an object that was overwritten", 0x100, [](BYTE* c) { memset(c, 0xDD, 0x28); }, true},
+    };
+    for (auto& way : ways) for (bool before : {true, false}) {
+        launcher->chat.clear();
+        c = make_compass(way.at);
+        compass_x = nullptr;
+        if (!before) {
+            launcher->command("hidecompass"), frames_of(3);
+            if (*(short*)(c + 0x28) != -2000) CHECK(false, "%s: could not hide it first", way.what);
+        }
+        way.spoil(c);
+        if (before) launcher->command("hidecompass");
+        else if (way.readable) { // the game shows it anew, if its page allows that
+            DWORD old;
+            if (VirtualProtect(pages, 0x1000, PAGE_READWRITE, &old)) show_compass(c), VirtualProtect(pages, 0x1000, old, &old);
+        }
+        const HRESULT hr = frame();
+        frames_of(20);
+        const bool can = can_hide();
+        int lines = 0;
+        for (auto& line : launcher->chat) lines += line.find("does not hide the game's compass") != std::string::npos;
+        short x = 88;
+        DWORD old;
+        if (way.at + COMPASS <= 0x1000) VirtualProtect(pages, 0x1000, PAGE_READWRITE, &old), x = *(short*)(c + 0x28);
+        else if (way.at + 0x2A <= 0x1000) x = *(short*)(c + 0x28);
+        // What was hidden before and cannot be reached any more stays as it is.
+        const bool right = before || way.readable ? x == 88 : x == -2000;
+        CHECK(SUCCEEDED(hr) && lines == 1 && !can && right, "%s%s: nothing is written, and chat says so once (%d, %d)", way.what, before ? "" : ", after it was hidden", lines, x);
+        make_compass(0x100);
+        launcher->command("hidecompass"), frames_of(3);
+        if (!can_hide() || *compass_x != 88) CHECK(false, "%s: switched off it can be tried again", way.what);
+    }
+    compass_x = nullptr, *compass_object = nullptr;
+    frames_of(3);
+    launcher->chat.clear();
+    CHECK(map_comes(), "and the map has worked all the time");
+    launcher->command("rotate"); // a new start turns it
+}
+
 // In the order of `Entry` in guard.rs.
 enum Entry { Load, Start, Stop, Update, Mouse, Keys, Pad, Command, Chat, SetTarget, Draw, EndScene, Present, Reset, Tiles, Packets, Typing };
 static const char* NAMES[] = {"Load", "Start", "Stop", "State", "Mouse", "Keys", "Pad", "Command", "Chat", "SetRenderTarget", "Draw", "EndScene", "Present", "Reset", "Tiles", "Packets", "Typing"};
@@ -1768,6 +1936,13 @@ static void test_unknown_game() {
     lines = 0;
     for (auto& line : launcher->chat) lines += line.find("no widescan") != std::string::npos;
     CHECK(lines == 1 && !can_scan(), "nor a widescan, which it says once too: %d", lines);
+    BYTE* c = make_compass(0x100);
+    launcher->chat.clear(), frames_of(3);
+    CHECK(!can_hide() && launcher->chat.empty(), "nor can the game's compass be hidden");
+    launcher->command("hidecompass"), frames_of(20);
+    lines = 0;
+    for (auto& line : launcher->chat) lines += line.find("cannot hide the game's compass") != std::string::npos;
+    CHECK(lines == 1 && *compass_x == 88 && untouched(c), "which chat says once when somebody wants it: %d", lines);
     finish();
 }
 
@@ -1825,6 +2000,7 @@ int main(int argc, char** argv) {
     test_people();
     test_target();
     test_event();
+    test_hide_compass();
     test_a_full_town();
     test_packets();
     if (windower) test_binds(*(Windower*)launcher);
@@ -1843,7 +2019,7 @@ int main(int argc, char** argv) {
     launcher->chat.clear();
     launcher->command("stats");
     frame(), frame();
-    CHECK(launcher->chat.size() == 4, "stats");
+    CHECK(launcher->chat.size() == 5, "stats");
     for (auto& line : launcher->chat) printf("      %s\n", line.c_str());
     finish();
 }

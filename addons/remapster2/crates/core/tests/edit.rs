@@ -162,6 +162,7 @@ fn everything_in_the_settings_does_what_it_says() {
             (Tab::Minimap, Action::ToggleFade),
             (Tab::Compass, Action::ToggleByHeight),
             (Tab::Compass, Action::ToggleByDistance),
+            (Tab::Compass, Action::ToggleHideCompass),
             (Tab::General, Action::ToggleWidget(Widget::Compass)),
             (Tab::General, Action::ToggleWidget(Widget::Minimap)),
             (Tab::General, Action::TogglePaper),
@@ -226,6 +227,58 @@ fn every_setting_can_be_reached_on_every_screen() {
             }
         }
     }
+}
+
+/// It belongs to the player: not to a theme, nor to whether our own compass or anything of ours shows.
+#[test]
+fn the_games_compass_is_hidden_only_when_the_player_says_so() {
+    let mut d = Desk::new(PAPER);
+    assert!(!d.g.core.hides_compass());
+    d.act(Action::ToggleHideCompass);
+    assert!(d.g.core.hides_compass() && d.own().hides_compass == Some(true));
+    let said = d.g.core.says().unwrap();
+    assert!(said.contains("\"Clock\"") && said.contains("\"Minimap\""), "{said}");
+    assert_eq!(d.own().shows[Part::Clock as usize], None, "ours is not switched on for them");
+    for a in [Action::ToggleWidget(Widget::Compass), Action::ToggleWidget(Widget::Minimap), Action::Show(false)] {
+        d.act(a);
+        assert!(d.g.core.hides_compass(), "{a:?}");
+    }
+    d.act(Action::ToggleHideCompass);
+    assert!(!d.g.core.hides_compass() && *d.own() != Settings::default());
+    d.act(Action::ToggleHideCompass);
+    assert_eq!(d.g.core.says(), None, "it is said once");
+
+    // With our clock on there is nothing to say.
+    let mut d = Desk::new(PAPER);
+    d.act(Action::TogglePart(Part::Clock));
+    d.act(Action::ToggleHideCompass);
+    assert!(d.g.core.hides_compass() && d.g.core.says().is_none());
+    // Another character comes, whose settings are not there yet.
+    d.now.me = Name::new("Other");
+    d.frame();
+    assert!(!d.g.core.hides_compass());
+}
+
+#[test]
+fn a_compass_that_cannot_be_hidden() {
+    let mut d = Desk::new(PAPER);
+    let row = |d: &Desk| d.button(Action::ToggleHideCompass).is_some();
+    d.act(Action::Settings);
+    d.press(Action::Tab(Tab::Compass));
+    assert!(row(&d));
+    d.g.core.can_hide_compass(false);
+    d.frame();
+    assert!(!row(&d));
+    d.act(Action::ToggleHideCompass);
+    assert!(d.g.core.says().is_some() && d.own().hides_compass.is_none());
+    // What the player chose stays for later, and they can still take it back.
+    d.g.core.can_hide_compass(true);
+    d.act(Action::ToggleHideCompass);
+    d.g.core.can_hide_compass(false);
+    d.frame();
+    assert!(d.own().hides_compass == Some(true) && d.g.core.hides_compass());
+    d.act(Action::ToggleHideCompass);
+    assert_eq!(d.own().hides_compass, None);
 }
 
 #[test]

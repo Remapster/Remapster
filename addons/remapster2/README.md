@@ -76,6 +76,7 @@ On Windower the addon binds these keys, as `//bind` does: Alt+M while the full m
 | `rotate` | the minimap turns with you, or north stays up |
 | `paper` | the maps lie on old paper, or on a flat colour |
 | `compass`, `minimap` | shows it or not |
+| `hidecompass` | hides the game's own compass with its clock and position, or gives it back |
 | `lock` | the minimap lets clicks through to the game, or keeps them |
 | `top`, `under` | draws the minimap over the game's interface or under it |
 | `layer monsters` | shows or hides one of `travel`, `shops`, `npcs`, `monsters`, `players`, `party` and `pins`: in the full map while it is open, else in the minimap |
@@ -135,6 +136,19 @@ A bar with the directions 90 degrees to each side of where the camera looks (`co
 | where it is | Over the game's interface, also while the minimap is under it: the renderer draws it at the end of the scene (`DrawList::over`). It is faint while a menu of the game is open, and away while the full map is. |
 
 **The camera** is the view that the game gives Direct3D to draw the world with (`Device::camera` in `game/src/d3d8.rs`, `game/src/view.rs`). It is read once a frame, only while the compass is on, and asks nothing of the game's own code. Without it, the compass shows where the character looks.
+
+### The game's own compass
+
+"Hide the game's compass" in the settings, or `//rmap hidecompass`, takes away the compass at the lower left with its clock and position. It is off at the start, belongs to the player and not to a theme, and `rmap hide` does not change it. The minimap has a clock and a position of its own, which chat says once if the clock is off there.
+
+**This is the only part that writes into the memory of the game**, and all of it is in `game/src/hide_compass.rs`: 16 bits, how far from the left the compass is. No code of the game is changed or called.
+
+- Switched off, nothing is written, and nothing is read either.
+- The place is found by three pieces of the game's code, each of which must be there exactly once and lead to the same address. In every frame the object is looked up again and all of its values that we know are checked.
+- The number is written once, and then only after the game has set it anew, which it does right before it shows the compass.
+- When something is not as expected, nothing is written, the switch says "Not available", and chat says why once. The choice stays for the next start.
+- When another addon moves the compass, that addon wins.
+- The old place comes back when the switch goes off, the addon unloads or has an error, or its side in the launcher is silent for 3 seconds, and only if our number is still there.
 
 ## Widescan and tracking
 

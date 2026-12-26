@@ -454,6 +454,8 @@ pub enum Action {
     ToggleContinuity,
     /// The minimap or the compass shows, or not any more.
     ToggleWidget(Widget),
+    /// The game's own compass is away, or not any more.
+    ToggleHideCompass,
     /// Whether the compass shows who is higher up, and who is closer.
     ToggleByHeight,
     ToggleByDistance,
