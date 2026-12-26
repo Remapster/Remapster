@@ -1,0 +1,180 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-26",
+   "what": "extract cover passed (hall 0.997, gates 1.000; all floor 0.994); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "128006f8e585444b4e736176c1ad8b817a3afc8f",
+    "frame.json": "cc20f0f77c5f0b093d4151cccd56fb9da034a34a",
+    "walkable.geojson": "4fd7404abf832149d8847cdc35b9b14a9865d743"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "gate-ledges",
+   "text": "Two gates cross the way. The way runs under each at about 12.3 yalms; the ledge on top is at 18.2. Trim hall shows the way through, trim gates the ledges. Of the gates trim use only the two ledges and their arms: its other lines (diamonds, boxes and strokes along the way) come from ceilings cut half through. The dark balls and the ring on the south ledge are remains of the statue. The data counts the ledges as reached, but I saw no way up: their faces are sheer in the 3D views from the centre. I did not check this from every side.",
+   "applies_to": {
+    "box": [
+     249,
+     205,
+     263,
+     291
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "gate-arms",
+   "text": "The long arms beside the way, v 178 to 206 and 290 to 320, belong to the gate ledges (18.2 yalms) and have no walkable floor in the data. The game map draws their outer sides, fading out. Trim hall cuts them unevenly (thin strips, slanted pieces); trim gates shows them whole.",
+   "applies_to": {
+    "box": [
+     246,
+     177,
+     266,
+     321
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "door-warning",
+   "text": "The brief warns of floor behind door _6z0 at px (1002, 826) to (1018, 853). That piece is the west half of the north gate's ledge, 18.2 yalms high, not a room behind the door. The door stands on the way itself, at 12.3, and people walk through it to the shrine: an opening in a way with walls, no room.",
+   "applies_to": {
+    "box": [
+     250,
+     206,
+     262,
+     214
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "shrine-water",
+   "text": "The dark band round the shrine is the water the game map draws green. The data puts the water surface at 18.65 yalms and counts the bed at 12.3 as walkable floor, so it shows as floor in walkable.geojson and in the cover. The picture shows the mesh warp_holl_wtr at 12.3; nothing is drawn at 18.65. I marked nothing as not floor. Draw it as water.",
+   "applies_to": {
+    "box": [
+     243,
+     115,
+     269,
+     158
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "Trim hall removes the two gate ledges, which the game map draws as curved bars over the way: they hide the way under them, and trim gates shows them. Both trims remove the statues on the ledges, which the game map does not draw.",
+   "applies_to": {
+    "box": [
+     249,
+     205,
+     263,
+     291
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "black-planes",
+   "text": "The large black rectangles beside the way are flat planes at -8 yalms that make the depth look bottomless, no floor. Their straight outline in the wall lines is no wall. The rings and hexagons in them are free-standing pillars and statue bases nobody reaches; the game map draws none.",
+   "applies_to": {
+    "box": [
+     166,
+     164,
+     346,
+     332
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "small-floor",
+   "text": "The tops of the door frames at (256, 300) and (256, 162) count as floor in the data. They are ornament over the way; trim hall leaves them out of its target and removes them.",
+   "applies_to": {
+    "box": [
+     253,
+     161,
+     259,
+     302
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "missing-lines",
+   "text": "In the wall lines of hall the east edge of the way is missing about v 216 to 238, and both sides of the last piece to the exit, v 411 to 427. The edges show plainly in the picture.",
+   "applies_to": {
+    "box": [
+     250,
+     214,
+     263,
+     428
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-26"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "128006f8e585444b4e736176c1ad8b817a3afc8f",
+    "frame.json": "cc20f0f77c5f0b093d4151cccd56fb9da034a34a",
+    "walkable.geojson": "4fd7404abf832149d8847cdc35b9b14a9865d743"
+   },
+   "outputs": {
+    "trim.json": "459860cbd560e3e7e63f6feae15c6e7f1bea6183"
+   }
+  }
+ ]
+}

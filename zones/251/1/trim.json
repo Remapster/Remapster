@@ -1,0 +1,8 @@
+{"format":"remapster-trim/2","trims":[
+{"name":"hall","why":"the way from Ro'Maeve up to the shrine, with the ways through under the two gates",
+ "target":[{"source":"main"}],
+ "exclude":[{"box":[249,205.5,263,214.5],"h":[17.5,19.5]},{"box":[249,281.5,263,290.5],"h":[17.5,19.5]},{"box":[254.5,298.8,257.5,301.8],"h":[22.8,23.3]},{"box":[253,161.5,259,163.2],"h":[25.2,26.5]}],
+ "ops":[{"op":"cut","above":2,"why":"ceilings, upper walls, the two gates with their statues and the door frames over the way"}]},
+{"name":"gates","why":"the ledges with the statues on top of the two gates, over the way through",
+ "target":[{"source":"main","box":[249,205.5,263,214.5],"h":[17.5,19.5]},{"source":"main","box":[249,281.5,263,290.5],"h":[17.5,19.5]}],
+ "ops":[{"op":"cut","above":0.6,"why":"the two statues and their bases on the ledges, and the ceilings"}]}]}
