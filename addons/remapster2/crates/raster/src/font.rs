@@ -11,9 +11,9 @@ const FACES: usize = 8;
 /// Of the names of its family in all languages together, in bytes. Each is copied for each face.
 const NAMES: usize = 16 << 10;
 /// The points of one letter. Ours have up to 150.
-const POINTS: usize = 3000;
+pub const POINTS: usize = 3000;
 /// How far a letter may reach, and the next one be away, by the size of the text.
-const WIDE: f32 = 4.0;
+pub const WIDE: f32 = 4.0;
 
 /// What is wrong with the file of a font from anybody, in plain words, if anything is.
 pub fn mistake(data: &[u8]) -> Option<String> {
@@ -55,9 +55,11 @@ pub fn letters(data: &Arc<Vec<u8>>) -> Option<String> {
     if faces.is_empty() {
         return Some("This is no font that the map can read.".into());
     }
-    for id in faces {
-        let Some(face) = fonts.face(id).cloned() else { continue };
+    for id in &faces {
+        let Some(face) = fonts.face(*id).cloned() else { continue };
+        // Alone, or another one with the same name would be drawn in its place.
         let mut one = fonts.clone();
+        faces.iter().filter(|other| *other != id).for_each(|other| one.remove_face(*other));
         one.set_serif_family(face.families.first().map(|(name, _)| name.clone()).unwrap_or_default());
         let one = resvg::usvg::FontdbResolver::new(move || one);
         let style = if face.style == Style::Normal { "normal" } else { "italic" };

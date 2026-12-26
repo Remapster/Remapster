@@ -299,6 +299,7 @@ pub fn compose(widget: Widget, of: Option<Of>) -> (Theme, Look, Vec<Wrong>, Vec<
             }
             // The dots, which nobody may hide: the ring around a watched name belongs to a dot that shows.
             if name.starts_with("dot-")
+                && replaces(key)
                 && let Some(svg) = &bytes
                 && !guarded(|| svg::shows(svg.as_ref(), &css, &fonts)).unwrap_or(false)
             {

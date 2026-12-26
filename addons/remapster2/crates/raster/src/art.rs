@@ -186,7 +186,10 @@ fn line(text: &str, size: f32, style: &str, css: &str, fonts: &FontdbResolver) -
         let advance = with.zip(without).ok_or("no font")?;
         return Ok((Place { advance: advance.0 - advance.1, ..Default::default() }, Pixels::default()));
     };
-    if advance > SIDE as f32 || font::points(tree.root()) > POINTS {
+    // The file of the font was looked at, but not each letter that there is, nor as thick and wide as here.
+    let tall = find_text(tree.root()).and_then(|t| t.flattened().abs_bounding_box()).map_or(0.0, |ink| ink.height());
+    let points = font::points(tree.root());
+    if advance > SIDE as f32 || tall > font::WIDE * size || points > POINTS.min(font::POINTS * text.chars().count()) {
         return Err("its letters are too large".into());
     }
     // With outlines and glow.
