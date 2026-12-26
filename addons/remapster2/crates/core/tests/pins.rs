@@ -32,7 +32,7 @@ fn pin(units: [f32; 2], name: &str) -> Pin {
 
 impl Player {
     fn new(pins: Vec<Pin>, full: bool) -> Self {
-        let mut g = Game::new(SKIN);
+        let mut g = Game::new(PAPER);
         g.worker.start = pins;
         let mut p = Self { g, now: snapshot(1, 0.0, 0.0, 0.0), hits: Hits::default(), mouse: Mouse::default() };
         p.wait();
@@ -258,7 +258,7 @@ fn there_is_no_room_for_more_than_so_many() {
 #[test]
 fn a_file_that_cannot_be_read_is_left_alone() {
     let mut p = Player::new(vec![], true);
-    p.g = Game::new(SKIN);
+    p.g = Game::new(PAPER);
     p.g.worker.bad_pins = true;
     p.g.worker.start = vec![pin(OTHER, "")];
     p.wait();
@@ -315,7 +315,7 @@ fn a_pin_lies_over_the_others_and_under_the_party_and_the_target() {
                 batches: batches.to_vec(),
                 uploads: vec![],
             };
-            icons(&list, &p.g.wanted.art, Tex::Sheet).into_iter().map(|(n, _)| n).collect::<Vec<_>>()
+            icons(&list, &p.g.wanted).into_iter().map(|(n, _)| n).collect::<Vec<_>>()
         };
         let over = names(over);
         assert!(["dot-party", "dot-monster", "target"].iter().all(|n| over.contains(&n.to_string())), "{over:?}");

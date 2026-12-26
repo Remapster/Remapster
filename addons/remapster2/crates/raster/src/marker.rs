@@ -4,7 +4,7 @@ use rm_core::draw::Pixels;
 use std::io::Cursor;
 
 /// The largest file, in bytes. More than the largest picture takes that is not compressed at all.
-pub const LIMIT: u64 = 64 << 10;
+pub const LIMIT: usize = 64 << 10;
 /// The largest side, in pixels.
 const SIDE: u32 = 96;
 /// A picture with a longer side than this is made for half its size.

@@ -13,9 +13,10 @@ use crate::{
     paint::{Paint, escaped, quad},
     read::Colour,
     sheet,
-    skin::{NameSizes, Skin, Tint, Word},
     state::{Action, Layer, Layers},
+    theme::{NameSizes, Theme, Tint},
     view::View,
+    words::{Word, Words},
     work::{Art, ArtRequest, MapId, Place},
 };
 use std::{
@@ -40,7 +41,7 @@ const DOT: f32 = 1.8;
 /// name behind others it is another one, by the next of these factors. Of the first few, which are all near, the name takes the one
 /// where it lies on a wall the least.
 const NEAR: f32 = 90.0;
-/// How much brighter something is with the mouse on it. The picture of a marker has more colours than the skin's ink and paper, and
+/// How much brighter something is with the mouse on it. The picture of a marker has more colours than the theme's ink and paper, and
 /// they would run into white.
 const LIGHT: f32 = 0.6;
 const LIGHT_ON_PICTURE: f32 = 0.25;
@@ -91,7 +92,7 @@ pub struct Labels {
     line: Rect,
 }
 
-/// What the skin says, on a screen 1080 high.
+/// What the theme says, on a screen 1080 high.
 #[derive(Clone, Copy, Default)]
 struct Look {
     sizes: NameSizes,
@@ -227,8 +228,8 @@ struct Sprite {
 
 impl Labels {
     /// `scale`: screen pixels per pixel of a screen 1080 high.
-    pub fn new(map: MapId, data: &MapData, index: &Index, scale: f32, skin: &Skin) -> Self {
-        let sizes = skin.names.size;
+    pub fn new(map: MapId, data: &MapData, index: &Index, scale: f32, theme: &Theme, words: &Words) -> Self {
+        let sizes = theme.names.size;
         let [plate, icon] = [sizes.plate, sizes.icons].map(|size| (size * scale).round().max(1.0));
         let sides = [4.0 * scale.round().max(1.0), plate, icon, icon];
         let art = ICONS.iter().zip(sides).map(|(name, size)| Art::Icon { name: (*name).into(), size: size as u32 });
@@ -241,9 +242,9 @@ impl Labels {
         let mut new = Self {
             placed: 0,
             scale,
-            look: Look { sizes, pad: skin.names.pad, tip: skin.text.size.icons },
-            tips: skin.style(skin.text.size.weight, Tint::Text),
-            font: Some(&skin.names.font).filter(|f| !f.is_empty()).map(|f| escaped(f)),
+            look: Look { sizes, pad: theme.names.pad, tip: theme.text.size.icons },
+            tips: theme.style(theme.text.size.weight, Tint::Text),
+            font: Some(&theme.names.font).filter(|f| !f.is_empty()).map(|f| escaped(f)),
             opening,
             art: art.collect(),
             items,
@@ -282,7 +283,7 @@ impl Labels {
             let own = e.kind.as_ref().and_then(|k| index.kinds.get(k));
             let icon = own.map_or(if e.walks() { EXIT_ART } else { PORTAL_ART }, |kind| new.marker(&kind.icon));
             let stands = own.map(|kind| kind.anchor);
-            tips.push((new.items.len(), leads_to(map, index, e, skin)));
+            tips.push((new.items.len(), leads_to(map, index, e, words)));
             let exit = Some(exit(index, e));
             new.items.push(Item { exit, icon, stands, layer: Some(Layer::Travel), ..Item::new([e.x, e.y]) });
         }
@@ -1086,7 +1087,7 @@ fn line_touches(of: &Item, line: [[f32; 2]; 2], name: &Item, gap: f32, within: [
     )
 }
 
-/// The label's own look for its text, as SVG attributes, so that a style rule of the skin for its class wins over it.
+/// The label's own look for its text, as SVG attributes, so that a style rule of the theme for its class wins over it.
 fn attributes(label: &pack::Label, names: &[&str]) -> String {
     let mut out = String::new();
     for name in names {
@@ -1105,21 +1106,22 @@ fn exit(index: &Index, e: &pack::Exit) -> Exit {
 }
 
 /// Another map of the same zone by the map's name, all else by the zone's.
-fn leads_to(from: MapId, index: &Index, e: &pack::Exit, skin: &Skin) -> String {
+fn leads_to(from: MapId, index: &Index, e: &pack::Exit, words: &Words) -> String {
     if let Some(map) = e.map.filter(|_| e.zone == from.zone) {
         if map == from.map {
-            return skin.word(Word::HereToo).into();
+            return words.get(Word::HereToo).into();
         }
         let name = index.zones.get(&e.zone).and_then(|z| z.maps.get(&map)?.name.clone());
-        return name.unwrap_or_else(|| format!("{} {map}", skin.word(Word::Map)));
+        return name.unwrap_or_else(|| format!("{} {map}", words.get(Word::Map)));
     }
-    index.names.get(&e.zone).cloned().unwrap_or_else(|| format!("{} {}", skin.word(Word::Zone), e.zone))
+    index.names.get(&e.zone).cloned().unwrap_or_else(|| format!("{} {}", words.get(Word::Zone), e.zone))
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
     use crate::pack::{Leader as Line, LeaderStart, MapData};
+    use crate::widget::Widget;
 
     const HERE: MapId = MapId { zone: 1, map: 0 };
     const CLIP: Rect = Rect { x: 100.0, y: 50.0, w: 800.0, h: 600.0 };
@@ -1158,6 +1160,7 @@ mod tests {
     /// Every letter is half as wide as high. All pictures are at the sheet's corner.
     fn places(request: &ArtRequest) -> Vec<Place> {
         let place = |art: &Art| match art {
+            Art::None => Place::default(),
             Art::Icon { size, .. } | Art::Marker { size, .. } | Art::Pin { size, .. } => {
                 Place { w: *size, h: *size, ..Default::default() }
             }
@@ -1178,7 +1181,7 @@ mod tests {
             r#"{"format":2,"labels":[],"leaders":[],"exits":[],"markers":[{"kind":"home","x":100,"y":100}],"walls":[]}"#,
         )
         .unwrap();
-        let mut labels = Labels::new(HERE, &data, &index, 1.0, &Skin::paper());
+        let mut labels = Labels::new(HERE, &data, &index, 1.0, &Theme::ours(Widget::Fullmap), &Words::ours());
         let mut places = places(&labels.request(1, ""));
         let pin = labels.items[0].icon;
         assert_eq!(labels.art[pin], sheet::marker("pin", 22.0, 1.0));
@@ -1195,7 +1198,7 @@ mod tests {
     }
 
     fn labels(data: &MapData) -> Labels {
-        let mut labels = Labels::new(HERE, data, &index(), 1.0, &Skin::paper());
+        let mut labels = Labels::new(HERE, data, &index(), 1.0, &Theme::ours(Widget::Fullmap), &Words::ours());
         labels.drawn([1024.0; 2], places(&labels.request(1, "")));
         labels
     }
@@ -1379,7 +1382,7 @@ mod tests {
         let mut long = name("a", 2, [256.0, 256.0]);
         long.lines.push(pack::Line { text: "missing".into(), x: 256.0, y: 266.0, font_size: None });
         let data = MapData { labels: vec![long, name("b", 1, [256.0, 261.0])], ..Default::default() };
-        let mut labels = Labels::new(HERE, &data, &index(), 1.0, &Skin::paper());
+        let mut labels = Labels::new(HERE, &data, &index(), 1.0, &Theme::ours(Widget::Fullmap), &Words::ours());
         let request = labels.request(1, "");
         let mut places = places(&request);
         assert!(draw(&labels, 2.0, None).0.vertices.is_empty(), "no pictures yet");
@@ -1426,7 +1429,7 @@ mod tests {
         let labels = labels(&MapData { labels: vec![name("way", 6, [256.0; 2])], exits, ..Default::default() });
         let size = |mouse| draw(&labels, 1.0, mouse).0.vertices.len();
         let tips = [(1, Some(3)), (1, Some(0)), (1, None), (2, Some(3)), (9, None)];
-        let tips = tips.map(|(zone, map)| leads_to(HERE, &index(), &way(None, [0.0; 2], zone, map), &Skin::paper()));
+        let tips = tips.map(|(zone, map)| leads_to(HERE, &index(), &way(None, [0.0; 2], zone, map), &Words::ours()));
         assert_eq!(tips, ["Map 3", "On this map", "Here", "There", "Zone 9"]);
         let still = size(Some([110.0, 60.0]));
         assert!(size(Some(CLIP.middle())) > still);
@@ -1445,8 +1448,14 @@ mod tests {
         let mut bad = name("a", 1, [0.0; 2]);
         bad.class = "x\"><use href='#a'/><g a=\"".into();
         bad.style.insert("fill".into(), "\"&<".into());
-        let labels =
-            Labels::new(HERE, &MapData { labels: vec![bad], ..Default::default() }, &index(), 1.0, &Skin::paper());
+        let labels = Labels::new(
+            HERE,
+            &MapData { labels: vec![bad], ..Default::default() },
+            &index(),
+            1.0,
+            &Theme::ours(Widget::Fullmap),
+            &Words::ours(),
+        );
         let request = labels.request(1, "");
         let Some(Art::Text { style, .. }) = request.items.get(ICONS.len()) else { panic!("{request:?}") };
         assert!(style.starts_with("class=\"x&quot;>&lt;use") && style.contains("fill=\"&quot;&amp;&lt;\""), "{style}");

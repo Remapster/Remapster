@@ -11,8 +11,8 @@ A map addon for Windower 4 and Ashita v4. It draws the maps of [`zones/`](../../
 | `crates/game` | The DLL: Direct3D 8, the hooks, both launchers, the threads. The only part with unsafe code. |
 | `crates/preview` | Paints what the core wants drawn to a PNG, without the game. `rm-preview` alone lists its options, such as `--full` for the full map. |
 | `windower/` | The Windower addon that loads the DLL. |
-| `data/` | Skins and layouts, and [`GUIDE.md`](data/GUIDE.md), which says how to change them. |
-| `tests/looks/` | A second skin and layout, for tests only. |
+| `data/` | Our theme and all words, and [`GUIDE.md`](data/GUIDE.md), which says how to make a theme. |
+| `tests/themes/` | Theme packages for tests only. `moonlight` and `lantern` are good examples too. |
 | `install/` | What players read first: install, update, remove, what to send us. One text for each launcher. |
 | `tests/BY-HAND.md` | What only people can test: real Windows, a real gamepad, a weak graphics card. |
 | [`tools/addon/`](../../tools/addon/) | Builds the map pack and the packages for players. |
@@ -44,7 +44,7 @@ The script says at its top what each needs. The maps come from [`tools/addon/`](
 
 `tools/package.sh` takes the commit that is checked out, and stops when something is not committed. It publishes nothing. The version and the commit are in the name of the zip and in what `rmap version` says.
 
-- **Install and update are the same:** unpack over the launcher's folder. The zip has no file in the players' folder, and none of a skin or layout other than `paper` and `default`, so what players made stays.
+- **Install and update are the same:** unpack over the launcher's folder. The zip has no file in the players' folder, and none in their folder `themes`, so what players made stays.
 - **An update needs a restart of the game,** as the DLL stays loaded. On Windower the Lua file and the DLL compare their versions, commit included, and chat says so.
 - **Nothing leaves that must not:** [`tools/addon/leaks.py`](../../tools/addon/leaks.py) looks into both zips, the DLL too, and there is no zip when it finds something. A new kind of file has to be added there.
 - **Licences** come from the crates' own files, by [`tools/addon/licences.py`](../../tools/addon/licences.py). A crate without one that fits stops the build.
@@ -62,9 +62,9 @@ After a panic, or an error that it cannot go on with, the map turns itself off. 
 | right click on the full map | opens a menu for what is under the mouse |
 | the gamepad's back button, only on Ashita | the same as Escape |
 
-The game does not get a key that did something here, nor any key while you type the name of a pin. While you type in chat, all keys are the game's, and so they are while the map cannot show: in a cutscene, between zones, under an open menu and after `hide`. The layout has the key that opens the map, `open` in `[full]`.
+The game does not get a key that did something here, nor any key while you type the name of a pin. While you type in chat, all keys are the game's, and so they are while the map cannot show: in a cutscene, between zones, under an open menu and after `hide`. `open` in the settings is the key that opens the map.
 
-On Windower the addon binds these keys, as `//bind` does: Alt+M while the full map can open or close, Escape while it would close the menu or the map. If you have bound one of them yourself, your bind is replaced and is gone afterwards. Name another key in the layout to keep it.
+On Windower the addon binds these keys, as `//bind` does: Alt+M while the full map can open or close, Escape while it would close the menu or the map. If you have bound one of them yourself, your bind is replaced and is gone afterwards. Name another key as `open` in the settings to keep it.
 
 | after `//rmap` or `/rmap` | |
 |---|---|
@@ -83,7 +83,10 @@ On Windower the addon binds these keys, as `//bind` does: Alt+M while the full m
 | `show`, `hide` | turns the map on and off |
 | `settings` | opens and closes the settings |
 | `edit` | begins the edit mode, or ends it: drag the minimap or a button, pull a corner to resize |
-| `skin paper`, `layout default` | uses another skin or layout |
+| `theme` | which themes there are |
+| `theme moss`, `theme mine/moss` | uses this pack for each widget that it has a theme for; with the name of the package when several have a pack `moss` |
+| `theme minimap moss`, `theme fullmap moss` | the same for one widget |
+| `theme zip mine` | makes a zip of the package `mine` that lies in the folder `themes`, if nothing in it is wrong |
 | `share` | makes your changes the start for all characters, except whom you watch |
 | `reset`, `reset all` | undoes your changes; with `all` also those for all characters. The old file is kept beside the new one. Pins are never touched |
 | `version` | the version and commit of the map, and the launcher |
@@ -111,7 +114,7 @@ The game's own memory says who is there, in the same way for both launchers. A c
 
 The letters and numbers of the map's cells stay at the edges of the full map while it moves. They come from the same code as the position (`Cell` in `core/src/state.rs`), and `core/src/ruler.rs` places them. They look as those on the finished maps ([SPEC 44](../../docs/mapgen/SPEC.md)). The minimap has none. Your own cell is marked, and so is the one under the mouse.
 
-The switches at the left of the full map belong to the full map; `layer` has those of both. `[layers]` in the layout says what shows at the start. `core/tests/dots.rs` holds the rules of the table.
+The switches at the left of the full map belong to the full map; `layer` has those of both. `[layers]` in the settings says what shows at the start. `core/tests/dots.rs` holds the rules of the table.
 
 **The pictures of markers** are those of the old addon, one PNG for each kind, drawn pixel for pixel: `raster/src/marker.rs`. The shop signs (76 to 78 pixels) have half their size below 1620 lines and their own above, all others always their own. The half is made once, with the sheet. `data/markers.toml` says which kind has which picture and which pixel of it stands on the place, and the pack takes that over as a share of the picture's size. A marker whose picture is missing or damaged has that of an exit, and chat says so once.
 
@@ -142,15 +145,15 @@ A name watch ignores all of this: no ring, no sound, no other look for results o
 
 ## Paper and colours of the zones
 
-Each zone has a theme, such as that of the [S] zones or of Dynamis ([SPEC 47](../../docs/mapgen/SPEC.md)). The colours of a map are in its file. The paper is in the pack, one picture for each theme, and the index says which zone has which theme and how it changes the colours.
+Each zone has a tone, such as that of the [S] zones or of Dynamis ([SPEC 47](../../docs/mapgen/SPEC.md)). The colours of a map are in its file. The paper is in the pack, one picture for each tone, and the index says which zone has which tone and how it changes the colours.
 
 - **On the map** the tile thread lays the paper over each tile once (`raster/src/paper.rs`). So it turns and zooms with the map and costs the game's thread nothing. It lies over all that is drawn into the tile. Names, markers and dots lie on top of it and stay as clear as before.
 - **Beyond the map**, and until a tile is there, the same sheet is drawn from four tiles without a map, mirrored at each edge so that the edges fit (`core/src/paper.rs`). A zone without a map shows this sheet alone.
-- **The addon's own colours:** `paper`, `grid`, `ruler`, `on-ruler`, `bar-dark` and `bar-light` follow the theme, and so do the light rims around names. A skin that has another value for one of them keeps it in all zones. With another `paper` the ground beside the maps is flat. Header, panels, markers, exits and dots are the skin's everywhere.
-- **Memory:** only the paper of the theme that shows, 5 MB on the tile thread and four textures of a tile's size, 4 MB together. They go to the graphics card one in a frame, as tiles do.
-- **Without it:** a pack without themes works as before. When a paper is missing or damaged, its maps lie on the flat colour, and `error.log` has one line about it.
+- **The addon's own colours:** `paper`, `grid`, `ruler`, `on-ruler`, `bar-dark` and `bar-light` follow the tone of the zone, and so do the light rims around names. A theme that has another value for one of them keeps it in all zones. With another `paper` the ground beside the maps is flat. Header, panels, markers, exits and dots are the theme's everywhere.
+- **Memory:** only the paper of the tone that shows, 5 MB on the tile thread and four textures of a tile's size, 4 MB together. They go to the graphics card one in a frame, as tiles do.
+- **Without it:** a pack without tones works as before. When a paper is missing or damaged, its maps lie on the flat colour, and `error.log` has one line about it.
 
-`paper = false` in `[maps]` of the layout, "Old paper" in the settings and `rmap paper` turn it off. The colours of the theme stay.
+"Old paper" in the settings and `rmap paper` turn it off. The colours of the tone stay.
 
 ## Pins
 
@@ -161,7 +164,7 @@ Players put them on the maps: a symbol in one of four colours, a number from 1 t
 | over and under | A pin lies over markers and dots, and under you, the party, the alliance and your target. |
 | its name | Beside it, where there is room at that zoom, after the names of the map; the same rule places both (`Labels::room`). Else it shows under the mouse. The minimap has no names. |
 | how many | 200 on one map, 2000 on all of them. Then "Add a pin" is grey and says that there is no room. |
-| a name | At most 32 letters: those of the western and central European languages, U+0020 to U+017E, which the skin's fonts have. Others are left out when they are typed or pasted, such as Japanese ones. |
+| a name | At most 32 letters: those of the western and central European languages, U+0020 to U+017E, which our fonts have. Others are left out when they are typed or pasted, such as Japanese ones. |
 
 **The file** is `pins.toml` in the players' folder, one for all characters. It is meant to be read and changed by hand:
 
@@ -175,7 +178,7 @@ pins = [
 - **The place** is in the game's own coordinates, east and north in yalms, so a map that is drawn again does not move it. `symbol` is the name of the picture without `pin-`; `colour`, `number` and `name` can be left out.
 - **Two games at once:** nobody writes the pins that they have, only what they changed, onto the file as it is at that moment (`core/src/pins.rs`). Between reading and writing the file `pins.lock` is locked, for all games on the computer. When one deletes a pin that the other changes, it stays; when both change the same one, both versions stay.
 - **It is written** a second after a change, to a new file that replaces the old one. While it cannot be read, its last pins show and nothing can be changed. A file that is empty, or that is not UTF-8, counts as that. When it has a mistake, chat names the line, and what is right counts; before the next change it is copied to `pins with mistakes.toml`. `pins before.toml` is as the file was before the first change since the map was loaded. `reset` and updates touch none of them.
-- **The pictures** are `pin-*.svg` in the skin, with the numbers as paths. A symbol is cut out around its number when it is drawn (`raster/src/art.rs`). Only the combinations on the map that shows are made, on a texture of their own; without pins there is none.
+- **The pictures** are `pin-*.svg` in the theme, with the numbers as paths. A symbol is cut out around its number when it is drawn (`raster/src/art.rs`). Only the combinations on the map that shows are made, on a texture of their own; without pins there is none.
 
 **While a name is typed** the game, the launcher and other addons get no key (`game/src/keys.rs`). No launcher can do that for us, so a hook takes the messages of the game's window, and two functions in DirectInput's table empty what is read from the keyboard. Both only work while the drawing thread says in each frame that somebody types. So the keys are the game's again when the window closes, in whatever way, and also when the map fails or is unloaded. Each press belongs to one side until its release: somebody who walks while they click into the field goes on walking. Text comes from Windows, with the player's keyboard layout, accents and AltGr; an input method such as the Japanese one does not work there. Ctrl+V pastes one line. Windows' own keys, Alt+Tab, Alt+F4 and Alt+Enter work as always. When the picture stands still for more than three seconds, the keys go back too. `tests/standin` checks this, but not accents, AltGr and the keys that change the window; they are in `tests/BY-HAND.md`.
 
@@ -192,20 +195,28 @@ pins = [
 
 A choice closes the menu, and so do Escape and a click beside it, which does nothing else. While it is open, every left or right click is the map's. Everywhere but on the open full map a right click stays the game's, on the minimap too.
 
-`[menu]` in the layout has the entries and their order; `[menu]` and `[words]` in the skin have the look and the texts. `core/tests/menu.rs` holds the rules. The clipboard belongs to a short-lived thread of its own (`game/src/clipboard.rs`), and when another program holds it, nothing is copied.
+`[entries]` in the full map's theme has the entries and their order, `[menu]` in the theme the look, and `data/words.toml` the texts. `core/tests/menu.rs` holds the rules. The clipboard belongs to a short-lived thread of its own (`game/src/clipboard.rs`), and when another program holds it, nothing is copied.
 
-## Skins, layouts and settings
+## Themes and settings
+
+A **theme** is the look of one **widget**: of the minimap, or of the full map, whose window, settings and edit mode follow the same one. A **theme pack** is a folder with themes that go together, and a **theme package** is a zip or a folder with one pack or more. [`GUIDE.md`](data/GUIDE.md) shows how to make one.
 
 | | |
 |---|---|
-| `data/skins/<name>/` | how everything looks: `skin.toml`, `icons/`, `fonts/`. What a skin leaves out is as in `paper` |
-| `data/layouts/<name>.toml` | what there is on the screen, and where |
-| the players' folder | `<Character>.toml` has what that player changed, and only that; `default.toml` what goes for all characters |
+| `data/themes/remapster/` | our package, with the pack `paper`. It is inside the DLL; the files in `data` are for people to read and to copy from |
+| `data/words.toml` | everything that is written besides the names on the maps, in the same way |
+| the player's `themes/` | packages of others: `addons/remapster2/themes` on Windower, `config/remapster2/themes` on Ashita |
+| the player's settings | `<Character>.toml` has what that player changed, and only that; `default.toml` what goes for all characters; `my-words.toml` other words |
 
+- **Each value and each file** comes from the nearest place that has it: the widget's folder in the pack, the pack, the same two of its `base`, ours. `raster/src/look.rs` puts a theme together, and `core/src/theme.rs` reads the values.
+- **What a player did** wins over the theme. Where the minimap is and how large, and which buttons show, goes along to every theme; where a button is, is remembered for each one.
+- **Packages come from anybody**, so they are read with limits. `raster/src/zip.rs` refuses a whole zip for a single wrong thing in it, `raster/src/svg.rs` looks at each picture, and nothing leads out of a package. `raster/tests/fuzz.rs` tries thousands of broken ones, and says how to do that for an hour.
+- **With the same look for both widgets** their pictures are on one texture, as when there was only one look. With two different ones there are two.
+- **A new widget** needs an entry in `core/src/widget.rs`, a folder with a `theme.toml` in our pack, the values and the pictures that only it has (`ONLY` in `core/src/theme.rs`, `Icon::ALL` in `core/src/sheet.rs`), a row in the settings (`core/src/panel.rs`), and its drawing.
 - **A change shows** within a second or two. The tile thread looks at the times of the files once a second.
 - **With a mistake** in a file the last good version stays, and chat names the file, the line and what to write. When the map starts there is no last good version, so then everything that is right counts.
 - **The settings are written** a second after a change, to a new file that replaces the old one. A file that somebody else changed meanwhile wins. One that cannot be read is never written over, and one with mistakes is copied first.
-- **An update** replaces `data/`, so your own skins and layouts need their own names, and a copy somewhere else.
+- **An update** replaces `data/`, and never touches the settings and the player's `themes/`.
 
 **The edit mode** is the only way to move the minimap and its buttons. It ends with "Done", Escape, a zone change, a menu of the game, the full map, a logout and an unload. If a mouse button is still down when the addon is unloaded, the game gets its release: there is nothing left of us that could keep it.
 
@@ -217,8 +228,8 @@ What still is in code, and why:
 | which dots show, and 6 yalms for "higher up" | Rules of fairness, not of looks. No file can change what a watched name does. |
 | where names go when they are close to each other, their leaders or walls | One set of rules for 68 maps; a wrong number hides names. |
 | the maps, with their colours and the names' own style | They are in the maps' SVG files. |
-| a few distances in the header, the settings and the edit mode | They follow from the sizes of the text and icons, which the skin has. |
-| the file name of each icon, and the skin and layout to start with | The skin has to find them somehow. |
+| a few distances in the header, the settings and the edit mode | They follow from the sizes of the text and icons, which the theme has. |
+| the file name of each icon | The theme has to find them somehow. |
 
 ## Threads
 
@@ -258,7 +269,7 @@ Mouse::default().event(&Hits, MouseEvent) -> Answer    // { used: bool, action: 
 Keyboard::default().event(&Hits, taken: bool, KeyEvent) -> Answer    // Ashita only; also a gamepad's back button
 
 // raster, on the tile thread
-Worker::new(Folders { maps, data, settings }) -> Worker
+Worker::new(Folders { maps, themes, settings }) -> Worker
 worker.step(&Wanted, spare: &mut dyn FnMut() -> Vec<u8>) -> Option<Done>   // one piece of work; None: nothing to do
 worker.finish(&Wanted)                                 // the last step: writes the settings
 ```

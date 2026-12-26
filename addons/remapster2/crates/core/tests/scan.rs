@@ -1,7 +1,6 @@
 //! The widescan on both views: the button, whom it finds, the circle, tracking, and what goes to the server.
 mod stand_in;
 use rm_core::{
-    draw::Tex,
     input::{Hits, Mouse, MouseEvent, MouseKind},
     packets::{Found, Order, Packet},
     scan::Heard,
@@ -21,13 +20,13 @@ struct Player {
 
 impl Player {
     fn new(full: bool) -> Self {
-        let skin = SKIN.replace("turns = true", "turns = false").replace(
+        let look = PAPER.replace("turns = true", "turns = false").replace(
             r#"minimap = ["travel", "players", "party"]"#,
             r#"minimap = ["npcs", "monsters", "players", "party"]"#,
         );
         let now = Snapshot { can_scan: true, ..snapshot(1, 0.0, 0.0, 0.0) };
         let mut p =
-            Self { g: Game::new(&skin), now, list: 0, mouse: Mouse::default(), hits: Hits::default(), sent: vec![] };
+            Self { g: Game::new(&look), now, list: 0, mouse: Mouse::default(), hits: Hits::default(), sent: vec![] };
         p.g.settle(&now);
         if full {
             p.g.core.act(Action::ToggleFull);
@@ -88,14 +87,14 @@ impl Player {
 
     /// Where the button is, whatever it does now.
     fn button(&self) -> [f32; 2] {
-        let all = icons(&self.g.list, &self.g.wanted.art, Tex::Sheet);
+        let all = icons(&self.g.list, &self.g.wanted);
         // The disc under it is one of the two beside the zoom, on the left of the one back to the player.
         let centre = all.iter().find(|(name, _)| name == "centre").unwrap().1;
         [centre[0] - 60.0, centre[1]]
     }
 
     fn icons(&self, names: &[&str]) -> Vec<(String, [f32; 2])> {
-        let mut all = icons(&self.g.list, &self.g.wanted.art, Tex::Sheet);
+        let mut all = icons(&self.g.list, &self.g.wanted);
         all.retain(|(name, _)| names.contains(&&name[..]));
         all
     }

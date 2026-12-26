@@ -5,10 +5,9 @@
 //! two while the map is moved and zoomed.
 use crate::{
     draw::{Argb, Rect},
-    places::Places,
     sheet::{Pictures, faint},
-    skin::{Skin, Tint},
     state::Cell,
+    theme::{Theme, Tint},
     view::View,
 };
 
@@ -50,21 +49,21 @@ pub struct Ruler {
 }
 
 impl Style {
-    pub fn new(places: &Places, skin: &Skin, scale: f32) -> Self {
-        let (r, ink) = (&skin.ruler, skin.colour(Tint::OnRuler).premultiplied());
+    pub fn new(theme: &Theme, scale: f32) -> Self {
+        let (r, ink) = (&theme.ruler, theme.colour(Tint::OnRuler).premultiplied());
         let width = (r.width * scale).round();
         Self {
-            widths: places.full.ruler.map(|on| if on { width } else { 0.0 }),
+            widths: theme.place.ruler.map(|on| if on { width } else { 0.0 }),
             line: if r.line > 0.0 { (r.line * scale).round().max(1.0) } else { 0.0 },
             // The letters keep half of the strip at least.
             bar: (r.bar * scale).round().min((width / 2.0).floor()),
             pad: PAD * scale,
-            strip: skin.colour(Tint::Ruler).premultiplied(),
+            strip: theme.colour(Tint::Ruler).premultiplied(),
             ink,
             rule: faint(ink, r.rule),
             between: faint(ink, r.cells),
-            halves: [Tint::BarDark, Tint::BarLight].map(|tint| skin.colour(tint).premultiplied()),
-            marks: [faint(ink, r.mouse), faint(skin.colour(Tint::Arrow).premultiplied(), r.you)],
+            halves: [Tint::BarDark, Tint::BarLight].map(|tint| theme.colour(tint).premultiplied()),
+            marks: [faint(ink, r.mouse), faint(theme.colour(Tint::Arrow).premultiplied(), r.you)],
         }
     }
 
@@ -250,11 +249,12 @@ fn stay(middle: f32, [from, to]: [f32; 2], [start, end]: [f32; 2], half: f32) ->
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::widget::Widget;
 
     const MAP: Rect = Rect { x: 100.0, y: 60.0, w: 1500.0, h: 900.0 };
 
     fn over(at: [f32; 2], zoom: f32) -> Ruler {
-        Style::new(&Places::standard(), &Skin::paper(), 1.0).over(MAP, &View::new(at, MAP.middle(), zoom, 0.0))
+        Style::new(&Theme::ours(Widget::Fullmap), 1.0).over(MAP, &View::new(at, MAP.middle(), zoom, 0.0))
     }
 
     #[test]

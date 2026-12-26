@@ -1,4 +1,4 @@
-//! Reads the files that people write: a skin, a layout, the settings. A mistake is told in plain words, with its line and with
+//! Reads the files that people write: a theme, the words, the settings. A mistake is told in plain words, with its line and with
 //! what to write instead, as whoever reads that is no programmer.
 //!
 //! A value that is right goes over the one that is there. One that is wrong or missing leaves it.
@@ -59,6 +59,37 @@ impl<'a> Reader<'a> {
         self.all.contains_key(name)
     }
 
+    /// Takes out what this file must not have. `why` says it of a section, whose key is empty, or of a value; the section of those above
+    /// the first one is empty.
+    pub fn leave_out(&mut self, why: impl Fn(&str, &str) -> Option<String>) {
+        let mut found = Vec::new();
+        let mut not_here = |table: &mut DeTable, section: Option<&str>| {
+            let mut gone = Vec::new();
+            for (key, value) in table.iter() {
+                let name = key.get_ref().as_ref();
+                let says = match (section, value.get_ref()) {
+                    (Some(section), _) => why(section, name),
+                    (None, DeValue::Table(_)) => why(name, ""),
+                    (None, _) => why("", name),
+                };
+                if let Some(says) = says {
+                    found.push((key.span().start, says));
+                    gone.push(name.to_string());
+                }
+            }
+            gone.iter().for_each(|name| drop(table.remove(name.as_str())));
+        };
+        not_here(&mut self.all, None);
+        for (name, value) in self.all.iter_mut() {
+            if let DeValue::Table(values) = value.get_mut() {
+                not_here(values, Some(name.get_ref().as_ref()));
+            }
+        }
+        found.sort_by_key(|(at, _)| *at);
+        self.mistakes
+            .extend(found.into_iter().take(MOST).map(|(at, says)| Mistake { line: line(self.text, at), says }));
+    }
+
     pub fn section(&mut self, name: &'static str, read: impl FnOnce(&mut Section)) {
         self.known.push(name);
         let values = match take(&mut self.all, name) {
@@ -110,6 +141,44 @@ impl<'a> Reader<'a> {
             section.end("here");
         }
         (out, true)
+    }
+
+    /// The sections `[name."something"]`, at most so many. `read` gets the something and says what that needs, if it is wrong.
+    pub fn tables(
+        &mut self,
+        name: &'static str,
+        most: usize,
+        mut read: impl FnMut(&str, &mut Section) -> Result<(), &'static str>,
+    ) {
+        self.known.push(name);
+        let all = match take(&mut self.all, name) {
+            Some((_, DeValue::Table(all))) => all,
+            Some((at, _)) => {
+                let says = format!("\"{name}\" is the name of a section. Write it in a line of its own as [{name}].");
+                self.mistakes.push(Mistake { line: line(self.text, at), says });
+                return;
+            }
+            None => return,
+        };
+        let mut all: Vec<_> = all.into_iter().collect();
+        all.sort_by_key(|(key, _)| key.span().start);
+        for (key, value) in all.into_iter().take(most) {
+            let (at, of) = (key.span().start, key.into_inner());
+            let values = match value.into_inner() {
+                DeValue::Table(values) => values,
+                _ => DeTable::new(),
+            };
+            let (mistakes, missing) = (&mut self.mistakes, &mut self.missing);
+            let mut section =
+                Section { name, text: self.text, values, known: Vec::new(), found: Vec::new(), mistakes, missing };
+            if let Err(needs) = read(&of, &mut section) {
+                let short: String = of.chars().take(40).collect();
+                let says = format!("[{name}.\"{short}\"] needs {needs}.");
+                mistakes.push(Mistake { line: line(self.text, at), says });
+                continue;
+            }
+            section.end(&format!("in [{name}.\"{of}\"]"));
+        }
     }
 
     /// Values above the first section.
@@ -192,6 +261,22 @@ impl Section<'_, '_> {
                 let there = shown(&value);
                 self.wrong(at, key, &format!("{needs}. Now it is {there}"));
             }
+        }
+    }
+
+    /// Something that files of older versions have: it is no mistake, whatever it says, and nobody hears that it is missing.
+    pub fn old(&mut self, key: &'static str, read: impl FnOnce(&DeValue)) {
+        if let Some((_, value)) = take(&mut self.values, key) {
+            read(&value);
+        }
+    }
+
+    /// A number that may not be there. `such`: an example.
+    pub fn maybe(&mut self, key: &'static str, range: RangeInclusive<f32>, such: f32, to: &mut Option<f32>) {
+        let (mut number, before) = (to.unwrap_or(such), self.mistakes());
+        self.number(key, range, &mut number);
+        if self.has(key) && self.mistakes() == before {
+            *to = Some(number);
         }
     }
 

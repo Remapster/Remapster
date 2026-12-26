@@ -137,7 +137,12 @@ pub fn write_png(pixels: &Pixels, file: &Path) -> Result<(), String> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use rm_core::draw::{Upload, WHITE};
+    use rm_core::{
+        draw::{Upload, WHITE},
+        widget::Widget,
+    };
+
+    const SHEET: Tex = Tex::Sheet(Widget::Minimap);
 
     fn vertex(x: f32, y: f32, u: f32, v: f32) -> Vertex {
         Vertex { x, y, u, v, color: WHITE }
@@ -157,9 +162,9 @@ mod tests {
     fn list(texture: Pixels, vertices: Vec<Vertex>) -> DrawList {
         let count = vertices.len() as u32;
         DrawList {
-            uploads: vec![Upload { to: Tex::Sheet, pixels: texture }],
+            uploads: vec![Upload { to: SHEET, pixels: texture }],
             vertices,
-            batches: vec![Batch { tex: Tex::Sheet, mask: None, first: 0, count }],
+            batches: vec![Batch { tex: SHEET, mask: None, first: 0, count }],
         }
     }
 

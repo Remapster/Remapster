@@ -1,7 +1,6 @@
 //! The menu of a right click on the full map: what it has, where it is, and what closes it. Who gets which click is in `input`.
 mod stand_in;
 use rm_core::{
-    draw::Tex,
     input::{Area, Full, Hits, Mouse, MouseEvent, MouseKind},
     state::*,
     work::MapId,
@@ -25,10 +24,10 @@ struct Player {
 }
 
 impl Player {
-    fn new(skin: &str, screen: [u32; 2]) -> Self {
+    fn new(look: &str, screen: [u32; 2]) -> Self {
         let now = snapshot(1, 0.0, 0.0, 0.0);
         let mut p =
-            Self { g: Game::new(skin), now, hits: Hits::default(), crowd: Crowd { zone: 9, ..Default::default() } };
+            Self { g: Game::new(look), now, hits: Hits::default(), crowd: Crowd { zone: 9, ..Default::default() } };
         p.g.screen = screen;
         p.wait();
         p.act(Action::ToggleFull);
@@ -84,7 +83,7 @@ impl Player {
     }
 
     fn icons(&self) -> Vec<String> {
-        icons(&self.g.list, &self.g.wanted.art, Tex::Sheet).into_iter().map(|(name, _)| name).collect()
+        icons(&self.g.list, &self.g.wanted).into_iter().map(|(name, _)| name).collect()
     }
 
     /// Somebody at this place of the map.
@@ -96,7 +95,7 @@ impl Player {
 }
 
 fn player() -> Player {
-    Player::new(SKIN, SCREEN)
+    Player::new(PAPER, SCREEN)
 }
 
 fn layer(layer: Layer) -> Action {
@@ -334,7 +333,7 @@ fn it_goes_with_the_map_that_it_was_opened_on() {
 #[test]
 fn it_is_inside_the_window_and_beside_the_thing_on_every_screen() {
     for screen in [[1280, 720], [1920, 1080], [3840, 2160], [3440, 1440], [1024, 768], [1280, 1024], [640, 480]] {
-        let mut p = Player::new(SKIN, screen);
+        let mut p = Player::new(PAPER, screen);
         let window = sides(p.hits.ours.unwrap());
         let map = sides(p.hits.holds[0].1);
         let mut opened = 0;
@@ -416,8 +415,8 @@ fn centre_here_brings_the_place_to_the_middle_without_a_jump() {
 }
 
 #[test]
-fn the_skin_says_what_is_in_it_and_in_which_order() {
-    let mut lines: Vec<_> = SKIN.lines().map(String::from).collect();
+fn the_theme_says_what_is_in_it_and_in_which_order() {
+    let mut lines: Vec<_> = PAPER.lines().map(String::from).collect();
     for (start, new) in [
         ("map =", r#"map = ["copy", "lock"]"#),
         ("dot =", "dot = []"),

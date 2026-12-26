@@ -8,8 +8,9 @@ use crate::{
     pin_window::PinWindow,
     pins::{Change, Look, Pin, PinColour, Symbol, has_room},
     sheet::{Pictures, Sheet},
-    skin::{Skin, Tint, rules},
+    theme::{Theme, Tint, rules},
     view::View,
+    widget::Widget,
     work::{Art, ArtRequest, MapId, Place},
 };
 use std::sync::Arc;
@@ -40,6 +41,7 @@ pub struct Board {
     /// The pictures: what they were last asked for, what `request` has, and what is in the texture.
     wants: Option<Wants>,
     asked: Keys,
+    of: Widget,
     pub request: Arc<ArtRequest>,
     waiting: Option<(Pixels, Vec<Place>)>,
     there: Option<(Sheet, Keys)>,
@@ -225,9 +227,10 @@ impl Board {
     // ---- The pictures ----
 
     /// Asks for the pictures of what shows now, if some of them are not there. `map`: whose pins show, if any do; `names`: with their
-    /// names. `files`: see `ArtRequest`.
-    pub fn want(&mut self, map: Option<(MapId, bool)>, skin: &Skin, scale: f32, files: u32) {
+    /// names. `of`: whose pictures, and `ArtRequest::files` of those.
+    pub fn want(&mut self, map: Option<(MapId, bool)>, of: (Widget, u32), theme: &Theme, scale: f32) {
         let Some((id, names)) = map else { return };
+        self.old |= std::mem::replace(&mut self.of, of.0) != of.0;
         let edited = self.window.as_ref().and_then(|w| self.get(w.pin)).map(|pin| pin.look.colour).filter(|_| names);
         let wants = (id, names, edited, self.version);
         if !self.old && self.wants == Some(wants) {
@@ -255,26 +258,27 @@ impl Board {
             (self.asked, self.waiting) = (keys, None);
             return;
         }
-        let size = (even(skin.sizes.pins * scale) as u32).max(1);
+        let size = (even(theme.sizes.pins * scale) as u32).max(1);
         let looks = keys.looks.iter().map(|look| Art::Pin {
             symbol: look.symbol.name().into(),
-            css: rules("pin", skin.colour(look.colour.tint())),
+            css: rules("pin", theme.colour(look.colour.tint())),
             number: look.number,
             size,
         });
-        let width = 2.0 * skin.names.size.glow * scale;
+        let width = 2.0 * theme.names.size.glow * scale;
         let glow = format!(
             r#"{} stroke="white" stroke-width="{width}" stroke-linejoin="round""#,
-            skin.written(skin.text.size.weight, "white")
+            theme.written(theme.text.size.weight, "white")
         );
         let letters = keys.letters.iter().map(|c| Art::Text {
             text: c.to_string(),
-            size: (skin.text.size.menu * scale).max(1.0),
+            size: (theme.text.size.menu * scale).max(1.0),
             style: glow.clone(),
         });
         let items = looks.chain(letters).collect();
         let version = self.request.version + 1;
-        self.request = Arc::new(ArtRequest { version, files, css: skin.css(), items, ..Default::default() });
+        self.request =
+            Arc::new(ArtRequest { version, widget: of.0, files: of.1, css: theme.css(), items, ..Default::default() });
         (self.asked, self.waiting) = (keys, None);
     }
 
@@ -299,7 +303,7 @@ impl Board {
             && let Some((pixels, places)) = self.waiting.take()
         {
             let size = [pixels.w as f32, pixels.h as f32];
-            self.there = Some((Sheet { tex: Tex::Pins, size, places }, self.asked.clone()));
+            self.there = Some((Sheet::new(Tex::Pins, size, places, &[]), self.asked.clone()));
             uploads.push(Upload { to: Tex::Pins, pixels });
         }
     }
@@ -337,9 +341,9 @@ impl Board {
     }
 
     /// The names of those that have room for them at this zoom. `main`: the sheet with the letters.
-    pub fn draw_names(&self, list: &mut DrawList, clip: Rect, main: &Sheet, s: Shown, skin: &Skin, scale: f32) {
+    pub fn draw_names(&self, list: &mut DrawList, clip: Rect, main: &Sheet, s: Shown, theme: &Theme, scale: f32) {
         let Some((sheet, keys)) = &self.there else { return };
-        let size = skin.text.size.menu * scale;
+        let size = theme.text.size.menu * scale;
         let half = self.half();
         let edited = self.window.as_ref().map(|w| w.pin);
         let shown = || {
@@ -353,7 +357,7 @@ impl Board {
             let place = moved(ways(p.written(&own.pin.name), size, half, scale)[way], at);
             [place.x, place.y + place.h * 0.78]
         };
-        let [paper, ink] = [Tint::Paper, Tint::Ink].map(|tint| skin.colour(tint).premultiplied());
+        let [paper, ink] = [Tint::Paper, Tint::Ink].map(|tint| theme.colour(tint).premultiplied());
         for (own, at) in shown() {
             let start = start(&Pictures { list, clip, sheet: main }, own, at);
             Pictures { list, clip, sheet }.spell(&own.pin.name, start, paper, |c| keys.letter(c));
@@ -386,7 +390,7 @@ impl Board {
 
     /// Finds room for the names, a few in each frame. Those that are there stay until all have their places, and while a window is
     /// open nothing moves.
-    pub fn place_names(&mut self, labels: &Labels, main: &Pictures, s: Shown, skin: &Skin, scale: f32) {
+    pub fn place_names(&mut self, labels: &Labels, main: &Pictures, s: Shown, theme: &Theme, scale: f32) {
         let half = self.half();
         let stamp = (s.id, labels.version(), self.version);
         if self.window.is_some() || self.placed == Some(stamp) || half <= 0.0 {
@@ -410,7 +414,7 @@ impl Board {
                 continue;
             }
             if let Some(of) = of(own) {
-                let ways = ways(main.written(&own.pin.name), skin.text.size.menu * scale, half, scale);
+                let ways = ways(main.written(&own.pin.name), theme.text.size.menu * scale, half, scale);
                 let (way, from) = labels.room(&mut placing.free, of, ways);
                 placing.found.push((own.number, way, from));
             }
@@ -460,8 +464,8 @@ fn moved(r: Rect, [x, y]: [f32; 2]) -> Rect {
 }
 
 /// The colour of a swatch in the window.
-pub fn colour(skin: &Skin, colour: PinColour) -> Argb {
-    skin.colour(colour.tint()).premultiplied()
+pub fn colour(theme: &Theme, colour: PinColour) -> Argb {
+    theme.colour(colour.tint()).premultiplied()
 }
 
 #[cfg(test)]
@@ -541,9 +545,9 @@ mod tests {
         let mut board = board(&[1, 2]);
         board.all[1].pin.look = Look { symbol: Symbol::Tough, colour: PinColour::Blue, number: 3 };
         board.all[1].pin.name = "abba".into();
-        let skin = Skin::paper();
+        let theme = Theme::ours(Widget::Fullmap);
         let ask = |board: &mut Board, map, names| {
-            board.want(Some((map, names)), &skin, 1.0, 1);
+            board.want(Some((map, names)), (Widget::Fullmap, 1), &theme, 1.0);
             (board.request.version, board.request.items.len())
         };
         assert_eq!(ask(&mut board, MapId { zone: 2, map: 0 }, true), (0, 0));

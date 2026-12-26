@@ -37,12 +37,13 @@ KINDS = [
     (r'FOLDER/maps/(index|\d+-\d+)\.json\.zst', 'json'),
     (r'FOLDER/maps/\d+-\d+\.svg\.zst', 'svg'),
     (r'FOLDER/maps/paper-[a-z]+\.jpg\.zst', 'paper'),
-    (r'FOLDER/data/(GUIDE\.md|[a-z]+\.toml|layouts/default\.toml|skins/paper/skin\.toml|skins/paper/fonts/[\w-]+\.txt)', 'committed'),
-    (r'FOLDER/data/skins/paper/icons/[\w-]+\.svg', 'committed svg'),
-    (r'FOLDER/data/skins/paper/icons/[\w-]+\.png', 'committed png'),
-    (r'FOLDER/data/skins/paper/fonts/[\w\[\]-]+\.ttf', 'committed font'),
+    (r'FOLDER/data/(GUIDE\.md|[a-z]+\.toml|OURS/package\.toml|OURS/paper/((minimap|fullmap)/)?theme\.toml|OURS/paper/fonts/[\w-]+\.txt)', 'committed'),
+    (r'FOLDER/data/OURS/paper/icons/[\w-]+\.svg', 'committed svg'),
+    (r'FOLDER/data/OURS/paper/icons/[\w-]+\.png', 'committed png'),
+    (r'FOLDER/data/OURS/paper/fonts/[\w\[\]-]+\.ttf', 'committed font'),
 ]
-KINDS = [(re.compile(p.replace('FOLDER', f'(?:{WINDOWER}|{ASHITA})')), kind) for p, kind in KINDS]
+# The folder themes beside the DLL or the settings is that of the player, so no package ever has it. OURS is only there to be read.
+KINDS = [(re.compile(p.replace('FOLDER', f'(?:{WINDOWER}|{ASHITA})').replace('OURS', 'themes/remapster')), kind) for p, kind in KINDS]
 # What our own drawings are made of: none of these can hold a picture or lead to one.
 SHAPES = {'svg', 'g', 'defs', 'style', 'symbol', 'use', 'path', 'rect', 'circle', 'ellipse', 'line', 'polyline', 'polygon', 'clipPath',
           'mask', 'title', 'text', 'tspan', 'linearGradient', 'radialGradient', 'stop'}

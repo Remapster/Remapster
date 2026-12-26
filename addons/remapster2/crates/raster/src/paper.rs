@@ -1,4 +1,4 @@
-//! The old paper of a theme, which is laid over a finished tile. So it is part of the tile: it turns and zooms with the map, and the
+//! The old paper of a tone, which is laid over a finished tile. So it is part of the tile: it turns and zooms with the map, and the
 //! game's thread has nothing to do with it.
 use crate::{Folders, pack};
 use rm_core::{
@@ -38,8 +38,8 @@ struct Between {
 
 impl Paper {
     /// `plain`: the colour of the paper without its stains, red first.
-    pub fn read(folders: &Folders, theme: &str, plain: [u8; 3]) -> Result<Self, String> {
-        let file = pack::paper(&folders.maps, theme)?;
+    pub fn read(folders: &Folders, tone: &str, plain: [u8; 3]) -> Result<Self, String> {
+        let file = pack::paper(&folders.maps, tone)?;
         let options =
             DecoderOptions::default().set_max_width(SIDE).set_max_height(SIDE).jpeg_set_out_colorspace(ColorSpace::RGB);
         let mut decoder = JpegDecoder::new_with_options(ZCursor::new(&file[..]), options);

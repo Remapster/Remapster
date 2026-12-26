@@ -3,7 +3,8 @@
 use crate::{
     pack::UNITS,
     pins::{PinColour, Symbol},
-    places::Widget,
+    places::Part,
+    widget::Widget,
     work::MapId,
 };
 use std::fmt;
@@ -130,7 +131,7 @@ pub struct Someone {
 }
 
 /// As the game has it, filled up with zeros. In place, so that a crowd is one block of memory.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct Name(pub [u8; 24]);
 
 /// Everybody near the player, five times a second. Another list than `Snapshot`, as it is large and changes less often.
@@ -183,7 +184,7 @@ pub enum Hold {
     /// Its corner: whether it is the right one, and the lower one.
     Corner(bool, bool),
     /// What sits on it.
-    Widget(Widget),
+    Part(Part),
 }
 
 /// A cell of a map's grid, as the game writes it: column 7 and row 7 are "(H-8)".
@@ -244,7 +245,7 @@ impl fmt::Display for Cell {
     }
 }
 
-/// As a skin or a command writes it: "alt+m".
+/// As a file or a command writes it: "alt+m".
 impl fmt::Display for Chord {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
         for (_, name) in [(self.ctrl, "ctrl+"), (self.alt, "alt+"), (self.shift, "shift+")].iter().filter(|(on, _)| *on)
@@ -298,7 +299,7 @@ impl Layer {
     pub const ALL: [Layer; 7] =
         [Self::Travel, Self::Shops, Self::Npcs, Self::Monsters, Self::Players, Self::Party, Self::Pins];
 
-    /// As in the skin and in commands.
+    /// As in files and in commands.
     pub fn name(self) -> &'static str {
         ["travel", "shops", "npcs", "monsters", "players", "party", "pins"][self as usize]
     }
@@ -440,12 +441,15 @@ pub enum Action {
     TogglePaper,
     /// The next size, larger or smaller.
     Size(bool),
-    ToggleWidget(Widget),
-    /// The next skin or layout, or the one before.
-    NextSkin(bool),
-    NextLayout(bool),
-    UseSkin(Name),
-    UseLayout(Name),
+    TogglePart(Part),
+    /// The next theme, or the one before, for a widget or for all of them.
+    NextTheme(Option<Widget>, bool),
+    /// A pack by its name, for a widget or for all that it has. Without a package it is the one that has such a pack.
+    UseTheme(Option<Widget>, Option<Name>, Name),
+    /// Says which themes there are, and which these are.
+    Themes,
+    /// Makes a zip of an unpacked package.
+    ZipTheme(Name),
     /// All that this character changed is forgotten.
     Reset,
     /// What all characters share, too.

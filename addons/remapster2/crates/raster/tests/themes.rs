@@ -1,0 +1,708 @@
+//! Theme packages as they lie in the folder `themes`, zipped and not: which there are, what a widget wears, and what chat hears.
+use rm_core::{
+    draw::Pixels,
+    settings::{Choice, Settings},
+    state::Name,
+    theme::{Theme, Tint},
+    widget::{PerWidget, Widget},
+    work::{Art, ArtRequest, Done, Files, Keep, Wanted},
+};
+use rm_raster::{Folders, Worker, zip};
+use std::{fs, path::PathBuf, sync::Arc, time::Duration};
+
+/// A folder for the settings and one for the themes, to write in.
+struct Here(PathBuf);
+
+impl Here {
+    fn new(name: &str) -> Self {
+        let here = Self(std::env::temp_dir().join(format!("remapster2-themes-{name}-{}", std::process::id())));
+        let _ = fs::remove_dir_all(&here.0);
+        fs::create_dir_all(here.0.join("settings")).unwrap();
+        here
+    }
+
+    fn start(&self) -> Run {
+        let folder = |name: &str| self.0.join(name);
+        let folders = Folders { maps: folder("maps"), themes: folder("themes"), settings: folder("settings") };
+        let mut worker = Worker::new(folders);
+        worker.look_every(Duration::ZERO);
+        let wanted = Wanted { me: Name::new("Tester"), ..Default::default() };
+        Run { worker, wanted, files: None }
+    }
+
+    /// One that has chosen these: for the minimap and for the full map.
+    fn wearing(&self, minimap: &str, fullmap: &str) -> Run {
+        let mut run = self.start();
+        assert_eq!(run.go().1, [""; 0]);
+        run.choose(minimap, fullmap);
+        run
+    }
+
+    fn write(&self, file: &str, data: impl AsRef<[u8]>) {
+        let path = self.0.join("themes").join(file);
+        fs::create_dir_all(path.parent().unwrap()).unwrap();
+        fs::write(path, data).unwrap();
+    }
+
+    fn remove(&self, file: &str) {
+        let path = self.0.join("themes").join(file);
+        if path.is_dir() { fs::remove_dir_all(path).unwrap() } else { fs::remove_file(path).unwrap() }
+    }
+
+    fn is_there(&self, file: &str) -> bool {
+        self.0.join("themes").join(file).exists()
+    }
+
+    /// A package with these files besides its package.toml.
+    fn package(&self, name: &str, files: &[(&str, &str)]) {
+        self.write(&format!("{name}/package.toml"), about(name, "1.0"));
+        files.iter().for_each(|(file, text)| self.write(&format!("{name}/{file}"), text));
+    }
+
+    /// One of our examples, and what is in it.
+    fn example(&self, name: &str) -> Vec<(String, Vec<u8>)> {
+        let files = example(name);
+        files.iter().for_each(|(file, data)| self.write(&format!("{name}/{file}"), data));
+        files
+    }
+}
+
+impl Drop for Here {
+    fn drop(&mut self) {
+        let _ = fs::remove_dir_all(&self.0);
+    }
+}
+
+fn about(name: &str, version: &str) -> String {
+    format!("name = \"{name}\"\nauthor = \"Me\"\nversion = \"{version}\"\nformat = 1\n")
+}
+
+fn example(name: &str) -> Vec<(String, Vec<u8>)> {
+    fn walk(folder: PathBuf, inside: &str, to: &mut Vec<(String, Vec<u8>)>) {
+        for entry in fs::read_dir(folder).unwrap().flatten() {
+            let name = format!("{inside}{}", entry.file_name().to_str().unwrap());
+            if entry.path().is_dir() {
+                walk(entry.path(), &format!("{name}/"), to);
+            } else {
+                to.push((name, fs::read(entry.path()).unwrap()));
+            }
+        }
+    }
+    let mut all = Vec::new();
+    walk(PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../tests/themes").join(name), "", &mut all);
+    all.sort();
+    all
+}
+
+fn zipped(files: &[(&str, &str)]) -> Vec<u8> {
+    zip::write(&files.iter().map(|(name, text)| (name.to_string(), text.as_bytes().to_vec())).collect::<Vec<_>>())
+}
+
+struct Run {
+    worker: Worker,
+    wanted: Wanted,
+    files: Option<Box<Files>>,
+}
+
+impl Run {
+    /// Until nothing changes for a few looks. How often there were new ones, and what chat says.
+    fn go(&mut self) -> (usize, Vec<String>) {
+        let (mut quiet, mut new, mut said) = (0, 0, Vec::new());
+        while quiet < 4 {
+            match self.worker.step(&self.wanted, &mut Vec::new) {
+                Some(Done::Files(files)) => {
+                    new += 1;
+                    self.files = Some(files);
+                }
+                Some(Done::Say(line)) => said.push(line),
+                Some(_) => {}
+                None => quiet += 1,
+            }
+        }
+        (new, said)
+    }
+
+    fn choose(&mut self, minimap: &str, fullmap: &str) {
+        let choice = |text: &str| {
+            let (package, pack) = text.split_once('/').unwrap();
+            Choice { package: Name::new(package), pack: Name::new(pack) }
+        };
+        let own = Settings {
+            themes: PerWidget::new(|w| Some(choice(if w == Widget::Minimap { minimap } else { fullmap }))),
+            ..Default::default()
+        };
+        let version = self.wanted.keep.version + 1;
+        let read = self.files.as_ref().map_or([0; 2], |f| f.read);
+        self.wanted.keep = Arc::new(Keep { version, who: self.wanted.me, own, read, ..Default::default() });
+    }
+
+    #[track_caller]
+    fn says(&mut self, parts: &[&str]) -> usize {
+        let (new, said) = self.go();
+        assert_eq!(said.len(), parts.len(), "{said:#?}");
+        assert!(said.iter().zip(parts).all(|(said, part)| said.contains(part)), "{said:#?}");
+        assert_eq!(self.go().1, [""; 0], "told once");
+        new
+    }
+
+    fn now(&self) -> &Files {
+        self.files.as_deref().unwrap()
+    }
+
+    fn theme(&self, widget: Widget) -> &Theme {
+        &self.now().worn[widget].theme
+    }
+
+    fn worn(&self) -> [String; 2] {
+        Widget::ALL.map(|w| self.now().worn[w].of.to_string())
+    }
+
+    fn packs(&self) -> Vec<String> {
+        self.now().packs.iter().map(|p| format!("{}/{}", p.package.text(), p.name.text())).collect()
+    }
+
+    /// Draws a picture as a widget has it.
+    fn icon(&mut self, widget: Widget, name: &str) -> Pixels {
+        self.drawn(widget, Art::Icon { name: name.into(), size: 32 })
+    }
+
+    fn drawn(&mut self, widget: Widget, art: Art) -> Pixels {
+        let version = self.wanted.art[widget].version + 1;
+        let request =
+            ArtRequest { version, widget, css: self.theme(widget).css(), items: vec![art], ..Default::default() };
+        let other = self.wanted.art.clone();
+        self.wanted.art = PerWidget::new(|w| if w == widget { Arc::new(request.clone()) } else { other[w].clone() });
+        loop {
+            if let Some(Done::Art { sheet, .. }) = self.worker.step(&self.wanted, &mut Vec::new) {
+                return sheet;
+            }
+        }
+    }
+}
+
+const MINI: Widget = Widget::Minimap;
+const FULL: Widget = Widget::Fullmap;
+const OURS: &str = "remapster/paper";
+
+/// A picture that is one colour, and a value in the same one.
+fn square(colour: &str) -> String {
+    format!(
+        r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8"><rect width="8" height="8" fill="{colour}"/></svg>"#
+    )
+}
+
+fn red(sheet: &Pixels) -> u8 {
+    sheet.data[(16 * sheet.w as usize + 16) * 4 + 2]
+}
+
+/// The widget's folder in the pack, the pack, the same two of the base, and ours.
+#[test]
+fn a_value_a_picture_and_a_font_come_from_the_nearest_place() {
+    let here = Here::new("nearest");
+    // From the farthest, so that each one that comes has to win over all that are there.
+    let places = ["below", "below/minimap", "above", "above/minimap"];
+    here.package(
+        "a",
+        &[
+            ("below/theme.toml", ""),
+            ("below/minimap/theme.toml", ""),
+            ("below/fullmap/theme.toml", ""),
+            ("above/theme.toml", "base = \"below\"\n"),
+            ("above/minimap/theme.toml", ""),
+        ],
+    );
+    let mut run = here.wearing("a/above", "a/above");
+    assert_eq!(run.go().1, [""; 0]);
+    let ours = run.icon(MINI, "gear");
+    assert_eq!(run.theme(MINI), &Theme::ours(MINI));
+    let fonts = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../data/themes/remapster/paper/fonts");
+    let font = fs::read(fonts.join("UncialAntiqua-Regular.ttf")).unwrap();
+    let letters = |run: &mut Run| {
+        run.drawn(
+            MINI,
+            Art::Text {
+                text: "gear".into(),
+                size: 30.0,
+                style: r##"font-family="Uncial Antiqua" fill="#fff""##.into(),
+            },
+        )
+    };
+    let before = letters(&mut run);
+    for (n, place) in places.into_iter().enumerate() {
+        let shade = 60 * (n as u8 + 1);
+        let base = if place == "above" { "base = \"below\"\n" } else { "" };
+        here.write(&format!("a/{place}/theme.toml"), format!("{base}[colours]\ngold = \"#{shade:02x}0000\"\n"));
+        here.write(&format!("a/{place}/icons/Gear.svg"), square(&format!("#{shade:02x}0000")));
+        // The same family with one thing changed that shows: how wide all letters are.
+        here.write(&format!("a/{place}/fonts/f.ttf"), wider(&font, n as u16));
+        assert_eq!(run.go().1, [""; 0]);
+        assert_eq!(run.theme(MINI).colour(Tint::Gold).0[0], shade, "{place}");
+        let drawn = run.icon(MINI, "gear");
+        assert_eq!((red(&drawn), drawn == ours), (shade, false), "{place}");
+        let now = letters(&mut run);
+        assert!(now.w >= before.w && now != before, "{place}");
+        // The other widget has only what is for both.
+        let of_both = if n < 2 { 60 } else { 180 };
+        assert_eq!(run.theme(FULL).colour(Tint::Gold).0[0], of_both);
+        assert_eq!(red(&run.icon(FULL, "gear")), of_both);
+    }
+    // And back again, from the nearest.
+    for (n, place) in places.into_iter().enumerate().skip(1).rev() {
+        here.write(&format!("a/{place}/theme.toml"), if place == "above" { "base = \"below\"\n" } else { "" });
+        here.remove(&format!("a/{place}/icons"));
+        assert_eq!(run.go().1, [""; 0]);
+        let shade = 60 * n as u8;
+        assert_eq!((run.theme(MINI).colour(Tint::Gold).0[0], red(&run.icon(MINI, "gear"))), (shade, shade), "{place}");
+    }
+}
+
+/// A font whose letters are all this much farther apart.
+fn wider(font: &[u8], more: u16) -> Vec<u8> {
+    let mut font = font.to_vec();
+    let table = |font: &[u8], name: &[u8; 4]| {
+        let entry = font[12..].chunks(16).find(|entry| entry[..4] == *name).unwrap();
+        let of = |n: usize| u32::from_be_bytes(entry[n..n + 4].try_into().unwrap()) as usize;
+        (of(8), of(12))
+    };
+    let (start, _) = table(&font, b"hmtx");
+    let (head, _) = table(&font, b"hhea");
+    let many = u16::from_be_bytes([font[head + 34], font[head + 35]]) as usize;
+    for n in 0..many {
+        let at = start + 4 * n;
+        let width = u16::from_be_bytes([font[at], font[at + 1]]) + 300 * (more + 1);
+        font[at..at + 2].copy_from_slice(&width.to_be_bytes());
+    }
+    font
+}
+
+#[test]
+fn our_examples_work_zipped_and_not() {
+    let here = Here::new("examples");
+    let (moonlight, lantern) = (here.example("moonlight"), here.example("lantern"));
+    let look = |run: &mut Run| {
+        assert_eq!(run.go().1, [""; 0]);
+        assert_eq!(run.packs(), [OURS, "lantern/lantern", "moonlight/moonlight", "moonlight/moonlight-square"]);
+        let has: Vec<_> = run.now().packs.iter().map(|p| Widget::ALL.map(|w| p.has[w])).collect();
+        assert_eq!(has, [[true; 2], [true, false], [true; 2], [true; 2]]);
+        let mut seen = Vec::new();
+        for (minimap, fullmap) in [
+            ("moonlight/moonlight", "moonlight/moonlight"),
+            ("moonlight/moonlight-square", "remapster/paper"),
+            ("lantern/lantern", "moonlight/moonlight-square"),
+        ] {
+            run.choose(minimap, fullmap);
+            assert_eq!(run.go().1, [""; 0]);
+            assert_eq!(
+                run.worn(),
+                [minimap, fullmap].map(|name| {
+                    let (package, pack) = name.split_once('/').unwrap();
+                    Choice { package: Name::new(package), pack: Name::new(pack) }.to_string()
+                })
+            );
+            seen.push((Widget::ALL.map(|w| run.theme(w).clone()), Widget::ALL.map(|w| run.icon(w, "arrow"))));
+        }
+        // Both packs of the moon have one arrow, from the base; the lantern has ours.
+        assert!(seen[0].1[0] == seen[1].1[0] && seen[0].1[0] == seen[2].1[1] && seen[1].1[1] != seen[0].1[1]);
+        seen
+    };
+    let mut run = here.start();
+    let unpacked = look(&mut run);
+    here.remove("moonlight");
+    here.remove("lantern");
+    for (name, files) in [("moonlight", moonlight), ("lantern", lantern)] {
+        // As the zip of a folder has it.
+        let files: Vec<_> = files.into_iter().map(|(file, data)| (format!("{name}/{file}"), data)).collect();
+        here.write(&format!("{name}-1.0.zip"), zip::write(&files));
+    }
+    assert!(look(&mut here.start()) == unpacked);
+    // Without a restart too.
+    assert!(look(&mut run) == unpacked);
+}
+
+/// Two packages can have packs with the same name. Of two packages with the same name one counts.
+#[test]
+fn packages_and_their_names() {
+    let here = Here::new("names");
+    here.package("a", &[("moon/theme.toml", "[sizes]\ndots = 12\n"), ("moon/minimap/theme.toml", "")]);
+    here.write(
+        "b.zip",
+        zipped(&[
+            ("package.toml", &about("b", "1")),
+            ("moon/theme.toml", "[sizes]\ndots = 13\n"),
+            ("moon/minimap/theme.toml", ""),
+        ]),
+    );
+    let mut run = here.wearing("a/moon", OURS);
+    assert_eq!(run.go().1, [""; 0]);
+    assert_eq!((run.packs(), run.theme(MINI).sizes.dots), (vec![OURS.into(), "a/moon".into(), "b/moon".into()], 12.0));
+    run.choose("b/moon", OURS);
+    run.go();
+    assert_eq!(run.theme(MINI).sizes.dots, 13.0);
+    // The newest file, and chat says so.
+    let old = fs::File::options().write(true).open(here.0.join("themes/b.zip")).unwrap();
+    old.set_modified(std::time::SystemTime::now() - Duration::from_secs(100)).unwrap();
+    here.write(
+        "a-new.zip",
+        zipped(&[
+            ("package.toml", &about("B", "2")),
+            ("moon/theme.toml", "[sizes]\ndots = 14\n"),
+            ("moon/minimap/theme.toml", ""),
+        ]),
+    );
+    run.says(&["themes/a-new.zip and themes/b.zip are packages with the same name. themes/a-new.zip is the one"]);
+    assert_eq!(run.theme(MINI).sizes.dots, 14.0);
+    // A folder before any zip, without a word when it is not older: somebody works on it.
+    here.write("own/package.toml", about("b", "2"));
+    here.write("own/moon/minimap/theme.toml", "[sizes]\ndots = 15\n");
+    run.says(&[]);
+    assert_eq!((run.theme(MINI).sizes.dots, run.packs().len()), (15.0, 3));
+    here.remove("own");
+    run.says(&["themes/a-new.zip is the one"]);
+    assert_eq!(run.theme(MINI).sizes.dots, 14.0);
+}
+
+#[test]
+fn what_is_gone_comes_back() {
+    let here = Here::new("gone");
+    let data = zipped(&[("package.toml", &about("a", "1")), ("moon/minimap/theme.toml", "[sizes]\nnorth = 40\n")]);
+    here.write("a.zip", &data);
+    let mut run = here.wearing("a/moon", OURS);
+    run.says(&[]);
+    assert_eq!(run.theme(MINI).sizes.north, 40.0);
+    here.remove("a.zip");
+    run.says(&["There is no theme \"a/moon\""]);
+    assert_eq!((run.worn()[0].as_str(), run.packs().len()), ("remapster/paper", 1));
+    assert_eq!(run.theme(MINI), &Theme::ours(MINI));
+    here.write("a.zip", &data);
+    run.says(&[]);
+    assert_eq!(run.theme(MINI).sizes.north, 40.0);
+    // One that is damaged now: what was read of it stays, and chat says why.
+    here.write("a.zip", &data[..data.len() / 2]);
+    run.says(&["themes/a.zip: The map cannot use this zip"]);
+    assert_eq!(run.theme(MINI).sizes.north, 40.0);
+    // Not at the next start, as nothing was read of it.
+    let mut again = here.start();
+    again.says(&["cannot use this zip", "There is no theme \"a/moon\""]);
+    assert_eq!(again.theme(MINI), &Theme::ours(MINI));
+    here.write("a.zip", &data);
+    assert_eq!(run.go().1.len(), 1, "it is right again");
+    // Another one in its place at once: nobody hears of anything.
+    here.remove("a.zip");
+    assert!(run.worker.step(&run.wanted, &mut Vec::new).is_none_or(|d| matches!(d, Done::More)));
+    here.write("a.zip", &data);
+    run.says(&[]);
+    // For a widget that the pack does not have.
+    run.choose("a/moon", "a/moon");
+    run.says(&["The theme \"a/moon\" is not for every widget"]);
+    assert_eq!(run.worn(), ["a/moon", "remapster/paper"]);
+}
+
+#[test]
+fn a_mistake_changes_nothing_and_is_told_once() {
+    let here = Here::new("mistakes");
+    let good = "[colours]\ngold = \"#102030\"\n[sizes]\ndots = 12\n";
+    here.package("a", &[("moon/theme.toml", good), ("moon/minimap/icons/gear.svg", &square("#500000"))]);
+    let mut run = here.wearing("a/moon", OURS);
+    run.says(&[]);
+    let before = run.theme(MINI).clone();
+    here.write("a/moon/theme.toml", good.replace("dots = 12", "dots = 12\ndotts = 3\nedge = \"x\""));
+    run.says(&["themes/a/moon/theme.toml, line 5:"]);
+    assert_eq!(run.theme(MINI), &before);
+    here.write("a/moon/theme.toml", good);
+    run.says(&["themes/a/moon/theme.toml is right again."]);
+    here.write("a/moon/minimap/icons/gear.svg", "<svg");
+    run.says(&["themes/a/moon/minimap/icons/gear.svg, line 1:"]);
+    assert_eq!(red(&run.icon(MINI, "gear")), 0x50);
+    here.write("a/moon/minimap/icons/gear.svg", square("#600000"));
+    run.says(&["right again"]);
+    assert_eq!(red(&run.icon(MINI, "gear")), 0x60);
+    // Nobody hides the dots of others, neither with a picture nor with a colour.
+    here.write("a/moon/icons/dot-player.svg", square("none"));
+    run.says(&["dot-player.svg, line 1: Nobody can see this dot"]);
+    assert!(run.icon(MINI, "dot-player").data.iter().any(|b| *b != 0));
+    here.remove("a/moon/icons");
+    run.says(&[]);
+    here.write("a/moon/theme.toml", "[colours]\nplayer = \"#ffffff10\"\n");
+    run.says(&["themes/a/moon/theme.toml, line 2:"]);
+    // With a wrong base nobody can choose the pack, but who wears it keeps it.
+    here.write("a/moon/theme.toml", good);
+    run.says(&["right again"]);
+    here.write("a/moon/theme.toml", format!("base = \"mos\"\n{good}"));
+    run.says(&["themes/a/moon/theme.toml, line 1: \"base\" is \"mos\""]);
+    assert_eq!((run.worn(), run.theme(MINI)), (["a/moon".into(), OURS.into()], &before));
+    here.write("a/moon/theme.toml", "base = 3");
+    run.says(&["themes/a/moon/theme.toml, line 1:"]);
+    assert_eq!(run.theme(MINI), &before);
+    here.write("a/moon/theme.toml", good);
+    run.says(&["right again"]);
+    // At the start what is right in it counts.
+    here.write("a/moon/theme.toml", "[sizes]\ndots = 12\ndotts = 3\n");
+    let mut again = here.start();
+    again.says(&["line 3"]);
+    assert_eq!(again.theme(MINI).sizes.dots, 12.0);
+}
+
+/// Each with one thing that is wrong, and what chat says of it. None of them can be chosen.
+#[test]
+fn packs_that_cannot_be_chosen() {
+    let long = "x".repeat(300 << 10);
+    let many: Vec<_> = (0..17).map(|n| (format!("p{n}/minimap/theme.toml"), String::new())).collect();
+    let many: Vec<_> = many.iter().map(|(file, text)| (file.as_str(), text.as_str())).collect();
+    let cases: &[(&[(&str, &str)], &str)] = &[
+        (
+            &[("moon/theme.toml", "base = \"sun\""), ("moon/minimap/theme.toml", "")],
+            "theme.toml, line 1: \"base\" is \"sun\", and this package has no such pack",
+        ),
+        (
+            &[("a/theme.toml", "base = \"b\""), ("b/theme.toml", "base = \"c\""), ("c/minimap/theme.toml", "")],
+            "which has a base itself",
+        ),
+        (&[("a/theme.toml", "base = \"a\""), ("a/minimap/theme.toml", "")], "which has a base itself"),
+        (&[("moon/theme.toml", "base = 3"), ("moon/minimap/theme.toml", "")], "theme.toml, line 1:"),
+        (&[("minimap/theme.toml", "")], "belongs into the folder of a pack"),
+        (&[("theme.toml", "")], "one folder further down"),
+        (&[("moon/theme.toml", "")], "no folder minimap or fullmap"),
+        (&[("m\u{f6}nd/minimap/theme.toml", "")], "needs another name"),
+        (&[("moon/theme.toml", &long), ("moon/minimap/theme.toml", "")], "more than 256 KB"),
+        (&[], "There is no theme pack in it"),
+        (&many, "more than 16 theme packs"),
+    ];
+    std::thread::scope(|s| {
+        for (n, (files, says)) in cases.iter().enumerate() {
+            s.spawn(move || {
+                let here = Here::new(&format!("bad{n}"));
+                here.package("a", files);
+                let mut run = here.start();
+                let (_, said) = run.go();
+                assert!(said.iter().any(|line| line.contains(says)), "{says}: {said:#?}");
+                assert_eq!(run.go().1, [""; 0]);
+                let broken = |p: &String| p.starts_with("a/") && !["a/b", "a/c"].contains(&p.as_str());
+                assert!(!run.packs().iter().any(broken), "{says}: {:?}", run.packs());
+            });
+        }
+        for (n, (text, says)) in [
+            ("", "There is no \"name\" in it"),
+            ("name = \"a\"\nauthor = \"b\"\nversion = \"1\"\nformat = 2\n", "newer version"),
+            ("name = \"remapster\"\nauthor = \"b\"\nversion = \"1\"\nformat = 1\n", "line 1"),
+            ("name = \"a/b\"\nauthor = \"b\"\nversion = \"1\"\nformat = 1\n", "line 1"),
+            ("name = \"a\"\nauthor = \"b\"\nversion = \"../1\"\nformat = 1\n", "line 3"),
+        ]
+        .into_iter()
+        .enumerate()
+        {
+            s.spawn(move || {
+                let here = Here::new(&format!("about{n}"));
+                here.write("a/package.toml", text);
+                here.write("a/moon/minimap/theme.toml", "");
+                let mut run = here.start();
+                let (_, said) = run.go();
+                assert!(said.len() == 1 && said[0].contains(says), "{says}: {said:?}");
+                assert_eq!(run.packs(), [OURS]);
+            });
+        }
+    });
+}
+
+/// Whatever lies in the folder besides packages, and links in one.
+#[test]
+fn what_else_lies_there() {
+    let here = Here::new("else");
+    here.write("readme.txt", "x");
+    here.write(".hidden/package.toml", "x");
+    here.write("a/package.toml", about("a", "1"));
+    here.write("a/__MACOSX/moon/._theme.toml", "x");
+    here.write("a/moon/minimap/theme.toml", "");
+    here.write("a/moon/preview.png", "no picture, and not looked at");
+    here.write("a/moon/minimap/Thumbs.db", "x");
+    #[cfg(unix)]
+    {
+        here.write("../secret/theme.toml", "[sizes]\nnorth = 50\n");
+        fs::create_dir_all(here.0.join("themes/a/moon/icons")).unwrap();
+        std::os::unix::fs::symlink(here.0.join("secret/theme.toml"), here.0.join("themes/a/moon/theme.toml")).unwrap();
+        std::os::unix::fs::symlink(here.0.join("themes"), here.0.join("themes/a/loop")).unwrap();
+    }
+    let mut run = here.wearing("a/moon", OURS);
+    run.says(&[]);
+    assert_eq!((run.packs().len(), run.theme(MINI).sizes.north), (2, Theme::ours(MINI).sizes.north));
+    // Nothing there is damaged, however often it is looked at.
+    here.write("empty.zip", "");
+    run.says(&["themes/empty.zip: The map cannot use this zip"]);
+    fs::create_dir_all(here.0.join("themes/just a folder")).unwrap();
+    run.says(&["themes/just a folder: There is no package.toml in it"]);
+}
+
+#[test]
+fn a_package_cannot_fill_the_chat_or_the_memory() {
+    let here = Here::new("harm");
+    here.write("a/package.toml", about("a", "1"));
+    here.write("a/moon/minimap/theme.toml", "\u{1e}\u{2}Write to Xyz \u{202e}= \"\n");
+    let mut run = here.wearing("a/moon", OURS);
+    let (_, said) = run.go();
+    assert!(said.len() == 1 && said[0].contains("Write to Xyz  ="), "{said:?}");
+    (0..50).for_each(|n| here.write(&format!("a/moon/minimap/icons/dot-{n}.svg"), "<"));
+    let (_, said) = run.go();
+    assert_eq!(said.len(), 6, "{said:#?}");
+    assert!(said[5].starts_with("45 more files"), "{said:#?}");
+    // Each file alone would do.
+    for n in 0..4 {
+        here.write(&format!("b/moon/fonts/{n}.ttf"), "");
+        let file = fs::OpenOptions::new().write(true).open(here.0.join(format!("themes/b/moon/fonts/{n}.ttf")));
+        file.unwrap().set_len(4 << 20).unwrap();
+    }
+    here.write("b/package.toml", about("b", "1"));
+    run.says(&["more than 12 MB"]);
+}
+
+#[test]
+fn a_zip_is_made_of_a_folder_that_has_no_mistake() {
+    let here = Here::new("zip");
+    here.example("moonlight");
+    here.write("moonlight/README.txt", "Made at night.");
+    here.write("moonlight/\u{130}.txt", "Longer in small letters than in large ones.");
+    here.write("moonlight/.git/config", "secret");
+    here.write("moonlight/notes.docx", "secret");
+    let mut run = here.start();
+    run.says(&[]);
+    let zip = |run: &mut Run, name: &str| {
+        run.wanted.zip = (run.wanted.zip.0 + 1, Name::new(name));
+        let (_, said) = run.go();
+        assert_eq!(said.len(), 1, "{said:?}");
+        said[0].clone()
+    };
+    assert!(zip(&mut run, "sun").contains("There can be: moonlight."));
+    // Also in a pack that nobody wears.
+    let bad = "moonlight/moonlight-square/minimap/theme.toml";
+    let good = fs::read_to_string(here.0.join("themes").join(bad)).unwrap();
+    here.write(bad, "[place]\nshape = \"star\"\n");
+    let said = zip(&mut run, "moonlight");
+    assert!(said.starts_with("There is no zip yet.") && said.contains("minimap/theme.toml, line 2"), "{said}");
+    assert!(!here.is_there("moonlight-1.0.zip"));
+    here.write(bad, good);
+    assert!(zip(&mut run, "Moonlight").contains("themes/moonlight-1.0.zip is there now"));
+    // It says what nobody will ever see.
+    let more = |files: &[&str]| {
+        let there = Here::new("zip3");
+        there.package("a", &[("moon/minimap/theme.toml", "[border]\npicture = \"Ring\"\n")]);
+        for name in
+            ["moon/icons/ring.svg", "moon/icons/Gear.svg", "moon/readme.txt", "moon/preview.png"].iter().chain(files)
+        {
+            there.write(&format!("a/{name}"), square("#500000"));
+        }
+        let mut run = there.start();
+        run.says(&[]);
+        zip(&mut run, "a")
+    };
+    assert!(more(&[]).ends_with("you can share it."), "{}", more(&[]));
+    assert!(more(&["moon/icons/geer.svg"]).contains("uses no themes/a/moon/icons/geer.svg."));
+    let said = more(&["moon/icon/gear.svg", "moon/theme.toml.txt"]);
+    assert!(said.contains("2 files in it") && said.contains("themes/a/moon/icon/gear.svg"), "{said}");
+    let made = fs::read(here.0.join("themes/moonlight-1.0.zip")).unwrap();
+    let names: Vec<_> = zip::Zip::open(made.clone()).unwrap().files.iter().map(|f| f.name.clone()).collect();
+    assert!(names.contains(&"package.toml".into()) && names.contains(&"README.txt".into()), "{names:?}");
+    assert!(!names.iter().any(|n| n.contains("git") || n.contains("docx")), "{names:?}");
+    let said = zip(&mut run, "moonlight");
+    assert!(said.contains("already, and nothing is written over it") && said.contains("higher version"), "{said}");
+    assert!(fs::read(here.0.join("themes/moonlight-1.0.zip")).unwrap() == made);
+    // Those who get it have the same.
+    run.choose("moonlight/moonlight-square", "moonlight/moonlight");
+    run.go();
+    let (mine, worn) = (Widget::ALL.map(|w| run.theme(w).clone()), run.worn());
+    let there = Here::new("zip2");
+    there.write("moonlight-1.0.zip", made);
+    let mut run = there.wearing("moonlight/moonlight-square", "moonlight/moonlight");
+    run.says(&[]);
+    assert!(run.worn() == worn && Widget::ALL.map(|w| run.theme(w).clone()) == mine);
+}
+
+/// The steps of GUIDE.md: each file in it is written as it is there, in the order of the guide.
+#[test]
+fn the_guide_says_what_is_there() {
+    let guide = include_str!("../../../data/GUIDE.md");
+    let here = Here::new("guide");
+    let mut run = here.start();
+    run.says(&[]);
+    // What stands between two of them, and each second one is a text for a file whose name was the last one before it.
+    let (mut before, mut files) = (String::new(), Vec::new());
+    for (n, part) in guide.split("```").enumerate() {
+        if n % 2 == 0 {
+            before = part.into();
+        } else if let Some(text) = part.strip_prefix("toml\n").or(part.strip_prefix("svg\n")) {
+            let is_file = |name: &&str| name.starts_with("moss/") && name.contains('.');
+            let name = before.split('`').rfind(is_file).unwrap_or_else(|| panic!("a file has no name: {text}"));
+            let text: String = text.lines().map(|l| format!("{}\n", l.trim())).collect();
+            files.push((name.to_string(), text));
+        }
+    }
+    let count = |end: &str| files.iter().filter(|(name, _)| name.ends_with(end)).count();
+    assert_eq!((files.len(), count("package.toml"), count(".svg")), (10, 1, 1));
+    for (n, (name, text)) in files.iter().enumerate() {
+        here.write(name, text);
+        if n == 3 {
+            run.says(&[]);
+            assert_eq!(run.packs(), [OURS, "moss/moss"]);
+            run.choose("moss/moss", "moss/moss");
+        }
+        if n > 3 {
+            run.says(&[]);
+            assert_eq!(run.worn(), ["moss/moss"; 2], "{name}");
+        }
+    }
+    let green = [0x2f, 0x9e, 0x5b];
+    assert_eq!(run.theme(FULL).colour(Tint::Arrow).0[..3], green);
+    assert_eq!(run.theme(MINI).colour(Tint::Panel).0[..3], [0x1c, 0x2b, 0x21]);
+    let gear = run.icon(FULL, "gear");
+    assert_eq!(gear.data[(16 * gear.w as usize + 16) * 4..][..3], [0x5b, 0x9e, 0x2f]);
+    let theme = run.theme(MINI);
+    assert!(theme.place.size == 280.0 && theme.buttons != Theme::ours(MINI).buttons);
+    run.choose("moss/moss-square", "moss/moss-square");
+    run.says(&[]);
+    assert_eq!(run.worn(), ["moss/moss-square"; 2]);
+    assert_eq!(run.theme(FULL).colour(Tint::Arrow).0[..3], green);
+
+    // What a mistake looks like.
+    let theme = "moss/moss/theme.toml";
+    let good = files.iter().rfind(|(name, _)| name == theme).unwrap().1.clone();
+    here.write(theme, good.replace("\"#2f9e5b\"", "\"2f9e5b\""));
+    let (_, said) = run.go();
+    assert!(said.len() == 1 && guide.contains(&format!("> {}", said[0])), "{said:?}");
+    here.write(theme, good);
+    run.says(&["right again"]);
+
+    run.wanted.zip = (1, Name::new("moss"));
+    run.says(&["themes/moss-1.0.zip is there now"]);
+}
+
+/// As Notepad and PowerShell write them.
+#[test]
+fn a_text_can_begin_with_a_mark() {
+    let here = Here::new("mark");
+    here.write("a/package.toml", format!("\u{feff}{}", about("a", "1").replace('\n', "\r\n")));
+    here.write("a/moon/minimap/theme.toml", "\u{feff}[sizes]\r\nnorth = 40\r\n");
+    here.write("a/moon/theme.toml", "\u{feff}# x\r\n[sizes]\r\ndots = 12\r\n");
+    let mut run = here.wearing("a/moon", OURS);
+    run.says(&[]);
+    assert_eq!((run.theme(MINI).sizes.north, run.theme(MINI).sizes.dots), (40.0, 12.0));
+    let wide: Vec<u8> = "\u{feff}[sizes]\r\n".encode_utf16().flat_map(|c| c.to_le_bytes()).collect();
+    here.write("a/moon/theme.toml", wide);
+    run.says(&["theme.toml, line 1: This line cannot be read"]);
+}
+
+/// The same package as other programs zip it. `libarchive` is what macOS, Linux and new versions of Windows have. The one that is
+/// like Finder's has its sizes behind the contents and a shadow of each file.
+#[test]
+fn zips_of_other_programs() {
+    let here = Here::new("programs");
+    let file = |name: &str| fs::read(format!("{}/tests/zips/{name}.zip", env!("CARGO_MANIFEST_DIR"))).unwrap();
+    for name in ["7-zip", "7-zip-inside", "libarchive", "like-finder"] {
+        here.write("moss.zip", file(name));
+        let mut run = here.wearing("moss/moss", OURS);
+        run.says(&[]);
+        assert_eq!((run.theme(MINI).place.size, run.packs().len()), (280.0, 2), "{name}");
+        assert_eq!(run.theme(MINI).colour(Tint::Arrow).0[..3], [0x2f, 0x9e, 0x5b], "{name}");
+        let _ = fs::remove_dir_all(here.0.join("settings"));
+    }
+    here.remove("moss.zip");
+    here.write("a.zip", file("lzma"));
+    here.write("b.zip", file("password"));
+    here.start().says(&["themes/a.zip: The map cannot use this zip: ", "themes/b.zip: The map cannot use this zip: "]);
+}

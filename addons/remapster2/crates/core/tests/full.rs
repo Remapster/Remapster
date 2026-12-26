@@ -4,6 +4,7 @@ use rm_core::{
     draw::*,
     input::{Area, Full, Hits},
     state::*,
+    widget::Widget,
     work::*,
 };
 use stand_in::*;
@@ -31,7 +32,7 @@ impl Player {
     }
 
     fn closed(screen: [u32; 2], east: f32, north: f32) -> Self {
-        Self::of(Game::new(SKIN), screen, east, north)
+        Self::of(Game::new(PAPER), screen, east, north)
     }
 
     fn of(g: Game, screen: [u32; 2], east: f32, north: f32) -> Self {
@@ -823,7 +824,7 @@ fn the_exits_come_for_the_last_map_however_fast_it_changes() {
 fn names(p: &Player) -> [String; 2] {
     [0, 1].map(|i| match &p.g.wanted.labels.items[i] {
         Art::Text { text, .. } => text.clone(),
-        Art::Icon { .. } | Art::Marker { .. } | Art::Pin { .. } => panic!("no text"),
+        _ => panic!("no text"),
     })
 }
 
@@ -847,7 +848,11 @@ fn another_map_draws_new_names_and_nothing_else_again() {
         p.settle();
         assert_eq!(names(&p), want);
     }
-    assert_eq!(p.g.wanted.art.version, art.version, "the minimap's pictures were drawn again");
+    assert_eq!(
+        p.g.wanted.art[Widget::Minimap].version,
+        art[Widget::Minimap].version,
+        "the minimap's pictures were drawn again"
+    );
 }
 
 #[test]
@@ -973,7 +978,7 @@ fn a_rough_day_with_the_full_map() {
     };
     let mut open = 0;
     for round in 0..48 {
-        let mut p = Player::of(Game::themed(SKIN), SCREENS[round % SCREENS.len()], 0.0, 0.0);
+        let mut p = Player::of(Game::themed(PAPER), SCREENS[round % SCREENS.len()], 0.0, 0.0);
         let mut on_the_way = std::collections::VecDeque::new();
         for _ in 0..500 {
             let screen = p.g.screen;
@@ -1046,7 +1051,7 @@ fn screens_that_make_no_sense_neither_panic_nor_draw_outside() {
     for screen in
         [[0, 0], [1, 1], [3, 2], [16384, 1], [1, 16384], [16384, 16384], [u32::MAX, 9], [300, 900], [16384, 200]]
     {
-        let mut p = Player { g: Game::new(SKIN), now: snapshot(1, 0.0, 0.0, 0.0), hits: Hits::default() };
+        let mut p = Player { g: Game::new(PAPER), now: snapshot(1, 0.0, 0.0, 0.0), hits: Hits::default() };
         p.g.screen = screen;
         p.act(Action::ToggleFull);
         for _ in 0..60 {
@@ -1082,7 +1087,7 @@ fn the_letters_beside_the_map_agree_with_the_position() {
             p.settle();
             let (w, wide, (_, _, scale)) = (p.window(), ruler(&p), p.view());
             let inner = [[w.x + wide, w.x + w.w - wide], [w.y + wide, w.y + w.h - wide]];
-            let all = headings(&p.g.list, &p.g.wanted.art);
+            let all = headings(&p.g.list, &p.g.wanted);
             for (text, at) in &all {
                 let units = p.units(*at);
                 let i = usize::from(!text.starts_with(char::is_alphabetic));
@@ -1126,7 +1131,7 @@ fn the_letters_beside_the_map_agree_with_the_position() {
 #[test]
 fn the_bar_is_dark_in_the_first_half_of_each_cell() {
     let mut p = Player::closed(SCREEN, 0.0, 0.0);
-    p.g = Game::new(&SKIN.replace("bar-dark = \"#a4814c\"", "bar-dark = \"#123456\""));
+    p.g = Game::new(&PAPER.replace("bar-dark = \"#a4814c\"", "bar-dark = \"#123456\""));
     p.settle();
     p.act(Action::ToggleFull);
     p.settle();
@@ -1172,7 +1177,7 @@ fn the_lines_of_the_grid_go_on_beside_the_letters() {
         ("rule = 0.5              # how strong the lines", "rule = 1 #"),
     ]
     .iter()
-    .fold(SKIN.to_string(), |s, (from, to)| {
+    .fold(PAPER.to_string(), |s, (from, to)| {
         assert!(s.contains(from));
         s.replace(from, to)
     });
@@ -1266,7 +1271,7 @@ fn the_marks_are_the_cells_of_the_mouse_and_of_the_player() {
     let look =
         [("mouse = 0.16", "mouse = 1"), ("you = 0.38", "you = 1"), ("on-ruler = \"#4e1904", "on-ruler = \"#123456")]
             .iter()
-            .fold(SKIN.replace("arrow = \"#f0a63c", "arrow = \"#654321"), |s, (from, to)| s.replace(from, to));
+            .fold(PAPER.replace("arrow = \"#f0a63c", "arrow = \"#654321"), |s, (from, to)| s.replace(from, to));
     let mut p = Player::closed(SCREEN, 100.0, 60.0);
     p.g = Game::new(&look);
     p.settle();

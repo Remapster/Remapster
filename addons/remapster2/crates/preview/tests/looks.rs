@@ -1,5 +1,5 @@
-//! The whole look in a few pictures, compared with those in `looks/`: our skin and layout, and those of `tests/looks`, on a map that
-//! is made up. After a change that is meant, look at the new ones and keep them:
+//! The whole look in a few pictures, compared with those in `looks/`: our theme and the one of `tests/themes/chalk`, on a map that is
+//! made up. After a change that is meant, look at the new ones and keep them:
 //!
 //! ```text
 //! KEEP=1 cargo test -p rm-preview --test looks
@@ -12,8 +12,11 @@ use std::{
 };
 
 const HERE: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/looks");
-const DATA: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../data");
-const TEST: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../tests/looks");
+const THEMES: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../tests/themes");
+/// What goes with the look for tests: it is set in another way, and has some other words.
+const SETTINGS: &str = "[themes]\nminimap = \"chalk/chalk\"\nfullmap = \"chalk/chalk\"\n[minimap]\nturns = false\nlocked = false\n\
+    over-menus = true\n[zoom]\ncity = 4\nworld = 1.4\n[layers]\nminimap = [\"travel\", \"players\", \"party\"]\n";
+const WORDS: &str = "settings = \"Einstellungen\"\ntravel = \"Reisen\"\ncentre-here = \"Hier zentrieren\"\n";
 
 const INDEX: &str = r#"{ "format": 3, "names": { "1": "Old Town", "2": "The Fields" }, "zones": { "1": { "type": "city",
     "maps": { "0": { "file": "1-0", "name": "Harbour", "scale": 0.5, "off_x": -256, "off_y": -256 } } } },
@@ -31,12 +34,12 @@ const NAMES: &str = r##"{ "format": 3, "labels": [
     "exits": [{ "label": "a", "kind": null, "x": 118, "y": 230, "zone": 2, "map": null }],
     "markers": [{ "kind": "home", "x": 200, "y": 180 }, { "kind": "inn", "x": 280, "y": 330 }] }"##;
 
-/// The same maps in a theme, on an old paper of four flat fields.
-const THEME: &str = r##""themes": { "past": { "paper": "#edd08e", "tint": [[0.6, 0, 0, 0.1], [0, 0.6, 0, 0.1], [0, 0, 0.6, 0.2]] } },
+/// The same maps in a tone, on an old paper of four flat fields.
+const TONE: &str = r##""themes": { "past": { "paper": "#edd08e", "tint": [[0.6, 0, 0, 0.1], [0, 0.6, 0, 0.1], [0, 0, 0.6, 0.2]] } },
     "zone_themes": { "1": "past" }, "zones": { "1": {"##;
 const SHEET: &[u8] = include_bytes!("../../../tests/paper.jpg.zst");
 
-/// Each with what the preview tool gets. What begins with "old" is in the theme.
+/// Each with what the preview tool gets. What begins with "old" has the tone, and what begins with "test" the look for tests.
 const LOOKS: [(&str, &str); 8] = [
     ("old-full", "--full --crowd 9"),
     ("paper", "--crowd 9 --mouse 100,100"),
@@ -44,8 +47,8 @@ const LOOKS: [(&str, &str); 8] = [
     ("paper-settings", "--settings"),
     ("paper-edit", "--edit"),
     ("paper-full", "--full --crowd 9 --menu 520,330"),
-    ("test", "--skin chalk --layout corners --at 754 --weather 12 --crowd 9"),
-    ("test-full", "--skin chalk --layout corners --full --crowd 9 --menu 520,330"),
+    ("test", "--at 754 --weather 12 --crowd 9"),
+    ("test-full", "--full --crowd 9 --menu 520,330"),
 ];
 
 fn pixels(file: &Path) -> (u32, u32, Vec<u8>) {
@@ -56,21 +59,14 @@ fn pixels(file: &Path) -> (u32, u32, Vec<u8>) {
     (about.width, about.height, data)
 }
 
-fn copy(from: &Path, to: &Path) {
-    fs::create_dir_all(to).unwrap();
-    for entry in fs::read_dir(from).unwrap().flatten() {
-        let to = to.join(entry.file_name());
-        if entry.path().is_dir() { copy(&entry.path(), &to) } else { _ = fs::copy(entry.path(), to).unwrap() }
-    }
-}
-
 #[test]
 fn the_looks_are_as_they_were() {
     let folder = PathBuf::from(env!("CARGO_TARGET_TMPDIR")).join("looks");
     let _ = fs::remove_dir_all(&folder);
-    copy(DATA.as_ref(), &folder.join("data"));
-    copy(TEST.as_ref(), &folder.join("data"));
-    let old = INDEX.replace(r#""zones": { "1": {"#, THEME);
+    fs::create_dir_all(folder.join("settings")).unwrap();
+    fs::write(folder.join("settings/default.toml"), SETTINGS).unwrap();
+    fs::write(folder.join("settings/my-words.toml"), WORDS).unwrap();
+    let old = INDEX.replace(r#""zones": { "1": {"#, TONE);
     for (pack, index) in [("pack", INDEX), ("old", &old)] {
         fs::create_dir_all(folder.join(pack)).unwrap();
         for (name, text) in [("index.json", index), ("1-0.svg", MAP), ("1-0.json", NAMES)] {
@@ -89,7 +85,10 @@ fn the_looks_are_as_they_were() {
                 tool.arg(folder.join(if name.starts_with("old") { "old" } else { "pack" }))
                     .args("1-0 -10 10 20 0 960x540".split(' '))
                     .arg(&new);
-                let done = tool.arg("--data").arg(folder.join("data")).args(options.split(' ')).output().unwrap();
+                if name.starts_with("test") {
+                    tool.args(["--themes", THEMES, "--player"]).arg(folder.join("settings"));
+                }
+                let done = tool.args(options.split(' ')).output().unwrap();
                 let said = String::from_utf8_lossy(&done.stderr);
                 assert!(done.status.success() && said.is_empty(), "{name}: {said}");
                 let kept = Path::new(HERE).join(format!("{name}.png"));

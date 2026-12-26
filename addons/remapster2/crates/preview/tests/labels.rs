@@ -8,8 +8,10 @@ use rm_core::{
     draw::{Batch, DrawList, Pixels, Rect, Tex, Upload, Vertex, WHITE},
     labels::{Labels, PICTURES_MEET},
     pack::{Exit, Index, Label, Leader, Line, MapData, UNITS},
-    skin::Skin,
+    theme::Theme,
     view::View,
+    widget::Widget,
+    words::Words,
     work::{Art, ArtRequest, Done, MapId, Place, TILE, TILE_MAP, TileKey, Wanted},
 };
 use rm_preview::{Painter, write_png};
@@ -20,20 +22,19 @@ use std::{
     time::{Duration, Instant},
 };
 
-const DATA: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../data");
-/// The skin's colours that names use.
+/// The theme's colours that names use.
 const CSS: &str = ".fill-ink{fill:#33261b}.stroke-ink{stroke:#33261b}.stroke-gold{stroke:#dcb372}.fill-text{fill:#f4e3bd}\
                    .stroke-text{stroke:#f4e3bd}.fill-paper{fill:#edd08e}.stroke-paper{stroke:#edd08e}";
 
 fn worker(maps: PathBuf) -> Worker {
-    Worker::new(Folders { maps, data: DATA.into(), settings: "".into() })
+    Worker::new(Folders { maps, themes: "".into(), settings: "".into() })
 }
 
-/// The next piece of work, after the skin and the layout.
+/// The next piece of work, after the files.
 fn next(worker: &mut Worker, wanted: &Wanted) -> Option<Done> {
     loop {
         match worker.step(wanted, &mut Vec::new) {
-            Some(Done::Files(_) | Done::Pins { .. }) => {}
+            Some(Done::Files(_) | Done::Pins { .. } | Done::More) => {}
             Some(Done::Say(line) | Done::Log(line)) => panic!("{line}"),
             other => return other,
         }
@@ -110,7 +111,8 @@ fn pictures() {
     for name in set("MAPS", "230-0").split(' ') {
         let (zone, map) = name.split_once('-').unwrap();
         let map = MapId { zone: zone.parse().unwrap(), map: map.parse().unwrap() };
-        let labels = Labels::new(map, &pack.data(map), &pack.index, scale, &Skin::paper());
+        let labels =
+            Labels::new(map, &pack.data(map), &pack.index, scale, &Theme::ours(Widget::Fullmap), &Words::ours());
         let (labels, _, sheet, _) = pack.draw(labels);
         for zoom in set("ZOOMS", "1.8").split(' ') {
             let pixels = zoom.parse::<f32>().unwrap() * scale;
@@ -153,7 +155,7 @@ fn check(labels: &Labels, request: &ArtRequest, sheet: &Pixels, places: &[Place]
     let solid: Vec<_> = (request.items.iter().zip(places))
         .filter(|(art, p)| match art {
             Art::Icon { name, .. } | Art::Marker { name, .. } => name != "label-line",
-            Art::Pin { .. } => false,
+            Art::Pin { .. } | Art::None => false,
             Art::Text { style, .. } => !style.contains("stroke-paper") && p.w > 0,
         })
         .map(|(_, p)| (share(p), [p.w as f32 / sheet.w as f32, p.h as f32 / sheet.h as f32]))
@@ -260,8 +262,14 @@ fn no_two_names_overlap_on_made_up_maps() {
             });
         }
         let scale = [2.0 / 3.0, 1.0, 2.0][n % 3];
-        let (labels, request, sheet, places) =
-            pack.draw(Labels::new(MapId { zone: 1, map: 0 }, &data, &pack.index, scale, &Skin::paper()));
+        let (labels, request, sheet, places) = pack.draw(Labels::new(
+            MapId { zone: 1, map: 0 },
+            &data,
+            &pack.index,
+            scale,
+            &Theme::ours(Widget::Fullmap),
+            &Words::ours(),
+        ));
         let counts = check(&labels, &request, &sheet, &places, scale);
         hidden += labels.count() - counts[45].1;
         all += labels.count();
@@ -281,7 +289,7 @@ fn no_two_names_overlap_on_any_map() {
         for scale in [2.0 / 3.0, 1.0, 2.0] {
             let data = pack.data(map);
             let start = Instant::now();
-            let labels = Labels::new(map, &data, &pack.index, scale, &Skin::paper());
+            let labels = Labels::new(map, &data, &pack.index, scale, &Theme::ours(Widget::Fullmap), &Words::ours());
             let new = start.elapsed();
             let (mut labels, request, sheet, places) = pack.draw(labels);
             let start = Instant::now();
