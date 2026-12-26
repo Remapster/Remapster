@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "148/0",
- "next_id": 6,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -27,6 +27,25 @@
     "G-9": "south-east corner of the hall matches the texture, nothing missing"
    },
    "summary": "The halls, tunnels, doors and exits stand where the data and the game map have them, and the map reads as drawn by hand. Two rock steps across the tunnels of the north-east hall are missing: they can only be jumped down, and the map shows level floor. The rest are blemishes."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-26T20:31Z",
+   "reviewed": {
+    "decor.svg": "19b345404c9a99d8cbbd35546088088381135ac0",
+    "drawing.svg": "63f82f390fe94da112685b97e4d0b872f53d57b2",
+    "labels.json": "a211e27260e880ed8dcd8fc2021abdcbf8b1cbe5",
+    "map.svg": "13fc373d3c34e0e013ccb73092c435f2f0ab8124"
+   },
+   "coverage": {
+    "I-6": "pond edge now even in width, ends inside the north wall; hall wall unchanged and right",
+    "J-6": "pond edge even, ends inside the north wall; the rest is clean",
+    "I-7": "ledge at y 877 meets both walls, arrow leads down to z442; its head touches the east wall; faint band at y 895 still there",
+    "J-7": "ledge from (1242,870) to (1251,865) meets both walls, arrow leads down into the hall, its head touches the wall; idol stands free; faint band at x 1312 still there",
+    "K-7": "unchanged: the way past z440 fades out, its arrow starts at the end"
+   },
+   "summary": "The two ledges and their red arrows are drawn and lead the right way, the pond's edge is even and the idol stands free. What is left is small: both arrow heads touch a wall, and a faint band crosses two tunnels."
   }
  ],
  "findings": [
@@ -48,7 +67,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Two ledges across the tunnels of the north-east hall have no line",
@@ -75,6 +94,13 @@
       "floor-8",
       "floor-9"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both ledges are drawn from wall to wall, where the height map has the step. Measured again at half-px steps: the split rise at the sides is one sample halfway up the same face, not a gentler way up."
     }
    ]
   },
@@ -94,7 +120,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "No red arrow at the two one-way drops of the north-east hall",
@@ -117,6 +143,13 @@
       "one-way-south",
       "one-way-north"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both arrows cross their ledge from the higher to the lower level. At full size they would not fit between the walls, so 40 % is right here. That their heads touch a wall is a new, low finding."
     }
    ]
   },
@@ -135,7 +168,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The pond's edge is uneven in width and pokes out under the south wall",
@@ -157,6 +190,13 @@
      "changed": [
       "pond-edge"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The edge has one even width all round, the lump is gone, and nothing shows below the south wall."
     }
    ]
   },
@@ -175,7 +215,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The idol's ring runs into the chamber wall",
@@ -198,6 +238,13 @@
       "idol-base",
       "idol"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "A strip of floor about 2 px wide shows between ring and wall."
     }
    ]
   },
@@ -228,6 +275,44 @@
     {
      "loop": 1,
      "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The band still crosses both tunnels, at y 895 (partly under the arrow's head now) and at x 1312."
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "role": "decorator",
+   "cell": "I-7/d3",
+   "box": [
+    1178,
+    884,
+    1193,
+    900
+   ],
+   "ids": [
+    "one-way-south",
+    "one-way-north"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The heads of both red arrows touch a wall",
+   "text": "E-09 asks for room around the head. The east wing of one-way-south reaches the tunnel's east wall at (1190,891), and its light border washes that wall out. The right wing of one-way-north touches the hall's east wall at (1248,853). Both have more room on their west side. Right: one-way-south about 1 px further west, and one-way-north about 3 px further west, with the anchors still on the ledges. Their small size is fine in ways 12 px wide. Also in: J-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
