@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-26",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-26",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "63f82f390fe94da112685b97e4d0b872f53d57b2",
+    "edges.geojson": "e320528e86d9e63ebca25db97e69bf303dfc4448",
+    "features.geojson": "aea183fbef323cac8fc4000acd5edef41586b142",
+    "frame.json": "0b1d781001f5f74d56b11e0bcad590522539ff09",
+    "trim.json": "bdaac73009e66de6f1d01f559fd8e348300e328b",
+    "walkable.geojson": "755165e382b7a5354e48e5691adbef17d8868fc9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -96,6 +114,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-26"
+  },
+  {
+   "id": "small-one-way-arrows",
+   "applies_to": {
+    "box": [
+     1176,
+     838,
+     1254,
+     906
+    ]
+   },
+   "text": "The two rm-one-way arrows are drawn at 40 % of the stencil's size, against L-06. At full size (112 px long, head 21 px wide) they covered the walls, the ledges and the pond's edge, in tunnels 12 px wide. E-09 asks for room around the head. If a stencil may not be this small, the editors need to say what goes in so narrow a way. That nobody can climb the ledges at their sides is not proven (handoff ledges-one-way).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-26"
   }
  ],
  "pending": [
@@ -113,6 +149,23 @@
    },
    "outputs": {
     "decor.svg": "40ee01af3f7f6c6ec3ab45d901f1eb6a85cab305",
+    "labels.json": "a211e27260e880ed8dcd8fc2021abdcbf8b1cbe5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "63f82f390fe94da112685b97e4d0b872f53d57b2",
+    "edges.geojson": "e320528e86d9e63ebca25db97e69bf303dfc4448",
+    "features.geojson": "aea183fbef323cac8fc4000acd5edef41586b142",
+    "frame.json": "0b1d781001f5f74d56b11e0bcad590522539ff09",
+    "trim.json": "bdaac73009e66de6f1d01f559fd8e348300e328b",
+    "walkable.geojson": "755165e382b7a5354e48e5691adbef17d8868fc9"
+   },
+   "outputs": {
+    "decor.svg": "19b345404c9a99d8cbbd35546088088381135ac0",
     "labels.json": "a211e27260e880ed8dcd8fc2021abdcbf8b1cbe5"
    }
   }

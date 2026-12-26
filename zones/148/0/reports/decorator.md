@@ -17,3 +17,11 @@ The game map prints no names but the title, so there are no other labels.
 - The pond is brown in the game. It has the pond colour by S-03, though the game map draws no water there.
 - The black patch in the west hall is left out. An editor may want it.
 - The splinters are slightly larger and simpler than in the game, so that they can be seen. Wooden stakes and frames are left out.
+
+# Round r1
+
+- **F002**, partly: two red arrows across the new ledges, at 40 % of the stencil's size, as the full size hid the walls of these narrow tunnels.
+- **F003**, fixed: the pond's edge follows the floor's points, even in width, and ends inside the walls.
+- **F004**, fixed: the idol's ring is smaller and stands free of the wall.
+
+Unsure: whether people can climb the two ledges at their sides. If they can, the arrows are wrong. Whether a stencil may be this small is for the editors.
