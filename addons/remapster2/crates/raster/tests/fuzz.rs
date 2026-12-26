@@ -3,7 +3,8 @@
 //!
 //!     FUZZ=3600 SEED=7 cargo test --release -p rm-raster --test fuzz -- --nocapture
 //!
-//! which prints how far it is. A package that fails is kept in the folder for temporary files, and its name is printed.
+//! which prints how far it is. A package that fails is kept in the folder for temporary files, and its name is printed. `FROM`
+//! is the first round, to see one again, and `ALL=1` prints every panic, also those that are caught.
 use rm_core::{
     settings::{Choice, Settings},
     state::Name,
@@ -277,7 +278,7 @@ fn fuzz(what: &str, changed: impl Fn(&mut Chance, &[(String, Vec<u8>)]) -> Vec<u
     let _ = fs::remove_dir_all(&folder);
     fs::create_dir_all(folder.join("themes")).unwrap();
     let (good, file) = (good(), folder.join("themes/a.zip"));
-    let (start, mut told, mut rounds, mut worn) = (Instant::now(), Instant::now(), 0_u64, 0_u64);
+    let (start, mut told, mut rounds, mut worn) = (Instant::now(), Instant::now(), number("FROM").unwrap_or(0), 0_u64);
     let mut slowest = Duration::ZERO;
     let mut run = Run::new(&folder);
     let base = NOW.load(Relaxed);

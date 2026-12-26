@@ -4,6 +4,7 @@
 //! when all of it was read, and the one before stays as long as the new one cannot be used.
 use crate::{
     files::{Stamp, stamp},
+    guarded,
     look::{Content, Contents, Look, Of, compose},
     marker,
     package::{Kind, Open, Pack, Package, TEXT, Wrong, kind},
@@ -28,6 +29,8 @@ use std::{
 
 /// The packages that are looked at. More of them than anybody has.
 const PACKAGES: usize = 100;
+/// Of a file that makes us stumble. It costs that file, and not the map.
+const BROKEN: &str = "The map cannot read this file.";
 
 /// A zip or a folder in `themes`.
 struct Found {
@@ -241,21 +244,24 @@ impl Themes {
     fn look_into(&mut self, path: &Path) {
         let is_zip = path.is_file();
         let mut found = Found { is_zip, stamp: stamp(path), mark: 0, package: None, later: false };
-        let wrong = match Open::new(path, is_zip) {
-            Ok(open) => {
-                found.mark = if is_zip { 0 } else { open.mark() };
-                match Package::new(&open) {
-                    Ok((package, wrong)) => {
-                        found.package = Some(package);
-                        wrong
-                    }
-                    Err(wrong) => wrong,
-                }
+        let whole = |says: String| vec![(path.into(), Mistake { line: 0, says })];
+        let looked = guarded(|| {
+            Ok(Open::new(path, is_zip).map(|open| (if is_zip { 0 } else { open.mark() }, Package::new(&open))))
+        });
+        let wrong = match looked {
+            Ok(Ok((mark, Ok((package, wrong))))) => {
+                (found.mark, found.package) = (mark, Some(package));
+                wrong
             }
-            Err(trouble) => {
+            Ok(Ok((mark, Err(wrong)))) => {
+                found.mark = mark;
+                wrong
+            }
+            Ok(Err(trouble)) => {
                 found.later = trouble.later;
-                vec![(path.into(), Mistake { line: 0, says: trouble.says })]
+                whole(trouble.says)
             }
+            Err(_) => whole(BROKEN.into()),
         };
         self.judge(wrong, true, |file| file.starts_with(path), |_| true);
         self.found.insert(path.into(), found);
@@ -600,7 +606,7 @@ fn read(open: &Open, key: &str, before: Option<&Content>) -> (Content, bool) {
         Some(Kind::Png) => marker::LIMIT,
         _ => zip::FILE,
     };
-    let read = open.read(key, most);
+    let read = guarded(|| Ok(open.read(key, most))).unwrap_or_else(|_| Err(BROKEN.to_string().into()));
     let later = read.as_ref().is_err_and(|trouble| trouble.later);
     (Content::new(key, open.shown(key), read.map_err(|trouble| trouble.says), before), later)
 }

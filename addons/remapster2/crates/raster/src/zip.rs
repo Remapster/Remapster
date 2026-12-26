@@ -83,7 +83,7 @@ impl Zip {
         let mut files = Vec::new();
         // Of the files and the folders, in small letters, as Windows sees no difference.
         let (mut names, mut folders) = (BTreeSet::new(), BTreeSet::new());
-        let (mut all, mut places) = (0, Vec::new());
+        let (mut all, mut places) = (0_usize, Vec::new());
         let mut left = Bytes(&data[list..end]);
         for _ in 0..count {
             let one = read_entry(&mut left)?;
@@ -100,7 +100,8 @@ impl Zip {
             } else if !names.insert(small) {
                 return Err(format!("\"{name}\" is in it twice"));
             }
-            all += one.size;
+            // In a 32-bit program two sizes from a file can be more than a number holds.
+            all = one.size.saturating_add(all);
             if one.size > FILE || all > ALL || names.len() > FILES || folders.len() > FILES {
                 return Err(format!(
                     "it is too large: there can be {FILES} files with at most {} MB each and {} MB together",
@@ -406,6 +407,7 @@ mod tests {
         refused(changed(0, BOTH, 18, &[1, 0]), "damaged");
         refused(changed(0, BOTH, 18, &[0xFF, 0xFF]), "damaged");
         refused(changed(0, BOTH, 18, &[0, 0, 0, 1]), "too large");
+        refused(changed(1, BOTH, 14, &[0xFE, 0xFF, 0xFF, 0xFF].repeat(2)), "too large");
         refused(changed(0, BOTH, 18, &[0xFF; 4]), "zip64");
         refused(changed(1, BOTH, 18, &[0, 0]), "damaged");
         refused(changed(0, BOTH, 14, &[0xFF, 0xFF, 0]), "outside");
