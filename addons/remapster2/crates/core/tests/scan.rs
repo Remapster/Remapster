@@ -360,8 +360,14 @@ fn a_live_dot_that_the_last_scan_found_can_be_tracked() {
     p.click(found);
     assert_eq!(p.sent.len(), 4);
     // A new scan that does not find it, and a new zone.
-    for last in [Packet::Sent(Order::Scan), Packet::Zone] {
+    for (last, faded) in [(Packet::Sent(Order::Scan), false), (Packet::Zone, false), (Packet::Zone, true)] {
+        p.hear(Packet::Sent(Order::Scan));
+        p.results(&TWO);
+        if faded {
+            p.wait(70.0);
+        }
         p.see(&all);
+        assert!(p.hits.buttons.iter().any(|b| b.does == Action::Track(1)));
         p.hear(last);
         p.frames(2);
         p.click(found);
@@ -394,6 +400,13 @@ fn a_click_in_sight_sends_nothing_when_tracking_ends_there() {
     p.see(&[twin]);
     assert_eq!(p.count("watched"), 0, "gone is gone");
     assert_eq!(p.g.wanted.keep.own.watched, None);
+    // Turned off, there is no ring that no click takes away.
+    p.see(&[someone(1, 42.0, 20.0), twin]);
+    p.click(at);
+    assert_eq!(p.count("watched"), 1);
+    p.g.core.act(Action::ToggleContinuity);
+    p.frames(2);
+    assert_eq!((p.count("watched"), p.sent.len()), (0, 1));
 }
 
 #[test]

@@ -94,8 +94,10 @@ pub struct Scan {
     /// The button works again at this time.
     rests: f64,
     last: Option<Round>,
-    /// In the order in which they came.
+    /// In the order in which they came. Until the next scan or zone, also when they do not show any more.
     found: Vec<Found>,
+    /// Where they are.
+    zone: u16,
     track: Option<Track>,
     /// Tracking of this one has ended, whatever is still on its way from the server.
     ended: Option<u16>,
@@ -217,6 +219,7 @@ impl Scan {
                     Order::Scan => {
                         self.rests = clock + REST;
                         self.found.clear();
+                        self.zone = heard.zone;
                         let began = |map| Round {
                             at: heard.at,
                             map,
@@ -303,12 +306,13 @@ impl Scan {
 
     /// Before each frame, with the zone that the player is in, if any.
     pub fn after(&mut self, clock: f64, zone: Option<u16>) {
-        if self.last.as_ref().is_some_and(|last| zone.is_some_and(|zone| zone != last.map.zone)) {
+        if (self.last.is_some() || !self.found.is_empty()) && zone.is_some_and(|zone| zone != self.zone) {
             self.leave();
         }
         if self.last.is_some() && self.strength(clock) <= 0.0 {
-            // Those whom it has found stay known: their live dots can still be clicked.
+            // Those whom it has found stay known: their live dots can still be clicked. Without a name it could be anybody by now.
             self.last = None;
+            self.found.retain(|f| !f.name.is_empty());
         }
     }
 
@@ -572,8 +576,15 @@ mod tests {
         }
         scan.after(109.0, Some(9));
         assert_eq!(scan.found.len(), 2);
+        scan.name(|index| (index == 1).then(|| Name::new("Bat")));
         scan.after(110.0, None);
-        assert!(scan.found.len() == 2 && scan.last.is_none(), "known for their live dots");
+        assert!(scan.last.is_none());
+        assert_eq!(scan.found.iter().map(|f| f.index).collect::<Vec<_>>(), [1], "with a name, for its live dot");
+        // The packet of the zone did not come.
+        scan.after(120.0, Some(9));
+        assert_eq!(scan.found.len(), 1);
+        scan.after(121.0, Some(10));
+        assert!(scan.found.is_empty());
     }
 
     #[test]

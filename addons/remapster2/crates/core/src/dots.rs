@@ -38,7 +38,7 @@ pub struct Dots {
     /// Those of the list before, only while a new one is taken in.
     old: Vec<Dot>,
     watched: Vec<Name>,
-    /// The one that was tracked until its dot showed. It has the ring too, until it is gone.
+    /// The one that was tracked until its dot showed, or that was clicked in its place. It has the ring too, until it is gone.
     followed: Option<(u16, Name)>,
 }
 
@@ -151,6 +151,11 @@ impl Dots {
     /// This one and nobody else of that name has the ring from now on, until its dot is gone.
     pub fn follow(&mut self, one: (u16, Name)) {
         self.followed = Some(one);
+    }
+
+    /// Only watched names have a ring from now on.
+    pub fn unring(&mut self) {
+        self.followed = None;
     }
 
     /// The one with this index gets the ring as in `follow`, or loses it.

@@ -351,6 +351,8 @@ impl Core {
             Action::TogglePaper => self.change(|own, now| own.paper = Some(!now.paper)),
             Action::ToggleContinuity => {
                 self.change(|own, now| own.tracking_continuity = Some(!now.tracking_continuity));
+                // With the setting off a click would not take it away.
+                self.dots.unring();
             }
             Action::ToggleShape => self.change(|own, now| {
                 own.shape = Some(if now.minimap.shape == Shape::Circle { Shape::Square } else { Shape::Circle });
