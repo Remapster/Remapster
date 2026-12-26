@@ -80,7 +80,7 @@ const TABLES: usize = 200;
 impl Default for Choice {
     /// What there is without a choice: ours.
     fn default() -> Self {
-        Self::new(Name::new("remapster"), Name::new("paper"))
+        Self::new(Name::new("paper"), Name::new("paper"))
     }
 }
 
@@ -93,7 +93,10 @@ impl Choice {
     /// "package/pack".
     pub fn read(text: &str) -> Option<Self> {
         let (package, pack) = text.split_once('/')?;
-        Some(Self::new(folder(package.trim())?, folder(pack.trim())?))
+        let read = Self::new(folder(package.trim())?, folder(pack.trim())?);
+        // As the first test versions with themes called it.
+        let old = Self::new(Name::new("remapster"), Name::new("paper"));
+        Some(if read == old { Self::default() } else { read })
     }
 
     pub fn is_ours(&self) -> bool {
@@ -446,7 +449,7 @@ const HEAD: &str = "\
 # You can change it too; the game takes it over when you save. Without this file all is as at the start again.
 ";
 
-const THEME: &str = "the names of a theme package and of a pack in it, such as \"remapster/paper\"";
+const THEME: &str = "the names of a theme package and of a pack in it, such as \"paper/paper\"";
 
 fn section(out: &mut String, name: &str, lines: &mut Vec<String>) {
     if !lines.is_empty() {
@@ -657,12 +660,12 @@ mod tests {
     #[test]
     fn mistakes_are_told() {
         for (text, says) in [
-            ("[themes]\nminimap = \"moonlight\"", "such as \"remapster/paper\""),
-            ("[themes]\nfullmap = \"a/../b\"", "such as \"remapster/paper\""),
-            ("[buttons.\"paper\"]\nclock = 3", "such as \"remapster/paper\""),
+            ("[themes]\nminimap = \"moonlight\"", "such as \"paper/paper\""),
+            ("[themes]\nfullmap = \"a/../b\"", "such as \"paper/paper\""),
+            ("[buttons.\"paper\"]\nclock = 3", "such as \"paper/paper\""),
             ("[buttons.\"a/b\"]\nclock = true", "an angle from -360 to 360"),
             ("[buttons.\"a/b\"]\nclok = 3", "Did you mean \"clock\"?"),
-            ("[buttons]\nclock = 3", "such as \"remapster/paper\""),
+            ("[buttons]\nclock = 3", "such as \"paper/paper\""),
             ("[shows]\nclock = 3", "true or false"),
             ("[compass]\non = 1", "true or false"),
             ("[compass]\nsize = 300", "size"),

@@ -11,7 +11,8 @@ A map addon for Windower 4 and Ashita v4. It draws the maps of [`zones/`](../../
 | `crates/game` | The DLL: Direct3D 8, the hooks, both launchers, the threads. The only part with unsafe code. |
 | `crates/preview` | Paints what the core wants drawn to a PNG, without the game. `rm-preview` alone lists its options, such as `--full` for the full map. |
 | `windower/` | The Windower addon that loads the DLL. |
-| `data/` | Our theme and all words, and [`GUIDE.md`](data/GUIDE.md), which says how to make a theme. |
+| `data/` | All words, and which marker has which picture. |
+| `themes/` | [`GUIDE.md`](themes/GUIDE.md), which says how to make a theme, and our own theme `paper`: the folder, and the zip that is made of it. |
 | `tests/themes/` | Theme packages for tests only. `moonlight` and `lantern` are good examples too. |
 | `install/` | What players read first: install, update, remove, what to send us. One text for each launcher. |
 | `tests/BY-HAND.md` | What only people can test: real Windows, a real gamepad, a weak graphics card. |
@@ -101,7 +102,7 @@ An XInput gamepad needs no setup. Any other one sends its buttons as numbers, an
 
 The map is away during an event: a talk, a question of the game, a cutscene. The launchers do not know all of them, so the DLL reads the flag that the game itself uses (`in_event` in `game/src/client.rs`). A shop is no event for the game, so the map stays (seen in the game; no test covers it).
 
-The DLL stays loaded until the game closes, also after an unload. To try a new build, restart the game.
+The DLL stays loaded until the game closes, also after an unload. To try a new build, close the game, copy the files and start it again. Never write over the DLL while the game runs. Windows does not allow that, but Wine does, and then the loaded DLL loses its addresses and the game crashes, also after an unload.
 
 ## Dots and markers
 
@@ -231,16 +232,20 @@ A choice closes the menu, and so do Escape and a click beside it, which does not
 
 ## Themes and settings
 
-A **theme** is the look of one **widget**: of the minimap, or of the full map, whose window, settings and edit mode follow the same one. A **theme pack** is a folder with themes that go together, and a **theme package** is a zip or a folder with one pack or more. [`GUIDE.md`](data/GUIDE.md) shows how to make one.
+A **theme** is the look of one **widget**: of the minimap, or of the full map, whose window, settings and edit mode follow the same one. A **theme pack** is a folder with themes that go together, and a **theme package** is a zip or a folder with one pack or more. [`GUIDE.md`](themes/GUIDE.md) shows how to make one.
 
 | | |
 |---|---|
-| `data/themes/remapster/` | our package, with the pack `paper`. It is inside the DLL; the files in `data` are for people to read and to copy from |
-| `data/words.toml` | everything that is written besides the names on the maps, in the same way |
+| `themes/paper/` | our package `paper`, with a pack of the same name. It uses what every theme can use, and has everything that a theme can set written out |
+| `themes/paper.zip` | the same as a zip, which is inside the DLL. After a change in the folder: `KEEP=1 cargo test -p rm-raster --test paper` makes it anew. A test fails when it does not match |
+| `data/themes/` of a player | `GUIDE.md` and the folder `paper`, to read and to copy from |
+| `data/words.toml` | everything that is written besides the names on the maps |
 | the player's `themes/` | packages of others: `addons/remapster2/themes` on Windower, `config/remapster2/themes` on Ashita |
 | the player's settings | `<Character>.toml` has what that player changed, and only that; `default.toml` what goes for all characters; `my-words.toml` other words |
 
 - **Each value and each file** comes from the nearest place that has it: the widget's folder in the pack, the pack, the same two of its `base`, ours. `raster/src/look.rs` puts a theme together, and `core/src/theme.rs` reads the values.
+- **When a theme cannot be used** `paper` of the player's folder has its place, and when that cannot be used either, the zip inside the DLL. A theme fails when its package, its pack or a `theme.toml` cannot be read; a single wrong value costs only itself. The console of Windower says which file and why. Ashita has none for plugins, so there it is in its log, in the folder `logs`. "Ours" in the line above is always the zip inside the DLL, whatever the player made of theirs.
+- **`paper.zip` in the player's folder** is written at the start if there is no package `paper`, as a zip or a folder (`raster/src/ship.rs`). A newer version of the addon replaces it only if nobody changed it: `shipped-themes.toml` beside the settings has the hash of the one that was written last. Two games can start at once.
 - **What a player did** wins over the theme. Where the minimap is and how large, and which buttons show, goes along to every theme; where a button is, is remembered for each one.
 - **Packages come from anybody**, so they are read with limits. `raster/src/zip.rs` refuses a whole zip for a single wrong thing in it, `raster/src/svg.rs` looks at each picture, and nothing leads out of a package. `raster/tests/fuzz.rs` tries thousands of broken ones, and says how to do that for an hour.
 - **With the same look for both widgets** their pictures are on one texture, as when there was only one look. With two different ones there are two.
@@ -248,7 +253,7 @@ A **theme** is the look of one **widget**: of the minimap, or of the full map, w
 - **A change shows** within a second or two. The tile thread looks at the times of the files once a second.
 - **With a mistake** in a file the last good version stays, and chat names the file, the line and what to write. When the map starts there is no last good version, so then everything that is right counts.
 - **The settings are written** a second after a change, to a new file that replaces the old one. A file that somebody else changed meanwhile wins. One that cannot be read is never written over, and one with mistakes is copied first.
-- **An update** replaces `data/`, and never touches the settings and the player's `themes/`.
+- **An update** replaces `data/`, and never touches the settings and the player's `themes/`, besides a `paper.zip` that nobody changed.
 
 **The settings** have three tabs, for what counts for everything, for the minimap and for the compass, and below them what every tab has. A new option is one more line in `Now::rows` of `core/src/panel.rs`: the panel measures itself, and its rows get lower on a screen where the highest tab would not fit.
 

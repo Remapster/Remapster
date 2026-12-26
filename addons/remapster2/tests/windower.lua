@@ -6,7 +6,7 @@ local game = {
     map = 1,
     player = { main_job_id = 11, main_job_level = 40, sub_job_id = 9, sub_job_level = 20 },
 }
-local lines, start_answers, used, sent, keys = {}, { false, true }, false, {}, { closes = false }
+local lines, printed, start_answers, used, sent, keys = {}, {}, { false, true }, false, {}, { closes = false }
 
 local function record(name, answer)
     handlers[name] = function(...)
@@ -22,12 +22,15 @@ record('packet')
 record('stop')
 handlers.line = function() return table.remove(lines, 1) end
 local orders, injected = {}, {}
+handlers.console = function() return table.remove(printed, 1) end
 handlers.sends = function() return table.remove(orders, 1) end
 handlers.opens = function() return keys.opens end
 handlers.closes = function() return keys.closes end
 
 local clock = 100
+local console = {}
 local environment = setmetatable({
+    print = function(line) console[#console + 1] = line end,
     _addon = {},
     os = { clock = function() return clock end },
     package = { loadlib = function(path, name)
@@ -183,9 +186,10 @@ same(chunk('outgoing', 0x015, 'abc', 'abc', false, false), {})
 game.player = nil
 same(chunk('outgoing', 0x0F4, 'abc', 'abc', true, false), { 'packet', true, 0x0F4, 'abc' })
 
-lines = { 'one', 'two' }
+lines, printed = { 'one', 'two' }, { 'three', 'four' }
 frame()
 same(chat, { '[Remapster] one', '[Remapster] two' })
+same(console, { 'Remapster: three', 'Remapster: four' })
 events['addon command']('stats', 'x')
 same(calls[#calls], { 'command', 'stats x' })
 events.unload()

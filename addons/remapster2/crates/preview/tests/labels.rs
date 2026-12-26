@@ -35,7 +35,7 @@ fn next(worker: &mut Worker, wanted: &Wanted) -> Option<Done> {
     loop {
         match worker.step(wanted, &mut Vec::new) {
             Some(Done::Files(_) | Done::Pins { .. } | Done::More) => {}
-            Some(Done::Say(line) | Done::Log(line)) => panic!("{line}"),
+            Some(Done::Say(line) | Done::Console(line) | Done::Log(line)) => panic!("{line}"),
             other => return other,
         }
     }

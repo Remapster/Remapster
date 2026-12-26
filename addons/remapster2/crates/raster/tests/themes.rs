@@ -27,7 +27,7 @@ impl Here {
         let mut worker = Worker::new(folders);
         worker.look_every(Duration::ZERO);
         let wanted = Wanted { me: Name::new("Tester"), ..Default::default() };
-        Run { worker, wanted, files: None }
+        Run { worker, wanted, files: None, console: Vec::new() }
     }
 
     /// One that has chosen these: for the minimap and for the full map.
@@ -47,6 +47,15 @@ impl Here {
     fn remove(&self, file: &str) {
         let path = self.0.join("themes").join(file);
         if path.is_dir() { fs::remove_dir_all(path).unwrap() } else { fs::remove_file(path).unwrap() }
+    }
+
+    /// Nobody can write into the folder, or everybody again.
+    fn lock(&self, locked: bool) {
+        let themes = self.0.join("themes");
+        fs::create_dir_all(&themes).unwrap();
+        let mut may = fs::metadata(&themes).unwrap().permissions();
+        may.set_readonly(locked);
+        fs::set_permissions(&themes, may).unwrap();
     }
 
     fn is_there(&self, file: &str) -> bool {
@@ -102,6 +111,8 @@ struct Run {
     worker: Worker,
     wanted: Wanted,
     files: Option<Box<Files>>,
+    /// What the console says.
+    console: Vec<String>,
 }
 
 impl Run {
@@ -115,6 +126,7 @@ impl Run {
                     self.files = Some(files);
                 }
                 Some(Done::Say(line)) => said.push(line),
+                Some(Done::Console(line)) => self.console.push(line),
                 Some(_) => {}
                 None => quiet += 1,
             }
@@ -183,7 +195,7 @@ impl Run {
 
 const MINI: Widget = Widget::Minimap;
 const FULL: Widget = Widget::Fullmap;
-const OURS: &str = "remapster/paper";
+const OURS: &str = "paper/paper";
 
 /// A picture that is one colour, and a value in the same one.
 fn square(colour: &str) -> String {
@@ -216,7 +228,7 @@ fn a_value_a_picture_and_a_font_come_from_the_nearest_place() {
     assert_eq!(run.go().1, [""; 0]);
     let ours = run.icon(MINI, "gear");
     assert_eq!(run.theme(MINI), &Theme::ours(MINI));
-    let fonts = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../data/themes/remapster/paper/fonts");
+    let fonts = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../themes/paper/paper/fonts");
     let font = fs::read(fonts.join("UncialAntiqua-Regular.ttf")).unwrap();
     let letters = |run: &mut Run| {
         run.drawn(
@@ -288,7 +300,7 @@ fn our_examples_work_zipped_and_not() {
         let mut seen = Vec::new();
         for (minimap, fullmap) in [
             ("moonlight/moonlight", "moonlight/moonlight"),
-            ("moonlight/moonlight-square", "remapster/paper"),
+            ("moonlight/moonlight-square", "paper/paper"),
             ("lantern/lantern", "moonlight/moonlight-square"),
         ] {
             run.choose(minimap, fullmap);
@@ -381,7 +393,7 @@ fn what_is_gone_comes_back() {
     assert_eq!(run.theme(MINI).sizes.north, 40.0);
     here.remove("a.zip");
     run.says(&["There is no theme \"a/moon\""]);
-    assert_eq!((run.worn()[0].as_str(), run.packs().len()), ("remapster/paper", 1));
+    assert_eq!((run.worn()[0].as_str(), run.packs().len()), ("paper/paper", 1));
     assert_eq!(run.theme(MINI), &Theme::ours(MINI));
     here.write("a.zip", &data);
     run.says(&[]);
@@ -392,7 +404,7 @@ fn what_is_gone_comes_back() {
     assert_eq!(run.theme(MINI).sizes.north, 40.0);
     // Not at the next start, as nothing was read of it.
     let mut again = here.start();
-    again.says(&["cannot use this zip", "There is no theme \"a/moon\""]);
+    again.says(&["cannot use this zip"]);
     assert_eq!(again.theme(MINI), &Theme::ours(MINI));
     here.write("a.zip", &data);
     assert_eq!(run.go().1.len(), 1, "it is right again");
@@ -403,8 +415,8 @@ fn what_is_gone_comes_back() {
     run.says(&[]);
     // For a widget that the pack does not have.
     run.choose("a/moon", "a/moon");
-    run.says(&["The theme \"a/moon\" is not for every widget"]);
-    assert_eq!(run.worn(), ["a/moon", "remapster/paper"]);
+    run.says(&["cannot use the theme \"a/moon\" for every widget"]);
+    assert_eq!(run.worn(), ["a/moon", "paper/paper"]);
 }
 
 #[test]
@@ -445,11 +457,226 @@ fn a_mistake_changes_nothing_and_is_told_once() {
     assert_eq!(run.theme(MINI), &before);
     here.write("a/moon/theme.toml", good);
     run.says(&["right again"]);
+    // One that nobody can take apart changes nothing either, in the pack and in the folder of a widget.
+    for file in ["a/moon/theme.toml", "a/moon/minimap/theme.toml"] {
+        here.write(file, "[sizes]\ndots = \"");
+        run.says(&["theme.toml, line 2: A text needs a quote"]);
+        assert_eq!((run.worn()[0].as_str(), run.theme(MINI)), ("a/moon", &before), "{file}");
+        here.write(file, if file.contains("minimap") { "" } else { good });
+        run.says(&["right again"]);
+    }
     // At the start what is right in it counts.
     here.write("a/moon/theme.toml", "[sizes]\ndots = 12\ndotts = 3\n");
     let mut again = here.start();
     again.says(&["line 3"]);
     assert_eq!(again.theme(MINI).sizes.dots, 12.0);
+}
+
+/// The chosen theme, then `paper` of the player's folder, then the one in memory. What a theme leaves out comes from the one in
+/// memory, whatever the player made of theirs.
+#[test]
+fn what_stands_in_for_a_theme() {
+    let here = Here::new("stands-in");
+    assert_eq!(here.start().go().1, [""; 0]);
+    let written = fs::read(here.0.join("themes/paper.zip")).unwrap();
+    assert!(written == fs::read(concat!(env!("CARGO_MANIFEST_DIR"), "/../../themes/paper.zip")).unwrap());
+
+    // The player's own, with one other value, and moss with another one.
+    let mine = |files: &[(&str, &str)]| {
+        let mut all = vec![("package.toml", "name = \"paper\"\nauthor = \"Me\"\nversion = \"1.0\"\nformat = 1\n")];
+        all.extend(files);
+        zipped(&all)
+    };
+    let own = mine(&[
+        ("paper/theme.toml", "[sizes]\ndots = 15\n"),
+        ("paper/minimap/theme.toml", ""),
+        ("paper/fullmap/theme.toml", ""),
+    ]);
+    here.write("paper.zip", &own);
+    here.package("moss", &[("moss/theme.toml", "[sizes]\narrow = 41\n"), ("moss/minimap/theme.toml", "")]);
+    let sizes = |run: &Run, widget| (run.theme(widget).sizes.dots, run.theme(widget).sizes.arrow);
+    let mut run = here.start();
+    run.go();
+    run.choose("moss/moss", OURS);
+    run.says(&[]);
+    assert_eq!((sizes(&run, MINI), sizes(&run, FULL)), ((11.0, 41.0), (15.0, 30.0)));
+    assert_eq!(
+        run.console,
+        [
+            "The map cannot use the theme \"paper/paper\": themes/paper.zip is not for every widget that was to have it.",
+            "The one that is inside the addon stands in for it. Move themes/paper.zip to another folder and reload the addon to get a good one."
+        ]
+    );
+    // A theme that cannot be read at the start: the player's paper has its place.
+    for (file, text, reason) in [
+        ("moss/moss/theme.toml", "[sizes]\narrow = \"", "themes/moss/moss/theme.toml, line 2: A text needs a quote"),
+        ("moss/package.toml", "name = 3", "themes/moss/package.toml, line 1:"),
+    ] {
+        let good = fs::read(here.0.join("themes").join(file)).unwrap();
+        here.write(file, text);
+        let mut run = here.start();
+        let said = run.go().1;
+        assert_eq!((run.worn()[0].as_str(), sizes(&run, MINI)), (OURS, (15.0, 30.0)), "{file}");
+        assert_eq!(said.iter().filter(|line| line.contains("moss")).count(), 1, "one short line: {said:?}");
+        let told = run.console.iter().filter(|line| line.contains("\"moss/moss\"") && line.contains(reason)).count();
+        assert_eq!(told, 1, "{:?}", run.console);
+        here.write(file, good);
+    }
+    // And when that one is damaged as well, the one in memory. The file stays, whatever is in it.
+    here.write("moss/moss/theme.toml", "[sizes]\narrow = \"");
+    here.write("paper.zip", &own[..own.len() / 2]);
+    let mut run = here.start();
+    let said = run.go().1;
+    assert_eq!((run.worn()[0].as_str(), run.theme(MINI)), (OURS, &Theme::ours(MINI)));
+    assert!(run.console.len() == 3 && run.console[1].contains("themes/paper.zip: The map cannot use this zip"));
+    assert_eq!(said.iter().filter(|line| line.contains("paper.zip")).count(), 1, "{said:?}");
+    assert!(fs::read(here.0.join("themes/paper.zip")).unwrap() == own[..own.len() / 2]);
+    // Each line has the fault of its own package only.
+    here.write("moss/package.toml", "name = ");
+    let mut run = here.start();
+    run.go();
+    let both = |line: &&String| line.contains("package.toml") && line.contains("paper.zip");
+    assert!(run.console.len() == 3 && !run.console.iter().any(|line| both(&line)), "{:?}", run.console);
+    // Deleted: the map goes on, and the next start brings the first one back.
+    here.remove("paper.zip");
+    here.remove("moss");
+    run.choose(OURS, OURS);
+    run.go();
+    assert_eq!(run.theme(FULL), &Theme::ours(FULL));
+    let mut run = here.start();
+    assert_eq!((run.go().1, run.console.len()), (vec![], 0));
+    assert!(fs::read(here.0.join("themes/paper.zip")).unwrap() == written);
+}
+
+/// A folder in which nobody can write: the map has its look, and only the console says something.
+#[test]
+fn a_folder_that_cannot_be_written() {
+    let here = Here::new("read-only");
+    here.lock(true);
+    let mut run = here.start();
+    let said = run.go().1;
+    here.lock(false);
+    assert_eq!((said, run.theme(MINI)), (vec![], &Theme::ours(MINI)));
+    assert!(run.console.len() == 1 && run.console[0].contains("cannot write the file paper.zip"), "{:?}", run.console);
+}
+
+/// Another program held the folder for a moment only: nobody hears of it, and the package is there.
+#[test]
+fn a_folder_that_can_be_written_a_moment_later() {
+    let here = Here::new("moment");
+    here.lock(true);
+    let mut run = here.start();
+    // Each step has a look of its own here, and so one try.
+    assert!((0..4).all(|_| !matches!(run.worker.step(&run.wanted, &mut Vec::new), Some(Done::Console(_)))));
+    here.lock(false);
+    assert!(!here.is_there("paper.zip"));
+    assert_eq!((run.go().1, run.console.len()), (vec![], 0));
+    assert!(here.is_there("paper.zip"));
+}
+
+/// The player works on a folder `paper`, with our zip beside it, and saves half of it. What they see stays, whether they chose it
+/// or it stands in for a theme that is gone.
+#[test]
+fn a_paper_that_breaks_stays_worn() {
+    let here = Here::new("breaks");
+    assert_eq!(here.start().go().1, [""; 0]);
+    let own = [
+        ("paper/theme.toml", "[sizes]\ndots = 15\n"),
+        ("paper/minimap/theme.toml", ""),
+        ("paper/fullmap/theme.toml", ""),
+        ("paper/compass/theme.toml", ""),
+    ];
+    here.package("paper", &own);
+    here.package("moss", &[("moss/minimap/theme.toml", "[sizes]\narrow = 41\n")]);
+    let mut run = here.wearing("moss/moss", OURS);
+    run.says(&[]);
+    here.remove("moss");
+    run.says(&["There is no theme \"moss/moss\""]);
+    let dots = |run: &Run| [MINI, FULL].map(|widget| run.theme(widget).sizes.dots);
+    assert_eq!(dots(&run), [15.0; 2]);
+    for (file, half) in [("paper/package.toml", "name = "), ("paper/paper/theme.toml", "[sizes]\ndots = \"")] {
+        let good = fs::read(here.0.join("themes").join(file)).unwrap();
+        here.write(file, half);
+        run.go();
+        assert_eq!(dots(&run), [15.0; 2], "{file}");
+        here.write(file, good);
+        run.go();
+        assert_eq!(dots(&run), [15.0; 2], "{file}");
+    }
+}
+
+/// The zip is ours and good, but the player's folder goes before it, and nobody can read that one at the start.
+#[test]
+fn a_folder_of_the_player_that_cannot_be_read() {
+    let here = Here::new("folder");
+    here.write("paper/package.toml", "name = ");
+    let mut run = here.start();
+    run.go();
+    assert_eq!(run.theme(MINI), &Theme::ours(MINI));
+    assert!(!here.is_there("paper.zip"));
+    assert!(
+        run.console.iter().any(|line| line.contains("Give the folder themes/paper another name")),
+        "{:?}",
+        run.console
+    );
+}
+
+/// One package is held by another program. The other widget gets its new theme all the same.
+#[cfg(unix)]
+#[test]
+fn a_held_package_stops_no_other() {
+    use std::os::unix::fs::PermissionsExt;
+    let here = Here::new("held");
+    let one = |name: &str, dots: u32| {
+        let theme = format!("[sizes]\ndots = {dots}\n");
+        zipped(&[
+            ("package.toml", &about(name, "1")),
+            ("moon/theme.toml", &theme),
+            ("moon/minimap/theme.toml", ""),
+            ("moon/fullmap/theme.toml", ""),
+        ])
+    };
+    here.write("a.zip", one("a", 14));
+    here.write("b.zip", one("b", 16));
+    let mut run = here.wearing("a/moon", OURS);
+    run.says(&[]);
+    let a = here.0.join("themes/a.zip");
+    fs::set_permissions(&a, fs::Permissions::from_mode(0o0)).unwrap();
+    run.choose("a/moon", "b/moon");
+    // Each look tries the held one again, and here each step has one, so this never comes to rest.
+    for _ in 0..50 {
+        if let Some(Done::Files(files)) = run.worker.step(&run.wanted, &mut Vec::new) {
+            run.files = Some(files);
+        }
+    }
+    assert_eq!([MINI, FULL].map(|widget| run.theme(widget).sizes.dots), [14.0, 16.0]);
+}
+
+/// Of a friend, with the name of ours and older than ours.
+#[test]
+fn another_package_can_be_called_paper() {
+    let here = Here::new("friend");
+    let friend =
+        zipped(&[("package.toml", &about("paper", "0.9")), ("paper/fullmap/theme.toml", "[sizes]\ndots = 16\n")]);
+    here.write("paper-0.9.zip", &friend);
+    here.start().go();
+    assert!(!here.is_there("paper.zip"));
+    here.remove("paper-0.9.zip");
+    here.start().go();
+    here.write("paper-0.9.zip", &friend);
+    let old = std::time::SystemTime::now() - Duration::from_secs(1000);
+    let file = fs::File::options().write(true).open(here.0.join("themes/paper-0.9.zip")).unwrap();
+    file.set_modified(old).unwrap();
+    let mut run = here.start();
+    let said = run.go().1;
+    assert_eq!(run.theme(FULL).sizes.dots, 16.0);
+    // Everybody has ours, so only the console tells which one counts.
+    assert!(!said.iter().any(|line| line.contains("same name")), "{said:?}");
+    assert!(
+        run.console.iter().any(|line| line.contains("themes/paper-0.9.zip is the one that counts")),
+        "{:?}",
+        run.console
+    );
 }
 
 /// Each with one thing that is wrong, and what chat says of it. None of them can be chosen.
@@ -493,7 +720,6 @@ fn packs_that_cannot_be_chosen() {
         for (n, (text, says)) in [
             ("", "There is no \"name\" in it"),
             ("name = \"a\"\nauthor = \"b\"\nversion = \"1\"\nformat = 2\n", "newer version"),
-            ("name = \"remapster\"\nauthor = \"b\"\nversion = \"1\"\nformat = 1\n", "line 1"),
             ("name = \"a/b\"\nauthor = \"b\"\nversion = \"1\"\nformat = 1\n", "line 1"),
             ("name = \"a\"\nauthor = \"b\"\nversion = \"../1\"\nformat = 1\n", "line 3"),
         ]
@@ -546,9 +772,12 @@ fn a_package_cannot_fill_the_chat_or_the_memory() {
     let here = Here::new("harm");
     here.write("a/package.toml", about("a", "1"));
     here.write("a/moon/minimap/theme.toml", "\u{1e}\u{2}Write to Xyz \u{202e}= \"\n");
-    let mut run = here.wearing("a/moon", OURS);
+    let mut run = here.start();
     let (_, said) = run.go();
     assert!(said.len() == 1 && said[0].contains("Write to Xyz  ="), "{said:?}");
+    here.write("a/moon/minimap/theme.toml", "");
+    run.choose("a/moon", OURS);
+    run.says(&["right again"]);
     (0..50).for_each(|n| here.write(&format!("a/moon/minimap/icons/dot-{n}.svg"), "<"));
     let (_, said) = run.go();
     assert_eq!(said.len(), 6, "{said:#?}");
@@ -627,7 +856,7 @@ fn a_zip_is_made_of_a_folder_that_has_no_mistake() {
 /// The steps of GUIDE.md: each file in it is written as it is there, in the order of the guide.
 #[test]
 fn the_guide_says_what_is_there() {
-    let guide = include_str!("../../../data/GUIDE.md");
+    let guide = include_str!("../../../themes/GUIDE.md");
     let here = Here::new("guide");
     let mut run = here.start();
     run.says(&[]);
@@ -644,15 +873,23 @@ fn the_guide_says_what_is_there() {
         }
     }
     let count = |end: &str| files.iter().filter(|(name, _)| name.ends_with(end)).count();
-    assert_eq!((files.len(), count("package.toml"), count(".svg")), (11, 1, 1));
+    assert_eq!((files.len(), count("package.toml"), count(".svg")), (12, 1, 1));
     for (n, (name, text)) in files.iter().enumerate() {
         here.write(name, text);
-        if n == 3 {
+        let is_green = |run: &Run, widget| run.theme(widget).colour(Tint::Arrow).0[..3] == [0x2f, 0x9e, 0x5b];
+        // The smallest theme.
+        if n == 1 {
             run.says(&[]);
             assert_eq!(run.packs(), [OURS, "moss/moss"]);
+            run.choose("moss/moss", OURS);
+            run.says(&[]);
+            assert!(is_green(&run, MINI) && !is_green(&run, FULL));
+        }
+        if n == 3 {
             run.choose("moss/moss", "moss/moss");
         }
         if n > 3 {
+            assert!(is_green(&run, MINI));
             run.says(&[]);
             assert_eq!(run.worn(), ["moss/moss"; 2], "{name}");
         }

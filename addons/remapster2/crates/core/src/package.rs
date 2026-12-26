@@ -7,8 +7,8 @@ use crate::{
 
 /// The kind of package that this version reads.
 pub const FORMAT: f32 = 1.0;
-/// The one that is built in.
-pub const OURS: &str = "remapster";
+/// The first name of our package. Settings that have it mean `paper`, so nobody else can have it.
+const OLD: &str = "remapster";
 
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct About {
@@ -25,11 +25,9 @@ pub fn about(text: &str) -> Result<About, Mistake> {
     let mut r = Reader::new(text);
     r.top(|s| {
         s.value("name", &mut about.name, |value| {
-            let name = value.as_str().and_then(folder).filter(|name| !name.is(&Name::new(OURS)));
+            let name = value.as_str().and_then(folder).filter(|name| !name.is(&Name::new(OLD)));
             name.ok_or_else(|| {
-                format!(
-                    "a name in quotes with at most 24 of these: a-z, A-Z, 0-9, - and _. Only ours is called \"{OURS}\""
-                )
+                format!("a name in quotes with at most 24 of these: a-z, A-Z, 0-9, - and _. It cannot be \"{OLD}\"")
             })
         });
         s.text("author", 60, &mut about.author);
@@ -64,10 +62,19 @@ pub fn parts(version: &str) -> Option<[u32; 3]> {
     numbers.next().is_none().then_some(all)
 }
 
+/// A text that nobody can take apart says nothing at all, so there is no theme in it. `None`: that is not so.
+pub fn unreadable(text: &str) -> Option<Mistake> {
+    let r = Reader::new(text);
+    if r.unreadable() { r.end().0.into_iter().next() } else { None }
+}
+
 /// The pack that the `theme.toml` in the top folder of another one goes on from. All else in there is read later.
 pub fn base(text: &str) -> Result<Option<Name>, Mistake> {
     let mut base = None;
     let mut mistake = None;
+    if let Some(mistake) = unreadable(text) {
+        return Err(mistake);
+    }
     Reader::new(text).top(|s| {
         if let Some((at, value)) = s.take("base") {
             base = value.as_str().and_then(folder);
@@ -99,7 +106,7 @@ mod tests {
             ("Moon_light-2", "moon light", 1, "at most 24"),
             ("Moon_light-2", "../a", 1, "at most 24"),
             ("Moon_light-2", "nul", 1, "at most 24"),
-            ("Moon_light-2", "Remapster", 1, "Only ours"),
+            ("Moon_light-2", "Remapster", 1, "cannot be"),
             ("\"1.10\"", "1.10", 3, "in quotes"),
             ("1.10", "1.10.2.3", 3, "such as \"1.0\""),
             ("1.10", "1..2", 3, "such as \"1.0\""),
@@ -129,7 +136,7 @@ mod tests {
     fn a_base_is_the_name_of_a_pack() {
         assert_eq!(base("base = \"Moonlight\"\n[colours]\nink = 3"), Ok(Some(Name::new("Moonlight"))));
         assert_eq!(base("[colours]\nbase = 3"), Ok(None));
-        assert_eq!(base("no toml at all"), Ok(None));
+        assert_eq!(base("[colours]\nink = \"#000000").unwrap_err().line, 2);
         for wrong in ["\n\nbase = 3", "\n\nbase = \"a/b\"", "\n\nbase = \"\""] {
             assert_eq!(base(wrong).unwrap_err().line, 3);
         }

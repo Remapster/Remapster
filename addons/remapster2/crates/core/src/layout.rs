@@ -273,7 +273,7 @@ mod tests {
     use super::*;
 
     fn layout(changes: &[(&str, &str)], screen: [u32; 2]) -> Layout {
-        let ours = include_str!("../../../data/themes/remapster/paper/minimap/theme.toml").to_string();
+        let ours = include_str!("../../../themes/paper/paper/minimap/theme.toml").to_string();
         let text = changes.iter().fold(ours, |s, (a, b)| {
             assert!(s.contains(a), "{a}");
             s.replace(a, b)

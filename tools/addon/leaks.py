@@ -37,13 +37,13 @@ KINDS = [
     (r'FOLDER/maps/(index|\d+-\d+)\.json\.zst', 'json'),
     (r'FOLDER/maps/\d+-\d+\.svg\.zst', 'svg'),
     (r'FOLDER/maps/paper-[a-z]+\.jpg\.zst', 'paper'),
-    (r'FOLDER/data/(GUIDE\.md|[a-z]+\.toml|OURS/package\.toml|OURS/paper/((minimap|fullmap|compass)/)?theme\.toml|OURS/paper/fonts/[\w-]+\.txt)', 'committed'),
+    (r'FOLDER/data/([a-z]+\.toml|GUIDE\.md|themes/GUIDE\.md|OURS/package\.toml|OURS/PICTURES\.md|OURS/paper/((minimap|fullmap|compass)/)?theme\.toml|OURS/paper/fonts/[\w-]+\.txt)', 'committed'),
     (r'FOLDER/data/OURS/paper/icons/[\w-]+\.svg', 'committed svg'),
     (r'FOLDER/data/OURS/paper/icons/[\w-]+\.png', 'committed png'),
     (r'FOLDER/data/OURS/paper/fonts/[\w\[\]-]+\.ttf', 'committed font'),
 ]
 # The folder themes beside the DLL or the settings is that of the player, so no package ever has it. OURS is only there to be read.
-KINDS = [(re.compile(p.replace('FOLDER', f'(?:{WINDOWER}|{ASHITA})').replace('OURS', 'themes/remapster')), kind) for p, kind in KINDS]
+KINDS = [(re.compile(p.replace('FOLDER', f'(?:{WINDOWER}|{ASHITA})').replace('OURS', 'themes/paper')), kind) for p, kind in KINDS]
 # What our own drawings are made of: none of these can hold a picture or lead to one.
 SHAPES = {'svg', 'g', 'defs', 'style', 'symbol', 'use', 'path', 'rect', 'circle', 'ellipse', 'line', 'polyline', 'polygon', 'clipPath',
           'mask', 'title', 'text', 'tspan', 'linearGradient', 'radialGradient', 'stop'}
@@ -75,7 +75,7 @@ def about_this_computer():
 
 def private(names, commit):
     """Those that players do not read in the addon anyway. \"Akaden\" is its author, and that is no secret."""
-    read = [f'{SOURCE}/{p}' for p in ('data', 'install', 'windower', 'crates/game/src/ashita.rs')]
+    read = [f'{SOURCE}/{p}' for p in ('data', 'themes', 'install', 'windower', 'crates/game/src/ashita.rs')]
     def known(name):
         return not subprocess.run(['git', 'grep', '-iqwF', '-e', name, commit, '--', *read], cwd=REPO, capture_output=True).returncode
     return {n for n in names if not known(n)}
@@ -185,6 +185,11 @@ def committed(commit):
     return {path[len(SOURCE) + 1:]: about.split()[2] for about, path in entries}
 
 
+def ships(path):
+    """Whether players get this file of the repository in the folder `data`."""
+    return path.startswith(('data/', 'themes/')) and not path.endswith('.zip')
+
+
 def papers(commit):
     """{name in the pack: the picture of the paper}, made again from a commit: the only pictures that may leave."""
     def of(path):
@@ -240,6 +245,7 @@ def check(path, version, known, find, sheets):
                     check_text('\n'.join(strings(json.loads(text))) if kind == 'json' else html.unescape(text))
                 if kind.startswith('committed'):
                     source = 'data/' + name.split('/data/')[1]
+                    source = source.removeprefix('data/') if source.startswith('data/themes/') else source
                     if known.get(source) != git_hash(data):
                         raise Stop(f'is not {source} of the commit')
                 if kind.endswith('svg'):
@@ -249,7 +255,7 @@ def check(path, version, known, find, sheets):
             except (Stop, ValueError, KeyError, struct.error, zlib.error, zstandard.ZstdError, ElementTree.ParseError) as e:
                 raise Stop(f'{name}: {e}') from None
     for path in known:
-        if path.startswith('data/') and not any(name.endswith('/' + path) for name in seen):
+        if ships(path) and not any(name.endswith('/data/' + path.removeprefix('data/')) for name in seen):
             raise Stop(f'{path} is missing')
     for pattern, _ in KINDS:
         if pattern.pattern.startswith(WINDOWER) and any(n.startswith('plugins/') for n in seen):

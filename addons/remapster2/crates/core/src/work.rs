@@ -215,6 +215,8 @@ pub enum Done {
     More,
     /// A line for the player. The launcher part takes it; the core never sees it.
     Say(String),
+    /// A line for the launcher's console: why something else is used than what was asked for. The core never sees it either.
+    Console(String),
     /// A line for the log, for us. The core never sees it either.
     Log(String),
     /// Once, at the start. `format` is 0 when the index is missing, damaged or of another format.

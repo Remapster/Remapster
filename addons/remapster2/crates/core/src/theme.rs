@@ -1,4 +1,4 @@
-//! A theme: how one widget looks, and where things are on it. `data/themes/remapster/paper/` is ours, whose files explain their own
+//! A theme: how one widget looks, and where things are on it. `themes/paper/paper/` is ours, whose files explain their own
 //! values.
 //!
 //! A theme comes from several files, one laid over the other: what the nearer one leaves out is as in the one below it, and at the
@@ -12,11 +12,11 @@ use crate::{
 use toml::de::DeValue;
 
 /// Ours: the file for all widgets, and then that of each.
-const OURS: &str = include_str!("../../../data/themes/remapster/paper/theme.toml");
+const OURS: &str = include_str!("../../../themes/paper/paper/theme.toml");
 const OURS_OF: [&str; Widget::ALL.len()] = [
-    include_str!("../../../data/themes/remapster/paper/minimap/theme.toml"),
-    include_str!("../../../data/themes/remapster/paper/fullmap/theme.toml"),
-    include_str!("../../../data/themes/remapster/paper/compass/theme.toml"),
+    include_str!("../../../themes/paper/paper/minimap/theme.toml"),
+    include_str!("../../../themes/paper/paper/fullmap/theme.toml"),
+    include_str!("../../../themes/paper/paper/compass/theme.toml"),
 ];
 
 /// What not every widget has: the section, its keys, or none for all of it, and who has them. Everything else is for all.
@@ -329,11 +329,13 @@ impl Theme {
     /// The theme that we ship, from the files as they were when this was built.
     pub fn ours(widget: Widget) -> Self {
         let mut theme = Self::default();
-        theme.read(OURS, None);
-        // What only the others have is read as well, though nothing uses it: a file for all of them is checked against it.
-        for of in Widget::ALL.into_iter().filter(|of| *of != widget).chain([widget]) {
+        // What only the others have is read as well, though nothing uses it: a file for all of them is checked against it. First,
+        // as some of it is there for all widgets too.
+        for of in Widget::ALL.into_iter().filter(|of| *of != widget) {
             theme.read(OURS_OF[of as usize], Some(of));
         }
+        theme.read(OURS, None);
+        theme.read(OURS_OF[widget as usize], Some(widget));
         theme
     }
 
@@ -507,6 +509,18 @@ mod tests {
     use super::*;
     use crate::places::{Edge, Place};
 
+    /// What only the compass has is not that of the maps.
+    #[test]
+    fn ours_is_what_its_files_say() {
+        for widget in Widget::ALL {
+            let (ours, mut again) = (Theme::ours(widget), Theme::ours(widget));
+            again.read(OURS, None);
+            again.read(OURS_OF[widget as usize], Some(widget));
+            assert!(ours == again, "{}", widget.name());
+        }
+        assert_eq!(Widget::ALL.map(|w| Theme::ours(w).sizes.party), [1.2, 1.2, 1.0]);
+    }
+
     #[test]
     fn the_theme_we_ship_has_every_value_and_every_colour_of_its_pictures() {
         let sections = "[colours]\n[text]\n[sizes]\n[border]\n[window]\n[ruler]\n[bar]\n[menu]\n[names]\n[place]\n[buttons]\n[entries]\n";
@@ -528,9 +542,7 @@ mod tests {
         }
         // Whatever class a picture uses must be one the theme gives a colour, or it would come out black.
         let css = Theme::ours(Widget::Minimap).css();
-        for file in
-            std::fs::read_dir(concat!(env!("CARGO_MANIFEST_DIR"), "/../../data/themes/remapster/paper/icons")).unwrap()
-        {
+        for file in std::fs::read_dir(concat!(env!("CARGO_MANIFEST_DIR"), "/../../themes/paper/paper/icons")).unwrap() {
             let file = file.unwrap().path();
             if file.extension().is_some_and(|e| e == "png") {
                 continue; // a marker: its colours are its own

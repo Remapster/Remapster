@@ -28,6 +28,7 @@ mod pack;
 mod package;
 mod paper;
 mod pins;
+mod ship;
 mod svg;
 mod themes;
 pub mod zip;

@@ -190,7 +190,7 @@ mod tests {
         };
         assert_eq!(mistake(&named(2)), None);
         assert!(mistake(&named(3)).unwrap().contains("too long"));
-        let folder = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data/themes/remapster/paper/fonts");
+        let folder = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../themes/paper/paper/fonts");
         let ours = tamed(std::fs::read(folder.join("UncialAntiqua-Regular.ttf")).unwrap());
         assert_eq!(letters(&Arc::new(ours.clone())), None);
         // The size of the square that all letters are drawn on.

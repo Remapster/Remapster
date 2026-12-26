@@ -51,6 +51,8 @@ macro_rules! call {
 }
 
 static CORE: AtomicPtr<c_void> = AtomicPtr::new(null_mut());
+/// ILogManager, which writes Ashita's own log. That is what Ashita has for a console.
+static LOG: AtomicPtr<c_void> = AtomicPtr::new(null_mut());
 
 impl Object {
     fn new(this: This) -> Option<Object> {
@@ -154,6 +156,13 @@ fn print_lines() {
     while let Some(line) = chat::next() {
         if let Ok(line) = CString::new(format!("[Remapster] {line}")) {
             call!(chat, 2, fn(i32, bool, *const c_char) -> (), 1, false, line.as_ptr()); // Write
+        }
+    }
+    let Some(log) = Object::new(LOG.load(Relaxed)) else { return };
+    while let Some(line) = chat::next_of_console() {
+        if let Ok(line) = CString::new(line) {
+            const ERROR: u32 = 2;
+            call!(log, 0, fn(u32, P, P) -> bool, ERROR, NAME.as_ptr().cast(), line.as_ptr().cast()); // Log
         }
     }
 }
@@ -387,8 +396,9 @@ method!(version() -> f64 {
 method!(interface_version() -> f64 { INTERFACE });
 method!(priority() -> i32 { 0 });
 method!(flags() -> u32 { 1 << 0 | 1 << 2 | 1 << 3 }); // UseCommands, UsePackets, UseDirect3D
-method!(initialize(ashita: This, _log: P, _id: u32) -> bool {
+method!(initialize(ashita: This, log: This, _id: u32) -> bool {
     CORE.store(ashita, Relaxed);
+    LOG.store(log, Relaxed);
     true
 });
 // The unload. Switches off and nothing more; our hook on Present, which stays, frees the textures.
@@ -396,6 +406,7 @@ method!(release() {
     run(Entry::Stop, (), addon::turn_off);
     run(Entry::Stop, (), remove_callbacks);
     CORE.store(null_mut(), Relaxed);
+    LOG.store(null_mut(), Relaxed);
 });
 method!(event(_name: P, _data: P, _size: u32) {});
 method!(command(_mode: i32, line: *const c_char, _injected: bool) -> bool {

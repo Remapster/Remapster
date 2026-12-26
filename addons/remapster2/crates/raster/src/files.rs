@@ -24,6 +24,8 @@ use std::{
 
 /// Between two looks at the files, and from a player's last change to its writing.
 const EVERY: Duration = Duration::from_secs(1);
+/// So long the map waits for its theme. A package can take for ever, such as one on a disk that is not there now.
+const LONGEST: Duration = Duration::from_secs(5);
 /// The longest text file. Nobody writes a longer one by hand.
 const TEXT_LIMIT: u64 = 256 << 10;
 /// The longest line for chat, in bytes.
@@ -55,6 +57,8 @@ pub struct Files {
     words: Arc<Words>,
     /// Whose settings the core still has to hear of: they wait for the themes that they name.
     later: Option<[bool; 2]>,
+    /// Since when.
+    waits: Instant,
     /// The number of the last zip that somebody asked for.
     zips: u32,
 
@@ -78,6 +82,7 @@ pub struct Files {
 
 impl Files {
     pub fn new(themes: PathBuf, settings: PathBuf) -> Self {
+        let themes = Themes::new(themes, settings.clone());
         Self {
             settings,
             every: EVERY,
@@ -85,9 +90,10 @@ impl Files {
             stamps: Stamps::new(),
             wrong: BTreeMap::new(),
             unread: BTreeSet::new(),
-            themes: Themes::new(themes),
+            themes,
             words: Arc::new(Words::ours()),
             later: None,
+            waits: Instant::now(),
             zips: 0,
             me: Name::default(),
             own: Settings::default(),
@@ -136,10 +142,13 @@ impl Files {
         for line in std::mem::take(&mut self.themes.says) {
             self.say(line);
         }
+        for line in std::mem::take(&mut self.themes.console) {
+            self.out.push_back(Done::Console(plain(line)));
+        }
         if std::mem::take(&mut self.themes.is_new) {
             self.tell(false, false);
         }
-        if let Some([shared, own]) = self.later.take_if(|_| self.themes.settled()) {
+        if let Some([shared, own]) = self.later.take_if(|_| self.themes.settled() || self.waits.elapsed() > LONGEST) {
             self.tell(shared, own);
         }
         self.out.pop_front()
@@ -153,18 +162,15 @@ impl Files {
         }
     }
 
-    /// A line for chat, cut when a file has something endless in it.
-    fn say(&mut self, mut line: String) {
-        // Some have a meaning for the game's chat, and some turn the direction of the text. A line can have pieces of a file.
-        line.retain(|c| {
-            !c.is_control() && !matches!(c, '\u{200b}'..='\u{200f}' | '\u{2028}'..='\u{202e}' | '\u{2060}'..='\u{206f}')
-        });
-        if line.len() > LINE {
-            let end = (0..=LINE).rev().find(|n| line.is_char_boundary(*n)).unwrap_or(0);
-            line.truncate(end);
-            line.push_str("...");
+    /// A line for chat.
+    fn say(&mut self, line: String) {
+        self.out.push_back(Done::Say(plain(line)));
+    }
+
+    fn wait(&mut self) {
+        if self.later.is_none() {
+            (self.later, self.waits) = (Some([false; 2]), Instant::now());
         }
-        self.out.push_back(Done::Say(line));
     }
 
     fn tell(&mut self, shared: bool, own: bool) {
@@ -229,7 +235,7 @@ impl Files {
             }
             self.choose();
             // So that nobody sees another theme first than their own.
-            self.later = self.later.or(Some([false; 2]));
+            self.wait();
             self.tell(false, true);
         }
     }
@@ -275,10 +281,8 @@ impl Files {
         self.read_words(true);
         self.choose();
         self.themes.look();
-        // With our own theme nothing has to wait until somebody knows which others there are.
-        if PerWidget::new(|w| self.shared.themes[w].unwrap_or_default().is_ours()) != PerWidget::new(|_| true) {
-            self.later = Some([false; 2]);
-        }
+        // Nobody sees another look first than their own, and each of them is a package.
+        self.wait();
         self.tell(true, false);
     }
 
@@ -435,7 +439,7 @@ impl Files {
             let more =
                 if kept { format!(" Your settings as they were are in {}.", self.shown(&copy)) } else { String::new() };
             self.say(format!(
-                "Skins and layouts are themes now, so your own one is not used any more. GUIDE.md says how to make a theme of it. \
+                "Skins and layouts are themes now, so your own one is not used any more. GUIDE.md in the folder data/themes says how to make a theme of it. \
                  Its files stay where they are.{more}"
             ));
         }
@@ -545,6 +549,20 @@ impl Files {
         self.say(format!("All is as at the start. What you had is now {to}; to get it back, name it {from} again."));
         true
     }
+}
+
+/// As a line for chat, cut when a file has something endless in it.
+fn plain(mut line: String) -> String {
+    // Some have a meaning for the game's chat, and some turn the direction of the text. A line can have pieces of a file.
+    line.retain(|c| {
+        !c.is_control() && !matches!(c, '\u{200b}'..='\u{200f}' | '\u{2028}'..='\u{202e}' | '\u{2060}'..='\u{206f}')
+    });
+    if line.len() > LINE {
+        let end = (0..=LINE).rev().find(|n| line.is_char_boundary(*n)).unwrap_or(0);
+        line.truncate(end);
+        line.push_str("...");
+    }
+    line
 }
 
 /// The same file with something after its name, and a number when there is one like that already.

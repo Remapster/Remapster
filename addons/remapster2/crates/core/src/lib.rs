@@ -198,7 +198,7 @@ impl Core {
     pub fn done(&mut self, done: Done) {
         match done {
             Done::Files(files) => self.files(*files),
-            Done::More | Done::Say(_) | Done::Log(_) => {}
+            Done::More | Done::Say(_) | Done::Console(_) | Done::Log(_) => {}
             Done::Paper { version, part, pixels } => self.paper.drawn(version, part, pixels),
             Done::Index(index) => {
                 self.index = index;

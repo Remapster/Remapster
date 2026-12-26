@@ -32,15 +32,17 @@ somebody that it found tracks them, another click stops that. The map sends noth
 clicks. With "Stop tracking when in sight" in the settings it also ends tracking by itself.
 Themes that others made: put the zip into config\remapster2\themes, and choose it in the settings.
 You do not have to unpack it or restart the game. How to make your own:
-resources\remapster2\data\GUIDE.md
+resources\remapster2\data\themes\GUIDE.md
 
 
 UPDATE
-The game has to be closed: a new version only works after a restart of the game.
+The game has to be closed: a new version only works after a restart of the game, and on Linux the
+game can crash when its files change while it runs.
 1. Close the game.
 2. Unpack the new zip into your Ashita folder, and replace all files when you are asked.
 3. Start the game.
-Your settings, your pins and the folder themes stay.
+Your settings, your pins and the folder themes stay. Only the file paper.zip in it, our own theme, becomes
+the new one, and only if you did not change it.
 
 
 REMOVE
@@ -57,4 +59,6 @@ Please send us:
 - what the chat says after  /rmap version
 - the file config\remapster2\error.log, if there is one. It has no names of characters
   and no chat in it
+- the newest file in the folder logs of Ashita, if a theme does not work. Look into it before you send it:
+  other addons write into it too
 If the map is in your way, /unload remapster2 takes it off the screen.

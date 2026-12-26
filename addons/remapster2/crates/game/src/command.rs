@@ -23,7 +23,7 @@ pub const HELP: [&str; 8] = [
     "rmap compass, rmap minimap: shows it or not",
     "rmap hidecompass: hides the game's own compass with its clock and position, or gives it back",
     "rmap theme: which themes there are; theme NAME: that one for all; theme minimap NAME, also fullmap or compass: only for that",
-    "rmap theme zip NAME: makes a zip to share of a theme package; GUIDE.md in the folder data says how to make one",
+    "rmap theme zip NAME: makes a zip to share of a theme package; GUIDE.md in the folder data/themes says how to make one",
     "rmap reset: undoes what you changed; reset all: also what counts for all characters",
     "rmap layer monsters: shows or hides travel, shops, npcs, monsters, players, party or pins",
     "rmap watch NAME: a ring around the dots of that name; unwatch NAME, or unwatch for all of them",

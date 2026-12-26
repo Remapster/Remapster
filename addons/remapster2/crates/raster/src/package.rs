@@ -92,8 +92,7 @@ pub struct Open {
 
 impl Open {
     pub fn new(path: &Path, is_zip: bool) -> Result<Self, Trouble> {
-        let mut all = Vec::new();
-        let zip = if is_zip {
+        if is_zip {
             let before = stamp(path).ok_or_else(|| io::Error::from(io::ErrorKind::NotFound))?;
             if before.size > zip::ZIP as u64 {
                 return Err(format!("This zip has more than {} MB.", zip::ZIP >> 20).into());
@@ -103,20 +102,27 @@ impl Open {
             if stamp(path) != Some(before) {
                 return Err(Trouble { says: "Another program is writing this file.".into(), later: true });
             }
-            let zip = Zip::open(data).map_err(|why| format!("The map cannot use this zip: {why}."))?;
-            all.extend(zip.files.iter().enumerate().map(|(n, file)| (file.name.clone(), before, n)));
-            Some(zip)
-        } else {
-            let mut seen = 0;
-            walk(path, "", 1, &mut seen, &mut all);
-            if seen > 4 * FILES || all.len() > FILES {
-                return Err(format!("There are more than {FILES} files in this folder.").into());
-            }
-            if all.iter().map(|(_, stamp, _)| stamp.size).sum::<u64>() > zip::ALL as u64 {
-                return Err(format!("There are more than {} MB in this folder.", zip::ALL >> 20).into());
-            }
-            None
-        };
+            return Self::in_memory(path, data, before);
+        }
+        let (mut all, mut seen) = (Vec::new(), 0);
+        walk(path, "", 1, &mut seen, &mut all);
+        if seen > 4 * FILES || all.len() > FILES {
+            return Err(format!("There are more than {FILES} files in this folder.").into());
+        }
+        if all.iter().map(|(_, stamp, _)| stamp.size).sum::<u64>() > zip::ALL as u64 {
+            return Err(format!("There are more than {} MB in this folder.", zip::ALL >> 20).into());
+        }
+        Self::with(path, None, all)
+    }
+
+    /// A zip whose contents somebody has already.
+    pub fn in_memory(path: &Path, data: Vec<u8>, stamp: Stamp) -> Result<Self, Trouble> {
+        let zip = Zip::open(data).map_err(|why| format!("The map cannot use this zip: {why}."))?;
+        let all = zip.files.iter().enumerate().map(|(n, file)| (file.name.clone(), stamp, n)).collect();
+        Self::with(path, Some(zip), all)
+    }
+
+    fn with(path: &Path, zip: Option<Zip>, mut all: Vec<(String, Stamp, usize)>) -> Result<Self, Trouble> {
         all.retain(|(name, ..)| counts(name));
         // Windows puts everything into one more folder when it unpacks, and some programs when they pack.
         let is_top = |name: &str| name.eq_ignore_ascii_case("package.toml");
@@ -160,6 +166,11 @@ impl Open {
             return Err(large());
         }
         Ok(zip.read(file).map_err(|why| format!("The map cannot unpack this file: {why}."))?)
+    }
+
+    /// Whether this is that zip.
+    pub fn is(&self, zip: &[u8]) -> bool {
+        self.zip.as_ref().is_some_and(|own| own.data == zip)
     }
 
     /// Another number when any file of it changed.
@@ -206,7 +217,8 @@ pub struct Package {
     pub about: About,
     /// Those that can be chosen, in the order of their names.
     pub packs: Vec<Pack>,
-    /// The folders, in small letters, of those that cannot, as something in them is wrong.
+    /// The folders, in small letters, of those that cannot, as something in them is wrong: of a pack, or of a widget in one, such as
+    /// moon/minimap.
     pub broken: Vec<String>,
 }
 
@@ -286,8 +298,22 @@ impl Package {
             };
             found.push((name, key.to_string(), base.map(|b| b.text().to_lowercase()), theme));
         }
+        for (key, widget) in found.iter().flat_map(|(_, key, ..)| FOLDERS.map(|widget| (key, widget))) {
+            let folder = format!("{key}/{widget}");
+            let theme = format!("{folder}/theme.toml");
+            // One that is too large or cannot be read now has its mistake when somebody uses it.
+            let text = open.files.contains_key(&theme).then(|| text(&theme, TEXT).ok()).flatten();
+            if let Some(mistake) = text.and_then(|text| package::unreadable(&text)) {
+                wrong.extend(one(&theme, mistake));
+                broken.push(folder);
+            }
+        }
         let mut packs = Vec::new();
         for (name, key, base, theme) in &found {
+            if base.as_ref().is_some_and(|base| broken.contains(base)) {
+                broken.push(key.clone()); // and chat hears what is wrong with that one
+                continue;
+            }
             let below = base.as_ref().map(|base| found.iter().find(|one| one.1 == *base));
             let says = match below {
                 Some(None) => Some(format!(
@@ -315,7 +341,13 @@ impl Package {
                 let says = "This pack has no folder minimap, fullmap or compass with a theme.toml or pictures in it, so nobody can choose it.";
                 wrong.extend(at(key, says.into()));
             }
-            let has = PerWidget::new(|w: Widget| FOLDERS.iter().zip(all).any(|(name, has)| *name == w.name() && has));
+            let mut has =
+                PerWidget::new(|w: Widget| FOLDERS.iter().zip(all).any(|(name, has)| *name == w.name() && has));
+            for (widget, of) in
+                [Some(key), base.as_ref()].into_iter().flatten().flat_map(|of| Widget::ALL.map(|w| (w, of)))
+            {
+                has[widget] &= !broken.contains(&format!("{of}/{}", widget.name()));
+            }
             if has.iter().any(|(_, has)| *has) {
                 packs.push(Pack { name: *name, key: key.clone(), base: base.clone(), has });
             }

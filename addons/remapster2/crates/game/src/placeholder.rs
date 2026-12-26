@@ -320,11 +320,13 @@ pub struct Worker {
     labels: u32,
     sent: u64,
     settings: PathBuf,
+    /// The line for the console is sent.
+    told: bool,
 }
 impl Worker {
     pub fn new(folders: Folders) -> Self {
         let _ = (folders.maps, folders.themes);
-        Self { art: 0, labels: 0, sent: 0, settings: folders.settings }
+        Self { art: 0, labels: 0, sent: 0, settings: folders.settings, told: false }
     }
     pub fn step_short(&mut self, _: &Wanted) -> Option<Done> {
         None
@@ -336,6 +338,9 @@ impl Worker {
         let _ = std::fs::write(self.settings.join("finished"), "");
     }
     pub fn step(&mut self, wanted: &Wanted, spare: &mut dyn FnMut() -> Vec<u8>) -> Option<Done> {
+        if !std::mem::replace(&mut self.told, true) {
+            return Some(Done::Console("standin_console".into()));
+        }
         if wanted.art[Widget::Minimap].version != self.art {
             self.art = wanted.art[Widget::Minimap].version;
             let far = |x: u32, y: u32| (x as f32 - 127.5).hypot(y as f32 - 127.5);

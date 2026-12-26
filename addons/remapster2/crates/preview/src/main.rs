@@ -202,7 +202,7 @@ fn run() -> Result<(), String> {
                     core.done(Done::Pins { pins, applied: Vec::new(), good: true });
                 }
                 Done::More => {}
-                Done::Say(line) | Done::Log(line) => eprintln!("{line}"),
+                Done::Say(line) | Done::Console(line) | Done::Log(line) => eprintln!("{line}"),
                 done => core.done(done),
             }
             quiet = 0;

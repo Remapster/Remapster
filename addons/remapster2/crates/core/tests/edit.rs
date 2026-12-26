@@ -569,7 +569,7 @@ fn a_theme_is_chosen_by_name_for_one_widget_or_for_all() {
     let mut d = Desk::new(PAPER);
     let mut more = boxed(files(PAPER));
     let packs = [
-        pack("remapster/paper", [true; 3]),
+        pack("paper/paper", [true; 3]),
         pack("Chalk/chalk", [true; 3]),
         pack("moon/night", [true, false, false]),
         pack("moon/paper", [true, true, false]),
@@ -586,7 +586,7 @@ fn a_theme_is_chosen_by_name_for_one_widget_or_for_all() {
     // One that has nothing for the full map and the compass leaves them as they are.
     d.act(Action::UseTheme(None, None, Name::new("night")));
     assert_eq!(all(&d), ["moon/night", "moon/paper", "chalk/chalk"].map(one));
-    d.act(Action::UseTheme(None, Some(Name::new("remapster")), Name::new("paper")));
+    d.act(Action::UseTheme(None, Some(Name::new("paper")), Name::new("paper")));
     assert_eq!(all(&d), [const { None }; 3], "ours is what there is without a choice");
     d.g.core.says();
     // Nothing changes for a name that nobody has, that two have, or that has no theme for this widget.
@@ -608,7 +608,7 @@ fn the_pickers_go_through_all_that_a_widget_can_have() {
     let mut d = Desk::new(PAPER);
     let mut more = boxed(files(PAPER));
     more.packs = Arc::new([
-        pack("remapster/paper", [true; 3]),
+        pack("paper/paper", [true; 3]),
         pack("a/minimap-only", [true, false, false]),
         pack("b/two", [true, true, false]),
     ]);
@@ -640,7 +640,7 @@ fn the_pickers_go_through_all_that_a_widget_can_have() {
 #[test]
 fn the_picker_for_everything_never_gets_stuck() {
     let packs = [
-        ("remapster/paper", [true; 3]),
+        ("paper/paper", [true; 3]),
         ("a/full", [false, true, false]),
         ("b/mini", [true, false, false]),
         ("c/bar", [true, true, true]),
@@ -658,7 +658,7 @@ fn the_picker_for_everything_never_gets_stuck() {
         for (name, has) in order {
             d.press(Action::NextTheme(None, on));
             for (widget, _) in Widget::ALL.into_iter().zip(has).filter(|(_, has)| *has) {
-                let now = theme(&d, widget).unwrap_or_else(|| "remapster/paper".into());
+                let now = theme(&d, widget).unwrap_or_else(|| "paper/paper".into());
                 assert_eq!(now, name, "{on}");
             }
         }
