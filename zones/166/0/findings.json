@@ -53,6 +53,33 @@
     "G-12": "the way to East Ronfaure is open and fades, but stops before its turn south; the arrow and the name are clear of lines"
    },
    "summary": "The whole pass is there and matches the game map: every tunnel, chamber and fork, both halls and both exit names, with whole walls and every way open. One fault to fix: the way past the East Ronfaure exit stops before its turn south. Two blemishes go to compose: the light border of the red arrow washes out the walls, and high ground is no lighter than the main floor."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-26T22:33Z",
+   "reviewed": {
+    "decor.svg": "997c0ee07a9a81d2ac332aeb827a343c03cc6b71",
+    "drawing.svg": "0e9bbb7f55bb747d9f7b42a3603bf8c56a3b7caf",
+    "labels.json": "4f6033091243b0afa911eccb94b76111563bd248",
+    "map.svg": "7446b0d91e538e65a7cc50139f14fe3954bf5ffc"
+   },
+   "coverage": {
+    "F-11": "unchanged and clean: the loop closes, the fork to the exit is open",
+    "F-12": "the way to the exit runs on past the zone line without a seam, both walls whole",
+    "G-12": "the way now turns south and fades out at the game map's end; the arrow starts below it and points on along it",
+    "E-10": "west hall and ledge as before; the red arrow's light border still fades the walls and the ledge (F002)",
+    "F-10": "the east hall and the chamber south of it are whole, both doorways open; _4m2 to _4m5 are points inside the hall, no openings",
+    "E-11": "the arrow's head still lies on both walls and its border fades them (F002); the bend beyond is clean",
+    "D-9": "unchanged, the bend west is whole",
+    "E-9": "unchanged, the fork at the spur is open",
+    "D-10": "the way still reaches the west hall's doorway, open at its true width",
+    "F-9": "unchanged, the chamber and the north doorway of the east hall are open",
+    "G-9": "unchanged, both walls whole",
+    "K-4": "walls whole; the high ground keeps the plain colour (F003)",
+    "L-4": "the exit is open and fades out, arrow and name clear; the ground at 66 yalm is still no lighter (F003)"
+   },
+   "summary": "The map is ready: it matches the game map, every way is open, and the way past the East Ronfaure exit now turns south as it should. Two blemishes stay open for compose: the light border of the red arrow washes out the walls, and high ground is no lighter than the main floor."
   }
  ],
  "findings": [
@@ -71,7 +98,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The way to East Ronfaure stops before its turn south",
@@ -93,6 +120,13 @@
      "changed": [
       "floor-5"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-5 follows the bend and ends level at y 1546, where the game map ends the way; the exit's arrow starts below the new end and points south along it."
     }
    ]
   },
@@ -126,6 +160,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Unchanged: the light border still fades wall-te2e15, wall-t54790 and ledge-tfe22d to a pale brown. It is for compose."
     }
    ]
   },
@@ -157,6 +198,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Unchanged: the ground near the Beaucedine Glacier exit still has the plain colour #eac883, and map.svg has no tone above the main floor. It is for compose."
     }
    ]
   }

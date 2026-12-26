@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -57,8 +57,66 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-26",
+     "reviewed": {
+      "decor.svg": "997c0ee07a9a81d2ac332aeb827a343c03cc6b71",
+      "drawing.svg": "0e9bbb7f55bb747d9f7b42a3603bf8c56a3b7caf",
+      "labels.json": "4f6033091243b0afa911eccb94b76111563bd248",
+      "map.svg": "7446b0d91e538e65a7cc50139f14fe3954bf5ffc"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "E-10/d4",
+       "severity": "low",
+       "category": "readability",
+       "title": "The red arrow's light border washes out the walls and the ledge"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "L-4/a4",
+       "severity": "low",
+       "category": "design",
+       "title": "High ground is no lighter than the main floor"
+      }
+     ],
+     "remarks": {}
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-26",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "b86181b3f091de85e277cf3bea943991fa706b52",
+      "frame.json": "95ca386277026205e85b594705e2cb128a272a23",
+      "walkable.geojson": "4ffd2cfaf47f329f3995ae7abb6beb6bc6777f73"
+     },
+     "cartographer": {
+      "edges.geojson": "ce8d276b853ee34defc36a7aa2644efa21cbbd0b",
+      "features.geojson": "b86181b3f091de85e277cf3bea943991fa706b52",
+      "frame.json": "95ca386277026205e85b594705e2cb128a272a23",
+      "trim.json": "143aad5878bf387f4a4d8d0a668801d28b524786",
+      "walkable.geojson": "4ffd2cfaf47f329f3995ae7abb6beb6bc6777f73"
+     },
+     "decorator": {
+      "drawing.svg": "0e9bbb7f55bb747d9f7b42a3603bf8c56a3b7caf",
+      "edges.geojson": "ce8d276b853ee34defc36a7aa2644efa21cbbd0b",
+      "features.geojson": "b86181b3f091de85e277cf3bea943991fa706b52",
+      "frame.json": "95ca386277026205e85b594705e2cb128a272a23",
+      "trim.json": "143aad5878bf387f4a4d8d0a668801d28b524786",
+      "walkable.geojson": "4ffd2cfaf47f329f3995ae7abb6beb6bc6777f73"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -71,6 +129,16 @@
    "by": "reviewer",
    "at": "2026-12-26",
    "what": "loop 1 r0: open for the roles: 1 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-26",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-26",
+   "what": "loop 1 completed: r1: no open medium+"
   }
  ]
 }
