@@ -1,0 +1,164 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-26",
+   "what": "extract cover passed (glade 0.995; all floor 0.988); marked not floor, in none of these shares: 250.5 m.u.² of reached floor: glade.ops[3] 235.9 (ledges on the cliffs round the pool, three boulders in it and the shell of the great tree: the way from the glade ends about 12 yalms over the water and no path leads down to them); glade.ops[4] 5.3 (moss and root bulges in the rock sides of the way north, 2 to 8 yalms over the way itself: no ledge anyone walks); glade.ops[5] 3.4 (moss and root bulges in the rock sides of the way north, 2 to 8 yalms over the way itself: no ledge anyone walks); glade.ops[6] 4.8 (moss and root bulges in the rock sides of the way north, 2 to 8 yalms over the way itself: no ledge anyone walks); glade.ops[7] 1.3 (moss and root bulges in the rock sides of the way north, 2 to 8 yalms over the way itself: no ledge anyone walks); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "65d7ec3e62823147faaa842e62014bfa36da5134",
+    "frame.json": "5bd01cd193d34be43140befb10487705a7042e8b",
+    "walkable.geojson": "900937373834de7907dd00721b6586105e74e43b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pool-not-floor",
+   "text": "The dark basin north of the glade is a lily pool with a great tree in the middle. Nobody walks there: the way north ends on a lip about 12 yalms over the water, where the data has a flat surface at height 11.5 that it flags as water but the pictures do not show. The green patches in the floor data round the pool are cliff ledges, three boulders and the tree's shell: draw no floor on them. The pool is water, although the brief says 'no water: a filled shape'; the game map does not draw this area at all, its way north fades out at about v 228.",
+   "applies_to": {
+    "box": [
+     226,
+     186,
+     269,
+     224
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "way-north-end",
+   "text": "The preview has no wall line across the end of the way north, at about v 224. The ground drops there about 12 yalms to the pool: a ledge, if the pool is drawn.",
+   "applies_to": {
+    "box": [
+     245,
+     222,
+     252,
+     226
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "glade-is-one",
+   "text": "The glade is one open floor. The brief's 'floor behind a door' on its east side is not a room: it is grass and bank, and the home point stands in its area. The door _7t0 it names is a box of 140 by 110 yalm over the pool, not a door in a wall. The brief's 'floor no path reaches' along the south-west side is the same open grass.",
+   "applies_to": {
+    "box": [
+     231,
+     240,
+     265,
+     272
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "southwest-edge",
+   "text": "On the south-west side the preview's wall line follows the end of the reached floor, about 1 to 3 map units inside the foot of the rock. Take the edge from the pictures there.",
+   "applies_to": {
+    "box": [
+     231,
+     251,
+     248,
+     272
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "dark-stream",
+   "text": "The dark band across the glade is a shallow stream or puddle in the ground: it looks like water in 3D, but the data has no water surface there and counts it as walkable floor, at the height of the grass. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     237,
+     250,
+     264,
+     261
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "way-to-kamihr",
+   "text": "The way out bends east past the zone line. The trim opens its vault to about (283, 295), a little further than the game map draws it (about u 278, v 287). The tunnel south and west of that still has its vault on: the pictures show rock there, not the way. It need not be drawn.",
+   "applies_to": {
+    "box": [
+     261,
+     280,
+     284,
+     312
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "removed-trees",
+   "text": "The trim removes the leaf canopy and the crowns and trunks of nine trees in the glade: they hide the whole floor. The holes in the floor data are their trunks. The game map draws no single tree inside the glade; the woods it draws round it are not in the 3D data.",
+   "applies_to": {
+    "box": [
+     231,
+     240,
+     265,
+     272
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-26"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "65d7ec3e62823147faaa842e62014bfa36da5134",
+    "frame.json": "5bd01cd193d34be43140befb10487705a7042e8b",
+    "walkable.geojson": "900937373834de7907dd00721b6586105e74e43b"
+   },
+   "outputs": {
+    "trim.json": "cdb036207ac76bd10f1ba88b49dfbcc7dd6bacda"
+   }
+  }
+ ]
+}
