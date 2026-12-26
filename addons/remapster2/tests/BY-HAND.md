@@ -88,6 +88,13 @@ On the retail server, and on a real Windows with each launcher that you have. Th
 | Change the size of the game's window and of its interface, if you can. | The compass stays away, and is at the right place when you switch it off. |
 | With FancyCompass or CompassLoc loaded, turn the switch on, and zone. | The game does not close and nothing flickers. Note whether the compass shows, what the switch says, and any line in chat. |
 | Play for an evening with the switch on, then close the game as always. | No error, and the game closes as always. |
+
+## 7. The theme paper (5 minutes)
+
+On a real Windows, with each launcher that you have.
+
+| do | should happen |
+|---|---|
 | Look into your folder `themes` after the first start. Delete `paper.zip` while the map runs, then reload the addon. | It is there after the start. The look does not change when it goes, chat says so once, and the reload brings it back. |
 | Change a colour in `paper.zip` and reload. Then type `rmap reset`. | The other colour shows, and the file is still yours after a reload and a reset. |
 | Put a text file with the name `paper.zip` into its place and reload. | The map looks as at the start. Chat has one line, and the console of Windower (on Ashita the newest file in `logs`) says which file and why. |

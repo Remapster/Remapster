@@ -404,7 +404,7 @@ fn what_is_gone_comes_back() {
     assert_eq!(run.theme(MINI).sizes.north, 40.0);
     // Not at the next start, as nothing was read of it.
     let mut again = here.start();
-    again.says(&["cannot use this zip", "There is no theme \"a/moon\""]);
+    again.says(&["cannot use this zip"]);
     assert_eq!(again.theme(MINI), &Theme::ours(MINI));
     here.write("a.zip", &data);
     assert_eq!(run.go().1.len(), 1, "it is right again");
@@ -515,8 +515,9 @@ fn what_stands_in_for_a_theme() {
         let good = fs::read(here.0.join("themes").join(file)).unwrap();
         here.write(file, text);
         let mut run = here.start();
-        run.go();
+        let said = run.go().1;
         assert_eq!((run.worn()[0].as_str(), sizes(&run, MINI)), (OURS, (15.0, 30.0)), "{file}");
+        assert_eq!(said.iter().filter(|line| line.contains("moss")).count(), 1, "one short line: {said:?}");
         let told = run.console.iter().filter(|line| line.contains("\"moss/moss\"") && line.contains(reason)).count();
         assert_eq!(told, 1, "{:?}", run.console);
         here.write(file, good);

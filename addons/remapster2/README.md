@@ -239,7 +239,7 @@ A **theme** is the look of one **widget**: of the minimap, or of the full map, w
 | `themes/paper/` | our package `paper`, with a pack of the same name. It uses what every theme can use, and has everything that a theme can set written out |
 | `themes/paper.zip` | the same as a zip, which is inside the DLL. After a change in the folder: `KEEP=1 cargo test -p rm-raster --test paper` makes it anew. A test fails when it does not match |
 | `data/themes/` of a player | `GUIDE.md` and the folder `paper`, to read and to copy from |
-| `data/words.toml` | everything that is written besides the names on the maps, in the same way |
+| `data/words.toml` | everything that is written besides the names on the maps |
 | the player's `themes/` | packages of others: `addons/remapster2/themes` on Windower, `config/remapster2/themes` on Ashita |
 | the player's settings | `<Character>.toml` has what that player changed, and only that; `default.toml` what goes for all characters; `my-words.toml` other words |
 

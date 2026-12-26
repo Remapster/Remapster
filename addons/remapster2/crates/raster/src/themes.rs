@@ -489,7 +489,7 @@ impl Themes {
                     "The map cannot find all of its theme \"{of}\" in the folder themes. {of_ours} {again} to get it back."
                 ));
             }
-        } else {
+        } else if !self.is_told(of) {
             says = Some(match self.find(of) {
                 Some(_) => {
                     format!(
@@ -500,6 +500,8 @@ impl Themes {
                     "There is no theme \"{of}\" in the folder themes that the map can use. Paper stands in for it until it is there."
                 ),
             });
+        }
+        if !of.is_ours() {
             console.push(format!("The map cannot use the theme \"{of}\": {}. Paper stands in for it.", why(of)));
         }
         if of.is_ours() || self.find(ours).is_none() {
@@ -511,6 +513,27 @@ impl Themes {
         // More than one theme can fall as far as ours.
         console.retain(|line| !self.console.contains(line));
         self.console.extend(console);
+    }
+
+    /// Chat hears which file of this theme is damaged, and that is enough. Nobody can read the name of a damaged package, so there the
+    /// name of the zip or folder has to do: that of the package, maybe with a version.
+    fn is_told(&self, of: Choice) -> bool {
+        let named = self.named();
+        let is_its = |path: &Path| {
+            let file = path.file_name().unwrap_or_default().to_string_lossy().to_lowercase();
+            let more = file.strip_prefix(&of.package.text().to_lowercase()).map(str::to_string);
+            more.is_some_and(|more| more.is_empty() || more.starts_with(['-', '.']))
+        };
+        let damaged = match named.get(of.package.as_str()) {
+            Some((path, _, package)) => {
+                let is_it = |key: &String| key.split('/').next() == Some(of.pack.as_str());
+                package.broken.iter().any(is_it).then_some(*path)
+            }
+            None => {
+                self.found.iter().find(|(path, f)| f.package.is_none() && is_its(path)).map(|(path, _)| path.as_path())
+            }
+        };
+        damaged.is_some_and(|package| self.wrong.keys().any(|file| file.starts_with(package)))
     }
 
     fn start(&mut self) {

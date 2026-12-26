@@ -50,7 +50,7 @@ themes
 
 If you use Windows: it hides the endings of files. In a folder window, turn on "File name extensions" in the menu "View", or your `theme.toml` may really be a `theme.toml.txt`.
 
-If you would rather draw first, do step 1 and go on with step 3.
+If you would rather draw first, make the folder and `package.toml` as in step 1 and 2 above, and then go to "3. Draw a picture".
 
 ## The full example: paper
 
@@ -70,7 +70,7 @@ You find it beside this guide, in the folder `paper`. On Windower that is `Windo
 
 Copy from there what you want to change, and only that. A theme that has every file of `paper` works too, but then it does not get what a later version of the addon makes better.
 
-Changes in that folder do nothing in the game. There is also a `paper.zip` in your folder `themes`: the one that the game uses. You can change it, and the addon will not write over it. If you want the first one back, delete it and reload the addon.
+Changes in that folder do nothing in the game. There is also a `paper.zip` in your folder `themes`: the one that the game uses. You can change it, and the addon will not write over it. If you want the first one back, delete it and reload the addon. If you unpack it into a folder `paper` there, that folder counts and not the zip, and an update of the addon does not change it.
 
 ## The words in this guide
 
@@ -295,7 +295,7 @@ If your theme does not show in the settings, look at the chat: it says once what
 
 ## 9. Go back
 
-- To the look of the addon: type `//rmap theme paper`. Your files stay where they are.
+- To the look of the addon: type `//rmap theme paper/paper`. Your files stay where they are.
 - To undo one change: delete that line, or that picture.
 - To undo everything you changed with the mouse and in the settings: type `//rmap reset`. The addon keeps what you had in a file, and chat says where.
 
