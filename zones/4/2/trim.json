@@ -1,0 +1,65 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "island",
+   "why": "Purgonorgo Isle: its beaches, paths and landing, all on one level",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock plateau over the cave paths, and the palms over the beaches"
+    },
+    {
+     "op": "scenery",
+     "box": [
+      244.4,
+      220.2,
+      254.6,
+      229.0
+     ],
+     "h": [
+      2.2,
+      12
+     ],
+     "why": "the ferry lying off the pier: its deck is in the walking data, but no model of it is drawn"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "cam_kabe"
+     ],
+     "why": "the cloth arch over the end of the pier"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "kazan01",
+      "kazan02"
+     ],
+     "why": "Mt. Tokopekko and its foothills, which the game map draws; no path runs under them"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "koji_m1",
+      "koji_l1",
+      "rz_iwa1_m",
+      "rz_iwa2_m",
+      "rz_iwa3_m"
+     ],
+     "why": "sea stacks and boulders, which the cut left hollow; they stand on ground nobody walks under"
+    }
+   ],
+   "tracing": {
+    "reach_yalm": 4
+   }
+  }
+ ]
+}

@@ -1,0 +1,260 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "11e07eda03f70c87362398c2601d1a82ef70e0b4",
+    "features.geojson": "83aaa18422cf6c82f51f9f8a2a7cfa4bc9c65f83",
+    "frame.json": "3a88c1a5608fb250d6befc041e725b4c851107d3",
+    "trim.json": "6b7cb797be2e9dfa5baa1f48d669e88ebf815b60",
+    "walkable.geojson": "a90b42f768cd55b13a4876cc55dd44860c199b99"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "11e07eda03f70c87362398c2601d1a82ef70e0b4",
+    "features.geojson": "83aaa18422cf6c82f51f9f8a2a7cfa4bc9c65f83",
+    "frame.json": "3a88c1a5608fb250d6befc041e725b4c851107d3",
+    "trim.json": "6b7cb797be2e9dfa5baa1f48d669e88ebf815b60",
+    "walkable.geojson": "a90b42f768cd55b13a4876cc55dd44860c199b99"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "11e07eda03f70c87362398c2601d1a82ef70e0b4",
+    "features.geojson": "83aaa18422cf6c82f51f9f8a2a7cfa4bc9c65f83",
+    "frame.json": "3a88c1a5608fb250d6befc041e725b4c851107d3",
+    "trim.json": "6b7cb797be2e9dfa5baa1f48d669e88ebf815b60",
+    "walkable.geojson": "a90b42f768cd55b13a4876cc55dd44860c199b99"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "shallows",
+   "text": "The strait between the south beach and the south islet is drawn as floor, though the walking data stops at the waterline: the game map paints both as one gold shape, and the rift marker at (1092,1344) stands in it. Water drawn there would be hidden by the floor.",
+   "applies_to": {
+    "box": [
+     980,
+     1326,
+     1100,
+     1362
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "open-shores",
+   "text": "Off the north, west and east beach the shallows are water (F003). The rift markers at (798,1132) and (1216,1111) therefore lie in the water, about 8 px off the shore, on purpose. Along the cliff foot at both ends of the west and east beach a strip of sand 3 to 5 px wide is left out: x 813 to 816, y 1081 to 1096 and 1212 to 1222; x 1199 to 1203, y 1050 to 1062 and 1180 to 1190.",
+   "applies_to": {
+    "box": [
+     786,
+     914,
+     1231,
+     1228
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "islet-reached",
+   "text": "No exit is in the data: people come by the ferry at the pier. So the whole island is one floor that no exit reaches, on purpose.",
+   "applies_to": {
+    "box": [
+     800,
+     914,
+     1212,
+     1393
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "caves",
+   "text": "The 17 short dashed ways between hollows and beaches are caves under the rock, which the game map leaves out. The hollows are a little wider than on the game map: the rock hangs over their edges.",
+   "applies_to": {
+    "box": [
+     840,
+     990,
+     1190,
+     1316
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "pier",
+   "text": "The neck of the pier is about 3 px wide in the data and drawn about 8 px wide, its bend wider too, so that its floor shows between the lines. The half-round deck at its foot has its true width. Its north end is open to the ferry. A few steps lead from the deck down to the beach on its south side, x 986 to 1000 and y 944 to 947: only floor is drawn there. The ferry itself, about (980,883) to (1015,916), is no floor. The deck stands on the shore line; north of it the pier stands in the water.",
+   "applies_to": {
+    "box": [
+     980,
+     914,
+     1005,
+     948
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "coast-ends",
+   "text": "The coast lines end open at (960,742) and (1094,750) and at (654,1153) and (650,1212), as on the game map, where the sea fades out to the north and west. The sea lies between these ends.",
+   "applies_to": {
+    "box": [
+     640,
+     735,
+     1100,
+     1220
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "coast-closed",
+   "text": "The terrain tiles stop at (832-896,1280-1312), (1184-1206,1330-1346) and (1240-1250,1296-1330). The coast is closed there by hand after the game map. The lone square of sea at (864-896,1280-1308) is land here.",
+   "applies_to": {
+    "box": [
+     830,
+     1280,
+     1252,
+     1346
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "rocks",
+   "text": "Closed outlines in the sea are sea stacks and those on the sand are boulders people walk round; both are land, not water. Smaller rocks and the small ones in the shallow water are left out.",
+   "applies_to": {
+    "box": [
+     600,
+     740,
+     1337,
+     1370
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "11e07eda03f70c87362398c2601d1a82ef70e0b4",
+    "features.geojson": "83aaa18422cf6c82f51f9f8a2a7cfa4bc9c65f83",
+    "frame.json": "3a88c1a5608fb250d6befc041e725b4c851107d3",
+    "trim.json": "6b7cb797be2e9dfa5baa1f48d669e88ebf815b60",
+    "walkable.geojson": "a90b42f768cd55b13a4876cc55dd44860c199b99"
+   },
+   "outputs": {
+    "drawing.svg": "aee787c7c634f64362f81de7251bf7484128b19d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "11e07eda03f70c87362398c2601d1a82ef70e0b4",
+    "features.geojson": "83aaa18422cf6c82f51f9f8a2a7cfa4bc9c65f83",
+    "frame.json": "3a88c1a5608fb250d6befc041e725b4c851107d3",
+    "trim.json": "6b7cb797be2e9dfa5baa1f48d669e88ebf815b60",
+    "walkable.geojson": "a90b42f768cd55b13a4876cc55dd44860c199b99"
+   },
+   "outputs": {
+    "drawing.svg": "f90c8310af25bb1b933ba0b72973c54c285c24b1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "11e07eda03f70c87362398c2601d1a82ef70e0b4",
+    "features.geojson": "83aaa18422cf6c82f51f9f8a2a7cfa4bc9c65f83",
+    "frame.json": "3a88c1a5608fb250d6befc041e725b4c851107d3",
+    "trim.json": "6b7cb797be2e9dfa5baa1f48d669e88ebf815b60",
+    "walkable.geojson": "a90b42f768cd55b13a4876cc55dd44860c199b99"
+   },
+   "outputs": {
+    "drawing.svg": "cb1f29555248714523d2f123dda805b03eace9c2"
+   }
+  }
+ ]
+}

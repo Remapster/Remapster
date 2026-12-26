@@ -1,0 +1,233 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-24",
+     "reviewed": {
+      "decor.svg": "0d3bc1b5de2b7c4b13c7d2b19ae573d59a3cd49d",
+      "drawing.svg": "99aa862e06d274417bb7058085c756594e3ced75",
+      "labels.json": "aa99b37f06be254f61bc6150824c250023b03764",
+      "map.svg": "82e029fe3a0b21831e1e7f3f449a4c767a8fe573"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "G-6/c3",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The north piece of the terrace's ledge has no line"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "H-7/d3",
+       "severity": "low",
+       "category": "design",
+       "title": "The pier's east edge is drawn as a full wall"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "I-7/d3",
+       "severity": "low",
+       "category": "readability",
+       "title": "The coast fades while the hill line beside it stays dark"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-24",
+     "reviewed": {
+      "decor.svg": "0d3bc1b5de2b7c4b13c7d2b19ae573d59a3cd49d",
+      "drawing.svg": "a5c83e65b09ab16dd62edeea93fec576ebadc2da",
+      "labels.json": "aa99b37f06be254f61bc6150824c250023b03764",
+      "map.svg": "dfb8346ecde94786bd13958a92aeb07b48d7f93d"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "H-7/d3",
+       "severity": "low",
+       "category": "design",
+       "title": "The pier's east edge is drawn as a full wall"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "I-7/d3",
+       "severity": "low",
+       "category": "readability",
+       "title": "The coast fades while the hill line beside it stays dark"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-24",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "2cb8f7fe2ef36ba3b50b020d7079c5fa46c3a723",
+      "frame.json": "b7813d146530d690c19f22ab4ec2963e69b41465",
+      "walkable.geojson": "8997629a24b765fc80c3983a206122338806761d"
+     },
+     "cartographer": {
+      "edges.geojson": "e036f5682c0276eeb6b16ff6b24b775899996be2",
+      "features.geojson": "2cb8f7fe2ef36ba3b50b020d7079c5fa46c3a723",
+      "frame.json": "b7813d146530d690c19f22ab4ec2963e69b41465",
+      "trim.json": "d309a21cadbbe83919ce4d125671e245a22aeb48",
+      "walkable.geojson": "8997629a24b765fc80c3983a206122338806761d"
+     },
+     "decorator": {
+      "drawing.svg": "a5c83e65b09ab16dd62edeea93fec576ebadc2da",
+      "edges.geojson": "e036f5682c0276eeb6b16ff6b24b775899996be2",
+      "features.geojson": "2cb8f7fe2ef36ba3b50b020d7079c5fa46c3a723",
+      "frame.json": "b7813d146530d690c19f22ab4ec2963e69b41465",
+      "trim.json": "d309a21cadbbe83919ce4d125671e245a22aeb48",
+      "walkable.geojson": "8997629a24b765fc80c3983a206122338806761d"
+     }
+    }
+   }
+  },
+  {
+   "loop": 2,
+   "by": "zone-reviewer",
+   "at": "2026-12-24",
+   "why": "zone review r0",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-24",
+     "reviewed": {
+      "decor.svg": "cbb9d776f36bdeda99ce8e8e80a45894fb39a769",
+      "drawing.svg": "9c561bc3300f4241a19968821fc4fbccceed1814",
+      "labels.json": "aa99b37f06be254f61bc6150824c250023b03764",
+      "map.svg": "7a09ad1c1d79ecb19dbfb387bf10a37fac0dd0f0"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "I-7/d3",
+       "severity": "low",
+       "category": "readability",
+       "title": "The coast fades while the hill line beside it stays dark"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "reviews": 1,
+   "zone": [
+    1,
+    0
+   ],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-24",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "2cb8f7fe2ef36ba3b50b020d7079c5fa46c3a723",
+      "frame.json": "b7813d146530d690c19f22ab4ec2963e69b41465",
+      "walkable.geojson": "8997629a24b765fc80c3983a206122338806761d"
+     },
+     "cartographer": {
+      "edges.geojson": "e036f5682c0276eeb6b16ff6b24b775899996be2",
+      "features.geojson": "2cb8f7fe2ef36ba3b50b020d7079c5fa46c3a723",
+      "frame.json": "b7813d146530d690c19f22ab4ec2963e69b41465",
+      "trim.json": "d309a21cadbbe83919ce4d125671e245a22aeb48",
+      "walkable.geojson": "8997629a24b765fc80c3983a206122338806761d"
+     },
+     "decorator": {
+      "drawing.svg": "9c561bc3300f4241a19968821fc4fbccceed1814",
+      "edges.geojson": "e036f5682c0276eeb6b16ff6b24b775899996be2",
+      "features.geojson": "2cb8f7fe2ef36ba3b50b020d7079c5fa46c3a723",
+      "frame.json": "b7813d146530d690c19f22ab4ec2963e69b41465",
+      "trim.json": "d309a21cadbbe83919ce4d125671e245a22aeb48",
+      "walkable.geojson": "8997629a24b765fc80c3983a206122338806761d"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-24",
+   "what": "loop 1 r0: open for the roles: 1 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-24",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-24",
+   "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-24",
+   "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-24",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-24",
+   "what": "loop 2 completed: r0: no open medium+"
+  }
+ ]
+}

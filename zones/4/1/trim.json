@@ -1,0 +1,156 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "coast",
+   "why": "the shore, the docks and the paths behind them, with the natural bridge over the low tunnel at the south end",
+   "target": [
+    {
+     "source": "main"
+    },
+    {
+     "source": "sub"
+    }
+   ],
+   "exclude": [
+    {
+     "box": [
+      218.5,
+      331,
+      228.2,
+      335.2
+     ],
+     "h": [
+      0,
+      5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      184.5,
+      178.5,
+      191,
+      191.5
+     ],
+     "why": "the rock over the north-west tunnel"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      296.5,
+      184.5,
+      310,
+      191.5
+     ],
+     "why": "the rock over the tunnel to Buburimu Peninsula"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      178.5,
+      321,
+      191.5,
+      327.5
+     ],
+     "why": "the rock over the south-west tunnel"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      226,
+      323.3,
+      230.8,
+      332.2
+     ],
+     "why": "the cliff over the sloping way from the natural bridge down to the low beach"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_pal_w03_h",
+      "_pal_w03b_h",
+      "_pal_w03c_h",
+      "_pal_w03d_h"
+     ],
+     "why": "palms: their crowns hide the floor, and the game map draws none"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "cam_kabe"
+     ],
+     "box": [
+      265,
+      225,
+      267,
+      227
+     ],
+     "why": "the arch over the end of the pier: it hides the last planks"
+    },
+    {
+     "op": "scenery",
+     "box": [
+      262,
+      226.9,
+      271,
+      235.5
+     ],
+     "h": [
+      1.5,
+      4
+     ],
+     "why": "the deck of the ferry that lies at the Sunset Docks; it is a ship at a quay and its model is not in the data"
+    }
+   ],
+   "tracing": {
+    "waist_yalm": 2
+   }
+  },
+  {
+   "name": "undercliff",
+   "why": "the low beach at the south end and the tunnel from it, which runs on under the natural bridge",
+   "target": [
+    {
+     "box": [
+      218.5,
+      323,
+      232.5,
+      335.3
+     ],
+     "h": [
+      0,
+      14.3
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock and the natural bridge over the tunnel"
+    },
+    {
+     "op": "drop",
+     "box": [
+      165,
+      170,
+      335,
+      300
+     ],
+     "h": [
+      -30,
+      120
+     ],
+     "why": "the docks and the land to the north: far from this tunnel and shown in the coast trim"
+    }
+   ]
+  }
+ ]
+}
