@@ -1,0 +1,175 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-26",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "1ad95ccfd040c1df9014ecaf1e4fa947cdca2183",
+    "features.geojson": "128006f8e585444b4e736176c1ad8b817a3afc8f",
+    "frame.json": "cc20f0f77c5f0b093d4151cccd56fb9da034a34a",
+    "trim.json": "459860cbd560e3e7e63f6feae15c6e7f1bea6183",
+    "walkable.geojson": "4fd7404abf832149d8847cdc35b9b14a9865d743"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "shrine-water",
+   "text": "The band between the outer wall and the shrine floor is water, green on the game map. It has no floor in the drawing on purpose. Both its edges are drawn as walls, since the game map draws them as strongly as the rest.",
+   "applies_to": {
+    "box": [
+     973,
+     463,
+     1075,
+     630
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "gate-tops",
+   "text": "The tops of the two gates (18.2 yalms) are floor-L1 with solid edges. The way runs on under each at 12.3, dashed, and is open from end to end: the lines across it are the edges of the gate tops, not walls. The game map draws only the edge towards the middle of the hall; the other edge is added so that the top reads as a bridge. I saw no way up to them.",
+   "applies_to": {
+    "box": [
+     986,
+     800,
+     1062,
+     1184
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "gate-arms",
+   "text": "The four long lines beside the way are the outer sides of the gates' arms. They end in the open on purpose and have no floor, as on the game map, where they fade out. In the preview of the cartographer their ends are square, not tapered.",
+   "applies_to": {
+    "box": [
+     986,
+     712,
+     1062,
+     1272
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "dais",
+   "text": "Round platform about 2 yalms above the shrine floor, open to the south at its steps. The two short lines are the sides of these steps.",
+   "applies_to": {
+    "box": [
+     1000,
+     490,
+     1048,
+     550
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "statue-bases",
+   "text": "Two bases between the stairs, at y 953 to 966 and 1018 to 1031, drawn as three-sided ledges: their tops join the round platform. The game map shows a small closed box at each, y 954 to 975 and 1010 to 1031; a landmark can go there.",
+   "applies_to": {
+    "box": [
+     1015,
+     951,
+     1033,
+     1034
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "stairs",
+   "text": "Stairs seen in the texture map, all left as plain floor. x 1019 to 1029: y 534 to 546. Full width of the floor: y 606 to 622 (curved), 664 to 764 (long flight), 866 to 876, 1108 to 1118. On both sides of each statue base, x 1007 to 1016 and 1032 to 1041: y 955 to 967 and 1017 to 1029. In the south hall, x 1014 to 1034: y 1238 to 1256, 1264 to 1282, 1366 to 1384, 1392 to 1410, 1494 to 1512, 1520 to 1538.",
+   "applies_to": {
+    "box": [
+     1001,
+     533,
+     1047,
+     1540
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "exit-position",
+   "text": "The data puts the zone line at y 1568, but floor goes on to y 1707 and the game map draws the hall to y 1644. The hall ends at 1644 as there, and the way past it fades out below. The exit is marked as not covered, as the game map draws its sides solid.",
+   "applies_to": {
+    "box": [
+     1001,
+     1556,
+     1047,
+     1704
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-26"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "1ad95ccfd040c1df9014ecaf1e4fa947cdca2183",
+    "features.geojson": "128006f8e585444b4e736176c1ad8b817a3afc8f",
+    "frame.json": "cc20f0f77c5f0b093d4151cccd56fb9da034a34a",
+    "trim.json": "459860cbd560e3e7e63f6feae15c6e7f1bea6183",
+    "walkable.geojson": "4fd7404abf832149d8847cdc35b9b14a9865d743"
+   },
+   "outputs": {
+    "drawing.svg": "d1c9363d1a8fcfbd85c6e40fbd6985b165c4719c"
+   }
+  }
+ ]
+}
