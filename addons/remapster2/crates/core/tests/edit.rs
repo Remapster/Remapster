@@ -3,6 +3,7 @@
 mod stand_in;
 use rm_core::{
     Core,
+    draw::Tex,
     input::{Area, Full, Hits, Mouse, MouseEvent, MouseKind},
     places::{Part, Shape},
     settings::{Choice, Moved, Settings},
@@ -320,6 +321,47 @@ fn another_theme_comes_without_a_hole() {
         let count = if look == CHALK { 6 } else { 4 };
         assert_eq!(*seen.last().unwrap(), count, "{seen:?}");
     }
+}
+
+/// Two widgets with the same look have one texture. When one of them gets another look both change at once, as each knows where
+/// its pictures are on its own.
+#[test]
+fn one_sheet_becomes_two_and_one_again() {
+    let mut d = Desk::new(PAPER);
+    let empty = |d: &Desk| d.g.wanted.art[Widget::Fullmap].items.is_empty();
+    assert!(empty(&d));
+    d.g.slow = 5;
+    for (n, (minimap, fullmap)) in
+        [(PAPER, CHALK), (CHALK, CHALK), (CHALK, PAPER), (PAPER, PAPER)].into_iter().enumerate()
+    {
+        let mut new = read(minimap, fullmap);
+        let pictures = PerWidget::new(|w| if [minimap, fullmap][w as usize] == PAPER { 1 } else { 2 });
+        new.worn.iter_mut().for_each(|(w, worn)| worn.pictures = pictures[w]);
+        d.g.core.done(Done::Files(Box::new(new)));
+        let mut sheets = Vec::new();
+        for _ in 0..90 {
+            d.frame();
+            assert!(d.g.list.vertices.len() > 60, "a frame without the map");
+            sheets.push(Widget::ALL.map(|w| d.g.renderer.came.contains(&Tex::Sheet(w))));
+        }
+        assert_eq!(empty(&d), n % 2 == 1);
+        sheets.retain(|s| *s != [false; 2]);
+        assert!(sheets.iter().all(|s| *s == [true; 2]) && sheets.len() == 1, "{n}: {sheets:?}");
+    }
+}
+
+/// Such as one that only moves something.
+#[test]
+fn a_theme_that_needs_no_other_pictures_counts_too() {
+    let mut d = Desk::new(PAPER);
+    d.act(Action::ToggleFull);
+    d.wait();
+    let window = |d: &Desk| d.hits.ours.unwrap().half;
+    let (before, version) = (window(&d), d.g.wanted.art[Widget::Minimap].version);
+    d.g.core.done(Done::Files(Box::new(read(PAPER, &PAPER.replace("margin = 43", "margin = 90")))));
+    d.wait();
+    assert_eq!(d.g.wanted.art[Widget::Minimap].version, version);
+    assert!(window(&d)[0] < before[0] && window(&d)[1] < before[1]);
 }
 
 #[test]

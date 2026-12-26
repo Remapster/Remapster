@@ -635,3 +635,23 @@ fn a_text_can_begin_with_a_mark() {
     here.write("a/moon/theme.toml", wide);
     run.says(&["theme.toml, line 1: This line cannot be read"]);
 }
+
+/// The same package as other programs zip it. `libarchive` is what macOS, Linux and new versions of Windows have. The one that is
+/// like Finder's has its sizes behind the contents and a shadow of each file.
+#[test]
+fn zips_of_other_programs() {
+    let here = Here::new("programs");
+    let file = |name: &str| fs::read(format!("{}/tests/zips/{name}.zip", env!("CARGO_MANIFEST_DIR"))).unwrap();
+    for name in ["7-zip", "7-zip-inside", "libarchive", "like-finder"] {
+        here.write("moss.zip", file(name));
+        let mut run = here.wearing("moss/moss", OURS);
+        run.says(&[]);
+        assert_eq!((run.theme(MINI).place.size, run.packs().len()), (280.0, 2), "{name}");
+        assert_eq!(run.theme(MINI).colour(Tint::Arrow).0[..3], [0x2f, 0x9e, 0x5b], "{name}");
+        let _ = fs::remove_dir_all(here.0.join("settings"));
+    }
+    here.remove("moss.zip");
+    here.write("a.zip", file("lzma"));
+    here.write("b.zip", file("password"));
+    here.start().says(&["themes/a.zip: The map cannot use this zip: ", "themes/b.zip: The map cannot use this zip: "]);
+}

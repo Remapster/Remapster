@@ -294,6 +294,8 @@ fn sheet(request: &ArtRequest) -> (Pixels, Vec<Place>) {
 #[derive(Default)]
 pub struct Renderer {
     textures: BTreeMap<Tex, Pixels>,
+    /// What came with the last frame.
+    pub came: Vec<Tex>,
 }
 
 impl Renderer {
@@ -305,6 +307,7 @@ impl Renderer {
     pub fn draw(&mut self, list: &mut DrawList, uploads: usize) {
         let tiles = list.uploads.iter().filter(|u| matches!(u.to, Tex::Tile(_))).count();
         assert!(tiles <= 2, "{tiles} tiles in one frame");
+        self.came = list.uploads.iter().map(|u| u.to).collect();
         for u in list.uploads.drain(..uploads.min(list.uploads.len())) {
             assert!(u.pixels.w.is_power_of_two() && u.pixels.h.is_power_of_two());
             self.textures.insert(u.to, u.pixels);
