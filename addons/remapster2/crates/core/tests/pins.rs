@@ -78,7 +78,7 @@ impl Player {
 
     /// Clicks what does this.
     fn press(&mut self, does: Action) {
-        let all = self.hits.choices.iter().chain(&self.hits.buttons);
+        let mut all = self.hits.choices.iter().chain(&self.hits.buttons);
         let at = all.rfind(|b| b.does == does).unwrap_or_else(|| panic!("no {does:?}")).area.middle;
         assert!(self.click(at));
     }
