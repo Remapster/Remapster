@@ -4,11 +4,11 @@
  "remarks": [
   {
    "id": "geyser-ways",
-   "by": "Akaden",
-   "at": "2026-12-24",
+   "by": "Spalose and Akaden",
+   "at": "2026-12-25",
    "kind": "draw",
-   "text": "The geysers in Dangruf Wadi carry players up. The ways at the three drops with a geyser marker, ledge-1 (J-3/c4), ledge-2 (H-9/d2) and ledge-3 (I-8/d4), therefore go both up and down, and the red one-way arrows there (one-way.north-east, one-way.middle, one-way.east) are wrong. The arrows at the two drops without a geyser, one-way.west (E-10/b3) and one-way.south-west (F-12/d2), stay.",
-   "why": "Akaden's answer of 2026-12-24 to the question whether the geysers carry players up"
+   "text": "The geysers in Dangruf Wadi carry players up, so the ways at the three drops with a geyser go both down and up: ledge-1 (J-3/c4), ledge-2 (H-9/d2) and ledge-3 (I-8/d4). The red one-way arrows there (one-way.north-east, one-way.middle, one-way.east) are wrong. Draw the red arrow with a head at both ends instead, the symbol rm-two-way, across the ledge and a little towards one end of it, and the geyser, the symbol rm-geyser, exactly on its mound. The mound has a hole in its middle, right in front of the hallway the geyser lifts players to. The middles of the three holes, measured in the 3D model, in px: ledge-1 (1301.1, 426.4), ledge-2 (1066.9, 1130.4), ledge-3 (1194.4, 1066.9). The geyser markers drawn earlier are 5 to 14 px off. Glyph, arrow and ledge must not cover each other. The hole is only 3 to 4 px from the ledge line, so the glyph is small, 14.4 x 16.2 px; it covers the hole, and its middle is 4 to 5 px from the hole's, away from the ledge. The arrow is 56 x 20 px. These places were tried on the drawing and are clear of each other: ledge-1: arrow x=\"1280\" y=\"422\" width=\"56\" height=\"20\" transform=\"rotate(96 1308 432)\", geyser x=\"1289.8\" y=\"420.4\" width=\"14.4\" height=\"16.2\"; ledge-2: arrow x=\"1046\" y=\"1115\" width=\"56\" height=\"20\" transform=\"rotate(28 1074 1125)\", geyser x=\"1062.8\" y=\"1125.9\" width=\"14.4\" height=\"16.2\"; ledge-3: arrow x=\"1167\" y=\"1049\" width=\"56\" height=\"20\" transform=\"rotate(12 1195 1059)\", geyser x=\"1188.8\" y=\"1063.4\" width=\"14.4\" height=\"16.2\". If a ledge is drawn elsewhere than now, keep the geyser on its hole and move the arrow. The arrows at the two drops without a geyser, one-way.west (E-10/b3) and one-way.south-west (F-12/d2), stay as they are.",
+   "why": "Spalose, 2026-12-25: players move up and down freely there, so a double-headed red arrow, shifted towards one end of the ledge, and the geyser glyph where the geyser is. Akaden, 2026-12-24 and 2026-12-25: the geysers carry players up; the earlier positions were wrong, the right one is the hole in the ground in front of the hallway; and this is a remark for this map, not a rule of the style guide."
   }
  ]
 }
