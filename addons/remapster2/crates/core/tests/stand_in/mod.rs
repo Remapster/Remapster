@@ -351,6 +351,15 @@ pub fn headings(list: &DrawList, request: &ArtRequest) -> Vec<(String, [f32; 2])
     pictures(list, request, Tex::Sheet).into_iter().filter_map(|(art, at)| Some((name(art)?, at))).collect()
 }
 
+/// The pins that were drawn, and after them the symbols in the window of one: symbol, colour and number.
+pub fn pins(list: &DrawList, request: &ArtRequest) -> Vec<(String, String, u8)> {
+    let one = |art: &Art| match art {
+        Art::Pin { symbol, css, number, .. } => Some((symbol.clone(), css.clone(), *number)),
+        _ => None,
+    };
+    pictures(list, request, Tex::Pins).into_iter().filter_map(|(art, _)| one(art)).collect()
+}
+
 fn pictures<'a>(list: &DrawList, request: &'a ArtRequest, tex: Tex) -> Vec<(&'a Art, [f32; 2])> {
     let (pixels, places) = sheet(request);
     let mut all = Vec::new();

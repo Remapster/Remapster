@@ -198,7 +198,7 @@ impl PinWindow {
         for (n, (_, symbol)) in Symbol::ALL.into_iter().enumerate() {
             let at = cell_of(n);
             d.framed(at, Action::PinSymbol(symbol), pin.look.symbol == symbol, ink);
-            if let Some((sheet, find)) = board.symbols()
+            if let Some((sheet, find)) = board.symbols(pin.look.colour)
                 && let Some(n) = find(symbol)
             {
                 let clip = d.p.clip;

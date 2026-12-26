@@ -166,6 +166,21 @@ fn a_pin_is_added_and_changes_with_every_choice() {
 }
 
 #[test]
+fn the_window_has_every_symbol_in_the_colour_of_its_pin() {
+    // The other pin has one of them in red.
+    let blue = Look { symbol: Symbol::Tough, colour: PinColour::Blue, number: 3 };
+    let mut p = Player::new(vec![pin(OTHER, ""), Pin { look: blue, ..pin(EMPTY, "") }], true);
+    let edit = p.menu(EMPTY)[0];
+    p.press(edit);
+    assert!(p.is_open());
+    p.wait();
+    let drawn = pins(&p.g.list, &p.g.wanted.pin_art);
+    let [red, own, window @ ..] = &drawn[..] else { panic!("{drawn:?}") };
+    assert!(red.1 != own.1 && window.len() == Symbol::ALL.len());
+    assert!(window.iter().all(|(_, colour, number)| *colour == own.1 && *number == 0), "{window:?}");
+}
+
+#[test]
 fn it_can_be_dragged_only_while_its_window_is_open() {
     let start = pin(OTHER, "");
     let mut p = Player::new(vec![start.clone()], true);
