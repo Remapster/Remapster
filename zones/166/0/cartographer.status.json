@@ -1,0 +1,148 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-26",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "ce8d276b853ee34defc36a7aa2644efa21cbbd0b",
+    "features.geojson": "b86181b3f091de85e277cf3bea943991fa706b52",
+    "frame.json": "95ca386277026205e85b594705e2cb128a272a23",
+    "trim.json": "143aad5878bf387f4a4d8d0a668801d28b524786",
+    "walkable.geojson": "4ffd2cfaf47f329f3995ae7abb6beb6bc6777f73"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ledge-south-west",
+   "text": "The line across the tunnel is a ledge on purpose (ledge-tfe22d): a sheer drop of about 1.9 yalm, the north side higher. People can drop south here but not walk back up. It wants the red one-way arrow of E-09 pointing south (down) across it. The map stays connected through the east hall. The game map shows no ledge.",
+   "applies_to": {
+    "box": [
+     660,
+     1308,
+     682,
+     1322
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "north-way-covered",
+   "text": "The tunnel north of the north-west chamber is drawn as a covered way (E-08) on purpose. In the 3D view a rock face covers its mouth from the chamber side, yet the walkable floor runs through it, and the game map does not draw the tunnel. It leads to door _4m6 at (608,534) and a chamber that is on no map, so the way fades out there and gets no name.",
+   "applies_to": {
+    "box": [
+     582,
+     540,
+     622,
+     628
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "north-west-hole",
+   "text": "The dark closed shape in the corner of the north-west chamber is a hole (W-11), down to about 37 to 40 yalms where the floor is at 46. The data flags it as water; the game map shows none and the 3D view shows a dry rock hollow. No arrow.",
+   "applies_to": {
+    "box": [
+     540,
+     602,
+     570,
+     634
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "halls-are-street",
+   "text": "The two stone halls are laid floor with built walls, open at both short ends, not rooms: the way through the zone runs through them. The doorways have the true 5 yalm width; the game map draws them wider. The two doors the brief does not list (west end of the west hall, south end of the east hall) are open too.",
+   "applies_to": {
+    "box": [
+     570,
+     1208,
+     760,
+     1288
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "dark-sheets",
+   "text": "The floor runs on under the dark sheets the data flags as water in the chambers at (704,800), (800,1088) and (1248,1280), and in the small patches. The game map shows no water there and people cross the one at (800,1088). If they are to be water after all, say so: the floor is then cut out.",
+   "applies_to": {
+    "feature": "water"
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "exits-not-covered",
+   "text": "The ways past both exits have data-covered=no: compose dashed them for the rock above, but the whole map is a cave and the game map draws these ways openly with solid sides. The way to Beaucedine Glacier stops at x 1551, where the game map stops it, though the data runs on and bends north.",
+   "applies_to": {
+    "feature": "exits"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-26"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "ce8d276b853ee34defc36a7aa2644efa21cbbd0b",
+    "features.geojson": "b86181b3f091de85e277cf3bea943991fa706b52",
+    "frame.json": "95ca386277026205e85b594705e2cb128a272a23",
+    "trim.json": "143aad5878bf387f4a4d8d0a668801d28b524786",
+    "walkable.geojson": "4ffd2cfaf47f329f3995ae7abb6beb6bc6777f73"
+   },
+   "outputs": {
+    "drawing.svg": "64f0e46abcec526a8a3db9e226024939ff6675b7"
+   }
+  }
+ ]
+}
