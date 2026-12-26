@@ -6,6 +6,7 @@ use rm_core::{
     packets::Order,
     scan::Heard,
     state::{Action, Crowd, Name, Snapshot, World},
+    widget::Widget,
 };
 use std::{
     alloc::{GlobalAlloc, Layout, System},
@@ -70,8 +71,12 @@ pub fn damage(list: &mut DrawList) {
         (5, _) => b.tex = Tex::Tile(u16::MAX),
         (6, Some(v)) => v.x = f32::NAN,
         (7, Some(v)) => v.y = 1.0e30,
-        (8, _) => list.uploads.push(Upload { to: Tex::Sheet, pixels: Pixels { w: 64, h: 64, data: vec![0; 100] } }),
-        (9, _) => list.uploads.push(Upload { to: Tex::Sheet, pixels: Pixels { w: 60, h: 0, data: vec![] } }),
+        (8, _) => list
+            .uploads
+            .push(Upload { to: Tex::Sheet(Widget::Minimap), pixels: Pixels { w: 64, h: 64, data: vec![0; 100] } }),
+        (9, _) => {
+            list.uploads.push(Upload { to: Tex::Sheet(Widget::Minimap), pixels: Pixels { w: 60, h: 0, data: vec![] } })
+        }
         _ => {}
     }
 }

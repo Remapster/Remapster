@@ -5,8 +5,9 @@
 use crate::{
     read::{Mistake, Reader, Section},
     settings::quoted,
-    skin::{Tint, Word},
     state::World,
+    theme::Tint,
+    words::Word,
     work::MapId,
 };
 use std::{collections::BTreeMap, fmt::Write};

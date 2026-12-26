@@ -6,11 +6,13 @@ use rm_core::{
     packets::Order,
     scan::Heard,
     state::{Action, Cell, Chord, Crowd, Hold, Key, Name, Snapshot},
+    widget::{PerWidget, Widget},
     work::{ArtRequest, Done, MapId, TILE, TileKey, Wanted},
 };
 use rm_raster as _;
 use std::{collections::VecDeque, path::PathBuf, sync::Arc};
 
+const SHEET: Tex = Tex::Sheet(Widget::Minimap);
 const VIEW: Rect = Rect { x: 60.0, y: 60.0, w: 260.0, h: 260.0 };
 /// As large as its picture, so that every pixel shows one of the picture's own.
 const BUTTON: Rect = Rect { x: 400.0, y: 60.0, w: 64.0, h: 64.0 };
@@ -28,7 +30,7 @@ const FULL_SQUARES: u16 = 60;
 #[derive(Clone)]
 pub struct Folders {
     pub maps: PathBuf,
-    pub data: PathBuf,
+    pub themes: PathBuf,
     pub settings: PathBuf,
 }
 
@@ -174,8 +176,8 @@ impl Core {
     }
     pub fn done(&mut self, done: Done) {
         match done {
-            Done::Art { version, sheet, mask, frame, .. } if version == self.art.version => {
-                for (to, pixels) in [(Tex::Sheet, sheet), (Tex::Mask, mask), (Tex::Frame, frame)] {
+            Done::Art { version, sheet, around: Some([mask, frame]), .. } if version == self.art.version => {
+                for (to, pixels) in [(SHEET, sheet), (Tex::Mask, mask), (Tex::Frame, frame)] {
                     self.pending.push_back(Upload { to, pixels });
                 }
             }
@@ -194,7 +196,7 @@ impl Core {
     }
     pub fn wanted(&mut self) -> Option<Wanted> {
         std::mem::take(&mut self.changed).then(|| Wanted {
-            art: self.art.clone(),
+            art: PerWidget::new(|w| if w == Widget::Minimap { self.art.clone() } else { Default::default() }),
             labels: self.labels.clone(),
             tiles: self.missing.clone(),
             received: self.received,
@@ -228,7 +230,7 @@ impl Core {
         self.hits.toggles = self.full_shows(s) || !s.menu_open;
         if self.full_shows(s) {
             let there = self.labels_there && self.pending.is_empty();
-            self.full_map(if there { Tex::Labels } else { Tex::Sheet }, s.mouse, list);
+            self.full_map(if there { Tex::Labels } else { SHEET }, s.mouse, list);
             return;
         }
         let area = area(BUTTON);
@@ -241,7 +243,7 @@ impl Core {
             quad(list, Tex::Tile(n.into()), Some(VIEW), at, turn + s.heading, WHITE);
         }
         quad(list, Tex::Frame, None, VIEW, 0.0, WHITE);
-        quad(list, Tex::Sheet, None, BUTTON, 0.0, if self.zoomed { 0xFFFF_0000 } else { WHITE });
+        quad(list, SHEET, None, BUTTON, 0.0, if self.zoomed { 0xFFFF_0000 } else { WHITE });
     }
 
     fn full_map(&mut self, tex: Tex, mouse: Option<[f32; 2]>, list: &mut DrawList) {
@@ -267,10 +269,10 @@ impl Core {
         list.batches.push(Batch { tex, mask: None, first, count: list.vertices.len() as u32 - first });
         if let Some([x, y]) = mouse.filter(|m| area(FULL).has(*m)) {
             let color = if self.held { 0xFFFF_0000 } else { WHITE };
-            quad(list, Tex::Sheet, None, Rect { x: x - 6.0, y: y - 6.0, w: 12.0, h: 12.0 }, 0.0, color);
+            quad(list, SHEET, None, Rect { x: x - 6.0, y: y - 6.0, w: 12.0, h: 12.0 }, 0.0, color);
         }
         if let Some(at) = self.menu {
-            quad(list, Tex::Sheet, None, moved(MENU, at), 0.0, 0xFF00_FF00);
+            quad(list, SHEET, None, moved(MENU, at), 0.0, 0xFF00_FF00);
         }
     }
 }
@@ -300,7 +302,7 @@ pub struct Worker {
 }
 impl Worker {
     pub fn new(folders: Folders) -> Self {
-        let _ = (folders.maps, folders.data);
+        let _ = (folders.maps, folders.themes);
         Self { art: 0, labels: 0, sent: 0, settings: folders.settings }
     }
     pub fn step_short(&mut self, _: &Wanted) -> Option<Done> {
@@ -313,15 +315,18 @@ impl Worker {
         let _ = std::fs::write(self.settings.join("finished"), "");
     }
     pub fn step(&mut self, wanted: &Wanted, spare: &mut dyn FnMut() -> Vec<u8>) -> Option<Done> {
-        if wanted.art.version != self.art {
-            self.art = wanted.art.version;
+        if wanted.art[Widget::Minimap].version != self.art {
+            self.art = wanted.art[Widget::Minimap].version;
             let far = |x: u32, y: u32| (x as f32 - 127.5).hypot(y as f32 - 127.5);
             return Some(Done::Art {
+                widget: Widget::Minimap,
                 version: self.art,
                 sheet: picture(vec![], 64, |x, y| if x == 10 || y == 50 { 0xFF00_0000 } else { WHITE }),
                 places: vec![],
-                mask: picture(vec![], 256, |x, y| ((127.0 - far(x, y)).clamp(0.0, 1.0) * 255.0) as u32 * 0x0101_0101),
-                frame: picture(vec![], 256, |x, y| if (122.0..127.0).contains(&far(x, y)) { 0xFF40_2A14 } else { 0 }),
+                around: Some([
+                    picture(vec![], 256, |x, y| ((127.0 - far(x, y)).clamp(0.0, 1.0) * 255.0) as u32 * 0x0101_0101),
+                    picture(vec![], 256, |x, y| if (122.0..127.0).contains(&far(x, y)) { 0xFF40_2A14 } else { 0 }),
+                ]),
             });
         }
         if wanted.labels.version != self.labels {

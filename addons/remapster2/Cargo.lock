@@ -405,6 +405,8 @@ dependencies = [
 name = "rm-raster"
 version = "0.2.0"
 dependencies = [
+ "crc32fast",
+ "flate2",
  "png",
  "resvg",
  "rm-core",

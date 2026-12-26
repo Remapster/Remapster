@@ -1,14 +1,15 @@
 //! The menu of a right click on the open full map, and the one of the minimap's layers: what it has, where it is, and how it is
-//! drawn. The layout says which entries there are for each thing, in which order, and the skin how they look.
+//! drawn. The theme says which entries there are for each thing, in which order, and how they look.
 //!
 //! It is made when it opens and does not change until it closes, which every action does. Nothing here runs while it is closed.
 use crate::{
     draw::{Rect, WHITE},
     input::{Area, Button, Hits},
-    places::{self, Entry},
+    places::{Entries, Entry},
     sheet::{Icon, Pictures, faint},
-    skin::{Skin, Tint, Word},
     state::{Action, Cell, Layer, Layers, Name, ViewKind},
+    theme::{Theme, Tint},
+    words::Word,
     work::MapId,
 };
 
@@ -80,15 +81,7 @@ impl Row {
 
 impl Menu {
     /// `at`: the thing's place on the map, in map units.
-    pub fn new(
-        lists: &places::Menu,
-        now: &Now,
-        map: MapId,
-        thing: Thing,
-        title: String,
-        over: Rect,
-        at: [f32; 2],
-    ) -> Self {
+    pub fn new(lists: &Entries, now: &Now, map: MapId, thing: Thing, title: String, over: Rect, at: [f32; 2]) -> Self {
         let cell = Cell::of(at);
         let row = |entry: &Entry| {
             let one = |word, icon, does| Some(Row { word, icon, does, on: false });
@@ -128,7 +121,7 @@ impl Menu {
                     Some(Row { word: Word::Lock, icon: Icon::RowLock, does, on: now.locked })
                 }
                 (Entry::Settings, _) => one(Word::Settings, Icon::RowSettings, Some(Action::Settings)),
-                // The layout has none of these for another thing.
+                // The theme has none of these for another thing.
                 _ => None,
             }
         };
@@ -162,22 +155,22 @@ impl Menu {
     pub fn draw(
         &self,
         p: &mut Pictures,
-        skin: &Skin,
+        theme: &Theme,
         scale: f32,
         within: Rect,
         mouse: Option<[f32; 2]>,
         hits: &mut Hits,
     ) {
         let (gold, second, text) =
-            (skin.colour(Tint::Gold).premultiplied(), skin.text.size.second, skin.text.size.menu);
-        let (rule_strength, skin) = (skin.window.rule, &skin.menu);
+            (theme.colour(Tint::Gold).premultiplied(), theme.text.size.second, theme.text.size.menu);
+        let (rule_strength, theme) = (theme.window.rule, &theme.menu);
         let px = |size: f32| (size * scale).round();
         let edge = px(INSET);
         let (w, h) = (within.w - 2.0 * edge, within.h - 2.0 * edge);
         let within = Rect { x: within.x + edge, y: within.y + edge, w, h };
-        let (pad, beside, high) = (px(skin.pad), px(skin.beside), px(skin.row));
+        let (pad, beside, high) = (px(theme.pad), px(theme.beside), px(theme.row));
         let icon = p.size(Icon::Check);
-        let line = 2.0 * px(skin.gap) + px(1.0).max(1.0);
+        let line = 2.0 * px(theme.gap) + px(1.0).max(1.0);
         let rows = if self.details { &[] } else { &self.rows[..] };
         let titled = !self.title.is_empty();
         // There is a line where something ends and something else begins.
@@ -193,7 +186,7 @@ impl Menu {
         let count = usize::from(titled) + usize::from(self.details) + rows.len();
         let lines_high = lines.into_iter().filter(|l| *l).count() as f32 * line;
         let height = count as f32 * high + lines_high + 2.0 * pad;
-        let all = place(self.over, [width.round().min(within.w), height.min(within.h)], within, px(skin.away));
+        let all = place(self.over, [width.round().min(within.w), height.min(within.h)], within, px(theme.away));
 
         p.stretch(Icon::Menu, all, false, WHITE);
         // A text that is wider than the window ends at the border.
@@ -203,7 +196,7 @@ impl Menu {
         let rule = |p: &mut Pictures, y: &mut f32| {
             let w = all.w - 2.0 * beside;
             p.fill(
-                Rect { x: all.x + beside, y: *y + px(skin.gap), w, h: line - 2.0 * px(skin.gap) },
+                Rect { x: all.x + beside, y: *y + px(theme.gap), w, h: line - 2.0 * px(theme.gap) },
                 faint(gold, rule_strength),
             );
             *y += line;
@@ -234,7 +227,7 @@ impl Menu {
                 }
                 hits.choices.push(Button { does, area });
             }
-            let look = faint(WHITE, if row.does.is_some() { 1.0 } else { skin.quiet });
+            let look = faint(WHITE, if row.does.is_some() { 1.0 } else { theme.quiet });
             p.icon(row.icon, [(all.x + pad + icon / 2.0).round(), y + middle], 0.0, look);
             p.entry(row.word, [all.x + text_start, y + middle + base], look);
             let right = all.x + all.w - pad;

@@ -5,6 +5,7 @@
 //! game's drawing thread, behind `Core`.
 #![forbid(unsafe_code)]
 
+pub mod behaviour;
 mod board;
 mod dots;
 pub mod draw;
@@ -17,6 +18,7 @@ mod marks;
 mod menu;
 mod names;
 pub mod pack;
+pub mod package;
 pub mod packets;
 mod paint;
 mod panel;
@@ -29,15 +31,18 @@ mod ruler;
 pub mod scan;
 pub mod settings;
 mod sheet;
-pub mod skin;
 pub mod state;
 pub mod swap;
+pub mod theme;
 mod tiles;
 pub mod view;
+pub mod widget;
 mod window;
+pub mod words;
 pub mod work;
 mod zones;
 
+use behaviour::{Behaviour, ZONE_KINDS};
 use board::{Board, Shown};
 use dots::{Dots, Scene};
 use draw::{DrawList, Rect, Tex, Upload, WHITE};
@@ -54,17 +59,19 @@ use panel::{Panel, part_name, written};
 use paper::Paper;
 use pin_window::{After, Around, Field};
 use pins::Pin;
-use places::{Part, Places, SIZES, Shape, ZONE_KINDS};
+use places::{Part, SIZES, Shape};
 use scan::{Heard, Ready, Scan, Sight, Tip};
-use settings::Settings;
+use settings::{Choice, Settings};
 use sheet::{Icon, Pictures, Sheet, faint, weather_name};
-use skin::{Skin, Tint, Word};
 use state::{Action, Cell, Crowd, Hold, Layer, Name, Snapshot};
 use std::{collections::BTreeSet, sync::Arc};
+use theme::{Theme, Tint};
 use tiles::{Look, Reach, Tiles};
 use view::{View, Zoom};
+use widget::{PerWidget, Widget};
 use window::{Content, Window, note, note_half, rect};
-use work::{ArtRequest, Done, Files, Keep, MapId, Wanted};
+use words::Word;
+use work::{Art, ArtRequest, Done, Files, Keep, MapId, Pack, Wanted, Worn};
 use zones::Floor;
 
 /// How fast the minimap fades, per second.
@@ -76,14 +83,16 @@ const RANGE_LINE: f32 = 2.5;
 pub struct Core {
     /// What the files say, but for the settings. `None`: they were not read yet, and nothing shows.
     files: Option<Files>,
-    /// The skin of the pictures in `sheet`. That of the files may be newer, for which `art` asks.
-    skin: Arc<Skin>,
-    /// The skin that we ship, and the newest one of `skin` in the colours of the tone of the map that shows.
-    ours: Skin,
-    look: Skin,
+    /// The themes of the pictures in `sheets`. Those of the files may be newer, for which `art` asks: a theme changes as a whole.
+    worn: PerWidget<Worn>,
+    /// The theme that we ship.
+    ours: PerWidget<Theme>,
+    /// Whose pins each widget shows.
+    pins_of: PerWidget<Widget>,
+    /// `worn` with what the player changed, in the colours of the tone of the map that shows: what everything is drawn with.
+    themes: PerWidget<Theme>,
     paper: Paper,
-    /// The layout with the settings over it.
-    places: Places,
+    behaviour: Behaviour,
     /// Of all characters.
     shared: Settings,
     /// What the player changed, and which character that is.
@@ -92,8 +101,12 @@ pub struct Core {
     /// The player's character. Until its settings are there nothing shows.
     me: Name,
     keep: Arc<Keep>,
+    /// What the themes are called, for the panel.
+    names_of_themes: PerWidget<String>,
     /// Something for the player to read.
     says: Option<String>,
+    /// A package that somebody wants as a zip, see `Wanted`.
+    zip: (u32, Name),
 
     index: Arc<pack::Index>,
     /// Maps that turned out not to be drawable.
@@ -131,16 +144,19 @@ pub struct Core {
     screen: [u32; 2],
     layout: Option<Layout>,
     window: Option<Window>,
-    art: Arc<ArtRequest>,
+    art: PerWidget<Arc<ArtRequest>>,
     /// The pictures of the mask and of the frame that `art` asks for, and those that are in their textures.
     asked: [Option<Drawn>; 2],
     drawn: [Option<Drawn>; 2],
+    /// What each widget needs of the pictures.
+    items: PerWidget<Vec<Art>>,
+    /// Whether both have one sheet, which is that of the minimap: as `art` asks for it, and as it is now.
+    joined: [bool; 2],
     /// There when all pictures of `art` are uploaded or about to be.
-    sheet: Option<Sheet>,
-    /// The pictures of `art` that are finished but not uploaded yet, one for each frame, and then their sheet and its skin. The
-    /// last one goes first.
-    art_uploads: Vec<Upload>,
-    next_sheet: Option<(Sheet, Arc<Skin>)>,
+    sheets: PerWidget<Option<Sheet>>,
+    /// The versions of `art` that those are of.
+    uploaded: PerWidget<u32>,
+    coming: PerWidget<Coming>,
     names: Names,
     tiles: Tiles,
     /// The textures were lost since the last frame.
@@ -154,17 +170,25 @@ pub struct Core {
     hits: Hits,
 }
 
+/// The pictures of a request that are finished but not uploaded yet, one for each frame, and the sheets of those who use them.
+#[derive(Default)]
+struct Coming {
+    /// The last one goes first.
+    uploads: Vec<Upload>,
+    sheets: Vec<(Widget, Sheet)>,
+}
+
 impl Core {
     /// It shows nothing before `Done::Files`.
     pub fn new() -> Self {
-        Self { strength: 1.0, ours: Skin::paper(), ..Self::default() }
+        Self { strength: 1.0, ours: PerWidget::new(Theme::ours), ..Self::default() }
     }
 
     /// Takes what the tile thread finished.
     pub fn done(&mut self, done: Done) {
         match done {
             Done::Files(files) => self.files(*files),
-            Done::Say(_) | Done::Log(_) => {}
+            Done::More | Done::Say(_) | Done::Log(_) => {}
             Done::Paper { version, part, pixels } => self.paper.drawn(version, part, pixels),
             Done::Index(index) => {
                 self.index = index;
@@ -174,17 +198,18 @@ impl Core {
                 // With the pictures of its markers.
                 self.ask_for_art(true);
             }
-            Done::Art { version, sheet, places, mask, frame } => {
+            Done::Art { widget, version, sheet, places, around } => {
                 // An older one is for another screen size or another look, or for textures that are gone.
-                if let Some(files) = self.files.as_ref().filter(|_| version == self.art.version) {
+                if version == self.art[widget].version {
                     let size = [sheet.w as f32, sheet.h as f32];
-                    self.next_sheet = Some((Sheet { tex: Tex::Sheet, size, places }, files.skin.clone()));
-                    self.art_uploads.clear();
+                    let of = |w: Widget| (w, Sheet::new(Tex::Sheet(widget), size, places.clone(), &self.items[w]));
+                    let users = Widget::ALL.into_iter().filter(|w| self.sheet_of(*w) == widget);
+                    let sheets = users.map(of).collect();
                     // The sheet comes last: until then the old one is used, whose pictures are elsewhere on it.
-                    self.art_uploads.extend(
-                        [(Tex::Sheet, sheet), (Tex::Mask, mask), (Tex::Frame, frame)]
-                            .map(|(to, pixels)| Upload { to, pixels }),
-                    );
+                    let around = around.into_iter().flat_map(|a| [Tex::Mask, Tex::Frame].into_iter().zip(a));
+                    let all = std::iter::once((Tex::Sheet(widget), sheet)).chain(around);
+                    let uploads = all.map(|(to, pixels)| Upload { to, pixels }).collect();
+                    self.coming[widget] = Coming { uploads, sheets };
                 }
             }
             Done::Tile { key, pixels } => {
@@ -243,6 +268,7 @@ impl Core {
             self.edit = None;
         }
         self.files = Some(files);
+        self.names_of_themes = PerWidget::new(|widget| self.name_of(widget));
         self.pins.draw_again(false);
         self.put_together();
         if first {
@@ -250,12 +276,14 @@ impl Core {
         }
     }
 
-    /// The layout with the settings over it, and everything that depends on them.
+    /// What the settings change, and everything that depends on them.
     fn put_together(&mut self) {
-        let Some(files) = &self.files else { return };
-        self.places = (*files.places).clone();
-        self.shared.apply(&mut self.places);
-        self.own.apply(&mut self.places);
+        if self.files.is_none() {
+            return;
+        }
+        self.behaviour = Behaviour::default();
+        self.shared.behave(&mut self.behaviour);
+        self.own.behave(&mut self.behaviour);
         let watched = self.own.watched.as_ref().or(self.shared.watched.as_ref());
         self.dots.watch_only(watched.map_or(&[], |names| names));
         self.zoom_for = None;
@@ -270,17 +298,38 @@ impl Core {
 
     fn find_places(&mut self) {
         self.dress();
-        self.layout = Layout::new(&self.places, &self.skin, self.screen);
+        self.layout = Layout::new(&self.themes[Widget::Minimap], self.screen);
         if let Some(l) = &self.layout {
             let minimap = Reach::Round(l.reach);
             self.tiles.resize(minimap, self.window.as_ref().map_or(minimap, Window::reach));
         }
     }
 
-    /// Puts the window and the names in the colours of the tone.
+    /// A theme with what the player changed of it.
+    fn arranged(&self, widget: Widget, worn: &Worn) -> Theme {
+        let mut theme = (*worn.theme).clone();
+        self.shared.arrange(widget, worn.of, &mut theme);
+        self.own.arrange(widget, worn.of, &mut theme);
+        theme
+    }
+
+    /// Puts the themes in the colours of the tone.
     fn dress(&mut self) {
-        self.look = self.paper.tone().map_or_else(|| (*self.skin).clone(), |tone| self.skin.on(&tone, &self.ours));
-        self.window = Window::new(&self.places, &self.look, self.screen);
+        let tone = self.paper.tone();
+        self.themes = PerWidget::new(|widget| {
+            let theme = self.arranged(widget, &self.worn[widget]);
+            tone.map_or_else(|| theme.clone(), |tone| theme.on(&tone, &self.ours[widget]))
+        });
+        self.window = Window::new(&self.themes[Widget::Fullmap], self.screen);
+        // Most widgets have the same pins, and then nothing is drawn again when another one shows.
+        let [a, b] = Widget::ALL.map(|w| (&self.themes[w], self.worn[w].pictures));
+        let same = a.1 == b.1 && a.0.pins_as(b.0);
+        self.pins_of = PerWidget::new(|w| if same { Widget::Minimap } else { w });
+    }
+
+    /// Whether the paper of the maps goes on beside them in the look of a widget.
+    fn papered(&self, widget: Widget) -> bool {
+        self.behaviour.paper && self.worn[widget].theme.on_our_paper(&self.ours[widget])
     }
 
     /// The map that shows now is one of this zone. Says whether its tiles lie on paper.
@@ -291,19 +340,24 @@ impl Core {
             // The edges of their numbers have the colour of the paper.
             self.pins.draw_again(false);
         }
-        self.paper.ask(self.places.paper && self.skin.on_our_paper(&self.ours));
-        self.places.paper && tone.is_some()
+        self.paper.ask(Widget::ALL.into_iter().any(|widget| self.papered(widget)));
+        self.behaviour.paper && tone.is_some()
     }
 
     /// The player changed something: it counts at once, and the tile thread writes it down.
-    fn change(&mut self, change: impl FnOnce(&mut Settings, &Places)) {
-        let Some(files) = self.files.as_ref().filter(|_| self.known()) else { return };
+    fn change(&mut self, change: impl FnOnce(&mut Settings, &Now)) {
+        if self.files.is_none() || !self.known() {
+            return;
+        }
         let before = (self.own.clone(), self.zoom_for);
-        change(&mut self.own, &self.places);
+        let minimap = &self.themes[Widget::Minimap];
+        let of = self.worn[Widget::Minimap].of;
+        change(&mut self.own, &Now { behaviour: &self.behaviour, minimap, of });
         // What is as it would be without it is not kept, so that a file can still change it.
-        let mut under = (*files.places).clone();
-        self.shared.apply(&mut under);
-        self.own.thin_out(&self.shared, &under);
+        let (mut behaviour, mut theme) = (Behaviour::default(), (*self.worn[Widget::Minimap].theme).clone());
+        self.shared.behave(&mut behaviour);
+        self.shared.arrange(Widget::Minimap, of, &mut theme);
+        self.own.thin_out(&self.shared, &behaviour, of, &theme);
         if self.own != before.0 {
             self.put_together();
             self.zoom_for = before.1;
@@ -361,33 +415,34 @@ impl Core {
                 self.keep_zoom();
             }
             Action::ZoomAt { closer, at } => self.full.zoom_at(closer, at),
-            Action::ToggleRotate => self.change(|own, now| own.turns = Some(!now.minimap.turns)),
-            Action::ToggleLock => self.change(|own, now| own.locked = Some(!now.minimap.locked)),
+            Action::ToggleRotate => self.change(|own, now| own.turns = Some(!now.behaviour.turns)),
+            Action::ToggleLock => self.change(|own, now| own.locked = Some(!now.behaviour.locked)),
             Action::Show(show) => self.hidden = !show,
             Action::OnTop(on) => self.change(|own, _| own.over = Some(on)),
-            Action::ToggleOver => self.change(|own, now| own.over = Some(!now.minimap.over)),
-            Action::ToggleFade => self.change(|own, now| own.fades = Some(!now.minimap.fades)),
-            Action::TogglePaper => self.change(|own, now| own.paper = Some(!now.paper)),
+            Action::ToggleOver => self.change(|own, now| own.over = Some(!now.behaviour.over)),
+            Action::ToggleFade => self.change(|own, now| own.fades = Some(!now.behaviour.fades)),
+            Action::TogglePaper => self.change(|own, now| own.paper = Some(!now.behaviour.paper)),
             Action::ToggleContinuity => {
-                self.change(|own, now| own.tracking_continuity = Some(!now.tracking_continuity));
+                self.change(|own, now| own.tracking_continuity = Some(!now.behaviour.tracking_continuity));
                 // With the setting off a click would not take it away.
                 self.dots.unring();
             }
             Action::ToggleShape => self.change(|own, now| {
-                own.shape = Some(if now.minimap.shape == Shape::Circle { Shape::Square } else { Shape::Circle });
+                let shape = if now.minimap.place.shape == Shape::Circle { Shape::Square } else { Shape::Circle };
+                own.buttons.entry(now.of).or_default().shape = Some(shape);
             }),
             Action::Size(larger) => self.change(|own, now| {
-                let steps = now.minimap.size / 10.0;
+                let steps = now.minimap.place.size / 10.0;
                 let next = if larger { (steps + 0.01).floor() + 1.0 } else { (steps - 0.01).ceil() - 1.0 };
-                own.size = Some((next * 10.0).clamp(*SIZES.start(), *SIZES.end()));
+                own.stands[Widget::Minimap].size = Some((next * 10.0).clamp(*SIZES.start(), *SIZES.end()));
             }),
             Action::TogglePart(part) => self.change(|own, now| {
-                own.parts[part as usize].show = Some(now.spot(part).is_none());
+                own.shows[part as usize] = Some(now.minimap.spot(part).is_none());
             }),
-            Action::NextSkin(on) => self.next_name(0, on),
-            Action::NextLayout(on) => self.next_name(1, on),
-            Action::UseSkin(name) => self.use_name(0, name),
-            Action::UseLayout(name) => self.use_name(1, name),
+            Action::NextTheme(widget, on) => self.next_theme(widget, on),
+            Action::UseTheme(widget, package, pack) => self.use_theme(widget, package, pack),
+            Action::Themes => self.says = Some(self.about_themes()),
+            Action::ZipTheme(name) => self.zip = (self.zip.0 + 1, name),
             Action::Reset | Action::ResetAll => {
                 if self.known() {
                     self.own = Settings::default();
@@ -424,16 +479,15 @@ impl Core {
                 }
             }
             Action::Undo => {
-                if let Some(before) = self.edit.as_mut().map(|e| {
-                    e.drop();
-                    e.before.clone()
-                }) {
-                    self.change(|own, _| *own = before);
+                if let Some(mut edit) = self.edit.take() {
+                    edit.drop();
+                    self.change(|own, _| edit.undo(own));
+                    self.edit = Some(edit);
                 }
             }
             // The same button closes it.
             Action::OpenLayers => {
-                let layers = self.places.layers.minimap;
+                let layers = self.behaviour.layers.minimap;
                 let button = self.layout.as_ref().and_then(|l| l.items.iter().find(|i| i.part == Part::Layers));
                 self.menu = button.filter(|_| menu.is_none()).map(|b| Menu::of_layers(layers, rect(b.area())));
             }
@@ -452,7 +506,7 @@ impl Core {
             Action::GoZone(zone) => self.full.go(self.first_map(zone), self.home()),
             Action::ToggleLayer(view, layer) => {
                 self.change(|own, now| {
-                    let mut shown = [now.layers.minimap, now.layers.full][view as usize];
+                    let mut shown = [now.behaviour.layers.minimap, now.behaviour.layers.full][view as usize];
                     shown.toggle(layer);
                     own.layers[view as usize] = Some(shown);
                 });
@@ -550,9 +604,9 @@ impl Core {
 
     /// Somebody who adds a pin wants to see it.
     fn show_pins(&mut self) {
-        if !self.places.layers.full.has(Layer::Pins) {
+        if !self.behaviour.layers.full.has(Layer::Pins) {
             self.change(|own, now| {
-                let mut shown = now.layers.full;
+                let mut shown = now.behaviour.layers.full;
                 shown.toggle(Layer::Pins);
                 own.layers[1] = Some(shown);
             });
@@ -610,39 +664,64 @@ impl Core {
             return;
         }
         let mut own = self.own.clone();
-        if edit.drag(at, number, layout, &mut own) {
+        if edit.drag(at, number, layout, self.worn[Widget::Minimap].of, &mut own) {
             self.change(|to, _| *to = own);
         }
     }
 
-    /// The skins or the layouts that there are, and which of them it is now.
-    fn all_names(&self, which: usize) -> Option<(&[Name], Name)> {
-        let files = self.files.as_ref()?;
-        Some(([&files.skins, &files.layouts][which], files.names[which]))
-    }
+    // ---- The themes ----
 
-    fn next_name(&mut self, which: usize, on: bool) {
-        let Some((all, now)) = self.all_names(which).filter(|(all, _)| !all.is_empty()) else { return };
+    fn next_theme(&mut self, widget: Option<Widget>, on: bool) {
+        let Some(files) = &self.files else { return };
+        let packs: Vec<_> = files.packs.iter().filter(|p| widget.is_none_or(|w| p.has[w])).copied().collect();
         // The one that was chosen may not be there yet, so that two fast clicks go two on.
-        let now = [self.own.skin, self.own.layout][which].filter(|n| all.contains(n)).unwrap_or(now);
-        let at = all.iter().position(|n| *n == now).unwrap_or(0);
-        let next = all[(at + if on { 1 } else { all.len() - 1 }) % all.len()];
-        self.use_name(which, next);
+        let of = widget.unwrap_or_default();
+        let now = self.own.themes[of].or(self.shared.themes[of]).unwrap_or_default();
+        let at = packs.iter().position(|p| p.choice() == now).unwrap_or(0);
+        if let Some(next) = packs.get((at + if on { 1 } else { packs.len().max(1) - 1 }) % packs.len().max(1)) {
+            self.wear(widget, next);
+        }
     }
 
-    fn use_name(&mut self, which: usize, name: Name) {
-        let Some((all, _)) = self.all_names(which) else { return };
-        let Some(name) = all.iter().find(|n| n.is(&name)).copied() else {
-            let (what, one) = [("skin", "skins"), ("layout", "layouts")][which];
-            let all: Vec<_> = all.iter().map(Name::text).collect();
-            self.says = Some(format!(
-                "There is no {what} \"{}\" in the folder {one}. There can be: {}.",
-                name.text(),
-                all.join(", ")
-            ));
-            return;
-        };
-        self.change(|own, _| *[&mut own.skin, &mut own.layout][which] = Some(name));
+    /// For each widget that the pack has. The others keep what they have.
+    fn wear(&mut self, widget: Option<Widget>, pack: &Pack) {
+        self.change(|own, _| {
+            for (_, theme) in own.themes.iter_mut().filter(|(w, _)| pack.has[*w] && widget.is_none_or(|of| of == *w)) {
+                *theme = Some(pack.choice());
+            }
+        });
+    }
+
+    fn use_theme(&mut self, widget: Option<Widget>, package: Option<Name>, name: Name) {
+        let Some(files) = &self.files else { return };
+        let packs = files.packs.clone();
+        let named = |p: &&Pack| p.name.is(&name) && package.is_none_or(|package| p.package.is(&package));
+        let found: Vec<_> = packs.iter().filter(named).collect();
+        let whole = package.map_or(name.text(), |package| format!("{}/{}", package.text(), name.text()));
+        self.says = Some(match (&found[..], widget) {
+            ([], _) => format!("There is no theme \"{whole}\". There can be: {}.", listed(&packs)),
+            ([one], Some(widget)) if !one.has[widget] => {
+                format!("The theme \"{whole}\" has nothing for the {}.", widget.called())
+            }
+            ([one], _) => return self.wear(widget, one),
+            (several, _) => {
+                let all: Vec<_> = several.iter().map(|p| format!("{}/{}", p.package.text(), p.name.text())).collect();
+                format!("There is more than one theme \"{whole}\". Write which: {}.", all.join(" or "))
+            }
+        });
+    }
+
+    fn about_themes(&self) -> String {
+        let Some(files) = &self.files else { return String::new() };
+        let now: Vec<_> = files.worn.iter().map(|(w, _)| format!("{}: {}", w.name(), self.name_of(w))).collect();
+        format!("Now {}. There can be: {}.", now.join(", "), listed(&files.packs))
+    }
+
+    /// What the theme of a widget is called.
+    fn name_of(&self, widget: Widget) -> String {
+        let Some(files) = &self.files else { return String::new() };
+        let of = files.worn[widget].of;
+        files.packs.iter().find(|p| p.choice() == of).map_or_else(|| of.pack.text(), |p| shown_name(p, &files.packs))
     }
 
     /// A line for the player, once.
@@ -654,13 +733,13 @@ impl Core {
     fn menu_at(&self, at: [f32; 2]) -> Option<Menu> {
         let (id, view) = self.full.shown().filter(|_| self.full_visible())?;
         let window = self.window.as_ref().filter(|w| w.open_map(at, &view))?;
-        let layers = self.places.layers.full;
+        let layers = self.behaviour.layers.full;
         let around = |[x, y]: [f32; 2], side: f32| Rect { x: x - side / 2.0, y: y - side / 2.0, w: side, h: side };
 
         // The dots lie on top of the rest.
         let map = &self.index.zones.get(&id.zone)?.maps.get(&id.map)?;
         let scene = Scene { view: &view, id, map, layers, target: self.target, height: 0.0 };
-        let dot = self.skin.sizes.dots * window.scale;
+        let dot = self.themes[Widget::Fullmap].sizes.dots * window.scale;
         let dot = self.dots.at(&scene, at, dot).filter(|_| self.map_drawn && self.home() == Some(id));
         // What lies on top counts: the party and the target, then the pins, then the rest.
         let pin =
@@ -668,11 +747,16 @@ impl Core {
         let dot = dot.filter(|(.., ours)| *ours || pin.is_none());
         let found = self.names.labels.at(&view, window.map, at).filter(|_| self.map_drawn);
         let (thing, title, over, place) = if let Some((name, watched, on, _)) = dot {
-            let over = around(on, 2.0 * self.skin.sizes.dots * window.scale);
+            let over = around(on, 2.0 * self.themes[Widget::Fullmap].sizes.dots * window.scale);
             (Thing::Dot(name, watched), name.text(), over, view.units(on))
         } else if let Some((number, on)) = pin {
             let title = self.pins.get(number).map(|pin| pin.name.clone()).unwrap_or_default();
-            (Thing::Pin(number), title, around(on, self.skin.sizes.pins * window.scale), view.units(on))
+            (
+                Thing::Pin(number),
+                title,
+                around(on, self.themes[Widget::Fullmap].sizes.pins * window.scale),
+                view.units(on),
+            )
         } else if let Some(found) = found {
             let to = found.does.and_then(|does| match does {
                 Action::GoZone(zone) => self.first_map(zone),
@@ -692,8 +776,8 @@ impl Core {
             (true, false) => menu::Pins::Full,
             (true, true) => menu::Pins::Room,
         };
-        let now = menu::Now { layers, turns: self.places.minimap.turns, locked: self.places.minimap.locked, pins };
-        Some(Menu::new(&self.places.menu, &now, id, thing, title, over, place))
+        let now = menu::Now { layers, turns: self.behaviour.turns, locked: self.behaviour.locked, pins };
+        Some(Menu::new(&self.themes[Widget::Fullmap].entries, &now, id, thing, title, over, place))
     }
 
     fn can_draw(&self, id: MapId) -> bool {
@@ -729,7 +813,7 @@ impl Core {
             return !now.menu_open;
         }
         let ours = self.panel.is_some() || self.edit.is_some() || self.menu.is_some();
-        self.places.minimap.over || ours && !now.menu_open
+        self.behaviour.over || ours && !now.menu_open
     }
 
     /// Every texture is gone: asks for all of it again.
@@ -759,26 +843,8 @@ impl Core {
             self.paper.lose();
             self.ask_for_art(true);
         }
-        if let Some(upload) = self.art_uploads.pop() {
-            for (n, tex) in [Tex::Mask, Tex::Frame].into_iter().enumerate() {
-                if upload.to == tex {
-                    self.drawn[n] = self.asked[n];
-                }
-            }
-            list.uploads.push(upload);
-        }
-        if self.art_uploads.is_empty()
-            && let Some((sheet, skin)) = self.next_sheet.take()
-        {
-            self.sheet = Some(sheet);
-            if skin != self.skin {
-                self.skin = skin;
-                self.lay_out();
-                self.names.draw_again();
-                self.pins.draw_again(false);
-            }
-        }
-        self.names.upload(&mut list.uploads, self.places.layers.full);
+        self.upload_art(&mut list.uploads);
+        self.names.upload(&mut list.uploads, self.behaviour.layers.full);
         self.pins.upload(&mut list.uploads);
         self.paper.upload(&mut list.uploads);
 
@@ -798,7 +864,7 @@ impl Core {
             });
         }
         self.close_what_ended(now);
-        self.hits.opens = self.places.full.open;
+        self.hits.opens = self.behaviour.open;
         // While a menu hides it, or before it opens, the key would change nothing that can be seen.
         self.hits.toggles = !self.types() && self.can_show() && (!now.menu_open || self.full_visible());
         if self.full_visible() {
@@ -844,7 +910,7 @@ impl Core {
 
     /// Makes what was drawn of the minimap weaker while the mouse is elsewhere.
     fn fade(&mut self, passed: f32, now: &Snapshot, drawn: &mut [draw::Vertex]) {
-        let m = &self.places.minimap;
+        let m = &self.behaviour;
         let over = |l: &Layout| {
             now.mouse.is_some_and(|at| l.map_area().has(at) || l.items.iter().any(|item| item.area().has(at)))
         };
@@ -865,21 +931,24 @@ impl Core {
 
     /// How strong the paper under the minimap's tiles is. As that shows through a faint tile, it goes away first.
     fn under(&self) -> f32 {
-        let faded = self.places.minimap.faded;
+        let faded = self.behaviour.faded;
         if self.strength < 1.0 { (self.strength - faded) / (1.0 - faded).max(0.01) } else { 1.0 }
     }
 
     /// The name of what is under the mouse, the menu of the layers, and the edit mode.
     fn over_minimap(&mut self, now: &Snapshot, list: &mut DrawList) {
-        let (Some(layout), Some(sheet)) = (&self.layout, &self.sheet) else { return };
+        let Some(layout) = &self.layout else { return };
         let (scale, clip) = (layout.scale, layout.screen);
-        let mut p = Pictures { list, clip, sheet };
         if let Some(edit) = &self.edit {
             self.hits.buttons.clear();
-            return edit.draw(&mut p, &self.skin, layout, now.mouse, &mut self.hits);
+            let Some(sheet) = &self.sheets[Widget::Fullmap] else { return };
+            let mut p = Pictures { list, clip, sheet };
+            return edit.draw(&mut p, &self.themes[Widget::Fullmap], layout, now.mouse, &mut self.hits);
         }
+        let (Some(sheet), theme) = (&self.sheets[Widget::Minimap], &self.themes[Widget::Minimap]) else { return };
+        let mut p = Pictures { list, clip, sheet };
         if let Some(menu) = &self.menu {
-            return menu.draw(&mut p, &self.skin, scale, clip, now.mouse, &mut self.hits);
+            return menu.draw(&mut p, theme, scale, clip, now.mouse, &mut self.hits);
         }
         let mouse = now.mouse.filter(|at| self.home().is_some() && !self.panel.as_ref().is_some_and(|p| p.has(*at)));
         let Some(item) = mouse.and_then(|at| layout.items.iter().rfind(|i| i.area().has(at))) else { return };
@@ -887,23 +956,96 @@ impl Core {
             (Part::Position | Part::Clock, ..) | (Part::Day, None, _) | (Part::Weather, _, None) => return,
             (Part::Day, Some(time), _) => Word::of_day(time.day),
             (Part::Weather, _, Some(weather)) => weather_name(weather),
-            (Part::Lock, ..) if self.places.minimap.locked => Word::DoUnlock,
+            (Part::Lock, ..) if self.behaviour.locked => Word::DoUnlock,
             (part, ..) => part_name(part),
         };
         let half = note_half(&p, word, scale);
         let (edge, away) = (half[0] + 4.0 * scale, item.half[1] + half[1] + 5.0 * scale);
         let y = item.middle[1] + if item.middle[1] > away + half[1] { -away } else { away };
         let x = item.middle[0].min(clip.w - edge).max(edge);
-        note(&mut p, word, [x, y].map(f32::round), half, self.skin.text.size.tips * scale);
+        note(&mut p, word, [x, y].map(f32::round), half, theme.text.size.tips * scale);
+    }
+
+    /// The widget that shows.
+    /// Whose sheet the pictures of a widget are on, as `art` asks for them.
+    fn sheet_of(&self, widget: Widget) -> Widget {
+        if self.joined[0] { Widget::Minimap } else { widget }
+    }
+
+    /// Hands out one picture for each frame, those of the widget that shows first. A theme is worn when all of its pictures are there.
+    fn upload_art(&mut self, to: &mut Vec<Upload>) {
+        let front = self.sheet_of(self.front());
+        let order = [front].into_iter().chain(Widget::ALL.into_iter().filter(|w| *w != front));
+        let [asked, now] = self.joined;
+        if asked == now {
+            let next = order.into_iter().find_map(|w| self.coming[w].uploads.pop().map(|upload| (w, upload)));
+            next.into_iter().for_each(|(widget, upload)| self.hand_out(widget, upload, to));
+        } else if self.coming.iter().all(|(_, coming)| !coming.uploads.is_empty()) {
+            // One sheet becomes two or the other way round, so both of them change in the same frame.
+            let around = order.clone().find(|w| self.coming[*w].uploads.len() > 1);
+            for widget in order.filter(|w| around.is_none_or(|around| around == *w)) {
+                let upload = self.coming[widget].uploads.pop();
+                upload.into_iter().for_each(|upload| self.hand_out(widget, upload, to));
+            }
+            if around.is_none() {
+                self.joined[1] = asked;
+            }
+        }
+        let Some(files) = &self.files else { return };
+        let mut changed = false;
+        for widget in Widget::ALL {
+            let of = self.sheet_of(widget);
+            // Also when it needed no other pictures.
+            if self.uploaded[of] == self.art[of].version && self.worn[widget] != files.worn[widget] {
+                self.worn[widget] = files.worn[widget].clone();
+                changed = true;
+            }
+        }
+        if changed {
+            self.lay_out();
+            self.names.draw_again();
+            self.pins.draw_again(false);
+        }
+    }
+
+    fn hand_out(&mut self, widget: Widget, upload: Upload, to: &mut Vec<Upload>) {
+        for (n, tex) in [Tex::Mask, Tex::Frame].into_iter().enumerate() {
+            if upload.to == tex {
+                self.drawn[n] = self.asked[n];
+            }
+        }
+        to.push(upload);
+        if self.coming[widget].uploads.is_empty() {
+            for (user, sheet) in self.coming[widget].sheets.drain(..) {
+                self.sheets[user] = Some(sheet);
+            }
+            self.uploaded[widget] = self.art[widget].version;
+        }
+    }
+
+    fn front(&self) -> Widget {
+        if self.full_visible() { Widget::Fullmap } else { Widget::Minimap }
     }
 
     fn settings_panel(&mut self, now: &Snapshot, list: &mut DrawList) {
         let full = self.full_visible();
-        let names = [0, 1].map(|n| self.all_names(n).map_or(Name::default(), |(_, now)| now));
-        let (Some(panel), Some(layout), Some(sheet)) = (&mut self.panel, &self.layout, &self.sheet) else { return };
+        if self.panel.is_none() {
+            return;
+        }
+        let one = {
+            let mut all = self.files.iter().flat_map(|f| f.worn.iter().map(|(_, worn)| worn.of));
+            let first = all.next();
+            all.all(|of| Some(of) == first)
+        };
+        let names = &self.names_of_themes;
+        let names = PerWidget::new(|w| names[w].as_str());
+        let minimap = &self.themes[Widget::Minimap];
+        let what = panel::Now { behaviour: &self.behaviour, minimap, names, one };
+        let sheet = &self.sheets[Widget::Fullmap];
+        let (Some(panel), Some(layout), Some(sheet)) = (&mut self.panel, &self.layout, sheet) else { return };
         let mut p = Pictures { list, clip: layout.screen, sheet };
         let (screen, over) = ([layout.scale, layout.screen.w, layout.screen.h], (!full).then_some(layout.view));
-        panel.draw(&mut p, &self.skin, &self.places, names, screen, over, now.mouse, &mut self.hits);
+        panel.draw(&mut p, &self.themes[Widget::Fullmap], &what, screen, over, now.mouse, &mut self.hits);
         self.hits.closes = true;
     }
 
@@ -914,7 +1056,7 @@ impl Core {
             ZONE_KINDS.iter().position(|(name, _)| *name == zone.kind).unwrap_or(1)
         }) && self.zoom_for != Some(kind)
         {
-            let zoom = &self.places.zoom;
+            let zoom = &self.behaviour.zoom;
             self.zoom.limit(zoom.min, zoom.max);
             self.zoom.jump(zoom.start[kind]);
             self.zoom_for = Some(kind);
@@ -922,44 +1064,47 @@ impl Core {
         let zoom = self.zoom.after(passed);
         let under = self.under();
         let on_paper = home.is_some_and(|id| self.paper_of(id.zone));
-        let (Some(layout), Some(id)) = (&self.layout, home) else {
+        let Some(id) = home else {
             self.tiles.stop();
             return;
         };
-        self.names.want((id.zone, Some(id.map)), false, &self.index, layout.scale, &self.look);
+        self.want_names((id.zone, Some(id.map)), false);
+        let (Some(layout), theme) = (&self.layout, &self.themes[Widget::Minimap]) else { return };
         let map = &self.index.zones[&id.zone].maps[&id.map];
         let Some(at) = map.place(now.at) else { return };
 
-        let (heading, m) = (heading(now), &self.places.minimap);
+        let (heading, m) = (heading(now), &self.behaviour);
         let (turn, arrow) = if m.turns { (-heading, 0.0) } else { (0.0, heading) };
         let view = View::new(at, layout.view.middle(), zoom * layout.scale, turn);
         self.tiles.look_home(look(id, on_paper, &view, Reach::Round(layout.reach)), &mut list.uploads);
         // Without the mask there is no telling where the map ends.
-        let (Some(sheet), [Some(mask), Some(frame)]) = (&self.sheet, self.drawn.map(|d| Some(d?.over(layout.view))))
+        let (Some(sheet), [Some(mask), Some(frame)]) =
+            (&self.sheets[Widget::Minimap], self.drawn.map(|d| Some(d?.over(layout.view))))
         else {
             return;
         };
 
         let whole = Rect { x: 0.0, y: 0.0, w: 1.0, h: 1.0 };
         let clip = layout.view.and(layout.screen);
-        if !self.paper.draw(list, clip, &view, Some(mask), under) {
+        if !(self.papered(Widget::Minimap) && self.paper.draw(list, clip, &view, Some(mask), under)) {
             // The mask itself in the paper's colour is a piece of paper of the view's shape.
-            let color = faint(self.look.colour(Tint::Paper).premultiplied(), under);
+            let color = faint(theme.colour(Tint::Paper).premultiplied(), under);
             quad(list, clip, mask.corners(), Paint { tex: Tex::Mask, part: whole, color, mask: None });
         }
         draw_tiles(list, clip, &self.tiles, &view, Some(mask));
-        let layers = self.places.layers.minimap;
-        let files = self.files.as_ref().map_or(0, |f| f.pictures);
-        self.pins.want(layers.has(Layer::Pins).then_some((id, false)), &self.look, layout.scale, files);
-        let dot = self.skin.sizes.dots * layout.scale;
+        let layers = self.behaviour.layers.minimap;
+        let of = self.pins_of[Widget::Minimap];
+        let wanted = layers.has(Layer::Pins).then_some((id, false));
+        self.pins.want(wanted, (of, self.worn[of].pictures), theme, layout.scale);
+        let dot = theme.sizes.dots * layout.scale;
         let scene = Scene { view: &view, id, map, layers, target: now.target, height: now.at.height };
         let holds = |at| layout.holds(at, dot / 2.0);
-        if self.places.tracking_continuity {
+        if self.behaviour.tracking_continuity {
             hand_over(&mut self.scan, &mut self.dots, &scene, self.clock, holds);
         }
         let sight =
             Sight { scene: &scene, dots: &self.dots, clock: self.clock, half: dot / 2.0, here: true, ends: false };
-        let (range, width) = (self.skin.colour(Tint::Scan).premultiplied(), RANGE_LINE * layout.scale);
+        let (range, width) = (theme.colour(Tint::Scan).premultiplied(), RANGE_LINE * layout.scale);
         self.scan.draw_range(&mut Pictures { list, clip, sheet }, &sight, range, width, Some(mask));
         let mut picture = Pictures { list, clip: layout.screen, sheet };
         if let Some(data) = self.names.data_of(id) {
@@ -983,7 +1128,7 @@ impl Core {
             picture.icon(Icon::NorthPoint, north, turn, WHITE);
             picture.icon(Icon::North, north, 0.0, WHITE);
         }
-        let size = self.skin.text.size.position * layout.scale;
+        let size = theme.text.size.position * layout.scale;
         for item in &layout.items {
             let middle = item.middle;
             let mut button = |icon: Icon, does: Action| {
@@ -1048,28 +1193,28 @@ impl Core {
 
         let subject = shown.map_or((now.zone, None), |(id, _)| (id.zone, Some(id.map)));
         let on_paper = self.paper_of(subject.0);
-        let Some(window) = &self.window else { return };
+        self.want_names(subject, true);
+        let (Some(window), theme) = (&self.window, &self.themes[Widget::Fullmap]) else { return };
         let of = |id: MapId| self.index.zones.get(&id.zone)?.maps.get(&id.map);
-        self.names.want(subject, true, &self.index, window.scale, &self.look);
         match &shown {
             Some((id, view)) => self.tiles.look(look(*id, on_paper, view, window.reach()), &mut list.uploads),
             None => self.tiles.stop(),
         }
-        let layers = self.places.layers.full;
+        let layers = self.behaviour.layers.full;
         let with_pins = layers.has(Layer::Pins);
-        let files = self.files.as_ref().map_or(0, |f| f.pictures);
+        let pins_of = self.pins_of[Widget::Fullmap];
         let wanted = shown.as_ref().map(|(id, _)| (*id, true)).filter(|_| with_pins);
-        self.pins.want(wanted, &self.look, window.scale, files);
+        self.pins.want(wanted, (pins_of, self.worn[pins_of].pictures), theme, window.scale);
         self.names.labels.show(layers);
         self.map_drawn = false;
-        let Some(sheet) = &self.sheet else { return };
+        let Some(sheet) = &self.sheets[Widget::Fullmap] else { return };
 
         let (mut on_map, mut tip) = (None, None);
-        let dot = self.skin.sizes.dots * window.scale;
+        let dot = theme.sizes.dots * window.scale;
         let mut picture = Pictures { list, clip: window.map, sheet };
         // Without a map just a sheet of it.
         let view = shown.as_ref().map_or_else(|| window.sheet(), |(_, view)| *view);
-        let papered = self.paper.draw(picture.list, window.map, &view, None, 1.0);
+        let papered = self.papered(Widget::Fullmap) && self.paper.draw(picture.list, window.map, &view, None, 1.0);
         if !papered {
             window.ground(&mut picture);
         }
@@ -1083,13 +1228,13 @@ impl Core {
             let here = player.filter(|(home, _)| home == id);
             let map = &self.index.zones[&id.zone].maps[&id.map];
             let scene = Scene { view, id: *id, map, layers, target: now.target, height: now.at.height };
-            if here.is_some() && self.places.tracking_continuity {
+            if here.is_some() && self.behaviour.tracking_continuity {
                 hand_over(&mut self.scan, &mut self.dots, &scene, self.clock, |at| window.open_map(at, view));
             }
             let (dots, here_too) = (&self.dots, here.is_some());
-            let ends = self.places.tracking_continuity;
+            let ends = self.behaviour.tracking_continuity;
             let sight = Sight { scene: &scene, dots, clock: self.clock, half: dot / 2.0, here: here_too, ends };
-            let (range, width) = (self.skin.colour(Tint::Scan).premultiplied(), RANGE_LINE * window.scale);
+            let (range, width) = (theme.colour(Tint::Scan).premultiplied(), RANGE_LINE * window.scale);
             self.scan.draw_range(&mut picture, &sight, range, width, None);
             let held = self.full.holding() || self.pins.window.as_ref().is_some_and(|w| w.held.is_some());
             on_map = mouse.filter(|m| !held && window.open_map(*m, view));
@@ -1103,8 +1248,8 @@ impl Core {
             }
             if with_pins {
                 let on = Shown { view, id: *id, map };
-                self.pins.place_names(&self.names.labels, &picture, on, &self.skin, window.scale);
-                self.pins.draw_names(picture.list, window.map, sheet, on, &self.look, window.scale);
+                self.pins.place_names(&self.names.labels, &picture, on, theme, window.scale);
+                self.pins.draw_names(picture.list, window.map, sheet, on, theme, window.scale);
                 self.pins.draw(picture.list, window.map, on, |at, _| window.near_map(at));
             }
             if here_too {
@@ -1143,11 +1288,11 @@ impl Core {
             let mut p = Pictures { list, clip: window.map, sheet };
             let pin = pins.filter(|_| tip.is_none()).and_then(|on| self.pins.at(on, mouse).zip(Some(on)));
             match (tip, pin) {
-                (Some(tip), _) => say_who(&mut p, &self.skin, window.scale, dot, tip),
+                (Some(tip), _) => say_who(&mut p, theme, window.scale, dot, tip),
                 (None, Some((_, on))) => {
                     if let Some((name, at)) = self.pins.tip(on, mouse) {
-                        let (half, width) = (self.skin.sizes.pins * window.scale / 2.0, p.written(name));
-                        let start = say_box(&mut p, &self.skin, window.scale, half, at, width);
+                        let (half, width) = (theme.sizes.pins * window.scale / 2.0, p.written(name));
+                        let start = say_box(&mut p, theme, window.scale, half, at, width);
                         p.write(name, start, WHITE);
                     }
                 }
@@ -1162,7 +1307,7 @@ impl Core {
             && let Some(pin) = self.pins.get(edited.pin)
             && let Some(at) = on.map.place(pin.world())
         {
-            let side = self.skin.sizes.pins * window.scale;
+            let side = theme.sizes.pins * window.scale;
             let [x, y] = on.view.place(at);
             let over = Rect { x: x - side / 2.0, y: y - side / 2.0, w: side, h: side };
             // It can be dragged wherever it shows, whatever lies under it.
@@ -1178,20 +1323,32 @@ impl Core {
             let mouse = now.mouse.filter(|_| self.menu.is_none() && !self.full.holding() && edited.held.is_none());
             let around = Around { scale: window.scale, within: window.map, over, mouse, clock: self.clock };
             let mut picture = Pictures { list, clip: window.all, sheet };
-            edited.draw(&mut picture, &self.pins, pin, &self.skin, &around, &mut self.hits);
+            // Its symbols lie on the usual paper in every zone.
+            let theme = &self.worn[Widget::Fullmap].theme;
+            edited.draw(&mut picture, &self.pins, pin, theme, &around, &mut self.hits);
         }
         self.pins.window = edited;
         if let Some(menu) = &self.menu {
             let mut picture = Pictures { list, clip: window.all, sheet };
-            menu.draw(&mut picture, &self.skin, window.scale, window.all, now.mouse, &mut self.hits);
+            menu.draw(&mut picture, theme, window.scale, window.all, now.mouse, &mut self.hits);
         }
+    }
+
+    fn want_names(&mut self, subject: names::Subject, full: bool) {
+        let (Some(layout), Some(files)) = (&self.layout, &self.files) else { return };
+        // Those in the header are drawn before the full map opens, so always in its look.
+        let theme = &self.themes[Widget::Fullmap];
+        self.names.want(subject, full, &self.index, layout.scale, theme, &files.words);
     }
 
     /// What the tile thread should do, when that changed.
     pub fn wanted(&mut self) -> Option<Wanted> {
         let (told, map) = (&self.told, self.tiles.map());
         let data = self.names.missing().filter(|_| self.visible);
-        if told.art.version == self.art.version
+        let front = self.sheet_of(self.front());
+        if told.art.iter().zip(self.art.iter()).all(|((_, told), (_, art))| told.version == art.version)
+            && told.front == front
+            && told.zip.0 == self.zip.0
             && told.labels.version == self.names.request.version
             && told.pin_art.version == self.pins.request.version
             && Arc::ptr_eq(&told.pins, self.pins.changes())
@@ -1207,6 +1364,8 @@ impl Core {
         }
         self.told = Wanted {
             art: self.art.clone(),
+            front,
+            zip: self.zip,
             labels: self.names.request.clone(),
             pin_art: self.pins.request.clone(),
             pins: self.pins.changes().clone(),
@@ -1232,27 +1391,75 @@ impl Core {
         changed
     }
 
-    /// Asks for the pictures of this layout in the newest skin, if they are not the ones that were asked for last. `lost`: there
-    /// are none, or they are for another screen, so nothing shows until the new ones are there.
+    /// Asks for the pictures of the newest themes, as the player arranged them, if they are not the ones that were asked for last.
+    /// `lost`: there are none, or they are for another screen, so nothing shows until the new ones are there.
     fn ask_for_art(&mut self, lost: bool) {
-        let Some(files) = self.files.clone() else { return };
+        let Some(files) = &self.files else { return };
         if lost {
-            (self.sheet, self.next_sheet, self.drawn) = (None, None, [None; 2]);
-            self.art_uploads.clear();
+            self.worn = files.worn.clone();
+            (self.sheets, self.coming, self.drawn) = (PerWidget::default(), PerWidget::default(), [None; 2]);
             self.names.forget();
             self.pins.draw_again(true);
-            self.skin = files.skin.clone();
             self.find_places();
         }
-        let Some(layout) = Layout::new(&self.places, &files.skin, self.screen) else { return };
-        let mut art = layout.art(&files.skin, &self.marks.pictures, files.pictures);
-        art.version = self.art.version;
-        if lost || art != *self.art {
-            art.version += 1;
-            self.art = Arc::new(art);
-            self.asked = layout.drawn().map(Some);
+        let Some(files) = &self.files else { return };
+        let minimap = self.arranged(Widget::Minimap, &files.worn[Widget::Minimap]);
+        let Some(layout) = Layout::new(&minimap, self.screen) else { return };
+        let mut all = Widget::ALL.map(|widget| {
+            let Worn { theme, pictures, .. } = &files.worn[widget];
+            match widget {
+                Widget::Minimap => layout.art(&minimap, &files.words, &self.marks.pictures, *pictures),
+                Widget::Fullmap => ArtRequest {
+                    widget,
+                    files: *pictures,
+                    css: theme.css(),
+                    items: sheet::items(widget, theme, &files.words, layout.scale, &self.marks.pictures),
+                    ..Default::default()
+                },
+            }
+        });
+        for art in &all {
+            self.items[art.widget].clone_from(&art.items);
+        }
+        // Most players have one theme for both, and then nothing is drawn or kept twice.
+        let [first, second] = &mut all;
+        let joined = first.join(second);
+        let flips = std::mem::replace(&mut self.joined[0], joined) != joined;
+        if lost {
+            self.joined[1] = joined;
+        }
+        for mut art in all {
+            let widget = art.widget;
+            art.version = self.art[widget].version;
+            if lost || flips || art != *self.art[widget] {
+                art.version += 1;
+                self.art[widget] = Arc::new(art);
+                // Older ones, or those of a sheet that nobody wants any more.
+                self.coming[widget] = Coming::default();
+                if widget == Widget::Minimap {
+                    self.asked = layout.drawn().map(Some);
+                }
+            }
         }
     }
+}
+
+/// What a change of the settings goes by: how all is now.
+struct Now<'a> {
+    behaviour: &'a Behaviour,
+    minimap: &'a Theme,
+    /// Which theme that is.
+    of: Choice,
+}
+
+/// The name of a pack, with that of its package only when another one has the same.
+fn shown_name(pack: &Pack, all: &[Pack]) -> String {
+    let twice = all.iter().filter(|p| p.name.is(&pack.name)).count() > 1;
+    if twice { format!("{}/{}", pack.package.text(), pack.name.text()) } else { pack.name.text() }
+}
+
+fn listed(packs: &[Pack]) -> String {
+    packs.iter().map(|p| shown_name(p, packs)).collect::<Vec<_>>().join(", ")
 }
 
 /// Tracking ends when the dot of the tracked one shows. From then on that has the ring of name watch, and nobody else.
@@ -1265,7 +1472,7 @@ fn hand_over(scan: &mut Scan, dots: &mut Dots, scene: &Scene, clock: f64, holds:
 }
 
 /// The name and the level of one that a scan has found, above the dot.
-fn say_who(p: &mut Pictures, skin: &Skin, scale: f32, dot: f32, tip: Tip) {
+fn say_who(p: &mut Pictures, theme: &Theme, scale: f32, dot: f32, tip: Tip) {
     let (name, mut digits) = (tip.name.as_str(), [0; 10]);
     let level = if tip.level > 0 { written(tip.level.into(), &mut digits) } else { "" };
     let gap = |a: &str, b: &str| if a.is_empty() || b.is_empty() { 0.0 } else { 7.0 * scale };
@@ -1274,7 +1481,7 @@ fn say_who(p: &mut Pictures, skin: &Skin, scale: f32, dot: f32, tip: Tip) {
     if all <= 0.0 {
         return;
     }
-    let ([start, base], quiet) = (say_box(p, skin, scale, dot, tip.at, all), faint(WHITE, 0.8));
+    let ([start, base], quiet) = (say_box(p, theme, scale, dot, tip.at, all), faint(WHITE, 0.8));
     p.write(name, [start, base], WHITE);
     if !level.is_empty() {
         let start = start + named + gap(name, level);
@@ -1284,7 +1491,7 @@ fn say_who(p: &mut Pictures, skin: &Skin, scale: f32, dot: f32, tip: Tip) {
 }
 
 /// The box for a text this wide, above something at `at` whose edge is `from` there. Returns where the text starts.
-fn say_box(p: &mut Pictures, skin: &Skin, scale: f32, from: f32, at: [f32; 2], width: f32) -> [f32; 2] {
+fn say_box(p: &mut Pictures, theme: &Theme, scale: f32, from: f32, at: [f32; 2], width: f32) -> [f32; 2] {
     let half = [width / 2.0 + 11.0 * scale, 15.0 * scale].map(f32::round);
     let away = from + half[1];
     let (clip, edge) = (p.clip, half[0] + 4.0 * scale);
@@ -1292,7 +1499,7 @@ fn say_box(p: &mut Pictures, skin: &Skin, scale: f32, from: f32, at: [f32; 2], w
     let y = at[1] + if at[1] - away - half[1] > clip.y { -away } else { away };
     let [x, y] = [x, y].map(f32::round);
     p.stretch(Icon::Tip, Rect { x: x - half[0], y: y - half[1], w: 2.0 * half[0], h: 2.0 * half[1] }, false, WHITE);
-    [x - width / 2.0, y + skin.text.size.menu * scale * 0.35]
+    [x - width / 2.0, y + theme.text.size.menu * scale * 0.35]
 }
 
 fn look(map: MapId, paper: bool, view: &View, reach: Reach) -> Look {

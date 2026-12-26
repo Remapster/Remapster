@@ -110,11 +110,15 @@ fn cut(shape: &mut [Point; 8], n: usize, inside: impl Fn(&Point) -> f32) -> usiz
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::draw::WHITE;
+    use crate::{draw::WHITE, widget::Widget};
 
     const CLIP: Rect = Rect { x: 10.0, y: 20.0, w: 100.0, h: 50.0 };
-    const PAINT: Paint =
-        Paint { tex: Tex::Sheet, part: Rect { x: 0.0, y: 0.0, w: 1.0, h: 1.0 }, color: WHITE, mask: None };
+    const PAINT: Paint = Paint {
+        tex: Tex::Sheet(Widget::Minimap),
+        part: Rect { x: 0.0, y: 0.0, w: 1.0, h: 1.0 },
+        color: WHITE,
+        mask: None,
+    };
 
     /// A square of 80 around a point, turned.
     fn turned(at: [f32; 2], angle: f32) -> [[f32; 2]; 4] {
@@ -171,8 +175,12 @@ mod tests {
     #[test]
     fn one_batch_for_neighbours_with_the_same_texture() {
         let mut l = DrawList::default();
-        for (tex, mask) in [(Tex::Tile(1), None), (Tex::Tile(1), None), (Tex::Tile(1), Some(CLIP)), (Tex::Sheet, None)]
-        {
+        for (tex, mask) in [
+            (Tex::Tile(1), None),
+            (Tex::Tile(1), None),
+            (Tex::Tile(1), Some(CLIP)),
+            (Tex::Sheet(Widget::Minimap), None),
+        ] {
             quad(&mut l, CLIP, CLIP.corners(), Paint { tex, mask, ..PAINT });
         }
         assert_eq!(l.batches.iter().map(|b| (b.first, b.count)).collect::<Vec<_>>(), [(0, 12), (12, 6), (18, 6)]);

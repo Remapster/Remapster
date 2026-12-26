@@ -1,0 +1,352 @@
+//! The theme of a widget, put together from the files of a pack, of the one it goes on from, and of ours.
+use crate::{
+    font, guarded, marker,
+    package::{Kind, Wrong, kind},
+    svg,
+};
+use resvg::usvg::{
+    FontdbResolver,
+    fontdb::{Database, Source},
+};
+use rm_core::{
+    read::Mistake,
+    theme::{MORE_COLOURS, Theme, Tint},
+    widget::Widget,
+};
+use std::{
+    collections::{BTreeMap, BTreeSet},
+    path::PathBuf,
+    sync::Arc,
+};
+
+/// The pictures and the fonts of the built-in package, by their names in small letters.
+static OURS: &[(&str, &[u8])] = include!(concat!(env!("OUT_DIR"), "/ours.rs"));
+/// Its only pack.
+const PACK: &str = "paper";
+/// What the pictures of one theme weigh together at most, as `svg::check` counts.
+const WEIGHT: usize = 16 << 20;
+
+/// The contents of a file. They are in memory once, however many themes have them.
+#[derive(Clone, Debug)]
+pub enum Bytes {
+    Ours(&'static [u8]),
+    Read(Arc<Vec<u8>>),
+}
+
+impl AsRef<[u8]> for Bytes {
+    fn as_ref(&self) -> &[u8] {
+        match self {
+            Self::Ours(bytes) => bytes,
+            Self::Read(bytes) => bytes,
+        }
+    }
+}
+
+impl PartialEq for Bytes {
+    fn eq(&self, other: &Self) -> bool {
+        let (a, b): (&[u8], &[u8]) = (self.as_ref(), other.as_ref());
+        std::ptr::eq(a, b) || a == b
+    }
+}
+
+/// A file of a package that was read.
+#[derive(Clone)]
+pub struct Content {
+    /// Where somebody finds it, for chat.
+    pub shown: PathBuf,
+    /// What it had when nothing was wrong with it: maybe older than the file is now.
+    pub good: Option<Bytes>,
+    /// Of a `theme.toml`: what is in it now, which can have a mistake.
+    pub now: Option<Bytes>,
+    pub mistake: Option<Mistake>,
+    weight: usize,
+}
+
+/// The files of a package, by their names in small letters.
+pub type Contents = BTreeMap<String, Content>;
+
+impl Content {
+    /// Looks at what a file has. `before`: what was read of it the last time.
+    pub fn new(key: &str, shown: PathBuf, read: Result<Vec<u8>, String>, before: Option<&Self>) -> Self {
+        let good = before.and_then(|before| before.good.clone());
+        let mut content = Self { shown, good, now: None, mistake: None, weight: before.map_or(0, |b| b.weight) };
+        let bytes = match read {
+            Ok(bytes) => Bytes::Read(Arc::new(bytes)),
+            Err(says) => return Self { mistake: Some(Mistake { line: 0, says }), ..content },
+        };
+        if kind(key) == Some(Kind::Theme) {
+            content.now = Some(bytes); // whether that is good depends on what is below it
+            return content;
+        }
+        match check(key, bytes.as_ref()) {
+            Ok(weight) => (content.good, content.weight) = (Some(bytes), weight),
+            Err(mistake) => content.mistake = Some(mistake),
+        }
+        content
+    }
+}
+
+/// Where the name of a file begins, and its name without the ending.
+fn stem(key: &str) -> &str {
+    let file = key.rsplit('/').next().unwrap_or(key);
+    file.rsplit_once('.').map_or(file, |(stem, _)| stem)
+}
+
+/// What is wrong with a picture or a font, or how much a picture weighs.
+fn check(key: &str, bytes: &[u8]) -> Result<usize, Mistake> {
+    let whole = |says: String| Err(Mistake { line: 0, says });
+    let checked = guarded(|| {
+        Ok(match kind(key) {
+            Some(Kind::Svg) => {
+                let colours: Vec<_> = Tint::ALL.iter().map(|(name, _)| *name).chain(MORE_COLOURS).collect();
+                svg::check(bytes, &Theme::ours(Widget::Minimap).css(), &FontdbResolver::default(), &colours)
+            }
+            // Each picture that is not one of a marker is an SVG in the theme that we ship.
+            Some(Kind::Png) if OURS.iter().any(|(ours, _)| ours.ends_with(&format!("/icons/{}.svg", stem(key)))) => {
+                whole("This picture has to be an SVG. Only those of the markers can be a PNG.".into())
+            }
+            Some(Kind::Png) => marker::read(bytes).map(|_| 0).or_else(whole),
+            Some(Kind::Font) => match font::mistake(bytes) {
+                Some(says) => whole(says),
+                None => {
+                    let mut fonts = Database::new();
+                    let good = !fonts.load_font_source(Source::Binary(Arc::new(bytes.to_vec()))).is_empty();
+                    if good { Ok(0) } else { whole("This is no font that the map can read.".into()) }
+                }
+            },
+            _ => Ok(0),
+        })
+    });
+    checked.unwrap_or_else(|_| whole("The map cannot read this file.".into()))
+}
+
+/// Pictures by their names, each from the nearest folder that has it: the SVG, and the PNG that a marker can have.
+#[derive(Default, PartialEq)]
+pub struct Icons {
+    svg: BTreeMap<String, (usize, Bytes)>,
+    png: BTreeMap<String, (usize, Bytes)>,
+    /// Those with a mistake, which was told or will be.
+    wrong: BTreeSet<String>,
+}
+
+impl Icons {
+    pub fn get(&self, name: &str) -> Result<&[u8], String> {
+        self.found(name, self.svg.get(&name.to_ascii_lowercase()))
+    }
+
+    /// The picture of a marker. Of two in one folder the SVG counts.
+    pub fn marker(&self, name: &str) -> Result<&[u8], String> {
+        let key = name.to_ascii_lowercase();
+        let both = [self.svg.get(&key), self.png.get(&key)];
+        self.found(name, both.into_iter().flatten().min_by_key(|(far, _)| *far))
+    }
+
+    /// The mistake is empty when somebody heard of the file's own one.
+    fn found<'a>(&self, name: &str, found: Option<&'a (usize, Bytes)>) -> Result<&'a [u8], String> {
+        let known = || if self.wrong.contains(&name.to_ascii_lowercase()) { String::new() } else { "missing".into() };
+        found.map(|(_, bytes)| bytes.as_ref()).ok_or_else(known)
+    }
+}
+
+/// What the pictures of a widget are drawn with.
+pub struct Look {
+    pub icons: Icons,
+    pub fonts: FontdbResolver,
+    /// The files that the fonts are from.
+    sources: Vec<Bytes>,
+}
+
+impl PartialEq for Look {
+    fn eq(&self, other: &Self) -> bool {
+        self.icons == other.icons && self.sources == other.sources
+    }
+}
+
+/// A pack of a package whose files were read.
+#[derive(Clone, Copy)]
+pub struct Of<'a> {
+    pub files: &'a Contents,
+    /// The names of its folder and of that of its base, in small letters.
+    pub pack: &'a str,
+    pub base: Option<&'a str>,
+}
+
+/// Puts the theme of a widget together. Also gives the files with a mistake, and those texts that have none.
+pub fn compose(widget: Widget, of: Option<Of>) -> (Theme, Look, Vec<Wrong>, Vec<String>) {
+    let empty = Contents::new();
+    let files = of.map_or(&empty, |of| of.files);
+    // The folders, from the nearest: those of the pack and then those of its base.
+    let packs = of.into_iter().flat_map(|of| [Some(of.pack), of.base]);
+    let folders: Vec<[String; 2]> =
+        packs.flatten().map(|pack| [format!("{pack}/{}", widget.name()), pack.to_string()]).collect();
+    let (mut wrong, mut good) = (Vec::new(), Vec::new());
+    let inside = |folder: &str, wanted: &[Kind]| {
+        let start = format!("{folder}/");
+        let all = files.range(start.clone()..).take_while(move |(key, _)| key.starts_with(&start));
+        let of_it = folder.split('/').count() + 2;
+        let all: Vec<_> = all
+            .filter(|(key, _)| key.split('/').count() == of_it && kind(key).is_some_and(|k| wanted.contains(&k)))
+            .collect();
+        all
+    };
+
+    // Fonts go by their family: that of the nearest pack leaves out those with the same name further away, or its bold letters
+    // would go with our normal ones.
+    let (mut fonts, mut sources, mut families) = (Database::new(), Vec::new(), BTreeSet::new());
+    let ours = |what: &str| {
+        let places = [format!("{PACK}/{}/{what}/", widget.name()), format!("{PACK}/{what}/")];
+        places.map(|place| OURS.iter().filter(move |(key, _)| key.to_ascii_lowercase().starts_with(&place)))
+    };
+    let mut levels: Vec<Vec<Bytes>> = Vec::new();
+    for pack in &folders {
+        let mut level = Vec::new();
+        for (_, content) in pack.iter().flat_map(|folder| inside(folder, &[Kind::Font])) {
+            wrong.extend(content.mistake.clone().map(|m| (content.shown.clone(), m)));
+            level.extend(content.good.clone());
+        }
+        levels.push(level);
+    }
+    levels.push(ours("fonts").into_iter().flatten().map(|(_, bytes)| Bytes::Ours(bytes)).collect());
+    for level in levels {
+        let mut here = BTreeSet::new();
+        for bytes in level {
+            for id in fonts.load_font_source(Source::Binary(Arc::new(bytes.clone()))) {
+                let names = || fonts.face(id).into_iter().flat_map(|f| f.families.iter());
+                let names: Vec<_> = names().map(|(name, _)| name.clone()).collect();
+                if names.iter().any(|name| families.contains(&name.to_lowercase())) {
+                    fonts.remove_face(id);
+                } else {
+                    here.extend(names.iter().map(|name| name.to_lowercase()));
+                }
+            }
+            sources.push(bytes);
+        }
+        families.extend(here);
+    }
+
+    let mut theme = Theme::ours(widget);
+    for (n, folder) in folders.iter().flatten().enumerate().collect::<Vec<_>>().into_iter().rev() {
+        let key = format!("{folder}/theme.toml");
+        let Some(content) = files.get(&key) else { continue };
+        let of = n.is_multiple_of(2).then_some(widget);
+        let read = |bytes: &Bytes| {
+            let mut next = theme.clone();
+            let text = String::from_utf8_lossy(bytes.as_ref());
+            let mut mistakes = next.read(&text, of).0;
+            let names = |theme: &Theme| [("text", theme.text.font.clone()), ("names", theme.names.font.clone())];
+            for ((section, font), (_, before)) in names(&next).into_iter().zip(names(&theme)) {
+                if font == before || families.contains(&font.to_lowercase()) || section == "names" && font.is_empty() {
+                    continue;
+                }
+                let all: BTreeSet<_> = fonts.faces().filter_map(|f| f.families.first()).map(|f| f.0.clone()).collect();
+                let says = format!(
+                    "\"font\" needs the name of a font whose file is in the folder fonts: {}. Now it is \"{font}\".",
+                    all.into_iter().collect::<Vec<_>>().join(", ")
+                );
+                mistakes.push(Mistake { line: line_of(&text, section, "font"), says });
+                *(if section == "text" { &mut next.text.font } else { &mut next.names.font }) = before;
+            }
+            mistakes.sort_by_key(|m| m.line);
+            (next, mistakes)
+        };
+        let now = content.now.as_ref().map(read);
+        let mistakes = match (&now, &content.mistake) {
+            (Some((_, mistakes)), _) => mistakes.clone(),
+            (None, mistake) => mistake.iter().cloned().collect(),
+        };
+        if mistakes.is_empty() {
+            good.push(key);
+        }
+        // What is there with a mistake counts only when there is nothing better.
+        let next = match &content.good {
+            Some(before) if !mistakes.is_empty() => Some(read(before).0),
+            _ => now.map(|(next, _)| next),
+        };
+        theme = next.unwrap_or(theme);
+        if let Some(mut first) = mistakes.first().cloned() {
+            first.says += &match mistakes.len() - 1 {
+                0 => String::new(),
+                1 => " There is one more mistake below it.".into(),
+                n => format!(" There are {n} more mistakes below it."),
+            };
+            wrong.push((content.shown.clone(), first));
+        }
+    }
+
+    let (css, fonts) = (theme.css(), svg::fonts(fonts));
+    let (mut icons, mut weight) = (Icons::default(), 0);
+    // From the farthest, so that a nearer one goes over it.
+    for (n, all) in ours("icons").into_iter().enumerate().collect::<Vec<_>>().into_iter().rev() {
+        for (key, bytes) in all {
+            let to = if key.ends_with(".png") { &mut icons.png } else { &mut icons.svg };
+            to.insert(stem(key).to_ascii_lowercase(), (folders.len() * 2 + n, Bytes::Ours(bytes)));
+        }
+    }
+    for (n, folder) in folders.iter().flatten().enumerate().collect::<Vec<_>>().into_iter().rev() {
+        for (key, content) in inside(folder, &[Kind::Svg, Kind::Png]) {
+            let name = stem(key).to_string();
+            let mut mistake = content.mistake.clone();
+            let mut bytes = content.good.clone();
+            weight += content.weight;
+            if weight > WEIGHT {
+                let says = "The pictures of this theme have too many shapes together. This one is left out.".into();
+                (mistake, bytes) = (Some(Mistake { line: 0, says }), None);
+            }
+            // The dots, which nobody may hide: the ring around a watched name belongs to a dot that shows.
+            if name.starts_with("dot-")
+                && let Some(svg) = &bytes
+                && !guarded(|| svg::shows(svg.as_ref(), &css, &fonts)).unwrap_or(false)
+            {
+                let says = "Nobody can see this dot. Draw a larger shape, with colours that are not see-through.";
+                (mistake, bytes) = (Some(Mistake { line: 1, says: says.into() }), None);
+            }
+            if let Some(bytes) = bytes {
+                let to = if kind(key) == Some(Kind::Png) { &mut icons.png } else { &mut icons.svg };
+                to.insert(name.clone(), (n, bytes));
+            }
+            if let Some(mistake) = mistake {
+                icons.wrong.insert(name);
+                wrong.push((content.shown.clone(), mistake));
+            }
+        }
+    }
+    (theme, Look { icons, fonts, sources }, wrong, good)
+}
+
+/// The line of a value, or of its section, from 1.
+fn line_of(text: &str, section: &str, key: &str) -> usize {
+    let lines = || text.lines().map(str::trim).enumerate();
+    let head = lines().find(|(_, l)| l.starts_with(&format!("[{section}]"))).map_or(0, |(n, _)| n);
+    let rest = lines().skip(head + 1).take_while(|(_, l)| !l.starts_with('['));
+    let found = rest.into_iter().find(|(_, l)| l.strip_prefix(key).is_some_and(|l| l.trim_start().starts_with('=')));
+    1 + found.map_or(head, |(n, _)| n)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// They are not looked at when the map starts.
+    #[test]
+    fn nothing_is_wrong_with_what_is_built_in() {
+        assert!(OURS.len() > 150);
+        for (key, bytes) in OURS {
+            assert!(key.starts_with(&format!("{PACK}/")) && kind(key).is_some(), "{key}");
+            if key.ends_with(".png") {
+                assert!(marker::read(bytes).is_ok() && bytes.len() <= marker::LIMIT, "{key}");
+                let svg = format!("{}.svg", &key[..key.len() - 4]);
+                assert!(OURS.iter().all(|(other, _)| *other != svg), "{key} is there twice");
+            } else {
+                assert!(check(key, bytes).is_ok(), "{key}: {:?}", check(key, bytes));
+            }
+        }
+        for widget in Widget::ALL {
+            let (theme, look, wrong, _) = compose(widget, None);
+            assert_eq!((theme == Theme::ours(widget), wrong), (true, vec![]));
+            let css = theme.css();
+            for (name, (_, svg)) in look.icons.svg.iter().filter(|(name, _)| name.starts_with("dot-")) {
+                assert!(svg::shows(svg.as_ref(), &css, &look.fonts).unwrap(), "{name}");
+            }
+        }
+    }
+}

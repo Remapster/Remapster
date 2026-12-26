@@ -5,14 +5,15 @@ use rm_core::{
     Core,
     input::{Area, Full, Hits, Mouse, MouseEvent, MouseKind},
     places::{Part, Shape},
-    settings::Settings,
+    settings::{Choice, Moved, Settings},
     state::*,
-    work::{Done, Files, Wanted},
+    widget::{PerWidget, Widget},
+    work::{Done, Files, Pack, Wanted, Worn},
 };
 use stand_in::*;
 use std::sync::Arc;
 
-/// The minimap of our layout.
+/// The minimap of our theme.
 const MIDDLE: [f32; 2] = [1762.0, 218.0];
 const EMPTY: [f32; 2] = [300.0, 800.0];
 
@@ -100,7 +101,7 @@ impl Desk {
     }
 
     fn icons(&self) -> Vec<String> {
-        icons(&self.g.list, &self.g.wanted.art, rm_core::draw::Tex::Sheet).into_iter().map(|i| i.0).collect()
+        icons(&self.g.list, &self.g.wanted).into_iter().map(|i| i.0).collect()
     }
 }
 
@@ -113,32 +114,35 @@ fn boxed(done: Done) -> Box<Files> {
 
 #[test]
 fn everything_in_the_settings_does_what_it_says() {
-    for look in [SKIN, CHALK] {
+    for look in [PAPER, CHALK] {
         let mut d = Desk::new(look);
         d.act(Action::Settings);
         assert!(d.hits.panel.is_some() && d.hits.escapes());
         for (_, part) in Part::ALL {
-            let shows = |d: &Desk| d.own().parts[part as usize].show;
-            let before = shows(&d);
+            let shows = |d: &Desk| d.own().shows[part as usize];
+            assert_eq!(shows(&d), None);
             d.press(Action::TogglePart(part));
-            assert!(shows(&d).is_some() && shows(&d) != before, "{part:?}");
+            let on = shows(&d).unwrap();
             d.press(Action::TogglePart(part));
-            assert_eq!(shows(&d), None, "as in the layout again: nothing is kept");
+            assert_eq!(shows(&d), Some(!on), "as in this theme again, but the next one may have it the other way");
         }
         d.press(Action::ToggleShape);
-        let square = look == SKIN;
-        assert_eq!(d.own().shape, Some(if square { Shape::Square } else { Shape::Circle }));
+        let square = look == PAPER;
+        let of = if square { Choice::default() } else { choice("chalk/chalk") };
+        assert_eq!(d.own().buttons[&of].shape, Some(if square { Shape::Square } else { Shape::Circle }));
         d.press(Action::ToggleShape);
-        let size = |d: &Desk| d.own().size;
+        assert!(d.own().buttons.is_empty(), "the shape is the theme's");
+        let size = |d: &Desk| d.own().stands[Widget::Minimap].size;
         d.press(Action::Size(true));
         assert_eq!(size(&d), Some(if square { 270.0 } else { 330.0 }));
         d.press(Action::Size(false));
         for does in [Action::ToggleRotate, Action::ToggleLock, Action::ToggleOver, Action::ToggleFade] {
+            let before = d.own().clone();
             d.press(does);
-            assert_ne!(*d.own(), Settings::default(), "{does:?}");
+            assert_ne!(*d.own(), before, "{does:?}");
             d.press(does);
+            assert_eq!(*d.own(), before);
         }
-        assert_eq!(*d.own(), Settings::default());
         // Beside the buttons, and with the right button or the wheel, nothing goes through to the game.
         let panel = d.hits.panel.unwrap();
         assert!(d.click([panel.middle[0], panel.middle[1] - panel.half[1] + 3.0]));
@@ -153,7 +157,7 @@ fn everything_in_the_settings_does_what_it_says() {
 
 #[test]
 fn the_edit_mode_moves_and_resizes_with_the_mouse_alone() {
-    let mut d = Desk::new(SKIN);
+    let mut d = Desk::new(PAPER);
     assert!(d.hits.holds.is_empty(), "the minimap cannot be moved by accident");
     d.act(Action::Settings);
     d.press(Action::Edit);
@@ -163,10 +167,11 @@ fn the_edit_mode_moves_and_resizes_with_the_mouse_alone() {
     assert!((map.middle[0] - 1000.0).abs() <= 2.0 && (map.middle[1] - 600.0).abs() <= 2.0, "{map:?}");
     let corner = d.hold(Hold::Corner(true, true)).middle;
     d.drag(corner, [corner[0] + 40.0, corner[1] + 40.0]);
-    assert_eq!(d.own().size, Some(300.0));
+    assert_eq!(d.own().stands[Widget::Minimap].size, Some(300.0));
     let zoom = d.hold(Hold::Part(Part::ZoomIn)).middle;
     d.drag(zoom, d.hold(Hold::Move).middle);
-    assert!(d.own().parts[Part::ZoomIn as usize].at.is_some());
+    let moved: &Moved = &d.own().buttons[&Choice::default()];
+    assert!(moved.at[Part::ZoomIn as usize].is_some());
     // A drag with the right button is the camera's.
     let map = d.hold(Hold::Move).middle;
     assert!(!d.event(MouseKind::RightDown, map) && !d.event(MouseKind::RightUp, map));
@@ -174,7 +179,7 @@ fn the_edit_mode_moves_and_resizes_with_the_mouse_alone() {
     assert_eq!(*d.own(), Settings::default());
     d.drag(MIDDLE, [1000.0, 600.0]);
     d.press(Action::Edit);
-    assert!(d.hits.holds.is_empty() && d.hits.panel.is_none() && d.own().place.is_some());
+    assert!(d.hits.holds.is_empty() && d.hits.panel.is_none() && d.own().stands[Widget::Minimap].place.is_some());
     assert!(!d.click([1000.0, 600.0]), "locked: the map lets clicks through");
 }
 
@@ -182,7 +187,7 @@ fn the_edit_mode_moves_and_resizes_with_the_mouse_alone() {
 /// its keys back.
 #[test]
 fn nothing_keeps_the_mouse_when_it_ends() {
-    let clock = SKIN.replace("layers = { at = 270, show = false }", "layers = 270");
+    let clock = PAPER.replace("layers = { at = 270, show = false }", "layers = 270");
     type Step = (&'static str, fn(&mut Desk));
     let opens: [Step; 4] = [
         ("settings", |d| d.act(Action::Settings)),
@@ -246,7 +251,7 @@ fn nothing_keeps_the_mouse_when_it_ends() {
 #[test]
 fn they_open_while_the_command_is_typed() {
     for open in [Action::Settings, Action::Edit] {
-        let mut d = Desk::new(SKIN);
+        let mut d = Desk::new(PAPER);
         d.now.menu_open = true;
         d.act(open);
         d.frame();
@@ -261,7 +266,7 @@ fn they_open_while_the_command_is_typed() {
 
 #[test]
 fn it_fades_without_the_mouse_and_is_whole_under_it() {
-    let mut d = Desk::new(&SKIN.replace("fades = false", "fades = true"));
+    let mut d = Desk::new(&PAPER.replace("fades = false", "fades = true"));
     let strongest = |d: &Desk| d.g.list.vertices.iter().map(|v| v.color >> 24).max().unwrap();
     d.now.mouse = Some(EMPTY);
     d.wait();
@@ -277,7 +282,7 @@ fn it_fades_without_the_mouse_and_is_whole_under_it() {
 
 #[test]
 fn each_kind_of_zone_has_its_own_zoom() {
-    let mut d = Desk::new(&SKIN.replace("turns = true", "turns = false"));
+    let mut d = Desk::new(&PAPER.replace("turns = true", "turns = false"));
     // Pixels for a unit of the map, on the screen itself.
     let zoom = |d: &mut Desk| {
         d.wait();
@@ -289,7 +294,7 @@ fn each_kind_of_zone_has_its_own_zoom() {
     let mine = d.own().zoom;
     assert!(mine[2].is_some_and(|z| z > 2.0) && mine[3].is_none(), "zone 9 is a dungeon: {mine:?}");
     d.now.zone = 10;
-    assert!((zoom(&mut d) - 2.0).abs() < 0.01, "a city is as the layout says");
+    assert!((zoom(&mut d) - 2.0).abs() < 0.01, "a city is as at the start");
     (0..2).for_each(|_| d.act(Action::ZoomOut));
     let both = d.own().zoom;
     assert!(both[2] == mine[2] && both[0].is_some_and(|z| z < 2.0), "{both:?}");
@@ -297,14 +302,14 @@ fn each_kind_of_zone_has_its_own_zoom() {
     assert!((zoom(&mut d) - near).abs() < 0.01 && near > 2.5, "{near}");
 }
 
-/// While Spalose saves, the old look stays until the new one is whole, and there is no frame without a map.
+/// While Spalose saves, the old theme stays until the new one is whole, and there is no frame without a map.
 #[test]
-fn another_skin_comes_without_a_hole() {
-    let mut d = Desk::new(SKIN);
+fn another_theme_comes_without_a_hole() {
+    let mut d = Desk::new(PAPER);
     d.g.slow = 7;
-    for (n, look) in [CHALK, SKIN, CHALK].into_iter().enumerate() {
+    for (n, look) in [CHALK, PAPER, CHALK].into_iter().enumerate() {
         let mut files = boxed(files(look));
-        files.pictures = n as u32 + 1;
+        files.worn.iter_mut().for_each(|(_, worn)| worn.pictures = n as u32 + 2);
         d.g.core.done(Done::Files(files));
         let mut seen = Vec::new();
         for _ in 0..90 {
@@ -328,7 +333,7 @@ fn nothing_shows_and_nothing_is_kept_before_the_settings_are_known() {
         list.vertices.len()
     };
     assert_eq!(frame(&mut core, &now), 0);
-    core.done(files(SKIN));
+    core.done(files(PAPER));
     core.done(index());
     core.act(Action::ToggleLock);
     core.act(Action::Reset);
@@ -338,55 +343,143 @@ fn nothing_shows_and_nothing_is_kept_before_the_settings_are_known() {
     assert_eq!((wanted.me, wanted.keep.version), (me, 0), "there is nothing to write over a file that nobody has read");
 
     // Now they come, and count at once.
-    let mut read = boxed(files(SKIN));
+    let mut read = boxed(files(PAPER));
     read.own = Some((me, Settings { locked: Some(false), ..Default::default() }));
     core.done(Done::Files(read));
     frame(&mut core, &now);
     core.act(Action::Size(true));
     let keep = core.wanted().unwrap().keep;
-    assert_eq!((keep.who, keep.own.locked, keep.own.size), (me, Some(false), Some(270.0)));
+    assert_eq!((keep.who, keep.own.locked, keep.own.stands[Widget::Minimap].size), (me, Some(false), Some(270.0)));
 
     // Another character: nothing of this one is written down for them.
     let other = Snapshot { me: Name::new("Other"), ..now };
     frame(&mut core, &other);
     core.act(Action::Size(true));
     let keep = core.wanted().unwrap().keep;
-    assert_eq!((keep.who, keep.own.size), (me, Some(270.0)));
+    assert_eq!((keep.who, keep.own.stands[Widget::Minimap].size), (me, Some(270.0)));
 }
 
 #[test]
 fn what_counts_for_all_characters_goes_under_what_is_of_one() {
-    let mut d = Desk::new(SKIN);
+    let mut d = Desk::new(PAPER);
     d.act(Action::Size(true));
     d.act(Action::Watch(Name::new("Lizzy"), true));
     d.act(Action::Share);
     let keep = d.g.wanted.keep.clone();
-    assert_eq!((keep.shared.size, keep.own.size), (Some(270.0), None));
+    assert_eq!((keep.shared.stands[Widget::Minimap].size, keep.own.stands[Widget::Minimap].size), (Some(270.0), None));
     assert!(keep.shared.watched.is_none() && keep.own.watched.is_some(), "whom somebody watches stays theirs");
     d.act(Action::Size(false));
-    assert_eq!(d.own().size, Some(260.0), "the layout's own size is a change now");
+    assert_eq!(d.own().stands[Widget::Minimap].size, Some(260.0), "the theme's own size is a change now");
     d.act(Action::Reset);
     let keep = d.g.wanted.keep.clone();
-    assert_eq!((keep.shared.size, &keep.own, keep.resets), (Some(270.0), &Settings::default(), 1));
+    assert_eq!(
+        (keep.shared.stands[Widget::Minimap].size, &keep.own, keep.resets),
+        (Some(270.0), &Settings::default(), 1)
+    );
     d.act(Action::ResetAll);
     assert_eq!(d.g.wanted.keep.shared, Settings::default());
 }
 
+/// A pack in its place in the list.
+fn pack(name: &str, has: [bool; 2]) -> Pack {
+    let (package, pack) = name.split_once('/').unwrap();
+    Pack { package: Name::new(package), name: Name::new(pack), has: PerWidget::new(|w| has[w as usize]) }
+}
+
+fn theme(d: &Desk, widget: Widget) -> Option<String> {
+    d.own().themes[widget].map(|of| of.to_string())
+}
+
 #[test]
-fn a_skin_or_layout_is_chosen_by_name_and_a_wrong_one_is_told() {
-    let mut d = Desk::new(SKIN);
-    let mut two = boxed(files(SKIN));
-    two.skins = Arc::new([Name::new("chalk"), Name::new("paper")]);
-    d.g.core.done(Done::Files(two));
-    d.act(Action::UseSkin(Name::new("CHALK")));
-    assert_eq!(d.own().skin, Some(Name::new("chalk")));
-    d.act(Action::NextSkin(true));
-    assert_eq!(d.own().skin, None, "paper is what there is without a choice");
+fn a_theme_is_chosen_by_name_for_one_widget_or_for_all() {
+    let mut d = Desk::new(PAPER);
+    let mut more = boxed(files(PAPER));
+    let packs = [
+        pack("remapster/paper", [true; 2]),
+        pack("Chalk/chalk", [true; 2]),
+        pack("moon/night", [true, false]),
+        pack("moon/paper", [true; 2]),
+    ];
+    more.packs = Arc::new(packs);
+    d.g.core.done(Done::Files(more));
+    let both = |d: &Desk| Widget::ALL.map(|w| theme(d, w));
+    let one = |name: &str| Some(name.to_string());
+    d.act(Action::UseTheme(None, None, Name::new("CHALK")));
+    assert_eq!(both(&d), [one("chalk/chalk"), one("chalk/chalk")]);
+    d.act(Action::UseTheme(Some(Widget::Fullmap), Some(Name::new("Moon")), Name::new("paper")));
+    assert_eq!(both(&d), [one("chalk/chalk"), one("moon/paper")]);
     assert_eq!(d.g.core.says(), None);
-    d.act(Action::UseSkin(Name::new("chalc")));
-    let says = d.g.core.says().unwrap();
-    assert!(says.contains("\"chalc\"") && says.contains("chalk, paper"), "{says}");
-    assert_eq!((d.own().skin, d.g.core.says()), (None, None));
+    // One that has nothing for the full map leaves that as it is.
+    d.act(Action::UseTheme(None, None, Name::new("night")));
+    assert_eq!(both(&d), [one("moon/night"), one("moon/paper")]);
+    d.act(Action::UseTheme(None, Some(Name::new("remapster")), Name::new("paper")));
+    assert_eq!(both(&d), [None, None], "ours is what there is without a choice");
+    d.g.core.says();
+    // Nothing changes for a name that nobody has, that two have, or that has no theme for this widget.
+    for (widget, name, says) in
+        [(None, "chalc", "\"chalc\""), (None, "paper", "moon/paper"), (Some(Widget::Fullmap), "night", "full map")]
+    {
+        d.act(Action::UseTheme(widget, None, Name::new(name)));
+        let said = d.g.core.says().unwrap_or_default();
+        assert!(said.contains(says), "{name}: {said}");
+        assert_eq!(both(&d), [None, None]);
+    }
+}
+
+#[test]
+fn the_pickers_go_through_all_that_a_widget_can_have() {
+    let mut d = Desk::new(PAPER);
+    let mut more = boxed(files(PAPER));
+    more.packs =
+        Arc::new([pack("remapster/paper", [true; 2]), pack("a/minimap-only", [true, false]), pack("b/two", [true; 2])]);
+    d.g.core.done(Done::Files(more.clone()));
+    d.act(Action::Settings);
+    let mut seen = |does: Action, of: Widget| {
+        (0..3)
+            .map(|_| {
+                d.press(does);
+                // As the tile thread does, which reads it and says what there is now.
+                let mut files = more.clone();
+                files.worn =
+                    PerWidget::new(|w| Worn { of: d.own().themes[w].unwrap_or_default(), ..more.worn[w].clone() });
+                d.g.core.done(Done::Files(files));
+                d.wait();
+                theme(&d, of).unwrap_or_else(|| "ours".into())
+            })
+            .collect::<Vec<_>>()
+    };
+    assert_eq!(
+        seen(Action::NextTheme(Some(Widget::Minimap), true), Widget::Minimap),
+        ["a/minimap-only", "b/two", "ours"]
+    );
+    assert_eq!(seen(Action::NextTheme(Some(Widget::Fullmap), true), Widget::Fullmap), ["b/two", "ours", "b/two"]);
+    assert_eq!(seen(Action::NextTheme(None, false), Widget::Fullmap), ["b/two", "b/two", "ours"]);
+}
+
+/// Akaden's rule: what somebody switched stays that way in all themes, and where the parts are is each theme's own.
+#[test]
+fn another_theme_keeps_what_shows_and_not_where_it_is() {
+    let mut d = Desk::new(PAPER);
+    let on = |d: &mut Desk| {
+        d.act(Action::Edit);
+        let part = |h: &(Hold, Area)| if let Hold::Part(part) = h.0 { Some(part) } else { None };
+        let all: Vec<_> = d.hits.holds.iter().filter_map(part).collect();
+        d.act(Action::Edit);
+        all
+    };
+    assert!(!on(&mut d).contains(&Part::Clock) && on(&mut d).contains(&Part::ZoomIn));
+    d.act(Action::TogglePart(Part::ZoomIn));
+    d.act(Action::Edit);
+    let lock = d.hold(Hold::Part(Part::Lock)).middle;
+    d.drag(lock, MIDDLE);
+    d.act(Action::Edit);
+    d.g.core.done(files(CHALK));
+    d.wait();
+    // It has all of them, and the one that was switched off stays away.
+    let all = on(&mut d);
+    assert!(all.contains(&Part::Clock) && all.contains(&Part::Lock) && !all.contains(&Part::ZoomIn), "{all:?}");
+    let moved = &d.own().buttons;
+    assert!(moved.len() == 1 && moved[&Choice::default()].at[Part::Lock as usize].is_some(), "{moved:?}");
 }
 
 /// 10,000 sequences of both buttons, moves and the wheel, while everything opens, closes, moves and zones: the game never gets
@@ -400,7 +493,7 @@ fn the_game_never_gets_half_a_click() {
         seed ^= seed << 17;
         (seed >> 20) as usize % below
     };
-    let looks = [SKIN.replace("show = false", "show = true"), CHALK.to_string()];
+    let looks = [PAPER.replace("show = false", "show = true"), CHALK.to_string()];
     let (mut presses, mut edits, mut panels) = (0, 0, 0);
     for look in looks {
         let mut d = Desk::new(&look);
@@ -523,7 +616,7 @@ fn the_minimaps_layers_have_a_menu_of_their_own() {
 /// What the core wants is what the tile thread gets, also of the settings.
 #[test]
 fn a_change_is_handed_on_once() {
-    let mut d = Desk::new(SKIN);
+    let mut d = Desk::new(PAPER);
     d.g.core.act(Action::ToggleLock);
     d.g.core.frame(d.g.clock, SCREEN, &d.now, &mut d.g.list);
     let wanted: Wanted = d.g.core.wanted().unwrap();

@@ -1,13 +1,15 @@
 //! The tile thread's work: reads the map pack and draws tiles, icons and text.
 #![forbid(unsafe_code)]
 use files::Files;
+use look::Look;
 use paper::Paper;
 use pins::PinFile;
-use resvg::usvg::Tree;
+use resvg::usvg::{FontdbResolver, Tree};
 use rm_core::{
     draw::Pixels,
     pack::Index,
-    work::{Done, LEVELS, MapId, PAPER_PARTS, PaperRequest, TILE, TILE_MAP, TileKey, Wanted},
+    widget::{PerWidget, Widget},
+    work::{ArtRequest, Done, LEVELS, MapId, PAPER_PARTS, PaperRequest, TILE, TILE_MAP, TileKey, Wanted},
 };
 use std::{
     collections::{BTreeMap, BTreeSet, VecDeque},
@@ -19,11 +21,16 @@ use std::{
 
 mod art;
 mod files;
+mod font;
+mod look;
 mod marker;
 mod pack;
+mod package;
 mod paper;
 mod pins;
 mod svg;
+mod themes;
+pub mod zip;
 
 /// Free memory that must be there before a piece of work, in one block. Rust ends the program when memory runs out, so this
 /// has to be asked before. Drawing a tile takes a few MB.
@@ -33,9 +40,9 @@ const SPARE_MEMORY: usize = 32 << 20;
 pub struct Folders {
     /// The map pack.
     pub maps: PathBuf,
-    /// Our `data` folder, with the skins and the layouts.
-    pub data: PathBuf,
-    /// The players' settings. An update never touches this one.
+    /// The theme packages of the players. An update never touches this one, nor the next.
+    pub themes: PathBuf,
+    /// The players' settings.
     pub settings: PathBuf,
 }
 
@@ -48,7 +55,9 @@ pub struct Worker {
     out: VecDeque<Done>,
     index: Option<Arc<Index>>,
     /// The version of the art that was drawn last.
-    art: u32,
+    art: PerWidget<u32>,
+    /// The maps have a look of their own, which no theme changes.
+    fonts: FontdbResolver,
     /// The same for the names.
     labels: u32,
     /// And for the pins.
@@ -71,13 +80,14 @@ pub struct Worker {
 impl Worker {
     pub fn new(folders: Folders) -> Self {
         Self {
-            files: Files::new(folders.data.clone(), folders.settings.clone()),
+            files: Files::new(folders.themes.clone(), folders.settings.clone()),
             pins: PinFile::new(folders.settings.clone()),
             folders,
             missing: BTreeSet::new(),
             out: VecDeque::new(),
             index: None,
-            art: 0,
+            art: PerWidget::default(),
+            fonts: look::compose(Widget::Fullmap, None).1.fonts,
             labels: 0,
             pin_art: 0,
             data: None,
@@ -96,6 +106,12 @@ impl Worker {
         if Vec::<u8>::new().try_reserve_exact(SPARE_MEMORY).is_err() {
             return self.step_short(wanted);
         }
+        // A file of a new theme and a tile in turn, so that the map goes on meanwhile.
+        let worked = self.files.themes.step();
+        self.other_step(wanted, spare).or_else(|| worked.then_some(Done::More))
+    }
+
+    fn other_step(&mut self, wanted: &Wanted, spare: &mut dyn FnMut() -> Vec<u8>) -> Option<Done> {
         if let Some(done) = self.out.pop_front().or_else(|| self.files.step(wanted)) {
             return Some(done);
         }
@@ -107,14 +123,19 @@ impl Worker {
         if let Some(done) = self.pins.step(&wanted.pins, &index.names) {
             return Some(done);
         }
-        if wanted.art.version != self.art {
-            self.art = wanted.art.version;
-            return Some(self.drawn(art::draw(&wanted.art, &self.files.icons, &self.files.fonts)));
+        let mut widgets = Widget::ALL;
+        widgets.sort_by_key(|widget| *widget != wanted.front);
+        for widget in widgets {
+            let art = &wanted.art[widget];
+            if art.version != self.art[widget] {
+                self.art[widget] = art.version;
+                return Some(self.drawn(art, art::draw));
+            }
         }
         // Small, and somebody who chooses a symbol waits for it.
         if wanted.pin_art.version != self.pin_art {
             self.pin_art = wanted.pin_art.version;
-            return Some(self.drawn(art::pins(&wanted.pin_art, &self.files.icons, &self.files.fonts)));
+            return Some(self.drawn(&wanted.pin_art, art::pins));
         }
         // A small file, and the names cannot be asked for without it.
         if wanted.data != self.data {
@@ -157,7 +178,7 @@ impl Worker {
         if wanted.labels.version != self.labels && coarse_is_there {
             self.labels = wanted.labels.version;
             if self.labels != 0 {
-                return Some(self.drawn(art::labels(&wanted.labels, &self.files.icons, &self.files.fonts)));
+                return Some(self.drawn(&wanted.labels, art::labels));
             }
         }
         let key = *next?;
@@ -205,11 +226,14 @@ impl Worker {
         self.pins.look_every(every);
     }
 
-    /// Tells once about each picture that is not there.
-    fn drawn(&mut self, (done, missing): (Done, Vec<String>)) -> Done {
+    /// Draws with the theme of the widget that it is for, and tells once about each picture that is not there.
+    fn drawn(&mut self, art: &ArtRequest, draw: fn(&ArtRequest, &Look) -> (Done, Vec<String>)) -> Done {
+        let (done, missing) = draw(art, self.files.look_of(art.widget));
         for name in missing {
             if self.missing.insert(name.clone()) {
-                self.out.push_back(Done::Say(format!("The skin needs a picture {name} in its folder icons.")));
+                let of = art.widget.called();
+                self.out
+                    .push_back(Done::Say(format!("The theme of the {of} needs a picture {name} in its folder icons.")));
             }
         }
         done
@@ -222,7 +246,7 @@ impl Worker {
             // First, so that two maps are never in memory together.
             self.map = None;
             let read = guarded(|| {
-                let tree = svg::parse(&pack::svg(&self.folders.maps, file)?, "", &self.files.fonts)?;
+                let tree = svg::parse(&pack::svg(&self.folders.maps, file)?, "", &self.fonts)?;
                 if tree.size().width() != tree.size().height() {
                     return Err("not square".into());
                 }

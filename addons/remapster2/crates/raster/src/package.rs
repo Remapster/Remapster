@@ -1,0 +1,314 @@
+//! A theme package as it lies in the folder `themes`: a zip, or a folder with the same in it.
+//!
+//! Only files that a theme can have are looked at. Whatever else is there is not there for us.
+use crate::{
+    files::{Stamp, stamp},
+    zip::{self, FILES, Zip, room},
+};
+use rm_core::{
+    package::{self, About},
+    read::Mistake,
+    settings::folder,
+    state::Name,
+    widget::{FOLDERS, PerWidget, Widget},
+};
+use std::{
+    collections::BTreeMap,
+    fs,
+    hash::{DefaultHasher, Hash, Hasher},
+    io::{self, Read},
+    path::{Path, PathBuf},
+};
+
+/// The packs of a package.
+const PACKS: usize = 16;
+const ABOUT: usize = 4 << 10;
+/// Any other text, which nobody writes by hand when it is longer.
+pub const TEXT: usize = 256 << 10;
+/// From an outer folder to a picture of a widget.
+const DEEP: usize = 5;
+
+/// What the file of a theme is, by its place and its ending.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Kind {
+    Theme,
+    Svg,
+    Png,
+    Font,
+}
+
+/// The kind of a file that belongs to a pack. `key`: its name in small letters, such as moon/minimap/icons/gear.svg.
+pub fn kind(key: &str) -> Option<Kind> {
+    let mut parts: Vec<_> = key.split('/').skip(1).collect();
+    if parts.first().is_some_and(|part| FOLDERS.contains(part)) {
+        parts.remove(0);
+    }
+    let ending = key.rsplit('.').next().unwrap_or_default();
+    match parts[..] {
+        ["theme.toml"] => Some(Kind::Theme),
+        ["icons", _] if ending == "svg" => Some(Kind::Svg),
+        ["icons", _] if ending == "png" => Some(Kind::Png),
+        ["fonts", _] if ["ttf", "otf", "ttc"].contains(&ending) => Some(Kind::Font),
+        _ => None,
+    }
+}
+
+/// Why something cannot be used. `later`: maybe it can in a moment, as another program holds it now.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Trouble {
+    pub says: String,
+    pub later: bool,
+}
+
+impl From<String> for Trouble {
+    fn from(says: String) -> Self {
+        Self { says, later: false }
+    }
+}
+
+impl From<io::Error> for Trouble {
+    fn from(e: io::Error) -> Self {
+        Self { says: format!("The map cannot read this file: {e}."), later: true }
+    }
+}
+
+pub struct Item {
+    /// As it is written, with an outer folder.
+    pub name: String,
+    pub stamp: Stamp,
+    /// Its place in the list of the zip.
+    n: usize,
+}
+
+/// A package whose files can be read.
+pub struct Open {
+    pub path: PathBuf,
+    zip: Option<Zip>,
+    /// By their names in small letters, without an outer folder.
+    pub files: BTreeMap<String, Item>,
+}
+
+impl Open {
+    pub fn new(path: &Path, is_zip: bool) -> Result<Self, Trouble> {
+        let mut all = Vec::new();
+        let zip = if is_zip {
+            let before = stamp(path).ok_or_else(|| io::Error::from(io::ErrorKind::NotFound))?;
+            if before.size > zip::ZIP as u64 {
+                return Err(format!("This zip has more than {} MB.", zip::ZIP >> 20).into());
+            }
+            let mut data = room(before.size as usize)?;
+            fs::File::open(path)?.take(before.size).read_to_end(&mut data)?;
+            if stamp(path) != Some(before) {
+                return Err(Trouble { says: "Another program is writing this file.".into(), later: true });
+            }
+            let zip = Zip::open(data).map_err(|why| format!("The map cannot use this zip: {why}."))?;
+            all.extend(zip.files.iter().enumerate().map(|(n, file)| (file.name.clone(), before, n)));
+            Some(zip)
+        } else {
+            let mut seen = 0;
+            walk(path, "", 1, &mut seen, &mut all);
+            if seen > 4 * FILES || all.len() > FILES {
+                return Err(format!("There are more than {FILES} files in this folder.").into());
+            }
+            None
+        };
+        all.retain(|(name, ..)| counts(name));
+        // Windows puts everything into one more folder when it unpacks, and some programs when they pack.
+        let is_top = |name: &str| name.eq_ignore_ascii_case("package.toml");
+        if !all.iter().any(|(name, ..)| is_top(name)) {
+            let outer: Vec<_> =
+                all.iter().filter_map(|(name, ..)| name.split_once('/').filter(|(_, rest)| is_top(rest))).collect();
+            let [(outer, _)] = outer[..] else {
+                return Err("There is no package.toml in it, so it is no theme package.".to_string().into());
+            };
+            let outer = format!("{outer}/");
+            all.retain(|(name, ..)| name.starts_with(&outer));
+            let files =
+                all.into_iter().map(|(name, stamp, n)| (name[outer.len()..].to_lowercase(), Item { name, stamp, n }));
+            return Ok(Self { path: path.into(), zip, files: files.collect() });
+        }
+        let files = all.into_iter().map(|(name, stamp, n)| (name.to_lowercase(), Item { name, stamp, n }));
+        Ok(Self { path: path.into(), zip, files: files.collect() })
+    }
+
+    /// Where somebody finds a file, for chat. In a zip that is no path for a program.
+    pub fn shown(&self, key: &str) -> PathBuf {
+        self.files.get(key).map_or_else(|| self.path.join(key), |item| self.path.join(&item.name))
+    }
+
+    pub fn read(&self, key: &str, most: usize) -> Result<Vec<u8>, Trouble> {
+        let item = self.files.get(key).ok_or_else(|| io::Error::from(io::ErrorKind::NotFound))?;
+        let large = || Trouble::from(format!("This file has more than {} KB.", most >> 10));
+        let Some(zip) = &self.zip else {
+            let path = self.path.join(&item.name);
+            let mut data = room(fs::metadata(&path)?.len().min(most as u64 + 1) as usize)?;
+            fs::File::open(&path)?.take(most as u64 + 1).read_to_end(&mut data)?;
+            return if data.len() > most { Err(large()) } else { Ok(data) };
+        };
+        let file = &zip.files[item.n];
+        if file.size > most {
+            return Err(large());
+        }
+        Ok(zip.read(file).map_err(|why| format!("The map cannot unpack this file: {why}."))?)
+    }
+
+    /// Another number when any file of it changed.
+    pub fn mark(&self) -> u64 {
+        let mut hash = DefaultHasher::new();
+        self.files.iter().for_each(|(key, item)| (key, item.stamp).hash(&mut hash));
+        hash.finish()
+    }
+}
+
+/// Whether a file is one of those that a package can have.
+fn counts(name: &str) -> bool {
+    let ending = name.rsplit('/').next().and_then(|file| file.rsplit_once('.')).map_or("", |(_, ending)| ending);
+    let known = ["toml", "txt", "md", "svg", "png", "ttf", "otf", "ttc"].iter().any(|e| ending.eq_ignore_ascii_case(e));
+    known && !name.split('/').any(is_hidden)
+}
+
+/// What programs leave behind, above all those of macOS.
+fn is_hidden(part: &str) -> bool {
+    part.starts_with('.') || part == "__MACOSX"
+}
+
+/// The files of a folder and of those in it. A link leads elsewhere, so it is none.
+fn walk(folder: &Path, inside: &str, deep: usize, seen: &mut usize, to: &mut Vec<(String, Stamp, usize)>) {
+    for entry in fs::read_dir(folder).into_iter().flatten().flatten() {
+        *seen += 1;
+        if *seen > 4 * FILES {
+            return;
+        }
+        let (Ok(about), Ok(name)) = (entry.metadata(), entry.file_name().into_string()) else { continue };
+        let whole = format!("{inside}{name}");
+        if is_hidden(&name) || about.is_symlink() {
+        } else if about.is_dir() && deep < DEEP {
+            walk(&entry.path(), &format!("{whole}/"), deep + 1, seen, to);
+        } else if about.is_file() && counts(&name) {
+            to.push((whole, Stamp { time: about.modified().ok(), size: about.len() }, 0));
+        }
+    }
+}
+
+/// What a package has, without the contents of its themes.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Package {
+    pub about: About,
+    /// Those that can be chosen, in the order of their names.
+    pub packs: Vec<Pack>,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct Pack {
+    pub name: Name,
+    /// The names of its folder and of that of its base, in small letters.
+    pub key: String,
+    pub base: Option<String>,
+    /// The widgets that it has, itself or through its base.
+    pub has: PerWidget<bool>,
+}
+
+/// What is wrong with a file or a folder: where somebody finds it.
+pub type Wrong = (PathBuf, Mistake);
+
+impl Package {
+    /// Also what is wrong with packs that cannot be chosen for that.
+    pub fn new(open: &Open) -> Result<(Self, Vec<Wrong>), Vec<Wrong>> {
+        let one = |key: &str, mistake: Mistake| vec![(open.shown(key), mistake)];
+        let at = |key: &str, says: String| one(key, Mistake { line: 0, says });
+        let text = |key: &str, most: usize| -> Result<String, Vec<Wrong>> {
+            let bytes = open.read(key, most).map_err(|trouble| at(key, trouble.says))?;
+            Ok(String::from_utf8_lossy(&bytes).into_owned())
+        };
+        let about = package::about(&text("package.toml", ABOUT)?).map_err(|mistake| one("package.toml", mistake))?;
+
+        // The folders in which a theme could be, by their names in small letters.
+        let mut folders: BTreeMap<&str, &str> = BTreeMap::new();
+        for (key, item) in open.files.iter().filter(|(key, _)| kind(key).is_some()) {
+            let (key, inside) = (key.split('/').next().unwrap_or_default(), item.name.split('/'));
+            let written = inside.into_iter().find(|part| part.to_lowercase() == key).unwrap_or(key);
+            folders.insert(key, written);
+        }
+        let mut wrong = Vec::new();
+        if folders.len() > PACKS {
+            return Err(at("", format!("There are more than {PACKS} theme packs in it.")));
+        }
+        if open.files.contains_key("theme.toml") {
+            wrong.extend(at(
+                "theme.toml",
+                "This file belongs into the folder of a pack, one folder further down.".into(),
+            ));
+        }
+        let own = |key: &str| -> [bool; 3] {
+            FOLDERS.map(|widget| {
+                let start = format!("{key}/{widget}/");
+                open.files.keys().any(|file| file.starts_with(&start) && kind(file).is_some())
+            })
+        };
+        let mut found = Vec::new();
+        for (key, written) in &folders {
+            if FOLDERS.contains(key) {
+                let says = format!(
+                    "A folder with the name \"{key}\" belongs into the folder of a pack. No pack can have that name."
+                );
+                wrong.extend(at(key, says));
+                continue;
+            }
+            let Some(name) = folder(written) else {
+                let says = "This pack needs another name, with at most 24 of these: a-z, A-Z, 0-9, - and _.";
+                wrong.extend(at(key, says.into()));
+                continue;
+            };
+            let theme = format!("{key}/theme.toml");
+            let base = if open.files.contains_key(&theme) {
+                match text(&theme, TEXT).and_then(|text| package::base(&text).map_err(|m| one(&theme, m))) {
+                    Ok(base) => base,
+                    Err(mistakes) => {
+                        wrong.extend(mistakes);
+                        continue;
+                    }
+                }
+            } else {
+                None
+            };
+            found.push((name, key.to_string(), base.map(|b| b.text().to_lowercase()), theme));
+        }
+        let mut packs = Vec::new();
+        for (name, key, base, theme) in &found {
+            let below = base.as_ref().map(|base| found.iter().find(|one| one.1 == *base));
+            let says = match below {
+                Some(None) => Some(format!(
+                    "\"base\" is \"{}\", and this package has no such pack. So nobody can choose this one.",
+                    base.as_deref().unwrap_or_default()
+                )),
+                Some(Some((other, _, Some(_), _))) => Some(format!(
+                    "\"base\" is \"{}\", which has a base itself. A pack can only go on from one that has none.",
+                    other.text()
+                )),
+                _ => None,
+            };
+            if let Some(says) = says {
+                let line = open.read(theme, TEXT).map_or(1, |text| {
+                    let text = String::from_utf8_lossy(&text).into_owned();
+                    1 + text.lines().position(|l| l.trim_start().starts_with("base")).unwrap_or(0)
+                });
+                wrong.extend(one(theme, Mistake { line, says }));
+                continue;
+            }
+            let (mine, theirs) = (own(key), base.as_deref().map_or([false; 3], own));
+            let all: [bool; 3] = std::array::from_fn(|n| mine[n] || theirs[n]);
+            if all == [false; 3] {
+                let says = "This pack has no folder minimap or fullmap with a theme.toml or pictures in it, so nobody can choose it.";
+                wrong.extend(at(key, says.into()));
+            }
+            let has = PerWidget::new(|w: Widget| FOLDERS.iter().zip(all).any(|(name, has)| *name == w.name() && has));
+            if has.iter().any(|(_, has)| *has) {
+                packs.push(Pack { name: *name, key: key.clone(), base: base.clone(), has });
+            }
+        }
+        if found.is_empty() && wrong.is_empty() {
+            return Err(at("", "There is no theme pack in it: a folder with a theme.toml.".into()));
+        }
+        Ok((Self { about, packs }, wrong))
+    }
+}

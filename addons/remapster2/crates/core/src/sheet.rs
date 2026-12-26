@@ -1,12 +1,16 @@
-//! The sheet of small pictures that every map view uses: what is on it, and how to draw from it. Nothing on it changes with the
-//! map. What does is in `names`.
+//! The sheet of small pictures that each widget has: what is on it, and how to draw from it. Nothing on it changes with the map.
+//! What does is in `names`.
+//!
+//! A picture has the same number on all sheets. What a widget has no use for is not drawn for it, and its place is empty.
 use crate::{
     draw::{Argb, DrawList, Rect, Tex, WHITE},
     layout::even,
     paint::{Paint, quad},
-    skin::{Skin, Tint, Word},
     state::{Cell, Layer, Time, Weather},
+    theme::{Theme, Tint},
     view::View,
+    widget::Widget,
+    words::{Word, Words},
     work::{Art, Place},
 };
 use std::{f32::consts::TAU, ops::RangeInclusive};
@@ -115,8 +119,9 @@ pub enum Icon {
     RowLock,
     RowSettings,
     RowClose,
-    RowSkin,
-    RowLayout,
+    RowTheme,
+    RowMinimap,
+    RowFullmap,
     RowShape,
     RowSize,
     RowOver,
@@ -136,102 +141,108 @@ pub enum Icon {
 }
 
 /// On a screen 1080 high.
-type Size = fn(&Skin) -> f32;
+type Size = fn(&Theme) -> f32;
+
+/// Who has a use for a picture.
+const M: &[Widget] = &[Widget::Minimap];
+const F: &[Widget] = &[Widget::Fullmap];
+const ALL: &[Widget] = &Widget::ALL;
 
 impl Icon {
-    /// The file and the size.
-    const ALL: [(Self, &str, Size); 91] = [
-        (Self::ZoomIn, "zoom-in", |s| s.sizes.buttons),
-        (Self::ZoomOut, "zoom-out", |s| s.sizes.buttons),
-        (Self::Lock, "lock", |s| s.sizes.buttons),
-        (Self::Unlocked, "unlocked", |s| s.sizes.buttons),
-        (Self::Expand, "expand", |s| s.sizes.buttons),
-        (Self::Settings, "settings", |s| s.sizes.buttons),
-        (Self::Layers, "layers", |s| s.sizes.buttons),
-        (Self::Arrow, "arrow", |s| s.sizes.arrow),
-        (Self::North, "north", |s| s.sizes.north),
-        (Self::NorthPoint, "north-point", |s| s.sizes.north),
-        (Self::Pill, "pill", |s| s.text.size.position * s.sizes.pill),
-        (Self::Outline, "outline", |_| 32.0),
-        (Self::Handle, "handle", |s| s.sizes.handles),
-        (Self::Panel, "panel", |s| s.window.panel),
-        (Self::Shade, "shade", |s| s.window.shade),
-        (Self::Tip, "tip", |s| s.window.tip),
-        (Self::Bar, "disc", |s| s.window.bar),
-        (Self::Disc, "disc", |s| s.window.disc),
-        (Self::Ring, "ring", |s| s.window.disc),
-        (Self::Chosen, "chosen", |s| s.window.tool),
-        (Self::Floor, "floor", |s| s.window.tool),
-        (Self::Back, "back", |s| s.window.icons),
-        (Self::Pin, "pin", |s| s.window.icons),
-        (Self::Close, "close", |s| s.window.icons),
-        (Self::Centre, "centre", |s| s.window.centre),
-        (Self::Minus, "minus", |s| s.window.steps),
-        (Self::Plus, "plus", |s| s.window.steps),
-        (Self::Knob, "knob", |s| s.window.knob),
-        (Self::Here, "arrow", |s| s.window.here),
-        (Self::Dot, "dot", |_| 0.0),
-        (Self::Travel, "layer-travel", |s| s.window.icons),
-        (Self::Shops, "layer-shops", |s| s.window.icons),
-        (Self::Npcs, "layer-npcs", |s| s.window.icons),
-        (Self::Monsters, "layer-monsters", |s| s.window.icons),
-        (Self::Players, "layer-players", |s| s.window.icons),
-        (Self::Party, "layer-party", |s| s.window.icons),
-        (Self::Pins, "layer-pins", |s| s.window.icons),
-        (Self::Npc, "dot-npc", |s| s.sizes.dots),
-        (Self::Monster, "dot-monster", |s| s.sizes.dots),
-        (Self::Player, "dot-player", |s| s.sizes.dots),
-        (Self::Ally, "dot-alliance", |s| s.sizes.dots * s.sizes.party),
-        (Self::Member, "dot-party", |s| s.sizes.dots * s.sizes.party),
-        (Self::Above, "above", |s| s.sizes.dots * s.sizes.floors),
-        (Self::Below, "below", |s| s.sizes.dots * s.sizes.floors),
-        (Self::Target, "target", |s| s.sizes.dots * s.sizes.around),
-        (Self::Watched, "watched", |s| s.sizes.dots * s.sizes.around),
-        (Self::Edge, "edge", |s| s.sizes.dots * s.sizes.edge),
-        (Self::EdgeTarget, "edge-target", |s| s.sizes.dots * s.sizes.edge),
-        (Self::FoundNpc, "found-npc", |s| s.sizes.dots),
-        (Self::FoundMonster, "found-monster", |s| s.sizes.dots),
-        (Self::Tracked, "tracked", |s| s.sizes.dots * s.sizes.around),
-        (Self::EdgeTracked, "edge-tracked", |s| s.sizes.dots * s.sizes.edge),
-        (Self::Scan, "scan", |s| s.window.centre),
-        (Self::Menu, "menu", |s| s.menu.corners),
-        (Self::MenuRow, "menu-row", |s| s.menu.row_corners),
-        (Self::Check, "check", |s| s.menu.icons),
-        (Self::RowCentre, "centre-here", |s| s.menu.icons),
-        (Self::RowCopy, "copy", |s| s.menu.icons),
-        (Self::RowOpen, "open-map", |s| s.menu.icons),
-        (Self::RowDetails, "details", |s| s.menu.icons),
-        (Self::RowHide, "eye-closed", |s| s.menu.icons),
-        (Self::RowWatch, "eye", |s| s.menu.icons),
-        (Self::RowTravel, "layer-travel", |s| s.menu.icons),
-        (Self::RowShops, "layer-shops", |s| s.menu.icons),
-        (Self::RowNpcs, "layer-npcs", |s| s.menu.icons),
-        (Self::RowMonsters, "layer-monsters", |s| s.menu.icons),
-        (Self::RowPlayers, "layer-players", |s| s.menu.icons),
-        (Self::RowParty, "layer-party", |s| s.menu.icons),
-        (Self::RowPins, "layer-pins", |s| s.menu.icons),
-        (Self::RowRotate, "rotate", |s| s.menu.icons),
-        (Self::RowLock, "padlock", |s| s.menu.icons),
-        (Self::RowSettings, "gear", |s| s.menu.icons),
-        (Self::RowClose, "close", |s| s.menu.icons),
-        (Self::RowSkin, "skin", |s| s.menu.icons),
-        (Self::RowLayout, "layout", |s| s.menu.icons),
-        (Self::RowShape, "shape", |s| s.menu.icons),
-        (Self::RowSize, "size", |s| s.menu.icons),
-        (Self::RowOver, "over", |s| s.menu.icons),
-        (Self::RowFade, "fade", |s| s.menu.icons),
-        (Self::RowPaper, "paper", |s| s.menu.icons),
-        (Self::RowTracked, "track", |s| s.menu.icons),
-        (Self::RowEdit, "edit", |s| s.menu.icons),
-        (Self::RowShare, "save-all", |s| s.menu.icons),
-        (Self::RowReset, "reset", |s| s.menu.icons),
-        (Self::RowAddPin, "add-pin", |s| s.menu.icons),
-        (Self::RowEditPin, "edit-pin", |s| s.menu.icons),
-        (Self::RowDeletePin, "delete-pin", |s| s.menu.icons),
-        (Self::Left, "left", |s| s.menu.icons),
-        (Self::Right, "right", |s| s.menu.icons),
-        (Self::SwitchOn, "switch-on", |s| s.menu.icons),
-        (Self::SwitchOff, "switch-off", |s| s.menu.icons),
+    /// The file, the size and who needs it.
+    const ALL: [(Self, &str, Size, &[Widget]); 92] = [
+        (Self::ZoomIn, "zoom-in", |s| s.sizes.buttons, M),
+        (Self::ZoomOut, "zoom-out", |s| s.sizes.buttons, M),
+        (Self::Lock, "lock", |s| s.sizes.buttons, M),
+        (Self::Unlocked, "unlocked", |s| s.sizes.buttons, M),
+        (Self::Expand, "expand", |s| s.sizes.buttons, M),
+        (Self::Settings, "settings", |s| s.sizes.buttons, M),
+        (Self::Layers, "layers", |s| s.sizes.buttons, M),
+        (Self::Arrow, "arrow", |s| s.sizes.arrow, ALL),
+        (Self::North, "north", |s| s.sizes.north, M),
+        (Self::NorthPoint, "north-point", |s| s.sizes.north, M),
+        (Self::Pill, "pill", |s| s.text.size.position * s.sizes.pill, M),
+        (Self::Outline, "outline", |_| 32.0, F),
+        (Self::Handle, "handle", |s| s.sizes.handles, F),
+        (Self::Panel, "panel", |s| s.window.panel, F),
+        (Self::Shade, "shade", |s| s.window.shade, F),
+        (Self::Tip, "tip", |s| s.window.tip, ALL),
+        (Self::Bar, "disc", |s| s.window.bar, F),
+        (Self::Disc, "disc", |s| s.window.disc, F),
+        (Self::Ring, "ring", |s| s.window.disc, F),
+        (Self::Chosen, "chosen", |s| s.window.tool, F),
+        (Self::Floor, "floor", |s| s.window.tool, F),
+        (Self::Back, "back", |s| s.window.icons, F),
+        (Self::Pin, "pin", |s| s.window.icons, F),
+        (Self::Close, "close", |s| s.window.icons, F),
+        (Self::Centre, "centre", |s| s.window.centre, F),
+        (Self::Minus, "minus", |s| s.window.steps, F),
+        (Self::Plus, "plus", |s| s.window.steps, F),
+        (Self::Knob, "knob", |s| s.window.knob, F),
+        (Self::Here, "arrow", |s| s.window.here, F),
+        (Self::Dot, "dot", |_| 0.0, ALL),
+        (Self::Travel, "layer-travel", |s| s.window.icons, F),
+        (Self::Shops, "layer-shops", |s| s.window.icons, F),
+        (Self::Npcs, "layer-npcs", |s| s.window.icons, F),
+        (Self::Monsters, "layer-monsters", |s| s.window.icons, F),
+        (Self::Players, "layer-players", |s| s.window.icons, F),
+        (Self::Party, "layer-party", |s| s.window.icons, F),
+        (Self::Pins, "layer-pins", |s| s.window.icons, F),
+        (Self::Npc, "dot-npc", |s| s.sizes.dots, ALL),
+        (Self::Monster, "dot-monster", |s| s.sizes.dots, ALL),
+        (Self::Player, "dot-player", |s| s.sizes.dots, ALL),
+        (Self::Ally, "dot-alliance", |s| s.sizes.dots * s.sizes.party, ALL),
+        (Self::Member, "dot-party", |s| s.sizes.dots * s.sizes.party, ALL),
+        (Self::Above, "above", |s| s.sizes.dots * s.sizes.floors, ALL),
+        (Self::Below, "below", |s| s.sizes.dots * s.sizes.floors, ALL),
+        (Self::Target, "target", |s| s.sizes.dots * s.sizes.around, ALL),
+        (Self::Watched, "watched", |s| s.sizes.dots * s.sizes.around, ALL),
+        (Self::Edge, "edge", |s| s.sizes.dots * s.sizes.edge, M),
+        (Self::EdgeTarget, "edge-target", |s| s.sizes.dots * s.sizes.edge, M),
+        (Self::FoundNpc, "found-npc", |s| s.sizes.dots, ALL),
+        (Self::FoundMonster, "found-monster", |s| s.sizes.dots, ALL),
+        (Self::Tracked, "tracked", |s| s.sizes.dots * s.sizes.around, ALL),
+        (Self::EdgeTracked, "edge-tracked", |s| s.sizes.dots * s.sizes.edge, M),
+        (Self::Scan, "scan", |s| s.window.centre, F),
+        (Self::Menu, "menu", |s| s.menu.corners, ALL),
+        (Self::MenuRow, "menu-row", |s| s.menu.row_corners, ALL),
+        (Self::Check, "check", |s| s.menu.icons, ALL),
+        (Self::RowCentre, "centre-here", |s| s.menu.icons, F),
+        (Self::RowCopy, "copy", |s| s.menu.icons, F),
+        (Self::RowOpen, "open-map", |s| s.menu.icons, F),
+        (Self::RowDetails, "details", |s| s.menu.icons, F),
+        (Self::RowHide, "eye-closed", |s| s.menu.icons, F),
+        (Self::RowWatch, "eye", |s| s.menu.icons, F),
+        (Self::RowTravel, "layer-travel", |s| s.menu.icons, ALL),
+        (Self::RowShops, "layer-shops", |s| s.menu.icons, ALL),
+        (Self::RowNpcs, "layer-npcs", |s| s.menu.icons, ALL),
+        (Self::RowMonsters, "layer-monsters", |s| s.menu.icons, ALL),
+        (Self::RowPlayers, "layer-players", |s| s.menu.icons, ALL),
+        (Self::RowParty, "layer-party", |s| s.menu.icons, ALL),
+        (Self::RowPins, "layer-pins", |s| s.menu.icons, ALL),
+        (Self::RowRotate, "rotate", |s| s.menu.icons, F),
+        (Self::RowLock, "padlock", |s| s.menu.icons, F),
+        (Self::RowSettings, "gear", |s| s.menu.icons, F),
+        (Self::RowClose, "close", |s| s.menu.icons, F),
+        (Self::RowTheme, "theme", |s| s.menu.icons, F),
+        (Self::RowMinimap, "minimap", |s| s.menu.icons, F),
+        (Self::RowFullmap, "fullmap", |s| s.menu.icons, F),
+        (Self::RowShape, "shape", |s| s.menu.icons, F),
+        (Self::RowSize, "size", |s| s.menu.icons, F),
+        (Self::RowOver, "over", |s| s.menu.icons, F),
+        (Self::RowFade, "fade", |s| s.menu.icons, F),
+        (Self::RowPaper, "paper", |s| s.menu.icons, F),
+        (Self::RowTracked, "track", |s| s.menu.icons, F),
+        (Self::RowEdit, "edit", |s| s.menu.icons, F),
+        (Self::RowShare, "save-all", |s| s.menu.icons, F),
+        (Self::RowReset, "reset", |s| s.menu.icons, F),
+        (Self::RowAddPin, "add-pin", |s| s.menu.icons, F),
+        (Self::RowEditPin, "edit-pin", |s| s.menu.icons, F),
+        (Self::RowDeletePin, "delete-pin", |s| s.menu.icons, F),
+        (Self::Left, "left", |s| s.menu.icons, F),
+        (Self::Right, "right", |s| s.menu.icons, F),
+        (Self::SwitchOn, "switch-on", |s| s.menu.icons, F),
+        (Self::SwitchOff, "switch-off", |s| s.menu.icons, F),
     ];
 }
 
@@ -306,55 +317,70 @@ pub fn weather_name(weather: Weather) -> Word {
     WEATHERS[weather.number()].1
 }
 
-/// Everything on the sheet. `scale`: pixels per pixel of a screen 1080 high. `marks`: the names of the pictures of the kinds.
-pub fn items(skin: &Skin, scale: f32, marks: &[String]) -> Vec<Art> {
+/// Whether a widget says this in a note, and in a menu or a window.
+fn says(widget: Widget, word: Word) -> [bool; 2] {
+    let is = |from: Word, to: Word| (from as usize..=to as usize).contains(&(word as usize));
+    let layer = is(Word::Travel, Word::Pins);
+    // Of the clock's day and the weather, which only the minimap has.
+    let sky = is(Word::Clear, Word::Gloom) || is(Word::Firesday, Word::Darksday);
+    match widget {
+        Widget::Minimap => [sky || is(Word::ZoomIn, Word::Weather) || word == Word::Settings, layer],
+        Widget::Fullmap => [layer || is(Word::Back, Word::NoMap) || is(Word::Scan, Word::NoScan), !sky],
+    }
+}
+
+/// Everything on the sheet of a widget. `scale`: pixels per pixel of a screen 1080 high. `marks`: the names of the pictures of the
+/// kinds.
+pub fn items(widget: Widget, theme: &Theme, words: &Words, scale: f32, marks: &[String]) -> Vec<Art> {
+    let on_minimap = widget == Widget::Minimap;
+    let only = |needed: bool, art: Art| if needed { art } else { Art::None };
     let px = |size: f32| (even(size * scale) as u32).max(1);
     let icon = |name: &str, size: u32| Art::Icon { name: name.into(), size };
-    let icons =
-        Icon::ALL.iter().map(|(one, name, size)| icon(name, if *one == Icon::Dot { 4 } else { px(size(skin)) }));
-    let sizes = &skin.text.size;
-    let in_pill = px(sizes.position * skin.sizes.in_pill);
+    let icons = Icon::ALL.iter().map(|(one, name, size, needs)| {
+        only(needs.contains(&widget), icon(name, if *one == Icon::Dot { 4 } else { px(size(theme)) }))
+    });
+    let sizes = &theme.text.size;
+    let in_pill = px(sizes.position * theme.sizes.in_pill);
     let numbered = DAYS.iter().chain(&MOONS).map(|name| icon(name, in_pill));
-    let weathers = WEATHERS.iter().map(|(name, _)| icon(name, px(skin.sizes.weather)));
+    let weathers = WEATHERS.iter().map(|(name, _)| icon(name, px(theme.sizes.weather)));
 
-    let (normal, strong) = (skin.style(sizes.weight, Tint::Text), skin.style(sizes.strong, Tint::OnInk));
+    let (normal, strong) = (theme.style(sizes.weight, Tint::Text), theme.style(sizes.strong, Tint::OnInk));
     let text = |text: String, size: f32, style: &String| Art::Text {
         text,
         size: (size * scale).max(1.0),
         style: style.clone(),
     };
-    let position = |t: String| text(t, sizes.position, &strong);
+    let position = |t: String| only(on_minimap, text(t, sizes.position, &strong));
     let columns = (0..Cell::GRID).map(|n| position(format!("({}-", Cell::letter(n as u8))));
     let rows = (0..Cell::GRID).map(|n| position(format!("{})", Cell::number(n as u8))));
     // White, and coloured when they are drawn: their colour goes with the zone, and the sheet stays.
-    let beside = skin.written(sizes.weight, "white");
-    let wide = format!(r#"{beside} transform="scale({} 1)""#, skin.ruler.wide);
-    let heading = |t: String, style: &String| text(t, skin.ruler.letters, style);
+    let beside = theme.written(sizes.weight, "white");
+    let wide = format!(r#"{beside} transform="scale({} 1)""#, theme.ruler.wide);
+    let heading = |t: String, style: &String| only(!on_minimap, text(t, theme.ruler.letters, style));
     let headings = (0..Cell::GRID as u8).map(|n| heading(Cell::letter(n).into(), &wide));
     let headings = headings.chain((0..Cell::GRID as u8).map(|n| heading(Cell::number(n).to_string(), &beside)));
     let clock = "0123456789:".chars().map(|c| position(c.into()));
-    let digits = (0..10).map(|n| text(n.to_string(), sizes.numbers, &normal));
-    let words = |size: f32| {
-        let text = &text;
-        let normal = &normal;
-        Word::ALL.into_iter().map(move |(_, word)| text(skin.word(word).into(), size, normal))
+    let digits = (0..10).map(|n| only(!on_minimap, text(n.to_string(), sizes.numbers, &normal)));
+    let words = |size: f32, menu: bool| {
+        let (text, normal) = (&text, &normal);
+        Word::ALL.into_iter().map(move |(_, word)| {
+            only(says(widget, word)[usize::from(menu)], text(words.get(word).into(), size, normal))
+        })
     };
-    let letters = ASCII.chain(LATIN).map(|c| text(c.to_string(), sizes.menu, &normal));
-    let exits = EXITS.map(|name| icon(name, px(skin.sizes.markers)));
-    let marks = marks.iter().map(|name| marker(name, skin.sizes.markers, scale));
+    let letters = ASCII.chain(LATIN).map(|c| only(!on_minimap, text(c.to_string(), sizes.menu, &normal)));
+    let exits = EXITS.map(|name| icon(name, px(theme.sizes.markers)));
+    let marks = marks.iter().map(|name| marker(name, theme.sizes.markers, scale));
     icons
-        .chain(numbered)
-        .chain(weathers)
+        .chain(numbered.chain(weathers).map(|art| only(on_minimap, art)))
         .chain(columns)
         .chain(rows)
         .chain(headings)
         .chain(clock)
         .chain(digits)
-        .chain(words(sizes.tips))
-        .chain(words(sizes.menu))
+        .chain(words(sizes.tips, false))
+        .chain(words(sizes.menu, true))
         .chain(letters)
-        .chain(exits)
-        .chain(marks)
+        .chain(exits.into_iter().chain(marks).map(|art| only(on_minimap, art)))
         .collect()
 }
 
@@ -366,9 +392,24 @@ pub struct Sheet {
 }
 
 impl Sheet {
-    /// The font of a skin may not have it.
+    /// `items`: what was asked for.
+    pub fn new(tex: Tex, size: [f32; 2], mut places: Vec<Place>, items: &[Art]) -> Self {
+        for (place, _) in places.iter_mut().zip(items).filter(|(_, art)| **art == Art::None) {
+            place.dx = f32::NAN;
+        }
+        Self { tex, size, places }
+    }
+
+    /// Every test that draws finds out here whether `Icon::ALL` and `says` leave out something that is needed.
+    fn place(&self, n: usize) -> Place {
+        let place = self.places[n];
+        debug_assert!(!place.dx.is_nan(), "the sheet {:?} has no picture {n}", self.tex);
+        place
+    }
+
+    /// The font of a theme may not have it.
     fn letter(&self, c: char) -> usize {
-        Some(letter(c)).filter(|n| self.places[*n].advance > 0.0).unwrap_or(letter('?'))
+        Some(letter(c)).filter(|n| self.place(*n).advance > 0.0).unwrap_or(letter('?'))
     }
 }
 
@@ -387,12 +428,12 @@ pub struct Pictures<'a> {
 impl Pictures<'_> {
     /// At the size it has on the sheet. `turn`: clockwise, about its middle.
     pub fn icon(&mut self, icon: Icon, middle: [f32; 2], turn: f32, color: Argb) {
-        self.turned(self.sheet.places[icon as usize], middle, turn, color);
+        self.turned(self.sheet.place(icon as usize), middle, turn, color);
     }
 
     /// How wide it is.
     pub fn size(&self, icon: Icon) -> f32 {
-        self.sheet.places[icon as usize].w as f32
+        self.sheet.place(icon as usize).w as f32
     }
 
     /// Beside something this large: whoever is there is higher up than the player, or farther down.
@@ -432,7 +473,7 @@ impl Pictures<'_> {
     /// Fills `to` with a picture in nine pieces: its corners keep their size, and the row and the column in its middle are
     /// stretched. `hollow` leaves out the piece in the middle.
     pub fn stretch(&mut self, icon: Icon, to: Rect, hollow: bool, color: Argb) {
-        let p = self.sheet.places[icon as usize];
+        let p = self.sheet.place(icon as usize);
         let half = p.w as f32 / 2.0;
         let (corner_w, corner_h) = (half.min(to.w / 2.0), half.min(to.h / 2.0));
         let xs = [to.x, to.x + corner_w, to.x + to.w - corner_w, to.x + to.w];
@@ -448,12 +489,12 @@ impl Pictures<'_> {
     }
 
     pub fn fill(&mut self, to: Rect, color: Argb) {
-        self.put(self.sheet.places[Icon::Dot as usize], [2.0; 4], to.corners(), color);
+        self.put(self.sheet.place(Icon::Dot as usize), [2.0; 4], to.corners(), color);
     }
 
     /// A straight line with its middle at `at`, as smooth as one in a tile. `upright`: at that x, from one y to the other.
     pub fn line(&mut self, at: f32, width: f32, [from, to]: [f32; 2], upright: bool, color: Argb) {
-        let p = self.sheet.places[Icon::Dot as usize];
+        let p = self.sheet.place(Icon::Dot as usize);
         // The picture goes from nothing to white between the middles of its first two pixels. A line thinner than a pixel is
         // a paler one of a pixel.
         let (half, color) = (width.max(1.0) / 2.0, faint(color, width));
@@ -490,7 +531,7 @@ impl Pictures<'_> {
         for n in 0..count as u16 {
             let (a, b, [near, far]) = (n.into(), f32::from(n) + 1.0, [radius - half, radius + half]);
             let corners = [corner(a, near), corner(a, far), corner(b, far), corner(b, near)];
-            self.masked(self.sheet.places[Icon::Dot as usize], [0.5, 2.0, 3.5, 2.0], corners, color, mask);
+            self.masked(self.sheet.place(Icon::Dot as usize), [0.5, 2.0, 3.5, 2.0], corners, color, mask);
         }
     }
 
@@ -500,7 +541,7 @@ impl Pictures<'_> {
         let corner = |n: u16| on_circle(middle, radius, TAU * f32::from(n) / count);
         for n in (0..count as u16).step_by(2) {
             let corners = [middle, corner(n), corner(n + 1), corner(n + 2)];
-            self.masked(self.sheet.places[Icon::Dot as usize], [2.0; 4], corners, color, mask);
+            self.masked(self.sheet.place(Icon::Dot as usize), [2.0; 4], corners, color, mask);
         }
     }
 
@@ -518,7 +559,7 @@ impl Pictures<'_> {
 
     /// Half its width and height. All have the height of the first one, an "A" or a "1", as the "J" may go below the line.
     pub fn heading_half(&self, column: bool, n: usize) -> [f32; 2] {
-        let [this, first] = [n, 0].map(|n| self.sheet.places[heading(column, n)]);
+        let [this, first] = [n, 0].map(|n| self.sheet.place(heading(column, n)));
         [this.advance / 2.0, -first.dy / 2.0]
     }
 
@@ -538,14 +579,14 @@ impl Pictures<'_> {
     /// The day's element and the moon, beside each other.
     pub fn day(&mut self, time: Time, middle: [f32; 2]) {
         for (picture, side) in [(DAY + usize::from(time.day), -0.6), (MOON + usize::from(time.moon), 0.6)] {
-            let p = self.sheet.places[picture];
+            let p = self.sheet.place(picture);
             let x = (middle[0] + side * p.w as f32).round();
             self.turned(p, [x, middle[1]], 0.0, WHITE);
         }
     }
 
     pub fn weather(&mut self, weather: Weather, middle: [f32; 2]) {
-        self.turned(self.sheet.places[WEATHER + weather.number()], middle, 0.0, WHITE);
+        self.turned(self.sheet.place(WEATHER + weather.number()), middle, 0.0, WHITE);
     }
 
     /// For a note.
@@ -554,7 +595,7 @@ impl Pictures<'_> {
     }
 
     pub fn width(&self, word: Word) -> f32 {
-        self.sheet.places[NOTES + word as usize].advance
+        self.sheet.place(NOTES + word as usize).advance
     }
 
     /// In a menu, with the start of its base line at `start`. Returns where it ends.
@@ -563,7 +604,7 @@ impl Pictures<'_> {
     }
 
     pub fn entry_width(&self, word: Word) -> f32 {
-        self.sheet.places[ENTRIES + word as usize].advance
+        self.sheet.place(ENTRIES + word as usize).advance
     }
 
     /// Writes letter by letter, in the size of the menu's text, with the start of the base line at `start`. A letter that is not
@@ -578,17 +619,17 @@ impl Pictures<'_> {
         for n in text.chars().filter_map(find) {
             self.text(n, start, color);
             // Each letter is on whole pixels, but what that takes away does not add up.
-            start[0] += self.sheet.places[n].advance;
+            start[0] += self.sheet.place(n).advance;
         }
     }
 
     pub fn written(&self, text: &str) -> f32 {
-        text.chars().map(|c| self.sheet.places[self.sheet.letter(c)].advance).sum()
+        text.chars().map(|c| self.sheet.place(self.sheet.letter(c)).advance).sum()
     }
 
     /// Texts one after another, their middle at `middle`.
     fn texts(&mut self, texts: &[usize], middle: [f32; 2], size: f32, color: Argb) {
-        let width: f32 = texts.iter().map(|t| self.sheet.places[*t].advance).sum();
+        let width: f32 = texts.iter().map(|t| self.sheet.place(*t).advance).sum();
         // Capitals are about 0.7 of the size high.
         let mut start = [middle[0] - width / 2.0, middle[1] + size * 0.35];
         for t in texts {
@@ -598,7 +639,7 @@ impl Pictures<'_> {
 
     /// A text on whole pixels, with the start of its base line at `start`. Returns the x where the next one goes on.
     pub fn text(&mut self, text: usize, start: [f32; 2], color: Argb) -> f32 {
-        let p = self.sheet.places[text];
+        let p = self.sheet.place(text);
         let ([x, base], w, h) = (start.map(f32::round), p.w as f32, p.h as f32);
         let at = Rect { x: x + p.dx.round(), y: base + p.dy.round(), w, h };
         self.put(p, [0.0, 0.0, w, h], at.corners(), color);
@@ -667,7 +708,7 @@ mod tests {
             }
         }
 
-        let sheet = |places: Vec<Place>| Sheet { tex: Tex::Sheet, size: [64.0; 2], places };
+        let sheet = |places: Vec<Place>| Sheet { tex: Tex::Sheet(Widget::Minimap), size: [64.0; 2], places };
         let mut places = vec![place(0, 0); MARKS];
         places.extend([place(20, 20), place(20, 20), place(33, 43), place(0, 0)]);
         let sheet = sheet(places);
@@ -693,11 +734,14 @@ mod tests {
         for (n, (icon, ..)) in Icon::ALL.iter().enumerate() {
             assert_eq!(*icon as usize, n);
         }
-        let skin = Skin::paper();
-        let items = items(&skin, 1.0, &[]);
-        let text = |n: usize| match &items[n] {
-            Art::Text { text, .. } | Art::Icon { name: text, .. } | Art::Marker { name: text, .. } => text.as_str(),
-            Art::Pin { .. } => unreachable!(),
+        let words = Words::ours();
+        let [minimap, fullmap] = Widget::ALL.map(|w| items(w, &Theme::ours(w), &words, 1.0, &[]));
+        // Of the minimap, and what that has no use for of the full map.
+        let text = |n: usize| match [&minimap[n], &fullmap[n]].into_iter().find(|art| **art != Art::None) {
+            Some(Art::Text { text, .. } | Art::Icon { name: text, .. } | Art::Marker { name: text, .. }) => {
+                text.as_str()
+            }
+            other => panic!("{n}: {other:?}"),
         };
         assert_eq!([text(DAY), text(MOON), text(WEATHER + 19)], ["day-fire", "moon-0", "weather-gloom-strong"]);
         assert_eq!([text(COLUMNS), text(ROWS + 14), text(CLOCK + 10), text(DIGITS + 7)], ["(A-", "15)", ":", "7"]);
@@ -710,10 +754,14 @@ mod tests {
             ['A', '~', '\u{e4}', '\u{17e}', '\u{3042}'].map(|c| text(letter(c))),
             ["A", "~", "\u{e4}", "\u{17e}", "?"]
         );
-        assert_eq!(items.len(), MARKS + EXITS.len());
+        assert_eq!([minimap.len(), fullmap.len()], [MARKS + EXITS.len(); 2]);
         assert_eq!([0, 1].map(|n| text(MARKS + n)), EXITS);
-        for (_, word) in Word::ALL {
-            assert_eq!(text(ENTRIES + word as usize), skin.word(word));
+        for (_, word) in Word::ALL.into_iter().filter(|(_, w)| says(Widget::Fullmap, *w)[1]) {
+            assert_eq!(text(ENTRIES + word as usize), words.get(word));
+        }
+        // Neither is drawn for nothing.
+        for items in [&minimap, &fullmap] {
+            assert!(items.iter().filter(|art| **art == Art::None).count() > 100);
         }
         for layer in Layer::ALL {
             for icon in Icon::of_layer(layer) {

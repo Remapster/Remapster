@@ -7,9 +7,10 @@ use crate::{
     menu::place,
     pins::{LETTERS, Pin, PinColour, Symbol, writable},
     sheet::{Icon, Pictures, faint},
-    skin::{Skin, Tint, Word},
     state::Action,
+    theme::{Theme, Tint},
     window::area,
+    words::Word,
 };
 
 /// The width and height of a symbol's field, on a screen 1080 high. The longest names just fit into eight of them.
@@ -147,9 +148,9 @@ impl PinWindow {
     }
 
     /// `p`: with the main sheet. `board`: for the pictures of the symbols.
-    pub fn draw(&mut self, p: &mut Pictures, board: &Board, pin: &Pin, skin: &Skin, a: &Around, hits: &mut Hits) {
+    pub fn draw(&mut self, p: &mut Pictures, board: &Board, pin: &Pin, theme: &Theme, a: &Around, hits: &mut Hits) {
         let px = |size: f32| (size * a.scale).round();
-        let (row, gap, pad, cell) = (px(skin.menu.row), px(GAP), px(skin.menu.pad + 4.0), px(CELL));
+        let (row, gap, pad, cell) = (px(theme.menu.row), px(GAP), px(theme.menu.pad + 4.0), px(CELL));
         let wide = cell * COLUMNS as f32;
         let tall = 2.0 * cell;
         let size = [wide + 2.0 * pad, 2.0 * pad + 5.0 * row + tall + 5.0 * gap];
@@ -167,12 +168,12 @@ impl PinWindow {
         hits.buttons.push(Button { does: Action::Nothing, area: area(all) });
         p.stretch(Icon::Menu, all, false, WHITE);
 
-        let (left, base) = (all.x + pad, (row / 2.0 + skin.text.size.menu * a.scale * 0.35).round());
-        let gold = skin.colour(Tint::Gold).premultiplied();
+        let (left, base) = (all.x + pad, (row / 2.0 + theme.text.size.menu * a.scale * 0.35).round());
+        let gold = theme.colour(Tint::Gold).premultiplied();
         let thin = px(2.0).max(1.0);
         let mut d = Draw { p, hits, mouse: a.mouse, gold, thin };
         let icon = d.p.size(Icon::Check);
-        let beside = px(skin.menu.beside);
+        let beside = px(theme.menu.beside);
 
         // The title, with the cross.
         let mut y = all.y + pad;
@@ -193,8 +194,8 @@ impl PinWindow {
         y += row + gap;
 
         // The symbols lie on the maps' paper, as they will there.
-        d.p.fill(cells, skin.colour(Tint::Paper).premultiplied());
-        let ink = skin.colour(Tint::Ink).premultiplied();
+        d.p.fill(cells, theme.colour(Tint::Paper).premultiplied());
+        let ink = theme.colour(Tint::Ink).premultiplied();
         for (n, (_, symbol)) in Symbol::ALL.into_iter().enumerate() {
             let at = cell_of(n);
             d.framed(at, Action::PinSymbol(symbol), pin.look.symbol == symbol, ink);
@@ -211,7 +212,7 @@ impl PinWindow {
         for (n, (_, colour)) in PinColour::ALL.into_iter().enumerate() {
             let x = (left + n as f32 * part).round();
             let at = Rect { x, y, w: (left + (n + 1) as f32 * part).round() - x, h: row };
-            d.p.fill(grown(at, -px(5.0)), board::colour(skin, colour));
+            d.p.fill(grown(at, -px(5.0)), board::colour(theme, colour));
             d.button(at, Action::PinColour(colour), pin.look.colour == colour);
         }
         y += row + gap;

@@ -5,14 +5,15 @@
 //! ```
 use rm_core::{
     draw::{Batch, DrawList, Pixels, Rect, Tex, Upload, Vertex, WHITE},
-    skin::Skin,
+    theme::Theme,
+    widget::Widget,
     work::{Art, ArtRequest, Done, Place, Wanted},
 };
 use rm_preview::{Painter, write_png};
 use rm_raster::{Folders, Worker};
 use std::{path::Path, sync::Arc};
 
-const DATA: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../data");
+const ICONS: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../data/themes/remapster/paper/icons");
 /// Paper, water and the panel: blue, green, red, alpha.
 const GROUNDS: [[u8; 4]; 3] = [[0x8E, 0xD0, 0xED, 0xFF], [0x7A, 0xB0, 0xBF, 0xFF], [0x1A, 0x22, 0x2B, 0xFF]];
 /// How many of its pixels each pixel of an icon takes in the large picture beside it.
@@ -62,12 +63,12 @@ fn quad(list: &mut DrawList, at: Rect, part: Rect) {
 /// the picture.
 #[test]
 fn the_numbers_of_the_pins_have_an_edge_all_around() {
-    let css = Skin::paper().css();
+    let css = Theme::ours(Widget::Fullmap).css();
     for size in [21, 32, 64] {
         let pin = |number| Art::Pin { symbol: "square".into(), css: String::new(), number, size };
         let items = (0..=9).map(pin).collect();
         let pin_art = Arc::new(ArtRequest { version: 1, css: css.clone(), items, ..Default::default() });
-        let mut worker = Worker::new(Folders { maps: ".".into(), data: DATA.into(), settings: "".into() });
+        let mut worker = Worker::new(Folders { maps: ".".into(), themes: "".into(), settings: "".into() });
         let wanted = Wanted { pin_art, ..Default::default() };
         let (sheet, places) = std::iter::from_fn(|| worker.step(&wanted, &mut Vec::new))
             .find_map(|done| match done {
@@ -107,10 +108,10 @@ fn the_numbers_of_the_pins_have_an_edge_all_around() {
 #[ignore = "makes pictures to look at"]
 fn contact_sheets() {
     let out = std::env::var("OUT").expect("OUT names the folder for the pictures");
-    let css = Skin::paper().css();
+    let css = Theme::ours(Widget::Fullmap).css();
     for (name, scale) in [("720p", 2.0 / 3.0), ("1080p", 1.0), ("4k", 2.0f32)] {
         let cells = cells();
-        let mut worker = Worker::new(Folders { maps: ".".into(), data: DATA.into(), settings: "".into() });
+        let mut worker = Worker::new(Folders { maps: ".".into(), themes: "".into(), settings: "".into() });
         let px = |size: f32| (size * scale).round();
         let items =
             cells.iter().flatten().map(|(name, size, _)| Art::Icon { name: name.clone(), size: px(*size) as u32 });
@@ -168,13 +169,13 @@ fn contact_sheets() {
 #[ignore = "makes pictures to look at"]
 fn markers() {
     let out = std::env::var("OUT").expect("OUT names the folder for the pictures");
-    let files = std::fs::read_dir(Path::new(DATA).join("skins/paper/icons")).unwrap().map(|f| f.unwrap().path());
+    let files = std::fs::read_dir(ICONS).unwrap().map(|f| f.unwrap().path());
     let names: Vec<String> = files
         .filter(|f| f.extension().is_some_and(|e| e == "png"))
         .map(|f| f.file_stem().unwrap().to_str().unwrap().into())
         .collect();
     for (folder, whole) in [("half", false), ("whole", true)] {
-        let mut worker = Worker::new(Folders { maps: ".".into(), data: DATA.into(), settings: "".into() });
+        let mut worker = Worker::new(Folders { maps: ".".into(), themes: "".into(), settings: "".into() });
         let items = names.iter().map(|name| Art::Marker { name: name.clone(), size: 20, whole }).collect();
         let wanted =
             Wanted { labels: Arc::new(ArtRequest { version: 1, items, ..Default::default() }), ..Default::default() };

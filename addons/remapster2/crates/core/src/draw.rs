@@ -4,6 +4,8 @@
 //! pixel. All pixels and colours are premultiplied, and there is one blend: source + (1 - source alpha) * destination.
 //! Nothing has to be clipped: the core never sends a triangle that leaves its view or the screen.
 
+use crate::widget::Widget;
+
 /// A colour as 0xAARRGGBB, premultiplied. Multiplies the texture.
 pub type Argb = u32;
 pub const WHITE: Argb = 0xFFFF_FFFF;
@@ -20,8 +22,8 @@ pub struct Rect {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum Tex {
     Tile(u16),
-    /// Icons and text, all in one.
-    Sheet,
+    /// Icons and text of a widget, all in one.
+    Sheet(Widget),
     /// The names on the full map, and what goes with them.
     Labels,
     /// The symbols of the pins that show, and what lies around the letters of their names.

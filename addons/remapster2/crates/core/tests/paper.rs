@@ -4,8 +4,8 @@ use rm_core::{
     draw::*,
     pins::{Look, Pin},
     read::Colour,
-    skin::rules,
     state::*,
+    theme::rules,
     work::*,
 };
 use stand_in::*;
@@ -60,7 +60,7 @@ fn near(got: Option<[f32; 2]>, units: [f32; 2]) {
 #[test]
 fn it_goes_on_beyond_the_minimaps_map_without_a_hole_and_fits_the_tiles() {
     for (east, north) in [(0.0, 0.0), (505.0, 505.0), (-520.0, 100.0), (900.0, -1500.0)] {
-        let (mut g, now) = (Game::themed(SKIN), in_zone(9, east, north));
+        let (mut g, now) = (Game::themed(PAPER), in_zone(9, east, north));
         g.settle(&now);
         let (sin, cos) = (-now.heading).sin_cos();
         for i in 0..21 * 21 {
@@ -83,7 +83,7 @@ fn it_goes_on_beyond_the_minimaps_map_without_a_hole_and_fits_the_tiles() {
 
 #[test]
 fn it_goes_on_beyond_the_full_map_at_every_zoom() {
-    let (mut g, now) = (Game::themed(SKIN), in_zone(9, 400.0, -300.0));
+    let (mut g, now) = (Game::themed(PAPER), in_zone(9, 400.0, -300.0));
     g.settle(&now);
     g.core.act(Action::ToggleFull);
     (0..4).for_each(|_| g.core.act(Action::ZoomOut));
@@ -107,7 +107,7 @@ fn it_goes_on_beyond_the_full_map_at_every_zoom() {
 
 #[test]
 fn another_theme_brings_its_colours_and_its_paper() {
-    let (mut g, here, past) = (Game::themed(SKIN), in_zone(9, 0.0, 0.0), in_zone(10, 0.0, 0.0));
+    let (mut g, here, past) = (Game::themed(PAPER), in_zone(9, 0.0, 0.0), in_zone(10, 0.0, 0.0));
     g.settle(&here);
     let asked = g.wanted.paper;
     assert_eq!(asked.tone, Some(Name::new("default")));
@@ -132,7 +132,7 @@ fn another_theme_brings_its_colours_and_its_paper() {
 /// The number of a pin has an edge in the colour of the paper that it lies on, in both views.
 #[test]
 fn the_edges_of_the_numbers_on_pins_follow_the_zone() {
-    let mut g = Game::themed(SKIN);
+    let mut g = Game::themed(PAPER);
     g.worker.start = [9, 10]
         .map(|zone| Pin {
             map: MapId { zone, map: 0 },
@@ -158,18 +158,19 @@ fn the_edges_of_the_numbers_on_pins_follow_the_zone() {
 /// The letters beside the full map have the colour of the zone, and nothing is drawn again for that.
 #[test]
 fn the_letters_beside_the_map_go_with_the_tone() {
-    let (mut g, here, past) = (Game::themed(SKIN), in_zone(9, 0.0, 0.0), in_zone(10, 0.0, 0.0));
+    let (mut g, here, past) = (Game::themed(PAPER), in_zone(9, 0.0, 0.0), in_zone(10, 0.0, 0.0));
     let has = |g: &Game, color| g.list.vertices.iter().any(|v| v.color == color);
     g.settle(&here);
     g.core.act(Action::ToggleFull);
     g.settle(&here);
-    let art = g.wanted.art.version;
+    let art = |g: &Game| g.wanted.art.iter().map(|(_, art)| art.version).collect::<Vec<_>>();
+    let before = art(&g);
     assert!(has(&g, 0xFF4E_1904));
     g.settle(&past);
     // Half of each, as the paper's.
     assert!(has(&g, 0xFF27_0D02) && !has(&g, 0xFF4E_1904));
-    assert_eq!(g.wanted.art.version, art);
-    let mut own = Game::themed(&SKIN.replace("on-ruler = \"#4e1904", "on-ruler = \"#102030"));
+    assert_eq!(art(&g), before);
+    let mut own = Game::themed(&PAPER.replace("on-ruler = \"#4e1904", "on-ruler = \"#102030"));
     own.settle(&past);
     own.core.act(Action::ToggleFull);
     own.settle(&past);
@@ -178,7 +179,7 @@ fn the_letters_beside_the_map_go_with_the_tone() {
 
 #[test]
 fn a_zone_without_a_map_has_its_theme_too() {
-    let (mut g, nowhere) = (Game::themed(SKIN), Snapshot { map: None, ..in_zone(11, 0.0, 0.0) });
+    let (mut g, nowhere) = (Game::themed(PAPER), Snapshot { map: None, ..in_zone(11, 0.0, 0.0) });
     g.settle(&in_zone(9, 0.0, 0.0));
     g.settle(&nowhere);
     g.core.act(Action::ToggleFull);
@@ -189,7 +190,7 @@ fn a_zone_without_a_map_has_its_theme_too() {
 
 #[test]
 fn the_setting_takes_it_away_and_leaves_the_colours() {
-    let (mut g, now) = (Game::themed(SKIN), in_zone(10, 500.0, 0.0));
+    let (mut g, now) = (Game::themed(PAPER), in_zone(10, 500.0, 0.0));
     assert!(tiles(&mut g, &now).iter().all(|t| t.paper));
     g.core.act(Action::TogglePaper);
     let flat = tiles(&mut g, &now);
@@ -202,13 +203,13 @@ fn the_setting_takes_it_away_and_leaves_the_colours() {
 }
 
 #[test]
-fn an_old_pack_and_a_skin_with_a_paper_of_its_own_have_a_flat_one() {
-    let (mut old, now) = (Game::new(SKIN), in_zone(9, 500.0, 0.0));
+fn an_old_pack_and_a_theme_with_a_paper_of_its_own_have_a_flat_one() {
+    let (mut old, now) = (Game::new(PAPER), in_zone(9, 500.0, 0.0));
     assert!(tiles(&mut old, &now).iter().all(|t| !t.paper));
     assert!(!has_paper(&old) && old.wanted.paper.tone.is_none());
     assert_eq!(colour(&old, Tex::Mask), Some(0xFFED_D08E));
     // The maps themselves keep theirs.
-    let mut own = Game::themed(&SKIN.replace("paper = \"#edd08e\"", "paper = \"#102030\""));
+    let mut own = Game::themed(&PAPER.replace("paper = \"#edd08e\"", "paper = \"#102030\""));
     for zone in [9, 10] {
         let now = in_zone(zone, 500.0, 0.0);
         assert!(tiles(&mut own, &now).iter().all(|t| t.paper));
@@ -219,7 +220,7 @@ fn an_old_pack_and_a_skin_with_a_paper_of_its_own_have_a_flat_one() {
 
 #[test]
 fn it_comes_back_after_lost_textures() {
-    let (mut g, now) = (Game::themed(SKIN), in_zone(9, 500.0, 0.0));
+    let (mut g, now) = (Game::themed(PAPER), in_zone(9, 500.0, 0.0));
     for frames in [0, 1, 2, 3, 5, 9, 60] {
         (0..frames).for_each(|_| _ = g.frame(&now));
         g.renderer.lose_everything();
@@ -232,7 +233,7 @@ fn it_comes_back_after_lost_textures() {
 
 #[test]
 fn a_paper_that_never_comes_leaves_the_colour() {
-    let (mut g, now) = (Game::themed(SKIN), in_zone(9, 500.0, 0.0));
+    let (mut g, now) = (Game::themed(PAPER), in_zone(9, 500.0, 0.0));
     g.worker.no_paper = true;
     g.settle(&now);
     assert!(g.wanted.paper.tone.is_some() && !has_paper(&g) && has(&g, Tex::Mask));

@@ -72,6 +72,9 @@ fn work(session: u32, folders: Folders, mut ends: Ends) {
             std::thread::sleep(REST);
             continue;
         };
+        if let Done::More = done {
+            continue;
+        }
         if let Done::Say(line) = done {
             Line::Tiles.say(line);
             continue;

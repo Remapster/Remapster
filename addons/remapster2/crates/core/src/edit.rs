@@ -6,11 +6,13 @@ use crate::{
     layout::{Layout, even},
     panel::around,
     places::{EDGES, Edge, Place, SIZES},
-    settings::Settings,
+    settings::{Choice, Settings, Stand},
     sheet::{Icon, Pictures},
-    skin::{Skin, Word},
     state::{Action, Hold},
+    theme::Theme,
+    widget::Widget,
     window::{area, rect},
+    words::Word,
 };
 
 /// On a screen 1080 high: how near something has to come to a line to jump to it.
@@ -24,7 +26,7 @@ const FARTHEST: f32 = 60.0;
 
 pub struct Edit {
     /// As they were when it began.
-    pub before: Settings,
+    before: Settings,
     held: Option<Held>,
     /// The game had no menu open since it began. The command for it is typed in one.
     pub free: bool,
@@ -71,24 +73,31 @@ impl Edit {
         self.held = None;
     }
 
-    /// The mouse is here: changes the settings, and says whether it did. `number`: of the snapshot that says so, if one does.
-    pub fn drag(&self, at: [f32; 2], number: Option<u32>, layout: &Layout, own: &mut Settings) -> bool {
+    /// Gives back what this mode can change.
+    pub fn undo(&self, own: &mut Settings) {
+        (own.stands, own.buttons) = (self.before.stands, self.before.buttons.clone());
+    }
+
+    /// The mouse is here: changes the settings for the minimap and its theme `of`, and says whether it did. `number`: of the snapshot
+    /// that says so, if one does.
+    pub fn drag(&self, at: [f32; 2], number: Option<u32>, layout: &Layout, of: Choice, own: &mut Settings) -> bool {
         let Some(held) = self.held.as_ref().filter(|h| number != Some(h.number)) else { return false };
         if !at.iter().all(|v| v.is_finite()) {
             return false;
         }
         let (by, old) = ([at[0] - held.from[0], at[1] - held.from[1]], own.clone());
         match held.hold {
-            Hold::Move => own.place = Some(placed(moved(held.view, by, layout), layout)),
+            Hold::Move => own.stands[Widget::Minimap].place = Some(placed(moved(held.view, by, layout), layout)),
             Hold::Corner(right, below) => {
                 let view = resized(held.view, by, right, below, layout);
-                own.size = Some((view.w / layout.scale).round().clamp(*SIZES.start(), *SIZES.end()));
-                own.place = Some(placed(view, layout));
+                let size = (view.w / layout.scale).round().clamp(*SIZES.start(), *SIZES.end());
+                own.stands[Widget::Minimap] = Stand { place: Some(placed(view, layout)), size: Some(size) };
             }
             Hold::Part(part) => {
                 let Some(item) = layout.items.iter().find(|i| i.part == part) else { return false };
                 let at = [held.middle[0] + by[0], held.middle[1] + by[1]];
-                own.parts[part as usize].at = Some(nearest(layout, item.half.map(|h| 2.0 * h), at));
+                let place = nearest(layout, item.half.map(|h| 2.0 * h), at);
+                own.buttons.entry(of).or_default().at[part as usize] = Some(place);
             }
             Hold::Map | Hold::Zoom | Hold::Pin => {}
         }
@@ -96,7 +105,7 @@ impl Edit {
     }
 
     /// Shows that the mode is on, and what can be done.
-    pub fn draw(&self, p: &mut Pictures, skin: &Skin, layout: &Layout, mouse: Option<[f32; 2]>, hits: &mut Hits) {
+    pub fn draw(&self, p: &mut Pictures, theme: &Theme, layout: &Layout, mouse: Option<[f32; 2]>, hits: &mut Hits) {
         let s = layout.scale;
         let half = p.size(Icon::Handle) / 2.0;
         let around_view = outline(layout, half);
@@ -113,13 +122,13 @@ impl Edit {
             hits.holds.push((Hold::Part(item.part), item.area()));
         }
         hits.closes = true;
-        self.banner(p, skin, layout, grown(around_view, half), mouse, hits);
+        self.banner(p, theme, layout, grown(around_view, half), mouse, hits);
     }
 
     fn banner(
         &self,
         p: &mut Pictures,
-        skin: &Skin,
+        theme: &Theme,
         layout: &Layout,
         map: Rect,
         mouse: Option<[f32; 2]>,
@@ -127,7 +136,7 @@ impl Edit {
     ) {
         let (s, screen) = (layout.scale, layout.screen);
         let px = |size: f32| (size * s).round();
-        let (row, pad, beside) = (px(skin.menu.row), px(skin.menu.pad + 5.0), px(skin.menu.beside));
+        let (row, pad, beside) = (px(theme.menu.row), px(theme.menu.pad + 5.0), px(theme.menu.beside));
         let buttons = [(Word::Done, Action::Edit), (Word::Undo, Action::Undo)];
         let widths = buttons.map(|(word, _)| (p.entry_width(word) + 4.0 * beside).round());
         let w = (p.entry_width(Word::EditHelp).max(widths[0] + widths[1] + beside) + 2.0 * pad).round();
@@ -140,7 +149,7 @@ impl Edit {
         p.stretch(Icon::Menu, all, false, WHITE);
         hits.buttons.push(Button { does: Action::Nothing, area: area(all) });
         hits.panel = Some(area(all));
-        let base = (row / 2.0 + skin.text.size.menu * s * 0.35).round();
+        let base = (row / 2.0 + theme.text.size.menu * s * 0.35).round();
         let middle = all.middle()[0];
         p.entry(Word::EditHelp, [middle - p.entry_width(Word::EditHelp) / 2.0, all.y + pad + base], WHITE);
         let y = all.y + pad + row + beside;
@@ -233,21 +242,24 @@ fn nearest(layout: &Layout, size: [f32; 2], to: [f32; 2]) -> Place {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::places::{Part, Places, Shape};
+    use crate::places::{Part, Shape};
 
     /// What the settings make of the layout on a screen.
     fn layout(own: &Settings, screen: [u32; 2]) -> Layout {
-        let mut places = Places::standard();
-        own.apply(&mut places);
-        Layout::new(&places, &Skin::paper(), screen).unwrap()
+        let mut theme = Theme::ours(Widget::Minimap);
+        own.arrange(Widget::Minimap, Choice::default(), &mut theme);
+        Layout::new(&theme, screen).unwrap()
     }
 
     fn drag(hold: Hold, by: [f32; 2], own: &mut Settings, screen: [u32; 2]) {
         let l = layout(own, screen);
         let mut edit = Edit::new(own.clone());
         edit.hold(hold, [500.0, 500.0], &l, 1);
-        assert!(!edit.drag([500.0 + by[0], 500.0 + by[1]], Some(1), &l, own), "a snapshot from before the press");
-        edit.drag([500.0 + by[0], 500.0 + by[1]], Some(2), &l, own);
+        assert!(
+            !edit.drag([500.0 + by[0], 500.0 + by[1]], Some(1), &l, Choice::default(), own),
+            "a snapshot from before the press"
+        );
+        edit.drag([500.0 + by[0], 500.0 + by[1]], Some(2), &l, Choice::default(), own);
     }
 
     #[test]
@@ -284,7 +296,11 @@ mod tests {
                     let l = layout(&own, screen);
                     let (from, to) = (corner(before, !right, !below), corner(l.view, !right, !below));
                     assert!((0..2).all(|i| (from[i] - to[i]).abs() <= 1.0), "{screen:?} {by:?}: {from:?} {to:?}");
-                    assert!(l.view.x >= 0.0 && l.view.y >= 0.0 && SIZES.contains(&own.size.unwrap()));
+                    assert!(
+                        l.view.x >= 0.0
+                            && l.view.y >= 0.0
+                            && SIZES.contains(&own.stands[Widget::Minimap].size.unwrap())
+                    );
                     let screen = l.screen;
                     assert!(l.view.x + l.view.w <= screen.w && l.view.y + l.view.h <= screen.h);
                 }
@@ -296,7 +312,8 @@ mod tests {
     fn a_part_goes_to_the_rim_a_corner_or_along_the_border() {
         let screen = [1920, 1080];
         for shape in [Shape::Circle, Shape::Square] {
-            let start = Settings { shape: Some(shape), ..Default::default() };
+            let mut start = Settings::default();
+            start.buttons.entry(Choice::default()).or_default().shape = Some(shape);
             let l = layout(&start, screen);
             let zoom = l.items[0];
             let size = zoom.half.map(|h| 2.0 * h);
@@ -320,7 +337,9 @@ mod tests {
         for (screen, size) in [([1920, 1080], 260.0), ([1280, 720], 600.0), ([3840, 2160], 60.0)] {
             for x in [-1, 0, 1] {
                 let place = Some((Edge { x, y: x }, [8.0, 8.0]));
-                let l = layout(&Settings { size: Some(size), place, ..Default::default() }, screen);
+                let mut own = Settings::default();
+                own.stands[Widget::Minimap] = Stand { place, size: Some(size) };
+                let l = layout(&own, screen);
                 let (r, half) = (outline(&l, 11.0), 11.0);
                 assert!(r.x >= half && r.y >= half, "{r:?}");
                 assert!(r.x + r.w <= l.screen.w - half && r.y + r.h <= l.screen.h - half, "{r:?}");
@@ -335,9 +354,9 @@ mod tests {
             let mut own = Settings::default();
             let mut edit = Edit::new(own.clone());
             edit.hold(Hold::Move, [1700.0, 200.0], &l, 1);
-            assert!(!edit.drag([bad, 100.0], Some(2), &l, &mut own));
+            assert!(!edit.drag([bad, 100.0], Some(2), &l, Choice::default(), &mut own));
             edit.hold(Hold::Move, [bad, 200.0], &l, 1);
-            assert!(!edit.drag([100.0, 100.0], Some(2), &l, &mut own) && !edit.holding());
+            assert!(!edit.drag([100.0, 100.0], Some(2), &l, Choice::default(), &mut own) && !edit.holding());
             assert_eq!(own, Settings::default());
         }
     }

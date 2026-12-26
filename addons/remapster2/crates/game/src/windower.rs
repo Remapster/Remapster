@@ -224,7 +224,7 @@ fn write_key(c: Chord, to: &mut impl Write) -> std::io::Result<()> {
     match c.key {
         Key::Letter(letter) => write!(to, "{}", char::from(letter).to_ascii_lowercase()),
         Key::F(n) => write!(to, "f{n}"),
-        Key::Escape | Key::PadBack => Err(std::io::ErrorKind::Unsupported.into()), // the skin allows neither
+        Key::Escape | Key::PadBack => Err(std::io::ErrorKind::Unsupported.into()), // the settings allow neither
     }
 }
 
@@ -298,7 +298,7 @@ extern "C" fn luaopen_remapster2(l: State) -> c_int {
     let ready = run(Entry::Load, false, || {
         let folder = win::own_folder().unwrap_or_default();
         let folders =
-            Folders { maps: folder.join("maps"), data: folder.join("data"), settings: folder.join("settings") };
+            Folders { maps: folder.join("maps"), themes: folder.join("themes"), settings: folder.join("settings") };
         addon::load(folders, LAUNCHER);
         LUA.get_or_init(find_lua).is_some()
     });

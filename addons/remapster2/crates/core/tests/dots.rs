@@ -18,19 +18,19 @@ struct Player {
 
 impl Player {
     fn new(full: bool) -> Self {
-        Self::with(SKIN, full)
+        Self::with(PAPER, full)
     }
 
     /// North is up, and all layers are on.
     fn with(look: &str, full: bool) -> Self {
-        let skin = look
+        let look = look
             .replace("turns = true", "turns = false")
             .replace(r#""monsters", "party","#, r#""monsters", "players", "party","#)
             .replace(
                 r#"minimap = ["travel", "players", "party","#,
                 r#"minimap = ["npcs", "monsters", "players", "party","#,
             );
-        let mut g = Game::new(&skin);
+        let mut g = Game::new(&look);
         let now = snapshot(1, 0.0, 0.0, 0.0);
         g.settle(&now);
         if full {
@@ -62,7 +62,7 @@ impl Player {
 
     /// What there is of dots and their marks, by name and place.
     fn dots(&self) -> Vec<(String, [f32; 2])> {
-        let mut all = icons(&self.g.list, &self.g.wanted.art, Tex::Sheet);
+        let mut all = icons(&self.g.list, &self.g.wanted);
         all.retain(|(name, _)| DOTS.contains(&&name[..]) || BESIDE.contains(&&name[..]));
         all
     }
@@ -147,7 +147,7 @@ fn nobody_from_another_floor_shows_in_any_view() {
 #[test]
 fn a_watched_name_changes_only_the_look_of_a_dot_that_shows() {
     let mut seed = 7;
-    for (look, full) in [(SKIN, false), (SKIN, true), (CHALK, false), (CHALK, true)] {
+    for (look, full) in [(PAPER, false), (PAPER, true), (CHALK, false), (CHALK, true)] {
         let [mut plain, mut watching] = [Player::with(look, full), Player::with(look, full)];
         for name in ["name1", "NAME2", "Name5", "Nobody"] {
             watching.g.core.act(Action::Watch(Name::new(name), true));
@@ -166,7 +166,7 @@ fn a_watched_name_changes_only_the_look_of_a_dot_that_shows() {
                 p.frames(random(&mut seed.clone(), 20) + 1);
                 let mut hits = Hits::default();
                 p.g.core.hits(&mut hits);
-                (icons(&p.g.list, &p.g.wanted.art, Tex::Sheet), hits)
+                (icons(&p.g.list, &p.g.wanted), hits)
             });
             let ringed: Vec<_> = seen[1].0.iter().filter(|(n, _)| n == "watched").map(|(_, at)| *at).collect();
             rings += ringed.len();
@@ -390,7 +390,7 @@ fn places_that_make_no_sense_do_no_harm() {
 fn markers_and_exits_show_on_the_minimap_with_their_layers() {
     let mut p = Player::new(false);
     let marks = |p: &Player| {
-        let mut all = icons(&p.g.list, &p.g.wanted.art, Tex::Sheet);
+        let mut all = icons(&p.g.list, &p.g.wanted);
         all.retain(|(n, _)| ["exit", "home", "bed"].contains(&&n[..]));
         all.sort_by(|a, b| a.0.cmp(&b.0));
         all
@@ -421,7 +421,7 @@ fn markers_show_on_the_full_map_and_say_what_they_are() {
     let mut p = Player::new(true);
     p.g.settle(&p.now.clone());
     let marks = |p: &Player| {
-        let mut all = icons(&p.g.list, &p.g.wanted.labels, Tex::Labels);
+        let mut all = icons_of(&p.g.list, &p.g.wanted.labels, Tex::Labels);
         all.retain(|(n, _)| ["exit", "home", "bed"].contains(&&n[..]));
         all.dedup();
         all

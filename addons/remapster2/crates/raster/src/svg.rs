@@ -1,12 +1,12 @@
 //! SVG text to pixels, within limits.
 use resvg::{
-    tiny_skia::{PixmapMut, Transform},
+    tiny_skia::{PathSegment, PixmapMut, Point, Transform},
     usvg::{
-        FontdbResolver, ImageHrefResolver, Options, Resolvers, Tree, fontdb,
+        FontdbResolver, Group, ImageHrefResolver, Node as Drawn, Options, Resolvers, Tree, fontdb,
         roxmltree::{Document, Node, ParsingOptions},
     },
 };
-use rm_core::{draw::Pixels, read::Mistake, skin::Skin};
+use rm_core::{draw::Pixels, read::Mistake, theme::Theme};
 use std::collections::HashMap;
 
 // The sample maps reach 1652 elements, 9 levels, 1.5 KB of style rules and a weight of 4 MB.
@@ -14,6 +14,12 @@ const NODES: u32 = 50_000;
 const DEPTH: u32 = 16;
 const STYLE: usize = 64 << 10;
 const WEIGHT: usize = 16 << 20;
+/// The same for one picture of a theme, of which ours reach 30 KB.
+const PICTURE: usize = 1 << 20;
+/// Those that a picture can have of <mask> and <clipPath> together. Each that uses the next takes a picture as large as the whole.
+const MASKS: usize = 16;
+/// The dashes of all its lines.
+const DASHES: f32 = 10_000.0;
 const XLINK: &str = "http://www.w3.org/1999/xlink";
 
 /// Our own fonts and never the system's, so that a map looks the same on every PC.
@@ -23,9 +29,10 @@ pub fn fonts(mut fonts: fontdb::Database) -> FontdbResolver {
     FontdbResolver::new(move || fonts)
 }
 
-/// What is wrong with a picture of a skin, in plain words, if anything is. `colours`: what its classes can name.
-pub fn mistake(svg: &[u8], css: &str, fonts: &FontdbResolver, colours: &[&str]) -> Option<Mistake> {
-    let says = |line: usize, says: String| Some(Mistake { line, says });
+/// Looks at a picture of a theme, which can come from anybody: gives back its weight, or what is wrong with it in plain words.
+/// `colours`: what its classes can name.
+pub fn check(svg: &[u8], css: &str, fonts: &FontdbResolver, colours: &[&str]) -> Result<usize, Mistake> {
+    let says = |line: usize, says: String| Err(Mistake { line, says });
     let Ok(text) = std::str::from_utf8(svg) else {
         return says(1, "This is not the text of an SVG. Save the picture as \"Plain SVG\".".into());
     };
@@ -51,10 +58,22 @@ pub fn mistake(svg: &[u8], css: &str, fonts: &FontdbResolver, colours: &[&str]) 
         }
     };
     let line = |node: Node| document.text_pos_at(node.range().start).row as usize;
+    let mut masks = 0;
     for node in document.descendants().filter(|n| n.is_element()) {
         let name = node.tag_name().name();
         if ["marker", "pattern", "filter", "image"].contains(&name) {
             return says(line(node), format!("The map cannot draw a <{name}>. Use plain shapes instead of it."));
+        }
+        masks += usize::from(["mask", "clipPath"].contains(&name));
+        if masks > MASKS {
+            return says(line(node), format!("The picture has more than {MASKS} masks and clips. Use fewer of them."));
+        }
+        let mut texts =
+            node.attributes().map(|a| (a.name() == "href", a.value())).chain(node.text().map(|t| (false, t)));
+        if let Some(to) = texts.find_map(|(link, text)| if link { outside(text) } else { address(text) }) {
+            let to: String = to.chars().filter(|c| !c.is_control()).take(40).collect();
+            let what = "A picture can only use what is in the same file.";
+            return says(line(node), format!("This leads out of the picture: \"{to}\". {what}"));
         }
         let classes = node.attribute("class").unwrap_or_default().split_whitespace();
         for class in classes {
@@ -65,8 +84,73 @@ pub fn mistake(svg: &[u8], css: &str, fonts: &FontdbResolver, colours: &[&str]) 
             }
         }
     }
-    let error = parse(svg, css, fonts).err()?;
-    says(1, format!("The map cannot draw this picture: {error}. Save it again as \"Plain SVG\"."))
+    let draws = |why: String| {
+        let says = format!("The map cannot draw this picture: {why}. Save it again as \"Plain SVG\".");
+        Err(Mistake { line: 1, says })
+    };
+    let weight = match weigh(&document) {
+        Ok(weight) if weight <= PICTURE => weight,
+        Ok(_) => return draws("too many shapes".into()),
+        Err(why) => return draws(why),
+    };
+    match parse(svg, css, fonts) {
+        Ok(tree) if dashes(&tree) > DASHES => {
+            says(1, format!("The dashed lines of this picture have more than {DASHES} dashes. Make them longer."))
+        }
+        Ok(_) => Ok(weight),
+        Err(why) => draws(why),
+    }
+}
+
+/// What a link leads to, unless that is in the picture itself.
+fn outside(link: &str) -> Option<&str> {
+    let link = link.trim();
+    (!link.starts_with('#')).then_some(link)
+}
+
+/// The first address in a style rule or an attribute that leads out of the picture.
+fn address(text: &str) -> Option<&str> {
+    let lower = text.to_ascii_lowercase();
+    let import = lower.find("@import").map(|at| &text[at..]);
+    let mut links = lower.match_indices("url").filter_map(|(at, _)| text[at + 3..].trim_start().strip_prefix('('));
+    links.find_map(|link| outside(link.split(')').next()?.trim().trim_matches(['"', '\'']))).or(import)
+}
+
+/// How many dashes all lines have, or a few more.
+fn dashes(tree: &Tree) -> f32 {
+    fn of(group: &Group) -> f32 {
+        let one = |node: &Drawn| match node {
+            Drawn::Group(group) => of(group),
+            Drawn::Text(text) => of(text.flattened()),
+            Drawn::Path(path) => {
+                let Some(dashes) = path.stroke().and_then(|s| s.dasharray()) else { return 0.0 };
+                let (mut from, mut start, mut length) = (Point::zero(), Point::zero(), 0.0);
+                for part in path.data().segments() {
+                    // A curve is no longer than the way along its handles.
+                    let points: &[Point] = match &part {
+                        PathSegment::MoveTo(to) => {
+                            (from, start) = (*to, *to);
+                            continue;
+                        }
+                        PathSegment::LineTo(to) => &[*to],
+                        PathSegment::QuadTo(a, to) => &[*a, *to],
+                        PathSegment::CubicTo(a, b, to) => &[*a, *b, *to],
+                        PathSegment::Close => &[start],
+                    };
+                    for to in points {
+                        length += from.distance(*to);
+                        from = *to;
+                    }
+                }
+                let all = length / dashes.iter().sum::<f32>() * dashes.len() as f32;
+                if all.is_nan() { f32::INFINITY } else { all }
+            }
+            Drawn::Image(_) => 0.0,
+        };
+        group.children().iter().map(one).sum()
+    }
+    let clips = tree.clip_paths().iter().map(|clip| of(clip.root())).sum::<f32>();
+    of(tree.root()) + clips + tree.masks().iter().map(|mask| of(mask.root())).sum::<f32>()
 }
 
 /// `css` wins over the attributes of the document's elements.
@@ -95,13 +179,13 @@ pub fn shows(svg: &[u8], css: &str, fonts: &FontdbResolver) -> Result<bool, Stri
     let tree = parse(svg, css, fonts)?;
     let scale = [SIZE as f32 / tree.size().width(), SIZE as f32 / tree.size().height()];
     let picture = draw(&tree, scale, [0, 0], SIZE, SIZE, Vec::new());
-    let seen = picture.data.as_chunks::<4>().0.iter().filter(|p| p[3] >= Skin::LEAST_ALPHA).count();
+    let seen = picture.data.as_chunks::<4>().0.iter().filter(|p| p[3] >= Theme::LEAST_ALPHA).count();
     Ok(seen >= (SIZE * SIZE / 20) as usize)
 }
 
 /// Roughly the memory of the document in bytes once every <use> is replaced by what it shows. A few hundred bytes of nested
 /// ones are enough for millions of shapes, and running out of memory would end the game.
-fn weigh(document: &Document) -> Result<(), String> {
+fn weigh(document: &Document) -> Result<usize, String> {
     // Of two elements with the same id usvg takes the first, and of two hrefs the one without a namespace.
     let mut ids = HashMap::new();
     for node in document.descendants() {
@@ -132,7 +216,7 @@ fn weigh(document: &Document) -> Result<(), String> {
             _ => {}
         }
     }
-    if style > STYLE { Err("too many style rules".into()) } else { Ok(()) }
+    if style > STYLE { Err("too many style rules".into()) } else { Ok(weight) }
 }
 
 /// A picture of `w` by `h` pixels: the document `scale` times its size, with its pixel `from` in the top left corner.
@@ -201,5 +285,56 @@ mod tests {
         let tree = parse(svg.as_bytes(), "", &FontdbResolver::default());
         std::fs::remove_file(&file).unwrap();
         assert!(!tree.unwrap().root().has_children());
+    }
+
+    fn checked(body: &str) -> Result<usize, String> {
+        let space = format!("xmlns='http://www.w3.org/2000/svg' xmlns:x='{XLINK}'");
+        let svg = format!("<svg {space} width='64' height='64'>\n{body}</svg>");
+        check(svg.as_bytes(), "", &FontdbResolver::default(), &["ink"]).map_err(|m| format!("{}: {}", m.line, m.says))
+    }
+
+    #[test]
+    fn a_picture_leads_nowhere() {
+        for body in [
+            "<use href='#a'/><rect id='a' fill='url(#b)' width='9' height='9'/>",
+            "<g style='fill: url( \"#b\" )'/><use x:href=' #a'/>",
+            "<g id='curl'/><text>an url</text>",
+        ] {
+            assert!(checked(body).is_ok(), "{body}: {:?}", checked(body));
+        }
+        for body in [
+            "<use href='other.svg#a'/>",
+            "<use x:href='file:///C:/a'/>",
+            "<use href='#a' x:href='\\\\host\\a'/>",
+            "<a href='http://example.com'/>",
+            "<g fill='url(http://example.com/a)'/>",
+            "<g fill='url(#a) url(b.svg)'/>",
+            "<g style='fill:URL(\"a.svg\")'/>",
+            "<g clip-path='url (a.svg#b)'/>",
+            "<style>g { mask: url('a.svg#b') }</style>",
+            "<style>@IMPORT 'a.css';</style>",
+        ] {
+            assert!(checked(body).is_err_and(|e| e.starts_with("2: This leads out")), "{body}: {:?}", checked(body));
+        }
+    }
+
+    #[test]
+    fn a_picture_that_takes_too_long_or_too_much_is_refused() {
+        let clips = |n: usize| {
+            let one =
+                |n: usize| format!("<clipPath id='c{n}' clip-path='url(#c{})'><path d='M0 0h9v9z'/></clipPath>", n + 1);
+            (0..n).map(one).collect::<String>() + "<path clip-path='url(#c0)' d='M0 0h9v9z'/>"
+        };
+        assert!(checked(&clips(MASKS)).is_ok());
+        assert!(checked(&clips(MASKS + 1)).unwrap_err().contains("more than 16 masks and clips"));
+        let shapes = |n: usize| format!("<rect id='r'/>{}", "<use href='#r'/>".repeat(n));
+        assert!(checked(&shapes(1500)).is_ok());
+        assert!(checked(&shapes(3000)).unwrap_err().contains("too many shapes"));
+        let line = |more: &str| format!("<path fill='none' stroke='#fff' d='M0 0H1000z' stroke-dasharray='{more}'/>");
+        assert!(checked(&line("1 1")).is_ok());
+        assert!(checked(&line("0.1 0.09")).unwrap_err().contains("10000 dashes"));
+        let mask = |body: &str| format!("<mask id='m'>{body}</mask><path mask='url(#m)' d='M0 0h9v9z'/>");
+        assert!(checked(&mask(&line("0.1 0.09"))).unwrap_err().contains("10000 dashes"));
+        assert!(checked(&line("1e-30")).unwrap_err().contains("10000 dashes"));
     }
 }

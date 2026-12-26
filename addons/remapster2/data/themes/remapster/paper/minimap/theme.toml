@@ -1,0 +1,60 @@
+# The minimap: what sits on it and where, and what only it has of the look.
+
+# Where it is at the start and how large. A player who moves or resizes it keeps that, whatever the theme.
+[place]
+corner = "top-right"    # a corner of the screen, or the middle of an edge: top, right, bottom, left
+offset = [28, 88]       # away from that corner or edge; below 0 the map hangs over the edge of the screen. The game's own bar at
+                        # the top is 46 high, and 69 when the interface is scaled by 1.5; 88 leaves room for the north marker too
+size = 260              # from 60 to 600
+shape = "circle"        # circle or square
+
+# What sits on it. What a theme leaves out is as in the one that it goes on from; false takes something away, and then nobody can
+# switch it on before they moved it somewhere.
+#   315                  an angle on the rim: 0 is the top, 90 the right, 180 the bottom, 270 the left. On a square map it is
+#                        inside the border, in that direction
+#   "top-left"           a corner or an edge of the square around the map, just inside; also top, right, bottom and so on
+#   { at = "top-left", shift = [0, 30], show = false }
+#                        moved from there, right and down; and hidden until somebody switches it on in the settings
+[buttons]
+zoom-in = 315
+zoom-out = 45
+layers = { at = 270, show = false }     # the switches of what shows on the minimap
+lock = 135
+full = 225                              # opens the full map
+settings = { at = 90, show = false }
+north = 0                               # its place is always where north is; it can only be hidden
+position = 180                          # such as (H-8)
+clock = { at = "bottom-left", shift = [0, 30], show = false }
+day = { at = "bottom-right", shift = [0, 30], show = false }        # the day of the week and the moon
+weather = { at = 292, show = false }
+
+[text]
+strong = 600            # how bold the position and the clock are; 400 is normal, 700 is bold
+position = 14           # the size of the position and the clock
+
+[sizes]
+buttons = 30
+north = 30
+markers = 20            # the ways out, and a marker whose picture is an SVG; a PNG has its own size
+weather = 30
+pill = 4.5              # how wide pill.svg is, which lies under the position, the clock and the day, by the size of their text
+pill-high = 0.38        # how much of pill.svg is filled, by its width: its shape is 24 high in a picture 64 wide
+in-pill = 1.35          # the pictures of the day and the moon, by the size of the text
+
+# Around the map.
+[border]
+around = 8              # how far the border goes beyond the map's edge
+radius = 12             # how round the corners of a square map are
+gap = 6                 # between the map's edge and a button that is in a corner, or at the edge of a square map
+marks = 3               # the same for the marks of those who are farther away
+picture = ""            # a picture of your own over the lines: "ring" is ring.svg in the folder icons. It is as large as the map with
+                        # its border, so in a picture 276 wide the map is the 260 in its middle. "" is none
+# The lines, from the lowest to the one on top: a soft shadow, a thin gold line, and a dark one inside it. "inside" is how far
+# the middle of the line is inside the map's edge.
+lines = [
+    { colour = "ink", width = 15, strength = 0.07, inside = 0 },
+    { colour = "ink", width = 11, strength = 0.10, inside = 0 },
+    { colour = "ink", width = 8, strength = 0.14, inside = 0 },
+    { colour = "gold", width = 5, strength = 1, inside = 0 },
+    { colour = "ink", width = 4, strength = 1, inside = 1 },
+]

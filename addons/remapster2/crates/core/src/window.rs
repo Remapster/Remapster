@@ -5,14 +5,14 @@ use crate::{
     input::{Area, Button, Hits},
     pack::{UNITS, Zone},
     paper::darkens,
-    places::Places,
     ruler,
     scan::{REST, Ready},
     sheet::{Icon, Pictures, Sheet, faint},
-    skin::{self, Skin, Tint, Word},
     state::{Action, Cell, Hold, Layer, Layers, ViewKind},
+    theme::{self, Theme, Tint},
     tiles::Reach,
     view::View,
+    words::Word,
     work::MapId,
 };
 use std::f32::consts::TAU;
@@ -41,7 +41,7 @@ pub struct Window {
     gold: Argb,
     paper: Argb,
     grid: Argb,
-    sizes: skin::Window,
+    sizes: theme::Window,
     /// The strips with the letters and numbers of the cells.
     ruler: ruler::Style,
     /// Of the notes, of the floors' numbers, and how strong the quieter of two texts is.
@@ -70,12 +70,12 @@ pub struct Content<'a> {
 
 impl Window {
     /// `None` when the screen has no room for it.
-    pub fn new(places: &Places, skin: &Skin, screen: [u32; 2]) -> Option<Self> {
+    pub fn new(theme: &Theme, screen: [u32; 2]) -> Option<Self> {
         if !screen.iter().all(|s| (1..=16384).contains(s)) {
             return None;
         }
         let [w, h] = screen.map(|s| s as f32);
-        let (scale, sizes, full) = (h / 1080.0, skin.window, &places.full);
+        let (scale, sizes, full) = (h / 1080.0, theme.window, &theme.place);
         let px = |size: f32| (size * scale).round();
         let all = inside(Rect { x: 0.0, y: 0.0, w, h }, [px(full.margin); 4]);
         let (band, header, strip) = (px(sizes.band), px(sizes.header + sizes.band), px(sizes.strip));
@@ -87,7 +87,7 @@ impl Window {
         // From an end of the bar to the start of the line.
         let end = sizes.bar / 2.0 + sizes.beside;
         let bar = [px(sizes.track + 2.0 * end), px(sizes.bar)];
-        let mut ruler = ruler::Style::new(places, skin, scale);
+        let mut ruler = ruler::Style::new(theme, scale);
         let controls = |discs: f32| bar[0] + discs * (gap + disc);
         // Beside the strips, where those are at the window's edge.
         let mut free = inside(map, ruler.widths.map(|w| w + inset));
@@ -118,14 +118,14 @@ impl Window {
             scan: if free.w < controls(2.0) { Rect::default() } else { Rect { x: scan_x, ..round } },
             disc: Rect { x: disc_x, ..round },
             bar,
-            gold: skin.colour(Tint::Gold).premultiplied(),
-            paper: skin.colour(Tint::Paper).premultiplied(),
-            grid: skin.colour(Tint::Grid).premultiplied(),
+            gold: theme.colour(Tint::Gold).premultiplied(),
+            paper: theme.colour(Tint::Paper).premultiplied(),
+            grid: theme.colour(Tint::Grid).premultiplied(),
             sizes,
             ruler,
-            note: skin.text.size.tips * scale,
-            numbers: skin.text.size.numbers * scale,
-            second: skin.text.size.second,
+            note: theme.text.size.tips * scale,
+            numbers: theme.text.size.numbers * scale,
+            second: theme.text.size.second,
             below: full.header_below,
             right: full.strip_right,
         })
@@ -456,7 +456,7 @@ pub fn note(p: &mut Pictures, word: Word, middle: [f32; 2], half: [f32; 2], size
 /// Draws buttons and notes where they are.
 struct Controls<'a> {
     p: Pictures<'a>,
-    sizes: &'a skin::Window,
+    sizes: &'a theme::Window,
     tool: f32,
     mouse: Option<[f32; 2]>,
     hits: &'a mut Hits,
@@ -531,9 +531,10 @@ fn without(r: Rect, over: Rect) -> Rect {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::widget::Widget;
 
     fn window(screen: [u32; 2]) -> Option<Window> {
-        Window::new(&Places::standard(), &Skin::paper(), screen)
+        Window::new(&Theme::ours(Widget::Fullmap), screen)
     }
 
     #[test]
@@ -555,22 +556,22 @@ mod tests {
 
     #[test]
     fn without_room_for_both_the_zoom_stays_and_the_strips_go() {
-        let mut skin = Skin::paper();
-        skin.window.track = 250.0;
-        let w = |skin: &Skin, screen| Window::new(&Places::standard(), skin, screen).unwrap().ruler.widths;
-        assert_eq!(w(&skin, [1080, 1920]), [0.0; 4]);
-        assert!(w(&skin, [1920, 1080])[0] > 0.0 && w(&Skin::paper(), [1080, 1920])[0] > 0.0);
+        let mut theme = Theme::ours(Widget::Fullmap);
+        theme.window.track = 250.0;
+        let w = |theme: &Theme, screen| Window::new(theme, screen).unwrap().ruler.widths;
+        assert_eq!(w(&theme, [1080, 1920]), [0.0; 4]);
+        assert!(w(&theme, [1920, 1080])[0] > 0.0 && w(&Theme::ours(Widget::Fullmap), [1080, 1920])[0] > 0.0);
     }
 
     #[test]
-    fn a_layout_puts_its_parts_on_other_sides() {
+    fn a_theme_puts_its_parts_on_other_sides() {
         let usual = window([1920, 1080]).unwrap();
         for (below, right, controls) in [(true, false, [-1, -1]), (false, true, [1, -1]), (true, true, [-1, 1])] {
-            let mut places = Places::standard();
-            places.full.header_below = below;
-            places.full.strip_right = right;
-            places.full.controls = crate::places::Edge { x: controls[0], y: controls[1] };
-            let w = Window::new(&places, &Skin::paper(), [1920, 1080]).unwrap();
+            let mut theme = Theme::ours(Widget::Fullmap);
+            theme.place.header_below = below;
+            theme.place.strip_right = right;
+            theme.place.controls = crate::places::Edge { x: controls[0], y: controls[1] };
+            let w = Window::new(&theme, [1920, 1080]).unwrap();
             assert_eq!([w.map.w, w.map.h], [usual.map.w, usual.map.h]);
             for (part, around) in [(w.map, w.all), (w.scan, w.map), (w.disc, w.map), (w.bar, w.map), (w.track, w.bar)] {
                 assert!(part.w > 0.0 && part.and(around) == part, "{part:?} in {around:?}");

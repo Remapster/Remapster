@@ -2,9 +2,11 @@
 use crate::{
     draw::Rect,
     input::Area,
-    places::{Edge, Part, Place, Places, Shape, Spot},
+    places::{Edge, Part, Place, Shape, Spot},
     sheet,
-    skin::Skin,
+    theme::{self, Theme},
+    widget::Widget,
+    words::Words,
     work::ArtRequest,
 };
 
@@ -65,12 +67,12 @@ impl Drawn {
 
 impl Layout {
     /// `None` for a screen that is none.
-    pub fn new(places: &Places, skin: &Skin, screen: [u32; 2]) -> Option<Self> {
+    pub fn new(theme: &Theme, screen: [u32; 2]) -> Option<Self> {
         if !screen.iter().all(|s| (1..=16384).contains(s)) {
             return None;
         }
         let [w, h] = screen.map(|s| s as f32);
-        let (scale, m, border) = (h / 1080.0, &places.minimap, &skin.border.size);
+        let (scale, m, border) = (h / 1080.0, &theme.place, &theme.border.size);
         let around = (border.around * scale).ceil().min(LARGEST / 4.0);
         let size = even((m.size * scale).min(LARGEST - 2.0 * around)).max(2.0);
         let along = |edge: i8, screen: f32, offset: f32| {
@@ -89,7 +91,7 @@ impl Layout {
             reach: if m.shape == Shape::Circle { size / 2.0 } else { size * std::f32::consts::FRAC_1_SQRT_2 },
             scale,
             items: Vec::new(),
-            north: places.spot(Part::North).map(|_| even(skin.sizes.north * scale)),
+            north: theme.spot(Part::North).map(|_| even(theme.sizes.north * scale)),
             shape: m.shape,
             around,
             radius: border.radius * scale,
@@ -97,17 +99,17 @@ impl Layout {
             marks: border.marks * scale,
         };
         for (_, part) in Part::ALL {
-            let spot = places.spot(part).filter(|_| part != Part::North);
-            layout.items.extend(spot.map(|spot| layout.item(part, spot, skin)));
+            let spot = theme.spot(part).filter(|_| part != Part::North);
+            layout.items.extend(spot.map(|spot| layout.item(part, spot, theme)));
         }
         Some(layout)
     }
 
-    pub fn item(&self, part: Part, spot: Spot, skin: &Skin) -> Item {
-        let (sizes, scale) = (&skin.sizes, self.scale);
+    pub fn item(&self, part: Part, spot: Spot, theme: &Theme) -> Item {
+        let (sizes, scale) = (&theme.sizes, self.scale);
         let (size, round) = match part {
             Part::Position | Part::Clock | Part::Day => {
-                let wide = skin.text.size.position * scale * sizes.pill;
+                let wide = theme.text.size.position * scale * sizes.pill;
                 ([wide, wide * sizes.pill_high], wide * sizes.pill_high / 2.0)
             }
             Part::Weather => ([even(sizes.weather * scale); 2], even(sizes.weather * scale) / 2.0),
@@ -212,29 +214,30 @@ impl Layout {
         })
     }
 
-    /// `marks`: the pictures of the markers. `files`: another number when one of the files changed that the pictures are made of.
-    pub fn art(&self, skin: &Skin, marks: &[String], files: u32) -> ArtRequest {
+    /// `marks`: the pictures of the markers. `files`: see `ArtRequest`.
+    pub fn art(&self, theme: &Theme, words: &Words, marks: &[String], files: u32) -> ArtRequest {
         let [mask, frame] = self.drawn();
-        let picture = &skin.border.picture;
+        let picture = &theme.border.picture;
         ArtRequest {
             version: 0,
+            widget: Widget::Minimap,
             files,
-            css: skin.css(),
-            items: sheet::items(skin, self.scale, marks),
+            css: theme.css(),
+            items: sheet::items(Widget::Minimap, theme, words, self.scale, marks),
             mask: document(mask.side, &self.outline(mask.around, 0.0, r##"fill="#fff""##)),
-            frame: document(frame.side, &self.rim(skin)),
+            frame: document(frame.side, &self.rim(theme)),
             over_frame: (!picture.is_empty()).then(|| (picture.clone(), (self.view.w + 2.0 * self.around) as u32)),
         }
     }
 
-    fn rim(&self, skin: &Skin) -> String {
-        let line = |line: &crate::skin::Line| {
+    fn rim(&self, theme: &Theme) -> String {
+        let line = |line: &theme::Line| {
             let (width, colour) = (line.width * self.scale, line.colour.name());
             let style =
                 format!(r#"class="stroke-{colour}" fill="none" stroke-width="{width}" opacity="{}""#, line.strength);
             self.outline(self.around, line.inside * self.scale, &style)
         };
-        skin.border.lines.iter().map(line).collect()
+        theme.border.lines.iter().map(line).collect()
     }
 
     /// The view's outline, `inside` its edge, in a picture that begins `around` outside of it.
@@ -266,16 +269,16 @@ pub fn even(size: f32) -> f32 {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::places::DEFAULT;
 
     fn layout(changes: &[(&str, &str)], screen: [u32; 2]) -> Layout {
-        let text = changes.iter().fold(DEFAULT.to_string(), |s, (a, b)| {
+        let ours = include_str!("../../../data/themes/remapster/paper/minimap/theme.toml").to_string();
+        let text = changes.iter().fold(ours, |s, (a, b)| {
             assert!(s.contains(a), "{a}");
             s.replace(a, b)
         });
-        let mut places = Places::default();
-        assert_eq!(places.read(&text).0, []);
-        Layout::new(&places, &Skin::paper(), screen).unwrap()
+        let mut theme = Theme::ours(Widget::Minimap);
+        assert_eq!(theme.read(&text, Some(Widget::Minimap)).0, []);
+        Layout::new(&theme, screen).unwrap()
     }
 
     #[test]
@@ -307,7 +310,7 @@ mod tests {
             layout(&[("lock = 135", "lock = { at = 90, shift = [-10, 4] }")], [1920 * scale, 1080 * scale])
         };
         assert_eq!([1, 2].map(|scale| moved(scale).items[2].middle[1] - moved(scale).view.middle()[1]), [4.0, 8.0]);
-        assert_eq!(layout(&[("lock = 135", "")], [1920, 1080]).items.len(), 4);
+        assert_eq!(layout(&[("lock = 135", "lock = false")], [1920, 1080]).items.len(), 4);
     }
 
     #[test]
@@ -350,7 +353,7 @@ mod tests {
             }
         }
         for screen in [[0, 1080], [1920, 0], [u32::MAX, u32::MAX]] {
-            assert!(Layout::new(&Places::standard(), &Skin::paper(), screen).is_none());
+            assert!(Layout::new(&Theme::ours(Widget::Minimap), screen).is_none());
         }
     }
 }

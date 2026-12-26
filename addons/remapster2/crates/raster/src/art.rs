@@ -1,5 +1,9 @@
 //! Icons, text, the mask and the frame.
-use crate::{files::Icons, guarded, marker, svg};
+use crate::{
+    guarded,
+    look::{Icons, Look},
+    marker, svg,
+};
 use resvg::usvg::{FontdbResolver, Group, Node, Text, Tree};
 use rm_core::{
     draw::Pixels,
@@ -11,8 +15,12 @@ use std::collections::HashMap;
 const SIDE: u32 = 2048;
 
 /// Also the names of the pictures that there are none of.
-pub fn draw(request: &ArtRequest, icons: &Icons, fonts: &FontdbResolver) -> (Done, Vec<String>) {
+pub fn draw(request: &ArtRequest, Look { icons, fonts, .. }: &Look) -> (Done, Vec<String>) {
     let (sheet, places, mut missing) = sheet(request, icons, fonts);
+    let (widget, version) = (request.widget, request.version);
+    if request.mask.is_empty() {
+        return (Done::Art { widget, version, sheet, places, around: None }, missing);
+    }
     let whole = |text: &str| guarded(|| document(text, &request.css, fonts)).unwrap_or(empty(1, 1));
     let mut frame = whole(&request.frame);
     if let Some((name, size)) = &request.over_frame {
@@ -22,15 +30,15 @@ pub fn draw(request: &ArtRequest, icons: &Icons, fonts: &FontdbResolver) -> (Don
             Err(_) => missing.push(format!("{name}.svg")),
         }
     }
-    (Done::Art { version: request.version, sheet, places, mask: whole(&request.mask), frame }, missing)
+    (Done::Art { widget, version, sheet, places, around: Some([whole(&request.mask), frame]) }, missing)
 }
 
-pub fn labels(request: &ArtRequest, icons: &Icons, fonts: &FontdbResolver) -> (Done, Vec<String>) {
+pub fn labels(request: &ArtRequest, Look { icons, fonts, .. }: &Look) -> (Done, Vec<String>) {
     let (sheet, places, missing) = sheet(request, icons, fonts);
     (Done::Labels { version: request.version, sheet, places }, missing)
 }
 
-pub fn pins(request: &ArtRequest, icons: &Icons, fonts: &FontdbResolver) -> (Done, Vec<String>) {
+pub fn pins(request: &ArtRequest, Look { icons, fonts, .. }: &Look) -> (Done, Vec<String>) {
     let (sheet, places, missing) = sheet(request, icons, fonts);
     (Done::PinArt { version: request.version, sheet, places }, missing)
 }
@@ -77,6 +85,7 @@ fn sheet(request: &ArtRequest, icons: &Icons, fonts: &FontdbResolver) -> (Pixels
         .enumerate()
         .map(|(n, item)| {
             let key = match item {
+                Art::None => return n,
                 Art::Icon { name, size } => (name, size.to_string(), ""),
                 Art::Marker { name, size, whole } => (name, format!("{size} {whole}"), ""),
                 Art::Text { text, size, style } => (text, format!("{size} text"), style.as_str()),
@@ -91,6 +100,7 @@ fn sheet(request: &ArtRequest, icons: &Icons, fonts: &FontdbResolver) -> (Pixels
             return Default::default();
         }
         let drawn = match item {
+            Art::None => Err(String::new()),
             Art::Icon { name, size } => match icons.get(name) {
                 Ok(svg) => guarded(|| icon(svg, *size, css, fonts)),
                 Err(e) => {

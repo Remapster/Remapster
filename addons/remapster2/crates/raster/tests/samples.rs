@@ -15,8 +15,7 @@ use std::{fs::File, io::Read, path::Path, process::Command};
 fn real_maps_look_as_librsvg_draws_them() {
     let (pack, rsvg) = (std::env::var("PACK").unwrap(), std::env::var("RSVG").unwrap());
     let pack = Path::new(&pack);
-    let data = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data");
-    let mut worker = Worker::new(Folders { maps: pack.into(), data, settings: "".into() });
+    let mut worker = Worker::new(Folders { maps: pack.into(), themes: "".into(), settings: "".into() });
     let Some(Done::Index(index)) = worker.step(&Wanted::default(), &mut Vec::new) else { panic!("no index") };
     let temporary = std::env::temp_dir().join(format!("remapster2-samples-{}", std::process::id()));
     std::fs::create_dir_all(&temporary).unwrap();
@@ -112,7 +111,7 @@ fn read_png(file: &Path) -> Pixels {
 #[ignore = "needs a map pack"]
 fn what_the_paper_costs() {
     let pack = std::env::var("PACK").unwrap();
-    let mut worker = Worker::new(Folders { maps: (&pack).into(), data: "".into(), settings: "".into() });
+    let mut worker = Worker::new(Folders { maps: (&pack).into(), themes: "".into(), settings: "".into() });
     let index = loop {
         if let Some(Done::Index(index)) = worker.step(&Wanted::default(), &mut Vec::new) {
             break index;

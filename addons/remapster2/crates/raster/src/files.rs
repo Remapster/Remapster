@@ -1,20 +1,16 @@
-//! The files that people write: the skins, the layouts and the players' settings. Reads them again when they change, says in plain
+//! The files that people write: the themes, the words and the players' settings. Reads them again when they change, says in plain
 //! words what is wrong in one, and writes the settings.
 //!
 //! Each file has its own last good contents. While the map runs, one with a mistake changes nothing; at the start there is nothing
 //! to go on with, so what is right in it counts. A mistake is told when two looks in a row find the same file, as a program may
 //! still be writing it at the first.
-use crate::{guarded, marker, pack, svg};
-use resvg::usvg::{
-    FontdbResolver,
-    fontdb::{Database, Source},
-};
+use crate::{look::Look, themes::Themes};
 use rm_core::{
-    places::Places,
     read::Mistake,
     settings::{self, Settings},
-    skin::{MORE_COLOURS, Skin, Tint},
     state::Name,
+    widget::{PerWidget, Widget},
+    words::Words,
     work::{Done, Files as Loaded, Wanted},
 };
 use std::{
@@ -28,54 +24,23 @@ use std::{
 
 /// Between two looks at the files, and from a player's last change to its writing.
 const EVERY: Duration = Duration::from_secs(1);
-/// The longest text file. Ours are a tenth of it.
+/// The longest text file. Nobody writes a longer one by hand.
 const TEXT_LIMIT: u64 = 256 << 10;
 /// The longest line for chat, in bytes.
 const LINE: usize = 900;
-/// So many files are looked at in a folder.
+/// So many copies of one file get a number of their own.
 const MANY: usize = 1000;
 
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq, Hash)]
 pub struct Stamp {
-    time: Option<SystemTime>,
-    size: u64,
+    pub time: Option<SystemTime>,
+    pub size: u64,
 }
 
-/// Every file that matters now, and when it was changed.
+/// The settings and the words, and when they were changed.
 type Stamps = BTreeMap<PathBuf, Stamp>;
 
-/// Pictures by their names, as they are drawn: in order of the folders to look in.
-#[derive(Default)]
-pub struct Icons {
-    folders: Vec<PathBuf>,
-    good: BTreeMap<PathBuf, Vec<u8>>,
-    /// Those with a mistake that was told or will be.
-    wrong: BTreeSet<PathBuf>,
-}
-
-impl Icons {
-    pub fn get(&self, name: &str) -> Result<&[u8], String> {
-        self.find(name, &[".svg"])
-    }
-
-    /// The picture of a marker, an SVG or a PNG. Of two in one folder the SVG counts.
-    pub fn marker(&self, name: &str) -> Result<&[u8], String> {
-        self.find(name, &[".svg", ".png"])
-    }
-
-    /// The mistake is empty when somebody heard of the file's own one.
-    fn find(&self, name: &str, endings: &[&str]) -> Result<&[u8], String> {
-        let paths = || self.folders.iter().flat_map(|f| endings.iter().filter_map(|e| pack::named(f, name, e).ok()));
-        let found = paths().find_map(|path| self.good.get(&path)).map(|b| &b[..]);
-        // Of the last folder, which is what counts when no other has it.
-        let of_last = |path: &PathBuf| self.folders.last().is_some_and(|f| path.starts_with(f));
-        let known = || paths().any(|path| of_last(&path) && self.wrong.contains(&path));
-        found.ok_or_else(|| if known() { String::new() } else { "missing".into() })
-    }
-}
-
 pub struct Files {
-    data: PathBuf,
     settings: PathBuf,
     every: Duration,
     looked: Option<Instant>,
@@ -86,24 +51,12 @@ pub struct Files {
     /// is written over.
     unread: BTreeSet<PathBuf>,
 
-    /// The skin and the layout that were chosen, and those that are in use: the last ones that could be read.
-    chosen: [Name; 2],
-    used: [Name; 2],
-    /// Those that are not there, when that was told.
-    missing: [Option<Name>; 2],
-    skin: Option<Arc<Skin>>,
-    places: Option<Arc<Places>>,
-    /// All that there are.
-    names: [Arc<[Name]>; 2],
-    pub icons: Icons,
-    pub fonts: FontdbResolver,
-    /// The last good contents of each font.
-    good_fonts: BTreeMap<PathBuf, Arc<Vec<u8>>>,
-    /// The families of the fonts.
-    families: Vec<String>,
-    pictures: u32,
-    /// The pictures and the fonts that were read, as they were then.
-    seen: Stamps,
+    pub themes: Themes,
+    words: Arc<Words>,
+    /// Whose settings the core still has to hear of: they wait for the themes that they name.
+    later: Option<[bool; 2]>,
+    /// The number of the last zip that somebody asked for.
+    zips: u32,
 
     me: Name,
     own: Settings,
@@ -116,33 +69,26 @@ pub struct Files {
     changed: Option<Instant>,
     /// It is one of the settings of all characters, and maybe of both.
     shares: bool,
+    /// Chat said that skins and layouts are themes now.
+    told_old: bool,
     /// Texts that cannot be written were told once.
     cannot_write: bool,
     out: VecDeque<Done>,
 }
 
 impl Files {
-    pub fn new(data: PathBuf, settings: PathBuf) -> Self {
+    pub fn new(themes: PathBuf, settings: PathBuf) -> Self {
         Self {
-            data,
             settings,
             every: EVERY,
             looked: None,
             stamps: Stamps::new(),
             wrong: BTreeMap::new(),
             unread: BTreeSet::new(),
-            chosen: Default::default(),
-            used: Default::default(),
-            missing: Default::default(),
-            skin: None,
-            places: None,
-            names: Default::default(),
-            icons: Icons::default(),
-            fonts: FontdbResolver::default(),
-            good_fonts: BTreeMap::new(),
-            families: Vec::new(),
-            pictures: 0,
-            seen: Stamps::new(),
+            themes: Themes::new(themes),
+            words: Arc::new(Words::ours()),
+            later: None,
+            zips: 0,
             me: Name::default(),
             own: Settings::default(),
             shared: Settings::default(),
@@ -150,6 +96,7 @@ impl Files {
             read: [0; 2],
             changed: None,
             shares: false,
+            told_old: false,
             cannot_write: false,
             out: VecDeque::new(),
         }
@@ -160,21 +107,40 @@ impl Files {
         self.every = every;
     }
 
+    pub fn look_of(&self, widget: Widget) -> &Look {
+        self.themes.look_of(widget)
+    }
+
     /// What is new in the files or was changed by the player.
     pub fn step(&mut self, wanted: &Wanted) -> Option<Done> {
         if self.looked.is_none() {
-            let shared = self.look();
-            self.tell(shared, false);
+            self.themes.make_folder();
+            self.look();
         }
         self.take(wanted);
         if self.looked.is_none_or(|t| t.elapsed() >= self.every) {
-            let [shared, own, look] = self.look_again();
-            if shared || own || look {
+            self.themes.look();
+            let [shared, own, words] = self.look_again();
+            if shared || own || words {
                 self.tell(shared, own);
             }
         }
         if self.changed.is_some_and(|t| t.elapsed() >= self.every) {
             self.save();
+        }
+        if wanted.zip.0 != self.zips {
+            self.zips = wanted.zip.0;
+            let says = self.themes.zip(wanted.zip.1);
+            self.say(says);
+        }
+        for line in std::mem::take(&mut self.themes.says) {
+            self.say(line);
+        }
+        if std::mem::take(&mut self.themes.is_new) {
+            self.tell(false, false);
+        }
+        if let Some([shared, own]) = self.later.take_if(|_| self.themes.settled()) {
+            self.tell(shared, own);
         }
         self.out.pop_front()
     }
@@ -198,17 +164,16 @@ impl Files {
     }
 
     fn tell(&mut self, shared: bool, own: bool) {
-        let (Some(skin), Some(places)) = (self.skin.clone(), self.places.clone()) else { return };
-        let [skins, layouts] = self.names.clone();
+        if let Some(later) = &mut self.later {
+            (later[0], later[1]) = (later[0] || shared, later[1] || own);
+            return;
+        }
         self.read[0] += u32::from(shared);
         self.read[1] += u32::from(own);
         self.out.push_back(Done::Files(Box::new(Loaded {
-            skin,
-            places,
-            pictures: self.pictures,
-            skins,
-            layouts,
-            names: self.used,
+            worn: self.themes.worn.clone(),
+            words: self.words.clone(),
+            packs: self.themes.packs.clone(),
             shared: shared.then(|| self.shared.clone()),
             own: own.then(|| (self.me, self.own.clone())),
             read: self.read,
@@ -259,37 +224,27 @@ impl Files {
                 self.stamps.extend(stamp(&path).map(|s| (path, s)));
             }
             self.choose();
+            // So that nobody sees another theme first than their own.
+            self.later = self.later.or(Some([false; 2]));
             self.tell(false, true);
         }
     }
 
-    /// Loads the skin and the layout that the settings say, if they are others.
+    /// The themes that the settings name.
     fn choose(&mut self) {
-        let all = self.own.over(&self.shared);
-        let names = [all.skin.unwrap_or(Name::new(settings::SKIN)), all.layout.unwrap_or(Name::new(settings::LAYOUT))];
-        if names != self.chosen {
-            let before = std::mem::replace(&mut self.chosen, names);
-            let now = self.list();
-            self.load([names[0] != before[0], names[1] != before[1]], &now);
-            // A file that was changed meanwhile is still found by the next look.
-            self.stamps.retain(|path, _| now.contains_key(path));
-            now.into_iter().for_each(|(path, stamp)| _ = self.stamps.entry(path).or_insert(stamp));
-            self.tell(false, false);
-        }
+        self.themes.choose(PerWidget::new(|widget| {
+            self.own.themes[widget].or(self.shared.themes[widget]).unwrap_or_default()
+        }));
     }
 
     // ---- What is in the folders ----
 
-    fn folder(&self, name: Name) -> PathBuf {
-        self.data.join("skins").join(name.as_str())
-    }
-
-    fn layout(&self, name: Name) -> PathBuf {
-        self.data.join("layouts").join(format!("{}.toml", name.as_str()))
-    }
-
     fn shared_path(&self) -> PathBuf {
         self.settings.join("default.toml")
+    }
+
+    fn words_path(&self) -> PathBuf {
+        self.settings.join("my-words.toml")
     }
 
     /// Only for a name that can be one of a file. One that is ours or that Windows keeps for itself gets a _ behind it.
@@ -301,72 +256,30 @@ impl Files {
         Some(self.settings.join(format!("{file}.toml")))
     }
 
-    /// The folders of the skin and of the one that has what it leaves out.
-    fn folders(&self) -> Vec<PathBuf> {
-        let mut names = vec![self.chosen[0], Name::new(settings::SKIN)];
-        names.dedup();
-        names.into_iter().map(|name| self.folder(name)).collect()
-    }
-
     fn list(&self) -> Stamps {
-        let mut all = Stamps::new();
-        for folder in self.folders() {
-            all.extend(stamp(&folder.join("skin.toml")).map(|s| (folder.join("skin.toml"), s)));
-            all.extend(files(&folder.join("icons"), &["svg", "png"]));
-            all.extend(files(&folder.join("fonts"), &["ttf", "otf", "ttc"]));
-        }
-        let skins = entries(&self.data.join("skins")).map(|folder| folder.join("skin.toml"));
-        all.extend(skins.filter_map(|path| Some((path.clone(), stamp(&path)?))));
-        all.extend(files(&self.data.join("layouts"), &["toml"]));
-        let settings = [Some(self.shared_path()), self.path_of(self.me)];
-        all.extend(settings.into_iter().flatten().filter_map(|path| Some((path.clone(), stamp(&path)?))));
-        all
-    }
-
-    /// The names of all skins and layouts. One that cannot be used is told once.
-    fn list_names(&mut self) -> [Arc<[Name]>; 2] {
-        let skins = entries(&self.data.join("skins")).filter(|p| p.join("skin.toml").is_file());
-        let layouts = entries(&self.data.join("layouts")).filter(|p| p.extension().is_some_and(|e| e == "toml"));
-        let (skins, layouts): (Vec<_>, Vec<_>) = (skins.collect(), layouts.collect());
-        [(skins, "folder"), (layouts, "file")].map(|(paths, what)| {
-            let mut names = Vec::new();
-            for path in paths {
-                let name = if what == "file" { path.file_stem() } else { path.file_name() };
-                let name = name.map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
-                match settings::folder(&name) {
-                    Some(name) => names.push(name),
-                    None if !self.wrong.contains_key(&path) => {
-                        self.wrong.insert(path, (Stamp { time: None, size: 0 }, true));
-                        self.say(format!(
-                            "The {what} \"{name}\" needs another name, with at most 24 of these: a-z, A-Z, 0-9, - and _."
-                        ));
-                    }
-                    None => {}
-                }
-            }
-            names.sort_by_key(|n| n.text().to_ascii_lowercase());
-            names.into()
-        })
+        let all = [Some(self.shared_path()), self.path_of(self.me), Some(self.words_path())];
+        all.into_iter().flatten().filter_map(|path| Some((path.clone(), stamp(&path)?))).collect()
     }
 
     // ---- Reading ----
 
-    /// The first look: everything. Says whether there are settings of all characters.
-    fn look(&mut self) -> bool {
+    /// The first look: everything.
+    fn look(&mut self) {
         self.looked = Some(Instant::now());
-        self.names = self.list_names();
+        self.stamps = self.list();
         self.shared = self.read_settings(&self.shared_path(), None);
-        let all = &self.shared;
-        self.chosen =
-            [all.skin.unwrap_or(Name::new(settings::SKIN)), all.layout.unwrap_or(Name::new(settings::LAYOUT))];
-        let now = self.list();
-        self.load([true; 2], &now);
-        self.stamps = now;
-        true
+        self.read_words(true);
+        self.choose();
+        self.themes.look();
+        // With our own theme nothing has to wait until somebody knows which others there are.
+        if PerWidget::new(|w| self.shared.themes[w].unwrap_or_default().is_ours()) != PerWidget::new(|_| true) {
+            self.later = Some([false; 2]);
+        }
+        self.tell(true, false);
     }
 
     /// Reads what changed since the last look, and what had a mistake then. Says whether the settings of all characters, those of
-    /// this one, or anything of the look is new.
+    /// this one, or the words are new.
     fn look_again(&mut self) -> [bool; 3] {
         self.looked = Some(Instant::now());
         let now = self.list();
@@ -382,12 +295,7 @@ impl Files {
         };
         let (shared_path, own_path) = (self.shared_path(), self.path_of(self.me));
         let [shared, own] = [other(&shared_path), own_path.as_deref().is_some_and(&other)];
-        let names = now.keys().ne(before.keys());
-        let folders = self.folders();
-        let skin = other(&folders[0].join("skin.toml"));
-        let layout = other(&self.layout(self.chosen[1]));
-        let of_skin = |path: &&PathBuf| folders.iter().any(|f| path.starts_with(f)) && !path.ends_with("skin.toml");
-        let pictures = now.keys().chain(before.keys()).filter(of_skin).any(|path| other(path));
+        let words = other(&self.words_path());
 
         let mut new = [false; 3];
         if shared {
@@ -410,20 +318,13 @@ impl Files {
             }
             (new[0], new[1], self.changed, self.shares) = (true, true, None, false);
         }
-        if names {
-            let all = self.list_names();
-            new[2] = all != self.names;
-            self.names = all;
+        if words {
+            new[2] = self.read_words(false);
         }
-        let mut now = now;
         if new[0] || new[1] {
             self.choose();
-            now = self.list(); // another skin has other files
         }
-        if skin || layout || pictures {
-            new[2] |= self.load([skin || pictures, layout], &now);
-        }
-        // Nobody needs these any more: they are gone, or of another skin.
+        // Nobody needs these any more: they are gone.
         for (path, stamp) in doubts {
             if self.wrong.get(&path) == Some(&(stamp, false)) {
                 self.wrong.remove(&path);
@@ -432,21 +333,32 @@ impl Files {
         new
     }
 
-    /// Reads the skin and the layout that were chosen. Says whether anything changed.
-    fn load(&mut self, [skin, layout]: [bool; 2], now: &Stamps) -> bool {
-        let mut new = false;
-        if skin {
-            new |= self.load_pictures(now);
-            new |= self.load_skin(now);
-        }
-        if layout {
-            new |= self.load_layout(now);
+    /// The words that the player has instead of ours. Says whether any is another one now.
+    fn read_words(&mut self, first: bool) -> bool {
+        let (path, mut words) = (self.words_path(), Words::ours());
+        let counts = match text(&path) {
+            Ok(text) => {
+                let mistakes = words.read(&text).0;
+                self.judge(&path, &mistakes, first)
+            }
+            Err(e) if e.kind() == io::ErrorKind::NotFound => {
+                self.wrong.remove(&path);
+                true
+            }
+            Err(e) => {
+                self.unreadable(&path, &e, first);
+                false
+            }
+        };
+        let new = counts && *self.words != words;
+        if new {
+            self.words = Arc::new(words);
         }
         new
     }
 
     /// Whether what was read of a file counts, and tells what is wrong with it. `first`: there is nothing to go on with.
-    fn judge(&mut self, path: &Path, now: &Stamps, mistakes: &[Mistake], first: bool) -> bool {
+    fn judge(&mut self, path: &Path, mistakes: &[Mistake], first: bool) -> bool {
         let shown = self.shown(path);
         let Some(mistake) = mistakes.first() else {
             if let Some((_, true)) = self.wrong.remove(path) {
@@ -454,7 +366,7 @@ impl Files {
             }
             return true;
         };
-        let stamp = now.get(path).copied().or_else(|| stamp(path)).unwrap_or(Stamp { time: None, size: 0 });
+        let stamp = stamp(path).unwrap_or(Stamp { time: None, size: 0 });
         let same = self.wrong.get(path).copied().filter(|(before, _)| *before == stamp);
         let told = same.is_some_and(|(_, told)| told);
         let tells = !told && (same.is_some() || first);
@@ -465,244 +377,25 @@ impl Files {
                 1 => " There is one more mistake below it.".into(),
                 n => format!(" There are {n} more mistakes below it."),
             };
-            // A PNG has no lines.
-            let line = if mistake.line > 0 { format!(", line {}", mistake.line) } else { String::new() };
-            self.say(format!("{shown}{line}: {}{more}", mistake.says));
+            self.say(format!("{shown}, line {}: {}{more}", mistake.line, mistake.says));
         }
         first
     }
 
     /// One that is there but cannot be read. `judge` says whether that is told and what counts.
-    fn unreadable(&mut self, path: &Path, now: &Stamps, why: &io::Error, first: bool) -> bool {
+    fn unreadable(&mut self, path: &Path, why: &io::Error, first: bool) -> bool {
         // One that is too large stays so until it changes.
         if why.kind() != io::ErrorKind::FileTooLarge {
             self.unread.insert(path.into());
         }
         let says = format!("The map cannot read this file: {why}.");
-        let line = usize::from(!is_png(path));
-        self.judge(path, now, &[Mistake { line, says }], first)
+        self.judge(path, &[Mistake { line: 1, says }], first)
     }
 
     /// As somebody finds it: the path inside our folder.
     fn shown(&self, path: &Path) -> String {
-        let settings = || {
-            let (folder, file) = (self.settings.file_name()?, path.strip_prefix(&self.settings).ok()?);
-            Some(Path::new(folder).join(file))
-        };
-        let inside = path.strip_prefix(&self.data).ok().map(Into::into).or_else(settings);
-        inside.unwrap_or(path.into()).to_string_lossy().replace('\\', "/")
-    }
-
-    fn load_skin(&mut self, now: &Stamps) -> bool {
-        let name = self.chosen[0];
-        let path = self.folder(name).join("skin.toml");
-        // With another one there is no last good one of it.
-        let first = self.skin.is_none() || self.used[0] != name;
-        let mut skin = Skin::paper();
-        let mistakes = match text(&path) {
-            Ok(text) => {
-                let (mut mistakes, _) = skin.read(&text);
-                let fonts = [("text", &mut skin.text.font, false), ("names", &mut skin.names.font, true)];
-                for (section, font, may_be_empty) in fonts {
-                    if !(self.families.iter().any(|f| f.eq_ignore_ascii_case(font)) || may_be_empty && font.is_empty())
-                    {
-                        let says = format!(
-                            "\"font\" needs the name of a font whose file is in the folder fonts: {}. Now it is \"{font}\".",
-                            self.families.join(", ")
-                        );
-                        mistakes.push(Mistake { line: line_of(&text, section, "font"), says });
-                        *font = if may_be_empty { String::new() } else { Skin::paper().text.font };
-                    }
-                }
-                mistakes
-            }
-            Err(e) if e.kind() != io::ErrorKind::NotFound => {
-                return self.unreadable(&path, now, &e, first) && self.stand_in(0);
-            }
-            Err(_) if name.is(&Name::new(settings::SKIN)) => vec![], // as it was when this was built
-            Err(_) => return self.not_there(0, first),
-        };
-        if !self.judge(&path, now, &mistakes, first) {
-            return false;
-        }
-        (self.used[0], self.missing[0]) = (name, None);
-        let new = self.skin.as_deref() != Some(&skin);
-        if new {
-            self.skin = Some(Arc::new(skin));
-        }
-        new || first
-    }
-
-    fn load_layout(&mut self, now: &Stamps) -> bool {
-        let name = self.chosen[1];
-        let (path, first) = (self.layout(name), self.places.is_none() || self.used[1] != name);
-        let mut places = Places::standard();
-        let mistakes = match text(&path) {
-            Ok(text) => places.read(&text).0,
-            Err(e) if e.kind() != io::ErrorKind::NotFound => {
-                return self.unreadable(&path, now, &e, first) && self.stand_in(1);
-            }
-            Err(_) if name.is(&Name::new(settings::LAYOUT)) => vec![],
-            Err(_) => return self.not_there(1, first),
-        };
-        if !self.judge(&path, now, &mistakes, first) {
-            return false;
-        }
-        (self.used[1], self.missing[1]) = (name, None);
-        let new = self.places.as_deref() != Some(&places);
-        if new {
-            self.places = Some(Arc::new(places));
-        }
-        new || first
-    }
-
-    /// A skin or a layout that was chosen but cannot be read: what was there stays, or else what we ship.
-    fn not_there(&mut self, which: usize, first: bool) -> bool {
-        if first && self.missing[which].replace(self.chosen[which]) != Some(self.chosen[which]) {
-            let (what, folder) = [("skin", "skins"), ("layout", "layouts")][which];
-            let all: Vec<_> = self.names[which].iter().map(Name::text).collect();
-            let name = self.chosen[which].text();
-            self.say(format!(
-                "There is no {what} \"{name}\" in the folder {folder}. There can be: {}.",
-                all.join(", ")
-            ));
-        }
-        self.stand_in(which)
-    }
-
-    /// What we ship, when there is nothing yet.
-    fn stand_in(&mut self, which: usize) -> bool {
-        let (skin, places) = (self.skin.is_none(), self.places.is_none());
-        if which == 0 && skin {
-            (self.skin, self.used[0]) = (Some(Arc::new(Skin::paper())), Name::new(settings::SKIN));
-        }
-        if which == 1 && places {
-            (self.places, self.used[1]) = (Some(Arc::new(Places::standard())), Name::new(settings::LAYOUT));
-        }
-        [skin, places][which]
-    }
-
-    /// Whether to read this one again: it changed, or it had a mistake when it was read only once.
-    fn is_new(&self, path: &Path, now: &Stamps) -> bool {
-        self.seen.get(path) != now.get(path) || self.wrong.get(path).is_some_and(|(_, told)| !told)
-    }
-
-    /// The pictures and the fonts that are new.
-    fn load_pictures(&mut self, now: &Stamps) -> bool {
-        let (folders, start) = (self.folders(), self.skin.is_none());
-        let inside = |what: &str| {
-            let folders: Vec<_> = folders.iter().map(|f| f.join(what)).collect();
-            let files = now.keys().filter(|path| folders.iter().any(|f| path.starts_with(f))).cloned();
-            (files.collect::<Vec<_>>(), folders)
-        };
-        let ((icons, icon_folders), (fonts, font_folders)) = (inside("icons"), inside("fonts"));
-        let mut new = self.icons.folders != icon_folders;
-        let gone = |path: &PathBuf| font_folders.iter().any(|f| path.starts_with(f)) && !now.contains_key(path);
-        let gone = new || self.seen.keys().any(gone);
-        if gone || fonts.iter().any(|path| self.is_new(path, now)) {
-            new |= self.load_fonts(&fonts, now, gone);
-        }
-        self.icons.folders = icon_folders;
-
-        let before = self.icons.good.len();
-        // Those of a skin that is not used any more go away, and those whose file is gone.
-        self.icons.good.retain(|path, _| now.contains_key(path));
-        new |= before != self.icons.good.len();
-        self.seen.retain(|path, _| now.contains_key(path));
-        let css = self.skin.as_ref().map_or_else(|| Skin::paper().css(), |s| s.css());
-        let colours: Vec<_> = Tint::ALL.iter().map(|(name, _)| *name).chain(MORE_COLOURS).collect();
-        for path in icons {
-            if !self.is_new(&path, now) {
-                continue;
-            }
-            let png = is_png(&path);
-            let bytes = match bytes(&path, if png { marker::LIMIT } else { pack::FILE_LIMIT as u64 }) {
-                Ok(bytes) => bytes,
-                Err(e) => {
-                    self.unreadable(&path, now, &e, start);
-                    continue;
-                }
-            };
-            self.seen.insert(path.clone(), now[&path]);
-            let cannot = || Some(Mistake { line: 1, says: "The map cannot read this picture.".into() });
-            // The dots, which nobody may hide: the ring around a watched name belongs to a dot that shows.
-            let dot = path.file_name().is_some_and(|n| n.to_string_lossy().to_ascii_lowercase().starts_with("dot-"));
-            let hidden = || {
-                let says = "Nobody can see this dot. Draw a larger shape, with colours that are not see-through.";
-                Some(Mistake { line: 1, says: says.into() })
-            };
-            // Each picture that is not one of a marker is an SVG in the skin that we ship.
-            let of_marker = || {
-                let svg = path.file_name().map(|n| Path::new(n).with_extension("svg"));
-                !svg.is_some_and(|svg| self.icons.folders.last().is_some_and(|f| now.contains_key(&f.join(svg))))
-            };
-            let mistake = guarded(|| {
-                if png {
-                    let says = if of_marker() {
-                        marker::read(&bytes).err()
-                    } else {
-                        Some("This picture has to be an SVG. Only those of the markers can be a PNG.".into())
-                    };
-                    return Ok(says.map(|says| Mistake { line: 0, says }));
-                }
-                let mistake = svg::mistake(&bytes, &css, &self.fonts, &colours);
-                Ok(if mistake.is_none() && dot && !svg::shows(&bytes, &css, &self.fonts)? { hidden() } else { mistake })
-            })
-            .unwrap_or_else(|_| cannot());
-            let mistakes: Vec<_> = mistake.into_iter().collect();
-            self.judge(&path, now, &mistakes, start);
-            // One with a mistake is not drawn, not even at the start: that of the skin that we ship stands in for it.
-            if mistakes.is_empty() && self.icons.good.get(&path) != Some(&bytes) {
-                self.icons.good.insert(path, bytes);
-                new = true;
-            }
-        }
-        let icons = |path: &&PathBuf| self.icons.folders.iter().any(|f| path.starts_with(f));
-        self.icons.wrong = self.wrong.keys().filter(icons).cloned().collect();
-        self.pictures += u32::from(new);
-        new
-    }
-
-    /// `gone`: a font is not there any more. Says whether there are other fonts now.
-    fn load_fonts(&mut self, files: &[PathBuf], now: &Stamps, gone: bool) -> bool {
-        let (mut new, start) = (gone, self.skin.is_none());
-        self.good_fonts.retain(|path, _| files.contains(path));
-        for path in files {
-            if !self.is_new(path, now) {
-                continue;
-            }
-            let data = match read(path) {
-                Ok(data) => Arc::new(data),
-                Err(e) => {
-                    self.unreadable(path, now, &e, start);
-                    continue;
-                }
-            };
-            self.seen.insert(path.clone(), now[path]);
-            let good = !Database::new().load_font_source(Source::Binary(data.clone())).is_empty();
-            let bad = || Mistake { line: 1, says: "This is no font that the map can read.".into() };
-            let mistakes: Vec<_> = (!good).then(bad).into_iter().collect();
-            self.judge(path, now, &mistakes, start);
-            // Until it is right again, the font is as it was.
-            if good {
-                self.good_fonts.insert(path.clone(), data);
-                new = true;
-            }
-        }
-        if !new {
-            return false;
-        }
-        let mut fonts = Database::new();
-        for data in self.good_fonts.values() {
-            fonts.load_font_source(Source::Binary(data.clone()));
-        }
-        let mut families: Vec<_> =
-            fonts.faces().flat_map(|f| f.families.iter().map(|(name, _)| name.clone())).collect();
-        families.sort();
-        families.dedup();
-        self.families = families;
-        self.fonts = svg::fonts(fonts);
-        true
+        let above = self.settings.parent().unwrap_or(&self.settings);
+        path.strip_prefix(above).unwrap_or(path).to_string_lossy().replace('\\', "/")
     }
 
     // ---- The settings ----
@@ -711,20 +404,40 @@ impl Files {
     fn read_settings(&mut self, path: &Path, before: Option<Settings>) -> Settings {
         let text = match text(path) {
             Ok(text) => text,
-            // Without the file all is as in the layout.
+            // Without the file all is as at the start.
             Err(e) if e.kind() == io::ErrorKind::NotFound => {
                 self.wrong.remove(path);
                 return Settings::default();
             }
             Err(e) => {
-                self.unreadable(path, &Stamps::new(), &e, before.is_none());
+                self.unreadable(path, &e, before.is_none());
                 return before.unwrap_or_default();
             }
         };
         self.cannot_write = false; // whatever comes now is to be told
         let mut read = Settings::default();
-        let mistakes = read.read(&text);
-        if self.judge(path, &Stamps::new(), &mistakes, before.is_none()) { read } else { before.unwrap_or_default() }
+        let (mistakes, old) = read.read(&text);
+        if old && mistakes.is_empty() {
+            self.move_old(path, &read);
+        }
+        if self.judge(path, &mistakes, before.is_none()) { read } else { before.unwrap_or_default() }
+    }
+
+    /// A file of 0.2.0 that names a skin or a layout which we do not have: the player's own. It is written without them, after a copy.
+    fn move_old(&mut self, path: &Path, settings: &Settings) {
+        let copy = beside(path, " before themes");
+        let kept = fs::copy(path, &copy).is_ok();
+        if !std::mem::replace(&mut self.told_old, true) {
+            let more =
+                if kept { format!(" Your settings as they were are in {}.", self.shown(&copy)) } else { String::new() };
+            self.say(format!(
+                "Skins and layouts are themes now, so your own one is not used any more. GUIDE.md says how to make a theme of it. \
+                 Its files stay where they are.{more}"
+            ));
+        }
+        if kept {
+            self.write(path, settings);
+        }
     }
 
     /// Writes what the player changed, if that is not in the files yet.
@@ -766,7 +479,7 @@ impl Files {
         // One that says the same may have comments in it that somebody wrote.
         let same = |old: &String| {
             let mut there = Settings::default();
-            there.read(old).is_empty() && there == *settings
+            there.read(old) == (vec![], false) && there == *settings
         };
         if old.as_ref().is_some_and(same) || old.is_none() && *settings == Settings::default() {
             return true;
@@ -843,14 +556,6 @@ fn text(path: &Path) -> io::Result<String> {
     Ok(String::from_utf8_lossy(&bytes(path, TEXT_LIMIT)?).into_owned())
 }
 
-fn is_png(path: &Path) -> bool {
-    path.extension().is_some_and(|e| e.eq_ignore_ascii_case("png"))
-}
-
-fn read(path: &Path) -> io::Result<Vec<u8>> {
-    bytes(path, pack::FILE_LIMIT as u64)
-}
-
 pub fn bytes(path: &Path, most: u64) -> io::Result<Vec<u8>> {
     if fs::metadata(path)?.len() > most {
         return Err(io::Error::new(io::ErrorKind::FileTooLarge, format!("it has more than {} KB", most >> 10)));
@@ -861,28 +566,4 @@ pub fn bytes(path: &Path, most: u64) -> io::Result<Vec<u8>> {
 pub fn stamp(path: &Path) -> Option<Stamp> {
     let about = fs::metadata(path).ok().filter(|m| m.is_file())?;
     Some(Stamp { time: about.modified().ok(), size: about.len() })
-}
-
-fn entries(folder: &Path) -> impl Iterator<Item = PathBuf> + use<> {
-    fs::read_dir(folder).into_iter().flatten().flatten().take(MANY).map(|e| e.path())
-}
-
-/// The files of a folder with one of these endings. Windows tells their times with their names.
-fn files(folder: &Path, endings: &[&str]) -> Stamps {
-    let all = fs::read_dir(folder).into_iter().flatten().flatten().take(MANY);
-    let wanted = |path: &Path| path.extension().is_some_and(|e| endings.iter().any(|w| e.eq_ignore_ascii_case(w)));
-    all.filter_map(|entry| {
-        let (path, about) = (entry.path(), entry.metadata().ok()?);
-        (wanted(&path) && !about.is_dir()).then(|| (path, Stamp { time: about.modified().ok(), size: about.len() }))
-    })
-    .collect()
-}
-
-/// The line of a value, or of its section, from 1.
-fn line_of(text: &str, section: &str, key: &str) -> usize {
-    let lines = || text.lines().map(str::trim).enumerate();
-    let head = lines().find(|(_, l)| l.starts_with(&format!("[{section}]"))).map_or(0, |(n, _)| n);
-    let rest = lines().skip(head + 1).take_while(|(_, l)| !l.starts_with('['));
-    let found = rest.into_iter().find(|(_, l)| l.strip_prefix(key).is_some_and(|l| l.trim_start().starts_with('=')));
-    1 + found.map_or(head, |(n, _)| n)
 }

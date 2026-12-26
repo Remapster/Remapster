@@ -1,18 +1,18 @@
 mod stand_in;
-use rm_core::{Core, draw::*, input::Hits, state::*, work::*};
+use rm_core::{Core, draw::*, input::Hits, state::*, widget::Widget, work::*};
 use stand_in::*;
 
 const MAP: MapId = MapId { zone: 9, map: 0 };
-/// The middle of the minimap of the skin we ship, and its radius. A map unit takes 2 pixels.
+/// The middle of the minimap of the theme we ship, and its radius. A map unit takes 2 pixels.
 const MIDDLE: [f32; 2] = [1920.0 - 28.0 - 130.0, 88.0 + 130.0];
 const RADIUS: f32 = 130.0;
 const ZOOM: f32 = 2.0;
 
 fn square() -> String {
-    SKIN.replace("shape = \"circle\"", "shape = \"square\"")
+    PAPER.replace("shape = \"circle\"", "shape = \"square\"")
 }
 fn north_up() -> String {
-    SKIN.replace("turns = true", "turns = false")
+    PAPER.replace("turns = true", "turns = false")
 }
 
 /// Checks a grid of pixels of the view: each shows the right place of the map, or the map has nothing there. Returns the
@@ -44,10 +44,10 @@ fn check(g: &Game, now: &Snapshot, turn: f32, square: bool, zoom: f32) -> Vec<u8
 
 #[test]
 fn every_pixel_shows_its_place_of_the_map_from_the_first_tile_on() {
-    for (skin, is_square) in [(SKIN.to_string(), false), (square(), true)] {
+    for (look, is_square) in [(PAPER.to_string(), false), (square(), true)] {
         for (east, north, heading) in [(0.0, 0.0, 0.0), (300.0, -120.5, 1.0), (-500.0, 480.0, 4.0), (511.0, 0.0, 700.0)]
         {
-            let (mut g, now) = (Game::new(&skin), snapshot(1, east, north, heading));
+            let (mut g, now) = (Game::new(&look), snapshot(1, east, north, heading));
             let mut seen = vec![];
             while g.frame(&now) {
                 let tiles = g.list.batches.iter().any(|b| matches!(b.tex, Tex::Tile(_)));
@@ -84,8 +84,8 @@ fn north_stays_up_when_the_map_does_not_turn_and_the_arrow_turns_instead() {
 #[test]
 fn draws_in_order_and_nothing_leaves_the_view_or_the_screen() {
     // The view hangs over the right edge and the top.
-    for (skin, over) in [(SKIN.to_string(), 0.0), (square().replace("[28, 88]", "[-90, -60]"), 1.0)] {
-        let mut g = Game::new(&skin);
+    for (look, over) in [(PAPER.to_string(), 0.0), (square().replace("[28, 88]", "[-90, -60]"), 1.0)] {
+        let mut g = Game::new(&look);
         for i in 0..80 {
             g.settle(&snapshot(1, 100.0, i as f32 * 3.0, i as f32 * 0.1));
             let order: Vec<_> = g
@@ -96,7 +96,7 @@ fn draws_in_order_and_nothing_leaves_the_view_or_the_screen() {
                 .collect();
             let mut order = order;
             order.dedup();
-            assert_eq!(order, ["Mask", "tile", "Sheet", "Frame", "Sheet"]);
+            assert_eq!(order, ["Mask", "tile", "Sheet(Minimap)", "Frame", "Sheet(Minimap)"]);
             let (left, top) = (1920.0 - 260.0 - 28.0 + over * 118.0, 88.0 - over * 148.0);
             for b in &g.list.batches {
                 let map = matches!(b.tex, Tex::Tile(_) | Tex::Mask);
@@ -116,7 +116,7 @@ fn draws_in_order_and_nothing_leaves_the_view_or_the_screen() {
 
 #[test]
 fn a_player_standing_still_sees_the_same_picture_and_nothing_is_asked_for() {
-    let (mut g, now) = (Game::new(SKIN), snapshot(1, 12.0, 34.0, 0.5));
+    let (mut g, now) = (Game::new(PAPER), snapshot(1, 12.0, 34.0, 0.5));
     g.settle(&now);
     assert!(g.hits().is_some());
     let vertices = g.list.vertices.clone();
@@ -129,17 +129,18 @@ fn a_player_standing_still_sees_the_same_picture_and_nothing_is_asked_for() {
 
 #[test]
 fn the_position_shows_the_cell() {
-    let (mut g, mut texts) = (Game::new(SKIN), vec![]);
+    let (mut g, mut texts) = (Game::new(PAPER), vec![]);
     // The middle of H-8, a cell to the east, a cell to the south of that.
     for (east, north) in [(0.0, 0.0), (64.0, 0.0), (64.0, -64.0)] {
         g.settle(&snapshot(1, east, north, 0.0));
         // Two texts at the end, six corners each; the sheet has everything in one row, in the order of the request.
         let n = g.list.vertices.len();
-        let request = &g.wanted.art.items;
+        let request = &g.wanted.art[Widget::Minimap].items;
         let starts = [n - 12, n - 6].map(|i| g.list.vertices[i].u);
         let mut x = 0.0;
         let mut text = String::new();
         let width = |a: &Art| match a {
+            Art::None => 0,
             Art::Icon { size, .. } | Art::Marker { size, .. } | Art::Pin { size, .. } => *size,
             Art::Text { text, size, .. } => (text.len() as f32 * size * 0.6) as u32 + 1,
         };
@@ -172,7 +173,7 @@ fn without_a_map_there_is_nothing_to_see_or_click() {
         }
     };
     let ready = || {
-        let mut g = Game::new(SKIN);
+        let mut g = Game::new(PAPER);
         g.settle(&now);
         assert!(g.hits().unwrap().buttons.len() == 4);
         g
@@ -198,7 +199,7 @@ fn without_a_map_there_is_nothing_to_see_or_click() {
 
 #[test]
 fn the_lock_decides_about_the_map_and_never_about_the_buttons() {
-    let (mut g, now) = (Game::new(SKIN), snapshot(1, 0.0, 0.0, 0.0));
+    let (mut g, now) = (Game::new(PAPER), snapshot(1, 0.0, 0.0, 0.0));
     g.settle(&now);
     let locked = g.hits().unwrap();
     assert!(locked.ours.is_none(), "it starts locked");
@@ -214,7 +215,7 @@ fn the_lock_decides_about_the_map_and_never_about_the_buttons() {
 
 #[test]
 fn zooming_shows_more_or_less_of_the_map_and_never_a_hole() {
-    let (mut g, now) = (Game::new(SKIN), snapshot(1, 90.0, 90.0, 0.0));
+    let (mut g, now) = (Game::new(PAPER), snapshot(1, 90.0, 90.0, 0.0));
     g.settle(&now);
     for _ in 0..4 {
         g.core.act(Action::ZoomIn);
@@ -229,7 +230,7 @@ fn zooming_shows_more_or_less_of_the_map_and_never_a_hole() {
 
 #[test]
 fn pictures_are_asked_for_again_only_when_the_size_changes() {
-    let (mut g, now) = (Game::new(SKIN), snapshot(1, 0.0, 0.0, 0.0));
+    let (mut g, now) = (Game::new(PAPER), snapshot(1, 0.0, 0.0, 0.0));
     g.settle(&now);
     let first = g.wanted.art.clone();
     g.core.act(Action::ToggleLock);
@@ -244,13 +245,13 @@ fn pictures_are_asked_for_again_only_when_the_size_changes() {
     g.core.frame(g.clock, g.screen, &now, &mut g.list);
     assert!(g.list.vertices.is_empty());
     g.settle(&now);
-    assert_ne!(g.wanted.art.version, first.version);
-    assert!(matches!(&g.wanted.art.items[0], Art::Icon { name, size: 20 } if name == "zoom-in"));
+    assert_ne!(g.wanted.art[Widget::Minimap].version, first[Widget::Minimap].version);
+    assert!(matches!(&g.wanted.art[Widget::Minimap].items[0], Art::Icon { name, size: 20 } if name == "zoom-in"));
 }
 
 #[test]
 fn everything_comes_again_after_the_textures_are_lost() {
-    let (mut g, now) = (Game::new(SKIN), snapshot(1, 0.0, 0.0, 0.0));
+    let (mut g, now) = (Game::new(PAPER), snapshot(1, 0.0, 0.0, 0.0));
     // At any moment: before the pictures, between the first tiles, and when all is there.
     for frames in [1, 2, 3, 4, 6, 9, 60] {
         for _ in 0..frames {
@@ -276,7 +277,7 @@ fn a_rough_day_never_shows_a_wrong_tile() {
         seed % n
     };
     for round in 0..40 {
-        let mut g = Game::themed(&if round % 2 == 0 { SKIN.to_string() } else { square() });
+        let mut g = Game::themed(&if round % 2 == 0 { PAPER.to_string() } else { square() });
         let mut now = snapshot(0, 0.0, 0.0, 0.0);
         let mut on_the_way = std::collections::VecDeque::new();
         let mut drawn = 0;
@@ -342,10 +343,10 @@ fn numbers_that_make_no_sense_neither_panic_nor_draw_nonsense() {
     let bad = [f32::NAN, f32::INFINITY, f32::NEG_INFINITY, f32::MAX, f32::MIN, 1e10, -1e10, f32::MIN_POSITIVE, 0.0];
     let screens =
         [[0, 0], [0, 1080], [1920, 0], [1, 1], [3, 2], [16384, 16384], [u32::MAX, u32::MAX], [100_000, 7], SCREEN];
-    for skin in [SKIN.to_string(), square(), north_up()] {
+    for look in [PAPER.to_string(), square(), north_up()] {
         for screen in screens {
             let mut core = Core::new();
-            core.done(files(&skin));
+            core.done(files(&look));
             core.done(index());
             let (mut worker, mut wanted, mut list) = (Worker::default(), Wanted::default(), DrawList::default());
             for (i, seconds) in
@@ -402,7 +403,7 @@ fn a_bad_number_does_no_lasting_harm() {
 
 #[test]
 fn every_tile_that_arrives_is_counted_also_one_that_is_dropped() {
-    let (mut g, now) = (Game::new(SKIN), snapshot(1, 0.0, 0.0, 0.0));
+    let (mut g, now) = (Game::new(PAPER), snapshot(1, 0.0, 0.0, 0.0));
     g.settle(&now);
     let before = g.wanted.received;
     assert!(before > 0 && g.core.wanted().is_none());
@@ -414,16 +415,16 @@ fn every_tile_that_arrives_is_counted_also_one_that_is_dropped() {
 
 #[test]
 fn a_picture_that_could_not_be_drawn_is_left_out() {
-    let (mut g, now) = (Game::new(SKIN), snapshot(1, 0.0, 0.0, 0.0));
+    let (mut g, now) = (Game::new(PAPER), snapshot(1, 0.0, 0.0, 0.0));
     g.settle(&now);
     let whole = g.list.vertices.len();
     g.renderer.lose_everything();
     g.core.device_lost();
     g.core.frame(g.clock, g.screen, &now, &mut g.list);
     let request = g.core.wanted().unwrap();
-    let Some(Done::Art { version, sheet, mut places, mask, frame }) = g.worker.step(&request) else { panic!() };
+    let Some(Done::Art { widget, version, sheet, mut places, around }) = g.worker.step(&request) else { panic!() };
     places[0] = Place::default(); // zoom in
-    g.core.done(Done::Art { version, sheet, places, mask, frame });
+    g.core.done(Done::Art { widget, version, sheet, places, around });
     g.wanted = request;
     g.settle(&now);
     assert_eq!(g.list.vertices.len(), whole - 6);

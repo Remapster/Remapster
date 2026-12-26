@@ -9,25 +9,28 @@ use rm_core::{
     read::find,
     scan::Heard,
     state::{Action, Crowd, Group, Kind, Layer, Name, Snapshot, Someone, Time, ViewKind, Weather, World},
+    widget::Widget,
     work::{Done, MapId, Wanted},
 };
 use rm_preview::{Painter, write_png};
 use rm_raster::{Folders, Worker};
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 const USAGE: &str = "rm-preview PACK ZONE-MAP EAST NORTH HEADING ZOOM WIDTHxHEIGHT OUT.png [OPTIONS]
   PACK         folder of the map pack
   EAST NORTH   where the player stands, in yalms
   HEADING      where the player looks, in degrees: 0 north, 90 east
   ZOOM         clicks on zoom in; below 0 on zoom out
-  --data FOLDER    the folder with the skins and the layouts, instead of data
-  --skin NAME      another skin of it
-  --layout NAME    another layout
+  --themes FOLDER  the folder with theme packages
+  --theme NAME     a theme of it for everything: package/pack, or the pack alone
+  --minimap NAME   one only for the minimap
+  --fullmap NAME   one only for the full map
+  --player FOLDER  the folder with a player's settings
   --at MINUTE      the game's time of day; the day is Lightsday and the moon nearly full
   --weather N      by the game's numbers, 0 to 19
   --settings       opens the panel of the settings
   --edit           begins the edit mode
-  --do ACTION      shape, fade, paper, larger, smaller, or the name of a part to switch
+  --do ACTION      shape, fade, paper, larger, smaller, themes, or the name of a part to switch
   --full           opens the full map; ZOOM is then its zoom
   --pin            and pins it
   --go ZONE-MAP    and goes to another map; several times for several maps
@@ -69,15 +72,19 @@ fn run() -> Result<(), String> {
     // The menu closes with whatever comes after it.
     let mut last = Vec::new();
     let (mut arguments, mut then, mut mouse, mut count) = (Vec::new(), Vec::new(), None, 0);
-    let (mut data, mut time, mut weather) = (Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data"), None, None);
+    let (mut themes, mut player, mut time, mut weather) = (PathBuf::new(), PathBuf::new(), None, None);
     let (mut scan, mut track, mut moved) = (None, None, [0.0; 2]);
     let (mut pins, mut chooses, mut types) = (0, false, None::<String>);
     let mut all = std::env::args().skip(1);
     while let Some(argument) = all.next() {
         match argument.as_str() {
-            "--data" => data = all.next().ok_or(USAGE)?.into(),
-            "--skin" => then.push(Action::UseSkin(Name::new(&all.next().ok_or(USAGE)?))),
-            "--layout" => then.push(Action::UseLayout(Name::new(&all.next().ok_or(USAGE)?))),
+            "--themes" => themes = all.next().ok_or(USAGE)?.into(),
+            "--player" => player = all.next().ok_or(USAGE)?.into(),
+            "--theme" | "--minimap" | "--fullmap" => {
+                let of = all.next().ok_or(USAGE)?;
+                let (package, pack) = of.split_once('/').map_or((None, &of[..]), |(a, b)| (Some(Name::new(a)), b));
+                then.push(Action::UseTheme(Widget::from_name(&argument[2..]), package, Name::new(pack)));
+            }
             "--at" => time = Time::new(all.next().ok_or(USAGE)?.parse().map_err(|_| USAGE)?, 6, 20),
             "--weather" => weather = Weather::new(all.next().ok_or(USAGE)?.parse().map_err(|_| USAGE)?),
             "--settings" => last.push(Action::Settings),
@@ -86,6 +93,7 @@ fn run() -> Result<(), String> {
                 "shape" => Action::ToggleShape,
                 "fade" => Action::ToggleFade,
                 "paper" => Action::TogglePaper,
+                "themes" => Action::Themes,
                 "larger" => Action::Size(true),
                 "smaller" => Action::Size(false),
                 name => Action::TogglePart(find(&Part::ALL, name).ok_or(USAGE)?),
@@ -143,7 +151,7 @@ fn run() -> Result<(), String> {
     then.append(&mut last);
 
     let who: Vec<_> = (0..count).map(|i| someone(i, &now)).collect();
-    let mut worker = Worker::new(Folders { maps: pack.into(), data, settings: "".into() });
+    let mut worker = Worker::new(Folders { maps: pack.into(), themes, settings: player });
     let (mut list, mut painter, mut wanted) = (DrawList::default(), Painter::default(), Wanted::default());
     // Painting takes long, and only the last frame is looked at. The others give the painter their uploads.
     let mut nothing = Pixels::default();
@@ -165,6 +173,7 @@ fn run() -> Result<(), String> {
                     let pins = (0..std::mem::take(&mut pins)).map(|n| pin(n, &now)).collect();
                     core.done(Done::Pins { pins, applied: Vec::new(), good: true });
                 }
+                Done::More => {}
                 Done::Say(line) | Done::Log(line) => eprintln!("{line}"),
                 done => core.done(done),
             }
