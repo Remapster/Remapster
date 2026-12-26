@@ -62,18 +62,21 @@ strip = "left"          # the switches of the layers, and the floors: left or ri
 controls = "bottom-right"   # the corner of the map with the zoom
 ruler = ["left", "top", "right", "bottom"]  # the edges of the map with the letters and numbers of its cells; [] is none
 
-# What shows at the start: travel, shops, npcs, monsters, players (who are not with you) and party (and alliance).
+# What shows at the start: travel, shops, npcs, monsters, players (who are not with you), party (and alliance) and pins.
+# The pins also show when a list says nothing about them, as in a layout from before there were any; "no-pins" hides them.
 [layers]
-minimap = ["travel", "shops", "npcs", "monsters", "party"]
-full = ["travel", "shops", "npcs", "monsters", "party"]
+minimap = ["travel", "shops", "npcs", "monsters", "party", "pins"]
+full = ["travel", "shops", "npcs", "monsters", "party", "pins"]
 
-# The menu of a right click on the full map. What is in it depends on what is under the mouse: the map alone, an exit, a marker or
-# a dot. Below a line it always has the last list. The order here is the order there, and what is left out is not shown.
+# The menu of a right click on the full map. What is in it depends on what is under the mouse: the map alone, an exit, a marker,
+# a dot or a pin. Below a line it always has the last list. The order here is the order there, and what is left out is not shown.
 # Everywhere: centre, copy (the position, such as "(H-8)"), the names of the layers, rotate, lock and settings.
-# For an exit also open, for a marker details and hide (its layer), for a dot watch (or stop watching its name).
+# For an exit also open, for a marker details and hide (its layer), for a dot watch (or stop watching its name),
+# for the map alone add-pin, for a pin edit-pin and delete-pin.
 [menu]
-map = ["centre", "copy"]
+map = ["add-pin", "centre", "copy"]
 exit = ["open"]
 marker = ["details", "hide"]
 dot = ["watch"]
-always = ["travel", "shops", "npcs", "monsters", "players", "party", "rotate", "lock", "settings"]
+pin = ["edit-pin", "delete-pin"]
+always = ["travel", "shops", "npcs", "monsters", "players", "party", "pins", "rotate", "lock", "settings"]

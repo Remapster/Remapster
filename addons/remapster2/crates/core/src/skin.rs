@@ -6,7 +6,6 @@ use crate::{
     read::{Colour, Mistake, Reader, Section, find, listed, number},
     state::Layer,
 };
-use std::fmt::Write;
 use toml::de::DeValue;
 
 pub const PAPER: &str = include_str!("../../../data/skins/paper/skin.toml");
@@ -27,7 +26,8 @@ macro_rules! numbers {
 
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Skin {
-    colours: [Colour; Tint::ALL.len()],
+    /// In the order of `Tint`.
+    colours: Vec<Colour>,
     pub text: Text,
     pub sizes: Sizes,
     pub border: Border,
@@ -53,16 +53,17 @@ macro_rules! named {
 
 named! {
     /// A colour of the skin. The pictures take it by its name: `fill-ink`, `stroke-ink`.
-    Tint, 31:
+    Tint, 35:
     Paper "paper", Grid "grid", Button "button", Ink "ink", Gold "gold", Arrow "arrow", Text "text", OnInk "on-ink", Ruler "ruler", OnRuler "on-ruler", BarDark "bar-dark", BarLight "bar-light", Panel "panel", Cream "cream",
     Party "party", Alliance "alliance", Player "player", Npc "npc", Monster "monster", Target "target", Watched "watched", Scan "scan", Tracked "tracked",
     Fire "fire", Earth "earth", Water "water", Wind "wind", Ice "ice", Lightning "lightning", Light "light", Dark "dark",
+    PinRed "pin-red", PinGreen "pin-green", PinBlue "pin-blue", PinPurple "pin-purple",
 }
 
 named! {
     /// Everything that is written besides names. Those of the layers are in the order of `Layer`.
-    Word, 77:
-    Travel "travel", Shops "shops", Npcs "npcs", Monsters "monsters", Players "players", Party "party",
+    Word, 92:
+    Travel "travel", Shops "shops", Npcs "npcs", Monsters "monsters", Players "players", Party "party", Pins "pins",
     Back "back", Pin "pin", Unpin "unpin", Close "close", Centre "centre", NoMap "no-map", Map "map", Zone "zone", HereToo "same-map",
     CentreHere "centre-here", Copy "copy", Open "open", Details "details", HideTravel "hide-travel", HideShops "hide-shops",
     Watch "watch", Unwatch "unwatch", Rotate "rotate", Lock "lock",
@@ -73,10 +74,17 @@ named! {
     Clear "clear", Sunny "sunny", Clouds "clouds", Fog "fog", Heat "heat", Rain "rain", Dust "dust", Gust "gust", Snow "snow",
     Thunder "thunder", Aurora "aurora", Gloom "gloom", OnMinimap "on-minimap",
     Scan "scan", NoScan "no-scan", Level "level", Continuity "tracking-continuity",
+    AddPin "add-pin", EditPin "edit-pin", DeletePin "delete-pin", NoRoom "no-room", NoPins "no-pins", Number "number", Name "name",
+    // In the order of the symbols.
+    EasyPrey "easy-prey", DecentChallenge "decent-challenge", EvenMatch "even-match", Tough "tough", VeryTough "very-tough",
+    IncrediblyTough "incredibly-tough", Impossible "impossible-to-gauge",
     // In the order of the days.
     Firesday "firesday", Earthsday "earthsday", Watersday "watersday", Windsday "windsday", Iceday "iceday",
     Lightningday "lightningday", Lightsday "lightsday", Darksday "darksday",
 }
+
+/// The names of what a picture can use besides those of `Tint`.
+pub const MORE_COLOURS: [&str; 3] = ["white", "pin", "cut"];
 
 /// Those that the maps have too.
 const OF_THE_MAPS: [Tint; 6] = [Tint::Paper, Tint::Grid, Tint::Ruler, Tint::OnRuler, Tint::BarDark, Tint::BarLight];
@@ -133,6 +141,7 @@ numbers! {
         markers "markers" 8.0 60.0,
         dots "dots" 4.0 40.0,
         weather "weather" 8.0 100.0,
+        pins "pins" 12.0 80.0,
         handles "handles" 12.0 60.0,
         // The rest are parts or multiples of another size.
         party "party" 0.5 3.0,
@@ -276,6 +285,7 @@ impl Skin {
     /// Takes over what is right. Gives the mistakes, and the names of what is not in the file.
     pub fn read(&mut self, text: &str) -> (Vec<Mistake>, Vec<String>) {
         self.words.resize(Word::ALL.len(), String::new());
+        self.colours.resize(Tint::ALL.len(), Colour::default());
         let mut r = Reader::new(text);
         r.section("colours", |s| {
             for ((name, tint), colour) in Tint::ALL.into_iter().zip(&mut self.colours) {
@@ -311,7 +321,7 @@ impl Skin {
     }
 
     pub fn colour(&self, tint: Tint) -> Colour {
-        self.colours[tint as usize]
+        self.colours.get(tint as usize).copied().unwrap_or_default()
     }
 
     /// This skin on the maps of a theme: the colours that are those of the maps change with them. One that the skin has of its own
@@ -342,13 +352,13 @@ impl Skin {
     pub fn css(&self) -> String {
         let mut css = String::new();
         // White is for pictures that the core colours itself.
-        let all =
-            Tint::ALL.map(|(name, tint)| (name, self.colour(tint))).into_iter().chain([("white", Colour([0xFF; 4]))]);
-        for (name, Colour([r, g, b, a])) in all {
-            let (rgb, alpha) = (Colour([r, g, b, 0xFF]), f32::from(a) / 255.0);
-            let _ = writeln!(css, ".fill-{name}{{fill:{rgb};fill-opacity:{alpha}}}");
-            let _ = writeln!(css, ".stroke-{name}{{stroke:{rgb};stroke-opacity:{alpha}}}");
-        }
+        // The colour of a pin is set for each picture, by `rules`, and what cuts it shows only while it does.
+        let more = [("white", Colour([0xFF; 4])), ("pin", self.colour(Tint::PinRed)), ("cut", Colour([0; 4]))];
+        Tint::ALL
+            .map(|(name, tint)| (name, self.colour(tint)))
+            .into_iter()
+            .chain(more)
+            .for_each(|(name, colour)| css.push_str(&rules(name, colour)));
         css
     }
 
@@ -362,6 +372,12 @@ impl Skin {
         let font = crate::paint::escaped(&self.text.font);
         format!(r#"class="fill-{colour}" font-family="{font}" font-weight="{}""#, weight.round())
     }
+}
+
+/// The style rules of a colour by this name.
+pub fn rules(name: &str, Colour([r, g, b, a]): Colour) -> String {
+    let (rgb, alpha) = (Colour([r, g, b, 0xFF]), f32::from(a) / 255.0);
+    format!(".fill-{name}{{fill:{rgb};fill-opacity:{alpha}}}\n.stroke-{name}{{stroke:{rgb};stroke-opacity:{alpha}}}\n")
 }
 
 fn lines(value: &DeValue) -> Result<Vec<Line>, String> {

@@ -67,8 +67,9 @@ pub struct Scene<'a> {
     pub height: f32,
 }
 
-/// From the bottom to the top.
-const ORDER: [Icon; 5] = [Icon::Monster, Icon::Npc, Icon::Player, Icon::Ally, Icon::Member];
+/// From the bottom to the top. `None` is the target, whoever that is. The pins lie between the two.
+const OTHERS: [Option<Icon>; 3] = [Some(Icon::Monster), Some(Icon::Npc), Some(Icon::Player)];
+const OURS: [Option<Icon>; 3] = [Some(Icon::Ally), Some(Icon::Member), None];
 
 impl Default for Dots {
     fn default() -> Self {
@@ -216,21 +217,22 @@ impl Dots {
         })
     }
 
-    /// The one here that shows, if any: whoever is the nearest within this many pixels. Its name, whether that is watched, and its
-    /// place on the screen.
-    pub fn at(&self, s: &Scene, [x, y]: [f32; 2], within: f32) -> Option<(Name, bool, [f32; 2])> {
+    /// The one here that shows, if any: whoever is the nearest within this many pixels. Its name, whether that is watched, its
+    /// place on the screen, and whether it lies over the pins.
+    pub fn at(&self, s: &Scene, [x, y]: [f32; 2], within: f32) -> Option<(Name, bool, [f32; 2], bool)> {
         let all = self.shown(s).filter(|(d, ..)| !d.name.is_empty());
         let far = all.map(|(d, at, _)| ((at[0] - x).hypot(at[1] - y), d, at)).filter(|(far, ..)| *far <= within);
-        far.min_by(|a, b| a.0.total_cmp(&b.0)).map(|(_, d, at)| (d.name, d.watched, at))
+        let ours = |d: &Dot| s.target == Some(d.index) || matches!(d.look, Icon::Ally | Icon::Member);
+        far.min_by(|a, b| a.0.total_cmp(&b.0)).map(|(_, d, at)| (d.name, d.watched, at, ours(d)))
     }
 
-    /// `holds`: whether a dot whose middle is here shows.
-    pub fn draw(&self, p: &mut Pictures, s: &Scene, holds: impl Fn([f32; 2]) -> bool) {
+    /// The party, the alliance and the target if `ours`, else everybody else. `holds`: whether a dot whose middle is here shows.
+    pub fn draw(&self, p: &mut Pictures, s: &Scene, ours: bool, holds: impl Fn([f32; 2]) -> bool) {
         if self.all.is_empty() {
             return;
         }
         let is_target = |d: &Dot| s.target == Some(d.index);
-        for look in ORDER.map(Some).into_iter().chain([None]) {
+        for look in if ours { OURS } else { OTHERS } {
             for (d, at, height) in self.shown(s) {
                 let here = if is_target(d) { None } else { Some(d.look) };
                 if here != look || !holds(at) {

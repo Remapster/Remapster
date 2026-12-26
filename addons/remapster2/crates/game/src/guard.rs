@@ -25,6 +25,7 @@ pub enum Entry {
     Reset,
     Tiles,
     Packets,
+    Typing,
 }
 
 impl Entry {
@@ -32,7 +33,7 @@ impl Entry {
         use Entry::*;
         match self {
             Load | Start | Stop | State | Mouse | Keys | Pad | Command | Chat | Packets => Line::Launcher,
-            SetRenderTarget | Draw | EndScene | Present | Reset => Line::Drawing,
+            SetRenderTarget | Draw | EndScene | Present | Reset | Typing => Line::Drawing,
             Tiles => Line::Tiles,
         }
     }

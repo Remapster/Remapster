@@ -9,7 +9,7 @@ use crate::{
     view::View,
     work::{Art, Place},
 };
-use std::f32::consts::TAU;
+use std::{f32::consts::TAU, ops::RangeInclusive};
 
 /// The pictures of the sheet, in the order of the request. The texts come after them.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -65,6 +65,7 @@ pub enum Icon {
     Monsters,
     Players,
     Party,
+    Pins,
     /// Who is there.
     Npc,
     Monster,
@@ -109,6 +110,7 @@ pub enum Icon {
     RowMonsters,
     RowPlayers,
     RowParty,
+    RowPins,
     RowRotate,
     RowLock,
     RowSettings,
@@ -124,6 +126,9 @@ pub enum Icon {
     RowEdit,
     RowShare,
     RowReset,
+    RowAddPin,
+    RowEditPin,
+    RowDeletePin,
     Left,
     Right,
     SwitchOn,
@@ -135,7 +140,7 @@ type Size = fn(&Skin) -> f32;
 
 impl Icon {
     /// The file and the size.
-    const ALL: [(Self, &str, Size); 86] = [
+    const ALL: [(Self, &str, Size); 91] = [
         (Self::ZoomIn, "zoom-in", |s| s.sizes.buttons),
         (Self::ZoomOut, "zoom-out", |s| s.sizes.buttons),
         (Self::Lock, "lock", |s| s.sizes.buttons),
@@ -172,6 +177,7 @@ impl Icon {
         (Self::Monsters, "layer-monsters", |s| s.window.icons),
         (Self::Players, "layer-players", |s| s.window.icons),
         (Self::Party, "layer-party", |s| s.window.icons),
+        (Self::Pins, "layer-pins", |s| s.window.icons),
         (Self::Npc, "dot-npc", |s| s.sizes.dots),
         (Self::Monster, "dot-monster", |s| s.sizes.dots),
         (Self::Player, "dot-player", |s| s.sizes.dots),
@@ -203,6 +209,7 @@ impl Icon {
         (Self::RowMonsters, "layer-monsters", |s| s.menu.icons),
         (Self::RowPlayers, "layer-players", |s| s.menu.icons),
         (Self::RowParty, "layer-party", |s| s.menu.icons),
+        (Self::RowPins, "layer-pins", |s| s.menu.icons),
         (Self::RowRotate, "rotate", |s| s.menu.icons),
         (Self::RowLock, "padlock", |s| s.menu.icons),
         (Self::RowSettings, "gear", |s| s.menu.icons),
@@ -218,6 +225,9 @@ impl Icon {
         (Self::RowEdit, "edit", |s| s.menu.icons),
         (Self::RowShare, "save-all", |s| s.menu.icons),
         (Self::RowReset, "reset", |s| s.menu.icons),
+        (Self::RowAddPin, "add-pin", |s| s.menu.icons),
+        (Self::RowEditPin, "edit-pin", |s| s.menu.icons),
+        (Self::RowDeletePin, "delete-pin", |s| s.menu.icons),
         (Self::Left, "left", |s| s.menu.icons),
         (Self::Right, "right", |s| s.menu.icons),
         (Self::SwitchOn, "switch-on", |s| s.menu.icons),
@@ -255,11 +265,13 @@ const DIGITS: usize = CLOCK + 11;
 const NOTES: usize = DIGITS + 10;
 const ENTRIES: usize = NOTES + Word::ALL.len();
 /// One letter each, for what nobody knows before the game runs, such as a name: everything of ASCII that can be seen, from the
-/// space on.
+/// space on, and then the letters that the name of a pin can have besides.
 const LETTERS: usize = ENTRIES + Word::ALL.len();
-const ASCII: std::ops::RangeInclusive<u8> = b' '..=b'~';
+const ASCII: RangeInclusive<char> = ' '..='~';
+const LATIN: RangeInclusive<char> = '\u{a1}'..='\u{17e}';
+const LATIN_AT: usize = *ASCII.end() as usize - *ASCII.start() as usize + 1;
 /// The pictures of the exits without one of their own, and then those of the kinds of markers, come last.
-pub const MARKS: usize = LETTERS + (*ASCII.end() - *ASCII.start()) as usize + 1;
+pub const MARKS: usize = LETTERS + LATIN_AT + (*LATIN.end() as usize - *LATIN.start() as usize) + 1;
 
 pub const EXITS: [&str; 2] = ["exit", "portal"];
 /// From so many pixels per pixel of a screen 1080 high on, a large picture of a marker has its own size, and not half of it.
@@ -285,6 +297,7 @@ impl Icon {
             Layer::Monsters => [Self::Monsters, Self::RowMonsters],
             Layer::Players => [Self::Players, Self::RowPlayers],
             Layer::Party => [Self::Party, Self::RowParty],
+            Layer::Pins => [Self::Pins, Self::RowPins],
         }
     }
 }
@@ -326,7 +339,7 @@ pub fn items(skin: &Skin, scale: f32, marks: &[String]) -> Vec<Art> {
         let normal = &normal;
         Word::ALL.into_iter().map(move |(_, word)| text(skin.word(word).into(), size, normal))
     };
-    let letters = ASCII.map(|c| text(char::from(c).to_string(), sizes.menu, &normal));
+    let letters = ASCII.chain(LATIN).map(|c| text(c.to_string(), sizes.menu, &normal));
     let exits = EXITS.map(|name| icon(name, px(skin.sizes.markers)));
     let marks = marks.iter().map(|name| marker(name, skin.sizes.markers, scale));
     icons
@@ -350,6 +363,13 @@ pub struct Sheet {
     pub tex: Tex,
     pub size: [f32; 2],
     pub places: Vec<Place>,
+}
+
+impl Sheet {
+    /// The font of a skin may not have it.
+    fn letter(&self, c: char) -> usize {
+        Some(letter(c)).filter(|n| self.places[*n].advance > 0.0).unwrap_or(letter('?'))
+    }
 }
 
 /// A colour with less of it: 0 is nothing, 1 all of it.
@@ -379,6 +399,13 @@ impl Pictures<'_> {
     pub fn floor(&mut self, up: f32, size: f32, at: [f32; 2]) {
         let icon = if up > 0.0 { Icon::Above } else { Icon::Below };
         self.icon(icon, [at[0] + (size + self.size(icon)) / 2.0, at[1] - up.signum() * size / 4.0], 0.0, WHITE);
+    }
+
+    /// The one with this number on the sheet, upright.
+    pub fn picture(&mut self, n: usize, middle: [f32; 2]) {
+        if let Some(place) = self.sheet.places.get(n) {
+            self.turned(*place, middle, 0.0, WHITE);
+        }
     }
 
     /// The picture of an exit or a marker by its number among them, on whole pixels, if it is whole where `holds` is true.
@@ -539,18 +566,24 @@ impl Pictures<'_> {
         self.sheet.places[ENTRIES + word as usize].advance
     }
 
-    /// Writes letter by letter, in the size of the menu's text, with the start of the base line at `start`. What is not ASCII is
-    /// a question mark.
-    pub fn write(&mut self, text: &str, mut start: [f32; 2], color: Argb) {
-        for c in text.chars() {
-            self.text(letter(c), start, color);
+    /// Writes letter by letter, in the size of the menu's text, with the start of the base line at `start`. A letter that is not
+    /// there is a question mark.
+    pub fn write(&mut self, text: &str, start: [f32; 2], color: Argb) {
+        let sheet = self.sheet;
+        self.spell(text, start, color, |c| Some(sheet.letter(c)));
+    }
+
+    /// The same from another sheet, on which `find` knows the letters. One that it does not know is left out.
+    pub fn spell(&mut self, text: &str, mut start: [f32; 2], color: Argb, find: impl Fn(char) -> Option<usize>) {
+        for n in text.chars().filter_map(find) {
+            self.text(n, start, color);
             // Each letter is on whole pixels, but what that takes away does not add up.
-            start[0] += self.sheet.places[letter(c)].advance;
+            start[0] += self.sheet.places[n].advance;
         }
     }
 
     pub fn written(&self, text: &str) -> f32 {
-        text.chars().map(|c| self.sheet.places[letter(c)].advance).sum()
+        text.chars().map(|c| self.sheet.places[self.sheet.letter(c)].advance).sum()
     }
 
     /// Texts one after another, their middle at `middle`.
@@ -609,8 +642,12 @@ fn heading(column: bool, n: usize) -> usize {
 }
 
 fn letter(c: char) -> usize {
-    let c = u8::try_from(c).ok().filter(|c| ASCII.contains(c)).unwrap_or(b'?');
-    LETTERS + usize::from(c - ASCII.start())
+    LETTERS
+        + match c {
+            _ if ASCII.contains(&c) => c as usize - *ASCII.start() as usize,
+            _ if LATIN.contains(&c) => LATIN_AT + c as usize - *LATIN.start() as usize,
+            _ => '?' as usize - *ASCII.start() as usize,
+        }
 }
 
 #[cfg(test)]
@@ -660,6 +697,7 @@ mod tests {
         let items = items(&skin, 1.0, &[]);
         let text = |n: usize| match &items[n] {
             Art::Text { text, .. } | Art::Icon { name: text, .. } | Art::Marker { name: text, .. } => text.as_str(),
+            Art::Pin { .. } => unreachable!(),
         };
         assert_eq!([text(DAY), text(MOON), text(WEATHER + 19)], ["day-fire", "moon-0", "weather-gloom-strong"]);
         assert_eq!([text(COLUMNS), text(ROWS + 14), text(CLOCK + 10), text(DIGITS + 7)], ["(A-", "15)", ":", "7"]);
@@ -668,7 +706,10 @@ mod tests {
             assert_eq!(format!("({column}-{row})"), Cell { column: n, row: n }.to_string());
         }
         assert_eq!([NOTES, ENTRIES].map(|n| text(n + Word::NoMap as usize)), ["No map yet"; 2]);
-        assert_eq!([text(letter('A')), text(letter('~')), text(letter('\u{e4}'))], ["A", "~", "?"]);
+        assert_eq!(
+            ['A', '~', '\u{e4}', '\u{17e}', '\u{3042}'].map(|c| text(letter(c))),
+            ["A", "~", "\u{e4}", "\u{17e}", "?"]
+        );
         assert_eq!(items.len(), MARKS + EXITS.len());
         assert_eq!([0, 1].map(|n| text(MARKS + n)), EXITS);
         for (_, word) in Word::ALL {

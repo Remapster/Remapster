@@ -95,7 +95,11 @@ fn index(worker: &mut Worker) -> Arc<Index> {
 }
 
 fn step(worker: &mut Worker, wanted: &Wanted) -> Option<Done> {
-    worker.step(wanted, &mut Vec::new)
+    // The pins come first, and are looked at in the tests of their file.
+    match worker.step(wanted, &mut Vec::new) {
+        Some(Done::Pins { .. }) => worker.step(wanted, &mut Vec::new),
+        other => other,
+    }
 }
 
 fn key(map: MapId, level: u8, x: u8, y: u8) -> TileKey {
@@ -195,6 +199,7 @@ fn a_tile_has_the_right_place_colours_and_borders() {
     let pack = Pack::new("place", &[&compress_to_vec(svg().as_bytes(), Fastest)]);
     let mut spare = Some(vec![7; 3]);
     let mut worker = pack.worker();
+    assert!(matches!(worker.step(&Wanted::default(), &mut Vec::new), Some(Done::Pins { .. })));
     let done = worker.step(&wanted(&[key(MAP, 0, 0, 0)], 0), &mut || spare.take().unwrap());
     let whole = tile(done).1;
     assert_eq!((whole.w, whole.h, whole.data.len()), (TILE, TILE, (TILE * TILE * 4) as usize));

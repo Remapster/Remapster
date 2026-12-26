@@ -101,6 +101,7 @@ pub struct Menu {
     pub exit: Vec<Entry>,
     pub marker: Vec<Entry>,
     pub dot: Vec<Entry>,
+    pub pin: Vec<Entry>,
     pub always: Vec<Entry>,
 }
 
@@ -112,6 +113,9 @@ pub enum Entry {
     Details,
     Hide,
     Watch,
+    AddPin,
+    EditPin,
+    DeletePin,
     Layer(Layer),
     Rotate,
     Lock,
@@ -282,11 +286,12 @@ impl Places {
             layers(s, "full", &mut self.layers.full);
         });
         r.section("menu", |s| {
-            let own: [(_, &Names<Entry>, _); 5] = [
-                ("map", &[], &mut self.menu.map),
+            let own: [(_, &Names<Entry>, _); 6] = [
+                ("map", &[("add-pin", Entry::AddPin)], &mut self.menu.map),
                 ("exit", &[("open", Entry::Open)], &mut self.menu.exit),
                 ("marker", &[("details", Entry::Details), ("hide", Entry::Hide)], &mut self.menu.marker),
                 ("dot", &[("watch", Entry::Watch)], &mut self.menu.dot),
+                ("pin", &[("edit-pin", Entry::EditPin), ("delete-pin", Entry::DeletePin)], &mut self.menu.pin),
                 ("always", &[], &mut self.menu.always),
             ];
             for (key, own, to) in own {
@@ -311,12 +316,19 @@ impl Places {
     }
 }
 
-/// `to` is what shows.
+/// In a list of layers: the pins are off.
+pub const NO_PINS: &str = "no-pins";
+
+/// `to` is what shows. A list from before there were pins says nothing about them, and they show.
 pub fn layers(s: &mut Section, key: &'static str, to: &mut Layers) {
-    let names = Layer::ALL.map(|l| (l.name(), l));
-    let mut all: Vec<_> = Layer::ALL.into_iter().filter(|l| to.has(*l)).collect();
+    let names: Vec<_> = Layer::ALL.map(|l| (l.name(), Some(l))).into_iter().chain([(NO_PINS, None)]).collect();
+    let mut all = Vec::new();
+    let before = s.mistakes();
     s.many(key, &names, &mut all);
-    *to = all.into_iter().collect();
+    if s.has(key) && s.mistakes() == before {
+        let pins = (!all.contains(&None)).then_some(Layer::Pins);
+        *to = all.into_iter().flatten().filter(|l| *l != Layer::Pins).chain(pins).collect();
+    }
 }
 
 /// A place, "off", or { at, shift, show }.

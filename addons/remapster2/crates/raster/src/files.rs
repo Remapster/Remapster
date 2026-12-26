@@ -13,7 +13,7 @@ use rm_core::{
     places::Places,
     read::Mistake,
     settings::{self, Settings},
-    skin::{Skin, Tint},
+    skin::{MORE_COLOURS, Skin, Tint},
     state::Name,
     work::{Done, Files as Loaded, Wanted},
 };
@@ -36,7 +36,7 @@ const LINE: usize = 900;
 const MANY: usize = 1000;
 
 #[derive(Clone, Copy, Debug, PartialEq)]
-struct Stamp {
+pub struct Stamp {
     time: Option<SystemTime>,
     size: u64,
 }
@@ -295,7 +295,8 @@ impl Files {
     /// Only for a name that can be one of a file. One that is ours or that Windows keeps for itself gets a _ behind it.
     fn path_of(&self, who: Name) -> Option<PathBuf> {
         let name = who.as_str();
-        let taken = name.eq_ignore_ascii_case("default") || settings::is_device(name);
+        let ours = ["default", "pins"].iter().any(|own| name.eq_ignore_ascii_case(own));
+        let taken = ours || settings::is_device(name);
         let file = if taken { format!("{name}_") } else { settings::folder(name)?.text() };
         Some(self.settings.join(format!("{file}.toml")))
     }
@@ -609,7 +610,7 @@ impl Files {
         new |= before != self.icons.good.len();
         self.seen.retain(|path, _| now.contains_key(path));
         let css = self.skin.as_ref().map_or_else(|| Skin::paper().css(), |s| s.css());
-        let colours: Vec<_> = Tint::ALL.iter().map(|(name, _)| *name).chain(["white"]).collect();
+        let colours: Vec<_> = Tint::ALL.iter().map(|(name, _)| *name).chain(MORE_COLOURS).collect();
         for path in icons {
             if !self.is_new(&path, now) {
                 continue;
@@ -830,7 +831,7 @@ impl Files {
 }
 
 /// The same file with something after its name, and a number when there is one like that already.
-fn beside(path: &Path, more: &str) -> PathBuf {
+pub fn beside(path: &Path, more: &str) -> PathBuf {
     let name = path.file_stem().unwrap_or_default().to_string_lossy();
     let nth = |n: usize| {
         path.with_file_name(format!("{name}{more}{}.toml", if n > 1 { format!(" {n}") } else { String::new() }))
@@ -850,14 +851,14 @@ fn read(path: &Path) -> io::Result<Vec<u8>> {
     bytes(path, pack::FILE_LIMIT as u64)
 }
 
-fn bytes(path: &Path, most: u64) -> io::Result<Vec<u8>> {
+pub fn bytes(path: &Path, most: u64) -> io::Result<Vec<u8>> {
     if fs::metadata(path)?.len() > most {
         return Err(io::Error::new(io::ErrorKind::FileTooLarge, format!("it has more than {} KB", most >> 10)));
     }
     fs::read(path)
 }
 
-fn stamp(path: &Path) -> Option<Stamp> {
+pub fn stamp(path: &Path) -> Option<Stamp> {
     let about = fs::metadata(path).ok().filter(|m| m.is_file())?;
     Some(Stamp { time: about.modified().ok(), size: about.len() })
 }

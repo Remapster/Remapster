@@ -115,6 +115,22 @@ pub fn note_action(action: Action) {
     }
 }
 
+/// Everything that was typed since the last call, as text, cut to what fits.
+#[unsafe(no_mangle)]
+pub extern "system" fn standin_typed(to: &mut [u8; 300]) {
+    *to = [0; 300];
+    let typed = TYPED.lock().map(|mut t| std::mem::take(&mut *t)).unwrap_or_default();
+    let length = typed.len().min(to.len() - 1);
+    to[..length].copy_from_slice(&typed.as_bytes()[..length]);
+}
+static TYPED: Mutex<String> = Mutex::new(String::new());
+
+pub fn note_typed(text: &str) {
+    if let Ok(mut typed) = TYPED.lock() {
+        *typed += text;
+    }
+}
+
 /// The last packet that the core heard of, as text, cut to what fits, and how many there were.
 #[unsafe(no_mangle)]
 pub extern "system" fn standin_heard(to: &mut [u8; 300]) -> u32 {

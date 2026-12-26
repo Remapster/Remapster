@@ -25,10 +25,10 @@ impl Player {
     fn with(look: &str, full: bool) -> Self {
         let skin = look
             .replace("turns = true", "turns = false")
-            .replace(r#""monsters", "party"]"#, r#""monsters", "players", "party"]"#)
+            .replace(r#""monsters", "party","#, r#""monsters", "players", "party","#)
             .replace(
-                r#"minimap = ["travel", "players", "party"]"#,
-                r#"minimap = ["npcs", "monsters", "players", "party"]"#,
+                r#"minimap = ["travel", "players", "party","#,
+                r#"minimap = ["npcs", "monsters", "players", "party","#,
             );
         let mut g = Game::new(&skin);
         let now = snapshot(1, 0.0, 0.0, 0.0);
@@ -212,7 +212,7 @@ fn each_layer_has_its_dots_in_each_view() {
         someone(5, Kind::Npc, Group::Party, 25.0, 0.0),
     ];
     let mine = |layer| match layer {
-        Layer::Travel | Layer::Shops => &[][..],
+        Layer::Travel | Layer::Shops | Layer::Pins => &[][..],
         Layer::Npcs => &DOTS[..1],
         Layer::Monsters => &DOTS[1..2],
         Layer::Players => &DOTS[2..3],

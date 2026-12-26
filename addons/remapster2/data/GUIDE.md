@@ -73,6 +73,8 @@ For pictures of your own:
 
 These belong to the widescan: `scan.svg` is on its button, `found-npc.svg` and `found-monster.svg` are whom it found, `tracked.svg` is the crosshair around the one that you track, `edge-tracked.svg` the arrow to it at the rim of the minimap, and `track.svg` is in the settings. The colours `scan` and `tracked` are the circle and the crosshair. A skin from before there was a widescan has those of `paper`.
 
+The pins that players put on the maps are `pin-*.svg`, one for each symbol, and `pin-number-1.svg` to `pin-number-9.svg`. All of them are on the same square, with the symbol in the middle and the number at the bottom right. `fill-pin` and `stroke-pin` are the colour that the player chose, which is one of `pin-red`, `pin-green`, `pin-blue` and `pin-purple` in `[colours]`. What a number draws with the class `stroke-cut` is cut out of the symbol. `pins`, below `[sizes]`, is how large they are.
+
 ### The markers on the map
 
 The home points, shops and all other markers are PNG files, such as `homepoint-1.png` and `itemshop.png`. `markers.toml` says which marker has which picture. It is there to look things up: a change in it does nothing in the game.
@@ -114,6 +116,10 @@ The lock moves up along the right side of the minimap. The number is an angle: 0
 
 If something does not move, you have probably moved it with the mouse before, and that counts more than the file. `//rmap reset` undoes what you did in the game, also the choice of the skin and the layout. Then type `//rmap skin moss` and `//rmap layout mine` again.
 
+### Entries of the menu
+
+`[menu]` in the layout says what a right click offers, and in which order. A layout from before there were pins has no "Add a pin": write `"add-pin"` into the list `map`, and add the line `pin = ["edit-pin", "delete-pin"]`. The pins themselves show in every layout. To begin without them, write `"no-pins"` into a list of `[layers]`.
+
 ### The letters along the edges of the full map
 
 You change the strips with A to O and 1 to 15 in two files:
@@ -136,6 +142,10 @@ Correct that line and save. Chat then says that the file is right again.
 - To the look of the addon: type `//rmap skin paper` and `//rmap layout default`. Your files stay where they are.
 - To undo one change: copy that line, or that picture, again from `paper` or `default.toml`.
 - To undo everything you changed with the mouse and in the settings: type `//rmap reset`. The addon keeps what you had in a file, and chat says where.
+
+## Your pins
+
+Your pins are in `pins.toml`, in the folder `settings` (`config/remapster2` on Ashita). All characters have the same ones. Neither an update nor `//rmap reset` changes that file. To give pins to somebody else, copy their lines into the list in the other file; that also works while the game runs. `pins before.toml` beside it is as your pins were before you first changed one since the map was loaded, in case you delete too much.
 
 ## Your own choices
 

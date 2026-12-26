@@ -1,6 +1,11 @@
 //! What a launcher tells the core. Each launcher part turns its own conventions into these.
 
-use crate::{pack::UNITS, places::Widget, work::MapId};
+use crate::{
+    pack::UNITS,
+    pins::{PinColour, Symbol},
+    places::Widget,
+    work::MapId,
+};
 use std::fmt;
 
 /// A position in the world, in yalms. The launcher parts know which of the game's axes is which; nobody else does.
@@ -149,6 +154,8 @@ pub enum Layer {
     Players,
     /// The party and the alliance.
     Party,
+    /// What the players put there themselves.
+    Pins,
 }
 
 /// The layers that one view shows.
@@ -168,6 +175,8 @@ pub enum Hold {
     Map,
     /// The knob of the full map's zoom.
     Zoom,
+    /// The pin whose window is open.
+    Pin,
     // In the edit mode.
     /// The whole minimap.
     Move,
@@ -286,11 +295,12 @@ impl Name {
 }
 
 impl Layer {
-    pub const ALL: [Layer; 6] = [Self::Travel, Self::Shops, Self::Npcs, Self::Monsters, Self::Players, Self::Party];
+    pub const ALL: [Layer; 7] =
+        [Self::Travel, Self::Shops, Self::Npcs, Self::Monsters, Self::Players, Self::Party, Self::Pins];
 
     /// As in the skin and in commands.
     pub fn name(self) -> &'static str {
-        ["travel", "shops", "npcs", "monsters", "players", "party"][self as usize]
+        ["travel", "shops", "npcs", "monsters", "players", "party", "pins"][self as usize]
     }
 
     pub fn from_name(name: &str) -> Option<Layer> {
@@ -393,6 +403,20 @@ pub enum Action {
     Details,
     /// This place of the map that shows, in map units, comes to the middle.
     CentreOn([f32; 2]),
+    /// A new pin at this place of the map that shows, in map units, and the window for it.
+    AddPin([f32; 2]),
+    /// The window for a pin, and away with a pin. By its number, see `Board`.
+    EditPin(u32),
+    DeletePin(u32),
+    /// In that window: the pin has this from now on.
+    PinSymbol(Symbol),
+    PinColour(PinColour),
+    /// 0 is none.
+    PinNumber(u8),
+    /// Its name can be typed.
+    PinName,
+    /// Closes the window.
+    PinDone,
     /// Puts the cell's name on the clipboard. The launcher part does it.
     Copy(Cell),
 

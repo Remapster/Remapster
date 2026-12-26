@@ -61,7 +61,7 @@ impl Edit {
         let middle = match hold {
             Hold::Move | Hold::Corner(..) => Some(layout.view.middle()),
             Hold::Widget(widget) => layout.items.iter().find(|i| i.widget == widget).map(|i| i.middle),
-            Hold::Map | Hold::Zoom => None,
+            Hold::Map | Hold::Zoom | Hold::Pin => None,
         };
         let held = middle.map(|middle| Held { hold, from: at, number, view: layout.view, middle });
         self.held = held.filter(|_| at.iter().all(|v| v.is_finite()));
@@ -90,7 +90,7 @@ impl Edit {
                 let at = [held.middle[0] + by[0], held.middle[1] + by[1]];
                 own.widgets[widget as usize].at = Some(nearest(layout, item.half.map(|h| 2.0 * h), at));
             }
-            Hold::Map | Hold::Zoom => {}
+            Hold::Map | Hold::Zoom | Hold::Pin => {}
         }
         *own != old
     }

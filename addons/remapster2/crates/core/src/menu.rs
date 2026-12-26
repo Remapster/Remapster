@@ -24,6 +24,8 @@ pub enum Thing {
     Marker(Layer),
     /// And whether its name is watched.
     Dot(Name, bool),
+    /// With its number.
+    Pin(u32),
 }
 
 pub struct Menu {
@@ -57,6 +59,16 @@ pub struct Now {
     pub layers: Layers,
     pub turns: bool,
     pub locked: bool,
+    /// Whether a pin can be added, or why not.
+    pub pins: Pins,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Pins {
+    Room,
+    Full,
+    /// Their file cannot be read, so nothing can be changed.
+    Closed,
 }
 
 impl Row {
@@ -94,6 +106,18 @@ impl Menu {
                         if *watched { (Word::Unwatch, Icon::RowHide) } else { (Word::Watch, Icon::RowWatch) };
                     one(word, icon, Some(Action::Watch(*name, !watched)))
                 }
+                (Entry::AddPin, Thing::Map) => match now.pins {
+                    Pins::Room => one(Word::AddPin, Icon::RowAddPin, Some(Action::AddPin(at))),
+                    Pins::Full => one(Word::NoRoom, Icon::RowAddPin, None),
+                    Pins::Closed => one(Word::NoPins, Icon::RowAddPin, None),
+                },
+                (Entry::EditPin | Entry::DeletePin, Thing::Pin(_)) if now.pins == Pins::Closed => {
+                    (*entry == Entry::EditPin).then(|| one(Word::NoPins, Icon::RowEditPin, None))?
+                }
+                (Entry::EditPin, Thing::Pin(pin)) => one(Word::EditPin, Icon::RowEditPin, Some(Action::EditPin(*pin))),
+                (Entry::DeletePin, Thing::Pin(pin)) => {
+                    one(Word::DeletePin, Icon::RowDeletePin, Some(Action::DeletePin(*pin)))
+                }
                 (Entry::Layer(layer), _) => Some(Row::of_layer(ViewKind::Full, layer, now.layers)),
                 (Entry::Rotate, _) => {
                     let does = Some(Action::ToggleRotate);
@@ -113,6 +137,7 @@ impl Menu {
             Thing::Exit(_) => &lists.exit,
             Thing::Marker(_) => &lists.marker,
             Thing::Dot(..) => &lists.dot,
+            Thing::Pin(_) => &lists.pin,
         };
         let mut rows: Vec<_> = own.iter().filter_map(row).collect();
         let own = rows.len();

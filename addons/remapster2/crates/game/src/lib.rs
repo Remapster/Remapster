@@ -23,6 +23,8 @@ mod error_text;
 mod guard;
 #[allow(unsafe_code)]
 mod hooks;
+#[allow(unsafe_code)]
+mod keys;
 /// What the DLL runs.
 #[cfg(not(feature = "standin"))]
 mod parts {

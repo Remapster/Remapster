@@ -19,7 +19,7 @@ pub const HELP: [&str; 5] = [
     "rmap: settings, edit, full, close, pin, center, back, in, out, rotate, lock, paper, show, hide, top, under, stats, version",
     "rmap skin NAME, layout NAME: how the map looks, and what is on it; GUIDE.md in the folder data says how to make one",
     "rmap reset: undoes what you changed; reset all: also what counts for all characters",
-    "rmap layer monsters: shows or hides travel, shops, npcs, monsters, players or party",
+    "rmap layer monsters: shows or hides travel, shops, npcs, monsters, players, party or pins",
     "rmap watch NAME: a ring around the dots of that name; unwatch NAME, or unwatch for all of them",
 ];
 /// Where gamepads work.

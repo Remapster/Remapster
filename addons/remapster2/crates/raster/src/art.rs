@@ -3,6 +3,8 @@ use crate::{files::Icons, guarded, marker, svg};
 use resvg::usvg::{FontdbResolver, Group, Node, Text, Tree};
 use rm_core::{
     draw::Pixels,
+    read::Colour,
+    skin::rules,
     work::{Art, ArtRequest, Done, Place},
 };
 use std::collections::HashMap;
@@ -28,6 +30,35 @@ pub fn draw(request: &ArtRequest, icons: &Icons, fonts: &FontdbResolver) -> (Don
 pub fn labels(request: &ArtRequest, icons: &Icons, fonts: &FontdbResolver) -> (Done, Vec<String>) {
     let (sheet, places, missing) = sheet(request, icons, fonts);
     (Done::Labels { version: request.version, sheet, places }, missing)
+}
+
+pub fn pins(request: &ArtRequest, icons: &Icons, fonts: &FontdbResolver) -> (Done, Vec<String>) {
+    let (sheet, places, missing) = sheet(request, icons, fonts);
+    (Done::PinArt { version: request.version, sheet, places }, missing)
+}
+
+/// Both have their colours multiplied by their alpha. Where `shape` is, nothing stays.
+fn cut_out(picture: &mut Pixels, shape: &Pixels) {
+    for (to, by) in picture.data.as_chunks_mut::<4>().0.iter_mut().zip(shape.data.as_chunks::<4>().0) {
+        *to = to.map(|c| ((u32::from(c) * (255 - u32::from(by[3])) + 127) / 255) as u8);
+    }
+}
+
+fn pin(
+    symbol: &[u8],
+    number: Option<&[u8]>,
+    size: u32,
+    [css, own]: [&str; 2],
+    fonts: &FontdbResolver,
+) -> Result<(Place, Pixels), String> {
+    let css = format!("{css}{own}");
+    let (place, mut picture) = icon(symbol, size, &css, fonts)?;
+    if let Some(number) = number {
+        let shape = rules("cut", Colour([0xFF; 4]));
+        cut_out(&mut picture, &icon(number, size, &format!("{css}{shape}"), fonts)?.1);
+        lay_over(&mut picture, &icon(number, size, &css, fonts)?.1);
+    }
+    Ok((place, picture))
 }
 
 /// Both have their colours multiplied by their alpha.
@@ -60,6 +91,7 @@ fn sheet(request: &ArtRequest, icons: &Icons, fonts: &FontdbResolver) -> (Pixels
                 Art::Icon { name, size } => (name, size.to_string(), ""),
                 Art::Marker { name, size, whole } => (name, format!("{size} {whole}"), ""),
                 Art::Text { text, size, style } => (text, format!("{size} text"), style.as_str()),
+                Art::Pin { symbol, css, number, size } => (symbol, format!("{size} pin {number}"), css.as_str()),
             };
             *first.entry(key).or_insert(n)
         })
@@ -89,6 +121,17 @@ fn sheet(request: &ArtRequest, icons: &Icons, fonts: &FontdbResolver) -> (Pixels
                 }
             },
             Art::Text { text, size, style } => guarded(|| line(text, *size, style, css, fonts)),
+            Art::Pin { symbol, css: own, number, size } => {
+                let mut find = |name: String| {
+                    let svg =
+                        icons.get(&name).map_err(|e| missing.extend((!e.is_empty()).then(|| format!("{name}.svg"))));
+                    svg.ok()
+                };
+                // Without the picture of its number it is there all the same.
+                let number = (*number > 0).then(|| find(format!("pin-number-{number}"))).flatten();
+                let symbol = find(format!("pin-{symbol}")).ok_or_else(String::new);
+                symbol.and_then(|svg| guarded(|| pin(svg, number, *size, [css, own], fonts)))
+            }
         };
         let (place, picture) = drawn.unwrap_or_default();
         area += place.w * place.h;

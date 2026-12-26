@@ -2,6 +2,7 @@
 #![forbid(unsafe_code)]
 use files::Files;
 use paper::Paper;
+use pins::PinFile;
 use resvg::usvg::Tree;
 use rm_core::{
     draw::Pixels,
@@ -21,6 +22,7 @@ mod files;
 mod marker;
 mod pack;
 mod paper;
+mod pins;
 mod svg;
 
 /// Free memory that must be there before a piece of work, in one block. Rust ends the program when memory runs out, so this
@@ -40,6 +42,7 @@ pub struct Folders {
 pub struct Worker {
     folders: Folders,
     files: Files,
+    pins: PinFile,
     /// Pictures and papers that somebody was told about: there are none.
     missing: BTreeSet<String>,
     out: VecDeque<Done>,
@@ -48,6 +51,8 @@ pub struct Worker {
     art: u32,
     /// The same for the names.
     labels: u32,
+    /// And for the pins.
+    pin_art: u32,
     /// The map whose data was sent last, while it is still wanted.
     data: Option<MapId>,
     /// Maps that were read once: whether they can be drawn.
@@ -67,12 +72,14 @@ impl Worker {
     pub fn new(folders: Folders) -> Self {
         Self {
             files: Files::new(folders.data.clone(), folders.settings.clone()),
+            pins: PinFile::new(folders.settings.clone()),
             folders,
             missing: BTreeSet::new(),
             out: VecDeque::new(),
             index: None,
             art: 0,
             labels: 0,
+            pin_art: 0,
             data: None,
             good: BTreeMap::new(),
             map: None,
@@ -97,9 +104,17 @@ impl Worker {
             self.index = Some(index.clone());
             return Some(Done::Index(index));
         };
+        if let Some(done) = self.pins.step(&wanted.pins, &index.names) {
+            return Some(done);
+        }
         if wanted.art.version != self.art {
             self.art = wanted.art.version;
             return Some(self.drawn(art::draw(&wanted.art, &self.files.icons, &self.files.fonts)));
+        }
+        // Small, and somebody who chooses a symbol waits for it.
+        if wanted.pin_art.version != self.pin_art {
+            self.pin_art = wanted.pin_art.version;
+            return Some(self.drawn(art::pins(&wanted.pin_art, &self.files.icons, &self.files.fonts)));
         }
         // A small file, and the names cannot be asked for without it.
         if wanted.data != self.data {
@@ -171,14 +186,17 @@ impl Worker {
         }
     }
 
-    /// The last step of a session: writes the settings that are not written yet.
+    /// The last step of a session: writes the settings and the pins that are not written yet.
     pub fn finish(&mut self, wanted: &Wanted) {
         self.files.finish(wanted);
+        let none = BTreeMap::new();
+        self.pins.finish(&wanted.pins, self.index.as_ref().map_or(&none, |index| &index.names));
     }
 
     /// For tests: how often it looks at the files.
     pub fn look_every(&mut self, every: Duration) {
         self.files.look_every(every);
+        self.pins.look_every(every);
     }
 
     /// Tells once about each picture that is not there.

@@ -10,7 +10,7 @@ use crate::{
     command::{self, Command},
     crowd::Table,
     d3d8::Device,
-    guard, hooks,
+    guard, hooks, keys,
     parts::{Core, Folders},
     people::{self, Watcher},
     present::{Fail, Renderer},
@@ -624,6 +624,7 @@ pub fn draw(d: Device, place: Place) {
 
 /// The end of the game's frame, also when the map is off.
 pub fn present(d: Device) {
+    keys::tidy();
     let mut drawing = own(&DRAWING);
     let Some(s) = drawing.as_deref_mut().and_then(Option::as_mut) else { return };
     let start = Instant::now();
@@ -729,7 +730,14 @@ impl Session {
         while let Some(done) = self.done.receive() {
             self.core.done(done);
         }
+        let core = std::cell::RefCell::new(&mut self.core);
+        keys::read(|key| core.borrow_mut().typed(key), |text| core.borrow_mut().paste(text));
         self.core.frame(self.started.elapsed().as_secs_f64(), renderer.screen, &self.snapshot, &mut self.list);
+
+        if let Err(why) = keys::focus(self.core.types(), self.number, WINDOW.load(Relaxed)) {
+            self.core.cannot_type();
+            Line::Drawing.say(why);
+        }
 
         self.wanted = self.core.wanted().or(self.wanted.take());
         if self.wanted.as_mut().is_some_and(|w| self.shared.wanted.put(w)) {

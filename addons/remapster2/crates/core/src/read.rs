@@ -74,7 +74,37 @@ impl<'a> Reader<'a> {
         let mut section =
             Section { name, text: self.text, values, known: Vec::new(), found: Vec::new(), mistakes, missing };
         read(&mut section);
-        section.end();
+        section.end(&format!("in [{name}]"));
+    }
+
+    /// A list of values in { } above the first section. Each is read for itself, with where it starts, so that a mistake in one
+    /// leaves the others. False when something else is there.
+    pub fn list<T>(&mut self, name: &'static str, read: impl Fn(&mut Section, usize) -> Option<T>) -> (Vec<T>, bool) {
+        self.known.push(name);
+        let all = match take(&mut self.all, name) {
+            Some((_, DeValue::Array(all))) => all,
+            None => return (Vec::new(), true),
+            Some((at, _)) => {
+                let says = format!("\"{name}\" needs a list in [ ].");
+                self.mistakes.push(Mistake { line: line(self.text, at), says });
+                return (Vec::new(), false);
+            }
+        };
+        let mut out = Vec::new();
+        for one in all {
+            let start = one.span().start;
+            let DeValue::Table(values) = one.into_inner() else {
+                let says = format!("In \"{name}\" can only be values in {{ }}, with a comma between two.");
+                self.mistakes.push(Mistake { line: line(self.text, start), says });
+                continue;
+            };
+            let (mistakes, missing) = (&mut self.mistakes, &mut self.missing);
+            let mut section =
+                Section { name, text: self.text, values, known: Vec::new(), found: Vec::new(), mistakes, missing };
+            out.extend(read(&mut section, start));
+            section.end("here");
+        }
+        (out, true)
     }
 
     /// Values above the first section.
@@ -105,12 +135,12 @@ impl<'a> Reader<'a> {
 }
 
 impl Section<'_, '_> {
-    fn end(self) {
+    fn end(self, place: &str) {
         // The first ones are enough: a file can have thousands.
         let mut unknowns: Vec<_> = self.values.iter().map(|(key, _)| key).collect();
         unknowns.sort_by_key(|key| key.span().start);
         for key in unknowns.into_iter().take(MOST) {
-            let says = unknown(key.get_ref(), "value", &format!("in [{}]", self.name), &self.known);
+            let says = unknown(key.get_ref(), "value", place, &self.known);
             self.mistakes.push(Mistake { line: line(self.text, key.span().start), says });
         }
     }
@@ -125,6 +155,10 @@ impl Section<'_, '_> {
             self.missing.push(if self.name.is_empty() { key.into() } else { format!("{}.{key}", self.name) });
         }
         found
+    }
+
+    pub fn mistakes(&self) -> usize {
+        self.mistakes.len()
     }
 
     /// Whether the file has this one. After it was read.

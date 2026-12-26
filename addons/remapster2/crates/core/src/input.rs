@@ -54,6 +54,8 @@ pub struct Hits {
     pub panel: Option<Area>,
     /// There is something else that Escape closes: that panel, or the edit mode.
     pub closes: bool,
+    /// A name is typed: every key is ours, so none of them does anything else.
+    pub typing: bool,
     pub full: Full,
     /// Opens and closes the full map, whether or not that would do something now.
     pub opens: Option<Chord>,
@@ -70,12 +72,12 @@ impl Clone for Hits {
     }
 
     fn clone_from(&mut self, from: &Self) {
-        let Self { buttons, holds, menu, choices, ours, panel, closes, full, opens, toggles } = from;
+        let Self { buttons, holds, menu, choices, ours, panel, closes, typing, full, opens, toggles } = from;
         self.buttons.clone_from(buttons);
         self.holds.clone_from(holds);
         self.choices.clone_from(choices);
         (self.menu, self.ours, self.panel, self.closes) = (*menu, *ours, *panel, *closes);
-        (self.full, self.opens, self.toggles) = (*full, *opens, *toggles);
+        (self.typing, self.full, self.opens, self.toggles) = (*typing, *full, *opens, *toggles);
     }
 }
 
@@ -86,7 +88,7 @@ impl Hits {
         self.holds.clear();
         self.choices.clear();
         (self.menu, self.ours, self.panel, self.closes) = (None, None, None, false);
-        (self.full, self.toggles) = (Full::Hidden, false);
+        (self.typing, self.full, self.toggles) = (false, Full::Hidden, false);
     }
 
     /// While the menu is open there is nothing but its choices. Of several results of a scan that lie over each other it is the
@@ -115,7 +117,7 @@ impl Hits {
 
     /// Whether Escape and the gamepad's back button do something: close the menu, the panel, or the full map if it is not pinned.
     pub fn escapes(&self) -> bool {
-        self.menu.is_some() || self.closes || self.full == Full::Open
+        !self.typing && (self.menu.is_some() || self.closes || self.full == Full::Open)
     }
 }
 
@@ -185,6 +187,15 @@ pub struct Mouse {
 
 impl Mouse {
     pub fn event(&mut self, hits: &Hits, e: MouseEvent) -> Answer {
+        let mut answer = self.answer(hits, e);
+        // Whoever clicks into the game does not type any more. The map has to hear of it, though the click is not for it.
+        if hits.typing && !answer.used && matches!(e.kind, MouseKind::LeftDown | MouseKind::RightDown) {
+            answer.action = answer.action.or(Some(Action::Nothing));
+        }
+        answer
+    }
+
+    fn answer(&mut self, hits: &Hits, e: MouseEvent) -> Answer {
         let button = hits.button(e.at);
         let mut action = None;
         self.closed &= hits.menu.is_some();
@@ -311,6 +322,23 @@ impl Mouse {
     }
 }
 
+/// A key for a text, after the keyboard's layout and its dead keys.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Typed {
+    Letter(char),
+    Left,
+    Right,
+    Home,
+    End,
+    /// Takes away the letter before the caret, and the one after it.
+    Back,
+    Delete,
+    Enter,
+    Escape,
+    /// The text of the clipboard is on its way.
+    Paste,
+}
+
 /// Who tells about a key. One press can come from two of them, not at the same moment, and has to get the same answer from both.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Source {
@@ -343,8 +371,8 @@ pub struct KeyEvent {
 
 /// The last press of a key.
 #[derive(Debug)]
-struct KeyPress {
-    key: Key,
+struct KeyPress<K> {
+    key: K,
     /// Kept from the game.
     used: bool,
     /// The sources that have told about it, one bit each, and those that say it is still down.
@@ -357,10 +385,59 @@ struct KeyPress {
     time: u32,
 }
 
+/// The last press of each key, whoever got it. The whole press belongs to them, with its release.
+#[derive(Debug)]
+struct Presses<K>(Vec<KeyPress<K>>);
+
+impl<K> Default for Presses<K> {
+    fn default() -> Self {
+        Self(Vec::new())
+    }
+}
+
+impl<K: PartialEq> Presses<K> {
+    /// Whether the press that this belongs to is kept from the game. `None`: it belongs to none that is known.
+    fn known(&mut self, key: &K, turn: Turn, source: Source, time: u32) -> Option<bool> {
+        let source = 1 << source as u8;
+        let press = self.0.iter_mut().find(|p| p.key == *key)?;
+        // Above 0: after the last news.
+        let since = time.wrapping_sub(press.time) as i32;
+        let (told, down) = (press.told & source != 0, press.down & source != 0);
+        // A short press can be over in one source before the other begins to tell about it.
+        const LATE: i32 = 250;
+        let same = match turn {
+            Turn::Up => down || since <= 0,
+            Turn::Pressed if told => false, // whatever became of the release
+            _ => down || !press.ending || since <= if told { 0 } else { LATE },
+        };
+        if !same {
+            return None;
+        }
+        if turn != Turn::Up {
+            (press.told, press.down) = (press.told | source, press.down | source);
+        } else if down {
+            (press.down, press.ending) = (press.down & !source, true);
+        }
+        if since > 0 && (down || turn != Turn::Up) {
+            press.time = time;
+        }
+        Some(press.used)
+    }
+
+    /// `sources`: one bit for each that has told about it.
+    fn begin(&mut self, key: K, used: bool, sources: u8, time: u32) {
+        let press = KeyPress { key, used, told: sources, down: sources, ending: false, time };
+        match self.0.iter_mut().find(|p| p.key == press.key) {
+            Some(last) => *last = press,
+            None => self.0.push(press),
+        }
+    }
+}
+
 #[derive(Debug, Default)]
 pub struct Keyboard {
     /// One for each key that can mean something here and has been pressed.
-    presses: Vec<KeyPress>,
+    presses: Presses<Key>,
 }
 
 impl Keyboard {
@@ -368,36 +445,14 @@ impl Keyboard {
     pub fn cares(&self, hits: &Hits, key: Key) -> bool {
         matches!(key, Key::Escape | Key::PadBack)
             || hits.opens.is_some_and(|o| o.key == key)
-            || self.presses.iter().any(|p| p.key == key)
+            || self.presses.0.iter().any(|p| p.key == key)
     }
 
     /// `taken`: somebody else gets this press, such as the game's chat line.
     pub fn event(&mut self, hits: &Hits, taken: bool, e: KeyEvent) -> Answer {
         let (key, opens) = (e.chord.key, hits.opens);
-        let source = 1 << e.source as u8;
-        let last = self.presses.iter().position(|p| p.key == key);
-        if let Some(press) = last.map(|n| &mut self.presses[n]) {
-            // Above 0: after the last news.
-            let since = e.time.wrapping_sub(press.time) as i32;
-            let (told, down) = (press.told & source != 0, press.down & source != 0);
-            // A short press can be over in one source before the other begins to tell about it.
-            const LATE: i32 = 250;
-            let same = match e.turn {
-                Turn::Up => down || since <= 0,
-                Turn::Pressed if told => false, // whatever became of the release
-                _ => down || !press.ending || since <= if told { 0 } else { LATE },
-            };
-            if same {
-                if e.turn != Turn::Up {
-                    (press.told, press.down) = (press.told | source, press.down | source);
-                } else if down {
-                    (press.down, press.ending) = (press.down & !source, true);
-                }
-                if since > 0 && (down || e.turn != Turn::Up) {
-                    press.time = e.time;
-                }
-                return Answer { used: press.used, action: None };
-            }
+        if let Some(used) = self.presses.known(&key, e.turn, e.source, e.time) {
+            return Answer { used, action: None };
         }
         if e.turn == Turn::Up || !(matches!(key, Key::Escape | Key::PadBack) || opens.is_some_and(|o| o.key == key)) {
             return Answer::default();
@@ -412,12 +467,45 @@ impl Keyboard {
             None
         };
         let used = action.is_some();
-        let press = KeyPress { key, used, told: source, down: source, ending: false, time: e.time };
-        match last {
-            Some(n) => self.presses[n] = press,
-            None => self.presses.push(press),
-        }
+        self.presses.begin(key, used, 1 << e.source as u8, e.time);
         Answer { used, action }
+    }
+}
+
+/// Who gets the keys around the time when a name is typed: all of them, by their scan codes.
+#[derive(Debug, Default)]
+pub struct Capture(Presses<u8>);
+
+impl Capture {
+    /// This key is down as the typing begins, for example because somebody walks. The game keeps it until it comes up.
+    pub fn held(&mut self, code: u8, time: u32) {
+        // Those that still belong to the last name stay ours.
+        if !self.0.0.iter().any(|p| p.key == code && p.used && p.down != 0) {
+            self.0.begin(code, false, 1 << Source::Messages as u8 | 1 << Source::Keyboard as u8, time);
+        }
+    }
+
+    /// Whether the game must not get it. `typing`: a name is typed now.
+    pub fn event(&mut self, typing: bool, code: u8, turn: Turn, source: Source, time: u32) -> bool {
+        if let Some(used) = self.0.known(&code, turn, source, time) {
+            return used;
+        }
+        // A window hears of each press at once. One that goes on, but that nobody knows, began before the typing.
+        let goes_on = turn == Turn::Down && source == Source::Messages;
+        let used = typing && !goes_on;
+        if turn != Turn::Up {
+            self.0.begin(code, used, 1 << source as u8, time);
+        }
+        used && turn != Turn::Up
+    }
+
+    /// Whether a key that is kept from the game is still down. `down` knows how it is now: when the window loses the keyboard,
+    /// nobody tells about the release.
+    pub fn holds(&mut self, down: impl Fn(u8) -> bool) -> bool {
+        for press in self.0.0.iter_mut().filter(|p| p.used && p.down != 0 && !down(p.key)) {
+            (press.down, press.ending) = (0, true);
+        }
+        self.0.0.iter().any(|p| p.used && p.down != 0)
     }
 }
 
@@ -718,7 +806,7 @@ mod tests {
         let mut k = Keyboard::default();
         let other = KeyEvent { chord: chord(true, Key::F(3)), turn: Pressed, source: Source::Messages, time: 0 };
         assert_eq!(k.event(&Hits { opens: None, ..shows(Full::Open) }, false, other), Answer::default());
-        assert!(k.presses.is_empty());
+        assert!(k.presses.0.is_empty());
     }
 
     /// Plays turns of the key that opens the map: whether the game got any, and how often the key acted. A turn has its time.
@@ -867,5 +955,47 @@ mod tests {
             }
         }
         assert!(acted > 1000 && kept > acted, "{acted} of {kept}: the sequences do not test much");
+    }
+
+    const KEYS: Source = Source::Keyboard;
+    const WINDOW: Source = Source::Messages;
+
+    #[test]
+    fn a_name_gets_whole_presses() {
+        use Turn::{Down, Pressed, Up};
+        let mut c = Capture::default();
+        // Somebody walks and goes on walking.
+        c.held(17, 0);
+        assert!(!c.event(true, 17, Down, WINDOW, 10) && !c.event(true, 17, Down, KEYS, 11));
+        assert!(!c.event(true, 17, Up, KEYS, 20) && !c.event(true, 17, Up, WINDOW, 25));
+        // The next press of that key is a letter.
+        assert!(c.event(true, 17, Pressed, WINDOW, 60) && c.event(true, 17, Down, KEYS, 70));
+        assert!(c.holds(|_| true));
+        assert!(c.event(true, 17, Up, WINDOW, 90) && c.event(true, 17, Up, KEYS, 95));
+        assert!(!c.holds(|_| true));
+        // Enter ends the typing. The game reads the keyboard only after that, and then again after its release.
+        assert!(c.event(true, 28, Pressed, WINDOW, 100));
+        assert!(c.event(false, 28, Down, KEYS, 130) && c.event(false, 28, Down, WINDOW, 600));
+        assert!(c.event(false, 28, Up, WINDOW, 700) && c.event(false, 28, Up, KEYS, 710));
+        // The game's again.
+        assert!(!c.event(false, 28, Pressed, WINDOW, 2000) && !c.event(false, 28, Down, KEYS, 2010));
+    }
+
+    #[test]
+    fn a_short_press_that_the_game_reads_late_is_not_its_own() {
+        let mut c = Capture::default();
+        assert!(c.event(true, 1, Turn::Pressed, WINDOW, 100) && c.event(false, 1, Turn::Up, WINDOW, 120));
+        assert!(c.event(false, 1, Turn::Down, KEYS, 130), "the list of changes comes after that");
+        assert!(c.event(false, 1, Turn::Up, KEYS, 140));
+        assert!(!c.event(false, 1, Turn::Down, KEYS, 500));
+    }
+
+    #[test]
+    fn a_release_that_nobody_tells_about() {
+        let mut c = Capture::default();
+        assert!(c.event(true, 30, Turn::Pressed, WINDOW, 0));
+        assert!(c.holds(|_| true) && !c.holds(|_| false));
+        assert!(!c.event(false, 30, Turn::Pressed, WINDOW, 900));
+        assert!(!c.event(true, 31, Turn::Down, WINDOW, 1000), "held since before");
     }
 }
