@@ -16,12 +16,14 @@ mod marks;
 mod menu;
 mod names;
 pub mod pack;
+pub mod packets;
 mod paint;
 mod panel;
 mod paper;
 pub mod places;
 pub mod read;
 mod ruler;
+pub mod scan;
 pub mod settings;
 mod sheet;
 pub mod skin;
@@ -42,10 +44,12 @@ use layout::{Drawn, Layout};
 use marks::Marks;
 use menu::{Menu, Thing};
 use names::Names;
+use packets::Order;
 use paint::{Paint, quad};
-use panel::{Panel, widget_name};
+use panel::{Panel, widget_name, written};
 use paper::Paper;
 use places::{Places, SIZES, Shape, Widget, ZONE_KINDS};
+use scan::{Heard, Ready, Scan, Sight, Tip};
 use settings::Settings;
 use sheet::{Icon, Pictures, Sheet, faint, weather_name};
 use skin::{Skin, Tint, Word};
@@ -59,6 +63,8 @@ use zones::Floor;
 
 /// How fast the minimap fades, per second.
 const FADE: f32 = 8.0;
+/// The width of the line around what a widescan reached, on a screen 1080 high.
+const RANGE_LINE: f32 = 2.5;
 
 #[derive(Default)]
 pub struct Core {
@@ -110,6 +116,9 @@ pub struct Core {
     number: u32,
     dots: Dots,
     marks: Marks,
+    scan: Scan,
+    /// Of the last snapshot: the game would open its own widescan here.
+    can_scan: bool,
 
     screen: [u32; 2],
     layout: Option<Layout>,
@@ -186,6 +195,32 @@ impl Core {
     pub fn crowd(&mut self, crowd: &Crowd) {
         let index = &self.index;
         self.dots.take(crowd, |id| index.zones.get(&id.zone).is_some_and(|z| z.maps.contains_key(&id.map)));
+    }
+
+    /// A packet about a widescan or tracking.
+    pub fn hear(&mut self, heard: &Heard) {
+        let in_town = self.index.zones.get(&heard.zone).is_some_and(|zone| zone.kind == "city");
+        self.scan.hear(self.clock, heard, self.home(), in_town);
+    }
+
+    /// Somebody scanned this many seconds ago, before this core was there.
+    pub fn scanned(&mut self, ago: f64) {
+        self.scan.rest(self.clock, ago);
+    }
+
+    /// Looks up the names of those whom a scan has found. `name`: what the game calls the one with this index.
+    pub fn name(&mut self, name: impl Fn(u16) -> Option<Name>) {
+        self.scan.name(name);
+    }
+
+    /// What has to go to the server, one by one.
+    pub fn order(&mut self) -> Option<Order> {
+        self.scan.next_order()
+    }
+
+    /// What the button for a widescan does. Without a map there is nothing that could show what it finds.
+    fn ready(&self) -> Ready {
+        self.scan.ready(self.clock, self.can_scan && self.home().is_some())
     }
 
     /// Something in the files is new.
@@ -314,6 +349,11 @@ impl Core {
             Action::ToggleOver => self.change(|own, now| own.over = Some(!now.minimap.over)),
             Action::ToggleFade => self.change(|own, now| own.fades = Some(!now.minimap.fades)),
             Action::TogglePaper => self.change(|own, now| own.paper = Some(!now.paper)),
+            Action::ToggleContinuity => {
+                self.change(|own, now| own.tracking_continuity = Some(!now.tracking_continuity));
+                // With the setting off a click would not take it away.
+                self.dots.unring();
+            }
             Action::ToggleShape => self.change(|own, now| {
                 own.shape = Some(if now.minimap.shape == Shape::Circle { Shape::Square } else { Shape::Circle });
             }),
@@ -400,6 +440,19 @@ impl Core {
                 let names = self.dots.watched().to_vec();
                 self.change(|own, _| own.watched = Some(names));
             }
+            // Only the full map has the button, and what can be clicked.
+            Action::Scan if in_front => {
+                if self.ready() == Ready::Yes {
+                    self.scan.scan(self.clock);
+                    // What it finds is on the player's map.
+                    if self.full.shown().map(|(id, _)| id) != self.home() {
+                        self.full.centre();
+                    }
+                }
+            }
+            Action::Track(index) if in_front => self.scan.click(self.clock, index),
+            Action::Ring(index) if in_front => self.dots.ring(index),
+            Action::Scan | Action::Track(_) | Action::Ring(_) => {}
             Action::Hold(hold, at) => {
                 if let (Some(edit), Some(layout)) = (&mut self.edit, &self.layout) {
                     edit.hold(hold, at, layout, self.number);
@@ -588,6 +641,8 @@ impl Core {
         let now = &Snapshot { visible: now.visible && self.known(), ..*now };
         (self.visible, self.menu_open, self.number) = (now.visible, now.menu_open, now.number);
         self.dots.after(passed, now);
+        self.can_scan = now.can_scan;
+        self.scan.after(self.clock, now.visible.then_some(now.zone));
         if now.visible {
             let index = &self.index;
             self.floor.see(now.number, now.zone, now.map, |id| {
@@ -743,20 +798,30 @@ impl Core {
             quad(list, clip, mask.corners(), Paint { tex: Tex::Mask, part: whole, color, mask: None });
         }
         draw_tiles(list, clip, &self.tiles, &view, Some(mask));
-        let mut picture = Pictures { list, clip: layout.screen, sheet };
         let layers = self.places.layers.minimap;
+        let dot = self.skin.sizes.dots * layout.scale;
+        let scene = Scene { view: &view, id, map, layers, target: now.target, height: now.at.height };
+        let holds = |at| layout.holds(at, dot / 2.0);
+        if self.places.tracking_continuity {
+            hand_over(&mut self.scan, &mut self.dots, &scene, self.clock, holds);
+        }
+        let sight =
+            Sight { scene: &scene, dots: &self.dots, clock: self.clock, half: dot / 2.0, here: true, ends: false };
+        let (range, width) = (self.skin.colour(Tint::Scan).premultiplied(), RANGE_LINE * layout.scale);
+        self.scan.draw_range(&mut Pictures { list, clip, sheet }, &sight, range, width, Some(mask));
+        let mut picture = Pictures { list, clip: layout.screen, sheet };
         if let Some(data) = self.names.data_of(id) {
             self.marks.see(id, data, &self.index);
         }
-        let dot = self.skin.sizes.dots * layout.scale;
         self.marks.draw(&mut picture, &view, id, layers, |at, half| layout.holds(at, half));
-        let scene = Scene { view: &view, id, map, layers, target: now.target, height: now.at.height };
-        self.dots.draw(&mut picture, &scene, |at| layout.holds(at, dot / 2.0));
+        self.scan.draw_found(&mut picture, &sight, holds, None, None);
+        self.dots.draw(&mut picture, &scene, holds);
         picture.icon(Icon::Arrow, view.middle, arrow, WHITE);
         let paint = Paint { tex: Tex::Frame, part: whole, color: WHITE, mask: None };
         quad(picture.list, layout.screen, frame.corners(), paint);
         let north = layout.north.map(|size| layout.north_spot(turn, size));
         self.dots.draw_edges(&mut picture, &scene, layout, dot, north);
+        self.scan.draw_tracked(&mut picture, &sight, holds, None, None, Some((layout, north)));
         if let Some(north) = north {
             picture.icon(Icon::NorthPoint, north, turn, WHITE);
             picture.icon(Icon::North, north, 0.0, WHITE);
@@ -829,7 +894,8 @@ impl Core {
         self.map_drawn = false;
         let Some(sheet) = &self.sheet else { return };
 
-        let mut on_map = None;
+        let (mut on_map, mut tip) = (None, None);
+        let dot = self.skin.sizes.dots * window.scale;
         let mut picture = Pictures { list, clip: window.map, sheet };
         // Without a map just a sheet of it.
         let view = shown.as_ref().map_or_else(|| window.sheet(), |(_, view)| *view);
@@ -844,15 +910,34 @@ impl Core {
             self.map_drawn = true;
             window.grid(&mut picture, view, papered);
             window.shade(&mut picture);
+            let here = player.filter(|(home, _)| home == id);
+            let map = &self.index.zones[&id.zone].maps[&id.map];
+            let scene = Scene { view, id: *id, map, layers, target: now.target, height: now.at.height };
+            if here.is_some() && self.places.tracking_continuity {
+                hand_over(&mut self.scan, &mut self.dots, &scene, self.clock, |at| window.open_map(at, view));
+            }
+            let (dots, here_too) = (&self.dots, here.is_some());
+            let ends = self.places.tracking_continuity;
+            let sight = Sight { scene: &scene, dots, clock: self.clock, half: dot / 2.0, here: here_too, ends };
+            let (range, width) = (self.skin.colour(Tint::Scan).premultiplied(), RANGE_LINE * window.scale);
+            self.scan.draw_range(&mut picture, &sight, range, width, None);
             on_map = mouse.filter(|m| !self.full.holding() && window.open_map(*m, view));
             self.names.labels.draw(list, view, window.map, on_map, &mut self.hits.buttons);
             window.cut(&mut self.hits.buttons, view);
             let mut picture = Pictures { list, clip: window.map, sheet };
-            let here = player.filter(|(home, _)| home == id);
-            if let Some(map) = of(*id).filter(|_| here.is_some()) {
-                let scene = Scene { view, id: *id, map, layers, target: now.target, height: now.at.height };
-                self.dots.draw(&mut picture, &scene, |at| window.near_map(at));
+            let (near, buttons) = (|at| window.near_map(at), &mut self.hits.buttons);
+            let found = self.scan.draw_found(&mut picture, &sight, near, on_map, Some(&mut *buttons));
+            if here_too {
+                self.dots.draw(&mut picture, &scene, near);
             }
+            let tracked = self.scan.draw_tracked(&mut picture, &sight, near, on_map, Some(&mut *buttons), None);
+            // The nearer one, as with a click.
+            let far = |t: &Tip| on_map.map_or(0.0, |m| (t.at[0] - m[0]).hypot(t.at[1] - m[1]));
+            tip = [tracked, found].into_iter().flatten().min_by(|a, b| far(a).total_cmp(&far(b)));
+            // Nor does one of these take a click from what lies over the map.
+            buttons.retain(|b| {
+                !matches!(b.does, Action::Track(_) | Action::Ring(_)) || window.open_map(b.area.middle, view)
+            });
             if let Some((_, Some(at))) = here {
                 picture.icon(Icon::Arrow, view.place(at), heading(now), WHITE);
             }
@@ -869,10 +954,16 @@ impl Core {
             zone: self.index.zones.get(&subject.0).map(|zone| (subject.0, zone)),
             mouse,
             layers,
+            scan: self.ready(),
         };
         window.draw(list, sheet, &content, &mut self.hits);
         if let (Some((_, view)), Some(mouse)) = (&shown, on_map) {
-            self.names.labels.draw_tip(list, view, window.map, mouse);
+            match tip {
+                Some(tip) => {
+                    say_who(&mut Pictures { list, clip: window.map, sheet }, &self.skin, window.scale, dot, tip)
+                }
+                None => self.names.labels.draw_tip(list, view, window.map, mouse),
+            }
         }
         let (start, clip) = window.title();
         self.names.draw(list, subject, start, clip, [window.scale, window.second()]);
@@ -942,6 +1033,41 @@ impl Core {
             self.art = Arc::new(art);
             self.asked = layout.drawn().map(Some);
         }
+    }
+}
+
+/// Tracking ends when the dot of the tracked one shows. From then on that has the ring of name watch, and nobody else.
+fn hand_over(scan: &mut Scan, dots: &mut Dots, scene: &Scene, clock: f64, holds: impl Fn([f32; 2]) -> bool) {
+    let sight = Sight { scene, dots, clock, half: 0.0, here: true, ends: true };
+    if let Some(one) = scan.met(&sight, holds) {
+        scan.arrive(clock);
+        dots.follow(one);
+    }
+}
+
+/// The name and the level of one that a scan has found, above the dot.
+fn say_who(p: &mut Pictures, skin: &Skin, scale: f32, dot: f32, tip: Tip) {
+    let (name, mut digits) = (tip.name.as_str(), [0; 10]);
+    let level = if tip.level > 0 { written(tip.level.into(), &mut digits) } else { "" };
+    let gap = |a: &str, b: &str| if a.is_empty() || b.is_empty() { 0.0 } else { 7.0 * scale };
+    let word = if level.is_empty() { 0.0 } else { p.entry_width(Word::Level) + 3.0 * scale };
+    let (named, all) = (p.written(name), p.written(name) + gap(name, level) + word + p.written(level));
+    if all <= 0.0 {
+        return;
+    }
+    let half = [all / 2.0 + 11.0 * scale, 15.0 * scale].map(f32::round);
+    let away = dot + half[1];
+    let (clip, edge) = (p.clip, half[0] + 4.0 * scale);
+    let x = tip.at[0].min(clip.x + clip.w - edge).max(clip.x + edge);
+    let y = tip.at[1] + if tip.at[1] - away - half[1] > clip.y { -away } else { away };
+    let [x, y] = [x, y].map(f32::round);
+    p.stretch(Icon::Tip, Rect { x: x - half[0], y: y - half[1], w: 2.0 * half[0], h: 2.0 * half[1] }, false, WHITE);
+    let (start, base, quiet) = (x - all / 2.0, y + skin.text.size.menu * scale * 0.35, faint(WHITE, 0.8));
+    p.write(name, [start, base], WHITE);
+    if !level.is_empty() {
+        let start = start + named + gap(name, level);
+        p.entry(Word::Level, [start, base], quiet);
+        p.write(level, [start + word, base], quiet);
     }
 }
 

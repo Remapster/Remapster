@@ -153,6 +153,34 @@ fn nor_does_a_crowd() {
     }
 }
 
+/// The last scan while it fades, with the mouse on one that it has found, and another one tracked.
+#[test]
+fn nor_does_a_scan() {
+    use rm_core::{
+        packets::{Found, Order, Packet},
+        scan::Heard,
+        state::{Kind, Name},
+    };
+    for full in [false, true] {
+        let mut g = Game::new(SKIN);
+        let still = Snapshot { can_scan: true, ..snapshot(1, 40.0, 30.0, 0.0) };
+        g.settle(&still);
+        if full {
+            g.core.act(Action::ToggleFull);
+            (0..60).for_each(|_| _ = g.frame(&still));
+        }
+        let one =
+            |index| Found { index, level: 42, kind: Kind::Monster, away: [f32::from(index); 2], ..Default::default() };
+        let packets = [Packet::Sent(Order::Scan), Packet::List(true)].into_iter();
+        for packet in packets.chain((1..300).map(|n| Packet::Found(one(n)))).chain([Packet::Sent(Order::Track(50))]) {
+            g.core.hear(&Heard { packet, zone: 9, at: still.at, jobs: Default::default() });
+        }
+        g.core.name(|_| Some(Name::new("Leaping Lizzy")));
+        let over = move |i: usize| Snapshot { mouse: Some([900.0 + (i % 100) as f32 * 4.0, 400.0]), ..still };
+        quiet(&mut g, (0..300).map(over));
+    }
+}
+
 #[test]
 fn names_that_were_drawn_once_allocate_nothing() {
     use rm_core::{

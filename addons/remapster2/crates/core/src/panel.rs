@@ -47,12 +47,13 @@ struct Rows<'a, 'b> {
 }
 
 /// The switches of the map, from top to bottom.
-const SWITCHES: [(Word, Icon, Action); 5] = [
+const SWITCHES: [(Word, Icon, Action); 6] = [
     (Word::Rotate, Icon::RowRotate, Action::ToggleRotate),
     (Word::Lock, Icon::RowLock, Action::ToggleLock),
     (Word::Over, Icon::RowOver, Action::ToggleOver),
     (Word::Fade, Icon::RowFade, Action::ToggleFade),
     (Word::Paper, Icon::RowPaper, Action::TogglePaper),
+    (Word::Continuity, Icon::RowTracked, Action::ToggleContinuity),
 ];
 const CHOICES: [(Word, Icon); 4] = [
     (Word::Skin, Icon::RowSkin),
@@ -153,7 +154,8 @@ impl Panel {
         for (((word, icon), value), does) in CHOICES.into_iter().zip(values).zip(does) {
             rows.choice(word, icon, value, [does(false), does(true)]);
         }
-        for ((word, icon, does), on) in SWITCHES.into_iter().zip([m.turns, m.locked, m.over, m.fades, places.paper]) {
+        let on = [m.turns, m.locked, m.over, m.fades, places.paper, places.tracking_continuity];
+        for ((word, icon, does), on) in SWITCHES.into_iter().zip(on) {
             rows.row(word, Some(icon), Some(on), does, None);
         }
         rows.rule(line);
@@ -265,7 +267,7 @@ impl Rows<'_, '_> {
 }
 
 /// A number as text, without memory of its own, as this runs in every frame.
-fn written(mut n: u32, digits: &mut [u8; 10]) -> &str {
+pub fn written(mut n: u32, digits: &mut [u8; 10]) -> &str {
     let mut from = digits.len();
     loop {
         from -= 1;

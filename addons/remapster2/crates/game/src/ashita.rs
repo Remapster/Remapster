@@ -13,6 +13,7 @@ use crate::{
 };
 use rm_core::{
     input::{MouseKind, Source, Turn},
+    scan::Job,
     state::{Name, Snapshot, World},
 };
 use std::{
@@ -73,6 +74,7 @@ mod core {
     pub const CHAT: usize = 4;
     pub const INPUT: usize = 8;
     pub const MEMORY: usize = 9;
+    pub const PACKETS: usize = 11;
 }
 /// Places in IMemoryManager.
 mod memory {
@@ -126,6 +128,25 @@ fn state() -> Option<Snapshot> {
         weather,
         ..Default::default()
     })
+}
+
+/// The player's main and sub job, with their levels as they are now.
+fn jobs() -> [Job; 2] {
+    let player = Object::core().and_then(|c| c.get(core::MEMORY)).and_then(|m| m.get(memory::PLAYER));
+    let Some(player) = player else { return Default::default() };
+    let number = |slot| call!(player, slot, fn() -> u8);
+    // GetMainJob, GetMainJobLevel, GetSubJob, GetSubJobLevel
+    [Job { number: number(3), level: number(4) }, Job { number: number(5), level: number(6) }]
+}
+
+/// Sends what the player asked for to the server.
+fn send_orders() {
+    let Some(packets) = Object::core().and_then(|c| c.get(core::PACKETS)) else { return };
+    while let Some(order) = addon::order() {
+        let mut bytes = order.bytes();
+        let (id, length) = (order.id(), bytes.len() as u32);
+        call!(packets, 1, fn(u16, u32, *mut u8) -> (), id, length, bytes.as_mut_ptr()); // AddOutgoingPacket
+    }
 }
 
 fn print_lines() {
@@ -365,7 +386,7 @@ method!(version() -> f64 {
 });
 method!(interface_version() -> f64 { INTERFACE });
 method!(priority() -> i32 { 0 });
-method!(flags() -> u32 { 1 << 0 | 1 << 3 }); // UseCommands, UseDirect3D
+method!(flags() -> u32 { 1 << 0 | 1 << 2 | 1 << 3 }); // UseCommands, UsePackets, UseDirect3D
 method!(initialize(ashita: This, _log: P, _id: u32) -> bool {
     CORE.store(ashita, Relaxed);
     true
@@ -394,7 +415,25 @@ method!(command(_mode: i32, line: *const c_char, _injected: bool) -> bool {
 });
 method!(text_in(_a: i32, _b: bool, _c: P, _d: P, _e: P, _f: P, _g: bool, _h: bool) -> bool { false });
 method!(text_out(_a: i32, _b: P, _c: P, _d: P, _e: bool, _f: bool) -> bool { false });
-method!(packet(_a: u16, _b: u32, _c: P, _d: P, _e: u32, _f: P, _g: bool, _h: bool) -> bool { false });
+method!(packet_in(id: u16, size: u32, data: P, _d: P, _e: u32, _f: P, _g: bool, _blocked: bool) -> bool {
+    hear(false, id, size, data)
+});
+method!(packet_out(id: u16, size: u32, data: P, _d: P, _e: u32, _f: P, _g: bool, blocked: bool) -> bool {
+    // One that somebody else keeps never gets to the server.
+    !blocked && hear(true, id, size, data)
+});
+
+/// False: the packet goes on as it is.
+fn hear(sent: bool, id: u16, size: u32, data: P) -> bool {
+    run(Entry::Packets, (), || {
+        if !data.is_null() {
+            // SAFETY: Ashita lends us that many bytes during this call.
+            let data = unsafe { std::slice::from_raw_parts(data.cast::<u8>(), size as usize) };
+            addon::packet(sent, id, data, jobs);
+        }
+    });
+    false
+}
 method!(direct3d_initialize(d: Raw) -> bool {
     run(Entry::Start, (), || {
         if d.is_null() {
@@ -425,6 +464,7 @@ method!(end_scene(back_buffer: bool) {
 });
 method!(present(_a: P, _b: P, _c: P, _d: P) {
     run(Entry::State, (), || addon::state(state().unwrap_or_default()));
+    run(Entry::Packets, (), send_orders);
     run(Entry::Chat, (), print_lines);
 });
 method!(render_state(_state: u32, _value: P) -> bool { false });
@@ -460,8 +500,8 @@ static TABLE: Table = Table([
     command as P,
     text_in as P,
     text_out as P,
-    packet as P,
-    packet as P,
+    packet_in as P,
+    packet_out as P,
     direct3d_initialize as P,
     begin_scene as P,
     end_scene as P,

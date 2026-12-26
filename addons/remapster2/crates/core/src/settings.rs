@@ -23,6 +23,7 @@ pub struct Settings {
     pub fades: Option<bool>,
     /// The old paper behind the maps.
     pub paper: Option<bool>,
+    pub tracking_continuity: Option<bool>,
     /// Of the minimap and of the full map, as `ViewKind` counts them.
     pub layers: [Option<Layers>; 2],
     /// The minimap's, in the order of `ZoneKind`.
@@ -61,6 +62,7 @@ impl Settings {
         over(&mut m.over, self.over);
         over(&mut m.fades, self.fades);
         over(&mut places.paper, self.paper);
+        over(&mut places.tracking_continuity, self.tracking_continuity);
         places.full.open = self.open.unwrap_or(places.full.open);
         let [minimap, full] = self.layers;
         places.layers.minimap = minimap.unwrap_or(places.layers.minimap);
@@ -97,6 +99,7 @@ impl Settings {
         same(&mut self.over, &m.over);
         same(&mut self.fades, &m.fades);
         same(&mut self.paper, &places.paper);
+        same(&mut self.tracking_continuity, &places.tracking_continuity);
         same(&mut self.open, &places.full.open);
         same(&mut self.layers[0], &places.layers.minimap);
         same(&mut self.layers[1], &places.layers.full);
@@ -127,6 +130,7 @@ impl Settings {
             over: self.over.or(under.over),
             fades: self.fades.or(under.fades),
             paper: self.paper.or(under.paper),
+            tracking_continuity: self.tracking_continuity.or(under.tracking_continuity),
             layers: [0, 1].map(|n| self.layers[n].or(under.layers[n])),
             zoom: std::array::from_fn(|n| self.zoom[n].or(under.zoom[n])),
             widgets: std::array::from_fn(widget),
@@ -151,6 +155,7 @@ impl Settings {
             }
             s.value("open", &mut self.open, some(places::chord));
             s.value("watched", &mut self.watched, some(names));
+            s.value("tracking_continuity", &mut self.tracking_continuity, some(flag));
         });
         r.section("minimap", |s| {
             let (mut corner, mut offset) = (self.place.map(|p| p.0), self.place.map(|p| p.1));
@@ -233,6 +238,7 @@ impl Settings {
             let all: Vec<_> = watched.iter().map(|n| quoted(n.as_str())).filter(|n| n != "\"\"").collect();
             put(format!("watched = [{}]", all.join(", ")));
         }
+        self.tracking_continuity.into_iter().for_each(|on| put(format!("tracking_continuity = {on}")));
 
         let mut lines = Vec::new();
         if let Some((corner, [x, y])) = self.place {
@@ -341,6 +347,7 @@ mod tests {
             over: Some(true),
             fades: Some(true),
             paper: Some(false),
+            tracking_continuity: Some(true),
             layers: [Some([Layer::Travel, Layer::Party].into_iter().collect()), Some(Layers::default())],
             zoom: [None, Some(5.656854), Some(0.71), None],
             widgets: Default::default(),

@@ -3,11 +3,14 @@
 use crate::guard::Entry;
 use rm_core::{
     draw::{DrawList, Pixels, Tex, Upload},
+    packets::Order,
+    scan::Heard,
     state::{Action, Crowd, Name, Snapshot, World},
 };
 use std::{
     alloc::{GlobalAlloc, Layout, System},
     cell::Cell,
+    collections::VecDeque,
     hint::black_box,
     sync::{
         Mutex,
@@ -74,12 +77,13 @@ pub fn damage(list: &mut DrawList) {
 }
 
 /// What the drawing thread got from the launcher last: visible, zone, map or -1, east, north, height, heading, menu open, the
-/// mouse or -1, the target's index or -1, then the minute, the day and the picture of the moon, or -1, and the weather or -1.
+/// mouse or -1, the target's index or -1, then the minute, the day and the picture of the moon, or -1, the weather or -1,
+/// and whether the game allows a widescan.
 #[unsafe(no_mangle)]
-pub extern "system" fn standin_snapshot(to: &mut [f32; 15]) {
+pub extern "system" fn standin_snapshot(to: &mut [f32; 16]) {
     *to = std::array::from_fn(|i| f32::from_bits(SNAPSHOT[i].load(SeqCst)));
 }
-static SNAPSHOT: [AtomicU32; 15] = [const { AtomicU32::new(0) }; 15];
+static SNAPSHOT: [AtomicU32; 16] = [const { AtomicU32::new(0) }; 16];
 static ME: Mutex<Name> = Mutex::new(Name([0; 24]));
 
 /// The name of the player's character, as the drawing thread got it.
@@ -111,6 +115,65 @@ pub fn note_action(action: Action) {
     }
 }
 
+/// The last packet that the core heard of, as text, cut to what fits, and how many there were.
+#[unsafe(no_mangle)]
+pub extern "system" fn standin_heard(to: &mut [u8; 300]) -> u32 {
+    *to = [0; 300];
+    let Ok(heard) = HEARD.lock() else { return 0 };
+    let text = heard.1.map_or(String::new(), |h| format!("{h:?}"));
+    let length = text.len().min(to.len() - 1);
+    to[..length].copy_from_slice(&text.as_bytes()[..length]);
+    heard.0
+}
+static HEARD: Mutex<(u32, Option<Heard>)> = Mutex::new((0, None));
+
+pub fn note_heard(heard: &Heard) {
+    if let Ok(mut last) = HEARD.lock() {
+        *last = (last.0 + 1, Some(*heard));
+    }
+}
+
+/// How many seconds before the last start somebody scanned, or -1.
+#[unsafe(no_mangle)]
+pub extern "system" fn standin_scanned() -> f32 {
+    f32::from_bits(SCANNED.load(SeqCst))
+}
+static SCANNED: AtomicU32 = AtomicU32::new((-1.0f32).to_bits());
+
+pub fn note_scanned(ago: f64) {
+    SCANNED.store((ago as f32).to_bits(), SeqCst);
+}
+
+/// What the game calls the characters 1, 21 and 24, whether they show or not.
+#[unsafe(no_mangle)]
+pub extern "system" fn standin_names(to: &mut [[u8; 24]; 3]) {
+    *to = NAMES.lock().map(|names| names.map(|n| n.0)).unwrap_or_default();
+}
+static NAMES: Mutex<[Name; 3]> = Mutex::new([Name([0; 24]); 3]);
+
+pub fn note_names(names: [Option<Name>; 3]) {
+    if let Ok(mut last) = NAMES.lock() {
+        *last = names.map(Option::unwrap_or_default);
+    }
+}
+
+/// The core wants to send this: 1 a scan, 2 tracking of `index`, 3 its end. It does so as many times as this is called.
+#[unsafe(no_mangle)]
+pub extern "system" fn standin_order(kind: u32, index: u32) {
+    if let Ok(mut orders) = ORDERS.lock() {
+        orders.push_back(match kind {
+            1 => Order::Scan,
+            2 => Order::Track(index as u16),
+            _ => Order::Stop,
+        });
+    }
+}
+static ORDERS: Mutex<VecDeque<Order>> = Mutex::new(VecDeque::new());
+
+pub fn order() -> Option<Order> {
+    ORDERS.lock().ok()?.pop_front()
+}
+
 pub fn note(s: &Snapshot) {
     FRAMES.fetch_add(1, SeqCst);
     let map = s.map.map_or(-1.0, f32::from);
@@ -121,7 +184,7 @@ pub fn note(s: &Snapshot) {
     let [minute, day, moon] = s.time.map_or([-1.0; 3], |t| [t.minute.into(), t.day.into(), t.moon.into()]);
     let weather = s.weather.map_or(-1.0, |w| w.number() as f32);
     let place = [yes(s.visible), s.zone.into(), map, east, north, height, s.heading, yes(s.menu_open)];
-    let all = place.into_iter().chain([x, y, target, minute, day, moon, weather]);
+    let all = place.into_iter().chain([x, y, target, minute, day, moon, weather, yes(s.can_scan)]);
     if let Ok(mut me) = ME.lock() {
         *me = s.me;
     }

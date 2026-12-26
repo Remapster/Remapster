@@ -20,6 +20,8 @@ pub struct Places {
     pub widgets: [Option<Spot>; Widget::ALL.len()],
     /// The maps lie on old paper, not on a flat colour.
     pub paper: bool,
+    /// Tracking ends when the dot of the tracked one shows. Not in a layout: it changes what is sent to the server.
+    pub tracking_continuity: bool,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq)]

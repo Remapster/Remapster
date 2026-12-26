@@ -53,15 +53,15 @@ macro_rules! named {
 
 named! {
     /// A colour of the skin. The pictures take it by its name: `fill-ink`, `stroke-ink`.
-    Tint, 29:
+    Tint, 31:
     Paper "paper", Grid "grid", Button "button", Ink "ink", Gold "gold", Arrow "arrow", Text "text", OnInk "on-ink", Ruler "ruler", OnRuler "on-ruler", BarDark "bar-dark", BarLight "bar-light", Panel "panel", Cream "cream",
-    Party "party", Alliance "alliance", Player "player", Npc "npc", Monster "monster", Target "target", Watched "watched",
+    Party "party", Alliance "alliance", Player "player", Npc "npc", Monster "monster", Target "target", Watched "watched", Scan "scan", Tracked "tracked",
     Fire "fire", Earth "earth", Water "water", Wind "wind", Ice "ice", Lightning "lightning", Light "light", Dark "dark",
 }
 
 named! {
     /// Everything that is written besides names. Those of the layers are in the order of `Layer`.
-    Word, 73:
+    Word, 77:
     Travel "travel", Shops "shops", Npcs "npcs", Monsters "monsters", Players "players", Party "party",
     Back "back", Pin "pin", Unpin "unpin", Close "close", Centre "centre", NoMap "no-map", Map "map", Zone "zone", HereToo "same-map",
     CentreHere "centre-here", Copy "copy", Open "open", Details "details", HideTravel "hide-travel", HideShops "hide-shops",
@@ -72,6 +72,7 @@ named! {
     EditHelp "edit-help", Done "done", Undo "undo",
     Clear "clear", Sunny "sunny", Clouds "clouds", Fog "fog", Heat "heat", Rain "rain", Dust "dust", Gust "gust", Snow "snow",
     Thunder "thunder", Aurora "aurora", Gloom "gloom", OnMinimap "on-minimap",
+    Scan "scan", NoScan "no-scan", Level "level", Continuity "tracking-continuity",
     // In the order of the days.
     Firesday "firesday", Earthsday "earthsday", Watersday "watersday", Windsday "windsday", Iceday "iceday",
     Lightningday "lightningday", Lightsday "lightsday", Darksday "darksday",
