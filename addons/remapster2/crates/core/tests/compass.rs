@@ -412,7 +412,9 @@ fn it_is_off_at_the_start() {
     let mut g = Game::new(PAPER);
     let now = snapshot(1, 0.0, 0.0, 0.0);
     g.settle(&now);
-    assert!(g.wanted.art[Widget::Compass].items.is_empty() && !g.core.needs_camera());
+    assert!(g.wanted.art[Widget::Compass].items.is_empty());
+    g.core.act(Action::ToggleCone);
+    assert!(!g.core.needs_camera());
     assert!(g.list.over.is_empty() && !g.list.vertices.is_empty());
     assert!(!g.list.batches.iter().any(|b| b.tex == Tex::Sheet(Widget::Compass)));
 }

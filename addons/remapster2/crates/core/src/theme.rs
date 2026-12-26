@@ -21,7 +21,7 @@ const OURS_OF: [&str; Widget::ALL.len()] = [
 
 /// What not every widget has: the section, its keys, or none for all of it, and who has them. Everything else is for all.
 #[rustfmt::skip]
-const ONLY: [(&str, &[&str], &[Widget]); 16] = [
+const ONLY: [(&str, &[&str], &[Widget]); 17] = [
     ("place", &["corner", "offset"], &[Widget::Minimap, Widget::Compass]),
     ("place", &["size", "shape"], &[Widget::Minimap]),
     ("place", &["width", "height"], &[Widget::Compass]),
@@ -38,6 +38,7 @@ const ONLY: [(&str, &[&str], &[Widget]); 16] = [
         "steps", "here", "line", "panel", "shade", "hover", "quiet"], &[Widget::Fullmap]),
     ("ruler", &[], &[Widget::Fullmap]),
     ("names", &[], &[Widget::Fullmap]),
+    ("cone", &[], &Widget::MAPS),
     ("entries", &[], &[Widget::Fullmap]),
 ];
 
@@ -67,6 +68,7 @@ pub struct Theme {
     pub bar: Bar,
     pub menu: Menu,
     pub names: Names,
+    pub cone: Cone,
     pub place: Arrangement,
     /// In the order of `Part`. `None`: this theme does not have it.
     pub buttons: [Option<Spot>; Part::ALL.len()],
@@ -89,9 +91,9 @@ pub(crate) use named;
 
 named! {
     /// A colour of the theme. The pictures take it by its name: `fill-ink`, `stroke-ink`.
-    Tint, 36:
+    Tint, 38:
     Paper "paper", Grid "grid", Button "button", Ink "ink", Gold "gold", Arrow "arrow", Text "text", OnInk "on-ink", Ruler "ruler", OnRuler "on-ruler", BarDark "bar-dark", BarLight "bar-light", Panel "panel", Cream "cream",
-    Party "party", Alliance "alliance", Pet "pet", Player "player", Npc "npc", Monster "monster", Target "target", Watched "watched", Scan "scan", Tracked "tracked",
+    Party "party", Alliance "alliance", Pet "pet", Player "player", Npc "npc", Monster "monster", Target "target", Watched "watched", Scan "scan", Tracked "tracked", Cone "cone", ConeEdge "cone-edge",
     Fire "fire", Earth "earth", Water "water", Wind "wind", Ice "ice", Lightning "lightning", Light "light", Dark "dark",
     PinRed "pin-red", PinGreen "pin-green", PinBlue "pin-blue", PinPurple "pin-purple",
 }
@@ -297,6 +299,19 @@ numbers! {
     }
 }
 
+numbers! {
+    /// What the camera sees, on a map.
+    Cone {
+        /// Where it begins. It gets weaker from there, to nothing at its end.
+        strength "strength" 0.0 1.0,
+        /// In yalms.
+        length "length" 5.0 200.0,
+        /// How strong the lines along its two sides are, and how wide.
+        edge "edge" 0.0 1.0,
+        line "line" 0.0 6.0,
+    }
+}
+
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Names {
     /// Empty: each name has the font of the map's artist.
@@ -395,6 +410,7 @@ impl Theme {
                 sizes.largest = sizes.smallest;
             }
         });
+        r.section("cone", |s| self.cone.read(s));
         r.section("place", |s| self.place.read(s));
         r.section("buttons", |s| {
             for ((name, _), button) in Part::ALL.into_iter().zip(&mut self.buttons) {
@@ -523,7 +539,7 @@ mod tests {
 
     #[test]
     fn the_theme_we_ship_has_every_value_and_every_colour_of_its_pictures() {
-        let sections = "[colours]\n[text]\n[sizes]\n[border]\n[window]\n[ruler]\n[bar]\n[menu]\n[names]\n[place]\n[buttons]\n[entries]\n";
+        let sections = "[colours]\n[text]\n[sizes]\n[border]\n[window]\n[ruler]\n[bar]\n[menu]\n[names]\n[cone]\n[place]\n[buttons]\n[entries]\n";
         let (none, all) = Theme::default().read(sections, None);
         assert!(none.is_empty() && all.len() > 140, "{none:?}, {}", all.len());
         for widget in Widget::ALL {

@@ -1,12 +1,15 @@
 //! The menu of a right click on the full map: what it has, where it is, and what closes it. Who gets which click is in `input`.
 mod stand_in;
 use rm_core::{
+    behaviour::Turning,
     input::{Area, Full, Hits, Mouse, MouseEvent, MouseKind},
     state::*,
     work::MapId,
 };
 use stand_in::*;
 
+const TURNS: [Action; 3] =
+    [Action::Turn(Some(Turning::North)), Action::Turn(Some(Turning::You)), Action::Turn(Some(Turning::Camera))];
 const JEUNO: MapId = MapId { zone: 10, map: 0 };
 /// What the test map 9-0 has, in map units: a named exit to Jeuno, an icon to a zone without a map, a marker of each layer.
 const WAY: [f32; 2] = [350.0, 200.0];
@@ -69,7 +72,7 @@ impl Player {
         self.after(Action::OpenMenu(at));
         assert!(self.is_open());
         let all: Vec<_> = self.hits.choices.iter().map(|b| b.does).collect();
-        let (own, always) = all.split_at(all.len() - 10);
+        let (own, always) = all.split_at(all.len() - 12);
         (own.to_vec(), always.to_vec())
     }
 
@@ -115,7 +118,7 @@ fn sides(a: Area) -> [f32; 4] {
 fn each_thing_has_its_own_entries_and_the_switches_are_always_there() {
     let mut p = player();
     let always: Vec<_> =
-        Layer::ALL.into_iter().map(layer).chain([Action::ToggleRotate, Action::ToggleLock, Action::Settings]).collect();
+        Layer::ALL.into_iter().map(layer).chain(TURNS).chain([Action::ToggleLock, Action::Settings]).collect();
     let (own, rest) = p.click(EMPTY);
     assert_eq!(rest, always);
     let [Action::AddPin(_), Action::CentreOn(at), Action::Copy(cell)] = own[..] else { panic!("{own:?}") };

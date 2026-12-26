@@ -154,6 +154,21 @@ For pictures of your own:
 
 Draw the pins that players put on the maps, `pin-*.svg`, and their numbers all on the same square, with the symbol in the middle and the number at the bottom right. `fill-pin` and `stroke-pin` are the colour that the player chose: `pin-red`, `pin-green`, `pin-blue` or `pin-purple` in `[colours]`.
 
+### You, and what the camera sees
+
+`arrow.svg` is you, on both maps. Draw it pointing up: the map turns it to where your character looks. It does not have to be an arrow. A boat, a chocobo or a round face works too, as long as one can see which way is its front.
+
+The view cone starts at the camera or at you and shows what the camera sees. Its colours are `cone` and `cone-edge` below `[colours]`. How strong, how long and how sharp it is stands below `[cone]`, in the file of each of the two maps. To try it, put this into `moss/moss/fullmap/theme.toml`:
+
+```toml
+[cone]
+strength = 0.2
+length = 60
+edge = 0
+```
+
+On the full map the cone is fainter now, ends after 60 yalms and has no lines along its sides. How wide it is follows the game's picture. Keep it faint: it lies over the walls and names that are drawn on the map. The player switches it on and off and chooses where it starts, so a theme cannot.
+
 ### The markers on the map
 
 The home points, shops and all other markers are PNG files, such as `homepoint-1.png` and `itemshop.png`. `markers.toml` in the folder `data` of the addon says which marker has which picture. There are two ways to replace one:

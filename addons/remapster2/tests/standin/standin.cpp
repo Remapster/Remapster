@@ -519,6 +519,7 @@ static std::vector<DWORD> picture;
 static DWORD at(int x, int y) { return picture[y * pp.BackBufferWidth + x] & 0xFFFFFF; }
 static bool same_states = true, interface_there = true, scaled = false;
 static D3DMATRIX camera; // the game's own, while it draws the world
+static D3DMATRIX lens; // and what it makes a picture of: 45 degrees to each side with a 1
 
 // A camera that looks this way, 0 is north and growing clockwise, and a little down: x is east, y is down, z is north.
 static void look(float to) {
@@ -540,6 +541,7 @@ static HRESULT frame() {
     dev->BeginScene();
     dev->Clear(0, nullptr, D3DCLEAR_TARGET, 0xFF000000 | WORLD, 1, 0);
     dev->SetTransform(D3DTS_VIEW, &camera);
+    dev->SetTransform(D3DTS_PROJECTION, &lens);
     dev->EndScene();
     dev->BeginScene();
     dev->SetRenderTarget(back, z);
@@ -711,7 +713,7 @@ static void test_picture() {
 static bool whole_frames(int n);
 static bool over_menu() { return at(190, 206) == 0x00FF00; }
 static void test_compass() {
-    float s[17];
+    float s[21];
     snapshot(s);
     CHECK(s[16] == -9, "nobody asks for the camera while nothing needs it");
     look(0.5f);
@@ -721,9 +723,18 @@ static void test_compass() {
     CHECK(fabsf(s[16] - 0.5f) < 1e-4f, "the camera looks to %g", s[16]);
     bool right = true;
     for (float to = -3; to < 3.1f; to += 0.5f) look(to), right &= whole_frames(1), snapshot(s), right &= fabsf(s[16] - to) < 1e-4f;
-    CHECK(right, "the camera turns, and each frame knows it");
+    CHECK(right && s[20] == -9, "the camera turns, and each frame knows it, but not how much a camera without a lens sees");
+    // Without a tilt it would see 45 degrees to each side. It is where the world is moved back by, along its own three sides.
+    lens = {{{1, 0, 0, 0, 0, 1.5f, 0, 0, 0, 0, -1, -1, 0, 0, -1, 0}}};
+    look(0);
+    const float east = -5, down = 6 * cosf(0.3f) + 7 * sinf(0.3f), north = -6 * sinf(0.3f) + 7 * cosf(0.3f);
+    CHECK(whole_frames(2) && (snapshot(s), fabsf(s[17] - east) < 1e-3f && fabsf(s[18] - north) < 1e-3f && fabsf(fabsf(s[19]) - down) < 1e-3f),
+          "the camera is at east %g, north %g, height %g", s[17], s[18], s[19]);
+    CHECK(fabsf(s[20] - atanf(1 / cosf(0.3f))) < 1e-3f, "and sees %g to each side", s[20]);
+    look(3);
+    CHECK(whole_frames(1), "it turns once more");
     camera = {};
-    CHECK(whole_frames(2) && (snapshot(s), fabsf(s[16] - 3) < 1e-4f), "without one the last one counts: %g", s[16]);
+    CHECK(whole_frames(2) && (snapshot(s), fabsf(s[16] - 3) < 1e-4f && s[20] == -9), "without one the last direction counts, and it sees nothing: %g", s[16]);
     look(1);
     launcher->command("top");
     CHECK(whole_frames(3) && over_menu() && !menu_over_map(), "on top: both lie over the interface");
@@ -749,7 +760,7 @@ static void test_state() {
     state = {true, 111, 7, 1.5f, -2.5f, 8.25f, 0.25f};
     const float* asked = set_map(7)->asked;
     frame(), frame();
-    float s[17];
+    float s[21];
     snapshot(s);
     CHECK(s[0] == 1 && s[1] == 111 && s[2] == 7 && s[3] == 1.5f && s[4] == -2.5f && s[5] == 8.25f && fabsf(s[6] - 0.25f - 1.5707964f) < 1e-5f,
           "zone %g, map %g, east %g, north %g, height %g, heading %g", s[1], s[2], s[3], s[4], s[5], s[6]);
@@ -983,7 +994,7 @@ static void test_people() {
 }
 
 static int target_seen() {
-    float s[17];
+    float s[21];
     frame(), frame();
     snapshot(s);
     return int(s[10]);
@@ -1060,7 +1071,7 @@ static bool heard(UINT count, const char* want) {
     return ok;
 }
 static bool can_scan() {
-    float s[17];
+    float s[21];
     frame(), frame();
     snapshot(s);
     return s[15] == 1;
@@ -1346,7 +1357,7 @@ static void test_pads(Ashita_& a) {
 // Everything is where it belongs, in the first frame already: the full map over the interface but under a menu, the minimap under
 // both or, on `top`, over both.
 static bool layered(bool top) {
-    float s[17];
+    float s[21];
     const bool one = whole_frames(1);
     snapshot(s);
     const bool under = at(450, 450) != WORLD ? s[7] == 1 : !top;
@@ -1365,7 +1376,7 @@ static void test_full_map() {
     launcher->command("full");
     CHECK(whole_frames(3) && soon(full_there) && whole_frames(1) && !menu_over_map(), "the full map lies over the interface");
     state.menu_open = true;
-    float s[17];
+    float s[21];
     CHECK(whole_frames(4) && !full_there() && menu_over_map() && (snapshot(s), s[7] == 1), "it leaves for a menu");
     state.menu_open = false;
     CHECK(whole_frames(4) && full_there() && !menu_over_map() && (snapshot(s), s[7] == 0), "and comes back after it");
@@ -1939,7 +1950,7 @@ static void test_unknown_game() {
     const bool comes = map_comes();
     for (int i = 0; i < 100; ++i) frame(), never &= crowd().empty();
     CHECK(comes && never, "a game that the map does not know: no dots, and the map works");
-    float s[17];
+    float s[21];
     snapshot(s);
     CHECK(s[10] == -1, "and no target");
     int lines = 0;

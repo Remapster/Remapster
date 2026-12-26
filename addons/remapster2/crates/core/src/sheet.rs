@@ -5,7 +5,7 @@
 use crate::{
     draw::{Argb, DrawList, Rect, Tex, WHITE},
     layout::even,
-    paint::{Paint, quad},
+    paint::{Paint, quad, shaded},
     state::{Cell, Layer, Time, Weather},
     theme::{Theme, Tint},
     view::View,
@@ -118,6 +118,13 @@ pub enum Icon {
     RowParty,
     RowPins,
     RowRotate,
+    /// In a menu: which way is up on the minimap.
+    RowNorth,
+    RowTurnYou,
+    RowTurnCamera,
+    /// The view cone, and where it begins.
+    RowCone,
+    RowConeFrom,
     RowLock,
     RowSettings,
     RowClose,
@@ -194,7 +201,7 @@ fn around(s: &Theme) -> f32 {
 
 impl Icon {
     /// The file, the size and who needs it.
-    const ALL: [(Self, &str, Size, &[Widget]); 117] = [
+    const ALL: [(Self, &str, Size, &[Widget]); 122] = [
         (Self::ZoomIn, "zoom-in", |s| s.sizes.buttons, M),
         (Self::ZoomOut, "zoom-out", |s| s.sizes.buttons, M),
         (Self::Lock, "lock", |s| s.sizes.buttons, M),
@@ -266,6 +273,11 @@ impl Icon {
         (Self::RowParty, "layer-party", |s| s.menu.icons, MAPS),
         (Self::RowPins, "layer-pins", |s| s.menu.icons, MAPS),
         (Self::RowRotate, "rotate", |s| s.menu.icons, F),
+        (Self::RowNorth, "turn-north", |s| s.menu.icons, MAPS),
+        (Self::RowTurnYou, "turn-you", |s| s.menu.icons, MAPS),
+        (Self::RowTurnCamera, "turn-camera", |s| s.menu.icons, MAPS),
+        (Self::RowCone, "cone", |s| s.menu.icons, F),
+        (Self::RowConeFrom, "cone-from", |s| s.menu.icons, F),
         (Self::RowLock, "padlock", |s| s.menu.icons, F),
         (Self::RowSettings, "gear", |s| s.menu.icons, F),
         (Self::RowClose, "close", |s| s.menu.icons, F),
@@ -392,11 +404,12 @@ pub fn weather_name(weather: Weather) -> Word {
 fn says(widget: Widget, word: Word) -> [bool; 2] {
     let is = |from: Word, to: Word| (from as usize..=to as usize).contains(&(word as usize));
     let layer = is(Word::Travel, Word::Pins);
+    let turning = is(Word::RotateNorth, Word::RotateCamera);
     // Of the clock's day and the weather, which only the minimap has.
     let sky = is(Word::Clear, Word::Gloom) || is(Word::Firesday, Word::Darksday);
     match widget {
         Widget::Minimap => {
-            [sky || is(Word::ZoomIn, Word::Weather) || word == Word::Settings, layer || word == Word::Level]
+            [sky || is(Word::ZoomIn, Word::Weather) || word == Word::Settings, layer || turning || word == Word::Level]
         }
         Widget::Fullmap => {
             [layer || is(Word::Back, Word::NoMap) || is(Word::Scan, Word::NoScan), !sky && !is(Word::N, Word::NW)]
@@ -645,6 +658,19 @@ impl Pictures<'_> {
         for n in (0..count as u16).step_by(2) {
             let corners = [middle, corner(n), corner(n + 1), corner(n + 2)];
             self.masked(self.sheet.place(Icon::Dot as usize), [2.0; 4], corners, color, mask);
+        }
+    }
+
+    /// A plain colour that is so strong at each corner, from 0 to 1.
+    pub fn shaded(&mut self, corners: [[f32; 2]; 4], strong: [f32; 4], color: Argb, mask: Option<Rect>) {
+        let p = self.sheet.place(Icon::Dot as usize);
+        let part = Rect {
+            x: (p.x as f32 + 2.0) / self.sheet.size[0],
+            y: (p.y as f32 + 2.0) / self.sheet.size[1],
+            ..Default::default()
+        };
+        if p.w > 0 {
+            shaded(self.list, self.clip, corners, strong, Paint { tex: self.sheet.tex, part, color, mask });
         }
     }
 

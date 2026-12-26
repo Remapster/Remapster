@@ -1,6 +1,7 @@
 //! Writes a picture of the whole screen as the addon draws it, without the game.
 use rm_core::{
     Core,
+    behaviour::{ConeFrom, TURNINGS},
     draw::{DrawList, Pixels},
     input::Hits,
     packets::{Found, Order, Packet},
@@ -8,7 +9,7 @@ use rm_core::{
     places::Part,
     read::find,
     scan::Heard,
-    state::{Action, Crowd, Group, Kind, Layer, Name, Snapshot, Someone, Tab, Time, ViewKind, Weather, World},
+    state::{Action, Crowd, Eye, Group, Kind, Layer, Name, Snapshot, Someone, Tab, Time, ViewKind, Weather, World},
     widget::Widget,
     work::{Done, MapId, Wanted},
 };
@@ -32,9 +33,11 @@ const USAGE: &str = "rm-preview PACK ZONE-MAP EAST NORTH HEADING ZOOM WIDTHxHEIG
   --settings       opens the panel of the settings
   --tab NAME       and shows this part of it: general, minimap or compass
   --edit           begins the edit mode
-  --do ACTION      shape, fade, paper, larger, smaller, themes, compass, minimap, by-height, by-distance, wider, narrower,
+  --do ACTION      cone, cone-from-you, shape, fade, paper, larger, smaller, themes, compass, minimap, by-height, by-distance, wider, narrower,
                    higher, lower, or the name of a part to switch
   --camera ANGLE   where the camera looks, in degrees; without it that is HEADING
+  --turn WAY       what is up on the minimap: north, you or camera
+  --eye BACK,HALF  the camera is so many yalms behind the player and sees so many degrees to each side; without it there is no cone
   --menu-open      a menu of the game is open
   --full           opens the full map; ZOOM is then its zoom
   --pin            and pins it
@@ -80,7 +83,7 @@ fn run() -> Result<(), String> {
     let (mut arguments, mut then, mut mouse, mut count) = (Vec::new(), Vec::new(), None, 0);
     let (mut themes, mut player, mut time, mut weather) = (PathBuf::new(), PathBuf::new(), None, None);
     let (mut scan, mut track, mut moved) = (None, None, [0.0; 2]);
-    let (mut camera, mut menu_open) = (None, false);
+    let (mut camera, mut sees, mut menu_open) = (None, None, false);
     let (mut pins, mut chooses, mut types) = (0, false, None::<String>);
     let mut all = std::env::args().skip(1);
     while let Some(argument) = all.next() {
@@ -103,6 +106,8 @@ fn run() -> Result<(), String> {
             })),
             "--edit" => last.push(Action::Edit),
             "--do" => then.push(match all.next().ok_or(USAGE)?.as_str() {
+                "cone" => Action::ToggleCone,
+                "cone-from-you" => Action::ConeFrom(ConeFrom::You),
                 "shape" => Action::ToggleShape,
                 "fade" => Action::ToggleFade,
                 "paper" => Action::TogglePaper,
@@ -126,6 +131,8 @@ fn run() -> Result<(), String> {
                 let angle: f32 = all.next().ok_or(USAGE)?.parse().map_err(|_| USAGE)?;
                 camera = Some(angle.to_radians());
             }
+            "--turn" => then.push(Action::Turn(Some(find(TURNINGS, &all.next().ok_or(USAGE)?).ok_or(USAGE)?))),
+            "--eye" => sees = Some(place(&all.next().ok_or(USAGE)?)?),
             "--menu-open" => menu_open = true,
             "--mouse" => mouse = Some(place(&all.next().ok_or(USAGE)?)?),
             "--menu" => last.push(Action::OpenMenu(place(&all.next().ok_or(USAGE)?)?)),
@@ -171,6 +178,12 @@ fn run() -> Result<(), String> {
         can_scan: true,
         ..Default::default()
     };
+
+    if let Some([back, half]) = sees {
+        let to = camera.unwrap_or(now.heading);
+        let at = World { east: now.at.east - back * to.sin(), north: now.at.north - back * to.cos(), ..now.at };
+        (now.camera, now.eye) = (Some(to), Some(Eye { at, half: half.to_radians() }));
+    }
 
     let mut core = Core::new();
     let clicks = number(zoom)? as i32;

@@ -1,5 +1,8 @@
 //! Puts turned quads on the draw list, cut on the CPU, so that no triangle leaves its view or the screen.
-use crate::draw::{Argb, Batch, DrawList, Rect, Tex, Vertex};
+use crate::{
+    draw::{Argb, Batch, DrawList, Rect, Tex, Vertex},
+    sheet::faint,
+};
 
 #[derive(Clone, Copy, Default)]
 struct Point {
@@ -39,14 +42,33 @@ pub struct Paint {
 
 /// Draws the part of a quad that is inside `clip`. The corners go around it, in the order of `Rect::corners`.
 pub fn quad(list: &mut DrawList, clip: Rect, corners: [[f32; 2]; 4], paint: Paint) {
+    let part = paint.part.corners();
+    let points = std::array::from_fn(|n| Point { x: corners[n][0], y: corners[n][1], u: part[n][0], v: part[n][1] });
+    push(list, clip, points, (paint.tex, paint.mask), |p| (p.u, p.v, paint.color));
+}
+
+/// The same in a plain colour, which is so strong at each corner, 0 to 1. The picture shows only the place where `paint.part` begins.
+pub fn shaded(list: &mut DrawList, clip: Rect, corners: [[f32; 2]; 4], strong: [f32; 4], paint: Paint) {
+    // What a corner has of the texture says here how strong it is, so that a cut corner gets what is between.
+    let points = std::array::from_fn(|n| Point { x: corners[n][0], y: corners[n][1], u: strong[n], v: 0.0 });
+    let Rect { x, y, .. } = paint.part;
+    push(list, clip, points, (paint.tex, paint.mask), |p| (x, y, faint(paint.color, p.u)));
+}
+
+/// `look`: the place on the texture and the colour of a corner.
+fn push(
+    list: &mut DrawList,
+    clip: Rect,
+    points: [Point; 4],
+    (tex, mask): (Tex, Option<Rect>),
+    look: impl Fn(&Point) -> (f32, f32, Argb),
+) {
     if !(clip.w > 0.0 && clip.h > 0.0) {
         return;
     }
     // Each of the four sides adds at most one corner.
     let mut shape = [Point::default(); 8];
-    for ((p, [x, y]), [u, v]) in shape.iter_mut().zip(corners).zip(paint.part.corners()) {
-        *p = Point { x, y, u, v };
-    }
+    shape[..4].copy_from_slice(&points);
     let mut n = 4;
     let (right, bottom) = (clip.x + clip.w, clip.y + clip.h);
     n = cut(&mut shape, n, |p| p.x - clip.x);
@@ -61,13 +83,14 @@ pub fn quad(list: &mut DrawList, clip: Rect, corners: [[f32; 2]; 4], paint: Pain
         for p in [shape[0], shape[i], shape[i + 1]] {
             // Rounding may leave a cut corner a hair outside.
             let (x, y) = (p.x.min(right).max(clip.x), p.y.min(bottom).max(clip.y));
-            list.vertices.push(Vertex { x, y, u: p.u, v: p.v, color: paint.color });
+            let (u, v, color) = look(&p);
+            list.vertices.push(Vertex { x, y, u, v, color });
         }
     }
     let count = list.vertices.len() as u32 - first;
     match list.batches.last_mut() {
-        Some(b) if b.tex == paint.tex && b.mask == paint.mask => b.count += count,
-        _ => list.batches.push(Batch { tex: paint.tex, mask: paint.mask, first, count }),
+        Some(b) if b.tex == tex && b.mask == mask => b.count += count,
+        _ => list.batches.push(Batch { tex, mask, first, count }),
     }
 }
 
@@ -170,6 +193,19 @@ mod tests {
         quad(&mut l, CLIP, turned([500.0, 45.0], 0.3), PAINT);
         quad(&mut l, Rect::default(), turned([0.0, 0.0], 0.0), PAINT);
         assert!(l.vertices.is_empty() && l.batches.is_empty());
+    }
+
+    /// Strongest at the left, nothing at the right, and cut in between.
+    #[test]
+    fn a_cut_shade_is_as_strong_as_it_was_there() {
+        let mut l = DrawList::default();
+        let to = Rect { x: -90.0, y: 30.0, w: 200.0, h: 10.0 };
+        shaded(&mut l, CLIP, to.corners(), [1.0, 0.0, 0.0, 1.0], PAINT);
+        assert!(!l.vertices.is_empty());
+        for v in &l.vertices {
+            assert!((10.0..=110.0).contains(&v.x) && (v.u, v.v) == (0.0, 0.0), "{v:?}");
+            assert_eq!(v.color, faint(WHITE, (110.0 - v.x) / 200.0));
+        }
     }
 
     #[test]

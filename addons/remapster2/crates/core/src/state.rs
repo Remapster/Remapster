@@ -1,6 +1,7 @@
 //! What a launcher tells the core. Each launcher part turns its own conventions into these.
 
 use crate::{
+    behaviour::{ConeFrom, Turning},
     pack::UNITS,
     pins::{PinColour, Symbol},
     places::Part,
@@ -16,6 +17,14 @@ pub struct World {
     pub north: f32,
     /// Larger is higher.
     pub height: f32,
+}
+
+/// The game's camera, seen from above.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct Eye {
+    pub at: World,
+    /// From the middle of the picture to its left or right edge, in radians: less than a quarter of a circle.
+    pub half: f32,
 }
 
 /// The newest state of the game; an older one is worth nothing.
@@ -34,6 +43,8 @@ pub struct Snapshot {
     pub heading: f32,
     /// Where the camera looks, in the same way. `None` while nobody knows.
     pub camera: Option<f32>,
+    /// What it sees, while it drew the world for this very picture. `None` in a frame without one.
+    pub eye: Option<Eye>,
     /// One of the game's own menus or dialogs is open.
     pub menu_open: bool,
     /// The mouse, in back-buffer pixels.
@@ -367,8 +378,12 @@ pub enum Action {
         closer: bool,
         at: [f32; 2],
     },
-    /// Turn the map with the player, or keep north up.
-    ToggleRotate,
+    /// This way is up on the minimap from now on. `None`: the next one.
+    Turn(Option<Turning>),
+    /// What the camera sees shows on the maps, or not any more.
+    ToggleCone,
+    /// And begins here.
+    ConeFrom(ConeFrom),
     /// Locked: clicks on the map go to the game. Buttons still work.
     ToggleLock,
     /// Show or hide the map; also brings it back after a caught error.

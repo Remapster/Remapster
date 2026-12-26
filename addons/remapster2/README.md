@@ -74,7 +74,8 @@ On Windower the addon binds these keys, as `//bind` does: Alt+M while the full m
 | `pin` | keeps the full map open, or lets it go again; menus lie over a pinned map |
 | `center`, `back` | shows where you are in the full map, or the map that it showed before |
 | `in`, `out` | zooms the map that you see |
-| `rotate` | the minimap turns with you, or north stays up |
+| `rotate`, `rotate camera` | what is up on the minimap: `north`, `you` for where you look, or `camera` for where the camera looks. Alone it goes to the next one |
+| `cone`, `cone you` | shows the view cone on both maps or not; `cone camera` and `cone you` say where it starts |
 | `paper` | the maps lie on old paper, or on a flat colour |
 | `compass`, `minimap` | shows it or not |
 | `hidecompass` | hides the game's own compass with its clock and position, or gives it back |
@@ -122,6 +123,24 @@ The switches at the left of the full map belong to the full map; `layer` has tho
 
 **The pictures of markers** are those of the old addon, one PNG for each kind, drawn pixel for pixel: `raster/src/marker.rs`. The shop signs (76 to 78 pixels) have half their size below 1620 lines and their own above, all others always their own. The half is made once, with the sheet. `data/markers.toml` says which kind has which picture and which pixel of it stands on the place, and the pack takes that over as a share of the picture's size. A marker whose picture is missing or damaged has that of an exit, and chat says so once.
 
+## Turning and the view cone
+
+**What is up on the minimap** is the player's choice: north, where the character looks, or where the camera looks. It is north at the start. It is on the page "Minimap" of the settings, in the menu of the minimap's button "Layers", in the right-click menu and in `//rmap rotate`. The arrow always shows where the character looks, so with the camera it can point to any side. The full map always has north up. The settings file has it as `turns` below `[minimap]`: `"north"`, `"you"` or `"camera"`. The `true` and `false` of earlier versions still count, as `"you"` and `"north"`.
+
+**The view cone** shows on both maps what the game's picture has in it (`core/src/cone.rs`). It lies on the map and under everything else, and walls do not end it.
+
+| | |
+|---|---|
+| how wide | As wide as the game's picture at that moment, from the projection that the game gives Direct3D. So it follows the shape of the screen, the game's own zoom and addons that change the view. |
+| where it starts | At the camera, some yalms behind the player, as only then its sides are those of the picture. Or at the player, which looks simpler and is off by those yalms. |
+| when the camera looks down | It gets wider. Seen from above, what is in the middle of the picture gets closer to the camera, and what is at its sides does not. Its sides are right for the middle row of the picture. |
+| how long | 100 yalms, fading all the way. The game shows nobody farther away than 50. |
+| when it is away | While the camera is not known, or looks straight down. On the full map also when it shows another floor than yours. |
+
+Switch and start belong to the player, on the page "General" of the settings: `cone` and `cone-from` below `[maps]`. Its colours are `cone` and `cone-edge` in `[colours]`, its strength, length and edges `[cone]` in the theme of each of the two maps.
+
+**The camera** is the view and the projection that the game gives Direct3D to draw the world with (`Device::camera` in `game/src/d3d8.rs`, `game/src/view.rs`). They are read once a frame, only while the compass, the view cone or the turning needs them, and that asks nothing of the game's own code. When they cannot be read, the last direction counts for the compass and the turning, and before there was one, where the character looks.
+
 ## Compass
 
 A bar with the directions 90 degrees to each side of where the camera looks (`core/src/compass.rs`). It is off at the start: "Compass" on the page of that name in the settings, or `//rmap compass`. The minimap can be switched off in the same way. With both off nothing is drawn.
@@ -135,8 +154,6 @@ A bar with the directions 90 degrees to each side of where the camera looks (`co
 | closer | Larger. From 50 yalms on nobody gets smaller. |
 | the mouse | Says the name. The compass never takes a click, but in the edit mode. |
 | where it is | Over the game's interface, also while the minimap is under it: the renderer draws it at the end of the scene (`DrawList::over`). It is faint while a menu of the game is open, and away while the full map is. |
-
-**The camera** is the view that the game gives Direct3D to draw the world with (`Device::camera` in `game/src/d3d8.rs`, `game/src/view.rs`). It is read once a frame, only while the compass is on, and asks nothing of the game's own code. Without it, the compass shows where the character looks.
 
 ### The game's own compass
 
@@ -224,7 +241,7 @@ pins = [
 | an exit | open that map; grey when there is none yet |
 | a marker | show its details, hide its layer |
 | a dot | watch this name, or stop watching it |
-| any of them, below a line | the layer switches, the minimap turns with you, the minimap is locked |
+| any of them, below a line | the layer switches, the three ways to turn the minimap, the minimap is locked |
 
 A choice closes the menu, and so do Escape and a click beside it, which does nothing else. While it is open, every left or right click is the map's. Everywhere but on the open full map a right click stays the game's, on the minimap too.
 

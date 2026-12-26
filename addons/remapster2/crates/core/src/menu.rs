@@ -1,8 +1,9 @@
-//! The menu of a right click on the open full map, and the one of the minimap's layers: what it has, where it is, and how it is
+//! The menu of a right click on the open full map, and the one of the minimap: what it has, where it is, and how it is
 //! drawn. The theme says which entries there are for each thing, in which order, and how they look.
 //!
 //! It is made when it opens and does not change until it closes, which every action does. Nothing here runs while it is closed.
 use crate::{
+    behaviour::Turning,
     draw::{Rect, WHITE},
     input::{Area, Button, Hits},
     places::{Entries, Entry},
@@ -58,7 +59,7 @@ struct Row {
 /// What the entries depend on.
 pub struct Now {
     pub layers: Layers,
-    pub turns: bool,
+    pub turns: Turning,
     pub locked: bool,
     /// Whether a pin can be added, or why not.
     pub pins: Pins,
@@ -77,6 +78,16 @@ impl Row {
         let ([_, icon], does) = (Icon::of_layer(layer), Some(Action::ToggleLayer(view, layer)));
         Self { word: Word::of_layer(layer), icon, does, on: on.has(layer) }
     }
+}
+
+/// One for each way that the minimap can turn, with a mark at the one that it has.
+fn turnings(now: Turning) -> [Row; 3] {
+    let row = |word, icon, to| Row { word, icon, does: Some(Action::Turn(Some(to))), on: now == to };
+    [
+        row(Word::RotateNorth, Icon::RowNorth, Turning::North),
+        row(Word::Rotate, Icon::RowTurnYou, Turning::You),
+        row(Word::RotateCamera, Icon::RowTurnCamera, Turning::Camera),
+    ]
 }
 
 impl Menu {
@@ -112,10 +123,6 @@ impl Menu {
                     one(Word::DeletePin, Icon::RowDeletePin, Some(Action::DeletePin(*pin)))
                 }
                 (Entry::Layer(layer), _) => Some(Row::of_layer(ViewKind::Full, layer, now.layers)),
-                (Entry::Rotate, _) => {
-                    let does = Some(Action::ToggleRotate);
-                    Some(Row { word: Word::Rotate, icon: Icon::RowRotate, does, on: now.turns })
-                }
                 (Entry::Lock, _) => {
                     let does = Some(Action::ToggleLock);
                     Some(Row { word: Word::Lock, icon: Icon::RowLock, does, on: now.locked })
@@ -132,18 +139,29 @@ impl Menu {
             Thing::Dot(..) => &lists.dot,
             Thing::Pin(_) => &lists.pin,
         };
-        let mut rows: Vec<_> = own.iter().filter_map(row).collect();
-        let own = rows.len();
-        rows.extend(lists.always.iter().filter_map(row));
+        let rows = |entries: &[Entry]| {
+            let mut rows = Vec::new();
+            for entry in entries {
+                match entry {
+                    Entry::Rotate => rows.extend(turnings(now.turns)),
+                    entry => rows.extend(row(entry)),
+                }
+            }
+            rows
+        };
+        let mut all = rows(own);
+        let own = all.len();
+        all.extend(rows(&lists.always));
         let position = cell.map_or(String::new(), |c| c.to_string());
-        Self { map: Some(map), over, thing, title, position, rows, own, details: false }
+        Self { map: Some(map), over, thing, title, position, rows: all, own, details: false }
     }
 
-    /// Of the minimap's layers, beside the button for it.
-    pub fn of_layers(layers: Layers, over: Rect) -> Self {
-        let rows: Vec<_> = Layer::ALL.map(|layer| Row::of_layer(ViewKind::Minimap, layer, layers)).into();
+    /// Of the minimap, beside the button for it: its layers, and how it turns.
+    pub fn of_minimap(layers: Layers, turns: Turning, over: Rect) -> Self {
+        let layers = Layer::ALL.map(|layer| Row::of_layer(ViewKind::Minimap, layer, layers));
+        let (own, rows) = (layers.len(), layers.into_iter().chain(turnings(turns)).collect());
         let [title, position] = Default::default();
-        Self { map: None, over, thing: Thing::Map, title, position, own: rows.len(), rows, details: false }
+        Self { map: None, over, thing: Thing::Map, title, position, own, rows, details: false }
     }
 
     /// The same, but with what is known of a marker.

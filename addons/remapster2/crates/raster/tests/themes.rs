@@ -873,7 +873,7 @@ fn the_guide_says_what_is_there() {
         }
     }
     let count = |end: &str| files.iter().filter(|(name, _)| name.ends_with(end)).count();
-    assert_eq!((files.len(), count("package.toml"), count(".svg")), (12, 1, 1));
+    assert_eq!((files.len(), count("package.toml"), count(".svg")), (13, 1, 1));
     for (n, (name, text)) in files.iter().enumerate() {
         here.write(name, text);
         let is_green = |run: &Run, widget| run.theme(widget).colour(Tint::Arrow).0[..3] == [0x2f, 0x9e, 0x5b];
@@ -892,6 +892,10 @@ fn the_guide_says_what_is_there() {
             assert!(is_green(&run, MINI));
             run.says(&[]);
             assert_eq!(run.worn(), ["moss/moss"; 2], "{name}");
+        }
+        if text.contains("[cone]") {
+            let [cone, ours] = [run.theme(FULL).cone, run.theme(MINI).cone];
+            assert!((cone.strength, cone.length, cone.edge) == (0.2, 60.0, 0.0) && ours == Theme::ours(MINI).cone);
         }
     }
     // The compass came later, so it is chosen then.
