@@ -495,19 +495,47 @@ class ComposeTests(unittest.TestCase):
         at = lambda x, y: grey[int(y * 2):int(y * 2) + 4, int(x * 2):int(x * 2) + 4].mean() / 255    # over its grain
         t = TOKENS['fills']['water']['sea']
         near, far = t['near_px'] / 4, t['far_px'] / 4
-        for x in (120, 400):                                   # beside the floor, and beside land nobody walks on
-            self.assertGreater(at(x, 141), 0.99)
-            self.assertAlmostEqual(at(x, 140 + (near + far) / 2), 0.5, delta=0.05)
-            self.assertLess(at(x, 142 + far), 0.02)
+        half = []
+        for x in range(60, 460, 20):                           # beside the floor, and beside land nobody walks on
+            self.assertGreater(at(x, 141), 0.95)
+            half.append(next(y for y in range(140, 400) if at(x, y) < 0.5) - 140)
+            self.assertLess(at(x, 142 + far / (1 - t['uneven'])), 0.02)
+        self.assertTrue(near < min(half) and max(half) < far, half)
+        self.assertGreater(max(half) - min(half), 8)           # no even glow (Spalose, 2026-12-26)
+        self.assertTrue(np.array_equal(grey, fade(coast)[0]))
         self.assertLess(at(1, 145), 0.05)                      # at the edge of the map, coast or not
         self.assertEqual(at(320, 60), 1)
         grey, _ = fade(coast + [LineString([(250, 300), (260, 300), (260, 310), (250, 310), (250, 300)])])
-        self.assertGreater(at(255, 318), 0.99)                 # round an islet as well
+        self.assertGreater(at(255, 315), 0.95)                 # round an islet as well
         grey, _ = fade(coast + [LineString([(16, 160), (496, 160)])])
         self.assertGreater(at(256, 150), 0.99)
         grey, _ = fade(coast + [LineString([(494, 140), (494, 500)])])
         self.assertLess(at(485, 400), 0.02)                    # the line that only ends the picture is no coast
         self.assertIsNone(fade([], lake))
+
+    def test_a_name_on_the_open_sea_has_water_of_its_own(self):
+        """Style guide S-05 (118; Spalose, 2026-12-26): it lies under the name and past it, and is one shape with the coast's. A name on land has none."""
+        sea = '<path id="sea" class="rm-f-water" d="M0,140 L512,140 L512,512 L0,512 Z"/>'
+        floor, coast, name = box(20, 20, 220, 120), [LineString([(20, 140), (492, 140)])], box(220, 280, 300, 310)
+        fade = lambda *names: compose.sea_fade(self.water(sea), floor, TOKENS, coast, names)[0] / 255
+        bare, named = fade(), fade(name)
+        cut = lambda g, x0, y0, x1, y1: g[y0 * 2:y1 * 2, x0 * 2:x1 * 2]
+        self.assertLess(cut(bare, 220, 280, 300, 310).max(), 0.05)
+        self.assertGreater(cut(named, 218, 278, 302, 312).min(), 0.9)
+        self.assertGreater(cut(named, 250, 142, 270, 312).min(), 0.6)                # no paper between the coast and the name
+        self.assertLess(cut(named, 220, 440, 300, 480).max(), 0.05)
+        self.assertLess(cut(named, 60, 290, 100, 310).max(), 0.05)
+        self.assertTrue(np.array_equal(bare, fade(box(40, 40, 120, 60))))
+
+    def test_a_bay_with_coast_nearly_all_round_keeps_its_colour(self):
+        """Style guide S-05 (240; Spalose, 2026-12-26); a coast that is open to one side fades."""
+        water = lambda d: self.water(f'<path class="rm-f-water" d="{d}"/>')
+        bay = 'M80,60 L432,60 L432,400 L340,400 L340,512 L170,512 L170,400 L80,400 Z'
+        ring = [LineString([(170, 496), (170, 400), (80, 400), (80, 60), (432, 60), (432, 400), (340, 400), (340, 496)])]
+        grey, _ = compose.sea_fade(water(bay), box(20, 20, 60, 40), TOKENS, ring)
+        self.assertGreater(grey[140:760, 180:840].min() / 255, 0.97)
+        self.assertLess(grey[1010:, 420:580].max() / 255, 0.1)                       # but not to the edge of the map
+        self.assertIsNone(compose.enclosed(compose.water_of(water('M0,140 L512,140 L512,512 L0,512 Z')), 120))
 
     def test_a_river_is_no_open_sea(self):
         """Style guide S-05 (235, 236): a river keeps its colour out to the edge of the map, and so does a lake it joins to it; a wide one

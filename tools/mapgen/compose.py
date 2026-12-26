@@ -152,6 +152,7 @@ COAST_RIM = 4.0           # map units (16 px): water that comes this near the ou
 SEA_GRID = 1024           # px: the grid of the sea's fades, which are wide and soft
 SEA_CELL = 8              # px of the 2048 map: the cells `sea_share` measures in
 SEA_SOFT = 16             # px of the 2048 map: the distance from the coast is evened out over this, so that no ridge shows between two coasts
+BAY_CELLS, BAY_RAYS, BAY_SPOTS = 128, 72, 600        # `enclosed`: the grid it looks about on, in how many directions, from how many places
 NO_SHORE = {'rm-m-ripple', 'rm-m-trail', 'rm-m-highlight', 'rm-m-grid', 'rm-m-leader'}      # lines that bound nothing
 WAY_SIDE = 'rm-m-trail'   # but among the drawing's walls it is the side of a covered way, a wall (style guide E-08)
 WAY_LEAST = 6.0           # map units: a shorter way past an exit has no room to fade out
@@ -1463,37 +1464,60 @@ def place_decor(root, decor):
             by_id(root, 'water.gen.edge' if edge else DECOR_MAP[gid]).append(twin)
 
 
-def tinted_labels(root, texts, tokens):
-    """Those of the label `texts` that lie mostly on what is darker than the plain paper: water, natural ground, low
-    floor, shadows (style guide N-09). Not those mostly on paper, on what is lighter (laid floor, roads, high ground)
-    or on gold. Seen in two small pictures: what is under the labels, without lines and symbols, and the labels alone,
-    each in a colour of its own."""
-    def picture(parts, size):
-        alone = etree.Element(f'{SVG}svg', viewBox='0 0 512 512', nsmap=root.nsmap)
-        alone.extend(parts)
-        png = subprocess.run(['rsvg-convert', '-w', str(size), '-h', str(size)], input=etree.tostring(alone), stdout=subprocess.PIPE, check=True)
-        return np.asarray(Image.open(io.BytesIO(png.stdout)).convert('RGBA')).astype(int)
+def picture(root, parts, size):
+    """The elements `parts` of the map `root` alone, drawn `size` px wide, as RGBA."""
+    alone = etree.Element(f'{SVG}svg', viewBox='0 0 512 512', nsmap=root.nsmap)
+    alone.extend(parts)
+    png = subprocess.run(['rsvg-convert', '-w', str(size), '-h', str(size)], input=etree.tostring(alone), stdout=subprocess.PIPE, check=True)
+    return np.asarray(Image.open(io.BytesIO(png.stdout)).convert('RGBA')).astype(int)
 
+
+def styles_of(root):
+    """The defs and styles of the map `root`, for a picture of a part of it."""
     style = [*root.iterfind('svg:defs', NS), *root.iter(f'{SVG}style')]
-    style = [e for e in style if not any(a in style for a in e.iterancestors())]
-    fills = {f'rm-f-{n}' for n in tokens['halo']['fills']}
-    under = [e for e in root.iter(f'{SVG}g') if e.get('id') in ('water.gen', 'terrain.gen', 'shading.gen')]       # in their order
-    under += [e for e in by_id(root, 'decorations.gen').iter() if isinstance(e.tag, str)
-              and etree.QName(e).localname in SR.SHAPES and fills & set(cls_of(e))]
-    ground = picture([copy.deepcopy(e) for e in (*style, by_id(root, 'paper.gen'), *under)], LABEL_GRID)[..., :3]
-    paper = np.array([int(colour_of(tokens, 'paper')[k:k + 2], 16) for k in (1, 3, 5)])
-    tint = ground @ (0.2126, 0.7152, 0.0722) < luminance(paper) - PAPER_NEAR
-    gold = shapely.union_all([SR.area_of([(r, True) for r, _ in SR.element_rings(e)]) for e in by_id(root, 'buildings.gen').iter()
-                              if isinstance(e.tag, str) and etree.QName(e).localname in SR.SHAPES and 'rm-f-building' in cls_of(e)])
-    tint &= ~poly_mask(gold, LABEL_GRID)
+    return [e for e in style if not any(a in style for a in e.iterancestors())]
+
+
+def label_ink(root, texts, size):
+    """The pixels the letters of the label `texts` cover on a picture `size` px wide: their rows, columns and the number of the text,
+    from 1. Seen with each in a colour of its own."""
     each_one = []
     for n, e in enumerate(texts, 1):
         e = copy.deepcopy(e)
         e.set('style', f'{e.get("style", "")};fill:#{n:06x};fill-opacity:1'.lstrip(';'))
         each_one.append(e)
-    names = picture([*map(copy.deepcopy, style), *each_one], LABEL_GRID * 2)
+    names = picture(root, [*map(copy.deepcopy, styles_of(root)), *each_one], size)
     r, c = np.nonzero(names[..., 3] == 255)
-    whose = names[r, c, 0] * 65536 + names[r, c, 1] * 256 + names[r, c, 2]
+    return r, c, names[r, c, 0] * 65536 + names[r, c, 1] * 256 + names[r, c, 2]
+
+
+def label_shapes(root):
+    """The outline round the letters of each label on the map, in map units."""
+    texts = [e for e in by_id(root, 'labels.gen').iter(f'{SVG}text')]
+    if not texts:
+        return []
+    r, c, whose = label_ink(root, texts, LABEL_GRID)
+    k = 512 / LABEL_GRID
+    return [shapely.MultiPoint(np.stack([c[m] + 0.5, r[m] + 0.5], 1) * k).convex_hull.buffer(k) for n in range(1, len(texts) + 1) if (m := whose == n).any()]
+
+
+def tinted_labels(root, texts, tokens):
+    """Those of the label `texts` that lie mostly on what is darker than the plain paper: water, natural ground, low
+    floor, shadows (style guide N-09). Not those mostly on paper, on what is lighter (laid floor, roads, high ground)
+    or on gold. Seen in two small pictures: what is under the labels, without lines and symbols, and the labels alone,
+    each in a colour of its own."""
+    style = styles_of(root)
+    fills = {f'rm-f-{n}' for n in tokens['halo']['fills']}
+    under = [e for e in root.iter(f'{SVG}g') if e.get('id') in ('water.gen', 'terrain.gen', 'shading.gen')]       # in their order
+    under += [e for e in by_id(root, 'decorations.gen').iter() if isinstance(e.tag, str)
+              and etree.QName(e).localname in SR.SHAPES and fills & set(cls_of(e))]
+    ground = picture(root, [copy.deepcopy(e) for e in (*style, by_id(root, 'paper.gen'), *under)], LABEL_GRID)[..., :3]
+    paper = np.array([int(colour_of(tokens, 'paper')[k:k + 2], 16) for k in (1, 3, 5)])
+    tint = ground @ (0.2126, 0.7152, 0.0722) < luminance(paper) - PAPER_NEAR
+    gold = shapely.union_all([SR.area_of([(r, True) for r, _ in SR.element_rings(e)]) for e in by_id(root, 'buildings.gen').iter()
+                              if isinstance(e.tag, str) and etree.QName(e).localname in SR.SHAPES and 'rm-f-building' in cls_of(e)])
+    tint &= ~poly_mask(gold, LABEL_GRID)
+    r, c, whose = label_ink(root, texts, LABEL_GRID * 2)
     size = len(texts) + 1
     ok = whose < size
     on = np.bincount(whose[ok], tint[r[ok] // 2, c[ok] // 2], size) / np.maximum(np.bincount(whose[ok], minlength=size), 1)
@@ -1975,17 +1999,76 @@ def sea_share(sea, far):
     return share[tuple(nearest)]                                     # on land that of the water beside it, for cells across a shore
 
 
-def sea_fade(decor, floor, tokens, lines=()):
+def enclosed(sea, gap):
+    """The parts of the water `sea` inside the grid that lie in a bay with coast nearly all round (240), as a mask of BAY_CELLS cells, None
+    without any. From at least half of its water the land goes round so far that nowhere more than `gap` degrees on end look out over
+    the grid's outer line. Piers and islets count as land."""
+    n = BAY_CELLS
+    lo, hi = (int(round(v * n / 512)) for v in (16 + COAST_RIM, 496 - COAST_RIM))
+    wet = poly_mask(sea.buffer(SEA_GAP).buffer(-SEA_GAP), n)
+    inside = np.zeros_like(wet)
+    inside[lo:hi, lo:hi] = wet[lo:hi, lo:hi]
+    names, count = ndimage.label(inside)
+    turn = np.arange(BAY_RAYS) * 2 * np.pi / BAY_RAYS
+    out = np.zeros_like(wet)
+    for i in range(1, count + 1):
+        ys, xs = np.nonzero(names == i)
+        if len(ys) * (512 / n) ** 2 < SEA_PART:
+            continue
+        spots = np.unique(np.linspace(0, len(ys) - 1, BAY_SPOTS).astype(int))
+        ys, xs = ys[spots, None], xs[spots, None]
+        land, on = np.zeros((len(spots), BAY_RAYS), bool), np.ones((len(spots), BAY_RAYS), bool)
+        for far in range(1, int(1.5 * n)):
+            y, x = np.rint(ys + far * np.sin(turn)).astype(int), np.rint(xs + far * np.cos(turn)).astype(int)
+            on &= (y >= lo) & (y < hi) & (x >= lo) & (x < hi)
+            if not on.any():
+                break
+            met = on & ~wet[y.clip(0, n - 1), x.clip(0, n - 1)]
+            land |= met
+            on &= ~met
+        run, widest = np.zeros(len(spots), int), np.zeros(len(spots), int)
+        for k in range(2 * BAY_RAYS):                            # twice round, for the run that goes on past the first ray
+            run = np.where(land[:, k % BAY_RAYS], 0, run + 1)
+            widest = np.maximum(widest, run)
+        if np.mean(widest * 360 / BAY_RAYS <= gap) >= 0.5:
+            out |= names == i
+    if not out.any():
+        return None
+    nearest = ndimage.distance_transform_edt(~inside, return_distances=False, return_indices=True)          # past the grid as beside it
+    return out[tuple(nearest)]
+
+
+def uneven_field(seed, wave, n=SEA_GRID):
+    """Smooth noise over the whole map, about -1 to 1, on a grid of `n` px: patches some `wave` px of the 2048 map wide."""
+    cells = int(2048 / wave) + 4
+    small = np.random.default_rng(zlib.crc32(str(seed).encode())).uniform(-1, 1, (cells, cells))
+    at = (np.arange(n) + 0.5) / n * 2048 / wave + 1
+    return np.clip(ndimage.map_coordinates(small, np.meshgrid(at, at, indexing='ij'), order=3) * 1.3, -1, 1)
+
+
+def name_reach(name, shore):
+    """The water a name on the sea lies in: round its letters and on to the nearest point of the coast `shore`, narrower there."""
+    if shore.is_empty:
+        return name
+    to = nearest_points(name, shore)[1]
+    x0, y0, x1, y1 = name.bounds
+    return name.union(to.buffer(max(x1 - x0, y1 - y0) / 4)).convex_hull
+
+
+def sea_fade(decor, floor, tokens, lines=(), names=(), seed=''):
     """The grey picture of the whole map that fades the open sea (style guide S-05) and its shares, None without any: full at the
-    coast, which is the floor and every drawn line of `lines` inside the grid, gone `far_px` out from it, and softly towards the
-    square edge of the map. Other water keeps its strength, rivers too (`sea_share`). The numbers are `fills.water.sea`, px of the 2048 px map."""
+    coast, which is the floor and every drawn line of `lines` inside the grid, and round the `names` (`label_shapes`) that stand on
+    the sea, gone about `far_px` out from them, and softly towards the square edge of the map. How far out differs from place to place
+    (`uneven`, `wave_px`), and the farther out, the less it follows the coast (`round_px`). A bay with coast nearly all round
+    (`enclosed`) is full, but at the edge of the map. Other water keeps its strength, rivers too (`sea_share`). The numbers are
+    `fills.water.sea`, px of the 2048 px map."""
     water = water_of(decor)
     out = seas(water)
     sea = shapely.union_all([*out, *open_sea(water)])
     if sea.is_empty:
         return None
     t, k = tokens['fills']['water']['sea'], SEA_GRID / 2048
-    share = sea_share(sea, t['far_px'])
+    share = sea_share(sea, t['open_px'])
     if not share.any():
         return None
     smooth = lambda a: a * a * (3 - 2 * a)
@@ -1993,10 +2076,27 @@ def sea_fade(decor, floor, tokens, lines=()):
     near = sea.buffer(SHORE_NEAR)
     drawn = [p for ln in lines if ln.intersects(near) for p in shapely.get_parts(ln.intersection(box(lo, lo, hi, hi))) if p.length]
     land = poly_mask(floor, SEA_GRID) | (line_mask(drawn, SEA_GRID) if drawn else False)
+    names = [g for g in names if g.intersection(sea).area > g.area / 2]
     grey = np.ones((SEA_GRID, SEA_GRID))
-    if land.any():
-        away = ndimage.gaussian_filter(ndimage.distance_transform_edt(~land), SEA_SOFT * k) / k
-        grey = 1 - smooth(np.clip((away - t['near_px']) / (t['far_px'] - t['near_px']), 0, 1))
+    if land.any() or names:
+        ragged = 1 + t['uneven'] * uneven_field(seed, t['wave_px'])
+
+        def wash(mask, full, gone):
+            """1 up to `full` px from the mask, 0 from about `gone` px on."""
+            away = ndimage.distance_transform_edt(~mask) / k
+            close, wide = (ndimage.gaussian_filter(away, v * k) for v in (SEA_SOFT, t['round_px']))
+            far = smooth(np.clip(away / gone, 0, 1))
+            away = close * (1 - far) + wide * far
+            return 1 - smooth(np.clip((away - full) * ragged / (gone - full), 0, 1))
+        paper = 1 - wash(land, t['near_px'], t['far_px']) if land.any() else grey
+        if names:                                 # one shape with the coast's: where both are weak, together they are stronger
+            shore = shapely.union_all([*drawn, *(p.boundary for p in polygons(floor))])
+            paper = paper * (1 - wash(poly_mask(shapely.union_all([name_reach(g, shore) for g in names]), SEA_GRID), t['name_px'], t['name_far_px']))
+        grey = 1 - paper
+    bay = enclosed(sea, t['bay_gap_deg'])
+    if bay is not None:
+        full = ndimage.gaussian_filter(np.kron(bay, np.ones((SEA_GRID // BAY_CELLS,) * 2)), SEA_SOFT * k)
+        grey = np.maximum(grey, full)
     if out:
         side = np.minimum(np.arange(SEA_GRID), np.arange(SEA_GRID)[::-1]) + 0.5
         rim = smooth(np.clip(np.minimum.outer(side, side) / (t['rim_px'] * k), 0, 1))
@@ -3004,10 +3104,6 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
         defs.append('<mask id="rm-water-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">'
                     f'<rect x="0" y="0" width="512" height="512" fill="#ffffff"/>'
                     f'<image {image_at(fade[0], fine)} href="{png_uri(fade[1])}"/></mask>')
-    sea = sea_fade(decor, floor_all, tokens, shores)
-    if sea is not None:
-        defs.append('<mask id="rm-sea-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">'
-                    f'<image x="0" y="0" width="512" height="512" preserveAspectRatio="none" href="{png_uri(sea[0])}"/></mask>')
     if way_fade:
         defs.append('<mask id="rm-way-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">'
                     '<rect x="0" y="0" width="512" height="512" fill="#ffffff"/>'
@@ -3093,14 +3189,18 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
         for i in coast_ends(drawing.lines('walls') + coast, tapers, decor):
             for part in root.xpath('//*[@id=$a or @id=$b]', a=i, b=f'{i}.bank'):
                 part.set('mask', 'url(#rm-water-fade)')
-    if sea is not None:                           # inside the other: the two fades multiply
-        by_id(root, 'water.gen.fill').set('mask', 'url(#rm-sea-fade)')
     seams = PA.carry_on(root, exits, floor_all, way_near(frame), grey['edge'])
     add('grid.gen', D.path('grid.lines', 'rm-m-grid', D.grid_lines()) + D.grid_letters(tokens))
     doc = ornaments(bundle, labels, repo, write=not preview) if with_labels else None
     if doc:
         name = zone_namer(repo)
         add('labels.gen', ''.join(D.label_svg(o, frame, tokens, name) for o in label_items(doc)))
+    on_sea = [] if open_sea(water_of(decor)) == [] else label_shapes(root)
+    sea = sea_fade(decor, floor_all, tokens, shores, on_sea, frame['map'])
+    if sea is not None:                           # inside the other mask: the two fades multiply
+        root.find('svg:defs', NS).extend(fragment('<mask id="rm-sea-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">'
+                                                  f'<image x="0" y="0" width="512" height="512" preserveAspectRatio="none" href="{png_uri(sea[0])}"/></mask>'))
+        by_id(root, 'water.gen.fill').set('mask', 'url(#rm-sea-fade)')
     no_title = no_levels = no_compass = on_title = None
     if with_labels and not preview:
         from . import compass
