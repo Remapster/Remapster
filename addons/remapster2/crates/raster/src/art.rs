@@ -1,5 +1,9 @@
 //! Icons, text, the mask and the frame.
-use crate::{files::Icons, guarded, svg};
+use crate::{
+    font, guarded,
+    look::{Icons, Look},
+    marker, svg,
+};
 use resvg::usvg::{FontdbResolver, Group, Node, Text, Tree};
 use rm_core::{
     draw::Pixels,
@@ -9,25 +13,51 @@ use std::collections::HashMap;
 
 /// The largest side of a picture. Old graphics cards take no more than this without asking.
 const SIDE: u32 = 2048;
+/// The points of all letters of a line.
+const POINTS: usize = 40_000;
 
 /// Also the names of the pictures that there are none of.
-pub fn draw(request: &ArtRequest, icons: &Icons, fonts: &FontdbResolver) -> (Done, Vec<String>) {
+pub fn draw(request: &ArtRequest, Look { icons, fonts, .. }: &Look) -> (Done, Vec<String>) {
     let (sheet, places, mut missing) = sheet(request, icons, fonts);
+    let (widget, version) = (request.widget, request.version);
+    if request.mask.is_empty() {
+        return (Done::Art { widget, version, sheet, places, around: None }, missing);
+    }
     let whole = |text: &str| guarded(|| document(text, &request.css, fonts)).unwrap_or(empty(1, 1));
     let mut frame = whole(&request.frame);
     if let Some((name, size)) = &request.over_frame {
         let drawn = icons.get(name).and_then(|svg| guarded(|| icon(svg, *size, &request.css, fonts)));
         match drawn {
             Ok((_, picture)) => lay_over(&mut frame, &picture),
-            Err(_) => missing.push(name.clone()),
+            Err(_) => missing.push(format!("{name}.svg")),
         }
     }
-    (Done::Art { version: request.version, sheet, places, mask: whole(&request.mask), frame }, missing)
+    (Done::Art { widget, version, sheet, places, around: Some([whole(&request.mask), frame]) }, missing)
 }
 
-pub fn labels(request: &ArtRequest, icons: &Icons, fonts: &FontdbResolver) -> (Done, Vec<String>) {
+pub fn labels(request: &ArtRequest, Look { icons, fonts, .. }: &Look) -> (Done, Vec<String>) {
     let (sheet, places, missing) = sheet(request, icons, fonts);
     (Done::Labels { version: request.version, sheet, places }, missing)
+}
+
+pub fn pins(request: &ArtRequest, Look { icons, fonts, .. }: &Look) -> (Done, Vec<String>) {
+    let (sheet, places, missing) = sheet(request, icons, fonts);
+    (Done::PinArt { version: request.version, sheet, places }, missing)
+}
+
+fn pin(
+    symbol: &[u8],
+    number: Option<&[u8]>,
+    size: u32,
+    [css, own]: [&str; 2],
+    fonts: &FontdbResolver,
+) -> Result<(Place, Pixels), String> {
+    let css = format!("{css}{own}");
+    let (place, mut picture) = icon(symbol, size, &css, fonts)?;
+    if let Some(number) = number {
+        lay_over(&mut picture, &icon(number, size, &css, fonts)?.1);
+    }
+    Ok((place, picture))
 }
 
 /// Both have their colours multiplied by their alpha.
@@ -57,8 +87,11 @@ fn sheet(request: &ArtRequest, icons: &Icons, fonts: &FontdbResolver) -> (Pixels
         .enumerate()
         .map(|(n, item)| {
             let key = match item {
+                Art::None => return n,
                 Art::Icon { name, size } => (name, size.to_string(), ""),
+                Art::Marker { name, size, whole } => (name, format!("{size} {whole}"), ""),
                 Art::Text { text, size, style } => (text, format!("{size} text"), style.as_str()),
+                Art::Pin { symbol, css, number, size } => (symbol, format!("{size} pin {number}"), css.as_str()),
             };
             *first.entry(key).or_insert(n)
         })
@@ -69,14 +102,37 @@ fn sheet(request: &ArtRequest, icons: &Icons, fonts: &FontdbResolver) -> (Pixels
             return Default::default();
         }
         let drawn = match item {
+            Art::None => Err(String::new()),
             Art::Icon { name, size } => match icons.get(name) {
                 Ok(svg) => guarded(|| icon(svg, *size, css, fonts)),
                 Err(e) => {
-                    missing.push(name.clone());
+                    missing.extend((!e.is_empty()).then(|| format!("{name}.svg")));
+                    Err(e)
+                }
+            },
+            Art::Marker { name, size, whole } => match icons.marker(name) {
+                Ok(png) if marker::is_png(png) => guarded(|| marker::draw(png, *whole)).map(|picture| {
+                    let (w, h) = (picture.w, picture.h);
+                    (Place { w, h, ..Default::default() }, picture)
+                }),
+                Ok(svg) => guarded(|| icon(svg, *size, css, fonts)),
+                Err(e) => {
+                    missing.extend((!e.is_empty()).then(|| format!("{name}.png")));
                     Err(e)
                 }
             },
             Art::Text { text, size, style } => guarded(|| line(text, *size, style, css, fonts)),
+            Art::Pin { symbol, css: own, number, size } => {
+                let mut find = |name: String| {
+                    let svg =
+                        icons.get(&name).map_err(|e| missing.extend((!e.is_empty()).then(|| format!("{name}.svg"))));
+                    svg.ok()
+                };
+                // Without the picture of its number it is there all the same.
+                let number = (*number > 0).then(|| find(format!("pin-number-{number}"))).flatten();
+                let symbol = find(format!("pin-{symbol}")).ok_or_else(String::new);
+                symbol.and_then(|svg| guarded(|| pin(svg, number, *size, [css, own], fonts)))
+            }
         };
         let (place, picture) = drawn.unwrap_or_default();
         area += place.w * place.h;
@@ -130,6 +186,12 @@ fn line(text: &str, size: f32, style: &str, css: &str, fonts: &FontdbResolver) -
         let advance = with.zip(without).ok_or("no font")?;
         return Ok((Place { advance: advance.0 - advance.1, ..Default::default() }, Pixels::default()));
     };
+    // The file of the font was looked at, but not each letter that there is, nor as thick and wide as here.
+    let tall = find_text(tree.root()).and_then(|t| t.flattened().abs_bounding_box()).map_or(0.0, |ink| ink.height());
+    let points = font::points(tree.root());
+    if advance > SIDE as f32 || tall > font::WIDE * size || points > POINTS.min(font::POINTS * text.chars().count()) {
+        return Err("its letters are too large".into());
+    }
     // With outlines and glow.
     let ink = tree.root().abs_layer_bounding_box().ok_or("nothing to see")?;
     let (left, top) = (ink.left().floor(), ink.top().floor());
@@ -140,9 +202,9 @@ fn line(text: &str, size: f32, style: &str, css: &str, fonts: &FontdbResolver) -
     Ok((Place { w, h, dx: left, dy: top, advance, ..Default::default() }, pixels))
 }
 
-/// How far the next text on the line is, from the font's own widths and not from the drawn shapes.
+/// How far the next text on the line is, from the font's own widths and not from the drawn shapes. A `transform` in the style counts.
 fn advance(tree: &Tree) -> Option<f32> {
-    Some(find_text(tree.root())?.bounding_box().width())
+    Some(find_text(tree.root())?.abs_bounding_box().width())
 }
 
 fn find_text(group: &Group) -> Option<&Text> {

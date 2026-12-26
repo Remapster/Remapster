@@ -1,5 +1,8 @@
 //! `//rmap` on Windower, `/rmap` on Ashita.
-use rm_core::state::{Action, Layer, Name};
+use rm_core::{
+    state::{Action, Layer, Name},
+    widget::Widget,
+};
 
 #[derive(Debug, PartialEq)]
 pub enum Command {
@@ -15,11 +18,14 @@ pub enum Command {
     Help,
 }
 
-pub const HELP: [&str; 5] = [
+pub const HELP: [&str; 8] = [
     "rmap: settings, edit, full, close, pin, center, back, in, out, rotate, lock, paper, show, hide, top, under, stats, version",
-    "rmap skin NAME, layout NAME: how the map looks, and what is on it; GUIDE.md in the folder data says how to make one",
+    "rmap compass, rmap minimap: shows it or not",
+    "rmap hidecompass: hides the game's own compass with its clock and position, or gives it back",
+    "rmap theme: which themes there are; theme NAME: that one for all; theme minimap NAME, also fullmap or compass: only for that",
+    "rmap theme zip NAME: makes a zip to share of a theme package; GUIDE.md in the folder data says how to make one",
     "rmap reset: undoes what you changed; reset all: also what counts for all characters",
-    "rmap layer monsters: shows or hides travel, shops, npcs, monsters, players or party",
+    "rmap layer monsters: shows or hides travel, shops, npcs, monsters, players, party or pins",
     "rmap watch NAME: a ring around the dots of that name; unwatch NAME, or unwatch for all of them",
 ];
 /// Where gamepads work.
@@ -45,12 +51,16 @@ pub fn parse(line: &str) -> Command {
         ("rotate", "") => Command::Act(Action::ToggleRotate),
         ("lock", "") => Command::Act(Action::ToggleLock),
         ("paper", "") => Command::Act(Action::TogglePaper),
+        ("compass", "") => Command::Act(Action::ToggleWidget(Widget::Compass)),
+        ("hidecompass", "") => Command::Act(Action::ToggleHideCompass),
+        ("minimap", "") => Command::Act(Action::ToggleWidget(Widget::Minimap)),
         ("top", "") => Command::Act(Action::OnTop(true)),
         ("under", "") => Command::Act(Action::OnTop(false)),
         ("settings", "") => Command::Act(Action::Settings),
         ("edit", "") => Command::Act(Action::Edit),
-        ("skin", _) if !name(rest).is_empty() => Command::Act(Action::UseSkin(name(rest))),
-        ("layout", _) if !name(rest).is_empty() => Command::Act(Action::UseLayout(name(rest))),
+        ("theme" | "themes", _) => theme(rest),
+        // What was called so before there were themes. It says which there are.
+        ("skin" | "layout", _) => Command::Act(Action::Themes),
         ("share", "") => Command::Act(Action::Share),
         ("reset", "") => Command::Act(Action::Reset),
         ("reset", all) if all.eq_ignore_ascii_case("all") => Command::Act(Action::ResetAll),
@@ -64,6 +74,21 @@ pub fn parse(line: &str) -> Command {
         ("version", "") => Command::Version,
         _ => Command::Help,
     }
+}
+
+fn theme(text: &str) -> Command {
+    if text.is_empty() {
+        return Command::Act(Action::Themes);
+    }
+    let (first, rest) = text.split_once(' ').unwrap_or((text, ""));
+    if first.eq_ignore_ascii_case("zip") && !name(rest).is_empty() {
+        return Command::Act(Action::ZipTheme(name(rest)));
+    }
+    // No pack can have the name of a widget.
+    let widget = Widget::from_name(first).or(first.eq_ignore_ascii_case("full").then_some(Widget::Fullmap));
+    let of = if widget.is_some() { rest } else { text }.trim_matches('"').trim();
+    let (package, pack) = of.split_once('/').map_or((None, of), |(package, pack)| (Some(name(package)), pack));
+    if name(pack).is_empty() { Command::Help } else { Command::Act(Action::UseTheme(widget, package, name(pack))) }
 }
 
 /// The name as somebody wrote it, with quotes or without.
@@ -84,15 +109,18 @@ mod tests {
         assert_eq!(parse("  FULL "), Command::Act(Action::ToggleFull));
         assert_eq!(parse("escape"), Command::Act(Action::Escape));
         assert_eq!(parse("Pad  7"), Command::Pad(7));
+        assert_eq!(parse("Compass"), Command::Act(Action::ToggleWidget(Widget::Compass)));
+        assert_eq!(parse("HideCompass"), Command::Act(Action::ToggleHideCompass));
+        assert_eq!(parse("minimap"), Command::Act(Action::ToggleWidget(Widget::Minimap)));
         assert_eq!((parse("stats"), parse("version")), (Command::Stats, Command::Version));
-        assert_eq!(parse("Skin Paper"), Command::Act(Action::UseSkin(Name::new("Paper"))));
         assert_eq!((parse("reset"), parse("RESET All")), (Command::Act(Action::Reset), Command::Act(Action::ResetAll)));
         assert_eq!((parse("who"), parse("who 11")), (Command::Who(1), Command::Who(11)));
         for wrong in [
             "",
             "reset me",
-            "skin",
             "edit on",
+            "compass on",
+            "hidecompass on",
             "full map",
             "pad",
             "pad x",
@@ -105,6 +133,27 @@ mod tests {
         ] {
             assert_eq!(parse(wrong), Command::Help, "{wrong}");
         }
+    }
+
+    #[test]
+    fn themes_by_name() {
+        let theme = |widget, package: Option<&str>, pack: &str| {
+            Command::Act(Action::UseTheme(widget, package.map(Name::new), Name::new(pack)))
+        };
+        assert_eq!(parse("theme"), Command::Act(Action::Themes));
+        assert_eq!(parse("Theme Moonlight"), theme(None, None, "Moonlight"));
+        assert_eq!(parse("theme \"moon/night-2\""), theme(None, Some("moon"), "night-2"));
+        assert_eq!(parse("theme MINIMAP moon/night"), theme(Some(Widget::Minimap), Some("moon"), "night"));
+        assert_eq!(parse("theme fullmap  night"), theme(Some(Widget::Fullmap), None, "night"));
+        assert_eq!(parse("theme compass night"), theme(Some(Widget::Compass), None, "night"));
+        assert_eq!(parse("theme full night"), theme(Some(Widget::Fullmap), None, "night"));
+        assert_eq!(parse("theme zip moon"), Command::Act(Action::ZipTheme(Name::new("moon"))));
+        assert_eq!(parse("theme zip"), theme(None, None, "zip"));
+        for wrong in ["theme minimap", "theme a/", "theme \"\"", "theme minimap a/"] {
+            assert_eq!(parse(wrong), Command::Help, "{wrong}");
+        }
+        assert_eq!(parse("skin chalk"), Command::Act(Action::Themes));
+        assert_eq!(parse("layout"), Command::Act(Action::Themes));
     }
 
     #[test]

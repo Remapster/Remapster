@@ -1,0 +1,157 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-25",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "05d5d4ff439f5c1870027e3e91f6bbfe733e6afa",
+    "features.geojson": "370f9482b1a8de4d2ecc6c37c4edcae8bcbc8429",
+    "frame.json": "23032c36db8399c9e152260fcc8f88dd503a8aa9",
+    "trim.json": "b2463043fc5525df66c613d0123ba128da105cdc",
+    "walkable.geojson": "fc63780ba6e09bcc4836c4a4559baf31c5111af3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "gone-exit-north",
+   "text": "Gone exit, closed on purpose. The walkable floor ends about 3 yalm inside the gate arch, so the floor goes on to y 578 and a wall stands across it. The tunnel beyond is in the data, but nobody reaches it and the game map does not draw it: left out. No exit label or arrow here.",
+   "applies_to": {
+    "box": [
+     730,
+     537,
+     782,
+     592
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "gone-exit-south",
+   "text": "Gone exit, closed on purpose. The walkable floor ends about 3 yalm inside the arch, so the floor goes on to y 1258 and a wall stands across it. The way beyond is left out, as on the game map. The game map draws a round tower on each side of the arch. No exit label or arrow here.",
+   "applies_to": {
+    "box": [
+     990,
+     1230,
+     1086,
+     1300
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "gone-exit-west",
+   "text": "Gone exit, closed on purpose with a natural wall at the tunnel mouth, where the walkable floor ends. The game map closes this cave further east, near x 512; the drawing keeps the full walkable floor, as the original does. No exit label or arrow here.",
+   "applies_to": {
+    "box": [
+     437,
+     866,
+     554,
+     934
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "gone-exit-east",
+   "text": "The three doors of the Mog Court are shut on this map: one straight wall, and no floor past it. The game map shows small bumps there, the door frames, too small to draw. No exit label or arrow here.",
+   "applies_to": {
+    "box": [
+     1470,
+     1030,
+     1501,
+     1095
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "interiors-gone",
+   "text": "The other places of the brief's table (rows 1 to 14) change nothing in the drawing. What is gone are rooms and furniture inside buildings, which the drawing never showed, and the water behind the Mog Court. The new ground is at or behind street walls that stand where the drawing has them: the pictures show no new floor beyond them.",
+   "applies_to": {
+    "box": [
+     976,
+     672,
+     1488,
+     1232
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "sunken-street",
+   "text": "The sunken Ore Street is reached by the stairs at its west end, under the walkways; its edges are drops, not mistakes. As on the original.",
+   "applies_to": {
+    "box": [
+     966,
+     700,
+     1386,
+     947
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "05d5d4ff439f5c1870027e3e91f6bbfe733e6afa",
+    "features.geojson": "370f9482b1a8de4d2ecc6c37c4edcae8bcbc8429",
+    "frame.json": "23032c36db8399c9e152260fcc8f88dd503a8aa9",
+    "trim.json": "b2463043fc5525df66c613d0123ba128da105cdc",
+    "walkable.geojson": "fc63780ba6e09bcc4836c4a4559baf31c5111af3"
+   },
+   "outputs": {
+    "drawing.svg": "2fc69a144d43e373eb06bbbea293ab8360150fcb"
+   }
+  }
+ ]
+}

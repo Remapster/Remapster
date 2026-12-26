@@ -1,0 +1,23 @@
+# A round lantern of iron with a warm light. It has no theme.toml for all widgets, as it has only this one.
+[colours]
+ink = "#2a2522"
+gold = "#ff9d3c"
+arrow = "#e8502a"
+button = "#ffe3b0"
+
+[place]
+size = 280
+
+[border]
+around = 16
+picture = "lantern"
+lines = []
+
+[buttons]
+settings = 90
+layers = 270
+clock = { at = "bottom", shift = [0, 48] }
+position = 180
+
+[sizes]
+buttons = 26

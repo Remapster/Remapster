@@ -375,7 +375,7 @@ dependencies = [
 
 [[package]]
 name = "rm-core"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -384,7 +384,7 @@ dependencies = [
 
 [[package]]
 name = "rm-game"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "rm-core",
  "rm-raster",
@@ -393,7 +393,7 @@ dependencies = [
 
 [[package]]
 name = "rm-preview"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "png",
  "rm-core",
@@ -403,13 +403,17 @@ dependencies = [
 
 [[package]]
 name = "rm-raster"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
+ "crc32fast",
+ "flate2",
  "png",
  "resvg",
  "rm-core",
  "ruzstd",
  "serde_json",
+ "simplecss",
+ "svgtypes",
  "zune-jpeg",
 ]
 

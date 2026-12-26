@@ -1,0 +1,31 @@
+# A square map at the lower left with everything on it.
+[place]
+corner = "bottom-left"
+offset = [40, 60]
+size = 320
+shape = "square"
+
+[buttons]
+zoom-in = "top-right"
+zoom-out = { at = "top-right", shift = [0, 34] }
+layers = "bottom-right"
+lock = { at = "bottom-right", shift = [0, -34] }
+full = "top-left"
+settings = { at = "top-left", shift = [0, 34] }
+north = 0
+position = "bottom"
+clock = "bottom-left"
+day = { at = "bottom-left", shift = [0, -30] }
+weather = "left"
+
+[text]
+strong = 400
+
+[sizes]
+buttons = 26
+
+[border]
+around = 12
+radius = 2
+picture = "border"
+lines = [{ colour = "panel", width = 14, strength = 1, inside = -5 }]

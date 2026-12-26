@@ -1,6 +1,6 @@
 # What people have to test
 
-The rest was tested under Wine. These four need a real computer. Install the package by the text inside it, `remapster2-install.txt`; if that text is unclear anywhere, note that first. On Windower type `//rmap`, on Ashita `/rmap`.
+The rest was tested under Wine. The first four need a real computer, the fifth and the sixth the retail server. Install the package by the text inside it, `remapster2-install.txt`; if that text is unclear anywhere, note that first. On Windower type `//rmap`, on Ashita `/rmap`.
 
 **Note for each test:** what `rmap version` says, the launcher, the version of Windows, the graphics card, the size of the game's picture and whether the game is in a window or fills the screen. After anything odd: a screenshot, and `error.log` if there is one.
 
@@ -15,10 +15,13 @@ The rest was tested under Wine. These four need a real computer. Install the pac
 | Alt+M, drag, wheel, a click on an exit, a right click, Escape. | The full map opens, moves, zooms, shows the map behind the exit, opens a menu, and closes the menu first and then the map. The camera does not turn meanwhile and works right afterwards. |
 | Zoom the full map in and out and drag it into each corner. Copy the position of a few places with a right click. | The letters and numbers at its edges stay in sight, go with their cells and never jump. They say the same as the copied position. |
 | Go from a town to an [S] zone and to Dynamis, with the full map open just before and right after. Then turn "Old paper" off and on in the settings. | The paper and the colours beside the map change with the zone. No edge shows where the map ends, and nothing stalls. |
+| Add a pin by a right click on the full map. Choose another symbol, colour and number, click into the field and type a name with your own keyboard: capitals, accents, @. Paste one with Ctrl+V. Press Alt+Tab twice. With Num Lock off, walk with the number pad while you click into the field. While you type, press keys that you have bound, and the ones that you walk with. | The name is as you typed it. The game does nothing, no bind fires, and you walk on until you let go. After Enter, Escape, "Done" or a click beside the field every key works again. Note each letter that does not come. |
+| Hold a key to walk, click into the name field, and let go. Alt+Tab out while you type, and back. Zone while the field is open. | No key stays stuck. |
 | Alt+Tab out and back, ten times. Once with the full map open, once with a mouse button held. | The game and the map are as before. No key or button stays stuck. |
 | Lock Windows (Win+L) and come back. Let the screen go to sleep once. | The same. |
+| Turn on "Compass" in the settings, on the page "Compass". Turn the camera while the character stands still, look through its eyes, walk with a monster near you, and go through an event. | North on the compass is north, whatever the character does. A monster in the middle of the picture is in the middle of the compass. Nothing jumps. |
 | If the game runs in a window: change its size, move it to another screen, one with other scaling if you have it. | Clicks still land on the buttons. The map is not stretched more than the game itself. |
-| Start two clients, both with the map. | Both work. Settings of one character do not show on the other. |
+| Start two clients, both with the map. | Both work. Settings of one character do not show on the other. A pin that one adds shows on the other within a few seconds, and none is lost when both add some. |
 | Play for an evening. `rmap stats` at the start, every hour and at the end. | "The game uses" does not grow hour after hour in the same places. "The largest free piece" stays above 200 MB. The number of handles stays about the same. |
 | Install a second time over the first. | Your settings are as before. |
 
@@ -48,3 +51,40 @@ An old laptop or a card built into the processor. Use the settings that you play
 |---|---|
 | With the game filling the screen, press Ctrl+Alt+Del and Escape. Then start another program that fills the screen, and go back. | The game comes back with the map. |
 | If the game does not come back: the same without the map. | Note whether it comes back then. Under Wine the game itself does not survive this, with or without the map. |
+
+## 5. Widescan on the retail server (20 minutes)
+
+It was only tested on a private test server, which has its own rules. The button is on the full map, at the bottom right. Scan by hand only, and not more often than you would from the game's menu.
+
+| do | should happen |
+|---|---|
+| Scan in a field, with the game's own Wide Scan window closed. | Hollow dots and a circle around you within two seconds. The game itself shows nothing. The button counts down from 10. |
+| Compare with the game's own Wide Scan a moment later. | The same creatures, at the same places. The map shows this scan too, and the button rests again. |
+| Look at the farthest dots. Do so with a job of level 1 to 19, one above, a Ranger or Beastmaster, and one of these two as sub job, in a town, a field and a dungeon. | They reach about to the circle and not beyond. Note the job, both levels, the zone and by how much it is wrong. Below level 20 in a field 65 yalms is a guess. |
+| The same with level sync. | The circle goes by the level that you are held to. |
+| Click on a hollow dot, walk around, then click it again. | A crosshair, which moves with the creature. It is gone after the second click. |
+| Scan, then click on the full dot of a creature near you, and click again. Do so once more with "Stop tracking when in sight" on. | A crosshair, gone after the second click. With the setting a ring instead, and the game tracks nobody. |
+| Track somebody with the game's own menu, and stop it there. | The map shows the crosshair and takes it away. |
+| Track with the game's menu, then stop it by a click on our map. | The arrow on the game's compass may stay. Note whether it does, and what the game's Wide Scan says the next time. |
+| Turn on "Stop tracking when in sight", track somebody far away and walk there. | When its own dot shows, the crosshair goes and a ring comes. When the creature is gone, so is the ring. |
+| Open the full map on a ship or a lift while it moves, and in a zone where the game says "There is no map for this area." | The button is grey wherever the game does not open its own map. Note each place where the two differ. |
+| Scan, zone at once, and open the map. | No dots and no circle from the zone before. The button still counts down. |
+
+## 6. The game's own compass (20 minutes)
+
+On the retail server, and on a real Windows with each launcher that you have. This is the only thing that the addon writes into the game. If the game closes at any time, note what you did last and whether it also happens with the switch off.
+
+| do | should happen |
+|---|---|
+| Load the map and do nothing else. | The game's compass is at the lower left as always. |
+| In the settings, on the page "Compass", turn on "Hide the game's compass". | The compass, its clock and its position are gone at once. If the clock on the minimap is off, chat says where to turn it on. |
+| If the switch says "Not available": | Type `rmap hidecompass`, and note the line in chat and what `rmap version` says. The compass has to be there and work as always. |
+| Turn it off and on ten times. | Off, the compass is where it was, to the pixel. On, it is gone. |
+| Zone five times, once into a Mog House. Talk to somebody, watch a cutscene, open and close menus and the log. | The compass never shows, not even for a moment. |
+| Track somebody with the game's own Wide Scan, then stop. | Tracking works, and the map shows it. No arrow of the game stays on the screen. |
+| `rmap hide`, then `rmap show`. | The game's compass stays away. |
+| Unload the addon while the compass is hidden. Load it again. | The compass is back within a moment, and away again after the load. |
+| Log out to the character list and take another character that has the switch off, then the first one again. | Each has the compass as that character chose. |
+| Change the size of the game's window and of its interface, if you can. | The compass stays away, and is at the right place when you switch it off. |
+| With FancyCompass or CompassLoc loaded, turn the switch on, and zone. | The game does not close and nothing flickers. Note whether the compass shows, what the switch says, and any line in chat. |
+| Play for an evening with the switch on, then close the game as always. | No error, and the game closes as always. |

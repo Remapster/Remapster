@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 156" width="490" height="156">
+<title>Right: Wide capitals, one word to a line; Wrong: Italic is for rivers and lakes</title>
+<style>
+.back{fill:#17130f}.cap{fill:#f0e5d0;font:17px "Crimson Pro",Constantia,Georgia,serif}.right,.wrong{fill:none;stroke-width:2.5}.right{stroke:#e8c058}.wrong{stroke:#e08a78}
+.rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rm-f-paper{fill:#edd08e}
+.rm-f-water{fill:#8f8c62;fill-opacity:0.5}
+.rm-t-water{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:28px;fill:#6e4523;fill-opacity:0.6;font-weight:500;font-style:italic}
+.rm-t-sea{font-family:'Uncial Antiqua', serif;font-size:36px;fill:#6e4523;fill-opacity:0.6;font-weight:400;font-style:normal;text-transform:uppercase;letter-spacing:0.4em}
+</style>
+<rect class="back" width="100%" height="100%"/>
+<svg x="0" width="240" height="130" viewBox="20 14 240 130">
+<rect class="rm-f-paper" width="280" height="150"/>
+<rect class="rm-f-water" width="280" height="150"/>
+<path class="rm-f-paper" d="M-4 -4H284V20L262 24L236 18L206 27L176 21L150 30L120 24L92 33L66 27L40 36L18 30L-4 38Z"/>
+<path class="rm-s-wall" d="M284 20L262 24L236 18L206 27L176 21L150 30L120 24L92 33L66 27L40 36L18 30L-4 38"/>
+<text class="rm-t-sea" transform="matrix(1.7 0 0 1 144 66)" text-anchor="middle" style="font-size:19px">SEA</text>
+<text class="rm-t-sea" transform="matrix(1.7 0 0 1 144 97)" text-anchor="middle" style="font-size:19px">OF</text>
+<text class="rm-t-sea" transform="matrix(1.7 0 0 1 144 128)" text-anchor="middle" style="font-size:19px">REEDS</text>
+</svg>
+<path class="right" d="M2 143l4.5 5 8-11"/>
+<text class="cap" x="19" y="148">Wide capitals, one word to a line</text>
+<svg x="250" width="240" height="130" viewBox="20 14 240 130">
+<rect class="rm-f-paper" width="280" height="150"/>
+<rect class="rm-f-water" width="280" height="150"/>
+<path class="rm-f-paper" d="M-4 -4H284V20L262 24L236 18L206 27L176 21L150 30L120 24L92 33L66 27L40 36L18 30L-4 38Z"/>
+<path class="rm-s-wall" d="M284 20L262 24L236 18L206 27L176 21L150 30L120 24L92 33L66 27L40 36L18 30L-4 38"/>
+<text class="rm-t-water" x="140" y="92" text-anchor="middle">Sea of Reeds</text>
+</svg>
+<path class="wrong" d="M253 138l10 10M263 138l-10 10"/>
+<text class="cap" x="269" y="148">Italic is for rivers and lakes</text>
+</svg>

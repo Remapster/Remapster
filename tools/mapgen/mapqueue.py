@@ -11,10 +11,11 @@ change came in through a pull request with the label `mapgen-pr` that also remad
     mapgen q next N [--by WHO]            claim the N oldest free tickets and start their runs (startnext.py)
     mapgen q claim <map> [--by WHO]       claim one ticket, and start nothing
     mapgen q release <map> [--by WHO]     give it back
+    mapgen q regen <maps or zones> ...    open tickets by hand (regen.py)
     mapgen q tag <pull request's number>  put the label `mapgen-pr` on a pull request that has generated maps again
 
 **A ticket belongs to a map** by its label and a hidden marker in its text, so its title may be edited. A second marker has what
-changed, for the run (ticket.py). A claim is a comment with a marker: everybody here uses one GitHub account, so an assignee would
+changed, for the run (ticket.py), a third what somebody asked for by hand. A claim is a comment with a marker: everybody here uses one GitHub account, so an assignee would
 say nothing. Of two claims the one with the lower comment id holds, until a release names it. A claim made while another held is void,
 also after that one's release. A claimed ticket is never claimed again.
 
@@ -34,14 +35,16 @@ import time
 from . import rendered as RD
 
 QUEUE, PR = 'mapgen-queue', 'mapgen-pr'
-LABELS = {QUEUE: ('d4a72c', 'Regeneration ticket, opened by a workflow: a map that needs to be generated again'),
+LABELS = {QUEUE: ('d4a72c', 'Regeneration ticket: a map that needs to be generated again'),
           PR: ('1f6feb', 'A pull request that has generated maps with mapgen')}
 OF_MAP = re.compile(r'<!-- mapgen-queue map=(\d+/\d+) -->')
 CLAIM = re.compile(r'<!-- mapgen-claim (\{.*?\}) -->')
 CHANGES = re.compile(r'<!-- mapgen-changes (\[.*?\]) -->')
+ASKED = re.compile(r'<!-- mapgen-asked (\{.*?\}) -->')
 RELEASE = re.compile(r'<!-- mapgen-release claim=(\d+) -->')
 MERGE = re.compile(r'Merge pull request #(\d+) ')
 MASTER = 'master'
+WHY_MOST = 2000                             # letters of a reason
 FILES_MOST = 30                             # named in an issue or comment
 PAUSE = 1.0                                 # seconds after each write: GitHub's advice against its limit for new content
 WAITS = (60, 120, 240)                      # seconds before another try when GitHub says it was too much
@@ -213,7 +216,12 @@ def _meanwhile(repo, merge, key):
 
 def plain(text):
     """A name for Markdown, with nothing in it that GitHub would take for a mention, a link or HTML."""
-    return re.sub(r'([\\`*_\[\]<>#|])', r'\\\1', str(text)).replace('@', '(at)')
+    return re.sub(r'([\\`*_\[\]<>#|~$])', r'\\\1', str(text).replace('&', '&amp;')).replace('@', '(at)')
+
+
+def one_line(text):
+    """Text of somebody's as one line, without control characters and what else does not show."""
+    return ' '.join(''.join(c if c.isprintable() else ' ' for c in text).split())
 
 
 def name_of(repo, at, key):
@@ -238,9 +246,32 @@ def changes_md(changes):
     return '\n'.join(out)
 
 
+def _note(name, doc):
+    """A marker with a value in it that cannot end the comment, hold another marker or mention anybody."""
+    return f'<!-- mapgen-{name} ' + json.dumps(doc).replace('--', '-\\u002d').replace('@', '\\u0040').replace('&', '\\u0026') + ' -->'
+
+
 def changes_note(changes):
     """The changes for the run that takes the ticket: a marker with [[pull request, commit, [[file, original]]]]."""
-    return '<!-- mapgen-changes ' + json.dumps([[n, c, [[r.path, r.original] for r in why]] for n, c, why in changes]).replace('--', '-\\u002d') + ' -->'
+    return _note('changes', [[n, c, [[r.path, r.original] for r in why]] for n, c, why in changes])
+
+
+def asked_note(why, fresh):
+    """What somebody asked for with `mapgen q regen`, for the run: the reason or None, and whether the drawing starts from nothing."""
+    return _note('asked', {'why': why, 'fresh': bool(fresh)})
+
+
+def told_asked(text):
+    """[{why, fresh}] of a ticket's or comment's markers. Anybody may edit the text, so it is taken as `asked_note` would have had it."""
+    out = []
+    for m in ASKED.finditer(text or ''):
+        try:
+            got = json.loads(m[1])
+        except ValueError:
+            continue
+        why = got.get('why')
+        out.append({'why': (one_line(why)[:WHY_MOST] or None) if isinstance(why, str) else None, 'fresh': got.get('fresh') is True})
+    return out
 
 
 def told_changes(text):
@@ -264,14 +295,21 @@ def original_md(of, issue):
     return f'\n\nThis map is an alternate of {of}.{first} `./mg q next` first brings what changed in its drawing, decoration and names into this map (SPEC 46).'
 
 
+def head(repo, at, key):
+    """(title, the lines of the text that say which map) of a map's ticket."""
+    zone, own = name_of(repo, at, key)
+    return f'Regeneration ticket: {zone.replace("@", "(at)")} ({key})', [
+        f'- Zone: {key.split("/")[0]}, {plain(zone)}', f'- Map: {key}' + (f', {plain(own)}' if own else '')]
+
+
 def issue_text(repo, before, after, key, changes, parent=''):
     """(title, body) of a map's ticket. `parent`: original_md."""
-    zone, own = name_of(repo, after, key)
+    title, which = head(repo, after, key)
     new = before and not repo.has(before, key)
-    return f'Regeneration ticket: {zone.replace("@", "(at)")} ({key})', '\n'.join([
+    return title, '\n'.join([
         ('This map is new on master, and its files did not come from a run of mapgen.' if new else
          'Something that this map is made from changed on master, so it needs to be generated again.'), '',
-        f'- Zone: {key.split("/")[0]}, {plain(zone)}', f'- Map: {key}' + (f', {plain(own)}' if own else ''), '', 'What changed:', '',
+        *which, '', 'What changed:', '',
         changes_md(changes) + parent, '', '`./mg q next` claims the oldest free tickets and starts their runs.', '',
         f'<!-- mapgen-queue map={key} -->', changes_note(changes), seen(after)])
 
@@ -380,6 +418,7 @@ def _ticket(gh, key):
 
 def claim(gh, key, by=None, repo='.', ticket=None):
     """Claim a map's ticket. Returns (whether this claim holds, lines)."""
+    from . import notes as N
     from . import ticket as T
     me, ticket = _me(by, repo), ticket or _ticket(gh, key)
     n = ticket['number']
@@ -399,9 +438,15 @@ def claim(gh, key, by=None, repo='.', ticket=None):
         with contextlib.suppress(GhError):        # void anyway; without it the ticket reads better
             gh.api('DELETE', f'issues/comments/{mine}')
         return taken(held) if held else (False, [f'{key}: GitHub does not show the claim of ticket #{n} yet; try again'])
-    T.save(key, {'map': key, 'issue': n, 'claim': mine, **me, 'changes': [c for x in [ticket, *said] for c in told_changes(x.get('body'))]},
-           repo)
-    return True, [f'{key}: ticket #{n} is claimed by {who(me)}']
+    asked = [a for x in [ticket, *said] for a in told_asked(x.get('body'))]
+    lines = [f'{key}: ticket #{n} is claimed by {who(me)}']
+    for a in asked:                               # somebody may have edited the ticket
+        if a['why'] and N.leaks(a['why']):
+            lines.append(f'{key}: warning: a reason in ticket #{n} names the hand-drawn maps, so no role gets it')
+            a['why'] = None
+    T.save(key, {'map': key, 'issue': n, 'claim': mine, **me, 'changes': [c for x in [ticket, *said] for c in told_changes(x.get('body'))],
+                 'asked': asked}, repo)
+    return True, lines
 
 
 def release(gh, key, by=None, repo='.', why=None):
@@ -427,11 +472,15 @@ def tag(gh, number):
 
 def main(argv, gh=None, repo='.', start=None):
     """`mapgen q`."""
+    if argv[:1] == ['regen']:
+        from . import regen
+        return regen.main(argv[1:], gh, repo)
     p = argparse.ArgumentParser(prog='mapgen q', description='Regeneration tickets: GitHub issues with the label '
-                                f'{QUEUE}, opened when a map\'s files change on master.')
-    p.add_argument('what', nargs='?', default='list', choices=['list', 'next', 'claim', 'release', 'tag'],
+                                f'{QUEUE}, opened when a map\'s files change on master, or by hand.')
+    p.add_argument('what', nargs='?', default='list', choices=['list', 'next', 'claim', 'release', 'regen', 'tag'],
                    help='list (default); next: claim the N oldest free tickets and start their runs, each in a checkout of its own, and '
                    'stay until they end; claim or release the ticket of one map, starting nothing; '
+                   'regen: open tickets by hand, see `q regen -h`; '
                    f'tag: put the label {PR} on a pull request')
     p.add_argument('key', nargs='?', help='next: how many (default 1); claim, release: the map (246, 9/3); tag: the pull request\'s number')
     p.add_argument('--count', type=int, metavar='N', help='list: only the N oldest')
@@ -459,8 +508,11 @@ def main(argv, gh=None, repo='.', start=None):
             if a.what == 'release':
                 lines = release(gh, key, a.by, repo)
             else:
+                from . import ticket as T
                 held, lines = claim(gh, key, a.by, repo)
                 code = 0 if held else 1
+                if held and any(x['fresh'] for x in T.load(key, repo)['asked']):
+                    lines.append(f'  it asks for a drawing from nothing: on that branch, before the run, ./mg fresh {key} --by WHO, if the map has a drawing')
                 lines += [f'  its run, on a branch of its own (skill remapster-coordinator, "Run a map"): ./mg run {key}'] if held else []
     except GhError as e:
         raise SystemExit(f'q: GitHub did not answer as it should: {e}') from None

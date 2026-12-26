@@ -204,6 +204,58 @@ class Run(RUN.Base):
         self.assertEqual(self.ran(), ['cartographer1', 'decorator1', 'reviewer1'])
         self.assertEqual({m for m, _, _ in self.gh.calls[n:]} - {'GET'}, set())
 
+    def asked(self, *asked, changes=()):
+        T.save('900/0', {'map': '900/0', 'issue': 7, 'claim': 1, 'changes': list(changes), 'asked': [{'why': w, 'fresh': f} for w, f in asked]}, self.root)
+
+    def test_by_hand_with_a_reason_every_role_works_and_has_it(self):
+        self.asked(('the walls are "thinner" now', False))
+        code, text = self.again('surveyor', 'cartographer', 'decorator')
+        self.assertEqual(code, 0, text)
+        self.assertIn('regeneration ticket #7: opened by hand, first the surveyor', text)
+        self.assertEqual(self.ran(), ['surveyor1', 'cartographer1', 'decorator1', 'reviewer1'])
+        for role in ('surveyor', 'cartographer', 'decorator', 'reviewer'):
+            said = self.first_message(role)
+            self.assertIn('- "the walls are \\"thinner\\" now"', said)
+            self.assertNotIn('changed on master', said)
+            self.assertNotIn('Those changes', said)
+        self.assertIn('Go on from the files as they are.', self.first_message('decorator'))
+
+    def test_by_hand_without_a_reason_only_compose_and_the_review(self):
+        self.asked((None, False))
+        n = len(self.composed)
+        code, text = self.again()
+        self.assertEqual(code, 0, text)
+        self.assertEqual((self.ran(), len(self.composed)), (['reviewer1'], n + 1))
+        self.assertIn('without a reason. No file changed for it.', self.first_message('reviewer'))
+
+    def test_by_hand_without_a_reason_a_role_whose_inputs_changed(self):
+        with mock.patch('tools.mapgen.review.role_done', side_effect=lambda b, r: r != 'decorator'):
+            self.assertEqual(T.first_asked(self.b, [{'why': None, 'fresh': False}]), 'decorator')
+
+    def test_by_hand_and_a_change_on_master(self):
+        """The earlier of the two first steps, and both in the messages."""
+        self.by_hand(decor__svg=self.read('decor.svg').replace('</svg>', '<!-- x --></svg>'))
+        T.save('900/0', {**T.load('900/0', self.root), 'asked': [{'why': 'thinner walls', 'fresh': False}]}, self.root)
+        code, text = self.again('surveyor', 'cartographer', 'decorator')
+        self.assertEqual((code, self.ran()[0]), (0, 'surveyor1'), text)
+        said = self.first_message('decorator')
+        self.assertIn('Those changes stay.', said)
+        self.assertIn('- "thinner walls"', said)
+
+    def test_a_drawing_from_nothing_has_no_changes_to_keep(self):
+        """After `mapgen fresh` the changed files are gone; without it the run says so and goes on from the drawing."""
+        change = [None, self.git('rev-parse', 'HEAD'), [['zones/900/0/drawing.svg', None]]]
+        for done in (True, False):
+            with self.subTest(done), mock.patch('tools.mapgen.review.record', return_value={'loops': [{'loop': 1, 'end': {}}]} if done else {}), \
+                    mock.patch('tools.mapgen.review.start') as start, mock.patch('tools.mapgen.session.load', return_value={}):
+                self.asked(('why', True), changes=[change])
+                out = []
+                T.begin(self.b, 'Bev', out)
+                self.assertEqual((start.called, any('comes before the run' in x for x in out)), (done, done), out)
+                said = '\n'.join(T.lines(self.b, 'cartographer'))
+                self.assertIn('- "why"', said)
+                self.assertEqual(('Those changes stay' in said, 'Go on from the files' in said), (done, done))
+
     def test_no_ticket_no_word(self):
         self.assertEqual(T.lines(self.b, 'cartographer'), [])
         self.assertIsNone(T.placed(self.b))

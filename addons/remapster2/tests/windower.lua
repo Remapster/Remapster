@@ -4,6 +4,7 @@ local game = {
     info = { logged_in = true, zone = 245, menu_open = false, time = 754, day = 6, moon = 95, moon_phase = 5, weather = 7 },
     me = { x = 1, y = 2, z = -3, facing = 0.5, status = 0, name = 'Tester' },
     map = 1,
+    player = { main_job_id = 11, main_job_level = 40, sub_job_id = 9, sub_job_level = 20 },
 }
 local lines, start_answers, used, sent, keys = {}, { false, true }, false, {}, { closes = false }
 
@@ -17,8 +18,11 @@ record('start', function() return table.remove(start_answers, 1) end)
 record('state')
 record('mouse', function() return used end)
 record('command')
+record('packet')
 record('stop')
 handlers.line = function() return table.remove(lines, 1) end
+local orders, injected = {}, {}
+handlers.sends = function() return table.remove(orders, 1) end
 handlers.opens = function() return keys.opens end
 handlers.closes = function() return keys.closes end
 
@@ -36,7 +40,9 @@ local environment = setmetatable({
         register_event = function(name, f) events[name] = f end,
         get_windower_settings = function() return { ui_x_res = 1280, ui_y_res = 720, x_res = 1920, y_res = 1080 } end,
         send_command = function(line) sent[#sent + 1] = line end,
+        packets = { inject_outgoing = function(...) injected[#injected + 1] = { ... } end },
         ffxi = {
+            get_player = function() return game.player end,
             get_info = function() return game.info end,
             get_mob_by_target = function(who) assert(who == 'me') return game.me end,
             get_map_data = function() return game.map end,
@@ -146,6 +152,36 @@ events.keyboard(63, false)
 sends('%!m', true, 'unbind %^f5', 'bind %!m rmap full')
 events.keyboard(1, true)
 sent = {}
+
+-- Packets: ours go out as they are, those of a widescan and of a zone are handed over, and none is changed or kept.
+frame()
+assert(#injected == 0, 'nothing is sent by itself')
+orders = { '\244\4\0\0\1\0\0\0', '\246\4\0\0\0\0\0\0' }
+local first, second = orders[1], orders[2]
+frame()
+assert(#injected == 2)
+same(injected[1], { 0x0F4, first })
+same(injected[2], { 0x0F6, second })
+frame()
+assert(#injected == 2)
+local function chunk(way, ...)
+    calls = {}
+    assert(events[way .. ' chunk'](...) == nil)
+    return calls[1] or {}
+end
+same(chunk('incoming', 0x0F4, 'abc'), { 'packet', false, 0x0F4, 'abc' })
+same(chunk('incoming', 0x0F5, 'abc', 'abc', false, true), { 'packet', false, 0x0F5, 'abc' })
+same(chunk('incoming', 0x0F6, 'abc'), { 'packet', false, 0x0F6, 'abc' })
+same(chunk('incoming', 0x00B, 'abc'), { 'packet', false, 0x00B, 'abc' })
+same(chunk('incoming', 0x00A, 'abc'), { 'packet', false, 0x00A, 'abc' })
+same(chunk('incoming', 0x00D, 'abc'), {})
+same(chunk('outgoing', 0x0F4, 'abc', 'abc', true, false), { 'packet', true, 0x0F4, 'abc', 11, 40, 9, 20 })
+same(chunk('outgoing', 0x0F5, 'abc', 'abc', false, false), { 'packet', true, 0x0F5, 'abc' })
+same(chunk('outgoing', 0x0F6, 'abc', 'abc', false, false), { 'packet', true, 0x0F6, 'abc' })
+same(chunk('outgoing', 0x0F4, 'abc', 'abc', false, true), {})
+same(chunk('outgoing', 0x015, 'abc', 'abc', false, false), {})
+game.player = nil
+same(chunk('outgoing', 0x0F4, 'abc', 'abc', true, false), { 'packet', true, 0x0F4, 'abc' })
 
 lines = { 'one', 'two' }
 frame()

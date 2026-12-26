@@ -1,0 +1,98 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-25",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "32bd20463497a72b71d4c6f4d5354a652047ee7f",
+    "features.geojson": "c5b4e1ba60fc2bf27b4598b59e344c6efaea5763",
+    "frame.json": "f957048a2e1762f5c836f2cd13e2f3a53605c428",
+    "trim.json": "2209097fa49ce9625468d1f75800d0f499b05fd8",
+    "walkable.geojson": "856340c0781953f69c350c378fefaa2bbcef03a1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "closed-tunnels",
+   "text": "The four cave tunnels were exits on the original. The exits are gone here, but people still walk to the rounded, dark ends of the tunnels, so the floor runs to there and the wall closes round each end. No exit label belongs there. The game map leaves the ends open.",
+   "applies_to": {
+    "box": [
+     855,
+     610,
+     1240,
+     815
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "gone-ground-i6",
+   "text": "Row 1 of the brief's table (gone ground): a sliver about 2 px wide and 8 px long in the middle of the tunnel floor, with plain level floor round it in the 3D view. It is far under the smallest hole that gets a line (W-08), so the floor stays as it was.",
+   "applies_to": {
+    "box": [
+     1116,
+     755,
+     1124,
+     764
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "west-channel-end",
+   "text": "The low way under the west walkway still runs on past x 745 and fades, as on the original. The data's floor ends there, and the brief lists no exit, passage or change at this spot. Left as approved.",
+   "applies_to": {
+    "box": [
+     715,
+     1138,
+     765,
+     1166
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "32bd20463497a72b71d4c6f4d5354a652047ee7f",
+    "features.geojson": "c5b4e1ba60fc2bf27b4598b59e344c6efaea5763",
+    "frame.json": "f957048a2e1762f5c836f2cd13e2f3a53605c428",
+    "trim.json": "2209097fa49ce9625468d1f75800d0f499b05fd8",
+    "walkable.geojson": "856340c0781953f69c350c378fefaa2bbcef03a1"
+   },
+   "outputs": {
+    "drawing.svg": "35ad9435a396f417e95486f51d9d104a83778c47"
+   }
+  }
+ ]
+}

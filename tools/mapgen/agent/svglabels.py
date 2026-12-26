@@ -45,7 +45,7 @@ LINE_LAYERS = ('walls', 'walls-hidden', 'slopes', 'interiors', 'buildings', 'dec
 # One label class smaller: the type that gives it (labels.md types), the class, its size.
 PENALTY = {'box': 3, 'grid': 2, 'leader': 1, 'soft': 0.5}   # labelspot --rank: what each crossing costs
 SMALLER = {'area': ('region', 'region'), 'building': ('region', 'region'), 'region': ('door', 'door'),
-           'water': ('door', 'door'), 'sea': ('water_name', 'water'), 'exit_city': (None, 'exit'),
+           'water': ('door', 'door'), 'sea': (None, None), 'exit_city': (None, 'exit'),
            'exit': (None, None), 'door': (None, None)}
 
 
@@ -575,6 +575,18 @@ def leader_problems(r):
     return [x for x in r['notes'] if not x.startswith(ok) and not x.startswith('crosses 1 line:')]
 
 
+def told_before(r):
+    """The problems of a leader that the same label's leader has on the approved original of an alternate too."""
+    was = next((o for o in Q.of_original('leaders') or [] if o['id'] == r['id']), None)
+    if was is None:
+        return []
+    lines = re.compile(r'crosses \d+ lines?: ([^(]*)')
+    plain = lambda x: re.sub(r'\d+(\.\d+)? px', 'px', x)
+    names = lambda x: {n.strip() for n in lines.match(x)[1].split(',')} if lines.match(x) else None
+    old = leader_problems(was)
+    return [x for x in leader_problems(r) if any(plain(x) == plain(o) or names(x) and names(o) and names(x) <= names(o) for o in old)]
+
+
 def cmd_leaders(a):
     labels = Q.read_labels(Q.labels_file(a))
     ds = Q.docs(a)
@@ -611,10 +623,14 @@ def cmd_leaders(a):
     text.append(f'{len(rows)} leaders. Rules: ends on its room\'s data floor; crosses at most one line (its own '
                 f'outline, or the street edge); never along a line (<{ALONG_PX:g} px for >{ALONG_LEN:g} px) nor beside '
                 f'another leader (<{BESIDE_PX:g} px)')
-    bad = [(r['id'], leader_problems(r)) for r in rows]
+    old = {r['id']: told_before(r) for r in rows}
+    text += [f'  {Q.TOO}: {i} {", ".join(p)}' for i, p in old.items() if p]
+    bad = [(r['id'], [x for x in leader_problems(r) if x not in old[r['id']]]) for r in rows]
     bad = [(i, p) for i, p in bad if p]               # verdict first (2026-12-21): every problem on the first line
-    text.insert(0, (f'leaders: NOT OK, {len(bad)} of {len(rows)}: ' + '; '.join(f'{i} {", ".join(p)}' for i, p in bad))
-                if bad else f'leaders: OK: all {len(rows)} leaders keep the rules')
+    n = sum(bool(p) for i, p in old.items() if i not in dict(bad))
+    text.insert(0, (f'leaders: NOT OK, {len(bad)} of {len(rows)}: ' + '; '.join(f'{i} {", ".join(p)}' for i, p in bad)
+                    + (f'; {n} more {Q.TOO}' if n else ''))
+                if bad else f'leaders: OK: nothing but {n} {Q.TOO}' if n else f'leaders: OK: all {len(rows)} leaders keep the rules')
     Q.emit(a, rows, text)
 
 
@@ -661,6 +677,39 @@ def full_rows(rows, labels, labels_all, exits, ds, a):
     return out
 
 
+BEFORE = 'labels.before.json'                # the labels' places before `mg fresh` (oldlabels.py)
+MOVED_PX = 24.0                              # a name whose text stands this far from its old place moved
+
+
+def moved(labels, path):
+    """[{id, px, from, to}] the labels that stand MOVED_PX or more from their place in labels.before.json beside `path`, by the middle of
+    the text; [] without that file. An old label is the same one by its id and text, else by its text, the nearest first, else by its id."""
+    old = beside(BEFORE, [path])
+    if not old:
+        return []
+    name = lambda lab: re.sub(r'\W', '', json.dumps((lab.get('label') or {}).get('text'), ensure_ascii=False).replace('\\n', '')).lower()
+
+    def middle(a, b):
+        lays = [Q.label_layout(x) for x in (a, b)]
+        if all(lays):
+            return [Q.text_shape(x).centroid.coords[0] for x in lays]
+        return [[p + q for p, q in zip(x['anchor']['map'], x['label'].get('offset') or (0, 0))] for x in (a, b)]     # a text only mapgen knows
+    pairs = []
+    for i, a in enumerate(Q.read_labels(old)):
+        for j, b in enumerate(labels):
+            ids, names = a.get('id') == b.get('id'), name(a) == name(b)
+            if (ids or names) and all((x.get('anchor') or {}).get('map') and x.get('label') for x in (a, b)):
+                p, q = middle(a, b)
+                pairs.append((0 if ids and names else 1 if names else 2, math.dist(p, q), i, j, p, q))
+    out, done = {}, set()
+    for _, d, i, j, p, q in sorted(pairs, key=lambda x: x[:4]):
+        if i in done or j in out:
+            continue
+        done.add(i)
+        out[j] = {'id': labels[j].get('id'), 'px': round(d), 'from': [round(v) for v in p], 'to': [round(v) for v in q]}
+    return [out[j] for j in sorted(out) if out[j]['px'] >= MOVED_PX]
+
+
 def full_text(r):
     if r.get('box') is None:
         return []
@@ -693,6 +742,8 @@ def variants(lab, allow):
     text = Q.text_of(lb.get('text')) or ''
     size = Q.LABEL_SIZE[Q.label_class(lab)][0]
     words = text.split()
+    if Q.label_class(lab) == 'sea':                          # one word to a line, and never in smaller letters (N-14)
+        return out + ([('one word to a line', _with(lab, {'label.text': '\n'.join(words), 'label.wrap': None}))] if '\n' not in text and len(words) > 1 else [])
     if len(words) > 1 and '\n' not in text and not lb.get('wrap'):
         width = max(max(len(w) for w in words), math.ceil(len(text) / 2)) * Q.GLYPH_EM * size
         while len(Q.wrap(text, width, size)) > 2:
@@ -1454,13 +1505,14 @@ def cmd_decor_check(a):
     if drawing is None or dec is None:
         raise Q.Wrong('decor-check needs a drawing.svg and a decor.svg: give both with -f')
     rows = decor_check(drawing, dec)
-    text = [(f'{r["id"]}: its fill lies on the wall {r["on"]} for {r["px"]:g} px' if r['kind'] == 'fill' else
+    new, old = Q.too(rows, 'decor-check', lambda r, o: all(r[k] == o[k] for k in ('kind', 'id', 'on')) and r['px'] <= o['px'] + 3)
+    text = [(f'{Q.TOO}: ' if r in old else '') + (f'{r["id"]}: its fill lies on the wall {r["on"]} for {r["px"]:g} px' if r['kind'] == 'fill' else
              f'{r["id"]}: sticks {r["px"]:g} px out of the room outline {r["on"]}')
-            + '  at ' + ' '.join(f'{Q.fmt(x)},{Q.fmt(y)}' for x, y in r['at']) for r in rows]
-    text.append(f'{len(rows)} to look at' if rows else 'nothing lies on a wall or sticks out of its room')
-    text.insert(0, (f'decor-check: NOT OK, {len(rows)} to look at: ' + '; '.join(
-        f'{r["id"]} {"on the wall" if r["kind"] == "fill" else "out of the room"} {r["on"]}' for r in rows)) if rows
-        else 'decor-check: OK')                       # verdict first (2026-12-21)
+            + '  at ' + ' '.join(f'{Q.fmt(x)},{Q.fmt(y)}' for x, y in r['at']) for r in new + old]
+    text.append(f'{len(new)} to look at' if new else 'nothing lies on a wall or sticks out of its room' + (f' but {len(old)} {Q.TOO}' if old else ''))
+    text.insert(0, (f'decor-check: NOT OK, {len(new)} to look at: ' + '; '.join(
+        f'{r["id"]} {"on the wall" if r["kind"] == "fill" else "out of the room"} {r["on"]}' for r in new)
+        + (f'; {len(old)} more {Q.TOO}' if old else '')) if new else f'decor-check: OK: nothing but {len(old)} {Q.TOO}' if old else 'decor-check: OK')                       # verdict first (2026-12-21)
     Q.emit(a, rows, text)
 
 

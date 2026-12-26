@@ -376,7 +376,7 @@ class LabelTests(Folder):
         self.assertEqual((Q.GLYPH_EM, Q.LEVEL_EM, Q.STRINGS), (draw.GLYPH_EM, draw.LEVEL_EM, draw.STRINGS))
         frame = {'zone': 1, 'remapster_map': 1}
         cases = []
-        for t in ('place', 'building', 'region', 'door', 'water_name', 'exit'):
+        for t in ('place', 'building', 'region', 'door', 'water_name', 'sea', 'exit'):
             for align in ('left', 'center', 'right'):
                 for valign in ('top', 'middle', 'bottom'):
                     cases.append({'type': t, 'anchor': {'map': [400, 600]}, 'label': {
@@ -421,6 +421,38 @@ class LabelTests(Folder):
         self.assertIn('0 of 1 labels', text)
         self.run_q('labels', '--label', 'nope', code=2)
 
+    def test_labels_that_moved_since_the_map_was_drawn_anew(self):
+        """Akaden, 2026-12-25: a line that lists them; it changes no verdict."""
+        before = self.run_q('labels')
+        self.assertNotIn('moved', before)
+        old = json.loads(json.dumps(LABELS))
+        market, gems, across = old['labels']
+        market['anchor']['map'][0] -= 23                                        # not far enough
+        gems.update(id='gems', label={**gems['label'], 'text': 'Gems\nby Kshama', 'offset': [60, 0]})       # another id, on two lines
+        gems['anchor']['map'][1] += 100
+        across['anchor']['map'][0] += 24
+        far = {**across, 'id': 'place.far', 'anchor': {'map': [900, 900]}}        # the same name twice: each has its own old place
+        old['labels'] += [far, {'id': 'gone', 'type': 'place', 'anchor': {'map': [9, 9]}, 'label': {'text': 'Gone'}}]
+        with open(self.path('labels.before.json'), 'w') as fh:
+            json.dump(old, fh)
+        lines = self.run_q('labels').splitlines()
+        self.assertEqual([lines[0], *lines[2:]], before.splitlines())
+        self.assertIn('moved 24 px or more from labels.before.json', lines[1])
+        self.assertIn('place.across 24 px, from 324,', lines[1])
+        self.assertRegex(lines[1], r'shop\.gems 1\d\d px, from ')
+        self.assertNotIn('place.market', lines[1])
+        rows = {r['id']: r.get('moved') for r in self.json_q('labels', '--full')}
+        self.assertEqual((rows['place.market'], rows['place.across']['px']), (None, 24))
+        self.assertNotIn('shop.gems', self.run_q('labels', '--label', 'place.across'))
+
+    def test_an_exit_whose_text_only_mapgen_knows_moved(self):
+        lab = lambda x: {'id': 'exit.a', 'type': 'exit', 'anchor': {'map': [x, 80]}, 'label': {'text': {'key': 'nobody.knows'}, 'offset': [4, 0]}}
+        with open(self.path('labels.before.json'), 'w') as fh:
+            json.dump({'units': 'px', 'labels': [lab(80)]}, fh)
+        L = Q._labels_mod()
+        self.assertEqual(L.moved([lab(180)], self.path('labels.json')), [{'id': 'exit.a', 'px': 100, 'from': [84, 80], 'to': [184, 80]}])
+        self.assertEqual(L.moved([lab(90)], self.path('labels.json')), [])
+
     def test_verdict_first_and_the_new_rules(self):
         """2026-12-21: the first line says OK or NOT OK and names each label's problems; a label 3 px or less from a wall,
         within 4 px of the frame, or over water (but a water name) is NOT OK; the text is measured letter by letter."""
@@ -436,7 +468,7 @@ class LabelTests(Folder):
         self.assertAlmostEqual(Q.text_shape(lay).bounds[2] - Q.text_shape(lay).bounds[0],
                                (0.636 + 0.486 + 0.308 + 0.388) * 36 + 2 * Q.TEXT_PAD)        # G, a, t, e in the italic
         self.assertAlmostEqual(Q.text_width('Ill', 'building', 100), 88.2)                    # not three wide letters
-        self.assertAlmostEqual(Q.text_width('ab', 'sea', 100), 355.3)                        # capitals, spaced
+        self.assertAlmostEqual(Q.text_width('ab', 'sea', 100), 335.24)                      # capitals, spaced
         self.assertEqual(r['walls'], [])
         self.assertFalse(r['ok'])
         self.assertLess(r['close'][0]['px'], Q.LABEL_CLEAR)
@@ -480,6 +512,14 @@ class LabelTests(Folder):
         self.assertLess(found[0]['distance'], 20)
         for s in found:
             self.assertEqual(Q.grid_lines(s['box'][0], s['box'][2], True), [])
+
+    def test_gridlines_of_a_seas_name(self):
+        """N-14: the lines of a sea's name stand half a cell apart, so grid lines may run between them, never through one."""
+        row = lambda y, t='Sea\nof\nReeds': Q.label_rows([{'id': 'sea', 'type': 'sea', 'anchor': {'map': [1000, y]}, 'label': {'text': t}}], [])[0]
+        self.assertTrue(row(1056)['ok'])                                      # y = 1088 runs between two of the three lines
+        self.assertEqual([g['y'] for g in row(1024)['gridlines']], [960, 1088])
+        self.assertTrue(row(1024, 'Reed\nBay')['ok'])
+        self.assertEqual([g['y'] for g in row(1056, 'Reed\nBay')['gridlines']], [1088])
 
     def test_leaders_are_level(self):
         """245's F021: from a bend at the text's own height the leader runs level; a step or a slight slant is told."""

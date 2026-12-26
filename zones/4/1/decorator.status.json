@@ -1,0 +1,184 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "99aa862e06d274417bb7058085c756594e3ced75",
+    "edges.geojson": "e036f5682c0276eeb6b16ff6b24b775899996be2",
+    "features.geojson": "2cb8f7fe2ef36ba3b50b020d7079c5fa46c3a723",
+    "frame.json": "b7813d146530d690c19f22ab4ec2963e69b41465",
+    "trim.json": "d309a21cadbbe83919ce4d125671e245a22aeb48",
+    "walkable.geojson": "8997629a24b765fc80c3983a206122338806761d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "a5c83e65b09ab16dd62edeea93fec576ebadc2da",
+    "edges.geojson": "e036f5682c0276eeb6b16ff6b24b775899996be2",
+    "features.geojson": "2cb8f7fe2ef36ba3b50b020d7079c5fa46c3a723",
+    "frame.json": "b7813d146530d690c19f22ab4ec2963e69b41465",
+    "trim.json": "d309a21cadbbe83919ce4d125671e245a22aeb48",
+    "walkable.geojson": "8997629a24b765fc80c3983a206122338806761d"
+   }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-24",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "9c561bc3300f4241a19968821fc4fbccceed1814",
+    "edges.geojson": "e036f5682c0276eeb6b16ff6b24b775899996be2",
+    "features.geojson": "2cb8f7fe2ef36ba3b50b020d7079c5fa46c3a723",
+    "frame.json": "b7813d146530d690c19f22ab4ec2963e69b41465",
+    "trim.json": "d309a21cadbbe83919ce4d125671e245a22aeb48",
+    "walkable.geojson": "8997629a24b765fc80c3983a206122338806761d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ferry-drawn",
+   "text": "The ferry is a landmark in paper colour, south of the pier. The game map does not draw it and its model is not in the data. Its shape is a simple outline of the deck in walkable.geojson.",
+   "applies_to": {
+    "box": [
+     1050,
+     905,
+     1082,
+     934
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "sea-beyond-data",
+   "text": "Past the ends of the coast at 1296,930 and 1076,1440 nothing says where land and sea part. The sea runs on to the east and south edges of the map, without a shore line; its border there is a guess, as on the game map a soft one.",
+   "applies_to": {
+    "box": [
+     1076,
+     600,
+     2048,
+     2048
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "sea-rocks",
+   "text": "Three rocks in the sea stand for the largest of the many in the data. The game map shows none.",
+   "applies_to": {
+    "box": [
+     940,
+     1215,
+     1010,
+     1365
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "no-stairs",
+   "text": "No stairs are drawn: the texture shows no lines across any climb. The way down to the docks at 1081 to 1097, 846 is a ramp.",
+   "applies_to": {
+    "box": [
+     1078,
+     838,
+     1102,
+     858
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  },
+  {
+   "id": "rock-without-hill",
+   "text": "The game map draws small hills in the rock at 784 to 822, 845 to 886. None is drawn: the hill stencil, at its smallest, does not fit clear of the rock's outline.",
+   "applies_to": {
+    "box": [
+     780,
+     843,
+     824,
+     888
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-24"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "99aa862e06d274417bb7058085c756594e3ced75",
+    "edges.geojson": "e036f5682c0276eeb6b16ff6b24b775899996be2",
+    "features.geojson": "2cb8f7fe2ef36ba3b50b020d7079c5fa46c3a723",
+    "frame.json": "b7813d146530d690c19f22ab4ec2963e69b41465",
+    "trim.json": "d309a21cadbbe83919ce4d125671e245a22aeb48",
+    "walkable.geojson": "8997629a24b765fc80c3983a206122338806761d"
+   },
+   "outputs": {
+    "decor.svg": "0d3bc1b5de2b7c4b13c7d2b19ae573d59a3cd49d",
+    "labels.json": "aa99b37f06be254f61bc6150824c250023b03764"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-24",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "9c561bc3300f4241a19968821fc4fbccceed1814",
+    "edges.geojson": "e036f5682c0276eeb6b16ff6b24b775899996be2",
+    "features.geojson": "2cb8f7fe2ef36ba3b50b020d7079c5fa46c3a723",
+    "frame.json": "b7813d146530d690c19f22ab4ec2963e69b41465",
+    "trim.json": "d309a21cadbbe83919ce4d125671e245a22aeb48",
+    "walkable.geojson": "8997629a24b765fc80c3983a206122338806761d"
+   },
+   "outputs": {
+    "decor.svg": "cbb9d776f36bdeda99ce8e8e80a45894fb39a769",
+    "labels.json": "aa99b37f06be254f61bc6150824c250023b03764"
+   }
+  }
+ ]
+}

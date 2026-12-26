@@ -70,8 +70,8 @@ class GuideTests(unittest.TestCase):
         self.assertEqual(given, set(G.PAGES) - {'classes'})
 
     def test_a_role_can_read_its_pages_without_a_cut(self):
-        """A command's output is cut somewhere past 25,000 characters. The reviewer reads in two commands."""
-        for role, commands in (('surveyor', 1), ('cartographer', 1), ('decorator', 1), ('reviewer', 2)):
+        """A command's output is cut somewhere past 25,000 characters. Those who draw and the reviewer read in two commands."""
+        for role, commands in (('surveyor', 1), ('cartographer', 2), ('decorator', 2), ('reviewer', 2)):
             for look in ('city', 'world', 'dungeon'):
                 pages = [src for _, src in zonefile.guides([('battlefield', look)], role) if src.endswith('.html')]
                 self.assertLess(sum(len(G.read(pathlib.Path(REPO, p))) for p in pages), commands * 24000, (role, look))

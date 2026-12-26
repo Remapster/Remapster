@@ -1,0 +1,14 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "decorator",
+ "remarks": [
+  {
+   "id": "psoxja-one-arrow",
+   "by": "Spalose",
+   "at": "2026-12-25",
+   "kind": "draw",
+   "text": "Each of the six Pso'Xja exits has one arrow and no leader: the tail on its tower, the head near its label. Each of the six labels stands in the free space around the drawing, clear of walls and of the other names; none is shared or left out. How: take the leader out of the label's entry in labels.json, set its anchor to the middle of the tower, and give its arrow the angle toward the label, a gap of about 18 so that the tail starts at the tower's edge, and the length it needs (tried up to about 270 px). The arrow is straight and may cross walls and ground on its way, but its head lies on no line. This goes before E-05 and N-11 for these six. The names stay without a map number (E-04). The middles of the towers, px: northwest (752, 912), north (1104, 912), middle (1008, 1072), southwest (880, 1200), east (1232, 1040), south (1072, 1296).",
+   "why": "Spalose, 2026-12-25: \"Each of the transitions to Pso'Xja leads to one of its several different maps. Additionally, rather than having a zone change arrow AND a label line, we should combine them. Move each Pso'Xja label to a more comfortable area in the negative space around the map drawing, place the tail of each arrow on the towers, and their heads near the labels.\""
+  }
+ ]
+}

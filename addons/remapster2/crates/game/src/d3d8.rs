@@ -31,6 +31,7 @@ mod device {
     pub const CREATE_TEXTURE: usize = 20;
     pub const UPDATE_TEXTURE: usize = 29;
     pub const GET_RENDER_TARGET: usize = 32;
+    pub const GET_TRANSFORM: usize = 38;
     pub const SET_VIEWPORT: usize = 40;
     pub const SET_RENDER_STATE: usize = 50;
     pub const BEGIN_STATE_BLOCK: usize = 52;
@@ -55,6 +56,8 @@ mod texture {
 
 const A8R8G8B8: u32 = 21;
 const TRIANGLES: u32 = 4;
+/// D3DTS_VIEW.
+const VIEW: u32 = 2;
 
 #[repr(C)]
 struct CreationParameters {
@@ -235,6 +238,14 @@ impl Device<'_> {
             Com::new(p)
         };
         matches!((self.back_buffer(), target()), (Ok(back), Ok(target)) if back.0 == target.0)
+    }
+
+    /// Where the game's camera looks: radians, 0 is north, growing clockwise. It is the view that the game gave Direct3D to draw the
+    /// world with, and stays there until the next frame. `None` when that is no camera in the game's world.
+    pub fn camera(self) -> Option<f32> {
+        let mut view = [[0.0; 4]; 4];
+        call!(self.0, device::GET_TRANSFORM, VIEW => u32, &mut view => *mut [[f32; 4]; 4]).ok()?;
+        crate::view::direction(&view)
     }
 
     fn create_texture(self, w: u32, h: u32, pool: u32) -> Res<Com> {

@@ -1,0 +1,208 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-25",
+     "reviewed": {
+      "decor.svg": "a592f30004c735fb6b95e2c5473314a84fe19125",
+      "drawing.svg": "e14598d3b852b685aabfbb7f8c0bd43f6dcfd5db",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "7e2581d63376604c7107fbc39477c32d162b8be6"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "I-7/b3",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The low way north reads as a closed pocket in the bulge"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "I-8/a1",
+       "severity": "low",
+       "category": "design",
+       "title": "The shore stops under the bridge and pokes through its edge"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-25",
+     "reviewed": {
+      "decor.svg": "a592f30004c735fb6b95e2c5473314a84fe19125",
+      "drawing.svg": "70af98237e9fb1896140251c971512e92bbc10c2",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "e22fb876c5019705c6a20d3fa3ecf7ade8b24e84"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-25",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "720f734251e9093a51293fb131a1346be6013e0e",
+      "frame.json": "c0c6941d6d191b9ef8b8a8fcb4cbb4b73ca5beb5",
+      "walkable.geojson": "d524e324b424763521c712a2797b9ecbf3575726"
+     },
+     "cartographer": {
+      "edges.geojson": "ba08a6a1feae2176f078fd0ec836846af5bb1162",
+      "features.geojson": "720f734251e9093a51293fb131a1346be6013e0e",
+      "frame.json": "c0c6941d6d191b9ef8b8a8fcb4cbb4b73ca5beb5",
+      "trim.json": "338e9b18e1cf3194a3cb26a2a75f8c436c9cab1a",
+      "walkable.geojson": "d524e324b424763521c712a2797b9ecbf3575726"
+     },
+     "decorator": {
+      "drawing.svg": "70af98237e9fb1896140251c971512e92bbc10c2",
+      "edges.geojson": "ba08a6a1feae2176f078fd0ec836846af5bb1162",
+      "features.geojson": "720f734251e9093a51293fb131a1346be6013e0e",
+      "frame.json": "c0c6941d6d191b9ef8b8a8fcb4cbb4b73ca5beb5",
+      "trim.json": "338e9b18e1cf3194a3cb26a2a75f8c436c9cab1a",
+      "walkable.geojson": "d524e324b424763521c712a2797b9ecbf3575726"
+     }
+    }
+   }
+  },
+  {
+   "loop": 2,
+   "by": "zone-reviewer",
+   "at": "2026-12-25",
+   "why": "zone review r0",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-25",
+     "reviewed": {
+      "decor.svg": "a592f30004c735fb6b95e2c5473314a84fe19125",
+      "drawing.svg": "ccb044b4a059d0752140da985f18fe5943151b12",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "12102bfde62ddc02a2b485c1d99f0c42fc3423f6"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "G-8",
+       "severity": "low",
+       "category": "design",
+       "title": "The west room is a plain square, its twin on 99/5 has cut corners"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "reviews": 1,
+   "zone": [
+    1,
+    0
+   ],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-25",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "720f734251e9093a51293fb131a1346be6013e0e",
+      "frame.json": "c0c6941d6d191b9ef8b8a8fcb4cbb4b73ca5beb5",
+      "walkable.geojson": "d524e324b424763521c712a2797b9ecbf3575726"
+     },
+     "cartographer": {
+      "edges.geojson": "ba08a6a1feae2176f078fd0ec836846af5bb1162",
+      "features.geojson": "720f734251e9093a51293fb131a1346be6013e0e",
+      "frame.json": "c0c6941d6d191b9ef8b8a8fcb4cbb4b73ca5beb5",
+      "trim.json": "338e9b18e1cf3194a3cb26a2a75f8c436c9cab1a",
+      "walkable.geojson": "d524e324b424763521c712a2797b9ecbf3575726"
+     },
+     "decorator": {
+      "drawing.svg": "ccb044b4a059d0752140da985f18fe5943151b12",
+      "edges.geojson": "ba08a6a1feae2176f078fd0ec836846af5bb1162",
+      "features.geojson": "720f734251e9093a51293fb131a1346be6013e0e",
+      "frame.json": "c0c6941d6d191b9ef8b8a8fcb4cbb4b73ca5beb5",
+      "trim.json": "338e9b18e1cf3194a3cb26a2a75f8c436c9cab1a",
+      "walkable.geojson": "d524e324b424763521c712a2797b9ecbf3575726"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-25",
+   "what": "loop 1 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-25",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-25",
+   "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-25",
+   "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-25",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-25",
+   "what": "loop 2 completed: r0: no open medium+"
+  }
+ ]
+}

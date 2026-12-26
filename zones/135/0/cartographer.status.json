@@ -1,0 +1,122 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-25",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "5286463ef7a63ee4f264b907de2368dcc49a35e4",
+    "features.geojson": "92238541b743dbfa6d473390de9ce497488f67fe",
+    "frame.json": "0615a4bd4d96ff39d478b0d679946f6931d4b98f",
+    "trim.json": "78ea009df2041f8d9d29737a59a070e501fbc2ee",
+    "walkable.geojson": "25e8483d558f0c4606472cacda2b8a4246486ba7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "castle-gate",
+   "text": "Gone exit (table 2). The castle gate is a shut portcullis at x 526, so a built wall stands across it. Behind it lies a roofed hall inside the castle that nobody reaches: it stays, marked data-unreached, with the dashed sides compose gives a covered way (not made paler by compose). It is no exit and needs no exit label or arrow.",
+   "applies_to": {
+    "box": [
+     466,
+     936,
+     534,
+     953
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "tunnel-dead-end",
+   "text": "Gone exit (table 3). The former way to Uleguerand can still be walked to about x 788 and ends there: a covered way with its own dashed line across the end. The way in runs under the upper ledge (wall-19, wall-20), as in the original, so it reads as an island to svgq reach. No exit label.",
+   "applies_to": {
+    "box": [
+     748,
+     843,
+     789,
+     855
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "road-blocked",
+   "text": "Gone exit and gone ground (table 1 and 4). New rocks fill the road between x 1325 and 1338, so the map's floor ends at a wall there, and the gap is the rocks, left as bare paper on purpose. The road behind is still in the data and on the game map, but nobody reaches it: paler lines, open at its east end where the data ends. No exit label.",
+   "applies_to": {
+    "box": [
+     1324,
+     1160,
+     1441,
+     1208
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  },
+  {
+   "id": "threshold-marker",
+   "text": "The marker dynamis_threshold at 1322,1178 lies at the very edge of the walkable floor, beside the new rocks. Its position is the data's; an icon there overlaps the wall line.",
+   "applies_to": {
+    "box": [
+     1314,
+     1170,
+     1330,
+     1186
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-25"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-25",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "5286463ef7a63ee4f264b907de2368dcc49a35e4",
+    "features.geojson": "92238541b743dbfa6d473390de9ce497488f67fe",
+    "frame.json": "0615a4bd4d96ff39d478b0d679946f6931d4b98f",
+    "trim.json": "78ea009df2041f8d9d29737a59a070e501fbc2ee",
+    "walkable.geojson": "25e8483d558f0c4606472cacda2b8a4246486ba7"
+   },
+   "outputs": {
+    "drawing.svg": "1885528f17e50783642fe495c8777a745043add2"
+   }
+  }
+ ]
+}

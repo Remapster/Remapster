@@ -2,7 +2,7 @@
 //! paper in them, so nobody sees where they begin.
 use crate::{
     draw::{Argb, DrawList, Pixels, Rect, Tex, Upload, WHITE},
-    pack::{Theme, UNITS},
+    pack::{Tone, UNITS},
     paint::{Paint, quad},
     sheet::faint,
     state::Name,
@@ -15,7 +15,7 @@ const FAR: f32 = 16.0;
 
 #[derive(Default)]
 pub struct Paper {
-    theme: Option<(Name, Theme)>,
+    tone: Option<(Name, Tone)>,
     pub request: PaperRequest,
     /// Finished, but not uploaded yet.
     waiting: Vec<(u8, Pixels)>,
@@ -24,22 +24,22 @@ pub struct Paper {
 }
 
 impl Paper {
-    pub fn theme(&self) -> Option<Theme> {
-        self.theme.map(|(_, theme)| theme)
+    pub fn tone(&self) -> Option<Tone> {
+        self.tone.map(|(_, tone)| tone)
     }
 
-    /// Says whether this is another theme.
-    pub fn turn_to(&mut self, theme: Option<(Name, Theme)>) -> bool {
-        let new = self.theme != theme;
-        self.theme = theme;
+    /// Says whether this is another tone.
+    pub fn turn_to(&mut self, tone: Option<(Name, Tone)>) -> bool {
+        let new = self.tone != tone;
+        self.tone = tone;
         new
     }
 
-    /// Whether the paper of the theme is needed.
+    /// Whether the paper of the tone is needed.
     pub fn ask(&mut self, needed: bool) {
-        let theme = self.theme.filter(|_| needed).map(|(name, _)| name);
-        if theme != self.request.theme {
-            self.request.theme = theme;
+        let tone = self.tone.filter(|_| needed).map(|(name, _)| name);
+        if tone != self.request.tone {
+            self.request.tone = tone;
             self.lose();
         }
     }
@@ -51,9 +51,9 @@ impl Paper {
         self.there = 0;
     }
 
-    /// Another pack: the theme may be another one of the same name.
+    /// Another pack: the tone may be another one of the same name.
     pub fn forget(&mut self) {
-        self.request.theme = None;
+        self.request.tone = None;
         self.lose();
     }
 

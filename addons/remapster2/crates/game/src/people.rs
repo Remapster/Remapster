@@ -59,8 +59,8 @@ pub fn is_shown(index: u16, c: &Character, me: Me, drawn: impl FnOnce() -> Optio
     if c.id == 0 || c.spawn == 0 {
         return false;
     }
-    // The player, who has the arrow, and their own pet, which would lie under it.
-    if index == me.index || index == me.pet {
+    // The player, who has the arrow.
+    if index == me.index {
         return false;
     }
     // valid_target: the server has not hidden the character or taken it away, and it is within 50 yalms. Beyond that the game keeps
@@ -110,7 +110,7 @@ pub fn is_shown(index: u16, c: &Character, me: Me, drawn: impl FnOnce() -> Optio
         return false;
     }
     // No name to show: the game counts one that begins with a space as empty. One without an end is no name.
-    if c.name[0] <= b' ' || !c.name.contains(&0) {
+    if known_name(&c.name).is_none() {
         return false;
     }
     // No zone is as large as this. Not a number is no place.
@@ -133,8 +133,10 @@ pub fn kind(spawn: u32) -> Kind {
 }
 
 /// Everybody in the player's own party has both bits.
-pub fn group(spawn: u32) -> Group {
-    if spawn & IN_PARTY != 0 {
+pub fn group(index: u16, spawn: u32, me: Me) -> Group {
+    if me.pet != 0 && index == me.pet {
+        Group::Pet
+    } else if spawn & IN_PARTY != 0 {
         Group::Party
     } else if spawn & IN_ALLIANCE != 0 {
         Group::Alliance
@@ -269,7 +271,7 @@ impl Watcher {
             crowd.who.push(Someone {
                 index,
                 kind: kind(c.spawn),
-                group: group(c.spawn),
+                group: group(index, c.spawn, me),
                 at: c.at,
                 map: floor.map(c.at),
                 name: name(&c.name),
@@ -299,6 +301,11 @@ impl Watcher {
 
 fn is_apart(a: World, b: World, far: f32, high: f32) -> bool {
     (a.east - b.east).hypot(a.north - b.north) > far || (a.height - b.height).abs() > high
+}
+
+/// What the game calls somebody, whether they show or not; `None` without a name.
+pub fn known_name(from: &[u8; 28]) -> Option<Name> {
+    (from[0] > b' ' && from.contains(&0)).then(|| name(from))
 }
 
 /// What comes before the zero, cut to what fits.
@@ -331,6 +338,7 @@ pub fn report(crowd: &Crowd, now: &Snapshot, from: usize) -> impl Iterator<Item 
             Group::None => "none",
             Group::Party => "party",
             Group::Alliance => "alliance",
+            Group::Pet => "pet",
         };
         let name = String::from_utf8_lossy(&s.name.0);
         format!("{} {kind} {group} {far:.1} map {map} \"{}\"", s.index, name.trim_end_matches('\0'))
@@ -435,7 +443,6 @@ mod tests {
         }
         for (what, index, drawn) in [
             ("the player", ME.index, Some([0, 0])),
-            ("the player's pet", ME.pet, Some([0, 0])),
             ("no model", 159, None),
             ("hidden model 1", 159, Some([0x80, 0])),
             ("hidden model 2", 159, Some([0, 1])),
@@ -465,8 +472,10 @@ mod tests {
             (0x401, (Kind::Player, Group::None)),  // in Ballista
             (0x810, (Kind::Monster, Group::None)), // a bit that says nothing here
         ] {
-            assert_eq!((kind(spawn), group(spawn)), want, "{spawn:#x}");
+            assert_eq!((kind(spawn), group(159, spawn, ME)), want, "{spawn:#x}");
         }
+        assert_eq!((kind(0x102), group(ME.pet, 0x102, ME)), (Kind::Npc, Group::Pet));
+        assert_eq!(group(0, 0x102, Me { pet: 0, ..ME }), Group::None, "0 is no pet");
     }
 
     #[derive(Default)]

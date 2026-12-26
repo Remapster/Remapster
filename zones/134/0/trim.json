@@ -1,0 +1,202 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "glacier",
+   "why": "the open glacier with its terraces, canyons and the way to Fei'Yin",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "trees, tower roofs, the gate of Fei'Yin and the rock over the tunnels to Batallia Downs and Ranguemont Pass"
+    }
+   ]
+  },
+  {
+   "name": "tower-stairs",
+   "why": "the stairways in the six towers, down to Pso'Xja: their lower ends lie under the ground around the towers, their upper ends under a hood in the tower",
+   "target": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      187.1,
+      220.1,
+      188.9,
+      226
+     ],
+     "h": [
+      88.8,
+      98.2
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      187.1,
+      226,
+      188.9,
+      231.3
+     ],
+     "h": [
+      95.2,
+      100.6
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      275.1,
+      220.1,
+      276.9,
+      226
+     ],
+     "h": [
+      8.8,
+      18.2
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      275.1,
+      226,
+      276.9,
+      231.3
+     ],
+     "h": [
+      15.2,
+      20.6
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      251.1,
+      260.1,
+      252.9,
+      266
+     ],
+     "h": [
+      48.8,
+      58.2
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      251.1,
+      266,
+      252.9,
+      271.3
+     ],
+     "h": [
+      55.2,
+      60.6
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      212.1,
+      299.1,
+      218,
+      300.9
+     ],
+     "h": [
+      28.8,
+      38.2
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      218,
+      299.1,
+      223.3,
+      300.9
+     ],
+     "h": [
+      35.2,
+      40.6
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      267.1,
+      326,
+      268.9,
+      331.9
+     ],
+     "h": [
+      -11.2,
+      -1.8
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      267.1,
+      320.7,
+      268.9,
+      326
+     ],
+     "h": [
+      -4.8,
+      0.6
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      300.1,
+      259.1,
+      306,
+      260.9
+     ],
+     "h": [
+      -11.2,
+      -1.8
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      306,
+      259.1,
+      311.3,
+      260.9
+     ],
+     "h": [
+      -4.8,
+      0.6
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the towers, the hoods over the stairs and the ground over their lower ends"
+    }
+   ]
+  }
+ ]
+}
