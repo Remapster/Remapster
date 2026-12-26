@@ -84,7 +84,7 @@ named! {
 }
 
 /// The names of what a picture can use besides those of `Tint`.
-pub const MORE_COLOURS: [&str; 3] = ["white", "pin", "cut"];
+pub const MORE_COLOURS: [&str; 2] = ["white", "pin"];
 
 /// Those that the maps have too.
 const OF_THE_MAPS: [Tint; 6] = [Tint::Paper, Tint::Grid, Tint::Ruler, Tint::OnRuler, Tint::BarDark, Tint::BarLight];
@@ -352,8 +352,8 @@ impl Skin {
     pub fn css(&self) -> String {
         let mut css = String::new();
         // White is for pictures that the core colours itself.
-        // The colour of a pin is set for each picture, by `rules`, and what cuts it shows only while it does.
-        let more = [("white", Colour([0xFF; 4])), ("pin", self.colour(Tint::PinRed)), ("cut", Colour([0; 4]))];
+        // The colour of a pin is set for each picture, by `rules`.
+        let more = [("white", Colour([0xFF; 4])), ("pin", self.colour(Tint::PinRed))];
         Tint::ALL
             .map(|(name, tint)| (name, self.colour(tint)))
             .into_iter()

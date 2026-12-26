@@ -288,6 +288,8 @@ impl Core {
         let theme = self.index.theme(zone);
         if self.paper.turn_to(theme) {
             self.dress();
+            // The edges of their numbers have the colour of the paper.
+            self.pins.draw_again(false);
         }
         self.paper.ask(self.places.paper && self.skin.on_our_paper(&self.ours));
         self.places.paper && theme.is_some()
@@ -948,7 +950,7 @@ impl Core {
         draw_tiles(list, clip, &self.tiles, &view, Some(mask));
         let layers = self.places.layers.minimap;
         let files = self.files.as_ref().map_or(0, |f| f.pictures);
-        self.pins.want(layers.has(Layer::Pins).then_some((id, false)), &self.skin, layout.scale, files);
+        self.pins.want(layers.has(Layer::Pins).then_some((id, false)), &self.look, layout.scale, files);
         let dot = self.skin.sizes.dots * layout.scale;
         let scene = Scene { view: &view, id, map, layers, target: now.target, height: now.at.height };
         let holds = |at| layout.holds(at, dot / 2.0);
@@ -1057,7 +1059,7 @@ impl Core {
         let with_pins = layers.has(Layer::Pins);
         let files = self.files.as_ref().map_or(0, |f| f.pictures);
         let wanted = shown.as_ref().map(|(id, _)| (*id, true)).filter(|_| with_pins);
-        self.pins.want(wanted, &self.skin, window.scale, files);
+        self.pins.want(wanted, &self.look, window.scale, files);
         self.names.labels.show(layers);
         self.map_drawn = false;
         let Some(sheet) = &self.sheet else { return };

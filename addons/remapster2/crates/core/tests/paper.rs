@@ -1,6 +1,13 @@
 //! The old paper of the maps and the colours of the themes, in both views.
 mod stand_in;
-use rm_core::{draw::*, state::*, work::*};
+use rm_core::{
+    draw::*,
+    pins::{Look, Pin},
+    read::Colour,
+    skin::rules,
+    state::*,
+    work::*,
+};
 use stand_in::*;
 
 const MIDDLE: [f32; 2] = [1920.0 - 28.0 - 130.0, 88.0 + 130.0];
@@ -120,6 +127,32 @@ fn another_theme_brings_its_colours_and_its_paper() {
     assert_eq!(g.wanted.paper.theme, Some(Name::new("past")));
     g.settle(&in_zone(12, 0.0, 0.0));
     assert_eq!(g.wanted.paper.theme, Some(Name::new("default")));
+}
+
+/// The number of a pin has an edge in the colour of the paper that it lies on, in both views.
+#[test]
+fn the_edges_of_the_numbers_on_pins_follow_the_zone() {
+    let mut g = Game::themed(SKIN);
+    g.worker.start = [9, 10]
+        .map(|zone| Pin {
+            map: MapId { zone, map: 0 },
+            at: Pin::place([20.0, 20.0]).unwrap(),
+            look: Look { number: 4, ..Look::default() },
+            name: String::new(),
+        })
+        .into();
+    let [r, g_, b] = [16, 8, 0].map(|by| (PAST >> by) as u8);
+    let past = rules("paper", Colour([r, g_, b, 0xFF]));
+    for full in [false, true] {
+        if full {
+            g.core.act(Action::ToggleFull);
+        }
+        for (zone, is_past) in [(9, false), (10, true), (9, false)] {
+            g.settle(&in_zone(zone, 0.0, 0.0));
+            assert!(has(&g, Tex::Pins));
+            assert_eq!(g.wanted.pin_art.css.contains(&past), is_past, "zone {zone}, full map: {full}");
+        }
+    }
 }
 
 /// The letters beside the full map have the colour of the zone, and nothing is drawn again for that.
