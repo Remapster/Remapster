@@ -41,7 +41,7 @@ const DOT: f32 = 1.8;
 /// name behind others it is another one, by the next of these factors. Of the first few, which are all near, the name takes the one
 /// where it lies on a wall the least.
 const NEAR: f32 = 90.0;
-/// How much brighter something is with the mouse on it. The picture of a marker has more colours than the skin's ink and paper, and
+/// How much brighter something is with the mouse on it. The picture of a marker has more colours than the theme's ink and paper, and
 /// they would run into white.
 const LIGHT: f32 = 0.6;
 const LIGHT_ON_PICTURE: f32 = 0.25;

@@ -62,9 +62,9 @@ After a panic, or an error that it cannot go on with, the map turns itself off. 
 | right click on the full map | opens a menu for what is under the mouse |
 | the gamepad's back button, only on Ashita | the same as Escape |
 
-The game does not get a key that did something here, nor any key while you type the name of a pin. While you type in chat, all keys are the game's, and so they are while the map cannot show: in a cutscene, between zones, under an open menu and after `hide`. The layout has the key that opens the map, `open` in `[full]`.
+The game does not get a key that did something here, nor any key while you type the name of a pin. While you type in chat, all keys are the game's, and so they are while the map cannot show: in a cutscene, between zones, under an open menu and after `hide`. `open` in the settings is the key that opens the map.
 
-On Windower the addon binds these keys, as `//bind` does: Alt+M while the full map can open or close, Escape while it would close the menu or the map. If you have bound one of them yourself, your bind is replaced and is gone afterwards. Name another key in the layout to keep it.
+On Windower the addon binds these keys, as `//bind` does: Alt+M while the full map can open or close, Escape while it would close the menu or the map. If you have bound one of them yourself, your bind is replaced and is gone afterwards. Name another key as `open` in the settings to keep it.
 
 | after `//rmap` or `/rmap` | |
 |---|---|
@@ -269,7 +269,7 @@ Mouse::default().event(&Hits, MouseEvent) -> Answer    // { used: bool, action: 
 Keyboard::default().event(&Hits, taken: bool, KeyEvent) -> Answer    // Ashita only; also a gamepad's back button
 
 // raster, on the tile thread
-Worker::new(Folders { maps, data, settings }) -> Worker
+Worker::new(Folders { maps, themes, settings }) -> Worker
 worker.step(&Wanted, spare: &mut dyn FnMut() -> Vec<u8>) -> Option<Done>   // one piece of work; None: nothing to do
 worker.finish(&Wanted)                                 // the last step: writes the settings
 ```
