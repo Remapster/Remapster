@@ -1,0 +1,160 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-26",
+     "reviewed": {
+      "decor.svg": "40ee01af3f7f6c6ec3ab45d901f1eb6a85cab305",
+      "drawing.svg": "f08faf2bfbe29af6595f6c9aff25c319e26b3d3e",
+      "labels.json": "a211e27260e880ed8dcd8fc2021abdcbf8b1cbe5",
+      "map.svg": "ee61b499244f229d20fb3d3397b69a3ac405f972"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "I-7/d2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "Two ledges across the tunnels of the north-east hall have no line"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "I-7/d2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "No red arrow at the two one-way drops of the north-east hall"
+      },
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "I-7/d1",
+       "severity": "low",
+       "category": "design",
+       "title": "The pond's edge is uneven in width and pokes out under the south wall"
+      },
+      {
+       "id": "F004",
+       "role": "decorator",
+       "cell": "J-7/a4",
+       "severity": "low",
+       "category": "readability",
+       "title": "The idol's ring runs into the chamber wall"
+      },
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "I-7/d2",
+       "severity": "low",
+       "category": "design",
+       "title": "A faint band crosses the tunnel where the way past the exit begins"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-26",
+     "reviewed": {
+      "decor.svg": "19b345404c9a99d8cbbd35546088088381135ac0",
+      "drawing.svg": "63f82f390fe94da112685b97e4d0b872f53d57b2",
+      "labels.json": "a211e27260e880ed8dcd8fc2021abdcbf8b1cbe5",
+      "map.svg": "13fc373d3c34e0e013ccb73092c435f2f0ab8124"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "I-7/d2",
+       "severity": "low",
+       "category": "design",
+       "title": "A faint band crosses the tunnel where the way past the exit begins"
+      },
+      {
+       "id": "F006",
+       "role": "decorator",
+       "cell": "I-7/d3",
+       "severity": "low",
+       "category": "design",
+       "title": "The heads of both red arrows touch a wall"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-26",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "aea183fbef323cac8fc4000acd5edef41586b142",
+      "frame.json": "0b1d781001f5f74d56b11e0bcad590522539ff09",
+      "walkable.geojson": "755165e382b7a5354e48e5691adbef17d8868fc9"
+     },
+     "cartographer": {
+      "edges.geojson": "e320528e86d9e63ebca25db97e69bf303dfc4448",
+      "features.geojson": "aea183fbef323cac8fc4000acd5edef41586b142",
+      "frame.json": "0b1d781001f5f74d56b11e0bcad590522539ff09",
+      "trim.json": "bdaac73009e66de6f1d01f559fd8e348300e328b",
+      "walkable.geojson": "755165e382b7a5354e48e5691adbef17d8868fc9"
+     },
+     "decorator": {
+      "drawing.svg": "63f82f390fe94da112685b97e4d0b872f53d57b2",
+      "edges.geojson": "e320528e86d9e63ebca25db97e69bf303dfc4448",
+      "features.geojson": "aea183fbef323cac8fc4000acd5edef41586b142",
+      "frame.json": "0b1d781001f5f74d56b11e0bcad590522539ff09",
+      "trim.json": "bdaac73009e66de6f1d01f559fd8e348300e328b",
+      "walkable.geojson": "755165e382b7a5354e48e5691adbef17d8868fc9"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-26",
+   "what": "loop 1 r0: open for the roles: 2 medium, 2 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-26",
+   "what": "loop 1 r1: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-26",
+   "what": "loop 1 completed: r1: no open medium+"
+  }
+ ]
+}

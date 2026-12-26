@@ -1,0 +1,13 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "halls", "why": "all halls and tunnels: one storey, nothing lies over other floor",
+   "target": [{"source": "main", "level": 0}],
+   "ops": [
+    {"op": "cut", "above": 3, "box": [140, 195, 230, 290], "why": "rock ceilings of the west hall and its tunnels"},
+    {"op": "cut", "above": 3, "box": [285, 190, 370, 226], "why": "rock ceilings of the north-east hall and the tunnels beside it"},
+    {"op": "cut", "above": 3, "box": [300, 226, 370, 245], "why": "rock ceilings of the small east chamber and the tunnel to exit z440"},
+    {"op": "cut", "h": -34.5, "box": [285, 226, 300, 231], "why": "ceiling of the south tunnel past exit z442, which climbs, so the cut goes up in steps"},
+    {"op": "cut", "h": -31.5, "box": [285, 231, 300, 237], "why": "the same tunnel, next step up"},
+    {"op": "cut", "h": -28.7, "box": [285, 237, 300, 243], "why": "the same tunnel, next step up"},
+    {"op": "cut", "h": -26, "box": [293, 243, 300, 252], "why": "the same tunnel, its bend"},
+    {"op": "cut", "h": -22.2, "box": [285, 243, 293, 252], "why": "the same tunnel, its upper end"}
+   ]}]}

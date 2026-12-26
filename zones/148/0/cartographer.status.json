@@ -1,0 +1,296 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-26",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "e320528e86d9e63ebca25db97e69bf303dfc4448",
+    "features.geojson": "aea183fbef323cac8fc4000acd5edef41586b142",
+    "frame.json": "0b1d781001f5f74d56b11e0bcad590522539ff09",
+    "trim.json": "bdaac73009e66de6f1d01f559fd8e348300e328b",
+    "walkable.geojson": "755165e382b7a5354e48e5691adbef17d8868fc9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-26",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "e320528e86d9e63ebca25db97e69bf303dfc4448",
+    "features.geojson": "aea183fbef323cac8fc4000acd5edef41586b142",
+    "frame.json": "0b1d781001f5f74d56b11e0bcad590522539ff09",
+    "trim.json": "bdaac73009e66de6f1d01f559fd8e348300e328b",
+    "walkable.geojson": "755165e382b7a5354e48e5691adbef17d8868fc9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-halves",
+   "text": "The map is two separate halves, west (exit z444) and east. In the east the pond cuts the north-east hall in two, so exits z442 and z440 are not joined on foot. That is how the game's data has it. Two ledges also cross the tunnels beside the hall (see ledges-one-way).",
+   "applies_to": {
+    "box": [
+     1176,
+     796,
+     1320,
+     936
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "pond",
+   "text": "The floor leaves out the brown pond, from the north wall to the south wall of the hall. Its bank has no line yet: water and pond edge are the decorator's. The bank runs along the two floor edges.",
+   "applies_to": {
+    "box": [
+     1194,
+     800,
+     1239,
+     866
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "bone-west",
+   "text": "The west half of the huge hollow bone that divides the west hall. The line is its outer side; the plain floor inside is the inside of the bone, which nobody reaches. It needs a bone as landmark to make sense. The gap at x 793 to 808 is the only way through.",
+   "applies_to": {
+    "box": [
+     751,
+     1045,
+     794,
+     1068
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "bone-east",
+   "text": "The east half of the same bone.",
+   "applies_to": {
+    "box": [
+     807,
+     1045,
+     850,
+     1068
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "dark-ground",
+   "text": "The dark patch with purple crystals and the loose bone splinters in the west hall are plain floor in the drawing. The small gap in the walkable data round the crystals near (781, 1097) is no pit and has no line.",
+   "applies_to": {
+    "box": [
+     768,
+     1024,
+     836,
+     1108
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "idol",
+   "text": "A carved idol on a round base stands here, on plain floor: a possible landmark.",
+   "applies_to": {
+    "box": [
+     1228,
+     920,
+     1244,
+     936
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "door-441",
+   "text": "The brief calls the floor behind door _441 a room. It is drawn as open cave floor with walls, as the game map does, since people walk through it to exit z440.",
+   "applies_to": {
+    "box": [
+     1219,
+     801,
+     1364,
+     948
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "way-ends",
+   "text": "The ways past the exits stop where the game map stops them: x 712 in the west, y 956 in the south, x 1364 in the east. The data goes on: three branches in the west, a bend in the south, a bend to (1446, 896) in the east. Those are left out on purpose. The markers zone_1, zone_from_3 and zone_to_2 lie past these ends.",
+   "applies_to": {
+    "box": [
+     600,
+     828,
+     1448,
+     1000
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "ways-solid",
+   "text": "The ways past the three exits are marked data-covered=no: the same cave roof lies over the whole map, and the game map draws their walls solid.",
+   "applies_to": {
+    "box": [
+     712,
+     856,
+     1364,
+     957
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "door-width",
+   "text": "Both door openings are 8 px between the lines. The game's box for the door is 10 px wide and reaches into the rock; the hole in the rock itself is about 6.5 px.",
+   "applies_to": {
+    "box": [
+     856,
+     880,
+     1256,
+     976
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "tone-lowest",
+   "text": "The lowest tone height is set to -52.5, so that the east half, about 17 yalms lower, has one even tone. With the default a tone border ran through the north-east hall.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "ledges-one-way",
+   "text": "Two ledges run across a whole tunnel, from wall to wall. ledge-t89063 at y 877: the hall is the higher side, the tunnel to exit z442 is 1.3 to 1.7 yalm lower. ledge-12 from (1242, 870) to (1251, 865): the tunnel to door _441 is the higher side, the hall is 1.3 yalm lower. The way is cut there only for people coming from the lower side. At the sides (x 1179 to 1180, and x 1249) the rise is split into two steps of 0.6 to 1.1 yalm within about 0.6 yalm, which may be why the walkable data runs on across both. It is steep rock all the way across, with no ramp, but whether nobody can climb it at the sides is not proven.",
+   "applies_to": {
+    "box": [
+     1176,
+     796,
+     1256,
+     900
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-26"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "e320528e86d9e63ebca25db97e69bf303dfc4448",
+    "features.geojson": "aea183fbef323cac8fc4000acd5edef41586b142",
+    "frame.json": "0b1d781001f5f74d56b11e0bcad590522539ff09",
+    "trim.json": "bdaac73009e66de6f1d01f559fd8e348300e328b",
+    "walkable.geojson": "755165e382b7a5354e48e5691adbef17d8868fc9"
+   },
+   "outputs": {
+    "drawing.svg": "f08faf2bfbe29af6595f6c9aff25c319e26b3d3e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "e320528e86d9e63ebca25db97e69bf303dfc4448",
+    "features.geojson": "aea183fbef323cac8fc4000acd5edef41586b142",
+    "frame.json": "0b1d781001f5f74d56b11e0bcad590522539ff09",
+    "trim.json": "bdaac73009e66de6f1d01f559fd8e348300e328b",
+    "walkable.geojson": "755165e382b7a5354e48e5691adbef17d8868fc9"
+   },
+   "outputs": {
+    "drawing.svg": "63f82f390fe94da112685b97e4d0b872f53d57b2"
+   }
+  }
+ ]
+}
