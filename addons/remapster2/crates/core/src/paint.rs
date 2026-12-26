@@ -43,15 +43,18 @@ pub struct Paint {
 /// Draws the part of a quad that is inside `clip`. The corners go around it, in the order of `Rect::corners`.
 pub fn quad(list: &mut DrawList, clip: Rect, corners: [[f32; 2]; 4], paint: Paint) {
     let part = paint.part.corners();
-    let points = std::array::from_fn(|n| Point { x: corners[n][0], y: corners[n][1], u: part[n][0], v: part[n][1] });
-    push(list, clip, points, (paint.tex, paint.mask), |p| (p.u, p.v, paint.color));
+    let points: [_; 4] =
+        std::array::from_fn(|n| Point { x: corners[n][0], y: corners[n][1], u: part[n][0], v: part[n][1] });
+    push(list, clip, &points, (paint.tex, paint.mask), |p| (p.u, p.v, paint.color));
 }
 
 /// The same in a plain colour, which is so strong at each corner, 0 to 1. The picture shows only the place where `paint.part` begins.
 pub fn shaded(list: &mut DrawList, clip: Rect, corners: [[f32; 2]; 4], strong: [f32; 4], paint: Paint) {
     // What a corner has of the texture says here how strong it is, so that a cut corner gets what is between.
-    let points = std::array::from_fn(|n| Point { x: corners[n][0], y: corners[n][1], u: strong[n], v: 0.0 });
+    let points: [_; 4] = std::array::from_fn(|n| Point { x: corners[n][0], y: corners[n][1], u: strong[n], v: 0.0 });
     let Rect { x, y, .. } = paint.part;
+    // A piece that comes to a point is one triangle and not two.
+    let points = if corners[0] == corners[3] { &points[..3] } else { &points };
     push(list, clip, points, (paint.tex, paint.mask), |p| (x, y, faint(paint.color, p.u)));
 }
 
@@ -59,17 +62,17 @@ pub fn shaded(list: &mut DrawList, clip: Rect, corners: [[f32; 2]; 4], strong: [
 fn push(
     list: &mut DrawList,
     clip: Rect,
-    points: [Point; 4],
+    points: &[Point],
     (tex, mask): (Tex, Option<Rect>),
     look: impl Fn(&Point) -> (f32, f32, Argb),
 ) {
     if !(clip.w > 0.0 && clip.h > 0.0) {
         return;
     }
-    // Each of the four sides adds at most one corner.
+    // Three or four corners, and each of the four sides adds at most one.
     let mut shape = [Point::default(); 8];
-    shape[..4].copy_from_slice(&points);
-    let mut n = 4;
+    let mut n = points.len();
+    shape[..n].copy_from_slice(points);
     let (right, bottom) = (clip.x + clip.w, clip.y + clip.h);
     n = cut(&mut shape, n, |p| p.x - clip.x);
     n = cut(&mut shape, n, |p| right - p.x);
