@@ -1,0 +1,93 @@
+{
+  "labels": [
+    {
+      "anchor": {
+        "map": [
+          1372,
+          928
+        ]
+      },
+      "arrow": {
+        "angle": 90,
+        "gap": 12,
+        "length": 52
+      },
+      "id": "exit.zone_line:z440",
+      "label": {
+        "align": "center",
+        "offset": [
+          -42,
+          102
+        ],
+        "text": "Beadeaux",
+        "valign": "middle",
+        "wrap": 320
+      },
+      "link": {
+        "zone": 147
+      },
+      "note": "exits.json: the exit label compose generates (rid:z440>z433, z442>z435); anchor moved to the end of the drawn road, one name for z440 and z442 (E-05)",
+      "style": "label.exit",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          768,
+          864
+        ]
+      },
+      "arrow": {
+        "angle": 180.0,
+        "gap": 60,
+        "length": 84
+      },
+      "id": "exit.zone_line:z444",
+      "label": {
+        "align": "right",
+        "offset": [
+          -164,
+          0
+        ],
+        "text": "Beadeaux",
+        "valign": "middle",
+        "wrap": 320
+      },
+      "link": {
+        "zone": 147
+      },
+      "note": "exits.json: the exit label compose generates (rid:z444>z437)",
+      "style": "label.exit",
+      "type": "exit"
+    },
+    {
+      "id": "exit.zone_line:z442",
+      "type": "exit",
+      "style": "label.exit",
+      "link": {
+        "zone": 147
+      },
+      "anchor": {
+        "map": [
+          1184,
+          956
+        ]
+      },
+      "arrow": {
+        "angle": 45,
+        "gap": 10,
+        "length": 56
+      },
+      "label": {
+        "text": "",
+        "offset": [
+          60,
+          60
+        ],
+        "align": "left"
+      },
+      "note": "exits: z442 to Beadeaux; arrow only, shares the name of exit.zone_line:z440 (E-05)"
+    }
+  ],
+  "units": "px"
+}

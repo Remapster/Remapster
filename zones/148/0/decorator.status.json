@@ -1,0 +1,120 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-26",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "f08faf2bfbe29af6595f6c9aff25c319e26b3d3e",
+    "edges.geojson": "e320528e86d9e63ebca25db97e69bf303dfc4448",
+    "features.geojson": "aea183fbef323cac8fc4000acd5edef41586b142",
+    "frame.json": "0b1d781001f5f74d56b11e0bcad590522539ff09",
+    "trim.json": "bdaac73009e66de6f1d01f559fd8e348300e328b",
+    "walkable.geojson": "755165e382b7a5354e48e5691adbef17d8868fc9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "bone-on-walls",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     744,
+     1044,
+     856,
+     1068
+    ]
+   },
+   "text": "The two halves of the bone are paper-filled landmarks laid on wall-5 and wall-6. Their outer ends stick 6 px out past the hall's wall, as in the texture. decor-check lists their fill on four walls: that is meant. Please keep these walls where they are, or tell the decorator.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "shared-exit-name",
+   "applies_to": {
+    "box": [
+     1176,
+     890,
+     1420,
+     1060
+    ]
+   },
+   "text": "Exits z440 and z442 both lead to Beadeaux and lie 133 px apart, so they share one name (E-05). A label holds one arrow only, so exit.zone_line:z442 is an entry with an empty text that draws the second arrow. `svgq.py labels` says the two overlap: that is the empty text's box. The anchors of both stand at the ends of the drawn roads.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "dark-ground-left-out",
+   "applies_to": {
+    "box": [
+     768,
+     1024,
+     836,
+     1108
+    ]
+   },
+   "text": "The black patch on the floor of the west hall is not drawn: it is walkable, no water, and the game map does not show it. The crystal at (782, 1102) marks the hole in the walkable data there.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "no-place-names",
+   "applies_to": {
+    "box": [
+     600,
+     780,
+     1450,
+     1140
+    ]
+   },
+   "text": "The game map prints no name but its title, so the exits are the only labels. It does not show the pond, bone or idol either: they come from the texture and the 3D view.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-26"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "f08faf2bfbe29af6595f6c9aff25c319e26b3d3e",
+    "edges.geojson": "e320528e86d9e63ebca25db97e69bf303dfc4448",
+    "features.geojson": "aea183fbef323cac8fc4000acd5edef41586b142",
+    "frame.json": "0b1d781001f5f74d56b11e0bcad590522539ff09",
+    "trim.json": "bdaac73009e66de6f1d01f559fd8e348300e328b",
+    "walkable.geojson": "755165e382b7a5354e48e5691adbef17d8868fc9"
+   },
+   "outputs": {
+    "decor.svg": "40ee01af3f7f6c6ec3ab45d901f1eb6a85cab305",
+    "labels.json": "a211e27260e880ed8dcd8fc2021abdcbf8b1cbe5"
+   }
+  }
+ ]
+}
