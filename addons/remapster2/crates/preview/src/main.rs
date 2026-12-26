@@ -2,8 +2,10 @@
 use rm_core::{
     Core,
     draw::{DrawList, Pixels},
+    packets::{Found, Order, Packet},
     places::Widget,
     read::find,
+    scan::Heard,
     state::{Action, Crowd, Group, Kind, Layer, Name, Snapshot, Someone, Time, ViewKind, Weather, World},
     work::{Done, MapId, Wanted},
 };
@@ -32,6 +34,10 @@ const USAGE: &str = "rm-preview PACK ZONE-MAP EAST NORTH HEADING ZOOM WIDTHxHEIG
   --details        and then shows the details of that marker
   --crowd COUNT    made-up characters around the player; the first four are the party, and the eighth is the target
   --watch NAME     watches a name; those of the crowd are Name0, Name1 and so on
+  --scan AGE       a widescan so many seconds ago, from where the player stands, with made-up results: 1 to 60, all monsters
+                   but every fourth
+  --track INDEX    and one of those is tracked
+  --moved X,Y      the player has walked so many yalms to the east and north since the scan
   --layer NAME     switches a layer on or off, in both views";
 
 /// What the game would show behind the map.
@@ -59,6 +65,7 @@ fn run() -> Result<(), String> {
     let mut last = Vec::new();
     let (mut arguments, mut then, mut mouse, mut count) = (Vec::new(), Vec::new(), None, 0);
     let (mut data, mut time, mut weather) = (Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data"), None, None);
+    let (mut scan, mut track, mut moved) = (None, None, [0.0; 2]);
     let mut all = std::env::args().skip(1);
     while let Some(argument) = all.next() {
         match argument.as_str() {
@@ -85,6 +92,9 @@ fn run() -> Result<(), String> {
             "--details" => last.push(Action::Details),
             "--crowd" => count = all.next().ok_or(USAGE)?.parse().map_err(|_| USAGE)?,
             "--watch" => then.push(Action::Watch(Name::new(&all.next().ok_or(USAGE)?), true)),
+            "--scan" => scan = Some(all.next().ok_or(USAGE)?.parse::<f64>().map_err(|_| USAGE)?),
+            "--track" => track = Some(all.next().ok_or(USAGE)?.parse().map_err(|_| USAGE)?),
+            "--moved" => moved = place(&all.next().ok_or(USAGE)?)?,
             "--layer" => {
                 let layer = Layer::from_name(&all.next().ok_or(USAGE)?).ok_or(USAGE)?;
                 then.extend([ViewKind::Minimap, ViewKind::Full].map(|view| Action::ToggleLayer(view, layer)));
@@ -110,6 +120,7 @@ fn run() -> Result<(), String> {
         target: Some(7),
         time,
         weather,
+        can_scan: true,
         ..Default::default()
     };
 
@@ -126,11 +137,11 @@ fn run() -> Result<(), String> {
     let mut nothing = Pixels::default();
     // One action after the other, each when the last one shows. In the end until the zoom has settled and nothing is left to do;
     // the frames are 1/30 s apart.
-    let (mut quiet, mut then) = (0, then.into_iter());
+    let (mut quiet, mut then, mut clock) = (0, then.into_iter(), 0.0);
     while quiet < 60 {
         now.number += 1;
         core.crowd(&Crowd { number: now.number, zone: now.zone, who: who.clone() });
-        core.frame(now.number as f64 / 30.0, screen, &now, &mut list);
+        core.frame(now.number as f64 / 30.0 + clock, screen, &now, &mut list);
         painter.paint(&list, &mut nothing)?;
         list.uploads.clear();
         core.says().into_iter().for_each(|line| eprintln!("{line}"));
@@ -147,11 +158,35 @@ fn run() -> Result<(), String> {
         {
             core.act(action);
             quiet = 0;
+        } else if quiet > 1
+            && let Some(age) = scan.take()
+        {
+            for packet in packets(track) {
+                core.hear(&Heard { packet, zone: now.zone, at: now.at, jobs: Default::default() });
+            }
+            core.name(|index| {
+                Some(Name::new(["Goblin Digger", "Leaping Lizzy", "Orcish Fodder"][usize::from(index % 3)]))
+            });
+            clock = age;
+            (now.at.east, now.at.north) = (now.at.east + moved[0], now.at.north + moved[1]);
+            quiet = 0;
         }
     }
     let mut picture = Pixels { w: screen[0], h: screen[1], data: BACKGROUND.repeat((screen[0] * screen[1]) as usize) };
     painter.paint(&list, &mut picture)?;
     write_png(&picture, Path::new(out))
+}
+
+/// A widescan with its results, as the game would tell of it.
+fn packets(track: Option<u16>) -> impl Iterator<Item = Packet> {
+    let one = |i: u16| {
+        let (angle, far) = (f32::from(i) * 2.4, 12.0 + f32::from(i * 11 % 53));
+        let kind = if i.is_multiple_of(4) { Kind::Npc } else { Kind::Monster };
+        let away = [far * angle.sin(), far * angle.cos()].map(f32::round);
+        Packet::Found(Found { index: i, level: 10 + i as u8 % 9, kind, away, ..Default::default() })
+    };
+    let begins = [Packet::Sent(Order::Scan), Packet::List(true)].into_iter();
+    begins.chain((1..=60).map(one)).chain(track.map(|index| Packet::Sent(Order::Track(index))))
 }
 
 /// Within 50 yalms of the player, on their map.

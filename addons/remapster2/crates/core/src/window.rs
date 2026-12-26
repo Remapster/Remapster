@@ -7,6 +7,7 @@ use crate::{
     paper::darkens,
     places::Places,
     ruler,
+    scan::{REST, Ready},
     sheet::{Icon, Pictures, Sheet, faint},
     skin::{self, Skin, Tint, Word},
     state::{Action, Cell, Hold, Layer, Layers, ViewKind},
@@ -14,6 +15,7 @@ use crate::{
     view::View,
     work::MapId,
 };
+use std::f32::consts::TAU;
 
 /// The map's part needs this width, on a screen 1080 high, besides what the controls on it take. Every screen that the game knows
 /// gives it more.
@@ -32,7 +34,8 @@ pub struct Window {
     pub map: Rect,
     /// The zoom's line: the knob's middle goes from one end to the other.
     track: Rect,
-    /// What lies on the map: under the button back to the player, and under the zoom.
+    /// What lies on the map: under the button for a widescan if there is room for it, under the one back to the player, and under the zoom.
+    scan: Rect,
     disc: Rect,
     bar: Rect,
     gold: Argb,
@@ -62,6 +65,7 @@ pub struct Content<'a> {
     pub mouse: Option<[f32; 2]>,
     /// The layers that it shows.
     pub layers: Layers,
+    pub scan: Ready,
 }
 
 impl Window {
@@ -84,32 +88,35 @@ impl Window {
         let end = sizes.bar / 2.0 + sizes.beside;
         let bar = [px(sizes.track + 2.0 * end), px(sizes.bar)];
         let mut ruler = ruler::Style::new(places, skin, scale);
+        let controls = |discs: f32| bar[0] + discs * (gap + disc);
         // Beside the strips, where those are at the window's edge.
         let mut free = inside(map, ruler.widths.map(|w| w + inset));
-        if free.w < bar[0] + gap + disc || free.h < disc.max(bar[1]) {
+        if free.w < controls(2.0) || free.h < disc.max(bar[1]) {
             // The zoom matters more.
             ruler.widths = [0.0; 4];
             free = inside(map, [inset; 4]);
         }
-        if free.w < bar[0] + gap + disc || map.w < LEAST * scale || map.h < LEAST_HIGH || free.h < disc.max(bar[1]) {
+        if free.w < controls(1.0) || map.w < LEAST * scale || map.h < LEAST_HIGH || free.h < disc.max(bar[1]) {
             return None;
         }
-        // The bar is nearer to the side, and the disc beside it.
-        let (bar_x, disc_x) = if full.controls.x > 0 {
+        // The bar is nearest to the side, and the discs beside it.
+        let (bar_x, disc_x, scan_x) = if full.controls.x > 0 {
             let x = free.x + free.w - bar[0];
-            (x, x - gap - disc)
+            (x, x - gap - disc, x - 2.0 * (gap + disc))
         } else {
-            (free.x, free.x + bar[0] + gap)
+            (free.x, free.x + bar[0] + gap, free.x + controls(1.0) + gap)
         };
         let half = (disc / 2.0).round();
         let middle = if full.controls.y > 0 { free.y + free.h - half } else { free.y + disc - half };
+        let round = Rect { x: 0.0, y: middle + half - disc, w: disc, h: disc };
         let bar = Rect { x: bar_x, y: middle - (bar[1] / 2.0).round(), w: bar[0], h: bar[1] };
         Some(Self {
             scale,
             all,
             map,
             track: Rect { x: bar.x + px(end), y: middle, w: bar.w - 2.0 * px(end), h: 0.0 },
-            disc: Rect { x: disc_x, y: middle + half - disc, w: disc, h: disc },
+            scan: if free.w < controls(2.0) { Rect::default() } else { Rect { x: scan_x, ..round } },
+            disc: Rect { x: disc_x, ..round },
             bar,
             gold: skin.colour(Tint::Gold).premultiplied(),
             paper: skin.colour(Tint::Paper).premultiplied(),
@@ -228,7 +235,7 @@ impl Window {
         exits.retain_mut(|exit| {
             let whole = rect(exit.area);
             let mut seen = whole.and(self.map);
-            for over in [top, bottom, left, right, self.disc, self.bar] {
+            for over in [top, bottom, left, right, self.scan, self.disc, self.bar] {
                 seen = without(seen, over);
             }
             if seen != whole {
@@ -247,7 +254,7 @@ impl Window {
 
     /// Whether nothing of the window lies over the map here.
     pub fn open_map(&self, at: [f32; 2], view: &View) -> bool {
-        let over = self.ruler.over(self.map, view).strips().into_iter().chain([self.disc, self.bar]);
+        let over = self.ruler.over(self.map, view).strips().into_iter().chain([self.scan, self.disc, self.bar]);
         area(self.map).has(at) && !over.into_iter().any(|r| r.w > 0.0 && r.h > 0.0 && area(r).has(at))
     }
 
@@ -298,6 +305,7 @@ impl Window {
             self.floors(&mut c, zone, floors, content);
         }
         self.controls(&mut c, full);
+        self.scan(&mut c, content);
 
         let note = |p: &mut Pictures, y: f32, share: f32| {
             let half = [p.width(Word::NoMap) / 2.0 + 18.0 * s, 20.0 * s].map(f32::round);
@@ -393,6 +401,27 @@ impl Window {
         c.p.icon(Icon::Knob, knob, 0.0, WHITE);
     }
 
+    /// The button for a widescan. While it rests, a line that gets shorter goes around it, with the seconds inside.
+    fn scan(&self, c: &mut Controls, content: &Content) {
+        if self.scan.w <= 0.0 {
+            return;
+        }
+        let (s, middle) = (self.scale, self.scan.middle().map(f32::round));
+        c.p.stretch(Icon::Disc, self.scan, false, WHITE);
+        let Ready::Rests(left) = content.scan else {
+            let word = if content.scan == Ready::Yes { Word::Scan } else { Word::NoScan };
+            let does = (content.scan == Ready::Yes).then_some(Action::Scan);
+            if does.is_none() {
+                c.name(middle, word);
+            }
+            return c.tool(Icon::Scan, middle, does, false, word);
+        };
+        let share = left / REST as f32;
+        c.p.arc(middle, self.scan.w / 2.0 - 5.0 * s, 2.5 * s, [TAU * (1.0 - share), TAU], self.gold, None);
+        c.p.number(left.ceil() as u8, middle, self.numbers);
+        c.name(middle, Word::Scan);
+    }
+
     /// Beside the button under the mouse, last of all, so that it lies on everything.
     fn tip(&self, c: &mut Controls) {
         let Some((word, button)) = c.tip else { return };
@@ -436,6 +465,15 @@ struct Controls<'a> {
 }
 
 impl Controls<'_> {
+    /// Says what this one is called while the mouse is on it, though it does nothing now.
+    fn name(&mut self, middle: [f32; 2], name: Word) {
+        let area = Area { middle, half: [self.tool / 2.0; 2], round: false };
+        if self.over(area) {
+            self.tip = Some((name, middle));
+        }
+        self.hits.buttons.push(Button { does: Action::Nothing, area });
+    }
+
     fn over(&self, area: Area) -> bool {
         self.mouse.is_some_and(|m| area.has(m))
     }
@@ -446,7 +484,7 @@ impl Controls<'_> {
         let area = Area { middle, half: [self.tool / 2.0; 2], round: false };
         let over = does.is_some() && self.over(area);
         if on || over {
-            let around = if icon == Icon::Centre { Icon::Ring } else { Icon::Chosen };
+            let around = if matches!(icon, Icon::Centre | Icon::Scan) { Icon::Ring } else { Icon::Chosen };
             self.p.icon(around, middle, 0.0, faint(WHITE, if on { 1.0 } else { self.sizes.hover }));
         }
         let off = matches!(does, Some(Action::ToggleLayer(..))) && !on;
@@ -503,10 +541,12 @@ mod tests {
         for screen in [[1920, 1080], [640, 480], [1024, 768], [3440, 1440], [5120, 1440], [3840, 2160], [1080, 1920]] {
             let w = window(screen).unwrap();
             let screen = Rect { x: 0.0, y: 0.0, w: screen[0] as f32, h: screen[1] as f32 };
-            for (part, around) in [(w.all, screen), (w.map, w.all), (w.disc, w.map), (w.bar, w.map), (w.track, w.bar)] {
+            for (part, around) in
+                [(w.all, screen), (w.map, w.all), (w.scan, w.map), (w.disc, w.map), (w.bar, w.map), (w.track, w.bar)]
+            {
                 assert!(part.w > 0.0 && part.and(around) == part, "{part:?} in {around:?}");
             }
-            assert!(w.disc.x + w.disc.w < w.bar.x && w.title().1.w > 100.0 * w.scale);
+            assert!(w.scan.x + w.scan.w < w.disc.x && w.disc.x + w.disc.w < w.bar.x && w.title().1.w > 100.0 * w.scale);
         }
         for none in [[0, 0], [1080, 0], [16384, 1], [100, 100], [500, 1080], [u32::MAX, 1080]] {
             assert!(window(none).is_none(), "{none:?}");
@@ -532,11 +572,12 @@ mod tests {
             places.full.controls = crate::places::Edge { x: controls[0], y: controls[1] };
             let w = Window::new(&places, &Skin::paper(), [1920, 1080]).unwrap();
             assert_eq!([w.map.w, w.map.h], [usual.map.w, usual.map.h]);
-            for (part, around) in [(w.map, w.all), (w.disc, w.map), (w.bar, w.map), (w.track, w.bar)] {
+            for (part, around) in [(w.map, w.all), (w.scan, w.map), (w.disc, w.map), (w.bar, w.map), (w.track, w.bar)] {
                 assert!(part.w > 0.0 && part.and(around) == part, "{part:?} in {around:?}");
             }
-            let both = w.disc.and(w.bar);
-            assert!(both.w * both.h == 0.0);
+            for both in [w.disc.and(w.bar), w.scan.and(w.disc), w.scan.and(w.bar)] {
+                assert!(both.w * both.h == 0.0);
+            }
             let ([x, y], clip) = w.title();
             assert!(clip.and(w.map).h == 0.0 && y > clip.y && y < clip.y + clip.h && x < 300.0);
             let map = w.map;

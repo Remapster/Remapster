@@ -63,6 +63,12 @@ struct State {
     bool menu_open = false, typing = false;
 };
 static State state;
+// A packet as the launcher got it from the DLL for the server, or as it gives one. `bytes` keeps what follows it.
+using Bytes = std::vector<BYTE>;
+static std::vector<std::pair<int, Bytes>> outbox;
+struct Jobs { int main = 11, main_level = 40, sub = 9, sub_level = 20; };
+static Jobs jobs;
+static int jobs_asked = 0;
 
 static bool button = false;
 // The left button itself, whoever hears of it.
@@ -100,6 +106,8 @@ struct Launcher {
         if (kind == 1 || kind == 2 || kind == 3) real_button(kind != 2);
         return mouse_event(kind, x, y, delta);
     }
+    // The game gets or sends a packet. True: the DLL wants to keep or change it.
+    virtual bool packet(bool sent, int id, Bytes data, bool blocked = false) = 0;
     virtual HRESULT reset(D3DPRESENT_PARAMETERS* pp) = 0;
     template <class F> F get(const char* name) {
         auto f = (F)GetProcAddress(dll, name);
@@ -165,9 +173,18 @@ struct Windower : Launcher {
         const State& s = state;
         call("state", {truth(s.visible), number(s.zone), number(s.map), number(s.east), number(s.north), number(-s.height), number(s.facing), truth(s.menu_open),
                        text("Tester"), number(754), number(6), number(71), number(4), number(7)});
+        for (Value v = call("sends"); v.kind == Value::Text; v = call("sends")) outbox.push_back({v.text[0] & 0xFF, Bytes(v.text, v.text + v.length)});
         for (Value v = call("line"); v.kind == Value::Text; v = call("line")) chat.push_back(v.text);
     }
     void command(const char* s) override { call("command", {text(s)}); }
+    bool packet(bool sent, int id, Bytes data, bool) override {
+        Value bytes;
+        bytes.kind = Value::Text, bytes.length = data.size();
+        memcpy(bytes.text, data.data(), data.size());
+        std::vector<Value> all = {truth(sent), number(id), bytes};
+        if (sent && id == 0xF4) ++jobs_asked, all.insert(all.end(), {number(jobs.main), number(jobs.main_level), number(jobs.sub), number(jobs.sub_level)});
+        return call("packet", all).kind != Value::Nil;
+    }
     bool mouse_event(int kind, float x, float y, int delta) override {
         RECT r; // the Lua file makes pixels of the window from Windower's units
         GetClientRect(window, &r);
@@ -211,7 +228,7 @@ struct Object {
 };
 
 struct Ashita_ : Launcher {
-    Object core, properties, chats, input, mice, keyboard, pads, xpads, memory, entity, party, player, target;
+    Object core, properties, chats, input, mice, keyboard, pads, xpads, memory, entity, party, player, target, packets;
     IPlugin* plugin = nullptr;
     mousecallback_f callback = nullptr;
     keyboardcallback_f key_message = nullptr;
@@ -230,6 +247,12 @@ struct Ashita_ : Launcher {
         core.set(&IAshitaCore::GetChatManager, []() { return &self->chats; });
         core.set(&IAshitaCore::GetInputManager, []() { return &self->input; });
         core.set(&IAshitaCore::GetMemoryManager, []() { return &self->memory; });
+        core.set(&IAshitaCore::GetPacketManager, []() { return &self->packets; });
+        packets.set(&IPacketManager::AddOutgoingPacket, [](uint16_t id, uint32_t size, uint8_t* data) { outbox.push_back({id, Bytes(data, data + size)}); });
+        player.set(&IPlayer::GetMainJob, []() { return ++jobs_asked, uint8_t(jobs.main); });
+        player.set(&IPlayer::GetMainJobLevel, []() { return uint8_t(jobs.main_level); });
+        player.set(&IPlayer::GetSubJob, []() { return uint8_t(jobs.sub); });
+        player.set(&IPlayer::GetSubJobLevel, []() { return uint8_t(jobs.sub_level); });
         properties.set(&IProperties::GetFinalFantasyHwnd, []() { return window; });
         chats.set(&IChatManager::Write, [](int32_t, bool, const char* s) { self->chat.push_back(s); });
         input.set(&IInputManager::GetMouse, []() { return &self->mice; });
@@ -269,7 +292,7 @@ struct Ashita_ : Launcher {
         CHECK(get<double(__stdcall*)()>("expGetInterfaceVersion")() == ASHITA_INTERFACE_VERSION, "interface version");
         plugin = get<IPlugin*(__stdcall*)(const char*)>("expCreatePlugin")("");
         if (!plugin) return;
-        const auto flags = uint32_t(Ashita::PluginFlags::UseCommands | Ashita::PluginFlags::UseDirect3D);
+        const auto flags = uint32_t(Ashita::PluginFlags::UseCommands | Ashita::PluginFlags::UsePackets | Ashita::PluginFlags::UseDirect3D);
         CHECK(!strcmp(plugin->GetName(), "remapster2") && plugin->GetVersion() == 0.2 && plugin->GetFlags() == flags &&
                   plugin->GetInterfaceVersion() == ASHITA_INTERFACE_VERSION && plugin->GetPriority() == 0,
               "the plugin's table fits Ashita.h");
@@ -283,6 +306,14 @@ struct Ashita_ : Launcher {
         CHECK(!callback && !key_message && !key_state && !key_changes && !pad && !xpad, "no callback is left after the unload");
         get<void(__stdcall*)(void*)>("expDestroyPlugin")(p);
         FreeLibrary(dll);
+    }
+    bool packet(bool sent, int id, Bytes data, bool blocked) override {
+        const Bytes before = data;
+        Bytes modified = data;
+        const auto size = uint32_t(data.size());
+        const bool kept = sent ? plugin->HandleOutgoingPacket(uint16_t(id), size, data.data(), modified.data(), size, data.data(), false, blocked)
+                               : plugin->HandleIncomingPacket(uint16_t(id), size, data.data(), modified.data(), size, data.data(), false, blocked);
+        return kept || data != before || modified != before;
     }
     void frame() override {} // its callbacks come from the device below
     void command(const char* s) override {
@@ -592,6 +623,10 @@ static void(__stdcall* action)(char*);
 struct Row { int index, kind, group, map; float east, north, height; char name[24]; };
 struct List { UINT number, zone, count; };
 static void(__stdcall* get_crowd)(Row*, List*);
+static UINT(__stdcall* get_heard)(char*);
+static float(__stdcall* scanned)();
+static void(__stdcall* get_names)(char (*)[24]);
+static void(__stdcall* order)(UINT, UINT);
 static void load() {
     launcher->load();
     ask_panic = launcher->get<decltype(ask_panic)>("standin_panic");
@@ -604,6 +639,10 @@ static void load() {
     get_me = launcher->get<decltype(get_me)>("standin_me");
     action = launcher->get<decltype(action)>("standin_action");
     get_crowd = launcher->get<decltype(get_crowd)>("standin_crowd");
+    get_heard = launcher->get<decltype(get_heard)>("standin_heard");
+    scanned = launcher->get<decltype(scanned)>("standin_scanned");
+    get_names = launcher->get<decltype(get_names)>("standin_names");
+    order = launcher->get<decltype(order)>("standin_order");
 }
 
 static void test_picture() {
@@ -649,7 +688,7 @@ static void test_state() {
     state = {true, 111, 7, 1.5f, -2.5f, 8.25f, 0.25f};
     const float* asked = set_map(7)->asked;
     frame(), frame();
-    float s[15];
+    float s[16];
     snapshot(s);
     CHECK(s[0] == 1 && s[1] == 111 && s[2] == 7 && s[3] == 1.5f && s[4] == -2.5f && s[5] == 8.25f && fabsf(s[6] - 0.25f - 1.5707964f) < 1e-5f,
           "zone %g, map %g, east %g, north %g, height %g, heading %g", s[1], s[2], s[3], s[4], s[5], s[6]);
@@ -882,7 +921,7 @@ static void test_people() {
 }
 
 static int target_seen() {
-    float s[15];
+    float s[16];
     frame(), frame();
     snapshot(s);
     return int(s[10]);
@@ -943,6 +982,140 @@ static void test_a_full_town() {
     launcher->chat.clear();
     clear_people();
     frame();
+}
+
+// ---- Widescan ----
+
+// The core has heard so many packets since the last look, and the last one was this.
+static UINT heard_before = 0;
+static bool heard(UINT count, const char* want) {
+    char text[300];
+    frame(), frame();
+    const UINT now = get_heard(text), new_ones = now - heard_before;
+    heard_before = now;
+    const bool ok = new_ones == count && (!count || strstr(text, want));
+    if (!ok) printf("      %u packets, the last: %s\n", new_ones, text);
+    return ok;
+}
+static bool can_scan() {
+    float s[16];
+    frame(), frame();
+    snapshot(s);
+    return s[15] == 1;
+}
+
+static void test_packets() {
+    const Bytes scan = {0xF4, 4, 7, 0, 1, 0, 0, 0}, track = {0xF5, 4, 7, 0, 0x4A, 1, 0, 0}, stop = {0xF6, 4, 7, 0, 0, 0, 0, 0};
+    const Bytes begins = {0xF6, 4, 7, 0, 1, 0, 0, 0};
+    Bytes found(28), position(24);
+    found[0] = 0xF4, found[1] = 0x0E, found[4] = 0x4A, found[5] = 1, found[6] = 15, found[7] = 2, found[8] = 21, found[10] = 0xD8, found[11] = 0xFF;
+    position[0] = 0xF5, position[1] = 0x0C, position[16] = 15, position[18] = 9, position[20] = 1;
+    const float where[3] = {1.5f, -2.0f, 3.5f};
+    memcpy(&position[4], where, sizeof where);
+
+    outbox.clear();
+    for (int i = 0; i < 50; ++i) frame();
+    heard(0, ""), heard_before = get_heard(std::vector<char>(300).data());
+    CHECK(outbox.empty(), "nothing goes to the server by itself");
+    state.east = 5, state.north = -6, state.height = 7;
+    frame();
+    jobs_asked = 0;
+    bool untouched = !launcher->packet(true, 0xF4, scan);
+    CHECK(heard(1, "Sent(Scan)") && jobs_asked == 1, "a scan is heard, and the jobs are asked for once");
+    char text[300];
+    get_heard(text);
+    CHECK(strstr(text, "zone: 245") && strstr(text, "east: 5.0") && strstr(text, "north: -6.0") && strstr(text, "height: 7.0") &&
+              strstr(text, "[Job { number: 11, level: 40 }, Job { number: 9, level: 20 }]"), "with the place and the jobs of that moment: %s", text);
+    untouched &= !launcher->packet(true, 0xF5, track);
+    CHECK(heard(1, "Sent(Track(330))"), "tracking is heard");
+    untouched &= !launcher->packet(true, 0xF6, stop);
+    CHECK(heard(1, "Sent(Stop)"), "its end is heard");
+    untouched &= !launcher->packet(false, 0xF6, begins);
+    CHECK(heard(1, "List(true)"), "a list begins");
+    untouched &= !launcher->packet(false, 0xF4, found);
+    CHECK(heard(1, "index: 330, level: 15, kind: Monster, away: [21.0, -40.0]"), "a result");
+    untouched &= !launcher->packet(false, 0xF5, position);
+    CHECK(heard(1, "At { index: 9, at: World { east: 1.5, north: 3.5, height: 2.0 } }"), "a position");
+    untouched &= !launcher->packet(false, 0x0A, Bytes(256)) && !launcher->packet(false, 0x0B, Bytes(28));
+    CHECK(heard(2, "Zone") && jobs_asked == 1, "a zone begins and ends, and nobody asked for the jobs again");
+
+    for (auto& whole : {found, position, begins}) for (size_t n = 0; n < whole.size(); ++n)
+        untouched &= !launcher->packet(false, whole[0], Bytes(whole.begin(), whole.begin() + n));
+    for (auto& whole : {scan, track, stop}) for (size_t n = 0; n < whole.size(); ++n)
+        untouched &= !launcher->packet(true, whole[0], Bytes(whole.begin(), whole.begin() + n));
+    untouched &= !launcher->packet(false, 0x0D, Bytes(100, 0xFF)) && !launcher->packet(true, 0x15, Bytes(32));
+    CHECK(heard(0, ""), "short ones and others are not");
+    Bytes longer = found;
+    longer.resize(1000, 0xFF);
+    untouched &= !launcher->packet(false, 0xF4, longer);
+    CHECK(heard(1, "index: 330") && untouched, "a long one is, and no packet was changed or kept");
+    if (auto* a = Ashita_::self) {
+        CHECK(!a->packet(true, 0xF4, scan, true) && heard(0, ""), "one that somebody else keeps never got to the server");
+        CHECK(!a->plugin->HandleIncomingPacket(0xF4, 28, nullptr, nullptr, 0, nullptr, false, false) && heard(0, ""), "one without bytes");
+    }
+    // More than there is room for between two frames.
+    for (int i = 0; i < 700; ++i) launcher->packet(false, 0xF4, found);
+    frame(), frame(), frame(), frame();
+    CHECK(heard(700, "index: 330"), "700 between two frames all arrive");
+
+    order(1, 0), order(2, 330), order(3, 0);
+    frame(), frame();
+    const Bytes want[3] = {{0xF4, 4, 0, 0, 1, 0, 0, 0}, {0xF5, 4, 0, 0, 0x4A, 1, 0, 0}, {0xF6, 4, 0, 0, 0, 0, 0, 0}};
+    bool right = outbox.size() == 3;
+    for (int i = 0; right && i < 3; ++i) right &= outbox[i].first == 0xF4 + i && outbox[i].second == want[i];
+    CHECK(right, "what the core wants to send goes out, in order: %zu", outbox.size());
+    for (int i = 0; i < 20; ++i) frame();
+    CHECK(outbox.size() == 3, "once");
+    state.visible = false;
+    frame(), order(1, 0);
+    for (int i = 0; i < 5; ++i) frame();
+    state.visible = true;
+    for (int i = 0; i < 5; ++i) frame();
+    CHECK(outbox.size() == 3, "nothing goes out in a cutscene, nor later");
+    outbox.clear();
+
+    add_people();
+    next_list();
+    char names[3][24];
+    get_names(names);
+    CHECK(!strcmp(names[0], "Goblin Bounty Hunter") && !strcmp(names[1], "too far") && !strcmp(names[2], "Somebody far away"),
+          "the names of all in the zone are known, also of those without a character: %s, %s, %s", names[0], names[1], names[2]);
+    void** zone_names = in_game<void**>("name_list");
+    void* const kept = *zone_names;
+    *zone_names = nullptr;
+    next_list(), get_names(names);
+    CHECK(!strcmp(names[0], "Goblin Bounty Hunter") && !names[2][0], "without that list, only those with a character");
+    *zone_names = kept;
+    // Where the game allows a widescan.
+    CHECK(can_scan(), "zone 245, map 1: a widescan is allowed");
+    static BYTE large[0x600];
+    characters[ME].ActorPointer = (uintptr_t)large;
+    large[0x5E2] = 1;
+    CHECK(!can_scan(), "not on something that moves");
+    large[0x5E2] = 0;
+    CHECK(can_scan(), "and then again");
+    auto set_mog_house = in_game<void (*)(bool)>("set_mog_house");
+    set_mog_house(true);
+    CHECK(!can_scan(), "not in a Mog House");
+    set_mog_house(false);
+    set_map(9), state.map = 9;
+    CHECK(can_scan(), "a map that is not in the list, but the zone has a first one");
+    set_map(1), state.map = 1, state.zone = 100;
+    CHECK(!can_scan(), "one without that");
+    set_map(3), state.map = 3;
+    CHECK(can_scan(), "one that is in the list");
+    state.zone = 102, state.map = 1, set_map(1);
+    CHECK(!can_scan(), "nothing behind the end of the list counts");
+    state = {}, state.facing = -3.14159265f / 2;
+    clear_people();
+    CHECK(!can_scan(), "nor while the player is not in the world");
+
+    launcher->packet(true, 0xF4, scan);
+    launcher->unload(), load();
+    CHECK(map_comes() && scanned() >= 0 && scanned() < 5, "the next start knows of the last scan: %.2f s", scanned());
+    launcher->command("rotate");
+    frame();
+    launcher->chat.clear();
 }
 
 static void hold(Key k, bool down) {
@@ -1111,7 +1284,7 @@ static void test_pads(Ashita_& a) {
 // Everything is where it belongs, in the first frame already: the full map over the interface but under a menu, the minimap under
 // both or, on `top`, over both.
 static bool layered(bool top) {
-    float s[15];
+    float s[16];
     const bool one = whole_frames(1);
     snapshot(s);
     const bool under = at(450, 450) != WORLD ? s[7] == 1 : !top;
@@ -1130,7 +1303,7 @@ static void test_full_map() {
     launcher->command("full");
     CHECK(whole_frames(3) && soon(full_there) && whole_frames(1) && !menu_over_map(), "the full map lies over the interface");
     state.menu_open = true;
-    float s[15];
+    float s[16];
     CHECK(whole_frames(4) && !full_there() && menu_over_map() && (snapshot(s), s[7] == 1), "it leaves for a menu");
     state.menu_open = false;
     CHECK(whole_frames(4) && full_there() && !menu_over_map() && (snapshot(s), s[7] == 0), "and comes back after it");
@@ -1307,8 +1480,8 @@ static void test_event() {
 }
 
 // In the order of `Entry` in guard.rs.
-enum Entry { Load, Start, Stop, Update, Mouse, Keys, Pad, Command, Chat, SetTarget, Draw, EndScene, Present, Reset, Tiles };
-static const char* NAMES[] = {"Load", "Start", "Stop", "State", "Mouse", "Keys", "Pad", "Command", "Chat", "SetRenderTarget", "Draw", "EndScene", "Present", "Reset", "Tiles"};
+enum Entry { Load, Start, Stop, Update, Mouse, Keys, Pad, Command, Chat, SetTarget, Draw, EndScene, Present, Reset, Tiles, Packets };
+static const char* NAMES[] = {"Load", "Start", "Stop", "State", "Mouse", "Keys", "Pad", "Command", "Chat", "SetRenderTarget", "Draw", "EndScene", "Present", "Reset", "Tiles", "Packets"};
 
 static void test_panic(Entry entry, UINT kind) {
     launcher->chat.clear();
@@ -1322,6 +1495,7 @@ static void test_panic(Entry entry, UINT kind) {
     }
     if (entry == Pad) Ashita_::self->xinput(5, 1), Ashita_::self->xinput(5, 0);
     if (entry == Command) launcher->command("in");
+    if (entry == Packets) launcher->packet(false, 0x0B, Bytes(28));
     if (entry == Reset) hr = reset(kind == 1 ? 1024 : 800, kind == 1 ? 768 : 600);
     if (entry == EndScene) interface_there = false;
     if (entry == Load || entry == Start || entry == Stop) {
@@ -1419,12 +1593,15 @@ static void test_unknown_game() {
     const bool comes = map_comes();
     for (int i = 0; i < 100; ++i) frame(), never &= crowd().empty();
     CHECK(comes && never, "a game that the map does not know: no dots, and the map works");
-    float s[15];
+    float s[16];
     snapshot(s);
     CHECK(s[10] == -1, "and no target");
     int lines = 0;
     for (auto& line : launcher->chat) lines += line.find("no dots") != std::string::npos;
     CHECK(lines == 1, "chat says it once: %d", lines);
+    lines = 0;
+    for (auto& line : launcher->chat) lines += line.find("no widescan") != std::string::npos;
+    CHECK(lines == 1 && !can_scan(), "nor a widescan, which it says once too: %d", lines);
     finish();
 }
 
@@ -1481,6 +1658,7 @@ int main(int argc, char** argv) {
     test_target();
     test_event();
     test_a_full_town();
+    test_packets();
     if (windower) test_binds(*(Windower*)launcher);
     else test_keys(*Ashita_::self), test_pads(*Ashita_::self);
     test_menu();
@@ -1489,7 +1667,7 @@ int main(int argc, char** argv) {
     CHECK(same_states, "the device's states are as before after every draw");
     test_damaged_lists();
     test_memory();
-    for (int entry = Load; entry <= Tiles; ++entry) for (UINT kind = 0; kind < 3; ++kind) if (entry != Pad || !windower) test_panic(Entry(entry), kind);
+    for (int entry = Load; entry <= Packets; ++entry) for (UINT kind = 0; kind < 3; ++kind) if (entry != Pad || !windower) test_panic(Entry(entry), kind);
     test_unload();
     for (int i = 0; i < 400; ++i) frame();
     launcher->chat.clear();

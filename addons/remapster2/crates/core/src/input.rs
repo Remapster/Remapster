@@ -89,10 +89,16 @@ impl Hits {
         (self.full, self.toggles) = (Full::Hidden, false);
     }
 
-    /// While the menu is open there is nothing but its choices.
+    /// While the menu is open there is nothing but its choices. Of several results of a scan that lie over each other it is the
+    /// nearest, whose name shows as well.
     fn button(&self, at: [f32; 2]) -> Option<Action> {
         let all = if self.menu.is_some() { &self.choices } else { &self.buttons };
-        all.iter().rev().find(|b| b.area.has(at)).map(|b| b.does)
+        let under = || all.iter().rev().filter(|b| b.area.has(at));
+        let found = |b: &&Button| matches!(b.does, Action::Track(_) | Action::Ring(_));
+        let far = |b: &&Button| (b.area.middle[0] - at[0]).hypot(b.area.middle[1] - at[1]);
+        let top = under().next()?;
+        let nearest = || under().filter(found).min_by(|a, b| far(a).total_cmp(&far(b)));
+        Some(if found(&top) { nearest()? } else { top }.does)
     }
 
     fn hold(&self, at: [f32; 2]) -> Option<Hold> {

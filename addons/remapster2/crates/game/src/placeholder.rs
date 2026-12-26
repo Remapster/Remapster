@@ -3,7 +3,9 @@
 use rm_core::{
     draw::{Argb, Batch, DrawList, Pixels, Rect, Tex, Upload, Vertex, WHITE},
     input::{Area, Button, Full, Hits},
-    state::{Action, Cell, Chord, Crowd, Hold, Key, Snapshot},
+    packets::Order,
+    scan::Heard,
+    state::{Action, Cell, Chord, Crowd, Hold, Key, Name, Snapshot},
     work::{ArtRequest, Done, MapId, TILE, TileKey, Wanted},
 };
 use rm_raster as _;
@@ -140,6 +142,18 @@ impl Core {
     }
     pub fn crowd(&mut self, crowd: &Crowd) {
         crate::standin::note_crowd(crowd);
+    }
+    pub fn hear(&mut self, heard: &Heard) {
+        crate::standin::note_heard(heard);
+    }
+    pub fn scanned(&mut self, ago: f64) {
+        crate::standin::note_scanned(ago);
+    }
+    pub fn name(&mut self, name: impl Fn(u16) -> Option<Name>) {
+        crate::standin::note_names([1, 21, 24].map(name));
+    }
+    pub fn order(&mut self) -> Option<Order> {
+        crate::standin::order()
     }
     pub fn done(&mut self, done: Done) {
         match done {

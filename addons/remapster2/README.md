@@ -105,7 +105,7 @@ The DLL stays loaded until the game closes, also after an unload. To try a new b
 | on the map | Everybody whom the game shows near you and who is on your own map. When the full map shows another floor, it has no dots. A small arrow beside a dot: more than 6 yalms above or below you. |
 | on the minimap's rim | Party members and your target, when they are farther away. Nobody else. |
 | gone | Whoever is on another floor, or may be: a floor counts when the game has said it twice in a row. And whoever is not in the newest list. All of them, when no list came for a second. |
-| a watched name | A ring around a dot that shows without it. No sound, no message, no mark on the rim, no dot of its own. |
+| a watched name, or the one that `tracking_continuity` hands over | A ring around a dot that shows without it. No sound, no message, no mark on the rim, no dot of its own. |
 
 The game's own memory says who is there, in the same way for both launchers. A character gets a dot only when the game shows it: `is_shown` in `game/src/people.rs` has each condition with its reason, and in doubt somebody is left out. If a new version of the game keeps its characters elsewhere, chat says so once and there are no dots.
 
@@ -114,6 +114,31 @@ The letters and numbers of the map's cells stay at the edges of the full map whi
 The switches at the left of the full map belong to the full map; `layer` has those of both. `[layers]` in the layout says what shows at the start. `core/tests/dots.rs` holds the rules of the table.
 
 **The pictures of markers** are those of the old addon, one PNG for each kind, drawn pixel for pixel: `raster/src/marker.rs`. The shop signs (76 to 78 pixels) have half their size below 1620 lines and their own above, all others always their own. The half is made once, with the sheet. `data/markers.toml` says which kind has which picture and which pixel of it stands on the place, and the pack takes that over as a share of the picture's size. A marker whose picture is missing or damaged has that of an exit, and chat says so once.
+
+## Widescan and tracking
+
+The full map has a button for the game's widescan, beside "Back to you". **This is the only thing that the addon ever sends to the server:**
+
+| packet | when |
+|---|---|
+| `0x0F4`, scan | a click on that button |
+| `0x0F5`, track | a click on somebody whom the last scan has found, on the full map: on the scan dot, or on the live dot that has taken its place. Not on a live dot with `tracking_continuity`, see below |
+| `0x0F6`, stop tracking | a second click on the same one; and once by itself with `tracking_continuity` |
+
+There is no command and no key for it, no timer and no second try. `Order` in `core/src/packets.rs` is the only thing that can be sent, and only `scan`, `click` and `arrive` in `core/src/scan.rs` make one. `core/tests/scan.rs` checks that. Packets are read and never changed or kept.
+
+| | |
+|---|---|
+| the button | Rests 10 seconds after every scan, whoever made it: we, the game's own menu or another addon. Zoning, closing the map and a reload of the addon do not end that. It does nothing where the game would not open its own map window: a zone that is not in the game's list of maps, a Mog House, or while you stand on something that moves (`lists` and `in_mog_house` in `game/src/client.rs`, `is_moved` in `game/src/crowd.rs`). Nor where this addon has no map yet. |
+| the results | Hollow dots, on the full map and the minimap, also of a scan from the game's own menu. They are placed from where you stood when the scan was sent. A scan says nothing about the height, so they show on the map that you were on, and nothing says on which floor they are. The live dot of the same character takes their place, and can be clicked just as well: until the next scan or zone, also when the results have faded. A live dot that the last scan did not find has no click. The switches of the NPCs and monsters count for them too. |
+| the circle | How far the scan reached, where you stood. It stays there. After 10 seconds it fades with the results, and after 60 both are gone; a new scan and zoning end them at once. |
+| how far | The best that the main or the sub job reaches at its present level, from [this table](https://www.bg-wiki.com/ffxi/Wide_Scan), as data in `RANGES` in `core/src/scan.rs`. For fields below level 20 the table has no number: 65 yalms is an assumption. The circle is a help only; the server decides whom it finds. |
+| tracking | The tracked one has a crosshair, on the minimap too, and an arrow at its rim when it is farther away. It moves with the server's packets. It ends when the server says so and with the zone. Tracking from the game's own menu shows the same. |
+| `tracking_continuity` | "Stop tracking when in sight" in the settings, off at the start. When the live dot of the tracked one shows, tracking ends, and that dot has the ring of a watched name until it is gone. Only that one, and it is not written into the list of names. A click on the live dot of somebody whom the last scan has found gives it that ring at once and sends nothing; another click takes the ring away, and so does turning this off. |
+
+The game's own compass and menu do not show tracking that began here, as the game only follows what its own menu has started. When a click here ends or replaces tracking from the game's menu, the game does not hear of it either: its arrow stays until its Wide Scan has asked once whether to stop tracking, or until the zone ends.
+
+A name watch ignores all of this: no ring, no sound, no other look for results of a scan.
 
 ## Paper and colours of the zones
 
@@ -172,7 +197,7 @@ What still is in code, and why:
 | thread | does | never |
 |---|---|---|
 | the game's drawing thread | reads the characters and the target, runs the core, uploads finished tiles, draws | reads files, allocates in a quiet frame, waits |
-| the launcher's thread | hands over the newest `Snapshot`, answers mouse and key events, prints chat | draws, waits |
+| the launcher's thread | hands over the newest `Snapshot` and packets, sends what a click asked for, answers mouse and key events, prints chat | draws, waits |
 | a thread for one copy | puts the position on the clipboard, then ends | is waited for |
 | a thread for one entry of the log | writes it, then ends | is waited for |
 | the tile thread, lowest priority | files, unpacking, resvg, laying the paper over the tiles | touches Direct3D |
@@ -189,6 +214,10 @@ Core::new() -> Core                                    // shows nothing before `
 core.done(Done)                                        // what the tile thread finished: the files, too
 core.says() -> Option<String>                          // for chat, after an action
 core.act(Action)
+core.hear(&Heard)                                       // a packet of a widescan or of tracking, with where the player was
+core.scanned(ago: f64)                                 // a scan before this core was there
+core.name(impl Fn(u16) -> Option<Name>)                // what the game calls the ones that a scan has found
+core.order() -> Option<Order>                          // what a click wants to send to the server
 core.crowd(&Crowd)                                     // each new list of the characters that the game shows, before `frame`
 core.device_lost()                                     // every texture is gone: ask for all of it again
 core.frame(seconds: f64, screen: [u32; 2], &Snapshot, &mut DrawList)

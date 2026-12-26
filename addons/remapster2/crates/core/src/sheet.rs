@@ -9,6 +9,7 @@ use crate::{
     view::View,
     work::{Art, Place},
 };
+use std::f32::consts::TAU;
 
 /// The pictures of the sheet, in the order of the request. The texts come after them.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -82,6 +83,13 @@ pub enum Icon {
     /// On the rim, pointing outward: a member of the party who is farther away, and the target.
     Edge,
     EdgeTarget,
+    /// Whom a widescan has found, and the marks of the one that is tracked: around it, and on the rim.
+    FoundNpc,
+    FoundMonster,
+    Tracked,
+    EdgeTracked,
+    /// The button for a widescan.
+    Scan,
     /// Lies under the menu, stretched, and under the entry with the mouse on it.
     Menu,
     MenuRow,
@@ -112,6 +120,7 @@ pub enum Icon {
     RowOver,
     RowFade,
     RowPaper,
+    RowTracked,
     RowEdit,
     RowShare,
     RowReset,
@@ -126,7 +135,7 @@ type Size = fn(&Skin) -> f32;
 
 impl Icon {
     /// The file and the size.
-    const ALL: [(Self, &str, Size); 80] = [
+    const ALL: [(Self, &str, Size); 86] = [
         (Self::ZoomIn, "zoom-in", |s| s.sizes.buttons),
         (Self::ZoomOut, "zoom-out", |s| s.sizes.buttons),
         (Self::Lock, "lock", |s| s.sizes.buttons),
@@ -174,6 +183,11 @@ impl Icon {
         (Self::Watched, "watched", |s| s.sizes.dots * s.sizes.around),
         (Self::Edge, "edge", |s| s.sizes.dots * s.sizes.edge),
         (Self::EdgeTarget, "edge-target", |s| s.sizes.dots * s.sizes.edge),
+        (Self::FoundNpc, "found-npc", |s| s.sizes.dots),
+        (Self::FoundMonster, "found-monster", |s| s.sizes.dots),
+        (Self::Tracked, "tracked", |s| s.sizes.dots * s.sizes.around),
+        (Self::EdgeTracked, "edge-tracked", |s| s.sizes.dots * s.sizes.edge),
+        (Self::Scan, "scan", |s| s.window.centre),
         (Self::Menu, "menu", |s| s.menu.corners),
         (Self::MenuRow, "menu-row", |s| s.menu.row_corners),
         (Self::Check, "check", |s| s.menu.icons),
@@ -200,6 +214,7 @@ impl Icon {
         (Self::RowOver, "over", |s| s.menu.icons),
         (Self::RowFade, "fade", |s| s.menu.icons),
         (Self::RowPaper, "paper", |s| s.menu.icons),
+        (Self::RowTracked, "track", |s| s.menu.icons),
         (Self::RowEdit, "edit", |s| s.menu.icons),
         (Self::RowShare, "save-all", |s| s.menu.icons),
         (Self::RowReset, "reset", |s| s.menu.icons),
@@ -360,6 +375,12 @@ impl Pictures<'_> {
         self.sheet.places[icon as usize].w as f32
     }
 
+    /// Beside something this large: whoever is there is higher up than the player, or farther down.
+    pub fn floor(&mut self, up: f32, size: f32, at: [f32; 2]) {
+        let icon = if up > 0.0 { Icon::Above } else { Icon::Below };
+        self.icon(icon, [at[0] + (size + self.size(icon)) / 2.0, at[1] - up.signum() * size / 4.0], 0.0, WHITE);
+    }
+
     /// The picture of an exit or a marker by its number among them, on whole pixels, if it is whole where `holds` is true.
     pub fn mark(&mut self, n: usize, at: [f32; 2], anchor: [f32; 2], holds: impl Fn([f32; 2], f32) -> bool) {
         let place = |n: usize| self.sheet.places.get(MARKS + n).copied().filter(|p| p.w > 0);
@@ -422,6 +443,37 @@ impl Pictures<'_> {
                 };
                 self.put(p, part, to.corners(), color);
             }
+        }
+    }
+
+    /// A part of a circle's line, clockwise between two angles from the top, with smooth edges. `mask`: what cuts it, besides `clip`.
+    pub fn arc(
+        &mut self,
+        middle: [f32; 2],
+        radius: f32,
+        width: f32,
+        [from, to]: [f32; 2],
+        color: Argb,
+        mask: Option<Rect>,
+    ) {
+        // Across the line the picture goes from nothing to white and back.
+        let (half, color) = (width.max(1.0) / 2.0 + 0.5, faint(color, width));
+        let count = (sides(radius) * (to - from) / TAU).ceil().max(1.0);
+        let corner = |n: f32, far: f32| on_circle(middle, far, from + (to - from) * n / count);
+        for n in 0..count as u16 {
+            let (a, b, [near, far]) = (n.into(), f32::from(n) + 1.0, [radius - half, radius + half]);
+            let corners = [corner(a, near), corner(a, far), corner(b, far), corner(b, near)];
+            self.masked(self.sheet.places[Icon::Dot as usize], [0.5, 2.0, 3.5, 2.0], corners, color, mask);
+        }
+    }
+
+    /// All that is inside a circle.
+    pub fn circle(&mut self, middle: [f32; 2], radius: f32, color: Argb, mask: Option<Rect>) {
+        let count = sides(radius);
+        let corner = |n: u16| on_circle(middle, radius, TAU * f32::from(n) / count);
+        for n in (0..count as u16).step_by(2) {
+            let corners = [middle, corner(n), corner(n + 1), corner(n + 2)];
+            self.masked(self.sheet.places[Icon::Dot as usize], [2.0; 4], corners, color, mask);
         }
     }
 
@@ -521,14 +573,35 @@ impl Pictures<'_> {
     }
 
     /// `part`: left, top, right and bottom in pixels of the picture.
-    fn put(&mut self, p: Place, [left, top, right, bottom]: [f32; 4], corners: [[f32; 2]; 4], color: Argb) {
+    fn put(&mut self, p: Place, part: [f32; 4], corners: [[f32; 2]; 4], color: Argb) {
+        self.masked(p, part, corners, color, None);
+    }
+
+    fn masked(
+        &mut self,
+        p: Place,
+        [left, top, right, bottom]: [f32; 4],
+        corners: [[f32; 2]; 4],
+        color: Argb,
+        mask: Option<Rect>,
+    ) {
         if p.w == 0 {
             return; // could not be drawn
         }
         let ([w, h], x, y) = (self.sheet.size, p.x as f32, p.y as f32);
         let part = Rect { x: (x + left) / w, y: (y + top) / h, w: (right - left) / w, h: (bottom - top) / h };
-        quad(self.list, self.clip, corners, Paint { tex: self.sheet.tex, part, color, mask: None });
+        quad(self.list, self.clip, corners, Paint { tex: self.sheet.tex, part, color, mask });
     }
+}
+
+/// How many straight lines make a circle that looks round. Always even.
+fn sides(radius: f32) -> f32 {
+    2.0 * (2.5 * radius.sqrt()).ceil().clamp(12.0, 150.0)
+}
+
+/// `angle` goes clockwise from the top.
+fn on_circle([x, y]: [f32; 2], radius: f32, angle: f32) -> [f32; 2] {
+    [x + radius * angle.sin(), y - radius * angle.cos()]
 }
 
 fn heading(column: bool, n: usize) -> usize {

@@ -71,6 +71,8 @@ For pictures of your own:
 - `class="fill-ink"` fills a shape with the colour `ink` of the skin, and `class="stroke-gold"` draws its line in `gold`. A picture with colours of its own works too, but then it does not change with the skin.
 - If you delete a picture, the one of `paper` is used.
 
+These belong to the widescan: `scan.svg` is on its button, `found-npc.svg` and `found-monster.svg` are whom it found, `tracked.svg` is the crosshair around the one that you track, `edge-tracked.svg` the arrow to it at the rim of the minimap, and `track.svg` is in the settings. The colours `scan` and `tracked` are the circle and the crosshair. A skin from before there was a widescan has those of `paper`.
+
 ### The markers on the map
 
 The home points, shops and all other markers are PNG files, such as `homepoint-1.png` and `itemshop.png`. `markers.toml` says which marker has which picture. It is there to look things up: a change in it does nothing in the game.
@@ -137,4 +139,4 @@ Correct that line and save. Chat then says that the file is right again.
 
 ## Your own choices
 
-What a player changes in the game is not in these files but in the folder `settings` (`config/remapster2` on Ashita), one file per character. An update leaves it alone. "Use for all characters" in the settings makes your choices the start for every character that has none of its own.
+What a player changes in the game is not in these files but in the folder `settings` (`config/remapster2` on Ashita), one file per character. An update leaves it alone. The line `tracking_continuity = true` in it is "Stop tracking when in sight" in the settings: tracking ends when the creature is near enough for its own dot, and that dot has a ring until it is gone. "Use for all characters" in the settings makes your choices the start for every character that has none of its own.
