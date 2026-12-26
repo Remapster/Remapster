@@ -1,0 +1,72 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-26",
+     "reviewed": {
+      "decor.svg": "997c0ee07a9a81d2ac332aeb827a343c03cc6b71",
+      "drawing.svg": "64f0e46abcec526a8a3db9e226024939ff6675b7",
+      "labels.json": "3dd1da119dfbd6835ea236f46c059d579eb8f111",
+      "map.svg": "8154280d11cc3572ad165d65162b7baf8433f075"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "G-12/a2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The way to East Ronfaure stops before its turn south"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "E-10/d4",
+       "severity": "low",
+       "category": "readability",
+       "title": "The red arrow's light border washes out the walls and the ledge"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "L-4/a4",
+       "severity": "low",
+       "category": "design",
+       "title": "High ground is no lighter than the main floor"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-26",
+   "what": "loop 1 r0: open for the roles: 1 medium, sent back from the cartographer"
+  }
+ ]
+}

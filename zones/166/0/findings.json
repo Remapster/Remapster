@@ -1,0 +1,154 @@
+{
+ "format": "remapster-findings/2",
+ "map": "166/0",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-26T22:30Z",
+   "reviewed": {
+    "decor.svg": "997c0ee07a9a81d2ac332aeb827a343c03cc6b71",
+    "drawing.svg": "64f0e46abcec526a8a3db9e226024939ff6675b7",
+    "labels.json": "3dd1da119dfbd6835ea236f46c059d579eb8f111",
+    "map.svg": "8154280d11cc3572ad165d65162b7baf8433f075"
+   },
+   "coverage": {
+    "K-4": "the tunnel bends to the exit, both walls whole and joined",
+    "L-4": "the way to Beaucedine Glacier is open and fades out, the arrow starts past its end, the name is clear of lines",
+    "D-5": "the dark hollow is one closed hole, filled up to its line, as W-11 asks; the height map shows it 6 to 9 yalm deep",
+    "E-5": "the mouth of the covered way is open; its rock face explains the drop listed at (589,618), the texture shows the tunnel behind; door _4m6 lies past the cut",
+    "E-6": "tunnel and west wall of the chamber whole and joined",
+    "F-5": "the tunnel's west side, both walls whole; the niche on the east wall is in the game map too",
+    "G-5": "the top of the loop, even width, nothing across it",
+    "F-6": "the fork into the west chamber is open, walls meet",
+    "H-5": "the round chamber, walls whole; its two dark patches are small dips and rightly left out",
+    "H-6": "chamber and corridor open to each other round the bend, floor even",
+    "I-6": "the fork at the rock spur is open on both sides, as on the game map",
+    "J-5": "tunnel to the north-east, walls whole and joined",
+    "K-5": "tunnel climbs on, both walls whole",
+    "J-6": "walls join at the bend, way open",
+    "E-7": "south end of the west chamber, wall whole",
+    "F-7": "tunnel south-east, both walls whole and joined; the drop listed at (727,801) is the rim of the dark dip, a slope people cross",
+    "F-8": "north wall of the chamber with the dark sheet, whole",
+    "G-7": "the three-way fork is open on every side; the drop at (888,943) is the wall foot of the spur's bay",
+    "H-7": "tunnel north, walls whole",
+    "G-8": "junction of three tunnels, all open, walls join",
+    "I-8": "tunnel up to the north-east dead end, walls whole",
+    "J-8": "the dead-end chamber is closed all round, as on the game map",
+    "D-9": "tunnel west, walls whole",
+    "E-9": "the fork at the spur is open, walls join",
+    "D-10": "the way reaches the hall's west doorway, open at its true width",
+    "E-10": "the west hall is laid floor with straight walls, both doorways open; the ledge is real (1.9 yalm in the height map, a clear step in 3D)",
+    "E-11": "the red arrow's head covers both walls of the narrow tunnel and its light border washes them out; the bend beyond is clean",
+    "F-11": "the loop closes and the fork to the exit is open; walls join",
+    "F-12": "tunnel to the exit, walls run on past the zone line without a seam",
+    "F-9": "the chamber stays open where people cross the dark sheet; the way to the east hall's north doorway is open",
+    "G-9": "tunnel south-east, both walls whole",
+    "F-10": "the east hall is laid floor with straight walls, both doorways open; doors _4m2 to _4m5 are 0.1 yalm points inside the hall, no openings; the drops listed near (790,1324) are the wall foot",
+    "H-9": "tunnel east, walls whole; the soft change of tone is the height step",
+    "I-9": "the fork is open to both dead ends; the drop at (1132,1160) is the wall foot",
+    "I-10": "tunnel to the south-east chamber, walls whole, mouth open",
+    "J-10": "the south-east chamber is closed all round, a dead end as on the game map; its lower ground is a shade darker, the dark sheet is rightly plain floor",
+    "G-12": "the way to East Ronfaure is open and fades, but stops before its turn south; the arrow and the name are clear of lines"
+   },
+   "summary": "The whole pass is there and matches the game map: every tunnel, chamber and fork, both halls and both exit names, with whole walls and every way open. One fault to fix: the way past the East Ronfaure exit stops before its turn south. Two blemishes go to compose: the light border of the red arrow washes out the walls, and high ground is no lighter than the main floor."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "G-12/a2",
+   "box": [
+    830,
+    1494,
+    878,
+    1550
+   ],
+   "ids": [
+    "floor-5"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The way to East Ronfaure stops before its turn south",
+   "text": "floor-5 ends on a slanted edge from (853,1524) to (865,1514), so the open end faces south-east. The game map draws the way on round the bend and straight south to about y 1545, and the texture and height maps show its floor to y 1536 at x 849 to 873. E-02 asks for the way as far as the game map draws it. Right: floor-5 follows the bend of the texture and ends level, open to the south, at about y 1536 or a little beyond. The exit's arrow (exit.zone_line:z4m0, anchor (859,1519)) then has to start at the new end; that is the decorator's, after this.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "E-10/d4",
+   "box": [
+    650,
+    1264,
+    692,
+    1376
+   ],
+   "ids": [
+    "one-way.ledge-south-west",
+    "wall-te2e15",
+    "wall-t54790",
+    "ledge-tfe22d"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The red arrow's light border washes out the walls and the ledge",
+   "text": "The tunnel is about 14 px wide and the arrow's head about 20, so the head lies on both walls. Its light border also fades wall-te2e15, wall-t54790 and the ledge itself to a pale brown, so the walls look broken there. L-06 lets a halo take away fills but no line. Right: the border lies under the wall lines, or takes nothing from them. The arrow's place and direction are right, and the ledge is real. Whether the arrow may be smaller in so narrow a way is for the editors. Also in: E-11.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "compose",
+   "cell": "L-4/a4",
+   "box": [
+    1440,
+    530,
+    1540,
+    560
+   ],
+   "ids": [
+    "tone.L0.b0",
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "High ground is no lighter than the main floor",
+   "text": "`mg tone` gives the main floor as 5.96 yalm and one step of tone as 15 yalm. The ground at the Beaucedine Glacier end (about 66 yalm) and in the north-west chamber (about 46) still has the plain natural colour #eac883, the same as ground near the main floor; map.svg has tones only for the main floor and two steps below it. H-01 asks for higher floor to be lighter, so the climb of 60 yalm to the north does not show. If natural ground is kept from getting lighter on purpose, this can be accepted. Also in: D-5, E-5, K-4, K-5.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
