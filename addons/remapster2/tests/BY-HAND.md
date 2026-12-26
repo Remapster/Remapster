@@ -19,7 +19,7 @@ The rest was tested under Wine. The first four need a real computer, the fifth a
 | Hold a key to walk, click into the name field, and let go. Alt+Tab out while you type, and back. Zone while the field is open. | No key stays stuck. |
 | Alt+Tab out and back, ten times. Once with the full map open, once with a mouse button held. | The game and the map are as before. No key or button stays stuck. |
 | Lock Windows (Win+L) and come back. Let the screen go to sleep once. | The same. |
-| Turn on the compass in the settings. Turn the camera while the character stands still, look through its eyes, walk with a monster near you, and go through an event. | North on the compass is north, whatever the character does. A monster in the middle of the picture is in the middle of the compass. Nothing jumps. |
+| Turn on "Compass" in the settings, on the page "Compass". Turn the camera while the character stands still, look through its eyes, walk with a monster near you, and go through an event. | North on the compass is north, whatever the character does. A monster in the middle of the picture is in the middle of the compass. Nothing jumps. |
 | If the game runs in a window: change its size, move it to another screen, one with other scaling if you have it. | Clicks still land on the buttons. The map is not stretched more than the game itself. |
 | Start two clients, both with the map. | Both work. Settings of one character do not show on the other. A pin that one adds shows on the other within a few seconds, and none is lost when both add some. |
 | Play for an evening. `rmap stats` at the start, every hour and at the end. | "The game uses" does not grow hour after hour in the same places. "The largest free piece" stays above 200 MB. The number of handles stays about the same. |
@@ -78,7 +78,7 @@ On the retail server, and on a real Windows with each launcher that you have. Th
 |---|---|
 | Load the map and do nothing else. | The game's compass is at the lower left as always. |
 | In the settings, on the page "Compass", turn on "Hide the game's compass". | The compass, its clock and its position are gone at once. If the clock on the minimap is off, chat says where to turn it on. |
-| If the switch says "Not available": | Note the line in chat and what `rmap version` says. The compass has to be there and work as always. |
+| If the switch says "Not available": | Type `rmap hidecompass`, and note the line in chat and what `rmap version` says. The compass has to be there and work as always. |
 | Turn it off and on ten times. | Off, the compass is where it was, to the pixel. On, it is gone. |
 | Zone five times, once into a Mog House. Talk to somebody, watch a cutscene, open and close menus and the log. | The compass never shows, not even for a moment. |
 | Track somebody with the game's own Wide Scan, then stop. | Tracking works, and the map shows it. No arrow of the game stays on the screen. |
@@ -86,5 +86,5 @@ On the retail server, and on a real Windows with each launcher that you have. Th
 | Unload the addon while the compass is hidden. Load it again. | The compass is back within a moment, and away again after the load. |
 | Log out to the character list and take another character that has the switch off, then the first one again. | Each has the compass as that character chose. |
 | Change the size of the game's window and of its interface, if you can. | The compass stays away, and is at the right place when you switch it off. |
-| With FancyCompass or CompassLoc loaded, turn the switch on, and zone. | The other addon wins: the compass is where that one puts it, and chat says so once. Nothing flickers. |
+| With FancyCompass or CompassLoc loaded, turn the switch on, and zone. | The game does not close and nothing flickers. Note whether the compass shows, what the switch says, and any line in chat. |
 | Play for an evening with the switch on, then close the game as always. | No error, and the game closes as always. |

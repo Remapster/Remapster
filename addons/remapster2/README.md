@@ -92,7 +92,7 @@ On Windower the addon binds these keys, as `//bind` does: Alt+M while the full m
 | `share` | makes your changes the start for all characters, except whom you watch |
 | `reset`, `reset all` | undoes your changes; with `all` also those for all characters. The old file is kept beside the new one. Pins are never touched |
 | `version` | the version and commit of the map, and the launcher |
-| `stats` | the time that the map takes on the game's drawing thread, and the memory and handles that the whole game uses. Counting the memory takes a few milliseconds |
+| `stats` | the time that the map takes on the game's drawing thread, how often it moved the game's compass, and the memory and handles that the whole game uses. Counting the memory takes a few milliseconds |
 | `pad 9` | only on Ashita, see below |
 
 An XInput gamepad needs no setup. Any other one sends its buttons as numbers, and the map takes button 9 for the back button. If yours has another number, say it: `/rmap pad 7`. Put that line into the script that Ashita runs at its start, after the one that loads the map, to keep it. Windower does not tell addons about gamepads, so there the full map opens and closes by key, mouse and command only.
@@ -123,7 +123,7 @@ The switches at the left of the full map belong to the full map; `layer` has tho
 
 ## Compass
 
-A bar with the directions 90 degrees to each side of where the camera looks (`core/src/compass.rs`). It is off at the start: "Compass" in the settings, or `//rmap compass`. The minimap can be switched off in the same way. With both off nothing is drawn.
+A bar with the directions 90 degrees to each side of where the camera looks (`core/src/compass.rs`). It is off at the start: "Compass" on the page of that name in the settings, or `//rmap compass`. The minimap can be switched off in the same way. With both off nothing is drawn.
 
 | | |
 |---|---|
@@ -144,10 +144,10 @@ A bar with the directions 90 degrees to each side of where the camera looks (`co
 **This is the only part that writes into the memory of the game**, and all of it is in `game/src/hide_compass.rs`: 16 bits, how far from the left the compass is. No code of the game is changed or called.
 
 - Switched off, nothing is written, and nothing is read either.
-- The place is found by three pieces of the game's code, each of which must be there exactly once and lead to the same address. In every frame the object is looked up again and all of its values that we know are checked.
+- The place is found by three pieces of the game's code, each of which must be there exactly once. Two of them lead to the address, which must be the same. In every frame the object is looked up again and all of its values that we know are checked.
 - The number is written once, and then only after the game has set it anew, which it does right before it shows the compass.
-- When something is not as expected, nothing is written, the switch says "Not available", and chat says why once. The choice stays for the next start.
-- When another addon moves the compass, that addon wins.
+- When something is not as expected, nothing is written, the switch says "Not available", and chat says why once if the switch was on. With the switch off, `//rmap hidecompass` says it. The choice stays for the next start.
+- When another addon moves the compass while it shows, the map stops and that addon wins. An addon that changes the pieces of code above, as CompassLoc does, makes the switch "Not available" if it was there first.
 - The old place comes back when the switch goes off, the addon unloads or has an error, or its side in the launcher is silent for 3 seconds, and only if our number is still there.
 
 ## Widescan and tracking

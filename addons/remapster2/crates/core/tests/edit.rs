@@ -238,6 +238,7 @@ fn the_games_compass_is_hidden_only_when_the_player_says_so() {
     assert!(d.g.core.hides_compass() && d.own().hides_compass == Some(true));
     let said = d.g.core.says().unwrap();
     assert!(said.contains("\"Clock\"") && said.contains("\"Minimap\""), "{said}");
+    assert!(!said.contains("\"Position\"") && !said.contains("\"General\""), "these are on already: {said}");
     assert_eq!(d.own().shows[Part::Clock as usize], None, "ours is not switched on for them");
     for a in [Action::ToggleWidget(Widget::Compass), Action::ToggleWidget(Widget::Minimap), Action::Show(false)] {
         d.act(a);
@@ -253,6 +254,12 @@ fn the_games_compass_is_hidden_only_when_the_player_says_so() {
     d.act(Action::TogglePart(Part::Clock));
     d.act(Action::ToggleHideCompass);
     assert!(d.g.core.hides_compass() && d.g.core.says().is_none());
+    // It is on, but on a minimap that is not there.
+    d.act(Action::ToggleHideCompass);
+    d.act(Action::ToggleWidget(Widget::Minimap));
+    d.act(Action::ToggleHideCompass);
+    let said = d.g.core.says().unwrap();
+    assert!(said.contains("\"General\"") && !said.contains("\"Clock\""), "{said}");
     // Another character comes, whose settings are not there yet.
     d.now.me = Name::new("Other");
     d.frame();

@@ -380,17 +380,30 @@ impl Core {
     /// Off always goes, so that a player can try it again.
     fn toggle_hide_compass(&mut self) {
         if self.cannot_hide && !self.behaviour.hides_compass {
-            self.says = Some("The map cannot hide the game's compass here.".into());
+            self.says = Some(
+                "The map cannot hide the game's compass: it does not know this version of the game, or another addon has changed \
+                 it."
+                    .into(),
+            );
             return;
         }
         self.change(|own, now| own.hides_compass = Some(!now.behaviour.hides_compass));
-        let clock = self.behaviour.minimap && self.themes[Widget::Minimap].spot(Part::Clock).is_some();
-        if self.behaviour.hides_compass && !clock && !std::mem::replace(&mut self.told_of_clock, true) {
-            self.says = Some(
-                "The game's clock and position are hidden with its compass. The minimap can show both: in the settings, \
-                 \"Clock\" and \"Position\" on the page \"Minimap\"."
-                    .into(),
-            );
+        let (minimap, theme) = (self.behaviour.minimap, &self.themes[Widget::Minimap]);
+        let off = |part: Part| theme.buttons[part as usize].is_some() && theme.spot(part).is_none();
+        let seen = minimap && theme.spot(Part::Clock).is_some();
+        if self.behaviour.hides_compass && !seen && !std::mem::replace(&mut self.told_of_clock, true) {
+            // Only what is off: a switch that is on already would go off.
+            let switches = [
+                (!minimap, "\"Minimap\" on the page \"General\""),
+                (off(Part::Clock), "\"Clock\" on the page \"Minimap\""),
+                (off(Part::Position), "\"Position\" on the page \"Minimap\""),
+            ];
+            let switches: Vec<_> = switches.into_iter().filter(|s| s.0).map(|s| s.1).collect();
+            let mut says = String::from("The game's clock and position are hidden with its compass.");
+            if !switches.is_empty() {
+                says += &format!(" To see ours, turn on in the settings: {}.", switches.join(", "));
+            }
+            self.says = Some(says);
         }
     }
 

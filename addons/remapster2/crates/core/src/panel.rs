@@ -141,6 +141,9 @@ impl Now<'_> {
                 }
             }
             Tab::Compass => {
+                // Also here: without it the rest of this tab changes nothing that can be seen.
+                let does = Action::ToggleWidget(Widget::Compass);
+                f(Row::One(Word::Compass, Icon::RowCompass, Some(b.compass), does));
                 let [wide, high] = self.compass.map(|size| Value::Number(size.round() as u32));
                 f(Row::Choice(Word::Width, Icon::RowWide, wide, [false, true].map(Action::Wide)));
                 f(Row::Choice(Word::Height, Icon::RowHigh, high, [false, true].map(Action::High)));

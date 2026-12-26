@@ -81,7 +81,8 @@ impl Why {
         match self {
             Why::Unknown => "The map cannot hide the game's compass: it does not know this version of the game.",
             Why::Wrong => {
-                "The map does not hide the game's compass: something about it is not as expected, so the map leaves it alone."
+                "The map does not hide the game's compass: something about it is not as expected. \"rmap hidecompass\" twice tries \
+                 it again."
             }
             Why::Another => {
                 "Another addon moves the game's compass, so the map leaves it alone. \"rmap hidecompass\" twice tries it again."
