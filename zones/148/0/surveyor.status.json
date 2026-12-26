@@ -1,0 +1,203 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-26",
+   "what": "extract cover passed (halls 0.998; all floor 0.998); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "aea183fbef323cac8fc4000acd5edef41586b142",
+    "frame.json": "0b1d781001f5f74d56b11e0bcad590522539ff09",
+    "walkable.geojson": "755165e382b7a5354e48e5691adbef17d8868fc9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-storey",
+   "text": "One trim, halls, shows the whole map. It is a cave on one storey; the cuts take only ceilings and the upper parts of walls and objects. No shape the game map draws is removed.",
+   "applies_to": {
+    "box": [
+     150,
+     199,
+     362,
+     283
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "bone-wall",
+   "text": "A huge hollow bone lies east-west across the west hall and divides it in two. The trim slices it open, so it shows as two pale bands with dark ground between them: that is the inside of the bone, not a way. The walkable data crosses it only at the broken gap, about u 198 to 202. Draw the bone as a barrier on both sides of the gap and leave the gap open. The traced lines here are broken and do not follow it.",
+   "applies_to": {
+    "box": [
+     186,
+     261,
+     214,
+     267
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "dark-ground",
+   "text": "The black, branching patch in the west hall is flat dark ground with purple crystals. The data does not flag it as water, and it counts as walkable, except a small hole at the crystals near (195, 274). Draw floor over it. The white pieces around the gap are loose bone splinters, not walls.",
+   "applies_to": {
+    "box": [
+     192,
+     256,
+     209,
+     277
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "pond",
+   "text": "The dark shape in the middle of the north-east hall is the brown pond the brief lists under Water, with a few rocks in it. In 3D it looks like shallow water. It reaches both the north and the south wall. The game map draws nothing there, as it leaves the middle of the hall blank. The view shows its bank; the traced lines follow only part of it.",
+   "applies_to": {
+    "box": [
+     298,
+     200,
+     310,
+     217
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "northeast-hall-is-floor",
+   "text": "The brief calls the floor behind door _441 a room. It is the east half of the north-east hall, with the tunnel and chamber that lead to exit z440, and the game map draws these as open ways. I would draw it as floor with walls, not in interiors. The walkable data does not join the east and west halves across the pond.",
+   "applies_to": {
+    "box": [
+     294,
+     199,
+     362,
+     237
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "south-tunnel",
+   "text": "The tunnel past exit z442 climbs about 16 yalms, so its ceiling is cut in steps; small nicks at its sides are from the steps. The game map draws it to about v 239, the data goes on to (288, 248). Its walls have hardly any traced lines past the exit: take the sides from the texture.",
+   "applies_to": {
+    "box": [
+     287,
+     224,
+     299,
+     250
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "west-tunnel",
+   "text": "Past exit z444 the data goes on west with three branches, to u 150. The game map draws the tunnel only to about u 178 and no branches. There are no traced lines past the exit.",
+   "applies_to": {
+    "box": [
+     150,
+     207,
+     192,
+     225
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "door-lines",
+   "text": "Traced lines cross the tunnels at both doors, near (216, 243) and (312, 221), and also near (312, 217) and (296, 219) where there is no door. All four places are open ways.",
+   "applies_to": {
+    "box": [
+     214,
+     216,
+     314,
+     245
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "idol",
+   "text": "The dark round thing in the small east chamber is a carved idol on a flat round base, a possible landmark. It is not a pit.",
+   "applies_to": {
+    "box": [
+     307,
+     230,
+     311,
+     234
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-26"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "aea183fbef323cac8fc4000acd5edef41586b142",
+    "frame.json": "0b1d781001f5f74d56b11e0bcad590522539ff09",
+    "walkable.geojson": "755165e382b7a5354e48e5691adbef17d8868fc9"
+   },
+   "outputs": {
+    "trim.json": "bdaac73009e66de6f1d01f559fd8e348300e328b"
+   }
+  }
+ ]
+}
