@@ -315,7 +315,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "accepted",
    "loop": 1,
    "raised": 0,
    "title": "Shore lines under both plank bridges show as solid bars",
@@ -341,6 +341,12 @@
      "by": "reviewer",
      "status": "open",
      "text": "unchanged: all four short pieces still have stroke-dasharray:none in map.svg and show as bars across both plank bridges; it waits for compose"
+    },
+    {
+     "by": "Spalose",
+     "at": "2026-12-26T19:33Z",
+     "text": "This depends on whether the covered line is a wall for a walkway or not. For walkways, we can use C. If it's a river or canal, which is what your example appears to be, use B. (B: the line under the bridge is left out)",
+     "status": "accepted"
     }
    ]
   },
