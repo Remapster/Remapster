@@ -1,6 +1,8 @@
-# Ranguemont Pass, 166/0: cartographer, r0
+# Ranguemont Pass, 166/0: cartographer, r1
 
-No remarks and no findings came with this round.
+## This round
+- F001, fixed: the way to East Ronfaure (floor-5) goes on round the bend and straight south to y 1546, as on the game map. I had cut it short in r0 to avoid a small hook in the fading line. The arrow has to move to the new end; the handoff tells the decorator.
+- The brief changed only by my own handoff entries. Nothing else in the drawing changed. There are no remarks.
 
 ## Drawn
 - All tunnels and chambers as natural floor with uneven walls, from the traced lines. The gaps the trace leaves on the outer bends are closed by hand along the edge of the texture map.
@@ -12,7 +14,6 @@ No remarks and no findings came with this round.
 - **A ledge across the south-west tunnel at (671,1315).** The ground drops about 1.9 yalm to the south, more than people can walk up. The game map shows nothing there.
 - **The tunnel north of the north-west chamber**, which the game map leaves out, is drawn as a covered way. A rock face hides its mouth, but the walkable floor runs through it.
 - The hall doorways have their true width.
-- The way to East Ronfaure ends at about (859,1519), some 15 px short of where the game map ends it, so that it fades cleanly. The faint tip of its south side still curls in a little; compose draws that.
 
 ## Moved or left out
 - Small spikes of the traced lines at (727,788), (784,1062), (808,1114), (931,1042), (1130,1172), (1235,1254) and (1262,1307) are smoothed away.
