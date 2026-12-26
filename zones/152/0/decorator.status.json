@@ -1,0 +1,120 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-26",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "06e8c3257ce4ac3a48aacadb1c49488cd468eaec",
+    "edges.geojson": "d2341f25f5ac232b49b8ed5c96efd2619396d352",
+    "features.geojson": "2e6582f2f8fbc9242b17f6ad11af87201b1b88f0",
+    "frame.json": "72bbc81b6b5b8046ba47d1f48733aaa70597d384",
+    "trim.json": "5ece05d374ab84a83435b5f07261affb11383abc",
+    "walkable.geojson": "8d1f14a6b6466e3f93647b93f80a7ad004a7aae8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-way-wider-than-tunnel",
+   "text": "The one-way arrow stands on ledge-1 and points north, down the rock step. The stencil keeps its own size, so its head (about 21 px) is a little wider than the tunnel (about 17 px) and touches both walls. That the step cannot be climbed is read from the data, not tried in the game.",
+   "applies_to": {
+    "box": [
+     848,
+     808,
+     882,
+     912
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "north-exit-one-way",
+   "meant": true,
+   "text": "Exit z482 is not reachable from the other exit in the drawing's sense only because ledge-1 can be dropped down but not climbed. The arrow shows it.",
+   "applies_to": {
+    "box": [
+     1004,
+     788,
+     1056,
+     812
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "tube-halves-differ",
+   "text": "Only the east half of the tube is filled with paper, behind wall-6, as nobody gets in there. In 3D the honeycomb plate in the west half leaves a gap over the ground, so it stays open floor, as the cartographer drew it. Whether a player fits through is not tried.",
+   "applies_to": {
+    "box": [
+     876,
+     1044,
+     990,
+     1068
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-26"
+  },
+  {
+   "id": "altar-not-on-game-map",
+   "text": "The crystals, the dark ground and the broken pieces of the tube come from the texture map and the 3D view. The game map leaves the chamber blank. The dark ground is solid and walked on, not water, so it has a flat rock tone and no edge. The crystals are drawn in paper colour, larger than they are, to be readable.",
+   "applies_to": {
+    "box": [
+     900,
+     996,
+     956,
+     1082
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-26"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "06e8c3257ce4ac3a48aacadb1c49488cd468eaec",
+    "edges.geojson": "d2341f25f5ac232b49b8ed5c96efd2619396d352",
+    "features.geojson": "2e6582f2f8fbc9242b17f6ad11af87201b1b88f0",
+    "frame.json": "72bbc81b6b5b8046ba47d1f48733aaa70597d384",
+    "trim.json": "5ece05d374ab84a83435b5f07261affb11383abc",
+    "walkable.geojson": "8d1f14a6b6466e3f93647b93f80a7ad004a7aae8"
+   },
+   "outputs": {
+    "decor.svg": "74e8f606c9042e2b692039f7557b993025b65c71",
+    "labels.json": "ed65add63f1b1c051f66c2cac77d42eadff7ab94"
+   }
+  }
+ ]
+}
