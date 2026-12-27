@@ -56,6 +56,27 @@
     "G-9": "south corridor and the 6 px opening of _4h0, as before: clean"
    },
    "summary": "The middle way at the west gate now ends at a wall, and the two aisles beside it stay open to the next map. The rest is as it was and right: halls, ledges, stairs, rooms, east gate and exit."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T08:48Z",
+   "reviewed": {
+    "decor.svg": "cef820475f6bb9168ad64f6ebc18c77d6d866fcb",
+    "drawing.svg": "097a6eecd14b79f3921a1af3f73bc004424e6e29",
+    "labels.json": "b4c115aa9a14fca3db3d194b3c682761f4f465ff",
+    "map.svg": "e2bad9ec2cc28f75e42e3b704626a035d7c278c8"
+   },
+   "coverage": {
+    "E-8": "three ways run on west and fade out; the pale sliver at y 997 is under 1 px and only shows zoomed in: fine",
+    "F-8": "the middle way is open between two short wall pieces, as F002 asks; both aisles open: fine",
+    "F-7": "north hall and the bend of the outer wall, as before: clean",
+    "G-7": "north corridor and north room, as before: clean",
+    "G-8": "east ends of the aisles, the corridor crossing and the south room, as before: clean",
+    "F-9": "south hall with its stairs, as before: clean",
+    "G-9": "south corridor and the 6 px opening of _4h0, as before: clean"
+   },
+   "summary": "All three ways at the west gate are open again and fade out westwards, so this map now agrees with 161/2 there. The rest is as it was and right. Whether the grille in the middle way opens in the game is not proven; an editor who knows the zone can settle it for both maps."
   }
  ],
  "findings": [
@@ -141,6 +162,13 @@
       "wall-t26cf2",
       "wall-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The wall is open from y 985 to 999 between wall-t26cf2 and wall-1, and floor-11 runs on 54 px to the west and fades like the outer two, so both maps show the way open. The doors _4h0 and _4h5 are shut grilles in 3D too, so the grille alone does not prove a closed way, as I took it to in F001. That it opens is not proven either: no door is listed there, and the markers map_a and map_b stand in the aisles only."
     }
    ],
    "role": "cartographer",
@@ -158,7 +186,7 @@
    "category": "wrong",
    "title": "wall-t26cf2 closes the middle passage that map 161/2 shows open",
    "text": "The middle way between the two outer ones ends here at a solid wall (x 730, y 979 to 1005). On 161/2 the same way comes out open between two short wall pieces (floor to px 1174, which is 726 here) and fades out eastwards, so a player coming from there meets a wall. The walkable floor of this map runs on under the line to px 727, where that of 161/2 begins, both at 24 yalms, and passages.json has a floor passage 6 yalms wide at (726, 992). In 3D (mg view 161 1 --at 742,992 --yaw 270 --of zone) a barred gate stands there between two pillars; the traced line follows its bars. The game map draws the same thin line across all three ways, and the two outer ones are already open here. A gate is an opening like any other (R-07), and a passage is open on both maps (E-01). Right would be: the wall open between y 986 and 998, its pieces on both sides kept (979 to 986 and 998 to 1005), as on 161/2, and a short piece of the way's floor past it to the west in context, at least 32 px, which fades out like the outer two (E-03). If the data shows that this gate never opens, say so in the reply: then 161/2 is the map to change.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
