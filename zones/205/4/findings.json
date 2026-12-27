@@ -1,0 +1,77 @@
+{
+ "format": "remapster-findings/2",
+ "map": "205/4",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T11:13Z",
+   "reviewed": {
+    "decor.svg": "c150b2b55c3febac3d8bc23579eb8c52e6c59ab5",
+    "drawing.svg": "ac3d18dc35335d2195890bfac05133b2bb5af7dc",
+    "labels.json": "6ac6421d3eae5f8256b2bc7d2661b0db98f8a97a",
+    "map.svg": "9cfee980b6646821232ad57704d3eacffd957254"
+   },
+   "coverage": {
+    "F-6": "only the tip of the chamber's northwest corner, wall-t87d23, at the foot of the rock: clean",
+    "G-6": "tunnel to 205/2, open and fading at its end; both sides fit the height map and the game map",
+    "F-7": "northwest chamber: west and north walls follow the foot of the slope, corners joined",
+    "G-7": "the mouth of the north tunnel is open, about 12 px wide as in the height map; the hollows in the floor are left plain, which I accept: the game map has none",
+    "I-6": "tunnel to 205/2, open and fading at its end; both sides fit the height map and the game map",
+    "J-6": "only the tip of the chamber's northeast corner, wall-te16f3, at the foot of the rock: clean",
+    "I-7": "northeast chamber: the tunnel mouth is open and narrow as in the height map, the west wall follows the foot of the slope",
+    "J-7": "northeast chamber: walls joined, the way out to the southeast is open; the hollows are left plain as on the game map",
+    "I-8": "only the chamber's southwest corner tip, wall-tea9cc, at the top and solid rock below it: clean, and the game map has the same nook",
+    "J-8": "tunnel south from the northeast chamber: open all the way, its width fits the height map; wall-3 joins its neighbours without a gap",
+    "F-8": "southern half of the west chamber: the waist and the southwest nook are as in the height map, walls joined",
+    "G-8": "east wall follows the foot of the slope, the small high pocket at c2 is rightly left out as rock; the way to the south is open",
+    "F-9": "only the tip of the southwest nook, wall-t30717: clean",
+    "G-9": "tunnel south is open with its true width and turns east; wall-tc1051 and wall-t4b4c7 join",
+    "H-8": "tunnel to 205/16, open and fading at its end; wall-2 and wall-t2d206 fit the slopes of the height map",
+    "H-9": "west part of the south chamber: the mouths of the north tunnel and of the west tunnel are open, walls joined",
+    "I-9": "middle of the south chamber: the waist between wall-tfa61f and wall-t7a6c1 sits as in the height map and the game map; hollows left plain, accepted",
+    "H-10": "south side of the west tunnel and of the south chamber: wall-te8033 lies at the foot of the slope and joins, no gap",
+    "G-10": "the southwest patch is gold on the game map but has paper inside here, see the finding; walls round it are joined",
+    "J-9": "east end of the south chamber: the mouths of the north and east tunnels are open, wall-ted7c7 fits the slope",
+    "K-9": "the east patch is gold on the game map but has paper inside here, same finding as in G-10; the way past it stays open",
+    "J-10": "south wall of the east tunnel: wall-t946cf and wall-1 join at the foot of the slope, no gap",
+    "K-10": "the way to Yhoator Jungle is open and fades; the arrow starts at its end and the name is clear of every line. The bend past the exit is rightly left out"
+   },
+   "summary": "The map is sound: all chambers and tunnels of the game map are there, the walls follow the foot of the rock, and the exit and all three passages are open. One thing sends it back: the two gold patches of the game map, in the southwest and east bends, are drawn with paper inside, so they read as land outside the cave."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "G-10/b1",
+   "box": [
+    873,
+    1206,
+    919,
+    1245
+   ],
+   "ids": [
+    "hollow-southwest",
+    "hollow-east"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The two gold patches of the game map have paper inside",
+   "text": "The game map fills both patches with gold inside an outline. In the southwest one the fill in gamemap.webp is about (214,171,76) at pixel 224,311, against about (222,188,118) for the land and (236,210,143) for the floor; the east one is paler, but its middle, about (231,195,107) at pixel 353,301, is yellower than the land and the floor beside it too. With rm-f-paper inside, both have exactly the colour of the land outside the walls, so a player sees a corner cut off from the cave and not the landmark. Right is (L-01): the class rm-f-building in place of rm-f-paper on hollow-southwest and on hollow-east. Their shapes, places and edge lines can stay as they are. Also in: G-9, K-9 (box 1387,1187 to 1430,1222), K-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
