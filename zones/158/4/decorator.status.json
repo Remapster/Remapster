@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "b16e3f9d39e8574ae2c6fccdb78108157ae0067f",
+    "edges.geojson": "0a2519d5f42ea2ed385b68ffbefe9cff49c83aea",
+    "features.geojson": "74c02eb4db459c3e9ea6c076948dfe0f366a12ea",
+    "frame.json": "573aefbe2e7d663e4ae55cc2fa176be304577ea2",
+    "trim.json": "55ee57a32a1eefab0e193cf8897b54db4b6d42be",
+    "walkable.geojson": "4c27bc882313c340f07d6d7f6fe70940848eb28f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -38,8 +56,8 @@
    "at": "2026-12-27"
   },
   {
-   "id": "no-labels-no-exits",
-   "text": "There are no labels on purpose. The game map prints only the title, which mapgen adds. The two zone lines on the ramp stay inside this zone and exits.json is empty; nothing on a map says where a passage leads (E-04). The ramp is smooth in the texture and height maps, so it has no stairs (F-08).",
+   "id": "no-labels",
+   "text": "There are no labels on purpose. The game map prints only the title, which mapgen adds. The two zone lines on the stairs stay inside this zone and exits.json is empty; nothing on a map says where a passage leads (E-04).",
    "applies_to": {
     "box": [
      964,
@@ -50,6 +68,25 @@
    },
    "for": [
     "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-fewer-lines-than-steps",
+   "text": "The way round the shaft is a spiral staircase, not a ramp as my earlier handoff and no-line-at-the-seam said: the top turn's height map has 64 steps of 0.25 yalm. The 36 stair lines stand for them, 10 degrees apart, about 6 px halfway across the ring, and go on evenly across the seam in the south. With 34 lines or fewer compose puts more lines between them, which crowds the shaft; with 36 it adds none. The floor and walls need no change.",
+   "applies_to": {
+    "box": [
+     974,
+     973,
+     1076,
+     1074
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
    ],
    "units": "px",
    "by": "decorator",
@@ -71,6 +108,23 @@
    },
    "outputs": {
     "decor.svg": "427bae0dc2799d7f9b883b823c03540784cbd77b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "b16e3f9d39e8574ae2c6fccdb78108157ae0067f",
+    "edges.geojson": "0a2519d5f42ea2ed385b68ffbefe9cff49c83aea",
+    "features.geojson": "74c02eb4db459c3e9ea6c076948dfe0f366a12ea",
+    "frame.json": "573aefbe2e7d663e4ae55cc2fa176be304577ea2",
+    "trim.json": "55ee57a32a1eefab0e193cf8897b54db4b6d42be",
+    "walkable.geojson": "4c27bc882313c340f07d6d7f6fe70940848eb28f"
+   },
+   "outputs": {
+    "decor.svg": "81af5472781ba2dd8ca25f1318fab8afc948af79",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
