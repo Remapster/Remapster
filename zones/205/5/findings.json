@@ -1,0 +1,275 @@
+{
+ "format": "remapster-findings/2",
+ "map": "205/5",
+ "next_id": 5,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T11:10Z",
+   "reviewed": {
+    "decor.svg": "b0f9f33b15d0b7f670996a59bfe4e754ad3e2a3c",
+    "drawing.svg": "212ce21e4dd3b6eb53f3e0a408753c105c7b8f05",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "0cca42a2c179e1a0e609561ed44c86e500bd0845"
+   },
+   "coverage": {
+    "E-6": "only the tip of the hall corner bowl; the high slope behind the wall is rightly left out",
+    "F-6": "north wall joins, follows the foot of the slope; clean",
+    "E-7": "west wall and shelf edge meet at both ends; high niche left out with a reason",
+    "F-7": "shelf ledges on the north, west and east sides stand on the slope; ledge-10 is a short loose hook that reads as a stray (raised); sunken cracks left out as on the game map",
+    "G-6": "north tunnel wall runs clean along the foot of the slope",
+    "H-6": "wall fine; door _5p1 is no doorway, the tunnel is as wide as in the data; flame-crack across the way looks like a barrier (raised)",
+    "G-7": "tunnel south wall and the hall east wall join at the ledge; clean",
+    "H-7": "south wall and bend follow the data; the crack ends short of both walls; small cracks left out as on the game map",
+    "I-6": "round corner of the tunnel follows the data; the sunken patch in it has no line, as people walk over it and the game map has none",
+    "I-7": "both walls of the way south and the bend east are clean and closed",
+    "J-7": "passage to 205/2 is open, runs on and fades; walls clean",
+    "I-8": "south wall and small bay follow the data; pit judged with H-8",
+    "J-8": "south side of the passage runs on and fades; clean",
+    "E-8": "west wall of the hall only; steep high niches left out",
+    "F-8": "pit of the game map in place and filled; shelf ledge tapers where the slope is walkable; two rock cones closed, paper inside; long crack left out as on the game map",
+    "E-9": "west wall only; clean",
+    "F-9": "west shelf ledge-4 and the south ledge-5 stand on the slope, ledge-5 joins the wall at both ends; clean",
+    "G-8": "north ledge-12 and east ledge-8 stand on the shelf edge and taper; hall wall closed; cracks left out as on the game map",
+    "H-8": "hall wall and east bend clean; pit wall-9 lies where the ground is sunken, with room to walk past it on the north side",
+    "G-9": "large pit in place, right shape; ledge-6 and ledge-7 join the wall; the narrow mouth of the way to 205/16 is as narrow in the data (about 4 to 5 yalm), and open",
+    "H-9": "north wall of the way to 205/16 is drawn and fades at the end; clean",
+    "E-10": "only the tip of the south-west corner bowl; high part left out",
+    "F-10": "south wall behind shelf ledge-5 closed; the closed-off shelf piece has no measured way up, as the handoff says",
+    "G-10": "only the foot of the south wall; clean",
+    "H-10": "south wall of the way to 205/16 runs on and fades; clean"
+   },
+   "summary": "The hall, the tunnels and both passages can be found and walked, and the walls, pits and shelf ledges follow the data. Two small things remain: a loose piece of ledge on the hall's east side and a brown crack across the north tunnel that looks like a barrier."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T11:35Z",
+   "reviewed": {
+    "decor.svg": "cd8d2b6051677ddc4d40e7c371be1c76eeb7cb4c",
+    "drawing.svg": "8f1f820bd3614e1ae3fe288ac9f1274c35b79e7d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "c289d9f3ff679b7513fe904e5fb28da3457b9176"
+   },
+   "coverage": {
+    "H-6": "flame-crack is gone, the tunnel is plain open floor; wall unchanged",
+    "I-6": "corner pit is drawn, closed and filled up to its line, where the ground is sunken; clear of the wall",
+    "H-7": "south wall and bend unchanged; nothing left of the crack",
+    "I-7": "foot of the corner pit is closed; the way south passes it with full width",
+    "E-7": "west wall and shelf ledge meet; unchanged",
+    "F-7": "ledge-10 is gone; one clear opening between ledge-9 and ledge-11, no leftover shadow",
+    "E-8": "west wall only; unchanged",
+    "F-8": "pit, rock cones and shelf ledge as before; clean",
+    "E-6": "tip of the corner bowl; unchanged",
+    "F-6": "north wall unchanged and clean",
+    "G-6": "north tunnel wall unchanged and clean",
+    "G-7": "tunnel wall and hall wall join at ledge-9; unchanged",
+    "G-8": "shelf ledges, hall wall and pit unchanged and clean",
+    "H-8": "east bend and its pit unchanged; room to walk past on the north side",
+    "J-7": "passage to 205/2 open and fading; unchanged",
+    "I-8": "south wall and bay unchanged; clean",
+    "J-8": "south side of the passage unchanged; clean"
+   },
+   "summary": "The map is clean: the hall, the tunnels and both passages read at once and follow the data. The loose ledge piece and the crack across the north tunnel are gone, and the pit in the north-east corner is drawn, as F004 asked. Nothing new was found."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "F-7/d4",
+   "box": [
+    812,
+    920,
+    830,
+    943
+   ],
+   "ids": [
+    "ledge-10"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "ledge-10 is a short loose hook that reads as a stray stroke",
+   "text": "ledge-10 is about 25 px long, bends like a hook and touches nothing: gaps of about 15 px part it from ledge-9 to the north and ledge-11 to the south. At full view it looks like a leftover of a trace, not like the edge of the shelf. The gaps are right: at y 916 and y 946 the slope rises gently, about 3 yalm over 5 to 6. At y 930 only a short piece is steep (-3.2 to -1.4 yalm over 1.5), and the way up runs on both sides of it. Right looks like this: take out ledge-10 alone, so that one clear opening lies between ledge-9 and ledge-11. ledge-9 and ledge-11 stay as they are.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Took out ledge-10. One clear opening now lies between ledge-9 and ledge-11, which stay as they were.",
+     "changed": [
+      "ledge-10"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-10 is gone; one clear opening lies between ledge-9 and ledge-11, which are unchanged"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "H-6/b4",
+   "box": [
+    998,
+    808,
+    1012,
+    850
+   ],
+   "ids": [
+    "flame-crack"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "flame-crack looks like a barrier across the north tunnel",
+   "text": "The dark brown sliver runs across nearly the whole north tunnel, and at full view it reads as a wall or a gate in the only way between the hall and the east. The data has open floor there, the game map draws nothing, and the other cracks of the same kind are left out. If the door box _5p1 does shut the way at times, it is still an opening like any other and gets no sign (R-03, R-07). Right looks like this: take out flame-crack, so that the tunnel is plain floor. Also in: H-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Took out flame-crack. The north tunnel is plain floor there.",
+     "changed": [
+      "flame-crack"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "flame-crack is gone; the north tunnel is plain, open floor in H-6 and H-7"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F013",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Took out flame-crack, so the tunnel looks like the one on map 1.",
+     "changed": [
+      "flame-crack"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the same crack as in F002: it is gone, and nothing lies across the tunnel any more"
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-6",
+   "box": [
+    998,
+    806,
+    1012,
+    850
+   ],
+   "ids": [
+    "flame-crack"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "A crack in the floor that the other maps leave out",
+   "text": "The narrow groove across the tunnel is also on map 1, at (1067,763), in the same shape, and is not drawn there. The game map shows it on neither. The dark stroke across the way looks like a barrier. Right: take it out, so that the two tunnels look alike (Z-01).",
+   "status": "fixed"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F014",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Drew the corner pit as one closed wall line with data-pit=\"1\" and took its floor out. Its east side is drawn about 2 px inside the measured edge, so that its line stays clear of the tunnel's wall. As with the other pits, the walkable data has floor across it.",
+     "changed": [
+      "wall-tcc2d0",
+      "floor-2"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-tcc2d0 is a closed pit outline at the sunken ground, filled up to its line; its east side is about 2 px inside the measured edge, which keeps it clear of the wall"
+    }
+   ],
+   "role": "cartographer",
+   "cell": "I-6",
+   "box": [
+    1097,
+    812,
+    1118,
+    842
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The pit in the north-east corner is not drawn",
+   "text": "At (1108,828) the ground drops from about 0 to -3.0 yalms over some 6 yalms, in the corner of the tunnel. Map 1 has the same corner pit at (1175,763) and shows it. The game map leaves this one out. Right: a closed wall line with data-pit=\"1\", as at (1088,967) on this map (W-12).",
+   "status": "fixed"
+  }
+ ]
+}

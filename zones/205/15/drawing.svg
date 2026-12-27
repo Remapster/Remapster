@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">
+<defs><style id="rm-tokens">
+.rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-room{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-water_edge{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.6}
+.rm-s-detail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-slope{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
+.rm-s-room_below{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:5 3}
+.rm-s-trail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.6;stroke-dasharray:5 3}
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+.rm-f-floor_field{fill:#eac883}
+</style></defs>
+<g id="north-tunnel" data-name="North Tunnel and Chamber">
+<polygon id="floor-1" class="rm-f-floor_field" data-layer="floor-L0" points="960,594 980,594 999,611 1004,622 1009,667 1009,686 1011,705 1003,739 1007,760 1007,786 1014,820 1028,843 1039,874 1041,882 1038,895 1041,907 1049,917 1040,932 1072,932 1095,933 1107,928 1114,928 1121,930 1127,939 1145,942 1151,924 1141,909 1138,889 1136,872 1121,858 1109,851 1098,847 1079,847 1071,850 1055,832 1049,820 1043,791 1043,771 1041,752 1032,741 1032,733 1041,730 1044,721 1053,707 1054,700 1052,692 1044,679 1040,664 1042,652 1041,632 1027,608 1022,593 1006,579 985,564 973,559 960,558"/>
+<polygon id="floor-2" class="rm-f-floor_field" data-layer="context" points="960,558 960,594 920,594 920,558"/>
+<polyline id="wall-t6f324" class="rm-s-wall" data-layer="walls" points="960,594 980,594 999,611 1004,622 1009,667 1009,686 1011,705 1003,739 1007,760 1007,786 1014,820 1028,843 1039,874 1041,882 1038,895 1041,907 1049,917 1040,932 1033,940"/>
+<polyline id="wall-t47f20" class="rm-s-wall" data-layer="walls" points="960,558 973,559 985,564 1006,579 1022,593 1027,608 1041,632 1042,652 1040,664 1044,679 1052,692 1054,700 1053,707 1044,721 1041,730 1032,733 1032,741 1041,752 1043,771 1043,791 1049,820 1055,832 1071,850 1079,847 1098,847 1109,851 1121,858 1136,872 1138,889 1141,909 1151,924 1145,942"/>
+</g>
+<g id="south-tunnel" data-name="South Chamber and Tunnel">
+<polygon id="floor-3" class="rm-f-floor_field" data-layer="floor-L0" points="1032,979 1046,983 1058,992 1070,992 1082,987 1103,987 1112,988 1130,984 1139,986 1128,998 1138,1018 1138,1030 1128,1053 1117,1068 1101,1074 1079,1073 1072,1069 1056,1086 1049,1099 1043,1125 1043,1150 1040,1160 1044,1178 1037,1212 1039,1243 1039,1256 1043,1270 1043,1297 1034,1332 1021,1352 1009,1387 1010,1410 1002,1435 990,1451 973,1458 939,1457 906,1468 883,1482 847,1490 832,1490 832,1454 855,1454 894,1442 917,1425 911,1417 910,1403 915,1387 931,1364 945,1360 969,1359 978,1365 997,1336 1005,1308 1008,1253 996,1230 994,1218 1005,1199 1011,1189 1006,1158 1006,1136 1013,1099 1028,1077 1041,1039 1035,1012 1025,998 1032,979"/>
+<polygon id="floor-4" class="rm-f-floor_field" data-layer="context" points="832,1454 832,1490 792,1490 792,1454"/>
+<polyline id="wall-t6f324.1" class="rm-s-wall" data-layer="walls" points="1032,979 1025,998 1035,1012 1041,1039 1028,1077 1013,1099 1006,1136 1006,1158 1011,1189 1005,1199 994,1218 996,1230 1008,1253 1005,1308 997,1336 978,1365 969,1359 945,1360 931,1364 915,1387 910,1403 911,1417 917,1425 894,1442 855,1454 832,1454"/>
+<polyline id="wall-t8e4bd" class="rm-s-wall" data-layer="walls" points="1139,986 1128,998 1138,1018 1138,1030 1128,1053 1117,1068 1101,1074 1079,1073 1072,1069 1056,1086 1049,1099 1043,1125 1043,1150 1040,1160 1044,1178 1037,1212 1039,1243 1039,1256 1043,1270 1043,1297 1034,1332 1021,1352 1009,1387 1010,1410 1002,1435 990,1451 973,1458 939,1457 906,1468 883,1482 847,1490 832,1490"/>
+</g>
+<g id="pit" data-name="Pit and Rock Bridge">
+<polygon id="floor-6" class="rm-f-floor_field" data-layer="floor-L0" points="1033,940 1010,944 996,948 982,965 977,985 988,994 1006,994 1010,983 1014,979 1032,979"/>
+<polygon id="floor-7" class="rm-f-floor_field" data-layer="floor-L0" points="1145,942 1163,940 1168,931 1175,925 1190,926 1199,934 1195,953 1186,967 1178,973 1160,979 1139,986"/>
+<polygon id="floor-8" class="rm-f-floor_field" data-layer="floor-L1" points="1072,929 1072,932 1072,948 1076,961 1082,967 1080,975 1082,987 1082,990 1103,990 1103,987 1105,974 1104,967 1100,960 1095,957 1095,933 1095,929"/>
+<polyline id="wall-1" class="rm-s-wall" data-layer="walls-hidden" points="1072,932 1095,933"/>
+<polyline id="wall-2" class="rm-s-wall" data-layer="walls-hidden" points="1082,987 1103,987"/>
+<polyline id="wall-t2931d" class="rm-s-wall" data-layer="walls" points="1033,940 1010,944 996,948 982,965 977,985 988,994 1006,994 1010,983 1014,979 1032,979"/>
+<polyline id="wall-t2931d.1" class="rm-s-wall" data-layer="walls" points="1145,942 1163,940 1168,931 1175,925 1190,926 1199,934 1195,953 1186,967 1178,973 1160,979 1139,986"/>
+<polygon id="ledge-t6f324" class="rm-s-wall" data-layer="walls" data-hole="1" points="1040,932 1072,932 1072,948 1076,961 1082,967 1080,975 1082,987 1070,992 1058,992 1046,983 1032,979 1033,940"/>
+<polygon id="ledge-t8e4bd" class="rm-s-wall" data-layer="walls" data-hole="1" points="1095,933 1107,928 1114,928 1121,930 1127,939 1145,942 1139,986 1130,984 1112,988 1103,987 1105,974 1104,967 1100,960 1095,957"/>
+</g>
+</svg>

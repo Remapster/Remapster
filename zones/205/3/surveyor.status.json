@@ -1,0 +1,128 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (cave 0.992; all floor 0.992); marked not floor, in none of these shares: 9370 m.u.² of reached floor: cave.ops[1] 9370 (the top of the rock around the cave, 7 to 18 yalm up: the game map draws plain rock there, no way); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "533969321ede58ecb18ccf54cedfcead9115789f",
+    "frame.json": "264a361709f96d3e461971f9a8c451fe1e13b660",
+    "walkable.geojson": "a101617e1c25035d62499c990510d856432fe7b8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rock-top-not-floor",
+   "text": "The floor data also covers the top of the rock all round the cave (about 12 yalm up, the big square blocks of floor-L0.png). It is marked as not floor and cut away: the game map draws plain rock there. Do not draw it as floor. The straight outer edges of those blocks are where the data ends, not walls.",
+   "applies_to": {
+    "box": [
+     160,
+     160,
+     352,
+     352
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ways-out-opened",
+   "text": "The four passages, at (256, 272), (240, 320), (176, 352) and (352, 208), run through tunnels in the rock. The trim takes the rock off them, so they look open in the pictures. The game map draws all four as open ways that run on a little. The level 1 pieces P5, P6, P7 and P37 of the brief are the rock over these tunnels, not bridges: do not draw them.",
+   "applies_to": {
+    "box": [
+     170,
+     200,
+     352,
+     352
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pits",
+   "text": "The two brown patches of the game map are shallow pits about 3 yalm (north-east chamber, near (278, 211)) and 2 yalm (small chamber, near (209, 243)) deep. The floor data has an unseen surface over each at the height of the ground around it (P9, P31), so people may walk over the pit and not down in it. Nothing is drawn at that height: P9 and P31 are not bridges.",
+   "applies_to": {
+    "box": [
+     204,
+     204,
+     284,
+     250
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-shelves",
+   "text": "Shelves of rock run along the foot of the walls in both big chambers, up to about 8 yalm over the floor and in places joined to it by a slope. The wall lines follow now the inner, now the outer edge of a shelf, and are missing on short stretches. Choose one edge for each side; the game map draws one line.",
+   "applies_to": {
+    "box": [
+     172,
+     168,
+     312,
+     342
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stray-block",
+   "text": "A lone block of rock at (256, 320) to (288, 352), 12 to 46 yalm up, is dropped. It has no floor of this map and the game map draws nothing there.",
+   "applies_to": {
+    "box": [
+     256,
+     320,
+     288,
+     352
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "533969321ede58ecb18ccf54cedfcead9115789f",
+    "frame.json": "264a361709f96d3e461971f9a8c451fe1e13b660",
+    "walkable.geojson": "a101617e1c25035d62499c990510d856432fe7b8"
+   },
+   "outputs": {
+    "trim.json": "5a7edce9269ba3df1c7088299b3ac189ad4c99ae"
+   }
+  }
+ ]
+}

@@ -1,0 +1,139 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (cave 0.982; all floor 0.982); marked not floor, in none of these shares: 111.4 m.u.² of reached floor: cave.ops[1] 25.5 (plate of the middle pit where it lies under solid rock, west of the pit); cave.ops[2] 7.1 (plate of the middle pit under solid rock, north-west of the pit); cave.ops[3] 10 (plate of the middle pit under solid rock, north of the pit); cave.ops[4] 16.8 (plate of the middle pit under solid rock, east of the pit); cave.ops[5] 11 (plate of the north pit under solid rock, west of the pit); cave.ops[6] 10.8 (plate of the north pit under solid rock, east of the pit); cave.ops[7] 2.4 (plate of the north pit under solid rock, north-west of the pit); cave.ops[8] 3.3 (plate of the north pit under solid rock, north-east of the pit); cave.ops[9] 9.6 (plate of the east pit under solid rock, north of the pit); cave.ops[10] 10.8 (plate of the east pit under solid rock, south of the pit); cave.ops[11] 3.2 (plate of the east pit under solid rock, north-west of the pit); cave.ops[12] 1.2 (plate of the east pit under solid rock, south-west of the pit); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "4554b5bebd6cfbd7f62da37ff476c26de0fb21fd",
+    "frame.json": "c1d4bee9b07d53d1231325b4ffa2d8d9557deb43",
+    "walkable.geojson": "53a1ba2c6bd0ead586bd592a033a76d12912d0c6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lava-pits",
+   "text": "The three dark shapes in the hall on the game map are pits in the rock: north (218,265), middle (228,284) and east (247,282), about 3 to 5 yalm deep, with lava cracks. They are pits, not raised rocks. Their edges are drops. The north and east ones have a rock knob in their middle. The trim shows all three open.",
+   "applies_to": {
+    "box": [
+     211,
+     260,
+     252,
+     294
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "buried-plates",
+   "text": "In the data a flat plate at about -43 lies across each pit and runs on under the solid rock round it, in straight rectangles. The floor of level 1 round the pits (P12, P15, P16, P21, P31 in brief.md) is only the plain hall ground over that plate: no bridge, no ledge over a way. Draw no walls-hidden and no dashes there. The notfloor boxes take only plate that lies under rock.",
+   "applies_to": {
+    "box": [
+     211,
+     260,
+     252,
+     294
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-hollow",
+   "text": "The hall floor falls into a hollow at its west end, to about -46.5: the lowest ground of the map. It is floor.",
+   "applies_to": {
+    "box": [
+     189,
+     272,
+     208,
+     290
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-direction",
+   "text": "The game map ends the way to Yuhtunga Jungle going south at about (95,205) with an arrow down. In the data the tunnel turns west at (95,225) and its floor ends at x 48, y 219 to 231. The zone line z5p6 is at (96,186), before that bend. Both ends of the map, this one and the passage to 205/16 at (384,336), are straight cuts of the data and stay open.",
+   "applies_to": {
+    "box": [
+     48,
+     176,
+     104,
+     232
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-doors",
+   "text": "Doors _5p2 (295,321) and _5p3 (162,216) stand across the open tunnel. The 3D geometry shows no gate and no room behind them: the tunnel runs on. _5p4 lies far off the floor and has nothing to open.",
+   "applies_to": {
+    "box": [
+     150,
+     208,
+     304,
+     330
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ceiling-removed",
+   "text": "The trim removes only the rock ceiling. No shape the game map draws is removed.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "4554b5bebd6cfbd7f62da37ff476c26de0fb21fd",
+    "frame.json": "c1d4bee9b07d53d1231325b4ffa2d8d9557deb43",
+    "walkable.geojson": "53a1ba2c6bd0ead586bd592a033a76d12912d0c6"
+   },
+   "outputs": {
+    "trim.json": "4f5ad2f9660d3fb243d7b80e6cb6dfcf28cdedf8"
+   }
+  }
+ ]
+}

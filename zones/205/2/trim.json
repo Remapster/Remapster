@@ -1,0 +1,59 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cavern",
+   "why": "the tunnels and the ring path round the shaft, all on one floor, seen without the cave roof",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "main",
+     "level": 1
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "cave roof, and the shaft wall high over the path"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:222",
+      "0:223",
+      "0:224",
+      "0:225"
+     ],
+     "h": [
+      18,
+      24
+     ],
+     "why": "shelves high in the shaft wall, over the four tunnel mouths; 19 yalms above the path, nobody gets there"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:228",
+      "0:229"
+     ],
+     "h": [
+      18,
+      23
+     ],
+     "why": "shelves in the shaft wall over the two humps of the ring path; nobody gets there"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:432"
+     ],
+     "why": "the bowl of the stone altar: 4 yalms up, people walk round it"
+    }
+   ]
+  }
+ ]
+}
