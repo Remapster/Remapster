@@ -1,11 +1,10 @@
-# Review r0 of 52/2, Bhaflau Thickets
+# Review of 52/2, Bhaflau Thickets, after the zone review
 
-One finding, low: the two bare islets (wall-1, wall-3) should have lines at half opacity (S-02).
+F002 (woods) and F003 (red arrow) are fixed. F001 (lines of the two bare islets, low) is still open. No new finding.
 
 ## Unsure
 
-- **South edge of the mainland valley**, (1064, 1212) to (1114, 1230): the data has no barrier there and counts the wooded ground behind it as floor. I kept the wall as right, because a thicket stands across it in the 3D view and the game map stops there too. Whether the game stops people there is not proved.
-- **Covered way south of the camp**, (1040, 1371) to (1058, 1429): it has a door (_1g2) but no exit in the data, and the game map does not draw it. On the map it ends without a name or an arrow. Somebody who knows the place should say where it leads.
-- **Ledge on Tandjana Islet**, ledge-t1ce37: the step is 1.2 to 1.9 yalms, so the line is right. Whether people can jump down it to the west is not proved, so there is no red arrow.
-- **Hills near the Jade Sepulcher name** are moved, and two or three are left out, to make room for the name. I accept it, as the name has no other room there.
-- **East coast of Tandjana Islet** is up to about 60 px farther out than on the game map, so that the covered ways stay on land. I accept it.
+- **Red arrow on Tandjana Islet**, ledge-t1ce37: the step at the line is 1.2 to 1.9 yalms (the reply to F003 gives about 20 to 16 for the slope as a whole), and the data has no barrier there. That people can drop down is likely, not proved. Somebody should try it in the game.
+- **South edge of the mainland valley**, (1064, 1212) to (1114, 1230): the data has no barrier there. The wall follows the game map and the thicket in the 3D view.
+- **Covered way south of the camp**, (1040, 1371) to (1058, 1429): it has a door (_1g2) but no exit in the data, so it ends without a name or an arrow.
+- **Woods against 52/1**: I see only this map, so I checked the kind of tree (tree), not whether the two maps look alike side by side.

@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -68,7 +68,30 @@
    "at": "2026-12-27",
    "why": "zone review r0",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "411eb3b48a71cfeefea3ac9981e01866e1bdd3f9",
+      "drawing.svg": "f811e07f53dee9c6a4b5eb6f674d0aad44ff0206",
+      "labels.json": "48ffea97348bf7b9d71000fb04a9267f9e0457fb",
+      "map.svg": "ce9bcf1e00537b1458bb219954d66b7640001959"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "J-4/d4",
+       "severity": "low",
+       "category": "design",
+       "title": "The two bare islets have coast lines at full strength"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -81,7 +104,35 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "47e31336d43898d64cb79bae218bd734909c7e50",
+      "frame.json": "54b1b0acadf0a476577bf7438b5a177b60ae6360",
+      "walkable.geojson": "6a828aa183b7dac833ba3444458ddc8bce0ce42a"
+     },
+     "cartographer": {
+      "edges.geojson": "98d36a2c05a7e9a555d379b4eed4a1a9ebcb490d",
+      "features.geojson": "47e31336d43898d64cb79bae218bd734909c7e50",
+      "frame.json": "54b1b0acadf0a476577bf7438b5a177b60ae6360",
+      "trim.json": "a242987c250f130125a99bb008e50b0f1967617f",
+      "walkable.geojson": "6a828aa183b7dac833ba3444458ddc8bce0ce42a"
+     },
+     "decorator": {
+      "drawing.svg": "f811e07f53dee9c6a4b5eb6f674d0aad44ff0206",
+      "edges.geojson": "98d36a2c05a7e9a555d379b4eed4a1a9ebcb490d",
+      "features.geojson": "47e31336d43898d64cb79bae218bd734909c7e50",
+      "frame.json": "54b1b0acadf0a476577bf7438b5a177b60ae6360",
+      "trim.json": "a242987c250f130125a99bb008e50b0f1967617f",
+      "walkable.geojson": "6a828aa183b7dac833ba3444458ddc8bce0ce42a"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -104,6 +155,16 @@
    "by": "zone-reviewer",
    "at": "2026-12-27",
    "what": "loop 2 started: zone review r0; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

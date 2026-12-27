@@ -86,6 +86,61 @@
     "K-7": "coast as on the game map"
    },
    "summary": "The map shows both walked areas, all five exits and the game map's coast, hills and names in their right places, and the ways are open. The one drop inside the islet's floor is real and has its line. Only the lines of the two bare islets are stronger than the style guide asks."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T09:29Z",
+   "reviewed": {
+    "decor.svg": "411eb3b48a71cfeefea3ac9981e01866e1bdd3f9",
+    "drawing.svg": "f811e07f53dee9c6a4b5eb6f674d0aad44ff0206",
+    "labels.json": "48ffea97348bf7b9d71000fb04a9267f9e0457fb",
+    "map.svg": "ce9bcf1e00537b1458bb219954d66b7640001959"
+   },
+   "coverage": {
+    "F-6": "red arrow goes from the narrow upper floor over ledge-t1ce37 to the lower ground, clear of the pool and the walls; the ledge line shows under its glow. Woods stand off the walls",
+    "G-6": "two woods beside the way to Mamook, clear of walls, dashes and coast",
+    "F-7": "sea, unchanged",
+    "G-7": "trees keep off both coasts, the arrow is free",
+    "E-4": "no hill stands in it now; name and coast unchanged",
+    "D-5": "sea, unchanged",
+    "E-5": "two woods where the game map has its groups, off the coast",
+    "F-4": "hills gone, name and coast unchanged",
+    "F-5": "trees keep clear of the covered way to Halvung and its arrow, and of the walls",
+    "G-5": "unchanged, no wood reaches it",
+    "J-4": "wall-3 is still at full strength (F001)",
+    "K-4": "same islet, line still too strong (F001)",
+    "J-5": "same islet (F001); exit name clear of it",
+    "K-5": "same islet (F001), name unchanged",
+    "D-6": "sea, unchanged",
+    "E-6": "two woods in the game map's places, off the coast and the floor's wall",
+    "H-7": "two woods run into each other as the game map's groups nearly do, off the coast",
+    "I-7": "unchanged",
+    "J-7": "wood between the coast and the Jade Sepulcher name, clear of both; moved about 25 px north, which is fine",
+    "K-7": "unchanged",
+    "L-7": "unchanged",
+    "G-8": "unchanged",
+    "H-8": "three woods in the game map's places, crowded inside and lighter at the edge",
+    "G-9": "wood between coast and valley, clear of both",
+    "H-9": "trees keep off the valley walls, the ways are unchanged",
+    "I-8": "thicket-m-5 stands about 30 px south of its place, between the arrow and mountain-1, and touches neither the name nor the arrow; the name needs its place",
+    "I-9": "two woods as on the game map, clear of the covered ways, walls and mountains",
+    "G-10": "wood at the game map's group, off the coast",
+    "F-11": "unchanged",
+    "G-11": "woods in the game map's places, clear of the coast",
+    "H-10": "woods on both sides keep off the narrow way and the camp; floor and tent unchanged",
+    "I-10": "four woods, crowded inside, in the game map's places",
+    "H-11": "trees leave the covered way free",
+    "I-11": "one wood in the game map's place, clean",
+    "F-12": "the southmost wood is in the game map's place, off the coast",
+    "F-13": "unchanged",
+    "G-13": "unchanged, bare land",
+    "J-12": "unchanged",
+    "I-13": "unchanged",
+    "J-13": "unchanged",
+    "K-12": "unchanged"
+   },
+   "summary": "The hills are now woods, as on the game map, and they keep clear of walls, coasts, ways and names. The drop on Tandjana Islet has its red arrow. Only the lines of the two bare islets are still stronger than the style guide asks."
   }
  ],
  "findings": [
@@ -117,6 +172,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "wall-1 and wall-3 are still drawn at full strength; the cartographer has not run since. Still low."
     }
    ]
   },
@@ -175,6 +237,13 @@
       "thicket-m-23",
       "thicket-m-24"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "No hill stencil is left. 30 woods with data-tree=tree stand at the game map's groups, crowded inside and lighter at the edge; the four mountains stayed. The two woods moved by up to 30 px make room for the Jade Sepulcher name, which is fine."
     }
    ],
    "role": "decorator",
@@ -261,7 +330,7 @@
    "category": "wrong",
    "title": "The woods are drawn as hills, on 52/1 as trees",
    "text": "The game map draws the same small, crinkled groups on both maps. 52/1 has them as woods (rm-s-wood, thicket-1 and on), 52/2 as 70 rm-hill stencils, so the two halves of one zone look like jungle and bare mountains (Z-01, L-07). In 3D the land of 52/2 is wooded as well: `mg view 52 2 --at 1045,1345 --yaw 180` and `--at 805,765 --yaw 270 --pitch 5` show trees on all sides. Right: in place of the listed hills, the outline of each group the game map shows, as rm-s-wood with the same data-tree as on 52/1 (tree); up to about five trees alone are stencils. The four rm-mountain stencils in the east stay: the game map draws real, shaded mountains there. Also in: the islet (E-5 to G-7) and the land from G-7 to K-12.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F003",
@@ -289,6 +358,13 @@
      "changed": [
       "drop-islet"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The red arrow crosses ledge-t1ce37 from the upper floor in the east to the lower ground in the west, clear of the pool and the walls, and the ledge line stays. The step measures 1.2 to 1.9 yalms and the data shows no barrier at the lip; the drop is likely, not proved."
     }
    ],
    "role": "decorator",
@@ -306,7 +382,7 @@
    "category": "missing",
    "title": "The one-way drop on Tandjana Islet has no red arrow",
    "text": "ledge-t1ce37 closes the islet's floor from wall to wall, so the Halvung side and the side of Alzadaal Undersea Ruins and Mamook look cut off from each other; the game map draws one open floor there. It is a ledge, not a wall: the floor at its top is at about 20 yalms (800,770) and the height map falls to about 15 west of it, with open ground below in `mg view 52 2 --at 800,770 --yaw 270 --pitch -25`. Right: the stencil rm-one-way across the ledge at about (793,770), tail on the east side, head on the lower ground in the west (E-09). The ledge line stays. If the data shows that people cannot drop there, say so and leave it.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
