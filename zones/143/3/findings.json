@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "143/3",
- "next_id": 6,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -319,6 +319,73 @@
      "text": "Unchanged: the four lines at x 640 and the two south ones at x 1536 still end blunt. It is for compose, so for the editors."
     }
    ]
+  },
+  {
+   "id": "F006",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "I-6",
+   "box": [
+    1116,
+    797,
+    1124,
+    817
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The refining mill of the mill chamber is missing on map 3",
+   "text": "Map 3 draws the mill chamber at the end of the north way, but not the mill in it. Its own game map prints the mill there, standing in the opening and reaching to the mouth of the way, and map 2 has it as the landmark refining-mill. In 3D it is the first thing a player sees when coming north from map 3 (view at 1120,829, height 36). By L-01 and Z-01 it belongs on both maps, drawn the same way: the plain rectangle of map 2, (1116, 861) to (1124, 881) there, which is (1116, 797) to (1124, 817) on map 3, with the same outline and paper fill.",
+   "status": "open"
+  },
+  {
+   "id": "F007",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "I-6",
+   "box": [
+    1104,
+    778,
+    1136,
+    808
+   ],
+   "ids": [
+    "wall-25"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "The opening in the mill chamber looks like rock on map 3",
+   "text": "wall-25 is a closed wall line with bare paper inside, so on map 3 it reads as a rock pillar that people walk round. It is an open drop: the ring round it lies at about 26 to 33 yalms, and floor people walk on map 2 lies below it at about 16, with water beside it. Map 2 shows that lower floor and water in the same opening. By W-11 a place where the ground drops away to walked floor on another map of the zone is a hole. Right would be: wall-25 as one closed line with data-hole=\"1\", with its floor left out as now; compose fills it. The mill then stands on top of its south edge, as on map 2.",
+   "status": "open"
   }
  ]
 }
