@@ -1,14 +1,16 @@
-# Review r0 of 178/15, The Shrine of Ru'Avitau
+# Review r1 of 178/15, The Shrine of Ru'Avitau
 
-All 27 cells are looked at. Three findings: one medium, two low.
+All 11 cells of this review are looked at. F003 is fixed, F002 (compose, low) is as it was, F001 is withdrawn, and one new medium finding asks for the r0 line back.
+
+## Question for the editors
+
+**May a line stand across the passage to 178/1, at (1024, 1051)?** The passage leaves the top of the spiral ramp and runs on right over the low floor, 12 yalms below.
+
+- With the line, as in r0 and on the game map, the drop is clear, but the passage looks closed (E-01).
+- Without it, as now, the passage is open, but the low way seems to lead level onto the top of the ramp.
+
+I asked for the second in F001 and was wrong: seen on the map, it misleads more. I now ask the cartographer for the line. If you want the passage open, that has to come as feedback.
 
 ## Unsure
 
-- **The line across the passage to 178/1 (medium, cartographer).** E-01 wants every passage open, but the game map draws this line, and the cartographer drew it on purpose. The 3D view of the whole zone shows the ramp's floor going on west without an edge. An open passage would lie over the low floor, which may read worse than the line. If so, it is a question for the editors.
-- **The four alcoves as water.** The game map gives them a grey-green of their own and the data flags water, but the 3D view shows only a dark floor. I left them as water.
-
-## Looked at and left
-
-- The two halls with their round rooms have no walked way to the rest of the map. The handoffs say so, and the reach check finds the same.
-- The faint line at the foot of the ramp is on the game map and lighter than a wall.
-- The drops with no line that the check lists: the largest group is the rims of the two platforms, which their outlines cover. The rest are short bits at the alcoves' edges, at the round rooms' walls and the ramp, and on the small rings in the hall floors, which are post-sized and not on the game map.
+- The four alcoves stay filled as water, as in r0: the game map and the data's flag speak for it, the 3D view shows only a dark floor.

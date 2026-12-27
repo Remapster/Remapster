@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "178/15",
- "next_id": 4,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -43,6 +43,31 @@
     "K-10": "Head of the south-east alcove, closed outline with water up to it; the stray line in the data outside it is rightly not drawn. Clean."
    },
    "summary": "The halls, round rooms, alcoves and corridors are simple, closed and true to the data and the game map. One thing misleads: the top of the spiral ramp is walled off, though people walk on there to 178/1. The end of the way to The Celestial Nexus has two small blemishes."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T08:39Z",
+   "reviewed": {
+    "decor.svg": "416409c3aaadb1ac54e476d47646541254f087e4",
+    "drawing.svg": "421dfe4d339e4916ba3cae8d3b1d78a42194400e",
+    "labels.json": "dcc6b2901dc24ebbffe49f49b613e4e914e36c19",
+    "map.svg": "61a61c76380a35123c149b71441e00b669bd1068"
+   },
+   "coverage": {
+    "G-7": "Low way's outer corner, unchanged and clean.",
+    "G-8": "West wall of the low way and the west hall's bay, plain and joined; only the far end of floor-5 changed, not here. Clean.",
+    "H-7": "The arrow now starts at the open end of the low way and touches nothing (F003). The seam at x 1024 is as before (F002).",
+    "H-8": "The opened passage makes the low way run level onto the top of the ramp, with no line on a 12 yalm drop: a finding. The line of r0 was better.",
+    "I-7": "East half of the north round room and its corridor, unchanged; clean.",
+    "I-8": "West bay of the east hall only, unchanged; clean.",
+    "I-9": "West bay of the east hall only, unchanged; clean.",
+    "H-9": "The round ledge and the ramp's south half are as before; its free end at the ramp's foot is where its height runs out, so lint's loose end is fine. Clean.",
+    "G-9": "West hall's south-east bay only, unchanged; clean.",
+    "G-10": "Corridor and west half of the south round room, unchanged; clean.",
+    "H-10": "East half of the south round room with its platform, unchanged; clean."
+   },
+   "summary": "The map is clean but for the spiral room. Opening the passage to 178/1, as F001 asked, made it worse: the low way now seems to run level onto the top of the ramp, 12 yalms higher. The line of r0 belongs back. The arrow to The Celestial Nexus is right now."
   }
  ],
  "findings": [
@@ -62,7 +87,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "withdrawn",
    "loop": 1,
    "raised": 0,
    "title": "ledge-tec311 closes the passage to 178/1 at the top of the ramp",
@@ -86,6 +111,13 @@
       "floor-5",
       "floor-8"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "withdrawn",
+     "text": "I was wrong to ask for this. The cartographer did it as asked, and the result shows that the reason given for the line was good: without it, a 12 yalm drop has no line and the low way seems to lead onto the top of the ramp. The game map draws the line too. The new finding on ledge-tec311 asks for it back."
     }
    ]
   },
@@ -117,6 +149,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The end of the low way is as before: a hard seam at x 1024 and both walls cut off square."
     }
    ]
   },
@@ -135,7 +174,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The arrow to The Celestial Nexus starts above the wall, not at the way's open end",
@@ -157,6 +196,45 @@
      "changed": [
       "exit.zone_line:z4ye"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The arrow starts at about (1028, 874), just past the open end, and goes up between the wall's end and the round room to the label. It touches no line."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "cartographer",
+   "cell": "H-8/b3",
+   "box": [
+    988,
+    1028,
+    1030,
+    1074
+   ],
+   "ids": [
+    "ledge-tec311",
+    "floor-5",
+    "floor-8"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The 12 yalm drop at the top of the ramp has no line",
+   "text": "This comes from my own F001, which I withdraw. With floor-8 in place of the line, the pale floor at the top of the ramp (-36) meets the low floor (-48) along a bare edge from (990, 1042) to (1013, 1072). A player coming down the low way would walk straight on to the top of the ramp, but has to go round it from its foot at the west. The piece also takes away low floor that people walk on. W-05 asks for a line at every such drop, and the game map draws one here. Right is what you had in r0: ledge-tec311 as M1024,1031 L1024,1069 A19 19 0 1 1 1005,1088, floor-5 whole again up to x 1024 (its r0 path), and no floor-8. Put the handoff passage-178-1 back to its r0 reason as well. That the line then stands across the passage, against the letter of E-01, goes to the editors as a question in my report; it needs nothing more from you.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }

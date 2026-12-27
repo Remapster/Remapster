@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -57,6 +57,42 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "416409c3aaadb1ac54e476d47646541254f087e4",
+      "drawing.svg": "421dfe4d339e4916ba3cae8d3b1d78a42194400e",
+      "labels.json": "dcc6b2901dc24ebbffe49f49b613e4e914e36c19",
+      "map.svg": "61a61c76380a35123c149b71441e00b669bd1068"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "H-7/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The way to The Celestial Nexus stops with a seam instead of fading"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "H-8/b3",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The 12 yalm drop at the top of the ramp has no line"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
     }
    ]
   }
@@ -71,6 +107,11 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: 1 medium, sent back from the cartographer"
   }
  ]
 }
