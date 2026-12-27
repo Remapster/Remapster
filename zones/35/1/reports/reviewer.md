@@ -1,21 +1,16 @@
-# Review r0, map 35/1, The Garden of Ru'Hmet
+# Review of map 35/1, The Garden of Ru'Hmet, after the zone review
 
-All 60 cells were looked at. There is one finding, of severity low: the outer corners of the four sunken rooms are cut off, where the data and the game map let them stand out.
+All 60 cells were looked at again. F001 to F004 are fixed, and there is no new finding.
 
 ## What I am unsure of
 
-- **Severity of the corners.** About 5 px of floor are missing at each tip. Nobody goes wrong because of it, so it is low, though it changes the rooms' outline from the game map's.
-- **Tone of the two-level rooms.** Their floors lie at 0, 3 and 6 yalm and have nearly the same tone, as one step of tone is 15 yalm here. The style guide says a map with little height hardly changes colour, so this is no finding. The lines alone tell the levels apart; an editor may want more contrast.
-- **Middle shaft.** The walkable data has a platform and a walkway from the south inside it, and the map draws both. In 3D the rails and ring are there, but the floor between them cannot be seen. The game map draws a plain ring.
-- **End rooms of the tower arms.** The texture shows openings in their floor, while the walkable data covers them whole. They are drawn as plain floor, as on the game map.
-
-## Left out, and rightly so in my view
-
-- The second arm of each tower and the four square rooms beside the north descent: the game map draws them, the data has no floor there (F-04).
-- The ledges 16 yalm up in the north and south halls: no way up is known, and they would hide the hall floor.
+- **Likeness to 35/2 and 35/3.** I see only this map's pictures. The machines, arrows and shaft corners agree with this map's own data and with the findings' text; whether they match the other maps line by line is for the zone review.
+- **Size of the red arrows.** They are 45 % of the stencil's size. The style guide gives a stencil its own size, but at full size the head would lie outside the hall, which is only 19 px deep. I accept it; the size on 35/2 should be the same.
+- **Ring in the middle hall.** The finding asked for a ring round the platform's end. The decorator drew only the legs, as the platform's line already runs where the ring would be. I accept that.
+- **Tone of the two-level rooms.** Floors at 0, 3 and 6 yalm have nearly the same tone. The style guide allows it on a map with little height; an editor may want more contrast.
 
 ## What the tools list
 
-- Lint: the 20 free ends are drop lines that end where a ramp begins; the 4 stubs are door jambs at (928, 1088) and (1120, 1088).
-- Drops: the tall ones are in the trims gallery and below, which are not drawn. In the trim main, those without a line near them are 1 to 2 yalm: the low round seats in the four middle halls and the inner frames of the tower arms' end rooms, each about 2 yalm long or less.
+- Lint: the same 20 free ends, where ramps begin, and 4 door jambs as in the last review.
+- Drops: the same count as in the last review: the galleries and lower rings that are not drawn, the low seats, and the frames of the end rooms.
 - Reach, doors, labels, leaders and the decor's edges: nothing to raise.
