@@ -8,6 +8,7 @@ use crate::{
     places::Part,
     settings::{Choice, Settings},
     sheet,
+    state::Name,
     theme::Theme,
     tiles::Reach,
     widget::{PerWidget, Widget},
@@ -23,9 +24,8 @@ impl Core {
         self.greets |= files.first_start;
         self.shared = files.shared.clone().unwrap_or(std::mem::take(&mut self.shared));
         if let Some((who, own)) = files.own.clone() {
-            (self.own, self.own_of) = (own, who);
-            // What was open is of another character, or was changed in the file.
-            self.edit = None;
+            self.own_of = who;
+            self.replace(own, self.shared.clone());
         }
         self.files = Some(files);
         self.names_of_themes = PerWidget::new(|widget| self.name_of(widget));
@@ -34,6 +34,24 @@ impl Core {
         if first {
             self.ask_for_art(true);
         }
+    }
+
+    /// Other settings, and not one of them changed. Then the edit mode has nothing any more that it could undo.
+    pub(super) fn replace(&mut self, own: Settings, shared: Settings) {
+        (self.own, self.shared) = (own, shared);
+        if self.open.edit().is_some() {
+            self.open.close();
+        }
+    }
+
+    /// Another character plays. What the last one opened is not for them.
+    pub(super) fn turn_to(&mut self, me: Name) {
+        if self.me != me {
+            self.open.close();
+            self.full.close();
+            (self.menu, self.pins.window) = (None, None);
+        }
+        self.me = me;
     }
 
     /// What the settings change, and everything that depends on them.

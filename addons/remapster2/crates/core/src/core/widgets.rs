@@ -35,11 +35,7 @@ impl Core {
         let over = |l: &Layout| {
             now.mouse.is_some_and(|at| l.map_area().has(at) || l.items.iter().any(|item| item.area().has(at)))
         };
-        let whole = !m.fades
-            || self.edit.is_some()
-            || self.panel.is_some()
-            || self.menu.is_some()
-            || self.layout.as_ref().is_some_and(over);
+        let whole = !m.fades || !self.open.is_none() || self.menu.is_some() || self.layout.as_ref().is_some_and(over);
         let to = if whole { 1.0 } else { m.faded };
         self.strength += (to - self.strength) * (1.0 - (-FADE * passed).exp());
         if (self.strength - to).abs() < 0.004 {
@@ -59,7 +55,7 @@ impl Core {
     /// The edit mode, or the menu of the minimap's layers.
     pub(super) fn over_widgets(&mut self, now: &Snapshot, list: &mut DrawList) {
         let Some(Layout { scale, screen: clip, .. }) = self.layout else { return };
-        if let Some(edit) = &self.edit {
+        if let Some(edit) = self.open.edit() {
             self.hits.buttons.clear();
             let Some(sheet) = &self.sheets.ready[Widget::Fullmap] else { return };
             let mut p = Pictures { list, clip, sheet };
@@ -73,8 +69,8 @@ impl Core {
 
     /// The mouse, when it points at what lies on the game and not at something over that.
     fn pointing(&self, now: &Snapshot) -> Option<[f32; 2]> {
-        let covered = |at: &[f32; 2]| self.panel.as_ref().is_some_and(|p| p.has(*at));
-        now.mouse.filter(|at| self.edit.is_none() && self.menu.is_none() && !covered(at))
+        let covered = |at: &[f32; 2]| self.open.panel().is_some_and(|p| p.has(*at));
+        now.mouse.filter(|at| self.open.edit().is_none() && self.menu.is_none() && !covered(at))
     }
 
     /// The name of the button that is under the mouse.

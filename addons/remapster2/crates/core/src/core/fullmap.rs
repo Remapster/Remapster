@@ -93,7 +93,7 @@ impl Core {
             self.drag_pin(at, Some(now.number));
         }
         let on_window = |at: &[f32; 2]| {
-            self.panel.as_ref().is_some_and(|panel| panel.has(*at))
+            self.open.panel().is_some_and(|panel| panel.has(*at))
                 || self.pins.window.as_ref().is_some_and(|w| w.has(*at))
         };
         let mouse = now.mouse.filter(|at| self.menu.is_none() && !on_window(at));
