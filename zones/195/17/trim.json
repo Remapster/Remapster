@@ -1,0 +1,47 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "tunnels",
+   "why": "the whole map: one way of caves and laid corridors, with no floor over other floor but rubble and stones",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2,
+     "why": "the ceilings of the caves and corridors"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:526",
+      "0:527"
+     ],
+     "h": [
+      36,
+      39
+     ],
+     "why": "tops of the two broken door frames, 6 yalm over the floor of the corridor: nobody gets up there, and the cut would follow them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      261.1,
+      263.8,
+      263.3,
+      266.5
+     ],
+     "h": [
+      17.28,
+      17.78
+     ],
+     "why": "top of a heap of rubble (gareki06), 2 yalm over the cave floor; the heap itself stays"
+    }
+   ]
+  }
+ ]
+}
