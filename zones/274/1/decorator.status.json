@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,6 +20,19 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "0b8097cda6b12df401dff6cfea3496a0c4e29510",
+    "edges.geojson": "2f65b772f2c08671335ded76f2566dc17315de05",
+    "features.geojson": "7bdffb34fd206ab03642aa61020922ca7e19b883",
+    "frame.json": "3a6d1b7b79633d636e435838bccef23871b426d9",
+    "trim.json": "0aa0e482edcf0886771950398cba16888aab09d8",
+    "walkable.geojson": "b4618dce9a1e99c2596b9765e070f6a09e1439a4"
+   }
   }
  ],
  "handoff": [
@@ -79,7 +92,7 @@
   },
   {
    "id": "east-gate-nameless",
-   "text": "The way out in the east wall has no label and no arrow: the brief and exits.json list no exit, and no file here names the zone behind it.",
+   "text": "The way out in the east wall has no label and no arrow yet (F003). features.geojson gives zone 267 as where its marker leads, but no file here has that zone's name, and exits.json lists no exit. Once the exit is in the data with its name, the label fits on the paper east of the gate or, if it is long, above or below the way.",
    "applies_to": {
     "box": [
      1786,

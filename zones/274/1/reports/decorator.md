@@ -12,5 +12,9 @@ There were no remarks and no findings.
 Unsure:
 
 - That the four platforms are lifts comes from the brief (mesh name and markers). I did not see them move.
-- The way out in the east has no name, as no file here gives one.
+- The way out in the east leads to zone 267 by its marker, but no file here gives that zone's name, so it has no label yet (F003).
 - The drop in the corner halls is measured, not tried in the game.
+
+## Round r1
+
+There were no findings for the decorator. The four square halls got notches in their walls; no shape or label of mine touches them, and decor.svg and labels.json are unchanged. Only the note on the way out in the east is new.
