@@ -1,0 +1,195 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "069d7e6f1ac05ab5f739942b048d3f63a15124ab",
+    "features.geojson": "edbced2c611d9ad2dc4a66e57f1ce7e9e1998a6c",
+    "frame.json": "a6f0eb3eb6bea0bbf43958931ef4223a09513f3c",
+    "trim.json": "6761730a5c306019cd951bda735d2b29b4617fc8",
+    "walkable.geojson": "c429ce9f55df933d22991e8bc6f4a738c1b26226"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "passage-178-1",
+   "text": "The ramp rises counterclockwise from the west (984, 1088) round the south and east to the top at (1024, 1051), where the passage to 178/1 goes on west, 12 yalms over the low floor. The line at x 1024 is the edge of that drop, as on the game map; without it the low floor would seem to run level onto the top of the ramp. It is drawn across the passage on purpose, and no floor past the passage is drawn, as it would lie over the low floor. The link to 178/1 belongs on the top of the ramp, east of the line.",
+   "applies_to": {
+    "box": [
+     1020,
+     1030,
+     1064,
+     1070
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramp-foot",
+   "text": "The game map has a line from (968, 1088) to (1005, 1088) at the foot of the ramp. There is no drop there and people walk over it, so no wall is drawn, and the inner ledge ends free at (1005, 1088), where its height runs out.",
+   "applies_to": {
+    "box": [
+     966,
+     1080,
+     1008,
+     1096
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "corner-alcoves",
+   "text": "Four alcoves at the outer corners of the halls: floor about 3.5 yalms below the hall behind a low rim, out of players' reach. They are left without floor. The data flags water in them and the game map fills them with a grey-green of their own, but the 3D view shows only a dark floor. The decorator chooses the fill; the outlines are ready. The other two are the same shapes at (1356, 900) and (1356, 1276).",
+   "applies_to": {
+    "box": [
+     680,
+     872,
+     748,
+     1304
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "platform-south",
+   "text": "Platform about 2 yalms high in the south round room: a ring round (962, 1280), radius about 14, with an arm west to x 934, about 14 wide. The game map draws it as a circle with a small square. Not in the floorplan, as it is a landmark: it still needs drawing.",
+   "applies_to": {
+    "box": [
+     930,
+     1262,
+     982,
+     1298
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "platform-north",
+   "text": "The same platform in the north round room: a ring round (1086, 896), radius about 14, with an arm east to x 1114. Not in the floorplan, as it is a landmark: it still needs drawing.",
+   "applies_to": {
+    "box": [
+     1066,
+     878,
+     1118,
+     914
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "nexus-exit",
+   "text": "The low way ends at the zone line, x 1024, 10 px before the wall of the north round room, which lies 16 yalms above it. The rest of the low way under and north of that room is past the exit and left out, as on the game map. The round room has no opening on this side.",
+   "applies_to": {
+    "box": [
+     1000,
+     878,
+     1060,
+     914
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-hall-apart",
+   "meant": true,
+   "text": "The west hall with the south round room is joined to the rest of the map by no walked floor.",
+   "applies_to": {
+    "box": [
+     580,
+     900,
+     1020,
+     1340
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-hall-apart",
+   "meant": true,
+   "text": "The east hall with the north round room is joined to the rest of the map by no walked floor.",
+   "applies_to": {
+    "box": [
+     1030,
+     838,
+     1468,
+     1276
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "069d7e6f1ac05ab5f739942b048d3f63a15124ab",
+    "features.geojson": "edbced2c611d9ad2dc4a66e57f1ce7e9e1998a6c",
+    "frame.json": "a6f0eb3eb6bea0bbf43958931ef4223a09513f3c",
+    "trim.json": "6761730a5c306019cd951bda735d2b29b4617fc8",
+    "walkable.geojson": "c429ce9f55df933d22991e8bc6f4a738c1b26226"
+   },
+   "outputs": {
+    "drawing.svg": "3dcec922a2ab7e0d79943d684080531fbe2a8ccf"
+   }
+  }
+ ]
+}
