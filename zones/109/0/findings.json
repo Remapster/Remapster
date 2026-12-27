@@ -74,6 +74,28 @@
     "E-13": "exit to Konschtat Highlands fades out, arrow starts at its end and points to the name"
    },
    "summary": "A clear, hand-drawn looking map that keeps the game map's shapes, pools, roads and names. All three exits are open and every spot can be reached. One small mound makes the mouth of the western way look shut."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T12:41Z",
+   "reviewed": {
+    "decor.svg": "b77b199920c769ccf08589e8b0f758a2dc5a4ed6",
+    "drawing.svg": "5447568196027975d2f6d3c88c25e9eeb2bfd017",
+    "labels.json": "aa02dcbb3c1dcf757b54d9a35395c8edcd8a226b",
+    "map.svg": "9253d23aa56663f1d129197f7dcde960a1113c6e"
+   },
+   "coverage": {
+    "G-8": "unchanged, banks clean and both ways open",
+    "H-8": "unchanged, the junction is open",
+    "H-9": "unchanged, bank and road clean",
+    "G-9": "the mound is gone, floor runs through without a hole or patch, and the mouth of the western way reads as open",
+    "F-9": "unchanged, the mound at its east edge leaves wide floor on both sides",
+    "F-10": "unchanged, road, mounds and banks clean",
+    "G-10": "unchanged, road end and banks clean",
+    "H-10": "unchanged, road clear of the banks"
+   },
+   "summary": "The mound in the mouth of the western way is gone and the way reads as open. Nothing else changed, and no fault is left that I know of. The map keeps the game map's shapes, pools, roads and names, and all three exits are open."
   }
  ],
  "findings": [
@@ -92,7 +114,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The mound wall-t6f5a0 seems to plug the mouth of the western way",
@@ -115,6 +137,13 @@
       "wall-t6f5a0",
       "floor-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-t6f5a0 is gone and the floor runs through with no hole or patch; the mouth reads as open. The other mounds and the banks are unchanged."
     }
    ]
   }
