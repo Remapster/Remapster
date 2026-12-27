@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "9/6",
- "next_id": 5,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -77,6 +77,31 @@
     "K-9": "unchanged: the way out fades into the arrow"
    },
    "summary": "The map is clean and reads well. The lift shaft is now open, with floor only on the balcony along its south wall and a line at the balcony's edge, and the drop hole has its red arrow. Only the misspelled exit name in the zone's data is still open."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-27T06:44Z",
+   "reviewed": {
+    "decor.svg": "b9426c3b158125062363938f9fecf781da874f96",
+    "drawing.svg": "ee8750d33f577ecc7db046f69ab099d3bd3a18a3",
+    "labels.json": "40b525ea85a71a096a9c239ffa6314c48cf75046",
+    "map.svg": "5706c2fddca26bbee574602db1518f57a420a5ed"
+   },
+   "coverage": {
+    "G-7": "stepped passage climbs north, turns east and fades out open; stair lines thin; walls join",
+    "H-7": "both rooms, their doors and the two holes are drawn, holes filled up to their lines; way at (960,864) closed as on the game map",
+    "G-8": "west rooms, doorways and the two holes are right; the fill reaches the line all round",
+    "H-8": "shaft is a brown pit, balcony is floor and joins the south room; label Elevator is hardly readable on the brown, and the wall behind the balcony is angular",
+    "I-7": "only the bend of the passage from the north hall to the east hall; walls join",
+    "I-8": "east hall with its staircase, side rooms and doors; stair lines are clear, shadow at the foot of the stairs is the meant one",
+    "G-9": "two passages from the west rooms to the south rooms, square corners, joined at both ends",
+    "H-9": "south rooms, their doorways and the small square hole are right; no red arrow, as W-11 asks",
+    "I-9": "way to the glacier leaves the east hall, bends east; both walls straight and joined",
+    "J-9": "plain passage with faint stair lines across the climb; both walls clean",
+    "K-9": "way runs on past the zone line and fades; arrow starts where it ends; name stands where the game map prints it"
+   },
+   "summary": "The map is brought to today's style guide: laid floor, straight walls, four large holes and the small one filled as holes, the lift shaft filled as a pit, faint stair lines, a fading exit with its arrow, and the exit's name where the game map prints it. Every way is open and nothing is missing. Two faults are left, both for compose: the label Elevator can hardly be read on the brown pit, and the shaft's wall is angular along the balcony."
   }
  ],
  "findings": [
@@ -144,7 +169,7 @@
    ],
    "severity": "low",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "exit z096 is spelled Beaucidine in the zone's name data",
@@ -170,6 +195,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "exits.json still says Beaucidine Glacier; the label on the map is right. For the owner of the data."
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "exits.json and the brief now say Beaucedine Glacier, as the game map and the label do; the wrong spelling is in neither any more."
     }
    ]
   },
@@ -281,6 +313,66 @@
    "title": "The drop is marked in another way than on 9/5",
    "text": "9/5 above it, 9/12 and 9/14 mark a drop hole with a red arrow that points into the hole. Here it is a red square round the hole and a loose triangle. Use the arrow: a short line and a tip that ends at the hole's edge.",
    "status": "fixed"
+  },
+  {
+   "id": "F005",
+   "role": "compose",
+   "cell": "H-8/c2",
+   "box": [
+    980,
+    1012,
+    1068,
+    1040
+   ],
+   "ids": [
+    "agent:lift.shaft"
+   ],
+   "severity": "medium",
+   "category": "readability",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "the label Elevator can hardly be read on the pit",
+   "text": "The label has the look of type door, 50 % strength (N-09), and lies on the brown pit fill (W-12). The letters come out as #9e7a4e and the pit as #a57b49, a contrast of about 1.03 to 1. Only the pale glow round the letters lets one guess the word, and at normal size it is a smudge. The type is the right one for the space: the larger ones do not fit in the shaft, and the place is right by E-10. Right looks like this: on a pit fill the letters stand out clearly, for instance with more strength or a much stronger glow in the paper's colour. The same will show wherever a label of low strength lies on a pit.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "role": "compose",
+   "cell": "H-8/b4",
+   "box": [
+    983,
+    1064,
+    1045,
+    1082
+   ],
+   "ids": [
+    "wall-tc009b"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "the shaft's wall is angular behind the balcony",
+   "text": "In drawing.svg the wall behind the balcony is an arc of radius 57, like the rest of the circle. In map.svg wall-tc009b has become a line of six straight pieces with visible corners, while wall-t9813d keeps its arc, so one round wall is smooth in the north and angular in the south. The floor-7 edge under it is still an arc. Right: wall-tc009b keeps its arc as drawn.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }

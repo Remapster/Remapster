@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "b05c4bbd76b677884a67286a2320eb69318ee4fc",
+    "edges.geojson": "d3f90f123b5bd266fdf2e48adf03cff80fd8f970",
+    "features.geojson": "f514fc17c9e378ddf21b0a56ba749a5bd2b2acb7",
+    "frame.json": "dc0942f6a22516bfbbeb1275611baf363e295ace",
+    "trim.json": "4faad0dc7708beaf3ec752c48f67a9f8d6522011",
+    "walkable.geojson": "215fb303146e89e7dee57f7ccae51ef9efed16e2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "decor-stairs-only",
+   "text": "The game map shows no name, landmark, water or wood on this map, only its title and compass, which compose adds. So the decor is the two flights of stairs, and labels.json is empty on purpose: the brief lists no exit, and a passage gets no name (E-04).",
+   "applies_to": {
+    "box": [
+     846,
+     1028,
+     1266,
+     1330
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "channel-no-water",
+   "text": "The data flags the sunk channel as water. The 3D view shows dark dry paving and the game map plain floor, so no water is drawn (S-01).",
+   "applies_to": {
+    "box": [
+     856,
+     1040,
+     1256,
+     1320
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "low-steps-left-out",
+   "text": "The three low steps from the ledge down into the channel, 1 yalm in all and 6 px wide, have no stair lines: the channel they lead to is drawn as plain floor, so the lines would float in the middle of the way.",
+   "applies_to": {
+    "box": [
+     904,
+     1180,
+     912,
+     1188
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-beyond-passage",
+   "text": "The stairs that climb on past the passage belong to map 167/16. The faded strip north of y 1152 has none here.",
+   "applies_to": {
+    "box": [
+     856,
+     1110,
+     872,
+     1152
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "b05c4bbd76b677884a67286a2320eb69318ee4fc",
+    "edges.geojson": "d3f90f123b5bd266fdf2e48adf03cff80fd8f970",
+    "features.geojson": "f514fc17c9e378ddf21b0a56ba749a5bd2b2acb7",
+    "frame.json": "dc0942f6a22516bfbbeb1275611baf363e295ace",
+    "trim.json": "4faad0dc7708beaf3ec752c48f67a9f8d6522011",
+    "walkable.geojson": "215fb303146e89e7dee57f7ccae51ef9efed16e2"
+   },
+   "outputs": {
+    "decor.svg": "6b9e66dc1f7896fd748334d419415914f6f71b82",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

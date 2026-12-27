@@ -1,0 +1,55 @@
+{
+ "format": "remapster-findings/2",
+ "map": "196/14",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T06:47Z",
+   "reviewed": {
+    "decor.svg": "e5adb7db21a539f9bf7b03eb47350d717a5ec0e2",
+    "drawing.svg": "1d5617a451dce772dc5133d2b3ca82f59268e1b1",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "6f736f3196756567106b8e2a0439e2dd7ef6bb35"
+   },
+   "coverage": {
+    "J-5": "The chamber's wall is closed and fits the floor's edge in the height map (radius 28 px); leaving out the bays is right by W-07. It is drawn with corners, see the finding. The machine is at its place, with paper inside, and people can walk all round it. Door _5g7 and the 2.8 yalm drop at (1312, 666) are both on the machine and need no line of their own. The ring 0.4 yalm lower is rightly left out (W-05). The neck to the anteroom is open.",
+    "J-6": "The anteroom's walls join the chamber and the tunnel without gaps. Door _5g6 is open, 10 px against 9.3 px in the data. The way south is open, with uneven walls as the 3D view shows rock there, bends as on the game map and fades out at the cave. The line the game map draws across it at about y 755 is rightly left out: the way is open in 3D (W-04). No label is needed (E-04)."
+   },
+   "summary": "A small, clear map: the round chamber with its machine, the anteroom and the way south, all at their true place and open where people walk. Shapes fit the data and the composition fits the game map. The only fault found is a blemish: the round wall comes out as a polygon with visible corners."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "J-5/d3",
+   "box": [
+    1282,
+    642,
+    1342,
+    702
+   ],
+   "ids": [
+    "wall-t6a4ca"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The chamber's round wall is drawn as a polygon",
+   "text": "In drawing.svg wall-t6a4ca is a true arc of radius 28 px (A28,28), but in map.svg it is a chain of straight pieces about 5 px long. With the mitred joins of a built wall their corners show when zoomed in, all round the chamber, while the floor beneath keeps the true arc. Right would be a smooth circle, as on the game map (M-02): keep the arc in map.svg, or cut it into much shorter pieces.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

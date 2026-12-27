@@ -1,0 +1,47 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "islands",
+   "why": "the main island and the small islands, open to the sky: nothing hides them",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": []
+  },
+  {
+   "name": "caves",
+   "why": "the two short caves under the southern high ground",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      298,
+      298,
+      314,
+      312
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      336,
+      312,
+      350,
+      326
+     ]
+    }
+   ],
+   "exclude": [],
+   "ops": [
+    {
+     "op": "cut",
+     "h": 4,
+     "why": "the high ground, its trees and the cave roofs over the two caves"
+    }
+   ]
+  }
+ ]
+}

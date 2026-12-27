@@ -1,0 +1,181 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (ground 0.993, gallery 1.000; all floor 0.986); marked not floor, in none of these shares: 553.6 m.u.² of reached floor: ground.ops[7] 318.7 (cornices, lintels and wall tops of the corridors, cells, square corridor and kitchen; the floor there is at 0); ground.ops[8] 21.8 (cornices of the south-western corridor; its floor is at 0 to 2); ground.ops[9] 33.5 (cornices of the corridor north of the big hall and of the hall's northern end; the floor there is at 0); ground.ops[10] 10.8 (cornices of the passage to map 1 and of the hall's southern end; the floor there is at 0); ground.ops[11] 7.6 (wall niches round the pond of the garden, too high to step into); ground.ops[12] 64.2 (ledges on the pillars of the altar room and the big hall); ground.ops[13] 105.9 (wall tops and cornices of the big hall and its passages, above the gallery at 8.5 to 9); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "94dae52d433515aceb385ae01adff7aa54ba18b2",
+    "frame.json": "b9262fe3d56b96c94461f342955efd837b511882",
+    "walkable.geojson": "ecb6ef08690df329bb18770f2b189679685d6560"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "gallery-over-hall",
+   "text": "The big hall has two levels. Trim ground shows its floor (-0.5) and the western corridor under the gallery (0). Trim gallery shows the gallery (8.5 to 9), its four curved stairs in full, and the two upper passages west and east to map 4. The upper western passage lies exactly over the lower western corridor: two ways, one above the other. The game map draws only the lower one.",
+   "applies_to": {
+    "box": [
+     272,
+     303,
+     336,
+     337
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-cut",
+   "text": "In trim ground the four stairs of the hall are cut at 2.9 yalms, so each shows as a short stub with a dark end. The dark end is no wall or pit. Take the stairs from trim gallery.",
+   "applies_to": {
+    "box": [
+     294,
+     303,
+     322,
+     337
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-passage-gallery-only",
+   "text": "The upper passage east of the hall, at 9 yalms, is removed from trim ground on purpose: at the hall's floor there is no way out on that side. It is in trim gallery.",
+   "applies_to": {
+    "box": [
+     325,
+     316,
+     336,
+     324
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pillars-hall",
+   "text": "Pillars stand in the hall. The trims cut them, so they show as rings or dark discs; they are no holes in the floor.",
+   "applies_to": {
+    "box": [
+     294,
+     300,
+     322,
+     340
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "garden-pond",
+   "text": "The garden has a real pond at -2 with lily pads round its western side, though the game map shows plain ground there. The thin branches over it are tree roots, not walkways, and the small niches in the wall are not floor.",
+   "applies_to": {
+    "box": [
+     208,
+     243,
+     230,
+     269
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cave-ends",
+   "text": "The four ways with purple ground at their ends are natural caves reached by stairs; the rest of the map is built.",
+   "applies_to": {
+    "feature": "caves"
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stray-corners",
+   "text": "Small dark pieces beside the round crossings are tops of corner walls left by the cut, not floor.",
+   "applies_to": {
+    "feature": "round crossings"
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cornices-not-floor",
+   "text": "The cover still names a patch at 1289,1072 px: it is the cornice along the corridor walls, 4 to 6 yalms up, marked as not floor. The same holds for the other cornices, lintels and wall tops of the data's level 1.",
+   "applies_to": {
+    "box": [
+     304,
+     252,
+     324,
+     292
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trims remove no shape the game map draws: only ceilings, the dome, lintels and the upper parts of pillars.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "94dae52d433515aceb385ae01adff7aa54ba18b2",
+    "frame.json": "b9262fe3d56b96c94461f342955efd837b511882",
+    "walkable.geojson": "ecb6ef08690df329bb18770f2b189679685d6560"
+   },
+   "outputs": {
+    "trim.json": "dace92d4ec4822dd845bdb56d6ee2d478844c39f"
+   }
+  }
+ ]
+}

@@ -25,6 +25,9 @@ const HISTORY: usize = 32;
 /// How long "No map yet" stays after a click, in seconds, and how much of that it takes to fade.
 const SAID: f32 = 2.5;
 const FADE: f32 = 0.4;
+/// So long a menu of the game has to stay open, in seconds, for a map that somebody asks for meanwhile to show over it. A command is
+/// typed in such a menu too, and that one closes at once.
+const LINGERS: f32 = 0.2;
 
 const MIDDLE: [f32; 2] = [UNITS / 2.0; 2];
 
@@ -98,6 +101,16 @@ pub struct Full {
     /// The last frame: which map, and how it lay on the screen.
     shown: Option<(MapId, View)>,
     number: u32,
+    asked: Option<Asked>,
+}
+
+/// Somebody asked for the map while a menu of the game was open, and the menu is still there.
+#[derive(Debug)]
+struct Asked {
+    /// Seconds since then.
+    waited: f32,
+    /// The menu hid an open map. If that menu was only the line of the command, it was asked to close.
+    was_open: bool,
 }
 
 impl Default for Full {
@@ -117,6 +130,7 @@ impl Default for Full {
             said: 0.0,
             shown: None,
             number: 0,
+            asked: None,
         }
     }
 }
@@ -158,11 +172,30 @@ impl Full {
         (self.said / FADE).min(1.0)
     }
 
-    /// Always opens the same way: the player's map, all that is drawn on it, not pinned.
-    pub fn toggle(&mut self) {
-        let open = !self.open;
-        self.close();
-        self.open = open;
+    /// Always opens the same way: the player's map, all that is drawn on it, not pinned. What becomes of one that a menu of the game
+    /// hides `wait` finds out.
+    pub fn toggle(&mut self, menu_open: bool) {
+        let (was_open, hidden) = (self.open, self.open && !self.visible(menu_open) && self.asked.is_none());
+        if !hidden {
+            self.close();
+            self.open = !was_open;
+        }
+        self.asked = (self.open && menu_open).then_some(Asked { waited: 0.0, was_open });
+    }
+
+    /// Somebody who asks for it under a menu that stays open wants to see it now: only a pinned one shows there. A menu that is gone
+    /// at once was the line of the command, and before that line the map was open or not.
+    pub fn wait(&mut self, passed: f32, menu_open: bool) {
+        let Some(asked) = &mut self.asked else { return };
+        asked.waited += passed;
+        if !menu_open {
+            if asked.was_open {
+                self.close();
+            }
+            self.asked = None;
+        } else if asked.waited >= LINGERS {
+            (self.pinned, self.asked) = (true, None);
+        }
     }
 
     pub fn close(&mut self) {
@@ -171,6 +204,7 @@ impl Full {
 
     pub fn toggle_pin(&mut self) {
         self.pinned = self.open && !self.pinned;
+        self.asked = None;
     }
 
     /// It cannot be seen now. A press that is still on it ends here, as its release may never come.
@@ -369,7 +403,7 @@ impl Full {
         if opens && !self.chosen {
             self.zoom.jump(opening(window, drawn));
         }
-        let zoom = self.zoom.after(seconds) * window.scale;
+        let zoom = self.zoom.advance(seconds) * window.scale;
         let last = before.filter(|(shown, _)| *shown == map).map(|(_, view)| view.at);
         let middle = window.map.middle();
         let at = match self.look {

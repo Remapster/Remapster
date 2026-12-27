@@ -20,12 +20,28 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "ae5374d144d94ae1ef617f60387b3251047549af",
+    "edges.geojson": "7d33d683bd91d03aaf11f2de6328832d8d7ba21a",
+    "features.geojson": "cdc5f4fa6c98b6ec3362febaddde4890e3e0e038",
+    "frame.json": "e52b9fdfca64b70d582a1850ebaa20446e207871",
+    "trim.json": "c866c07b1e35176f1c41dcdeb152a58733f70883",
+    "walkable.geojson": "574ebcb15b4c210274abedb70222b5da2807c548"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "small-pools",
-   "text": "14 small pools are filled though the game's map does not show them: the pictures and mg view show water in them, and unfilled they read as holes. The game's map shows only the three large ones, two green and the south chamber's in a greyer shade; all 17 are drawn in the one pond colour.",
    "applies_to": {
     "box": [
      820,
@@ -34,16 +50,16 @@
      1455
     ]
    },
+   "id": "small-pools",
+   "text": "14 small pools are filled though the game map does not show them (S-01 asks for water where the game map shows it): the pictures and mg view show dark pools there, the floor is cut out inside each, and unfilled they would read as holes. They are ponds, no holes or pits (W-11, W-12). The game map shows only the three large ones, two green and the south chamber's in a greyer shade; all 17 have the one pond colour (S-03).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "clam",
-   "text": "The small circle in the south chamber is a giant clam that stands on the floor, the object that brief.md lists as door _4t3. The game's map does not draw it. It is no door symbol.",
    "applies_to": {
     "box": [
      900,
@@ -52,16 +68,16 @@
      1434
     ]
    },
+   "id": "clam",
+   "text": "The small circle in the south chamber is a giant clam that stands on the floor, the object that brief.md lists as door _4t3. The game map does not draw it. It is no door symbol and no pit. It now has the paper colour inside (L-01).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "south-end-no-label",
-   "text": "The open south end has no label: neither the brief nor the game's map names an exit there.",
    "applies_to": {
     "box": [
      1165,
@@ -70,12 +86,33 @@
      1496
     ]
    },
+   "id": "south-end-no-label",
+   "text": "The open south end has no label: it is the passage to map 173/2, and nothing on a map says where a passage leads (E-04). The game map names nothing there either.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cavern-steps",
+   "text": "New: the climb from the cavern (about 1) to the east hall (about 8) is a flight of broad, bent rock steps, seen in the texture and in 3D. The game map does not draw it. There are 8 lines in decor.svg, one per tread edge where the texture shows it, 6 to 11 px apart; compose puts more between them, so the finished map shows more lines than there are steps. The upper lines end short of the walls because rough rock slopes lie on both sides of the flight. The two slopes at the middle junction, near (950, 1015) and (1150, 1020), have no such lines and stay plain, as ramps (F-08).",
+   "applies_to": {
+    "box": [
+     1168,
+     1132,
+     1240,
+     1192
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -93,6 +130,23 @@
    },
    "outputs": {
     "decor.svg": "b58bdfc74879ddc99437b37d623bf5b8ed23ad9c",
+    "labels.json": "9f8c1f7dec3124f9762a176a86e10f15c20d807f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "ae5374d144d94ae1ef617f60387b3251047549af",
+    "edges.geojson": "7d33d683bd91d03aaf11f2de6328832d8d7ba21a",
+    "features.geojson": "cdc5f4fa6c98b6ec3362febaddde4890e3e0e038",
+    "frame.json": "e52b9fdfca64b70d582a1850ebaa20446e207871",
+    "trim.json": "c866c07b1e35176f1c41dcdeb152a58733f70883",
+    "walkable.geojson": "574ebcb15b4c210274abedb70222b5da2807c548"
+   },
+   "outputs": {
+    "decor.svg": "bae8587008d5a543ede60486c3b03ac387959d44",
     "labels.json": "9f8c1f7dec3124f9762a176a86e10f15c20d807f"
    }
   }

@@ -1,0 +1,201 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "77e93fe7d1e3c5871da74ed7a11beb825c7a3dec",
+    "features.geojson": "29e6607241558753c0667126eae7d9b5a102b8c8",
+    "frame.json": "a024d23b859e8c5a92e6e61069b50ae08897d6e8",
+    "trim.json": "d62fc29e21976bb61a064cfaa85d0019e4b457f0",
+    "walkable.geojson": "3472da95d5b1b2d8c60e36971cd1a0180ad97a55"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "77e93fe7d1e3c5871da74ed7a11beb825c7a3dec",
+    "features.geojson": "29e6607241558753c0667126eae7d9b5a102b8c8",
+    "frame.json": "a024d23b859e8c5a92e6e61069b50ae08897d6e8",
+    "trim.json": "d62fc29e21976bb61a064cfaa85d0019e4b457f0",
+    "walkable.geojson": "3472da95d5b1b2d8c60e36971cd1a0180ad97a55"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "cave-outlines",
+   "text": "The large uneven outlines are caves; the walkways cross them high over a deep drop. The data has no closed cave wall, so the outlines follow the game map and meet the tunnels at the rock mouths in the data. The space inside is left as paper, as on the game map: it is not floor, and it is not marked as a pit. Some outlines end in the open because the game map fades them out there.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "green-cave",
+   "text": "The game map fills this cave with green. No water surface is in the data, only a plane 60 yalm down. The outline is drawn as a cave wall; the fill is the decorator's to decide.",
+   "applies_to": {
+    "box": [
+     920,
+     1228,
+     1104,
+     1456
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-trap-doors",
+   "text": "The three gratings _0b3, _0b4 and _0b5 are drawn as plain upper floor (R-07), so the way from west to east exit z0ba runs through. The game map leaves this middle part open, with a line on each side. The data has no walkable floor on them, so whether people can cross them when shut is not proven.",
+   "applies_to": {
+    "box": [
+     1427,
+     1300,
+     1456,
+     1322
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-lower-floor",
+   "text": "The lower hall at -20 lies under the upper walk and the gratings. Only its south strip shows, at y 1322 to 1328; its west and east ends are dashed. The cell doors _0b6, _0b7 and _0b8 and the gate _0b9 are down there, under or at the edge of the upper floor, so no opening is drawn for them.",
+   "applies_to": {
+    "box": [
+     1408,
+     1298,
+     1460,
+     1334
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-north-deck",
+   "text": "The deck from exit z0b8 is a separate piece of walkable floor at -8. By the data people can only drop from it to the lower decks, so it is not reached from the other exits.",
+   "applies_to": {
+    "box": [
+     1368,
+     1218,
+     1458,
+     1300
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "past-newton-exits",
+   "text": "The data goes on past the exits to Newton Movalpolos, with a junction and landing round 1248,1568. That lies beyond the zone lines and the game map does not draw it, so only the short ways past the exits are drawn, in context.",
+   "applies_to": {
+    "box": [
+     1146,
+     1466,
+     1460,
+     1610
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "scaffolds-left-out",
+   "text": "Side decks and ragged scaffolds that walkable.geojson does not count and the game map does not draw are left out, for instance the decks at 1070,1390, at 1216,1096 and at 690,1165.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-seen",
+   "text": "Flights or ramps, left as plain floor: x 1117 to 1127, y 1038 to 1049 (I-8 landing); x 797 to 807, y 1166 to 1177 (F-9 landing); x 1050 to 1063, y 1399 to 1408; in the hall x 1408 to 1416, y 1290 to 1304; x 1416 to 1424, y 1290 to 1300; x 1402 to 1408, y 1319 to 1328; x 1408 to 1421, y 1334 to 1345; x 1420 to 1427, y 1322 to 1334. The pictures show more dark gratings in the curved walkways; I did not measure each.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "77e93fe7d1e3c5871da74ed7a11beb825c7a3dec",
+    "features.geojson": "29e6607241558753c0667126eae7d9b5a102b8c8",
+    "frame.json": "a024d23b859e8c5a92e6e61069b50ae08897d6e8",
+    "trim.json": "d62fc29e21976bb61a064cfaa85d0019e4b457f0",
+    "walkable.geojson": "3472da95d5b1b2d8c60e36971cd1a0180ad97a55"
+   },
+   "outputs": {
+    "drawing.svg": "006bc3fde18d2e761576fa0a512064f4d2347369"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "77e93fe7d1e3c5871da74ed7a11beb825c7a3dec",
+    "features.geojson": "29e6607241558753c0667126eae7d9b5a102b8c8",
+    "frame.json": "a024d23b859e8c5a92e6e61069b50ae08897d6e8",
+    "trim.json": "d62fc29e21976bb61a064cfaa85d0019e4b457f0",
+    "walkable.geojson": "3472da95d5b1b2d8c60e36971cd1a0180ad97a55"
+   },
+   "outputs": {
+    "drawing.svg": "c6db6731d246006fbbc0266853457e50e6f38e6a"
+   }
+  }
+ ]
+}

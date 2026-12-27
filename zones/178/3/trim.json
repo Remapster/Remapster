@@ -1,0 +1,41 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "both halves of the shrine: round halls, corridors and side passages",
+   "target": [
+    {
+     "source": "main"
+    },
+    {
+     "source": "sub"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": -97.6,
+     "why": "ceilings and upper walls of the halls and corridors: the floor lies at -100.6, the warp platforms at -98.1"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      168,
+      142,
+      344,
+      370
+     ],
+     "h": [
+      -95.6,
+      -84
+     ],
+     "why": "ledges and mouldings of the walls and gate frames, 5 yalms and more over the only floor; nobody can reach them"
+    }
+   ],
+   "tracing": {
+    "reach_yalm": 4
+   }
+  }
+ ]
+}

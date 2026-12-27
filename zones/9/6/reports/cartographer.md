@@ -1,5 +1,22 @@
 # Pso'Xja 9/6
 
+# Run of 2026-12-27, round 0 (style guide of today)
+
+No remarks and no findings. Changed for the ticket:
+- Holes (W-11): the open drops in the north hall, the west hall, the room at (1056,864) and the room at (864,1056) are marked as holes and are filled now. The small square hole at (1056,1184) had its mark already.
+- Pit (W-12): the open part of the lift shaft is one closed line with the pit mark. The balcony along its south wall stays floor.
+- The styles inside the drawing are those of today's tokens.
+
+Checked and left: straight built walls, doorways at their true width, the opening at the south end of the east hall (as wide as the walkable floor), the ends of the two ways that run on, the closed west wall of the north-west room, the tone points (F001).
+
+Not mine: the label "Elevator", stairs and the exit's label are the decorator's.
+
+Unsure:
+- The four large drops have a parapet. I marked them as holes because laid floor of another map lies below; I could not check that people walk it, or that they can get over the parapet. Otherwise they are pits.
+- No lift platform is drawn, as no picture shows one at this level.
+
+The rounds below are from the run of 2026-12-22.
+
 # Round 3
 
 - F003, fixed: the lift shaft has floor only on the balcony along its south wall, with a line along the parapet. The rest is open shaft. This replaces the full round floor of round 1, which followed the surveyor's note `lift-disc`.

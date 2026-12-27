@@ -1,0 +1,106 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "reef",
+   "why": "the caves, the wharf and the shore",
+   "target": [
+    {
+     "source": "main"
+    },
+    {
+     "source": "sub"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the ceilings of the two tunnels, and the trees and cliff tops that lean over the shore"
+    },
+    {
+     "op": "scenery",
+     "box": [
+      229.5,
+      243.5,
+      248.5,
+      248.9
+     ],
+     "h": [
+      1.4,
+      13
+     ],
+     "why": "the ship at the jetty: only its walkable decks are in the data, no hull is drawn and the game map has none"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      215.5,
+      215.5,
+      231,
+      233.5
+     ],
+     "h": [
+      12,
+      35
+     ],
+     "why": "tops of the cliff steps at the north-west end and of the lookout mast before it; nobody can climb there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      233,
+      281,
+      248.5,
+      297
+     ],
+     "h": [
+      12,
+      35
+     ],
+     "why": "tops of the cliff steps at the south-west end; nobody can climb there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      240,
+      249.5,
+      245,
+      254
+     ],
+     "h": [
+      12,
+      25
+     ],
+     "why": "the platform on the lookout mast of the jetty; its rope ladder ends in the air"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      216,
+      210,
+      270,
+      280
+     ],
+     "h": [
+      40,
+      90
+     ],
+     "why": "cliff tops and tree tops 60 yalms over the shore"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:1103",
+      "0:1104",
+      "0:1105",
+      "0:1126",
+      "0:1127",
+      "0:1128"
+     ],
+     "why": "the two lookout masts, on the jetty and at the north-west end"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the whole cave: its halls and tunnels lie beside each other",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the cave roof over the halls and tunnels"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "mag_camid"
+     ],
+     "why": "15 flat sheets of lava in 16 by 16 squares, 2 to 3 yalm under the cave floor; they run on under solid rock past the walls, and show only in the pools"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      246.6,
+      243.4,
+      253.3,
+      244.5
+     ],
+     "h": [
+      47.3,
+      47.4
+     ],
+     "why": "edge of the flat plate over the lava in the north-west pool of the hall: it runs on under the pool's rock rim, 2 yalm below the floor, where nobody gets"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      267.5,
+      246.6,
+      268.6,
+      253.3
+     ],
+     "h": [
+      47.3,
+      47.4
+     ],
+     "why": "edge of the flat plate over the lava in the north-east pool of the hall: it runs on under the pool's rock rim, 2 yalm below the floor, where nobody gets"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      242.7,
+      267.4,
+      249.4,
+      268.6
+     ],
+     "h": [
+      47.3,
+      47.4
+     ],
+     "why": "edge of the flat plate over the lava in the south-west pool of the hall: it runs on under the pool's rock rim, 2 yalm below the floor, where nobody gets"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      259.4,
+      258.7,
+      260.5,
+      265.5
+     ],
+     "h": [
+      47.3,
+      47.4
+     ],
+     "why": "edge of the flat plate over the lava in the south pool of the hall: it runs on under the pool's rock rim, 2 yalm below the floor, where nobody gets"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      283.5,
+      262.6,
+      284.6,
+      269.3
+     ],
+     "h": [
+      47.3,
+      47.4
+     ],
+     "why": "edge of the flat plate over the lava in the south-east pool of the hall: it runs on under the pool's rock rim, 2 yalm below the floor, where nobody gets"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,130 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "review",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "9c3f54808c0e588e02ec0b4d90ceaf78e5da3e3a",
+    "edges.geojson": "e88cffa5117f0717b4a652ea19bad250e471209f",
+    "features.geojson": "4060c963293caea7ffe7734a679c4f1aa9de406c",
+    "frame.json": "5a32c78ee87662020bea9359b74e9e4b66684f6a",
+    "trim.json": "5729697006d05e434c0d5366c919527a47dc0122",
+    "walkable.geojson": "35adba1f6279b3f2789ccf906147d3acbbc4c69c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "cdba308605017d95a1f3ad0a52749bce3c8ca80d",
+    "edges.geojson": "e88cffa5117f0717b4a652ea19bad250e471209f",
+    "features.geojson": "4060c963293caea7ffe7734a679c4f1aa9de406c",
+    "frame.json": "5a32c78ee87662020bea9359b74e9e4b66684f6a",
+    "trim.json": "5729697006d05e434c0d5366c919527a47dc0122",
+    "walkable.geojson": "35adba1f6279b3f2789ccf906147d3acbbc4c69c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "9e6b292efa0ed1d5083e9f4e89378c25379a93c6",
+    "edges.geojson": "e88cffa5117f0717b4a652ea19bad250e471209f",
+    "features.geojson": "4060c963293caea7ffe7734a679c4f1aa9de406c",
+    "frame.json": "5a32c78ee87662020bea9359b74e9e4b66684f6a",
+    "trim.json": "5729697006d05e434c0d5366c919527a47dc0122",
+    "walkable.geojson": "35adba1f6279b3f2789ccf906147d3acbbc4c69c"
+   }
+  }
+ ],
+ "handoff": [
+  {
+   "id": "shared-exit-names",
+   "text": "The game map prints one name, with two arrows, for the southwest exit z4xi and the south exit z4x0, and one for the southeast exit z4x4 and the south exit z4x2. Followed here: z4x0 and z4x2 keep their id, link and arrow, and their text is empty on purpose. The exits are over 160 px apart, so E-05 does not ask for sharing. If each exit must have its own name, it is a choice for the reviewer.",
+   "applies_to": {
+    "box": [
+     490,
+     1460,
+     1558,
+     1660
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-arrows-past-halls",
+   "text": "Eight exits are doors over a hall or corridor (the exit-stairs-end entries). For z4x0, z4x2, z4xg and z4x6 the arrow starts past the hall below, on the exit's own axis. For z4xi and z4x4 it is raised 28 px, as the game map draws it, so that it does not run over the hall. For z4xe and z4x8 it starts 38 px past the end of the stairs, beyond the passage to the next map that now runs up beside them.",
+   "applies_to": {
+    "box": [
+     330,
+     400,
+     1718,
+     1700
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "9c3f54808c0e588e02ec0b4d90ceaf78e5da3e3a",
+    "edges.geojson": "e88cffa5117f0717b4a652ea19bad250e471209f",
+    "features.geojson": "4060c963293caea7ffe7734a679c4f1aa9de406c",
+    "frame.json": "5a32c78ee87662020bea9359b74e9e4b66684f6a",
+    "trim.json": "5729697006d05e434c0d5366c919527a47dc0122",
+    "walkable.geojson": "35adba1f6279b3f2789ccf906147d3acbbc4c69c"
+   },
+   "outputs": {
+    "decor.svg": "959ce0895b1c9d5d037b46db57f286ca1d43595e",
+    "labels.json": "e6c4d6ea8ad8c67e972a26af6309a5d886b54ea3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "cdba308605017d95a1f3ad0a52749bce3c8ca80d",
+    "edges.geojson": "e88cffa5117f0717b4a652ea19bad250e471209f",
+    "features.geojson": "4060c963293caea7ffe7734a679c4f1aa9de406c",
+    "frame.json": "5a32c78ee87662020bea9359b74e9e4b66684f6a",
+    "trim.json": "5729697006d05e434c0d5366c919527a47dc0122",
+    "walkable.geojson": "35adba1f6279b3f2789ccf906147d3acbbc4c69c"
+   },
+   "outputs": {
+    "decor.svg": "959ce0895b1c9d5d037b46db57f286ca1d43595e",
+    "labels.json": "155391540908f8de21d78305ce2afa4167d115c0"
+   }
+  }
+ ]
+}

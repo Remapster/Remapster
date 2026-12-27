@@ -1,0 +1,66 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the great hall, its corridors and the three small chambers, all on one storey",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings, arches and wall tops over the halls and corridors"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      198,
+      216,
+      283,
+      306
+     ],
+     "h": [
+      7.5,
+      25
+     ],
+     "why": "tops of cornices, wall mouldings and arches 8 to 16 yalms up the walls; no stairs lead there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      262,
+      185,
+      280,
+      204
+     ],
+     "h": [
+      25,
+      70
+     ],
+     "why": "domes of the towers seen through the arches, outside the ruins; nobody gets there"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "ar_tou00",
+      "ar_tou02"
+     ],
+     "why": "the domed towers seen through the arches: only a view, not on the game map"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "ar_kaite00",
+      "ar_kaite01"
+     ],
+     "why": "the four rock faces outside, beside the towers: no floor, not on the game map"
+    }
+   ]
+  }
+ ]
+}

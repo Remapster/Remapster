@@ -1,0 +1,35 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "tunnels",
+   "why": "the lava tunnels and chambers, all on one storey",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock over the three tunnels to the north, and the upper part of the rock walls and the rock mass around; the chambers have no ceiling in the data"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      170,
+      185,
+      374,
+      356
+     ],
+     "h": [
+      5.5,
+      16.5
+     ],
+     "why": "the flat top of the solid rock around the tunnels, about 12 yalms up; nobody can reach it"
+    }
+   ]
+  }
+ ]
+}

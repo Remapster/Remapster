@@ -1,14 +1,12 @@
 //! What a theme package says of itself in its `package.toml`, and a pack about the one that it goes on from.
 use crate::{
     read::{Mistake, Reader},
-    settings::folder,
+    settings::{folder, old},
     state::Name,
 };
 
 /// The kind of package that this version reads.
 pub const FORMAT: f32 = 1.0;
-/// The first name of our package. Settings that have it mean `paper`, so nobody else can have it.
-const OLD: &str = "remapster";
 
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct About {
@@ -25,9 +23,12 @@ pub fn about(text: &str) -> Result<About, Mistake> {
     let mut r = Reader::new(text);
     r.top(|s| {
         s.value("name", &mut about.name, |value| {
-            let name = value.as_str().and_then(folder).filter(|name| !name.is(&Name::new(OLD)));
+            let name = value.as_str().and_then(folder).filter(|name| !name.is(&Name::new(old::PACKAGE)));
             name.ok_or_else(|| {
-                format!("a name in quotes with at most 24 of these: a-z, A-Z, 0-9, - and _. It cannot be \"{OLD}\"")
+                format!(
+                    "a name in quotes with at most 24 of these: a-z, A-Z, 0-9, - and _. It cannot be \"{}\"",
+                    old::PACKAGE
+                )
             })
         });
         s.text("author", 60, &mut about.author);

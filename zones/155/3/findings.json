@@ -1,0 +1,62 @@
+{
+ "format": "remapster-findings/2",
+ "map": "155/3",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T12:43Z",
+   "reviewed": {
+    "decor.svg": "409b992548aecb965ed65c5c0bab581d838aea62",
+    "drawing.svg": "82639b9a4bdb39df06e76d24e2bde0b87f6b2227",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "5c65d46c3f1d42db487d61b1e78ef2d4aea131ad"
+   },
+   "coverage": {
+    "S1": "North corridor and room match the data; walls join. Both flights lie on the sloping stretches (52 to 48 and 48 to 44 yalm). The doorway is open but too wide, see the finding. Place 4: the cages hang from the ceiling over walked floor, so nothing is drawn, rightly. Drops flagged by the tool here are thin wall ledges.",
+    "S2": "South corridor and room match the data; walls join and both flights lie on the slopes. Doorway open but too wide, see the finding. The 8.9 yalm drop flagged at (901, 1312) is an arch over the way, no drop. The stone pile in the hall is clutter, not at a listed place, and rightly has no line.",
+    "S3": "East corridor and room match the data; walls join and both flights lie on the slopes. Doorway open but too wide, see the finding. The 7.4 yalm drop flagged at (1248, 1147) is an arch over the way, no drop.",
+    "whole": "Same as the original but for the three new rooms with their corridors. The game map shows none of them, the texture map all three. The other six short corridor ends stay pale as on the original. Both passages are open; the map has no exits, so no arrows or names to check."
+   },
+   "summary": "The map is its approved original plus the three corridors, stairs and small rooms that only this zone has. They sit where the height and texture maps show them, and nothing else changed. One fault is left, for compose: the three new doorways come out as wide as their corridors."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "I-7/b1",
+   "box": [
+    1112,
+    848,
+    1128,
+    860
+   ],
+   "ids": [
+    "wall-t325bb",
+    "wall-t9aa8d",
+    "wall-te20b1",
+    "wall-t7f1bb",
+    "wall-td6554",
+    "wall-t6017d"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The three new doorways are as wide as their corridors",
+   "text": "Door _mbq is 4.0 yalm wide, about 6 px, and drawing.svg narrows the doorway to that with a 3 px piece of wall on each side: wall-t325bb starts at (1123, 854), wall-t9aa8d at (1117, 854). In map.svg both pieces are gone and the opening is the full 12 px of the corridor. Rule R-06 of the dungeon page wants the doorway at its true width. Right would be the two short pieces kept, with a 6 px gap between them. They were probably cut as line ends that are too long (W-04). Also in: J-9 and I-9 at (1194, 1184), door _mbs, wall-te20b1 and wall-t7f1bb; G-10 at (864, 1258), door _mbr, wall-td6554 and wall-t6017d.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "7891aa6257c5b9b0875d6bbce1db41dbf41e63ae",
+    "edges.geojson": "bd2ff931cc7f12dd518d297f91e233ccef885aad",
+    "features.geojson": "11dc24f672940ead22af94a04fb54bb38cbe080e",
+    "frame.json": "62024457448db49fe43e5d95ba5f474ea1f60681",
+    "trim.json": "7c6a85c955bb0602d5cad9bceadc0f2eb55a7fb8",
+    "walkable.geojson": "ae38bbd2dfd40e43f54f1ac38b0590efea79a232"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose. The game map prints no name in this area, the brief lists no exit to another zone, and a passage gets no name (E-04).",
+   "applies_to": {
+    "box": [
+     916,
+     852,
+     1068,
+     1192
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sheds-drawn",
+   "text": "The two small paper-coloured shapes are the closed wooden sheds people walk round. The game map does not draw them; they are added to explain the floor nobody walks on (L-03).",
+   "applies_to": {
+    "box": [
+     944,
+     914,
+     1020,
+     976
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rail-track-left-out",
+   "text": "The rail track through the tunnels and round both caverns is left out. The game map does not draw it, and in tunnels about 12 px wide its lines would crowd the walls. The open sheds, watchtower, carts, wood heaps and lamp posts are left out too.",
+   "applies_to": {
+    "box": [
+     916,
+     852,
+     1068,
+     1192
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ceiling-opening",
+   "text": "The ceiling has a round opening above this spot, and the marker land_h stands close by. Nothing is drawn: the floor here is plain, and a hole gets no arrow (E-09). Whether people drop in here from the map above was not checked.",
+   "applies_to": {
+    "box": [
+     984,
+     920,
+     1000,
+     936
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "7891aa6257c5b9b0875d6bbce1db41dbf41e63ae",
+    "edges.geojson": "bd2ff931cc7f12dd518d297f91e233ccef885aad",
+    "features.geojson": "11dc24f672940ead22af94a04fb54bb38cbe080e",
+    "frame.json": "62024457448db49fe43e5d95ba5f474ea1f60681",
+    "trim.json": "7c6a85c955bb0602d5cad9bceadc0f2eb55a7fb8",
+    "walkable.geojson": "ae38bbd2dfd40e43f54f1ac38b0590efea79a232"
+   },
+   "outputs": {
+    "decor.svg": "3740e4f2c30ccda78c5da6542fbfe5137aedefd6",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

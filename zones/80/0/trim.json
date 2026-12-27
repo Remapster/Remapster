@@ -1,0 +1,260 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "street",
+   "why": "the streets, squares and gates, with everything over them removed",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "arches, tree crowns, walkways and roofs over the street"
+    },
+    {
+     "op": "cut",
+     "h": 10.5,
+     "box": [
+      196,
+      199,
+      217,
+      220
+     ],
+     "why": "tops of the three hanging transport cages, over the cage floor"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      215,
+      280,
+      235,
+      300
+     ],
+     "h": [
+      6.3,
+      8.0
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      341,
+      280,
+      361,
+      300
+     ],
+     "h": [
+      6.3,
+      8.0
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      126,
+      190,
+      151,
+      263
+     ],
+     "h": [
+      8.7,
+      10.0
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      166,
+      238,
+      203,
+      256
+     ],
+     "h": [
+      8.7,
+      10.0
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      399,
+      214,
+      417,
+      261
+     ],
+     "h": [
+      6.7,
+      8.2
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      181,
+      208,
+      190,
+      227
+     ],
+     "h": [
+      10.7,
+      13.0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "walkways",
+   "why": "the raised walkways along the houses, the bridges over the street and the ramparts",
+   "target": [
+    {
+     "source": "main",
+     "level": 1
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      215,
+      280,
+      235,
+      300
+     ],
+     "h": [
+      6.3,
+      8.0
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      341,
+      280,
+      361,
+      300
+     ],
+     "h": [
+      6.3,
+      8.0
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      126,
+      190,
+      151,
+      263
+     ],
+     "h": [
+      8.7,
+      10.0
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      166,
+      238,
+      203,
+      256
+     ],
+     "h": [
+      8.7,
+      10.0
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      399,
+      214,
+      417,
+      261
+     ],
+     "h": [
+      6.7,
+      8.2
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      181,
+      208,
+      190,
+      227
+     ],
+     "h": [
+      10.7,
+      13.0
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2.5,
+     "why": "house fronts, roofs, gate arches and pipes over the walkways"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "san_or_ori_h"
+     ],
+     "h": [
+      11.8,
+      13.3
+     ],
+     "why": "tops of the three transport cages hanging from cranes: crates, no floor"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "al_dai"
+     ],
+     "why": "wooden bases of the ballistas on the ramparts, and crates: they stand on the floor"
+    },
+    {
+     "op": "cut",
+     "h": 5.3,
+     "box": [
+      357,
+      214,
+      376,
+      255
+     ],
+     "why": "upper house fronts and roofs over the raised walkways on both sides of the street west of Squire Alley (floor 2.9)"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:196"
+     ],
+     "box": [
+      354,
+      170,
+      372,
+      195
+     ],
+     "h": [
+      5.5,
+      7.5
+     ],
+     "why": "the balcony of Lion Springs Tavern (floor 6.9), which the cut over the lower walkways takes away"
+    }
+   ]
+  }
+ ]
+}

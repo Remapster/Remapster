@@ -1,0 +1,154 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "7194e324333f3fd8d08b27e962f5af7a8de9f92f",
+    "edges.geojson": "f5e37c49758d31ebbef52df72b7870108c641d25",
+    "features.geojson": "65abd54617778c89ea12fe632e1ac0f6c1b8e500",
+    "frame.json": "8eb788bbb356666b59f5411703bd8a180b3fb7b1",
+    "trim.json": "740da0de07c7acfe7f1c297855ae7028d3774681",
+    "walkable.geojson": "c5bb85582a64d4dd07f7a10974095e9e85cf9de7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ponds-not-on-game-map",
+   "text": "The game map shows no water here. The two streams with their pools are drawn as ponds because the data flags them as water and the dark beds show in the texture map. The floorplan leaves the floor open for them.",
+   "applies_to": {
+    "box": [
+     455,
+     583,
+     690,
+     780
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ponds-not-on-game-map-south",
+   "text": "The same for the stream and pool of the south hall.",
+   "applies_to": {
+    "box": [
+     879,
+     975,
+     1082,
+     1210
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "great-trees",
+   "text": "One canopy stencil stands in each closed trunk outline. The great trees grow in the cave itself (L-09) and explain why nobody walks there. The game map does not draw them. The south tree is at 1019,1155.",
+   "applies_to": {
+    "box": [
+     482,
+     596,
+     542,
+     658
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "crossing-arrow-angle",
+   "text": "The ledge runs south-west to north-east, so the drop goes south-east. The one-way arrow points nearly east on purpose: turned square to the ledge, its tail or head would lie on a wall, as the way is narrow.",
+   "applies_to": {
+    "box": [
+     1226,
+     874,
+     1336,
+     918
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-east-exit",
+   "text": "The game map has neither this tunnel nor its exit; the name comes from exits.json. The label stands beside the arrow because the north crossing lies right below it.",
+   "applies_to": {
+    "box": [
+     1515,
+     734,
+     1890,
+     842
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnels-are-ramps",
+   "text": "The brief calls the three ways to map 153/2 stairs. The texture map shows no lines across the climb and the height changes evenly, so they are ramps with no stair lines (F-08). The other two are at 512,805 and 858,1150.",
+   "applies_to": {
+    "box": [
+     69,
+     840,
+     192,
+     953
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "7194e324333f3fd8d08b27e962f5af7a8de9f92f",
+    "edges.geojson": "f5e37c49758d31ebbef52df72b7870108c641d25",
+    "features.geojson": "65abd54617778c89ea12fe632e1ac0f6c1b8e500",
+    "frame.json": "8eb788bbb356666b59f5411703bd8a180b3fb7b1",
+    "trim.json": "740da0de07c7acfe7f1c297855ae7028d3774681",
+    "walkable.geojson": "c5bb85582a64d4dd07f7a10974095e9e85cf9de7"
+   },
+   "outputs": {
+    "decor.svg": "14b944c5c996908dbc572f3d310fba68f5f91999",
+    "labels.json": "1b82742a83db88c439944868b89b01fdd1fd6279"
+   }
+  }
+ ]
+}

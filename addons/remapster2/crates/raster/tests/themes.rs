@@ -1,6 +1,7 @@
 //! Theme packages as they lie in the folder `themes`, zipped and not: which there are, what a widget wears, and what chat hears.
 use rm_core::{
     draw::Pixels,
+    map_look::{Looks, MapLook, MapTint, Sheet, Tone},
     settings::{Choice, Settings},
     state::Name,
     theme::{Theme, Tint},
@@ -8,7 +9,8 @@ use rm_core::{
     work::{Art, ArtRequest, Done, Files, Keep, Wanted},
 };
 use rm_raster::{Folders, Worker, zip};
-use std::{fs, path::PathBuf, sync::Arc, time::Duration};
+use ruzstd::encoding::{CompressionLevel::Fastest, compress_to_vec};
+use std::{fs, io::Read, path::PathBuf, sync::Arc, time::Duration};
 
 /// A folder for the settings and one for the themes, to write in.
 struct Here(PathBuf);
@@ -18,6 +20,9 @@ impl Here {
         let here = Self(std::env::temp_dir().join(format!("remapster2-themes-{name}-{}", std::process::id())));
         let _ = fs::remove_dir_all(&here.0);
         fs::create_dir_all(here.0.join("settings")).unwrap();
+        fs::create_dir_all(here.0.join("maps")).unwrap();
+        let index = format!(r#"{{"format":{},"names":{{}},"zones":{{}}}}"#, rm_core::pack::FORMAT);
+        fs::write(here.0.join("maps/index.json.zst"), compress_to_vec(index.as_bytes(), Fastest)).unwrap();
         here
     }
 
@@ -49,9 +54,19 @@ impl Here {
         if path.is_dir() { fs::remove_dir_all(path).unwrap() } else { fs::remove_file(path).unwrap() }
     }
 
-    /// Nobody can write into the folder, or everybody again.
+    /// Nobody can write into the folder, or everybody again. Windows writes into a folder that may only be read, so there a file is in
+    /// its place.
     fn lock(&self, locked: bool) {
         let themes = self.0.join("themes");
+        if cfg!(windows) {
+            if locked {
+                fs::write(themes, "").unwrap();
+            } else {
+                fs::remove_file(&themes).unwrap();
+                fs::create_dir(themes).unwrap();
+            }
+            return;
+        }
         fs::create_dir_all(&themes).unwrap();
         let mut may = fs::metadata(&themes).unwrap().permissions();
         may.set_readonly(locked);
@@ -166,6 +181,10 @@ impl Run {
         &self.now().worn[widget].theme
     }
 
+    fn looks(&self, widget: Widget) -> &Looks {
+        &self.now().worn[widget].looks
+    }
+
     fn worn(&self) -> [String; 2] {
         Widget::MAPS.map(|w| self.now().worn[w].of.to_string())
     }
@@ -180,9 +199,13 @@ impl Run {
     }
 
     fn drawn(&mut self, widget: Widget, art: Art) -> Pixels {
+        self.drawn_in(widget, art, Tone::Normal)
+    }
+
+    fn drawn_in(&mut self, widget: Widget, art: Art, tone: Tone) -> Pixels {
         let version = self.wanted.art[widget].version + 1;
         let request =
-            ArtRequest { version, widget, css: self.theme(widget).css(), items: vec![art], ..Default::default() };
+            ArtRequest { version, widget, tone, css: self.theme(widget).css(), items: vec![art], ..Default::default() };
         let other = self.wanted.art.clone();
         self.wanted.art = PerWidget::new(|w| if w == widget { Arc::new(request.clone()) } else { other[w].clone() });
         loop {
@@ -267,6 +290,367 @@ fn a_value_a_picture_and_a_font_come_from_the_nearest_place() {
         let shade = 60 * n as u8;
         assert_eq!((run.theme(MINI).colour(Tint::Gold).0[0], red(&run.icon(MINI, "gear"))), (shade, shade), "{place}");
     }
+}
+
+/// The map.toml of the widget, of the pack, and the same two of the base, each with the file of a tone over it.
+#[test]
+fn the_look_of_the_maps_comes_from_the_nearest_place() {
+    let here = Here::new("map-look");
+    let wall = |n: u8| format!("[colours]\nwall = \"#{n:02x}0000\"\n");
+    here.package(
+        "a",
+        &[
+            ("below/minimap/theme.toml", ""),
+            ("below/fullmap/theme.toml", ""),
+            ("above/theme.toml", "base = \"below\"\n"),
+        ],
+    );
+    let mut run = here.wearing("a/above", "a/above");
+    run.says(&[]);
+    let walls = |run: &Run, widget, tone| run.looks(widget)[tone as usize].colour(MapTint::Wall).0[0];
+    assert_eq!(run.looks(MINI), MapLook::all_ours());
+    for (n, place) in ["below", "below/minimap", "above", "above/minimap"].into_iter().enumerate() {
+        let n = 10 * (n as u8 + 1);
+        here.write(&format!("a/{place}/map.toml"), wall(n));
+        run.says(&[]);
+        let of_both = if n < 30 { 10 } else { 30 };
+        // One without a file for Dynamis looks the same there, and not as ours does.
+        for tone in [Tone::Normal, Tone::Dynamis] {
+            assert_eq!((walls(&run, MINI, tone), walls(&run, FULL, tone)), (n, of_both), "{place}");
+        }
+        assert_eq!(run.looks(MINI)[Tone::Dynamis as usize].sheet, Some(Sheet::Old(Tone::Normal)));
+    }
+    // The file of a tone goes over all that is for every zone, wherever it lies.
+    here.write("a/below/map-dynamis.toml", wall(99));
+    run.says(&[]);
+    assert_eq!([Tone::Normal, Tone::Dynamis, Tone::Woe].map(|tone| walls(&run, MINI, tone)), [40, 99, 40]);
+    let looks = run.looks(FULL);
+    assert_eq!(looks[Tone::Dynamis as usize].sheet, Some(Sheet::Old(Tone::Dynamis)));
+    assert_eq!(
+        looks[Tone::Dynamis as usize].colour(MapTint::Water),
+        MapLook::ours(Tone::Normal).colour(MapTint::Water)
+    );
+}
+
+/// Without a map.toml of its own a theme has our looks, and what it says of Dynamis goes over ours of Dynamis.
+#[test]
+fn a_theme_can_change_only_the_maps_of_some_zones() {
+    let here = Here::new("map-tone");
+    here.package(
+        "a",
+        &[
+            ("moon/map-dynamis.toml", "[show]\ntrees = false\n"),
+            ("moon/minimap/theme.toml", ""),
+            ("moon/fullmap/theme.toml", ""),
+        ],
+    );
+    let mut run = here.wearing("a/moon", OURS);
+    run.says(&[]);
+    let mut wanted = MapLook::all_ours().clone();
+    wanted[Tone::Dynamis as usize].show.trees = false;
+    assert_eq!((run.looks(MINI), run.looks(FULL)), (&wanted, MapLook::all_ours()));
+}
+
+#[test]
+fn chat_says_what_is_wrong_with_the_look_of_the_maps() {
+    let here = Here::new("map-wrong");
+    here.package(
+        "a",
+        &[
+            ("moon/minimap/theme.toml", ""),
+            ("moon/fullmap/theme.toml", ""),
+            ("moon/map.toml", "[colours]\nwall = \"#ff0000\"\n"),
+        ],
+    );
+    let mut run = here.wearing("a/moon", "a/moon");
+    run.says(&[]);
+    // What was right stays until it is right again.
+    for (text, says) in [
+        ("[colours]\nwall = \"red\"\n", "map.toml, line 2: "),
+        ("[colours]\nwalls = \"#ff0000\"\n", "map.toml, line 2: "),
+        ("[colours]\nwall = \"#ff000080\"\n", "without a strength"),
+        ("[show]\nwalls = false\n", "map.toml, line 2: "),
+        ("[shading]\nstrength = 2\n", "map.toml, line 2: "),
+        ("[colours\n", "map.toml, line 1: "),
+    ] {
+        here.write("a/moon/map.toml", text);
+        run.says(&[says]);
+        assert_eq!(run.looks(MINI)[0].colour(MapTint::Wall).0[0], 0xFF, "{text}");
+        here.write("a/moon/map.toml", "[colours]\nwall = \"#ff0000\"\n");
+        run.says(&["right again"]);
+    }
+    here.write("a/moon/theme.toml", "[colours]\npaper = \"#ff0000\"\n");
+    run.says(&["theme.toml, line 2: \"paper\" is a colour of the maps. Write it below [colours] in a file map.toml"]);
+    here.write("a/moon/theme.toml", "");
+    run.says(&["right again"]);
+    here.write("a/moon/map-dynamics.toml", "");
+    run.says(&["knows no zones for this file. Its name can be one of these: map.toml, map-shadowreign.toml"]);
+}
+
+const STARS: &[u8] = include_bytes!("../../../tests/themes/looks/night/pictures/stars.jpg");
+const MIST: &[u8] = include_bytes!("../../../tests/themes/looks/night/pictures/mist.jpg");
+
+/// The name of what lies over the maps, and how large its file is.
+fn sheet(run: &Run, widget: Widget, tone: Tone) -> (String, usize) {
+    match &run.looks(widget)[tone as usize].sheet {
+        None => (String::new(), 0),
+        Some(Sheet::Old(tone)) => (tone.name().into(), 0),
+        Some(Sheet::Own(own)) => (own.name.clone(), own.data.len()),
+    }
+}
+
+#[test]
+fn a_picture_lies_over_the_maps_or_nothing_or_the_old_paper() {
+    let here = Here::new("background");
+    here.package(
+        "a",
+        &[
+            ("below/minimap/theme.toml", ""),
+            ("below/fullmap/theme.toml", ""),
+            ("below/map.toml", "[background]\npicture = \"Stars.jpg\"\n"),
+            ("below/map-dynamis.toml", "[background]\npicture = false\n"),
+            ("below/map-escha.toml", "[background]\npicture = true\n"),
+            ("below/map-woe.toml", "[show]\ntrees = false\n"),
+            ("above/theme.toml", "base = \"below\"\n"),
+        ],
+    );
+    here.write("a/below/pictures/stars.JPG", STARS);
+    let mut run = here.wearing("a/above", "a/below");
+    run.says(&[]);
+    let stars = ("stars.jpg".to_string(), STARS.len());
+    for widget in Widget::MAPS {
+        let all = Tone::ALL.map(|(_, tone)| sheet(&run, widget, tone));
+        let none = (String::new(), 0);
+        assert_eq!(all, [stars.clone(), stars.clone(), stars.clone(), none, ("escha".into(), 0), stars.clone()]);
+    }
+    // It is in memory once.
+    let data = |run: &Run, widget| match &run.looks(widget)[0].sheet {
+        Some(Sheet::Own(own)) => own.data.clone(),
+        _ => panic!(),
+    };
+    assert!(Arc::ptr_eq(&data(&run, MINI), &data(&run, FULL)));
+    // One of the same name that is nearer goes before it.
+    here.write("a/above/minimap/pictures/stars.jpg", MIST);
+    run.says(&[]);
+    assert_eq!((sheet(&run, MINI, Tone::Normal).1, sheet(&run, FULL, Tone::Normal).1), (MIST.len(), STARS.len()));
+    run.wanted.zip = (1, Name::new("a"));
+    let (_, said) = run.go();
+    assert!(said[0].contains("a-1.0.zip is there now. Nothing is wrong with it, and you can share it."), "{said:?}");
+    assert!(said.iter().any(|line| line.contains("stars.jpg") && line.contains("paper = \"#")), "{said:?}");
+}
+
+/// Those for a kind of zone go over all others, and a marker can have a plate and another size.
+#[test]
+fn markers_have_a_plate_a_size_and_other_pictures_in_some_zones() {
+    let here = Here::new("markers");
+    let markers = "[markers]\nscale = 1.5\nplate = \"Coin\"\nplate-size = 1.5\n";
+    here.package(
+        "a",
+        &[
+            ("below/theme.toml", markers),
+            ("below/minimap/theme.toml", ""),
+            ("below/icons/homepoint-1.svg", &square("#640000")),
+            ("below/icons/coin.svg", &square("#320000")),
+            ("below/icons-dynamis/homepoint-1.svg", &square("#960000")),
+            ("above/theme.toml", "base = \"below\"\n"),
+            ("above/icons/homepoint-1.svg", &square("#c80000")),
+        ],
+    );
+    let mut run = here.wearing("a/above", "paper/paper");
+    run.says(&[]);
+    let theme = run.theme(MINI).markers.clone();
+    assert_eq!((theme.size.scale, theme.size.plate, theme.plate.as_str()), (1.5, 1.5, "Coin"));
+    let tones = |run: &Run, w| Tone::ALL.map(|(_, tone)| run.now().worn[w].drawn_in(tone));
+    let mut some = [Tone::Normal; Tone::ALL.len()];
+    assert_eq!(tones(&run, FULL), some);
+    some[Tone::Dynamis as usize] = Tone::Dynamis;
+    assert_eq!(tones(&run, MINI), some);
+    // The plate is half as large again, so 20 pixels have 5 on each side.
+    let mark = |plate| Art::Marker { name: "homepoint-1".into(), size: 20, whole: true, scale: 1.5, plate };
+    let plate = Some(("Coin".to_string(), 1.5));
+    let at = |sheet: &Pixels, x: u32| sheet.data[((15 * sheet.w + x) * 4 + 2) as usize];
+    let mut drawn = |plate, tone| {
+        let sheet = run.drawn_in(MINI, mark(plate), tone);
+        [2, 7, 28].map(|x| at(&sheet, x))
+    };
+    assert_eq!(drawn(plate.clone(), Tone::Normal), [0x32, 0xc8, 0x32]);
+    assert_eq!(drawn(plate, Tone::Dynamis), [0x32, 0x96, 0x32]);
+    assert_eq!(drawn(None, Tone::Escha), [0xc8, 0xc8, 0]);
+    run.wanted.zip = (1, Name::new("a"));
+    let (_, said) = run.go();
+    assert!(said[0].ends_with("Nothing is wrong with it, and you can share it."), "{said:?}");
+
+    // A folder that no zones have is named once, however much is in it.
+    for name in ["homepoint-1", "homepoint-2", "homepoint-3"] {
+        here.write(&format!("a/above/icons-dynamics/{name}.svg"), square("#ffffff"));
+    }
+    run.says(&["The map knows no zones for this folder. Its name can be one of these: icons, icons-shadowreign"]);
+}
+
+/// The compass sees the file of all, but not the pictures of the two maps, and it has no use for them.
+#[test]
+fn a_picture_can_be_in_the_folders_of_the_two_maps() {
+    let here = Here::new("background-of-each");
+    let map = "[background]\npicture = \"stars.jpg\"\n";
+    here.package("a", &[("moon/theme.toml", ""), ("moon/compass/theme.toml", ""), ("moon/map.toml", map)]);
+    for (folder, file) in [("minimap", STARS), ("fullmap", MIST)] {
+        here.write(&format!("a/moon/{folder}/theme.toml"), "");
+        here.write(&format!("a/moon/{folder}/pictures/stars.jpg"), file);
+    }
+    here.write("a/moon/map-escha.toml", "[colours]\npaper = \"#ffffff\"\n");
+    let mut run = here.wearing("a/moon", "a/moon");
+    run.choose_all(["a/moon"; 3]);
+    run.says(&[]);
+    assert_eq!([MINI, FULL].map(|w| sheet(&run, w, Tone::Normal).1), [STARS.len(), MIST.len()]);
+    run.wanted.zip = (1, Name::new("a"));
+    let (_, said) = run.go();
+    assert!(said[0].contains("Nothing is wrong with it"), "{said:?}");
+    // One line for each picture, as they have different middle colours.
+    assert_eq!(said.iter().filter(|line| line.contains("The maps of \"moon\" give the picture stars.jpg")).count(), 2);
+}
+
+/// The picture that shows and the red of the walls.
+fn look_of_minimap(run: &Run) -> (usize, u8) {
+    (sheet(run, MINI, Tone::Normal).1, run.looks(MINI)[0].colour(MapTint::Wall).0[0])
+}
+
+/// The compass has no use for the picture, so it finds no mistake. The file is not good for the maps because of that.
+#[test]
+fn a_mistake_in_the_maps_stays_one_when_the_compass_has_the_pack_too() {
+    for compass in [false, true] {
+        let here = Here::new(&format!("background-compass-{compass}"));
+        let map =
+            |wall: &str, name: &str| format!("[colours]\nwall = \"#{wall}0000\"\n[background]\npicture = \"{name}\"\n");
+        here.package("a", &[("moon/theme.toml", ""), ("moon/map.toml", &map("11", "stars.jpg"))]);
+        for widget in ["minimap", "fullmap", "compass"] {
+            here.write(&format!("a/moon/{widget}/theme.toml"), "");
+        }
+        here.write("a/moon/pictures/stars.jpg", STARS);
+        let mut run = here.wearing("a/moon", "a/moon");
+        if compass {
+            run.choose_all(["a/moon"; 3]);
+        }
+        run.says(&[]);
+        assert_eq!(look_of_minimap(&run), (STARS.len(), 0x11));
+        here.write("a/moon/map.toml", map("22", "sters.jpg"));
+        run.says(&["map.toml, line 4: There is no picture \"sters.jpg\""]);
+        assert_eq!(look_of_minimap(&run), (STARS.len(), 0x11));
+        // Any other file of the theme: all is put together again.
+        here.write("a/moon/icons/gear.svg", square("#320000"));
+        run.says(&[]);
+        assert_eq!(look_of_minimap(&run), (STARS.len(), 0x11), "compass: {compass}");
+        here.write("a/moon/map.toml", map("33", "stars.jpg"));
+        run.says(&["map.toml is right again"]);
+        assert_eq!(look_of_minimap(&run), (STARS.len(), 0x33));
+        // One that is gone is gone.
+        here.remove("a/moon/pictures/stars.jpg");
+        run.says(&["There is no picture \"stars.jpg\""]);
+        assert_eq!(look_of_minimap(&run).0, 0);
+    }
+}
+
+/// And not for one map because the other one has the picture.
+#[test]
+fn a_mistake_in_one_map_stays_one_when_the_other_has_the_picture() {
+    let here = Here::new("background-of-one");
+    let map =
+        |wall: &str, name: &str| format!("[colours]\nwall = \"#{wall}0000\"\n[background]\npicture = \"{name}\"\n");
+    let files = [("moon/minimap/theme.toml", ""), ("moon/fullmap/theme.toml", "")];
+    here.package("a", &[&files[..], &[("moon/map.toml", &map("11", "stars.jpg"))]].concat());
+    here.write("a/moon/pictures/stars.jpg", STARS);
+    here.write("a/moon/fullmap/pictures/mist.jpg", MIST);
+    let mut run = here.wearing("a/moon", "a/moon");
+    run.says(&[]);
+    here.write("a/moon/map.toml", map("22", "mist.jpg"));
+    run.says(&["map.toml, line 4: There is no picture \"mist.jpg\""]);
+    here.write("a/moon/icons/gear.svg", square("#320000"));
+    run.says(&[]);
+    assert_eq!(look_of_minimap(&run), (STARS.len(), 0x11));
+    assert_eq!(sheet(&run, FULL, Tone::Normal), ("mist.jpg".into(), MIST.len()));
+}
+
+#[test]
+fn chat_says_what_is_wrong_with_a_background() {
+    let here = Here::new("background-wrong");
+    let map = "[background]\npicture = \"stars.jpg\"\n";
+    here.package("a", &[("moon/minimap/theme.toml", ""), ("moon/fullmap/theme.toml", ""), ("moon/map.toml", map)]);
+    let mut run = here.wearing("a/moon", "a/moon");
+    run.says(&["map.toml, line 2: There is no picture \"stars.jpg\" in the folder pictures"]);
+    assert_eq!(sheet(&run, MINI, Tone::Normal), (String::new(), 0));
+    // Another size, which the head of the file says: nothing is unpacked.
+    let mut small = STARS.to_vec();
+    let at = small.windows(2).position(|two| two[0] == 0xFF && (0xC0..0xC3).contains(&two[1])).unwrap() + 5;
+    small[at] = 0x40;
+    let long = [STARS, &vec![0; 3 << 20]].concat();
+    for (file, says) in [
+        (
+            &small[..],
+            "moon/pictures/stars.jpg: The map needs a JPEG of exactly 1024 by 1024 pixels here, and cannot use this file: it has 1024 by 16384",
+        ),
+        (&STARS[..200], "stars.jpg: The map needs a JPEG"),
+        (b"\x89PNG", "it is no JPEG, or damaged"),
+        (&long, "more than 2048 KB"),
+    ] {
+        here.write("a/moon/pictures/stars.jpg", file);
+        let (_, said) = run.go();
+        assert!(said.iter().any(|line| line.contains(says)), "{said:?}");
+        assert_eq!(sheet(&run, MINI, Tone::Normal), (String::new(), 0));
+    }
+    here.write("a/moon/pictures/stars.jpg", STARS);
+    run.says(&["right again"]);
+    assert_eq!(sheet(&run, FULL, Tone::Dynamis), ("stars.jpg".into(), STARS.len()));
+    // What was right stays, as with every other file.
+    here.write("a/moon/pictures/stars.jpg", &small);
+    run.says(&["1024 by 16384"]);
+    assert_eq!(sheet(&run, MINI, Tone::Normal).1, STARS.len());
+    here.write("a/moon/pictures/stars.jpg", STARS);
+    run.says(&["right again"]);
+    here.write("a/moon/pictures/moon.jpg", MIST);
+    run.says(&[]);
+    run.wanted.zip = (1, Name::new("a"));
+    let (_, said) = run.go();
+    assert!(said[0].contains("But the map uses no") && said[0].contains("pictures/moon.jpg"), "{said:?}");
+}
+
+/// A zip is made also of what nobody can read, and whoever made it hears of that.
+#[test]
+fn a_zip_comes_with_a_word_on_what_is_hard_to_see() {
+    let here = Here::new("hard");
+    here.package(
+        "a",
+        &[
+            ("moon/minimap/theme.toml", ""),
+            ("moon/fullmap/theme.toml", ""),
+            ("moon/map.toml", "[colours]\nwall = \"#f1daa4\"\n"),
+        ],
+    );
+    here.package("b", &[("moon/map.toml", "[colours]\nfloor = \"#808080\"\nground = \"#808080\"\npaper = \"#808080\"\nwall = \"#818181\"\nname = \"#828282\"\n"),
+        ("moon/minimap/theme.toml", ""), ("moon/fullmap/theme.toml", ""), ("moon/theme.toml", "[colours]\nring = \"#808080\"\n")]);
+    here.example("looks");
+    let mut run = here.start();
+    run.says(&[]);
+    run.wanted.zip = (1, Name::new("a"));
+    run.says(&[
+        "themes/a-1.0.zip is there now",
+        "the walls on the floor of the",
+        "the walls on the paper",
+        "the walls on the ground",
+    ]);
+    run.wanted.zip = (2, Name::new("b"));
+    run.says(&[
+        "themes/b-1.0.zip is there now",
+        "Hard to see",
+        "Hard to see",
+        "Hard to see",
+        "Hard to see",
+        "Hard to see",
+        "2 more like these",
+    ]);
+    // Whoever wears it hears nothing.
+    run.choose("a/moon", "b/moon");
+    run.says(&[]);
+    run.wanted.zip = (3, Name::new("looks"));
+    run.says(&["themes/looks-1.0.zip is there now"]);
 }
 
 /// A font whose letters are all this much farther apart.
@@ -682,9 +1066,12 @@ fn another_package_can_be_called_paper() {
 /// Each with one thing that is wrong, and what chat says of it. None of them can be chosen.
 #[test]
 fn packs_that_cannot_be_chosen() {
-    let long = "x".repeat(300 << 10);
+    let long = "x".repeat(17 << 10);
     let many: Vec<_> = (0..17).map(|n| (format!("p{n}/minimap/theme.toml"), String::new())).collect();
     let many: Vec<_> = many.iter().map(|(file, text)| (file.as_str(), text.as_str())).collect();
+    let pictures: Vec<_> = (0..25).map(|n| format!("moon/pictures/{n}.jpg")).collect();
+    let mut pictures: Vec<_> = pictures.iter().map(|file| (file.as_str(), "")).collect();
+    pictures.push(("moon/minimap/theme.toml", ""));
     let cases: &[(&[(&str, &str)], &str)] = &[
         (
             &[("moon/theme.toml", "base = \"sun\""), ("moon/minimap/theme.toml", "")],
@@ -700,9 +1087,10 @@ fn packs_that_cannot_be_chosen() {
         (&[("theme.toml", "")], "one folder further down"),
         (&[("moon/theme.toml", "")], "no folder minimap, fullmap or compass"),
         (&[("m\u{f6}nd/minimap/theme.toml", "")], "needs another name"),
-        (&[("moon/theme.toml", &long), ("moon/minimap/theme.toml", "")], "more than 256 KB"),
+        (&[("moon/theme.toml", &long), ("moon/minimap/theme.toml", "")], "more than 16 KB"),
         (&[], "There is no theme pack in it"),
         (&many, "more than 16 theme packs"),
+        (&pictures, "more than 24 files in its folders pictures"),
     ];
     std::thread::scope(|s| {
         for (n, (files, says)) in cases.iter().enumerate() {
@@ -792,6 +1180,49 @@ fn a_package_cannot_fill_the_chat_or_the_memory() {
     run.says(&["more than 12 MB"]);
 }
 
+/// A font with the same face so many times.
+fn many_faces(font: &[u8], count: u8) -> Vec<u8> {
+    let (mut font, start) = (font.to_vec(), 12 + 4 * u32::from(count));
+    let tables = usize::from(font[5]);
+    for entry in font[12..].chunks_mut(16).take(tables) {
+        let at = u32::from_be_bytes([entry[8], entry[9], entry[10], entry[11]]) + start;
+        entry[8..12].copy_from_slice(&at.to_be_bytes());
+    }
+    let starts = start.to_be_bytes().repeat(count.into());
+    [&b"ttcf\0\x01\0\0\0\0\0"[..], &[count], &starts, &font].concat()
+}
+
+#[test]
+fn a_font_that_would_hold_up_the_map_is_left_out_and_chat_names_it() {
+    let here = Here::new("slow-fonts");
+    here.example("moonlight");
+    let mut run = here.wearing("moonlight/moonlight", OURS);
+    run.says(&[]);
+    // One face of it was drawn for minutes.
+    let mut slow = Vec::new();
+    let packed = &include_bytes!("../../../tests/slow-letters.ttc.zst")[..];
+    ruzstd::decoding::StreamingDecoder::new(packed).unwrap().read_to_end(&mut slow).unwrap();
+    slow[11] = 1;
+    here.write("moonlight/moonlight/fonts/slow.ttc", &slow);
+    run.says(&["themes/moonlight/moonlight/fonts/slow.ttc: The letters of this font take too long to draw."]);
+    here.remove("moonlight/moonlight/fonts/slow.ttc");
+    run.go();
+    // Each of these is a good one, and all together they have 240 faces. Without some of them there is room for the others.
+    let ours =
+        PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../themes/paper/paper/fonts/UncialAntiqua-Regular.ttf");
+    let faces = many_faces(&fs::read(ours).unwrap(), 8);
+    let name = |n: usize| format!("moonlight/moonlight/fonts/{n:02}.ttc");
+    (0..30).for_each(|n| here.write(&name(n), &faces));
+    let (_, said) = run.go();
+    assert!(!said.is_empty() && said[0].contains("take too long together"), "{said:#?}");
+    (0..20).for_each(|n| here.remove(&name(n)));
+    let (_, said) = run.go();
+    assert!(!said.iter().any(|line| line.contains("too long")), "{said:#?}");
+    here.write("moonlight/moonlight/theme.toml", "[text]\nfont = \"Uncial Antiqua\"\n");
+    assert_eq!(run.go().1, [""; 0]);
+    assert_eq!(run.theme(MINI).text.font, "Uncial Antiqua");
+}
+
 #[test]
 fn a_zip_is_made_of_a_folder_that_has_no_mistake() {
     let here = Here::new("zip");
@@ -873,9 +1304,13 @@ fn the_guide_says_what_is_there() {
         }
     }
     let count = |end: &str| files.iter().filter(|(name, _)| name.ends_with(end)).count();
-    assert_eq!((files.len(), count("package.toml"), count(".svg")), (13, 1, 1));
+    assert_eq!((files.len(), count("package.toml"), count(".svg")), (15, 1, 1));
+    here.write("moss/moss/pictures/bark.jpg", STARS);
     for (n, (name, text)) in files.iter().enumerate() {
-        here.write(name, text);
+        // This one goes to the end of the file.
+        let is_more = text.starts_with("[background]");
+        let before = is_more.then(|| fs::read_to_string(here.0.join("themes").join(name)).unwrap());
+        here.write(name, before.unwrap_or_default() + text);
         let is_green = |run: &Run, widget| run.theme(widget).colour(Tint::Arrow).0[..3] == [0x2f, 0x9e, 0x5b];
         // The smallest theme.
         if n == 1 {
@@ -892,6 +1327,9 @@ fn the_guide_says_what_is_there() {
             assert!(is_green(&run, MINI));
             run.says(&[]);
             assert_eq!(run.worn(), ["moss/moss"; 2], "{name}");
+        }
+        if is_more {
+            assert_eq!(sheet(&run, FULL, Tone::Dynamis), ("bark.jpg".into(), STARS.len()));
         }
         if text.contains("[cone]") {
             let [cone, ours] = [run.theme(FULL).cone, run.theme(MINI).cone];
@@ -926,7 +1364,11 @@ fn the_guide_says_what_is_there() {
     run.says(&["right again"]);
 
     run.wanted.zip = (1, Name::new("moss"));
-    run.says(&["themes/moss-1.0.zip is there now"]);
+    // The guide's paper is for a picture of bark, and here it is one of stars.
+    run.says(&[
+        "themes/moss-1.0.zip is there now",
+        "The maps of \"moss\" give the picture bark.jpg the colour of their paper",
+    ]);
 }
 
 /// As Notepad and PowerShell write them.
@@ -962,4 +1404,48 @@ fn zips_of_other_programs() {
     here.write("a.zip", file("lzma"));
     here.write("b.zip", file("password"));
     here.start().says(&["themes/a.zip: The map cannot use this zip: ", "themes/b.zip: The map cannot use this zip: "]);
+}
+
+/// It is drawn for each marker, so what is fine for one picture is too much there.
+#[test]
+fn a_heavy_plate_is_left_out() {
+    let here = Here::new("heavy-plate");
+    let heavy = format!(
+        "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><path fill='#f00' d='M0 0{}z'/></svg>",
+        "L8 1 0 7 8 8".repeat(300)
+    );
+    let files = [("moon/minimap/theme.toml", ""), ("moon/fullmap/theme.toml", "")];
+    here.package("a", &files);
+    here.write("a/moon/icons/coin.svg", &heavy);
+    here.write("a/moon/icons-dynamis/coin.svg", &heavy);
+    let mut run = here.wearing("a/moon", "a/moon");
+    run.says(&[]);
+    here.write("a/moon/theme.toml", "[markers]\nplate = \"Coin\"\n");
+    run.says(&["icons/coin.svg, line 1: This picture lies under every marker", "icons-dynamis/coin.svg, line 1: This"]);
+    here.write("a/moon/theme.toml", "");
+    run.says(&["coin.svg is right again", "coin.svg is right again"]);
+}
+
+#[test]
+fn a_plate_can_have_any_name() {
+    let here = Here::new("plate-name");
+    let files = [
+        ("moon/theme.toml", "[markers]\nplate = \"MÜNZE\"\n"),
+        ("moon/minimap/theme.toml", ""),
+        ("moon/fullmap/theme.toml", ""),
+    ];
+    here.package("a", &files);
+    here.write("a/moon/icons/Münze.svg", square("#320000"));
+    let mut run = here.wearing("a/moon", "a/moon");
+    run.says(&[]);
+    let mark = |plate: &str| Art::Marker {
+        name: "homepoint-1".into(),
+        size: 20,
+        whole: true,
+        scale: 1.0,
+        plate: Some((plate.into(), 1.5)),
+    };
+    let (with, without) = (run.drawn(MINI, mark("MÜNZE")), run.drawn(MINI, mark("no\u{202e}gvs")));
+    assert!(with.data[2] == 0x32 && with != without);
+    run.says(&["needs a picture nogvs.svg in its folder icons"]);
 }

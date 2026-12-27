@@ -1,0 +1,142 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the halls and corridors of the garden and its five towers: every floor that shows once the ceilings are off; the two bridges are left to the galleries trim",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 1.5,
+     "why": "ceilings, door heads and the walls that lean in over the floor's edge"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:2306",
+      "0:2307",
+      "0:2310",
+      "0:2311"
+     ],
+     "why": "the two footbridges (si_tua_crjo1), 6 yalms over the octagon rooms: the galleries trim shows them"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_sinpla",
+      "_sinpla2",
+      "_sinpla3",
+      "_sinpla4"
+     ],
+     "why": "growths standing in ways and halls, no walls"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "h": [
+      8.6,
+      20
+     ],
+     "why": "tops of walls, door arches and pillars: no floor people walk on is higher than 8 yalms"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "_sinpla",
+      "_sinpla2",
+      "_sinpla3",
+      "_sinpla4"
+     ],
+     "why": "growths standing on the floor, one steps round them"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "si_tua_p2"
+     ],
+     "why": "crossed vault ribs 7 yalms over the octagon rooms, nobody gets up there"
+    }
+   ]
+  },
+  {
+   "name": "galleries",
+   "why": "the two bridges and the upper galleries, 6 yalms up, that lie over floor of the halls trim",
+   "target": [
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      200,
+      264,
+      312,
+      296
+     ],
+     "h": [
+      5.9,
+      6.6
+     ]
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      232,
+      312,
+      280,
+      328
+     ],
+     "h": [
+      5.9,
+      6.6
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      200,
+      264,
+      312,
+      296
+     ],
+     "h": [
+      5.9,
+      6.6
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      232,
+      312,
+      280,
+      328
+     ],
+     "h": [
+      5.9,
+      6.6
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 1.5,
+     "why": "ceilings and walls over the bridges and galleries"
+    }
+   ]
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "9/7",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -24,7 +24,60 @@
     "I-9": "east corridor turns west into the south-east room, corners joined, doorway open; clean"
    },
    "summary": "The map matches the floor and the heights, and follows the game's map in its composition. All rooms are open at their doors, walls join, and the lift, the dais and the way on to 9/6 read clearly. No faults found."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T06:42Z",
+   "reviewed": {
+    "decor.svg": "5cf6effb1e369d1bb954cb90a98e182ebfdd22c4",
+    "drawing.svg": "09e48db468e0041bf336246d0801d345aa9f9cb0",
+    "labels.json": "675e66f71505f4721a6d3a3b413ceda0adf822c3",
+    "map.svg": "e539057cf12cdcb85223815271a90cd81a7d24db"
+   },
+   "coverage": {
+    "G-7": "stair corridor: walls join at the bend, treads thin and faint, the way to 9/6 is open and fades out as on the game map",
+    "H-7": "both north rooms open at their doors, the way to the round hall and the east corridor open; the dais has lines at its drops and is open at its steps, as the 3D view shows; no hole in the floor",
+    "I-7": "east corridor: straight walls, corner joined, open to the north hall",
+    "G-8": "both west rooms and their hall: doors open at true width, walls join, the ways to the stairs and the round hall are open",
+    "H-8": "round hall and its two mouths clean; the lift is plain floor in a ring; the leader of Elevator crosses the ring, which is its own shape, and the hall's wall, which N-11 allows, but it stops right at that wall",
+    "I-8": "east corridor runs straight through, nothing across it",
+    "H-9": "Elevator is clear of lines and between the grid lines; the south-east room is closed but for its true doorway",
+    "I-9": "foot of the east corridor: corner joined, open to the south-east room"
+   },
+   "summary": "The map follows the style guide of today: straight built walls that join, laid floor in one tone, doorways at their true width, thin stairs in the corridor, a fading passage to 9/6 and a plain lift platform with the label Elevator. Every way is open and no drop lacks its line. One blemish: the leader of Elevator stops right at the hall's wall."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "H-8/c4",
+   "box": [
+    1018,
+    1034,
+    1030,
+    1094
+   ],
+   "ids": [
+    "lift"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The leader of Elevator stops at the hall's wall",
+   "text": "The leader of the label lift ends at y 1084.6, about 1 px past the outer side of the hall's wall (wall-t0fb77, y 1082). It does not visibly come out towards the word, so it reads as a bar from the lift to the wall, inside the hall. Right: the leader comes out of the wall by about 10 px and points at the word. Moving the label about 10 px down (offset 0, 94) should do it: the text then still lies between the grid lines at y 1088 and 1216 and clear of the south-east room, which starts at y 1158.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
 }

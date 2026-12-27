@@ -1,0 +1,173 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "157e77f18c5e198aa0e5a2475c04f476e7b29c6b",
+    "features.geojson": "91acfedfd9ef7ecdce1f51b3d1077e09f0a04a0e",
+    "frame.json": "02f130f6b30c73aaadab2632c3415305bc9894fa",
+    "trim.json": "9b9aa63082f81839065611c1485617b9a743722a",
+    "walkable.geojson": "799c896b08e0e18909c90b332a08263e8c26fa93"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "exit-south",
+   "text": "The way to Batallia Downs leaves the map southwards at (1312, 1216), as on the game map, whose arrow points south from about (1314, 1240). exits.json anchors the exit at (1283, 1184) and points the arrow east: that is the zone line's own point, inside the cave's bend. Place the arrow and name at the drawn mouth, pointing south.",
+   "applies_to": {
+    "box": [
+     1280,
+     1176,
+     1330,
+     1330
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-corridor",
+   "text": "The laid corridor climbs by stairs, left as plain floor: from the cave's mouth north (x 986 to 998, y 936 to 960), then east along y 922 to 934 (about x 998 to 1080, and again about x 1160 to 1178), then north along x 1178 to 1190 (about y 842 to 920). The height map has the flights. Past the passage in the north-east a flight goes on east from about x 1216.",
+   "applies_to": {
+    "box": [
+     984,
+     792,
+     1248,
+     962
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "side-chambers",
+   "text": "The two chambers are floor with walls, not rooms (R-02): each lies behind an open door frame, and the game lists no room. The doorways are 10 px wide between the wall lines, the true width of the opening (R-06). The small corner pillars are left out (W-07). Four oblong stones, probably coffins, stand in each chamber.",
+   "applies_to": {
+    "box": [
+     1100,
+     892,
+     1140,
+     964
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-passage",
+   "text": "The game map closes the west branch with a round end near x 853. The floor there belongs to 195/16, so here it is only the way past the passage: drawn as far as the game map draws it, open, and faded.",
+   "applies_to": {
+    "box": [
+     848,
+     848,
+     900,
+     882
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-end",
+   "text": "The south branch is a dead end with a low stone pedestal on a square base at (1190, 1303). The wall closes round it on purpose.",
+   "applies_to": {
+    "box": [
+     1174,
+     1284,
+     1204,
+     1314
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rubble-drops",
+   "text": "The four small drops that svgq finish reports in the wide cave (1 to 1.3 yalm) are the sides of rubble heaps and the sloping foot of the rock wall. They get no ledge on purpose.",
+   "applies_to": {
+    "box": [
+     1002,
+     1048,
+     1066,
+     1064
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-seam",
+   "text": "A faint darker strip, about 1.6 px wide, crosses the west passage at x 896 in the composed map. The two floor pieces of the drawing meet exactly there; compose lets the height tone of the map's floor and that of the way past it overlap by 1.6 px. It cannot be put right in the drawing.",
+   "applies_to": {
+    "box": [
+     892,
+     856,
+     902,
+     872
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "157e77f18c5e198aa0e5a2475c04f476e7b29c6b",
+    "features.geojson": "91acfedfd9ef7ecdce1f51b3d1077e09f0a04a0e",
+    "frame.json": "02f130f6b30c73aaadab2632c3415305bc9894fa",
+    "trim.json": "9b9aa63082f81839065611c1485617b9a743722a",
+    "walkable.geojson": "799c896b08e0e18909c90b332a08263e8c26fa93"
+   },
+   "outputs": {
+    "drawing.svg": "667f9e48adda9ee3d78ad8eb135d9d40dcd20a66"
+   }
+  }
+ ]
+}

@@ -1,0 +1,196 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "ce12ec6cd944e7b4e2d79007b97e821439bf3834",
+    "edges.geojson": "36bde6f5127942a1e51be259241b189d037eb790",
+    "features.geojson": "842029fd88af58135bfdcbd1e9d2f32259072659",
+    "frame.json": "ce8146cdcf194f1d67130bef8680698c31dfff80",
+    "trim.json": "5a5cebf78d57cc6977e3f89e356368e914824ee1",
+    "walkable.geojson": "dcb88d6eae960c07b787a2c3e840cb85bf85e193"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "58cf558c09f2cd3f956fdaa13718a9201f87d3aa",
+    "edges.geojson": "36bde6f5127942a1e51be259241b189d037eb790",
+    "features.geojson": "842029fd88af58135bfdcbd1e9d2f32259072659",
+    "frame.json": "ce8146cdcf194f1d67130bef8680698c31dfff80",
+    "trim.json": "5a5cebf78d57cc6977e3f89e356368e914824ee1",
+    "walkable.geojson": "dcb88d6eae960c07b787a2c3e840cb85bf85e193"
+   }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "dfeb6171e45f07f7335f4627a7aa32f16c932601",
+    "edges.geojson": "36bde6f5127942a1e51be259241b189d037eb790",
+    "features.geojson": "842029fd88af58135bfdcbd1e9d2f32259072659",
+    "frame.json": "ce8146cdcf194f1d67130bef8680698c31dfff80",
+    "trim.json": "5a5cebf78d57cc6977e3f89e356368e914824ee1",
+    "walkable.geojson": "dcb88d6eae960c07b787a2c3e840cb85bf85e193"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "dfeb6171e45f07f7335f4627a7aa32f16c932601",
+    "edges.geojson": "36bde6f5127942a1e51be259241b189d037eb790",
+    "features.geojson": "842029fd88af58135bfdcbd1e9d2f32259072659",
+    "frame.json": "ce8146cdcf194f1d67130bef8680698c31dfff80",
+    "trim.json": "5a5cebf78d57cc6977e3f89e356368e914824ee1",
+    "walkable.geojson": "dcb88d6eae960c07b787a2c3e840cb85bf85e193"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "tower-outline-open",
+   "text": "The large scalloped line is the outline of the whole tower, as the game map draws it. It is open where the two east corridors cross it near x 1530 and x 1557, because a line across the floor would read as a wall. It stands 2 px north-west of the game map's line, so that its centre is that of the tower in the data (1024, 1024).",
+   "applies_to": {
+    "feature": "tower-outline"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose. The game map prints no name but the title, the brief names no exit to another zone, and z4e5 and z4e6 lead inside this zone.",
+   "applies_to": {
+    "box": [
+     968,
+     968,
+     1604,
+     1172
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "corridor-stairs",
+   "text": "The corridor has real steps from x 1090 to 1132, 12 low rises in the height map, also seen in 3D. See the reply to F003. They replace the game map's two lines near x 1095 and 1138. Its line at x 1216 is the door _4e1, now drawn by the cartographer as a doorway with two jambs, without a symbol.",
+   "applies_to": {
+    "box": [
+     1088,
+     1004,
+     1134,
+     1044
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ring-stairs",
+   "text": "The spiral way up is stairs, not a ramp as this handoff said before (F006). The ring has 36 step lines, one every 10 degrees, on the stairs layer. The data has 64 low rises in a full turn, 0.16 to 0.34 yalm each; one line for each would stand under 2 px apart at the shaft.",
+   "applies_to": {
+    "box": [
+     968,
+     968,
+     1080,
+     1080
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "ce12ec6cd944e7b4e2d79007b97e821439bf3834",
+    "edges.geojson": "36bde6f5127942a1e51be259241b189d037eb790",
+    "features.geojson": "842029fd88af58135bfdcbd1e9d2f32259072659",
+    "frame.json": "ce8146cdcf194f1d67130bef8680698c31dfff80",
+    "trim.json": "5a5cebf78d57cc6977e3f89e356368e914824ee1",
+    "walkable.geojson": "dcb88d6eae960c07b787a2c3e840cb85bf85e193"
+   },
+   "outputs": {
+    "decor.svg": "894e33cb2f8fb1d367995afa9b3be92f9e28196c",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "dfeb6171e45f07f7335f4627a7aa32f16c932601",
+    "edges.geojson": "36bde6f5127942a1e51be259241b189d037eb790",
+    "features.geojson": "842029fd88af58135bfdcbd1e9d2f32259072659",
+    "frame.json": "ce8146cdcf194f1d67130bef8680698c31dfff80",
+    "trim.json": "5a5cebf78d57cc6977e3f89e356368e914824ee1",
+    "walkable.geojson": "dcb88d6eae960c07b787a2c3e840cb85bf85e193"
+   },
+   "outputs": {
+    "decor.svg": "eed8ee3ad821152ca1afef82f0cd19fdbd5b5580",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "dfeb6171e45f07f7335f4627a7aa32f16c932601",
+    "edges.geojson": "36bde6f5127942a1e51be259241b189d037eb790",
+    "features.geojson": "842029fd88af58135bfdcbd1e9d2f32259072659",
+    "frame.json": "ce8146cdcf194f1d67130bef8680698c31dfff80",
+    "trim.json": "5a5cebf78d57cc6977e3f89e356368e914824ee1",
+    "walkable.geojson": "dcb88d6eae960c07b787a2c3e840cb85bf85e193"
+   },
+   "outputs": {
+    "decor.svg": "77754d53469a27f072cf5190be6589bb40da42e4",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

@@ -1,0 +1,119 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "main",
+   "why": "the whole map from above: the hall, its six chambers with the G-7 chamber's own floor round the pit, and the cave way to the north-west up to that chamber's wall",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      211,
+      214.5,
+      233,
+      228.3
+     ],
+     "h": [
+      -7,
+      3
+     ]
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      211,
+      212,
+      235,
+      235
+     ],
+     "h": [
+      -25,
+      -8.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "cave roofs, the hall's ceiling, and the poles and cocoons under the roofs"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "ari_roa_p01",
+      "ari_roa_p03"
+     ],
+     "why": "timber poles hung under the roofs of the G-9, H-9 and I-7 chambers, 5 to 10 yalm up: nobody walks there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      198,
+      247,
+      304.5,
+      264
+     ],
+     "h": [
+      4.5,
+      7
+     ],
+     "why": "the ledge along the hall's walls and over its end arches, 6 yalm up: an ornament nobody reaches"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "ari_rock01",
+      "ari_rock02",
+      "ari_rock03",
+      "ari_rock05",
+      "ari_rock07",
+      "ari_rock08",
+      "ari_rock09",
+      "ari_rock10",
+      "ari_rock11",
+      "ari_rock14",
+      "ari_rock_lt01",
+      "ari_rock_lt02"
+     ],
+     "why": "tops of loose boulders and of the rocks with a red glow, standing on the floor or against the walls: nobody walks there; the rocks stay in the picture"
+    }
+   ]
+  },
+  {
+   "name": "under-pit",
+   "why": "the end of the cave way under the G-7 chamber, where people land who fall through the pit",
+   "target": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      186,
+      192,
+      235,
+      235
+     ],
+     "h": [
+      -25,
+      -8.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the G-7 chamber and the cave's own roof, over the cave way"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "format": "remapster-findings/2",
+ "map": "28/2",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T09:09Z",
+   "reviewed": {
+    "decor.svg": "cc609ebf324a8f9901ea6f368bfaf64f5edce26f",
+    "drawing.svg": "30cdbcf7725500fb3057d2db997c6b6abe515cb0",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "6db36ab0a550a827509f9a730454f1fa801fb6ee"
+   },
+   "coverage": {
+    "F-5": "hall with desk, tables and shelves, walls joined; nothing wrong seen",
+    "G-5": "same hall as F-5, walls joined, furniture fits the walked floor",
+    "F-6": "door open 16 px, stairs faint, corridor clean; third rock of the slab leaves the way open",
+    "G-6": "door open 16 px, stairs faint, the way round the block is right",
+    "H-5": "hall as in F-5, walls joined, furniture fits",
+    "I-5": "only the north wall of the low way and its stairs, clean",
+    "H-6": "door open 16 px, stairs faint, corridor clean",
+    "I-6": "low way turns and climbs with faint stairs; two pits filled brown, their outer corners on the stepped corners of the junction",
+    "J-5": "upper way with paler lines, open where the data stops; low way dashed under it, rubble lies where the slabs are in the low way",
+    "K-5": "end of the unreached low way, paler and open at the data edge, meant",
+    "J-6": "rubble closes the upper way at its foot, stairs above it faint, low way passes under with two dashes a side",
+    "K-6": "corner of the unreached low way, paler, joined",
+    "E-6": "corner of the north way, joined, clean",
+    "E-7": "passage to 28/1 is open, 14 px wide as measured, and fades out",
+    "F-7": "rock door open between its frames; _0rw is a 1 px box in the frame, no way through, so the wall is right; stairs faint",
+    "G-7": "the bend of the inner way, joined, clean",
+    "F-8": "store room: ledge at the 2 yalm step with its shadow, stairs at the north end of it as in the heights, both doors open, shelves where the data has them",
+    "G-8": "door to the store room open 12 px, way to the east clean",
+    "H-7": "rock door open between its frames; the thin bar across it in the heights is the door; _0su is a 1 px box in the frame, no way through",
+    "I-7": "two pits filled to their lines, on the stepped corners as in the data, way between them open",
+    "H-8": "stairs faint and in place, door to the inner hall open 16 px",
+    "I-8": "corridor and its two branches clean",
+    "J-7": "three small cells of the game map stand on the door recesses, wall runs on past them as on the game map; stairs to the upper way faint",
+    "K-7": "door to the great hall open 16 px, wall corners joined",
+    "J-8": "six small cells as on the game map, necks end on the wall",
+    "K-8": "wide stairs follow the bend of the steps in the heights, hall wall joined, door gap open",
+    "L-7": "hall wall cut off at a slant as on the game map, ledge-2 meets it",
+    "L-8": "ledge ends where the short stairs begin, matches the 1.2 yalm step; desk and seat fit the heights",
+    "K-9": "south door of the hall open, corner joined, clean",
+    "L-9": "hall wall and ledge-3 meet, slant as on the game map",
+    "E-9": "passage to 28/1 open, 14 px wide as measured, fades out",
+    "F-9": "only the north wall of the south way, clean",
+    "E-10": "corner of the south way, joined",
+    "F-10": "door open 16 px, stairs faint, corridor joined",
+    "G-9": "north wall of the south way with its bend, joined",
+    "H-9": "inner hall, chests along its walls as in the heights; its south wall runs 6 px from the corridor wall, as in the data",
+    "G-10": "way round the block as on the game map, door open, stairs faint",
+    "H-10": "door open 16 px, stairs faint, corridor joined",
+    "I-9": "two pits filled to their lines, corridor open between them",
+    "J-9": "three small cells as on the game map, necks end on the wall; stairs to the upper way faint",
+    "I-10": "pits right; slabs close the low way where its lines turn paler; the full line at x 1139 ends in a small round blob on the paler one, named in the finding on J-11",
+    "J-10": "upper way with full lines and faint stairs down to the crossing; low way under it dashed",
+    "F-11": "hall, mirror of F-5, walls joined, furniture fits",
+    "G-11": "hall as F-11, clean",
+    "H-11": "hall as F-11, clean",
+    "I-11": "unreached low way behind the slabs, paler lines, faint stairs, corner joined",
+    "J-11": "two dark stubs where the full lines of the upper way end on the paler low way, see the finding; rest of the unreached way paler and open at the data edge, meant",
+    "K-10": "unreached low way, paler, corner joined",
+    "K-11": "end of the unreached low way, open where the data stops, meant"
+   },
+   "summary": "The map is clean and close to the game map, with the inner ways, store room and inner hall added in their true shape. Every reached spot can be walked to, all real doors are open, and both crossings read as one way over another. One blemish is left, where full lines meet paler ones in the south-east."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "J-11/b1",
+   "box": [
+    1260,
+    1350,
+    1300,
+    1364
+   ],
+   "ids": [
+    "wall-tdc1f6",
+    "wall-tb5a47"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Two dark stubs stick out sideways at the south crossing",
+   "text": "The full lines of the upper way, wall-tdc1f6 and wall-tb5a47, end at y 1357, exactly where the paler walls of the low way (wall-t07080 and wall-414) meet them. On the finished map a dark stub about 2 px long sticks out there on the outer side of each, at (1264, 1357) and (1296, 1357), and reads as the start of a wall. Right: the edge of the upper way runs past the low way as one plain line, and the low way's walls stay paler right up to it. Ending both full lines at y 1363, where the bridge piece floor-21 ends, and starting the paler wall-t61a41 and wall-413 there, should do it. Also in: I-10, where the full line wall-t1433e ends at (1139, 1325) in a small round blob on the paler wall-t07080; its partner at x 1165 ends clean.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

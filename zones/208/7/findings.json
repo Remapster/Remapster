@@ -1,0 +1,74 @@
+{
+ "format": "remapster-findings/2",
+ "map": "208/7",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T12:40Z",
+   "reviewed": {
+    "decor.svg": "72abf74d6271516ee9408a4e92e1737c7dd1b8da",
+    "drawing.svg": "70ecf0580b05acb84095c6edbefebe402fb5cc9a",
+    "labels.json": "d3ab33ca0134cca89020e340656c20e7ba3a2834",
+    "map.svg": "8073e461e07fef93e0ded5035da2eadbf3d6e820"
+   },
+   "coverage": {
+    "K-5": "cave walls follow the floor of the cave trim, boulders at the walls are bumps, way about 35 px wide and open; the climb here has no change of tone, raised",
+    "L-5": "tunnel open past the zone line, the bump at c2 is the boulder of the texture, clean",
+    "K-6": "tunnel bends west as in the texture, boulder at c3 is a bump, clean",
+    "M-5": "tunnel turns south as in the texture, boulder at a3 is a bump of the wall, clean",
+    "M-6": "way past the exit fades out, the arrow starts at its end and points south, clean",
+    "I-6": "chamber's west side follows the texture, north boulder wall-tfb0fc sits where the texture has it, clean",
+    "J-6": "the neck at c3 is narrow between two boulders in the texture too and stays open, clean",
+    "I-7": "way south to the hole open and as wide as in the texture, bump at b4 is the boulder",
+    "J-7": "chamber's south and east edge match the texture, clean",
+    "E-7": "corridor's north-west corner joins, straight as on the game map, the rubble at b3 is left out and hides nothing",
+    "D-8": "way to 208/4 runs on 35 px and fades, both walls with it, clean",
+    "E-8": "passage open, walls join, cracks in the floor need no line",
+    "F-7": "north corridor straight as on the game map, rubble at b2 left out leaves the way open",
+    "G-7": "north-east corner of both walls joins, clean",
+    "G-8": "west door open at its true width, chamber walls meet the corridor wall, floor plate as wide and in the place the texture has it",
+    "J-8": "hall runs on to the data's end and fades with both walls, meant, clean",
+    "E-9": "south-west corner of both walls joins, rubble at c3 left out leaves the way open",
+    "F-9": "south corridor straight as on the game map, clean",
+    "I-8": "hole reaches from wall to wall, as the 3D view from both sides shows; hall wall over the cave and the dashed cave wall are meant; cave way ends at the hole, clean",
+    "H-8": "east door open at its true width, chamber and hall walls join, plinths left out for good reason, clean",
+    "G-9": "south-east corner of both walls joins, rubble at c3 left out leaves the way open"
+   },
+   "summary": "The map is right and easy to read: corridor, doors, hall, hole and cave stand where the data has them, and every way is open or closed as in the game. The only fault found is that the cave has one tone from bottom to top, though it climbs about 21 yalms."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "K-5/c3",
+   "box": [
+    1134,
+    607,
+    1685,
+    982
+   ],
+   "ids": [
+    "tone.L0.b-1.natural"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The cave has one tone all along its climb of 21 yalms",
+   "text": "The cave climbs from about -21 yalms under the hole (I-8) over about -17 in the chamber (I-7, J-6) to about 0 at the exit (L-5, M-5), as the height map of the cave trim shows. The finished map lays one shade, tone.L0.b-1.natural, over all of it, one step below the main floor. So the tunnel in L-5 and M-5 looks lower than the square corridor, though both lie at about 0 yalm, and nothing shows the climb. H-02 asks for a long ramp to go from shade to shade along its length. Right would be: the chamber and the way to the hole in the darker shade, the tunnel from about K-5 on to the exit in the plain colour of natural ground, with the change along the slope in K-6 and K-5. The three heights of the tone are not set by anyone; I raise it for compose because one shade is laid over the whole cave as a single area. Also in: I-6, J-6, K-6, I-7, J-7, L-5, M-5, I-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

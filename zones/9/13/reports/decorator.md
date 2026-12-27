@@ -1,13 +1,12 @@
-# Pso'Xja, map 9/13, round 1
+# Pso'Xja, map 9/13, decorator, round r0
 
-No people's notes and no findings this round. The game's map has no landmarks, water or names here, only its title.
+Brought to the style guide of today, for the regeneration ticket. There were no remarks and no findings.
 
-- Lifts: a small round platform in each shaft ring and the label "Lift" (from the brief). The label is `door` size, to fit between the ring and the hall's wall.
-- Floor holes: a red one-way square and a triangle below it at each of the four.
-- The two south rooms and the rooms between the halls stay empty: their floor is plain.
+- Lifts: the circle and cross on each platform are gone (E-10), and "Lift" is now "Elevator". The label stands above each hall with a leader, because it does not fit inside. The leaders slant, so that they do not lie on the grid lines through the lifts.
+- Floor holes: nothing from the decorator. The four holes have no red arrow (E-09, W-11); compose fills them.
+- Nothing else is drawn: the game map shows no water, landmarks or names here but its title, and the height map shows no stairs.
 
 Unsure of:
 
-- The low kerb round each lift shaft is left out: it lies too close to the drawn ring.
-- The drops and lifts do not say where they lead. The brief ties the lifts to both 9/12 and 9/15, and names no target for the drops. In 3D a room of 9/14 lies in line with each of the four holes, so they probably lead there; I did not check the heights.
-- The markers' letters (T, U, V, W, P, Q) are not printed on the map. If people know them from other maps of the zone, they could be labels.
+- Each leader crosses two lines, the platform's edge and the hall's wall. The leader check reports it. I read N-11 as allowing it: its own shape and one line more.
+- The labels have the type door, the smallest and faintest. I could not see what the other maps of the zone use for their lifts (Z-01).

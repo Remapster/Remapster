@@ -1,0 +1,245 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "6e861413e40a9e49d9c305bf7f625aa30987eee0",
+    "features.geojson": "42ef5784723663570c4c96049bc613f344497aca",
+    "frame.json": "8c782e9237581dcdd910d7f849ec117b0f4489da",
+    "trim.json": "928e4bec32ecbddbf6163b97ce1856e5bfd6e4d0",
+    "walkable.geojson": "cb78f41d7d1ae1e5a84e87dc09538bf6c8e9e0a7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "6e861413e40a9e49d9c305bf7f625aa30987eee0",
+    "features.geojson": "42ef5784723663570c4c96049bc613f344497aca",
+    "frame.json": "8c782e9237581dcdd910d7f849ec117b0f4489da",
+    "trim.json": "928e4bec32ecbddbf6163b97ce1856e5bfd6e4d0",
+    "walkable.geojson": "cb78f41d7d1ae1e5a84e87dc09538bf6c8e9e0a7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "water-channel",
+   "text": "The floor has a hole for the water between the two bank lines, from y 966 to the ledge at the south. North of y 966 the water runs on to y 950 between two open lines, with no floor. Fill the water right up to the bank lines and to the south ledge: the 3 to 5 px of cliff face there are left out on purpose.",
+   "applies_to": {
+    "box": [
+     1099,
+     950,
+     1137,
+     1107
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lift-platform",
+   "text": "The small built platform at the east bank is the lift to maps 2 and 3, open to the bank at its door. It needs the label Elevator. The brick tower and pier just south of it, (1108,1056) to (1126,1067), stand in the water and are not drawn: a landmark could go there.",
+   "applies_to": {
+    "box": [
+     1108,
+     1046,
+     1128,
+     1068
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-hall-ledge",
+   "text": "The south hall lies about 15 yalm over the water hall. The line between them is a cliff with a fence along the top, no wall. People do not walk across; whether they can jump down is not known.",
+   "applies_to": {
+    "box": [
+     1098,
+     1094,
+     1142,
+     1108
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cave-ledges",
+   "text": "The lines inside the two upper caves are drops of 1.4 to 4 yalm in a floor that climbs in a spiral to the passage. The gaps between them are the way up. The game map has none of them.",
+   "applies_to": {
+    "box": [
+     832,
+     772,
+     896,
+     826
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cave-ledges-east",
+   "text": "As in the north-west cave: ledges of a spiral way up, with the gaps left on purpose.",
+   "applies_to": {
+    "box": [
+     1156,
+     832,
+     1212,
+     897
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "great-hall-ledge",
+   "text": "The line at the west end of the big hall is a drop of 1.5 to 2 yalm beside the ramp from the west tunnel. A step of about 1.5 yalm at (952,865) to (971,869) has no line: people walk round it on both sides, and alone it read as a stray mark.",
+   "applies_to": {
+    "box": [
+     913,
+     850,
+     973,
+     880
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-cut-short",
+   "text": "The data has floor of the exit tunnel on to (768,1120). It is drawn to about (800,1080), where the game map fades out.",
+   "applies_to": {
+    "box": [
+     764,
+     1048,
+     836,
+     1128
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "heaps-closed",
+   "text": "Four tunnels end on each side of a heap of rock, as on the game map: at (928,972), (968,992), (992,907) and (1148,992). The floor between the two ends is left out. This replaces the handoff pinches-open. The surveyor's notes pinches-open and narrow-ways say the data has floor through them; that floor is the ground under the rock.",
+   "applies_to": {
+    "box": [
+     916,
+     896,
+     1160,
+     1004
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "heap-open",
+   "text": "A fifth heap of the same kind stands at (972,1056). It is as high as the others and lies across the tunnel too, but the game map leaves a gap beside it, so the way is drawn open. That gap is the only reason. Nobody has tried it in the game. If it is closed, the mine can still be reached by the way round over G-8 and H-7.",
+   "applies_to": {
+    "box": [
+     960,
+     1046,
+     984,
+     1064
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "6e861413e40a9e49d9c305bf7f625aa30987eee0",
+    "features.geojson": "42ef5784723663570c4c96049bc613f344497aca",
+    "frame.json": "8c782e9237581dcdd910d7f849ec117b0f4489da",
+    "trim.json": "928e4bec32ecbddbf6163b97ce1856e5bfd6e4d0",
+    "walkable.geojson": "cb78f41d7d1ae1e5a84e87dc09538bf6c8e9e0a7"
+   },
+   "outputs": {
+    "drawing.svg": "7cfb308fdf8b3cfe217628a5d973223ff3dde3f4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "6e861413e40a9e49d9c305bf7f625aa30987eee0",
+    "features.geojson": "42ef5784723663570c4c96049bc613f344497aca",
+    "frame.json": "8c782e9237581dcdd910d7f849ec117b0f4489da",
+    "trim.json": "928e4bec32ecbddbf6163b97ce1856e5bfd6e4d0",
+    "walkable.geojson": "cb78f41d7d1ae1e5a84e87dc09538bf6c8e9e0a7"
+   },
+   "outputs": {
+    "drawing.svg": "d3537bad5a1cc6ffb18902f146769d2a0a9a4a52"
+   }
+  }
+ ]
+}

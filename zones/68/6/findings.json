@@ -1,0 +1,174 @@
+{
+ "format": "remapster-findings/2",
+ "map": "68/6",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T10:40Z",
+   "reviewed": {
+    "decor.svg": "dacb40b115e1bc1cfe4c8b60038aa28aa2845a35",
+    "drawing.svg": "de60a89dd3afa6acc5cfbbf6ad86bd6af0ad7199",
+    "labels.json": "f5a15280b2da3351332d16a091fbaac1af0d5fbe",
+    "map.svg": "dbeaa64445f95eafaa155b55e948fa3855808bd6"
+   },
+   "coverage": {
+    "G-7": "the north side of the passage to 68/7 runs on and fades out (E-03); nothing else here",
+    "H-7": "chamber, pool with shore and rock wall, and the neck to the fork join and match the game map; the drop listed at 1005,894 lies in the pool's bed, so it needs no line; the upper end of ledge-1 is paled by the arrow's border",
+    "G-8": "the south side of the passage to 68/7 fades out like the north one; nothing else here",
+    "H-8": "ledge-1 is right: heights and the 3D view show a steep step of 3.4 yalm over the whole fork, so the red arrow is right too, and its half size fits the narrow way; the dead end and cave match the data; the cave's sloping shelf needs no line; the climb west has no height tone",
+    "H-9": "the way up and the exit match the data; its end fades out, the arrow starts past it, and the label is clear of all lines; the floor is no lighter than in the cave 31 yalm below"
+   },
+   "summary": "The tunnel, pool, fork, dead end, passage and exit all match the height map, the texture and the game map, and every wall joins. The map reads well as a drawing by hand. What is left is for compose: the climb of 31 yalm to the exit has no height tone, and the arrow's light border pales a piece of the ledge."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T11:10Z",
+   "reviewed": {
+    "decor.svg": "65839149e266c5893c96bc604094586e98114760",
+    "drawing.svg": "de60a89dd3afa6acc5cfbbf6ad86bd6af0ad7199",
+    "labels.json": "f5a15280b2da3351332d16a091fbaac1af0d5fbe",
+    "map.svg": "620897620aa625a57d58632202e0d94f464b4294"
+   },
+   "coverage": {
+    "G-7": "the arrow's tail now starts here, on the floor of the passage to 68/7; its border pales the north wall a little; the passage still fades out",
+    "H-7": "the arrow has its full size; its head covers about 10 px of the north wall of the way east, and its border pales that wall and the upper end of ledge-1 (F002); chamber and pool unchanged",
+    "G-8": "the south side of the passage fades out as before; the arrow's border barely touches it",
+    "H-8": "the lower wing of the arrow's head reaches the south wall of the way east, which is paled there (F002); ledge-1 is clear below the arrow; dead end, cave and climb unchanged",
+    "H-9": "unchanged: way up, exit, arrow and label are right; still no lighter tone than in the cave (F001)"
+   },
+   "summary": "Only the red arrow changed: it now has the stencil's own size. The way still reads, but the arrow's head covers a piece of the wall in the narrow way, and its light border pales more of the walls than before. The climb to the exit still has no height tone. The rest is as right as in the last review."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "H-9/a1",
+   "box": [
+    962,
+    1058,
+    1056,
+    1164
+   ],
+   "ids": [
+    "tone.L0.b0"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The climb of 31 yalm to the exit has no height tone",
+   "text": "The floor rises from -33.5 yalm in the cave (1055,1040) over -25.3 (1005,1080), -14.8 (972,1070) and -8.1 (985,1098) to -2.3 at the exit (1010,1151), but its colour in the finished map is the same at all these spots (234,200,131). map.svg has a single tone shape, tone.L0.b0, over the whole floor. H-02 wants a long ramp to go from shade to shade, and mg tone itself gives one step per 15 yalm over the main floor at -33.2, so the exit should be about two steps lighter than the cave. Right would be the plain tone in the cave and at the foot of the ramp, a lighter one round the bend, and the lightest from the upper way to the exit. It looks as if the tunnel is taken as one area with one flat tone, as no wall or ledge divides the ramp. Also in: H-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The tone in map.svg is the same as in the last review: one shape, tone.L0.b0, over the whole floor, though it climbs from -33.5 to -2.3 yalm."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "H-7/a4",
+   "box": [
+    984,
+    952,
+    993,
+    963
+   ],
+   "ids": [
+    "oneway.fork",
+    "ledge-1"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The arrow's light border pales the ledge",
+   "text": "Where oneway.fork crosses ledge-1, the light border of the stencil rm-one-way lies over the line and turns it from dark ink to a pale grey brown, from about 985,954 to 991,961. At normal size the ledge looks as if it had a gap beside the wall, though the drop runs on there. The border should lighten the floor only and leave the line at full strength, as the halo round symbols does (L-06). The place and the size of the arrow are fine. Also in: H-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "It is still so, and shows more now that the arrow has its full size. The light border pales the upper end of ledge-1 (about 985,950 to 991,961), the north wall from about x 944 to 988 and 1009 to 1040, and the south wall from about x 1014 to 1048. The lines should keep their full strength under the border. It is compose's stencil, not the arrow's place, that does it."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F016",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The arrow has the stencil's own size, 112 by 40 px, with its anchor on ledge-1 at (987,956). It lies level along the passage: tail on the floor of the passage to 68/7, head's tip on the floor of the way east. The way is only about 14 px wide there, so the head's wings lie over both its walls, and the light border pales them a little; that cannot be avoided at this size.",
+     "changed": [
+      "oneway.fork"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "oneway.fork is 112 by 40 px, with its anchor on ledge-1 at 987,956, the tail on the upper level and the tip on the lower. The way is about 14 px wide and the head about 21 px high, so its wings lie over the walls. No turn or shift within this fork gives a head of that size clear floor all round, as E-09 has it; the way still reads at normal size."
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-7",
+   "box": [
+    960,
+    946,
+    1024,
+    972
+   ],
+   "ids": [
+    "oneway.fork"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The red arrow is half the size of those on the other maps",
+   "text": "oneway.fork is 56 by 20 px. The stencil is 112 by 40 px and has that size at the same kind of drop on 68/2 and 68/3 (L-06: a stencil has its own size; Z-01). Right: width 112 and height 40, with the anchor (44, 21) still on ledge-1 near (989,959).",
+   "status": "fixed"
+  }
+ ]
+}

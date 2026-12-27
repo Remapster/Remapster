@@ -1,0 +1,90 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "outpost",
+   "why": "the open ground, the upper paths, the bridges, and the tunnels that no upper floor covers",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      234,
+      198,
+      281,
+      238
+     ],
+     "h": [
+      2,
+      20
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      273,
+      145,
+      287,
+      188
+     ],
+     "h": [
+      -1,
+      4
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      278,
+      256,
+      287,
+      267.5
+     ],
+     "h": [
+      -1,
+      4
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "tree crowns, hut roofs, and the hills and roofs over the ways"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:120",
+      "0:75"
+     ],
+     "why": "the river bed north and east, which the game map draws; the cut left gaps in it"
+    }
+   ]
+  },
+  {
+   "name": "lower",
+   "why": "the lower ground and the tunnels under the plateau and the upper paths",
+   "target": [
+    {
+     "source": "main",
+     "h": [
+      -4,
+      24
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the hills, the plateau and the upper paths over the tunnels; bridges"
+    }
+   ]
+  }
+ ]
+}

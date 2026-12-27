@@ -1,0 +1,174 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "04a71952d56046a3583d378fc91dce95818ba398",
+    "features.geojson": "db92c6346ceeeefc350b1139bcd3b7bdc565969d",
+    "frame.json": "d9a939605555697a829d31c9c7d018293354c49d",
+    "trim.json": "8f96b270a881ea8ea933bd1de41b3d9d2940fcc2",
+    "walkable.geojson": "c5b360bb71e0d4c0b7fe3c3d2826b604d19346ec"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hall-gates",
+   "text": "The oval hall is entered through three gates about 12 px (4 yalm) wide: north to the ramp, west and east to the corridors. The game map draws them as wide as the ways behind; R-06 asks for the true width. 3D views show solid gate blocks on both sides, though the walkable floor in the data runs through them.",
+   "applies_to": {
+    "box": [
+     956,
+     826,
+     1092,
+     906
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-south-niche",
+   "text": "The small niche at the south end of the oval hall is a closed gate, no way on. The game map draws it too.",
+   "applies_to": {
+    "box": [
+     1006,
+     944,
+     1042,
+     968
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-floor",
+   "text": "The middle of the oval hall is empty in the pictures, but the data has walked floor there. It is drawn as floor on purpose, and the four bars at its sides are left out.",
+   "applies_to": {
+    "box": [
+     956,
+     832,
+     1092,
+     964
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-hall-door",
+   "text": "The two short walls at x 832 are the sides of door _mxl. They are 5 px long because the door is nearly as wide as the corridor; lint calls them stubs.",
+   "applies_to": {
+    "box": [
+     824,
+     1134,
+     840,
+     1170
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cells-and-hall-as-floor",
+   "text": "The two cells in the east and the west hall lie behind doors, but the game keeps no rooms apart on this map (rooms.geojson is empty) and the game map draws them like the corridors. So they are floor with walls (R-02), not interiors. The cells keep the cross shape of the data; the game map draws them round.",
+   "applies_to": {
+    "box": [
+     708,
+     972,
+     1212,
+     1212
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "straight-corridors",
+   "text": "The pointed niches along the corridors and the pillars round both round halls are left out on purpose (W-07, W-08); so are the ribs across the ramp.",
+   "applies_to": {
+    "box": [
+     708,
+     740,
+     1212,
+     1212
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-stairs",
+   "text": "No stairs seen. The way in the north is a ramp, from -16 yalm at the hall up to about 0 at the passage to map 177/1.",
+   "applies_to": {
+    "box": [
+     996,
+     740,
+     1180,
+     870
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "04a71952d56046a3583d378fc91dce95818ba398",
+    "features.geojson": "db92c6346ceeeefc350b1139bcd3b7bdc565969d",
+    "frame.json": "d9a939605555697a829d31c9c7d018293354c49d",
+    "trim.json": "8f96b270a881ea8ea933bd1de41b3d9d2940fcc2",
+    "walkable.geojson": "c5b360bb71e0d4c0b7fe3c3d2826b604d19346ec"
+   },
+   "outputs": {
+    "drawing.svg": "3b978398623d62280a98704400957f6a710dfe47"
+   }
+  }
+ ]
+}

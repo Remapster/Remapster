@@ -1,5 +1,17 @@
 # Report, map 4/1
 
+## Regeneration run, round r0
+
+No remarks and no open findings. For the regeneration ticket:
+
+- Bibiki Bay moved from 1284,1152 to 1288,1218, the position given in water-names.json, with its line break. That is also where the game map prints it. The grid line runs between the two words.
+- The sea is drawn on to the east and south edges of the map. Its open border in the south now runs further east, from the end of the coast to 1760,2048, and the one in the north-east runs up to 40 px further north near the coast. So the water keeps its colour nearly up to both open ends of the coast. Before, a long tongue of colour ran south to row 15. The bay now ends in a soft shape closer to the game map's.
+- The rest of the decor and the other two labels are as they were.
+
+Unsure of: the two open borders of the sea, which no source gives. A small tip of colour is left in the south, about J-12 to K-12, where the game map's sea ends flat near y 1440.
+
+The sections below are from the run of 2026-12-24. What they say of the bay's place and the sea's border no longer holds.
+
 ## Round r2
 
 The pier is wider now and has built walls (F004). The gangway of the ferry is widened to meet its mouth, 1060 to 1068 at y 906, and the hull moved about 1 px to keep clear of the square walkway. The sea shows through the square and the small notch beside it. Nothing else changed.

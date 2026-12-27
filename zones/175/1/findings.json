@@ -1,0 +1,102 @@
+{
+ "format": "remapster-findings/2",
+ "map": "175/1",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T13:33Z",
+   "reviewed": {
+    "decor.svg": "8c2c055800d14924a24a0421cc26d36161dbd066",
+    "drawing.svg": "20d252941cc8b71efdd9ae43bf6085eee72094dd",
+    "labels.json": "c8f2b69e5ddc3865259feadcd4bb10fd7bb7b710",
+    "map.svg": "31bd96291bfa5987e908e60b3f71b10c6afc80ef"
+   },
+   "coverage": {
+    "S1": "Altar at the outer wall of the north hall: about 11 by 5 px at the ledge, on no way, not on the game map, right to leave out. The pit at wall-103 is open in 3D and drawn.",
+    "S2": "Altar at the outer wall of the west hall left out for the same reason. The pit at wall-104 is open in 3D and drawn. Walls, ledge and stairs are as on the original.",
+    "S3": "wall-110 shows an open hole, but a closed coffin stands here: raised for the cartographer. The chamber's walls and four doorways are clean.",
+    "S4": "Altar at the outer wall of the east hall: small, beside the ledge, changes no way, not on the game map; right to leave out. Ledge and wall run clean.",
+    "S5": "Altar at the outer wall of the south hall left out for the same reason. Ledge and wall run clean.",
+    "S6": "The way is open and fades out, the arrow points south from its end, and Batallia Downs [S] stands clear beside the tip. The bend in the data past the zone line is not on the game map, as on the original.",
+    "whole": "Ways, walls, stairs, the passage to 175/3 and its red arrow match the original, the texture and the game map; no difference outside the spots. The one exit name is the nearest to its arrow. Lint, reach and doors flag only what the original has too. The 30 short drops finish lists are at most 1.8 yalm high and 3.4 yalm long, at door frames, chamber corners and the altars, so they need no ledge."
+   },
+   "summary": "The map is the approved original with the exit's name changed, and nearly everything in it holds for this zone too. One place does not: the middle chamber still shows an open hole where this zone has a closed coffin."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T13:44Z",
+   "reviewed": {
+    "decor.svg": "49d8962f0aeb57c951690e384772a40ada79c51c",
+    "drawing.svg": "7f3a535f8640874116b03bab0dd7d5232c35e6a1",
+    "labels.json": "c8f2b69e5ddc3865259feadcd4bb10fd7bb7b710",
+    "map.svg": "d19a39576f7f7d8f21f978c4349d519102f784e9"
+   },
+   "coverage": {
+    "F-7": "Unchanged; crossing chamber and corridors are clean. The kerbs round its lamps are a few px, on the original without a line too.",
+    "G-7": "Unchanged; the north side chamber, its stairs and the way down to the middle chamber are open and clean.",
+    "F-8": "Unchanged; three open pits, ledges and stairs as on the original.",
+    "G-8": "The coffin replaces the hole: closed outline, floor free all round, all four ways open. finish flags _mv7 with no line and a 2.8 yalm drop here: the first is the lid of the coffin, the second its side, so both are fine.",
+    "H-7": "Unchanged; crossing chamber and corridors are clean, all four doorways open.",
+    "H-8": "Unchanged; the way from the middle chamber opens to the corridor, the east side chamber and its stairs are clean.",
+    "F-9": "Unchanged; crossing chamber and corridors are clean, all four doorways open.",
+    "G-9": "Unchanged; three open pits, the ledge walk, the south side chamber and the stairs are as on the original.",
+    "H-9": "Unchanged; crossing chamber, corridors and the ledge walk of the south hall are clean."
+   },
+   "summary": "The hole in the middle chamber is gone: plain floor runs on there, with the closed coffin on it as a small landmark. Nothing else changed since the last review, and the map matches the approved original everywhere else."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "G-8/d2",
+   "box": [
+    924,
+    988,
+    932,
+    996
+   ],
+   "ids": [
+    "wall-110",
+    "floor-1"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "wall-110 shows an open hole where a closed coffin stands",
+   "text": "Difference 1 of the brief. The middle chamber has an open hole at (928, 992), kept from the original. In this zone a coffin (lich_kanoke01, lich_kanoke04) stands there with its lid shut: mg view from (928, 1003) at height 37.5, looking north, and from straight above show no opening. Its lid is the trap door _mv7, and walkable.geojson has floor on it (piece P61, 32.88 to 34.18 yalm). The dark spot in the texture and the low value in the height map (29.1 yalm) are the inside of the coffin with the lid missing from the picture. A player would look for an open hole here. By R-07 a trap floor is plain floor. Right: take out wall-110 and close the gap for it in floor-1 (the part that starts at M926,988), so that the chamber's floor runs on. Leave the nine pits in the halls, wall-101 to wall-109, as they are. The decorator has offered in coffin-not-hole to draw the coffin as a small landmark afterwards; that is optional.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Seen in mg view from the south and from straight above: a closed coffin, no opening. wall-110 is taken out and its gap in floor-1 is closed, so the chamber's floor runs on under the coffin (R-07). The nine pits wall-101 to wall-109 are as they were.",
+     "changed": [
+      "wall-110",
+      "floor-1"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-110 and its gap in floor-1 are gone, and the floor runs on. The coffin stands there at its true place and size, closed, and leaves floor free on all sides."
+    }
+   ]
+  }
+ ]
+}

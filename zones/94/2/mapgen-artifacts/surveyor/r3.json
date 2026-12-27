@@ -1,0 +1,8 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "street", "why": "the streets, bridges, ponds and ground floors, under the tree crowns and roofs",
+   "target": [{"source": "main", "h": [-4, 8.5]}, {"source": "sub"}],
+   "ops": [{"op": "cut", "h": 9, "why": "tree crowns, roofs and the Rhinostery's terraces (9.75); a fixed height, since the data has no reached floor for `above` to measure from"}]},
+  {"name": "terraces", "why": "the Rhinostery's two roof terraces, the footbridge between them and the stairs up from the south",
+   "target": [{"source": "main", "box": [304, 241, 338, 294], "h": [8.5, 12.5]}],
+   "ops": [{"op": "cut", "h": 12.5, "why": "tree crowns and the big tent roof over the terraces, whose walls end at 12"},
+           {"op": "drop", "ids": ["0:1343", "0:1344", "0:1547", "0:1551", "0:1552", "0:1553", "0:1554"], "why": "the small tents standing on the south terrace"}]}]}

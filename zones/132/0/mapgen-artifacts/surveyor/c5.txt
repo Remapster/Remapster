@@ -1,0 +1,40 @@
+trim: out/trim.json
+Floor no picture shows: 14 places of 20 m.u.² or more, 316.8 m.u.² in all. The cover may pass all the same: this is a report, it fails nothing
+14 that people walk on or that cross like a bridge (what the trim marks as not floor comes last). Is one a bridge, a way or a deck the game map draws? Keep it in a trim, or say in handoff.json why not:
+  at 1050,1029 px (box [1024, 1024, 1076, 1036]): 33.6 m.u.², height -9 to -1.6, under it nothing; the data says players reach it
+  at 794,1167 px (box [785, 1152, 800, 1183]): 23.7 m.u.², height -1 to 8.8, under it nothing; the data says players reach it
+  at 1168,1094 px (box [1152, 1088, 1184, 1102]): 23.6 m.u.², height -16 to -2.9, under it nothing; the data says players reach it
+  at 838,1168 px (box [832, 1152, 846, 1184]): 23.4 m.u.², height 0 to 13.1, under it nothing; the data says players reach it
+  at 390,848 px (box [384, 832, 398, 864]): 23.1 m.u.², height 0 to 13.1, under it nothing; the data says players reach it
+  at 943,966 px (box [928, 960, 960, 974]): 22.4 m.u.², height -32 to -10.7, under it nothing; the data says players reach it
+  at 943,986 px (box [928, 978, 960, 992]): 22.2 m.u.², height -32 to -10.7, under it nothing; the data says players reach it
+  at 1232,678 px (box [1216, 672, 1247, 686]): 21.9 m.u.², height -39.9 to -18.7, under it nothing; the data says players reach it
+  at 934,976 px (box [928, 960, 942, 992]): 21.5 m.u.², height -9.2 to 5.8, under it other floor at -15.8; the data says players reach it
+  at 880,1253 px (box [864, 1248, 896, 1260]): 20.8 m.u.², height -25 to -17.7, under it nothing; the data says players reach it
+  and 4 smaller, 80.6 m.u.² in all
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+plateau | 51499.2 | 19.6 | 0.9821 | 0.0179 | 0.0000 | 0.0000 | 213.1
+below | 10.8 | 0.0 | 1.0000 | 0.0000 | 0.0000 | 0.0000 | 213.1
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 51479.6 m.u.² (bare 19.6 left out), visible in a layer 0.9822, in no trim's target 0.0000; by bake {'main': 0.9822}; unreached floor visible in a trim 1.0000
+
+plateau: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:425 pl_moasla_st1_m 85.7 [232.0, 240.0, 240.0, 248.0] floor [-32.0, 30.0] surface [3.0, 45.8]
+  0:920 pl_moaana_coo1_m 36.6 [281.4, 216.0, 288.0, 224.0] floor [-17.0, 14.5] surface [-2.8, 24.5]
+  0:820 pl_moa_coi1_m 34.2 [264.0, 259.1, 269.3, 264.0] floor [-25.0, 0.9] surface [-5.6, 29.8]
+  0:887 pl_moasla_st1_m 30.7 [208.0, 288.0, 214.6, 296.0] floor [0.0, 39.2] surface [12.9, 53.8]
+  0:815 pl_moa_st1_m 30.6 [288.0, 272.0, 296.0, 279.3] floor [-16.0, 25.4] surface [-8.4, 34.0]
+  0:880 pl_moa_st1_m 30.2 [96.0, 208.1, 103.1, 216.0] floor [0.0, 41.0] surface [7.0, 49.4]
+  0:823 pl_moa_st1_m 30.1 [268.6, 256.1, 272.0, 264.0] floor [-24.0, 10.5] surface [-4.9, 18.0]
+  0:886 lat_moasta_st1_m 29.4 [193.4, 288.0, 200.0, 295.8] floor [-1.0, 30.5] surface [11.9, 53.8]
+  0:890 pl_moa_st1_m 29.1 [304.0, 168.0, 311.8, 174.9] floor [-39.9, 9.8] surface [-24.9, 18.0]
+  0:821 pl_moasla_st1_m 27.4 [264.0, 256.0, 272.0, 259.2] floor [-24.8, 2.6] surface [-5.7, 21.8]
+  0:462 lat_moasta_st1_m 26.9 [216.0, 312.0, 224.0, 318.0] floor [-25.0, 2.6] surface [-11.8, 29.8]
+  0:822 pl_moasla_st1_m 25.4 [256.0, 256.0, 264.0, 262.2] floor [-9.0, 21.8] surface [-2.0, 37.8]
+  0:828 pl_moasla_st1_m 25.1 [304.0, 312.0, 310.2, 319.8] floor [-25.0, 5.8] surface [-18.0, 21.8]
+  0:825 pl_moasla_st1_m 24.3 [288.0, 304.0, 294.0, 311.8] floor [-17.0, 10.6] surface [-9.8, 29.8]
+  0:899 pl_moa_st1_m 24.2 [384.6, 313.7, 392.0, 320.0] floor [-41.0, -3.5] surface [-38.2, 2.0]
+passed (each layer and all floor at least 0.98): True
+cover run 5 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 5` brings it back); this text is in scratch/cover-history/005/cover.txt: read or grep it there rather than run cover again

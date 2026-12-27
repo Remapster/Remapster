@@ -1,0 +1,169 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "review",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "9dd1f47b0c894ee31d3edb30187d19df3759c71d",
+    "features.geojson": "33ed06a7f9c54acaa2ebf670950f924742a91454",
+    "frame.json": "ef057aeb8b94a29c19e3779c1345d0db2c57a15a",
+    "trim.json": "1f37c06f2b136c20f4d2b97fa148d495e626e67e",
+    "walkable.geojson": "a119b20d59e57a30bba8f9d5b0d409738fec62bb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "9dd1f47b0c894ee31d3edb30187d19df3759c71d",
+    "features.geojson": "33ed06a7f9c54acaa2ebf670950f924742a91454",
+    "frame.json": "ef057aeb8b94a29c19e3779c1345d0db2c57a15a",
+    "trim.json": "1f37c06f2b136c20f4d2b97fa148d495e626e67e",
+    "walkable.geojson": "a119b20d59e57a30bba8f9d5b0d409738fec62bb"
+   }
+  }
+ ],
+ "handoff": [
+  {
+   "id": "west-barricade",
+   "text": "Exit H-7 is gone (brief, row 5). The tunnel runs on as plain floor to a gate with a keyhole that fills its whole width at x 1088 (seen in mg view), and a wall closes it there (E-01, E-11). The gate is not among the brief's doors, so it is taken as closed for good; if the game does open it, the wall across should go. The game map lets the tunnel run on and fade a little further; that is left out on purpose, as is the tunnel and chamber behind the gate. No exit name or arrow here. See F001.",
+   "applies_to": {
+    "box": [
+     1030,
+     916,
+     1096,
+     940
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-door",
+   "text": "Exit L-8 is gone. The tunnel runs on to door _2k6 and is now a passage to 92/0. The game map has a burnt hole here, so the shape comes from the walkable floor. No exit name or arrow; a passage to 92/0 instead.",
+   "applies_to": {
+    "box": [
+     1494,
+     920,
+     1514,
+     1024
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-chamber",
+   "text": "Exit M-8 is gone. The tunnel runs on west through door _2k4 into a chamber, and north from it through door _2k5 to 92/0. All of it is new against the original and lies under the burnt hole of the game map. The chamber is walked through, so it is floor with walls and no room. The small necks are the doors, 8 px wide.",
+   "applies_to": {
+    "box": [
+     1545,
+     920,
+     1708,
+     1014
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "door-side",
+   "meant": true,
+   "text": "reach names a way to 92/0 at (1561, 960). That is the frame beside door _2k5, whose opening is x 1563 to 1571; the way itself is open.",
+   "applies_to": {
+    "box": [
+     1558,
+     956,
+     1563,
+     964
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "small-changes",
+   "text": "Table rows 1 and 3 (gone ground, G-7 and F-7) and rows 2 and 4 (new lamps and a small ornament, M-6 and G-7) change nothing in the drawing: mg view shows level chamber floor with crates, jars, lamps and wooden frames at rows 1, 3 and 4. Row 2 goes by the names in the table only.",
+   "applies_to": {
+    "box": [
+     714,
+     842,
+     946,
+     884
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-walkable",
+   "text": "walkable.geojson has no floor for the whole west part, and the tunnels trim shows its ceilings from outside, cut off in places. The part stays drawn: the game map shows it, and the brief lists two passages to 92/1 there. Slabs of the same kind stand on the surface at a west and an east stair mouth, and the east floor does count as walked, so they are taken for doors that open. If the west ones do not open in the game, nobody reaches the west part and E-11 would take it out.",
+   "applies_to": {
+    "box": [
+     714,
+     842,
+     1088,
+     1011
+    ]
+   },
+   "for": [
+    "surveyor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "9dd1f47b0c894ee31d3edb30187d19df3759c71d",
+    "features.geojson": "33ed06a7f9c54acaa2ebf670950f924742a91454",
+    "frame.json": "ef057aeb8b94a29c19e3779c1345d0db2c57a15a",
+    "trim.json": "1f37c06f2b136c20f4d2b97fa148d495e626e67e",
+    "walkable.geojson": "a119b20d59e57a30bba8f9d5b0d409738fec62bb"
+   },
+   "outputs": {
+    "drawing.svg": "5166ecb2c60b535fbe10ee28bf0b49b2d98386e7"
+   }
+  }
+ ]
+}

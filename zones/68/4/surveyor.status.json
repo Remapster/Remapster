@@ -1,0 +1,188 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (cave 0.996; all floor 0.996); marked not floor, in none of these shares: 73.7 m.u.² of reached floor: cave.ops[1] 64.3 (backs of the ceiling rock, roots, leaning trunks and the tops of the broken columns: the highest ground, the terrace in the small chamber, ends at about -2.7 yalm); cave.ops[2] 0.7 (ceiling rock and roots low over the west tunnel, whose floor is under -8 yalm here); cave.ops[3] 1.9 (ceiling rock and roots over the way between the chambers, whose floor is under -7.5 yalm here); cave.ops[4] 1.4 (ceiling rock and roots over the south-east tunnel, whose floor is under -7 yalm here); cave.ops[5] 0.9 (ceiling rock over the way down to 68/5, whose floor is under -14 yalm here); cave.ops[6] 3.8 (ceiling rock and roots over the south-east tunnel, whose floor is under -18 yalm here); cave.ops[7] 0.7 (ceiling rock over the lower part of the south-east tunnel, whose floor is under -25 yalm here); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "f1e336812e12dbc0ebca64514a87b04523ad6f71",
+    "frame.json": "03d1e2b379dfe414db0e4e3d6b0ae0d207b45086",
+    "walkable.geojson": "4b6ae76ea2d790475125dc7ba4177c35774dcccf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-floor",
+   "text": "The cave has one floor and no way lies over another. The upper pieces the brief lists, also those marked 'crosses the floor', are no bridges: they are backs of ceiling rock, hanging roots, leaning trunks and column tops, except P4 (see small-chamber-terrace). Draw no bars and no covered walls for them.",
+   "applies_to": {
+    "box": [
+     206,
+     238,
+     300,
+     290
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "small-chamber-terrace",
+   "text": "P4 of the brief is real ground: the back of the small chamber climbs in natural steps to a terrace, from about -8.7 yalm in the north to about -3 at the south wall. The preview has no line for these steps.",
+   "applies_to": {
+    "box": [
+     226,
+     260,
+     236,
+     268
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "mound",
+   "text": "A flat-topped mound of earth at the inner corner of the big chamber, its top at about -4.6 yalm and the ground around at about -9 to -7. It is floor. Its edge has no line in the preview: judge it from the height map.",
+   "applies_to": {
+    "box": [
+     258,
+     257,
+     271,
+     270
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "columns",
+   "text": "Five broken stone columns stand in the big chamber, at map units (252.4, 254), (270.2, 251.2), (275.4, 256.2), (256.2, 265.6) and (259.6, 274.2), about 2 map units wide. The trim cuts their shafts, so the picture shows only thin rings. They are no pits. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     246,
+     246,
+     282,
+     281
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "data-edges",
+   "text": "The floor stops in a straight edge at three places, all open, none a wall: north at (264, 240), the passage down to 68/5; west at (208, 264), the end of the way to Wajaom Woodlands; east at (296, 272), the end of the other way to Wajaom Woodlands. Nothing of the zone goes on beyond the last two.",
+   "applies_to": {
+    "box": [
+     206,
+     238,
+     300,
+     290
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "beyond-the-exits",
+   "text": "The brief puts the exits inside the tunnels, at about (216, 253) in the west and (284.5, 281.5) in the south-east. The data has tunnel beyond both. The game map fades both ways out near the exits and does not draw that rest. The trim shows all of it.",
+   "applies_to": {
+    "box": [
+     206,
+     250,
+     300,
+     290
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-passage",
+   "text": "The game map draws the big chamber closed in the north. The data has a way there, 8 yalms wide, going down from about -9 to -22 yalm to 68/5. In the 3D view it is a slope of earth; I saw no steps.",
+   "applies_to": {
+    "box": [
+     261,
+     239,
+     268,
+     248
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "dark-hollows",
+   "text": "The dark patches and the dark winding band in the big chamber are shallow hollows with glowing plants in them, about half a yalm deep where I measured (bottom at about -9.3, ground around at about -8.8). They are floor: no water, no pits. The band also runs along the foot of the mound, where the side is higher.",
+   "applies_to": {
+    "box": [
+     251,
+     256,
+     272,
+     272
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "f1e336812e12dbc0ebca64514a87b04523ad6f71",
+    "frame.json": "03d1e2b379dfe414db0e4e3d6b0ae0d207b45086",
+    "walkable.geojson": "4b6ae76ea2d790475125dc7ba4177c35774dcccf"
+   },
+   "outputs": {
+    "trim.json": "813dd534f140b5b65a3e9aa119b05ac79af44eed"
+   }
+  }
+ ]
+}

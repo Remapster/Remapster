@@ -1,0 +1,37 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "nothing to change: as in 162/3",
+   "inputs": {
+    "features.geojson": "f84c9938d8326e5c3172a7be5bcc4898eb13aa6c",
+    "frame.json": "d17180d6d71e709229fa5d40bb4a1766eae86629",
+    "walkable.geojson": "45eec83d0fc3f2ea3535a9afb2c361a5d6a065b5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "f84c9938d8326e5c3172a7be5bcc4898eb13aa6c",
+    "frame.json": "d17180d6d71e709229fa5d40bb4a1766eae86629",
+    "walkable.geojson": "45eec83d0fc3f2ea3535a9afb2c361a5d6a065b5"
+   },
+   "outputs": {
+    "trim.json": "0541bad03352651ff7ec2a48ff2eb13e0ae9c2fb"
+   }
+  }
+ ]
+}

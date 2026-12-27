@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -33,12 +33,28 @@
     "trim.json": "2bec7ba165fe573215f4d8b4303f5bd038c95e39",
     "walkable.geojson": "10cca959e1e73fe63486d461bdeabfaff02ca9e2"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "81d86ee7db5a30945c3a9e79db1bc24875439cb2",
+    "edges.geojson": "465e28a056ec09839c16f89b6bceac4e79f4fe8c",
+    "features.geojson": "16a137f912ceaed478a88277516ab9ddd82b1635",
+    "frame.json": "a5e6c752672c713f9e30fbf6d80bdb86354e9d88",
+    "trim.json": "2bec7ba165fe573215f4d8b4303f5bd038c95e39",
+    "walkable.geojson": "10cca959e1e73fe63486d461bdeabfaff02ca9e2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "hub-circle-arcs",
-   "text": "The four thin arcs across the hall mouths of the hub are decoration, not walls or doors: the game's map draws the hub as a closed circle, and they complete it. The floor runs on under them.",
    "applies_to": {
     "box": [
      964,
@@ -47,6 +63,8 @@
      1084
     ]
    },
+   "id": "hub-circle-arcs",
+   "text": "The four thin arcs across the hall mouths of the hub are decoration, not walls or doors: the game's map draws the hub as a closed circle, and they complete it. The floor runs on under them.",
    "for": [
     "reviewer"
    ],
@@ -55,26 +73,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "exit-name-spelling",
-   "text": "The exit label reads 'Beaucedine Glacier', as the game's map prints it. exits.json and brief.md have 'Beaucidine Glacier'; that spelling comes from the exit data and still needs a correction there.",
-   "applies_to": {
-    "box": [
-     796,
-     1376,
-     1012,
-     1590
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "no-other-decor",
-   "text": "There is no water, and the rooms and halls are left empty: the game's map draws nothing in them, and the 3D views looked at show bare paving. The ring in the hub floor and the frames in the rooms are 0.25 yalm steps the game's map does not draw, so they are left out.",
    "applies_to": {
     "box": [
      836,
@@ -83,12 +81,32 @@
      1212
     ]
    },
+   "id": "no-other-decor",
+   "text": "There is no water, and the rooms and halls are left empty: the game's map draws nothing in them. The ring in the hub floor and the frames in the rooms are 0.25 yalm steps the game's map does not draw, so they are left out. The one thing drawn beside the hub arcs is the stairs, see stairs-south-drawn.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-south-drawn",
+   "text": "Stairs by F-08, though the game's map draws none: 20 lines for the first flight (y 1230-1325) and 6 for the second (y 1348-1373), 5 px apart, so fewer than the real steps. The gap between them is the level landing. The lines stop where the way past the exit begins to fade.",
+   "applies_to": {
+    "box": [
+     880,
+     1226,
+     912,
+     1378
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -107,6 +125,23 @@
    "outputs": {
     "decor.svg": "a6f5aab01f829183eff0aef8cc39a2663af2c286",
     "labels.json": "126393ba359f01f39017457097fcd634a9f6f980"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "81d86ee7db5a30945c3a9e79db1bc24875439cb2",
+    "edges.geojson": "465e28a056ec09839c16f89b6bceac4e79f4fe8c",
+    "features.geojson": "16a137f912ceaed478a88277516ab9ddd82b1635",
+    "frame.json": "a5e6c752672c713f9e30fbf6d80bdb86354e9d88",
+    "trim.json": "2bec7ba165fe573215f4d8b4303f5bd038c95e39",
+    "walkable.geojson": "10cca959e1e73fe63486d461bdeabfaff02ca9e2"
+   },
+   "outputs": {
+    "decor.svg": "1e57d9dff43281c561c4619acbe06a381c746f1f",
+    "labels.json": "fab3c2929d9f3bd2f77416ea8dbbf91503c1bc9b"
    }
   }
  ]

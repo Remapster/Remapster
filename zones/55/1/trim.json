@@ -1,0 +1,217 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "atoll",
+   "why": "the beaches, the caves with their ceilings off, the plank bridges and the ship people cross",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "cave ceilings, cliff tops and the masts and sails of the ship, over the floor"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:3948",
+      "0:3947",
+      "0:3946",
+      "0:1288",
+      "0:5827",
+      "0:2153",
+      "0:1823",
+      "0:1822",
+      "0:1773",
+      "0:6412",
+      "0:253"
+     ],
+     "why": "solid boulders and rock pillars the game map draws as shapes; cut at 3 yalms they would be hollow rings"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:1809",
+      "0:3808"
+     ],
+     "why": "rock ramps people climb to the ship"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:3948",
+      "0:3947",
+      "0:3946",
+      "0:1288",
+      "0:5827",
+      "0:2153",
+      "0:1823"
+     ],
+     "h": [
+      8.5,
+      30
+     ],
+     "why": "tops of the boulders: hilltops nobody can reach"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      216,
+      255.6,
+      224.2,
+      263.6
+     ],
+     "h": [
+      5.5,
+      9
+     ],
+     "why": "ground that runs on inside solid rock, nobody walks there: west gate, inland rock"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      211,
+      262.5,
+      214.3,
+      267.5
+     ],
+     "h": [
+      1,
+      9
+     ],
+     "why": "ground that runs on inside solid rock, nobody walks there: west gate, seaward rock"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      273.4,
+      240.5,
+      282.2,
+      250.9
+     ],
+     "h": [
+      2.4,
+      9
+     ],
+     "why": "ground that runs on inside solid rock, nobody walks there: east gate"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      236.8,
+      272,
+      245.3,
+      286.3
+     ],
+     "h": [
+      0.3,
+      10
+     ],
+     "why": "ground that runs on inside solid rock, nobody walks there: middle gate"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      244.8,
+      326,
+      255.2,
+      333.7
+     ],
+     "h": [
+      4,
+      10
+     ],
+     "why": "ground that runs on inside solid rock, nobody walks there: south gate, south rock"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      244.8,
+      320.3,
+      252.9,
+      323.2
+     ],
+     "h": [
+      0.3,
+      6
+     ],
+     "why": "ground that runs on inside solid rock, nobody walks there: south gate, north rock"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      248.1,
+      274.8,
+      255.3,
+      280.8
+     ],
+     "h": [
+      0.2,
+      4
+     ],
+     "why": "ground that runs on inside solid rock, nobody walks there: rock beside the middle gate"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      293.4,
+      257,
+      300.7,
+      266.4
+     ],
+     "h": [
+      0.1,
+      5.2
+     ],
+     "why": "ground that runs on inside solid rock, nobody walks there: rock ramp up to the bow of the ship"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      293,
+      292,
+      301,
+      300.7
+     ],
+     "h": [
+      0,
+      5
+     ],
+     "why": "ground that runs on inside solid rock, nobody walks there: rock ramp up to the stern of the ship"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      192.5,
+      304,
+      209.5,
+      320.5
+     ],
+     "h": [
+      8,
+      40
+     ],
+     "why": "stepped tops of the cliff rocks at the west end of the south beach: hilltops"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      263.8,
+      212,
+      279.5,
+      225.1
+     ],
+     "h": [
+      7.5,
+      17
+     ],
+     "why": "the broken ship in the water: one flat plate of collision at 8 yalms, wider than its deck, 7 yalms over the beach and with no way up; the game map does not draw it"
+    }
+   ]
+  }
+ ]
+}

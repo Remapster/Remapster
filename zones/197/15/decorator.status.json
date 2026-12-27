@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "b7af18225581c584297bec7ea9af999bebe8ae6c",
+    "edges.geojson": "b91f845dbedd676a3d0d3de54c690e94dea3a945",
+    "features.geojson": "bd1ee31dd7aae03133347dd23fe1d956a5aee70a",
+    "frame.json": "86fa85051585b118d90b7ab6c45a787ded5c4e84",
+    "trim.json": "59f8122bcd2d34ce05348bbd999904b0d94fa17e",
+    "walkable.geojson": "029c9c6511fe8ccdff50d8347e486b876110916f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-way-drop",
+   "text": "The red one-way arrow at ledge-1 is meant: the way from the north-east ends at a lip 6 to 8 yalms over the floor of the middle chamber. That people can jump down and not climb back is read from the heights, not tested in the game. The game map draws no arrow. The arrow is nearly as long as the chamber: its tail starts in the bend of the corridor and its head ends between the boulder and the west wall, so its light border lies over some wall lines.",
+   "applies_to": {
+    "box": [
+     1180,
+     1055,
+     1262,
+     1150
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-stairs",
+   "text": "No stairs are drawn. The ways to 197/16 and 197/17, which the brief calls stairs, and the other climbs are smooth moss in the texture and the 3D view, with no lines across: ramps, so plain floor (F-08).",
+   "applies_to": {
+    "box": [
+     1040,
+     940,
+     1264,
+     1360
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-arrow-north",
+   "text": "The exit arrow points north, as on the game map, though the drawn way bends east past the zone line. It starts over the end of the drawn way.",
+   "applies_to": {
+    "box": [
+     1550,
+     720,
+     1752,
+     984
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bare-chambers",
+   "text": "The game map draws no landmark, no water and no place name here, so there is none. The webs, cocoons and mounds seen in the texture are left out; the boulders are the cartographer's outlines.",
+   "applies_to": {
+    "box": [
+     780,
+     890,
+     1380,
+     1290
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "b7af18225581c584297bec7ea9af999bebe8ae6c",
+    "edges.geojson": "b91f845dbedd676a3d0d3de54c690e94dea3a945",
+    "features.geojson": "bd1ee31dd7aae03133347dd23fe1d956a5aee70a",
+    "frame.json": "86fa85051585b118d90b7ab6c45a787ded5c4e84",
+    "trim.json": "59f8122bcd2d34ce05348bbd999904b0d94fa17e",
+    "walkable.geojson": "029c9c6511fe8ccdff50d8347e486b876110916f"
+   },
+   "outputs": {
+    "decor.svg": "628d700053d525cfe2621acc4a82f4c625b3b596",
+    "labels.json": "25c709b6f45e458a00b6b1fbbef05ffb12aa0fae"
+   }
+  }
+ ]
+}

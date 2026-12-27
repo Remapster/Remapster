@@ -1,0 +1,391 @@
+{
+ "format": "remapster-findings/2",
+ "map": "35/1",
+ "next_id": 5,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T12:27Z",
+   "reviewed": {
+    "decor.svg": "25eaad6441d0ec94a492ebf0328e229e252f8c78",
+    "drawing.svg": "1e07a1de32482d3f996418ce15e7343e799e08a2",
+    "labels.json": "df3bf0187b44df446a0861957dbb8ec1557d299e",
+    "map.svg": "58e596f83ef85301d4d8c89bef8a57cb1e06b3b2"
+   },
+   "coverage": {
+    "H-4": "north tower, upper half: top room, door 10 px wide, ring and pit agree with the texture; the corner room's drop lines stand at the 2 yalm drop and leave both ramps open",
+    "I-4": "northeast corner room at -2 with ramps at both ends; the east arm of the game map has no floor in the data, so the closed stub is right",
+    "H-5": "lower half of the ring, junction and corridor south are clean; both small rooms open at their two doors",
+    "I-5": "southeast corner room, ramps open, stub closed as in the data",
+    "G-4": "west arm of the north tower with its six-sided end room: walls within 2 px of the data; walkable over its whole width, so plain floor is right; corner room and ramps clean",
+    "G-5": "lower half of the arm and the southwest corner room, ramps open, walls join",
+    "H-6": "descent: lines at the ramp's sides stand on the drop from 0 to -6 and end where the ramp meets the floor, so the free ends lint lists are right; the four square rooms of the game map have no floor in the data and are rightly left out",
+    "H-7": "second ramp mirrors the first; north hall, its top opening and side openings agree with the data",
+    "I-7": "corner room east of the north hall with both ramps; the sunken surround in d4 shades as a drop should",
+    "L-6": "end room of the east tower's north arm: six sides as in the data, closed all round",
+    "L-7": "north arm, room below it and both small rooms agree with texture and game map; the arm's mouth is open",
+    "M-7": "northeast corner room of the east tower, both ramps open; the wall down to the east room joins",
+    "C-7": "northwest corner room of the west tower, ramps open; the west room's outline joins the corridor wall",
+    "C-8": "west room and southwest corner room, door 10 px wide on its place, walls join",
+    "D-7": "west tower, upper half: ring open to west and east as in the data, pit filled to its line, small rooms open at two doors each; the north stub is closed, no floor beyond it in the data",
+    "E-7": "corner room, junction and corridor east agree with the data; walls straight and joined",
+    "D-8": "lower half of the ring and the way south to the arm are open; small rooms and corner room clean",
+    "E-8": "corner room and corridor's south wall join; first ramp of the sunken room starts at the right place",
+    "F-7": "corner room west of the middle is clean; the sunken room's northeast corner is cut off where the data and the game map have a corner that stands out",
+    "G-7": "chamber round the raised platform: the line stands on the drop of 6 yalm, the shadow lies on the low side; walls and openings agree",
+    "F-8": "sunken room: the ramps between their lines are open top and bottom, the inner square is open at its four corner ramps; two outer corners too simple",
+    "G-8": "two-level room measured line by line: north and south at 6, sides at 0, deck at 3, every line on a drop and both ramps open; small rooms open to the middle passage",
+    "J-7": "corner room east of the middle and the north ramp of the sunken room are clean; the room's northwest corner is too simple, as in F-7",
+    "K-7": "corridor to the east tower and corner room agree with the data",
+    "J-8": "east sunken room: ramps and inner square as in the west, all openings free; northwest and southeast corners too simple",
+    "K-8": "corridor's south wall and corner room clean; the ramp's line joins its wall",
+    "H-8": "north hall's end, waist hall and the upper half of the middle ring: the three doors open, the pit goes round the platform the walkable data has there",
+    "I-8": "eastern two-level room turned as the western one, as the height map has it; lines on the drops, ramps and small rooms open",
+    "H-9": "lower half of the ring: the walkway from the south to the middle platform is open between its rails, all doors open, hall walls joined",
+    "I-9": "two crossings with the bridge at 6 yalm: its edges are solid, the walls below show as one short faint line, as F-07 asks for a narrow bridge; the east hall's openings are free",
+    "L-8": "east tower, lower half: ring, pit, small rooms and the closed south stub agree with the data, which has no arm on this side",
+    "M-8": "east room's door 10 px wide; southeast corner room with both ramps open",
+    "D-9": "end room of the west tower's south arm: closed, on its place",
+    "F-9": "west hall: long walls straight, the two shallow recesses on the west side as in the data and on the game map, way south open",
+    "G-9": "two crossings under the bridge, both levels open; hall openings free; top of the two-level room right",
+    "F-10": "corner room clean; southwest sunken room's ramps and inner square open; its northwest corner too simple, see the finding at F-8",
+    "G-10": "lower half of the two-level room, small rooms and the raised platform over the chamber agree with the height map",
+    "J-9": "east hall's outer wall with two shallow recesses, mirror of the west hall; corner room's ramp open",
+    "J-10": "corner room and southeast sunken room, ramps open; northeast corner too simple, see the finding at F-8",
+    "H-10": "south hall with its four side openings and the way out; no line across the corridor, walls joined",
+    "I-10": "lower half of the eastern two-level room, small rooms and raised platform agree with the height map; long corridor straight",
+    "H-11": "the way out fades past the exit as on the game map; the arrow starts where it ends and points south",
+    "I-11": "only the tip of the southeast tower's corner room, on its place",
+    "E-11": "north part of the southwest tower's corner room, walls joined",
+    "E-12": "west side of the southwest tower: ramps open, stub closed where the data has no arm",
+    "F-11": "ramp out of the sunken room, straight corridor and junction north of the southwest tower agree with the data",
+    "G-11": "tip of the northeast corner room; its upper wall has no gap",
+    "F-12": "southwest tower: ring open north and south, pit filled to its line, four small rooms open at two doors each",
+    "G-12": "east arm with its six-sided end room, open to the tower; the label keeps clear of it",
+    "J-11": "ramp, corridor and junction north of the southeast tower are open and joined",
+    "K-11": "tip of the northeast corner room, clean",
+    "J-12": "southeast tower drawn as its western twin: ring, pit and small rooms right",
+    "K-12": "east arm and end room as in the data; corner room's ramps open",
+    "I-12": "end of the exit's label, between two grid lines and clear of both towers; west side of the southeast tower clean",
+    "I-13": "southwest corner room of the southeast tower, closed and joined",
+    "E-13": "foot of the southwest corner room, closed, on its place",
+    "F-13": "south room of the southwest tower with its 10 px door; ramps of both corner rooms open",
+    "G-13": "foot of the southeast corner room, closed and joined",
+    "J-13": "south room of the southeast tower with its 10 px door; ramps of both corner rooms open",
+    "K-13": "foot of the southeast corner room, closed and joined"
+   },
+   "summary": "The map shows the game map's plan with true shapes: five towers, the middle halls, the sunken and two-level rooms, and one exit to the south. Every way is open, all 13 doors have their opening, and every line inside the rooms stands on a drop. The only fault found is a low one: the outer corners of the four sunken rooms are drawn too simply."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T12:48Z",
+   "reviewed": {
+    "decor.svg": "c4fd9a1475f3ce24731a5a7446b34057442813f4",
+    "drawing.svg": "9971f6aa083baa3aeb11d5cc1961da7ac7fbfe69",
+    "labels.json": "df3bf0187b44df446a0861957dbb8ec1557d299e",
+    "map.svg": "0b3a6a074391ed868aac2fee0fe1ea31b832aad5"
+   },
+   "coverage": {
+    "G-4": "the machine stands in the middle of the arm's end room, its ring open towards the arm; the rest is as before and clean",
+    "G-5": "lower half of ring and legs, clear of the walls; corner room unchanged",
+    "H-4": "the shaft's two upper corners are blunt now, fill up to the line; the ring round it keeps its width",
+    "I-4": "unchanged: corner room with both ramps, closed stub",
+    "H-5": "lower half of the new shaft outline mirrors the upper; ways north and south of the ring open",
+    "I-5": "unchanged and clean",
+    "H-6": "unchanged: ramp between its drop lines, corridor clean; the four square rooms of the game map have no floor in the data",
+    "H-7": "unchanged: second ramp and the hall's openings free",
+    "I-7": "drop-2 points up over the balcony's front edge, its tip ends short of the far wall; the edge stays readable beside it",
+    "L-6": "machine in the middle of the end room, open to the south where the arm comes in, legs clear of the walls",
+    "L-7": "shaft's upper corners blunt; arm, small rooms and corner rooms unchanged",
+    "M-7": "unchanged: corner room with both ramps open",
+    "C-7": "unchanged: corner room and west room's outline joined",
+    "C-8": "unchanged: door of the west room open, corner room clean",
+    "D-7": "shaft with blunt corners as in the texture; ring and small rooms unchanged",
+    "E-7": "unchanged: corridor and corner room clean",
+    "D-8": "lower corners of the shaft match the upper; the arm south is open down to the machine",
+    "E-8": "west tip of the sunken room's new corner stands out at the right place, closed",
+    "F-7": "northeast corner of the sunken room stands out now with its slanted tip, as on the game map",
+    "G-7": "drop-1 crosses the balcony's front edge upwards; head on the low floor, clear of the wall",
+    "F-8": "both outer corners right, walls beside them on the data's lines; ramps and inner square still open",
+    "G-8": "the arrow's tail runs down the middle passage and touches no line; two-level room unchanged",
+    "J-7": "tip of the sunken room's northwest corner stands out and joins the wall beside it",
+    "K-7": "unchanged: corridor and corner room clean",
+    "J-8": "both outer corners of the east sunken room right, ramps open",
+    "K-8": "southeast corner's tip reaches a little into this cell, closed; corridor unchanged",
+    "H-8": "middle shaft with blunt corners; the northern leg joins the platform's end; hall and doors unchanged",
+    "I-8": "tail of drop-2 lies in the middle passage between its walls; two-level room unchanged",
+    "H-9": "two legs show in the pit, the walkway from the south stays open and light",
+    "I-9": "unchanged: both crossings under the bridge readable, all openings free",
+    "L-8": "lower corners of the east shaft blunt, fill up to the line; the rest unchanged",
+    "M-8": "unchanged: east room's door and corner room's ramps open",
+    "D-9": "machine in the end room, open to the north where the arm comes in; ring and legs clear of the walls",
+    "F-9": "unchanged: west hall and its openings clean",
+    "G-9": "unchanged: both crossings and the bridge as before",
+    "F-10": "northwest corner of the southwest sunken room stands out, walls join, ramps open",
+    "G-10": "drop-3 points down over the front edge, head clear of the far wall; tip of the room's southeast corner right",
+    "J-9": "unchanged: outer wall of the east hall and corner room clean",
+    "J-10": "northeast corner of the southeast sunken room stands out as in the data; ramps and inner square open",
+    "H-10": "unchanged: south hall and the way out open",
+    "I-10": "drop-4 points down over the front edge, head on the low floor; tip of the sunken room's southwest corner right",
+    "H-11": "unchanged: the way out fades, arrow starts at its end",
+    "I-11": "foot of the sunken room's corner tip at the top edge, closed; corner room of the tower clean",
+    "E-11": "unchanged: corner room closed and joined",
+    "E-12": "unchanged: west side of the tower with its closed stub",
+    "F-11": "foot of the sunken room's new corner closed; ramp, corridor and junction unchanged",
+    "G-11": "corner room's tip clean; the sunken room's corner ends at the cell's edge without a gap",
+    "F-12": "southwest shaft with four blunt corners, filled to the line; small rooms unchanged",
+    "G-12": "machine in the end room, open to the west where the arm comes in, clear of the walls and the label",
+    "J-11": "foot of the sunken room's southwest corner closed; corridor and junction unchanged",
+    "K-11": "unchanged: corner room's tip clean",
+    "J-12": "southeast shaft with four blunt corners, as its twin in the southwest",
+    "K-12": "machine in the end room, open to the west, legs clear of the walls",
+    "I-12": "unchanged: label between two grid lines, clear of the tower",
+    "I-13": "unchanged: corner room closed",
+    "E-13": "unchanged: foot of the corner room closed",
+    "F-13": "unchanged: south room's door and the ramps open",
+    "G-13": "unchanged: corner room closed",
+    "J-13": "unchanged: south room's door and the ramps open",
+    "K-13": "unchanged: corner room closed"
+   },
+   "summary": "All four open findings are fixed: the sunken rooms' corners stand out, the six shafts have blunt corners, the arm rooms have their machines and the four balconies their one-way arrows. Nothing beside them broke; every way and all 13 doors are open. There is no new finding."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "F-8/c1",
+   "box": [
+    750,
+    952,
+    776,
+    980
+   ],
+   "ids": [
+    "wall-55",
+    "wall-56",
+    "wall-84",
+    "wall-85",
+    "wall-113",
+    "wall-114",
+    "wall-142",
+    "wall-143"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "Outer corners of the sunken rooms are cut off instead of standing out",
+   "text": "Each of the four sunken rooms has two corners without a ramp. In the texture and the height map such a corner stands out past the room's walls with a slanted tip: here the floor runs to about x 772 and y 957, while the walls beside it stand at x 768 and y 960. The game map draws the same corners standing out. wall-55 instead cuts the corner off from (760, 959) to (769, 968), so about 5 px of floor are lost at the tip and the room loses its shape. Right: let the wall step out about 4 px on each side of the corner and slant across the tip, for example (752, 960), (755, 957), (765, 957), (772, 964), (772, 973), (769, 976), and the same turned or mirrored at the others. Also in: F-8/a3 (wall-56, tip near 701, 1027), J-8/c1 (wall-84), K-8/a2 (wall-85), F-10/c3 (wall-113), G-10/a4 (wall-114), J-10/c3 (wall-142), J-10/a4 (wall-143).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "All eight outer corners now stand out about 4 px past the walls, with a slanted tip. At the west sunken room the wall runs (751,960), (755,956), (765,956), (772,963), (772,973), (768,977); the others are the same, turned or mirrored. The walls beside them moved 1 px, to the data's lines (x 768 and y 960 here).",
+     "changed": [
+      "wall-55",
+      "wall-56",
+      "wall-84",
+      "wall-85",
+      "wall-113",
+      "wall-114",
+      "wall-142",
+      "wall-143"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "all eight corners now stand out about 4 px with a slanted tip, as in the texture; walls join"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "partly",
+     "text": "All five arm rooms have the machine: a ring open towards the arm and three short legs, at the points you gave, with the legs in the directions the texture shows. In the middle hall I added the three legs, but no separate ring. In the texture the ring there is about 6 px in radius, and the platform's end in wall-181 already runs round it at 7 px, so a ring would merge with that line; one drawn farther out would nearly fill the pit, which is only about 4 px wide there between the lines. I cannot see 35/2 from my sandbox. If its central-machine is drawn otherwise, send me its path and I will take it over.",
+     "changed": [
+      "north-tower-machine",
+      "north-tower-machine-legs",
+      "west-tower-machine",
+      "west-tower-machine-legs",
+      "east-tower-machine",
+      "east-tower-machine-legs",
+      "southwest-tower-machine",
+      "southwest-tower-machine-legs",
+      "southeast-tower-machine",
+      "southeast-tower-machine-legs",
+      "central-machine-legs"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "all five end rooms have the ring, open towards the arm, and three legs where the 3D view shows the machine. In the middle hall the legs are added; I accept that the ring is not drawn on its own there, as the platform's end in wall-181 already draws that circle 1 px farther out"
+    }
+   ],
+   "role": "decorator",
+   "cell": "D-9",
+   "box": [
+    494,
+    1078,
+    530,
+    1112
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The lift machines are missing at the ends of the tower arms",
+   "text": "The six-sided room at the end of each tower arm is empty here. Map 35/2 draws a machine in the same rooms (for instance west-tower-machine-s with west-tower-machine-s-legs), 35/3 and 35/4 draw rings. In 3D the machine is the same on all four maps, seen from (512, 1062) to the south. A player who goes from one map to the next meets it at the same spot, but on this map the arm looks like an empty dead end (Z-01). Right: the machine as 35/2 draws it, a ring open towards the arm (rm-s-building) with three short legs (rm-s-decoration), in the middle of each room: (512, 1094), (890, 576), (1536, 826), (902, 1536) and (1414, 1536). In the middle hall at (1024, 1088) the platform and its bridge are drawn already; add there the ring round the platform's end and the legs, as central-machine and central-machine-legs on 35/2. Also in: G-5, L-6, G-12, K-12, H-9.",
+   "status": "fixed"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F004",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Each of the four balconies has the red arrow across its front edge, up at the two northern ones and down at the two southern ones. In 3D the edge has no railing. The arrows are 45 % of the stencil's size: the hall in front is only 19 px deep, and at full size the head would lie outside its far wall. If 35/2 uses another size at the same balconies, tell me and I will match it.",
+     "changed": [
+      "drop-1",
+      "drop-2",
+      "drop-3",
+      "drop-4"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "each balcony has a red arrow across its front edge, tail on the balcony, head on the hall floor and clear of the far wall; the 3D view shows no railing. The smaller size fits the 19 px deep hall"
+    }
+   ],
+   "role": "decorator",
+   "cell": "G-7",
+   "box": [
+    880,
+    940,
+    912,
+    964
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "No one-way arrows at the four balconies",
+   "text": "The four balconies lie 6 yalms above the hall in front of them and have an open edge with no railing (seen in 3D from the hall): people can drop down and not get back up. 35/2 has a red arrow at each balcony of this kind (drop-1 to drop-6); here there is none, so one and the same place reads as a closed edge on this map (E-09, Z-01). Right: the stencil rm-one-way across the front edge of each, as on 35/2: at about (896, 950) and (1152, 950) pointing up, and at about (896, 1290) and (1152, 1290) pointing down. Also in: I-7, G-10, I-10.",
+   "status": "fixed"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F008",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "All six shafts now have wide, blunt corners. I cannot see 35/2 from my sandbox, so the outline comes from this map's own floor data, which the finding says is the same on all three maps. From the middle, one corner runs (4,14), (7,17), (10,17), (17,10), (17,7), (14,4), and the other three mirror it. Please compare it with wall-18 of 35/2; if that differs, send me its points. The bridge and platform inside wall-181 are as they were.",
+     "changed": [
+      "wall-26",
+      "wall-54",
+      "wall-83",
+      "wall-112",
+      "wall-141",
+      "wall-181"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "all six shafts have wide, blunt corners that follow the texture; pit fill up to the line, bridge and platform in wall-181 kept"
+    }
+   ],
+   "role": "cartographer",
+   "cell": "D-8",
+   "box": [
+    492,
+    940,
+    532,
+    980
+   ],
+   "ids": [
+    "wall-26",
+    "wall-54",
+    "wall-83",
+    "wall-112",
+    "wall-141",
+    "wall-181"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "title": "The shafts have pointed corners, on 35/2 and 35/3 blunt ones",
+   "text": "The shafts are alike on all three maps in the texture and the floor data: the four corners are wide and blunt. 35/2 (wall-18) and 35/3 (wall-122) draw them so; here each corner is a pointed diamond, so the same room looks like another one. Right: the outline of 35/2 at the same middles; the bridge and platform inside wall-181 stay. Also in: H-5, H-9, L-8, F-12, J-12.",
+   "status": "fixed"
+  }
+ ]
+}

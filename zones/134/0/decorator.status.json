@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,12 +20,46 @@
    "by": "coordinator",
    "at": "2026-12-25",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "585842a7ba60967899871e649a9f58638385eb2e",
+    "edges.geojson": "0c2bd70cc54dd59d9a68bdb7b70dca599d6e01ee",
+    "features.geojson": "69e73a21ee3793e6d247ac7a96576114ea842adf",
+    "frame.json": "218a2b146d200f7025807c307a024fb3429598e1",
+    "trim.json": "d95b924f2fa0f62f363f4969c6cb4249e5859242",
+    "walkable.geojson": "68074b4634baa3e6ec9057442daaaac223392aa2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "b7480f8ccf00d6085749e6bfc57082a81644bfe1",
+    "edges.geojson": "0c2bd70cc54dd59d9a68bdb7b70dca599d6e01ee",
+    "features.geojson": "69e73a21ee3793e6d247ac7a96576114ea842adf",
+    "frame.json": "218a2b146d200f7025807c307a024fb3429598e1",
+    "trim.json": "d95b924f2fa0f62f363f4969c6cb4249e5859242",
+    "walkable.geojson": "68074b4634baa3e6ec9057442daaaac223392aa2"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "sea-name-from-original",
-   "text": "The game map of this zone prints no name in the sea. 'Sea of Shumeyo' is the original's label, kept in its place because an event keeps the names of the place it copies (T-03). Only its note is changed, which said that the game map prints it.",
    "applies_to": {
     "box": [
      1594,
@@ -34,6 +68,8 @@
      1051
     ]
    },
+   "id": "sea-name-from-original",
+   "text": "The game map of this zone prints no name in the sea. 'Sea of Shumeyo' is the original's label, kept in its place because an event keeps the names of the place it copies (T-03). Only its note is changed, which said that the game map prints it.",
    "for": [
     "reviewer"
    ],
@@ -42,8 +78,6 @@
    "at": "2026-12-25"
   },
   {
-   "id": "blocked-ways-plain",
-   "text": "Rows 1, 2, 4, 5 and 6: the rocks, trunk and crystals that close three ways have no stencils. The ways are 10 to 16 px wide and the rock stencil is 28 by 20 px, so it would hide the way and its walls. The cartographer's wall across each way shows that it is closed. The game map draws no rocks there.",
    "applies_to": {
     "box": [
      652,
@@ -52,16 +86,16 @@
      1460
     ]
    },
+   "id": "blocked-ways-plain",
+   "text": "Rows 1, 2, 4, 5 and 6: the rocks, trunk and crystals that close three ways have no stencils. The ways are 10 to 16 px wide and the rock stencil is 28 by 20 px, so it would hide the way and its walls. The wall at the end of each way shows that it is closed. The decor has nothing behind these walls (E-11).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-25"
+   "at": "2026-12-27"
   },
   {
-   "id": "feiyin-gate-plain",
-   "text": "Rows 3 and 16: the fallen gate at y 581 to 585 is not drawn apart. It lies 1 to 5 px behind the wall at y 586, which already closes the mouth.",
    "applies_to": {
     "box": [
      1239,
@@ -70,16 +104,16 @@
      587
     ]
    },
+   "id": "feiyin-gate-plain",
+   "text": "Rows 3 and 16: the fallen grating at y 581 to 585 is not drawn. It lies behind the wall at y 586, which closes the mouth, so it is left out with the hall (E-11).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-25"
+   "at": "2026-12-27"
   },
   {
-   "id": "no-exit-labels",
-   "text": "Rows 7 to 16: exits.json is empty and all ten exits of the original are gone, so the map has no exit label or arrow.",
    "applies_to": {
     "box": [
      694,
@@ -88,6 +122,8 @@
      1424
     ]
    },
+   "id": "no-exit-labels",
+   "text": "Rows 7 to 16: exits.json is empty and all ten exits of the original are gone, so the map has no exit label or arrow.",
    "for": [
     "reviewer"
    ],
@@ -96,23 +132,22 @@
    "at": "2026-12-25"
   },
   {
-   "id": "feiyin-pale-frame",
-   "text": "To judge: floor-9 has an opening from (1234, 526) to (1263, 586), wider than the hall in it (x 1240 to 1257). In the preview it shows as a paler rectangle round the hall. The cartographer calls this ground unchanged from the original, so I left it.",
+   "id": "tower-steps-before-grille",
    "applies_to": {
     "box": [
-     1234,
-     526,
-     1263,
-     586
+     743,
+     905,
+     761,
+     919
     ]
    },
+   "text": "Rows 8, 10, 11, 13, 14 and 15: the two stair lines in each of the six towers stay in decor.svg. They lie on the upper flight, before the grille, where people can still walk (E-11). None lies past a grille. They do not show on the finished map, as compose leaves out stairs inside a room; the original has the same lines.",
    "for": [
-    "cartographer",
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-25"
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -131,6 +166,40 @@
    "outputs": {
     "decor.svg": "b8d108b9a830d5aa7c0d92fc10561b22ce68f512",
     "labels.json": "6bcef819ca28fefd443c5dd987a4d6c8f3f733fd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "7985545cf9582bec2e041a20bf6f2c46a979e1ce",
+    "edges.geojson": "0c2bd70cc54dd59d9a68bdb7b70dca599d6e01ee",
+    "features.geojson": "69e73a21ee3793e6d247ac7a96576114ea842adf",
+    "frame.json": "218a2b146d200f7025807c307a024fb3429598e1",
+    "trim.json": "d95b924f2fa0f62f363f4969c6cb4249e5859242",
+    "walkable.geojson": "68074b4634baa3e6ec9057442daaaac223392aa2"
+   },
+   "outputs": {
+    "decor.svg": "b8d108b9a830d5aa7c0d92fc10561b22ce68f512",
+    "labels.json": "f5f5a5e13cdfe87dee1b1cdbf81fea36b8ec0ec3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "585842a7ba60967899871e649a9f58638385eb2e",
+    "edges.geojson": "0c2bd70cc54dd59d9a68bdb7b70dca599d6e01ee",
+    "features.geojson": "69e73a21ee3793e6d247ac7a96576114ea842adf",
+    "frame.json": "218a2b146d200f7025807c307a024fb3429598e1",
+    "trim.json": "d95b924f2fa0f62f363f4969c6cb4249e5859242",
+    "walkable.geojson": "68074b4634baa3e6ec9057442daaaac223392aa2"
+   },
+   "outputs": {
+    "decor.svg": "b8d108b9a830d5aa7c0d92fc10561b22ce68f512",
+    "labels.json": "6d615a9f18def095544cbf5345a44548bb181195"
    }
   }
  ]

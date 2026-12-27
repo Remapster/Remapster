@@ -36,12 +36,27 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "05fcf9bb2d7b9ed3f98bbbf854d927c0144f39a7",
+    "features.geojson": "ed8c50d6d4a127c9267fdf12b57cacc9cb1053b3",
+    "frame.json": "e211ef51ebf9601dee498b1569b7c84ef2de0ce6",
+    "trim.json": "2705d332bc0d64abdee35dba6e63bb193c9ff9f0",
+    "walkable.geojson": "975d4957ec0349d30ba9a98e92756ae35004bbfd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "pool-west-open",
-   "text": "The floor is cut out where the west pool lies, because the game map shows a darker patch there. Without water it shows as a bare paper patch: the decorator fills it with a pond and draws its edge. Its bank is under 1 yalm, so it has no ledge.",
    "applies_to": {
     "box": [
      744,
@@ -50,6 +65,8 @@
      1178
     ]
    },
+   "id": "pool-west-open",
+   "text": "The floor is cut out where the west pool lies, because the game map shows a darker patch there. Without water it shows as a bare paper patch: the decorator fills it with a pond and draws its edge. Its bank is under 1 yalm, so it has no ledge.",
    "for": [
     "decorator",
     "reviewer"
@@ -59,8 +76,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "pool-east-floor",
-   "text": "The second, smaller pool is drawn as plain floor on purpose: the game map shows plain ground there, and the geomagnetic fount stands in it. If it should be water after all, the floor needs a hole here first, which is the cartographer's work.",
    "applies_to": {
     "box": [
      1256,
@@ -69,6 +84,8 @@
      926
     ]
    },
+   "id": "pool-east-floor",
+   "text": "The second, smaller pool is drawn as plain floor on purpose: the game map shows plain ground there, and the geomagnetic fount stands in it. If it should be water after all, the floor needs a hole here first, which is the cartographer's work.",
    "for": [
     "decorator",
     "reviewer"
@@ -78,19 +95,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "rock-ledges",
-   "text": "Twelve closed ledges stand in the floor of the great, north-east, small and middle caves: rocks people cannot walk up, drawn the same way as on map 142/2. The game map leaves them out. The floor inside each is an island on purpose. Rocks under about 20 square yalms have no line, because they are only 7 to 10 px here.",
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "side-tunnel-drawn",
-   "text": "A short dead-end side tunnel that the game map leaves out. It is drawn 2 to 3 px wider than the data, so that its floor shows between the two lines.",
    "applies_to": {
     "box": [
      808,
@@ -99,6 +103,8 @@
      1182
     ]
    },
+   "id": "side-tunnel-drawn",
+   "text": "A short dead-end side tunnel that the game map leaves out. It is drawn 2 to 3 px wider than the data, so that its floor shows between the two lines.",
    "for": [
     "decorator",
     "reviewer"
@@ -109,18 +115,16 @@
   },
   {
    "id": "pillars",
-   "text": "The small closed shapes near (654,1238), (689,1233), (1005,1133), (1140,915) and (1268,1005) are rock pillars, drawn because the game map draws them. The pillar near (1460,756) is left out: it is under 9 square yalms and the game map does not show it.",
+   "text": "The small closed shapes near (654,1238), (689,1233), (1005,1133), (1140,916) and (1268,1005) are rock pillars, drawn because the game map draws them; they are no holes or pits. The last three are now 5 px wide, their size in the data (3 px before). The pillar near (1460,756) is left out: it is under 9 square yalms and the game map does not show it.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
   },
   {
-   "id": "outpost-label",
-   "text": "At its starting place the exit label Ghelsba Outpost runs across the pool cave. It needs another place, such as the empty ground north of the exit tunnel.",
    "applies_to": {
     "box": [
      592,
@@ -129,12 +133,101 @@
      1230
     ]
    },
+   "id": "outpost-label",
+   "text": "At its starting place the exit label Ghelsba Outpost runs across the pool cave. It needs another place, such as the empty ground north of the exit tunnel.",
    "for": [
     "decorator"
    ],
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-23"
+  },
+  {
+   "id": "rock-ledges",
+   "text": "Twenty closed ledges stand in the floor of the caves: rocks people cannot walk up. The game map leaves them out. ledge-12 to ledge-19 are new in this run: rocks of 15 to 20 square yalms, which W-05 and W-08 ask for (over 9 square yalms). F002 had said they may stay out. Decorator: the new ones have no rock fill yet; give them the fill the other twelve have (F003). None is a hole or pit.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-tops-great-cave",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1137,
+     879,
+     1328,
+     1011
+    ]
+   },
+   "text": "The insides of ledge-t0e864, ledge-1 to ledge-5 and ledge-12 to ledge-16 are islands on purpose: the tops of rocks (see rock-ledges).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-tops-north-east-cave",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1480,
+     720,
+     1523,
+     815
+    ]
+   },
+   "text": "The insides of ledge-6, ledge-7, ledge-17 and ledge-18 are islands on purpose: the tops of rocks (see rock-ledges).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-tops-middle-cave",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     937,
+     1063,
+     982,
+     1171
+    ]
+   },
+   "text": "The insides of ledge-9, ledge-10, ledge-11 and ledge-19 are islands on purpose: the tops of rocks (see rock-ledges).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-tops-small-cave",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1030,
+     1057,
+     1043,
+     1071
+    ]
+   },
+   "text": "The insides of ledge-8 are islands on purpose: the tops of rocks (see rock-ledges).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -166,6 +259,21 @@
    },
    "outputs": {
     "drawing.svg": "b58809533b37d4c91a93b61136ce67078f14b31d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "05fcf9bb2d7b9ed3f98bbbf854d927c0144f39a7",
+    "features.geojson": "ed8c50d6d4a127c9267fdf12b57cacc9cb1053b3",
+    "frame.json": "e211ef51ebf9601dee498b1569b7c84ef2de0ce6",
+    "trim.json": "2705d332bc0d64abdee35dba6e63bb193c9ff9f0",
+    "walkable.geojson": "975d4957ec0349d30ba9a98e92756ae35004bbfd"
+   },
+   "outputs": {
+    "drawing.svg": "5c1bf2bed70846024b49135119a53dff38acc218"
    }
   }
  ]

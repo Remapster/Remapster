@@ -1,0 +1,171 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "1e07a1de32482d3f996418ce15e7343e799e08a2",
+    "edges.geojson": "2175cac2de415311d59a2f096dc2c9a9a6b69039",
+    "features.geojson": "efff60d2c14cb14b3cf826b10bbeea5c0ee12720",
+    "frame.json": "ced812fbc923de8944e6a436eabdebf979517ab9",
+    "trim.json": "ce90a3cc68240a3b0efa78065df2d134dd9b25b6",
+    "walkable.geojson": "6b252dd34fbc9074fb1c1960ec0b4e84a4b9258b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "9971f6aa083baa3aeb11d5cc1961da7ac7fbfe69",
+    "edges.geojson": "2175cac2de415311d59a2f096dc2c9a9a6b69039",
+    "features.geojson": "efff60d2c14cb14b3cf826b10bbeea5c0ee12720",
+    "frame.json": "ced812fbc923de8944e6a436eabdebf979517ab9",
+    "trim.json": "ce90a3cc68240a3b0efa78065df2d134dd9b25b6",
+    "walkable.geojson": "6b252dd34fbc9074fb1c1960ec0b4e84a4b9258b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-stairs",
+   "text": "No stairs are drawn on purpose. All slopes (corner rooms, sunken rooms, two-level rooms, descent to the north tower) are smooth ramps without lines across the climb; seen in the texture and in 3D views of one of each kind.",
+   "applies_to": {
+    "box": [
+     410,
+     480,
+     1640,
+     1635
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "descent-side-rooms",
+   "text": "The game map draws four small square rooms beside the corridor of the north descent, two on each side. The texture and the walkable data have no floor there, only closed doors in the corridor walls. I drew nothing; please judge whether they should be left out.",
+   "applies_to": {
+    "box": [
+     994,
+     772,
+     1054,
+     824
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "small-arrows",
+   "text": "The four one-way arrows are 45 % of the stencil's size on purpose: the hall in front of each balcony is 19 px deep, and a full-size head would lie outside its far wall. Please compare the size with drop-1 to drop-6 on 35/2.",
+   "applies_to": {
+    "box": [
+     867,
+     931,
+     1181,
+     1309
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "central-machine-ring",
+   "text": "The ring of the machine in the middle hall is not drawn on its own: the end of the platform in wall-181 already runs round it, 1 px farther out. Only the legs are added.",
+   "applies_to": {
+    "box": [
+     1004,
+     1068,
+     1044,
+     1108
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "seats-and-pillars",
+   "text": "The low round seats in the four middle halls and the thin pillars in the sunken and two-level rooms are left out: the game map does not show them, and at 3 to 9 px they would only crowd the floor.",
+   "applies_to": {
+    "box": [
+     410,
+     480,
+     1640,
+     1635
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "1e07a1de32482d3f996418ce15e7343e799e08a2",
+    "edges.geojson": "2175cac2de415311d59a2f096dc2c9a9a6b69039",
+    "features.geojson": "efff60d2c14cb14b3cf826b10bbeea5c0ee12720",
+    "frame.json": "ced812fbc923de8944e6a436eabdebf979517ab9",
+    "trim.json": "ce90a3cc68240a3b0efa78065df2d134dd9b25b6",
+    "walkable.geojson": "6b252dd34fbc9074fb1c1960ec0b4e84a4b9258b"
+   },
+   "outputs": {
+    "decor.svg": "25eaad6441d0ec94a492ebf0328e229e252f8c78",
+    "labels.json": "df3bf0187b44df446a0861957dbb8ec1557d299e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "9971f6aa083baa3aeb11d5cc1961da7ac7fbfe69",
+    "edges.geojson": "2175cac2de415311d59a2f096dc2c9a9a6b69039",
+    "features.geojson": "efff60d2c14cb14b3cf826b10bbeea5c0ee12720",
+    "frame.json": "ced812fbc923de8944e6a436eabdebf979517ab9",
+    "trim.json": "ce90a3cc68240a3b0efa78065df2d134dd9b25b6",
+    "walkable.geojson": "6b252dd34fbc9074fb1c1960ec0b4e84a4b9258b"
+   },
+   "outputs": {
+    "decor.svg": "c4fd9a1475f3ce24731a5a7446b34057442813f4",
+    "labels.json": "df3bf0187b44df446a0861957dbb8ec1557d299e"
+   }
+  }
+ ]
+}

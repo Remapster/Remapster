@@ -1,0 +1,144 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "main",
+   "why": "the whole cave with its columns and gate halls",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      249,
+      309,
+      287,
+      318
+     ],
+     "h": [
+      16,
+      17.2
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      213,
+      253,
+      235,
+      259
+     ],
+     "h": [
+      0.5,
+      12
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      277,
+      237,
+      299,
+      243
+     ],
+     "h": [
+      0.5,
+      12
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "cave ceilings and tunnel roofs"
+    }
+   ]
+  },
+  {
+   "name": "lower",
+   "why": "the floor under the store decks and under the two rope bridges",
+   "target": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      249,
+      309,
+      287,
+      318
+     ],
+     "h": [
+      14,
+      17.2
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      213,
+      253,
+      235,
+      259
+     ],
+     "h": [
+      0.5,
+      12
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      277,
+      237,
+      299,
+      243
+     ],
+     "h": [
+      0.5,
+      12
+     ]
+    }
+   ],
+   "exclude": [],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "cave ceilings and tunnel roofs"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "ra_souko"
+     ],
+     "why": "the wooden store decks in the three south rooms, with walkable floor under them"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "psi_h_hasi01",
+      "psi_h_hasi02"
+     ],
+     "why": "the two rope bridges, with cave floor under them"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "ra_kaidan01",
+      "_ra_ami00"
+     ],
+     "why": "the stairs up to the store decks and the grilles in them, which hang over the store floor"
+    }
+   ]
+  }
+ ]
+}

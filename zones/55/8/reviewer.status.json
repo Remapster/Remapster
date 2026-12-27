@@ -1,0 +1,233 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "d2c14a810ff8eb007e8ceebd2f4ba281564bb70c",
+      "drawing.svg": "5aa5c18eecd62f367f31ba6dcbaf20a663543fe4",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "0a0539a3a3ec60cadb7e5d5580f8601a66f59c20"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "F-8/a4",
+       "severity": "high",
+       "category": "wrong",
+       "title": "wall-26 closes the plank way to the south-west"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "H-10/a2",
+       "severity": "low",
+       "category": "readability",
+       "title": "Darker strip across the shore where the context floor begins"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "H-10/b3",
+       "severity": "low",
+       "category": "missing",
+       "title": "The coast has no line for a short stretch where the shore's walls fade out"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "bd511cba5ecbce9081806c4339fc6332c25620f4",
+      "drawing.svg": "1d50043d22daadd25ba90afbbcefaea9b6452e12",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "98ffd731bd282a2e6bf5058e651baa5ec4cea5be"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "H-10/a2",
+       "severity": "low",
+       "category": "readability",
+       "title": "Darker strip across the shore where the context floor begins"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "H-10/b3",
+       "severity": "low",
+       "category": "missing",
+       "title": "The coast has no line for a short stretch where the shore's walls fade out"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "4aba38db70249fb9d992c300c4df4362d0e00bd1",
+      "frame.json": "18da909415eb6b09c1ef998eed1fd20717a6317a",
+      "walkable.geojson": "b40d1c01bcca4ffe615ce4cec1ebb0310c00566f"
+     },
+     "cartographer": {
+      "edges.geojson": "829fbe66fe2e9c38752fc81861e7a98c492fee54",
+      "features.geojson": "4aba38db70249fb9d992c300c4df4362d0e00bd1",
+      "frame.json": "18da909415eb6b09c1ef998eed1fd20717a6317a",
+      "trim.json": "1b1f6bf5d856520057341cce995b655d8c850582",
+      "walkable.geojson": "b40d1c01bcca4ffe615ce4cec1ebb0310c00566f"
+     },
+     "decorator": {
+      "drawing.svg": "1d50043d22daadd25ba90afbbcefaea9b6452e12",
+      "edges.geojson": "829fbe66fe2e9c38752fc81861e7a98c492fee54",
+      "features.geojson": "4aba38db70249fb9d992c300c4df4362d0e00bd1",
+      "frame.json": "18da909415eb6b09c1ef998eed1fd20717a6317a",
+      "trim.json": "1b1f6bf5d856520057341cce995b655d8c850582",
+      "walkable.geojson": "b40d1c01bcca4ffe615ce4cec1ebb0310c00566f"
+     }
+    }
+   }
+  },
+  {
+   "loop": 2,
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "why": "zone review r0",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "e93a03462e6032ca36cf53b0744e4709ef2caa49",
+      "drawing.svg": "ec65e42bd49e3e7723b17565a2551788beb83a4f",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "5b93e5eab25a341a4d361c262165a2db5c82f52f"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "H-10/b3",
+       "severity": "low",
+       "category": "missing",
+       "title": "The coast has no line for a short stretch where the shore's walls fade out"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "reviews": 1,
+   "zone": [
+    1,
+    0
+   ],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "4aba38db70249fb9d992c300c4df4362d0e00bd1",
+      "frame.json": "18da909415eb6b09c1ef998eed1fd20717a6317a",
+      "walkable.geojson": "b40d1c01bcca4ffe615ce4cec1ebb0310c00566f"
+     },
+     "cartographer": {
+      "edges.geojson": "829fbe66fe2e9c38752fc81861e7a98c492fee54",
+      "features.geojson": "4aba38db70249fb9d992c300c4df4362d0e00bd1",
+      "frame.json": "18da909415eb6b09c1ef998eed1fd20717a6317a",
+      "trim.json": "1b1f6bf5d856520057341cce995b655d8c850582",
+      "walkable.geojson": "b40d1c01bcca4ffe615ce4cec1ebb0310c00566f"
+     },
+     "decorator": {
+      "drawing.svg": "ec65e42bd49e3e7723b17565a2551788beb83a4f",
+      "edges.geojson": "829fbe66fe2e9c38752fc81861e7a98c492fee54",
+      "features.geojson": "4aba38db70249fb9d992c300c4df4362d0e00bd1",
+      "frame.json": "18da909415eb6b09c1ef998eed1fd20717a6317a",
+      "trim.json": "1b1f6bf5d856520057341cce995b655d8c850582",
+      "walkable.geojson": "b40d1c01bcca4ffe615ce4cec1ebb0310c00566f"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 high, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
+  }
+ ]
+}

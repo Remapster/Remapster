@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e4cb94476abd4cd17829765b4099a692e05b13da",
+    "edges.geojson": "019ad40d27175bba495f4aeb9b5e4af6468b7410",
+    "features.geojson": "1b0d2e29407c4abb528aa0d5ce69fe1c41a468a1",
+    "frame.json": "f05cec52c3df249dcd314a2b8ab96ed77e3bdc06",
+    "trim.json": "9d8e1fe5538f79fd121d4f6bfcf9b3169fb69ff5",
+    "walkable.geojson": "9e7968328010ef5fb92f577a70f18e74ec4819bf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "text": "labels.json is empty on purpose. The game map prints no name on this map but its title, the brief has no exits, and passages to map 2 get no label (E-04).",
+   "applies_to": {
+    "box": [
+     780,
+     700,
+     1268,
+     1332
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-columns-drawn",
+   "text": "Six small round columns are drawn in the north hall, though the game map does not show them. They stand floor to ceiling and people walk round them. Position and size are those of the texture map.",
+   "applies_to": {
+    "box": [
+     976,
+     732,
+     1072,
+     796
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-sill-steps",
+   "text": "Left out: two shallow steps, half a yalm down in all, where each way enters the north hall. They are the inner rim of the hall floor and end at no wall, so lines there would float.",
+   "applies_to": {
+    "box": [
+     956,
+     780,
+     1092,
+     816
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stored-goods",
+   "text": "Left out: chests, crates and jars in the middle of the two hidden rooms, and the wall niches with shelves in the south rooms. The game map does not show them, and they are only a few px wide.",
+   "applies_to": {
+    "box": [
+     804,
+     1124,
+     1244,
+     1332
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "e4cb94476abd4cd17829765b4099a692e05b13da",
+    "edges.geojson": "019ad40d27175bba495f4aeb9b5e4af6468b7410",
+    "features.geojson": "1b0d2e29407c4abb528aa0d5ce69fe1c41a468a1",
+    "frame.json": "f05cec52c3df249dcd314a2b8ab96ed77e3bdc06",
+    "trim.json": "9d8e1fe5538f79fd121d4f6bfcf9b3169fb69ff5",
+    "walkable.geojson": "9e7968328010ef5fb92f577a70f18e74ec4819bf"
+   },
+   "outputs": {
+    "decor.svg": "788890d7752c93235f927b3ad5f52abdaded56a5",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "caves",
+   "why": "the whole dungeon: caves and tunnels, no floor over other floor",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      0,
+      0,
+      512,
+      295.9
+     ],
+     "why": "cave ceilings over the floor; in four boxes that leave out the south-east cave, whose floor the data counts as unreached"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      0,
+      295.9,
+      297.5,
+      512
+     ],
+     "why": "cave ceilings over the floor; in four boxes that leave out the south-east cave, whose floor the data counts as unreached"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      297.5,
+      325,
+      314,
+      512
+     ],
+     "why": "cave ceilings over the floor; in four boxes that leave out the south-east cave, whose floor the data counts as unreached"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      314,
+      335,
+      512,
+      512
+     ],
+     "why": "cave ceilings over the floor; in four boxes that leave out the south-east cave, whose floor the data counts as unreached"
+    },
+    {
+     "op": "cut",
+     "h": -26.5,
+     "box": [
+      297.5,
+      295.9,
+      360,
+      335
+     ],
+     "why": "ceiling of the south-east cave, reached by the ivy at (303, 296)"
+    }
+   ]
+  }
+ ]
+}

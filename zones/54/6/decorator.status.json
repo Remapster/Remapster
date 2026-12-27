@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "dd6d919f4a22fbec909cd3a0a50b314ea926fcd5",
+    "edges.geojson": "1643ebb446e11b634504fbb8c4a5666c044acc3c",
+    "features.geojson": "891d9be5b7a91f172677c5351b1381577e89949b",
+    "frame.json": "b5f18ed213ae53e33ee6b40150aefc951873100c",
+    "trim.json": "2bb5db23d086eb5864873434f55815b44e471031",
+    "walkable.geojson": "488ff054c050956cbdd654a779b03d2ad452831b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "text": "The game map prints only the zone's title here: no place names, no landmarks, no water. The exits file is empty too, and z1i7 lies off this map. So labels.json is empty on purpose.",
+   "applies_to": {
+    "box": [
+     832,
+     790,
+     1204,
+     1192
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "boulders-drawn",
+   "text": "The four boulders about 5 yalms high are drawn as small plain shapes in their true size and place, though the game map leaves them out: people walk round them. The rock stencil is about three times as wide as they are and is not used. The five smaller rocks are left out.",
+   "applies_to": {
+    "box": [
+     984,
+     976,
+     1072,
+     1072
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-arrow-northeast",
+   "text": "The ledge drops from about 15 to about 9 yalms and a ramp goes round it. It has no one-way arrow (E-09): the stencil is about 97 px long, the cave about 50 px wide, so its ends would lie over the walls. That people can drop here is not confirmed either.",
+   "applies_to": {
+    "box": [
+     1088,
+     960,
+     1148,
+     1020
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-arrow-southwest",
+   "text": "As no-arrow-northeast, for the ledge south of the rock in this cave.",
+   "applies_to": {
+    "box": [
+     836,
+     1092,
+     900,
+     1156
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "dd6d919f4a22fbec909cd3a0a50b314ea926fcd5",
+    "edges.geojson": "1643ebb446e11b634504fbb8c4a5666c044acc3c",
+    "features.geojson": "891d9be5b7a91f172677c5351b1381577e89949b",
+    "frame.json": "b5f18ed213ae53e33ee6b40150aefc951873100c",
+    "trim.json": "2bb5db23d086eb5864873434f55815b44e471031",
+    "walkable.geojson": "488ff054c050956cbdd654a779b03d2ad452831b"
+   },
+   "outputs": {
+    "decor.svg": "21fab0fc89c530dd179573190b015ee8c7cac158",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

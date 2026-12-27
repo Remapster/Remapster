@@ -1,0 +1,391 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "ca2246eb75a586ea8481b950d0fd898b8ecfd8df",
+    "features.geojson": "36f4789b03170c7c76a722b9df1c1ce19f88c9ec",
+    "frame.json": "348410d928b99b85ccf15c8d3fe7d01aad3fc5e7",
+    "trim.json": "5bda70e32b10434ec4e22503d069e4008c163ec0",
+    "walkable.geojson": "f2b8c72e27a2864ff040f167bff1fe6a4d38b849"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "ca2246eb75a586ea8481b950d0fd898b8ecfd8df",
+    "features.geojson": "36f4789b03170c7c76a722b9df1c1ce19f88c9ec",
+    "frame.json": "348410d928b99b85ccf15c8d3fe7d01aad3fc5e7",
+    "trim.json": "5bda70e32b10434ec4e22503d069e4008c163ec0",
+    "walkable.geojson": "f2b8c72e27a2864ff040f167bff1fe6a4d38b849"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "ca2246eb75a586ea8481b950d0fd898b8ecfd8df",
+    "features.geojson": "36f4789b03170c7c76a722b9df1c1ce19f88c9ec",
+    "frame.json": "348410d928b99b85ccf15c8d3fe7d01aad3fc5e7",
+    "trim.json": "5bda70e32b10434ec4e22503d069e4008c163ec0",
+    "walkable.geojson": "f2b8c72e27a2864ff040f167bff1fe6a4d38b849"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "spurs",
+   "text": "Three rock spurs run from the cliff into the water and block the shore: at 1110-1150, 575-628; 1036-1090, 780-826; and 1232-1278, 1280-1334. The walkable data counts their tops, at 15 yalms and more, as floor. They are solid rock, so no floor is drawn on them, only the coast round them.",
+   "applies_to": {
+    "box": [
+     1104,
+     575,
+     1152,
+     628
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-reef",
+   "text": "The reef in the north has no way in: the spur and the bare cliff at 1120, 675 close it off. Its lines are pale on purpose (F-03). The game map draws the eastern part, x 1100 to 1147, as plain floor.",
+   "applies_to": {
+    "box": [
+     1020,
+     510,
+     1125,
+     630
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-reef-east",
+   "text": "The eastern part of the reef without a way in, between the spur and the bare cliff. See north-reef.",
+   "applies_to": {
+    "box": [
+     1098,
+     610,
+     1150,
+     666
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pool-island",
+   "text": "An island in the southwest pool. The data has floor on it, the game map shows only water. No plank leads there, so its lines are pale on purpose.",
+   "applies_to": {
+    "box": [
+     836,
+     1222,
+     892,
+     1276
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wrecks",
+   "text": "Three wrecks are walked over: laid floor with straight hulls, open only where planks lead on. The lines on each are the edges of the raised decks, at the stern and at the bow, open at the stairs and planks. There are steps between the decks. The planks are floor without lines of their own on land; tell them apart with thin lines if it helps.",
+   "applies_to": {
+    "box": [
+     884,
+     957,
+     938,
+     1062
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "arch-legs",
+   "text": "Closed outlines at the water's edge are solid rock: the four arch legs (1016,832; 829,1342; 1214,1248; 1071,1060), the pinnacle at 955,990 and three columns that reach the roof (1153,1175; 701,918; 689,884). The small ones in the caves at 931,804, 735,1375 and 865,1440 are rock too. They are no pits.",
+   "applies_to": {
+    "box": [
+     998,
+     816,
+     1034,
+     848
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "water-rocks",
+   "text": "Rocks in the water that nobody walks to are not drawn: tall pillars at 1097,1057; 1113,1040; 1101,862; 867,1330; 897,1085, a low rock at 845,1314, and islets of about 12 px at 1279,611; 1283,642; 1316,763; 1239,1026; 1223,1056; 1211,1000; 1149,1020; 1206,1112; 996,1143. The first ones may help as landmarks. Floating planks are left out too.",
+   "applies_to": {
+    "box": [
+     1084,
+     1026,
+     1128,
+     1076
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ridge-tunnel",
+   "text": "A way under the ridge that the game map does not show: a covered way with dashed sides.",
+   "applies_to": {
+    "box": [
+     1118,
+     944,
+     1136,
+     976
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "caves-not-on-game-map",
+   "text": "The shrine chamber (916-1000, 595-680), the cave and tunnel east of it and the cave at 936,860 are not on the game map. The data has walked floor there, so they are drawn. The room 574 is only the doorway at 1014,672 between two caves, walked through: it is drawn as floor with walls, not as a room.",
+   "applies_to": {
+    "box": [
+     912,
+     590,
+     1084,
+     722
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "southeast-reef",
+   "text": "The reef in the southeast is plain land on the game map. The data has floor there, but nobody gets to it: the rock spur at 1240-1270, 1285-1325 closes it off here, and a rock on map 54/10 closes the other end. Its lines are pale on purpose, as on 54/10 (F008). The way north to 54/10 stays open.",
+   "applies_to": {
+    "box": [
+     1222,
+     1214,
+     1402,
+     1402
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ledges",
+   "text": "The lines inside the floor stand where the ground falls too steeply to walk: round the four cave platforms at about 15.7 yalms, at the knolls by the wrecks, and beside the rock in four round caves, where the way winds up round it. The low mounds of about 3 yalms on the reef have no line; the game map has none.",
+   "applies_to": {
+    "box": [
+     700,
+     905,
+     770,
+     950
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-coast",
+   "text": "The coast lines east of x 1390, and from there down to the way at 1320,1155, are land of map 54/10. They were read by eye from pictures of the whole zone, so that the sea has the edge the game map gives it. No floor of this map lies behind them.",
+   "applies_to": {
+    "box": [
+     1384,
+     420,
+     1610,
+     1160
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ways-to-54-10",
+   "text": "The points 1264,1113; 1273,1118; 1272,1147 and 1290,1216, where svgq reach finds no floor, lie on floating wood or sea bed beside the two drawn ways to 54/10.",
+   "applies_to": {
+    "box": [
+     1258,
+     1108,
+     1322,
+     1220
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-marker",
+   "text": "The way past the exit to Caedarva Mire ends at x 728 on purpose (F001). The marker zone_5 at 723,736 lies just past its end and needs no floor.",
+   "applies_to": {
+    "box": [
+     714,
+     726,
+     764,
+     748
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ways-54-10-inland",
+   "text": "The two ways to 54/10 fade out inland, a little further than their planks and rocks lead, so that the shore meets them where their sides are still solid (F007). The land between them is floor of map 54/10 and stays paper.",
+   "applies_to": {
+    "box": [
+     1288,
+     1146,
+     1352,
+     1218
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "ca2246eb75a586ea8481b950d0fd898b8ecfd8df",
+    "features.geojson": "36f4789b03170c7c76a722b9df1c1ce19f88c9ec",
+    "frame.json": "348410d928b99b85ccf15c8d3fe7d01aad3fc5e7",
+    "trim.json": "5bda70e32b10434ec4e22503d069e4008c163ec0",
+    "walkable.geojson": "f2b8c72e27a2864ff040f167bff1fe6a4d38b849"
+   },
+   "outputs": {
+    "drawing.svg": "2eaf1e0242e1d5ab6a5a7d0ca9057a0c920d22c7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "ca2246eb75a586ea8481b950d0fd898b8ecfd8df",
+    "features.geojson": "36f4789b03170c7c76a722b9df1c1ce19f88c9ec",
+    "frame.json": "348410d928b99b85ccf15c8d3fe7d01aad3fc5e7",
+    "trim.json": "5bda70e32b10434ec4e22503d069e4008c163ec0",
+    "walkable.geojson": "f2b8c72e27a2864ff040f167bff1fe6a4d38b849"
+   },
+   "outputs": {
+    "drawing.svg": "22471673bf778afe6ee3be1d70281daecee69fb3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "ca2246eb75a586ea8481b950d0fd898b8ecfd8df",
+    "features.geojson": "36f4789b03170c7c76a722b9df1c1ce19f88c9ec",
+    "frame.json": "348410d928b99b85ccf15c8d3fe7d01aad3fc5e7",
+    "trim.json": "5bda70e32b10434ec4e22503d069e4008c163ec0",
+    "walkable.geojson": "f2b8c72e27a2864ff040f167bff1fe6a4d38b849"
+   },
+   "outputs": {
+    "drawing.svg": "8129279e1345a5251c74a64b81243cd874753b57"
+   }
+  }
+ ]
+}

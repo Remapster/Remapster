@@ -1,0 +1,180 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "e9760217eef8e381f35791da9e8f1d1ac94de459",
+      "drawing.svg": "02829e69933671f2b631c047d0cf5716201d8eff",
+      "labels.json": "efb141e941aa99676e1303d1e4fafbe212d6e769",
+      "map.svg": "42a78b93c7a47fbe840d90a767241ffafc15a7bb"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "F-10/c1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The floor of the niche changes 9 px too far south"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "C-13/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "A faint darker band crosses the way at the west exit"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "085e9da8968f75d0962e326e3a8fcc429d95e816",
+      "frame.json": "5582ce2eef48cb2847d139f88e453062617821c0",
+      "walkable.geojson": "672890b8ecd9d6cbc069b4afe5b2e80bd1c2da31"
+     },
+     "cartographer": {
+      "edges.geojson": "b7f190796b55000cc190bd9abd80dc0ab6faaf1d",
+      "features.geojson": "085e9da8968f75d0962e326e3a8fcc429d95e816",
+      "frame.json": "5582ce2eef48cb2847d139f88e453062617821c0",
+      "trim.json": "5a909047e6bd49f98b8bb88257cf93d21ce7cb04",
+      "walkable.geojson": "672890b8ecd9d6cbc069b4afe5b2e80bd1c2da31"
+     },
+     "decorator": {
+      "drawing.svg": "02829e69933671f2b631c047d0cf5716201d8eff",
+      "edges.geojson": "b7f190796b55000cc190bd9abd80dc0ab6faaf1d",
+      "features.geojson": "085e9da8968f75d0962e326e3a8fcc429d95e816",
+      "frame.json": "5582ce2eef48cb2847d139f88e453062617821c0",
+      "trim.json": "5a909047e6bd49f98b8bb88257cf93d21ce7cb04",
+      "walkable.geojson": "672890b8ecd9d6cbc069b4afe5b2e80bd1c2da31"
+     }
+    }
+   }
+  },
+  {
+   "loop": 2,
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "why": "zone review r0",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "e9760217eef8e381f35791da9e8f1d1ac94de459",
+      "drawing.svg": "e92e96c86dbda6b855aa812d37cb498fbd4d23da",
+      "labels.json": "efb141e941aa99676e1303d1e4fafbe212d6e769",
+      "map.svg": "9cb4855ef639073a743ec5699754de1867107488"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "C-13/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "A faint darker band crosses the way at the west exit"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "reviews": 1,
+   "zone": [
+    1,
+    0
+   ],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "085e9da8968f75d0962e326e3a8fcc429d95e816",
+      "frame.json": "5582ce2eef48cb2847d139f88e453062617821c0",
+      "walkable.geojson": "672890b8ecd9d6cbc069b4afe5b2e80bd1c2da31"
+     },
+     "cartographer": {
+      "edges.geojson": "b7f190796b55000cc190bd9abd80dc0ab6faaf1d",
+      "features.geojson": "085e9da8968f75d0962e326e3a8fcc429d95e816",
+      "frame.json": "5582ce2eef48cb2847d139f88e453062617821c0",
+      "trim.json": "5a909047e6bd49f98b8bb88257cf93d21ce7cb04",
+      "walkable.geojson": "672890b8ecd9d6cbc069b4afe5b2e80bd1c2da31"
+     },
+     "decorator": {
+      "drawing.svg": "e92e96c86dbda6b855aa812d37cb498fbd4d23da",
+      "edges.geojson": "b7f190796b55000cc190bd9abd80dc0ab6faaf1d",
+      "features.geojson": "085e9da8968f75d0962e326e3a8fcc429d95e816",
+      "frame.json": "5582ce2eef48cb2847d139f88e453062617821c0",
+      "trim.json": "5a909047e6bd49f98b8bb88257cf93d21ce7cb04",
+      "walkable.geojson": "672890b8ecd9d6cbc069b4afe5b2e80bd1c2da31"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
+  }
+ ]
+}

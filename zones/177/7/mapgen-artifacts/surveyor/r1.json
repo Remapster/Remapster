@@ -1,0 +1,47 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "palace",
+   "why": "the ring of corridors, its corner chambers and cells, the middle chamber and the ramp north: one floor, nothing walkable over it",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings and upper walls over the corridors, chambers and ramp"
+    },
+    {
+     "op": "cut",
+     "h": -14,
+     "box": [
+      206,
+      208.2,
+      306,
+      303
+     ],
+     "why": "the flat part of the map, all of it at -16: ribs, wall mouldings and gate tops 2.6 to 5 yalms over the floor lean over its edges"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      206,
+      208.5,
+      306,
+      303
+     ],
+     "h": [
+      -13.9,
+      -5
+     ],
+     "why": "tops of gates, wall mouldings and shelves over the flat part, 2.6 yalms and more over the floor of -16, nobody gets up there"
+    }
+   ]
+  }
+ ]
+}

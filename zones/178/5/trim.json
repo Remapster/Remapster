@@ -1,0 +1,36 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the two halls, their side chambers and corridors: one storey of floor",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the ceilings of halls, chambers and corridors and the gate arches, about 5 to 16 yalms over the floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      165,
+      190,
+      347,
+      354
+     ],
+     "h": [
+      104.25,
+      109
+     ],
+     "why": "tops of rock knobs on the walls, of the four gate arches and of the arms of the warp devices, 4 to 8 yalms over the floor; the highest floor people walk on, the warp platforms, is at 101.5"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,130 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "f5faa5848554e8d447744419ca7cb07f9ed4f21f",
+    "edges.geojson": "5aba0932e0c3a8ef7023462863c82a385945cce2",
+    "features.geojson": "33028337c178fc11d781d86bc270bdf4a028b6d6",
+    "frame.json": "d1f9bd10fa6200919b02d8a337392ecb286b41cc",
+    "trim.json": "36364a8bce02d46e25f36fd4f608aa9b0e5d317e",
+    "walkable.geojson": "b7eb1a03b1d5f36fd7dfadbc082054355b25937f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "faaf77916dffea67923657ab72a2756b82e3d845",
+    "edges.geojson": "5aba0932e0c3a8ef7023462863c82a385945cce2",
+    "features.geojson": "33028337c178fc11d781d86bc270bdf4a028b6d6",
+    "frame.json": "d1f9bd10fa6200919b02d8a337392ecb286b41cc",
+    "trim.json": "36364a8bce02d46e25f36fd4f608aa9b0e5d317e",
+    "walkable.geojson": "b7eb1a03b1d5f36fd7dfadbc082054355b25937f"
+   }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "d1f59ccd4f5e4afe29b46a64f470ae03aa40c503",
+    "edges.geojson": "5aba0932e0c3a8ef7023462863c82a385945cce2",
+    "features.geojson": "33028337c178fc11d781d86bc270bdf4a028b6d6",
+    "frame.json": "d1f9bd10fa6200919b02d8a337392ecb286b41cc",
+    "trim.json": "36364a8bce02d46e25f36fd4f608aa9b0e5d317e",
+    "walkable.geojson": "b7eb1a03b1d5f36fd7dfadbc082054355b25937f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hall-pillars-left-out",
+   "text": "Known difference from the 3D shapes: the rock pillars in the three round halls (centres (960,960); (1126,896), (1178,896), (1152,883); (1280,1152), (1299,1134), (1299,1170)) are left out. The game map draws none of them (M-03), and the walkable floor in the data runs on through them.",
+   "applies_to": {
+    "box": [
+     904,
+     840,
+     1336,
+     1208
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints no name but the title, the brief lists no exits, and nothing on a map says where a passage leads (E-04).",
+   "applies_to": {
+    "box": [
+     856,
+     728,
+     1352,
+     1224
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "f5faa5848554e8d447744419ca7cb07f9ed4f21f",
+    "edges.geojson": "5aba0932e0c3a8ef7023462863c82a385945cce2",
+    "features.geojson": "33028337c178fc11d781d86bc270bdf4a028b6d6",
+    "frame.json": "d1f9bd10fa6200919b02d8a337392ecb286b41cc",
+    "trim.json": "36364a8bce02d46e25f36fd4f608aa9b0e5d317e",
+    "walkable.geojson": "b7eb1a03b1d5f36fd7dfadbc082054355b25937f"
+   },
+   "outputs": {
+    "decor.svg": "1519243953905d57ac4540dd95e793ea0a55cd1b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "d1f59ccd4f5e4afe29b46a64f470ae03aa40c503",
+    "edges.geojson": "5aba0932e0c3a8ef7023462863c82a385945cce2",
+    "features.geojson": "33028337c178fc11d781d86bc270bdf4a028b6d6",
+    "frame.json": "d1f9bd10fa6200919b02d8a337392ecb286b41cc",
+    "trim.json": "36364a8bce02d46e25f36fd4f608aa9b0e5d317e",
+    "walkable.geojson": "b7eb1a03b1d5f36fd7dfadbc082054355b25937f"
+   },
+   "outputs": {
+    "decor.svg": "3d7cf85fab72bce6f812fb1af4d71e1941238470",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

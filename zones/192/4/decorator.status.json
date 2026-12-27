@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "7f95dd8c0bd10d1a663d413c2d878565c37275fa",
+    "edges.geojson": "b4b36aa7ea225794e29c19e7172292357d874aa1",
+    "features.geojson": "db96136f48b94742b1bc8c490a525bec11bdc5a4",
+    "frame.json": "d24d69decb1377ae10af963d932f3924ccec7579",
+    "trim.json": "fad5523ae943badb5d742efc50ed8f62eb0e83e8",
+    "walkable.geojson": "aa315c12888f9e0b909f2acba754322c1feb24bb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "7f95dd8c0bd10d1a663d413c2d878565c37275fa",
+    "edges.geojson": "b4b36aa7ea225794e29c19e7172292357d874aa1",
+    "features.geojson": "db96136f48b94742b1bc8c490a525bec11bdc5a4",
+    "frame.json": "d24d69decb1377ae10af963d932f3924ccec7579",
+    "trim.json": "fad5523ae943badb5d742efc50ed8f62eb0e83e8",
+    "walkable.geojson": "aa315c12888f9e0b909f2acba754322c1feb24bb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "way-down-is-stairs",
+   "text": "The way down to Toraimarai Canal is stairs, not ramps: 3D views and heights show steps of about 0.25 yalm in all its sloping parts. Treads are drawn 5 px apart, fewer than the real ones (F-08). The parts between are level and stay plain. The gap at the landing (y 634 to 656) is wider than the true landing (about 637 to 646): with a smaller one compose adds a tread on the level part. The last flight has only its first three treads, as the way fades out there.",
+   "applies_to": {
+    "box": [
+     984,
+     600,
+     1092,
+     784
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-label-at-way-end",
+   "text": "The arrow and name of exit z5cc start at the open end of the drawn way at (1088, 608), pointing east, not at the zone line at (1056, 688), because the drawn floor goes on past the line and turns there (E-05).",
+   "applies_to": {
+    "box": [
+     1050,
+     580,
+     1480,
+     640
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "7f95dd8c0bd10d1a663d413c2d878565c37275fa",
+    "edges.geojson": "b4b36aa7ea225794e29c19e7172292357d874aa1",
+    "features.geojson": "db96136f48b94742b1bc8c490a525bec11bdc5a4",
+    "frame.json": "d24d69decb1377ae10af963d932f3924ccec7579",
+    "trim.json": "fad5523ae943badb5d742efc50ed8f62eb0e83e8",
+    "walkable.geojson": "aa315c12888f9e0b909f2acba754322c1feb24bb"
+   },
+   "outputs": {
+    "decor.svg": "b4486b5e139d559516b468ef2ef0b60ab842d8f0",
+    "labels.json": "dd312fe355dd6a0e924f509466602b6f266f6d66"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "7f95dd8c0bd10d1a663d413c2d878565c37275fa",
+    "edges.geojson": "b4b36aa7ea225794e29c19e7172292357d874aa1",
+    "features.geojson": "db96136f48b94742b1bc8c490a525bec11bdc5a4",
+    "frame.json": "d24d69decb1377ae10af963d932f3924ccec7579",
+    "trim.json": "fad5523ae943badb5d742efc50ed8f62eb0e83e8",
+    "walkable.geojson": "aa315c12888f9e0b909f2acba754322c1feb24bb"
+   },
+   "outputs": {
+    "decor.svg": "b4486b5e139d559516b468ef2ef0b60ab842d8f0",
+    "labels.json": "c6bafe466be2b2dce341814cd580c1e904f8d954"
+   }
+  }
+ ]
+}

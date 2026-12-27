@@ -1,0 +1,101 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "b4a3ac79e4dace067fb5886b4f59e1c0e1c644bf",
+    "edges.geojson": "e8f933358a5a384d789814cfcd9007693531e813",
+    "features.geojson": "b7f911550d50c490040797b0e3beb0f71377cf9f",
+    "frame.json": "ef94572004c184ee24b5f3ff33ecd1c900f357d5",
+    "trim.json": "2477b35bbfdf53f6789dc574fce58a5d5f15f666",
+    "walkable.geojson": "e6581ca4c96ec0d355badb5f79c5436003f64ccf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "sea-edge",
+   "meant": true,
+   "text": "The data has no coast north of the north-west headland (y 864) or east of the south-west one (x 992). The sea shape ends there without a line, so compose fades it out; the water is therefore paler at the outer side of both headlands than in the bay.",
+   "applies_to": {
+    "box": [
+     840,
+     560,
+     1000,
+     1500
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rocks-not-drawn",
+   "text": "Two groups of rocks stand in the bay in the data, about (840, 900) and (890, 1090). The game map draws none, so they are left out, with the ship, masts, planks and crates.",
+   "applies_to": {
+    "box": [
+     820,
+     872,
+     930,
+     1120
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-stairs",
+   "text": "No stairs are drawn: the lines across the jetty in the texture are planks on a slight slope, and the shore and tunnels are natural slopes.",
+   "applies_to": {
+    "box": [
+     958,
+     995,
+     1000,
+     1028
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "b4a3ac79e4dace067fb5886b4f59e1c0e1c644bf",
+    "edges.geojson": "e8f933358a5a384d789814cfcd9007693531e813",
+    "features.geojson": "b7f911550d50c490040797b0e3beb0f71377cf9f",
+    "frame.json": "ef94572004c184ee24b5f3ff33ecd1c900f357d5",
+    "trim.json": "2477b35bbfdf53f6789dc574fce58a5d5f15f666",
+    "walkable.geojson": "e6581ca4c96ec0d355badb5f79c5436003f64ccf"
+   },
+   "outputs": {
+    "decor.svg": "410ebf7228e5e16cbce9db0af6d704cda9793f2c",
+    "labels.json": "ed9f4af0b7d655cb2a4432197f122f9e2bc8510d"
+   }
+  }
+ ]
+}

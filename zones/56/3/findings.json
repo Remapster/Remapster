@@ -1,0 +1,469 @@
+{
+ "format": "remapster-findings/2",
+ "map": "56/3",
+ "next_id": 8,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T14:56Z",
+   "reviewed": {
+    "decor.svg": "553c3ea109a7bda06fb6d38ca0d39670539aedfa",
+    "drawing.svg": "278d54f513b0bcd92bc35212b45a93e435e88e63",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "103d5291c7694ac73935319def9640b4b6e5b645"
+   },
+   "coverage": {
+    "G-6": "the way north to 56/1 is open at door _1k3 and runs on dashed and fading; clean",
+    "F-7": "round chamber with its rock and cliff line parting low from high floor, as the heights show; way to 56/2 open at _1k7",
+    "G-7": "north room and the east round chamber follow the data; the rock and its cliff join the wall",
+    "J-6": "passage west to 56/1 open and fading; the short dead end at b4 is in the data and on the game map",
+    "K-6": "passage east to 56/4 open at _1k5 and fading; walls meet",
+    "J-7": "corridor and north-east room follow the data; the east hall wall runs smoothly. The north terrace's missing arrow is right: 96 px of arrow fit neither between ledge and hall wall nor past the standing rock",
+    "K-7": "corner of the north-east room, clean",
+    "F-8": "hall's west wall, pit and standing rock drawn; passage to 56/2 dashed and fading",
+    "G-8": "both terraces, bridge and small pits are there and the ways over and under the bridge are open",
+    "H-7": "column junction with passage east to 56/1, round chamber with rock and cliff, way into the east hall open",
+    "I-7": "chamber, junction and north terrace as in the heights; standing rock wall-22 leaves room to walk round; the terrace has no arrow, looked at with J-7",
+    "H-8": "east wall of the west hall and west wall of the east hall follow the data; middle room open on both sides",
+    "I-8": "south terrace, bridge end and passage south to 56/4 open",
+    "J-8": "south-east curve of the east hall, clean",
+    "E-9": "passage west to 56/2 open and fading",
+    "F-9": "corridor and west room follow the data; walls meet",
+    "G-9": "junction with its three columns, gate _jk0 and door _1k9 open; corridor clean",
+    "H-9": "round chamber with rock and cliff, two junctions, all ways open",
+    "G-10": "passage west to 56/5 open and fading",
+    "H-10": "two store rooms with decks and stairs, passage at the west open; the flights lie on natural ground colour though they are planks",
+    "I-9": "junction, gate _1kf and passage east to 56/4 open and fading; clean",
+    "I-10": "third store room; the west deck has no steps, so nobody gets up, yet its line is at full strength"
+   },
+   "summary": "The map shows every way of the game map with true shapes: all passages are open, both halls have their terraces, bridges and pits, and no wall closes a way. Only three blemishes are left: the terraces and the hall floor below them have nearly the same tone, the flights of the store decks have the colour of natural ground, and one deck nobody can reach is drawn at full strength."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T15:12Z",
+   "reviewed": {
+    "decor.svg": "6eed016afe7c5ba22661407cef19d214ebea4754",
+    "drawing.svg": "982389af77436852eef567741d86a15887e0bf59",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "a2dd6519d33277ad9596937e3a9c4ea76f84ef92"
+   },
+   "coverage": {
+    "G-6": "passage north to 56/1 open and fading, as before",
+    "F-7": "low corridor now a shade darker than the chamber's high end; the step across the ramp is faint and fits H-02",
+    "G-7": "same soft step in the round chamber; north room unchanged",
+    "J-6": "unchanged, passage west open",
+    "K-6": "unchanged, passage east open",
+    "J-7": "hall floor a step darker, the basin has pond water up to its line; a thin lighter sliver along the wall at b4 is hardly visible",
+    "K-7": "unchanged, clean",
+    "F-8": "hall floor a step darker, basin filled with pond water right up to its line",
+    "G-8": "terraces read lighter than the hall; water in the two large and two small basins; bridge and both ways open",
+    "H-7": "passage east open, chamber unchanged, basin edge filled with water",
+    "I-7": "doorway _1ky has its two short walls; the new arrow leads from the north terrace down to the hall between wall corner and rock",
+    "H-8": "water in both basins that reach in; hall floor a step darker, middle room unchanged",
+    "I-8": "south terrace lighter than the hall, small basin with water, passage south open",
+    "J-8": "basin has water up to its line; hall floor a step darker, two faint lighter slivers along the outer wall, too weak to disturb",
+    "E-9": "unchanged, passage west open and fading",
+    "F-9": "unchanged, corridor and room clean",
+    "G-9": "doorway _jk0 has two short walls that join the tunnel walls; junction and corridor clean",
+    "H-9": "faint tone step in the round chamber on its ramp, junctions unchanged",
+    "G-10": "unchanged, passage west open",
+    "H-10": "the three flights now have the deck's laid floor to their foot, stair lines on them",
+    "I-9": "unchanged, junction and passage east clean",
+    "I-10": "the deck without steps has a pale line, its room wall stays full; the east flight has laid floor"
+   },
+   "summary": "All seven open findings are put right. The hall floors are now a step darker than the terraces, all eight basins hold water, the two inner doors are drawn as doorways, and the north terrace of the east hall has its arrow. Every passage is open, no wall closes a way, and nothing new is wrong."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "G-8/b2",
+   "box": [
+    832,
+    964,
+    962,
+    1092
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The terraces and the hall floor below have nearly the same tone",
+   "text": "The terraces lie at about 14 to 16 yalm, the hall floor beside them at about 3 to 9, but both have nearly the same tone (H-01, H-02). Only the ledge and its shadow tell the upper way from the lower one. The tone runs from -44.67 to 75.33 yalm with the main floor at 15.33, so the 11 yalm between them hardly show. Right looks like this: the hall floor is visibly a step darker than the terraces and still lighter than the pits. Try a higher lowest point with ./mg tone 56/3 --lowest, look at both halls, and keep the main floor. Also in: F-8, H-8, I-7, I-8, J-7, J-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Both hall floors are now one step darker than the terraces. Set: lowest -11.67, main floor 18.33, highest 108.33. The main floor's number did change: with --lowest alone (-14.67, main floor 15.33) the step's edge lay at about 7.8 yalm and left ragged patches along the outer walls. Now it lies at about 10.8, on the terrace cliffs, and the floor at 15.33 keeps the plain colour. The highest had to go up because the scale needs 120 yalm. In the round chambers the step's edge crosses the ramp, and a small lighter patch is left at the wall near (995,985) and (803,1062), where the ground rises.",
+     "changed": [
+      "floor-1"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Seen on the whole map and close up: both hall floors are a visible step darker than the terraces, and the step lies on the cliffs. The small lighter patches at the outer walls are too faint to disturb."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "H-10/b1",
+   "box": [
+    1001,
+    1240,
+    1012,
+    1248
+   ],
+   "ids": [
+    "floor-4",
+    "floor-5",
+    "floor-6",
+    "floor-8"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The flights up to the store decks have the colour of natural ground",
+   "text": "The texture shows wooden planks on the four flights, as on the decks, but floor-4, floor-5, floor-6 and floor-8 stop at the top step, so the flights lie on natural ground colour and a tone edge runs across the top of each (F-01: laid floor has its own colour). Right looks like this: each of these four floors goes on over its flight to the foot of the steps, at x 1002, 1047, 1066 and 1130, between y 1240 and 1248. The stair lines stay as they are. Also in: I-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The four floors go on over their flights to the foot of the steps, at x 1002, 1047, 1066 and 1130. The rails stay as they were.",
+     "changed": [
+      "floor-4",
+      "floor-5",
+      "floor-6",
+      "floor-8"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The laid floor of all four decks runs over the flight to its foot, and no tone edge is left at the top step."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "I-10/a2",
+   "box": [
+    1095,
+    1240,
+    1111,
+    1266
+   ],
+   "ids": [
+    "ledge-t8a7b4"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The deck without steps is drawn like one people can reach",
+   "text": "The west deck of the third store room lies at 19.3 yalm over ground at 15.2. Neither the texture nor the heights have steps to it; at (1105,1245) stand only crates. So nobody gets up, and its line should have half its opacity (F-03): data-unreached=\"1\" on ledge-t8a7b4. The floor stays as it is, and so does the room's own wall beside it.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "data-unreached is on the deck's line. The floor and the room's own wall are unchanged.",
+     "changed": [
+      "ledge-t8a7b4"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The deck's line is pale, and the room's own wall beside it keeps its full strength."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "data-pit is off all eight outlines. Their lines and the openings in the floor stay, and the handoff tells the decorator that they hold water.",
+     "changed": [
+      "wall-tb2c06",
+      "wall-te8fec",
+      "wall-te6e8e",
+      "wall-t0cd82",
+      "wall-tf5b8f",
+      "wall-tbf768",
+      "wall-t204a0",
+      "wall-t38937"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "No outline has data-pit any more, the brown fill is gone, and the lines are whole."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8/b2",
+   "box": [
+    806,
+    935,
+    1240,
+    1050
+   ],
+   "ids": [
+    "wall-tb2c06",
+    "wall-te8fec",
+    "wall-te6e8e",
+    "wall-t0cd82",
+    "wall-tf5b8f",
+    "wall-tbf768",
+    "wall-t204a0",
+    "wall-t38937"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "The basins of both halls are marked as pits, but hold water",
+   "text": "These eight outlines have data-pit, so compose fills them brown as dry pits (W-12). In 3D the basin at 825,1024 has a water surface at its bottom, like the basins of 56/9, and 56/4 to 56/10 draw the same basins under the same rope bridges as water. W-11: with water in it, it is water. Take data-pit off these eight and keep their lines; the decorator adds the water.",
+   "status": "fixed"
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "All eight basins have rm-f-pond, each filled right up to the cartographer's line. No second edge line is drawn, as the wall line is there already.",
+     "changed": [
+      "pond-west-1",
+      "pond-west-2",
+      "pond-west-3",
+      "pond-west-4",
+      "pond-east-1",
+      "pond-east-2",
+      "pond-east-3",
+      "pond-east-4"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All eight basins have the pond colour right up to their line, with no strip of floor between and none on the terraces or bridges."
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-8/b2",
+   "box": [
+    806,
+    935,
+    1240,
+    1050
+   ],
+   "ids": [
+    "wall-tb2c06",
+    "wall-te8fec",
+    "wall-te6e8e",
+    "wall-t0cd82",
+    "wall-tf5b8f",
+    "wall-tbf768",
+    "wall-t204a0",
+    "wall-t38937"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "Water is missing in the basins of both halls",
+   "text": "Goes with the finding for the cartographer on the same eight outlines. The four large basins and the four small pools beside the two rope bridges hold water. Draw it as rm-f-pond inside the outlines, as 56/4, 56/5 and 56/9 do (S-03).",
+   "status": "fixed"
+  },
+  {
+   "id": "F006",
+   "zone_finding": "F012",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The north bank has an arrow across its west ledge at (1159,921), down to the hall floor. It runs between the wall's corner at (1165,915) and the rock at (1150,935), and touches neither. The gap is narrow, so the stencil is mirrored and 10 % smaller than the other three (L-06).",
+     "changed": [
+      "drop-east-north"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The arrow starts on the north terrace, crosses its west ledge and ends on the hall floor. It lies on neither the rock nor the wall, only its light border reaches them."
+    }
+   ],
+   "role": "decorator",
+   "cell": "I-7/c4",
+   "box": [
+    1105,
+    915,
+    1205,
+    950
+   ],
+   "ids": [
+    "drop-east-south"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The north bank of the east hall has no arrow",
+   "text": "The other three banks at this map's bridges have a red arrow. The bank at 1188,932 is the same: floor at about 15 yalms, the hall's floor west of it at about 5. Add one rm-one-way across its ledge (E-09), clear of the bridge and the rock at 1150,935.",
+   "status": "fixed"
+  },
+  {
+   "id": "F007",
+   "zone_finding": "F019",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Both doorways have a short built wall from each side and are 8 px wide, as measured by svgq doors. At _jk0 the tunnel's walls also moved out by 3 to 4 px to where the data has them, so that the short walls show.",
+     "changed": [
+      "wall-35",
+      "wall-36",
+      "wall-37",
+      "wall-38",
+      "wall-2",
+      "wall-7",
+      "wall-8",
+      "wall-t05400",
+      "floor-1"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both doorways have a short built wall from each side that joins the tunnel wall, and the way between them is open."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8/d2",
+   "box": [
+    916,
+    878,
+    1196,
+    1106
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "title": "Inner doors are drawn as wide as the tunnel",
+   "text": "By doors.md these doors are 5 yalms wide, 8 px, in a tunnel of about 14 px. A doorway in a dungeon has its true width (R-06). 56/6 draws it so, with a short built wall from each side (wall-35 to wall-38); here the tunnel runs through with no doorway. Draw the two short walls at: _1ky at 1184,890, _jk0 at 928,1094.",
+   "status": "fixed"
+  }
+ ]
+}

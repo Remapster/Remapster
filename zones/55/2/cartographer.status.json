@@ -1,0 +1,223 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "94cd266e15dd669a82a6124ecdbd5a2993734a18",
+    "features.geojson": "74593fc033f2895fea31a78d87b1d136e46227db",
+    "frame.json": "5fa48c45881387d73089b71d34f805edd42de0a2",
+    "trim.json": "c7613aa8b3c356e30f810bb9fb775c0f0ab73719",
+    "walkable.geojson": "5f1dd3694be420a0c199a65f610eac5dc47c7d58"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "94cd266e15dd669a82a6124ecdbd5a2993734a18",
+    "features.geojson": "74593fc033f2895fea31a78d87b1d136e46227db",
+    "frame.json": "5fa48c45881387d73089b71d34f805edd42de0a2",
+    "trim.json": "c7613aa8b3c356e30f810bb9fb775c0f0ab73719",
+    "walkable.geojson": "5f1dd3694be420a0c199a65f610eac5dc47c7d58"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rocks-closed",
+   "text": "Closed outlines with no floor inside are rock, not holes: the big ones at (1048,632), (829,752), (964,726), (982,1213), (1020,1215) and the small ones at (753,657), (1065,812), (1247,1114), (1065,1212). The game map draws the first three the same way; the small ones it leaves out.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "plateaus",
+   "text": "The ledges round (1055,865) and (1245,990) are high ground about 15 yalm up, entered from the caves behind. People can only drop from there to the ring below. Each ledge touches the shore at one point, as on the game map.",
+   "applies_to": {
+    "box": [
+     1020,
+     840,
+     1270,
+     1025
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "way-north-gap",
+   "text": "The gap between the two rocks is door _1j2, a way north to 55/1 over flat ground. The game map runs its wall across it; left open here because the data has floor through it.",
+   "applies_to": {
+    "box": [
+     985,
+     1160,
+     1010,
+     1232
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-shore",
+   "meant": true,
+   "text": "The end of the shore of the next map, cut at the map's edge. A cliff parts it from the floor here; people come to it from the west only. The game map shows only its coast.",
+   "applies_to": {
+    "box": [
+     736,
+     708,
+     786,
+     766
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-east-end",
+   "meant": true,
+   "text": "A rock headland closes the way at (1240,1435), seen in 3D from both sides and drawn closed on the game map. The floor south of it belongs to the shore beyond and is open at the cut. The surveyor's note asks to leave the end open: that holds for the cut at y 1472, not for the headland.",
+   "applies_to": {
+    "box": [
+     1230,
+     1408,
+     1278,
+     1506
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passages-over-water",
+   "text": "The brief lists passages at height -0.9 (for example (1152,695), (1184,832), (1280,951), (1266,1152)) and on the back of rocks (1039,633), (982,1202). They are sea or rock face, not ways: no opening drawn there.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "planks",
+   "text": "Plank ways are laid floor with straight edges: (1088,655), (1024,769), (1249,1084), (1152,1257), and both gangplanks of the wreck. Three more lead off the map: east at (1270,973), south at (1248,1148), and to a second wreck at (1212,896).",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wreck-steps",
+   "text": "The line across the wreck is the front of its stern deck, about 3 yalm up: a cabin wall and the mast's base. It is open at the steps, about (1110,1183). The bow deck is joined by steps on both sides of the mast at about (1090,1163), so it has no line. The rails along the sides are left out, as on the zone's other maps with this ship.",
+   "applies_to": {
+    "box": [
+     1054,
+     1138,
+     1154,
+     1205
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-coast",
+   "text": "The coast running north from the rock at (1062,622) to (1108,569) follows the game map: this map's data has no ground there. Sea lies east of it.",
+   "applies_to": {
+    "box": [
+     1058,
+     564,
+     1112,
+     626
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "94cd266e15dd669a82a6124ecdbd5a2993734a18",
+    "features.geojson": "74593fc033f2895fea31a78d87b1d136e46227db",
+    "frame.json": "5fa48c45881387d73089b71d34f805edd42de0a2",
+    "trim.json": "c7613aa8b3c356e30f810bb9fb775c0f0ab73719",
+    "walkable.geojson": "5f1dd3694be420a0c199a65f610eac5dc47c7d58"
+   },
+   "outputs": {
+    "drawing.svg": "3decd710dbab9018444b41020102741a24a91870"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "94cd266e15dd669a82a6124ecdbd5a2993734a18",
+    "features.geojson": "74593fc033f2895fea31a78d87b1d136e46227db",
+    "frame.json": "5fa48c45881387d73089b71d34f805edd42de0a2",
+    "trim.json": "c7613aa8b3c356e30f810bb9fb775c0f0ab73719",
+    "walkable.geojson": "5f1dd3694be420a0c199a65f610eac5dc47c7d58"
+   },
+   "outputs": {
+    "drawing.svg": "04c9de1222202e1315656fe95334cc38036a4b09"
+   }
+  }
+ ]
+}

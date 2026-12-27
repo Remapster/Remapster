@@ -1,0 +1,109 @@
+{
+ "format": "remapster-findings/2",
+ "map": "197/16",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T06:28Z",
+   "reviewed": {
+    "decor.svg": "412dfdbdd318a7bdae67fad2a3a96f4a4f09c7b9",
+    "drawing.svg": "0d79e0716199ac721b18a0b6c3c8b6e9ed879059",
+    "labels.json": "ea977559bcb23d841165f5ee2f5d4cf9682e7d2a",
+    "map.svg": "d6d541c6bd44192c78d4a10d692d060fe98a7d22"
+   },
+   "coverage": {
+    "F-6": "northwest chamber follows the data; the hollow above it (wall-t2fda5) is rightly left out",
+    "G-6": "chamber's east end and the tunnel south are open and joined; clean",
+    "F-7": "only the top of the west chamber at a4; clean",
+    "G-7": "tunnel, crossing and the chamber's northwest arm fit the data; the lip at c4/d4 is judged with G-8",
+    "F-8": "small chamber on the way west has its notch and south point as the game map; ways open",
+    "G-8": "tunnels open and joined; the arrow's head is judged with the lips",
+    "G-9": "tunnel, crossing and the south chamber's mouth are open; clean",
+    "H-6": "round entrance chamber and the northern loop tunnel fit the data",
+    "I-6": "way to Rolanberry Fields runs straight on as the game map has it; arrow starts at its end, name clear",
+    "H-7": "four ways and three arms open; lip drawn; the arrow's border fades the tunnel walls",
+    "I-7": "crossing and small chamber are open; the southwest corner is a slope the game map draws too, not a drop",
+    "D-7": "only the tip of the west hole at its east edge; nothing missing",
+    "E-7": "west hole stays as the game map's stub and its ledge is a real drop; its lines should step back, as nobody gets in",
+    "E-8": "west chamber's wall follows data and game map; the high hollow at a1 is rightly left out",
+    "H-8": "southern round chamber's ways and arms fit the data; the arrow's head reaches into the northwest arm and its border fades the wall there",
+    "I-8": "lip drawn where the height map drops; the arrow's border fades both tunnel walls",
+    "H-9": "crossing and its south pocket as on the game map; the high hollows are rightly left out",
+    "I-9": "crossing open, small horn at c3 is in the data and the game map",
+    "G-10": "south end of the south chamber; clean, the loose line wall-tc9b9c is rightly left out",
+    "H-10": "passage to the next map runs on and fades out, open",
+    "H-11": "climbing tunnel to the passage fits data and game map; a ramp, no stair lines in the texture",
+    "I-10": "tunnel and small chamber open; the thin hollows in its wall are rightly left out",
+    "I-11": "tunnel bend fits the data; clean"
+   },
+   "summary": "The map is complete and reads well: every chamber, tunnel, crossing and dead-end arm of the game map is there in its true shape, the walls join, and the ways, the exit and the passage are open. The three lips where a tunnel ends high in a round chamber's wall are real drops in the height map and rightly drawn. Two blemishes are left: the red arrows' light border fades the tunnel walls beside them, and the hole in the west chamber's wall looks like floor people can reach."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "H-7/c2",
+   "box": [
+    1032,
+    850,
+    1070,
+    890
+   ],
+   "ids": [
+    "one-way.north",
+    "one-way.west",
+    "one-way.south"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "the light border of the red arrows fades the tunnel walls beside them",
+   "text": "The tunnels at the three lips are only about 14 px wide, and the arrow's light border is laid over the lines there. So both tunnel walls and most of the lip turn pale for about 30 px, as if they were lines of a part nobody can reach (F-03). A halo takes away fill but no line (L-06). Right: the border lightens the floor only, and the walls and the lip keep their full ink up to the red of the arrow. Position and direction of the arrows are right. Also in: G-7, G-8, H-8, I-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "E-7/a3",
+   "box": [
+    574,
+    900,
+    614,
+    934
+   ],
+   "ids": [
+    "wall-t2675a",
+    "wall-t55227"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "the hole in the west chamber's wall looks like floor people can reach",
+   "text": "The 3D view shows a round hole high in a steep wall: the chamber floor lies at 1 to 2 yalms, the mouth at about 10, and behind it is a dead end. No way leads in, and reach lists it as an island. It is right to keep it, as the game map draws it, and to close it with ledge-4. But a part players cannot reach has lines at half their opacity (F-03), and here they are as strong as the chamber's. Right: data-unreached=\"1\" on the hole's own two walls, wall-t2675a and wall-t55227, west of the ledge. Where wall-t2675a runs on east of (611, 922) it is the chamber's wall and stays at full strength, so split it there if needed. ledge-4 stays as it is, being the chamber's edge.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

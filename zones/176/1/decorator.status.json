@@ -1,0 +1,234 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "ba3d99640e48292e7e48225b8a49548db4402ddf",
+    "edges.geojson": "5b91456df59e14817fdb96c8610098a4144b723a",
+    "features.geojson": "ddf8c1afe2bb087c232b6abadab2a86ff4e8c21d",
+    "frame.json": "8bd6537930ae73f969cb0afb117d80b542e63049",
+    "trim.json": "e2552aeb949b488c56827c2de50a7ecbfd662b51",
+    "walkable.geojson": "837a498923120809d0373bad514efbab4fa1d66a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "51a0213f13e2a36ea8b51b443fb5d5fbb8ac7899",
+    "edges.geojson": "5b91456df59e14817fdb96c8610098a4144b723a",
+    "features.geojson": "ddf8c1afe2bb087c232b6abadab2a86ff4e8c21d",
+    "frame.json": "8bd6537930ae73f969cb0afb117d80b542e63049",
+    "trim.json": "e2552aeb949b488c56827c2de50a7ecbfd662b51",
+    "walkable.geojson": "837a498923120809d0373bad514efbab4fa1d66a"
+   }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "b02fdd49c5e7afa04fde9d2f36176fbe94e474cd",
+    "edges.geojson": "5b91456df59e14817fdb96c8610098a4144b723a",
+    "features.geojson": "ddf8c1afe2bb087c232b6abadab2a86ff4e8c21d",
+    "frame.json": "8bd6537930ae73f969cb0afb117d80b542e63049",
+    "trim.json": "e2552aeb949b488c56827c2de50a7ecbfd662b51",
+    "walkable.geojson": "837a498923120809d0373bad514efbab4fa1d66a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "three-ponds",
+   "text": "The three green hollows are filled as ponds because the game map fills them green and the data flags water there. The texture map and the 3D view show only bare rock bottoms, no water surface. The lines round them are the cartographer's, so no pond edge is added.",
+   "applies_to": {
+    "box": [
+     1026,
+     886,
+     1334,
+     1620
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "dark-gravel-dry",
+   "text": "The other water in the brief is left out: the game map shows plain ground there, and the texture map and the 3D view of the south-east chamber show dark gravel. The data does flag it as water.",
+   "applies_to": {
+    "box": [
+     1500,
+     1290,
+     1810,
+     1830
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-steps",
+   "text": "Two tunnels climb about 10 yalm over four rock steps of roughly 2 yalm each; each has a curved line across it in the texture map. They are drawn as stairs, one line per step, so they stand wider apart than the usual 4 to 6 px. compose adds one line of its own between the two closest steps in each tunnel, so the finished map shows five. The game map draws no steps here.",
+   "applies_to": {
+    "box": [
+     964,
+     1000,
+     1044,
+     1074
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-steps-north-east",
+   "text": "The second of the two tunnels in rock-steps.",
+   "applies_to": {
+    "box": [
+     1392,
+     908,
+     1468,
+     984
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "drops-without-arrow",
+   "text": "The raised walkway of the south chamber stands about 8 yalm above the floor on both sides and has no one-way arrow. The drop beside the ways to map 176/2 has one now (F003). The files here do not show whether people can jump down from the walkway. If it counts as the same kind of drop, it needs arrows too: please decide.",
+   "applies_to": {
+    "box": [
+     1220,
+     1448,
+     1340,
+     1690
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "plank-steps-floor-end",
+   "text": "Minor: the plank steps reach to about y 792, but the laid floor floor-2 ends at y 786, so the last step lies on natural ground.",
+   "applies_to": {
+    "box": [
+     365,
+     768,
+     397,
+     794
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stage-ramp-plain",
+   "text": "The gap in the edge of the plank stage has no stair lines on purpose. The texture map and the 3D view show a short frame of crossed ropes there, about 8 px long, with no treads across the climb. I take it for the ramp the cartographer names; from the pictures alone it could also be a rope barrier.",
+   "applies_to": {
+    "box": [
+     376,
+     646,
+     390,
+     660
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sixth-mound",
+   "text": "mound-6 in the west caves is not in F004. The texture shows the same mossy mound there, in the same size, so it is drawn like the other five.",
+   "applies_to": {
+    "feature": "mound-6"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "ba3d99640e48292e7e48225b8a49548db4402ddf",
+    "edges.geojson": "5b91456df59e14817fdb96c8610098a4144b723a",
+    "features.geojson": "ddf8c1afe2bb087c232b6abadab2a86ff4e8c21d",
+    "frame.json": "8bd6537930ae73f969cb0afb117d80b542e63049",
+    "trim.json": "e2552aeb949b488c56827c2de50a7ecbfd662b51",
+    "walkable.geojson": "837a498923120809d0373bad514efbab4fa1d66a"
+   },
+   "outputs": {
+    "decor.svg": "46d1190baa89c457e6702372541afe168afdce02",
+    "labels.json": "a23fb3de939b5be8d3722c1de5516b8305bda298"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "b02fdd49c5e7afa04fde9d2f36176fbe94e474cd",
+    "edges.geojson": "5b91456df59e14817fdb96c8610098a4144b723a",
+    "features.geojson": "ddf8c1afe2bb087c232b6abadab2a86ff4e8c21d",
+    "frame.json": "8bd6537930ae73f969cb0afb117d80b542e63049",
+    "trim.json": "e2552aeb949b488c56827c2de50a7ecbfd662b51",
+    "walkable.geojson": "837a498923120809d0373bad514efbab4fa1d66a"
+   },
+   "outputs": {
+    "decor.svg": "ae873afd1e250dc984c6ec812f49ab1991a3d94f",
+    "labels.json": "a23fb3de939b5be8d3722c1de5516b8305bda298"
+   }
+  }
+ ]
+}

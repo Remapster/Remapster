@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "e5adb7db21a539f9bf7b03eb47350d717a5ec0e2",
+      "drawing.svg": "1d5617a451dce772dc5133d2b3ca82f59268e1b1",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "6f736f3196756567106b8e2a0439e2dd7ef6bb35"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "J-5/d3",
+       "severity": "low",
+       "category": "design",
+       "title": "The chamber's round wall is drawn as a polygon"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "ca03dabc9456de7deaca5033d15a0b701e24b143",
+      "frame.json": "b94b4f0c16f7104ccc5fa045ba5c6527945af030",
+      "walkable.geojson": "2300e892e2828a055cacc1e12b4ccd374448f72e"
+     },
+     "cartographer": {
+      "edges.geojson": "d6fc6886023c7ca3d615844f77f3901e2a30fff6",
+      "features.geojson": "ca03dabc9456de7deaca5033d15a0b701e24b143",
+      "frame.json": "b94b4f0c16f7104ccc5fa045ba5c6527945af030",
+      "trim.json": "b71902edd7467fb01672390a82d9522b69704d7d",
+      "walkable.geojson": "2300e892e2828a055cacc1e12b4ccd374448f72e"
+     },
+     "decorator": {
+      "drawing.svg": "1d5617a451dce772dc5133d2b3ca82f59268e1b1",
+      "edges.geojson": "d6fc6886023c7ca3d615844f77f3901e2a30fff6",
+      "features.geojson": "ca03dabc9456de7deaca5033d15a0b701e24b143",
+      "frame.json": "b94b4f0c16f7104ccc5fa045ba5c6527945af030",
+      "trim.json": "b71902edd7467fb01672390a82d9522b69704d7d",
+      "walkable.geojson": "2300e892e2828a055cacc1e12b4ccd374448f72e"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

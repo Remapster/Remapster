@@ -1,0 +1,31 @@
+{
+ "format": "remapster-run-record/1",
+ "map": "158",
+ "run": "2026-12-27T05:34:34",
+ "ended": "2026-12-27T06:35:52",
+ "outcome": "ended",
+ "end": null,
+ "mapgen": "e1a53cdb",
+ "launcher": "claude-p",
+ "sessions": [
+  {"role": "zone-reviewer", "round": 0, "part": 1, "why": null, "new_session": true, "model": "claude-opus-5-6", "start": "2026-12-27T06:03:26", "s": 455.2, "api_s": 217.1, "turns": 61, "tokens": {"input": 46, "cache_write": 190921, "cache_read": 2359028, "output": 24933, "thinking": 9870}, "cost_usd": 2.4984, "refused": false, "crashed": []},
+  {"role": "zone-reviewer", "round": 1, "part": 1, "why": null, "new_session": false, "model": "claude-opus-5-6", "start": "2026-12-27T06:18:00", "s": 59.7, "api_s": 49.8, "turns": 11, "tokens": {"input": 14, "cache_write": 35392, "cache_read": 1044194, "output": 6157, "thinking": 473}, "cost_usd": 0.6152, "refused": false, "crashed": []},
+  {"role": "zone-reviewer", "round": 2, "part": 1, "why": null, "new_session": false, "model": "claude-opus-5-6", "start": "2026-12-27T06:31:12", "s": 177.9, "api_s": 14.7, "turns": 4, "tokens": {"input": 8, "cache_write": 9653, "cache_read": 698308, "output": 1761, "thinking": 17}, "cost_usd": 0.2521, "refused": false, "crashed": []}
+ ],
+ "steps": [
+  {"step": "agent-in", "role": "zone-reviewer", "start": "2026-12-27T06:00:17", "s": 0.7},
+  {"step": "agent wait", "role": "zone-reviewer", "start": "2026-12-27T06:00:17", "s": 188.2},
+  {"step": "agent-in", "role": "zone-reviewer", "start": "2026-12-27T06:17:59", "s": 0.6},
+  {"step": "agent-in", "role": "zone-reviewer", "start": "2026-12-27T06:28:33", "s": 0.5},
+  {"step": "agent wait", "role": "zone-reviewer", "start": "2026-12-27T06:28:34", "s": 158.1},
+  {"step": "debrief", "start": "2026-12-27T06:31:33", "s": 259.2, "ok": true, "cost_usd": 0.079754, "sessions": 1, "from_reports": 0, "part": 1}
+ ],
+ "rounds": [
+  {"loop": 1, "round": 0, "maps_sent_back": ["158/1", "158/2", "158/3", "158/4", "158/5", "158/6"]},
+  {"loop": 1, "round": 1, "maps_sent_back": ["158/3", "158/6"]},
+  {"loop": 1, "round": 2, "maps_sent_back": []}
+ ],
+ "files": {
+  "zone-reviewer": {"run": "2026-12-27T05:34:34", "files": {"w2.py": 1359, "w1.py": 5843, "w.py": 9202, "l": 566}, "left_out": {}, "left_out_n": 0}
+ }
+}

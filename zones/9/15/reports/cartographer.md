@@ -1,5 +1,21 @@
 # Notes, map 9/15
 
+## Run of 2026-12-27, round 0
+For the regeneration ticket. No findings and no remarks.
+- Holes and pits: the hall's dark floor at -64 is now a pit (W-12), in three closed parts with `data-pit`. Its floor is taken out, and compose fills it. Shapes and places of the platforms are unchanged.
+- No hole was seen in the floor of any room in the hall trim, so no `data-hole` is set.
+- Exits: the ways past the west and east corridors now run to x 896 and x 1154, about as far as the game map draws them.
+- Walls and floors: all ground is laid stone, so the straight walls and the laid floor stay. The styles inside the file are those of today.
+- Rooms: none. The brief lists none, and the chambers are floor with walls (R-02).
+- Labels are the decorator's. The handoff asks for "Elevator" at both lifts, and says where stairs are.
+- Tone: other heights were tried and -78 / -48 / 42 kept. The stair corridor then gets darker as it goes down.
+- Tried and undone: a fade at the open end of the stair corridor. F-04 shows floor that ends plainly with the data.
+
+Unsure:
+- The walk along the hall's south wall belongs to map 9/14's data. It stays because F001 settled it; F-04 and Z-02 speak for a short way only.
+- The side walls of the stair corridor end square at (704, 960) in the preview. W-10 wants them tapered, which is compose's work.
+- The climbing west and east corridors get no lighter tone from compose.
+
 ## Round 3
 - F001, done: the side stairs lead to one walk along the whole south wall, over the pit, with a parapet at y 1050. Two passages open south from it to map 9/14 and fade out. The walk lies past this map's data and is taken from the whole-zone view. This replaces the short turns drawn in round 2.
 
@@ -7,7 +23,7 @@
 First drawing. There were no notes and no findings.
 
 ## Drawn differently from the game's map
-- The hall's platforms, bridges and lifts have edges, with the pit floor at -64 under them. The tone is set to -78 / -48 / 42, so that the pit is darker.
+- The hall's platforms, bridges and lifts have edges, with a pit at -64 between them.
 - The stair corridor west of the hall is added.
 - The hall is open to the two passages in the north and to the corridors in the west and east.
 - Three doorways are narrow, as in the data.

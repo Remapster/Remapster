@@ -1,0 +1,199 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (upper 0.996, lower 0.996; all floor 0.996); marked not floor, in none of these shares: 95 m.u.² of reached floor: upper.ops[1] 44.8 (boulders 3 to 6 yalm high, the rock pillar south of the bridge and the rock in the west pool: nobody walks on their tops); upper.ops[2] 1.8 (tops of the three gate frames before the storehouse chambers); upper.ops[3] 1.3 (rock lip over the north tunnel mouth, 15 to 22 yalm above the floor); upper.ops[4] 1.3 (rock lip over the south tunnel mouth, 15 to 22 yalm above the floor); upper.ops[5] 16.3 (crates on the storehouse decks and the hoist beams over them); upper.ops[6] 16.1 (crates on the storehouse decks and the hoist beams over them); upper.ops[7] 13.4 (crates on the storehouse decks and the hoist beams over them); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "be163bb44e8f4367a3d4797c162d49e035968076",
+    "frame.json": "5e0da1eba764e5a28653f00f3eb50587a46a7405",
+    "walkable.geojson": "d567250bbaefe174ae62e48e28776d742d245712"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-trims",
+   "text": "upper is the map as seen from above. lower is the same map without the storehouse decks, the rope bridge and the two rock spurs it hangs from; take from it only the storerooms and the cavern floor under the bridge. Everything else in lower repeats upper.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "storehouses",
+   "text": "Each of the three south chambers has two wooden storehouses, one on each side of a middle aisle: a deck at about 19 yalm with a stairway up from the north, over a storeroom at about 16 yalm that opens to the aisle. The chamber floor is at about 15 yalm. The boxes and slats on the decks are crates and gratings, not walls. The game map draws only the chamber's outline, no storehouse.",
+   "applies_to": {
+    "box": [
+     209.6,
+     325.4,
+     222.5,
+     333.2
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "storehouses-middle",
+   "text": "As storehouses: the same pair in the middle chamber.",
+   "applies_to": {
+    "box": [
+     225.6,
+     341.4,
+     238.5,
+     349.2
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "storehouses-east",
+   "text": "As storehouses: the same pair in the east chamber.",
+   "applies_to": {
+    "box": [
+     241.6,
+     341.4,
+     254.5,
+     349.2
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "spurs-and-bridge",
+   "text": "In the big cavern two rock spurs at about 15 yalm come out of the north and the south tunnel and are joined by a rope bridge at about 13 yalm. The cavern floor lies far below, about 1 to 10 yalm, and runs on under the bridge. The game map draws both spurs and the bridge. The wall lines of upper miss parts of the spurs' edges; those of lower show most of the foot of the drop, and the height picture of upper shows the edge itself.",
+   "applies_to": {
+    "box": [
+     255.8,
+     241.5,
+     288.2,
+     270.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "spur-gap",
+   "text": "In lower the white gaps where the spurs stood are solid rock, not missing floor, and the tunnels behind them end open only because the spur is cut away. Draw no wall across those tunnel mouths. The wall lines have one short line across the south mouth, near (264, 270): it is false, the way is open there.",
+   "applies_to": {
+    "box": [
+     255.8,
+     241.5,
+     288.2,
+     270.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-pillar",
+   "text": "The ring just south of the bridge is a natural rock pillar over 20 yalm high, cut open by the trims. Its inside is solid: neither floor nor pool. The game map does not seem to draw it.",
+   "applies_to": {
+    "box": [
+     268.4,
+     256.5,
+     275.5,
+     263.8
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pools",
+   "text": "The sunken hollows in the cavern (west, middle and east) hold dark water at about -1 yalm with rock, planks and barrels round it. The data does not count them as floor people reach. The game map draws the west and east hollows as dark shapes and smaller ones by the bridge. The square edges of the water are those of the data's tiles, not a shore: the hollow's rim is the edge.",
+   "applies_to": {
+    "box": [
+     250,
+     250,
+     294,
+     262
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "boulders",
+   "text": "Boulders 3 to 6 yalm high stand in the northern chambers, the cavern and the east chamber. Their tops are marked as no floor, and the trims cut the tallest open. The game map draws none. Loops in the wall lines inside a chamber are mostly these.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trims remove cave vaults, the tops of three gate frames, two rock lips over the tunnel mouths of the cavern, and the hoist beams over the storehouses. None is on the game map. lower also removes the spurs, bridge and decks, which upper shows.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "be163bb44e8f4367a3d4797c162d49e035968076",
+    "frame.json": "5e0da1eba764e5a28653f00f3eb50587a46a7405",
+    "walkable.geojson": "d567250bbaefe174ae62e48e28776d742d245712"
+   },
+   "outputs": {
+    "trim.json": "d23e16e83b929c1c98a1c0313f73c390aca62257"
+   }
+  }
+ ]
+}

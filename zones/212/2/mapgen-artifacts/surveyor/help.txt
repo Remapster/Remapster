@@ -1,0 +1,522 @@
+usage: python -m tools.mapgen extract [-h] [--trim NAME]
+                                      [--kind {tex,depth,cover,compare,gamemap}]
+                                      [--box U0 V0 U1 V1] [--at U V [U V ...]]
+                                      [--r R] [--px PX] [--of MAP|zone]
+                                      [--trim-file TRIM_FILE] [--json]
+                                      [--diff [N|prev]] [--history]
+                                      [--no-history] [--preview]
+                                      [--try NAME=VALUE] [--small] [--flagged]
+                                      [--level LEVEL] [--min-area MIN_AREA]
+                                      [--as-selectors] [--name NAME] [--ids]
+                                      [--filter dark|detail]
+                                      [--local-contrast N] [--gamma N]
+                                      [--brightness N] [--contrast N]
+                                      [--saturation N]
+                                      {view,meshes,cover,floor,water,walls,build,sheet,probe,rooms,floors,hidden,bare,trim}
+                                      [map]
+
+Agentic extraction of the texture and height maps (SPEC.md section 16).
+
+positional arguments:
+  {view,meshes,cover,floor,water,walls,build,sheet,probe,rooms,floors,hidden,bare,trim}
+  map                   the map key (walls --diff needs none)
+
+options:
+  -h, --help            show this help message and exit
+  --trim NAME           a trim of trim.json, or none for the untrimmed scene
+                        (view, meshes)
+  --kind {tex,depth,cover,compare,gamemap}
+                        view: texture, height, coverage, the game map, or game
+                        map | untrimmed | trimmed
+  --box U0 V0 U1 V1     map units (default: whole map)
+  --at U V [U V ...]    meshes, probe: this point; probe takes many (U V U V
+                        ...): a line for each, and the whole text of all in a
+                        file
+  --r R                 probe: floor spans within this many map units
+  --px PX               view: picture size in pixels
+  --of MAP|zone         view (not compare and gamemap), meshes: the geometry
+                        of another map of the zone, by its number, or of the
+                        whole zone (default: this map's own)
+  --trim-file TRIM_FILE
+                        the trim.json to read: out (the surveyor's
+                        out/trim.json), zones, or a path (default:
+                        out/trim.json when there is one, else zones')
+  --json                cover, rooms: the report as JSON
+  --diff [N|prev]       cover: compare with cover run N or the previous one
+                        (default prev); walls: compare two walls.svg files OLD
+                        NEW (lines kept, moved, removed and added, and the
+                        line quality of each)
+  --history             cover: list the kept cover runs
+  --no-history          cover: do not keep this run in the history
+  --preview             walls: trace into views/ (not the cache) with a PNG
+  --try NAME=VALUE      walls --preview: a tracing setting to try without
+                        saving it, as waist_yalm=0.6 (again for more); prints
+                        what it changed against the defaults. The settings: mg
+                        trim -h
+  --small               rooms: also list walkable pieces above level 0 under
+                        20 yalm² (carts, crates, canopy tops: notfloor
+                        candidates), with an op to paste
+  --flagged             rooms: only the rooms under 95%
+  --level LEVEL         floors: only this level
+  --min-area MIN_AREA   hidden: smallest cluster, map units²
+  --as-selectors        hidden: JSON selectors and drops to paste
+  --name NAME           meshes: a regex on the mesh name
+  --ids                 meshes --name: print only a JSON list of ids
+
+filters:
+  view, kinds tex, cover, compare and gamemap: Other tones for the picture,
+  to see more in it. A filtered picture says so and does not show the real
+  colours. A preset and single values go together; the single values win.
+
+  --filter dark|detail  a preset: dark (local contrast 1, gamma 2, brightness
+                        0.9, saturation 1.3): dark water, banks and ground:
+                        what is in the dark parts; detail (local contrast
+                        1.5): ledges, terraces, banks and paving of one colour
+  --local-contrast N    0 to 4, 0 changes nothing: stretches the tones of each
+                        part of the picture on its own: ledges, banks, paving
+  --gamma N             0.25 to 4, 1 changes nothing: over 1 lifts the dark
+                        parts and leaves black and white; under 1 darkens
+  --brightness N        0.25 to 4, 1 changes nothing: times this much light
+  --contrast N          0.25 to 4, 1 changes nothing: away from middle grey
+                        over 1, towards it under 1
+  --saturation N        0 to 4, 1 changes nothing: stronger colours over 1,
+                        paler under 1, 0 for greys
+
+The surveyor's helpers (probe, rooms, floors, hidden, bare, meshes --name,
+view --kind compare|gamemap, walls --preview|--diff, cover --diff, trim):
+tools/mapgen/extract_tools.py. `extract trim -h` for trim edits.
+usage: python -m tools.mapgen extract [-h] [--trim NAME]
+                                      [--kind {tex,depth,cover,compare,gamemap}]
+                                      [--box U0 V0 U1 V1] [--at U V [U V ...]]
+                                      [--r R] [--px PX] [--of MAP|zone]
+                                      [--trim-file TRIM_FILE] [--json]
+                                      [--diff [N|prev]] [--history]
+                                      [--no-history] [--preview]
+                                      [--try NAME=VALUE] [--small] [--flagged]
+                                      [--level LEVEL] [--min-area MIN_AREA]
+                                      [--as-selectors] [--name NAME] [--ids]
+                                      [--filter dark|detail]
+                                      [--local-contrast N] [--gamma N]
+                                      [--brightness N] [--contrast N]
+                                      [--saturation N]
+                                      {view,meshes,cover,floor,water,walls,build,sheet,probe,rooms,floors,hidden,bare,trim}
+                                      [map]
+
+Agentic extraction of the texture and height maps (SPEC.md section 16).
+
+positional arguments:
+  {view,meshes,cover,floor,water,walls,build,sheet,probe,rooms,floors,hidden,bare,trim}
+  map                   the map key (walls --diff needs none)
+
+options:
+  -h, --help            show this help message and exit
+  --trim NAME           a trim of trim.json, or none for the untrimmed scene
+                        (view, meshes)
+  --kind {tex,depth,cover,compare,gamemap}
+                        view: texture, height, coverage, the game map, or game
+                        map | untrimmed | trimmed
+  --box U0 V0 U1 V1     map units (default: whole map)
+  --at U V [U V ...]    meshes, probe: this point; probe takes many (U V U V
+                        ...): a line for each, and the whole text of all in a
+                        file
+  --r R                 probe: floor spans within this many map units
+  --px PX               view: picture size in pixels
+  --of MAP|zone         view (not compare and gamemap), meshes: the geometry
+                        of another map of the zone, by its number, or of the
+                        whole zone (default: this map's own)
+  --trim-file TRIM_FILE
+                        the trim.json to read: out (the surveyor's
+                        out/trim.json), zones, or a path (default:
+                        out/trim.json when there is one, else zones')
+  --json                cover, rooms: the report as JSON
+  --diff [N|prev]       cover: compare with cover run N or the previous one
+                        (default prev); walls: compare two walls.svg files OLD
+                        NEW (lines kept, moved, removed and added, and the
+                        line quality of each)
+  --history             cover: list the kept cover runs
+  --no-history          cover: do not keep this run in the history
+  --preview             walls: trace into views/ (not the cache) with a PNG
+  --try NAME=VALUE      walls --preview: a tracing setting to try without
+                        saving it, as waist_yalm=0.6 (again for more); prints
+                        what it changed against the defaults. The settings: mg
+                        trim -h
+  --small               rooms: also list walkable pieces above level 0 under
+                        20 yalm² (carts, crates, canopy tops: notfloor
+                        candidates), with an op to paste
+  --flagged             rooms: only the rooms under 95%
+  --level LEVEL         floors: only this level
+  --min-area MIN_AREA   hidden: smallest cluster, map units²
+  --as-selectors        hidden: JSON selectors and drops to paste
+  --name NAME           meshes: a regex on the mesh name
+  --ids                 meshes --name: print only a JSON list of ids
+
+filters:
+  view, kinds tex, cover, compare and gamemap: Other tones for the picture,
+  to see more in it. A filtered picture says so and does not show the real
+  colours. A preset and single values go together; the single values win.
+
+  --filter dark|detail  a preset: dark (local contrast 1, gamma 2, brightness
+                        0.9, saturation 1.3): dark water, banks and ground:
+                        what is in the dark parts; detail (local contrast
+                        1.5): ledges, terraces, banks and paving of one colour
+  --local-contrast N    0 to 4, 0 changes nothing: stretches the tones of each
+                        part of the picture on its own: ledges, banks, paving
+  --gamma N             0.25 to 4, 1 changes nothing: over 1 lifts the dark
+                        parts and leaves black and white; under 1 darkens
+  --brightness N        0.25 to 4, 1 changes nothing: times this much light
+  --contrast N          0.25 to 4, 1 changes nothing: away from middle grey
+                        over 1, towards it under 1
+  --saturation N        0 to 4, 1 changes nothing: stronger colours over 1,
+                        paler under 1, 0 for greys
+
+The surveyor's helpers (probe, rooms, floors, hidden, bare, meshes --name,
+view --kind compare|gamemap, walls --preview|--diff, cover --diff, trim):
+tools/mapgen/extract_tools.py. `extract trim -h` for trim edits.
+usage: python -m tools.mapgen extract [-h] [--trim NAME]
+                                      [--kind {tex,depth,cover,compare,gamemap}]
+                                      [--box U0 V0 U1 V1] [--at U V [U V ...]]
+                                      [--r R] [--px PX] [--of MAP|zone]
+                                      [--trim-file TRIM_FILE] [--json]
+                                      [--diff [N|prev]] [--history]
+                                      [--no-history] [--preview]
+                                      [--try NAME=VALUE] [--small] [--flagged]
+                                      [--level LEVEL] [--min-area MIN_AREA]
+                                      [--as-selectors] [--name NAME] [--ids]
+                                      [--filter dark|detail]
+                                      [--local-contrast N] [--gamma N]
+                                      [--brightness N] [--contrast N]
+                                      [--saturation N]
+                                      {view,meshes,cover,floor,water,walls,build,sheet,probe,rooms,floors,hidden,bare,trim}
+                                      [map]
+
+Agentic extraction of the texture and height maps (SPEC.md section 16).
+
+positional arguments:
+  {view,meshes,cover,floor,water,walls,build,sheet,probe,rooms,floors,hidden,bare,trim}
+  map                   the map key (walls --diff needs none)
+
+options:
+  -h, --help            show this help message and exit
+  --trim NAME           a trim of trim.json, or none for the untrimmed scene
+                        (view, meshes)
+  --kind {tex,depth,cover,compare,gamemap}
+                        view: texture, height, coverage, the game map, or game
+                        map | untrimmed | trimmed
+  --box U0 V0 U1 V1     map units (default: whole map)
+  --at U V [U V ...]    meshes, probe: this point; probe takes many (U V U V
+                        ...): a line for each, and the whole text of all in a
+                        file
+  --r R                 probe: floor spans within this many map units
+  --px PX               view: picture size in pixels
+  --of MAP|zone         view (not compare and gamemap), meshes: the geometry
+                        of another map of the zone, by its number, or of the
+                        whole zone (default: this map's own)
+  --trim-file TRIM_FILE
+                        the trim.json to read: out (the surveyor's
+                        out/trim.json), zones, or a path (default:
+                        out/trim.json when there is one, else zones')
+  --json                cover, rooms: the report as JSON
+  --diff [N|prev]       cover: compare with cover run N or the previous one
+                        (default prev); walls: compare two walls.svg files OLD
+                        NEW (lines kept, moved, removed and added, and the
+                        line quality of each)
+  --history             cover: list the kept cover runs
+  --no-history          cover: do not keep this run in the history
+  --preview             walls: trace into views/ (not the cache) with a PNG
+  --try NAME=VALUE      walls --preview: a tracing setting to try without
+                        saving it, as waist_yalm=0.6 (again for more); prints
+                        what it changed against the defaults. The settings: mg
+                        trim -h
+  --small               rooms: also list walkable pieces above level 0 under
+                        20 yalm² (carts, crates, canopy tops: notfloor
+                        candidates), with an op to paste
+  --flagged             rooms: only the rooms under 95%
+  --level LEVEL         floors: only this level
+  --min-area MIN_AREA   hidden: smallest cluster, map units²
+  --as-selectors        hidden: JSON selectors and drops to paste
+  --name NAME           meshes: a regex on the mesh name
+  --ids                 meshes --name: print only a JSON list of ids
+
+filters:
+  view, kinds tex, cover, compare and gamemap: Other tones for the picture,
+  to see more in it. A filtered picture says so and does not show the real
+  colours. A preset and single values go together; the single values win.
+
+  --filter dark|detail  a preset: dark (local contrast 1, gamma 2, brightness
+                        0.9, saturation 1.3): dark water, banks and ground:
+                        what is in the dark parts; detail (local contrast
+                        1.5): ledges, terraces, banks and paving of one colour
+  --local-contrast N    0 to 4, 0 changes nothing: stretches the tones of each
+                        part of the picture on its own: ledges, banks, paving
+  --gamma N             0.25 to 4, 1 changes nothing: over 1 lifts the dark
+                        parts and leaves black and white; under 1 darkens
+  --brightness N        0.25 to 4, 1 changes nothing: times this much light
+  --contrast N          0.25 to 4, 1 changes nothing: away from middle grey
+                        over 1, towards it under 1
+  --saturation N        0 to 4, 1 changes nothing: stronger colours over 1,
+                        paler under 1, 0 for greys
+
+The surveyor's helpers (probe, rooms, floors, hidden, bare, meshes --name,
+view --kind compare|gamemap, walls --preview|--diff, cover --diff, trim):
+tools/mapgen/extract_tools.py. `extract trim -h` for trim edits.
+usage: python -m tools.mapgen extract [-h] [--trim NAME]
+                                      [--kind {tex,depth,cover,compare,gamemap}]
+                                      [--box U0 V0 U1 V1] [--at U V [U V ...]]
+                                      [--r R] [--px PX] [--of MAP|zone]
+                                      [--trim-file TRIM_FILE] [--json]
+                                      [--diff [N|prev]] [--history]
+                                      [--no-history] [--preview]
+                                      [--try NAME=VALUE] [--small] [--flagged]
+                                      [--level LEVEL] [--min-area MIN_AREA]
+                                      [--as-selectors] [--name NAME] [--ids]
+                                      [--filter dark|detail]
+                                      [--local-contrast N] [--gamma N]
+                                      [--brightness N] [--contrast N]
+                                      [--saturation N]
+                                      {view,meshes,cover,floor,water,walls,build,sheet,probe,rooms,floors,hidden,bare,trim}
+                                      [map]
+
+Agentic extraction of the texture and height maps (SPEC.md section 16).
+
+positional arguments:
+  {view,meshes,cover,floor,water,walls,build,sheet,probe,rooms,floors,hidden,bare,trim}
+  map                   the map key (walls --diff needs none)
+
+options:
+  -h, --help            show this help message and exit
+  --trim NAME           a trim of trim.json, or none for the untrimmed scene
+                        (view, meshes)
+  --kind {tex,depth,cover,compare,gamemap}
+                        view: texture, height, coverage, the game map, or game
+                        map | untrimmed | trimmed
+  --box U0 V0 U1 V1     map units (default: whole map)
+  --at U V [U V ...]    meshes, probe: this point; probe takes many (U V U V
+                        ...): a line for each, and the whole text of all in a
+                        file
+  --r R                 probe: floor spans within this many map units
+  --px PX               view: picture size in pixels
+  --of MAP|zone         view (not compare and gamemap), meshes: the geometry
+                        of another map of the zone, by its number, or of the
+                        whole zone (default: this map's own)
+  --trim-file TRIM_FILE
+                        the trim.json to read: out (the surveyor's
+                        out/trim.json), zones, or a path (default:
+                        out/trim.json when there is one, else zones')
+  --json                cover, rooms: the report as JSON
+  --diff [N|prev]       cover: compare with cover run N or the previous one
+                        (default prev); walls: compare two walls.svg files OLD
+                        NEW (lines kept, moved, removed and added, and the
+                        line quality of each)
+  --history             cover: list the kept cover runs
+  --no-history          cover: do not keep this run in the history
+  --preview             walls: trace into views/ (not the cache) with a PNG
+  --try NAME=VALUE      walls --preview: a tracing setting to try without
+                        saving it, as waist_yalm=0.6 (again for more); prints
+                        what it changed against the defaults. The settings: mg
+                        trim -h
+  --small               rooms: also list walkable pieces above level 0 under
+                        20 yalm² (carts, crates, canopy tops: notfloor
+                        candidates), with an op to paste
+  --flagged             rooms: only the rooms under 95%
+  --level LEVEL         floors: only this level
+  --min-area MIN_AREA   hidden: smallest cluster, map units²
+  --as-selectors        hidden: JSON selectors and drops to paste
+  --name NAME           meshes: a regex on the mesh name
+  --ids                 meshes --name: print only a JSON list of ids
+
+filters:
+  view, kinds tex, cover, compare and gamemap: Other tones for the picture,
+  to see more in it. A filtered picture says so and does not show the real
+  colours. A preset and single values go together; the single values win.
+
+  --filter dark|detail  a preset: dark (local contrast 1, gamma 2, brightness
+                        0.9, saturation 1.3): dark water, banks and ground:
+                        what is in the dark parts; detail (local contrast
+                        1.5): ledges, terraces, banks and paving of one colour
+  --local-contrast N    0 to 4, 0 changes nothing: stretches the tones of each
+                        part of the picture on its own: ledges, banks, paving
+  --gamma N             0.25 to 4, 1 changes nothing: over 1 lifts the dark
+                        parts and leaves black and white; under 1 darkens
+  --brightness N        0.25 to 4, 1 changes nothing: times this much light
+  --contrast N          0.25 to 4, 1 changes nothing: away from middle grey
+                        over 1, towards it under 1
+  --saturation N        0 to 4, 1 changes nothing: stronger colours over 1,
+                        paler under 1, 0 for greys
+
+The surveyor's helpers (probe, rooms, floors, hidden, bare, meshes --name,
+view --kind compare|gamemap, walls --preview|--diff, cover --diff, trim):
+tools/mapgen/extract_tools.py. `extract trim -h` for trim edits.
+usage: python -m tools.mapgen extract [-h] [--trim NAME]
+                                      [--kind {tex,depth,cover,compare,gamemap}]
+                                      [--box U0 V0 U1 V1] [--at U V [U V ...]]
+                                      [--r R] [--px PX] [--of MAP|zone]
+                                      [--trim-file TRIM_FILE] [--json]
+                                      [--diff [N|prev]] [--history]
+                                      [--no-history] [--preview]
+                                      [--try NAME=VALUE] [--small] [--flagged]
+                                      [--level LEVEL] [--min-area MIN_AREA]
+                                      [--as-selectors] [--name NAME] [--ids]
+                                      [--filter dark|detail]
+                                      [--local-contrast N] [--gamma N]
+                                      [--brightness N] [--contrast N]
+                                      [--saturation N]
+                                      {view,meshes,cover,floor,water,walls,build,sheet,probe,rooms,floors,hidden,bare,trim}
+                                      [map]
+
+Agentic extraction of the texture and height maps (SPEC.md section 16).
+
+positional arguments:
+  {view,meshes,cover,floor,water,walls,build,sheet,probe,rooms,floors,hidden,bare,trim}
+  map                   the map key (walls --diff needs none)
+
+options:
+  -h, --help            show this help message and exit
+  --trim NAME           a trim of trim.json, or none for the untrimmed scene
+                        (view, meshes)
+  --kind {tex,depth,cover,compare,gamemap}
+                        view: texture, height, coverage, the game map, or game
+                        map | untrimmed | trimmed
+  --box U0 V0 U1 V1     map units (default: whole map)
+  --at U V [U V ...]    meshes, probe: this point; probe takes many (U V U V
+                        ...): a line for each, and the whole text of all in a
+                        file
+  --r R                 probe: floor spans within this many map units
+  --px PX               view: picture size in pixels
+  --of MAP|zone         view (not compare and gamemap), meshes: the geometry
+                        of another map of the zone, by its number, or of the
+                        whole zone (default: this map's own)
+  --trim-file TRIM_FILE
+                        the trim.json to read: out (the surveyor's
+                        out/trim.json), zones, or a path (default:
+                        out/trim.json when there is one, else zones')
+  --json                cover, rooms: the report as JSON
+  --diff [N|prev]       cover: compare with cover run N or the previous one
+                        (default prev); walls: compare two walls.svg files OLD
+                        NEW (lines kept, moved, removed and added, and the
+                        line quality of each)
+  --history             cover: list the kept cover runs
+  --no-history          cover: do not keep this run in the history
+  --preview             walls: trace into views/ (not the cache) with a PNG
+  --try NAME=VALUE      walls --preview: a tracing setting to try without
+                        saving it, as waist_yalm=0.6 (again for more); prints
+                        what it changed against the defaults. The settings: mg
+                        trim -h
+  --small               rooms: also list walkable pieces above level 0 under
+                        20 yalm² (carts, crates, canopy tops: notfloor
+                        candidates), with an op to paste
+  --flagged             rooms: only the rooms under 95%
+  --level LEVEL         floors: only this level
+  --min-area MIN_AREA   hidden: smallest cluster, map units²
+  --as-selectors        hidden: JSON selectors and drops to paste
+  --name NAME           meshes: a regex on the mesh name
+  --ids                 meshes --name: print only a JSON list of ids
+
+filters:
+  view, kinds tex, cover, compare and gamemap: Other tones for the picture,
+  to see more in it. A filtered picture says so and does not show the real
+  colours. A preset and single values go together; the single values win.
+
+  --filter dark|detail  a preset: dark (local contrast 1, gamma 2, brightness
+                        0.9, saturation 1.3): dark water, banks and ground:
+                        what is in the dark parts; detail (local contrast
+                        1.5): ledges, terraces, banks and paving of one colour
+  --local-contrast N    0 to 4, 0 changes nothing: stretches the tones of each
+                        part of the picture on its own: ledges, banks, paving
+  --gamma N             0.25 to 4, 1 changes nothing: over 1 lifts the dark
+                        parts and leaves black and white; under 1 darkens
+  --brightness N        0.25 to 4, 1 changes nothing: times this much light
+  --contrast N          0.25 to 4, 1 changes nothing: away from middle grey
+                        over 1, towards it under 1
+  --saturation N        0 to 4, 1 changes nothing: stronger colours over 1,
+                        paler under 1, 0 for greys
+
+The surveyor's helpers (probe, rooms, floors, hidden, bare, meshes --name,
+view --kind compare|gamemap, walls --preview|--diff, cover --diff, trim):
+tools/mapgen/extract_tools.py. `extract trim -h` for trim edits.
+usage: python -m tools.mapgen extract [-h] [--trim NAME]
+                                      [--kind {tex,depth,cover,compare,gamemap}]
+                                      [--box U0 V0 U1 V1] [--at U V [U V ...]]
+                                      [--r R] [--px PX] [--of MAP|zone]
+                                      [--trim-file TRIM_FILE] [--json]
+                                      [--diff [N|prev]] [--history]
+                                      [--no-history] [--preview]
+                                      [--try NAME=VALUE] [--small] [--flagged]
+                                      [--level LEVEL] [--min-area MIN_AREA]
+                                      [--as-selectors] [--name NAME] [--ids]
+                                      [--filter dark|detail]
+                                      [--local-contrast N] [--gamma N]
+                                      [--brightness N] [--contrast N]
+                                      [--saturation N]
+                                      {view,meshes,cover,floor,water,walls,build,sheet,probe,rooms,floors,hidden,bare,trim}
+                                      [map]
+
+Agentic extraction of the texture and height maps (SPEC.md section 16).
+
+positional arguments:
+  {view,meshes,cover,floor,water,walls,build,sheet,probe,rooms,floors,hidden,bare,trim}
+  map                   the map key (walls --diff needs none)
+
+options:
+  -h, --help            show this help message and exit
+  --trim NAME           a trim of trim.json, or none for the untrimmed scene
+                        (view, meshes)
+  --kind {tex,depth,cover,compare,gamemap}
+                        view: texture, height, coverage, the game map, or game
+                        map | untrimmed | trimmed
+  --box U0 V0 U1 V1     map units (default: whole map)
+  --at U V [U V ...]    meshes, probe: this point; probe takes many (U V U V
+                        ...): a line for each, and the whole text of all in a
+                        file
+  --r R                 probe: floor spans within this many map units
+  --px PX               view: picture size in pixels
+  --of MAP|zone         view (not compare and gamemap), meshes: the geometry
+                        of another map of the zone, by its number, or of the
+                        whole zone (default: this map's own)
+  --trim-file TRIM_FILE
+                        the trim.json to read: out (the surveyor's
+                        out/trim.json), zones, or a path (default:
+                        out/trim.json when there is one, else zones')
+  --json                cover, rooms: the report as JSON
+  --diff [N|prev]       cover: compare with cover run N or the previous one
+                        (default prev); walls: compare two walls.svg files OLD
+                        NEW (lines kept, moved, removed and added, and the
+                        line quality of each)
+  --history             cover: list the kept cover runs
+  --no-history          cover: do not keep this run in the history
+  --preview             walls: trace into views/ (not the cache) with a PNG
+  --try NAME=VALUE      walls --preview: a tracing setting to try without
+                        saving it, as waist_yalm=0.6 (again for more); prints
+                        what it changed against the defaults. The settings: mg
+                        trim -h
+  --small               rooms: also list walkable pieces above level 0 under
+                        20 yalm² (carts, crates, canopy tops: notfloor
+                        candidates), with an op to paste
+  --flagged             rooms: only the rooms under 95%
+  --level LEVEL         floors: only this level
+  --min-area MIN_AREA   hidden: smallest cluster, map units²
+  --as-selectors        hidden: JSON selectors and drops to paste
+  --name NAME           meshes: a regex on the mesh name
+  --ids                 meshes --name: print only a JSON list of ids
+
+filters:
+  view, kinds tex, cover, compare and gamemap: Other tones for the picture,
+  to see more in it. A filtered picture says so and does not show the real
+  colours. A preset and single values go together; the single values win.
+
+  --filter dark|detail  a preset: dark (local contrast 1, gamma 2, brightness
+                        0.9, saturation 1.3): dark water, banks and ground:
+                        what is in the dark parts; detail (local contrast
+                        1.5): ledges, terraces, banks and paving of one colour
+  --local-contrast N    0 to 4, 0 changes nothing: stretches the tones of each
+                        part of the picture on its own: ledges, banks, paving
+  --gamma N             0.25 to 4, 1 changes nothing: over 1 lifts the dark
+                        parts and leaves black and white; under 1 darkens
+  --brightness N        0.25 to 4, 1 changes nothing: times this much light
+  --contrast N          0.25 to 4, 1 changes nothing: away from middle grey
+                        over 1, towards it under 1
+  --saturation N        0 to 4, 1 changes nothing: stronger colours over 1,
+                        paler under 1, 0 for greys
+
+The surveyor's helpers (probe, rooms, floors, hidden, bare, meshes --name,
+view --kind compare|gamemap, walls --preview|--diff, cover --diff, trim):
+tools/mapgen/extract_tools.py. `extract trim -h` for trim edits.

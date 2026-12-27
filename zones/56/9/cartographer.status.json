@@ -1,0 +1,335 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "0f4c72e3357916d10345ce1a3955d0af066bf863",
+    "features.geojson": "fa507c567cb954a8d99400d5b49be633b0bd79c1",
+    "frame.json": "d515da87c5e2817a7ced19b02db141cd85a0498d",
+    "trim.json": "dc0d6e16e865e4ee5c7968f607d018411e213db5",
+    "walkable.geojson": "a198bbedb44faeb1cccd566f7ce431a4f6ea8206"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "0f4c72e3357916d10345ce1a3955d0af066bf863",
+    "features.geojson": "fa507c567cb954a8d99400d5b49be633b0bd79c1",
+    "frame.json": "d515da87c5e2817a7ced19b02db141cd85a0498d",
+    "trim.json": "dc0d6e16e865e4ee5c7968f607d018411e213db5",
+    "walkable.geojson": "a198bbedb44faeb1cccd566f7ce431a4f6ea8206"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "0f4c72e3357916d10345ce1a3955d0af066bf863",
+    "features.geojson": "fa507c567cb954a8d99400d5b49be633b0bd79c1",
+    "frame.json": "d515da87c5e2817a7ced19b02db141cd85a0498d",
+    "trim.json": "dc0d6e16e865e4ee5c7968f607d018411e213db5",
+    "walkable.geojson": "a198bbedb44faeb1cccd566f7ce431a4f6ea8206"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pools",
+   "text": "The pools are cut out of the floor and their rims are drawn already, as natural walls at about half the height of the bank, because the ground drops about 3 yalms there. Fill them with water up to these lines and add no second edge. The parts under the two rope bridges have no line, as the banks are left out under a narrow bridge.",
+   "applies_to": {
+    "box": [
+     805,
+     870,
+     1245,
+     1180
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rope-bridges",
+   "text": "Two rope bridges at 13 over ground at 2 to 5: plain bars on floor-L1. The trap doors in their middle are plain floor.",
+   "applies_to": {
+    "box": [
+     825,
+     1060,
+     924,
+     1160
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "high-banks",
+   "text": "The heavy lines inside the two halls are the edges of banks at about 15 over ground at 4 to 8, taken from the height map as the tracer has only bits of them. People can drop off them, and there is no way back up at these edges.",
+   "applies_to": {
+    "box": [
+     772,
+     836,
+     1280,
+     1216
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramps",
+   "text": "In six chambers the way winds down round a rock. The line that ends in the open there is the drop between the high side and the ramp; it fades where the slope can be walked. The game map leaves it out.",
+   "applies_to": {
+    "box": [
+     765,
+     895,
+     1350,
+     1275
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "standing-rocks",
+   "text": "The five closed outlines in the halls are standing rocks, each about 10 yalms wide. They are not holes. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     800,
+     860,
+     1245,
+     1176
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "storehouse-decks",
+   "text": "Two wooden decks at 19 with floor at 15 under them. The stairs lie between the two south lines of each: x 717 to 728 and x 744 to 755, y 1056 to 1064. The gap between the upper of these lines and the cave wall is the way from the stairs to the deck. The decorator can draw the steps there.",
+   "applies_to": {
+    "box": [
+     708,
+     1028,
+     764,
+     1068
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-size",
+   "text": "The game map draws the rims of both halls up to 12 px further out than the data. The drawing follows the data; a few thin spikes of the rim are left out.",
+   "applies_to": {
+    "box": [
+     765,
+     836,
+     1285,
+     1216
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "low-ground-north",
+   "text": "Low ground of the north-east hall, north half: reached by dropping off the high banks. The pool lies between it and the south half.",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1160,
+     840,
+     1272,
+     930
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "low-ground-south",
+   "text": "Low ground of the north-east hall, south half: reached by dropping off the high banks.",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1160,
+     926,
+     1272,
+     1014
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "low-ground-west",
+   "text": "South-west corner of the west hall: reached by dropping off the high banks, or through the pool if it can be waded.",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     778,
+     1125,
+     860,
+     1204
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-boulders",
+   "text": "The boulders of the chamber in I-7 have an outline since F004. Others of about that size in the two halls have none, for example at (1262, 934), (1186, 935), (878, 1182), (882, 1140), (938, 1172) and (796, 992).",
+   "applies_to": {
+    "box": [
+     772,
+     836,
+     1280,
+     1216
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "open-gate",
+   "text": "The open gate at (736, 1088) has a frame like those of the doors _jk8 and _jk9, but it is no door in the data. The tunnel runs through it without the two short walls.",
+   "applies_to": {
+    "box": [
+     726,
+     1080,
+     746,
+     1096
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "0f4c72e3357916d10345ce1a3955d0af066bf863",
+    "features.geojson": "fa507c567cb954a8d99400d5b49be633b0bd79c1",
+    "frame.json": "d515da87c5e2817a7ced19b02db141cd85a0498d",
+    "trim.json": "dc0d6e16e865e4ee5c7968f607d018411e213db5",
+    "walkable.geojson": "a198bbedb44faeb1cccd566f7ce431a4f6ea8206"
+   },
+   "outputs": {
+    "drawing.svg": "7a4553868c078668190dc6cb5e00a889a6ce8c88"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "0f4c72e3357916d10345ce1a3955d0af066bf863",
+    "features.geojson": "fa507c567cb954a8d99400d5b49be633b0bd79c1",
+    "frame.json": "d515da87c5e2817a7ced19b02db141cd85a0498d",
+    "trim.json": "dc0d6e16e865e4ee5c7968f607d018411e213db5",
+    "walkable.geojson": "a198bbedb44faeb1cccd566f7ce431a4f6ea8206"
+   },
+   "outputs": {
+    "drawing.svg": "1100bf743a1a61d0f0174daa504429b7f7adbd70"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "0f4c72e3357916d10345ce1a3955d0af066bf863",
+    "features.geojson": "fa507c567cb954a8d99400d5b49be633b0bd79c1",
+    "frame.json": "d515da87c5e2817a7ced19b02db141cd85a0498d",
+    "trim.json": "dc0d6e16e865e4ee5c7968f607d018411e213db5",
+    "walkable.geojson": "a198bbedb44faeb1cccd566f7ce431a4f6ea8206"
+   },
+   "outputs": {
+    "drawing.svg": "beb7e1c5cc3c9be0d67234cc7d5e065e12805a76"
+   }
+  }
+ ]
+}

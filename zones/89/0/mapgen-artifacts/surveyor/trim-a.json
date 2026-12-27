@@ -1,0 +1,29 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "field",
+   "why": "the whole map: one level of open ground, with its bridges, camps and tunnels",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_go_ytr02_h",
+      "_go_ytr03_h",
+      "_go_ytr04_h",
+      "_go_ytr06_h",
+      "_go_ytr07_h",
+      "_go_yk_05_h"
+     ],
+     "why": "the trees of the woods: crowns over the floor; the ground under them is one open field"
+    }
+   ]
+  }
+ ]
+}

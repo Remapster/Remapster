@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -38,12 +38,41 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "bd22ec99e2ddceb3ff9198706fff413292a5a34b",
+    "edges.geojson": "5d954d4ff35f5dad2b29ef30e1d728d8a2bad05a",
+    "features.geojson": "e9ff96f8a6b19bba7967d9642e0e363b5d849d80",
+    "frame.json": "c5f1b228bab08b9e8cb846cdcfa5981e0bc36af1",
+    "trim.json": "c37fd6379522c994e94c0a8b4d9a5d41ce6db08b",
+    "walkable.geojson": "c90c772ff6bc76aec6c79319c5432c3950522e9b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "a482c111dd2ef1fd26ae89d52a6b642d9d3f8e1d",
+    "edges.geojson": "5d954d4ff35f5dad2b29ef30e1d728d8a2bad05a",
+    "features.geojson": "e9ff96f8a6b19bba7967d9642e0e363b5d849d80",
+    "frame.json": "c5f1b228bab08b9e8cb846cdcfa5981e0bc36af1",
+    "trim.json": "c37fd6379522c994e94c0a8b4d9a5d41ce6db08b",
+    "walkable.geojson": "c90c772ff6bc76aec6c79319c5432c3950522e9b"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "maison-left-out",
-   "text": "The game map also names Maison de Beaulaurand, west of the gate at (776, 1120). That place and its floor belong to map 85/0, so it has no label here. It needs its label on 85/0.",
    "applies_to": {
     "box": [
      472,
@@ -52,6 +81,8 @@
      1328
     ]
    },
+   "id": "maison-left-out",
+   "text": "The game map also names Maison de Beaulaurand, west of the gate at (776, 1120). That place and its floor belong to map 85/0, so it has no label here. It needs its label on 85/0.",
    "for": [
     "reviewer",
     "editor"
@@ -61,8 +92,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "peehune-spelling",
-   "text": "The river's name on the game map is small and faded. I read it as The Peehune: both letters after the P have the eye of an e. The Pechune is possible. No text file here has the name; it should be spelled the same on 85/0.",
    "applies_to": {
     "box": [
      1028,
@@ -71,6 +100,8 @@
      704
     ]
    },
+   "id": "peehune-spelling",
+   "text": "The river's name on the game map is small and faded. I read it as The Peehune: both letters after the P have the eye of an e. The Pechune is possible. No text file here has the name; it should be spelled the same on 85/0.",
    "for": [
     "reviewer",
     "editor"
@@ -80,8 +111,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "finger-by-position",
-   "text": "Devil's Finger is drawn as the rock pillar at (1254, 1045), seen in 3D. The game map starts its leader at about (1264, 1018), some 28 px north. That the pillar is the landmark is a reading: no data names it.",
    "applies_to": {
     "box": [
      1246,
@@ -90,16 +119,16 @@
      1053
     ]
    },
+   "id": "finger-by-position",
+   "text": "Devil's Finger is drawn as the rock pillar at (1254, 1047), with the paper colour inside (L-01). The game map starts its leader at about (1264, 1018), on a tongue of land in the pond that this zone's data does not have. That the pillar is the landmark is a reading: no data names it. F002 asks the editors about it.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
   },
   {
-   "id": "long-leader-abbey",
-   "text": "The leader of Bellenorgue Abbey crosses more than one wall, against the leader rule. The label stands where the game map prints it, and the game map's own leader crosses the same ways. labelspot finds no clear spot within 320 px.",
    "applies_to": {
     "box": [
      1048,
@@ -108,16 +137,16 @@
      1567
     ]
    },
+   "id": "long-leader-abbey",
+   "text": "The leader of Bellenorgue Abbey crosses three lines besides the river's edges, against N-11: the pit wall-72, and both sides of a way, wall-tf2901 and wall-tff94f.1. The tool also reports it along wall-72 for 16.3 px, where it goes straight across that narrow pit. The label stands where the game map prints it, and the game map's own leader crosses the same ways. labelspot finds no better spot within 420 px.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
   },
   {
-   "id": "pits",
-   "text": "The gold spots at three dead ends are pits about 12 yalms deep, drawn in gold as the game map fills them. The fourth pit, at (1132, 732), is not on the game map: a thin outline only, to show why the floor ends there.",
    "applies_to": {
     "box": [
      587,
@@ -126,16 +155,16 @@
      1250
     ]
    },
+   "id": "pits",
+   "text": "The gold fills and outlines of the three pits and the thin outline of the fourth are gone from the decor: compose fills all pits (W-11, W-12). So the gold spots of the game map show as brown pits here. That is meant.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
   },
   {
-   "id": "river-longer",
-   "text": "The river's water follows the drawn shores, so in the north and south it runs further than on the game map. The floor behind the thin water edge lines stays floor, though the game map draws water there.",
    "applies_to": {
     "box": [
      530,
@@ -144,6 +173,8 @@
      1456
     ]
    },
+   "id": "river-longer",
+   "text": "The river's water follows the drawn shores, so in the north and south it runs further than on the game map. The floor behind the thin water edge lines stays floor, though the game map draws water there.",
    "for": [
     "reviewer"
    ],
@@ -152,8 +183,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "exit-arrow-north",
-   "text": "The exit's arrow points north and starts at the end of the drawn road, at (1377, 732), as the game map's arrow does. The generated one pointed east.",
    "applies_to": {
     "box": [
      1348,
@@ -162,6 +191,8 @@
      820
     ]
    },
+   "id": "exit-arrow-north",
+   "text": "The exit's arrow points north and starts at the end of the drawn road, at (1377, 732), as the game map's arrow does. The generated one pointed east.",
    "for": [
     "reviewer"
    ],
@@ -170,8 +201,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "finger-label-near",
-   "text": "Devil's Finger stands in two lines in the block east of the pond, not where the game map prints it, near (1790, 1066): from there its leader crossed two walls. This is what F003 asks for.",
    "applies_to": {
     "box": [
      1254,
@@ -180,12 +209,32 @@
      1046
     ]
    },
+   "id": "finger-label-near",
+   "text": "Devil's Finger stands in two lines in the block east of the pond, not where the game map prints it, near (1790, 1066): from there its leader crossed two walls (F003). It is one type smaller now, region, as it is wrapped; at the larger size it stood 0.4 px from wall-t3c099.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
+  },
+  {
+   "id": "abbey-porch-steps",
+   "applies_to": {
+    "box": [
+     1034,
+     1034,
+     1048,
+     1044
+    ]
+   },
+   "text": "The abbey has five low steps before its north door, about 5 px deep in all. At 4 to 6 px between lines only one line would fit, right beside the building's outline, so they are left out. The flight on the bent bridge at (1083, 1031) is drawn.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -221,6 +270,23 @@
    "outputs": {
     "decor.svg": "38840f3d53f7bf46239d3e52d135943e6921084a",
     "labels.json": "9300f6d30f500ad511f5d5572c5fc0ae61de5c49"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "bd22ec99e2ddceb3ff9198706fff413292a5a34b",
+    "edges.geojson": "5d954d4ff35f5dad2b29ef30e1d728d8a2bad05a",
+    "features.geojson": "e9ff96f8a6b19bba7967d9642e0e363b5d849d80",
+    "frame.json": "c5f1b228bab08b9e8cb846cdcfa5981e0bc36af1",
+    "trim.json": "c37fd6379522c994e94c0a8b4d9a5d41ce6db08b",
+    "walkable.geojson": "c90c772ff6bc76aec6c79319c5432c3950522e9b"
+   },
+   "outputs": {
+    "decor.svg": "84e1dff86720d2d9fabafcc16b3f592bd3d74a18",
+    "labels.json": "0272c734552d6e4508cbf51ef79adb9fa91a2cca"
    }
   }
  ]

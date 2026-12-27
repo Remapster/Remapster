@@ -1,0 +1,199 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (caves 0.989; all floor 0.989); marked not floor, in none of these shares: 4200.5 m.u.² of reached floor: caves.ops[0] 3981.2 (lava sheets under the tunnels, pools and cleft: nobody walks on them); caves.ops[1] 99.1 (bumps high on the cleft's cliff walls, 10 yalm and more over the ledges: nobody reaches them); caves.ops[2] 87.4 (bumps high on the cleft's cliff walls, 10 yalm and more over the ledges: nobody reaches them); caves.ops[3] 2.9 (bumps high on the cleft's cliff walls, 10 yalm and more over the ledges: nobody reaches them (the path from the north tunnel lies below 60)); caves.ops[4] 29.8 (bumps high on the cleft's cliff walls, 10 yalm and more over the ledges: nobody reaches them); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "645df884076fb1b0208975febd781ad6cf1c6e22",
+    "frame.json": "e6c226f0828c8623e94d49e799c2e2a763dc2d7b",
+    "walkable.geojson": "b45a8323c14cc6be3125c6bacbbb3940d2117d50"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lava-sheets",
+   "text": "The orange squares in the pictures are lava sheets, larger than the caves and lying under them (height 9 in the cleft, 36 and 37 elsewhere). Only what shows inside the cave walls is real: the bottom of the cleft and the pools. They are no floor. The outer parts are not on the map.",
+   "applies_to": {
+    "box": [
+     176,
+     192,
+     336,
+     352
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "false-lines-at-sheet-edges",
+   "text": "The wall lines hold straight strokes where a lava sheet ends under a tunnel: at y 192 and x 192 by the west chamber (also one at y 208 below it), y 240 and x 288 by the east chamber, x 272 and y 272 by the middle chamber, y 304 and x 256 by the south chamber, y 320, x 240 and x 256 at the hall. None is a wall: the ways run on. Cut them.",
+   "applies_to": {
+    "box": [
+     176,
+     192,
+     304,
+     352
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cleft",
+   "text": "The band from west to east is a deep cleft: lava at height 9, tunnels opening into it at about 36 to 40, the north middle one at about 56. The game map draws it as one plain passage. People cross it on two level bridges (x 232 and x 296) and on a sloping path from the north middle tunnel (260, 210) down to the south ledge (about 288, 219), and walk the ledges beside these. The rest is a drop to lava.",
+   "applies_to": {
+    "box": [
+     176,
+     207,
+     336,
+     221
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cleft-rim",
+   "text": "The cleft's own rim has almost no wall line, above all at its west and east ends, as no floor lies there. The rock rim shows in the texture; the game map draws it all the way round.",
+   "applies_to": {
+    "box": [
+     176,
+     207,
+     336,
+     221
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cleft-crumbs",
+   "text": "Short narrow ledges on the cleft walls, about 41 to 50 high, look cut off from the ways: north at x 192-196, 245-251, 270-276 and 318-320, south at x 192-194, 202-212, 238-242, 249-258, 265-276 and 303-320. The data counts them as reached, so the trim keeps them as floor. I could not prove that nobody gets there.",
+   "applies_to": {
+    "box": [
+     190,
+     207,
+     322,
+     221
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bumps-not-floor",
+   "text": "Flat spots on the cleft's walls, mostly 54 to 68 high, are marked as not floor: bumps in the rock well over the ledges. They are most of the pieces of levels 2 to 4 in brief.md. The path from the north middle tunnel, up to 60, is kept.",
+   "applies_to": {
+    "box": [
+     176,
+     207,
+     336,
+     221
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lava-pools",
+   "text": "Four round chambers have one lava pool each; the hall has three and a sliver at (243, 340), with a rock in the largest pool (251, 339). The game map draws none of them. The data has an unseen flat floor over them (39 in the chambers, 38 to 39 in the hall), so they count as floor people can cross; the pictures show the lava below it.",
+   "applies_to": {
+    "box": [
+     179,
+     192,
+     302,
+     342
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passages",
+   "text": "The floor ends with a straight edge at the passages to 63/4 (232, 256) and 63/9 (256, 360): leave both open. The narrow waists in the tunnels are where the doors stand.",
+   "applies_to": {
+    "box": [
+     228,
+     254,
+     258,
+     364
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trim removes cave ceilings only. It removes no shape that the game map draws.",
+   "applies_to": {
+    "box": [
+     176,
+     149,
+     336,
+     363
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "645df884076fb1b0208975febd781ad6cf1c6e22",
+    "frame.json": "e6c226f0828c8623e94d49e799c2e2a763dc2d7b",
+    "walkable.geojson": "b45a8323c14cc6be3125c6bacbbb3940d2117d50"
+   },
+   "outputs": {
+    "trim.json": "80766b8b2c52839038a75c33daf2f4ff0750aa55"
+   }
+  }
+ ]
+}

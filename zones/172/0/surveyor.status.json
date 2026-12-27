@@ -1,0 +1,183 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (mine 0.999; all floor 0.999); marked not floor, in none of these shares: 4.3 m.u.² of reached floor: mine.ops[1] 4.3 (roofs of the four plank sheds in the great chamber: the data counts one of them as floor, nobody walks there); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "4e3aaa7b34f83b16a195fc4ccc4926c93a03b15e",
+    "frame.json": "136709c44e651591ec7d65d4bbaba7519ea33a28",
+    "walkable.geojson": "e84c5d547e5fe89003bc3bd5acdb7882fef0c0e2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "bridge-over-banks",
+   "text": "The plank bridge over the canal is floor on the upper level. The low bank on each side runs on under its ends (heights -3.9 to -2.3, bridge 0.1 to 1.1). These two patches, 2.5 map units squared each, are the only floor of any size that the trim leaves hidden.",
+   "applies_to": {
+    "box": [
+     243,
+     214,
+     253,
+     218
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "canal-banks",
+   "text": "Low walkable banks lie on both sides of the canal, for its whole length from y 128 to 288. The wall lines give the outer rock on both sides, but the edge between bank and water only in part: the east side in the north and a short piece on the west side in the south. Take the rest from the picture. The data ends at y 128 and y 288 with no wall across, and the game map fades the canal out there.",
+   "applies_to": {
+    "box": [
+     240,
+     128,
+     256,
+     288
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "canal-platform",
+   "text": "The brick thing in the canal is a water work: a platform with two wheels in its slots and two long beams running north over the water. The game map draws the platform. The strip along its south edge (y 202.5 to 204) is not reached by players in the data, but belongs to it. The beams are no floor.",
+   "applies_to": {
+    "box": [
+     243,
+     195,
+     254,
+     205
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "southwest-pool",
+   "text": "The dark hollow at the west end of the southwest tunnel falls from -8.7 to about -13 and players do not reach it. The game map fills it green, as water, but the brief lists only the canal as water. The dark strip west of it (x 240 to 246) is a piece of the same mesh outside the rock; the game map does not draw it, so its wall lines should go.",
+   "applies_to": {
+    "box": [
+     240,
+     356,
+     253,
+     364
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-pillar",
+   "text": "The white hole in the great chamber is a rock pillar from floor to ceiling, cut through by the trim. It has no wall line. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     282,
+     274,
+     285,
+     277
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "chamber-clutter",
+   "text": "Four plank sheds, crates, barrels, carts and lamp posts stand in the great chamber, and a heap of rubble in its northwest. The trim cuts the taller shed roofs in part, so they look broken in the picture. The wall lines at the sheds and crates are not walls. The game map draws none of it.",
+   "applies_to": {
+    "box": [
+     268,
+     268,
+     291,
+     291
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "chamber-steps",
+   "text": "The grey bands inside the great chamber are low rock steps along its sides, and the floor above them is walkable too. The chamber's wall is the outer edge of the picture. On its west side, at y 276 to 284, the wall line jumps inward to such a step: follow the outer edge there.",
+   "applies_to": {
+    "box": [
+     261,
+     262,
+     299,
+     299
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "small-loop-rocks",
+   "text": "The west way of the small loop is about 2 map units wide here, and rocks up to 2 yalm high (iwa_01, iwa_02) lie across it. The data has walkable floor on both sides, but none between y 333.5 and 334.5. The game map draws the way open. Whether people can pass is not certain from the data. The wall lines nearly close it: that is the narrowing and the rocks, not a wall found across it.",
+   "applies_to": {
+    "box": [
+     262,
+     332,
+     266,
+     336
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "4e3aaa7b34f83b16a195fc4ccc4926c93a03b15e",
+    "frame.json": "136709c44e651591ec7d65d4bbaba7519ea33a28",
+    "walkable.geojson": "e84c5d547e5fe89003bc3bd5acdb7882fef0c0e2"
+   },
+   "outputs": {
+    "trim.json": "696248608c6028922d00e6e8b5183abd914e519b"
+   }
+  }
+ ]
+}

@@ -1,5 +1,15 @@
 # Bibiki Bay, map 4/1
 
+## Regeneration, round r0
+- The ticket asks for the names of waters at the places of water-names.json, and for the sea to go on under them to the edge of the map. Both are the decorator's: water and labels are not in this drawing.
+- The drawing did not change. I compared the coast with the game map, the texture map and the height map: it follows them, and ends where they end, at 1296,930 and 1076,1440.
+- No shore was added past these ends. Neither the data nor the game map has one, so it would be invented.
+- The handoff entry coast-ends now says this to the decorator.
+- `svgq.py finish`: the exit is reachable and the door is open. It still lists 13 loose ends and 225 drops without a line beside walked floor, the tallest 5.6 yalms. I did not look at these drops one by one in this round.
+- Unsure: how the sea should meet the bare paper beyond the two ends, once it reaches the edge of the map. water-names.json is not in my folder, so I did not check its places.
+
+# Earlier run, 2026-12-24
+
 ## Round r2
 - F004, fixed: the edges of the pier are built walls, as on 4/2. The pier is wider so that its floor still shows: 8 px at the ferry, 7 px to the square, 6 px round the square. The middle of the square and its walkway lies up to 4 px south and west of its place in the data, the outer edge of the square up to 6 px, clear of the shore line. The mouth to the ferry is open.
 - The decorator's water and the ferry's gangway have to follow the new edges.

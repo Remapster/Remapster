@@ -1,0 +1,156 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "d03edac5d594a0a4c6bf00c7e6d2bf0ddadaee43",
+    "features.geojson": "c48fe8c2c1faac091bd1b823158ae847283ae60b",
+    "frame.json": "8cf9ee300d59cc979877ae84722c542d36d6a6d7",
+    "trim.json": "cd221690c0699c501e123aba4cb786436283cb02",
+    "walkable.geojson": "92a32ada98c7820af50528f4d5abfe0d18ca51ce"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "fork-ledge",
+   "text": "ledge-1 crosses the fork on purpose. The south-west side (passage to 68/7 and the dead end) lies about 3.5 yalm over the north-east side, with no ramp in the data or in the 3D view. The game map draws a wall here. It seems to work one way only, from south-west down to north-east, so E-09 asks for a red arrow; the arrow is the decorator's.",
+   "applies_to": {
+    "box": [
+     980,
+     944,
+     1010,
+     976
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pool",
+   "text": "The part east of the north chamber is a pool, left without floor for the decorator's water. Its shore (wall-1, rm-s-water_edge) and the rock wall round it (wall-tcb698) are drawn and share both end points: fill between them and add no second edge. Shore px: 988,875 989,879 991,882 994,885 995,888 994,892 992,896 992,900 993,903 996,905 1001,906. Rock px: 988,875 994,876 1004,877 1008,881 1009,887 1013,891 1014,895 1010,899 1007,902 1001,906.",
+   "applies_to": {
+    "box": [
+     986,
+     872,
+     1016,
+     908
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "not-on-game-map",
+   "text": "The passage west to 68/7 and the dead end south of the fork are real floor that the game map leaves out. Both are drawn on purpose.",
+   "applies_to": {
+    "box": [
+     926,
+     944,
+     1006,
+     1006
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "way-past-exit",
+   "text": "Past the exit to Wajaom Woodlands only a short piece east is drawn, fading out as on the game map. The data's floor goes on and turns north to px y 1120; that is left out on purpose. data-covered is set to no because the whole map is a tunnel under rock and the game map draws these sides solid.",
+   "applies_to": {
+    "box": [
+     1024,
+     1118,
+     1072,
+     1164
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passage-shape",
+   "text": "The floor past the passage to 68/7 (west of px x 960) follows the way in the 3D view of the zone, by eye, as this map's data stops at 960. The marker map_to_j at 914,965 lies just past its faded end.",
+   "applies_to": {
+    "box": [
+     910,
+     948,
+     960,
+     976
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cave-shelf",
+   "text": "The low shelf along the west wall of the cave (step of 1 to 2 yalm) has no line: the shelf slopes, and the game map draws no edge there.",
+   "applies_to": {
+    "box": [
+     1038,
+     1012,
+     1050,
+     1046
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "d03edac5d594a0a4c6bf00c7e6d2bf0ddadaee43",
+    "features.geojson": "c48fe8c2c1faac091bd1b823158ae847283ae60b",
+    "frame.json": "8cf9ee300d59cc979877ae84722c542d36d6a6d7",
+    "trim.json": "cd221690c0699c501e123aba4cb786436283cb02",
+    "walkable.geojson": "92a32ada98c7820af50528f4d5abfe0d18ca51ce"
+   },
+   "outputs": {
+    "drawing.svg": "de60a89dd3afa6acc5cfbbf6ad86bd6af0ad7199"
+   }
+  }
+ ]
+}

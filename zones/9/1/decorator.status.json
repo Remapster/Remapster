@@ -38,12 +38,48 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "313cd67a28f28255a182804e4ea721b214954223",
+    "edges.geojson": "53db6757baa0f7a7897fb34fde57abead53d9394",
+    "features.geojson": "fcb3f68bb2fe6ac1500918921dc651d2447949f1",
+    "frame.json": "e96e59b13e7ac7344692b6c0efc3b479fb1f9fa7",
+    "trim.json": "6dc4d3acba695c9f0e4678d9a80a1f3955f4afc4",
+    "walkable.geojson": "62ce44aa563547d952f35d0be7e2dd9bb869758c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "lift-circle",
-   "text": "The circle in the ring is the lift @090 to map 9/0. The game's map does not draw it. It is added because the bridge and ring lead to it. Its size is the round opening in the ring, about 8 yalms wide; the platform itself is not in the drawn geometry.",
+   "id": "lift-leader",
+   "text": "The leader of the label Elevator crosses the lift's ring and one ledge (both ledge-t75f54) and the wall point between the east and south wings (wall-tf4a2a), so the leaders report marks it: more than N-11 allows. The name does not fit in the hall. The ways out to the other sides cross as much or run close along walls; other angles to the south-east give the same report.",
+   "applies_to": {
+    "box": [
+     1020,
+     1020,
+     1210,
+     1136
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lift-plain",
+   "text": "The thin circle that marked the lift @090 is gone on purpose: by E-10 a lift is a plain platform with the label Elevator. The ring's edge is the pit's line, the cartographer's.",
    "applies_to": {
     "box": [
      1004,
@@ -57,17 +93,17 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "beaucedine-spelling",
-   "text": "The exit label reads Beaucedine Glacier, as the game's map prints it. exits.json and the brief's exit table spell it Beaucidine, which looks like a typing error in the zone names. The link to zone 111 is unchanged.",
+   "id": "stairs-end",
+   "text": "The second flight goes on to about x 1398 in the data. Its lines stop at x 1372, because compose fades the floor and walls from about x 1376 but not the stairs, and lines past that stood on bare paper.",
    "applies_to": {
     "box": [
-     1430,
-     850,
-     1750,
-     950
+     1344,
+     880,
+     1400,
+     912
     ]
    },
    "for": [
@@ -75,25 +111,7 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "lift-leader",
-   "text": "The leader of the label Lift crosses the lift's ring, one ledge and the wall point between the east and south wings, so the leaders report marks it. The name does not fit in the hall, and every way out crosses the ring and the hall's edge.",
-   "applies_to": {
-    "box": [
-     1020,
-     1020,
-     1165,
-     1135
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -129,6 +147,23 @@
    "outputs": {
     "decor.svg": "91b68b6bd6bf3b1e8d04fc66f750e7c3098b2d98",
     "labels.json": "83c67f7e7cf2ce5ae499ef3cfa7d811030139fbf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "313cd67a28f28255a182804e4ea721b214954223",
+    "edges.geojson": "53db6757baa0f7a7897fb34fde57abead53d9394",
+    "features.geojson": "fcb3f68bb2fe6ac1500918921dc651d2447949f1",
+    "frame.json": "e96e59b13e7ac7344692b6c0efc3b479fb1f9fa7",
+    "trim.json": "6dc4d3acba695c9f0e4678d9a80a1f3955f4afc4",
+    "walkable.geojson": "62ce44aa563547d952f35d0be7e2dd9bb869758c"
+   },
+   "outputs": {
+    "decor.svg": "3e53909cb77a394c2025ed621cd6030f165d83e7",
+    "labels.json": "3d6712c5fa8b7c32a2d6fd5e2adb787baeca8555"
    }
   }
  ]

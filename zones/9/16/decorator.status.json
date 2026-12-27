@@ -38,6 +38,24 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "ae0a7a2823504a7ecb0fda8d18b57df1d6864082",
+    "edges.geojson": "6f48cef5a64a30237e3987db2959b289c46f230c",
+    "features.geojson": "6d6cda825d687725fed3d9f3f79e08cbba8831d4",
+    "frame.json": "7325b41bc4e6a78e134171717180a099e8c19240",
+    "trim.json": "c31b6f51372bd262cba874b199ffd71bf405d0b5",
+    "walkable.geojson": "a3cff1aa1131ec0cff5d44d63897f2793565c562"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -60,11 +78,11 @@
    "at": "2026-12-22"
   },
   {
-   "id": "lift-added",
-   "text": "The small circle in the hole of the ring and the name Lift are not on the game's map. They stand for lift @094 of the brief, which goes to map 9/0, and explain the hole. The data has no mesh for the lift, so the circle is a sign and not its measured outline. The leader runs along the bridge and through the door opening on purpose: that way it crosses only the wall of the hall.",
+   "id": "elevator-label",
+   "text": "The name Elevator is not on the game's map. It stands for lift @094 of the brief, which goes to map 9/0, in the word of the style guide (E-10). The small circle of the last run is gone: the cartographer's floor inside the ring is the platform now. The leader has no dot, so that the ring does not look like a target (F002). It runs along the middle of the bridge and through the door opening on purpose: that way it crosses only the wall of the hall.",
    "applies_to": {
     "box": [
-     898,
+     860,
      1003,
      1045,
      1045
@@ -75,7 +93,26 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-wall-corners",
+   "text": "In the finished map the round west wall of the hall (wall-t90c0e, from (983, 983) to (967, 1032)) shows as five straight pieces with corners, while the rest of the circle is round. The drawing has a true arc there; compose flattens it, on this open line on the walls layer but not on the closed wall-tb3d5a. Perhaps the arc drawn as its own line, or as a curve, stays round; otherwise it is for compose.",
+   "applies_to": {
+    "box": [
+     960,
+     978,
+     990,
+     1036
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -111,6 +148,23 @@
    "outputs": {
     "decor.svg": "5fa28a0d0e7c76a4aa57cd8de0a34739ad2117fd",
     "labels.json": "9cf5a6fa9b800a9717242d89beff88e44d1da225"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "ae0a7a2823504a7ecb0fda8d18b57df1d6864082",
+    "edges.geojson": "6f48cef5a64a30237e3987db2959b289c46f230c",
+    "features.geojson": "6d6cda825d687725fed3d9f3f79e08cbba8831d4",
+    "frame.json": "7325b41bc4e6a78e134171717180a099e8c19240",
+    "trim.json": "c31b6f51372bd262cba874b199ffd71bf405d0b5",
+    "walkable.geojson": "a3cff1aa1131ec0cff5d44d63897f2793565c562"
+   },
+   "outputs": {
+    "decor.svg": "a3da96386e87e530318fca574813b97d3e3794a0",
+    "labels.json": "64ac6e41012efc1ffc5836711f0d5538f26ee313"
    }
   }
  ]

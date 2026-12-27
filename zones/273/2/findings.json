@@ -1,0 +1,158 @@
+{
+ "format": "remapster-findings/2",
+ "map": "273/2",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T15:13Z",
+   "reviewed": {
+    "decor.svg": "8b9a9b28028072cf5cc58d138c641ed319c14fc9",
+    "drawing.svg": "49fc1bd1b3278a4db15adbad1e76b584c8d1d4ee",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "46de9517cb19a4f331817506327b20a31a9b844d"
+   },
+   "coverage": {
+    "G-6": "the north-west chamber's top wall follows the data, joined and clean",
+    "H-6": "loop round the rock core is open on all sides; west side of the north warp end closed, as in the data",
+    "G-7": "chamber and the way south are open, both walls run with the data",
+    "H-7": "the crossings at the long north-south way are open, rock core closed, walls join",
+    "I-6": "north-east chamber follows the data; east side of the north warp end closed as in the data",
+    "J-6": "outer wall of the north-east chamber is one clean line on the data",
+    "I-7": "way from the warp end to the chamber and the way down to the east bridge chamber are both open, walls join",
+    "J-7": "south corner of the north-east chamber and the way down are open and clean",
+    "I-8": "rock bridge has solid edges, the way below runs through dashed; walls follow the data and join; loop to the east open",
+    "J-8": "east loop is open, its narrow end stops where floor and rock end",
+    "F-8": "west wall of the lower way follows the data, clean",
+    "G-8": "rock bridge runs north to south with solid edges, the way below is dashed under it and open both sides",
+    "F-9": "west bend and the way into the south-west chamber are open, walls on the data",
+    "G-9": "wall-25 rightly closes the way up, but it is an open ledge, a drop from the west bend with no red arrow; the rest is open and on the data",
+    "H-8": "wall-24 rightly closes the way up, but it is an open ledge, a drop to the lower way with no red arrow; walls join, ways open",
+    "I-9": "south-east chamber follows the data; wall-26 meets the corner at I-9/a1, its drop is H-9's",
+    "H-9": "wall-26 stands on an open ledge, a drop to the south-east way with no red arrow; south warp end and its crystal are right",
+    "F-10": "south-west chamber is one clean closed outline on the data",
+    "G-10": "east lobe of the south-west chamber follows the data, closed; nothing else here",
+    "H-10": "way from the west, the south warp end and the chamber all meet openly, walls on the data",
+    "I-10": "south wall of the south-east chamber is clean and follows the data"
+   },
+   "summary": "The cave is true to the data and close to the game map: walls join, both rock bridges and the ways below them read well, and every way is open. One thing is missing: at three crossings the upper way ends at an open ledge people can drop from, and the map shows a plain wall there."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T15:16Z",
+   "reviewed": {
+    "decor.svg": "91d3cbb6350788f2d7a886ff55b83402dae15e88",
+    "drawing.svg": "49fc1bd1b3278a4db15adbad1e76b584c8d1d4ee",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "c54586a6302102b2fbbf09c12d9dc94d903a936c"
+   },
+   "coverage": {
+    "G-7": "unchanged, chamber and ways open, walls on the data",
+    "H-7": "unchanged, crossings open, the way down to drop-north is clear",
+    "G-8": "unchanged but for the tail of drop-west at its foot; bridge and way below read well",
+    "H-8": "drop-north crosses wall-24 from the high to the low side; its border pales wall-24",
+    "I-7": "unchanged, the two ways are open and clean",
+    "J-7": "unchanged, chamber corner and way down open",
+    "I-8": "bridge unchanged and clear; the tail of drop-east pales wall-1 at a4",
+    "J-8": "unchanged, the narrow east end is closed at the rock",
+    "F-8": "unchanged, west wall clean",
+    "G-9": "drop-west crosses wall-25 from the high to the low side; its head fills the way, its border pales wall-25 and wall-14",
+    "F-9": "unchanged, west bend and way to the south-west chamber open",
+    "F-10": "unchanged, chamber outline clean and closed",
+    "G-10": "unchanged, east lobe clean",
+    "H-9": "drop-east crosses wall-26 from the high to the low side; its border pales wall-26 and the corner of wall-9; crystal unchanged",
+    "I-9": "the head of drop-east lies on the line of wall-7 at a2, as it is as wide as the way; the chamber is unchanged",
+    "H-10": "unchanged, the three ways meet openly",
+    "I-10": "unchanged, south wall clean"
+   },
+   "summary": "The three one-way drops now have their red arrows, each across the right edge and pointing down. The rest of the cave is unchanged and clean. What is left is the size of the arrow, which is too large for ways this narrow; that is for the editors."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "G-9/b2",
+   "box": [
+    881,
+    1110,
+    903,
+    1132
+   ],
+   "ids": [
+    "wall-24",
+    "wall-25",
+    "wall-26"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "Three one-way drops have no red arrow",
+   "text": "wall-25 (G-9) stands on an open ledge, not in solid rock: the upper way at -30 ends there, 10 yalm above the lower way at -40. The handoff bends-that-touch says there is rock between and nobody can cross. In the 3D view that is not so: from the lower way you see over the bank into the upper way (`./mg view 273/2 0 --at 902,1132 --yaw 315 --height -38.5 --pitch 35 --of zone`), and from the upper edge at wall-24 you look down on the lower floor (`--at 1015,989 --yaw 225 --height -27.5 --pitch -45`). The game map draws these crossings open too. As drawn, a player takes them for walls and misses the way down. Also in: H-8 (wall-24, -30 down to -40) and H-9, at the edge of I-9 (wall-26, -40 down to -50). Right: the three lines stay, since nobody can climb back up, and each gets the red arrow of E-09 across it. The high side is north and west of wall-25 and wall-26, and north and east of wall-24; the head lies on the other side. The stencil is 112 px long and the ways are about 20 px wide, so straight across the diagonal its head would lie on rock. Turn it along a way that goes straight on over the edge, for instance from north to south, and keep the head off the walls. If it does not fit in its own size, say so in a handoff, so that the editors can decide on a smaller one.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "partly",
+     "text": "Checked in the 3D view and the height map: all three are open edges with a drop of about 10 yalm. Each has the red arrow now, in its own size, from north to south across the line, tail on the high side and head on the low side; the lines stay. The ways are about as wide as the head, so it has little room: about 2 px at wall-24, under 1 px at wall-25, and at wall-26 it just touches the wall's line. Every other angle I tried at full size was tighter there. To keep the heads off the walls, the anchors of drop-north and drop-east are moved 20 to 29 px along the arrow, away from the edge; the shafts still cross it. The handoff one-way-size asks the editors about a smaller arrow.",
+     "changed": [
+      "drop-north",
+      "drop-west",
+      "drop-east"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "drop-north, drop-west and drop-east cross wall-24, wall-25 and wall-26, with the tail on the high side and the head on the low side; the three lines stay. The tight fit comes from the fixed size of the stencil and is a finding of its own, for the editors."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "H-9/d2",
+   "box": [
+    1070,
+    1125,
+    1100,
+    1160
+   ],
+   "ids": [
+    "drop-north",
+    "drop-west",
+    "drop-east"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The one-way arrow is too large for narrow ways",
+   "text": "The head of drop-east is as wide as the way and lies on the line of wall-7, though E-09 asks for room round it. Its light border also pales the walls beside it, most of all the ledge wall-26 that it is there to explain. Also in: G-9 (drop-west, beside wall-25 and wall-14), H-8 (drop-north, beside wall-24), I-8 and I-9 (drop-east). The decorator cannot mend this: the stencil is 112 px long and has one size, and the ways are about 21 px wide. For the editors to decide: may the arrow be smaller in narrow ways? The decorator's handoff one-way-size reckons that 60 % leaves about 3 px free on both sides of each head. Right would also be a border that lightens floor only and leaves wall lines at full strength, as the halo of the other symbols does (L-06).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,183 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (citadel 0.984; all floor 0.983); marked not floor, in none of these shares: 12.3 m.u.² of reached floor: citadel.ops[3] 4.1 (ledges and beams over the north gate, 6 yalm and more above the hall, no way up); citadel.ops[4] 4.1 (ledges and beams over the south gate, 6 yalm and more above the hall, no way up); citadel.ops[5] 2.1 (the part of a rubble heap that sticks out west of the corridor, inside solid rock); citadel.ops[6] 2.1 (the part of a rubble heap that sticks out south of the corridor, inside solid rock); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "c9a3aea40a2e85e968a1bc4cbcd6c00abb51f00a",
+    "frame.json": "9f8c7fbd072de6ff7062c8225f4e98ebb9fc68e7",
+    "walkable.geojson": "9b98fd4c4c22b6b90ffc6ee7125fd09348e0ca6a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "floor-holes-north",
+   "text": "White gap in the corridor: a real hole broken through the paving, not a fault of the trim. A cave of map 200/1 lies under it. People walk past it; the walls of the corridor run on beside it. The wall lines jump at the hole and need mending.",
+   "applies_to": {
+    "box": [
+     213,
+     197,
+     219,
+     203
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "floor-holes-middle",
+   "text": "Two real holes in the paving of the middle corridor, around (231.5, 244) and (232, 251). A cave lies about 4 yalm below. Its rock rim (mesh 0:164) is removed: it showed as a brown seam between the four middle chambers, which have solid walls there.",
+   "applies_to": {
+    "box": [
+     229,
+     241,
+     235,
+     255
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "floor-holes-southwest",
+   "text": "Real holes in the paving: three around (204, 280), one at (199.5, 284.5). A cave of map 200/1 lies under them.",
+   "applies_to": {
+    "box": [
+     197,
+     277,
+     209,
+     287
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rubble-removed",
+   "text": "Every small loose object of the map (rubble, fallen beams, crates, shelves, lights; meshes x_01 to x_16) is removed in the trim. The paving under it is whole. walkable.geojson still has specks outside the walls where rubble sticks into the rock: draw no floor there.",
+   "applies_to": {
+    "box": [
+     188,
+     144,
+     301,
+     320
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "way-not-on-game-map",
+   "text": "The game map does not draw the ways north of the north gate hall: the corridor from the gate (248, 192) by (248, 184) to the east, the exit corridor up to (296, 144) and the corridor at u 280 down to (280, 216). They are real floor of this map, joined to what it draws, and the exit to Sauromugue Champaign lies there. The trim shows them. The floor climbs to about 19 yalm.",
+   "applies_to": {
+    "box": [
+     236,
+     143,
+     301,
+     218
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gates",
+   "text": "The gate halls end at a double door: _5ki in the north at (248, 192.5), _5k9 in the south at (248, 303.5). The ledges and beams over both, at 6 yalm and more, are cut away and marked as no floor. In the trim the south hall ends at the gate because the way beyond belongs to map 200/3.",
+   "applies_to": {
+    "box": [
+     244,
+     191,
+     252,
+     305
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cave-loops",
+   "text": "Rock stands between two branches of the tunnel at (269, 279.5), and a rock spur between the bends at (263.5, 216.5) and (279.5, 281). These small gaps are rock, not holes.",
+   "applies_to": {
+    "box": [
+     250,
+     208,
+     286,
+     288
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "closed-ends",
+   "text": "These corridor ends are dead ends, each closed by a wall (seen in 3D with the whole zone): (237, 184), (296, 205), (232, 221), (232, 275), (200, 269), (189, 280), (211, 280), (208, 200). No passage, so draw the wall across.",
+   "applies_to": {
+    "box": [
+     188,
+     183,
+     298,
+     282
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "c9a3aea40a2e85e968a1bc4cbcd6c00abb51f00a",
+    "frame.json": "9f8c7fbd072de6ff7062c8225f4e98ebb9fc68e7",
+    "walkable.geojson": "9b98fd4c4c22b6b90ffc6ee7125fd09348e0ca6a"
+   },
+   "outputs": {
+    "trim.json": "c88ae35138e9ab554a1ac8d7fcb8840365136f10"
+   }
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+{
+  "format": "remapster-ornaments/1",
+  "zone": 29,
+  "map": 1,
+  "map_id": 2,
+  "projection": {
+    "scale": 1,
+    "off_x": -272,
+    "off_y": -360
+  },
+  "theme": "default",
+  "generator": {
+    "tool": "tools/mapgen (build step 4)",
+    "version": "4",
+    "rules": "docs/ornaments/ornament-rules.yaml",
+    "client": "2026-11-27",
+    "date": "2026-12-27",
+    "orphans": []
+  },
+  "generated": [
+    {
+      "anchor": {
+        "map": [
+          420.25,
+          285
+        ]
+      },
+      "arrow": {
+        "angle": 0,
+        "gap": 3.5,
+        "length": 17.5
+      },
+      "id": "agent:exit.misareaux-coast",
+      "label": {
+        "align": "left",
+        "offset": [
+          25,
+          0
+        ],
+        "text": "Misareaux Coast",
+        "valign": "middle",
+        "wrap": 45
+      },
+      "link": {
+        "zone": 25
+      },
+      "style": "label.exit.field",
+      "type": "exit",
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "exit.misareaux-coast",
+        "confidence": "medium"
+      }
+    },
+    {
+      "anchor": {
+        "map": [
+          166.5,
+          260.75
+        ]
+      },
+      "arrow": {
+        "angle": 90,
+        "gap": 3.5,
+        "length": 17.5
+      },
+      "id": "agent:exit.monarch-linn",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          29.5
+        ],
+        "text": "Monarch Linn",
+        "valign": "middle"
+      },
+      "link": {
+        "zone": 31
+      },
+      "style": "label.exit.field",
+      "type": "exit",
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "exit.monarch-linn",
+        "confidence": "medium"
+      }
+    }
+  ],
+  "manual": [],
+  "overrides": {}
+}

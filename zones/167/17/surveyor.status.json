@@ -1,0 +1,275 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (tunnels 0.997; all floor 0.981); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "f514fc17c9e378ddf21b0a56ba749a5bd2b2acb7",
+    "frame.json": "dc0942f6a22516bfbbeb1275611baf363e295ace",
+    "walkable.geojson": "215fb303146e89e7dee57f7ccae51ef9efed16e2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "channel",
+   "text": "The dark strip down the middle of every tunnel and both chambers is a sunk channel, about 1 yalm below the ledges on both sides (-17 against -16). The data flags it as water and leaves it out of the walkable floor; the 3D view shows dark paving and no water surface, and the game map draws the whole width as plain floor. I suggest floor from wall to wall, without water. Unsure: whether the edge of the ledges should have a line; the game map has none.",
+   "applies_to": {
+    "box": [
+     214,
+     260,
+     314,
+     330
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "grate-1",
+   "text": "A low drain behind iron bars at the end of the tunnel; nobody passes. The tunnel ends with a wall here, as on the game map. The traced lines run round the short piece behind the bars: leave that piece out.",
+   "applies_to": {
+    "box": [
+     277,
+     257,
+     284,
+     261
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "grate-2",
+   "text": "A low drain behind iron bars at the end of the tunnel; nobody passes. The tunnel ends with a wall here, as on the game map. The traced lines run round the short piece behind the bars: leave that piece out.",
+   "applies_to": {
+    "box": [
+     312,
+     294,
+     316,
+     298
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "grate-3",
+   "text": "A low drain behind iron bars at the end of the tunnel; nobody passes. The tunnel ends with a wall here, as on the game map. The traced lines run round the short piece behind the bars: leave that piece out.",
+   "applies_to": {
+    "box": [
+     266,
+     294,
+     271,
+     298
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "grate-4",
+   "text": "A low drain behind iron bars at the end of the tunnel; nobody passes. The tunnel ends with a wall here, as on the game map. The traced lines run round the short piece behind the bars: leave that piece out.",
+   "applies_to": {
+    "box": [
+     230,
+     289,
+     236,
+     293
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "grate-5",
+   "text": "A low drain behind iron bars at the end of the tunnel; nobody passes. The tunnel ends with a wall here, as on the game map. The traced lines run round the short piece behind the bars: leave that piece out.",
+   "applies_to": {
+    "box": [
+     212,
+     310,
+     216,
+     314
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "grate-6",
+   "text": "A low drain behind iron bars at the end of the tunnel; nobody passes. The tunnel ends with a wall here, as on the game map. The traced lines run round the short piece behind the bars: leave that piece out.",
+   "applies_to": {
+    "box": [
+     244,
+     329,
+     252,
+     333
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "grate-7",
+   "text": "A low drain behind iron bars at the end of the tunnel; nobody passes. The tunnel ends with a wall here, as on the game map. The traced lines run round the short piece behind the bars: leave that piece out.",
+   "applies_to": {
+    "box": [
+     277,
+     315,
+     284,
+     319
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "grate-8",
+   "text": "A low drain behind iron bars at the end of the tunnel; nobody passes. The tunnel ends with a wall here, as on the game map. The traced lines run round the short piece behind the bars: leave that piece out.",
+   "applies_to": {
+    "box": [
+     243,
+     278,
+     248,
+     282
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "niches-west",
+   "text": "The short spurs on the chamber's north, west and east sides are niches high in the wall (north one at -8, floor at -16), not ways. The data counts parts of them as floor. The game map shows none: close the wall across them.",
+   "applies_to": {
+    "box": [
+     258,
+     258,
+     270,
+     267
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "niches-east",
+   "text": "The short spurs on all outer sides of this chamber are niches high in the wall, not ways. The data counts parts of them as floor. The game map shows none: close the wall across them.",
+   "applies_to": {
+    "box": [
+     291,
+     258,
+     302,
+     270
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "arches",
+   "text": "Thin light strokes and white gaps across the tunnels are what the cut leaves of the stone arches and their pillars. No wall crosses the way there. The tunnel walls are built and straight; their traced lines break at each pillar and can be joined.",
+   "applies_to": {
+    "box": [
+     214,
+     258,
+     314,
+     330
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passage-16",
+   "text": "Stairs climb from -16 to -8 here and go on to map 167/16. The straight north edge is where the data was cut: leave it open.",
+   "applies_to": {
+    "box": [
+     214,
+     287,
+     230,
+     298
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "f514fc17c9e378ddf21b0a56ba749a5bd2b2acb7",
+    "frame.json": "dc0942f6a22516bfbbeb1275611baf363e295ace",
+    "walkable.geojson": "215fb303146e89e7dee57f7ccae51ef9efed16e2"
+   },
+   "outputs": {
+    "trim.json": "4faad0dc7708beaf3ec752c48f67a9f8d6522011"
+   }
+  }
+ ]
+}

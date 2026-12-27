@@ -1,12 +1,10 @@
-# Review after the zone review, map 173/1
+# Review r0 of the run for ticket #365, map 173/1
 
-All eight findings are marked fixed, none is new.
+The two west pits (A-9 to B-10) are as the ticket and the style guide want them: `ledge-2` and `ledge-3` are closed lines, filled brown right up to the line, with no red arrow and nothing of the decorator's left there. One new finding, low: the spring cave's pools have the river colour instead of the pond colour (S-03).
 
-Unsure of, because map 173/2 is not in this folder:
-- **F005**: the hall is plain here now, but the seam at (256, 1217) was not seen side by side with 173/2.
-- **F007**: the clam reads as a shell; its shape and size were not compared with the shell on 173/2.
-- **F004 and F008**: the low boulders are out and two rocks stay on the tall outcrops in D-9. If the other maps have such tall outcrops and leave them bare, the zone review may want these two out as well.
+Unsure of:
+- **data-pit instead of data-hole**: the ticket asks for `data-hole`. W-12 is newer and names two pits of this tunnel's main hall, so `data-pit` is right by the guide. In 3D the two openings lead into one dark gully under the strip of floor between them, and I saw no way on from it. I looked from two places only, and no walkable-floor data covers the spot in this folder.
+- **The pits' outlines**: they lie west of x 256, where this map has no height or texture picture. Their shapes and places agree with the 3D view from above and with the game map; this is by eye, not measured.
+- **The pools' colour**: whether the other maps of the zone use the pond colour for the same cave cannot be seen from this folder.
 
-The ledges and the low hall now have the same tone, so only the ledge line shows the drop of about 6 yalms. That follows from F005.
-
-Reports: the doors report's `_4t0` is the giant clam and needs no opening. The drops report has the same count as in the review before (77); it was not gone through again.
+Reports: lint, reach, labels, leaders and decor-check are clean. The doors report's `_4t0` is the giant clam and needs no opening. The drops report lists 77 spots without a line, as many as in the last review; I read the list but did not go to each spot.

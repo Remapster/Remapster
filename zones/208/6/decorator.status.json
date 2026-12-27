@@ -1,0 +1,113 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "review",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "d0e0c0c404c9ab550cb36ee9a2ee354db4915c9e",
+    "edges.geojson": "c6db281b26f0c3676939da81c7c037724861b6eb",
+    "features.geojson": "e7530c856162d5dd6e474a616f8e9113684f50fe",
+    "frame.json": "8a517c96c7e484d640116fe1660c72b6b0791009",
+    "trim.json": "26b5d77e604a75113f355e244e93ca97765d92e3",
+    "walkable.geojson": "38ea52a6619a54aff9e734869b5438411a99de33"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "9ccf17b1f65e1df6be83297cac14d1e8f8481f53",
+    "edges.geojson": "c6db281b26f0c3676939da81c7c037724861b6eb",
+    "features.geojson": "e7530c856162d5dd6e474a616f8e9113684f50fe",
+    "frame.json": "8a517c96c7e484d640116fe1660c72b6b0791009",
+    "trim.json": "26b5d77e604a75113f355e244e93ca97765d92e3",
+    "walkable.geojson": "38ea52a6619a54aff9e734869b5438411a99de33"
+   }
+  }
+ ],
+ "handoff": [
+  {
+   "id": "root-pillars-drawn",
+   "text": "The game map does not draw the two thick root columns. They are drawn on purpose, small and in the thin brown line: in 3D each stands from floor to ceiling in the middle of its cave. The walkable data has floor there.",
+   "applies_to": {
+    "box": [
+     1070,
+     815,
+     1104,
+     1233
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-west-exit-label",
+   "text": "The game map shows neither the north-west tunnel nor its exit. The label and arrow come from exits.json. The arrow points north as the data gives it, though the tunnel turns west past the drawn end.",
+   "applies_to": {
+    "box": [
+     375,
+     350,
+     625,
+     690
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sand-pit-no-arrow",
+   "text": "The sand pit has no red arrow and no label: E-09 gives none to a pit, and R-07 makes a trap floor plain floor.",
+   "applies_to": {
+    "box": [
+     592,
+     857,
+     690,
+     946
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "d0e0c0c404c9ab550cb36ee9a2ee354db4915c9e",
+    "edges.geojson": "c6db281b26f0c3676939da81c7c037724861b6eb",
+    "features.geojson": "e7530c856162d5dd6e474a616f8e9113684f50fe",
+    "frame.json": "8a517c96c7e484d640116fe1660c72b6b0791009",
+    "trim.json": "26b5d77e604a75113f355e244e93ca97765d92e3",
+    "walkable.geojson": "38ea52a6619a54aff9e734869b5438411a99de33"
+   },
+   "outputs": {
+    "decor.svg": "a80050e6dc7b1bd99b407da98aa44547a828ffba",
+    "labels.json": "1b1027df69b476bc1182267d598210dafe3f4788"
+   }
+  }
+ ]
+}

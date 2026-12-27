@@ -1,7 +1,10 @@
-# Review of map 9/4, after the zone review
+# Review r0 of map 9/4, regeneration ticket #393
 
-No new findings; F001 is fixed. Unsure of:
+No findings. The map has what the ticket asks for: built walls, plain laid floor, the pit, plain lifts and labels as in today's style guide. This map has no exits to other zones and no holes.
 
-- **The round hall's floor.** The walkable data has a full disc at -16.8 yalms across the hall, 0.8 under the ledges, where the 3D view shows only a drop to -32. The map follows what is seen: ledges, bridge, platform, pit. If players can in fact walk on that disc, the ledge lines and the darker pit mislead, and the game's plain circle is right. The files here cannot settle it; a look in the game would. From the map, the three ledges at the north-east, south-east and south-west do not lead to the bridge.
-- **The hall lift's leader** (F001, fixed) crosses three lines, more than the rule allows. Accepted: two are the lift's own rings, the third is the hall's wall, and it reads clearly.
-- The "Lift" labels do not say where the lifts lead: the four side lifts to 9/3, the hall's to 9/0.
+Unsure of:
+
+- **Pit or hole in the round hall.** The data has floor at the foot of the shaft (-32 yalms), and the brief lists floor of map 9/0 there. In the 3D view the foot is walled all round, and I saw no doorway. W-12 names this shaft as a pit, so I left it. If players can drop in and go on to 9/0, it would be a hole (W-11).
+- **The floor nobody sees at -16.8 yalms.** The walkable data has a full disc across the shaft, where the 3D view shows only the drop. If players can walk on it, the pit misleads. Only a look in the game can settle it. By the map, the north-east, south-east and south-west ledges do not lead to the bridge.
+- **The hall lift's leader.** The leaders tool still flags it as running along the pit's line for 16 px. Close up it only crosses that line twice, so I raised nothing.
+- **Elevator in upright letters** (type building) follows the picture of E-10; the text names no type. The zone's other maps should have the same (Z-01), which I cannot see from here.

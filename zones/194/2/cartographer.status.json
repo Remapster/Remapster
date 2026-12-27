@@ -1,0 +1,180 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "1647c8c791ca9fab7a7af2f538b6a22057a4e653",
+    "features.geojson": "a6bd0cd9e4fe9f9c7d4612824643b803fffb13ba",
+    "frame.json": "9b4f2d65f196d7233500fbca4c10c68c381645b9",
+    "trim.json": "42f52c990f767c82222f7133241af354b850c5f6",
+    "walkable.geojson": "496f2b67ee1f1993cf97b9e80d58698bf60436d4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "north-rooms-new",
+   "text": "The game map does not draw the corridor, square room and round chamber north of the west wing. They are walkable floor behind door _5e0, so they are drawn on purpose.",
+   "applies_to": {
+    "box": [
+     844,
+     652,
+     884,
+     786
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "round-machine",
+   "text": "The round chamber is left as plain floor. A solid domed machine about 15 px wide stands in its middle, centre (864, 672): it needs a landmark. The floor round it lies about 1.1 yalm lower than the rim, but goes down in small steps, so there is no ledge. Stairs lead down on the north side, y 656 to 661, x 860 to 868.",
+   "applies_to": {
+    "box": [
+     844,
+     652,
+     884,
+     692
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "platforms",
+   "text": "The six small shapes open on one side are stone platforms 2.5 yalm high, each with a machine on top. The open side is where the steps go up; that is why their lines end free. Centres and step side: (864, 732) south, (864, 800) east, (928, 800) west, (1056, 790) south, (1184, 800) east, (1248, 800) west. The steps are about 4 px wide and 7 px long. The middle platform is joined to the north wall, as the space behind it is only 2 px.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pillars",
+   "text": "The two small closed squares at (896, 800) and (1216, 800) are pillars from floor to ceiling. The game map leaves them out. They are no pits.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "long-stairs",
+   "text": "All three long corridors are stairs over their sloping part: west x 966 to 1016 (up to the east), east x 1096 to 1146 (up to the west), y 794 to 806; south y 838 to 888 (up to the south), x 1050 to 1062. The exit lies on the south stairs at y 850, so the stairs run on into the part past the exit.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cells-street",
+   "text": "The 14 cells are floor with walls, not rooms: the game map draws them as street and the data lists no rooms. Each is drawn up to the corridor wall, 4 px longer than its real floor, as the wall between is too thin for two lines. The openings are the doors at their true width.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cross-hall",
+   "text": "The cross hall south of the exit, y 922 to 934, is left out on purpose: it lies past the exit, and the game map fades the way out before it.",
+   "applies_to": {
+    "box": [
+     1024,
+     850,
+     1088,
+     936
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "back-wall",
+   "text": "Door _neo in the north wall of the middle chamber is drawn closed: no floor of this map lies behind it, and the game map has a closed wall there.",
+   "applies_to": {
+    "box": [
+     1044,
+     780,
+     1068,
+     792
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "door-5e0-width",
+   "text": "The opening at door _5e0 shows 9 px wide, as wide as its corridor; the door is 7.3 px. The drawing has a 1 px stub on each side, which compose cuts as too long; forcing them in gave ragged corners.",
+   "applies_to": {
+    "box": [
+     854,
+     778,
+     874,
+     790
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "1647c8c791ca9fab7a7af2f538b6a22057a4e653",
+    "features.geojson": "a6bd0cd9e4fe9f9c7d4612824643b803fffb13ba",
+    "frame.json": "9b4f2d65f196d7233500fbca4c10c68c381645b9",
+    "trim.json": "42f52c990f767c82222f7133241af354b850c5f6",
+    "walkable.geojson": "496f2b67ee1f1993cf97b9e80d58698bf60436d4"
+   },
+   "outputs": {
+    "drawing.svg": "21f598d9bddbfa9232653da210b16f2a13967423"
+   }
+  }
+ ]
+}

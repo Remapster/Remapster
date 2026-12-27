@@ -11,6 +11,7 @@ use crate::{
     state::{Action, Cell, Hold, Layer, Layers, ViewKind},
     theme::{self, Theme, Tint},
     tiles::Reach,
+    tip::{note, note_half},
     view::View,
     words::Word,
     work::MapId,
@@ -40,6 +41,8 @@ pub struct Window {
     bar: Rect,
     gold: Argb,
     paper: Argb,
+    text: Argb,
+    on_ink: Argb,
     grid: Argb,
     sizes: theme::Window,
     /// The strips with the letters and numbers of the cells.
@@ -77,11 +80,11 @@ impl Window {
         let [w, h] = screen.map(|s| s as f32);
         let (scale, sizes, full) = (h / 1080.0, theme.window, &theme.place);
         let px = |size: f32| (size * scale).round();
-        let all = inside(Rect { x: 0.0, y: 0.0, w, h }, [px(full.margin); 4]);
+        let all = Rect { x: 0.0, y: 0.0, w, h }.inside([px(full.margin); 4]);
         let (band, header, strip) = (px(sizes.band), px(sizes.header + sizes.band), px(sizes.strip));
         let [left, right] = if full.strip_right { [band, strip] } else { [strip, band] };
         let [top, bottom] = if full.header_below { [band, header] } else { [header, band] };
-        let map = inside(all, [left, top, right, bottom]);
+        let map = all.inside([left, top, right, bottom]);
 
         let (disc, gap, inset) = (px(sizes.disc), px(14.0), px(sizes.inset));
         // From an end of the bar to the start of the line.
@@ -90,11 +93,11 @@ impl Window {
         let mut ruler = ruler::Style::new(theme, scale);
         let controls = |discs: f32| bar[0] + discs * (gap + disc);
         // Beside the strips, where those are at the window's edge.
-        let mut free = inside(map, ruler.widths.map(|w| w + inset));
+        let mut free = map.inside(ruler.widths.map(|w| w + inset));
         if free.w < controls(2.0) || free.h < disc.max(bar[1]) {
             // The zoom matters more.
             ruler.widths = [0.0; 4];
-            free = inside(map, [inset; 4]);
+            free = map.inside([inset; 4]);
         }
         if free.w < controls(1.0) || map.w < LEAST * scale || map.h < LEAST_HIGH || free.h < disc.max(bar[1]) {
             return None;
@@ -120,6 +123,8 @@ impl Window {
             bar,
             gold: theme.colour(Tint::Gold).premultiplied(),
             paper: theme.colour(Tint::Paper).premultiplied(),
+            text: theme.colour(Tint::Text).premultiplied(),
+            on_ink: theme.colour(Tint::OnInk).premultiplied(),
             grid: theme.colour(Tint::Grid).premultiplied(),
             sizes,
             ruler,
@@ -233,13 +238,13 @@ impl Window {
         // First those that have the corners, or what is left could be one of the others.
         let [left, top, right, bottom] = self.ruler.over(self.map, view).strips();
         exits.retain_mut(|exit| {
-            let whole = rect(exit.area);
+            let whole = exit.area.rect();
             let mut seen = whole.and(self.map);
             for over in [top, bottom, left, right, self.scan, self.disc, self.bar] {
                 seen = without(seen, over);
             }
             if seen != whole {
-                exit.area = area(seen);
+                exit.area = Area::of(seen);
             }
             seen.w > 0.0 && seen.h > 0.0
         });
@@ -255,14 +260,14 @@ impl Window {
     /// Whether nothing of the window lies over the map here.
     pub fn open_map(&self, at: [f32; 2], view: &View) -> bool {
         let over = self.ruler.over(self.map, view).strips().into_iter().chain([self.scan, self.disc, self.bar]);
-        area(self.map).has(at) && !over.into_iter().any(|r| r.w > 0.0 && r.h > 0.0 && area(r).has(at))
+        Area::of(self.map).has(at) && !over.into_iter().any(|r| r.w > 0.0 && r.h > 0.0 && Area::of(r).has(at))
     }
 
     /// The window around the map with all its controls.
     pub fn draw(&self, list: &mut DrawList, sheet: &Sheet, content: &Content, hits: &mut Hits) {
         let (s, all, map, full) = (self.scale, self.all, self.map, content.full);
-        hits.holds.push((Hold::Map, area(map)));
-        hits.ours = Some(area(all));
+        hits.holds.push((Hold::Map, Area::of(map)));
+        hits.ours = Some(Area::of(all));
         hits.full = full.keys();
 
         // The border in four pieces around the map, as nobody would see what is under that.
@@ -310,7 +315,8 @@ impl Window {
         let note = |p: &mut Pictures, y: f32, share: f32| {
             let half = [p.width(Word::NoMap) / 2.0 + 18.0 * s, 20.0 * s].map(f32::round);
             let at = [map.middle()[0].round(), y.round()];
-            p.stretch(Icon::Tip, rect(Area { middle: at, half, round: false }), false, faint(WHITE, share));
+            let area = Area { middle: at, half, round: false };
+            p.stretch(Icon::Tip, area.rect(), false, faint(WHITE, share));
             p.word(Word::NoMap, at, self.note, faint(WHITE, share));
         };
         if content.map.is_none() {
@@ -368,7 +374,7 @@ impl Window {
                 }
                 c.hits.buttons.push(Button { does: Action::Go(id), area });
             }
-            c.p.number(*map, middle, self.numbers);
+            c.p.number(*map, middle, self.numbers, self.text);
             if content.home == Some(id) {
                 let corner = [middle[0] + 18.0 * s, middle[1] - 16.0 * s];
                 c.p.icon(Icon::Here, corner, 0.0, WHITE);
@@ -384,7 +390,7 @@ impl Window {
         c.tool(Icon::Centre, self.disc.middle().map(f32::round), centre, false, Word::Centre);
 
         c.p.stretch(Icon::Bar, bar, false, WHITE);
-        c.hits.holds.push((Hold::Zoom, area(bar)));
+        c.hits.holds.push((Hold::Zoom, Area::of(bar)));
         let end = ((self.sizes.bar / 2.0 + 1.0) * s).round();
         for (icon, x, does) in
             [(Icon::Minus, bar.x + end, Action::ZoomOut), (Icon::Plus, bar.x + bar.w - end, Action::ZoomIn)]
@@ -418,7 +424,7 @@ impl Window {
         };
         let share = left / REST as f32;
         c.p.arc(middle, self.scan.w / 2.0 - 5.0 * s, 2.5 * s, [TAU * (1.0 - share), TAU], self.gold, None);
-        c.p.number(left.ceil() as u8, middle, self.numbers);
+        c.p.number(left.ceil() as u8, middle, self.numbers, self.on_ink);
         c.name(middle, Word::Scan);
     }
 
@@ -441,16 +447,6 @@ impl Window {
         };
         note(&mut c.p, word, middle.map(f32::round), half, self.note);
     }
-}
-
-/// Half the width and height of a note with this word.
-pub fn note_half(p: &Pictures, word: Word, scale: f32) -> [f32; 2] {
-    [p.width(word) / 2.0 + 11.0 * scale, 15.0 * scale].map(f32::round)
-}
-
-pub fn note(p: &mut Pictures, word: Word, middle: [f32; 2], half: [f32; 2], size: f32) {
-    p.stretch(Icon::Tip, rect(Area { middle, half, round: false }), false, WHITE);
-    p.word(word, middle, size, WHITE);
 }
 
 /// Draws buttons and notes where they are.
@@ -494,20 +490,6 @@ impl Controls<'_> {
         }
         self.hits.buttons.extend(does.map(|does| Button { does, area }));
     }
-}
-
-pub fn area(r: Rect) -> Area {
-    Area { middle: r.middle(), half: [r.w / 2.0, r.h / 2.0], round: false }
-}
-
-pub fn rect(a: Area) -> Rect {
-    let [x, y] = [0, 1].map(|i| a.middle[i] - a.half[i]);
-    Rect { x, y, w: 2.0 * a.half[0], h: 2.0 * a.half[1] }
-}
-
-/// What is left inside these distances from the left, top, right and bottom.
-fn inside(r: Rect, [left, top, right, bottom]: [f32; 4]) -> Rect {
-    Rect { x: r.x + left, y: r.y + top, w: (r.w - left - right).max(0.0), h: (r.h - top - bottom).max(0.0) }
 }
 
 /// The largest piece of `r` beside, above or below `over`.
@@ -570,7 +552,7 @@ mod tests {
             let mut theme = Theme::ours(Widget::Fullmap);
             theme.place.header_below = below;
             theme.place.strip_right = right;
-            theme.place.controls = crate::places::Edge { x: controls[0], y: controls[1] };
+            theme.place.controls = crate::parts::Edge { x: controls[0], y: controls[1] };
             let w = Window::new(&theme, [1920, 1080]).unwrap();
             assert_eq!([w.map.w, w.map.h], [usual.map.w, usual.map.h]);
             for (part, around) in [(w.map, w.all), (w.scan, w.map), (w.disc, w.map), (w.bar, w.map), (w.track, w.bar)] {
@@ -599,13 +581,13 @@ mod tests {
             let mut exits = vec![Button { does: Action::GoZone(1), area: exit }];
             w.cut(&mut exits, &near);
             for exit in &exits {
-                let r = rect(exit.area);
+                let r = exit.area.rect();
                 assert!(r.and(w.map) == r, "{r:?} is behind the window");
                 assert!([w.disc, w.bar].iter().all(|over| r.and(*over).w * r.and(*over).h == 0.0), "{r:?}");
             }
             exits.first().map(|e| [e.area.half[0], e.area.half[1]])
         };
-        let (m, bar) = (inside(w.map, w.ruler.widths), w.bar);
+        let (m, bar) = (w.map.inside(w.ruler.widths), w.bar);
         assert_eq!(cut(900.0, 500.0), Some([60.0, 14.0]), "all of it shows");
         assert_eq!(cut(m.x, 500.0), Some([30.0, 14.0]), "half behind the ruler");
         assert_eq!(cut(900.0, m.y - 7.0), Some([60.0, 3.5]), "most of it behind the ruler");

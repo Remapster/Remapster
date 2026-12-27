@@ -1,0 +1,7 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "cave", "why": "the tunnels and the chasm with its bridges",
+   "target": [{"source": "main"}],
+   "ops": [{"op": "notfloor", "box": [168, 223, 312, 241], "h": [8, 10], "why": "the lava at the bottom of the chasm, 30 yalm under the lowest way; a flat sheet that runs on behind the rock"},
+           {"op": "notfloor", "box": [312, 320, 328, 336.5], "h": [36.5, 37.6], "why": "the lava in the pit of the east round chamber, a flat sheet under the floor"},
+           {"op": "notfloor", "box": [200, 352, 216, 368], "h": [56.5, 57.6], "why": "the lava in the pit of the west round chamber, a flat sheet under the floor"},
+           {"op": "cut", "above": 3, "why": "the rock ceiling over the tunnels"}]}]}

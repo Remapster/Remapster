@@ -80,10 +80,10 @@ assert(#chat == 0)
 frame()
 same(calls[1], { 'start' })
 frame()
-same(calls[1], { 'state', true, 245, 1, 1, 2, -3, 0.5, false, 'Tester', 754, 6, 95, 5, 7 })
+same(calls[1], { 'state', true, 245, 1, 1, 2, -3, 0.5, false, 'Tester', 754, 6, 95, 5, 7, false })
 game.info.menu_open = true
 frame()
-same(calls[1], { 'state', true, 245, 1, 1, 2, -3, 0.5, true, 'Tester', 754, 6, 95, 5, 7 })
+same(calls[1], { 'state', true, 245, 1, 1, 2, -3, 0.5, true, 'Tester', 754, 6, 95, 5, 7, false })
 clock = clock + 1.1
 frame()
 same(calls[1], { 'start' })
@@ -94,6 +94,11 @@ assert(#(frame() and calls) == 1)
 local hidden = { 'state', false }
 game.me.status = 4
 same({ frame()[2] }, { false })
+for _, status in ipairs({ 2, 3 }) do
+    game.me.status = status
+    local call = frame()
+    same({ call[2], call[16] }, { true, true })
+end
 game.me.status = 0
 events['incoming chunk'](0x00B)
 same(frame(), hidden)

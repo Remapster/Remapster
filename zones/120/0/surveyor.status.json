@@ -1,0 +1,133 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (champaign 0.999; all floor 0.999); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "4c56b357172f2e3a2a4765d9fdd0b4d5d7514351",
+    "frame.json": "6b8de913cd251ee42bc75a449fa2b36c93816b1a",
+    "walkable.geojson": "147a444acac92d0e1cce3d4e7bea22db8b05ff41"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "side-cave-l10",
+   "text": "A walkable side cave leads from the pocket in L-10 south-east under the rock and ends in a small chamber; the data gives it no exit. The game map does not draw it. The trim cuts the rock away over it, so the straight edges of the white box around it in the pictures are the cut, not walls or cliffs. By exits.html it is a covered way.",
+   "applies_to": {
+    "box": [
+     393,
+     320,
+     400.5,
+     334
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "garlaige-ways",
+   "text": "Two short, straight, built tunnels lead south to Garlaige Citadel: H-10 at (243, 342) and J-10 at (317, 334). The rock and door frames over them are cut away; the thin white strips beside them are the cut. The game map draws neither.",
+   "applies_to": {
+    "box": [
+     242,
+     330,
+     318,
+     346
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "crystal-ridges",
+   "text": "The long white shapes are ridges of white crystal lying on the ground (meshes cry_line), not fissures or water. This is the south one, from (275, 283) to (289, 323): the game map marks it with a thin broken line. A second one runs from (213, 209) to (244, 244), which the game map does not mark. The data counts floor at their height, so they stay in the trim.",
+   "applies_to": {
+    "box": [
+     274,
+     282,
+     291,
+     324
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "towers-stay",
+   "text": "Six-sided stone towers, about 3.5 map units wide, stand on the field, for instance at (240, 248), (291, 303) and (349, 284). The game map draws them as small dark squares. Nobody walks inside in the data; their roofs stay in the trim as landmarks. The larger open squares with stairs are ruined forts whose inside is floor.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rampart-west",
+   "text": "A stone rampart with arches crosses the way from the Great Jeuno Bridge. Floor runs through under the arches: the wall line there must not close the way. The rampart stays in the trim, so a thin strip of floor under it is hidden.",
+   "applies_to": {
+    "box": [
+     177,
+     206,
+     186,
+     218
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "far-rock",
+   "text": "The separate bands of rock beyond the field's own cliffs, in the east (about x 368 to 432, y 160 to 340) and in the south (about y 334 to 388), are distant scenery without walkable floor; wall lines on them are strays. Two things there are floor: the side cave (side-cave-l10) and the winding way to Meriphataud Mountains, x 353 to 375, y 340 to 383. The two extra bridge arms west of (108, 176) are bridges nobody reaches; the game map draws only the one going west.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "4c56b357172f2e3a2a4765d9fdd0b4d5d7514351",
+    "frame.json": "6b8de913cd251ee42bc75a449fa2b36c93816b1a",
+    "walkable.geojson": "147a444acac92d0e1cce3d4e7bea22db8b05ff41"
+   },
+   "outputs": {
+    "trim.json": "b5eaba7caaffbd7616e14cae946605a7a0905b83"
+   }
+  }
+ ]
+}

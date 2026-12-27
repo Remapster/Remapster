@@ -38,12 +38,28 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "5c1bf2bed70846024b49135119a53dff38acc218",
+    "edges.geojson": "05fcf9bb2d7b9ed3f98bbbf854d927c0144f39a7",
+    "features.geojson": "ed8c50d6d4a127c9267fdf12b57cacc9cb1053b3",
+    "frame.json": "e211ef51ebf9601dee498b1569b7c84ef2de0ce6",
+    "trim.json": "2705d332bc0d64abdee35dba6e63bb193c9ff9f0",
+    "walkable.geojson": "975d4957ec0349d30ba9a98e92756ae35004bbfd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "pool-west-pond",
-   "text": "The west pool is drawn as a pond with its edge, on the shore of the cartographer's floor hole. The game map shows only a faint darker patch there and no shore line; the texture and height maps show the pool clearly. The stalagmites in it are left out, because the game map does not draw them.",
    "applies_to": {
     "box": [
      744,
@@ -52,6 +68,8 @@
      1177
     ]
    },
+   "id": "pool-west-pond",
+   "text": "The west pool is drawn as a pond with its edge, on the shore of the cartographer's floor hole. The game map shows only a faint darker patch there and no shore line; the texture and height maps show the pool clearly. The stalagmites in it are left out, because the game map does not draw them.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +78,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "pool-east-left-out",
-   "text": "The smaller east pool is not drawn: the game map shows plain ground there, and water is drawn where the game map shows it. The texture map shows the same dark surface as in the west pool, so the two pools now look different. If it should be water, the floor first needs a hole there, which is the cartographer's work; the pond can follow.",
    "applies_to": {
     "box": [
      1256,
@@ -70,6 +86,8 @@
      926
     ]
    },
+   "id": "pool-east-left-out",
+   "text": "The smaller east pool is not drawn: the game map shows plain ground there, and water is drawn where the game map shows it. The texture map shows the same dark surface as in the west pool, so the two pools now look different. If it should be water, the floor first needs a hole there, which is the cartographer's work; the pond can follow.",
    "for": [
     "reviewer",
     "cartographer"
@@ -79,8 +97,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "exit-arrows-turned",
-   "text": "The three exit arrows are turned about 22 to 25 degrees from the direction in exits.json, on purpose: each runs on from the slanted end of its drawn tunnel. The label Ghelsba Outpost stands above its arrow, not at its tip, because the pool cave leaves no space there.",
    "applies_to": {
     "box": [
      370,
@@ -89,6 +105,8 @@
      1200
     ]
    },
+   "id": "exit-arrows-turned",
+   "text": "The three exit arrows are turned about 22 to 25 degrees from the direction in exits.json, on purpose: each runs on from the slanted end of its drawn tunnel. The label Ghelsba Outpost stands above its arrow, not at its tip, because the pool cave leaves no space there.",
    "for": [
     "reviewer"
    ],
@@ -97,8 +115,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "no-names",
-   "text": "The game map prints no place names inside the grotto and draws no landmarks, only its title. So the exit labels are the only labels.",
    "applies_to": {
     "box": [
      520,
@@ -107,6 +123,8 @@
      1285
     ]
    },
+   "id": "no-names",
+   "text": "The game map prints no place names inside the grotto and draws no landmarks, only its title. So the exit labels are the only labels.",
    "for": [
     "reviewer"
    ],
@@ -115,14 +133,32 @@
    "at": "2026-12-23"
   },
   {
-   "id": "rocks-filled",
-   "text": "The twelve rocks with a closed ledge (F002) are filled with rm-f-rock, as on map 142/2 (F003). The game map leaves these rocks out. Each fill lies about 1.5 px inside its ledge, because compose lays it over the line: when a ledge moves, its fill has to follow.",
    "applies_to": {
     "box": [
      939,
-     748,
+     722,
      1521,
      1169
+    ]
+   },
+   "id": "rocks-filled",
+   "text": "All twenty rocks with a closed ledge are filled with rm-f-rock, as on map 142/2 (F003): the twelve of F002 and, new in this run, ledge-12 to ledge-19 (rock-12 to rock-19). The game map leaves these rocks out. Each fill lies about 1.5 px inside its ledge, because compose lays it over the line: when a ledge moves, its fill has to follow. The rock pillars stay without fill.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramps-no-stairs",
+   "text": "The two steep tunnels between the caves, here and near (1410, 835), climb without treads in the texture map, so they are ramps and stay plain floor (F-08). The one light line across the tunnel near (1091, 1024) is a seam in the texture.",
+   "applies_to": {
+    "box": [
+     1080,
+     1000,
+     1105,
+     1045
     ]
    },
    "for": [
@@ -130,7 +166,7 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -165,6 +201,23 @@
    },
    "outputs": {
     "decor.svg": "1ce9ac0d6e616aabfb88e5a20d2e935b39356673",
+    "labels.json": "c47a77279b65a3dffc794dcb3b1862d28c42514c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "5c1bf2bed70846024b49135119a53dff38acc218",
+    "edges.geojson": "05fcf9bb2d7b9ed3f98bbbf854d927c0144f39a7",
+    "features.geojson": "ed8c50d6d4a127c9267fdf12b57cacc9cb1053b3",
+    "frame.json": "e211ef51ebf9601dee498b1569b7c84ef2de0ce6",
+    "trim.json": "2705d332bc0d64abdee35dba6e63bb193c9ff9f0",
+    "walkable.geojson": "975d4957ec0349d30ba9a98e92756ae35004bbfd"
+   },
+   "outputs": {
+    "decor.svg": "11e7effa5ad2ba60f5b7be8bc14bc98cf1f14c58",
     "labels.json": "c47a77279b65a3dffc794dcb3b1862d28c42514c"
    }
   }

@@ -38,12 +38,29 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "76855c66a62eb8638506c35ae484d4c9dc27eb30",
+    "drawing.svg": "f8ec4b06ed3ce768fc2de17aa275f9b060cb7912",
+    "edges.geojson": "330557c4299dd862b6fb50ab2576ae184b123f89",
+    "features.geojson": "1a8924345354e5dc7e1796b70fc82dd49952cc7a",
+    "frame.json": "367f43cb21efed092e04706758c4fde8dd9e49d6",
+    "trim.json": "5517ad230485a70289ad24af32b92d44f461ccff",
+    "walkable.geojson": "ea5876c1f4ad7d492ce74a13f0094c068dbdc5b3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "river-end",
-   "text": "The game map draws the Blacktea River on past the end of our data at y 1568. Water and banks go on for some 80 px, following the turn of the game map's river; that part is drawn after the game map, not after the data. The label stands just past its end.",
    "applies_to": {
     "box": [
      1295,
@@ -52,16 +69,16 @@
      1725
     ]
    },
+   "id": "river-end",
+   "text": "The game map draws the Blacktea River on past the end of our data at y 1568. Water and banks go on for some 80 px, following the turn of the game map's river; that part is drawn after the game map, not after the data. The name lies on the river, turned along it (labels-as-before).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
   },
   {
-   "id": "gate-huts",
-   "text": "The two oval huts of the residential gate stand across the wall at y 1440, as on the game map, so decor-check names them. The arch between them is a thin line without the game map's closing line at y 1440, so that the way in reads as open.",
    "applies_to": {
     "box": [
      1403,
@@ -70,6 +87,8 @@
      1475
     ]
    },
+   "id": "gate-huts",
+   "text": "The two oval huts of the residential gate stand across the wall at y 1440, as on the game map, so decor-check names them. The arch between them is a thin line without the game map's closing line at y 1440, so that the way in reads as open.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +97,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "aurastery-ramps",
-   "text": "The two bridges of the Aurastery at (1435, 692) and (1435, 853) and the west one at (1308, 763) slope by 2.5 yalm, but have no treads in the texture: ramps, so no stairs are drawn (F-08).",
    "applies_to": {
     "box": [
      1290,
@@ -88,6 +105,8 @@
      872
     ]
    },
+   "id": "aurastery-ramps",
+   "text": "The two bridges of the Aurastery at (1435, 692) and (1435, 853) and the west one at (1308, 763) slope by 2.5 yalm, but have no treads in the texture: ramps, so no stairs are drawn (F-08).",
    "for": [
     "reviewer"
    ],
@@ -96,8 +115,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "south-arrow",
-   "text": "The plain arrow below the south road is the game map's, for the way to the other half of the town (F006). It has no label, as nothing says which map a passage leads to (E-04).",
    "applies_to": {
     "box": [
      845,
@@ -106,12 +123,63 @@
      1692
     ]
    },
+   "id": "south-arrow",
+   "text": "The plain arrow below the south road is the game map's, for the way to the other half of the town (F006). It has no label, as nothing says which map a passage leads to (E-04).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-23"
+  },
+  {
+   "id": "court-name-over-circle",
+   "applies_to": {
+    "box": [
+     755,
+     1013,
+     909,
+     1081
+    ]
+   },
+   "text": "Huntsman's Court lies over court.circle on purpose: labels-as-before gives this place and says so. It replaces the place west of the pond from F011; the circle stays whole. The tip of the apostrophe touches the lower edge of Optistery's east half at about (895, 1019). The place is the editor's, so it is left; 3 px down would clear it. The walls that svgq.py labels names are crossed only by the corners of the text box, not by letters.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "labels-given",
+   "applies_to": {
+    "box": [
+     125,
+     310,
+     1880,
+     1715
+    ]
+   },
+   "text": "All 13 labels stand at the positions of labels-as-before, to the px. Meant by it: leaders over water and across several lines, the arrow of Windurst Walls over the end of its road, the arrows of West Sarutabaruta and the Residential Area some way past the end of theirs, Blacktea River across the grid line x 1344. The box of Odin's Gate reaches 1.6 px over the grid line y 576.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "river-pond-colour",
+   "applies_to": {
+    "feature": "water.blacktea"
+   },
+   "text": "The river is rm-f-pond by pond-green-water, which goes before S-03.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -147,6 +215,24 @@
    "outputs": {
     "decor.svg": "6149dc2fce7f977c5e235c7648d753a502b1df41",
     "labels.json": "5b6f99c272ba2d63c9008511c56560af1bebae75"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "76855c66a62eb8638506c35ae484d4c9dc27eb30",
+    "drawing.svg": "f8ec4b06ed3ce768fc2de17aa275f9b060cb7912",
+    "edges.geojson": "330557c4299dd862b6fb50ab2576ae184b123f89",
+    "features.geojson": "1a8924345354e5dc7e1796b70fc82dd49952cc7a",
+    "frame.json": "367f43cb21efed092e04706758c4fde8dd9e49d6",
+    "trim.json": "5517ad230485a70289ad24af32b92d44f461ccff",
+    "walkable.geojson": "ea5876c1f4ad7d492ce74a13f0094c068dbdc5b3"
+   },
+   "outputs": {
+    "decor.svg": "877a75e9ef90abc2d8c41cbc7d67e9a836a241eb",
+    "labels.json": "fa64e63dcb993d3560be2cbf9ee4b8f236f7c1a3"
    }
   }
  ]

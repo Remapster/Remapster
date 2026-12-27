@@ -11,9 +11,11 @@ from tools.addon.pack import REPO
 from tools.addon.rules import Atlas, Stop
 
 
-def square(x0, y0, x1, y1):
-    return {'features': [{'geometry': {'type': 'Polygon', 'coordinates': [[[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]]]},
-                          'properties': {'kind': 'walkable'}}]}
+def square(x0, y0, x1, y1, level=0, theme=''):
+    """A map.svg with this floor."""
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:rm="urn:rm"><rm:mapgen theme="{theme}"/><g id="terrain.gen.walkable-L{level}">'
+            f'<path d="M{x0},{y0} L{x1},{y0} L{x1},{y1} L{x0},{y1} Z"/></g>'
+            '<g id="terrain.gen.context"><path d="M0,0 L512,0 L512,512 L0,512 Z"/></g></svg>')
 
 
 def mark(kind, u, v, zone=None, to=None, on=1, off=(0, 0), **more):
@@ -56,7 +58,7 @@ class Repo:
             'map': f'{zone}/{i}', 's': 0.8, 'remapster_map': None, 'record': {'scale': 4, 'off_x': off[0], 'off_y': off[1]},
             'bounds': {'margin_yalm': 16, 'x': [off[0] / 0.8 - 16, (512 + off[0]) / 0.8 + 16],
                        'n': [-(512 + off[1]) / 0.8 - 16, -off[1] / 0.8 + 16]}})
-        self.put(f'zones/{zone}/{i}/walkable.geojson', at)
+        self.text(f'zones/{zone}/{i}/map.svg', at)
         self.put(f'zones/{zone}/{i}/labels.json', {'units': 'px', 'labels': list(labels)})
 
     def text(self, path, text):
@@ -146,6 +148,8 @@ class Stops(unittest.TestCase):
         self.repo.drawn(7, 1, square(0, 0, 105, 100))
         off, *where = pack.check_frame(self.repo.atlas())[1]
         self.assertEqual((round(off, 6), *where), (20, '7/1', 'homepoint_1'))
+        self.repo.drawn(7, 1, square(0, 0, 105, 100, level=1))
+        self.assertEqual(round(pack.check_frame(self.repo.atlas())[1][0], 6), 20)
         self.repo.drawn(7, 1, square(0, 0, 100, 100))
         with self.assertRaisesRegex(Stop, 'homepoint_1 is 40 px off'):
             pack.check_frame(self.repo.atlas())
@@ -171,6 +175,10 @@ class Exits(unittest.TestCase):
 
     def test_a_label_with_only_the_number_of_the_zone(self):
         self.assertEqual(self.exits([{**label('west', 600, 400, 8), 'link': 8}]), [('west', None, 150, 8, None)])
+
+    def test_a_label_with_the_name_of_the_zone(self):
+        with self.assertRaisesRegex(Stop, '7/1: the link of west, east '):
+            self.exits([{**label(i, 600, 400, 8), 'link': link} for i, link in (('west', 'Old Town'), ('mid', 8), ('east', {'zone': '8'}))])
 
     def test_one_label_for_two_ways_to_the_same_map(self):
         self.repo.hand(7, mark('zone_1', 100, 100, 8, 3), mark('zone_2', 125, 100, 8, 3))

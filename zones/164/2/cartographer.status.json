@@ -1,0 +1,226 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "309cc3c65c99c30c3861d50d4eae870954977b3b",
+    "features.geojson": "592c28a19ef6c295b42065b13ba989d0926afc9f",
+    "frame.json": "b7d54bdcffb238501fe7474dba150ef8302bc409",
+    "trim.json": "73757f0136ef6c5a4412aff4444fe7695e82e13d",
+    "walkable.geojson": "6abe3ac2389ac98467f5a1d70b28e64ad7110f13"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "309cc3c65c99c30c3861d50d4eae870954977b3b",
+    "features.geojson": "592c28a19ef6c295b42065b13ba989d0926afc9f",
+    "frame.json": "b7d54bdcffb238501fe7474dba150ef8302bc409",
+    "trim.json": "73757f0136ef6c5a4412aff4444fe7695e82e13d",
+    "walkable.geojson": "6abe3ac2389ac98467f5a1d70b28e64ad7110f13"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "gate-tunnel",
+   "text": "Behind the gate _mkg at the platform a short unlit rock tunnel runs south-east and ends at the wall, as on maps 164/3 and 164/4. It is floor of this map and leads nowhere: no exit, no passage, no name or arrow (F001).",
+   "applies_to": {
+    "box": [
+     1178,
+     1048,
+     1198,
+     1070
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cave-platform-drawn",
+   "text": "The platform is floor-L1 with a ledge line round its free edges: it stands about 3.5 yalm over the cave floor, which goes on under it. People get up by a ladder on it; a small ladder mark would help the reader.",
+   "applies_to": {
+    "box": [
+     1160,
+     1032,
+     1190,
+     1062
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-floor-at-slab-edge",
+   "text": "The brief's passage to 164/1 at (736,1088) has no drawn floor on purpose: it is only the edge of a collision slab (surveyor's note slab-under-halls). The one at (853,896) is the same.",
+   "applies_to": {
+    "box": [
+     704,
+     1080,
+     752,
+     1096
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "dead-ends",
+   "text": "The three arms of the cross-shaped corridor and the west end of the corridor between the northwest cells (834,800) end at a wall, seen in 3D. The six blind doorways are closed too; the game map draws rooms behind some, where the data has no floor.",
+   "applies_to": {
+    "box": [
+     748,
+     768,
+     1048,
+     1200
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shared-cell-walls",
+   "text": "Neighbouring cells stand 2 to 4 px apart in the data. They share one wall line here, as on the game map, so a cell's edge can lie 2 px off.",
+   "applies_to": {
+    "box": [
+     834,
+     768,
+     1086,
+     1214
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cell-doors",
+   "text": "Openings of cells are drawn 8 px from line end to line end, so that about the real width stays clear between the 3 px lines.",
+   "applies_to": {
+    "box": [
+     834,
+     768,
+     1086,
+     1214
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-seen",
+   "text": "Stair flights, centres in px: (1039,800), (1056,820), (1056,1055), (1120,1164), (1096,1184), (1164,928), (1184,910), and along the metal ways at (1056,736) to (1075,736), (1168,736), (1184,680), (1120,795), (1120,845), (1140,864), (1184,815), (1200,800). Check each on the texture map.",
+   "applies_to": {
+    "box": [
+     1030,
+     650,
+     1230,
+     1192
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "huts-left-out",
+   "text": "The two open huts at (1072,960) and (1168,1004) and the low stages at (1020,864) and (1020,1120) are left as plain cave floor: raises of about 1 yalm. The thin rock at (1075,1118) is under 9 square yalm and is left out.",
+   "applies_to": {
+    "box": [
+     1004,
+     848,
+     1188,
+     1136
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "309cc3c65c99c30c3861d50d4eae870954977b3b",
+    "features.geojson": "592c28a19ef6c295b42065b13ba989d0926afc9f",
+    "frame.json": "b7d54bdcffb238501fe7474dba150ef8302bc409",
+    "trim.json": "73757f0136ef6c5a4412aff4444fe7695e82e13d",
+    "walkable.geojson": "6abe3ac2389ac98467f5a1d70b28e64ad7110f13"
+   },
+   "outputs": {
+    "drawing.svg": "0de3bfef767a2c912968bd63a70150db7c332a81"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "309cc3c65c99c30c3861d50d4eae870954977b3b",
+    "features.geojson": "592c28a19ef6c295b42065b13ba989d0926afc9f",
+    "frame.json": "b7d54bdcffb238501fe7474dba150ef8302bc409",
+    "trim.json": "73757f0136ef6c5a4412aff4444fe7695e82e13d",
+    "walkable.geojson": "6abe3ac2389ac98467f5a1d70b28e64ad7110f13"
+   },
+   "outputs": {
+    "drawing.svg": "3d6d79ef44b80397408f12dff3b732ff2ab6af64"
+   }
+  }
+ ]
+}

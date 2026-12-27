@@ -1,0 +1,401 @@
+{
+ "format": "remapster-findings/2",
+ "map": "176/5",
+ "next_id": 7,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T09:13Z",
+   "reviewed": {
+    "decor.svg": "3605fc973cb32a938143cab6d65554b25af85526",
+    "drawing.svg": "6d12078c76f9ca56a4ddb8e55dc9629de5c8a6f7",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "931cc1c7ac3b92082303917def6da9a3a88e8a66"
+   },
+   "coverage": {
+    "H-5": "north passage open and fading, both walls on the rock's foot; clean",
+    "I-5": "only the nook at (1128, 695), a real low hollow; clean",
+    "H-6": "west wall closes the shaft mouths as the handoff says and follows the rock; clean",
+    "I-6": "cavern floor even, walls join, tunnel mouth south is open; clean",
+    "J-6": "east end closed along the rock; clean",
+    "H-7": "bend follows the rock, the low bank at its west end has no line and needs none; clean",
+    "I-7": "opening at door _4w9 has the door's width, jambs join both walls; clean",
+    "I-8": "outer wall of the bend is right; clean",
+    "I-10": "east end closed along the rock, floor even; clean",
+    "H-10": "cavern open to the tunnel, the tunnel's walls join its north side; clean",
+    "G-10": "cavern's west wall closes the shaft mouths, tunnel to the west open; clean",
+    "H-11": "only the nook at (999, 1352), a real low hollow; clean",
+    "F-9": "passage to 176/4 open and fading; the shelf in the inner corner has no line along its edge (low)",
+    "F-10": "tunnel's south wall follows the rock; clean",
+    "G-9": "tunnel's north wall follows the rock; clean",
+    "H-8": "bend and walls are right; ledge-1 starts here and stops about 5 px before its step ends, see the ledge finding",
+    "H-9": "ledge-2 and ledge-4 stop short of the wall though the step reaches it; walls and tunnel are right"
+   },
+   "summary": "A clear map with true shapes: both caverns, the tunnel between them, the door and the two passages are right and open. The ledges on the way down to the south cavern stop short of a wall where the step runs on, so the map shows ways round that are not there."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T09:19Z",
+   "reviewed": {
+    "decor.svg": "188ca57059d28f9ca9b0a4f38fee0dd12921c6b3",
+    "drawing.svg": "08e0c7a6e4fffc18dca92719fe9c4563edf4dea9",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "755ac06a362edc8bc93052b8848ee10b1129c9cc"
+   },
+   "coverage": {
+    "H-7": "bend unchanged, walls join; clean",
+    "I-7": "door opening unchanged and open; clean",
+    "H-8": "ledge-1 follows its step to the end now, but stops blunt just short of the wall (low)",
+    "I-8": "outer wall unchanged; clean",
+    "F-9": "shelf has its two ledges with the slope open between them, the passage stays open; clean",
+    "G-9": "north wall of the tunnel, ledge-ta100d.2 meets it cleanly to the west; clean",
+    "H-9": "ledges 2, 3 and 4 reach the walls; the arrow crosses two of them and its head lies on clear floor; lint's gap at ledge-3 is closed in the finished map",
+    "F-10": "unchanged; clean",
+    "G-10": "unchanged; clean",
+    "H-10": "unchanged, open to the tunnel; clean",
+    "I-10": "unchanged; clean"
+   },
+   "summary": "The way down to the south cavern now reads as it is: four steps from wall to wall and one red arrow down. Both caverns, the door and the two passages are right and open. One small blemish is left, a narrow gap at the end of ledge-1."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T09:42Z",
+   "reviewed": {
+    "decor.svg": "188ca57059d28f9ca9b0a4f38fee0dd12921c6b3",
+    "drawing.svg": "7f4d04f3c78e739aee6cbf47c0e78027338c3a70",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "e446f35aa7088d1aeffd27932469503e72c2b5c3"
+   },
+   "coverage": {
+    "H-5": "north passage open and fading; clean",
+    "I-5": "niche gone, the wall runs past its mouth; clean",
+    "H-6": "unchanged, west wall follows the rock; clean",
+    "I-6": "north wall runs on without the niche, floor even; clean",
+    "J-6": "east end closed along the rock; clean",
+    "H-7": "bend follows the rock, walls join; clean",
+    "I-7": "two short straight lines at door _4w9, joined to both walls, the way between them open; clean",
+    "H-8": "ledge-1 meets the wall at both ends; clean",
+    "I-8": "outer wall of the bend is right; clean",
+    "F-9": "passage open, shelf ledges as before; clean",
+    "G-9": "unchanged; clean",
+    "H-9": "all four ledges reach the walls, ledge-3 without a hook; the arrow's head lies on clear floor; clean",
+    "F-10": "unchanged; clean",
+    "G-10": "west wall of the cavern follows the rock; clean",
+    "H-10": "south wall runs past the second niche at (999, 1342); clean",
+    "I-10": "unchanged; clean"
+   },
+   "summary": "The map is finished as far as I can see. The door now reads as a door, the two roped-off niches are gone, and every ledge on the way down to the south cavern joins the walls. I have nothing new to raise."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-9/c1",
+   "box": [
+    1008,
+    1072,
+    1082,
+    1142
+   ],
+   "ids": [
+    "ledge-1",
+    "ledge-2",
+    "ledge-4"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "ledge-2 and ledge-4 stop short of the wall, but the step runs on to it",
+   "text": "The open ends read as a way round each step. The handoff tunnel-ledges gives a slope without a step there as the reason; the height map (measure.py grid, step 1) shows a step instead. West end of ledge-2, drawn to (1050, 1095): at x 1046 the floor drops from -4.1 to -5.1 to -6.0, at x 1044 from -4.1 to -5.4, at x 1043 from -4.1 to -5.6 within one px, right up to wall-t78e15. East end of ledge-4, drawn to (1034, 1136): -7.9 to -9.5 at x 1037, -7.7 to -9.3 at x 1039, -7.6 to -8.9 at x 1041, right up to the wall. The texture shows each step's dark edge from wall to wall too. That the walkable floor is continuous does not tell where a slope is: it covers the whole width, also over the drawn parts. Right: ledge-2 goes on along about (1047, 1096), (1044, 1099) and ends on wall-t78e15 near (1041, 1101); ledge-4 goes on along about (1038, 1137), (1041, 1139) and ends on wall-tefec8 near (1043, 1141) (W-05). The same step under ledge-1 goes on past its end at (1066, 1077) to about (1071, 1084), bending down beside the wall; only the last 2 or 3 px there are a slope. Lengthen it that far. ledge-3 can stay: at its west end the ground does get less steep toward the wall. If you have proof that people walk up at one of these ends, name the spot and its heights. Tell the decorator that the lines now cross the way. Also in: H-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "You are right: my reason was wrong. I had read single height lines, where a step spread over two px does not show. ledge-2 now ends on wall-t78e15 at (1041, 1101), ledge-4 on wall-tefec8 at (1043, 1143), and ledge-1 goes on to (1071, 1084). I have no proof that people walk up at any of these ends. I also lengthened ledge-3, which you said can stay, to (1029, 1112): from x 1030 to 1036 the ground drops about 1.7 yalm within 2 px (-6.4 to -8.1 at x 1030). West of about x 1026 it is a steep slope. The handoff tunnel-ledges now says that the lines cross the way. reach therefore reports the floor between them as an island; tunnel-steps-island marks it as meant.",
+     "changed": [
+      "ledge-1",
+      "ledge-2",
+      "ledge-3",
+      "ledge-4"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-2 ends on wall-t78e15 and ledge-4 on wall-tefec8, as the steps in the height map do; ledge-1 follows its step to the end. Lengthening ledge-3 is right too: at x 1030 the ground drops 1.7 yalm within 2 px. The small gap left at ledge-1 is a finding of its own."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "H-9/c1",
+   "box": [
+    1008,
+    1072,
+    1082,
+    1142
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "No one-way arrow on the way down to the south cavern",
+   "text": "The arrow was left out because each ledge was said to have a slope beside it. At ledge-2 and ledge-4 the height map shows a step of 1.3 to 1.9 yalm over the whole width, more than the 1.0 yalm people walk up by the brief. When the cartographer has drawn these lines to the wall, the way works only downward, to the south, and needs the red arrow of E-09: the stencil rm-one-way across a ledge, its tail on the upper, northern side and its head on clear floor below. One arrow is enough if two do not fit in the tunnel. If the cartographer proves a way up, leave it out and say so.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "One arrow, oneway.tunnel, runs down the tunnel to the south. Its tail starts on the floor between ledge-2 and ledge-3, it crosses ledge-3 and ledge-4, and its head lies on clear floor below, near (1024, 1180). Two arrows do not fit. The stencil is mirrored, so that its bow follows the bend. I read the heights at ledge-2 and ledge-4 again: at the ends in question the steps run on to the wall, about 1.2 to 2 yalm high, and the cartographer has no proof of a way up. My reason for leaving the arrow out was wrong.",
+     "changed": [
+      "oneway.tunnel"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "One arrow points down the tunnel to the south, its tail above ledge-3, its head on clear floor below ledge-4. One for all four steps is enough here."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "F-9/c4",
+   "box": [
+    778,
+    1172,
+    810,
+    1206
+   ],
+   "ids": [
+    "wall-ta100d"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The shelf in the bend of the southwest tunnel has no line at its edge",
+   "text": "The handoff calls the banks low, but this one stands 1.4 to 2.2 yalm over the way beside it: -8.3 to -10.1 at (780, 1184), -8.3 to -10.1 at (788, 1204). It is about 4 yalm wide and is walkable floor, so its edge is a drop with a line by W-05. The traced line wall-ta100d of walls.svg runs along it. Right: one simple ledge from the east wall near (783, 1172) down to about (780, 1188), and one along the south edge from about (785, 1202) to the wall near (811, 1202). Between them, at about (780, 1190) to (783, 1200), the texture shows a slope: leave that open. The narrower banks farther along the tunnel need no line.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The shelf has two ledges along the traced line wall-ta100d: from the east wall at (786, 1173) to (779, 1189), and from (785, 1202) to the wall at (815, 1200). The slope between them is open. The narrower banks have no line. The handoff southwest-tunnel says so.",
+     "changed": [
+      "ledge-ta100d.1",
+      "ledge-ta100d.2"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The shelf has a ledge on its west and on its south side, on the steps of the height map, and the slope between them is open."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "cartographer",
+   "cell": "H-8/d4",
+   "box": [
+    1064,
+    1074,
+    1080,
+    1092
+   ],
+   "ids": [
+    "ledge-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 1,
+   "title": "ledge-1 ends blunt, a narrow gap short of the wall",
+   "text": "The east end of ledge-1 at (1071, 1084) stops 3.6 px from wall-tefec8. In the finished map it is a round, full-width end with a thin gap to the wall beside it, which is neither joined nor open (W-04, W-10). The end point came from my own text in F001, which was too exact: the slope left there is only 2 or 3 px wide, no way for anyone. Right: let ledge-1 end on wall-tefec8, for instance at a shared point near (1075, 1088).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "ledge-1 now ends on wall-tefec8 at the shared point (1075, 1088). ledge-3 had a similar end, 3.5 px short of wall-t78e15 with a small hook in the preview, so I ended it on that wall too, at (1025, 1110).",
+     "changed": [
+      "ledge-1",
+      "ledge-3",
+      "wall-tefec8",
+      "floor-1"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-1 ends on wall-tefec8 at (1075, 1088), with no gap and no blunt end; ledge-3 is joined at (1025, 1110) too. It is no duplicate of F001: that one was about steps drawn too short in ledge-2 and ledge-4, this one about how the end of ledge-1 was finished. F001 stays fixed."
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F007",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Both hollows are gone, floor and outline: the wall runs straight past them, from (1119, 704) to (1136, 705) and from (1008, 1342) to (990, 1342). The handoff wall-shafts names them as left out.",
+     "changed": [
+      "wall-ta77b8",
+      "wall-t74260",
+      "floor-1"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both niches are gone, floor and outline. The wall runs past their mouths at (1128, 704) and (999, 1342), and no floor shows outside it. The texture shows the rope in front of the north one."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "I-5",
+   "box": [
+    1116,
+    682,
+    1140,
+    708
+   ],
+   "ids": [
+    "wall-ta77b8",
+    "wall-t74260"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "title": "Two small niches are drawn that maps 1 and 4 leave out",
+   "text": "The nubs at (1128, 695) and (998, 1352) look like short side ways. In 3D the second is a low, roped-off hole at the foot of the wall that nobody walks into. 176/4 has the same holes near (1545, 920) and (1434, 1032), and 176/1 near (1800, 1722) and (1689, 1832); both run the wall straight past them. Do the same here at both spots. Also in: H-11.",
+   "status": "fixed"
+  },
+  {
+   "id": "F006",
+   "zone_finding": "F008",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Both walls run past the door, and two short straight lines at y 896 stand in the tunnel: wall-1 from (1135, 896) to (1145, 896) and wall-2 from (1170, 896) to (1160, 896). The opening is the same 15 px as before.",
+     "changed": [
+      "wall-1",
+      "wall-2",
+      "wall-tefec8",
+      "wall-t78e15",
+      "floor-1"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both walls run past the door, and wall-1 and wall-2 stand in the tunnel at y 896 as two short straight lines. The way between them is open and lies where the height map has the opening, about x 1146 to 1158."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "I-7",
+   "box": [
+    1130,
+    884,
+    1176,
+    908
+   ],
+   "ids": [
+    "wall-tefec8",
+    "wall-t78e15"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The doorway is drawn as bumps in the rock, on the other maps as two short jambs",
+   "text": "The door _4w9 stands at (1152, 896). On maps 1 to 3 a door in a tunnel is two short straight lines from the walls, such as wall-2 and wall-3 on 176/2, so a player knows it at once. Here the rock wall itself pinches in with rounded bumps, which reads as a narrow place and not as a door. Run both walls past it and draw the two short lines at y 896, with the same opening as now.",
+   "status": "fixed"
+  }
+ ]
+}

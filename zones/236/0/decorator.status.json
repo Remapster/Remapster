@@ -39,11 +39,29 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "82a9aab030e1ab58c4ff534f21a5d779c6456b3c",
+    "drawing.svg": "d08fa5ec66f4cc564e0454db6fd411c2f1007afc",
+    "edges.geojson": "41c85aee838268795ae721077ab3b38e5cfdda91",
+    "features.geojson": "f055479dcdc6419d2cb4421ad3716c8f1f12a2b0",
+    "frame.json": "aa36ec33da13d9a162716cbe6fa85fbb526f7efa",
+    "trim.json": "60dab1b99a80adde5469ac9bcd1bb3b0ccc19824",
+    "walkable.geojson": "ce7e63012e1e6d188481533bc32effc6527ba7d1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "gold-buildings-closed",
    "applies_to": {
     "box": [
      525,
@@ -52,6 +70,7 @@
      925
     ]
    },
+   "id": "gold-buildings-closed",
    "text": "gold-buildings (R-06): the agency, both warehouses, the restaurant, Galvin's and the three houses on the eastern terraces are closed gold shapes traced from the game map. Their doors and rooms no longer show, so the open porches asked for in F009 are gone on purpose. The shapes differ from the rooms' floor by up to about 10 px, most at the agency's south side and the restaurant.",
    "for": [
     "reviewer"
@@ -61,7 +80,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "loading-platform-pale",
    "applies_to": {
     "box": [
      1071,
@@ -70,43 +88,8 @@
      680
     ]
    },
+   "id": "loading-platform-pale",
    "text": "The game map gives the loading platform in the back yard a pale yellow, between its floor and its gold. It is a platform with a stair that people walk on, not a building, so it stays floor.",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-23"
-  },
-  {
-   "applies_to": {
-    "box": [
-     340,
-     290,
-     900,
-     860
-    ]
-   },
-   "id": "leaders-cross-land-edge",
-   "text": "The leaders of Warehouse 1, Warehouse 2, Air Travel Agency and Steaming Sheep Restaurant cross the land edge as well as the street edge. The game map prints these names outside the town with the same leaders, so the land edge cannot be avoided.",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-23"
-  },
-  {
-   "applies_to": {
-    "box": [
-     620,
-     900,
-     960,
-     1535
-    ]
-   },
-   "id": "galvins-moved",
-   "text": "The game map prints Galvin's Travel Gear on the river. Only the river's name may lie on water, so the label stands on the south bank, with its leader straight down from the shop.",
    "for": [
     "reviewer"
    ],
@@ -149,6 +132,42 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-23"
+  },
+  {
+   "id": "west-side-leaders",
+   "applies_to": {
+    "box": [
+     340,
+     290,
+     900,
+     900
+    ]
+   },
+   "text": "labels-west-side gives the places, dots and leaders of Air Travel Agency, Galvin's Travel Gear and Steaming Sheep Restaurant, and goes before N-10 and N-11: their long leaders and the lines they cross (land edge, street edge, Galvin's ledge, the ground line west of the yard) are meant. The leaders of the two warehouses cross the land edge and the street edge as on the game map.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "dalha-river-stays",
+   "applies_to": {
+    "box": [
+     820,
+     1135,
+     970,
+     1215
+    ]
+   },
+   "text": "water-names.json suggests Dalha River at (894, 1194). It stays at (890, 1152), because labels-west-side says that every other label stays where it is today.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -185,6 +204,24 @@
    "outputs": {
     "decor.svg": "cdba23e798f23d709d559ec76c08c6de10046455",
     "labels.json": "2b4d2c6923e6d508edbcbbb1b2d53acc4b36fd1f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "82a9aab030e1ab58c4ff534f21a5d779c6456b3c",
+    "drawing.svg": "d08fa5ec66f4cc564e0454db6fd411c2f1007afc",
+    "edges.geojson": "41c85aee838268795ae721077ab3b38e5cfdda91",
+    "features.geojson": "f055479dcdc6419d2cb4421ad3716c8f1f12a2b0",
+    "frame.json": "aa36ec33da13d9a162716cbe6fa85fbb526f7efa",
+    "trim.json": "60dab1b99a80adde5469ac9bcd1bb3b0ccc19824",
+    "walkable.geojson": "ce7e63012e1e6d188481533bc32effc6527ba7d1"
+   },
+   "outputs": {
+    "decor.svg": "cdba23e798f23d709d559ec76c08c6de10046455",
+    "labels.json": "3de4f3bf18ebeab486e15e9b7a6da55512ade0f3"
    }
   }
  ]

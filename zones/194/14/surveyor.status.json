@@ -1,0 +1,94 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (tower 0.995; all floor 0.995); marked not floor, in none of these shares: 43.1 m.u.² of reached floor: tower.ops[1] 35.1 (the chamber floor is flat at about 0: what lies higher is the wall ledges at 4 to 5 yalm, the space behind the low grilles in the wall foot, and the machine; nobody gets there); tower.ops[2] 8 (ledges high in the vestibule walls, no way up); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "f6b11fb646ebe7282b906e907cdf36eedde897c2",
+    "frame.json": "a463d70fb98ca826044e517006e494c485fb4d09",
+    "walkable.geojson": "aedb333520ad6a2121e4f7c84f9686f891e7a3cd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "machine",
+   "text": "The grey shape in the middle of the chamber is a machine about 10 yalm tall, with two horns to the east and a dark opening between them (mesh dupricater). The trim cuts it at about 3 yalm, so only its lower part shows. It is a solid thing standing on the floor: the floor goes on under it, nobody walks on it. The game map does not draw it. The door _ne4 of the brief lies at it and is no doorway in a wall.",
+   "applies_to": {
+    "box": [
+     149.5,
+     197.5,
+     154.2,
+     202.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "chamber-wall",
+   "text": "The chamber is round, with ten shallow bays between ribs; its floor ends at the foot of the wall, about 7 map units from the centre (152, 200). The wall foot has low grilles, and behind them lies a strip of data 0.5 to 0.8 yalm high, which is no floor. The traced ring has gaps at the ribs in the north, south, north-east and south-east: the wall is closed there. The only way out of the chamber is east, at about (159, 200). The pieces of level 1 in the brief (P2, P3, P6 to P12) are ledges on this wall 3.5 to 5 yalm up, and P16 is the machine: draw none of them as an upper floor.",
+   "applies_to": {
+    "box": [
+     144,
+     192,
+     160,
+     208
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel",
+   "text": "East of the door at (165.5, 200) the laid stone ends and a rock tunnel begins. Its walls are natural, though the preview traces them as built. The traced south wall stops just short of the cut at x 176: the rock goes on to it. The straight east end at x 176 is the passage to 194/5 and stays open.",
+   "applies_to": {
+    "box": [
+     165.5,
+     197,
+     176,
+     203
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "f6b11fb646ebe7282b906e907cdf36eedde897c2",
+    "frame.json": "a463d70fb98ca826044e517006e494c485fb4d09",
+    "walkable.geojson": "aedb333520ad6a2121e4f7c84f9686f891e7a3cd"
+   },
+   "outputs": {
+    "trim.json": "7acc2cba4341fb9986ef8736bda9011714987c1e"
+   }
+  }
+ ]
+}

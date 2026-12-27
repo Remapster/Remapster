@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "ef221a48d0b5404a50aa1a14b3bcceead68921b8",
+      "drawing.svg": "30bbcbb68dda6ae73c49c85010ef81ed7871b4e0",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "191878af4588cd5e7fdc505cf9c127b2dcae6285"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "H-7/d2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The paper fill of the cave boulder stops short of its outline"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "aea36c28a61a717116b5abef0abd8271b3424b7d",
+      "frame.json": "d9326f7eac3560afc961fce4172a950266ee176b",
+      "walkable.geojson": "12a14807fa433f164c0ab581f81d03b062a3736b"
+     },
+     "cartographer": {
+      "edges.geojson": "64ee3ef40736b745c293aebce8eda4f27af365de",
+      "features.geojson": "aea36c28a61a717116b5abef0abd8271b3424b7d",
+      "frame.json": "d9326f7eac3560afc961fce4172a950266ee176b",
+      "trim.json": "0f40a7d3cf0ddb6aac8afe0fc9020053a37ecf6e",
+      "walkable.geojson": "12a14807fa433f164c0ab581f81d03b062a3736b"
+     },
+     "decorator": {
+      "drawing.svg": "30bbcbb68dda6ae73c49c85010ef81ed7871b4e0",
+      "edges.geojson": "64ee3ef40736b745c293aebce8eda4f27af365de",
+      "features.geojson": "aea36c28a61a717116b5abef0abd8271b3424b7d",
+      "frame.json": "d9326f7eac3560afc961fce4172a950266ee176b",
+      "trim.json": "0f40a7d3cf0ddb6aac8afe0fc9020053a37ecf6e",
+      "walkable.geojson": "12a14807fa433f164c0ab581f81d03b062a3736b"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

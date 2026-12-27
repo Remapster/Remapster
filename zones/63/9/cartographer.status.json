@@ -1,0 +1,222 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "6ab9dd53a0ed4a4a0730a4d4d691064a3df4972d",
+    "features.geojson": "348ba790a433f6ef73e90c65c94d2c455b4a73c5",
+    "frame.json": "06db138e1e3ffb6592bad73cafd85b70408464ad",
+    "trim.json": "c31c2dc4233c08a127209f60c2260bad445d2c88",
+    "walkable.geojson": "eb778a3e5c919c1321791d33497e74641319230d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "6ab9dd53a0ed4a4a0730a4d4d691064a3df4972d",
+    "features.geojson": "348ba790a433f6ef73e90c65c94d2c455b4a73c5",
+    "frame.json": "06db138e1e3ffb6592bad73cafd85b70408464ad",
+    "trim.json": "c31c2dc4233c08a127209f60c2260bad445d2c88",
+    "walkable.geojson": "eb778a3e5c919c1321791d33497e74641319230d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "chasm-pits",
+   "text": "Known difference from the game map, which draws the chasm as one open floor. The data has lava there, about 27 yalm under the ledges, and nobody walks on it. It is drawn as six pits (W-12) between the ledges, the four bridges and the ramp. The lines round them are the pits' own outlines, also where they run along the rock.",
+   "applies_to": {
+    "box": [
+     1040,
+     576,
+     1090,
+     1472
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ledges-widened",
+   "text": "The ledges of the chasm are about 6 px wide in the data. Their edge on the lava side is moved up to 2 px outward, so that floor shows between the two lines. They narrow to a point where they end in the rock; those ends are dead ends in the data too.",
+   "applies_to": {
+    "box": [
+     1040,
+     676,
+     1090,
+     1364
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bridges-one-level",
+   "text": "Ledges, bridges and ramp are on floor-L0 with the tunnels, although the brief lists them as level 1: they join without a step and no walked floor lies under them, so there is nothing for walls-hidden.",
+   "applies_to": {
+    "box": [
+     1024,
+     640,
+     1088,
+     1364
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shelves-left-out",
+   "text": "Left out: the shelf at 26 yalm in the east cliff (P37) and the narrow shelves at about 32 yalm. No way leads to them and the game map does not show them.",
+   "applies_to": {
+    "box": [
+     1040,
+     636,
+     1090,
+     1412
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "narrow-doorways",
+   "text": "The ten doors _jrb to _jrk stand in narrows of the rock. The walkable floor there is about 6 px wide, less than the 16 px door box. The walls are drawn about 8 to 11 px apart, so svgq doors reports a wall through each; the way is open at all of them (R-06 of the dungeon page).",
+   "applies_to": {
+    "box": [
+     727,
+     664,
+     1256,
+     1384
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "small-pools",
+   "text": "The five small chambers each have a lava pool, now drawn as one closed line, wall-9 to wall-13, with the floor cut out inside and no pit mark. Each needs lava in ochre (rm-f-canopy) up to its line. The game map shows plain floor there: a known difference, made so that all maps of the zone draw these pools alike.",
+   "applies_to": {
+    "box": [
+     640,
+     704,
+     1272,
+     1268
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "southeast-pools",
+   "text": "The two pools in the south-east chamber, wall-7 and wall-8, are lava pools like the five small ones: the floor is cut out, they have no pit mark any more, and need lava in ochre (rm-f-canopy) up to the line. The narrow way between them is the only way across. The dark arms north and south of them are roofs of lava tunnels and are left out.",
+   "applies_to": {
+    "box": [
+     1294,
+     1378,
+     1330,
+     1438
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "blind-ends",
+   "text": "These two tunnels end at solid rock, so they are closed on purpose. This is the one near (992, 1072); the other is near (1228, 1124).",
+   "applies_to": {
+    "box": [
+     970,
+     1040,
+     1012,
+     1082
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "6ab9dd53a0ed4a4a0730a4d4d691064a3df4972d",
+    "features.geojson": "348ba790a433f6ef73e90c65c94d2c455b4a73c5",
+    "frame.json": "06db138e1e3ffb6592bad73cafd85b70408464ad",
+    "trim.json": "c31c2dc4233c08a127209f60c2260bad445d2c88",
+    "walkable.geojson": "eb778a3e5c919c1321791d33497e74641319230d"
+   },
+   "outputs": {
+    "drawing.svg": "12efffb0f182d3e1dea9428a30035d179353034f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "6ab9dd53a0ed4a4a0730a4d4d691064a3df4972d",
+    "features.geojson": "348ba790a433f6ef73e90c65c94d2c455b4a73c5",
+    "frame.json": "06db138e1e3ffb6592bad73cafd85b70408464ad",
+    "trim.json": "c31c2dc4233c08a127209f60c2260bad445d2c88",
+    "walkable.geojson": "eb778a3e5c919c1321791d33497e74641319230d"
+   },
+   "outputs": {
+    "drawing.svg": "874da12cc755007bd5dd24cb10495b07dfe36581"
+   }
+  }
+ ]
+}

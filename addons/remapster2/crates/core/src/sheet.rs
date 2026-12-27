@@ -4,14 +4,14 @@
 //! A picture has the same number on all sheets. What a widget has no use for is not drawn for it, and its place is empty.
 use crate::{
     draw::{Argb, DrawList, Rect, Tex, WHITE},
-    layout::even,
+    minimap::even,
     paint::{Paint, quad, shaded},
     state::{Cell, Layer, Time, Weather},
-    theme::{Theme, Tint},
+    theme::{Markers, Theme, Tint},
     view::View,
     widget::Widget,
     words::{Word, Words},
-    work::{Art, Place},
+    work::{Art, OnSheet},
 };
 use std::{f32::consts::TAU, ops::RangeInclusive};
 
@@ -372,13 +372,21 @@ pub const EXITS: [&str; 2] = ["exit", "portal"];
 const WHOLE: f32 = 1.5;
 
 /// The picture of a marker. `size`: of one that can have any, on a screen 1080 high.
-pub fn marker(name: &str, size: f32, scale: f32) -> Art {
-    Art::Marker { name: name.into(), size: (size * scale).round().max(1.0) as u32, whole: scale >= WHOLE }
+pub fn marker(name: &str, size: f32, scale: f32, Markers { size: by, plate }: &Markers) -> Art {
+    Art::Marker {
+        name: name.into(),
+        size: (size * by.scale * scale).round().max(1.0) as u32,
+        whole: scale >= WHOLE,
+        scale: by.scale,
+        plate: (!plate.is_empty()).then(|| (plate.clone(), by.plate)),
+    }
 }
 
 /// The left upper corner of a marker's picture, in whole pixels from the marker's place. `anchor`: see `pack::Kind`.
-pub fn corner(p: &Place, anchor: [f32; 2]) -> [f32; 2] {
-    [p.w as f32 * anchor[0], p.h as f32 * anchor[1]].map(|v| -(v - 0.5).ceil())
+/// A plate goes beyond the picture on each side.
+pub fn corner(p: &OnSheet, anchor: [f32; 2]) -> [f32; 2] {
+    let of = |side: u32, plate: f32, share: f32| -((side as f32 - 2.0 * plate) * share - 0.5).ceil() - plate;
+    [of(p.w, p.dx, anchor[0]), of(p.h, p.dy, anchor[1])]
 }
 
 impl Icon {
@@ -449,24 +457,27 @@ pub fn items(widget: Widget, theme: &Theme, words: &Words, scale: f32, marks: &[
     let headings = (0..Cell::GRID as u8).map(|n| heading(Cell::letter(n).into(), &wide));
     let headings = headings.chain((0..Cell::GRID as u8).map(|n| heading(Cell::number(n).to_string(), &beside)));
     let clock = "0123456789:".chars().map(|c| position(c.into()));
-    let digits = (0..10).map(|n| only(on_fullmap, text(n.to_string(), sizes.numbers, &normal)));
+    let digits = (0..10).map(|n| only(on_fullmap, text(n.to_string(), sizes.numbers, &beside)));
     let all_words = words;
     let words = |size: f32, menu: bool| {
-        let (text, normal) = (&text, &normal);
+        // "Name" is the only one that lies on ink: in the empty field of a pin.
+        let (text, normal, on_ink) = (&text, &normal, theme.style(sizes.weight, Tint::OnInk));
         Word::ALL.into_iter().map(move |(_, word)| {
-            only(says(widget, word)[usize::from(menu)], text(words.get(word).into(), size, normal))
+            let written = if menu { words.get(word).into() } else { words.note(word) };
+            let style = if word == Word::Name { &on_ink } else { normal };
+            only(says(widget, word)[usize::from(menu)], text(written, size, style))
         })
     };
     // The names of characters have nothing beyond ASCII.
     let letters =
-        ASCII.chain(LATIN).map(|c| only(on_fullmap || c.is_ascii(), text(c.to_string(), sizes.menu, &normal)));
+        ASCII.chain(LATIN).map(|c| only(on_fullmap || c.is_ascii(), text(c.to_string(), sizes.menu, &beside)));
     let directions = Word::ALL[Word::N as usize..=Word::NW as usize].iter().enumerate().map(|(n, (_, word))| {
         let size = if n % 2 == 0 { theme.bar.letters } else { theme.bar.between };
         let style = theme.style(sizes.strong, if n == 0 { Tint::Arrow } else { Tint::Text });
         only(on_compass, text(all_words.get(*word).into(), size, &style))
     });
-    let exits = EXITS.map(|name| icon(name, px(theme.sizes.markers)));
-    let marks = marks.iter().map(|name| marker(name, theme.sizes.markers, scale));
+    let exits = EXITS.map(|name| icon(name, px(theme.sizes.markers * theme.markers.size.scale)));
+    let marks = marks.iter().map(|name| marker(name, theme.sizes.markers, scale, &theme.markers));
     icons
         .chain(numbered.chain(weathers).map(|art| only(on_minimap, art)))
         .chain(columns)
@@ -486,12 +497,12 @@ pub fn items(widget: Widget, theme: &Theme, words: &Words, scale: f32, marks: &[
 pub struct Sheet {
     pub tex: Tex,
     pub size: [f32; 2],
-    pub places: Vec<Place>,
+    pub places: Vec<OnSheet>,
 }
 
 impl Sheet {
     /// `items`: what was asked for.
-    pub fn new(tex: Tex, size: [f32; 2], mut places: Vec<Place>, items: &[Art]) -> Self {
+    pub fn new(tex: Tex, size: [f32; 2], mut places: Vec<OnSheet>, items: &[Art]) -> Self {
         for (place, _) in places.iter_mut().zip(items).filter(|(_, art)| **art == Art::None) {
             place.dx = f32::NAN;
         }
@@ -499,7 +510,7 @@ impl Sheet {
     }
 
     /// Every test that draws finds out here whether `Icon::ALL` and `says` leave out something that is needed.
-    fn place(&self, n: usize) -> Place {
+    fn place(&self, n: usize) -> OnSheet {
         let place = self.places[n];
         debug_assert!(!place.dx.is_nan(), "the sheet {:?} has no picture {n}", self.tex);
         place
@@ -566,21 +577,32 @@ impl Pictures<'_> {
     }
 
     /// The picture of an exit or a marker by its number among them, on whole pixels, if it is whole where `holds` is true.
-    pub fn mark(&mut self, n: usize, at: [f32; 2], anchor: [f32; 2], holds: impl Fn([f32; 2], f32) -> bool) {
+    /// Its plate does not have to be: `mask` cuts that.
+    pub fn mark(
+        &mut self,
+        n: usize,
+        at: [f32; 2],
+        anchor: [f32; 2],
+        mask: Rect,
+        holds: impl Fn([f32; 2], f32) -> bool,
+    ) {
         let place = |n: usize| self.sheet.places.get(MARKS + n).copied().filter(|p| p.w > 0);
         // One whose picture is missing has that of an exit, as on the full map.
         let own = place(n).map(|p| (p, anchor, n < EXITS.len()));
         let Some((p, anchor, exit)) = own.or(place(0).map(|p| (p, [0.5; 2], true))) else { return };
         let (w, h, by) = (p.w as f32, p.h as f32, corner(&p, anchor));
         let to = Rect { x: at[0].round() + by[0], y: at[1].round() + by[1], w, h };
+        let whole = |r: Rect| r.corners().iter().all(|c| holds(*c, 0.0));
+        let bare = Rect { x: to.x + p.dx, y: to.y + p.dy, w: w - 2.0 * p.dx, h: h - 2.0 * p.dy };
         // An exit fills no corner of its picture.
-        let whole = if exit { holds(at, w / 2.0) } else { to.corners().iter().all(|c| holds(*c, 0.0)) };
-        if whole {
-            self.put(p, [0.0, 0.0, w, h], to.corners(), WHITE);
+        let shows = if exit { holds(at, bare.w / 2.0) } else { whole(bare) };
+        if shows {
+            let mask = (p.dx + p.dy > 0.0 && !whole(to)).then_some(mask);
+            self.masked(p, [0.0, 0.0, w, h], to.corners(), WHITE, mask);
         }
     }
 
-    fn turned(&mut self, p: Place, middle: [f32; 2], turn: f32, color: Argb) {
+    fn turned(&mut self, p: OnSheet, middle: [f32; 2], turn: f32, color: Argb) {
         let (w, h) = (p.w as f32, p.h as f32);
         let view = View::new([w / 2.0, h / 2.0], middle, 1.0, turn);
         self.put(p, [0.0, 0.0, w, h], Rect { x: 0.0, y: 0.0, w, h }.corners().map(|c| view.place(c)), color);
@@ -697,10 +719,10 @@ impl Pictures<'_> {
         self.texts(&[DIRECTIONS + n], middle, size, color);
     }
 
-    pub fn number(&mut self, n: u8, middle: [f32; 2], size: f32) {
+    pub fn number(&mut self, n: u8, middle: [f32; 2], size: f32, color: Argb) {
         let digits = [n / 100, n / 10 % 10, n % 10].map(|d| DIGITS + usize::from(d));
         let first = if n > 99 { 0 } else { 1 + usize::from(n < 10) };
-        self.texts(&digits[first..], middle, size, WHITE);
+        self.texts(&digits[first..], middle, size, color);
     }
 
     /// The time of day, such as "7:05".
@@ -781,13 +803,13 @@ impl Pictures<'_> {
     }
 
     /// `part`: left, top, right and bottom in pixels of the picture.
-    fn put(&mut self, p: Place, part: [f32; 4], corners: [[f32; 2]; 4], color: Argb) {
+    fn put(&mut self, p: OnSheet, part: [f32; 4], corners: [[f32; 2]; 4], color: Argb) {
         self.masked(p, part, corners, color, None);
     }
 
     fn masked(
         &mut self,
-        p: Place,
+        p: OnSheet,
         [left, top, right, bottom]: [f32; 4],
         corners: [[f32; 2]; 4],
         color: Argb,
@@ -831,10 +853,13 @@ mod tests {
 
     #[test]
     fn a_marker_stands_on_its_anchor_on_whole_pixels() {
-        let place = |w, h| Place { w, h, ..Default::default() };
+        let place = |w, h| OnSheet { w, h, ..Default::default() };
         // The home point and a sign of the old addon, with its numbers. A share has four digits in the pack.
         assert_eq!(corner(&place(24, 43), [0.5, 0.7907]), [-12.0, -34.0]);
         assert_eq!(corner(&place(39, 39), [0.5; 2]), [-19.0, -19.0]);
+        // A plate goes beyond it, and the marker under it stays where it was.
+        let plated = OnSheet { dx: 5.0, dy: 3.0, ..place(34, 49) };
+        assert_eq!(corner(&plated, [0.5, 0.7907]), [-17.0, -37.0]);
         for size in 1..=96_u8 {
             for at in 0..=size {
                 let share = (f32::from(at) / f32::from(size) * 1e4).round() / 1e4;
@@ -842,25 +867,37 @@ mod tests {
             }
         }
 
-        let sheet = |places: Vec<Place>| Sheet { tex: Tex::Sheet(Widget::Minimap), size: [64.0; 2], places };
+        let sheet = |places: Vec<OnSheet>| Sheet { tex: Tex::Sheet(Widget::Minimap), size: [64.0; 2], places };
         let mut places = vec![place(0, 0); MARKS];
         places.extend([place(20, 20), place(20, 20), place(33, 43), place(0, 0)]);
+        places.push(OnSheet { dx: 10.0, dy: 10.0, ..place(40, 40) });
         let sheet = sheet(places);
         let mut list = DrawList::default();
         let clip = Rect { x: 0.0, y: 0.0, w: 200.0, h: 200.0 };
         let mut p = Pictures { list: &mut list, clip, sheet: &sheet };
         let in_view = |at: [f32; 2], half: f32| at.iter().all(|v| *v >= half && *v <= 100.0 - half);
-        p.mark(2, [50.4, 60.6], [12.0 / 33.0, 34.0 / 43.0], in_view);
+        let mask = Rect { x: 0.0, y: 0.0, w: 100.0, h: 100.0 };
+        p.mark(2, [50.4, 60.6], [12.0 / 33.0, 34.0 / 43.0], mask, in_view);
         let corners = |list: &DrawList| (list.vertices[0].x, list.vertices[0].y, list.vertices.len());
         assert_eq!(corners(&list), (38.0, 27.0, 6));
         let mut p = Pictures { list: &mut list, clip, sheet: &sheet };
         // Its number, on the right, would be cut.
-        p.mark(2, [80.0, 60.0], [12.0 / 33.0, 34.0 / 43.0], in_view);
+        p.mark(2, [80.0, 60.0], [12.0 / 33.0, 34.0 / 43.0], mask, in_view);
         assert_eq!(p.list.vertices.len(), 6);
         // One without a picture has that of an exit.
         p.list.vertices.clear();
-        p.mark(3, [50.0, 50.0], [0.5, 1.0], in_view);
+        p.mark(3, [50.0, 50.0], [0.5, 1.0], mask, in_view);
         assert_eq!(corners(&list), (40.0, 40.0, 6));
+        assert_eq!(list.batches.last().map(|b| b.mask), Some(None));
+
+        // A plate may reach beyond the view, where the mask cuts it, but the marker on it may not.
+        let mut p = Pictures { list: &mut list, clip, sheet: &sheet };
+        for (x, shows, cut) in [(50.0, true, None), (85.0, true, Some(mask)), (95.0, false, None)] {
+            p.list.clear();
+            p.mark(4, [x, 50.0], [0.5; 2], mask, in_view);
+            assert_eq!(p.list.vertices.len(), if shows { 6 } else { 0 }, "{x}");
+            assert_eq!(p.list.batches.last().and_then(|b| b.mask), cut, "{x}");
+        }
     }
 
     #[test]

@@ -1,0 +1,264 @@
+{
+ "format": "remapster-findings/2",
+ "map": "55/9",
+ "next_id": 5,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T14:46Z",
+   "reviewed": {
+    "decor.svg": "cee8a9500ebf5e8763361275ff755dae4133196c",
+    "drawing.svg": "75bb0568fe7b76bf11e82181634400c5850fb1e3",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "8eb4fd9a709f24ecf72d643bfbf289d44f461b61"
+   },
+   "coverage": {
+    "G-5": "coast and west half of the rock stack follow data and game map; way south of the stack is open",
+    "H-5": "stack closed as on the game map, boulder door _1js rightly open, bow of the east wreck clean",
+    "I-5": "islet, boulder ledges and plank bridge read well; the free ends of ledge-65 and ledge-66 leave the way down from the boulder open",
+    "J-5": "coast as on the game map; the strip behind the rock is pale and open at the data's edge, as meant",
+    "G-6": "west coast matches; boulder ledges by the wreck stay open for the way down",
+    "F-7": "bow of the west wreck joins the islet by its plank, ledges either side",
+    "G-7": "deck, cabin front and stairs in place, the islet's coast matches the game map",
+    "H-6": "stern of the east wreck, cabin front, stairs and boulder ledges fit the heights; coast fits the game map",
+    "I-6": "coast and inner cliff fit the data, plank bridge open at both ends",
+    "H-7": "both ways and the rock between them fit the data, plank bridge open",
+    "I-7": "islet, inlet and the way south match data and game map",
+    "J-6": "cave chamber and both its ways match data and game map",
+    "K-6": "passage to 55/10 open and fading; its sides are solid, compared with the other passages below",
+    "E-8": "islet and its rock match data and game map",
+    "F-8": "small islet and both plank bridges open and in place",
+    "E-9": "islet's south-west coast clean",
+    "F-9": "plank bridge to the south shore open; the cliff between the two shores reaches the sea, as on the game map",
+    "G-8": "both plank bridges open, islet and coast in place",
+    "H-8": "rock reaches the sea between the two shores, as in the heights and on the game map; the bay south of it is clean",
+    "G-9": "shore and cliff fit; the shoal in the sea is rightly left out",
+    "H-9": "door _1jf is open as wide as the floor (svgq flags only the longer box); passage to 55/6 dashed and fading",
+    "I-8": "tunnel bends as in the data",
+    "J-8": "passage to 55/6 open and fading; its sides are solid, checked against the other passages",
+    "E-10": "shore, cliff and the pale south ledge follow data and game map",
+    "F-10": "tunnel fits; door _1j7 is open as wide as the floor; passage to 55/1 dashed and fading",
+    "E-11": "coast fades out as on the game map; the south ledge's floor stops at the cut with a hard edge"
+   },
+   "summary": "The map is close to the game map, with true shapes, and reads well: all ways, plank bridges, both wrecks and the four cave passages are open. Only blemishes are left: two passages with solid sides under rock, the hard edge of the south ledge, and dark dots where pale coast lines meet."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T15:16Z",
+   "reviewed": {
+    "decor.svg": "cee8a9500ebf5e8763361275ff755dae4133196c",
+    "drawing.svg": "787383856471cfd5697dd9b76af6a855ea340716",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "406ce1608fd0bdd502b3e55717c018cb8cdcfb92"
+   },
+   "coverage": {
+    "H-5": "as before: stack, open way and wreck are clean",
+    "I-5": "only a slight redraw of the line; coast, boulder and plank bridge still clean",
+    "H-6": "as before: stern, stairs and ledges are clean",
+    "I-6": "walls unchanged in place, no gap or new fault",
+    "J-5": "strip still pale and open at the cut; the dark dots where pale lines meet are still there (F003)",
+    "J-6": "cave chamber clean, its walls run on into the dashes without a gap",
+    "K-6": "passage to 55/10 now has dashed sides that fade out",
+    "H-7": "as before: both ways and the plank bridge are clean",
+    "I-7": "slight redraw only; islet, inlet and way south are clean",
+    "H-8": "as before: rock to the sea and the bay are clean",
+    "I-8": "tunnel bends clean, walls whole up to the passage",
+    "J-8": "passage to 55/6 now has dashed sides that fade out, joined to the solid walls",
+    "G-8": "as before: plank bridges open, coast clean",
+    "G-9": "as before: shore and cliff clean",
+    "H-9": "dashes of the passage to 55/6 only wobble a little differently; door _1jf open",
+    "E-9": "as before: islet's coast clean",
+    "F-9": "as before: plank bridge open, cliff reaches the sea",
+    "E-10": "unchanged; dark dot where the pale ledge meets the coast line is still there (F003)",
+    "F-10": "passage to 55/1 dashed and fading, only its wobble differs; door _1j7 open",
+    "E-11": "unchanged: coast fades out, the south ledge's floor still stops with a hard edge (F002)"
+   },
+   "summary": "All four cave passages now have dashed sides, and nothing else on the map moved. It follows the game map closely, and every way is open. Two low blemishes for compose are left: the hard edge of the south ledge and the dark dots where pale lines meet."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "J-8/a1",
+   "box": [
+    1216,
+    984,
+    1254,
+    1001
+   ],
+   "ids": [
+    "floor-22",
+    "floor-23"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "Two cave passages have solid sides, the other two dashed ones",
+   "text": "The ways past the passages at (1216,992) and (1344,736) go on with solid sides, those at (970,1184) and (800,1286) with dashed ones. In the 3D view of the zone rock closes over the tunnels at (1200,991) and (1325,736) just as at (800,1265), so E-02 asks for dashes here too. compose judged floor-22 and floor-23 as not covered. Right: put data-covered=\"yes\" on floor-22 and floor-23; their shapes stay. Also in: K-6.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "floor-22 and floor-23 now carry data-covered=\"yes\", so both ways past the caves have dashed sides. Their shapes are as they were.",
+     "changed": [
+      "floor-22",
+      "floor-23"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both ways past the passages in J-8 and K-6 now have dashed sides that join the solid walls and fade out, like the other two."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "E-11/d1",
+   "box": [
+    655,
+    1338,
+    695,
+    1362
+   ],
+   "ids": [
+    "floor-26"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The south ledge's floor stops with a hard edge at the cut",
+   "text": "The pale ledge's floor ends in a straight seam at y 1344. floor-26, the piece past it in context, is there but hardly shows, and has neither the ground's darker edge nor a wall on its east side; the east line of wall-t5c526 just stops. At the other passages the floor goes on without a seam and fades. In map.svg floor-26 is also the only one without data-covered, so it seems not to be treated as a way. Right: the floor and its east side run on over floor-26 and fade out.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Nothing changed there: the floor still ends in a straight seam at y 1344, floor-26 hardly shows, and the east line just stops."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "compose",
+   "cell": "J-5/b4",
+   "box": [
+    1258,
+    672,
+    1278,
+    704
+   ],
+   "ids": [
+    "wall-t42af8",
+    "wall-tbc795",
+    "coast.north-east",
+    "wall-t5c526",
+    "coast.south-west"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Dark dots where pale lines meet",
+   "text": "Lines at half opacity lie over each other at their shared ends, so each joint shows as a dark round dot: at (1264,677) and (1272,699), and in the south-west at (661,1343). Right: the lines join in one even tone. Also in: E-10, E-11.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The dark dots are still there at (1264,677), (1272,699) and (661,1343)."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F015",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "floor-22 and floor-23 now carry data-covered=\"yes\", so both ways past the caves have dashed sides. Their shapes are as they were. The sides now match those on 55/6 and 55/10 as the finding describes them; I cannot see those maps here.",
+     "changed": [
+      "floor-22",
+      "floor-23"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both strips named here are dashed on this map now. The other maps' side is as the finding describes it; it cannot be seen from this folder."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "K-6/a2",
+   "box": [
+    1342,
+    727,
+    1380,
+    745
+   ],
+   "ids": [
+    "floor-22",
+    "floor-23"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "Tunnel passages solid here, dashed on the other map",
+   "text": "The strips east to 55/10 and, at 1234,992, to 55/6 have solid sides; 55/10 and 55/6 draw the same two tunnels with dashed ones. All these tunnels have rock over them in the 3D view. Right: dashed sides on both maps (data-covered=\"yes\" on the strips named here).",
+   "status": "fixed"
+  }
+ ]
+}

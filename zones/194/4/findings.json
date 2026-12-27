@@ -1,0 +1,251 @@
+{
+ "format": "remapster-findings/2",
+ "map": "194/4",
+ "next_id": 5,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T06:28Z",
+   "reviewed": {
+    "decor.svg": "a8fbfa7c7e42130b875b198e830677d6dc7c1f25",
+    "drawing.svg": "60493adddd876d0202bee7a443a102b9c15c10ba",
+    "labels.json": "0af4d9ad9fcfe6a9432d436ba8a7b39bdc2c4fb0",
+    "map.svg": "6c3a1ed8c86a19e2cc5c57bfff3194df8de07b1c"
+   },
+   "coverage": {
+    "G-7": "the way past the exit runs straight north, fades out, and the arrow starts at its end, as on the game map; the cross corridor beyond the exit line is rightly left out",
+    "G-8": "entrance stairs, turn chamber and stairs east join without gaps and match the data; stair lines sit on the two long climbs; the two drops listed here are the climb along the stairs' own sides",
+    "H-8": "north-west and north chambers and their corridors match the game map and the data; device ledge, orbs and steps sit right, its open side is the flight; the gate at (992, 1024) stands in a doorway narrower than the corridor, which is not drawn (low finding)",
+    "I-8": "the east column of chambers matches the game map; the hall has its cut corners and pillars as in the data; door _5e6 is open at its true width between wall-907 and wall-908",
+    "H-9": "the south-west and south chambers and corridors match the game map and the data; the device's open side faces its steps",
+    "I-9": "the south-east chamber closes at every corner and its device is on the platform of the data; the doorway of the gate at (1120, 1088) is not drawn (same low finding as in H-8); the hall's south-west corner joins",
+    "J-8": "door _5e7 is open at its width, the hall's east side, the chamber behind it and the way through _5eb join and match the data; the pillars are solid squares as in the data",
+    "J-9": "the hall's south-east corner joins; the south device's ledge, orbs and steps match the data",
+    "K-8": "the round chamber is round and closed but for its way in; the machine stands in its middle with clear floor all round, and the drops listed there are its own foot"
+   },
+   "summary": "The map is clean and complete: the way in, the grid of chambers, the hall and the round chamber join, agree with the data and, where it draws them, with the game map, and every spot can be reached. Two blemishes remain: the narrow doorways of the two gates are not drawn, and the tower's name is missing under the title."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T06:43Z",
+   "reviewed": {
+    "decor.svg": "c51752bfabe0a56e8d446fc6b81161a2db48d082",
+    "drawing.svg": "60493adddd876d0202bee7a443a102b9c15c10ba",
+    "labels.json": "7318b65667ed635fb79c242446cd0bf304ab8bf6",
+    "map.svg": "9d979418b153aee1f35d95fe84db5d1a625bcc40"
+   },
+   "coverage": {
+    "H-2": "the line under the title says Map #4 only; the tower's name now stands by the drawing, so nothing is missing here",
+    "G-7": "unchanged: the way past the exit fades out and the arrow starts at its end",
+    "G-8": "unchanged: entrance stairs, turn chamber and stairs east join and are clean",
+    "H-8": "the two circles are gone, the platform and its steps read well without them; the narrow doorway of the gate at (992, 1024) is still not drawn (F001)",
+    "I-8": "the circles are gone from the chamber's and the hall's platform, ledges and steps are whole; door _5e6 is open",
+    "J-8": "the circle at the north platform is gone, its ledge is whole; door _5e7, the chamber and the pillars are unchanged",
+    "K-8": "unchanged: round chamber, machine and the floor round it are clean",
+    "H-9": "the two circles are gone, the platform and its steps are whole",
+    "I-9": "the circles are gone; Dahlia Tower begins here, clear of the walls and between two grid lines; the gate's doorway at (1120, 1088) is still not drawn (F001)",
+    "J-9": "the circle is gone; the end of Dahlia Tower stands on plain paper, clear of the hall's wall"
+   },
+   "summary": "The tower's name now stands under the large hall, and the six platforms are drawn plainly with their steps. The map is clean and complete, and every spot can be reached. One blemish stays open: the narrow doorways of the two gates are drawn as wide as the corridor."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-8/b3",
+   "box": [
+    984,
+    1018,
+    1000,
+    1030
+   ],
+   "ids": [
+    "wall-td66d8",
+    "wall-tb143d"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The doorways of the two gates are drawn as wide as the corridor",
+   "text": "The gate at (992, 1024) stands in a stone arch that is narrower than the corridor. The height map has wall from x 986 to 988 and from 996 to 998 at y 1023, so the opening is 8 px in a corridor of 12 px; mg view from (992, 1030) to the north shows the same. The map draws the full 12 px. A doorway has its true width (R-06 on the Dungeon page), and doors _5e6 and _5e7, with the same 8 px, have their short wall ends. Right would be the same here: one short wall end from each side wall, at y 1024, x 986 to 988 and 998 to 996, with the 8 px between them open. Also in: I-9, the gate at (1120, 1088), wall ends x 1114 to 1116 (from wall-t26c08) and 1126 to 1124 (from wall-td66d8). Keep both ways open: the walkable floor runs through.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The cartographer has not run since; both doorways, at (992, 1024) and (1120, 1088), are still drawn 12 px wide instead of 8."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "H-2/c1",
+   "box": [
+    960,
+    192,
+    1088,
+    240
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "withdrawn",
+   "loop": 1,
+   "raised": 0,
+   "title": "The tower's name is missing under the title",
+   "text": "The game map prints ~Dahlia Tower~ under its title banner, at about (1018, 374). The finished map has only Map #4 there, and the name stands nowhere else. It is the one name of the game map that is missing, and it tells players which tower this is. Right would be Dahlia Tower as the line under the title, with or in place of Map #4, as the editors prefer.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "withdrawn",
+     "text": "Duplicate of F003, which asks for the same name as a place label by the drawing, as on 194/14. The label is there now, so the title needs no second name."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F005",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Dahlia Tower is now a place label under the large hall, centred at (1216, 1166), between two horizontal grid lines and clear of every line. It is written without the tildes, which are ornament.",
+     "changed": [
+      "place.dahlia-tower"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Dahlia Tower stands under the large hall, centred at (1216, 1166), as a place label between two horizontal grid lines and 13.8 px clear of the nearest wall."
+    }
+   ],
+   "role": "decorator",
+   "cell": "I-8",
+   "box": [
+    848,
+    976,
+    1396,
+    1136
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The name Dahlia Tower is missing",
+   "text": "The game map prints ~Dahlia Tower~ under the title, and the finished map has it nowhere. The towers of this zone are told apart by these names, and 194/14 shows its own. It is the only name of a place on this game map. Map 194/14 has its name as a place label near the drawing (place.amaryllis-tower); do it the same way here: type place, between two horizontal grid lines, clear of every line. There is room under the large hall, round (1216, 1166).",
+   "status": "fixed"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F007",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The twelve circles are taken out. The steps and the machine in the round chamber stay as they were.",
+     "changed": [
+      "orb-nw-w",
+      "orb-nw-e",
+      "orb-ne-w",
+      "orb-ne-e",
+      "orb-sw-w",
+      "orb-sw-e",
+      "orb-se-w",
+      "orb-se-e",
+      "orb-north-w",
+      "orb-north-e",
+      "orb-south-w",
+      "orb-south-e"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All twelve circles are gone; the six platforms keep their ledges and steps, and the machine is unchanged."
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    985,
+    981,
+    1223,
+    1131
+   ],
+   "ids": [
+    "orb-nw-w",
+    "orb-nw-e",
+    "orb-ne-w",
+    "orb-ne-e",
+    "orb-sw-w",
+    "orb-sw-e",
+    "orb-se-w",
+    "orb-se-e",
+    "orb-north-w",
+    "orb-north-e",
+    "orb-south-w",
+    "orb-south-e"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The platforms have pairs of circles that the other maps do not have",
+   "text": "The raised platforms with a short flight of steps are the same object on 194/1, 194/2, 194/3 and 194/4: seen in 3D, each has two glass orbs at its front corners and one small device in the middle. 194/1 and 194/2 draw only the platform and its steps, 194/3 adds the device, 194/4 adds the orbs (Z-01: one drawing for one thing). The plain drawing of 194/1 and 194/2 is the clearest at this size, and the game map shows neither device nor orbs. Take out the twelve circles named here; the steps stay. Also in: I-8, I-9, J-8, J-9.",
+   "status": "fixed"
+  }
+ ]
+}

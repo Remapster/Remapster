@@ -1,0 +1,117 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (ground 0.996, decks 0.997; all floor 0.996); marked not floor, in none of these shares: 24.9 m.u.² of reached floor: ground.ops[7] 3.1 (the tops of the five gate arches and the banners on them, nobody walks there); ground.ops[8] 21.8 (the hoist beams over the storage pens, a hand wide; the highest deck is at 19.3); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "3378891040aa4ce78da6fbe09df45f03589534de",
+    "frame.json": "85d52d7e9d9e90edf378d388e753e76e99a1f992",
+    "walkable.geojson": "54af6c5a2aaf65bc8a468baa79576b50af9149ec"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-storeys-in-pens",
+   "text": "Nine wooden storage pens stand in the five halls: two in each, one in the south hall. Each has two floors, one over the other: cells at about 16.3 yalm, one yalm over the hall floor (trim ground), and a deck at about 19.2 (trim decks). The tunnels are the same in both trims; take them from ground.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "deck-stairs",
+   "text": "A flight of stairs leads up to one deck in each of four halls, at map units (252.5, 201), (252.5, 263), (193, 251.5) and (319, 251.5). The other five decks, the one in the south hall among them, have no stairs in the data; it still counts all nine as floor people reach. Short steps at some pens lead to the cells.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passages-open",
+   "text": "The floor ends at the data's edge at four passages, at map units about (199, 280), (224, 304), (247, 312) and (313, 280). The traced lines run across some of them, such as the south and east ones: leave them open.",
+   "applies_to": {
+    "box": [
+     197,
+     274,
+     316,
+     318
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-pillars",
+   "text": "The groups of three small holes in the floor where tunnels meet are rock pillars from floor to ceiling: two round ones and a larger uneven one. The game map does not draw them. Many of the small ones get no traced line.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-gates",
+   "text": "An open wooden gate with a banner stands in the mouth of each of the five halls, at map units (256, 208), (256, 256), (200, 248), (312, 248) and (256, 304). The dark bar across the way in the pictures is its arch: people walk under it. The way is open.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "nothing-of-game-map-removed",
+   "text": "The trims remove no shape the game map draws. It shows only the outline of tunnels and halls, without pens, stairs, gates or pillars.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "deck-edges",
+   "text": "The traced lines give the edges of the decks and cells only in pieces. Take the outline of each deck from the decks picture and floor-L1, and of the cells from the ground picture.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "3378891040aa4ce78da6fbe09df45f03589534de",
+    "frame.json": "85d52d7e9d9e90edf378d388e753e76e99a1f992",
+    "walkable.geojson": "54af6c5a2aaf65bc8a468baa79576b50af9149ec"
+   },
+   "outputs": {
+    "trim.json": "d0c8e3864572519d2b71f08f76967271b6c312fa"
+   }
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "format": "remapster-findings/2",
+ "map": "32/1",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T13:03Z",
+   "reviewed": {
+    "decor.svg": "a8a1f9749eef32d4a2108cad8583878f454494d8",
+    "drawing.svg": "322265612abf2cb8eb6040a91e4fc9f132119319",
+    "labels.json": "490dcfdf77050a5c8531565e559df2f227867618",
+    "map.svg": "4d34c89ab12fecd318a23c3b875c1c20f3cd0692"
+   },
+   "coverage": {
+    "G-5": "west side of the way past the exit, dashed under rock and fading out; clean",
+    "H-5": "way past the exit follows the tunnel's bends, no seam with the map's floor; clean",
+    "G-6": "west wall of the tunnel and of the chamber south of the gate, joined; clean",
+    "H-6": "tunnel and small chamber as in the data; the way is open at door _0w0, no line across it",
+    "G-7": "west wall meets the shore line at (961, 946), no gap; clean",
+    "H-7": "cave wall and north shore joined; the two unlined drops at (1040, 940) are low bank rocks of 1.2 yalm, too small for a line",
+    "G-8": "west shore is the cave wall; the data line 10 px east of it is under water; clean",
+    "H-8": "dock drawn straight, as laid floor, water stops at it; its bend matches the texture",
+    "I-7": "cave wall rounds the corner and the shore meets the quay's edge at (1141, 960); clean",
+    "I-8": "the dock opens on the quay at its full width, no line across the way; the data line at y 1075 is an even slope and rightly not drawn",
+    "G-9": "west shore and the tip of the dock's short arm; the data lines beside the shore are under water; clean",
+    "H-9": "the dock and its short arm join openly, corners closed; clean",
+    "G-10": "west shore follows the cave wall; clean",
+    "H-10": "the dock ends closed at y 1274, as in the texture; clean",
+    "I-9": "platform with walls to the water and a thin line on its landward side, as the game map outlines it; clean",
+    "I-10": "quay narrows as in the texture, its east wall runs at the foot of the rock; it goes on where the game map ends it, which the ground bears out",
+    "G-11": "west shore follows the foot of the rock; clean",
+    "H-11": "north rock has the outline of the texture, paper inside, no water on it; clean",
+    "G-12": "west shore and the middle rock match the height map; the water's fade begins here, soft",
+    "H-12": "middle rock closed and in place; water fades evenly to the south",
+    "I-11": "quay with its closed end at y 1471, where the texture ends it too; both sides joined",
+    "I-12": "east shore and the south rock are in place; the water is almost gone round that rock, see the finding for compose",
+    "G-13": "only paper south of the data's end; wall-1 tapers out at y 1600 and is rightly free there, as the sea is open",
+    "I-13": "only paper south of the data's end; wall-2 tapers out at y 1600, rightly free as the sea is open"
+   },
+   "summary": "The map is clean and reads at once: the tunnel from Tavnazian Safehold, the open gate, the quay, the docks and the sea all match the data and the game map. The one finding is a low one for compose, on the water's fade at the south end."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "I-12/b4",
+   "box": [
+    1112,
+    1536,
+    1172,
+    1600
+   ],
+   "ids": [
+    "water.sea",
+    "wall-t0cd6c"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The water is almost gone round the south rock",
+   "text": "The sea fades from full colour at about y 1536 to bare paper at y 1600. The south rock stands inside that fade, so its lower half looks as if it stood on paper, and both cave walls lose their water too. S-05 wants full colour along every coast, islets included, and the game map keeps its water coloured round this rock and fades it only at the very end. Right would be a shorter fade that starts south of about y 1580, or full colour near the rock and the walls. The decorator tried to run the water on to y 1628 and took it back, so this is for compose. Also in: G-12, H-12.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

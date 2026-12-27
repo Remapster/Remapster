@@ -1,0 +1,166 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "ecc4e61bd91d5845c12932121966ffb44b651477",
+    "edges.geojson": "2e37474cf81e0f40f48e99279dc683b2b78db1d8",
+    "features.geojson": "559e4a1c9f92f44d168c5d7e32bf30721a1235cf",
+    "frame.json": "8ccedb748db36533e821e653aaa4a3289a71846f",
+    "trim.json": "b32bb9093e1a65fac31055244e940df051719de8",
+    "walkable.geojson": "8e92243fc3e8868e24e00c054bbbdceaf27315f6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "16dba9b647e59fbc459082d2b659d02982059064",
+    "edges.geojson": "2e37474cf81e0f40f48e99279dc683b2b78db1d8",
+    "features.geojson": "559e4a1c9f92f44d168c5d7e32bf30721a1235cf",
+    "frame.json": "8ccedb748db36533e821e653aaa4a3289a71846f",
+    "trim.json": "b32bb9093e1a65fac31055244e940df051719de8",
+    "walkable.geojson": "8e92243fc3e8868e24e00c054bbbdceaf27315f6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "water-not-drawn",
+   "text": "Only the pool the game map tints is drawn as water. The other water of the brief (northern chamber, feet of the three rock faces) is left out: the game map shows plain ground at the rock faces and does not draw the northern chamber, and people walk through it. If water is wanted there, the cartographer has to cut the floor first.",
+   "applies_to": {
+    "sub_area": "pool-chamber"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints no name but the title, the brief lists no exit to another zone, and passages to map 176/1 get no label.",
+   "applies_to": {
+    "box": [
+     640,
+     310,
+     1420,
+     1570
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-stairs",
+   "text": "No stairs are drawn: the texture shows no treads on the climbs, for example near (780,720) and (1165,1510). They are ramps.",
+   "applies_to": {
+    "box": [
+     740,
+     500,
+     1340,
+     1570
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "mounds-overlap",
+   "text": "Some mounds of the northern chamber overlap in pairs, because they do so in the texture. mound-3 and mound-12 stand against the chamber's wall.",
+   "applies_to": {
+    "box": [
+     984,
+     366,
+     1084,
+     490
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "drop-arrows-turned",
+   "text": "The three one-way arrows are not quite square to their ledges: square, the heads would run into a wall of the narrow low ways.",
+   "applies_to": {
+    "box": [
+     834,
+     600,
+     1185,
+     1470
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "ecc4e61bd91d5845c12932121966ffb44b651477",
+    "edges.geojson": "2e37474cf81e0f40f48e99279dc683b2b78db1d8",
+    "features.geojson": "559e4a1c9f92f44d168c5d7e32bf30721a1235cf",
+    "frame.json": "8ccedb748db36533e821e653aaa4a3289a71846f",
+    "trim.json": "b32bb9093e1a65fac31055244e940df051719de8",
+    "walkable.geojson": "8e92243fc3e8868e24e00c054bbbdceaf27315f6"
+   },
+   "outputs": {
+    "decor.svg": "1885f56c55bcbd7fa03ed545f22e203223bea88f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "16dba9b647e59fbc459082d2b659d02982059064",
+    "edges.geojson": "2e37474cf81e0f40f48e99279dc683b2b78db1d8",
+    "features.geojson": "559e4a1c9f92f44d168c5d7e32bf30721a1235cf",
+    "frame.json": "8ccedb748db36533e821e653aaa4a3289a71846f",
+    "trim.json": "b32bb9093e1a65fac31055244e940df051719de8",
+    "walkable.geojson": "8e92243fc3e8868e24e00c054bbbdceaf27315f6"
+   },
+   "outputs": {
+    "decor.svg": "32fe13ff1e933e7304cab2db77f39a06061032e4",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

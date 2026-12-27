@@ -1,0 +1,100 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the only storey: the stairs down from the entrance, the grid of chambers, the large hall and the round end chamber, with the platforms of the six devices",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "h": [
+      1.6,
+      3.1
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 1.5,
+     "why": "ceilings, vaults and lintels over the halls and stairs"
+    },
+    {
+     "op": "keep",
+     "box": [
+      341.8,
+      262.0,
+      346.2,
+      266.0
+     ],
+     "h": [
+      -0.9,
+      7.4
+     ],
+     "why": "the domed lower half of the machine, which stands on the floor of the round chamber"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      239,
+      244,
+      338.7,
+      284
+     ],
+     "h": [
+      3.2,
+      13
+     ],
+     "why": "wall cornices, the top of the collision boxes and orbs on the six devices, and the ledge on one pillar: over 3 yalms up, no way leads there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      338.7,
+      258.9,
+      349.1,
+      269.1
+     ],
+     "h": [
+      2.6,
+      18
+     ],
+     "why": "the sides and top of the machine and its arms, and the cornice of the round chamber"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      211.9,
+      257,
+      226,
+      271
+     ],
+     "h": [
+      10.9,
+      14
+     ],
+     "why": "wall cornices and lamps in the chamber at the turn of the stairs, whose floor is at 8"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      207.9,
+      230.3,
+      224.1,
+      235.4
+     ],
+     "h": [
+      19.8,
+      21.7
+     ],
+     "why": "wall cornices of the entrance corridor, whose floor is at 16"
+    }
+   ]
+  }
+ ]
+}

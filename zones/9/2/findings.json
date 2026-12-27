@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "9/2",
- "next_id": 4,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -54,6 +54,32 @@
     "H-7": "four rooms, every doorway open, walls join, unchanged"
    },
    "summary": "The map is complete and guides a player: every room, corridor and doorway is right, and the exit is named. The two drop holes now have their red one-way arrows, and Lift is lettered in light italics with a leader that starts on the lift. Nothing new was found."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-27T06:49Z",
+   "reviewed": {
+    "decor.svg": "db39463e47b1220875ef6b44f30e14a1fb86206c",
+    "drawing.svg": "c4e7e72cdd83d1817bcfd69c504ab9516e5795af",
+    "labels.json": "2ee5a607cbef2ba367aed02069cc10104fc5ae18",
+    "map.svg": "21db41dc99b43084964ff127bc6e77f259a57344"
+   },
+   "coverage": {
+    "G-7": "corridor walls join at both corners, both flights are thin and faint, the lower bent passage is open to the room and darker at the foot of the upper room",
+    "H-7": "four north rooms with straight walls, all doorways open and lined up, connecting necks join the walls",
+    "J-6": "the way past the exit is open and fades out, the arrow starts at its end and points north, no line across; the name stands clear to its right",
+    "J-7": "straight entrance corridor, both walls whole, two thin flights",
+    "I-7": "corridor corner joins, two thin flights; the leader of Elevator crosses the corridor square on, clear of the last stair line",
+    "G-8": "four west rooms, doorways open; the lower room is dashed under the upper one with its gap at the passage; the hole is filled up to its line and has no arrow",
+    "G-9": "corridor corner joins, two thin flights, nothing across the way",
+    "H-9": "four south rooms, all doorways open and lined up, necks join",
+    "H-8": "pit filled brown up to its line, platform and bridge stay floor, stairs thin. The solid ring over the north and south ways and wall-59 at the bridge's end are edges of the stairs above (F-07). The leader of Elevator crosses five lines, but I saw no way out of the shaft with fewer, and its dot stands free. The outer ring has corners, see the finding",
+    "I-8": "four east rooms, doorways open; lower room dashed under the upper one, hole filled up to its line, no arrow",
+    "J-8": "entrance corridor turns the corner with both walls whole and is open to the room",
+    "I-9": "corridor corner joins, two thin flights; the lower bent passage reaches its room, darker at the foot of the upper one"
+   },
+   "summary": "The map now follows the style guide: straight built walls, a fading exit, filled holes without arrows, the shaft as a brown pit with its platform and bridge light, thin stairs, and Elevator as the lift's name. Every way is open and every room, corridor and name of the game map is there. One blemish is left, for compose: the outer ring of the shaft has corners."
   }
  ],
  "findings": [
@@ -208,6 +234,39 @@
    "title": "Lift is lettered in another style than on the other maps",
    "text": "Here the name is bold and dark (type callout). 9/4, 9/13 and 9/15 set Lift in light italics (type door). Use type door, so that the same thing has one style in the zone. Also: the small filled triangle lift-down is on no other map's lift; take it out or leave the circle alone.",
    "status": "fixed"
+  },
+  {
+   "id": "F004",
+   "role": "compose",
+   "cell": "H-8",
+   "box": [
+    964,
+    964,
+    1084,
+    1084
+   ],
+   "ids": [
+    "wall-tf6cb2",
+    "wall-t3d584",
+    "wall-44",
+    "wall-45"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "the outer ring of the shaft has corners",
+   "text": "In drawing.svg these four walls are round curves of radius 58. In map.svg they are short straight pieces of about 8 px with a visible corner at each joint, clearest at the top, bottom, west and east of the ring. The pit's edge wall-td5423, right beside them, stays round, and so do the dashed parts of the same ring, so the two circles do not match. The game map draws a smooth circle. Right: the four walls keep the curve the drawing gives them, as wall-td5423 does.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }

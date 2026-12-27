@@ -1,0 +1,135 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "f8a8f0fc06f0e79d47bdf4db6e275ce0b9d9b5b3",
+    "edges.geojson": "5b304f1328c998ae1ff78a18a2a263394544c494",
+    "features.geojson": "19d5ddce158e3cc300b84a4fc1001cfc968597cb",
+    "frame.json": "775c7c0447da1c4d6d2a6c4807ffd9b54609c91a",
+    "trim.json": "7a3037f30cffbe541c2e84b4018e8aafa1bb4b41",
+    "walkable.geojson": "e17773f747e0b7d9bd154ea581bf20cc466805ec"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "f8a8f0fc06f0e79d47bdf4db6e275ce0b9d9b5b3",
+    "edges.geojson": "5b304f1328c998ae1ff78a18a2a263394544c494",
+    "features.geojson": "19d5ddce158e3cc300b84a4fc1001cfc968597cb",
+    "frame.json": "775c7c0447da1c4d6d2a6c4807ffd9b54609c91a",
+    "trim.json": "7a3037f30cffbe541c2e84b4018e8aafa1bb4b41",
+    "walkable.geojson": "e17773f747e0b7d9bd154ea581bf20cc466805ec"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "platforms-drawn",
+   "text": "The two platforms with a round blue-green disc are not on the game map; they are added as light decorations, because people find their way by them in the hall. The walkable floor covers both, so the paper fill does not mean that people walk round them. The disc has no water colour: neither the game map nor the data shows water on this map.",
+   "applies_to": {
+    "box": [
+     1054,
+     970,
+     1105,
+     1036
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-name-one-line",
+   "text": "The game map prints Bhaflau Thickets in two lines, one on each side of the grid line y 1088. Here it stands in one line above that grid line (N-05), so its arrow slants up a little.",
+   "applies_to": {
+    "box": [
+     400,
+     1030,
+     840,
+     1090
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "drop-arrow-shifted",
+   "text": "The one-way arrow (F001) crosses the ledge 16 px ahead of the stencil's anchor. With the anchor on the edge its tip would cross the outer arc. In its own size it only just fits between the hall's west wall and the arc.",
+   "applies_to": {
+    "box": [
+     1024,
+     1043,
+     1136,
+     1083
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "f8a8f0fc06f0e79d47bdf4db6e275ce0b9d9b5b3",
+    "edges.geojson": "5b304f1328c998ae1ff78a18a2a263394544c494",
+    "features.geojson": "19d5ddce158e3cc300b84a4fc1001cfc968597cb",
+    "frame.json": "775c7c0447da1c4d6d2a6c4807ffd9b54609c91a",
+    "trim.json": "7a3037f30cffbe541c2e84b4018e8aafa1bb4b41",
+    "walkable.geojson": "e17773f747e0b7d9bd154ea581bf20cc466805ec"
+   },
+   "outputs": {
+    "decor.svg": "4e683d58fbb764dacefb4e5920165a80497f048c",
+    "labels.json": "3a09c220d718074aac7a033d31e258b397a971fb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "f8a8f0fc06f0e79d47bdf4db6e275ce0b9d9b5b3",
+    "edges.geojson": "5b304f1328c998ae1ff78a18a2a263394544c494",
+    "features.geojson": "19d5ddce158e3cc300b84a4fc1001cfc968597cb",
+    "frame.json": "775c7c0447da1c4d6d2a6c4807ffd9b54609c91a",
+    "trim.json": "7a3037f30cffbe541c2e84b4018e8aafa1bb4b41",
+    "walkable.geojson": "e17773f747e0b7d9bd154ea581bf20cc466805ec"
+   },
+   "outputs": {
+    "decor.svg": "b23e39b6fae3b85205f41f9ea1b65256e2b031d9",
+    "labels.json": "3a09c220d718074aac7a033d31e258b397a971fb"
+   }
+  }
+ ]
+}

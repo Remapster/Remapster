@@ -1,0 +1,135 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (tunnel 0.992; all floor 0.992); marked not floor, in none of these shares: 384 m.u.² of reached floor: tunnel.ops[1] 196.8 (small holes high in the walls of the sand chambers, 5 to 13 yalm up where the sand lies at -1 to 4: nobody reaches them); tunnel.ops[2] 6.8 (two holes high in the end wall of the east cave, over sand at 9 to 12); tunnel.ops[3] 6.7 (two holes high in the north wall of the low cave, over sand at -11 to -8); tunnel.ops[4] 173.7 (tops of the seven large boulders on the sand; the boulders stay in the picture); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "c50cae2e7fe7fb711958d08f52be56ab90338802",
+    "frame.json": "30797f6735dbdebef3b888b2dba23553672ca55b",
+    "walkable.geojson": "3053e6ae4ea07330be211239c6384f7d0ebaccd0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "wall-holes",
+   "text": "The dark spikes that stick out of the walls of the sand chambers (about 50, all round them) are small holes high in the rock, 5 yalm and more over the sand. Nobody reaches them and the game map does not draw them. They are marked as not floor. Run the wall line past their mouths and cut the traced lines that go into them. The same holds for two holes in the end wall of the east cave, near (348, 353), and two in the north wall of the low cave, near (349, 230) and (357, 229).",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-way-north",
+   "text": "walkable.floor-L0 shows the low cave touching the winding tunnel north-east of it, at (357, 229). That is one of the holes high in the wall, not a way: the wall is closed there on both sides, as on the game map. The way between the two runs round the east, by (386, 240).",
+   "applies_to": {
+    "box": [
+     354,
+     224,
+     361,
+     233
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "boulders",
+   "text": "Seven large boulders (2 to 5 yalm high) stand on the sand and stay in the picture; the game map does not draw them. Their tops are marked as not floor, so pieces P2, P4, P7, P8, P21, P22 and P34 of the brief are boulders and not bridges: draw no floor-L1 bar and no walls-hidden for them. At about (221, 290), (272, 304), (279, 299), (148, 306), (154, 300), (206, 206) and (255, 357).",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-shelves",
+   "text": "The other pieces of level 1 in the brief are no bridges either: P39 near (265, 140), P40 near (407, 268) and P41 near (372, 247) are thin shelves of the rock wall. So are three tops of rock at the wall near (217, 282), (281, 165) and (263, 378). No way crosses over another on this map.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "boulder-door",
+   "text": "Door _4u0 stands in the passage to 174/15, beside a large and a small boulder that take up most of the way in the picture. The way goes on behind them to the cut at (224, 304). Keep the passage open as wide as its walls, and do not close it along the boulders. The game map does not draw this passage.",
+   "applies_to": {
+    "box": [
+     216,
+     286,
+     231,
+     304
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "past-the-exit",
+   "text": "The zone line to Cape Teriggan lies at (224, 80). The tunnel in the picture runs on past it, up to (256, 48), but players leave the zone at the line and the game map ends just north of it. The floor past the line is only the way past an exit.",
+   "applies_to": {
+    "box": [
+     218,
+     48,
+     262,
+     82
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passages-not-on-game-map",
+   "text": "The floor has two more passages the game map leaves out, both to 174/16: the west one at (176, 224) and the one at (336, 288), at the south-west end of the low cave. Both are real floor cut off at the edge of the data: leave them open.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "c50cae2e7fe7fb711958d08f52be56ab90338802",
+    "frame.json": "30797f6735dbdebef3b888b2dba23553672ca55b",
+    "walkable.geojson": "3053e6ae4ea07330be211239c6384f7d0ebaccd0"
+   },
+   "outputs": {
+    "trim.json": "26f35e7acc77a5c842f547dfc563a469f89ed1a3"
+   }
+  }
+ ]
+}

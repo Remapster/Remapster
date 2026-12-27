@@ -1,0 +1,373 @@
+{
+ "format": "remapster-findings/2",
+ "map": "177/8",
+ "next_id": 6,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T12:10Z",
+   "reviewed": {
+    "decor.svg": "3014b1cd1b5eb0bcdc501dccd897173920087189",
+    "drawing.svg": "f82e8cffbca1d9f362a121ea9d2d4c41a2507d9f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "29b9efcc0e006feeeb16769ab504949656366d65"
+   },
+   "coverage": {
+    "G-6": "ramp outline follows the floor and the game map; the 3D view shows real steps, stair lines thin and across the climb",
+    "F-7": "only the west tip of the north-west hall, closed and joined",
+    "G-7": "north-west hall whole and closed, its south neck open; the short way to 177/1 is open and stops before the hall",
+    "H-6": "east bend of the ramp closed on both sides, stair lines right, flows into the corridor",
+    "H-7": "corridor, junction and both cells open at their doors; thick spots where walls meet mid-wall at (978,881), (1070,881), (1024,910)",
+    "I-7": "north-east hall whole and closed, neck to the side corridor open at its true width",
+    "J-7": "only the east tip of the north-east hall, closed and joined",
+    "I-8": "side corridor and both cells right, doors _4xr and _4xs open; thick spots at (1138,1024), (1166,1024)",
+    "G-8": "side corridor and both cells right, doors _4xw and _4xv open; thick spots at (882,1024), (910,1024)",
+    "F-9": "only the west tip of the south-west hall, closed and joined",
+    "G-9": "south-west hall whole and closed, neck to the side corridor open",
+    "H-8": "middle chamber at its place and closed, south neck open; its east and west walls stand about 2.5 yalm outside the floor",
+    "H-9": "neck, corridor and both cells right; door _4xx fills a neck that is open at its true width, so 'no line' is fine; thick spots at (978,1137), (1070,1137), (1024,1166)",
+    "I-9": "south-east hall whole and closed, necks open",
+    "J-9": "only the east tip of the south-east hall, closed and joined"
+   },
+   "summary": "A clear, simple map that matches the game map: four halls, the ring of corridors, eight cells, the middle chamber and the stepped way up to 177/1 are all there, closed where they should be and open at every door. Two blemishes only: the middle chamber is about 2.5 yalm too wide on its east and west side, and small dark spots show where two wall paths meet in a straight wall."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T12:48Z",
+   "reviewed": {
+    "decor.svg": "3014b1cd1b5eb0bcdc501dccd897173920087189",
+    "drawing.svg": "2289d2333e0e9acd075c3fbac6324f8496d2d43a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "9b47b3be4056f07849931c51c0c7daf38d79cc91"
+   },
+   "coverage": {
+    "G-6": "west leg of the ramp now fades out with both walls; stair lines as before",
+    "F-7": "west tip of the north-west hall, closed, unchanged",
+    "G-7": "way to 177/1 fades out before the hall, hall wall untouched; new narrow neck at (960,896) joins the hall",
+    "H-6": "east bend unchanged and right",
+    "H-7": "both cells are now crosses after the traced walls, doors open; corridor ends in narrow necks at the halls; no thick spot left",
+    "I-7": "north-east hall closed, new neck at (1088,896) right; the south neck at 20 px is the width between its walls, fine",
+    "J-7": "east tip of the hall, unchanged",
+    "I-8": "both cells are crosses after the traced walls, doors open, no thick spot left",
+    "G-8": "both cells are crosses after the traced walls, doors open, no thick spot left",
+    "F-9": "west tip of the south-west hall, unchanged",
+    "G-9": "south-west hall closed, new neck at (960,1152) joins it, north neck open",
+    "H-8": "middle chamber now as wide as its floor, closed, neck open",
+    "H-9": "both cells are crosses with open doors, corridor ends in narrow necks; _4xx still fills an open neck at its true width",
+    "I-9": "south-east hall closed, new neck at (1088,1152) joins it, north neck open",
+    "J-9": "east tip of the south-east hall, unchanged"
+   },
+   "summary": "The map is clear and complete, and all five open findings are fixed: the middle chamber has its true width, the small rooms are crosses, the four doorways of the halls are narrow, the way to 177/1 fades out before the hall, and no wall joint shows in a straight wall. Nothing new was found; every door is open and every wall joins."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-8/b4",
+   "box": [
+    992,
+    1032,
+    1056,
+    1076
+   ],
+   "ids": [
+    "wall-11",
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The middle chamber is too wide on its east and west side",
+   "text": "wall-11 runs at x 994 and x 1054, but the flat floor at -16 yalm ends at about x 1002 and x 1046: along y 1056 the height map jumps there from -16.0 to -11.9 yalm. The strips outside are the wall mouldings that the brief lists under 'Not floor'; walkable.geojson counts them, but the 3D view shows a wall there. Right: move only these two sides of wall-11, and the edge of floor-1 with them, to about x 1002 and x 1046, and let them join the slanted sides north and south. The north end and the neck stay as they are.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The two sides now run at x 1002 and x 1046 and meet the slanted sides north and south. The height map agrees: the floor at -16 yalm ends within about 2 px of there at y 1040, 1056 and 1070. North end and neck are unchanged.",
+     "changed": [
+      "wall-11",
+      "floor-1"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The sides run at x 1002 and x 1046, where the flat floor at -16 yalm ends in the height map, and join the slanted sides; the coffer still stands on the floor."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "H-7/c3",
+   "box": [
+    974,
+    877,
+    1074,
+    914
+   ],
+   "ids": [
+    "wall-1",
+    "wall-2",
+    "wall-3",
+    "wall-4",
+    "wall-5",
+    "wall-6",
+    "wall-7",
+    "wall-8",
+    "wall-9",
+    "wall-10",
+    "wall-11"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "Small dark spots where two wall paths meet in a straight wall",
+   "text": "At normal size a short darker, thicker spot shows in the middle of a straight wall wherever one path ends on the next: (978,881), (1070,881), (1024,910), (882,1024), (910,1024), (1138,1024), (1166,1024), (978,1137), (1070,1137), (1024,1166). Close up the line has its right width; the two ends are drawn over each other. Right: the same walls at the same places, but with each of these joints moved to the nearest corner of the wall, where it does not show. Also in: G-8, I-8, H-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "No joint lies in the middle of a straight wall any more. All ten are at square corners: (964,881), (1084,881), (998,910), (910,960), (882,998), (1166,1050), (1138,1088), (964,1137), (1084,1137), (998,1166). Some are further off than the nearest corner, as only a square corner hides the two ends.",
+     "changed": [
+      "wall-1",
+      "wall-2",
+      "wall-3",
+      "wall-4",
+      "wall-5",
+      "wall-6",
+      "wall-7",
+      "wall-8",
+      "wall-9",
+      "wall-10",
+      "wall-11"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "No dark spot shows in the middle of a straight wall at normal size; all ten joints lie at corners."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F010",
+   "loop": 2,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      2,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "All eight are crosses with four short, blunt arms, after the traced walls. The openings to the corridor are still 12 px wide at the same places. I cannot see 177/2 from here, so I could not compare the two.",
+     "changed": [
+      "wall-3",
+      "wall-4",
+      "wall-5",
+      "wall-7",
+      "wall-9",
+      "wall-10",
+      "floor-1"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All eight small rooms are crosses with four short arms along the traced walls, and their doors are open at the same places and width."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-7",
+   "box": [
+    838,
+    908,
+    1210,
+    1210
+   ],
+   "ids": [
+    "wall-4",
+    "wall-5",
+    "wall-7",
+    "wall-9",
+    "wall-10",
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The small rooms of 177/8 are eight-sided, on 177/2, 177/5, 177/6 and 177/9 they are crosses",
+   "text": "The small rooms at (992, 936), (1056, 936), (992, 1190), (1056, 1190), (856, 992), (856, 1056), (1190, 992) and (1190, 1056) are drawn as eight-sided. In the data all small rooms of the zone have one shape, a cross with four short, blunt arms, and 177/2, 177/5, 177/6 and 177/9 draw that. The corners between the arms are about 8 px (2.5 yalms) deep and wide, so W-07 does not drop them. Z-01 wants one style for one kind of thing. Right: the straight-edged cross as at (1190, 992) on 177/2, after the traced walls, with the openings to the corridor as they are.",
+   "status": "fixed"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F012",
+   "loop": 2,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      2,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "floor-2 now begins at y 812, inside the ramp, and ends at y 845; floor-1, wall-1 and wall-2 end at y 812. In the preview the floor and both walls fade out before the hall. I set data-covered to no, as compose took the way for covered and dashed its sides; the hall lies under it, not over it. The hall's wall is not touched.",
+     "changed": [
+      "floor-1",
+      "floor-2",
+      "wall-1",
+      "wall-2"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The floor and both walls fade out together past the edge and are gone before the hall; the hall's wall is whole."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-6",
+   "box": [
+    875,
+    810,
+    917,
+    848
+   ],
+   "ids": [
+    "floor-2",
+    "wall-1",
+    "wall-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The way to 177/1 ends square and does not fade out",
+   "text": "Both walls of the stairs stop square at y 832, and a pale patch of floor without sides lies past them. On 177/2 to 177/6 and 177/9 the walls run on and fade out with the floor (E-02, E-03). The oval hall below leaves no room for 32 px. Right: as on 177/3, where the hall is as close: let floor-2 begin inside the stairs, about 20 px before the edge, so that its floor and both walls fade out together before the hall. Do not touch the hall's wall.",
+   "status": "fixed"
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F013",
+   "loop": 2,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      2,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Each of the four has a neck 12 px wide and 8 px long between its posts, at x 956 to 964 and x 1084 to 1092. Left as it is, for you to decide: the necks to the north-south corridors are 20 px wide, but the texture map shows posts there too, about 10 px apart in the clear, the same as at these four. I did not narrow them, as the finding calls them right.",
+     "changed": [
+      "wall-1",
+      "wall-2",
+      "wall-3",
+      "wall-4",
+      "wall-6",
+      "wall-8",
+      "wall-9",
+      "wall-10",
+      "wall-11",
+      "floor-1"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All four doorways are necks 12 px wide between the posts of the texture map, closed on both sides. The necks to the north-south corridors stay at 20 px: that is the width between their walls, and the posts there stand out by only about 4 px (1.2 yalm), a jog W-07 leaves out."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-7",
+   "box": [
+    948,
+    870,
+    1100,
+    1178
+   ],
+   "ids": [
+    "wall-1",
+    "wall-2",
+    "wall-3",
+    "wall-4",
+    "wall-6",
+    "wall-7",
+    "wall-8",
+    "wall-10",
+    "wall-11",
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "title": "Four doorways of the oval halls are as wide as the corridor",
+   "text": "At (960, 896), (1088, 896), (960, 1152) and (1088, 1152) the corridor runs into the oval hall at its full width, 29 px. The texturemap shows a doorway between posts there, about 12 px wide, and 177/7, which has the same four halls, draws it so. R-06: a doorway has its true width, also where the game map draws it as wide as the corridor. Right: a narrow neck at each of the four, as at (960, 896) on 177/7. The doorways to the north-south corridors on this map are already narrowed. Also in: I-7, H-9.",
+   "status": "fixed"
+  }
+ ]
+}

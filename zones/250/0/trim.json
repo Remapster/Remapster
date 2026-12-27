@@ -1,0 +1,157 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "street",
+   "why": "the whole village: jungle paths, wooden platforms, quay and the rooms of the huts",
+   "target": [
+    {
+     "source": "main"
+    },
+    {
+     "source": "sub"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      261,
+      224,
+      299,
+      269
+     ],
+     "h": [
+      7.9,
+      9.9
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2.5,
+     "why": "tree crowns and rock over the paths and tunnels, roofs and ceilings over the huts"
+    },
+    {
+     "op": "scenery",
+     "box": [
+      232,
+      158,
+      257,
+      195.4
+     ],
+     "h": [
+      2.2,
+      9
+     ],
+     "why": "the airship at the end of the quay: its deck (in the data only as floor, the hull is not drawn) and its cabin, room 512; the game map draws neither"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      270,
+      228,
+      296,
+      258
+     ],
+     "h": [
+      13.5,
+      19.6
+     ],
+     "why": "eaves and porch roofs of the two north-east huts, 3 yalms over the platform at 11"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      235,
+      280,
+      271,
+      304
+     ],
+     "h": [
+      10.2,
+      14.6
+     ],
+     "why": "eaves and porch roofs of the two middle huts, 3 yalms over the platform at 8"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      257,
+      331,
+      293,
+      355
+     ],
+     "h": [
+      13.2,
+      17.6
+     ],
+     "why": "eaves and porch roofs of the two south huts, 3 yalms over the platform at 11"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      302,
+      290,
+      326,
+      306
+     ],
+     "h": [
+      16.2,
+      20.6
+     ],
+     "why": "eaves and porch roof of the east hut, 3 yalms over the platform at 14"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "ka_h_yane",
+      "ka_h_mado01"
+     ],
+     "why": "thatch and roof windows of the huts: the cut leaves scraps of them at 279-291,229-232 and 237-243,297-304"
+    },
+    {
+     "op": "drop",
+     "box": [
+      242,
+      176,
+      257,
+      188
+     ],
+     "h": [
+      1.5,
+      9
+     ],
+     "why": "the cabin of the airship (room 512), standing alone in the sea because the hull is not in the data; the game map does not draw it"
+    }
+   ]
+  },
+  {
+   "name": "under-platform",
+   "why": "the ground under and round the north-east platform, 2.5 yalms below its planks",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      261,
+      224,
+      299,
+      269
+     ],
+     "h": [
+      7.9,
+      9.9
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 1,
+     "why": "the platform, its beams and the two huts on it"
+    }
+   ]
+  }
+ ]
+}

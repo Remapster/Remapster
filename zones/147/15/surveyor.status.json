@@ -1,0 +1,132 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (tunnels 0.987; all floor 0.987); marked not floor, in none of these shares: 11.5 m.u.² of reached floor: tunnels.ops[3] 5 (tops of the two steam vents and of the statues (afflictors and mutes), about 4 yalm over the floor: things standing on the floor); tunnels.ops[4] 6.5 (tops of the door frames and low roofs at the crossing, 3 to 4 yalm over its floor); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "49499b43a2273e336f2735d612e2e18ba43b1234",
+    "frame.json": "a4ea023c2b7a182b322bc88789034e1889aaf7be",
+    "walkable.geojson": "dddedb0eaca7e134f36bf866b7f12e676d095902"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "beyond-exits",
+   "text": "The data runs on far past the three exits to Qulun Dome (zone lines in map units: (426, 248) going west, (376, 255) going north, (259, 232) going east). What lies behind them looks like a copy of the Dome's own approach: the tunnel and chamber around (392, 248), the half chamber around (378, 224), the tunnel and chamber around (296, 249). It is still in the pictures and wall lines, and the brief counts it as floor. The game map fades the west way out near x 278 and has a burnt hole over the other two. I suggest drawing only a short piece past each exit, not these chambers.",
+   "applies_to": {
+    "box": [
+     259,
+     215,
+     426,
+     256
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "half-chamber",
+   "text": "The chamber is cut straight at x 384 because the data ends there. That edge is no wall. The ends at (392, 240) and (296, 256) are cut in the same way. All three lie past exits, see beyond-exits.",
+   "applies_to": {
+    "box": [
+     375,
+     215,
+     385,
+     233
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "burnt-hole",
+   "text": "The black, burnt hole on the game map, about (368, 205) to (412, 257), is a picture on the paper. No shape in the data matches it; it covers only the ways past two exits.",
+   "applies_to": {
+    "box": [
+     368,
+     205,
+     412,
+     257
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "crossing-doors",
+   "text": "Four doors close off the small crossing (_43g to _43j). The trim removes the doors and the low roofs. The thin dark bars left across the ways are the door frames, not walls: leave each way open there. The ways are about 3 yalm wide, much narrower than the tunnels.",
+   "applies_to": {
+    "box": [
+     418,
+     210,
+     430,
+     222
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "statues-and-vents",
+   "text": "The dark rings in seven chambers are slabs with a statue on them, about 4 yalm tall: afflictors and mutes, at (424, 198), (376, 200), (408, 216), (424, 232), (344, 250), (216, 248) and (232, 214). The cut takes off the top of some. The two dark discs at (439, 214) and (442, 218) are steam vents, and the small round things around them are stands with eggs. The floor goes on under all of them: they are no holes and no walls.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passages-open",
+   "text": "The tunnels end open at the four passages to 147/1: (195, 244), (259, 220), (333, 196) and (364, 253). The slanted edge there is where the data was cut. The preview lines nearly meet at some of these ends: keep them apart.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "49499b43a2273e336f2735d612e2e18ba43b1234",
+    "frame.json": "a4ea023c2b7a182b322bc88789034e1889aaf7be",
+    "walkable.geojson": "dddedb0eaca7e134f36bf866b7f12e676d095902"
+   },
+   "outputs": {
+    "trim.json": "1f37c06f2b136c20f4d2b97fa148d495e626e67e"
+   }
+  }
+ ]
+}

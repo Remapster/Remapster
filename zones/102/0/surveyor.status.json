@@ -1,0 +1,173 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (plateau 0.988, below 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "be7b5651a463dbee6dbbe71238dcd8cfaed5c29b",
+    "frame.json": "12a0a7472694ae0ed4075f25fb2bd05d245428a9",
+    "walkable.geojson": "288719da46c5787c240675696cfe3b4cfd6cc4e4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "trees-removed",
+   "text": "Both trims remove all trees (objects _rat_*), as their crowns hid 7% of the floor. The game map draws groups of trees: take their places from the untrimmed map. The trees are no walls.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-gorges-west",
+   "text": "A tunnel joins two gorges, from (284, 193) by (299, 180) to (316, 192), under the ground of the plateau trim. It shows only in the trim below, dark brown. The game map does not draw it. It goes down from about -27 to -57 yalm; both mouths open into a gorge.",
+   "applies_to": {
+    "box": [
+     282,
+     178,
+     318,
+     198
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-gorges-east",
+   "text": "A second tunnel joins two gorges, from (356, 170) by (364, 163) and (364, 180) to (380, 186). It shows only in the trim below. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     354,
+     162,
+     382,
+     187
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "caves-ordelle",
+   "text": "Three short tunnels lead from the end of a gorge to an exit to Ordelle's Caves: boxes 196-206 by 221-231, 242-252 by 213-223 and 258-270 by 303-315. They show only in the trim below. The exits' positions in the brief lie inside these tunnels or at their ends.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cave-stone",
+   "text": "A short cave at the south-west end of a gorge, with a round pale stone at its end. The brief lists no exit here: as far as the data shows, it is a dead end. It shows only in the trim below.",
+   "applies_to": {
+    "box": [
+     220,
+     346,
+     228,
+     351
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hollow-in-rock",
+   "text": "A hollow in the rock, open at the north-west and closed at (284, 216). It shows only in the trim below. Its mirror image to the south, y 216 to 224, and the ground beside that are inside the rock: nobody reaches them.",
+   "applies_to": {
+    "box": [
+     281,
+     209,
+     286,
+     216
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "crag-overhang",
+   "text": "The Crag of Holla stays whole in the plateau trim, as the game map draws it. People walk under its edge and its four corners: about 150 square map units of ground that only the trim below shows. There the crag is cut off just over the ground, so the white shapes are its body, its corner feet and its posts. The middle is closed.",
+   "applies_to": {
+    "box": [
+     322,
+     242,
+     358,
+     278
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "below-only-in-boxes",
+   "text": "The trim below counts only at the tunnels, the caves, the hollow and the Crag of Holla. Its cut also takes away higher ground everywhere else, and leaves pieces of ground with false straight edges, for instance round (290, 355) and (300, 390). Take no wall line from there: the plateau trim has that ground.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gorge-lines",
+   "text": "In the plateau trim natural lines shorter than 12 yalms are left out (default 8), as there were many short strokes on open ground. The lines along the gorges are broken where the banks are stepped: join them along the banks in the texture and height maps. The setting also drops the lines at three sides of the Crag of Holla: draw its outline from the texture map.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "be7b5651a463dbee6dbbe71238dcd8cfaed5c29b",
+    "frame.json": "12a0a7472694ae0ed4075f25fb2bd05d245428a9",
+    "walkable.geojson": "288719da46c5787c240675696cfe3b4cfd6cc4e4"
+   },
+   "outputs": {
+    "trim.json": "cf54a1abf04f8184676944e071d2ab071ae6e0c1"
+   }
+  }
+ ]
+}

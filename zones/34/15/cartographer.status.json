@@ -1,0 +1,153 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "9f76b46346a1abc3e0ff1a2b2760722946e26d8c",
+    "features.geojson": "2c0b4d7950b37663d39d389816b1ee6f1c7f5731",
+    "frame.json": "d5d5b319f8081f87c0cfbb5aa5c30c1734cd8534",
+    "trim.json": "7eae9947d21fbda91979856ad4877e72818edaa2",
+    "walkable.geojson": "bc84f1c44c36a0034c0c50b4871075848bbd655d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "second-hexagon",
+   "text": "Known difference from the game map. The game map draws two hexagon rooms on each of the five blocks, at opposite sides; the data has only one per block. On the other side the bay ends after about 10 px at a sham door, a panel on the wall that is not in the door list, with no floor and no geometry behind it. The drawing ends there with a wall (F-04). The five spots: north block east (1120,576), west block north (512,864), east block south (1536,1056), south-west block west (672,1536), south-east block west (1184,1536).",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wells-pit",
+   "text": "The four-lobed middle of each of the five square rooms is marked as a pit (W-12). The shaft shows storeys below, but they are copies of the same piece every 16 yalms and the data has no walkable floor on them.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "side-alcoves",
+   "text": "The two alcoves beside each well room are closed towards it, as on the game map: in 3D a wall with a sham door stands there, although the walkable data runs on through it. Their only way in is the door on the bay.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "open-end-east",
+   "text": "East open end: zone line z0y4 lies at x 1101, inside the corridor. The floor goes on in the data to x 1056; its last 32 px, from 1088, are the way past the exit in context, so they fade as on the game map.",
+   "applies_to": {
+    "box": [
+     1056,
+     1266,
+     1120,
+     1294
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "open-end-west",
+   "text": "West open end: drawn as the mirror of the eastern one. The brief lists no zone line here, and the walkable floor goes on to x 992, so the faded last 32 px from 960 are floor of this map.",
+   "applies_to": {
+    "box": [
+     928,
+     1266,
+     992,
+     1294
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-seen",
+   "text": "A short flight climbs about 2 yalms in each of the two open-ended corridors: at about x 956 to 966, rising to the east, and x 1082 to 1092, rising to the west, over the whole width of the corridor, y 1273 to 1287. They are plain floor in the drawing. The eastern one crosses x 1088, where the context floor begins.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "alcoves-not-rooms",
+   "text": "The alcoves behind doors are floor with walls and no room outlines: rooms.geojson lists no room and the game map draws them as floor (R-02).",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hexagon-se",
+   "text": "The south-east hexagon room is on floor-L0 like the other four, though the brief counts it as level 3: the surveyor's one-storey and se-shaft notes say it is the same storey.",
+   "applies_to": {
+    "box": [
+     1376,
+     1516,
+     1432,
+     1556
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "9f76b46346a1abc3e0ff1a2b2760722946e26d8c",
+    "features.geojson": "2c0b4d7950b37663d39d389816b1ee6f1c7f5731",
+    "frame.json": "d5d5b319f8081f87c0cfbb5aa5c30c1734cd8534",
+    "trim.json": "7eae9947d21fbda91979856ad4877e72818edaa2",
+    "walkable.geojson": "bc84f1c44c36a0034c0c50b4871075848bbd655d"
+   },
+   "outputs": {
+    "drawing.svg": "12dfc7e7c0e4d65846cef6f4473a7589be20a423"
+   }
+  }
+ ]
+}

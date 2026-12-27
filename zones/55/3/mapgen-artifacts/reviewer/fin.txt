@@ -1,0 +1,150 @@
+finish: NOT OK, 3 of 4 checks to look at
+  lint: NOT OK, 5 loose ends, 1 stub
+  reach: OK: nothing but 3 places a handoff says are meant
+  doors: NOT OK, 1 door to look at: _1j5 no line at H-9/a2
+  drops: NOT OK, 138 beside walked floor with no drawn line, the tallest 18.6 yalm (27 more with a line just off, 44 elsewhere)
+
+== lint ==
+loose end: ledge-52: a free end at 1043,903, no other wall within 13 px and no exit, door or walkway join near it  at 1043,903
+loose end: ledge-73: a free end at 973,917, no other wall within 13 px and no exit, door or walkway join near it  at 973,917
+loose end: ledge-66: a free end at 1403,1048, no other wall within 13 px and no exit, door or walkway join near it  at 1403,1048
+loose end: ledge-39: a free end at 1036,1142, no other wall within 13 px and no exit, door or walkway join near it  at 1036,1142
+loose end: ledge-78: a free end at 1002,1197, no other wall within 13 px and no exit, door or walkway join near it  at 1002,1197
+stub: wall-126: a wall 3.0 px long (under 3.2)  at 1027.5,904
+drawing.svg: 5 loose ends, 1 stub
+
+== reach ==
+reach: OK: nothing but 3 places a handoff says are meant
+  meant: no drawn floor at the way to 55/2 at D-7/d3 (meant: no-way-d7)
+  meant: no drawn floor at the way to 55/2 at E-7/b1 (meant: no-way-e7)
+  meant: no drawn floor at the way to 55/4 at K-8/a3 (meant: no-way-k8)
+drawing.svg: reach from the exits (openings under 1.6 px count as shut)
+  way to 55/2: NO drawn floor there  at 573,909 D-7/d3
+  way to 55/2: drawn  at 591,832 E-7/a1
+  way to 55/2: drawn  at 607,839 E-7/a1
+  way to 55/2: NO drawn floor there  at 626,832 E-7/b1
+  way to 55/4: NO drawn floor there  at 1370,1028 K-8/a3
+  ink: judged by map.svg
+  0 exits, 0 not reachable; 0 islands; 0 walls cut a data floor piece (the rooms' floors only: the street's is not in this folder)
+
+== doors ==
+doors: NOT OK, 1 door to look at: _1j5 no line at H-9/a2
+door _1j5 at 965.2,1125.5 H-9/a2: no line, opening 28.0 of 24.8 px; -
+drawing.svg: 1 doors: 1 no line
+
+== drops ==
+layers atoll, arch, box 0 0 2048 2048: 209 drops over 1 yalm, 1 yalm or longer, with no drawn line within 2 yalm in drawing.svg; beside walked floor 165, 27 of them with a line just off, the tallest other 18.6 yalm
+beside walked floor, tallest first:
+   18.6 yalm down (25.6 to 7.0), 10.1 long  (1019, 1188) -> (1007, 1198)  arch
+   15.8 yalm down (25.6 to 9.7), 16.1 long  (989, 1196) -> (1004, 1216)  arch
+   15.8 yalm down (25.6 to 9.7), 12.2 long  (959, 907) -> (965, 925)  arch
+   15.5 yalm down (25.6 to 10.0), 16.7 long  (991, 891) -> (1001, 915)  arch
+   15.5 yalm down (25.6 to 10.0), 16.6 long  (1018, 1173) -> (1034, 1193)  arch
+    6.9 yalm down (6.7 to -1.0), 5.0 long  (1419, 1076) -> (1422, 1069)  atoll
+    6.2 yalm down (6.1 to -0.3), 2.2 long  (1088, 1058) -> (1088, 1061)  arch
+    5.5 yalm down (5.1 to -0.3), 2.3 long  (939, 901) -> (938, 898)  arch
+    5.2 yalm down (4.3 to -0.8), 3.0 long  (897, 1203) -> (893, 1205)  atoll
+    5.2 yalm down (4.2 to -1.0), 2.7 long  (1090, 1104) -> (1087, 1106)  atoll
+    5.0 yalm down (4.2 to -0.8), 3.0 long  (1279, 1134) -> (1282, 1138)  atoll
+    4.1 yalm down (12.5 to 7.0), 4.3 long  (1033, 1192) -> (1028, 1196)  atoll  traced here, not drawn: wall-t6957a
+    4.0 yalm down (3.0 to -1.0), 5.9 long  (697, 1050) -> (691, 1057)  atoll
+    3.8 yalm down (3.3 to -1.0), 3.9 long  (1057, 1138) -> (1062, 1141)  atoll  traced here, not drawn: wall-t6a9fe
+    3.8 yalm down (3.9 to 0.2), 1.3 long  (700, 905) -> (702, 906)  arch
+    3.7 yalm down (10.7 to 7.0), 2.0 long  (962, 904) -> (960, 905)  atoll
+    3.5 yalm down (12.5 to 9.0), 21.9 long  (1022, 895) -> (994, 915)  atoll
+    3.3 yalm down (13.0 to 9.7), 9.1 long  (990, 1199) -> (979, 1207)  atoll  traced here, not drawn: wall-tf144e
+    3.2 yalm down (2.7 to -1.0), 7.4 long  (1352, 1125) -> (1342, 1131)  atoll
+    3.2 yalm down (10.2 to 7.0), 2.8 long  (1041, 1161) -> (1041, 1165)  atoll
+    2.8 yalm down (1.8 to -1.0), 3.9 long  (706, 904) -> (701, 905)  atoll  traced here, not drawn: wall-t96da2
+    2.5 yalm down (11.5 to 8.5), 4.5 long  (1019, 1175) -> (1015, 1180)  atoll
+    2.3 yalm down (10.5 to 7.0), 5.4 long  (998, 1192) -> (991, 1196)  atoll
+    2.3 yalm down (1.5 to -1.0), 4.8 long  (709, 908) -> (702, 911)  atoll
+    2.2 yalm down (4.0 to 1.8), 1.2 long  (1291, 1123) -> (1293, 1123)  atoll
+    2.1 yalm down (1.1 to -1.0), 2.8 long  (872, 968) -> (872, 972)  atoll
+    2.1 yalm down (1.1 to -1.0), 2.8 long  (1379, 1091) -> (1379, 1095)  atoll
+    2.1 yalm down (1.1 to -1.0), 2.8 long  (1065, 1144) -> (1063, 1148)  atoll
+    2.1 yalm down (1.1 to -1.0), 2.6 long  (1093, 979) -> (1094, 982)  atoll
+    2.0 yalm down (10.2 to 8.2), 4.1 long  (1025, 1186) -> (1020, 1189)  atoll
+    2.0 yalm down (10.2 to 8.2), 3.9 long  (994, 905) -> (989, 907)  atoll
+    2.0 yalm down (10.2 to 8.2), 3.8 long  (1023, 1184) -> (1019, 1188)  atoll
+    2.0 yalm down (1.0 to -1.0), 2.9 long  (932, 831) -> (933, 835)  atoll
+    2.0 yalm down (1.0 to -1.0), 2.9 long  (959, 1173) -> (961, 1177)  atoll
+    1.8 yalm down (10.2 to 8.4), 4.2 long  (994, 902) -> (988, 905)  atoll
+    1.8 yalm down (10.2 to 8.4), 3.7 long  (969, 917) -> (964, 919)  atoll
+    1.8 yalm down (0.8 to -1.0), 2.9 long  (1002, 1155) -> (1006, 1157)  atoll
+    1.8 yalm down (0.8 to -1.0), 2.9 long  (1065, 1156) -> (1061, 1157)  atoll
+    1.8 yalm down (0.8 to -1.0), 1.9 long  (695, 902) -> (693, 904)  atoll
+    1.8 yalm down (12.7 to 10.7), 1.7 long  (985, 1224) -> (987, 1225)  atoll
+  and 98 more, 1.8 yalm down or less (--top 0: all)
+beside walked floor, but a drawn line runs just off it (often the same bank, drawn at its other edge), tallest first:
+   18.6 yalm down (25.6 to 7.0), 1.3 long  (957, 904) -> (957, 906)  arch  a drawn line 2.6 yalm off
+   18.6 yalm down (25.6 to 7.0), 1.0 long  (966, 927) -> (966, 928)  arch  a drawn line 2.6 yalm off
+   14.7 yalm down (24.4 to 8.4), 5.3 long  (861, 1142) -> (854, 1144)  atoll  a drawn line 2.9 yalm off
+   14.7 yalm down (24.4 to 8.4), 4.8 long  (854, 1159) -> (861, 1162)  atoll  a drawn line 2.8 yalm off
+    6.8 yalm down (16.0 to 9.2), 1.3 long  (1228, 1146) -> (1229, 1147)  atoll  traced here, not drawn: wall-tcecc0  a drawn line 2.2 yalm off
+    6.1 yalm down (6.4 to -0.3), 1.4 long  (579, 857) -> (580, 855)  arch  a drawn line 2.5 yalm off
+    6.0 yalm down (13.0 to 7.0), 11.0 long  (1003, 1215) -> (990, 1226)  atoll  traced here, not drawn: wall-tf144e  a drawn line 3 yalm off
+    6.0 yalm down (13.0 to 7.0), 8.1 long  (990, 1198) -> (980, 1205)  atoll  traced here, not drawn: wall-tf144e  a drawn line 3.4 yalm off
+    5.3 yalm down (4.3 to -1.0), 3.0 long  (767, 1154) -> (764, 1157)  atoll  a drawn line 3.1 yalm off
+    5.2 yalm down (16.2 to 11.0), 5.4 long  (988, 1225) -> (982, 1230)  atoll  traced here, not drawn: wall-tf144e  a drawn line 3.1 yalm off
+    5.2 yalm down (16.2 to 11.0), 3.4 long  (974, 1211) -> (970, 1214)  atoll  a drawn line 3 yalm off
+    5.0 yalm down (4.0 to -1.0), 3.0 long  (901, 857) -> (904, 859)  atoll  a drawn line 2.8 yalm off
+    4.5 yalm down (4.2 to -0.3), 2.8 long  (1285, 1093) -> (1283, 1097)  atoll  traced here, not drawn: wall-te1ab3  a drawn line 2.7 yalm off
+    4.3 yalm down (3.8 to -0.8), 12.3 long  (752, 1127) -> (769, 1135)  atoll  a drawn line 2.4 yalm off
+    4.0 yalm down (4.0 to -0.2), 1.2 long  (1084, 1092) -> (1083, 1093)  atoll  a drawn line 2.3 yalm off
+    4.0 yalm down (11.0 to 7.0), 1.0 long  (1006, 1213) -> (1005, 1213)  atoll  a drawn line 2.8 yalm off
+    3.8 yalm down (3.8 to 0.0), 2.2 long  (1096, 991) -> (1099, 992)  atoll  a drawn line 2.3 yalm off
+    3.3 yalm down (2.3 to -1.0), 2.1 long  (1015, 1111) -> (1013, 1112)  atoll  a drawn line 2.2 yalm off
+    3.2 yalm down (10.2 to 7.0), 1.9 long  (1036, 1164) -> (1037, 1161)  atoll  a drawn line 2.8 yalm off
+    3.0 yalm down (2.0 to -1.0), 1.0 long  (581, 853) -> (580, 854)  atoll  a drawn line 2.5 yalm off
+    2.8 yalm down (10.2 to 7.0), 1.4 long  (966, 910) -> (967, 911)  atoll  traced here, not drawn: wall-t79a35  a drawn line 2.6 yalm off
+    2.7 yalm down (3.8 to 1.0), 1.0 long  (1198, 1076) -> (1199, 1077)  atoll  a drawn line 2.1 yalm off
+    1.7 yalm down (10.4 to 8.7), 1.6 long  (819, 1139) -> (821, 1139)  atoll  traced here, not drawn: wall-tbfeab  a drawn line 2.3 yalm off
+    1.6 yalm down (0.6 to -1.0), 1.2 long  (906, 1209) -> (908, 1209)  atoll  a drawn line 2.4 yalm off
+    1.3 yalm down (3.2 to 1.9), 1.4 long  (1397, 1070) -> (1398, 1072)  atoll  traced here, not drawn: wall-t96a7e  a drawn line 2.2 yalm off
+    1.3 yalm down (3.3 to 1.8), 1.3 long  (1203, 1100) -> (1202, 1099)  atoll  a drawn line 2.3 yalm off
+    1.2 yalm down (2.5 to 1.2), 1.2 long  (1385, 1050) -> (1385, 1051)  atoll  a drawn line 2.2 yalm off
+elsewhere, tallest first:
+   25.9 yalm down (25.6 to -0.3), 3.4 long  (1008, 1222) -> (1010, 1226)  arch  a drawn line 3.6 yalm off
+   25.9 yalm down (25.6 to -0.3), 3.2 long  (967, 935) -> (968, 939)  arch  a drawn line 3.4 yalm off
+   25.9 yalm down (25.6 to -0.3), 3.0 long  (951, 895) -> (954, 898)  arch  a drawn line 3.2 yalm off
+   25.9 yalm down (25.6 to -0.3), 3.0 long  (980, 1189) -> (984, 1191)  arch  a drawn line 3.4 yalm off
+   11.4 yalm down (10.4 to -1.0), 1.9 long  (1210, 1086) -> (1212, 1086)  atoll  a drawn line 2.2 yalm off
+   11.0 yalm down (10.0 to -1.0), 4.0 long  (1389, 1024) -> (1391, 1029)  atoll  a drawn line 3.8 yalm off
+   11.0 yalm down (10.0 to -1.0), 4.0 long  (1394, 1024) -> (1396, 1030)  atoll  traced here, not drawn: wall-t33488  a drawn line 4 yalm off
+    6.7 yalm down (6.4 to -0.3), 1.3 long  (1255, 1093) -> (1254, 1094)  arch
+    6.3 yalm down (6.4 to -1.0), 5.2 long  (865, 962) -> (861, 968)  atoll
+    6.2 yalm down (5.9 to -1.0), 5.5 long  (1077, 967) -> (1085, 969)  atoll
+    6.0 yalm down (5.0 to -1.0), 2.1 long  (928, 908) -> (931, 910)  atoll  a drawn line 2.9 yalm off
+    5.8 yalm down (6.9 to -1.0), 5.6 long  (795, 879) -> (792, 887)  atoll
+    5.7 yalm down (5.3 to -0.3), 2.8 long  (1063, 1172) -> (1064, 1176)  arch
+    5.4 yalm down (4.4 to -1.0), 3.0 long  (991, 1183) -> (989, 1187)  atoll  a drawn line 2.6 yalm off
+    5.2 yalm down (4.2 to -1.0), 3.0 long  (804, 883) -> (806, 887)  atoll
+    5.2 yalm down (4.8 to -0.3), 2.5 long  (1009, 874) -> (1009, 878)  arch
+    4.8 yalm down (21.5 to 16.2), 4.1 long  (688, 966) -> (691, 971)  atoll  a drawn line 2.4 yalm off
+    4.8 yalm down (21.5 to 16.2), 4.1 long  (1227, 1165) -> (1222, 1168)  atoll  a drawn line 2.4 yalm off
+    4.8 yalm down (4.5 to -0.3), 2.5 long  (1063, 1018) -> (1064, 1021)  arch
+    4.7 yalm down (3.7 to -1.0), 3.1 long  (858, 960) -> (862, 962)  atoll
+    4.3 yalm down (3.3 to -1.0), 2.8 long  (1177, 1016) -> (1175, 1020)  atoll
+    4.2 yalm down (3.2 to -1.0), 2.1 long  (969, 934) -> (970, 937)  atoll  a drawn line 2.9 yalm off
+    4.0 yalm down (3.0 to -1.0), 5.7 long  (1468, 1147) -> (1462, 1154)  atoll
+    4.0 yalm down (3.0 to -1.0), 5.6 long  (1279, 1083) -> (1286, 1088)  atoll
+    4.0 yalm down (3.0 to -1.0), 5.3 long  (921, 929) -> (925, 937)  atoll
+    3.9 yalm down (2.9 to -1.0), 6.2 long  (916, 905) -> (910, 912)  atoll
+    3.3 yalm down (2.3 to -1.0), 1.4 long  (1254, 1095) -> (1253, 1097)  atoll
+    2.7 yalm down (20.7 to 17.4), 5.0 long  (688, 957) -> (688, 965)  atoll  a drawn line 2.2 yalm off
+    2.7 yalm down (20.7 to 17.4), 5.0 long  (1213, 1168) -> (1221, 1168)  atoll  a drawn line 2.2 yalm off
+    2.4 yalm down (20.7 to 18.3), 1.3 long  (816, 1152) -> (816, 1153)  atoll  a drawn line 2.1 yalm off
+    2.3 yalm down (21.4 to 18.7), 5.3 long  (1205, 1139) -> (1205, 1147)  atoll  a drawn line 2.3 yalm off
+    1.8 yalm down (29.1 to 27.2), 1.6 long  (869, 1142) -> (871, 1142)  atoll
+    1.7 yalm down (28.8 to 27.2), 2.2 long  (868, 1162) -> (871, 1162)  atoll
+    1.6 yalm down (31.2 to 29.6), 3.0 long  (876, 1140) -> (872, 1142)  atoll
+    1.6 yalm down (31.2 to 29.6), 3.0 long  (872, 1162) -> (876, 1164)  atoll
+    1.5 yalm down (21.6 to 20.2), 3.2 long  (827, 1163) -> (822, 1164)  atoll
+    1.3 yalm down (0.3 to -1.0), 2.2 long  (757, 935) -> (760, 935)  atoll
+    1.3 yalm down (0.3 to -1.0), 2.2 long  (1157, 1084) -> (1158, 1087)  atoll
+    1.3 yalm down (0.3 to -1.0), 2.1 long  (1283, 1077) -> (1281, 1079)  atoll
+    1.3 yalm down (0.3 to -1.0), 2.1 long  (1025, 1088) -> (1027, 1089)  atoll
+  and 4 more, 1.3 yalm down or less (--top 0: all)
+  left out: 626 yalm of drops that an earlier trim shows too
+  764.9 yalm in all

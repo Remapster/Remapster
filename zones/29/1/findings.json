@@ -1,0 +1,458 @@
+{
+ "format": "remapster-findings/2",
+ "map": "29/1",
+ "next_id": 6,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T11:38Z",
+   "reviewed": {
+    "decor.svg": "e4582e3d5fb2a91fbd6b461e8a897334bd689a85",
+    "drawing.svg": "3fd1ad3719e937e185d94dec16f4e118b82a7cbf",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "dd06e22275dd05af24e3607f1f3ab05b2ab27609"
+   },
+   "coverage": {
+    "D-6": "island only the game map has, one closed outline; clean, position good to a few px",
+    "E-6": "north end of the west island, edge follows the data",
+    "E-7": "west island, outline closed and near the traced edge, clean",
+    "F-6": "west island's north-east corner; the traced lines outside it are scenery rocks, rightly left out",
+    "G-6": "north edge of the second island, clean; rocks north of it left out as on the game map",
+    "F-7": "two island edges, closed and clean",
+    "G-7": "second island, one closed outline along the data's edge, clean",
+    "H-6": "north edge of a small island; the land at about (1040,750) is in the data only, not on the game map, fair to leave out",
+    "I-6": "small island's top, outline on the data's edge, rocks left out rightly",
+    "H-7": "west part of the small island and the main island's north tip, clean",
+    "I-7": "two small islands, both closed and on the data's edge",
+    "J-6": "round northern island, on the data's edge, clean",
+    "K-6": "west half of the stepped island, clean",
+    "J-7": "square island as the data has it; north tip of the main island clean",
+    "K-7": "small island, closed, on the data's edge",
+    "L-6": "east end of the stepped island, closed",
+    "L-7": "tail of the stepped island and west edge of the east island, both clean",
+    "M-7": "east island, edge on the data; rocks to the north-east left out as on the game map",
+    "D-8": "western island from the game map alone, closed, same shape as there",
+    "C-9": "western island from the game map alone, closed, same shape as there",
+    "E-8": "home point island, one closed outline, clean",
+    "F-8": "small island beside the main one, closed; the rock field west of it is scenery and left out",
+    "G-8": "island's west coast and hill foot on the data, the ground between is open as it should be",
+    "H-8": "north hill: the game map lets its foot touch the coast twice, but the walkable data runs round it, so the open strip is right",
+    "G-9": "west coast on the edge of the floor, clean",
+    "H-9": "hill foot and the narrow way south of it open and clean; the cleft round the plateau is missing at the east edge, see the finding at I-9",
+    "I-8": "north coast and the bay on the data; the plateau's north arm lacks the cleft round it, see the finding at I-9",
+    "J-8": "foot of the heights and the gully open all the way, pale second line as on the game map",
+    "I-9": "plateau raised and its step drawn, but the open cleft round it is missing; the gully to the south is open",
+    "J-9": "peak and second line pale as land nobody reaches; the knoll over the cave end is on the game map",
+    "M-8": "south end of the east island, closed and on the data",
+    "M-9": "south-east island, closed and on the data",
+    "K-8": "way between hill and bay is narrow but open, as the walkable data has it; the bay shows only one edge of the shelf in it, see the finding",
+    "L-8": "east coast on the data, clean",
+    "K-9": "both hills and the ways between them open, edges on the data",
+    "L-9": "way between hill and coast at a3 narrow but open, the data agrees; coast clean",
+    "C-10": "island of the geomagnetic fount, from the game map alone, closed",
+    "D-10": "east end of the same island, clean",
+    "H-10": "peak outline pale and open to the south as on the game map, clean",
+    "H-11": "only the tapering end of the peak's line, as on the game map",
+    "I-10": "foot and pale second line of the southern heights, gully goes on into the west cave with an open mouth, as the handoff says",
+    "J-10": "blind end of the west cave, dashed sides, closed on purpose; the high land south of it is not on the game map",
+    "G-10": "the neck closes at the foot of the cliff: 3 yalm ledge in the data and a line there on the game map, so the wall is right; coast beyond it pale",
+    "G-11": "pale coast fades out in the south as on the game map",
+    "K-10": "gully and east cave fit the walkable data, mouth open, blind end as the handoff says; peaks pale and open to the south as on the game map",
+    "L-10": "cliff foot meets the coast at (1525,1265), a 4 yalm ledge in the data and joined on the game map too; pale lines beyond it right",
+    "K-11": "only the tapering end of a peak's line, clean",
+    "M-10": "pale coast of the unreached southeast shelf on the data, clean",
+    "M-11": "only the tapering end of that coast, clean"
+   },
+   "summary": "A clear, hand-drawn looking map: all islands of the game map are there, the ways round the hills are open and the outlines follow the data. The main gap is the open cleft round the central plateau, which the data and the game map both have and the map does not show. Two lesser points: the shelf in the northeast bay has only one edge, and four western islands have no geometry to check against."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T11:49Z",
+   "reviewed": {
+    "decor.svg": "e4582e3d5fb2a91fbd6b461e8a897334bd689a85",
+    "drawing.svg": "0c3a0bdd7f5e8a48ff3c9f9c48925fbc6bf0527a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "2773bda90b568110c988f154b449f5573dd8971b"
+   },
+   "coverage": {
+    "I-9": "the cleft now runs right round the plateau and its lower step, filled as a pit up to both lines; clean",
+    "J-9": "unchanged, peak and second line pale, knoll in place",
+    "I-10": "unchanged, gully and cave mouth open",
+    "J-10": "unchanged, blind end of the west cave as before",
+    "I-7": "unchanged, two small islands clean",
+    "J-7": "unchanged, square island clean",
+    "I-8": "cleft round the plateau's north arm drawn and filled, way between it and the north coast stays wide",
+    "J-8": "unchanged, foot of the heights and gully open",
+    "K-7": "unchanged, small island clean",
+    "L-7": "unchanged, two island edges clean",
+    "K-8": "the shelf in the bay is one closed pale outline, clear of the bay's edge, no floor in it; reads as land lying lower",
+    "L-8": "unchanged, east coast clean",
+    "G-9": "unchanged, west coast clean",
+    "H-9": "west end of the cleft drawn and filled; the way between it and the hill stays open, about 12 px wide",
+    "G-10": "unchanged, neck closed at the ledge, pale coast beyond",
+    "H-10": "unchanged, peak outline pale",
+    "H-7": "unchanged, north tip and small island clean",
+    "G-8": "unchanged, coast and hill foot clean",
+    "H-8": "unchanged; the cleft starts just past its south-east corner and does not reach in",
+    "K-9": "unchanged, hills and the ways between them open",
+    "L-9": "unchanged, narrow way between hill and coast open",
+    "D-6": "unchanged, island from the game map alone, still without geometry in the data",
+    "D-8": "unchanged, island from the game map alone, still without geometry in the data",
+    "C-9": "unchanged, island from the game map alone, still without geometry in the data",
+    "C-10": "unchanged, fount island from the game map alone",
+    "D-10": "unchanged, east end of the fount island"
+   },
+   "summary": "Both faults of the last review are put right: the cleft round the central plateau is drawn and filled, and the shelf in the northeast bay is one closed pale outline. The rest of the map is as it was: clear, open where people walk, and true to the data. Only the question of the four western islands without geometry is left, for the editors."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T11:59Z",
+   "reviewed": {
+    "decor.svg": "e4582e3d5fb2a91fbd6b461e8a897334bd689a85",
+    "drawing.svg": "8d2b87040aa3f472643a6fc03d3b95e2f53b6160",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "45df1477a22c8c88a94f010521ea9f44833d3926"
+   },
+   "coverage": {
+    "D-6": "island is now a pale outline without floor, shape unchanged",
+    "E-6": "north edge of the west island pale, no floor left",
+    "F-6": "corners of two islands, pale and without floor",
+    "G-6": "north edge of the second island pale, no floor",
+    "H-6": "corner of the small L-shaped island pale, no floor",
+    "I-6": "top of the same island pale, no floor",
+    "J-6": "round northern island pale and closed, no floor",
+    "K-6": "west half of the stepped island pale, no floor",
+    "L-6": "east end of the stepped island pale, no floor",
+    "E-7": "west island pale, no floor, outline as before",
+    "D-8": "western island pale, no floor; shape from the game map alone",
+    "E-8": "home point island pale, no floor, as the data has none; whose marker it is goes to the editors",
+    "F-7": "edges of two islands pale, no floor",
+    "G-7": "second island pale and closed, no floor",
+    "F-8": "small island beside the main one pale, no floor",
+    "G-8": "main island's west coast at full strength, unchanged; clearly told from the pale islands",
+    "H-7": "small island pale, north tip of the main island as before",
+    "I-7": "two small islands pale, no floor",
+    "H-8": "unchanged, hill and ways round it open",
+    "I-8": "unchanged, north coast and the cleft round the plateau",
+    "J-7": "square island pale, no floor; the data's one sliver at (1236,877) hangs on its west flank out of reach, right to leave out",
+    "K-7": "small island and tail of the stepped one pale, no floor",
+    "J-8": "unchanged, foot of the heights and gully open",
+    "K-8": "unchanged, shelf in the bay still one closed pale outline",
+    "L-7": "edges of two eastern islands pale, no floor",
+    "M-7": "east island pale, no floor",
+    "L-8": "unchanged, main island's east coast at full strength",
+    "M-8": "south end of the east island pale and closed",
+    "C-9": "western island pale, no floor; shape from the game map alone",
+    "C-10": "fount island pale, no floor; whose marker the fount is goes to the editors",
+    "D-10": "east end of the fount island pale, no floor",
+    "G-9": "unchanged, west coast clean",
+    "H-9": "unchanged, west end of the cleft and the way beside it",
+    "G-10": "unchanged, neck closed at the ledge",
+    "H-10": "unchanged, pale peak outline",
+    "I-9": "unchanged, cleft and plateau as settled",
+    "J-9": "unchanged, pale peak and knoll",
+    "I-10": "unchanged, gully and cave mouth open",
+    "J-10": "unchanged, blind end of the west cave",
+    "K-9": "unchanged, hills and ways between them open",
+    "L-9": "unchanged, narrow way between hill and coast open",
+    "K-10": "unchanged, east cave and pale peaks",
+    "L-10": "unchanged, cliff foot joins the coast at the ledge",
+    "M-9": "south-east island pale and closed, no floor",
+    "M-10": "unchanged, pale coast of the unreached shelf"
+   },
+   "summary": "The 16 small islands now stand as pale outlines without floor, so the land people walk on from here stands out at once and the map is easier to read. The main island, the plateau with its cleft and the two caves are as settled before. Two points are left for the editors: which map the home point and the fount belong to, and the four western islands without geometry."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "I-9/b2",
+   "box": [
+    1064,
+    1066,
+    1182,
+    1178
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "the open cleft round the central plateau is not drawn",
+   "text": "The plateau does not rise straight from the ground: an open cleft about 3 to 6 px wide runs round most of it, with a few small rocks in it. On the islands height map the ground at about -1 yalm drops at its rim to -15 yalms at (1071,1120) and to -34 at (1168,1100), and only then comes the plateau's own cliff, at about +3 and +12. The texture shows the empty gaps, for example at (1076,1108), (1140,1076) and (1108,1164), and mg view from 1100,1090 with yaw 150 and pitch -30 shows the cleft. The game map draws it as the second, outer line round the plateau. Now the floor runs right up to the plateau's line, so a player reads one step up where there is a gap to fall into. Right looks like this: a second, simple closed line along the outer rim of the cleft, round the main plateau and its lower western step, a few px outside the present line, with no floor between the two. Where the rim comes closer than the lines can show apart, let the outer line stand off a little, as the game map does. The plateau's own lines stay as they are. Also in: H-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "A second closed line now runs along the outer rim of the cleft, round the plateau and its lower western step, about 8 to 10 px outside the plateau's line so that the two read apart. The floor of level 0 ends at it. The plateau's own lines keep their points. One thing goes beyond the finding: the cleft drops away inside the floor with nothing to walk on below, so by W-12 it carries data-pit, with the plateau as the second closed part of the same path, wall-9, and compose fills it brown. If you want it left plain, taking data-pit off wall-9 is enough.",
+     "changed": [
+      "wall-9",
+      "floor-1"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-9 now has a second closed line along the cleft's outer rim, round the plateau and its lower step, and the floor ends at it. The pit fill is right by W-12: the cleft drops to -15 and -34 yalms with no floor below. It is a few px wider than in the data, so that the two lines read apart, and the ways past it stay open."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "K-8/c3",
+   "box": [
+    1388,
+    1000,
+    1462,
+    1076
+   ],
+   "ids": [
+    "wall-23"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "the shelf in the northeast bay has only its north edge",
+   "text": "A shelf of land about 15 yalms lower fills most of the bay. Only its north edge is drawn, wall-23, a pale line from side to side, so it looks like a lid across the bay and not like land lying in it. The islands height map and texture show the whole shelf with an open cleft between it and the bay's rim, widest at about (1420,1046) and (1456,1042). The game map draws its inner loop there. Right looks like this: the pale line goes on round the shelf as one simple closed outline a few px inside the bay's edge, unreached like now, still with no floor in it. The bay's own edge stays as it is.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "wall-23 is now one closed pale outline round the whole shelf, still unreached and without floor. It is a little smaller than the shelf itself, about 5 to 9 px inside the bay's edge, so that the cleft shows. The bay's edge is unchanged.",
+     "changed": [
+      "wall-23"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-23 is one closed pale outline of the shelf, clear of the bay's edge all round and without floor, so it reads as land lying in the bay."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "data",
+   "cell": "C-9/d3",
+   "box": [
+    360,
+    740,
+    570,
+    1340
+   ],
+   "ids": [
+    "wall-36",
+    "wall-37",
+    "wall-38",
+    "wall-39"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "four western islands have no geometry in the data",
+   "text": "The islands at about (528,785), (496,1003), (408,1168) and (444,1310) are drawn from the game map alone, as this map's data has no terrain there. Their shapes agree with the game map, but nobody can check their true place and edge. The geomagnetic fount (428,1328) lies on the last one, so players do get there. The surveyor says the zone's northern copy of the land has terrain for three of them, all but the one at (528,785). An editor should decide whether the data is mended or the drawn shapes stay. Also in: D-6, D-8, C-10, D-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Nothing has changed: this map's data still has no terrain at the four islands. The drawn shapes agree with the game map; the choice between mending the data and keeping them is the editors'."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "This map's data still has no terrain at the four islands. It weighs less now: they are pale outlines without floor, land nobody reaches from here, and their shapes agree with the game map. Whether the data is mended stays with the editors."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "floor-5 to floor-20 are out, and wall-24 to wall-39 carry data-unreached=\"1\". The outlines keep their points; the main island, the plateau and the caves are unchanged. This map's data confirms that the islands have no floor here; the drawing of 29/2 is not in my folder, so I took that part from the finding. One thing to check: the brief lists the home point (672,1036) and the geomagnetic fount (428,1328) as points the drawn floor must hold, and both lie on these islands, so they now stand on land without floor. If players use them there, they probably belong to 29/2; if they belong here, those two islands need their floor back.",
+     "changed": [
+      "floor-5",
+      "floor-6",
+      "floor-7",
+      "floor-8",
+      "floor-9",
+      "floor-10",
+      "floor-11",
+      "floor-12",
+      "floor-13",
+      "floor-14",
+      "floor-15",
+      "floor-16",
+      "floor-17",
+      "floor-18",
+      "floor-19",
+      "floor-20",
+      "wall-24",
+      "wall-25",
+      "wall-26",
+      "wall-27",
+      "wall-28",
+      "wall-29",
+      "wall-30",
+      "wall-31",
+      "wall-32",
+      "wall-33",
+      "wall-34",
+      "wall-35",
+      "wall-36",
+      "wall-37",
+      "wall-38",
+      "wall-39"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All 16 floors are gone and wall-24 to wall-39 are pale, closed and in their old shape. This map's walkable data has no floor on them but one sliver at (1236,877), 15 yalms down on an island's flank, which is rightly left out. The main island, the plateau and the caves are unchanged."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-7",
+   "box": [
+    364,
+    709,
+    1694,
+    1336
+   ],
+   "ids": [
+    "floor-5",
+    "floor-6",
+    "floor-7",
+    "floor-8",
+    "floor-9",
+    "floor-10",
+    "floor-11",
+    "floor-12",
+    "floor-13",
+    "floor-14",
+    "floor-15",
+    "floor-16",
+    "floor-17",
+    "floor-18",
+    "floor-19",
+    "floor-20",
+    "wall-24",
+    "wall-25",
+    "wall-26",
+    "wall-27",
+    "wall-28",
+    "wall-29",
+    "wall-30",
+    "wall-31",
+    "wall-32",
+    "wall-33",
+    "wall-34",
+    "wall-35",
+    "wall-36",
+    "wall-37",
+    "wall-38",
+    "wall-39"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "The 16 small islands are drawn as reachable floor, but that floor belongs to 29/2",
+   "text": "On 29/1 the islands north, west and east of the central land have natural floor and walls at full strength, just like the land people walk on. walkable.geojson of 29/1 has no floor on them, only one sliver of about 7 by 12 px at 1236,877; the islands around this land are scenery. The floor people walk on is that of 29/2, which has all 16 islands at nearly the same px. So a player on 29/1 takes them for places to reach from here, and the same floor is on two maps (Z-02). 29/2 does it right with the central land, which has pale lines there and no floor. Take out floor-5 to floor-20 and put data-unreached=\"1\" on wall-24 to wall-39 (F-03; no floor where the data has none). Keep the outlines: the game map shows the islands. The main island, the central plateau and the two caves stay as they are. Also in: C-9, C-10, D-6, D-8, E-7, E-8, F-8, I-7, J-6, J-7, K-6, K-7, M-7, M-9.",
+   "status": "fixed"
+  },
+  {
+   "id": "F005",
+   "role": "data",
+   "cell": "E-8/d2",
+   "box": [
+    420,
+    1020,
+    680,
+    1336
+   ],
+   "ids": [
+    "wall-33",
+    "wall-39"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "home point and geomagnetic fount are listed for this map but lie on land without floor",
+   "text": "The brief lists homepoint_1 (672,1036) and geomagnetic_fount (428,1328) as points the drawn floor must hold. Both lie inside islands that this map's walkable data has no floor on, and since F004 those are pale outlines, wall-33 and wall-39. By the zone review people walk on these islands on map 29/2, so the two markers probably belong there. An editor should settle it: move the markers to 29/2, or, if players use them on this map, say so, and then these two islands need their floor back here. The two markers named zone, at (655,1097) and (1764,1105), lie over empty air and want the same look. Also in: C-10, D-10.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

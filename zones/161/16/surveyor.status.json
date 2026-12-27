@@ -1,0 +1,166 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (main 0.996; all floor 0.996); marked not floor, in none of these shares: 45.7 m.u.² of reached floor: main.ops[1] 45.7 (bulges and mouldings of the rock walls and columns, 4 yalm and more over the quarters (-19); the highest floor people reach is the teleporter pads at about -17.9); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "2c1475e0f8fa40b9606e97bfa20bb345cd1325ff",
+    "frame.json": "723f44083a3e4e7bbdc38da08ba36d36588aacbb",
+    "walkable.geojson": "fe2d40e8cbbc9648eb158a8bbfc4fc9f80f40386"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "walls-by-hand",
+   "text": "The traced wall lines hold almost nothing here (4 lines, 33 px), and no tracing setting helped. Draw the edges from the heightmap and the game map. Positions in px, read from the height picture to about 2 px. Outer wall: square (918,918) to (1066,1066), closed all round. The cross of sunken ways (floor -23) lies between four quarters (floor -19); its edges are drops of 4 yalm: x 980 and x 1004 for the north and south ways, y 980 and y 1004 for the west and east ways, slightly uneven rock.",
+   "applies_to": {
+    "box": [
+     229,
+     229,
+     267,
+     267
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramps",
+   "text": "Four ramps climb from the sunken ways (-23) to a landing at quarter height (-19) at the outer wall. Each fills one half of its way; the other half stays low as far as the outer wall, with a drop between them. In px: north, x 992 to 1004, climbing north from y 941 to 928, landing open to the north-east quarter; east, y 992 to 1004, climbing east from x 1044 to 1056, landing open to the south-east quarter; south, x 980 to 992, climbing south from y 1044 to 1056, landing open to the south-west quarter; west, y 980 to 992, climbing west from x 941 to 929, landing open to the north-west quarter. The drop between ramp and low half: north x 992, y 918 to 941; east y 992, x 1044 to 1066; south x 992, y 1044 to 1066; west y 992, x 918 to 941. No wall line across the landings' open side. The game map shows the same.",
+   "applies_to": {
+    "box": [
+     229,
+     229,
+     267,
+     267
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "centre-ribs",
+   "text": "Four rock ribs about 4.5 yalm high run diagonally from the quarters' inner corners, px (980,980), (1004,980), (980,1004), (1004,1004), to a rock knob at (992,992), about 6 px across. They part the four sunken ways from each other; the game map draws them as an X. The data counts their tops as floor, but they are walls.",
+   "applies_to": {
+    "box": [
+     244.5,
+     244.5,
+     251.5,
+     251.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-upper-level",
+   "text": "There is no bridge or upper level on this map. The level 1 and 2 pieces in the brief, P7 and P57 among them, are rock: bulges on the outer walls at about -15 (marked notfloor in the trim) and the raised rims of the quarters and ribs at about -18. Do not draw P7 as a bar across the floor, and draw no walls-hidden for them.",
+   "applies_to": {
+    "box": [
+     229,
+     229,
+     267,
+     267
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "teleporter-pads",
+   "text": "The star shapes, one in each quarter, are the teleporter pads: about 1 yalm high with three claws, middles near px (947,947), (1037,947), (947,1037), (1037,1037). The floor runs on under them.",
+   "applies_to": {
+    "box": [
+     229,
+     229,
+     267,
+     267
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cut-columns",
+   "text": "The trim removes the ceiling and the upper parts of the rock columns and claws. The small hollow squares on the quarters, about 2 px wide, are the feet of thin columns from floor to ceiling, and the specks at px (960,960), (1024,960), (960,1024), (1024,1024) are stumps of the same kind. The game map draws none of them.",
+   "applies_to": {
+    "box": [
+     229,
+     229,
+     267,
+     267
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-exit",
+   "text": "The data lists no exit or passage, and the outer wall has no opening: people come and go by the teleporters. Leave the outer wall closed.",
+   "applies_to": {
+    "box": [
+     229,
+     229,
+     267,
+     267
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "2c1475e0f8fa40b9606e97bfa20bb345cd1325ff",
+    "frame.json": "723f44083a3e4e7bbdc38da08ba36d36588aacbb",
+    "walkable.geojson": "fe2d40e8cbbc9648eb158a8bbfc4fc9f80f40386"
+   },
+   "outputs": {
+    "trim.json": "32ad1179a6be546c8006ec8220d0cc18ea20e491"
+   }
+  }
+ ]
+}

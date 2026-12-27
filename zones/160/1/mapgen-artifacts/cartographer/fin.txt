@@ -1,0 +1,104 @@
+finish: NOT OK, 2 of 4 checks to look at
+  lint: OK: nothing found
+  reach: OK: nothing but 1 place a handoff says is meant
+  doors: NOT OK, 5 doors to look at: _4gd no line at E-5/a2; _4ge no line at I-13/d2; _4gh no line at J-13/a3; _4gi no line at J-13/a3; _4gg no line at I-13/d3
+  drops: NOT OK, 94 beside walked floor with no drawn line, the tallest 8.6 yalm (14 more with a line just off, 9 elsewhere)
+
+== lint ==
+out/drawing.svg: nothing found
+
+== reach ==
+reach: OK: nothing but 1 place a handoff says is meant
+  meant: exit z4ge not reachable (meant: cloister-exit-cut-off)
+out/drawing.svg: reach from the exits (openings under 3.2 px count as shut)
+  exit z4ge to zone 211: NOT reachable: its floor (6374 px²) is walled off from the other exits; ledge-t762eb shuts it (about level by the height maps)  at 1407.9,1152 K-9/b3
+  way to 160/0: drawn  at 1216,1662 J-13/a2
+  way to 160/0: drawn  at 1220,1669 J-13/a3
+  way to 160/2: drawn  at 1152,640 I-5/c3
+  way to 160/3: drawn  at 1024,1664 H-13/c3
+  way to 160/3: drawn  at 1280,1664 J-13/c3
+  exit z4g2 to zone 159: reachable  at 896,511.8 G-4/b2
+  exit z4g6 to zone 159: reachable  at 704,575.9 E-4/d4
+  ink: judged by ../preview/map.svg
+  3 exits, 1 not reachable; 0 islands; 0 walls cut a data floor piece (the rooms' floors only: the street's is not in this folder)
+
+== doors ==
+doors: NOT OK, 5 doors to look at: _4gd no line at E-5/a2; _4ge no line at I-13/d2; _4gh no line at J-13/a3; _4gi no line at J-13/a3; _4gg no line at I-13/d3
+door _4gd at 578.8,639.7 E-5/a2: no line, opening 7.7 of 1.3 px; -
+door _4ge at 1213.6,1663.3 I-13/d2: no line, opening 7.7 of 1.3 px; -
+door _4gh at 1223.4,1665.5 J-13/a3: no line, opening 7.6 of 1.2 px; -
+door _4gi at 1217.1,1665.7 J-13/a3: no line, opening 7.5 of 1.1 px; -
+door _4gg at 1214.8,1670.7 I-13/d3: no line, opening 7.5 of 1.1 px; -
+out/drawing.svg: 5 doors: 5 no line
+
+== drops ==
+layers caves, exit-ramp, box 0 0 2048 2048: 117 drops over 1 yalm, 1 yalm or longer, with no drawn line within 2 yalm in out/drawing.svg; beside walked floor 108, 14 of them with a line just off, the tallest other 8.6 yalm
+beside walked floor, tallest first:
+    8.6 yalm down (-8.2 to -16.8), 1.9 long  (910, 754) -> (916, 754)  caves  traced here, not drawn: wall-t062e7
+    5.7 yalm down (5.9 to 0.2), 8.7 long  (928, 448) -> (934, 474)  exit-ramp
+    5.4 yalm down (1.2 to -4.2), 5.8 long  (676, 580) -> (688, 594)  exit-ramp
+    5.4 yalm down (24.7 to 19.8), 4.3 long  (508, 676) -> (518, 684)  exit-ramp  traced here, not drawn: wall-t31776
+    5.2 yalm down (5.0 to -0.3), 4.7 long  (926, 444) -> (916, 454)  caves  traced here, not drawn: wall-tfccdd (its id is on a line elsewhere)
+    5.2 yalm down (24.9 to 20.0), 3.4 long  (996, 316) -> (1002, 324)  caves
+    5.1 yalm down (4.8 to -0.1), 4.7 long  (646, 596) -> (636, 606)  exit-ramp  traced here, not drawn: wall-t8f936
+    4.8 yalm down (23.2 to 18.5), 1.6 long  (1012, 326) -> (1008, 326)  caves  traced here, not drawn: wall-t3b9b0
+    4.8 yalm down (3.2 to -1.6), 1.6 long  (646, 588) -> (646, 592)  exit-ramp  traced here, not drawn: wall-t8f936
+    4.7 yalm down (2.9 to -1.8), 3.8 long  (660, 580) -> (650, 586)  exit-ramp  traced here, not drawn: wall-t8f936
+    4.7 yalm down (23.0 to 18.3), 2.3 long  (518, 688) -> (520, 694)  exit-ramp
+    4.6 yalm down (2.8 to -1.8), 16.5 long  (914, 454) -> (882, 496)  caves  traced here, not drawn: wall-tfccdd (its id is on a line elsewhere)
+    4.0 yalm down (1.3 to -2.1), 10.0 long  (688, 562) -> (662, 578)  caves
+    3.7 yalm down (21.2 to 18.2), 10.7 long  (1022, 340) -> (1038, 368)  caves
+    3.6 yalm down (21.2 to 18.2), 10.7 long  (532, 702) -> (560, 718)  exit-ramp
+    3.4 yalm down (-11.0 to -14.4), 25.7 long  (1520, 1108) -> (1506, 1188)  caves  traced here, not drawn: wall-t37192 (its id is on a line elsewhere)
+    3.4 yalm down (-11.3 to -14.7), 22.8 long  (1522, 1104) -> (1586, 1070)  caves  traced here, not drawn: wall-t37192 (its id is on a line elsewhere)
+    3.4 yalm down (-11.3 to -14.7), 20.8 long  (1392, 1172) -> (1422, 1230)  caves  traced here, not drawn: wall-t6c7eb (its id is on a line elsewhere)
+    3.4 yalm down (-11.3 to -14.7), 1.4 long  (1222, 1664) -> (1220, 1668)  caves
+    3.1 yalm down (-11.6 to -14.7), 20.3 long  (1550, 1204) -> (1492, 1232)  caves  traced here, not drawn: wall-t6c7eb (its id is on a line elsewhere)
+    3.1 yalm down (-11.9 to -15.0), 2.1 long  (1174, 1678) -> (1168, 1682)  caves  traced here, not drawn: wall-tff28c (its id is on a line elsewhere)
+    3.1 yalm down (-11.9 to -15.0), 1.9 long  (622, 622) -> (618, 626)  caves
+    3.1 yalm down (-11.9 to -15.0), 1.9 long  (534, 654) -> (530, 658)  caves  traced here, not drawn: wall-tcd72a (its id is on a line elsewhere)
+    3.1 yalm down (-11.9 to -15.0), 1.9 long  (1230, 1708) -> (1234, 1710)  caves
+    2.9 yalm down (-13.3 to -16.2), 1.6 long  (1148, 1470) -> (1152, 1472)  caves
+    2.8 yalm down (-12.8 to -15.3), 2.6 long  (1168, 1648) -> (1174, 1652)  caves
+    2.8 yalm down (-12.2 to -15.6), 2.3 long  (1200, 1710) -> (1206, 1706)  caves
+    2.8 yalm down (-11.6 to -15.6), 2.1 long  (560, 686) -> (566, 682)  caves  traced here, not drawn: wall-t51223
+    2.8 yalm down (-13.0 to -15.9), 2.0 long  (1214, 1150) -> (1218, 1152)  caves
+    2.8 yalm down (-12.5 to -15.5), 1.8 long  (530, 626) -> (534, 628)  caves  traced here, not drawn: wall-tcd72a (its id is on a line elsewhere)
+    2.6 yalm down (-12.1 to -14.7), 3.3 long  (580, 636) -> (570, 638)  caves
+    2.5 yalm down (-10.7 to -15.3), 6.0 long  (1124, 1100) -> (1126, 1118)  caves  traced here, not drawn: wall-t9929e
+    2.5 yalm down (-12.2 to -14.7), 2.7 long  (1212, 1662) -> (1218, 1670)  caves
+    2.5 yalm down (-12.8 to -15.3), 1.8 long  (590, 594) -> (590, 598)  caves
+    2.5 yalm down (-13.1 to -15.5), 1.7 long  (620, 654) -> (624, 656)  caves  traced here, not drawn: wall-t8f936
+    2.3 yalm down (-11.3 to -13.6), 5.0 long  (966, 848) -> (968, 864)  caves
+    2.1 yalm down (-11.0 to -14.4), 3.8 long  (894, 776) -> (906, 780)  caves  traced here, not drawn: wall-t30f07
+    1.8 yalm down (-14.4 to -17.1), 6.6 long  (740, 1352) -> (760, 1350)  caves
+    1.7 yalm down (-8.1 to -9.4), 1.0 long  (804, 720) -> (802, 722)  exit-ramp
+    1.7 yalm down (-8.1 to -9.4), 1.0 long  (1134, 994) -> (1136, 996)  exit-ramp
+  and 54 more, 1.6 yalm down or less (--top 0: all)
+beside walked floor, but a drawn line runs just off it (often the same bank, drawn at its other edge), tallest first:
+   31.1 yalm down (24.3 to -6.8), 1.9 long  (530, 654) -> (530, 658)  exit-ramp  traced here, not drawn: wall-t8f936  a drawn line 2.7 yalm off
+   30.7 yalm down (23.7 to -7.0), 1.2 long  (534, 662) -> (536, 664)  exit-ramp  traced here, not drawn: wall-t8f936  a drawn line 2.5 yalm off
+   21.1 yalm down (14.2 to -6.8), 1.9 long  (590, 686) -> (594, 686)  exit-ramp  traced here, not drawn: wall-t8f936  a drawn line 3 yalm off
+   20.6 yalm down (13.6 to -7.0), 1.2 long  (600, 680) -> (598, 682)  exit-ramp  traced here, not drawn: wall-t8f936  a drawn line 3.6 yalm off
+   18.7 yalm down (11.5 to -7.2), 1.2 long  (610, 674) -> (608, 676)  exit-ramp  traced here, not drawn: wall-t8f936  a drawn line 6.1 yalm off
+   17.6 yalm down (10.6 to -7.0), 1.2 long  (614, 670) -> (612, 672)  exit-ramp  traced here, not drawn: wall-t8f936  a drawn line 4.8 yalm off
+    5.8 yalm down (-10.1 to -15.9), 2.1 long  (1162, 1234) -> (1164, 1238)  caves  a drawn line 2.7 yalm off
+    3.2 yalm down (-11.0 to -14.2), 3.1 long  (630, 1112) -> (630, 1122)  caves  traced here, not drawn: wall-tec6d1 (its id is on a line elsewhere)  a drawn line 2.7 yalm off
+    3.1 yalm down (-11.0 to -14.1), 2.8 long  (992, 568) -> (1000, 568)  caves  a drawn line 2.4 yalm off
+    2.8 yalm down (-12.8 to -15.0), 1.4 long  (1230, 1618) -> (1230, 1622)  caves  a drawn line 2.6 yalm off
+    1.5 yalm down (-12.2 to -13.8), 3.5 long  (670, 906) -> (672, 916)  caves  a drawn line 2.3 yalm off
+    1.5 yalm down (-12.2 to -13.8), 2.8 long  (724, 1186) -> (716, 1186)  caves  a drawn line 2.3 yalm off
+    1.5 yalm down (-12.4 to -13.9), 1.9 long  (670, 880) -> (670, 884)  caves  a drawn line 2 yalm off
+    1.5 yalm down (-7.9 to -9.4), 1.2 long  (1242, 1198) -> (1246, 1198)  exit-ramp  a drawn line 2.3 yalm off
+elsewhere, tallest first:
+    8.0 yalm down (-12.8 to -20.8), 6.8 long  (720, 1358) -> (714, 1338)  caves  a drawn line 3.6 yalm off
+    1.5 yalm down (-8.1 to -9.8), 5.6 long  (724, 1344) -> (728, 1360)  exit-ramp
+    1.5 yalm down (-6.1 to -7.6), 2.6 long  (772, 1304) -> (778, 1302)  exit-ramp
+    1.2 yalm down (-19.3 to -20.5), 3.6 long  (734, 1312) -> (730, 1322)  caves  traced here, not drawn: wall-t774cb
+    1.2 yalm down (-18.7 to -20.2), 2.9 long  (750, 1330) -> (742, 1332)  caves
+    1.2 yalm down (-19.6 to -20.8), 1.4 long  (736, 1308) -> (734, 1310)  caves  traced here, not drawn: wall-t774cb
+    1.2 yalm down (-18.4 to -19.6), 1.0 long  (758, 1318) -> (758, 1320)  caves
+    1.1 yalm down (-8.7 to -9.8), 3.2 long  (766, 1302) -> (756, 1304)  exit-ramp
+    1.1 yalm down (-8.9 to -10.0), 3.1 long  (744, 1304) -> (752, 1304)  exit-ramp
+  left out: 7 yalm of drops that an earlier trim shows too
+  415.1 yalm in all

@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (floors 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "304ff1c28e8bd23604caf90332fc881f9228ef77",
+    "frame.json": "1196e1d464c25615e97f68f96de3d2af74f012c1",
+    "walkable.geojson": "7874f2df6ed8c741ab9642a39553bab0705699da"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "five-parts",
+   "text": "The map is five separate parts, all on one level. No floor joins them in the data. I take it that people are moved between them by the memory receptacles, but the data here does not prove it. The gaps between the parts are empty air: draw no floor and no way there.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "street-not-room",
+   "text": "brief.md warns of 'floor behind a door' for the west part (door _0i0) and the northwest part (door _0ic). Both are open ground that the game map draws like the rest, so draw them as floor with walls, not as rooms. The three doors _0i0, _0ic and _0id stand among posts at the start of a narrow neck to a small round place at (128, 312), (272, 200) and (336, 136). Keep each neck open.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "edges-are-drops",
+   "text": "The outer edge of the floor is a natural, ragged edge over empty air, not a wall that stands up. The holes in the floor, such as the round one at (376, 176), are real: one looks down through them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "spire",
+   "text": "The round tower and its island are the Spire of Dem, past the exit z0i0. The walkable data ends at about (272, 264), but the island goes on in the picture and the game map draws a dark spot with a stem there. The wall lines have nothing for the island, and the preview closes the way with a line across at (272, 264): open it. Draw the way past the exit from the texture.",
+   "applies_to": {
+    "box": [
+     238,
+     244,
+     306,
+     326
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ruins",
+   "text": "The small angular loops in the wall lines inside the floor are broken walls, posts and rocks standing on open ground. The cut takes their tops off at 3 yalms, so the picture shows them as thin strokes and dark patches. The dark square things about 4 map units wide, as at (408, 176), stand on the floor and are no holes. I did not see each of them from the side.",
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "scenery-storeys",
+   "text": "Removed: the scenery storeys about 20 and 40 yalms over and under the floor. No walkable floor is on them and the game map does not draw them. Of what the game map draws, nothing is removed.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "game-map-fit",
+   "text": "brief.md finds no clear shift for the game map. By eye it fits the floor unmoved: the Spire lies at about (272, 288) in both, and all five parts match. The game map is a soft stain without lines, so it cannot settle small differences.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "304ff1c28e8bd23604caf90332fc881f9228ef77",
+    "frame.json": "1196e1d464c25615e97f68f96de3d2af74f012c1",
+    "walkable.geojson": "7874f2df6ed8c741ab9642a39553bab0705699da"
+   },
+   "outputs": {
+    "trim.json": "d144fc954555e4371d151f276148620d05859fad"
+   }
+  }
+ ]
+}

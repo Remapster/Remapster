@@ -56,12 +56,28 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "1cae68e53f1ac1aecde1f7efda944b1978b91e01",
+    "edges.geojson": "f41a2a1a0771e2cf70d9e0df163e82492d937768",
+    "features.geojson": "a6807dbf99ec71da67d74058c06c70b354b12409",
+    "frame.json": "c747ca212cd876879d622426525438b0ba176e8a",
+    "trim.json": "362e633ff835ed367cc27c1d05c3d3eda0cd92b0",
+    "walkable.geojson": "ea9ab1fc03f8060676b4ca36777829c9a0892fa2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "no-names-printed",
-   "text": "The game's map prints no name here except the zone title, so the only label is the exit to the Altar Room. The north-east and east ways lead to other maps of this zone; no file here gives them a name, so they have none.",
    "applies_to": {
     "box": [
      820,
@@ -70,6 +86,8 @@
      1130
     ]
    },
+   "id": "no-names-printed",
+   "text": "The game's map prints no name here except the zone title, so the only label is the exit to the Altar Room. The north-east and east ways lead to other maps of this zone; no file here gives them a name, so they have none.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +96,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "palms-added",
-   "text": "The eight brown stars in the garden are the palms of the gallery texture picture; the game's map does not draw them. The palm stencil is over twice the size of the largest palm here, so each is a small plain star.",
    "applies_to": {
     "box": [
      966,
@@ -88,34 +104,34 @@
      1074
     ]
    },
+   "id": "palms-added",
+   "text": "The eight brown stars in the garden are the palms of the gallery texture picture; the game's map does not draw them (L-09: real trees in a walled garden). The palm stencil was tried in this run: at its own size (48 by 52 px) it is over twice the size of the largest palm and covers the gallery's walls, so each stays a small plain star. The largest one south of the pool, palm.7, stands about 16 px north-west of its true place, (1036, 1062), to leave room for the red arrow.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "gallery-drop",
-   "text": "The gallery's scalloped edge is an open drop of about 16 yalms to the garden along its whole length. It has no one-way mark: nothing here shows one place where people go down, and the game's map marks none.",
    "applies_to": {
     "box": [
-     964,
-     918,
-     1130,
-     1084
+     1000,
+     1050,
+     1116,
+     1086
     ]
    },
+   "id": "gallery-drop",
+   "text": "New in this run: one red arrow (drop.gallery, E-09) across the gallery's open edge at (1068, 1070), down to the garden. The edge is an open drop of about 16 yalms along its whole length, so the arrow stands for all of it. It is at this place because only the south of the garden has room for the stencil at its own size; it crosses the narrow channel there. That people can go down is taken from the 3D shapes and the earlier roles' notes, not from the game's map, which marks no drop.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "gallery-line-removed",
-   "text": "The game's map draws a faint line along the middle of the gallery. It is left out: it runs where the fronts of the solid bays are, and the floorplan draws those as wall.",
    "applies_to": {
     "box": [
      966,
@@ -124,6 +140,8 @@
      1082
     ]
    },
+   "id": "gallery-line-removed",
+   "text": "The game's map draws a faint line along the middle of the gallery. It is left out: it runs where the fronts of the solid bays are, and the floorplan draws those as wall.",
    "for": [
     "reviewer"
    ],
@@ -182,6 +200,23 @@
    "outputs": {
     "decor.svg": "ad77bca116078cb696e45bf1cf93cd42103e728d",
     "labels.json": "82742df0caba27b982780cbfc4b0c100ab1a4d75"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "1cae68e53f1ac1aecde1f7efda944b1978b91e01",
+    "edges.geojson": "f41a2a1a0771e2cf70d9e0df163e82492d937768",
+    "features.geojson": "a6807dbf99ec71da67d74058c06c70b354b12409",
+    "frame.json": "c747ca212cd876879d622426525438b0ba176e8a",
+    "trim.json": "362e633ff835ed367cc27c1d05c3d3eda0cd92b0",
+    "walkable.geojson": "ea9ab1fc03f8060676b4ca36777829c9a0892fa2"
+   },
+   "outputs": {
+    "decor.svg": "4e13050f1578d54f1d6f21c7a9edbc72811d1a4e",
+    "labels.json": "b6eeaac480bbbdf5ee3078cc94e062e77d0c2126"
    }
   }
  ]

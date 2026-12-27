@@ -19,6 +19,10 @@ changed, for the run (ticket.py), a third what somebody asked for by hand. A cla
 say nothing. Of two claims the one with the lower comment id holds, until a release names it. A claim made while another held is void,
 also after that one's release. A claimed ticket is never claimed again.
 
+**Only members count.** In a public repository everybody can comment, and what a ticket says reaches agents with a shell. So `GitHub`
+gives out only the tickets and comments of the repository's members and of the workflow (`ours`), and locks each ticket when it opens it:
+GitHub then takes comments only from those who may write to the repository.
+
 **Muted.** `gh` runs as a person's account, and GitHub subscribes that account to every ticket it opens or comments on. With `muteTickets`
 in local.settings.json these commands set such tickets to "ignored" for it (`mute`). The workflow never does: it is nobody's account.
 
@@ -47,6 +51,9 @@ ASKED = re.compile(r'<!-- mapgen-asked (\{.*?\}) -->')
 RELEASE = re.compile(r'<!-- mapgen-release claim=(\d+) -->')
 MERGE = re.compile(r'Merge pull request #(\d+) ')
 MASTER = 'master'
+MEMBERS = {'OWNER', 'MEMBER', 'COLLABORATOR'}       # what GitHub calls the author of an issue or comment (`author_association`)
+WORKFLOW = 'github-actions[bot]'            # it calls the workflow's own account NONE. No person's name can have brackets
+UNLOCKS = 3                                 # times a comment unlocks its ticket before it gives up
 WHY_MOST = 2000                             # letters of a reason
 FILES_MOST = 30                             # named in an issue or comment
 PAUSE = 1.0                                 # seconds after each write: GitHub's advice against its limit for new content
@@ -68,6 +75,11 @@ class GhError(Exception):
         super().__init__(said)
         m = re.search(r'HTTP (\d{3})', said)
         self.status = int(m[1]) if m else None
+
+
+def ours(x):
+    """Whether a member of the repository wrote this issue or comment, or the workflow."""
+    return x.get('author_association') in MEMBERS or (x.get('user') or {}).get('login') == WORKFLOW
 
 
 class GitHub:
@@ -108,29 +120,52 @@ class GitHub:
             n += 1
 
     def tickets(self):
-        """{map: its open ticket}, the lowest number first; of two for one map the older one."""
+        """{map: its open ticket}, the lowest number first; of two for one map the older one. A stranger's issue is none, whatever its label."""
         out = {}
         for x in sorted(self.all(f'issues?state=open&labels={QUEUE}'), key=lambda x: x['number']):
             m = OF_MAP.search(x.get('body') or '')
-            if m and 'pull_request' not in x:
+            if m and 'pull_request' not in x and ours(x):
                 self.nodes[x['number']] = x.get('node_id')
                 out.setdefault(m[1], x)
         return out
 
     def comments(self, number):
-        return sorted(self.all(f'issues/{number}/comments'), key=lambda x: x['id'])
+        """A ticket's comments by members and the workflow, the oldest first."""
+        return sorted(filter(ours, self.all(f'issues/{number}/comments')), key=lambda x: x['id'])
 
     def comment(self, number, text):
-        got = self.api('POST', f'issues/{number}/comments', {'body': text})
+        unlocked = False
+        try:
+            for left in reversed(range(UNLOCKS + 1)):
+                try:
+                    got = self.api('POST', f'issues/{number}/comments', {'body': text})
+                    break
+                except GhError as e:              # GitHub lets the workflow unlock a ticket, but not comment on a locked one
+                    if not left or e.status != 403 or 'issue is locked' not in str(e):
+                        raise
+                self.api('DELETE', f'issues/{number}/lock')           # again, when another command locked it in between
+                unlocked = True
+        finally:
+            if unlocked:
+                self.lock(number)
         self.touched.append(number)
         return got
 
     def open(self, title, body):
-        """Open a ticket."""
+        """Open a ticket, and lock it."""
         got = self.api('POST', 'issues', {'title': title, 'body': body, 'labels': [QUEUE]})
         self.nodes[got['number']] = got.get('node_id')
         self.touched.append(got['number'])
+        if not self.dry:
+            self.lock(got['number'])
         return got
+
+    def lock(self, number):
+        """Let only those comment who may write to the repository. A failure is a warning: `ours` leaves strangers out all the same."""
+        try:
+            self.api('PUT', f'issues/{number}/lock')
+        except GhError as e:
+            print(f'warning: ticket #{number} is not locked: {one_line(str(e))[:300]}', file=sys.stderr)
 
     def ignore(self, numbers):
         """Set these tickets to "ignored" for the account of `gh`: silent through later comments too, which "unsubscribed" is not. One
@@ -288,7 +323,7 @@ def asked_note(why, fresh):
 
 
 def told_asked(text):
-    """[{why, fresh}] of a ticket's or comment's markers. Anybody may edit the text, so it is taken as `asked_note` would have had it."""
+    """[{why, fresh}] of a ticket's or comment's markers. Any member may edit the text, so it is taken as `asked_note` would have had it."""
     out = []
     for m in ASKED.finditer(text or ''):
         try:
@@ -301,7 +336,7 @@ def told_asked(text):
 
 
 def told_changes(text):
-    """The changes of a ticket's or comment's marker; what does not look like one is left out: anybody may edit the text."""
+    """The changes of a ticket's or comment's marker; what does not look like one is left out: any member may edit the text."""
     out = []
     for m in CHANGES.finditer(text or ''):
         try:

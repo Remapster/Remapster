@@ -1,0 +1,172 @@
+{
+ "format": "remapster-findings/2",
+ "map": "150/0",
+ "next_id": 5,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T13:44Z",
+   "reviewed": {
+    "decor.svg": "145d3bd37848c96ee189d7ae7c6a65a11496ab68",
+    "drawing.svg": "68f65b6815859f4468d6222c1b27c1c017276236",
+    "labels.json": "e1953d21360a5ed4585e59a123d1c26cdd0dccd2",
+    "map.svg": "67399352c036170230118f4f48c803461c0f86f5"
+   },
+   "coverage": {
+    "J-5": "round chamber and tunnel follow the data and the game map, walls join, open to the east tunnel",
+    "K-5": "tunnel bend is clean, both walls run on",
+    "K-6": "tunnel climbs to z460, open end fades, arrow starts at the end of the way",
+    "E-6": "chamber wall is right; southwest tube half has both sides and an open mouth",
+    "F-6": "northeast tube half is closed, as its floor cannot be reached; its paper fill stops short of the line; crystals stand on the clump",
+    "E-7": "southwest wall of the chamber is clean",
+    "F-7": "way out of the chamber is open, tunnel walls join and match the game map",
+    "J-6": "the ledge joins both walls and parts high from low; the one-way arrow touches the ledge and the east wall",
+    "I-6": "only bare paper, nothing is missing",
+    "I-7": "blind end of the central tunnel is closed as in the data",
+    "G-7": "way to z464 bends north, fades at the end, arrow goes on from it",
+    "H-7": "north chamber and the bend beside it match the data and the game map",
+    "G-8": "both tunnels leave the long passage open, walls join",
+    "H-8": "crossing is open to all four sides, the way to z468 is clear",
+    "I-8": "altar chamber and the way to z468 are right; the altar is drawn about 2 to 3 px northwest of its place",
+    "J-7": "stalagmites stand where the height map has them, but wall-t2a82c and wall-t54830 are smaller than the pillars",
+    "J-8": "hall opens south to the small chamber, which opens to its tunnel",
+    "K-7": "east side of the hall is one clean wall; wall-tf62e0 is only part of its pillar",
+    "K-8": "southeast corner of the hall joins, nothing else here",
+    "J-9": "tunnel to z462 bends north and fades, its arrow starts beside the open end",
+    "G-9": "both tunnels run through unbroken, the west one opens into the south chamber",
+    "H-9": "tunnel loop is open at both ends and joins the south chamber",
+    "G-10": "south chamber follows the data; the round spots in the height map are plants, too small to draw",
+    "H-10": "east side of the south chamber is clean, the Davoi label is clear of it",
+    "G-11": "tunnel south of the chamber bends east without a gap",
+    "H-11": "way to z466 climbs, bends north and fades; arrow and label follow on from it"
+   },
+   "summary": "The map shows all three caves with every tunnel open and every exit to Davoi marked, and it adds the chambers the game map leaves blank. Walls join, the one-way ledge is right and all five labels are clear. Only small blemishes are left: three stalagmites drawn too small, and details of the one-way arrow, the altar and the broken tube."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "J-7/b4",
+   "box": [
+    1252,
+    900,
+    1374,
+    961
+   ],
+   "ids": [
+    "wall-t2a82c",
+    "wall-t54830",
+    "wall-tf62e0"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Three stalagmites are drawn smaller than they are",
+   "text": "In the height map wall-t2a82c is a round pillar about 9 px wide, box (1255,950) to (1264,959), but its outline is only 7 by 6 px. wall-t54830 is about 10 by 10 px, box (1308,902) to (1318,912), but is drawn as a flat sliver 6 px high. wall-tf62e0 is round, box (1361,903) to (1371,913), but is drawn as a narrow slanted shape. Beside the other pillars of the hall these three look like scraps. Right is one simple round outline each, in those boxes, with the hole in floor-6 to match. Also in: K-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "J-6/b4",
+   "box": [
+    1240,
+    784,
+    1262,
+    832
+   ],
+   "ids": [
+    "ledge-one-way"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The one-way arrow touches the ledge and the wall",
+   "text": "The tail of ledge-one-way ends on the tunnel's east wall at about (1254,829), and the left wing of its head touches ledge-t47cac at about (1247,797). E-09 wants room round the head. The small size is fine here, as the chamber has no room for the full one. Right is a tail in the middle of the tunnel, about (1248,826), and a head in the middle of the low side, about (1255,790): move it a little and turn it a few degrees clockwise.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "decorator",
+   "cell": "I-8/b2",
+   "box": [
+    1122,
+    988,
+    1142,
+    1008
+   ],
+   "ids": [
+    "altar",
+    "altar-step"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The altar stands 2 to 3 px northwest of its place",
+   "text": "In the texture the altar with its steps has its corners at about (1132,992), (1140,1000), (1134,1006) and (1126,998). The drawn shape is the same size but lies 2 to 3 px up and left of that, so its northwest part is on open floor. Right is the shape in its true place (M-03), as far as it keeps clear of the chamber's south wall; altar-step moves with it.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "decorator",
+   "cell": "F-6/b3",
+   "box": [
+    714,
+    774,
+    742,
+    800
+   ],
+   "ids": [
+    "tube-northeast"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The paper fill of the tube leaves a strip of floor",
+   "text": "tube-northeast stops short of its walls, most of all at the east end along wall-1, about (739,782), and along the upper side, so a darker strip of floor shows between the fill and the line. Right is a fill that runs up to the wall lines all round, so that the closed half reads as one shape.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

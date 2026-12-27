@@ -1,11 +1,12 @@
-# Review after the zone review, map 9/14
+# Review r0 of the regeneration, map 9/14
 
-- F003 is fixed: the open middle of the great hall has no floor any more. Reviews 1 and 2 had let it pass because the game's map fills the whole square.
-- F002, for compose, is still open, and now shows at three places: the southeast corridor's end and the two stairs in the hall.
-- `reach` reports no floor at the way to 9/13 at (902, 928). That way is at -16, about 16 yalm above this level; in 3D the hall's west wall is solid here. Nothing to draw.
+- The ticket's points are met: walls, floors, the ways past the edge, and the eight holes, filled up to their line and without arrows. There are no exits or labels here: the game map prints no names, and `exits.json` is empty.
+- New, for compose: the hall's west and east walls have a gap at about y 996 to 1015, beside the stairs down to 9/15. The walls are whole in `drawing.svg`; the fade takes them out.
+- F002 is fixed: the corridor's east end and the two stairs now fade out with their sides.
+- `reach` lists no floor at the way to 9/13 at (902, 928). It is 16 yalm higher, and the hall's wall is solid here. `lint`'s two loose ends are the sides of the platform's steps. The two drops in `drops` are the fallen blocks.
 
 Unsure of:
 
-- **Rubble in the southeast corridor (I-9/d3).** In 3D the heap spans the corridor, up to about 3 yalm high, but the walkable data and the game's map carry on through. I could not tell whether a player can get past. The landmark shows blocks, not a wall.
-- **The corridor's east end (J-9).** The data stops at x 1280 with nothing beyond it in the zone. It is left open because the game's map leaves it open.
-- **The landings' tone.** The south terrace's two corner landings are at -38, 6 yalm under the terrace, and are drawn in the same tone: one step of tone is 15 yalm on this map.
+- **The hall's open middle.** It is left as bare paper. By W-11 and W-12 I read it as neither a hole nor a pit: a parapet stands before it, and people walk down to its floor on 9/15 by the stairs. The editors may want it marked as lower in some way.
+- **The fallen blocks in the southeast corridor (I-9/d3).** In 3D they take most of the width. I could not tell whether a player can get past. The floor data and the game map go on behind them, so the way is drawn open.
+- **The landings' tone.** The south terrace's two corner landings are 6 yalm lower than its middle and have the same tone. The stairs between them show the climb.

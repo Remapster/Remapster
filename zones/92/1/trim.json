@@ -1,0 +1,152 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "fort",
+   "why": "the whole fort from above: the sunken ways, the high ground round them, the footbridges, the gates",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      181,
+      236.5,
+      197,
+      245
+     ],
+     "h": [
+      -14.3,
+      -1.7
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      245,
+      219.5,
+      260.5,
+      227.5
+     ],
+     "h": [
+      -14.3,
+      -1.7
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      331,
+      188.5,
+      347,
+      197
+     ],
+     "h": [
+      -14.3,
+      -1.7
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      363,
+      251,
+      371.5,
+      267
+     ],
+     "h": [
+      -14.3,
+      -1.7
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "notfloor",
+     "box": [
+      140,
+      155,
+      402,
+      372
+     ],
+     "h": [
+      5.6,
+      11
+     ],
+     "why": "hilltops: the rim of the zone above the bank, 3 yalms over the high ground, where the game map ends"
+    }
+   ],
+   "tracing": {
+    "waist_yalm": 0.6
+   }
+  },
+  {
+   "name": "stairways",
+   "why": "the four covered stairways down to map 92/15, which run under the high ground",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      180,
+      236.5,
+      197,
+      254
+     ],
+     "h": [
+      -14.3,
+      -0.9
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      244,
+      211,
+      260.5,
+      227.5
+     ],
+     "h": [
+      -14.3,
+      -0.9
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      331,
+      188.5,
+      348,
+      206
+     ],
+     "h": [
+      -14.3,
+      -0.9
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      355,
+      251,
+      371.5,
+      268
+     ],
+     "h": [
+      -14.3,
+      -0.9
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2.5,
+     "why": "the high ground and the tunnel roofs over the stairways"
+    }
+   ]
+  }
+ ]
+}

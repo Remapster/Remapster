@@ -1,0 +1,228 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "8a4205dab12e82eb4ce30c74a0cb8c4c0a5f43c4",
+      "drawing.svg": "9d6a3838c926f7878d6cf22e63e9c57f51517a3c",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "638d21cdaf73340d306a603058ef5f65f831c796"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "H-7/d3",
+       "severity": "low",
+       "category": "design",
+       "title": "The shore of the north pool is brown and thin, not a wall line"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "I-8/a3",
+       "severity": "medium",
+       "category": "design",
+       "title": "Crumbs of dashes lie on both rope bridges"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "K-9/a3",
+       "severity": "low",
+       "category": "design",
+       "title": "The east beach's shore line breaks off instead of fading"
+      },
+      {
+       "id": "F004",
+       "role": "decorator",
+       "cell": "K-9/a2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The sea does not fill the cove at (1342,1133)"
+      },
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "G-11/d4",
+       "severity": "low",
+       "category": "missing",
+       "title": "The east side of the store steps has no line"
+      },
+      {
+       "id": "F006",
+       "role": "compose",
+       "cell": "I-11/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "The south beach's shore line turns pale before the beach ends"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "52450911282e318abba9c0ba7f30f69b168c9f6e",
+      "frame.json": "48c86f7722c71a548e305dfd6a6721ce812bf3d6",
+      "walkable.geojson": "5a393a592daa4220a45cebfc6f2e2be447dcf61c"
+     },
+     "cartographer": {
+      "edges.geojson": "259a68071bbebf6fb0826df3d6d3fd2a5d2df489",
+      "features.geojson": "52450911282e318abba9c0ba7f30f69b168c9f6e",
+      "frame.json": "48c86f7722c71a548e305dfd6a6721ce812bf3d6",
+      "trim.json": "a2ff64cf89c10df710d235351e966043c77d3528",
+      "walkable.geojson": "5a393a592daa4220a45cebfc6f2e2be447dcf61c"
+     },
+     "decorator": {
+      "drawing.svg": "9d6a3838c926f7878d6cf22e63e9c57f51517a3c",
+      "edges.geojson": "259a68071bbebf6fb0826df3d6d3fd2a5d2df489",
+      "features.geojson": "52450911282e318abba9c0ba7f30f69b168c9f6e",
+      "frame.json": "48c86f7722c71a548e305dfd6a6721ce812bf3d6",
+      "trim.json": "a2ff64cf89c10df710d235351e966043c77d3528",
+      "walkable.geojson": "5a393a592daa4220a45cebfc6f2e2be447dcf61c"
+     }
+    }
+   }
+  },
+  {
+   "loop": 2,
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "why": "zone review r0",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "fe6ed33538280f4106e1662c81b7e9cb0acb0cc0",
+      "drawing.svg": "ddc491153a6aa67c1a5b321c48f045462898bc8b",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "25ba95a9254df18f0c53aa36f6a0387eb8390b52"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "H-7/d3",
+       "severity": "low",
+       "category": "design",
+       "title": "The shore of the north pool is brown and thin, not a wall line"
+      },
+      {
+       "id": "F006",
+       "role": "compose",
+       "cell": "I-11/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "The south beach's shore line turns pale before the beach ends"
+      },
+      {
+       "id": "F012",
+       "role": "compose",
+       "cell": "H-8/c2",
+       "severity": "low",
+       "category": "design",
+       "title": "The ledges turn pale beside the red arrows"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "reviews": 1,
+   "zone": [
+    1,
+    0
+   ],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "52450911282e318abba9c0ba7f30f69b168c9f6e",
+      "frame.json": "48c86f7722c71a548e305dfd6a6721ce812bf3d6",
+      "walkable.geojson": "5a393a592daa4220a45cebfc6f2e2be447dcf61c"
+     },
+     "cartographer": {
+      "edges.geojson": "259a68071bbebf6fb0826df3d6d3fd2a5d2df489",
+      "features.geojson": "52450911282e318abba9c0ba7f30f69b168c9f6e",
+      "frame.json": "48c86f7722c71a548e305dfd6a6721ce812bf3d6",
+      "trim.json": "a2ff64cf89c10df710d235351e966043c77d3528",
+      "walkable.geojson": "5a393a592daa4220a45cebfc6f2e2be447dcf61c"
+     },
+     "decorator": {
+      "drawing.svg": "ddc491153a6aa67c1a5b321c48f045462898bc8b",
+      "edges.geojson": "259a68071bbebf6fb0826df3d6d3fd2a5d2df489",
+      "features.geojson": "52450911282e318abba9c0ba7f30f69b168c9f6e",
+      "frame.json": "48c86f7722c71a548e305dfd6a6721ce812bf3d6",
+      "trim.json": "a2ff64cf89c10df710d235351e966043c77d3528",
+      "walkable.geojson": "5a393a592daa4220a45cebfc6f2e2be447dcf61c"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 3 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
+  }
+ ]
+}

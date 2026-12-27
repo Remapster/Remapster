@@ -1,0 +1,69 @@
+{
+ "format": "remapster-findings/2",
+ "map": "55/10",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T14:42Z",
+   "reviewed": {
+    "decor.svg": "ef221a48d0b5404a50aa1a14b3bcceead68921b8",
+    "drawing.svg": "30bbcbb68dda6ae73c49c85010ef81ed7871b4e0",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "191878af4588cd5e7fdc505cf9c127b2dcae6285"
+   },
+   "coverage": {
+    "G-6": "the way of door _1ju between the rim and the round rock is open; rim, rock outline and shore join",
+    "H-6": "rim with its notch as on the game map, round rock closed, shore meets it",
+    "F-7": "tunnel bend open on both sides, no line across, sides join",
+    "G-7": "shore, pillar at the water and the large rock as on the game map; three small pillars are over 9 square yalms",
+    "F-8": "cave with four pillars, passage to 55/9 open and fading; the door _1jt flag is only the rock beside the opening",
+    "G-8": "west shore even and joined, water stops at its line",
+    "H-7": "ledge, step and red arrow are right (its light border is the stencil's own), the shore below the ledge stays open, narrow as in the data; the fill of the boulder stops short of its line",
+    "I-7": "outer wall and shore follow the data; the ledge joins the wall at its east end",
+    "H-8": "island and its rock as on the game map, the plank bridge is open at both ends",
+    "I-8": "east shore and wall clean, wreckage left out as on the game map",
+    "G-9": "passage to 55/6 open and fading, tunnel and pillars clean, no line across a way",
+    "H-9": "way of door _1jm open, the flag is the rock beside it; the rock between tunnel and lagoon is closed and its coast joins the shore",
+    "H-10": "south-west wall and shore clean",
+    "I-9": "tunnel mouth open, shore and outer wall clean",
+    "J-9": "tunnel to 55/7 open and fading; the door _1jn flag is the rock beside the opening",
+    "I-10": "south shore, pool and wall clean"
+   },
+   "summary": "The map follows the data and the game map closely: shores, island, tunnels and the upper ledge are right, every way is open and every line joins. The passages run on and fade, and the red arrow shows the one drop. Only one small blemish is left, at the boulder in the north-east cave."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "H-7/d2",
+   "box": [
+    1050,
+    863,
+    1063,
+    878
+   ],
+   "ids": [
+    "rock.cave"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The paper fill of the cave boulder stops short of its outline",
+   "text": "rock.cave is drawn about 2 px inside the outline ledge-t4065f, so a strip of the darker floor shows between the fill and the line, on the left and at the bottom most of all. The boulder then looks like a pale patch inside a ring of floor. Right: the fill reaches under the line all the way round, for instance with the same points as ledge-t4065f (1051,870 1055,864 1062,864 1062,877 1051,877).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+s=open('scratch/labels.py').read()
+s=s.replace("The\\nShrine of\\nRu'Avitau","The\\nShrine\\nof Ru'Avitau").replace("708,45,44","708,47,44")
+open('scratch/labels.py','w').write(s)
+d=open('scratch/draw.py').read()
+d=d.replace("f((1388,1110)),4)","f((1388,1110)),3.5)").replace("(1326.5,940),4,None","(1326.5,940),3.5,None").replace("(1372,933),4,None","(1372,933),3.5,None").replace("(918,1307),4","(918,1307),3.5").replace("(873,1315),4","(873,1315),3.5").replace("(891,1273),4","(892,1273),3").replace("f'plinth-forecourt-{n}-w',p,4","f'plinth-forecourt-{n}-w',p,3.5").replace("mir(p),4)","mir(p),3.5)").replace("(1008,1040)","(1009,1039)").replace("(x,1474),4)","(x,1474),3.5)")
+d=d.replace('d="M1006 1084 A94 94 0 1 1 1042 1084"/>\')','d="\'+path([(1024+94*math.cos(math.radians(a)),992+94*math.sin(math.radians(a))) for a in [101.04]+list(range(106,435,6))+[438.96]])+\'"/>\')').replace("M932 1015","M933 1015")
+open('scratch/draw.py','w').write(d)

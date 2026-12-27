@@ -11,16 +11,18 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 
 import shapely
-from shapely.geometry import Point, shape
+from lxml import etree
+from shapely.geometry import Point
 
 from tools import zonedata
 from tools.gatherers import report
-from tools.mapgen import zonefile
+from tools.mapgen import svgread, zonefile
 from tools.zonedata import is_exit
 
 MATCHED, PAIRED = 40, 250     # px: what the gatherers' report calls `matched`, and how far apart it still pairs
 PX = 4                        # pixels of a 2048 picture in a map unit
 UNITS = 512
+FLOOR = 'terrain.gen.walkable-L'     # the groups of map.svg with the drawn floor, one for each level (mapgen's SPEC 11)
 NEAR = 24 / PX                # a marker stands on a floor that is this near
 BESIDE = 32                   # an exit is at most one grid cell from the floor: an icon may stand at the end of the drawn way
 TRAVEL = ('homepoint', 'survival_guide', 'waypoint', 'protowaypoint')     # they stand where a player stands
@@ -67,10 +69,12 @@ class Map:
             return json.load(fh)
 
     def floor(self):
-        """The floor that is drawn, as one shape."""
+        """The floor that is drawn, as one shape: that of map.svg. walkable.geojson will not do: its reached ground can go on
+        far past what the map shows, and it has islands and plateaus that are drawn as `unreached`."""
         if not hasattr(self, '_floor'):
-            self._floor = shapely.union_all([shape(f['geometry']) for f in self.read('walkable.geojson')['features']
-                                             if f['properties']['kind'] in ('walkable', 'interior')])
+            root = etree.parse(os.path.join(self.folder, 'map.svg'), etree.XMLParser(huge_tree=True)).getroot()
+            self._floor = shapely.union_all([svgread.area_of(svgread.element_rings(e)) for g in root.iter('{*}g')
+                                             if (g.get('id') or '').startswith(FLOOR) for e in g.iter(*(f'{{*}}{t}' for t in svgread.SHAPES))])
         return self._floor
 
 
@@ -198,6 +202,8 @@ class Atlas:
         ways = [(p, self.target(m.zone, m.id, p.doc['to'])) for p in ways]
         # An agent once wrote only the number of the zone (71/1).
         zone = lambda link: link['zone'] if isinstance(link, dict) else link
+        if odd := [a['id'] for a in labels if a.get('link') and not isinstance(zone(a['link']), int)]:
+            raise Stop(f'{m.key}: the link of {", ".join(odd)} in labels.json has no number of a zone')
         named = [(a['id'], zone(a['link']), *(v / PX for v in a['anchor']['map'])) for a in labels if a.get('link')]
         near = sorted((p.generated, p.doc['marker'] == 'ferry', math.dist((x, y), (p.x, p.y)), i, k)
                       for i, (_, zone, x, y) in enumerate(named) for k, (p, _) in enumerate(ways)

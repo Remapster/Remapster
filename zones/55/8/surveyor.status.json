@@ -1,0 +1,179 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (atoll 0.981; all floor 0.981); marked not floor, in none of these shares: 379.3 m.u.² of reached floor: atoll.ops[2] 224.5 (tops of those boulders: steep rock up to 10 yalms over the path, nobody gets up); atoll.ops[3] 26.7 (ground mesh running on inside a solid boulder by the north shore path; no way in); atoll.ops[4] 9.2 (ground mesh running on inside a solid boulder by the north shore path; no way in); atoll.ops[5] 10.1 (ground mesh running on inside a solid boulder by the north shore path; no way in); atoll.ops[6] 18.1 (ground mesh running on inside a solid boulder by the north shore path; no way in); atoll.ops[7] 8.1 (ground mesh running on inside a solid boulder by the north shore path; no way in); atoll.ops[8] 16.6 (ground mesh running on inside the solid rock mound that leads up to a wreck; people walk over its top); atoll.ops[9] 14.2 (ground mesh running on inside the solid rock mound that leads up to a wreck; people walk over its top); atoll.ops[10] 6.1 (ground mesh running on inside the solid rock mound that leads up to a wreck; people walk over its top); atoll.ops[11] 4.1 (ground mesh running on inside the solid rock mound that leads up to a wreck; people walk over its top); atoll.ops[12] 3.2 (ground mesh running on inside the solid rock mound that leads up to a wreck; people walk over its top); atoll.ops[13] 3.4 (ground mesh running on inside the solid rock mound that leads up to a wreck; people walk over its top); atoll.ops[14] 5.3 (ground mesh under the solid rock block at the west plank bridge; people walk over its top); atoll.ops[15] 7.3 (hull deck sealed under a wreck's raised stern deck: the cabin doors are only painted on); atoll.ops[16] 7.7 (hull deck sealed under a wreck's raised stern deck: the cabin doors are only painted on); atoll.ops[17] 7.3 (hull deck sealed under a wreck's raised stern deck: the cabin doors are only painted on); atoll.ops[18] 7.2 (hull deck sealed under a wreck's raised stern deck: the cabin doors are only painted on); atoll.ops[19] 1.7 (ground mesh running on inside the solid rock mound that leads up to a wreck; people walk over its top); atoll.ops[20] 4.2 (ground mesh running on inside the solid rock mound that leads up to a wreck; people walk over its top); atoll.ops[21] 2.7 (ground mesh running on inside a low solid rock on the west islet; people walk over its top); atoll.ops[22] 1.6 (ground mesh running on inside a low solid rock on the west islet; people walk over its top); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "4aba38db70249fb9d992c300c4df4362d0e00bd1",
+    "frame.json": "18da909415eb6b09c1ef998eed1fd20717a6317a",
+    "walkable.geojson": "b40d1c01bcca4ffe615ce4cec1ebb0310c00566f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "chamber-ledges",
+   "text": "The two round cave chambers are climbs, not flat rooms: from the tunnel at about 10 yalms the floor winds up round a rock in the middle to about 18, where the upper tunnel leaves. The inner angled wall line is that real ledge. The second chamber is at 240-255, 240-255.",
+   "applies_to": {
+    "box": [
+     256,
+     224,
+     271,
+     239
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "boulders-kept",
+   "text": "The pairs of big boulders beside the north shore path (also at 218-229, 219-236 and 297-309, 146-164) are solid rock, kept whole and marked as not floor. The game map draws them as closed round shapes. The path runs between each pair, under a driftwood barrier.",
+   "applies_to": {
+    "box": [
+     240,
+     202,
+     254,
+     215
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "mounds-over-ground",
+   "text": "The rock mounds at the gangplanks of the wrecks are walked over on top. The walkable data also has ground inside them (level 0 under level 1); nobody gets in, so draw no dashed walls there.",
+   "applies_to": {
+    "box": [
+     272,
+     168,
+     296,
+     182
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wreck-decks",
+   "text": "The four wrecks are walked on and are part of the way, so their decks are floor, as the game map draws them. The raised stern deck is solid: its cabin doors are only painted on, so there is no room below. The other wrecks are at 273-296, 156-174; 205-232, 273-284 and 259-282, 295-315.",
+   "applies_to": {
+    "box": [
+     295,
+     201,
+     304,
+     229
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "trimmed-away",
+   "text": "The cut takes away cave ceilings, cliff tops with their palms, and the masts and sails of the wrecks. None of these is floor; the game map draws none of them but the cliffs' foot, which stays as the edge of the floor.",
+   "applies_to": {
+    "box": [
+     170,
+     140,
+     352,
+     345
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stone-arch-stub",
+   "text": "The thin loop is the foot of a natural stone arch cut open, and the white holes at 199-206, 293-303 are a cut rock pillar and cliff. No floor and no water basin: do not draw the loop.",
+   "applies_to": {
+    "box": [
+     185,
+     300,
+     193,
+     311
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "water-tiles",
+   "text": "The stepped, right-angled edge between shore and dark sea is the sea bed's mesh, not a shore. The shore is the pale, uneven rim of the rock inside it, which the wall lines follow.",
+   "applies_to": {
+    "box": [
+     175,
+     190,
+     340,
+     320
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shore-not-on-this-map",
+   "text": "This shore goes on in the picture without walkable floor of this map, as do the shores at 304-352, 224-256 and 185-207, 304-320. The wall lines stop there because this map's floor data stops. The game map draws the first of them as an outlined land mass, not as a light way.",
+   "applies_to": {
+    "box": [
+     256,
+     240,
+     288,
+     272
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "4aba38db70249fb9d992c300c4df4362d0e00bd1",
+    "frame.json": "18da909415eb6b09c1ef998eed1fd20717a6317a",
+    "walkable.geojson": "b40d1c01bcca4ffe615ce4cec1ebb0310c00566f"
+   },
+   "outputs": {
+    "trim.json": "1b1f6bf5d856520057341cce995b655d8c850582"
+   }
+  }
+ ]
+}

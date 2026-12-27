@@ -1,0 +1,158 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (atoll 0.991, under 0.987; all floor 0.990); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "fd1b8d13acc3c693bcf40048323065fe2b9a6cf4",
+    "frame.json": "e2bd836ca14d6fcfd96137f35d268f474f13bf78",
+    "walkable.geojson": "23bed6f43cbfb39d2cfa23f28d6aad746e703e63"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-trims",
+   "text": "Draw from the atoll trim: it shows the map from above. The under trim is the same map with six rocks, the scaffold and two plank bridges taken away. Use it only for what runs on below them, as at the scaffold and the bridges. The ground it shows where a rock stood is inside that rock and nobody walks there: the rock keeps its outline from the atoll trim.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "scaffold-way",
+   "text": "A broken wooden scaffold joins the rocks on both sides of the way. People walk through below it, from west to east. Keep this way open between the two rocks; the game map draws both rocks.",
+   "applies_to": {
+    "box": [
+     250,
+     273,
+     259,
+     286
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-tops",
+   "text": "The data counts the tops of these rocks as floor people reach. From the side they look like steep boulders, and it is not certain that anybody can climb them. The other boxes: [202, 260, 212, 270], [281, 268, 288, 275], [299, 256, 308, 266], [250, 322, 258, 329].",
+   "applies_to": {
+    "box": [
+     250,
+     270,
+     260,
+     287
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-caves",
+   "text": "The data gives this map the four caves west of the door at (176, 248), and players reach them. The game map of this map ends at about that door and does not draw them. The trims show them, because it is real floor that the game map leaves out. Whether they belong on this map is a question of the cut.",
+   "applies_to": {
+    "box": [
+     143,
+     225,
+     177,
+     261
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wreck",
+   "text": "The wreck is floor here, not a landmark at a quay: a plank leads onto it from the north, people walk over its decks, and it is the way on to map 55/2 at its south end. The game map draws it as part of the way. The trims remove its masts and sails, which have no floor under them but the deck.",
+   "applies_to": {
+    "box": [
+     238,
+     329,
+     259,
+     354
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wreck-cabin",
+   "text": "Under the stern deck the data has about 12 square map units of floor at 7 to 9 yalm, behind a closed door on the main deck. No trim shows it: the stern deck above is the floor people walk on.",
+   "applies_to": {
+    "box": [
+     238,
+     342,
+     249,
+     353
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "data-edges",
+   "text": "The straight edges of the shore and water in the south and east are where the data of this map was cut, not walls. The shore goes on there on maps 55/2 and 55/5.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trims remove the tree crowns on the cliffs and the rock over the caves. The game map draws no trees. I found no shape of the game map that the atoll trim removes.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "fd1b8d13acc3c693bcf40048323065fe2b9a6cf4",
+    "frame.json": "e2bd836ca14d6fcfd96137f35d268f474f13bf78",
+    "walkable.geojson": "23bed6f43cbfb39d2cfa23f28d6aad746e703e63"
+   },
+   "outputs": {
+    "trim.json": "070560b1f3378bb2ccecfec650643b8851ab77b1"
+   }
+  }
+ ]
+}

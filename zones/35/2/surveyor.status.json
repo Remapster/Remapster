@@ -1,0 +1,160 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (halls 0.992, galleries 1.000; all floor 0.986); marked not floor, in none of these shares: 138.4 m.u.² of reached floor: halls.ops[3] 104.8 (tops of walls, door arches and pillars: no floor people walk on is higher than 8 yalms); halls.ops[4] 16.7 (growths standing on the floor, one steps round them); halls.ops[5] 17.6 (crossed vault ribs 7 yalms over the octagon rooms, nobody gets up there); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "cce717f89007432c75611f272d1b4863476bb113",
+    "frame.json": "004549a51e89e4aa25335c90b4f4381a572b0e2c",
+    "walkable.geojson": "d72860aaa4d1ad9431526c12a6497480d4a1506f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-bridges",
+   "text": "Two footbridges run east-west at 6 yalms, over the octagon rooms whose floor is at 0 and leads north-south. The halls trim removes them (4 objects si_tua_crjo1) so that the octagons show whole; the galleries trim shows them. The doors _0zn and _0zo stand on this upper way (foot at 5.9), not on the floor below.",
+   "applies_to": {
+    "box": [
+     235,
+     282,
+     277,
+     294
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "split-halls",
+   "text": "Three halls (centres 224,288 / 256,288 / 288,288) have two storeys in one room: floor at 0 at the north and south doors, a middle landing at 3 and ledges at 6 at the west and east doors. The ledges hang over the lower floor in two strips per hall, about 1.2 by 3.5 map units (5 by 14 px), at the inner corners near the north and south doors. No trim shows these strips: ledge and hall are one object. The lower floor goes on under the ledge there.",
+   "applies_to": {
+    "box": [
+     216,
+     279,
+     297,
+     297
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gallery-rooms",
+   "text": "Six outer rooms (west and east at y 272 and 288, south at x 240 and 272) have a raised platform at 6 yalms on the inner side, its rim hanging over the room's floor at 0. The halls trim cuts the rim back to the wall under it; the galleries trim shows its true edge.",
+   "applies_to": {
+    "box": [
+     200,
+     264,
+     312,
+     328
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hexagon-ends",
+   "text": "Each of the five towers has two ways that end in a hexagon platform, 2.4 yalms up a ramp. The game draws no surface on part of it, so the picture has white gaps round the middle; walkable.floor-L0.png has the full shape, and the game map draws it whole. The wall lines traced inside the hexagons are wrong.",
+   "applies_to": {
+    "feature": "hexagon platforms at the ends of the towers"
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "open-shafts",
+   "text": "The middle of the central square room (256,272), of the matching room in each tower, and of the two long halls (256,231 and 256,311) is an open shaft or well: no floor there, the ground lies 16 yalms and more down. The walkable data has a small patch in the middle of the shaft at 256,272 where nothing is drawn; it is not joined to the ring by a way I could see.",
+   "applies_to": {
+    "box": [
+     249,
+     216,
+     263,
+     328
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "towers-are-street",
+   "text": "The brief warns of floor behind a door for the five outer towers. The game map draws them like the main building, with halls and corridors, so they are floor with walls, not rooms.",
+   "applies_to": {
+    "feature": "the five outer towers"
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-boxes",
+   "text": "Small squares standing off the walls in the towers, such as at 243,139 and 251,163, are wall fittings 7 yalms up (si_wallbox). Their short lines are no walls.",
+   "applies_to": {
+    "feature": "si_wallbox"
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "growths-removed",
+   "text": "The halls trim removes growths that stand in some ways and halls (_sinpla to _sinpla4). The game map does not draw them.",
+   "applies_to": {
+    "feature": "_sinpla"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "cce717f89007432c75611f272d1b4863476bb113",
+    "frame.json": "004549a51e89e4aa25335c90b4f4381a572b0e2c",
+    "walkable.geojson": "d72860aaa4d1ad9431526c12a6497480d4a1506f"
+   },
+   "outputs": {
+    "trim.json": "8432aa1951ace517afb59cc017902c716964d5f2"
+   }
+  }
+ ]
+}

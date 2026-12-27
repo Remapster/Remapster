@@ -1,0 +1,291 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "tunnel",
+   "why": "all caves and the tunnels between them; no floor lies over another",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": 4,
+     "box": [
+      140,
+      165,
+      265,
+      221
+     ],
+     "why": "ceiling (5 and more) over the north cave and the top of the northwest cave, floor about 0"
+    },
+    {
+     "op": "cut",
+     "h": 4,
+     "box": [
+      140,
+      221,
+      233,
+      265
+     ],
+     "why": "ceiling (5 and more) over the northwest cave and the middle cave, floor about 0"
+    },
+    {
+     "op": "cut",
+     "h": 4,
+     "box": [
+      247,
+      221,
+      265,
+      243
+     ],
+     "why": "ceiling (5 and more) over the south end of the north cave, floor about 0"
+    },
+    {
+     "op": "cut",
+     "h": 4,
+     "box": [
+      233,
+      243,
+      314,
+      265
+     ],
+     "why": "ceiling (5 and more) over the middle caves and the start of the way east, floor about 0"
+    },
+    {
+     "op": "cut",
+     "h": 4,
+     "box": [
+      280,
+      238,
+      314,
+      243
+     ],
+     "why": "ceiling (5 and more) over the northeast corner of the east middle cave, floor about 0"
+    },
+    {
+     "op": "cut",
+     "h": 4,
+     "box": [
+      187,
+      265,
+      200,
+      270
+     ],
+     "why": "ceiling (5 and more) over the south edge of the middle cave, floor about 0"
+    },
+    {
+     "op": "cut",
+     "h": 4,
+     "box": [
+      200,
+      265,
+      314,
+      314.5
+     ],
+     "why": "ceiling (5 and more) over the tunnels between the middle caves, floor about 0"
+    },
+    {
+     "op": "cut",
+     "h": 4,
+     "box": [
+      265,
+      165,
+      344,
+      217
+     ],
+     "why": "ceiling (5 and more) over the northeast cave, floor about 0"
+    },
+    {
+     "op": "cut",
+     "h": 4,
+     "box": [
+      291,
+      217,
+      344,
+      232
+     ],
+     "why": "ceiling (5 and more) over the south ends of the northeast cave, floor about 0"
+    },
+    {
+     "op": "cut",
+     "h": 14,
+     "box": [
+      140,
+      265,
+      177,
+      308
+     ],
+     "why": "cave ceiling (22 to 24) over the southwest cave, floor 9 to 10"
+    },
+    {
+     "op": "cut",
+     "h": 13,
+     "box": [
+      177,
+      274,
+      200,
+      295
+     ],
+     "why": "tunnel ceiling over the way to the southwest cave, floor 8 to 11"
+    },
+    {
+     "op": "cut",
+     "h": 7,
+     "box": [
+      187,
+      270,
+      200,
+      274
+     ],
+     "why": "ceiling over the lower part of that ramp, floor 2 to 5"
+    },
+    {
+     "op": "cut",
+     "h": 12.5,
+     "box": [
+      233,
+      226,
+      247,
+      238
+     ],
+     "why": "ceiling over the crest between the middle and the north cave, floor 6 to 10"
+    },
+    {
+     "op": "cut",
+     "h": 7,
+     "box": [
+      233,
+      221,
+      247,
+      226
+     ],
+     "why": "ceiling over the north ramp of that crest"
+    },
+    {
+     "op": "cut",
+     "h": 7,
+     "box": [
+      233,
+      238,
+      247,
+      243
+     ],
+     "why": "ceiling over the south ramp of that crest"
+    },
+    {
+     "op": "cut",
+     "h": 13,
+     "box": [
+      265,
+      217,
+      286,
+      238
+     ],
+     "why": "ceiling over the crest between the east middle and the northeast cave, floor 6 to 11"
+    },
+    {
+     "op": "cut",
+     "h": 7,
+     "box": [
+      286,
+      217,
+      291,
+      230
+     ],
+     "why": "ceiling over the east ramp of that crest"
+    },
+    {
+     "op": "cut",
+     "h": 7,
+     "box": [
+      266,
+      238,
+      280,
+      243
+     ],
+     "why": "ceiling over the south ramp of that crest"
+    },
+    {
+     "op": "cut",
+     "h": 6.2,
+     "box": [
+      236,
+      314.5,
+      243,
+      325
+     ],
+     "why": "ceiling over the foot of the way south, floor 2 to 4"
+    },
+    {
+     "op": "cut",
+     "h": 9.5,
+     "box": [
+      243,
+      314.5,
+      245.5,
+      325
+     ],
+     "why": "ceiling over the climb of the way south, floor 6"
+    },
+    {
+     "op": "cut",
+     "h": 13,
+     "box": [
+      245.5,
+      314.5,
+      260,
+      330
+     ],
+     "why": "ceiling over the way to map 212/1, floor 10"
+    },
+    {
+     "op": "cut",
+     "h": -6,
+     "box": [
+      314,
+      250,
+      322,
+      264
+     ],
+     "why": "a wall spike of the east cave"
+    },
+    {
+     "op": "cut",
+     "h": 1,
+     "box": [
+      314,
+      264,
+      322,
+      282
+     ],
+     "why": "ceiling over the ramp down to the east cave, floor -2 to -8"
+    },
+    {
+     "op": "cut",
+     "h": -6,
+     "box": [
+      322,
+      232,
+      382,
+      282
+     ],
+     "why": "ceiling (3 to 4) over the low east cave, floor -10"
+    },
+    {
+     "op": "cut",
+     "h": -6,
+     "box": [
+      344,
+      215,
+      382,
+      232
+     ],
+     "why": "ceiling over the north end of the low east cave, floor -10"
+    }
+   ]
+  }
+ ]
+}

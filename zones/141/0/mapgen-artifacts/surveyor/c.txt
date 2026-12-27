@@ -1,0 +1,37 @@
+trim: out/trim.json
+Floor no picture shows: 8 places of 20 m.u.² or more, 313.6 m.u.² in all. The cover may pass all the same: this is a report, it fails nothing
+5 that people walk on or that cross like a bridge (what the trim marks as not floor comes last). Is one a bridge, a way or a deck the game map draws? Keep it in a trim, or say in handoff.json why not:
+  at 1151,941 px (box [1137, 925, 1167, 956]): 44.7 m.u.², height 67.4 to 70.6, under it other floor at 61.6; nobody reaches it, but it crosses from ground to ground
+  at 1258,857 px (box [1242, 841, 1275, 874]): 44.4 m.u.², height 52.2 to 55.4, under it other floor at 46.5; nobody reaches it, but it crosses from ground to ground
+  at 1068,992 px (box [1053, 977, 1084, 1007]): 43.4 m.u.², height 67.4 to 70.6, under it other floor at 61.6; nobody reaches it, but it crosses from ground to ground
+  at 1252,992 px (box [1237, 977, 1267, 1007]): 43.2 m.u.², height 92.2 to 95.4, under it other floor at 86.4; nobody reaches it, but it crosses from ground to ground
+  at 964,1195 px (box [947, 1186, 981, 1204]): 20.8 m.u.², height 19.4 to 21.3, under it nothing; the data says players reach it
+3 that nobody reaches, 117.1 m.u.², which no share counts. Most are roofs, hilltops and ledges, but a cave, a terrace or a room is still part of the map. Look at each beside the game map; what it draws needs a trim that shows it:
+  at 1151,1043 px (box [1137, 1028, 1167, 1059]): 46.5 m.u.², height 67.4 to 70.6, under it other floor at 61.6; open to the sky untrimmed
+  at 1187,1197 px (box [1171, 1180, 1204, 1213]): 43.8 m.u.², height 51.4 to 54.6, under it other floor at 45.6; open to the sky untrimmed
+  at 1002,1208 px (box [981, 1194, 1024, 1218]): 26.8 m.u.², height 19.6 to 21.8, under it nothing; something is drawn over it (a cave, a room, or trees)
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+fort | 7436.7 | 0.0 | 0.9947 | 0.0053 | 0.0000 | 0.0000 | 2773.4
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 7436.7 m.u.² (bare 0.0 left out), visible in a layer 0.9947, in no trim's target 0.0000; by bake {'main': 0.9947}; unreached floor visible in a trim 0.8824
+
+fort: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:137 gel02_61_02 13.0 [240.1, 297.1, 245.2, 300.9] floor [19.4, 21.3] surface [35.5, 48.3]
+  0:103 gel02_60 7.9 [227.7, 291.1, 239.9, 299.9] floor [19.4, 22.2] surface [26.5, 35.9]
+  0:673 uge_rf10 5.5 [242.9, 215.6, 248.8, 218.1] floor [28.2, 49.9] surface [52.0, 52.0]
+  0:430 uge_rf02 3.0 [240.6, 215.8, 242.4, 217.6] floor [25.8, 27.7] surface [51.9, 52.0]
+  0:58 gel02_32 1.2 [324.1, 213.9, 329.6, 216.8] floor [44.1, 46.8] surface [47.0, 49.6]
+  0:685 _uge_rf01 1.1 [240.2, 215.2, 249.9, 216.7] floor [27.6, 52.3] surface [52.2, 57.3]
+  0:498 _uge_ie03 0.9 [310.9, 245.2, 315.9, 250.8] floor [86.4, 86.4] surface [89.5, 90.3]
+  0:682 _uge_rf01 0.9 [240.3, 216.8, 249.9, 218.3] floor [27.7, 52.1] surface [52.2, 57.3]
+  0:31 gel02_50 0.7 [323.4, 246.8, 326.4, 249.2] floor [84.1, 85.5] surface [86.6, 88.5]
+  0:428 uge_rf04 0.6 [241.4, 215.8, 241.7, 217.7] floor [25.8, 26.0] surface [57.0, 57.5]
+  0:55 gel02_34 0.5 [176.1, 246.8, 178.3, 249.2] floor [20.0, 20.5] surface [22.7, 24.0]
+  0:500 _uge_ie03b 0.4 [310.4, 245.6, 315.9, 250.8] floor [86.4, 86.4] surface [89.4, 90.3]
+  0:530 _uge_kp02 0.3 [262.2, 312.1, 262.6, 312.6] floor [44.1, 44.1] surface [54.0, 55.3]
+  0:620 _uge_kp02 0.3 [287.8, 312.1, 288.1, 312.6] floor [44.1, 44.1] surface [54.0, 55.3]
+  0:68 gel02_23 0.2 [274.1, 193.6, 286.4, 199.1] floor [27.5, 31.8] surface [33.4, 41.4]
+passed (each layer and all floor at least 0.98): True
+cover run 3 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 3` brings it back); this text is in scratch/cover-history/003/cover.txt: read or grep it there rather than run cover again

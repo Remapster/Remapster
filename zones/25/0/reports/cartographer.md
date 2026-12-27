@@ -1,5 +1,16 @@
 # Misareaux Coast, map 25/0
 
+## This run, round r0 (regeneration ticket, 2026-12-27)
+There was no feedback and there were no open findings. The drawing is unchanged.
+- The ticket is about the names of the waters and the sea going on to the edge of the map. Both are the decorator's. I looked at whether the coast allows it: it is one unbroken line from (586,396) round the beach to (1634,1853), so the sea can go on west and south of it.
+- The surveyor's new note sea-bed-under-cliffs: the coast already runs on the outer foot of the cliffs at all four places, so nothing moved. The rocks in the sky west of the coast were never drawn.
+- The handoff coast now says that both ends of the coast are open on purpose, and that the sea should fade there.
+- `svgq.py finish` still lists loose ends, four doors with no line and drops. The loose ends and doors are the ramps, tunnels, river and coast ends described below and in the handoffs. I did not go through its 791 drops one by one: the last run found them on the hills that are left out.
+
+Unsure: how the sea should end north of (586,396) and south-east of (1634,1853). The data has no shore there, and the game map draws no sea in the north. I drew no invented line.
+
+# The run of 2026-12-24
+
 ## Round r1
 - F004: the two banks of the river end farther apart and earlier, so that they taper.
 - F005: the south-east coast goes round the headland and on to where the data ends. In r0 I had cut it short there.

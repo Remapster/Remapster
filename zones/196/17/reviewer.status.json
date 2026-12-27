@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "3740e4f2c30ccda78c5da6542fbfe5137aedefd6",
+      "drawing.svg": "7891aa6257c5b9b0875d6bbce1db41dbf41e63ae",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "e7bbb46ac68635a65918392399b66b699411955d"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "H-9/a3",
+       "severity": "low",
+       "category": "design",
+       "title": "The climb of the south tunnel shows in no tone"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "11dc24f672940ead22af94a04fb54bb38cbe080e",
+      "frame.json": "62024457448db49fe43e5d95ba5f474ea1f60681",
+      "walkable.geojson": "ae38bbd2dfd40e43f54f1ac38b0590efea79a232"
+     },
+     "cartographer": {
+      "edges.geojson": "bd2ff931cc7f12dd518d297f91e233ccef885aad",
+      "features.geojson": "11dc24f672940ead22af94a04fb54bb38cbe080e",
+      "frame.json": "62024457448db49fe43e5d95ba5f474ea1f60681",
+      "trim.json": "7c6a85c955bb0602d5cad9bceadc0f2eb55a7fb8",
+      "walkable.geojson": "ae38bbd2dfd40e43f54f1ac38b0590efea79a232"
+     },
+     "decorator": {
+      "drawing.svg": "7891aa6257c5b9b0875d6bbce1db41dbf41e63ae",
+      "edges.geojson": "bd2ff931cc7f12dd518d297f91e233ccef885aad",
+      "features.geojson": "11dc24f672940ead22af94a04fb54bb38cbe080e",
+      "frame.json": "62024457448db49fe43e5d95ba5f474ea1f60681",
+      "trim.json": "7c6a85c955bb0602d5cad9bceadc0f2eb55a7fb8",
+      "walkable.geojson": "ae38bbd2dfd40e43f54f1ac38b0590efea79a232"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

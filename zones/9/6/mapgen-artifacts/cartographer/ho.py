@@ -1,35 +1,32 @@
 import json
-D=['decorator','reviewer']
-h=[
-("east-stairs-drawn",D,"The staircase of the east hall is drawn, though the game's map leaves it out: a floor-L1 piece (landing and upper flight) with its edges as walls, because it drops up to 12 yalm. The upper flight runs over the hall floor: people come in by the north door at (1120,965) and walk on south under the line at y 979. That line is the edge of the stairs overhead, no wall. The gap at (1130,1024) is the foot of the stairs. The top at (1132,972) leads to map 9/5.",[1092,964,1148,1048]),
-("open-pits",D,"The closed outlines without floor are open drops: north hall, west hall, the room at (1056,864) and the room at (864,1056). The outer line is the far wall, as on the game's map. Nobody walks there.",[836,836,1084,1084]),
-("floor-hole",D,"The small square is a real hole in the floor, where people drop down; no pillar.",[1050,1178,1062,1190]),
-("lift-circle",D,"The lift shaft is drawn as a circle of radius 57 from its wall ring; the data has no mesh for its floor. It is open only to the south room. The curve across that opening on the game's map is left out, because people walk through there.",[964,964,1084,1096]),
-("north-west-room-closed",D,"The brief lists a way to 9/7 at (960,864). In 3D the west wall of this room is unbroken on the room's side, and the game's map draws it closed too. So the wall is closed, and the strip of floor behind it is left out.",[956,848,970,880]),
-("stepped-passage-end",D,"The passage at the north-west runs on into map 9/5: its end is open on purpose and fades.",[890,848,928,880]),
-("glacier-bend",D,"Past the zone line the way to Beaucedine Glacier is drawn straight and fading, as on the game's map. In the data it turns south at x 1395.",[1356,1136,1424,1168]),
-("doorways-narrow",['reviewer'],"Doorways are drawn 10 px wide, as in the data. The game's map draws the whole alcove open.",[836,836,1212,1212]),
-]
-json.dump([dict(id=i,**{'for':f},text=t,applies_to={'box':b}) for i,f,t,b in h],open('out/handoff.json','w'),indent=1)
-open('out/notes.md','w').write("""# Pso'Xja 9/6, round 1
+h={e['id']:e for e in json.load(open('out/handoff.json'))}
+h['open-pits'].update(meant=True,text="The four open drops are marked as holes (W-11) and compose fills them: north hall, west hall, the room at (1056,864) and the room at (864,1056). In 3D each has a low parapet and, below, the laid floor of a room of another map of the zone. That people walk that floor is my reading of the picture; this folder has no walkable data of the other maps. If they do not, the mark is data-pit. The outer line is the far wall, as on the game map. Ways to other maps that the reach check names inside them are floor of those maps.")
+h['floor-hole']['text']="The small square is a real hole in the floor, where people drop down; no pillar. It is marked as a hole and gets no red arrow (W-11)."
+h['lift-circle'].update(meant=True,text="The circle is the shaft of lift @093, marked as a pit (W-12, which names this shaft), so compose fills it brown. At this level only a balcony stands in it, along the south wall, reached from the south room; its north edge is the parapet. The game map fills the whole circle. The ways to 9/0, 9/5 and 9/7 the reach check names inside it are the lift and floor of the other maps. No platform is drawn: no picture shows one at this level. The label \"Elevator\" (E-10) is the decorator's to place.")
+h['north-west-room-closed'].update(meant=True)
+h['north-west-room-closed']['text']="The brief lists a way to 9/7 at (960,864). Seen in 3D from both sides, an unbroken wall stands there: on the far side is a door frame with the wall behind it. The game map draws it closed too. So the wall is closed, and the strip of floor behind it is left out."
+h['stairs-seen']={"id":"stairs-seen","for":["decorator"],"applies_to":{"box":[851,890,1350,1165]},"text":"Steps for the decorator (F-08): the staircase of the east hall, lower flight about (1113..1130, 1016..1032) climbing west, then the upper flight north along the west wall (1094..1108, 979..1002) and east (1108..1132, 965..979). The brief also calls two passages stepped: the north-west one, about (851..877, 900..950), climbing north, and the way to Beaucedine Glacier, about x 1229 to 1350, climbing east. The floor there is plain."}
+h['tone-points']['text']+=" Tried again on 2026-12-27 without these points: the staircase then has the same colour as the hall, which is what F001 was about."
+json.dump(list(h.values()),open('out/handoff.json','w'),indent=1)
+r=open('out/report.md').read()
+new="""# Pso'Xja 9/6
 
-No notes and no findings this round.
+# Run of 2026-12-27, round 0 (style guide of today)
 
-## Drawn
-- All rooms, halls and passages, on the traced lines; 2 px double walls became one line, pillars and jogs left out.
-- The two stepped passages: walls closed along the floor edge.
-- The lift shaft as a full circle, open to the south room.
-- The open pits: outlined, without floor, as on the game's map.
-- The staircase of the east hall, which the game's map leaves out.
+No remarks and no findings. Changed for the ticket:
+- Holes (W-11): the open drops in the north hall, the west hall, the room at (1056,864) and the room at (864,1056) are marked as holes and are filled now. The small square hole at (1056,1184) had its mark already.
+- Pit (W-12): the open part of the lift shaft is one closed line with the pit mark. The balcony along its south wall stays floor.
+- The styles inside the drawing are those of today's tokens.
 
-## Moved or left out on purpose
-- The slight bulge of the walkway edge in the north and west halls is a straight line, as on the game's map.
-- `wall-tc7874` and `wall-t9813d`: edges of the partial floor data in the lift shaft, no walls.
-- `wall-td9c2c`: the bend of the glacier passage past the zone line.
-- The floor strip at (962,864), behind the closed west wall of the north-west room.
+Checked and left: straight built walls, doorways at their true width, the opening at the south end of the east hall (as wide as the walkable floor), the ends of the two ways that run on, the closed west wall of the north-west room, the tone points (F001).
 
-## Unsure
-- The line at y 979 in the east hall is the edge of the stairs overhead. It crosses the way in from the north door and may read as a wall.
-- The brief lists a way to 9/7 at (960,864); pictures and game map show a closed wall. A hidden way there is not ruled out.
-- `_i9x` at (883,1056) covers a 51 px stretch of floor and is no normal doorway; the floor there is drawn plain.
-""")
+Not mine: the label "Elevator", stairs and the exit's label are the decorator's.
+
+Unsure:
+- The four large drops have a parapet. I marked them as holes because laid floor of another map lies below; I could not check that people walk it, or that they can get over the parapet. Otherwise they are pits.
+- No lift platform is drawn, as no picture shows one at this level.
+
+The rounds below are from the run of 2026-12-22.
+"""
+r=r.replace("# Pso'Xja 9/6\n",new,1)
+open('out/report.md','w').write(r)

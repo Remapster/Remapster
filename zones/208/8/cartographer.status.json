@@ -1,0 +1,209 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "e7b24c308c8420817c175df409b1e02bd68e262d",
+    "features.geojson": "40980a4f351407b03096c2f27d56c1f776e85569",
+    "frame.json": "03c589d1a4bd49afb054a669d3121dec2f969a5f",
+    "trim.json": "310615605bca11ddd937b6655779d23df70882ce",
+    "walkable.geojson": "bb53e6404cb7876c41f4dff1e5982a73f5f3990a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "e7b24c308c8420817c175df409b1e02bd68e262d",
+    "features.geojson": "40980a4f351407b03096c2f27d56c1f776e85569",
+    "frame.json": "03c589d1a4bd49afb054a669d3121dec2f969a5f",
+    "trim.json": "310615605bca11ddd937b6655779d23df70882ce",
+    "walkable.geojson": "bb53e6404cb7876c41f4dff1e5982a73f5f3990a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pit-plain-floor",
+   "text": "The round shaft in the middle of the G-7 chamber (centre 906,886 px, radius about 19 px) is drawn as plain floor, because the trap floor _5sm closes it (R-07, and the surveyor's pit-trap-floor). The geometry without the lid shows an open shaft, with walked floor 15 yalm below. If the editors want it shown as a hole (W-11), its outline is the traced line wall-t8ad7f, with data-hole.",
+   "applies_to": {
+    "box": [
+     884,
+     864,
+     928,
+     908
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cave-under-chamber",
+   "text": "The dashed line in the G-7 chamber is the end of the cave way, 15 yalm below: people land there when they fall through the trap floor. The chamber's west wall crosses the cave way on purpose: there is no walk between the two.",
+   "applies_to": {
+    "box": [
+     844,
+     840,
+     956,
+     944
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cave-way-added",
+   "text": "The game map draws only the hall and its six chambers. The cave way and the E-5 chamber are drawn from the data (M-01).",
+   "applies_to": {
+    "box": [
+     360,
+     484,
+     852,
+     920
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-stub",
+   "text": "The tunnel past the exit z5sc is drawn for 56 px only, though the data runs on to 531,831 px. The exit label starts on top of the E-5 chamber and needs another place; there is free paper south of the exit, and inside the bend north of it.",
+   "applies_to": {
+    "box": [
+     424,
+     744,
+     536,
+     836
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rocks-left-out",
+   "text": "Four big rocks have a closed outline with no floor in it: (1012,894), (1164,887), (1036,1134) and (678,723) px. They are rock, no holes. The smaller or lower boulders, and the rocks against the walls, are left out, and the walls run on behind them. The drops the check still lists are such rocks, the shaft and the tunnel past the exit.",
+   "applies_to": {
+    "box": [
+     360,
+     484,
+     1216,
+     1208
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-end-rubble",
+   "text": "The hall's west end is closed by earth and boulders: natural floor and a natural wall there, no way on.",
+   "applies_to": {
+    "box": [
+     786,
+     1004,
+     822,
+     1044
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pit-rim",
+   "text": "The line round the G-7 bowl is its rim: the sides are steeper than 50 degrees nearly all the way round, so people drop in and cannot walk back up. A red arrow (E-09) would sit on the rim at the neck, about 906,927 px, pointing north. The cave way's dashed line passes under the rim on the west side on purpose. The bowl is cut off from the hall by this line and that is meant.",
+   "applies_to": {
+    "box": [
+     846,
+     844,
+     952,
+     930
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "e7b24c308c8420817c175df409b1e02bd68e262d",
+    "features.geojson": "40980a4f351407b03096c2f27d56c1f776e85569",
+    "frame.json": "03c589d1a4bd49afb054a669d3121dec2f969a5f",
+    "trim.json": "310615605bca11ddd937b6655779d23df70882ce",
+    "walkable.geojson": "bb53e6404cb7876c41f4dff1e5982a73f5f3990a"
+   },
+   "outputs": {
+    "drawing.svg": "fa7b0263645847e99e2fd9bb5339fb8009795a2a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "e7b24c308c8420817c175df409b1e02bd68e262d",
+    "features.geojson": "40980a4f351407b03096c2f27d56c1f776e85569",
+    "frame.json": "03c589d1a4bd49afb054a669d3121dec2f969a5f",
+    "trim.json": "310615605bca11ddd937b6655779d23df70882ce",
+    "walkable.geojson": "bb53e6404cb7876c41f4dff1e5982a73f5f3990a"
+   },
+   "outputs": {
+    "drawing.svg": "3aa4ac907e8b71d72c7c801f71a18d5dcfc0265b"
+   }
+  }
+ ]
+}

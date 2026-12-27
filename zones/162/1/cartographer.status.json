@@ -1,0 +1,172 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "cfc251a295461f7d65cef1fdbef6e76887170d0f",
+    "features.geojson": "76b90a6f97bdac111635a996564241d3da8100fa",
+    "frame.json": "8a56c1cbdb6a36449a16667cbb68115fabb82307",
+    "trim.json": "43a66d07149b463130530dc742d84dfd51434c9b",
+    "walkable.geojson": "929ed538991286610605e13524a4ffc755cc7170"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "cfc251a295461f7d65cef1fdbef6e76887170d0f",
+    "features.geojson": "76b90a6f97bdac111635a996564241d3da8100fa",
+    "frame.json": "8a56c1cbdb6a36449a16667cbb68115fabb82307",
+    "trim.json": "43a66d07149b463130530dc742d84dfd51434c9b",
+    "walkable.geojson": "929ed538991286610605e13524a4ffc755cc7170"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "gallery-no-edges",
+   "text": "The strip P1, the gallery of map 162/2 at 16 yalms on the hall's east wall, is on floor-L1 but has no edge lines, and the corridor walls below it stay solid. This departs from the brief on purpose: the strip is 3 px wide, and its edges would read as a wall across the way in from the Baileys. The game map does not draw it either.",
+   "applies_to": {
+    "box": [
+     1050,
+     1022,
+     1064,
+     1090
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-up-to-map-2",
+   "text": "The east legs of the two loops end 16 yalms up and go on into map 162/2, above the rooms. There is no way between that end and the room below, so the room's wall is a full line there (F001). The leg's floor and sides fade out about 4 px short of it: its last piece, y 803 to 831, is in context. Stair lines on this leg should stop at y 803, where the full floor ends, or they stand in the fade. A link or label to map 2 would make the way on clear.",
+   "applies_to": {
+    "box": [
+     1001,
+     801,
+     1015,
+     837
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-up-to-map-2-south",
+   "text": "The same as stairs-up-to-map-2, for the south loop: the last piece in context is y 1281 to 1309, and stair lines should stop at y 1309.",
+   "applies_to": {
+    "box": [
+     1001,
+     1275,
+     1015,
+     1311
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "climbs",
+   "text": "By the height map, both loops climb from 0 to 16 yalms: the west leg from 0 to 8, a level piece along the far end, the east leg from 8 to 16. The corridor to the Baileys goes down to the east: from 0 to about -4 between x 1216 and 1242, to about -12 going north between y 1050 and 998, and to -16 between x 1254 and 1280. The reviewer saw steps in the corridor in 3D (F002). The floor is plain in the drawing.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "zone-line",
+   "text": "The brief puts the zone line at (1192, 1056), halfway along the corridor, but the floor and the game map go on round two corners to (1280, 991), and the zone marker is near there. The map is open at that east end, and the way past the exit starts there. The exit label and arrow are anchored at the zone line and may need to move to the east end.",
+   "applies_to": {
+    "box": [
+     1180,
+     980,
+     1316,
+     1066
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "left-out",
+   "text": "Left out on purpose: the feet of the six pillars in the hall, the niches and cut corners of the rooms (3 px or less), the small piers at the hall's walls, and the small free-standing things in the rooms, up to about 3.4 yalms high. The game map shows none of them. The drops report lists some of these.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "cfc251a295461f7d65cef1fdbef6e76887170d0f",
+    "features.geojson": "76b90a6f97bdac111635a996564241d3da8100fa",
+    "frame.json": "8a56c1cbdb6a36449a16667cbb68115fabb82307",
+    "trim.json": "43a66d07149b463130530dc742d84dfd51434c9b",
+    "walkable.geojson": "929ed538991286610605e13524a4ffc755cc7170"
+   },
+   "outputs": {
+    "drawing.svg": "0ea30eb98b58479ec9afe9399250333ba5f532fb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "cfc251a295461f7d65cef1fdbef6e76887170d0f",
+    "features.geojson": "76b90a6f97bdac111635a996564241d3da8100fa",
+    "frame.json": "8a56c1cbdb6a36449a16667cbb68115fabb82307",
+    "trim.json": "43a66d07149b463130530dc742d84dfd51434c9b",
+    "walkable.geojson": "929ed538991286610605e13524a4ffc755cc7170"
+   },
+   "outputs": {
+    "drawing.svg": "c9f7f31153dc0f2974c5b6200e2879e1a65c3eb8"
+   }
+  }
+ ]
+}

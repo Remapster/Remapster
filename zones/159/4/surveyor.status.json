@@ -1,0 +1,166 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (temple 1.000; all floor 1.000); marked not floor, in none of these shares: 305.1 m.u.² of reached floor: temple.ops[1] 172.7 (tops of the wall mouldings, 3 to 6 yalm over the lower corridors (floor at 9): narrow ledges; the stairs beside them are still at 9 to 10 where the ledges end, so no step leads up); temple.ops[2] 103.1 (tops of the wall mouldings, lintels and shelves, 2 yalm and more over the south corridor and its four small rooms (floor at 17); the stairs at both ends go down from there, so no step leads up); temple.ops[3] 29.3 (tops of the wall mouldings, about 4 yalm over the north hall and its two ways in (floor at 25); the stairs go down from there, so no step leads up); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "1b0d2e29407c4abb528aa0d5ce69fe1c41a468a1",
+    "frame.json": "f05cec52c3df249dcd314a2b8ab96ed77e3bdc06",
+    "walkable.geojson": "9e7968328010ef5fb92f577a70f18e74ec4819bf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stair-walls",
+   "text": "The wall lines have gaps along the stairs: the preview gives no line beside any flight, nor round the four curved corners at the foot and head of them. The walls are there, straight up from the steps on both sides. Draw them along the edge of the floor, rounded at the corners. No tracing setting that was tried brought them.",
+   "applies_to": {
+    "box": [
+     203,
+     175,
+     309,
+     325
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "inner-room-west",
+   "text": "The square inside the west ring of corridors holds a small room with a short way in from the west, behind door _4f6. The game map draws only a plain square there. The room is floor in the data and shows in the trim. The white ring round it is solid wall.",
+   "applies_to": {
+    "box": [
+     201,
+     281,
+     215,
+     295
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "inner-room-east",
+   "text": "As inner-room-west, mirrored: a small room with its way in from the east, behind door _4f5. The game map draws a plain square.",
+   "applies_to": {
+    "box": [
+     297,
+     281,
+     311,
+     295
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "small-rooms-south",
+   "text": "Four small rooms south of the corridor, each behind its own door (_4fw, _4fv, _4fu, _4ft from west to east), with a porch before the door. The desks and shelves in them are furniture; the floor under them is flat at 17 yalm.",
+   "applies_to": {
+    "box": [
+     227,
+     323,
+     285,
+     333
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-ledges",
+   "text": "Level 1 of this map is mostly no floor: the narrow strips are the tops of wall mouldings, lintels and shelves, about 4 yalm over the corridors. They are marked as not floor. The cover says the data counts them as reached; the pictures and heights show no step up to them. The pieces of the brief on level 1 need no bar and no hidden walls.",
+   "applies_to": {
+    "box": [
+     195,
+     175,
+     317,
+     333
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-columns",
+   "text": "Six round columns stand in the north hall, floor to ceiling. The cut leaves only their feet, as thin rings in the pictures. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     244,
+     183,
+     268,
+     199
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ends-at-passages",
+   "text": "The short bays on the inner sides of the two rings, at about (224, 288) and (288, 288), are the passages to map 2. Their straight ends are where the data was cut, not walls.",
+   "applies_to": {
+    "box": [
+     219,
+     284,
+     293,
+     292
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "1b0d2e29407c4abb528aa0d5ce69fe1c41a468a1",
+    "frame.json": "f05cec52c3df249dcd314a2b8ab96ed77e3bdc06",
+    "walkable.geojson": "9e7968328010ef5fb92f577a70f18e74ec4819bf"
+   },
+   "outputs": {
+    "trim.json": "9d8e1fe5538f79fd121d4f6bfcf9b3169fb69ff5"
+   }
+  }
+ ]
+}

@@ -1,0 +1,215 @@
+{
+ "format": "remapster-findings/2",
+ "map": "63/7",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T15:20Z",
+   "reviewed": {
+    "decor.svg": "69863ee61fcb8c6a96256b584fcebfa2d47fda9b",
+    "drawing.svg": "1cde8b9fcf979de4f8f776bfa61b8264f4be5d3e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "f6069696affead50fd9fad4447c97fbe99fbf437"
+   },
+   "coverage": {
+    "G-5": "the way to 63/3 runs on past the cut, open, and fades out",
+    "G-6": "tunnel from the north and the top of the west chamber follow the texture; walls join, clean",
+    "H-6": "the bend and the fork south are open and as wide as in the data; clean",
+    "H-7": "the hall is open to all four ways, its low basin has no line as it is walked over; clean",
+    "F-7": "the way to 63/2 is open and fades out past the cut; its darker shade is the low end of the climb",
+    "G-7": "west chamber, ring and arm to 63/2 match the texture; the darker shade from a3 is the ramp going down from about 20 to 10 yalm, meant by H-02",
+    "G-8": "the tunnel is open at door _1rj: the doors tool counts its side walls, no line crosses; west end of the gorge is a closed pit",
+    "I-7": "the chamber's lava pool is a pit; the way round it is open on the east and south side, as in the texture",
+    "J-8": "east end of the gorge is one closed pit on the dark rock ring and the game map's outline; clean",
+    "H-8": "gorge ledges and the west bridge are open and lie on the walkable floor; pits filled up to their lines",
+    "I-8": "tunnel meets the north ledge, east bridge open; door _1rk is flagged for its side walls only, no line crosses the way",
+    "H-9": "dead-end chamber with its small nook is as in the data and on the game map; both tunnels to the gorge are open",
+    "I-9": "the loop and the tunnel to the gorge follow the texture; clean",
+    "F-8": "the bend down to 63/6 is open and joins the main tunnel; clean",
+    "F-9": "the way to 63/6 is open and fades out; darker shade is the low end of the ramp, as at 63/2",
+    "G-9": "fork to the dead-end chamber and the way south are open; the bump at c4 is in the texture and on the game map",
+    "G-10": "west side of the south hall follows the texture; walls join, clean",
+    "H-10": "hall and narrow way south are open and true; the floor's tone changes in a straight line at the cell's lower edge, see the finding in H-11",
+    "H-11": "pool is a pit with open floor round it, way to 63/8 is open; the floor's tone changes in a straight line at y 1344"
+   },
+   "summary": "The map follows the data and the game map: every tunnel, chamber, gorge ledge and rock bridge is drawn, and all four passages are open. One blemish is left for compose: a straight change of floor tone across level floor at the south end."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T15:34Z",
+   "reviewed": {
+    "decor.svg": "22f2a8a7f52fe90a521bfa51b338523c69165c32",
+    "drawing.svg": "ad97bd70890f53f1b48813b5f9e1e72761f4daba",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "9b51b72f080c138fa61b93edc239bf553623d024"
+   },
+   "coverage": {
+    "H-6": "unchanged, bend and fork are open; clean",
+    "H-7": "unchanged, hall and tunnel to the pool chamber are open; clean",
+    "I-7": "pool is now ochre up to its line, no pit fill left, and the way round it stays open",
+    "H-8": "unchanged; the gorge keeps its brown pit fill, ledges and west bridge open",
+    "I-8": "unchanged; east bridge open, door _1rk is flagged for its side walls only",
+    "H-9": "unchanged, dead-end chamber and both tunnels are fine",
+    "I-9": "unchanged, the loop is open; clean",
+    "J-8": "unchanged; east end of the gorge is one closed brown pit",
+    "G-10": "unchanged, walls join; clean",
+    "H-10": "unchanged; the tone line of F001 lies at the lower edge",
+    "H-11": "pool is now ochre up to its line, way round it open; the tone line of F001 at y 1344 is still there"
+   },
+   "summary": "Both lava pools now have the ochre fill up to their lines, and the gorge keeps its brown pits. Nothing else changed, and all ways are open. The straight change of floor tone at the south end is still there, for compose."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "H-11/b1",
+   "box": [
+    982,
+    1336,
+    1002,
+    1352
+   ],
+   "ids": [
+    "tone.L0.b0",
+    "tone.L1.b1",
+    "floor-1",
+    "floor-9"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Floor tone changes in a straight line across level floor",
+   "text": "At y 1344 the tunnel floor turns from plain (#eac883) to lighter (#edd095) along a straight line from wall to wall. The height map gives 50.05 yalm on both sides, at (992, 1343) and at (992, 1347), so there is no step or ramp. The line is where floor-1 (level 0) meets floor-9 (level 1): the tone follows the level pieces, tone.L0.b0 and tone.L1.b1, and not the height. Right is one even tone across the join (H-01), with any change of shade where the floor climbs. Also in: H-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Still there: at x 992 the floor is #eac883 at y 1342 and #edd095 at y 1346, on level floor."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F011",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Took data-pit off the two pool outlines. Their lines and the cut floor are unchanged, and the three gorge outlines keep data-pit. The pools stay empty until the decorator fills them (F003).",
+     "changed": [
+      "wall-t93e1e",
+      "wall-t3f3cf"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-t93e1e and wall-t3f3cf no longer carry data-pit and show no brown; their lines are as before. The three gorge outlines wall-tf8823, wall-tb024f and wall-tbfc89 keep it."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "I-7",
+   "box": [
+    986,
+    917,
+    1123,
+    1379
+   ],
+   "ids": [
+    "wall-t93e1e",
+    "wall-t3f3cf"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "Lava pools are filled brown like the deep gorge",
+   "text": "wall-t93e1e, wall-t3f3cf carry data-pit, so compose fills them in the dark brown of the gorge. On 63/2, 63/4 and 63/10 such a pool is ochre, so the same pool looks like two different things from map to map. These are the same lava pools as on the other maps of the zone: a hole in the cave floor with a flat lava surface about 3 yalms down. The zone needs one drawing for them (exits.html, 'Several maps of one zone'). The model is map 63/2 and the bend pools of 63/4: a closed wall line, the floor cut out inside it, and lava in ochre (rm-f-canopy). Take data-pit off these outlines only and leave the lines and the cut floor as they are. The gorge outlines keep data-pit: they are deep shafts, and all maps draw them brown alike.",
+   "status": "fixed"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F012",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Filled both pools with rm-f-canopy on the water layer, each up to its wall line. Nothing was added in the gorge.",
+     "changed": [
+      "lava.pool-north",
+      "lava.pool-south"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "lava.pool-north and lava.pool-south fill both pools with rm-f-canopy right up to the wall line, with no gap at zoom 12. Nothing was added in the gorge."
+    }
+   ],
+   "role": "decorator",
+   "cell": "I-7",
+   "box": [
+    986,
+    917,
+    1123,
+    1379
+   ],
+   "ids": [
+    "wall-t93e1e",
+    "wall-t3f3cf"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "Lava pools need the ochre lava fill",
+   "text": "Goes with the cartographer's finding on wall-t93e1e, wall-t3f3cf: once data-pit is off, the pools are empty. Fill each with rm-f-canopy on the water layer, up to its wall line, as on 63/4. Nothing goes into the gorge.",
+   "status": "fixed"
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "field",
+   "why": "the whole open field with its cliffs, and the ways through the rock and the gates at its exits",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_sal_w01_h",
+      "_sal_w02_h",
+      "_sal_w03_h",
+      "_sal_w04_h",
+      "_sal_w06_h",
+      "sal_w06_h",
+      "sal_w07_h",
+      "_win_w04l"
+     ],
+     "why": "trees and palms: their crowns hide the field and the tunnel to Windurst Waters [S]"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      272.4,
+      146,
+      279.3,
+      150.8
+     ],
+     "why": "the rock over the tunnel to Fort Karugo-Narugo [S]"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "win_gate01"
+     ],
+     "why": "the arch of the gate over the road to Fort Karugo-Narugo [S]; its two towers stay"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      206,
+      299,
+      214,
+      303
+     ],
+     "why": "the rock over the cave in the west cliff: its exit is gone here, but people can still walk in"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      317,
+      271.9,
+      321,
+      282
+     ],
+     "why": "the roof of the tunnel to Windurst Waters"
+    }
+   ]
+  }
+ ]
+}
