@@ -1,0 +1,94 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (desert 1.000, tunnels 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "9fa5d3fc4d3fa94b7b3d9307137e5de56c9200f5",
+    "frame.json": "7cbdfaeb03ccd20292be18fe08979353cc9f78f5",
+    "walkable.geojson": "aef9b78122f3c9c9bf267f175659193fcd91a140"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "desert-marked-unreached",
+   "text": "The data marks almost the whole open desert (1,920,405 square yalm) as floor no path reaches, and only the central ruin (15,900) as reached. This is a fault of the data, not of the map: people walk in the desert, and the game map draws it as its main floor. Cause as measured: the path from the ruin ends at the top of its ramp at px (1188, 940), where the ground falls about 1.6 to 2 yalm within 2 px to the sand, over the 1 yalm climb and with no drop allowed. Draw the desert as normal floor with full lines: do not put data-unreached on it.",
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cliff-lines-broken",
+   "text": "In the desert trim the natural cliffs have only short, broken wall lines, because the tracer follows the edge of reached floor and the desert is marked unreached (see desert-marked-unreached). Tracing settings do not help: waist 0.5 and gap 10 changed nothing, reach 6 added 47 px. Until the data is made again, take the cliffs from the desert texture and height pictures and the game map. Straight right-angled lines at the ends of the terrain are tile edges, not cliffs.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "two-trims",
+   "text": "desert is the map as seen from above, nothing removed: land, oases and the open ruin trenches. tunnels removes the land and shows the ruin ways, also where they run under the sand. A way that shows in tunnels but not in desert is a covered way. The trenches show in both.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-caves-closed",
+   "text": "In the tunnels trim the winding dark tubes are the caves past or at the exits, seen from outside with their roof on: their outline is right, their floor is not shown. They lie at px (1090, 527) to (1111, 596) toward Kuftal Tunnel, (1451, 588) to (1484, 655) toward Rabao, (1417, 913) to (1452, 980), (1644, 977) to (1696, 1044) toward Korroloka Tunnel, (1004, 1297) to (1076, 1344), (425, 1425) to (463, 1516), and at the ruins toward Quicksand Caves. The game map draws none of them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnels-leftovers",
+   "text": "Small dark specks, slivers and two thin straight lines in the tunnels trim, and the sand patch at the ramp, are leftover plants, rocks and land. Draw nothing for them.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "land-removed-in-tunnels",
+   "text": "The tunnels trim removes the desert land, Revelation Rock and the oases, all drawn by the game map, because they lie over the ruin ways. The desert trim shows them all.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "9fa5d3fc4d3fa94b7b3d9307137e5de56c9200f5",
+    "frame.json": "7cbdfaeb03ccd20292be18fe08979353cc9f78f5",
+    "walkable.geojson": "aef9b78122f3c9c9bf267f175659193fcd91a140"
+   },
+   "outputs": {
+    "trim.json": "b1e03c631aba6c367e7ea8b41370b8f7f5157404"
+   }
+  }
+ ]
+}
