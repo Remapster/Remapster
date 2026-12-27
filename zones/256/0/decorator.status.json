@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "c4182c43598d1765bc17c1e546d17592beec6933",
+    "edges.geojson": "95f92f4bea9b719e040c5f3285411554b4bbb90b",
+    "features.geojson": "ae2d7f2b2a40ebb109d8a86ccae9cd7f239e230d",
+    "frame.json": "3dcc859a79bd86d31b17ca2654d2997e38b2194d",
+    "trim.json": "3420b5469942b18e622b33eb2179bd3ed8d572f5",
+    "walkable.geojson": "5ba1a8a29605b463f1cd5b56921883bbc08863ea"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "exit-rala-south-no-arrow",
+   "text": "The exit to Rala Waterways has a leader with a dot in place of an arrow. The covered way ends right beside the square, so an arrow from its end would lie on the square's floor. The land beside it is too narrow for the name, so the name stands on the water.",
+   "applies_to": {
+    "box": [
+     1170,
+     1470,
+     1600,
+     1530
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "leaders-as-printed",
+   "text": "The leaders of Western Auction House and Inventors' Coalition cross more lines than N-11 allows: the first the city wall and the coast, the second the street. The game map draws both this way, and neither name fits on the land by its building.",
+   "applies_to": {
+    "box": [
+     140,
+     1240,
+     1790,
+     1440
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lighthouse-on-quay-wall",
+   "text": "The base of the lighthouse overlaps the quay wall, as on the game map. decor-check names it; it is meant.",
+   "applies_to": {
+    "box": [
+     1300,
+     438,
+     1328,
+     466
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "residence-past-exit",
+   "text": "The gold residence runs about 40 px past the residential exit, as the game map fills it (R-06). No way is drawn there; the arrow starts at its end.",
+   "applies_to": {
+    "box": [
+     896,
+     1448,
+     1006,
+     1535
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "plaza-steps-front",
+   "text": "The textures show a shop front with low steps on the north-east side of the lane, and the game map draws it, but the floorplan has a plain wall there. I drew its outline as a decoration.",
+   "applies_to": {
+    "box": [
+     1128,
+     1158,
+     1172,
+     1202
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "c4182c43598d1765bc17c1e546d17592beec6933",
+    "edges.geojson": "95f92f4bea9b719e040c5f3285411554b4bbb90b",
+    "features.geojson": "ae2d7f2b2a40ebb109d8a86ccae9cd7f239e230d",
+    "frame.json": "3dcc859a79bd86d31b17ca2654d2997e38b2194d",
+    "trim.json": "3420b5469942b18e622b33eb2179bd3ed8d572f5",
+    "walkable.geojson": "5ba1a8a29605b463f1cd5b56921883bbc08863ea"
+   },
+   "outputs": {
+    "decor.svg": "1d9b9a49ce4845f9725d607ce50885fe8ad7bc8f",
+    "labels.json": "f9e162d762916f067e92738e684a83cac7f1800a"
+   }
+  }
+ ]
+}
