@@ -1,0 +1,146 @@
+{
+ "format": "remapster-findings/2",
+ "map": "62/3",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T09:47Z",
+   "reviewed": {
+    "decor.svg": "f4b12d8e6e5c59579c77d3c1fc26328dabb7ba43",
+    "drawing.svg": "d8ec1666d4e03a1fbeeaea7d2e85b2a0a242613c",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "0430db126401202699fcc767019ddae1fe36fff8"
+   },
+   "coverage": {
+    "J-4": "north wall of the round chamber fits the data; its lava pool is left out as on the game map",
+    "K-4": "door frames wall-10 and wall-11 leave the door open, tunnel walls fit",
+    "J-5": "blind tunnel ends closed as in the data and does not touch the way south of it",
+    "K-5": "tunnel fits data and game map; the tone step across it at c2 is ragged, see the finding",
+    "H-6": "tunnel bend fits data and game map",
+    "I-6": "round chamber and both tunnels open; the lava pool is left out as on the game map",
+    "H-7": "west wall of the tunnel is clean and joins at wall-5 and wall-6",
+    "I-7": "fork of the tunnels open on all sides, inner walls closed",
+    "J-6": "hall and its three ways fit data and game map; the pools' banks have no line, see the finding",
+    "K-6": "only the hall's east wall and the way north, both clean",
+    "J-7": "round chamber and tunnels open, walls join",
+    "F-7": "north wall of the wide bend is clean and joins",
+    "G-7": "tunnel's north wall runs on without a gap",
+    "F-8": "wide bend and tunnel as in data and game map",
+    "G-8": "tunnel's south wall is whole, the small point at c1 is the data's",
+    "I-8": "round chamber and the three tunnels open, walls meet",
+    "J-8": "only the tunnel's outer corner, clean",
+    "E-8": "tunnel's west wall clean",
+    "F-9": "only the hall's east wall at the cell's edge, clean",
+    "E-9": "west hall fits data and game map, both ways open; two pools with sheer banks have no line, see the finding in J-6",
+    "H-8": "centre hall and its ways fit data and game map; the pools' banks have no line, see the finding in J-6",
+    "H-9": "hall's south end and the tunnel below it stay apart as in the data; twin pools at the game map's place, with a thin pale strip between fill and cave wall",
+    "I-9": "round chamber open on both sides, walls join",
+    "E-10": "way south and the round chamber's west side clean",
+    "F-10": "tunnel to the lava hall open, lake filled right up to its walls, wall-8 meets the tunnel wall",
+    "G-9": "no floor here in data or game map, rightly empty",
+    "G-10": "east arm of the lake filled to its walls, wall-9 meets wall-1 at the tunnel",
+    "H-10": "rock bridge between the twin pools is open, chamber's south end joins the tunnel",
+    "F-11": "west half of the lake filled to its walls, path's west edge as in the data; pillars left out as on the game map",
+    "G-11": "east half of the lake and the path's bends fit data and game map",
+    "F-12": "round chamber drawn whole and closed as in the data, wall-12 leaves the door open",
+    "G-12": "tunnel's east wall and wall-13 clean, the door is open"
+   },
+   "summary": "The map follows the data and the game map closely: every tunnel, hall and chamber is there, all ways and both doors are open, walls join, and the lava lake stands gold on both sides of its path. Only blemishes are left: sheer banks of the small lava pools without a line, a ragged tone step in the north tunnel, and a thin pale strip beside the twin pools."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "J-6/c2",
+   "box": [
+    1258,
+    714,
+    1336,
+    780
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Sheer banks of the lava pools have no ledge line",
+   "text": "The three lava pools of this hall lie in sheer banks: along y = 723 the ground falls from -31.0 to -33.9 within 1 px at x = 1259, and rises as steeply at x = 1279. That is about 3 yalms, over the climb of 1 yalm, and W-05 asks for a ledge line at such a drop. The map shows plain floor. Right would be one simple ledge line round each larger pool, on the floor as it is, with no gold (the game map draws no lava here, S-01) and with the rock stumps left out. The traced lines wall-t3cb6a, wall-t00cb0, wall-td598f and wall-t1108b show the place, but are not closed. Against it speaks that the game map draws none of these pools; if you leave them out for that, say so in the reply. Also in: H-8, H-9, E-9 (the same ring pools), and the small pools of the round chambers in J-4, I-6, J-7, I-8, I-9, E-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "K-5/c2",
+   "box": [
+    1399,
+    626,
+    1424,
+    640
+   ],
+   "ids": [
+    "tone.L0.b0"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Ragged edge of the tone step in the north tunnel",
+   "text": "Where the tunnel climbs, the lighter tone ends in a stepped edge: it jumps from y = 633 to y = 628 at x = 1407, and a separate light scrap lies at 1418-1423, 630-637, over a bump at the wall. The ground is one even slope here. Right would be one plain edge across the tunnel from wall to wall and no scrap (H-02, H-04).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "decorator",
+   "cell": "H-9/a4",
+   "box": [
+    963,
+    1203,
+    970,
+    1228
+   ],
+   "ids": [
+    "lava.pool-west",
+    "lava.pool-east"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Twin pools' gold stops just short of the cave wall",
+   "text": "Between the gold and the cave wall a pale strip of floor about 1 px wide shows, on the west pool at 964-968, 1205-1220 and on the east pool at 1017-1020, 1215-1226. The fills end beside the wall line, not on it. Right would be to run the wall side of both fills along the points of wall-tb80fe (west) and wall-td5077 (east), as the lake's fills do. Also in: H-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
