@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -84,7 +84,38 @@
    "at": "2026-12-27",
    "why": "zone review r0",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "cee8a9500ebf5e8763361275ff755dae4133196c",
+      "drawing.svg": "787383856471cfd5697dd9b76af6a855ea340716",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "406ce1608fd0bdd502b3e55717c018cb8cdcfb92"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "E-11/d1",
+       "severity": "low",
+       "category": "design",
+       "title": "The south ledge's floor stops with a hard edge at the cut"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "J-5/b4",
+       "severity": "low",
+       "category": "design",
+       "title": "Dark dots where pale lines meet"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -99,7 +130,35 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "28f51d95f664a10c3c1cb98fa1b55ac4605601ae",
+      "frame.json": "89847301d352381105d96504c9b7ba68a5220287",
+      "walkable.geojson": "5d2008d8e5519d3c524b6e247ae7d5462179cf91"
+     },
+     "cartographer": {
+      "edges.geojson": "bc78f12435965ba6637dbb8c50b18835dd4f4f2b",
+      "features.geojson": "28f51d95f664a10c3c1cb98fa1b55ac4605601ae",
+      "frame.json": "89847301d352381105d96504c9b7ba68a5220287",
+      "trim.json": "2c1494412ecfdbf28212e4af651c13374d9c89fc",
+      "walkable.geojson": "5d2008d8e5519d3c524b6e247ae7d5462179cf91"
+     },
+     "decorator": {
+      "drawing.svg": "787383856471cfd5697dd9b76af6a855ea340716",
+      "edges.geojson": "bc78f12435965ba6637dbb8c50b18835dd4f4f2b",
+      "features.geojson": "28f51d95f664a10c3c1cb98fa1b55ac4605601ae",
+      "frame.json": "89847301d352381105d96504c9b7ba68a5220287",
+      "trim.json": "2c1494412ecfdbf28212e4af651c13374d9c89fc",
+      "walkable.geojson": "5d2008d8e5519d3c524b6e247ae7d5462179cf91"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -122,6 +181,16 @@
    "by": "zone-reviewer",
    "at": "2026-12-27",
    "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
