@@ -1,0 +1,92 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "12efffb0f182d3e1dea9428a30035d179353034f",
+    "edges.geojson": "6ab9dd53a0ed4a4a0730a4d4d691064a3df4972d",
+    "features.geojson": "348ba790a433f6ef73e90c65c94d2c455b4a73c5",
+    "frame.json": "06db138e1e3ffb6592bad73cafd85b70408464ad",
+    "trim.json": "c31c2dc4233c08a127209f60c2260bad445d2c88",
+    "walkable.geojson": "eb778a3e5c919c1321791d33497e74641319230d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-decor",
+   "text": "decor.svg and labels.json are empty on purpose. The game map prints no name but the title, which mapgen adds, and draws no landmark. The map has no exits, no water and no rooms, and a passage gets no label (E-04). The two shapes in the south-east chamber and the chasm are the cartographer's pits; compose fills them (W-12).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramp-no-stairs",
+   "text": "The long ramp over the chasm is bare sloping rock in the texture and in 3D, with no lines across the climb, so it has no stair lines (F-08).",
+   "applies_to": {
+    "box": [
+     1044,
+     940,
+     1088,
+     1070
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "small-pools-plain",
+   "text": "The lava pools in the middle of the five small chambers are left as plain floor: people walk over them and the game map shows nothing there. If the editors want them seen, a thin rm-s-decoration outline in each would do.",
+   "applies_to": {
+    "box": [
+     640,
+     704,
+     1272,
+     1268
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "12efffb0f182d3e1dea9428a30035d179353034f",
+    "edges.geojson": "6ab9dd53a0ed4a4a0730a4d4d691064a3df4972d",
+    "features.geojson": "348ba790a433f6ef73e90c65c94d2c455b4a73c5",
+    "frame.json": "06db138e1e3ffb6592bad73cafd85b70408464ad",
+    "trim.json": "c31c2dc4233c08a127209f60c2260bad445d2c88",
+    "walkable.geojson": "eb778a3e5c919c1321791d33497e74641319230d"
+   },
+   "outputs": {
+    "decor.svg": "1bc509882c874e8da6ed9617dc5af3a467c80f89",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
