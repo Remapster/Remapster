@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "192/4",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -24,5 +24,41 @@
    "summary": "The map matches the game map and adds the way down to Toraimarai Canal, the four pillars and the teleporter platform, all of which the data has. Walls join, every doorway is open, and both ways south and the exit are open and fade out. No faults found."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "I-7",
+   "box": [
+    1136,
+    876,
+    1296,
+    916
+   ],
+   "ids": [
+    "place.rose-tower"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "\"Rose Tower\" names one hall here, but it is the name of two whole maps",
+   "text": "The game map prints ~Rose Tower~ under the title, as the name of the whole map, and it prints the same name on 192/3. The label place.rose-tower stands beside the hall of 192/4 as if only that hall were the Rose Tower. A player who comes from 192/3, which is the same tower and has no such label, reads it as a new place. The other maps leave out the name under their title as well: ~Lily Tower~ on 192/1, ~Beetle's Burrow~ on 192/2. Right is the same on all four (Z-01), and the title is mapgen's (N-12): take the label place.rose-tower out of labels.json on 192/4. The exit label Toraimarai Canal stays as it is.",
+   "status": "open"
+  }
+ ]
 }
