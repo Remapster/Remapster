@@ -1,0 +1,43 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "floors",
+   "why": "the whole map: its five parts all lie on one level",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the two scenery storeys about 20 and 40 yalms over the floor, and the tops of the walls; nobody walks there"
+    },
+    {
+     "op": "drop",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "h": [
+      -60,
+      -5
+     ],
+     "why": "the two scenery storeys about 20 and 40 yalms under the floor and the tops of what stands on them; nobody walks there and they blur its edges"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "_ut_to*"
+     ],
+     "why": "the Spire of Dem, which the game map draws; it stands past the exit and hides no walkable floor"
+    }
+   ]
+  }
+ ]
+}
