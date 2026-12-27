@@ -1,25 +1,25 @@
-# Pso'Xja 9/5, round 1
+# Pso'Xja 9/5, run of 2026-12-27, round r0
 
-No notes or findings to answer. All rooms, corridors and galleries of the game's map are drawn, from the traced lines.
+No remarks and no open findings. The ticket asks for the style guide of today; the places and shapes of the walls are kept.
 
-Changed or left out on purpose
-- The hall behind gate _i9g is drawn as ordinary floor, not in `interiors`: the game's map draws it that way.
-- Lift hall: the round wall is drawn by hand. Only the landing, bridge, ring and lift are floor; the game's map fills the whole circle.
-- The three pits have a far wall and a parapet line, and no floor.
-- Added to what the game's map has: the narrow doorways, the curved balconies, the drop hole, and the two stair stands.
-- Left out: half pillars, and the traced line across the west end of the north corridor and those at the foot and head of its stair.
-- Thin walls at doors and parapets are one line each.
+Changed
+- Holes (W-11): the three open areas beside the galleries and the small drop hole are closed lines with `data-hole`. In 3D walked floor of 9/6 lies under the three areas. The drop hole's floor is taken out.
+- Pit (W-12): the shaft round the lift is one closed line with `data-pit`. Landing, bridge, ring and platform stay floor.
+- Rooms (R-01, R-03): the north-east, east and south-east rooms are room outlines, open at their doors.
+- The lines of the stand and stair in the north-east room are gone, as ledges are drawn outside rooms only (W-05).
+- Head of the stairs from 9/6 on the east gallery (F002, F004): still open. Its floor is now this map's floor and reaches the west wall, where the landing is. Before, it was faint and ended in the open.
+- North corridor: the way past the edge is 32 px long (E-02).
+- Round lines are smooth curves; before, compose drew them with corners.
+- The style block of the drawing has the values of today.
 
-Reports
-- `reach` names a way at (1068, 1095), height 16: a wall top over the south pit, not a way.
-- `doors` names _i9y: a 0.2 yalm object on the north-west stand, not a door in a wall.
+Left as it was
+- The stand in the north-west room keeps its lines: that room is a hall without a door.
+- `reach` names a wall top at (1068, 1095) and `doors` a small object, _i9y: neither is a way or a door. `drops` names the stand in the north-east room.
+
+For the others
+- The decorator: stairs in the north corridor and at the gallery, and the lift's label (E-10).
 
 Unsure
-- Whether the shaft of the lift hall should be filled as on the game's map.
-- Whether the two stair stands are worth their lines at this scale.
-
-# Round 2
-
-- F002: the head of the stairs from 9/6 is open on the east gallery, with a piece of their floor in `context`. Round 1 took this way for a seam; that was wrong, and the handoff is corrected.
-- F001: the round hall's lines are two paths with clean corners. Four line ids went into them.
-- Looked at the south and west pits in 3D for a stair like the east one: there is none.
+- Hole or pit for the three areas beside the galleries: a low parapet, about 0.5 yalm, runs along them. The data lets people step over it; nobody has tried it in the game.
+- Whether the three rooms should be rooms: they have doors, but the game map draws them open to the galleries.
+- The strip of the gallery stairs needs its treads to read as a way down.
