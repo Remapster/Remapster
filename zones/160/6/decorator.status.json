@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "2b6db4dec0c5b51f7ac59d10f10f217daa2db28d",
+    "edges.geojson": "813728fdf0e05a2f94972305d60e2b97c2d2920e",
+    "features.geojson": "d735801510d9503400319dd0136fedd315a445ed",
+    "frame.json": "32fb54387845f96be423d2c63c2ed9c8d0d5c201",
+    "trim.json": "406539ffd157d1a106e5b1e903090a56fea98290",
+    "walkable.geojson": "96b07b71095cf3121383e38e28183ec41f3fa678"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "exit-arrow-north",
+   "text": "The arrow and name of Cloister of Tides stand at the north end of the drawn way, not east of it as generated: the tunnel turns north there. To start the arrow at the end of the way, the label's anchor is moved from the exit (1152, 960) to (1209, 960). The exit itself has not moved.",
+   "applies_to": {
+    "box": [
+     1060,
+     740,
+     1360,
+     980
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-water-drawn",
+   "text": "No water is drawn on purpose. The data flags the dark bed in the north-east and six hollows as water, but the game map shows plain ground there (S-01), the texture shows pebbles, and the way to the exit runs along the bed.",
+   "applies_to": {
+    "box": [
+     928,
+     866,
+     1236,
+     1120
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-stairs-south",
+   "text": "The south tunnel climbs about 9 yalm to the passage. It is a smooth ramp with no treads in the texture, so it has no stair lines (F-08).",
+   "applies_to": {
+    "box": [
+     812,
+     1196,
+     900,
+     1280
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "boulder-left-out",
+   "text": "The rock mound at about (978, 1085), some 2 to 3 yalm high, is left out: the data has walkable floor over it, and the game map does not draw it.",
+   "applies_to": {
+    "box": [
+     960,
+     1068,
+     998,
+     1102
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "2b6db4dec0c5b51f7ac59d10f10f217daa2db28d",
+    "edges.geojson": "813728fdf0e05a2f94972305d60e2b97c2d2920e",
+    "features.geojson": "d735801510d9503400319dd0136fedd315a445ed",
+    "frame.json": "32fb54387845f96be423d2c63c2ed9c8d0d5c201",
+    "trim.json": "406539ffd157d1a106e5b1e903090a56fea98290",
+    "walkable.geojson": "96b07b71095cf3121383e38e28183ec41f3fa678"
+   },
+   "outputs": {
+    "decor.svg": "efd3023e9bff4b00f7b975533232d5a5dd53d1d0",
+    "labels.json": "674fd0811528823921a3f2c3e0c56006ccd55385"
+   }
+  }
+ ]
+}

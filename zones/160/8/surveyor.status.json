@@ -1,0 +1,164 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (caves 0.992; all floor 0.992); marked not floor, in none of these shares: 161.2 m.u.² of reached floor: caves.ops[1] 129.4 (round room: top of the ring-shaped rock beam on eight pillars, 7 yalm up with no way to it, the wall posts and the top of the lantern pillar); caves.ops[2] 31.8 (crossing: the hanging cloth canopy and the top of the lantern pillar under it); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "1543e7a558d741c1d3155cbe0a68ae34028a7696",
+    "frame.json": "8c99ec1f7cece3937f267b685a482f2a97683bbd",
+    "walkable.geojson": "b8cd063ffafe8f80faa204a35e3661287b0467ed"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-floor",
+   "text": "The map has one floor. The level 1 pieces of brief.md (P16, P74, P82, P13, P60, P44, P17, P85) are no floor and no bridges, though the brief says they cross the floor: draw no floor-L1 and no dashed walls for them. What they are: see rock-beam, canopy and lantern-pillars.",
+   "applies_to": {
+    "box": [
+     213,
+     193,
+     299,
+     293
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-beam",
+   "text": "Round room: a ring-shaped rock beam lay about 7 yalm over the floor on eight rock pillars, with floor inside the ring, under it and behind it up to the outer wall. I found no stair or ramp to its top and the game map does not draw it, so the trim removes it. The eight white holes are the pillars, each about 10 px wide: solid rock people walk round.",
+   "applies_to": {
+    "box": [
+     225,
+     193,
+     255,
+     223
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "round-room-lines",
+   "text": "The traced lines inside the round room that join one pillar to the next, or stand between them, are false: they follow the beam. The floor is open between the pillars. Only the outlines of the pillars are real, and not every pillar has one. The spikes on the outer wall are leaning wooden posts, not rock.",
+   "applies_to": {
+    "box": [
+     225,
+     193,
+     255,
+     223
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "missing-west-wall",
+   "text": "The west wall of the way north has no traced line, from the corner of the crossing to about (997, 904) px. It is a real wall, drawn on the game map too. It runs about, in px: (972, 1007), (986, 1008), (992, 994), (1007, 982), (1006, 950), (1003, 925), (997, 904). Read from the trimmed picture: check it against the texture. Ten tracing settings tried did not bring it.",
+   "applies_to": {
+    "box": [
+     242,
+     225,
+     254,
+     253
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "canopy",
+   "text": "Crossing: a cross of patterned cloth hangs from the roof, 4 to 8 yalm over the floor. The trim removes it. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     251.8,
+     251.8,
+     260.4,
+     260.4
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lantern-pillars",
+   "text": "Two stone pillars with small lanterns stand on the floor: one in the middle of the round room at about (959, 830) px, 10 px wide, with logs and candles round its foot, and a thin one in the middle of the crossing at about (1024, 1024) px, 4 px wide. The cut takes their upper parts, so they show only as small marks. The game map draws neither. The one door of brief.md, _4gb, sits at the pillar of the round room, 0.4 yalm wide: it is no doorway, so no wall opens for it.",
+   "applies_to": {
+    "box": [
+     236,
+     203,
+     258,
+     258
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passage-south-east",
+   "text": "The straight edge at x 1088 px, y about 1126 to 1170, is where the data was cut at the passage to map 160/7. It is open, no wall. The floor climbs from about -26 at the crossing to about -14 to -17 yalm there.",
+   "applies_to": {
+    "box": [
+     252,
+     270,
+     272,
+     293
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "1543e7a558d741c1d3155cbe0a68ae34028a7696",
+    "frame.json": "8c99ec1f7cece3937f267b685a482f2a97683bbd",
+    "walkable.geojson": "b8cd063ffafe8f80faa204a35e3661287b0467ed"
+   },
+   "outputs": {
+    "trim.json": "a343a336d1348baffba2283ebcc60a3dac7b3cfc"
+   }
+  }
+ ]
+}

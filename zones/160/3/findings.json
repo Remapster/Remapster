@@ -1,0 +1,230 @@
+{
+ "format": "remapster-findings/2",
+ "map": "160/3",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T12:57Z",
+   "reviewed": {
+    "decor.svg": "02175afb1e7ae4085bc95d3fee7572266263d605",
+    "drawing.svg": "3e9df5fef47feda42fdf8cbf88cedaab729f2b23",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "9d454189758fba287c9f2968faa94385e71ac5a8"
+   },
+   "coverage": {
+    "F-7": "only paper and the faded end of the way past the grate; nothing missing",
+    "G-7": "north way to 160/2 open and fading, the grate's neck open at its true width; the lantern _4ga (0.4 yalm) rightly has no line",
+    "F-8": "only paper, right: the data has no floor here",
+    "G-8": "south side of the grate and the corridor's walls join and follow the floor; the lantern _4g9 rightly has no line",
+    "H-7": "north wall of the chamber and corridor runs unbroken along the edge of the floor",
+    "I-7": "north wall runs on round the corner to the south, no gap",
+    "H-8": "way to 160/1 open and fading, clear of the corridor wall north of it; ramp without stairs is right, the texture has no steps",
+    "I-8": "rock between the ways closed all round, corridor open to the crossing",
+    "E-8": "way to 160/4 open and fading, walls on the floor edge; the arrow starts on the upper corridor",
+    "E-9": "the ledge joins both walls, the arrow crosses it and its head lies in the hall, clear of the wall",
+    "F-9": "hall walls closed; the outline fits the three pillars that stand together; the single ones at (788, 1152) and (819, 1138) are under 9 square yalms, rightly without a line (W-08)",
+    "J-8": "east way to 160/1 open and fading, walls join; the 1.2 yalm rise at (1317, 1087) is the foot of the rock wall, no ledge needed",
+    "I-9": "the crossing and the corridor south are open, both walls unbroken",
+    "J-9": "south wall of the east tunnel runs clean, below it only paper",
+    "G-9": "the ledge joins both walls on a real rock face of 6 to 7 yalm; the arrow points down into the hall with room round its head",
+    "F-10": "only paper, right",
+    "G-10": "south wall of the low way passes through the corner, no gap",
+    "H-9": "north wall of the low way unbroken, clear of the tunnel above it",
+    "H-10": "south wall follows the rock and meets the next wall at (1074, 1249) without a gap",
+    "I-10": "south-east bend closed; the slope falls evenly, 27 to 37 yalm below zero, so a ramp without lines is right"
+   },
+   "summary": "A small, clean cave map: the walls are closed, all five ways to the other maps are open and fade out, and every part can be reached. The two ledges into the low hall stand on real rock faces, each with its one-way arrow. No findings."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T13:18Z",
+   "reviewed": {
+    "decor.svg": "23b3f9ccfe2f7f67780290155c697224cd08a30e",
+    "drawing.svg": "46f3566d2d1b1d5d4375d96568f897a21d12d5e7",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "9fb15b4e611faf29b03d5f64392f2e79a509975d"
+   },
+   "coverage": {
+    "F-7": "unchanged: only paper, right",
+    "E-8": "unchanged: way to 160/4 open and fading, the arrow starts on the upper corridor",
+    "F-8": "unchanged: only paper, the data has no floor here",
+    "G-7": "lantern-1 stands at the measured spot (906, 949), clear of the wall and of the way through the grate",
+    "G-8": "lantern-2 at (906, 971) mirrors lantern-1, the way to the grate stays open between them",
+    "H-7": "unchanged: north wall unbroken",
+    "H-8": "unchanged: way to 160/1 open and fading",
+    "E-9": "unchanged: ledge joins both walls, arrow head clear of the wall",
+    "F-10": "unchanged: only paper",
+    "F-9": "the ruin shows as five separate stones on plain floor, each on its spot in the heights; wall-3 and its hole are gone, no patch of another tone",
+    "G-9": "unchanged: ledge joins both walls, the arrow lies clear in the hall",
+    "H-9": "unchanged: north wall of the low way unbroken",
+    "G-10": "unchanged: south wall passes the corner without a gap"
+   },
+   "summary": "The ruin in the low hall now shows as five stones on plain floor and the two lanterns stand at the grate, so all three open findings are fixed. The walls, the five ways to the other maps and the two ledges are as before. No new findings."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Drew the five stones of the ruin and the round pillar on the big block, as landmarks with paper inside: round stones at (819, 1137) and (795, 1166), small squares round (787, 1151) and (820, 1157), the big block round (807, 1161) with its circle. Positions follow the finding, sizes the height map of this map. The drawing of 160/2 is not in my folder, so sizes and line class (rm-s-building) are not compared with it: please check them side by side.",
+     "changed": [
+      "stone-m1",
+      "stone-m2",
+      "stone-m3",
+      "stone-m4",
+      "stone-m4-top",
+      "stone-m5"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "stone-m1 to stone-m5 and stone-m4-top are drawn, paper inside, at the asked positions and within about 2 px of the stones in the height map. That sizes and line class match 160/2 is not checked: its drawing is not in this folder."
+    }
+   ],
+   "role": "decorator",
+   "cell": "F-9",
+   "box": [
+    782,
+    1130,
+    826,
+    1172
+   ],
+   "ids": [
+    "wall-3"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The stone ruin of the low hall is not drawn as on 160/1 and 160/2",
+   "text": "The low hall has the same ruin as the halls of 160/1 (I-9) and 160/2 (G-11, ids stone-m1 to stone-m5): a big square block with a round pillar on it and four smaller stones round it. Here only one uneven rock is drawn (wall-3), so one landmark is shown in two ways (Z-01), and two of its stones are missing. The heights show the five parts, at the same distances from each other as on 160/2. Right is the drawing of 160/2, stone-m1 to stone-m5 with stone-m4-top, moved by -146, -191: round stones at about (819, 1137) and (795, 1166), small squares at about (787, 1151) and (819, 1157), the big square with its circle at about (807, 1161). The cartographer takes wall-3 out.",
+   "status": "fixed"
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Took out wall-3 and closed its hole in floor-1. The floor now runs on under all five stones of the ruin; the decorator draws them (F001).",
+     "changed": [
+      "wall-3",
+      "floor-1"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-3 is gone and floor-1 runs on under all five stones, with no hole and no leftover edge or shadow."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "F-9",
+   "box": [
+    790,
+    1152,
+    825,
+    1172
+   ],
+   "ids": [
+    "wall-3"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "wall-3 draws a stone ruin as one natural rock",
+   "text": "wall-3 is no rock. It runs round three separate stones of a ruin (big square block, small square to its east, round stone to its west). On 160/1 and 160/2 the same ruin stands on plain floor and the decorator draws its stones. Take out wall-3 and close the hole it leaves in floor-1, so that the floor runs on under the stones. The decorator has a finding to draw them.",
+   "status": "fixed"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F007",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Drew both lanterns at (906, 949) and (906, 971) as circles of radius 3, rm-f-paper rm-s-decoration.",
+     "changed": [
+      "lantern-1",
+      "lantern-2"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "lantern-1 and lantern-2 stand at (906, 949) and (906, 971) as circles of radius 3 with rm-f-paper rm-s-decoration, as asked, clear of the walls and of the way to the grate."
+    }
+   ],
+   "role": "decorator",
+   "cell": "G-7",
+   "box": [
+    901,
+    944,
+    911,
+    976
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The two lanterns at the gate are not drawn, as they are on 160/2",
+   "text": "At the gate of 160/2 (E-5) the lanterns on their posts are drawn as small circles (lantern-1 to lantern-4). The same lanterns stand on both sides of this gate, at (906, 949) and (906, 971) (doors.md: _4ga, _4g9; the 3D view shows them), and are missing. One kind of thing has one style on all maps (Z-01). Draw both as on 160/2, circles of radius 3 with rm-f-paper rm-s-decoration.",
+   "status": "fixed"
+  }
+ ]
+}

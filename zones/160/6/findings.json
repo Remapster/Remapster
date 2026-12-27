@@ -1,0 +1,95 @@
+{
+ "format": "remapster-findings/2",
+ "map": "160/6",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T12:59Z",
+   "reviewed": {
+    "decor.svg": "efd3023e9bff4b00f7b975533232d5a5dd53d1d0",
+    "drawing.svg": "2b6db4dec0c5b51f7ac59d10f10f217daa2db28d",
+    "labels.json": "674fd0811528823921a3f2c3e0c56006ccd55385",
+    "map.svg": "422b1d079d0892ee568e775caa7e2be13d780a9a"
+   },
+   "coverage": {
+    "H-7": "blind bay at (985, 942) is in the texture and on the game map; its 2.3 yalm step at the mouth has no line, fine: nobody walks in and the game map draws the bay open",
+    "G-8": "west end of the cave: one closed natural outline on the texture's rock edge; flat floor, even tone",
+    "H-8": "open cave floor; dark bed and hollows are dry pebbles in the 3D view and plain on the game map, so plain floor is right. Bank drops of 1.1 to 1.4 yalm have no line: they run 5 to 8 px from the rock wall and would read as a second wall, and the game map has none",
+    "I-7": "north side of the east tunnel goes on round the bend without a seam; bank drops left out for the same reason as in H-8; the arrow stands left of the middle of the way (low finding)",
+    "J-7": "outer side of the way past the exit fades much earlier than the inner side (low finding); name clear of everything",
+    "I-8": "south side of the east tunnel is whole, wall-1 closes the gap in the traced lines; bank drops left out as in H-8; blind bay at (1098, 1062) as in the texture and on the game map",
+    "J-8": "only the outer corner of the bend past the exit; joins the tunnel wall",
+    "G-9": "north wall of the south tunnel and the cave's south-west corner, both on the texture's rock edge, no gap",
+    "F-10": "west side of the passage to 160/2; open at the cut, runs on and fades out",
+    "G-10": "south tunnel with true width, open to the south; smooth ramp, so no stair lines",
+    "H-9": "south part of the cave: both sides on the texture's rock edge, walls join; the mound at (978, 1085) is walked over and not on the game map, so leaving it out is right",
+    "H-10": "only the south tunnel's wall touches the corner; clean"
+   },
+   "summary": "One cave with a tunnel at each end: the outline follows the texture's rock edge, both ways out are open, and the name of the exit is clear. Nothing misleads a player. Two blemishes remain at the open end of the way to Cloister of Tides."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "J-7/a4",
+   "box": [
+    1190,
+    866,
+    1240,
+    982
+   ],
+   "ids": [
+    "floor-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The two sides of the way past the exit fade unevenly",
+   "text": "The outer (east) side of the way to Cloister of Tides turns pale from about (1210, 978), before the bend, and is gone at about y 909. The inner (west) side stays dark to about y 920 and runs on to about y 883. The end looks lopsided, and the bend itself is faint. The slanted end of floor-2, from (1199, 868) to (1234, 898), is the likely cause: the fade seems to follow it. Right is a bend with both sides dark, and both fading over the same stretch north of it, as at the south passage. An end square to the way, for instance level at y 868 on both sides, should do it; check it in the preview. Also in: I-7, I-8, J-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "I-7/d2",
+   "box": [
+    1194,
+    824,
+    1238,
+    880
+   ],
+   "ids": [
+    "exit.zone_line:z4gc"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The exit arrow stands left of the middle of its way",
+   "text": "The arrow to Cloister of Tides stands at x 1209, 10 px from the west side of the way (x 1199) and 25 px from the east side (x 1234). The middle is at about x 1217. Move the arrow there, with its name, and keep its tail at the end of the drawn way (E-05). If the cartographer changes the end of floor-2, fit the arrow to the new end.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

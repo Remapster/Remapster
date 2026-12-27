@@ -1,0 +1,85 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the cave has one floor all through; only its ceiling hides it",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the ceiling and upper walls of the cave"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:159",
+      "0:287",
+      "0:288",
+      "0:291"
+     ],
+     "box": [
+      216,
+      238.2,
+      223.4,
+      242
+     ],
+     "h": [
+      -23.9,
+      -18.5
+     ],
+     "why": "the lintel rock over the doorway to map 160/4"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "nuno_00",
+      "nuno_02"
+     ],
+     "why": "cloths on beams across three corridors and banners hanging in the low hall, overhead"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "nuno_00",
+      "nuno_02"
+     ],
+     "why": "the same cloths and banners: nobody stands on them"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:693",
+      "0:694",
+      "0:695",
+      "0:696",
+      "0:697"
+     ],
+     "why": "tops of the stone pillars in the low hall, 4 yalms and more high"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      216,
+      235,
+      224.2,
+      245
+     ],
+     "h": [
+      -23.9,
+      -18.5
+     ],
+     "why": "the rock over and beside the grate to map 160/4"
+    }
+   ],
+   "tracing": {
+    "waist_yalm": 0.6
+   }
+  }
+ ]
+}

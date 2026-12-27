@@ -1,0 +1,228 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (cave 0.996; all floor 0.996); marked not floor, in none of these shares: 475.8 m.u.² of reached floor: cave.ops[2] 185.3 (the tops of the hanging cloths and canopies: nobody walks there); cave.ops[3] 135.4 (tops of the rock ring, its arches and its timbers round the inner room of the southeast chamber; the floor there is at -36); cave.ops[4] 147.1 (tops of the standing stones and lantern stones in the halls, 6 yalms and more over the floor); cave.ops[5] 19 (rock over the gate and tops of the stones beside it; the way through is at -46); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "87d5cd58e14a684cb334978f30309e055ac83db8",
+    "frame.json": "dbcf69c488f85db7fbbdc89d9103a190708acf2d",
+    "walkable.geojson": "9918c75c7529814f102c05faefc7568e6bcf4a84"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "high-tunnels",
+   "text": "Three tunnels (passages to 160/6, 160/4 and 160/3) come out high in the wall of the south hall: their floor is at about -26, the hall's at -36. The slope between is a rock wall of some 9 yalms, too steep to walk by the data, so people can drop down and not climb back. The line across each mouth in the wall lines is that ledge: keep it. The drops look one way (a red arrow); the tunnels are not on the game map.",
+   "applies_to": {
+    "box": [
+     187,
+     304,
+     293,
+     400
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ledge-north",
+   "text": "Mouth of the tunnel to 160/6: ledge at about (285, 325) map units.",
+   "applies_to": {
+    "box": [
+     279,
+     318,
+     289,
+     330
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ledge-west",
+   "text": "Mouth of the tunnel to 160/4: ledge at about (198, 348) map units.",
+   "applies_to": {
+    "box": [
+     193,
+     342,
+     204,
+     352
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ledge-south",
+   "text": "Mouth of the tunnel to 160/3: ledge at about (230, 378) map units.",
+   "applies_to": {
+    "box": [
+     225,
+     373,
+     236,
+     383
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-upper-floor",
+   "text": "The brief lists upper-level pieces that cross the floor. None is a bridge or a floor to walk on: they are hanging cloths and canopies, tops of standing stones, timbers and rock over tunnels, and the tops of the rock arches in the southeast chamber. Draw no bar on floor-L1 for them. The only floors at two heights are the three high tunnels, and they lie beside the hall, not over it.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "round-chamber",
+   "text": "The southeast chamber is one floor at -36: eight rock pillars in a ring, joined by arches overhead, with a walk around them and a stone lantern tower in the middle, at about (369, 399). The white holes are the pillars. The way goes through between them; the short lines from pillar to pillar in the wall lines are arches or low sills, not walls. The bars from the pillars to the outer wall are timbers.",
+   "applies_to": {
+    "box": [
+     353,
+     385,
+     383,
+     415
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gate",
+   "text": "A wooden gate (door _4g0) between rock and stone blocks at (160, 148), an opening about 3 map units wide. The game map ends south of it; the tunnel and the round chamber to the northwest are not on it.",
+   "applies_to": {
+    "box": [
+     155,
+     144,
+     165,
+     152
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "northwest-end",
+   "text": "The exit to the Sacrificial Chamber is placed in the middle of the tunnel, at (124, 131), going west. The floor west of it, the round chamber and the short piece north of its doorway, stands in this map's data and is shown, but people may change zone before they reach it. At (96, 112) the data of the whole zone ends: a cut, not a wall.",
+   "applies_to": {
+    "box": [
+     84,
+     111,
+     128,
+     140
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "standing-stones",
+   "text": "The small shapes in the halls are standing stones, some with lanterns, cut off 3 yalms over the floor. They are objects on the floor, not walls.",
+   "applies_to": {
+    "box": [
+     200,
+     228,
+     310,
+     405
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "missing-sides",
+   "text": "The wall lines have gaps along tunnel sides, though the rock wall is there: the bend near (197, 205), the east side near (196, 300), the south side of the southeast tunnel near (335, 419) and the west side of the southeast chamber near (354, 400). Close them along the edge of the floor.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "dark-patches",
+   "text": "Dark squares in the texture are patches of another ground texture on the same floor. No edge, no hole.",
+   "applies_to": {
+    "box": [
+     200,
+     195,
+     320,
+     410
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The game map draws only walls and floor here, and the trim removes none of its shapes: gone are the cave roof, cloths and canopies, which it does not draw.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "87d5cd58e14a684cb334978f30309e055ac83db8",
+    "frame.json": "dbcf69c488f85db7fbbdc89d9103a190708acf2d",
+    "walkable.geojson": "9918c75c7529814f102c05faefc7568e6bcf4a84"
+   },
+   "outputs": {
+    "trim.json": "63d9e3b76e8909e978ba903a9f1cc9e846b28f03"
+   }
+  }
+ ]
+}
