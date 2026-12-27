@@ -616,20 +616,15 @@ impl Themes {
             stamps.retain(|(key, _)| open.files.contains_key(key));
             true
         });
-        let (mut wrong, mut new) = (Vec::new(), Vec::new());
+        let (mut wrong, mut new, mut good) = (Vec::new(), Vec::new(), Vec::new());
         for (widget, of) in loading.uses.iter() {
             let files = of.as_ref().and_then(|of| self.contents.get(&of.package));
             let from =
                 of.as_ref().zip(files).map(|(of, (_, files))| Of { files, pack: &of.pack, base: of.base.as_deref() });
             let composed = compose(widget, from);
             wrong.extend(composed.wrong);
-            // A text is good only for those that it was read for.
-            if let Some((_, files)) = of.as_ref().and_then(|of| self.contents.get_mut(&of.package)) {
-                for key in composed.good {
-                    if let Some(content) = files.get_mut(&key) {
-                        content.good = content.now.clone();
-                    }
-                }
+            if let Some(of) = of.as_ref() {
+                good.extend(composed.good.into_iter().map(|key| (of.package.clone(), key)));
             }
             new.push((
                 widget,
@@ -638,6 +633,14 @@ impl Themes {
                 composed.looks,
                 composed.look,
             ));
+        }
+        // A text is good only when no widget found a mistake in it.
+        for (package, key) in good {
+            if let Some(content) = self.contents.get_mut(&package).and_then(|(_, files)| files.get_mut(&key))
+                && !wrong.iter().any(|(shown, _)| *shown == content.shown)
+            {
+                content.good = content.now.clone();
+            }
         }
         for (widget, of, theme, looks, look) in new {
             // The same number for the same pictures, also when the other widget has them, so that nothing is drawn again.

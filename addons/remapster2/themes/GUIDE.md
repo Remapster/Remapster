@@ -172,7 +172,7 @@ The maps are green now, and the rocks are gone from them. What you leave out is 
 - Water, grass and pits lie thinly over the ground, so they look lighter than you write them.
 - A `map.toml` in the folder `minimap` or `fullmap` is only for that one. Two looks need a little more work from the game than one, so use one file for both if they look the same.
 
-Some zones look different in the theme of the addon: Dynamis is brown and the past is pale. As soon as you have a `map.toml`, your maps look the same in every zone. If you want another look there too, make one or more of these files beside it, with only what is different: `map-dynamis.toml`, `map-shadowreign.toml` for the past, `map-abyssea.toml`, `map-escha.toml` and `map-woe.toml` for the Walk of Echoes.
+Some zones look different in the theme of the addon: Dynamis is brown and the past is pale. As soon as you have a `map.toml`, your maps look the same in every zone. If you want another look there too, make one or more of these files beside it, with only what is different: `map-dynamis.toml`, `map-shadowreign.toml` for the past, `map-abyssea.toml`, `map-escha.toml` and `map-woe.toml` for the Walk of Echoes. A file for some zones goes over every `map.toml`, also when it is in the base of your pack.
 
 With one of these files and no `map.toml`, only those zones change. What the file leaves out is then as in the file of the addon with the same name.
 
@@ -388,6 +388,8 @@ With a mistake in a file the map stays as it was, and chat says what to do. For 
 > themes/moss/moss/theme.toml, line 2: "arrow" needs a colour in quotes: # and six of 0-9 and a-f, such as arrow = "#f0a63c". Now it is "2f9e5b".
 
 Correct that line and save. Chat then says that the file is right again.
+
+A background picture that you delete is gone at once, and the maps are a plain colour until it is there again.
 
 If nothing changes and chat says nothing, compare the name of your file with the one in our example, letter by letter, and look whether it is in the right folder: `icons`, not `icon`.
 
