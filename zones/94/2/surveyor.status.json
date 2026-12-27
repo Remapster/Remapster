@@ -1,0 +1,185 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "agent-out refused the attempt: extract cover fails (street 0.000, terraces 0.000)",
+   "failed": {
+    "id": "surveyor-failure-1",
+    "stage": "surveyor",
+    "loop": 1,
+    "errors": [
+     "cover: trim street shows 0.000 of its floor (goal 0.98)",
+     "cover: trim terraces shows 0.000 of its floor (goal 0.98)",
+     "cover: all trims show 0.000 of the floor (goal 0.98)"
+    ],
+    "outputs": "d77d1d146d1b5de0"
+   }
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "agent-out refused the attempt: extract cover fails (street 0.000, terraces 0.000)",
+   "failed": {
+    "id": "surveyor-failure-2",
+    "stage": "surveyor",
+    "loop": 1,
+    "errors": [
+     "cover: trim street shows 0.000 of its floor (goal 0.98)",
+     "cover: trim terraces shows 0.000 of its floor (goal 0.98)",
+     "cover: all trims show 0.000 of the floor (goal 0.98)"
+    ],
+    "outputs": "d77d1d146d1b5de0"
+   }
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "agent-out refused the attempt: extract cover fails (street 0.000, terraces 0.000)",
+   "failed": {
+    "id": "surveyor-failure-3",
+    "stage": "surveyor",
+    "loop": 1,
+    "errors": [
+     "cover: trim street shows 0.000 of its floor (goal 0.98)",
+     "cover: trim terraces shows 0.000 of its floor (goal 0.98)",
+     "cover: all trims show 0.000 of the floor (goal 0.98)"
+    ],
+    "outputs": "d77d1d146d1b5de0"
+   }
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "agent-out refused the attempt: extract cover fails (street 0.000, terraces 0.000)",
+   "failed": {
+    "id": "surveyor-failure-4",
+    "stage": "surveyor",
+    "loop": 1,
+    "errors": [
+     "cover: trim street shows 0.000 of its floor (goal 0.98)",
+     "cover: trim terraces shows 0.000 of its floor (goal 0.98)",
+     "cover: all trims show 0.000 of the floor (goal 0.98)"
+    ],
+    "outputs": "d77d1d146d1b5de0"
+   }
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (street 0.997, terraces 0.998; all floor 0.992); marked not floor, in none of these shares: 454 m.u.² of reached floor: street.ops[4] 193.2 (the tent canopy on the north Rhinostery house and the wall ledge right under it: a roof without stairs); street.ops[5] 57.3 (tops of the small tents and of the crates on the south terrace); street.ops[6] 203.5 (the cone roofs of the shops on the pond); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "f06de25d6232e26cd364a7406bdb0c9dba51f1e9",
+    "frame.json": "b9ae9ebab790d518e27fc82c53363aa6011c4ca7",
+    "walkable.geojson": "790559d8985dd20cb0a92ba6f1711fee37c4d0f7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "state": "pending",
+ "handoff": [
+  {
+   "id": "reach-off",
+   "text": "The floor of this map was built with reach off (frame.json). So everything one could stand on counts as floor, reached or not: wooded banks, hilltops and roofs too. 'The data says players reach it' proves nothing here. The streets, bridges, the Rhinostery's island and the terraces are the likely ways of the players, judged by the pictures and the game map; the wide dark green ground under the trees most likely is not walked on. The game map draws only the roads through it. Bound the roads by their banks, not by the edge of the floor data.",
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-missing",
+   "text": "The game map draws the west of Gingerberry Grove (about x 90 to 143, y 148 to 380): six houses and the ways between them. Neither map of the zone has geometry there; the data ends in a straight edge at x = 144. The edge across the road at (144, 258) and through the house at (150, 210) is where the data stops, not a wall. Not removed by a trim.",
+   "applies_to": {
+    "box": [
+     88,
+     146,
+     146,
+     382
+    ]
+   },
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "terraces",
+   "text": "The Rhinostery has two roof terraces at 9.75 yalm, joined by a plank footbridge over the street (street at 4), with a flight of stairs up along the south house. They show in the trim terraces; the trim street shows the ground under them. The game map fills both buildings with gold.",
+   "applies_to": {
+    "box": [
+     304,
+     241,
+     338,
+     288
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The upper parts of the houses the game map draws in gold are cut: the three on the pond (their eaves hid the plank walkways round them) and the Rhinostery. Their outlines stay as walls. The tent canopy on the north Rhinostery house, the wall ledge under it at 15.6, the small tents on the south terrace and the cone roofs of the shops are marked as not floor: roofs with no way up.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "river-end",
+   "text": "The dark patch at the north edge is the end of the Blacktea River, which the game map draws there. In the data ground lies over it, up to 11.75 yalm; the trim street cuts that ground so that the river shows.",
+   "applies_to": {
+    "box": [
+     392,
+     183,
+     407,
+     191
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "split-shore",
+   "text": "In the preview the west shore of the pond with the shops is among the lines of terraces, not of street. It belongs to the street level.",
+   "applies_to": {
+    "box": [
+     193,
+     200,
+     262,
+     250
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "f06de25d6232e26cd364a7406bdb0c9dba51f1e9",
+    "frame.json": "b9ae9ebab790d518e27fc82c53363aa6011c4ca7",
+    "walkable.geojson": "790559d8985dd20cb0a92ba6f1711fee37c4d0f7"
+   },
+   "outputs": {
+    "trim.json": "4f16b07668d93e53423bddfd0faa800bfbf722d3"
+   }
+  }
+ ]
+}
