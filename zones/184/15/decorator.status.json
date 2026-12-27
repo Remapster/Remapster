@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,6 +20,19 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "62d64e16d2606858078fdaf856406a967a6e7054",
+    "edges.geojson": "3ad8c1594483b1f7ab903d515ca10fc9370e105f",
+    "features.geojson": "22aa692e17d96590332d35eb6eacaa27fc012ae7",
+    "frame.json": "8f5eaa21123cb42cabdb8739851f12f828cd4f28",
+    "trim.json": "e8ab0ff3f3bc83b5190152a1d4304a1da7d39ce1",
+    "walkable.geojson": "66a5a396b6edfe66b7b599545fdf1e16e40ddebb"
+   }
   }
  ],
  "handoff": [
@@ -61,7 +74,7 @@
   },
   {
    "id": "spiral-treads",
-   "text": "The treads of the spiral stairs start at the foot in the south-east and go clockwise to the open edge at y 1024. The gap in the east is the flat way in; the flat floor under the top turn has no treads of its own.",
+   "text": "The treads of the spiral stairs start at the foot in the south-east and go clockwise to the ledge at y 1024. The gap in the east is the flat way in; the flat floor under the top turn has no treads of its own.",
    "applies_to": {
     "box": [
      968,

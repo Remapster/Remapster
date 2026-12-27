@@ -12,3 +12,7 @@ Unsure of:
 
 - Whether "Basement" should be a label, or part of the title.
 - Whether the tower outline is too faint or too strong. The data has no shape to check it against.
+
+## Round r1
+
+The cartographer closed the end of the spiral stairs' top turn with a ledge at y 1024 (F001). The treads stop short of it and keep clear, so the decor and the label are unchanged. Only the note on the treads in `handoff.json` now says ledge in place of open edge.
