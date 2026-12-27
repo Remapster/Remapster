@@ -1,8 +1,13 @@
-# Review r1, map 55/3 (Ilrusi Atoll)
+# Review r0 after the zone review, map 55/3 (Ilrusi Atoll)
 
-F001 is fixed: the front of the stern deck is closed on both wrecks, and its one flight of stairs stays open. There are no new findings and none is open. I looked at the 9 cells this review needed; the other 11 did not change since r0.
+F002 is fixed: the lines along the sides of the stern deck are gone on both wrecks. One line across is left on each, from the hull to the flight of stairs. There are no new findings and none is open. I looked at the 11 cells this review needed; the other 9 did not change.
 
-The points below are from r0 and still hold.
+New in this review:
+
+- **Same drawing as on the other maps.** I see only this map, so I could not compare the wrecks with those on 55/4, 55/5, 55/7 and 55/9. The zone reviewer has to judge that.
+- **Sides of the stern deck.** They are drops of about 3 yalm and now have no line, as F002 asked. The line across also closes the mouth of the gallery on one side, a strip 3 to 5 px wide.
+
+The points below are from the earlier reviews and still hold, with the counts of this one.
 
 What I am unsure of:
 
@@ -12,7 +17,7 @@ What I am unsure of:
 
 What the checks flag and I judged fine:
 
-- Lint: the free ends of ledge-39, ledge-52 and ledge-66 are where people walk up the mounds. wall-126 is the short side of a gangplank.
+- Lint: the free ends of ledge-73 and ledge-78 are the edges of the stern flights. The free ends of ledge-39, ledge-52 and ledge-66 are where people walk up the mounds. wall-126 is the short side of a gangplank.
 - Doors: _1j5 is a gate on a plank way, which is open at its full width.
-- Drops: I did not follow up each of the 129 lines. I looked at the wrecks, the mounds and the arch in the height map and in 3D. The tallest, 15 to 19 yalm, are on the wrecks in the arch trim, where the masts still stand. Most of the others I compared are shore lying just off the drawn line, or loose wood in the water.
+- Drops: I did not follow up each of the 138 lines. I looked at the wrecks, the mounds and the arch in the height map and in 3D. The tallest, 15 to 19 yalm, are on the wrecks in the arch trim, where the masts still stand. Most of the others I compared are shore lying just off the drawn line, or loose wood in the water.
 - Reach: the three places without floor are meant. The real plank ways beside no-way-e7 and no-way-k8 are drawn and open. At no-way-d7 the pictures show only driftwood in the water, no way.
