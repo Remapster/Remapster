@@ -175,7 +175,6 @@ impl Core {
     pub fn map_at(&self, _zone: u16, said: Option<u8>, _at: World) -> Option<u8> {
         said
     }
-
     pub fn crowd(&mut self, crowd: &Crowd) {
         crate::standin::note_crowd(crowd);
     }
