@@ -10,11 +10,13 @@ asked for, so whoever loads a page waits for none that it does not show yet.
 import copy
 import functools
 import hashlib
+import io
 import json
 import math
 import os
 import re
 import shutil
+import subprocess
 import tempfile
 import threading
 
@@ -172,15 +174,13 @@ def _make(bundle, stamp, name):
     if name == WHOLE:
         with _rsvgs, open(_map(bundle), 'rb') as fh:
             img = P.render(fh.read(), bundle.repo)
-        with tempfile.TemporaryDirectory() as tmp:
-            img.save(os.path.join(tmp, name), compress_level=1)
-            with open(os.path.join(tmp, name), 'rb') as fh:
-                return fh.read()
+        data = io.BytesIO()
+        img.save(data, 'PNG', compress_level=1)
+        return data.getvalue()
     return _png(_grid(bundle) if name == GRID else _edge(bundle), LARGE)
 
 
 def _png(svg, size):
-    import subprocess
     with _rsvgs:
         return subprocess.run(['rsvg-convert', '-w', str(size), '-h', str(size)], input=svg, stdout=subprocess.PIPE, check=True).stdout
 
@@ -272,34 +272,20 @@ def glows(bundle):
 
 # ---- the ground under a label -------------------------------------------------------------------------------------------
 
-def _dark(bundle):
-    """Where the ground is darker than the plain paper, as compose.tinted_labels sees it."""
-    root, tokens = _bare(EG.off(_read(bundle))), _themed(_tokens(bundle.repo), _theme(bundle))
-    fills = {f'rm-f-{n}' for n in tokens['halo']['fills']}
-    shapes = lambda i, classes: [e for e in C.by_id(root, i).iter() if isinstance(e.tag, str)
-                                 and etree.QName(e).localname in C.SR.SHAPES and classes & set(C.cls_of(e))]
-    under = [e for e in root.iter(f'{SVG}g') if e.get('id') in ('water.gen', 'terrain.gen', 'shading.gen')]
-    under += shapes('decorations.gen', fills)
-    with _rsvgs:
-        ground = C.picture(root, [copy.deepcopy(e) for e in (*C.styles_of(root), C.by_id(root, 'paper.gen'), *under)], C.LABEL_GRID)[..., :3]
-    paper = np.array([int(C.colour_of(tokens, 'paper')[k:k + 2], 16) for k in (1, 3, 5)])
-    gold = C.shapely.union_all([C.SR.area_of([(r, True) for r, _ in C.SR.element_rings(e)]) for e in shapes('buildings.gen', {'rm-f-building'})])
-    return (ground @ (0.2126, 0.7152, 0.0722) < C.luminance(paper) - C.PAPER_NEAR) & ~C.poly_mask(gold, C.LABEL_GRID)
-
-
 def _bits(path):
     with Image.open(path) as im:
         return np.asarray(im.convert('1'))
 
 
 def _tint(bundle, stamp):
-    """`_dark` of the map, kept with its pictures."""
+    """Where the ground is darker than the plain paper (compose.dark_ground), kept with the map's pictures."""
     out = os.path.join(folder(bundle, stamp), 'tint.png')
 
     def make():
-        import io
         data = io.BytesIO()
-        Image.fromarray(_dark(bundle)).save(data, 'PNG')
+        with _rsvgs:
+            dark = C.dark_ground(_bare(EG.off(_read(bundle))), _themed(_tokens(bundle.repo), _theme(bundle)))
+        Image.fromarray(dark).save(data, 'PNG')
         return data.getvalue()
     _once(out, make)
     return _kept(out, _bits)
