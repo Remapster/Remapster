@@ -1,16 +1,14 @@
-# Periqia, map 56/5, decorator, round r1
+# Periqia, map 56/5, decorator, round r2
 
-There was no feedback and there were no findings for me. The decor and the labels are as in r0.
-
-## What changed in the floorplan
-- The deck in the north-east cave and the eastern one in the south-west cave are now closed all round, with no steps (F001). I had no treads there, so nothing of mine changes. My two handoff entries on this are taken out.
-- The rock at the end of each cave ledge is now a closed outline (F002). Nothing of mine lies there.
+## Findings
+- F006, fixed: the two high banks of the arena each have a one-way arrow down to the lower floor, the west one to the south, the east one to the north. The handoff entry that explained why there were none is taken out.
 
 ## The decor
-- Water in the four pits of the arena, and treads on the five flights of steps to the storage decks.
+- Water in the four pits of the arena, treads on the five flights of steps to the storage decks, and the two arrows.
 - No labels: the game map prints only the title, there are no exits, and the data names no place.
 - Goods, broken timber and the gate frames are not drawn: the game map draws none of them (T-06).
 
 ## Unsure
+- The west arrow has only about 2 px of room beside the boulder and the wall, in the stencil's own size (L-06). Its light border pales those lines a little. No place on that bank gives it clearly more room.
+- The arrows rest on F006 and on the heights. That people can jump down is not proved in the data.
 - The colour of the water: I took the pits for ponds (greener), not for lake or river water.
-- The high banks drop 6 to 11 yalm to the arena. If people can jump down there, one-way arrows belong on those ledges. I could not prove it. The stencil is 112 px long, about as wide as the arena.
