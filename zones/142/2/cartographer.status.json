@@ -19,12 +19,27 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "4854172b790bf5405b2ac26114b67c2c02284df0",
+    "features.geojson": "43df9ac40f8e59f8329f1c137f843a0cdda417ca",
+    "frame.json": "94ae0ee32401aa6a9d2a11a033f3345a5b316dd8",
+    "trim.json": "09afcd0784b0015639e17111ce3ea3775d4925e1",
+    "walkable.geojson": "9401a32d5adcb832470dcfc3298fa2f6b937ea57"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "exit-ways",
-   "text": "The bold walls stop at the zone lines of the three exits. Past them there is floor in context only, as far as the game map draws the way. The data has floor beyond: the west tunnel to x 640, the north-east tunnel to x 1420, and the straight tunnel and green chamber in the south-east. It is left out on purpose, because the game map draws none of it.",
    "applies_to": {
     "box": [
      640,
@@ -33,17 +48,17 @@
      1464
     ]
    },
+   "id": "exit-ways",
+   "text": "The walls stop at the zone lines of the three exits. Past them there is floor in context only, as far as the game map draws the way; compose dashes its sides, as rock lies over it. The data has floor beyond: the west tunnel to x 640, the north-east tunnel to x 1420, and the straight tunnel and green chamber in the south-east. It is left out on purpose, because the game map draws none of it. What svgq drops lists past the exits is this.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
   },
   {
-   "id": "side-tunnels-reached",
-   "text": "Six narrow dead-end tunnels with walked floor are drawn open, though the game map leaves them out: round (956,752), (1086,804), (1124,836), (1212,932), (1284,1008) and (1010,1090). Their lines follow the outer edge of the rock, 1 to 4 px outside the traced line, so that floor shows between them.",
    "applies_to": {
     "box": [
      940,
@@ -52,6 +67,8 @@
      1105
     ]
    },
+   "id": "side-tunnels-reached",
+   "text": "Six narrow dead-end tunnels with walked floor are drawn open, though the game map leaves them out: round (956,752), (1086,804), (1124,836), (1212,932), (1284,1008) and (1010,1090). Their lines follow the outer edge of the rock, 1 to 4 px outside the traced line, so that floor shows between them.",
    "for": [
     "decorator",
     "reviewer"
@@ -61,13 +78,132 @@
    "at": "2026-12-23"
   },
   {
-   "id": "side-tunnels-closed",
-   "text": "Five side tunnels that no path reaches are drawn as floor, each with a ledge across its mouth, where the ground rises 1 to 2 yalms: round (968,700), (1168,824), (1008,950), (1274,956) and (956,1080). The reach check lists them as islands; that is right. The game map leaves them out.",
+   "applies_to": {
+    "box": [
+     860,
+     730,
+     1260,
+     1060
+    ]
+   },
+   "id": "rocks-and-pillars",
+   "text": "No hole or pit is on this map, so no outline has data-hole or data-pit. Two rock pillars, (876,921) and (1127,980), are gaps in the floor inside a wall line. Four low rocks nobody can climb, about 2 yalms high, are floor inside a ledge: (1040,744), (1129,930), (1044,1002) and (1239,1043); a rock drawn there would explain them. Two pillars of about 5 square yalms, (920,871) and (1064,921), have no line, by W-08; the hump at (1004,816) has none either. The game map draws none of the nine.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
    "applies_to": {
     "box": [
      934,
      678,
      1290,
+     1096
+    ]
+   },
+   "id": "side-tunnels-closed",
+   "text": "Five side tunnels that no path reaches are floor behind the cave's wall line, which runs on across each mouth where the ground rises 1 to 2 yalms: round (968,700), (1168,824), (1008,950), (1274,956) and (956,1080). Their own walls are marked data-unreached, so they come out paler (F-03). The game map leaves them out.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "closed-north",
+   "meant": true,
+   "text": "A side tunnel no path reaches: an island on purpose, see side-tunnels-closed.",
+   "applies_to": {
+    "box": [
+     953,
+     678,
+     982,
+     724
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "closed-centre",
+   "meant": true,
+   "text": "A side tunnel no path reaches: an island on purpose, see side-tunnels-closed.",
+   "applies_to": {
+    "box": [
+     1152,
+     809,
+     1188,
+     840
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "closed-centre-west",
+   "meant": true,
+   "text": "A side tunnel no path reaches: an island on purpose, see side-tunnels-closed.",
+   "applies_to": {
+    "box": [
+     987,
+     937,
+     1024,
+     966
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "closed-east",
+   "meant": true,
+   "text": "A side tunnel no path reaches: an island on purpose, see side-tunnels-closed.",
+   "applies_to": {
+    "box": [
+     1258,
+     934,
+     1287,
+     980
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "closed-south-west",
+   "meant": true,
+   "text": "A side tunnel no path reaches: an island on purpose, see side-tunnels-closed.",
+   "applies_to": {
+    "box": [
+     934,
+     1066,
+     978,
      1096
     ]
    },
@@ -77,26 +213,7 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "rocks-and-pillars",
-   "text": "Two pillars without floor, (876,922) and (1128,980), are holes with a wall. Four low rocks nobody can climb, (1040,744), (1129,930), (1044,1002) and (1239,1043), are floor inside a ledge; a rock drawn there would explain them. Two pillars under 9 square yalms, (920,872) and (1064,920), and the hump at (1004,816) have no line on purpose. The game map draws none of the nine.",
-   "applies_to": {
-    "box": [
-     860,
-     730,
-     1260,
-     1060
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -113,6 +230,21 @@
    },
    "outputs": {
     "drawing.svg": "ad88ad1006c03a77b0b5ca3464e1921b14b4690c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "4854172b790bf5405b2ac26114b67c2c02284df0",
+    "features.geojson": "43df9ac40f8e59f8329f1c137f843a0cdda417ca",
+    "frame.json": "94ae0ee32401aa6a9d2a11a033f3345a5b316dd8",
+    "trim.json": "09afcd0784b0015639e17111ce3ea3775d4925e1",
+    "walkable.geojson": "9401a32d5adcb832470dcfc3298fa2f6b937ea57"
+   },
+   "outputs": {
+    "drawing.svg": "c093e3cde26548f9b02fcd89e6a033df325c711c"
    }
   }
  ]
