@@ -1,0 +1,184 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (mine 0.993; all floor 0.993); marked not floor, in none of these shares: 38.7 m.u.² of reached floor: mine.ops[2] 38.7 (shed roofs, the watchtower top, lamp posts with ropes and the tunnel timbers: nobody walks on them); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "11dc24f672940ead22af94a04fb54bb38cbe080e",
+    "frame.json": "62024457448db49fe43e5d95ba5f474ea1f60681",
+    "walkable.geojson": "ae38bbd2dfd40e43f54f1ac38b0590efea79a232"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rock-pillars",
+   "text": "Four rock pillars stand in the large cavern and reach its ceiling; people walk round them. They are the white holes in the trimmed picture, about 1.5 map units wide, with a sloping rock foot about 2.5 wide. Centres in map units: (244.4, 220.3), (243.7, 228.4), (259.6, 228.4), (236.4, 235.5). The wall lines have only the second and third; the other two need a line as well. The game map draws none of the four.",
+   "applies_to": {
+    "box": [
+     235,
+     219,
+     261,
+     237
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-ledges",
+   "text": "Rock terraces run round both caverns between the rail track and the outer wall, one above the other, rising from about -1 to 4.7 yalm. They are floor by the data and all show. The wall lines hold few of their edges: judge them from the heights. The game map draws only the outer wall.",
+   "applies_to": {
+    "box": [
+     229,
+     213,
+     267,
+     281
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "closed-sheds",
+   "text": "Two closed wooden sheds, kept whole: solid on the sides seen, no opening found. The dark rectangles at (253.3, 230.3) and (237.5, 242.3) in map units are their roofs, not a raised floor. They are not rooms. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     236,
+     228,
+     256,
+     244
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "open-sheds-removed",
+   "text": "Removed by the trim: three open sheds at (237.5, 221.8), (254.1, 234.4) and (253.6, 274.3), and a watchtower on four posts at (234.6, 245.3), in map units. There is floor under each. The game map draws none of them. The upper-level pieces P6, P7, P8 and P15 in the brief are shed roofs and rope posts, so they are no bridges and need no floor on an upper level.",
+   "applies_to": {
+    "box": [
+     233,
+     220,
+     256,
+     276
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-timbers",
+   "text": "In the tunnel between the caverns, timber frames with planks lean against both rock walls. The dark strips there are timber and rock, and P16 in the brief is their top, not an upper floor. The cross beams are cut away. The tunnel's wall is the rock behind.",
+   "applies_to": {
+    "box": [
+     246,
+     250,
+     250,
+     262
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passage-end",
+   "text": "The tunnel stops with a straight edge at x 240, y 278.3 to 281.7 in map units: the data is cut there, at the passage to map 196/15. It is open, not a wall.",
+   "applies_to": {
+    "box": [
+     240,
+     278,
+     242,
+     282
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ceiling-shaft",
+   "text": "The ceiling of the large cavern has a round opening over (248, 232) in map units, with a cave of another map above it. The floor below is plain floor, the lowest of the cavern at about -3.2 yalm: no pit and no wall line. Whether people can drop through from above was not checked.",
+   "applies_to": {
+    "box": [
+     246,
+     230,
+     250,
+     234
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "outer-wall-gaps",
+   "text": "The outer wall of the large cavern is closed rock all round, except at the tunnel mouth in the south. The wall lines have gaps in the east (x 264 to 266, y 222 to 232 in map units) and at the northwest corner (x 232 to 236, y 216 to 221), and run a little inside the edge in the north. Close them along the edge of the trimmed picture.",
+   "applies_to": {
+    "box": [
+     229,
+     213,
+     267,
+     250
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "11dc24f672940ead22af94a04fb54bb38cbe080e",
+    "frame.json": "62024457448db49fe43e5d95ba5f474ea1f60681",
+    "walkable.geojson": "ae38bbd2dfd40e43f54f1ac38b0590efea79a232"
+   },
+   "outputs": {
+    "trim.json": "7c6a85c955bb0602d5cad9bceadc0f2eb55a7fb8"
+   }
+  }
+ ]
+}

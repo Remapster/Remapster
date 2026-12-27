@@ -1,0 +1,36 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "chamber",
+   "why": "the round chamber with the machine, and the anteroom south of it up to the door",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": 43.3,
+     "why": "the vaults of the chamber and the anteroom, over floor at 39.6 to 40"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      320,
+      160,
+      336,
+      183
+     ],
+     "h": [
+      41.8,
+      57
+     ],
+     "why": "ledges in the walls and the top of the machine, 2 to 4 yalms and more over the only floor (39.6 to 40), with no stairs or ramp up to them"
+    }
+   ]
+  }
+ ]
+}

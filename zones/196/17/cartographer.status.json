@@ -1,0 +1,155 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "bd2ff931cc7f12dd518d297f91e233ccef885aad",
+    "features.geojson": "11dc24f672940ead22af94a04fb54bb38cbe080e",
+    "frame.json": "62024457448db49fe43e5d95ba5f474ea1f60681",
+    "trim.json": "7c6a85c955bb0602d5cad9bceadc0f2eb55a7fb8",
+    "walkable.geojson": "ae38bbd2dfd40e43f54f1ac38b0590efea79a232"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rock-terraces",
+   "text": "Three short ledges in the north, west and east bays of the large cavern (ledge-tf0f3f, ledge-t7dee0, ledge-401) are the edges of rock terraces, 1 to 2.4 yalm high in the heights. The game map does not draw them. One end of each is open on purpose: the step gets lower there and the walkable floor goes on. lint names the three ends as loose.",
+   "applies_to": {
+    "box": [
+     916,
+     852,
+     1068,
+     948
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "terrace-edges-left-out",
+   "text": "The other terrace edges are left out on purpose: they lie within about 3 px of the outer wall, in both caverns, and would only double it. The lower rock steps nearer the track are slopes people walk up.",
+   "applies_to": {
+    "box": [
+     916,
+     852,
+     1068,
+     1124
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-pillars",
+   "text": "The four small closed outlines in the large cavern are rock pillars that reach the ceiling. They are neither holes nor pits. The game map draws none. The lines run round the rock foot, where the walkable floor ends.",
+   "applies_to": {
+    "box": [
+     940,
+     876,
+     1044,
+     949
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "closed-sheds",
+   "text": "Two closed wooden sheds stand at (1013, 921) and (950, 969) px. The brief lists them as things without an outline, so plain floor runs under them; walls.svg has lines round them (wall-t33e4f, wall-tc86a6), left out on purpose. People walk round them.",
+   "applies_to": {
+    "box": [
+     944,
+     914,
+     1020,
+     976
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passage-196-15",
+   "text": "The tunnel is open at x 960, the passage to map 196/15. The floor past it, to x 926, is only the faint way on.",
+   "applies_to": {
+    "box": [
+     926,
+     1112,
+     960,
+     1128
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "small-drops",
+   "text": "svgq finish lists three drops with no line, at (1014, 938), (1040, 1084) and (1035, 886). They are carts and crates, not ledges.",
+   "applies_to": {
+    "box": [
+     1012,
+     884,
+     1043,
+     1087
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "bd2ff931cc7f12dd518d297f91e233ccef885aad",
+    "features.geojson": "11dc24f672940ead22af94a04fb54bb38cbe080e",
+    "frame.json": "62024457448db49fe43e5d95ba5f474ea1f60681",
+    "trim.json": "7c6a85c955bb0602d5cad9bceadc0f2eb55a7fb8",
+    "walkable.geojson": "ae38bbd2dfd40e43f54f1ac38b0590efea79a232"
+   },
+   "outputs": {
+    "drawing.svg": "7891aa6257c5b9b0875d6bbce1db41dbf41e63ae"
+   }
+  }
+ ]
+}

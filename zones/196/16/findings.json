@@ -1,0 +1,72 @@
+{
+ "format": "remapster-findings/2",
+ "map": "196/16",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T06:51Z",
+   "reviewed": {
+    "decor.svg": "3484da20a32a374fe869803e3ea3c87cd37ef7ad",
+    "drawing.svg": "96bb8d43c67c6bc1b85aa87aad99adc946fae8ad",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "e52ca0d9c4941780dabd532cec81cd84be62988e"
+   },
+   "coverage": {
+    "F-6": "west pond chamber, its pond and the thin edge sit on the data and the game map; the shaft behind the wall is rightly left out",
+    "G-6": "east half of the west pond chamber, wall and pond join; clean",
+    "F-7": "tunnel south of the pond and the junction are open, walls on the traced lines and as on the game map; the small drops at the chamber's foot are its rock slope",
+    "G-7": "chamber's south wall and the mouth of the next chamber are right; the side nook at b4 is in the data",
+    "H-6": "middle pond is there and matches the game map, thin edge on the floor side; clean",
+    "I-6": "east pond and its chamber match the data and the game map; clean",
+    "H-7": "chamber, tunnel and the way into the west-side chamber are open and on the traced walls; the climb at c4 is a ramp without steps in the texture",
+    "I-7": "chamber, tunnel and the wide chamber below are right; leaving out the rubble heap is fine, as floor goes on round and over it and the game map has none",
+    "F-8": "end chamber with its hole, filled up to the line, and the bend at d2 are on the data; the climb there is a ramp without steps",
+    "G-8": "south end of the west chamber, the junction and the long tunnel are open and join; clean",
+    "G-9": "long chamber and the tunnel out of it follow the data and the game map; clean",
+    "H-8": "chamber, both junctions and the tunnel between them are open and join; clean",
+    "I-8": "the two bends follow the data and the game map; clean",
+    "H-9": "the middle tunnel south is open all along, width as in the data; clean",
+    "I-9": "junction, both tunnels and the two short dead ends in the south-east are there; the 2 yalm step in the stub is loose rock at its end",
+    "G-10": "west passage south is open through its narrow door and fades out; a sliver of floor shows outside its walls, see the finding",
+    "H-10": "middle and east passages south are open through their doors and fade out; the same sliver of floor as in G-10"
+   },
+   "summary": "The map shows the mine as the data and the game map have it: every tunnel, chamber, pond and dead end is there, all ways are open and the walls join. Only one blemish at the three south passages is left."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "G-10/d2",
+   "box": [
+    945,
+    1258,
+    1038,
+    1272
+   ],
+   "ids": [
+    "floor-2",
+    "floor-3",
+    "floor-4"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Slivers of passage floor show outside the walls",
+   "text": "Just south of the three doors (y about 1259 to 1268) the floor past the passage widens at once to its full width, while the walls compose draws along it bow out slowly. So a sliver of floor up to about 1 px wide, with a straight edge and a corner, shows on the land side of the wall. It is seen only when zoomed in. Right would be: the floor's edge runs under the wall line all the way (W-01). Also in: H-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

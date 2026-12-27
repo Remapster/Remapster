@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "3484da20a32a374fe869803e3ea3c87cd37ef7ad",
+      "drawing.svg": "96bb8d43c67c6bc1b85aa87aad99adc946fae8ad",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "e52ca0d9c4941780dabd532cec81cd84be62988e"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "G-10/d2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Slivers of passage floor show outside the walls"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "97dd33041a9f9632b5f3440c1a773c7f5a1574db",
+      "frame.json": "acd6af5b39b194dceb9ed02023509bb71e129949",
+      "walkable.geojson": "1676a5844f6baf75874c57fc4e933b4cbf6ec904"
+     },
+     "cartographer": {
+      "edges.geojson": "86c0c18af959cc50ddddb27def5d8a7f7a183317",
+      "features.geojson": "97dd33041a9f9632b5f3440c1a773c7f5a1574db",
+      "frame.json": "acd6af5b39b194dceb9ed02023509bb71e129949",
+      "trim.json": "cc3dcc34cd45373f372231384dcfd83934222d6e",
+      "walkable.geojson": "1676a5844f6baf75874c57fc4e933b4cbf6ec904"
+     },
+     "decorator": {
+      "drawing.svg": "96bb8d43c67c6bc1b85aa87aad99adc946fae8ad",
+      "edges.geojson": "86c0c18af959cc50ddddb27def5d8a7f7a183317",
+      "features.geojson": "97dd33041a9f9632b5f3440c1a773c7f5a1574db",
+      "frame.json": "acd6af5b39b194dceb9ed02023509bb71e129949",
+      "trim.json": "cc3dcc34cd45373f372231384dcfd83934222d6e",
+      "walkable.geojson": "1676a5844f6baf75874c57fc4e933b4cbf6ec904"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
