@@ -1,0 +1,152 @@
+{
+ "format": "remapster-findings/2",
+ "map": "169/2",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T08:21Z",
+   "reviewed": {
+    "decor.svg": "a5a9aa0665c38d3621fb5f6e647ec23872cdfa1e",
+    "drawing.svg": "f9d8d869ce1f63619f06b394dcc15def0efc59fc",
+    "labels.json": "446ff2152a4695a40eeb6d2e99068d78b44fd03b",
+    "map.svg": "0bdfe3eae011613d2cddaede7fce1b8dc9fe862c"
+   },
+   "coverage": {
+    "F-6": "the passage to map 1 at y 800 is open and fades out; clean",
+    "G-6": "basin with its round fixture, narrow mouth and tunnel match the texture; clean",
+    "F-7": "the tunnel's bend follows the data; clean",
+    "G-7": "tunnel junction open; the bridge at (900, 864) has solid edges and the channel runs on under it; the ledge is open at the foot of the canal stairs, so its loose ends are right",
+    "H-6": "the way past the exit turns east under dashes while the arrow points north from its side: finding; the stairs down from the exit and their landings match the texture",
+    "H-7": "junctions open, the end of the channel (sump-1) lined all round, both round rooms true to the data; the warp pad stands where the texture has it",
+    "I-7": "corridor and the head of the east channel match, sump-3 is meant; clean",
+    "D-8": "the passage to map 1 at (576, 1056) is open and fades out; pale lines as for a part nobody reaches (F-03)",
+    "E-8": "the tunnel's bend is right, pale as meant; clean",
+    "D-9": "both basins with fixture and narrow mouth, tunnel between them open; clean",
+    "E-9": "tunnel junctions open, pale lines go on evenly; clean",
+    "F-8": "both passages to map 1 are open and fade out where they cross; bridge, channel and the stairs into it match the texture",
+    "F-9": "end of the channel (sump-4) lined, stairs down to the west hall and its mouth open; clean",
+    "G-8": "outline, walkways, stairs and the broken corner match; the four sunken floors look like walled rooms at walkway height: finding",
+    "G-9": "mouth of the middle hall open, stairs with their landing match, the short stairs of the west hall reach the corner floors; clean",
+    "H-8": "all three doors of the furnished room are open, the loft's edge is right; the lower corridor runs on under the stairs wall on wall, but the round room's south wall is missing under them: finding (low)",
+    "I-8": "round room, east channel with its alcove and stairs, way down to the east hall: all open and in place",
+    "H-9": "outline, stairs and mouths of the south-east round hall match; its four sunken floors: the finding at G-8/c2. The drops measured in the middle hall are roots, no ledges",
+    "I-9": "middle channel with bridge, alcove, stairs and sump-5 matches; clean",
+    "J-8": "walkways, bays, channel, bridge and short stairs of the east hall match texture and heights; the loose ends are the open feet of the short stairs; the arches under the walkways are faint lines, as F-07 has them",
+    "J-9": "south half of the east hall and the bend of the tunnel match; no red arrow at the channel's kerb gaps: the stencil is far longer than the channel is wide, so the decorator's reason holds",
+    "E-10": "basin with fixture and narrow mouth, pale as a part nobody reaches; clean",
+    "F-10": "west side of the west hall and the bridge at the tunnel's mouth match; the arches are faint lines as in the east hall; clean",
+    "G-10": "east side of the west hall, stairs down to the south channel, junction and sump-2 match; the pale basin is as meant",
+    "H-10": "the stairs into the south channel are open at both ends, the bridge at (1020, 1312) has its solid edges; tunnel junction open; clean",
+    "G-11": "round room open to its corridor, as on the game map; clean",
+    "H-11": "basin with fixture and narrow mouth matches; clean",
+    "I-10": "three tunnel junctions open; clean",
+    "J-10": "basin with fixture and narrow mouth matches; clean"
+   },
+   "summary": "The map is true to the data and reads well: ways, stairs, bridges and doors are open and in place, and nothing on the game map is missing. Two things send it back: the way past the exit turns away from its arrow, and the sunken floors of the two round halls are not drawn as pits. One small covered wall is missing under the stairs."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-6/b1",
+   "box": [
+    984,
+    720,
+    1026,
+    746
+   ],
+   "ids": [
+    "floor-51"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The way past the exit turns east, away from its arrow",
+   "text": "Past the zone line at (992, 747) floor-51 turns east to x 1024, and compose draws it with dashed sides. The way then looks closed to the north, and the arrow to Windurst Walls starts at (992, 722), above the dashed side and not at the road's end. The game map draws this way straight to the north and lets it fade out, with no turn. By E-02 the way past an exit is drawn only as far as the game map draws it, and by E-05 the arrow starts where the drawn road ends. Right: floor-51 goes straight on north between x 986 and 998, from the zone line to a little below the arrow's tail (about y 726), with no leg to the east. The decorator's handoff exit-road-bend says the same.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "G-8/c2",
+   "box": [
+    854,
+    982,
+    938,
+    1066
+   ],
+   "ids": [
+    "ledge-t180d3",
+    "ledge-t892c8",
+    "ledge-42",
+    "ledge-43",
+    "floor-27",
+    "ledge-49",
+    "ledge-50",
+    "ledge-td8376",
+    "ledge-t9421b",
+    "floor-28"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The sunken floors of the two round halls are not drawn as pits",
+   "text": "In the north-west round hall the four closed outlines ledge-t180d3, ledge-t892c8, ledge-42 and ledge-43 stand round sunken floors 2 to 5 yalms below the walkways. floor-27 runs on through them, so they have the walkways' plain colour and read as four walled rooms standing on the floor, or as floor with no way in. The texture and the 3D view show the ground dropping away there, and by the data nobody walks at the bottom. W-12 is meant for this: an open pit nobody can walk on is filled brown. Right: each of the four outlines is one closed wall line with data-pit=\"1\", and floor-27 has a hole there. The four walkways, the middle platform and the broken corner in the south-east stay floor. The lines, their places and the handoff pits-north-west are fine; only the mark and the cut in the floor are missing. Also in: H-9, the south-east round hall, box (982, 1110) to (1066, 1194), where the four outlines are ledge-49, ledge-50, ledge-td8376 and ledge-t9421b, on floor-28. If a player can drop in and walk on below, say so with the place, and it is a hole (W-11).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "H-8/d4",
+   "box": [
+    1048,
+    1072,
+    1064,
+    1078
+   ],
+   "ids": [
+    "wall-tf3379.1",
+    "wall-tf3379.2"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The round room has no south wall under the stairs",
+   "text": "The walls of the lower round room (floor about -13.9) stop on both sides of the stairs from the middle hall, at (1050, 1075) and (1062, 1075). The trim lower-corridor shows its south wall running between these two points, under the stairs. By F-07 a wall below an upper way runs on as a covered line. Right: one short line from (1050, 1075) to (1062, 1075) on walls-hidden; compose makes it short and faint. The outline then closes, and the room reads as lying under the stairs.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

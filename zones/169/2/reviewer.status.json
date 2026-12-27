@@ -1,0 +1,72 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "a5a9aa0665c38d3621fb5f6e647ec23872cdfa1e",
+      "drawing.svg": "f9d8d869ce1f63619f06b394dcc15def0efc59fc",
+      "labels.json": "446ff2152a4695a40eeb6d2e99068d78b44fd03b",
+      "map.svg": "0bdfe3eae011613d2cddaede7fce1b8dc9fe862c"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "H-6/b1",
+       "severity": "medium",
+       "category": "design",
+       "title": "The way past the exit turns east, away from its arrow"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "G-8/c2",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The sunken floors of the two round halls are not drawn as pits"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "H-8/d4",
+       "severity": "low",
+       "category": "missing",
+       "title": "The round room has no south wall under the stairs"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 2 medium, 1 low, sent back from the cartographer"
+  }
+ ]
+}
