@@ -1,0 +1,107 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "7379f5f0285ae6660bc15e61468d2c8783ada48e",
+      "drawing.svg": "c1e1b29b52a56646d3b9b9e723aebf7a8273999a",
+      "labels.json": "4fa827486e01cc6b3286f99bfebe506266b12310",
+      "map.svg": "ca876e32906cfa52e6946692bf6098764a975736"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "H-6/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "the three ways under the north deck show as strips on it and end hard"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "H-7/a1",
+       "severity": "low",
+       "category": "wrong",
+       "title": "lighter patches with hard edges inside the two middle mounds"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "G-6/b3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "two corner chambers lose a corner"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "F-7/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "the shore of both pools is angular"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "854db3916d5a5305dd42b0b1d26d13c484aefdab",
+      "frame.json": "58acc236897100344111faf3846dd544dfaccf51",
+      "walkable.geojson": "e15f71845e966f8ac058b28533f90652e90d52d3"
+     },
+     "cartographer": {
+      "edges.geojson": "21ce27eb5d2ac96cc8f4eb49576ed47016cc122d",
+      "features.geojson": "854db3916d5a5305dd42b0b1d26d13c484aefdab",
+      "frame.json": "58acc236897100344111faf3846dd544dfaccf51",
+      "trim.json": "942bc7bd8c198fd4f8da2410ddbfc63d906050e4",
+      "walkable.geojson": "e15f71845e966f8ac058b28533f90652e90d52d3"
+     },
+     "decorator": {
+      "drawing.svg": "c1e1b29b52a56646d3b9b9e723aebf7a8273999a",
+      "edges.geojson": "21ce27eb5d2ac96cc8f4eb49576ed47016cc122d",
+      "features.geojson": "854db3916d5a5305dd42b0b1d26d13c484aefdab",
+      "frame.json": "58acc236897100344111faf3846dd544dfaccf51",
+      "trim.json": "942bc7bd8c198fd4f8da2410ddbfc63d906050e4",
+      "walkable.geojson": "e15f71845e966f8ac058b28533f90652e90d52d3"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 2 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

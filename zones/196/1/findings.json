@@ -1,0 +1,159 @@
+{
+ "format": "remapster-findings/2",
+ "map": "196/1",
+ "next_id": 5,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T06:53Z",
+   "reviewed": {
+    "decor.svg": "7379f5f0285ae6660bc15e61468d2c8783ada48e",
+    "drawing.svg": "c1e1b29b52a56646d3b9b9e723aebf7a8273999a",
+    "labels.json": "4fa827486e01cc6b3286f99bfebe506266b12310",
+    "map.svg": "ca876e32906cfa52e6946692bf6098764a975736"
+   },
+   "coverage": {
+    "G-6": "north-west chamber and its tunnel join the deck; the chamber's north-east corner is cut by a slant; the west mine bay runs up to door _5g2 under the deck",
+    "H-6": "north deck with its edge line, three dashed ways under it to the doors; the deck edge over the doors is right, so the shut doors are none; ways end hard and show as strips on the deck",
+    "G-7": "west tunnel, side platform and rock bank match heights and game map; no line missing (the 3.4 yalm drop at (935, 858) is the platform's own edge)",
+    "H-7": "stairs switch back in four flights, each open at the right end, so lint's four loose ends are meant; bridge closed as in the data; lighter patches show in the two middle mounds; levers at the bays are no doors",
+    "F-7": "long west tunnel follows the data; the pool is there in the pond colour, its shore is angular with a sharp corner at the top",
+    "I-6": "north-east chamber and tunnel in place; the chamber's south-east corner is cut by a slant like the one in G-6",
+    "I-7": "tunnel and its fork east are open and follow the data",
+    "J-7": "long east tunnel is right; its pool has the same angular shore as the west one",
+    "G-8": "west tunnel, its fork and the west side chamber are open and match floor and game map",
+    "H-8": "crossing with both side chambers is right; all four ways open",
+    "G-9": "south-west chamber and tunnel closed and joined, rounder than the game map but true to the floor",
+    "H-9": "crossing and the bend to the entrance tunnel are open; no line missing, the listed drops are the tunnel's own rock shoulders",
+    "I-8": "both tunnels and their join are open and true to the floor",
+    "I-9": "junction open; the way to Oldton Movalpolos is open, runs on past the zone line, fades, and its arrow starts at its end. The game map rounds it shut, but the exit is in the data",
+    "H-10": "entrance tunnel fades out past the zone line, arrow and name of Konschtat Highlands stand clear; the forks beyond the line are rightly left out"
+   },
+   "summary": "The map is clear and true: every tunnel, chamber and fork of the game map is there, the great cavern shows its levels and stairs, and both exits are open and named. What is left are blemishes: two chamber corners, the shore of the pools, and two matters of tone in the great cavern."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "H-6/b3",
+   "box": [
+    948,
+    776,
+    1036,
+    810
+   ],
+   "ids": [
+    "floor-10",
+    "floor-11",
+    "floor-12"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "the three ways under the north deck show as strips on it and end hard",
+   "text": "The floor of the ways to doors _5g2, _5g1 and _5g0 (40 yalm) is painted over the north deck (60 yalm), so three strips of another tone, 8 px wide, lie on flat deck. At y 778 strip and dashes stop at full strength. The deck should keep one tone with only the dashed sides on it (F-07), and the sides should fade out at their open north end (E-02). Also in: G-6.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "H-7/a1",
+   "box": [
+    964,
+    814,
+    1020,
+    850
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "lighter patches with hard edges inside the two middle mounds",
+   "text": "Inside each of the mounds bounded by wall-tacbdb and wall-t0637b lies a lighter, angular patch, about (966, 818) to (980, 848) and (1004, 818) to (1018, 848), with a visible edge that follows no line. The mound tops are even there: 45.4 yalm in the middle and 45.2 near the south tip. Each mound is one area between walls and should have one flat tone (H-02). Also in: H-6.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "G-6/b3",
+   "box": [
+    856,
+    780,
+    900,
+    796
+   ],
+   "ids": [
+    "wall-tf9bd4",
+    "wall-9",
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "two corner chambers lose a corner",
+   "text": "wall-tf9bd4 slants from (856, 784) by (880, 787) to (899, 793), so the chamber narrows into the tunnel like a wedge. In the texture and the walkable floor its north side stays at about y 786 as far as x 886 and then drops to about y 793 at x 892; the game map draws the same shoulder, near (884, 783). Right would be a corner at about (886, 786), then (892, 793), with floor-1 along the same points. Also in: I-6, where wall-9 slants from (1197, 816) to (1191, 833) while floor and game map keep the chamber wide, to about x 1198, as far as y 824.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "cartographer",
+   "cell": "F-7/b3",
+   "box": [
+    728,
+    914,
+    756,
+    942
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "the shore of both pools is angular",
+   "text": "floor-1 meets the west pool along (739, 918), (752, 919), (752, 925), (750, 933), (742, 940), with a square corner at (752, 919), so the pool looks cut with scissors. The game map draws both pools round. Right would be a shore bowed softly towards the tunnel that runs into the wall at each end without a corner. The decorator's water and its edge line (water.west-pool, water.west-pool-edge, water.east-pool, water.east-pool-edge) then follow the new shore. Also in: J-7, the east pool, corner at (1296, 918).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
