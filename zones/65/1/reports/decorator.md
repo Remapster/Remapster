@@ -1,6 +1,11 @@
-# Mamook, map 65/1: decorator, r0
+# Mamook, map 65/1: decorator, r1
 
-No findings and no remarks to answer.
+## This round
+
+- **F007**, fixed: the arrow at H-8 starts on the terrace strip, not on the court floor. The other ten arrows also go from high to low, by the heights measured before and past their ledges.
+- **F005**, fixed: the creek's tip at K-8 ends inside the wall.
+- The floorplan's new ledges along the creeks fit the water; nothing else had to change.
+- The two tunnels now open at G-6 have no label: nothing here says where they lead, and passages carry none (E-04).
 
 ## Drawn
 
