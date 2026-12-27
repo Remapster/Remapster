@@ -1,0 +1,58 @@
+{
+ "format": "remapster-findings/2",
+ "map": "193/14",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T10:04Z",
+   "reviewed": {
+    "decor.svg": "0f9f03eee91799e58112f6dfa4069509babc9ff3",
+    "drawing.svg": "40457bb42e125a52739291a677171d3636da0b58",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "cd671145c5b6d67be996b0de7ec3a4c84e13fc02"
+   },
+   "coverage": {
+    "E-12": "Chamber circle, open neck, anteroom, door _5d0 and tunnel walls fit the heights. The monument is drawn as a landmark with paper inside; _5d1 lies in it and needs no opening. No label is missing: the game map prints none.",
+    "F-12": "The passage is open and its walls go on without a seam, but the fork the game map draws from x 728 is missing: new finding.",
+    "F-11": "Nothing drawn. The north arm of the fork belongs here and is part of the finding in F-12. The large cave east of it, from about x 800, is rightly left out: it is floor of 193/15 (Z-02).",
+    "C-13": "Empty, rightly: the game map has only its compass here, and compose sets ours at the bottom right.",
+    "C-14": "Empty, rightly: the lower part of the game map's compass, no floor or wall."
+   },
+   "summary": "The chamber, its anteroom and the tunnel lie true to the data, with the neck, door and passage open. The one fault is past the passage: the game map leads on to a fork with two arms, and our map fades out as a straight tunnel across it."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "F-12/b1",
+   "box": [
+    704,
+    1430,
+    808,
+    1584
+   ],
+   "ids": [
+    "floor-4"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The fork past the passage is missing; the tunnel runs straight on across it",
+   "text": "E-02 asks for the way past a passage as far as the game map draws it. The game map leads on to a fork, and the 3D view of the zone shows the same one. floor-4 stops at x 740 as a straight tunnel, so its fading walls start to cross the mouths of both arms, which begin at about x 728, and nothing tells a player that the way turns north and south. Right: carry the floor in context on to the fork, whose east side is closed at about x 745. The north arm goes up to about y 1434 to 1451, then east, and ends open at about x 800, where the large cave begins. The south arm goes down, bends east at about y 1550 and ends blind at about x 806, y 1563 to 1581. These positions are read from the 3D view and the game map, to about 3 px. Leave the large cave out: it is floor of 193/15 (Z-02). Also in: F-11.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
