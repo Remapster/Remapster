@@ -1,0 +1,279 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "9ad85e62f775e9aa4c52bf0f8c054b47d1f672f6",
+    "features.geojson": "59968d8c7a642ac351f19f7ab203ad9bd4a9063b",
+    "frame.json": "37f0ec949a8bb3afc4c482172324065cb491bd7d",
+    "trim.json": "dad0d570900ab568f160ebb1eda9defaa425cef6",
+    "walkable.geojson": "e374b36773a0c884240bf567ed49ab668c7fab5a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "9ad85e62f775e9aa4c52bf0f8c054b47d1f672f6",
+    "features.geojson": "59968d8c7a642ac351f19f7ab203ad9bd4a9063b",
+    "frame.json": "37f0ec949a8bb3afc4c482172324065cb491bd7d",
+    "trim.json": "dad0d570900ab568f160ebb1eda9defaa425cef6",
+    "walkable.geojson": "e374b36773a0c884240bf567ed49ab668c7fab5a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "9ad85e62f775e9aa4c52bf0f8c054b47d1f672f6",
+    "features.geojson": "59968d8c7a642ac351f19f7ab203ad9bd4a9063b",
+    "frame.json": "37f0ec949a8bb3afc4c482172324065cb491bd7d",
+    "trim.json": "dad0d570900ab568f160ebb1eda9defaa425cef6",
+    "walkable.geojson": "e374b36773a0c884240bf567ed49ab668c7fab5a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "islands-in-the-air",
+   "meant": true,
+   "text": "The main island and the central plateau stand alone in the air and the zone data lists no exits, so the pieces that svgq.py reach reports are meant.",
+   "applies_to": {
+    "box": [
+     870,
+     930,
+     1620,
+     1420
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-islands-from-game-map",
+   "text": "The four western islands at about (528,785), (496,1003), (408,1168) and (444,1310) have no geometry in this folder. Their outlines are taken from the game map alone, good to a few px. Trace them again when the data is mended, or let an editor decide.",
+   "applies_to": {
+    "box": [
+     360,
+     740,
+     570,
+     1340
+    ]
+   },
+   "for": [
+    "surveyor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "small-islands-outlines-only",
+   "text": "The sixteen small islands are pale outlines without floor on purpose (F004): this map's data has no floor on them, and the zone review says people walk on them on map 29/2. An island at about (1040,750) and the high rocks at about (560-740,1090-1450) are in the data but not on the game map, and are left out.",
+   "applies_to": {
+    "box": [
+     360,
+     700,
+     1700,
+     1340
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hills-and-heights",
+   "text": "The line round each of the five hills is the foot of the slope, as on the game map. The walkable data reaches a few px further up the slopes; the hilltops have no floor data. The southern heights have two lines, foot and top of the cliff, as on the game map: the paler second line, the peaks and the outer coast there are land nobody reaches. They fade out in the south, where the terrain has square gaps.",
+   "applies_to": {
+    "box": [
+     840,
+     940,
+     1620,
+     1410
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "central-plateau",
+   "text": "A plateau about 12 yalms high with a lower step about 4 yalms high on its west side, standing free in an open cleft. The cleft is marked as a pit (W-12): nobody can walk on below. It is 3 to 6 px wide in the data; its outer line stands off a little so that the two lines read apart, as on the game map. The few small rocks in it are left out. The data has floor on the plateau, so it is drawn as floor, but no way up was found.",
+   "applies_to": {
+    "box": [
+     1062,
+     1062,
+     1178,
+     1178
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "northeast-basin",
+   "text": "No floor here on purpose: the island's edge runs round a bay in which a shelf of land floats about 15 yalms lower, without floor data. The pale closed line is that shelf, drawn a few px smaller than it is so that the cleft round it shows.",
+   "applies_to": {
+    "box": [
+     1388,
+     1003,
+     1460,
+     1076
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "two-caves",
+   "text": "Two short blind caves that the game map does not draw, each going on from the end of a gully. The dashed line closes at the blind end on purpose.",
+   "applies_to": {
+    "box": [
+     1200,
+     1200,
+     1392,
+     1296
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shelves-past-the-ledges",
+   "text": "At about (1525,1265) and (945,1256) the foot of the cliff meets the outer edge of the island, with a ledge of about 4 yalms at the south-east one. The floor closes there. The level shelves beyond have no floor data past about y 1290; only their pale lines are drawn, as on the game map. The walkable data has a narrow strip past each ledge that is left out.",
+   "applies_to": {
+    "box": [
+     1520,
+     1262,
+     1616,
+     1360
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "markers-off-the-floor",
+   "text": "No marker of this map lies on drawn floor. The home point (672,1036) and the geomagnetic fount (428,1328) lie inside the pale outlines of two small islands, which have no floor since F004, though the brief asks for floor under both. The two markers named zone, at (655,1097) and (1764,1105), lie over empty air. Please check whether these markers belong to map 29/2 before icons are placed here.",
+   "applies_to": {
+    "box": [
+     420,
+     1020,
+     1780,
+     1340
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "9ad85e62f775e9aa4c52bf0f8c054b47d1f672f6",
+    "features.geojson": "59968d8c7a642ac351f19f7ab203ad9bd4a9063b",
+    "frame.json": "37f0ec949a8bb3afc4c482172324065cb491bd7d",
+    "trim.json": "dad0d570900ab568f160ebb1eda9defaa425cef6",
+    "walkable.geojson": "e374b36773a0c884240bf567ed49ab668c7fab5a"
+   },
+   "outputs": {
+    "drawing.svg": "3fd1ad3719e937e185d94dec16f4e118b82a7cbf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "9ad85e62f775e9aa4c52bf0f8c054b47d1f672f6",
+    "features.geojson": "59968d8c7a642ac351f19f7ab203ad9bd4a9063b",
+    "frame.json": "37f0ec949a8bb3afc4c482172324065cb491bd7d",
+    "trim.json": "dad0d570900ab568f160ebb1eda9defaa425cef6",
+    "walkable.geojson": "e374b36773a0c884240bf567ed49ab668c7fab5a"
+   },
+   "outputs": {
+    "drawing.svg": "0c3a0bdd7f5e8a48ff3c9f9c48925fbc6bf0527a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "9ad85e62f775e9aa4c52bf0f8c054b47d1f672f6",
+    "features.geojson": "59968d8c7a642ac351f19f7ab203ad9bd4a9063b",
+    "frame.json": "37f0ec949a8bb3afc4c482172324065cb491bd7d",
+    "trim.json": "dad0d570900ab568f160ebb1eda9defaa425cef6",
+    "walkable.geojson": "e374b36773a0c884240bf567ed49ab668c7fab5a"
+   },
+   "outputs": {
+    "drawing.svg": "8d2b87040aa3f472643a6fc03d3b95e2f53b6160"
+   }
+  }
+ ]
+}
