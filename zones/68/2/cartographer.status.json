@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "669b5ccd9bd64c62a01e72eff16da0a6bdd4f6c4",
+    "features.geojson": "fbeb3f73858b1698d8f0c31c7cfb52288e3a8f90",
+    "frame.json": "e3de7c55b5d4ab2c554ad4ea2411d42947de84c6",
+    "trim.json": "97b5a462d329588f8ad7c67559c7451a41935633",
+    "walkable.geojson": "3e3e1748cbc8bf3eb5af85c49fed73faca20c2b4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -156,8 +173,27 @@
    "at": "2026-12-27"
   },
   {
+   "id": "banks",
+   "text": "ledge-6 and ledge-7 are the outer edges of raised banks at the inner corners of the halls, 1.5 to 2 yalm high. Each ends in the open on purpose, at the side where the bank runs out gently and people walk up: ledge-6 at (1259, 1138), ledge-7 at (1363, 911). No one-way arrow is needed, as the way up is beside it. A second step higher on each bank, about 10 px from the inner corner, is as steep (1.5 to 2 yalm) and has no line: F004 asked for one plain line at the foot, and a second one so close would crowd the corner.",
+   "applies_to": {
+    "box": [
+     1225,
+     900,
+     1400,
+     1145
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
    "id": "pillars",
-   "text": "Round stone pillars, about 9 px across, stand at (1381, 869), (1327, 893), (1430, 931), (1400, 954), (1422, 970), (1203, 1087), (1215, 1127), (1269, 1152), (1213, 1169), (1287, 1137). The game map draws none, so the floor is plain there and the traced ring wall-ta8101 is left out. They could be landmarks if the decorator finds they help.",
+   "text": "The ten large round stone pillars of the two eastern halls are drawn as small closed outlines, with no floor inside, as on 68/7. The game map draws none. The thin posts beside them are left out. The outlines are solid pillars, no holes.",
    "applies_to": {
     "box": [
      1190,
@@ -264,6 +300,21 @@
    },
    "outputs": {
     "drawing.svg": "fa9f4c3650ad7e3b3e3ba0dccb8005597f5161a5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "669b5ccd9bd64c62a01e72eff16da0a6bdd4f6c4",
+    "features.geojson": "fbeb3f73858b1698d8f0c31c7cfb52288e3a8f90",
+    "frame.json": "e3de7c55b5d4ab2c554ad4ea2411d42947de84c6",
+    "trim.json": "97b5a462d329588f8ad7c67559c7451a41935633",
+    "walkable.geojson": "3e3e1748cbc8bf3eb5af85c49fed73faca20c2b4"
+   },
+   "outputs": {
+    "drawing.svg": "462e221178e8a38f498d63ed9c4025add2b1baa3"
    }
   }
  ]
