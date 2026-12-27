@@ -181,192 +181,185 @@
    "type": "exit"
   },
   {
-   "id": "bridge.bolicevre",
-   "type": "place",
    "anchor": {
     "map": [
      1087,
      393
     ]
    },
+   "id": "bridge.bolicevre",
    "label": {
-    "text": "Lord Bolicevre Bridge",
+    "align": "right",
     "offset": [
      -15,
      0
     ],
-    "align": "right",
+    "text": "Lord Bolicevre Bridge",
     "valign": "middle"
    },
-   "note": "gamemap: printed at (1080, 393); moved left so that the bridge does not run through it"
+   "note": "gamemap: printed at (1080, 393); moved left so that the bridge does not run through it",
+   "type": "place"
   },
   {
-   "id": "bridge.market",
-   "type": "place",
    "anchor": {
     "map": [
      1490,
      396
     ]
    },
+   "id": "bridge.market",
    "label": {
-    "text": "Market Bridge",
+    "align": "right",
     "offset": [
      -22,
      0
     ],
-    "align": "right",
+    "text": "Market Bridge",
     "valign": "middle"
    },
-   "note": "gamemap: printed at (1513, 396); moved left so that the bridge does not run through it"
+   "note": "gamemap: printed at (1513, 396); moved left so that the bridge does not run through it",
+   "type": "place"
   },
   {
-   "id": "bridge.jeuno",
-   "type": "place",
    "anchor": {
     "map": [
      1640,
      565
     ]
    },
+   "id": "bridge.jeuno",
    "label": {
-    "text": "Great Jeuno Bridge",
+    "align": "center",
     "offset": [
      150,
      71
     ],
-    "align": "center",
+    "text": "Great Jeuno Bridge",
     "valign": "middle",
     "wrap": 240
    },
-   "note": "gamemap: printed at (1787, 588), on two lines there too; moved down off the grid line"
+   "note": "gamemap: printed at (1787, 588), on two lines there too; moved down off the grid line",
+   "type": "place"
   },
   {
-   "id": "water.promises",
-   "type": "water_name",
    "anchor": {
     "map": [
      585,
      1190
     ]
    },
+   "id": "water.promises",
    "label": {
-    "text": "Fountain of Promises",
+    "text": "Fountain\nof Promises",
     "offset": [
-     -149,
-     -148
+     -263,
+     -150
     ],
-    "align": "right",
-    "valign": "middle",
-    "wrap": 170
+    "align": "center",
+    "valign": "middle"
    },
-   "note": "gamemap: printed at (320, 1040), on two lines and with a leader there too",
    "leader": {
     "points": [
      [
-      -105,
+      -141,
       -148
      ]
     ],
     "shape": "elbow",
     "start": "dot"
-   }
+   },
+   "note": "gamemap: printed at (320, 1040), with a leader there too; place and line break from water-names.json",
+   "type": "water_name"
   },
   {
-   "id": "water.partings",
-   "type": "water_name",
    "anchor": {
     "map": [
      543,
      1385
     ]
    },
+   "id": "water.partings",
    "label": {
-    "text": "Fountain of Partings",
+    "text": "Fountain\nof Partings",
     "offset": [
-     -135,
-     -121
+     -253,
+     -138
     ],
-    "align": "right",
-    "valign": "middle",
-    "wrap": 170
+    "align": "center",
+    "valign": "middle"
    },
-   "note": "gamemap: printed at (286, 1236), on two lines and with a leader there too",
    "leader": {
     "points": [
      [
-      -97,
-      -121
+      -128,
+      -138
      ]
     ],
     "shape": "elbow",
     "start": "dot"
-   }
+   },
+   "note": "gamemap: printed at (286, 1236), with a leader there too; place and line break from water-names.json; 14 px further south than there, so that the grid line at y 1216 does not run through it (N-05)",
+   "type": "water_name"
   },
   {
-   "id": "field.brutus",
-   "type": "region",
    "anchor": {
     "map": [
      1290,
      1300
     ]
    },
+   "id": "field.brutus",
    "label": {
-    "text": "Brutus's Field",
+    "align": "center",
     "offset": [
      0,
      118
     ],
-    "align": "center",
+    "text": "Brutus's Field",
     "valign": "middle"
    },
-   "note": "gamemap: printed at (1190, 1201); six ledges and a pond leave no clear spot there in any size, so it stands south of the field with a leader",
-   "leader": {
-    "points": [],
-    "shape": "straight",
-    "start": "dot"
-   }
+   "note": "gamemap: printed at (1190, 1201); six ledges and a pond leave no clear spot there in any size, so it stands beside the field, south of it, without a leader (N-08)",
+   "type": "region"
   },
   {
-   "id": "field.dietmund",
-   "type": "region",
    "anchor": {
     "map": [
      778,
      1502
     ]
    },
+   "id": "field.dietmund",
    "label": {
-    "text": "Dietmund's Field",
+    "align": "center",
     "offset": [
      -122,
      32
     ],
-    "align": "center",
+    "text": "Dietmund's Field",
     "valign": "middle"
    },
-   "note": "gamemap: printed at (778, 1502); moved left, beside the field, clear of its cliff and ledges"
+   "note": "gamemap: printed at (778, 1502); moved left, beside the field, clear of its cliff and ledges",
+   "type": "region"
   },
   {
-   "id": "water.bastore",
-   "type": "sea",
    "anchor": {
     "map": [
-     1687,
+     1672,
      1536
     ]
    },
+   "id": "water.bastore",
    "label": {
-    "text": "Bastore\nSea",
+    "align": "center",
     "offset": [
      0,
      0
     ],
-    "align": "center",
+    "text": "Bastore\nSea",
     "valign": "middle"
    },
-   "note": "gamemap: printed at (1687, 1560), on two lines there too"
+   "note": "gamemap: printed at (1687, 1560), on two lines there too; place and line break from water-names.json",
+   "type": "sea"
   }
  ],
  "units": "px"
