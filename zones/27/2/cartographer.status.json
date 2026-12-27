@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "8c4a5387497a4db64a3e21c0ae3df99b36d62fd6",
+    "features.geojson": "2461fbbd1c6e33c03abcc51d04bdfff02c85a028",
+    "frame.json": "8dba19a9f3d41e66bcf0fea1be814e3ddf988936",
+    "trim.json": "fe9153c8d737dbf29504ca45968867477ac67b49",
+    "walkable.geojson": "8c702ab6fa04fd4e843f1a9f85e736717055b816"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ladder-openings",
+   "text": "Six openings where a tunnel at 6 yalm meets a hall at 0: a ladder stands in each, so the wall is open and no ledge is drawn across, on purpose. They are at (889,775), (1159,775), (391,1159), (1415,633), (889,1273) and (1415,1273), each about 15 px wide. A ladder mark there would help the player: nothing in the drawing or the tone shows the 6 yalm.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sewer-channel-not-drawn",
+   "text": "The sewer tunnels, the crossing at G-8 and the sewer rooms have a dry channel about 1 yalm below the walkways. It can be stepped over and the game map shows plain ground, so it is left as plain floor without lines. It is no water in the 3D view.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pits",
+   "text": "The nine large brown shapes in the halls are pits about 6 yalm deep with no floor anyone reaches. The strip between the two pits of a hall is a walked bridge.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "upper-room-channel",
+   "text": "The narrow brown shape is a dry channel 2 yalm deep in the floor of the room at I-5, marked as a pit. People walk round its south and east ends. The 6 px strip of floor north of its west end was left out so that one line serves for wall and channel. The game map does not show this room.",
+   "applies_to": {
+    "box": [
+     1118,
+     606,
+     1186,
+     674
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "jambs",
+   "text": "The short free walls at the corners of the halls with pits are real: thin walls about 21 px long on both sides of each arch. The game map shows them as small notches. svgq lint lists their ends as loose.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "barred-ends",
+   "text": "The sewer tunnels end at barred openings; the wall is closed there on purpose and the way behind the bars is not drawn. They are at (1204,384), (1484,384), (1408,692), (1536,692), (1536,1100) and (1024,1228).",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-to-stubs",
+   "text": "A few steps lead up from each of the three small rooms to its narrow stub, at about (419,1024), (605,1024) and (1699,1024). A ladder stands at the end wall of each stub. They may lead to another map; the brief lists no passage there, so the ends are closed.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "beyond-the-gamemap",
+   "text": "Drawn from the data though the game map leaves it out: the room at C-8 with its tunnel, the tunnels at 6 yalm with the room at I-5, the hall at K-4/K-5, the sewer north of it, and the two passages to map 27/1.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "8c4a5387497a4db64a3e21c0ae3df99b36d62fd6",
+    "features.geojson": "2461fbbd1c6e33c03abcc51d04bdfff02c85a028",
+    "frame.json": "8dba19a9f3d41e66bcf0fea1be814e3ddf988936",
+    "trim.json": "fe9153c8d737dbf29504ca45968867477ac67b49",
+    "walkable.geojson": "8c702ab6fa04fd4e843f1a9f85e736717055b816"
+   },
+   "outputs": {
+    "drawing.svg": "e4241215603cf98d0d9b9a36f03b6327181c1077"
+   }
+  }
+ ]
+}
