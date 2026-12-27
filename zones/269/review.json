@@ -17,6 +17,17 @@
     "269/1": 2,
     "269/2": 2
    }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T09:51Z",
+   "reviewed": {
+    "269/1": "3acc9d7e85cbfb82dcec3db9d6e1b5c87aba45e3",
+    "269/2": "4fdca608b76a02b25e937dea4665e265f2c006ce"
+   },
+   "summary": "Both maps now draw the lava alike: twelve dark pits with a closed wall line, the large ones with their lobe behind the cave wall, as on the game map. Nothing else was found that does not fit between the two maps.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -39,7 +50,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The three lava openings are not drawn as pits, as they are on 269/1",
@@ -51,6 +62,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All three openings on 269/2 are closed pits with the dark fill of 269/1, and the north and east ones have their lobe as on the game map. The cartographer is right that one reason in my finding was wrong: walkable.geojson of 269/2 has floor at all three, no gap. The drawing stays, as it matches 269/1, whose walkable floor does have a gap at all nine; whether people can step on the lava of 269/2 goes to the editors in the report."
     }
    ]
   },
@@ -75,7 +93,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Lava is drawn by hand in the canopy colour, unlike the pits on 269/1",
@@ -87,6 +105,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "No pale fill and no thin edge is left at the three pits of 269/2."
     }
    ]
   },
@@ -109,7 +134,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The four large lava pits lack the lobe behind the cave wall",
@@ -121,6 +146,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The four large pits of 269/1 now go on behind the cave wall and have the shape of the red on the game map; the chamber walls end on them, and the five small ones are as before."
     }
    ]
   }

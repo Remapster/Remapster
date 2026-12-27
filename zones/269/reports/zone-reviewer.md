@@ -1,11 +1,11 @@
-# Zone review r0, 269 (Moh Gates)
+# Zone review r1, 269 (Moh Gates)
 
-Both maps were looked at whole beside the game map, and the lava spots closer, in the texture and in 3D.
+All three findings are fixed, and there are no new ones. Both maps were looked at whole again, and the lava closer, beside the game map. Lava is now drawn the same way on both.
 
-Raised: the lava is drawn in two ways. 269/1 has dark pits, 269/2 pale patches. I took the pits as right (W-12), as nobody can walk there and the pale patches read as floor.
+Correction to r0: I wrote that the walkable floor of 269/2 has a gap at each lava opening. That was wrong, I misread the picture. The data has floor in all three. On 269/1 it does have a gap at all nine.
 
-Unsure of:
+Unsure of, for the editors:
 
-- **How lava should look.** The style guide only says that it stays ochre (M-04) and has no rule for its drawing. If the editors want lava to differ from an empty pit, both maps should change together.
+- **Is lava a pit?** W-12 is for a pit nobody can walk on. On 269/2 the data has floor in the lava, and at the north one it lies only about 0.7 yalm below the floor beside it (-60.75 against -60.05). The cartographer says the reach search was off for that map, so the data does not tell whether people get there. If they can walk on it, a pit is the wrong drawing there, and lava needs a rule of its own, for both maps. Until then I kept the two maps alike.
 - **The way between the maps.** passages.json is empty and the walkable floors do not touch. The small chambers at the dead ends of both maps may be where people are warped, but nothing in the data I have says so. I raised nothing.
-- **The southeast cave of 269/1**, south of the line at (1212, 1184). It is drawn, but the walkable floor stops at that line. The 3D view shows a rope or vine there. If people cannot get in, its lines should be paler (F-03); if they can only go down, a red arrow is missing (E-09). I could not tell which, so I raised nothing.
+- **The southeast cave of 269/1**, south of the line at (1212, 1184). It is drawn, but the walkable floor stops at that line, where a rope or vine hangs. If people cannot get in, its lines should be paler (F-03); if they can only go down, a red arrow is missing (E-09). I could not tell which, so I raised nothing.
