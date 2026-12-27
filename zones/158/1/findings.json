@@ -235,6 +235,16 @@
       1,
       0
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The label \"Tenth Floor\", type place, stands where the game map prints it, at about (1024, 413), without the tildes. Its id is floor.tenth, after floor.eleventh on 158/2.",
+     "changed": [
+      "floor.tenth"
+     ]
     }
    ],
    "role": "decorator",
@@ -267,6 +277,13 @@
       1,
       0
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "refused",
+     "text": "The ground has steps, so F-08 asks for the lines. They are low (about 0.3 yalm) and of one texture, so from above or from high up they look like a slope; from eye height the risers and treads are plain. To see it: `mg view 158 1 --at 838,838 --yaw 315 --pitch -8 --height 144.6 --filter detail` shows the flight up to the platform as a straight staircase between its two side walls. `mg view 158 1 --at 866,1236 --yaw 215 --pitch -8 --height 150.6 --filter detail` shows the steps of the west spiral, and `--at 1180,1236 --yaw 145` with the same pitch and height those of the east one. The step edges also show against the outer wall in `mg view 158 1 --at 875,1235 --yaw 250 --pitch -15 --height 152`, without a filter. The height map alone does not decide it, as its values are 0.157 yalm apart. That the game map draws no steps is no sign of a ramp: it leaves both spirals out altogether. If the turn on 158/6 has the same steps, the lines are missing there; I have not looked at that map. If the reviewer or an editor still wants these turns plain for the look of the zone, I take out all the lines named stair-west, stair-east and stair-warp."
     }
    ],
    "role": "decorator",

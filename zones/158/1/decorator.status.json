@@ -38,12 +38,30 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "593e408bc19ebd0972ef23f6321532d682407606",
+    "edges.geojson": "6766903d13030efe35e43312cfcad2510936f5f1",
+    "features.geojson": "d1294fe1f0991396577e10c4b2e4d4690591e753",
+    "frame.json": "70ea34a4fc78d1b3234346141e096965827540e9",
+    "trim.json": "96dd74d160c5831baa59394be15fb5e9ee593be8",
+    "walkable.geojson": "e87c62d571cebe1073b93ec02a0e972bcfc34ca0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "spiral-stairs",
-   "text": "The two spiral ways the brief calls ramps are stairs: the height map climbs in steps of about 0.3 yalm and mg view shows the treads. They are drawn as fanned treads, fewer than in the game. The west flight is level from the corridor to x 832, so it has no treads there. The east one has them all the way round, also at the corridor's open mouth: those belong to its last part, about 14 yalms over the level foot the corridor runs onto.",
+   "text": "The two spiral ways the brief calls ramps are stairs, and so is the short way up to the platform in the north-west hall: mg view shows the risers and treads from eye height, for example --at 866,1236 --yaw 215 --pitch -8 --height 150.6 (see the answer to F005). They are drawn as fanned treads, fewer than in the game. The west flight is level from the corridor to x 832, so it has no treads there. The east one has them all the way round, also at the corridor's open mouth: those belong to its last part, about 14 yalms over the level foot the corridor runs onto.",
    "applies_to": {
     "box": [
      772,
@@ -168,6 +186,23 @@
    "outputs": {
     "decor.svg": "8fcb57865b080abc78fc65c7a6e3fc0b43a61c94",
     "labels.json": "c9465ce4cca09e70836c3838c03719bc4539e019"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "593e408bc19ebd0972ef23f6321532d682407606",
+    "edges.geojson": "6766903d13030efe35e43312cfcad2510936f5f1",
+    "features.geojson": "d1294fe1f0991396577e10c4b2e4d4690591e753",
+    "frame.json": "70ea34a4fc78d1b3234346141e096965827540e9",
+    "trim.json": "96dd74d160c5831baa59394be15fb5e9ee593be8",
+    "walkable.geojson": "e87c62d571cebe1073b93ec02a0e972bcfc34ca0"
+   },
+   "outputs": {
+    "decor.svg": "8fcb57865b080abc78fc65c7a6e3fc0b43a61c94",
+    "labels.json": "b779739208da4e4700b9bea7df24a4ef4b8efa92"
    }
   }
  ]
