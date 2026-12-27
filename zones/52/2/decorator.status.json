@@ -1,0 +1,155 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "f811e07f53dee9c6a4b5eb6f674d0aad44ff0206",
+    "edges.geojson": "98d36a2c05a7e9a555d379b4eed4a1a9ebcb490d",
+    "features.geojson": "47e31336d43898d64cb79bae218bd734909c7e50",
+    "frame.json": "54b1b0acadf0a476577bf7438b5a177b60ae6360",
+    "trim.json": "a242987c250f130125a99bb008e50b0f1967617f",
+    "walkable.geojson": "6a828aa183b7dac833ba3444458ddc8bce0ce42a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "exit-names-on-sea",
+   "text": "Halvung, Alzadaal Undersea Ruins and the islet's Mamook stand on the sea. Tandjana Islet has no room for them: the three covered ways end 20 to 30 px from the coast. Their arrows cross the coast line for the same reason.",
+   "applies_to": {
+    "box": [
+     770,
+     590,
+     1410,
+     885
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "straits-name-moved",
+   "text": "Sicklemoon Straits is moved 10 px west and 4 px north of its given position, clear of the coast at its last letter and of the grid line below. The labels report still says it crosses wall-4: that is the corner of its box beside the shorter second line; no letter touches the coast in the preview.",
+   "applies_to": {
+    "box": [
+     950,
+     725,
+     1660,
+     832
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hills-moved-for-names",
+   "text": "Hills and the northern mountain near the Jade Sepulcher name stand up to about 65 px from where the game map has them, because the name needs that land; two or three small hills there are left out. The hills east of the mainland's Mamook name moved about 15 px.",
+   "applies_to": {
+    "box": [
+     1080,
+     960,
+     1460,
+     1260
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "one-tent-for-two",
+   "text": "The camp's two tents are about 5 px wide on this map. One tent stencil stands for both, about 15 px south-east of them so that it keeps clear of the wall. The game map draws no tent.",
+   "applies_to": {
+    "box": [
+     998,
+     1317,
+     1040,
+     1352
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "islet-ledge-no-arrow",
+   "text": "No red arrow at ledge-t1ce37: neither the pictures nor the data prove that people can jump down there.",
+   "applies_to": {
+    "box": [
+     784,
+     755,
+     802,
+     792
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "islet-pool-drawn",
+   "text": "The pool is drawn from the data's water. The game map shows only an outlined shape there.",
+   "applies_to": {
+    "box": [
+     740,
+     767,
+     768,
+     795
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "f811e07f53dee9c6a4b5eb6f674d0aad44ff0206",
+    "edges.geojson": "98d36a2c05a7e9a555d379b4eed4a1a9ebcb490d",
+    "features.geojson": "47e31336d43898d64cb79bae218bd734909c7e50",
+    "frame.json": "54b1b0acadf0a476577bf7438b5a177b60ae6360",
+    "trim.json": "a242987c250f130125a99bb008e50b0f1967617f",
+    "walkable.geojson": "6a828aa183b7dac833ba3444458ddc8bce0ce42a"
+   },
+   "outputs": {
+    "decor.svg": "42b455ff9b27ac24728281dc48e78d5a57dfdc29",
+    "labels.json": "48ffea97348bf7b9d71000fb04a9267f9e0457fb"
+   }
+  }
+ ]
+}
