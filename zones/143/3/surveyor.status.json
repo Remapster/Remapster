@@ -1,0 +1,176 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (mines 0.994; all floor 0.994); marked not floor, in none of these shares: 106.4 m.u.² of reached floor: mines.ops[1] 80.4 (arch tops, wall ledges and timber tops 3 yalm and more over the tunnel floor (31 to 34): nobody walks there); mines.ops[2] 7.6 (arch tops, wall ledges and timber tops 3 yalm and more over the tunnel floor (31 to 34): nobody walks there); mines.ops[3] 8.1 (arch tops, wall ledges and timber tops 3 yalm and more over the tunnel floor (31 to 34): nobody walks there); mines.ops[4] 3.3 (top of the masonry housing beside the lift shaft, 2 yalm over the hall floor (32)); mines.ops[5] 7.2 (tops of the engine blocks along the east side of the canal platform, 1 yalm and more over its deck (31.5)); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "6f11b36f913f587d6fd301f551748fcbb0917072",
+    "frame.json": "7b83ff781484f1bec07ded1a9240821e661f9c51",
+    "walkable.geojson": "b9329eb64d59f7a509d02eb7a34440da879a4340"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lift",
+   "text": "The hole in this hall is the lift shaft, passage @3z0 to 143/1 and 143/2. The platform is not in this map's data, so the picture shows an empty hole: it is the lift, not missing floor. The bar beside it is the top of a masonry housing 2 yalm high, no floor and no bridge.",
+   "applies_to": {
+    "box": [
+     277,
+     245,
+     282,
+     250
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-passage",
+   "text": "The corridor ends at v 207 because the data was cut there: it is the open passage to 143/2, not a wall. The game map draws a round cave beyond it with a way to each side (about 270 191 to 290 208). That floor belongs to map 143/2, so no trim of this map can show it.",
+   "applies_to": {
+    "box": [
+     276,
+     190,
+     284,
+     212
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-tunnel-end",
+   "text": "The game map ends this tunnel near (217, 237), at a rockfall. The data has more tunnel behind it, with two ends cut off straight at (208, 232) and (216, 224) and nothing beyond them in the zone. The data counts it as reached, but in 3D the rocks seem to fill the way, so it may be a part players cannot reach. Not proven: see F-03 in the style guide for how to draw it if so.",
+   "applies_to": {
+    "box": [
+     207,
+     223,
+     223,
+     239
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-rockfall",
+   "text": "A rockfall like the one of west-tunnel-end stands here, and in 3D the way looks blocked. The game map draws the tunnel through without a break. The trim leaves the rocks standing and shows the floor on both sides.",
+   "applies_to": {
+    "box": [
+     310,
+     236,
+     315,
+     240
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "canal-platform",
+   "text": "A stone and timber platform with an engine, reached from the north bank. Its decks and plank ways (about 31.5 yalm) are real floor with railings. The two wooden tubs on its west side hang at the rails that run west. The row of blocks on its east side is masonry about 1 yalm over the deck, no floor. The game map draws only a short stub here.",
+   "applies_to": {
+    "box": [
+     259,
+     259,
+     269,
+     269
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bridges",
+   "text": "Three timber bridges cross the canal at u 248, 280 and 312, deck about 33 yalm. At both ends of each the bank runs on under the deck (28 to 30 yalm); these strips are the largest floor the trim still hides, 3 square map units each.",
+   "applies_to": {
+    "box": [
+     246,
+     258,
+     314,
+     270
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "arch-tops",
+   "text": "The level 1 pieces of the brief (P35, P17, P24, P48, P51 and the smaller ones) are tops of rocks, wall ledges, timbers and masonry, marked as not floor in the trim. None is a bridge or an upper way: this map needs no bars in floor-L1 for them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "canal-ends",
+   "text": "The canal and its banks stop straight at u 160 and u 384 because the data ends there, no wall. The game map draws the canal shorter and lets it fade out at about u 195 in the west and u 352 in the east.",
+   "applies_to": {
+    "box": [
+     160,
+     255,
+     384,
+     272
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "6f11b36f913f587d6fd301f551748fcbb0917072",
+    "frame.json": "7b83ff781484f1bec07ded1a9240821e661f9c51",
+    "walkable.geojson": "b9329eb64d59f7a509d02eb7a34440da879a4340"
+   },
+   "outputs": {
+    "trim.json": "773d864409b5c4ccf950debc9b572d2bd5ca89ad"
+   }
+  }
+ ]
+}

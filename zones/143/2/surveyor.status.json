@@ -1,0 +1,206 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (mine 0.992, gallery 0.990; all floor 0.985); marked not floor, in none of these shares: 46.1 m.u.² of reached floor: mine.ops[1] 15.1 (roof and ledges of the refining machine (mill) that stands in the chamber from the lower floor up past the gallery; nobody walks on it); mine.ops[2] 5.5 (ground inside the solid rock heap in the hall: the heap stands on it and the game map draws the heap as an obstacle); mine.ops[3] 14.9 (ground inside the solid rock heap in the hall: the heap stands on it and the game map draws the heap as an obstacle); mine.ops[4] 3.9 (ground inside the solid rock heap in the hall: the heap stands on it and the game map draws the heap as an obstacle); mine.ops[5] 4.7 (ground inside the solid rock heap in the hall: the heap stands on it and the game map draws the heap as an obstacle); mine.ops[6] 1.5 (ground inside the solid rock heap in the hall: the heap stands on it and the game map draws the heap as an obstacle); mine.ops[7] 1.4 (railing of the zone's lift, alone in the rock with no floor of this map round it); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8acc4098d76568343b75dff30c0ca6f3787fc280",
+    "frame.json": "1d07d169daf4658fa95a226d225e78281a26542c",
+    "walkable.geojson": "89dc24c39870439792dad81b9d4fe38e6b5cc915"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-trims",
+   "text": "The trims mine and gallery are the same mine and differ only in the mill chamber: mine shows its lower floor (about 16 yalm), gallery the upper way over it (about 31 to 33 yalm), as the game map draws it. In mine the two climbing tunnels break off at the chamber; that is the trim, not a wall: take them from gallery, where they run on into the gallery.",
+   "applies_to": {
+    "box": [
+     262,
+     204,
+     299,
+     240
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gallery-over-tunnel",
+   "text": "The gallery's northern arc crosses over the tunnel that comes from the hall and opens into the chamber below it (tunnel floor about 16, arc about 27 to 33 yalm). The two do not meet: arc solid, tunnel walls under it hidden.",
+   "applies_to": {
+    "box": [
+     275,
+     204,
+     286,
+     212
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "mill",
+   "text": "The brick and iron thing in the middle is a refining machine, about 2 by 5 map units. It stands on the lower floor and rises to 34 yalm, past the gallery. Nobody walks on it, its roof is marked as not floor. It is whole in gallery; mine cuts it off near the floor, so only its foot, boxes and a conveyor show there, with a small hole in the floor at 279.5, 216.5. The game map draws its outline.",
+   "applies_to": {
+    "box": [
+     278,
+     215,
+     281.2,
+     220.2
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gratings",
+   "text": "Iron gratings beside the machine: the one west of it, at 23.5 yalm, lies between the two floors and runs partly under the gallery (4 square map units stay hidden there). I found no stair to it. The ones at gallery height, about 32 yalm, are floor of the gallery.",
+   "applies_to": {
+    "box": [
+     275,
+     214,
+     283,
+     219.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "channel-is-water",
+   "text": "The black channel through the mill chamber is water in the data (about 12 yalm, 4 below the banks), and the game map paints it green at 277 to 282, 222 to 237. The brief's 'no water: plain ground' is wrong there. It goes on north round the lower floor and under the gallery. The black stubs at 273, 211 and 280, 241 are where it runs into the rock: no floor and no way for people.",
+   "applies_to": {
+    "box": [
+     272.5,
+     209,
+     286,
+     243
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-heap",
+   "text": "The dark shape in the hall is a solid heap of rock, up to 6 yalm high. The game map draws it as a closed outline, but the wall lines have none: draw it from the texture. The ground inside the heap is marked as not floor; that is the one patch the cover lists as shown by no picture.",
+   "applies_to": {
+    "box": [
+     258,
+     186,
+     270.5,
+     196.6
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "narrow-spots",
+   "text": "At 312, 194 and 328, 210 the tunnel shrinks to a low hole under a rock lip (about 3.5 yalm high) with boulders in it. The lip hides a little floor and shows as a pale bar in the heights: it is no bridge or wall across. The game map breaks the tunnel at both spots. From the data I cannot tell whether people get through.",
+   "applies_to": {
+    "box": [
+     310,
+     192,
+     330,
+     212
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cut-ends",
+   "text": "Straight ends of floor that are passages, not walls: 224, 200 (west, to 143/1), 296, 208 (to 143/1) and the gallery's south tip at 280, 224 (to 143/3, through a gate in the rock). The game map draws a chamber behind each of the first two; that floor belongs to 143/1.",
+   "applies_to": {
+    "box": [
+     223,
+     198,
+     298,
+     225
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lift-removed",
+   "text": "I removed the railing of the zone's lift at 279.6, 263. No floor of this map lies round it and the game map draws nothing there. The brief lists it as the lift passage to 143/1 and 143/3; no way on this map leads to it.",
+   "applies_to": {
+    "box": [
+     278,
+     261.5,
+     281.2,
+     264.2
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8acc4098d76568343b75dff30c0ca6f3787fc280",
+    "frame.json": "1d07d169daf4658fa95a226d225e78281a26542c",
+    "walkable.geojson": "89dc24c39870439792dad81b9d4fe38e6b5cc915"
+   },
+   "outputs": {
+    "trim.json": "af9696240be8a3fdfbdbb8815089d0597d2fff9d"
+   }
+  }
+ ]
+}

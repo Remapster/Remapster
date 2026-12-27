@@ -1,0 +1,332 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "ad42c31df7cd8becbe70e45a89bf09d85e018853",
+    "features.geojson": "6f11b36f913f587d6fd301f551748fcbb0917072",
+    "frame.json": "7b83ff781484f1bec07ded1a9240821e661f9c51",
+    "trim.json": "773d864409b5c4ccf950debc9b572d2bd5ca89ad",
+    "walkable.geojson": "b9329eb64d59f7a509d02eb7a34440da879a4340"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "ad42c31df7cd8becbe70e45a89bf09d85e018853",
+    "features.geojson": "6f11b36f913f587d6fd301f551748fcbb0917072",
+    "frame.json": "7b83ff781484f1bec07ded1a9240821e661f9c51",
+    "trim.json": "773d864409b5c4ccf950debc9b572d2bd5ca89ad",
+    "walkable.geojson": "b9329eb64d59f7a509d02eb7a34440da879a4340"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "ad42c31df7cd8becbe70e45a89bf09d85e018853",
+    "features.geojson": "6f11b36f913f587d6fd301f551748fcbb0917072",
+    "frame.json": "7b83ff781484f1bec07ded1a9240821e661f9c51",
+    "trim.json": "773d864409b5c4ccf950debc9b572d2bd5ca89ad",
+    "walkable.geojson": "b9329eb64d59f7a509d02eb7a34440da879a4340"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "west-tunnel-end",
+   "text": "The game map ends this tunnel at the rockfall near (865, 951), so it is closed there. The tunnel behind it is drawn with data-unreached (F-03), open where the data is cut at (832, 928) and (864, 896). That players cannot pass the rocks is not proven.",
+   "applies_to": {
+    "box": [
+     828,
+     892,
+     892,
+     957
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-rockfall",
+   "text": "The same kind of rockfall lies here, but the game map draws this tunnel through, so it stays open. Whether players can pass is not proven.",
+   "applies_to": {
+    "box": [
+     1238,
+     942,
+     1262,
+     962
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "big-halls",
+   "text": "The two halls are drawn with straight walls in line with the corridors, as on the game map. Left out on purpose: the ledge about 3 px wide and 2 yalm high along their walls, the cut corners and the small pillars where corridors enter.",
+   "applies_to": {
+    "box": [
+     984,
+     920,
+     1064,
+     1000
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lift",
+   "text": "The three-sided box is the fence and masonry round the lift, open to the east at door _3z5. The platform inside is plain floor and needs the label Elevator. The narrow counterweight well beside it is left out.",
+   "applies_to": {
+    "box": [
+     1108,
+     982,
+     1127,
+     1000
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "canal-platform",
+   "text": "Platform over the water with two arms. The gaps in the south side of the arms are the gates _3z0 and _3z1, where the two tubs hang; no floor lies beyond them. The arms are drawn 1 px wider than they are. The engine on the east side, about (1062, 1045) to (1073, 1072), is no floor and has no outline: a landmark there would explain the platform. Doors _3z2, _3zb and _3zc are small parts of the tubs and need no opening.",
+   "applies_to": {
+    "box": [
+     1034,
+     1034,
+     1076,
+     1074
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "canal-ends",
+   "text": "The canal and its banks are drawn to the edge of the data, x 640 and x 1536, and are open there. The game map shows them only from about x 780 to x 1408 and lets the water fade out. The water could fade at both ends.",
+   "applies_to": {
+    "box": [
+     640,
+     1020,
+     1536,
+     1090
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "canal-stub",
+   "text": "A tunnel mouth cut off by the data at y 1024, with nothing behind it in the zone. It is open on purpose (E-01); the two loose ends lint names are its sides.",
+   "applies_to": {
+    "box": [
+     1490,
+     1018,
+     1516,
+     1034
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "mushroom-shelf",
+   "text": "The shelf in the west of this cave has a line only where the step is over 1 yalm; in the middle, about y 1240 to 1249, it is about 1 yalm and taken as walkable.",
+   "applies_to": {
+    "box": [
+     840,
+     1227,
+     882,
+     1267
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bridges",
+   "text": "Three timber bridges at x 992, 1120 and 1248: water runs under them.",
+   "applies_to": {
+    "box": [
+     985,
+     1032,
+     1255,
+     1079
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-east",
+   "text": "Past the exit z3z2 the cave to Waughroon Shrine is drawn whole, as on the game map. The way goes on east from it at y 1306 to 1317 and ends, faded, at (1110, 1312). An exit arrow there should start east of x 1110 (E-05). The data closes the cave at x 1078; the narrow way after it is from the game map only.",
+   "applies_to": {
+    "box": [
+     1020,
+     1294,
+     1112,
+     1333
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-south",
+   "text": "Past the exit z3z4 the way and its cave lie in context and fade at about y 1255: the game map draws no more of it. data-covered is set to no, as the game map draws solid walls.",
+   "applies_to": {
+    "box": [
+     1102,
+     1204,
+     1141,
+     1272
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-gallery",
+   "text": "The round cave past the passage at (1120, 829) belongs to map 143/2. Its shape is taken from the game map and agrees with the 3D view; this map has no height data there. It is on floor-L0 with its own walls because compose fades a ring in context to pieces; only the two side ways are context. The middle is no floor: rock falls away there to a deep space with machinery. It is marked as a hole (W-11): floor people walk on map 143/2 lies below, so compose fills it. The mill stands over its south edge. The small upright bar the game map draws south of the middle is left out.",
+   "applies_to": {
+    "box": [
+     1058,
+     760,
+     1182,
+     830
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "ad42c31df7cd8becbe70e45a89bf09d85e018853",
+    "features.geojson": "6f11b36f913f587d6fd301f551748fcbb0917072",
+    "frame.json": "7b83ff781484f1bec07ded1a9240821e661f9c51",
+    "trim.json": "773d864409b5c4ccf950debc9b572d2bd5ca89ad",
+    "walkable.geojson": "b9329eb64d59f7a509d02eb7a34440da879a4340"
+   },
+   "outputs": {
+    "drawing.svg": "8b42b4ef5629874d9254286718169c8c884458e7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "ad42c31df7cd8becbe70e45a89bf09d85e018853",
+    "features.geojson": "6f11b36f913f587d6fd301f551748fcbb0917072",
+    "frame.json": "7b83ff781484f1bec07ded1a9240821e661f9c51",
+    "trim.json": "773d864409b5c4ccf950debc9b572d2bd5ca89ad",
+    "walkable.geojson": "b9329eb64d59f7a509d02eb7a34440da879a4340"
+   },
+   "outputs": {
+    "drawing.svg": "7b82f5c2d07761071631e1c00b57597fe097d3fb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "ad42c31df7cd8becbe70e45a89bf09d85e018853",
+    "features.geojson": "6f11b36f913f587d6fd301f551748fcbb0917072",
+    "frame.json": "7b83ff781484f1bec07ded1a9240821e661f9c51",
+    "trim.json": "773d864409b5c4ccf950debc9b572d2bd5ca89ad",
+    "walkable.geojson": "b9329eb64d59f7a509d02eb7a34440da879a4340"
+   },
+   "outputs": {
+    "drawing.svg": "4835e157586efc04bc21e3ecab3a938ba64dacc3"
+   }
+  }
+ ]
+}

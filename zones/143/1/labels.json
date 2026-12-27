@@ -1,0 +1,65 @@
+{
+  "labels": [
+    {
+      "anchor": {
+        "map": [
+          834.4,
+          1056.16
+        ]
+      },
+      "arrow": {
+        "angle": 180.0,
+        "gap": 60,
+        "length": 84
+      },
+      "id": "exit.zone_line:z3z0",
+      "label": {
+        "align": "right",
+        "offset": [
+          -160,
+          0
+        ],
+        "text": "North Gustaberg",
+        "valign": "middle",
+        "wrap": 320
+      },
+      "link": {
+        "zone": 106
+      },
+      "note": "exits.json: the exit label compose generates (rid:z3z0>z2y9)",
+      "style": "label.exit",
+      "type": "exit"
+    },
+    {
+      "id": "lift.elevator",
+      "type": "door",
+      "anchor": {
+        "map": [
+          1119,
+          1052
+        ]
+      },
+      "label": {
+        "text": "Elevator",
+        "offset": [
+          49,
+          -28
+        ],
+        "align": "left",
+        "valign": "middle"
+      },
+      "leader": {
+        "points": [
+          [
+            33,
+            -28
+          ]
+        ],
+        "shape": "elbow",
+        "start": "dot"
+      },
+      "note": "brief: lift-platform, the lift to maps 2 and 3; not printed on the game map (E-10). Type door as on map 3 (F002, Z-01)"
+    }
+  ],
+  "units": "px"
+}
