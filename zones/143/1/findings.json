@@ -58,6 +58,27 @@
     "I-9": "the south hall and its ledge are unchanged; clean"
    },
    "summary": "The four tunnels that heaps of rock block now end on each side of the heap, as on the game map, and every part of the mine can still be reached. The rest is as it was: true shape, all ways, lift, water and exit label in place. Nothing is left to fix."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T08:23Z",
+   "reviewed": {
+    "decor.svg": "6acdfb6257cc4dc19500ac8651003a38c9d845a9",
+    "drawing.svg": "d3537bad5a1cc6ffb18902f146769d2a0a9a4a52",
+    "labels.json": "5cef16908f2ae131a151f2bd79e65093fce31eb5",
+    "map.svg": "61a3e56709404154025ad7bb6c9efcd6f93f044e"
+   },
+   "coverage": {
+    "H-7": "unchanged: the tunnel at (992,907) ends on each side of the heap; clean",
+    "I-7": "unchanged: the cave's ledges, the chamber and the water's north end; clean",
+    "J-7": "unchanged: the loop from the cave to the chamber; clean",
+    "H-8": "unchanged: the tunnel end past the heap and the junctions; the way at (972,1056) stays open as the game map has it",
+    "I-8": "Elevator is now italic and pale, type door, 11 px clear of the nearest wall and between two horizontal grid lines; the leader starts close to it, crosses one wall besides the water's edges and ends in a dot on the lift",
+    "H-9": "unchanged: the loop to the south hall; clean",
+    "I-9": "unchanged: the south hall and its ledge; clean"
+   },
+   "summary": "Only the lift's label changed: Elevator now has the small italic type of a door, as the finding asks. It is easy to read, clear of all lines, and its leader still ends on the lift. Nothing else on the map moved, and nothing is left to fix."
   }
  ],
  "findings": [
@@ -150,6 +171,13 @@
      "changed": [
       "lift.elevator"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "lift.elevator has type door and shows as 26 px pale italic, the type the finding gives for map 3; its place and leader are kept, and it is clear of all lines."
     }
    ],
    "role": "decorator",
@@ -167,7 +195,7 @@
    "category": "design",
    "title": "The same lift is labelled in two styles on maps 1 and 3",
    "text": "The lift is one thing on both maps, but its label Elevator has type building on map 1 (upright, 34 px, strong) and type door on map 3 (italic, 26 px, pale). Z-01 asks for one style for one kind of thing. On map 3 the larger type does not fit between the two bridges, where the label stands, and N-03 allows the smaller one there. So map 1 is the one to change: type door for lift.elevator, with its place and leader kept.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }

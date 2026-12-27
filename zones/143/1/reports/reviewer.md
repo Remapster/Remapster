@@ -1,10 +1,8 @@
-# Review r1 of map 143/1, Palborough Mines
+# Review r0 of map 143/1, Palborough Mines, after the zone review
 
-F001 is fixed, and there is no new finding.
+F002 is fixed: the label Elevator now has type door. There is no new finding.
 
 ## What I am unsure of
 
-- **The heap at (972,1056), left open.** In the data it blocks the tunnel as much as the four that are now closed. It is open only because the game map leaves a gap there. It lies on the direct way from the exit to the lift hall, so a player would notice if it is wrong. If it is closed, the way round over G-8 and H-7 remains.
-- **The four closed heaps.** The game map and the 3D view agree that they are blocked, but nobody has tried them in the game. The walkable floor of level 0 does run through them, most likely as the ground under the rock.
-
-One short visit to the mine would settle both.
+- **The match with map 3.** My data shows map 1 only. I checked the label against what F002 says of map 3, not against map 3 itself.
+- **The heaps of rock, as in the last review.** The one at (972,1056) is drawn open only because the game map leaves a gap there; the other four are closed. Nobody has tried any of them in the game.
