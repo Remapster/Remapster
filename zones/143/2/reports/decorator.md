@@ -15,3 +15,6 @@ No remarks and no findings were open.
 - Whether people can jump from the gallery to the lower floor. If they can, a one-way arrow belongs there, but the stencil is large for the chamber.
 - The strip of the passage to map 3 covers the middle of the water the game map shows. It is the cartographer's; see the handoff.
 - The water ends with a straight edge at y 970, where the game map lets the channel fade out.
+
+## Round r1
+The cartographer closed the tunnel at the boulder heap in J-6 (F001). It touches no decor, so `decor.svg`, `labels.json` and the handoff stay as they were. The heap has no drawing of its own: the game map shows only the two closed ends there. I looked at the new preview of the whole mine and of the mill chamber beside the game map.
