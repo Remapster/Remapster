@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "205/5",
- "next_id": 3,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -103,6 +103,73 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F013",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-6",
+   "box": [
+    998,
+    806,
+    1012,
+    850
+   ],
+   "ids": [
+    "flame-crack"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "A crack in the floor that the other maps leave out",
+   "text": "The narrow groove across the tunnel is also on map 1, at (1067,763), in the same shape, and is not drawn there. The game map shows it on neither. The dark stroke across the way looks like a barrier. Right: take it out, so that the two tunnels look alike (Z-01).",
+   "status": "open"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F014",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "I-6",
+   "box": [
+    1097,
+    812,
+    1118,
+    842
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The pit in the north-east corner is not drawn",
+   "text": "At (1108,828) the ground drops from about 0 to -3.0 yalms over some 6 yalms, in the corner of the tunnel. Map 1 has the same corner pit at (1175,763) and shows it. The game map leaves this one out. Right: a closed wall line with data-pit=\"1\", as at (1088,967) on this map (W-12).",
+   "status": "open"
   }
  ]
 }
