@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "ee34f4ef050259f14dad4e5d854e70b0fbe05783",
+    "features.geojson": "9d3d25a0c35d97592c7b4918322ceeba932a4705",
+    "frame.json": "f3c30ee916df53edd2bfad9785f0e2afcd0977d1",
+    "trim.json": "cc9e950f3bee6d9db0e04c6bb47a3fa2e946eecc",
+    "walkable.geojson": "05c9d935b2e5200a34b6a3d31f0a992c3c22fa0d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -100,13 +117,13 @@
   },
   {
    "id": "way-to-193-15",
-   "text": "Past x = 704 the tunnel belongs to 193/15. Only a short piece to x = 740 is drawn and fades. The game map goes on to a fork at about x 725 to 747 with two arms and a large cave; these are left out as floor of 193/15.",
+   "text": "Past x = 704 all floor belongs to 193/15. It is drawn as far as the game map draws the tunnels: to the fork, whose east side is closed at x 745, with an arm north and east to x 802 and an arm south and east to x 806. The large cave beyond the north arm is left out. The south arm is a dead end in the zone, but compose fades it like an open end; a wall drawn round the end faded as well, so none is kept.",
    "applies_to": {
     "box": [
      704,
-     1490,
-     745,
-     1516
+     1430,
+     808,
+     1584
     ]
    },
    "for": [
@@ -132,6 +149,21 @@
    },
    "outputs": {
     "drawing.svg": "40457bb42e125a52739291a677171d3636da0b58"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "ee34f4ef050259f14dad4e5d854e70b0fbe05783",
+    "features.geojson": "9d3d25a0c35d97592c7b4918322ceeba932a4705",
+    "frame.json": "f3c30ee916df53edd2bfad9785f0e2afcd0977d1",
+    "trim.json": "cc9e950f3bee6d9db0e04c6bb47a3fa2e946eecc",
+    "walkable.geojson": "05c9d935b2e5200a34b6a3d31f0a992c3c22fa0d"
+   },
+   "outputs": {
+    "drawing.svg": "08d24ef1cf47131b0cdf0da1d9d22d43d926dd88"
    }
   }
  ]
