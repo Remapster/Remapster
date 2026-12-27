@@ -1,0 +1,154 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "c0331d77770b36fccafcf21c2b67c93e5004b1fc",
+    "features.geojson": "02489d3e5420041f7010a35d06aeb4be24d0a04b",
+    "frame.json": "f8985d6f9bb6d90148ac91f70b6345260ba50837",
+    "trim.json": "c501ce65b9b5397a19af8d42fd610cafe1a70495",
+    "walkable.geojson": "70e66d2bc4ca671171b5145edf409285f00127d7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stair-top-edge",
+   "text": "The line at y 832 from the ring wall to the outer wall is drawn on purpose. It is the edge of the stair's top (60 yalm) over the low floor (48 yalm), a drop of 12 yalm, not a wall across the low floor. The surveyor asked to leave this passage to 157/5 open; without the line it looks as if people could walk from the corridor straight north onto the stair's top. The stair goes on clockwise on 157/5, over the low floor in the southeast, so no floor is drawn past the edge: it would cover, or lie unseen under, the way in from the corridor. The link to the fifth floor belongs just north of this line.",
+   "applies_to": {
+    "box": [
+     1232,
+     790,
+     1276,
+     836
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stair-flight",
+   "text": "The winding stair starts at the south of the hall, at x 1216 between y 851 and 888, and climbs clockwise by west and north between the ring wall and the outer wall to the line at y 832 in the east. Plain floor is drawn there; the treads are yours. compose gives the stair no lighter tone than the low floor, so the treads must show the climb.",
+   "applies_to": {
+    "box": [
+     1160,
+     776,
+     1272,
+     888
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stair-hall-gamemap",
+   "text": "The game map closes the ring in the east, opens it in the southwest and draws a line from the ring to the outer wall near x 1222. The data has none of these: the ring is open to the southeast and the stair's foot is level with the low floor. The drawing follows the data.",
+   "applies_to": {
+    "box": [
+     1160,
+     776,
+     1272,
+     888
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "warp-platforms",
+   "text": "Three round platforms, 2.3 yalm over the hall floor, open at their steps towards the middle of the hall. The two short lines at each are the sides of the steps; their free ends are meant. The game map draws a small circle there instead. The steps are yours: centres of the flights about (838, 826), (1286, 1030) and (826, 1222).",
+   "applies_to": {
+    "box": [
+     828,
+     795,
+     869,
+     836
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ribs-smoothed",
+   "text": "The rock ribs of halls and corridors, and the door jambs that narrow the straight mouths of the halls by about 1.2 yalm on each side, are left out as nooks under 1.5 yalm (W-07), as on the game map. The diagonal mouths of the northwest, northeast and southwest halls keep their narrower width.",
+   "applies_to": {
+    "box": [
+     750,
+     712,
+     1338,
+     1336
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lattice-gates",
+   "text": "The three lattice gates at about (900, 924), (1048, 1152) and (1280, 1092) are openings; nothing is drawn across the corridors.",
+   "applies_to": {
+    "box": [
+     1256,
+     1084,
+     1304,
+     1100
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "c0331d77770b36fccafcf21c2b67c93e5004b1fc",
+    "features.geojson": "02489d3e5420041f7010a35d06aeb4be24d0a04b",
+    "frame.json": "f8985d6f9bb6d90148ac91f70b6345260ba50837",
+    "trim.json": "c501ce65b9b5397a19af8d42fd610cafe1a70495",
+    "walkable.geojson": "70e66d2bc4ca671171b5145edf409285f00127d7"
+   },
+   "outputs": {
+    "drawing.svg": "843a898059fbdf18c08153ec87cc11088a486ac8"
+   }
+  }
+ ]
+}
