@@ -1,0 +1,110 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "08e362815411a920c5f3cb3124faa744d2e79f65",
+    "edges.geojson": "8ab868b1d3d974ce67ff2615c818eba5d9553d3f",
+    "features.geojson": "8f8541c549351b5f2858598b845f99d99d1b9111",
+    "frame.json": "810908ff42b0c2fd75d717fb1eeeda2a3f816365",
+    "trim.json": "9a90bb8e6c0bd66ae35d007cc0491e99c947ce1a",
+    "walkable.geojson": "5bc4342eaa56e5ccc6af77b133b9d183feebb17e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "exit-arrow-turned",
+   "text": "The game map has the arrow above the tunnel, level, pointing east. Here it starts at the end of the drawn way (E-05) and turns up to the name: a level one from there points at the wall of the next tunnel, about 45 px away, and seems to lead into it.",
+   "applies_to": {
+    "box": [
+     740,
+     1215,
+     800,
+     1285
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-water-round-cave",
+   "text": "No water is drawn, though the data flags some. In mg view the round cave has dry mossy ground, and the game map has plain ground.",
+   "applies_to": {
+    "box": [
+     798,
+     1212,
+     868,
+     1284
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "columns-left-out",
+   "text": "The stone columns in the big hall and in the north-east cave are left out on purpose: the game map draws none, and they are 8 px wide or less.",
+   "applies_to": {
+    "box": [
+     1240,
+     696,
+     1510,
+     890
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-decor",
+   "text": "decor.svg has no shapes on purpose. The game map shows no landmark, the slopes have no lines across them in the texture, so they are ramps (F-08), and a cave has no stencils (L-09).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "08e362815411a920c5f3cb3124faa744d2e79f65",
+    "edges.geojson": "8ab868b1d3d974ce67ff2615c818eba5d9553d3f",
+    "features.geojson": "8f8541c549351b5f2858598b845f99d99d1b9111",
+    "frame.json": "810908ff42b0c2fd75d717fb1eeeda2a3f816365",
+    "trim.json": "9a90bb8e6c0bd66ae35d007cc0491e99c947ce1a",
+    "walkable.geojson": "5bc4342eaa56e5ccc6af77b133b9d183feebb17e"
+   },
+   "outputs": {
+    "decor.svg": "e19bcd92ecb9bb6bf6e724a13ad0bcd71a59b0b3",
+    "labels.json": "9c032229a9fd8e24d2ec8bbcbf9c2c8497529f3c"
+   }
+  }
+ ]
+}
