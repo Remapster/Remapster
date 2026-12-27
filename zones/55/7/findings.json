@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "55/7",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -69,6 +69,41 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "K-7/c1",
+   "box": [
+    1385,
+    838,
+    1447,
+    882
+   ],
+   "ids": [
+    "floor-12"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "title": "The east passage to 55/8 is twice as wide as on 55/8",
+   "text": "Map 7 leaves the mouth about 32 px high (y 844 to 877). On 55/8 the same mouth is a gap of about 13 px between two rocks (its px y 609 to 622 at x 1212), which is y 865 to 878 at x 1404 here. The height map of 55/8 shows both rocks, and the 3D view of the whole zone shows rock in the mouth; the data of map 7 alone does not have it. Right: the way narrows to that gap, and the strip past it (floor-12) goes on at that width.",
+   "status": "open"
   }
  ]
 }
