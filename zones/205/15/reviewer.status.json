@@ -1,0 +1,56 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "9c546140c54a142cf075d1a740f8573e0e4e346b",
+      "drawing.svg": "6d907b78ada874399d654162964edbf799e05741",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "08ace872c6512fae4baf7615fee5bc9739fed557"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "H-8/d1",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The two openings beside the rock bridge do not read as drops"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 medium, sent back from the cartographer"
+  }
+ ]
+}
