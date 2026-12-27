@@ -1,21 +1,22 @@
-# Decorator, 178/15 The Shrine of Ru'Avitau, r3
+# Decorator, 178/15 The Shrine of Ru'Avitau, r4
 
 ## This round
-- **F005**, fixed: the four corner basins have the pond colour, as on 178/2 and 178/5.
-- **F006**, fixed: my shapes for the two warp platforms are gone. The cartographer now draws them as ledges, with the floor showing inside.
+- **F010**, fixed: the spiral way has stair lines all the way round, from its foot at the west to the line at the north.
+- **F009**, fixed: four stair lines on the way up to each warp platform.
+- My earlier rounds called both plain ramps, because the texture from above shows no treads. Close 3D views do show steps, so that was wrong.
 - There were no remarks.
 
 ## Drawn
 - **Water:** the four corner alcoves of the two halls, as ponds, within the cartographer's outlines.
-- **Ramp foot:** one faint line at the west of the spiral room, as on the game map.
+- **Stairs:** the spiral way and the two flights up to the warp platforms. The lines stand for the steps; they are not a count of them.
+- **Foot of the spiral:** one line at the west, a little stronger than the stair lines, as on the game map.
 - **Label:** The Celestial Nexus, above the end of the low way. The game map prints no other name but the title.
 
 ## Not drawn
-- **Stairs:** the texture shows no treads on the spiral ramp or the platform ramps, so they are ramps.
 - **Honeycomb floor** round the platforms: the game map leaves it out.
-- **One-way arrow** at the inner edge of the spiral ramp: nothing in the data says that people can drop down there.
+- **One-way arrow** at the inner edge of the spiral stairs: nothing in the data says that people can drop down there.
 
 ## Unsure of
 - **Alcoves:** the data and the game map speak for water, the 3D view shows only a dark floor.
-- **Ramp foot:** the line can go if it reads as a step.
-- **Spiral ramp:** if people can drop from its edge to the low floor, it needs the one-way arrow.
+- **Match with 178/1, 178/3 and 178/4:** I cannot see those maps from here, so the spacing follows the findings' description.
+- **Spiral stairs:** if people can drop from their edge to the low floor, they need the one-way arrow.
