@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "6a507609bf5d95a0852922f5fc08f7597ebbdef6",
+    "features.geojson": "2c1475e0f8fa40b9606e97bfa20bb345cd1325ff",
+    "frame.json": "723f44083a3e4e7bbdc38da08ba36d36588aacbb",
+    "trim.json": "32ad1179a6be546c8006ec8220d0cc18ea20e491",
+    "walkable.geojson": "fe2d40e8cbbc9648eb158a8bbfc4fc9f80f40386"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -44,7 +61,7 @@
   },
   {
    "id": "ramp-ends",
-   "text": "Eight ledges end in the open on purpose, two at each ramp: one ends at the foot of the ramp, the other at its top, where the landing is open to the quarter. The ramps are slopes without steps as far as the height map shows, so plain floor. The game map has faint lines across the top and foot of each ramp; they are left out.",
+   "text": "Eight ledges end in the open on purpose, two at each climb: one ends at its foot, the other at its top, where the landing is open to the quarter. Correction to round r0: the four climbs are flights of stairs, not smooth ramps; the 3D view shows the steps. The drawing leaves plain floor there; the stairs are the decorator's. In px: north x 992 to 1004, y 928 to 941; east x 1044 to 1056, y 992 to 1004; south x 980 to 992, y 1044 to 1056; west x 928 to 941, y 980 to 992.",
    "applies_to": {
     "box": [
      916,
@@ -114,6 +131,21 @@
    },
    "outputs": {
     "drawing.svg": "95af45e1f7efa7d73a3877050fde4c79555a0134"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "6a507609bf5d95a0852922f5fc08f7597ebbdef6",
+    "features.geojson": "2c1475e0f8fa40b9606e97bfa20bb345cd1325ff",
+    "frame.json": "723f44083a3e4e7bbdc38da08ba36d36588aacbb",
+    "trim.json": "32ad1179a6be546c8006ec8220d0cc18ea20e491",
+    "walkable.geojson": "fe2d40e8cbbc9648eb158a8bbfc4fc9f80f40386"
+   },
+   "outputs": {
+    "drawing.svg": "e00e9ac6c22fae0214ad7a14e989a7bdffbfaab6"
    }
   }
  ]
