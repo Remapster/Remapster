@@ -1,0 +1,56 @@
+{
+ "format": "remapster-findings/2",
+ "map": "200/14",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T09:09Z",
+   "reviewed": {
+    "decor.svg": "b94c3c7523832e02ccd2c4dc99a6b16ec321c496",
+    "drawing.svg": "88d6db01ca8be83caf339621f17f3b253817d5cf",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "84d821e673efb52c5f14a5a2d08735226c5eee0a"
+   },
+   "coverage": {
+    "J-8": "The arch at the west end is drawn too narrow (see the finding). Corridor uneven, anteroom straight, both on the data's floor; door _5ks is open at the right place. Leaving the arch open is right (E-01, R-07), although brick fills it in 3D. The way past is a short straight piece without the hall to the north: that hall is 200/3's (Z-02), so the handoff's reason holds. No name at the passage is right (E-04).",
+    "K-8": "Clean. The chamber is a plain circle as on the game map, its way in is open at the true width, and the rib feet are rightly left out (W-07). The machine matches the texture and the 3D view, with paper inside; doors lists _nke with no line, but it belongs to the machine and has no wall to open. The drop of 2.6 yalm is the machine's own side, the two of 1.2 yalm are the sill along the anteroom's walls, in J-8. The recess of 0.4 yalm needs no line."
+   },
+   "summary": "A small, clear map: corridor, anteroom and round chamber stand where the data and the game map have them, joined and reachable, and the machine reads as a landmark. One fault: the arch to map 200/3, the only way in, shows only half its true width and looks almost shut."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "J-8/c4",
+   "box": [
+    1277,
+    1048,
+    1283,
+    1064
+   ],
+   "ids": [
+    "wall-3",
+    "wall-4"
+   ],
+   "severity": "medium",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The arch to map 200/3 looks almost shut",
+   "text": "The only way in is hard to see as open. wall-3 ends at y 1053 and wall-4 at y 1059, and their square ends reach 1.5 px further, so only about 3 px stay clear between them, as wide as the wall line itself. The brief measures the way at 3.8 yalm, about 6 px, and the arch in the 3D view (from 1300,1056, yaw 270) is about 7 px wide. At normal size the two stubs read as a dashed line across the corridor. A doorway has its true width (R-06 on the dungeon page). Right: 6 to 7 px clear between the inked ends, centred on y 1056, for instance wall-3 ending at y 1051 and wall-4 at y 1061. Keep both stubs, so that the arch still shows as narrower than the corridor, and keep the way open.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
