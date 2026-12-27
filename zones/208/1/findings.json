@@ -66,6 +66,35 @@
     "I-14": "dead end clean; no hole in the floor, so no fill is right"
    },
    "summary": "The map follows the data closely and a player who knows the game map finds the way at once; all exits, the passage and every side way are open, and the names stand clear. One fault: in the south-west corner of both broken halls a slab 5 to 6 yalm over the tunnel is drawn as sand at tunnel level, with no ledge."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T12:42Z",
+   "reviewed": {
+    "decor.svg": "68faa0fab1a22886db73883fb4cd5a3c25a4dfd2",
+    "drawing.svg": "b2291e60c620678392ac1fc6f50a213786bde80d",
+    "labels.json": "5f753eb328079418b3c0dcead6aa819a74837fd8",
+    "map.svg": "21e53817458de37f464761a24bfffe29636e2fb9"
+   },
+   "coverage": {
+    "H-6": "unchanged, dead end clean",
+    "I-6": "unchanged, hall wall and pillars clean",
+    "H-7": "unchanged, tunnel clean",
+    "I-7": "the corner slab now has its ledge and laid floor; it joins the next slab without a gap, and the way north of it stays open",
+    "J-6": "unchanged, ways past the pillars open",
+    "J-7": "unchanged, slabs and the way to the south tunnel right",
+    "I-8": "unchanged, tunnel clean",
+    "J-8": "unchanged, tunnel bend clean",
+    "D-9": "unchanged, clean",
+    "E-9": "unchanged, clean",
+    "D-10": "unchanged, clean",
+    "E-10": "the corner slab now has its ledge and laid floor, the same shape as in the great hall; the way north of it stays open",
+    "F-9": "unchanged, way to the great cave open",
+    "F-10": "unchanged, slabs and the south tunnel right",
+    "F-11": "unchanged, passage south open and fading"
+   },
+   "summary": "The corner slabs of both broken halls now have their ledges and laid floor, and nothing else moved. All exits, the passage and the side ways are open, and the map is clean."
   }
  ],
  "findings": [
@@ -87,7 +116,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The slab in the south-west corner of both broken halls is drawn as sand, with no ledge",
@@ -116,6 +145,13 @@
       "ledge-t920e5",
       "ledge-t9f824"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-7 and ledge-8 run along the slabs' north edges as in the texture, with laid floor behind them, the same in both halls. Joining the next slab's ledge instead of turning down to the south wall is right: the rubble between the two rises as well, and a notch there would be too small to draw."
     }
    ]
   }
