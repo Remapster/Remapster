@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "65/1",
- "next_id": 8,
+ "next_id": 9,
  "rounds": [
   {
    "loop": 1,
@@ -71,6 +71,59 @@
     "J-12": "both passages open and run on dashed, small step in the chamber right; clean"
    },
    "summary": "The map is close to done: ways, exits, passages, doors, courts, names and water follow the data and the game map, and it reads as drawn by hand. To mend: two tunnel mouths drawn shut in G-6, two missing ledges beside corner shelves, cliffs above the creeks that have only the water's edge, and a one-way arrow in H-8 that starts on the low court floor."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T10:50Z",
+   "reviewed": {
+    "decor.svg": "0d2a39bff7e6f0ba2b66838846f2355cbe68a5c0",
+    "drawing.svg": "66810bdd2858d78a522b6d72484300fdfe9f0937",
+    "labels.json": "cdc64221da1cdbc2e32d1f24678fa9e367f3c0ad",
+    "map.svg": "e51c18a76ef3d1f98247d1b2acd9cba6cca3bea5"
+   },
+   "coverage": {
+    "F-6": "unchanged beside the new way west; clean",
+    "G-6": "both tunnels open at full width now; their sides run on solid, unlike the other tunnel ends: finding (low)",
+    "F-7": "unchanged, clean",
+    "G-7": "unchanged, clean",
+    "H-6": "unchanged but for the end of the way east of G-6; clean",
+    "I-6": "unchanged, clean",
+    "H-7": "arrow head lies in the tunnel past its drop; clean",
+    "I-7": "ledge at the west end of the terrace strip drawn and joined, ledge round the inner corner in one piece; clean",
+    "D-7": "unchanged, clean",
+    "E-7": "unchanged, clean",
+    "D-8": "unchanged, clean",
+    "E-8": "ledge at the west end of the north terrace drawn, joined at the wall and at ledge-79.1; clean",
+    "J-7": "unchanged, clean",
+    "K-7": "unchanged, clean",
+    "J-8": "house, shelf and tunnel mouth as before; clean",
+    "K-8": "both terraces at the northeast corner have their ledge up to the wall now, and water and edge end inside the wall; clean",
+    "F-8": "ledge of the east terrace goes on along the creek to the plank; clean",
+    "G-8": "unchanged, clean",
+    "F-9": "both ledges reach the sides of the corner plank, which stays open; clean",
+    "G-9": "unchanged, clean",
+    "H-8": "arrow stays on the terrace strip and in the tunnel now, from the high side; clean",
+    "I-8": "mound has its ledge all round to both footbridges, the east bank too, the ramp beside it stays open; clean",
+    "H-9": "unchanged, clean",
+    "I-9": "footbridge meets the mound's ledge; clean",
+    "K-9": "mound has its ledge to the footbridge; the new ledge-164 closes the step beside the tunnel mouth like ledge-33 on the other side; clean",
+    "L-8": "unchanged, clean",
+    "L-9": "unchanged, clean",
+    "D-9": "unchanged, clean",
+    "E-9": "bank ledge of the creek begins at the east edge, ramp beside it open; clean",
+    "D-10": "unchanged, clean",
+    "E-10": "unchanged, clean",
+    "F-10": "unchanged, clean",
+    "G-10": "unchanged, clean",
+    "H-10": "unchanged, clean",
+    "I-10": "unchanged, clean",
+    "J-9": "west bank has its ledge until the drop runs out, ramp beside it open; mound and footbridge joined; clean",
+    "J-10": "unchanged, clean",
+    "K-10": "unchanged, clean",
+    "L-10": "unchanged, clean"
+   },
+   "summary": "All seven findings of the last review are put right: the north chamber in G-6 is open, every cliff and terrace has its ledge, and the arrow in H-8 starts on the high side. One blemish is new: the two ways in G-6 run on with solid sides where the other tunnels have dashed ones."
   }
  ],
  "findings": [
@@ -90,7 +143,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Two tunnels of the north chamber are closed where the data is cut",
@@ -117,6 +170,13 @@
       "floor-32",
       "floor-33"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both tunnels are open at full width up to the cut and run on; how their sides look is a new low finding"
     }
    ]
   },
@@ -137,7 +197,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "No ledge at the west end of the south terrace strip",
@@ -159,6 +219,13 @@
      "changed": [
       "ledge-160"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-160 runs from the joint of the two ledges down to the wall; the change of tone now lies on a line"
     }
    ]
   },
@@ -178,7 +245,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Break in the ledge round the inner corner",
@@ -200,6 +267,13 @@
      "changed": [
       "ledge-30"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-30 goes round the corner in one piece and runs out in the east"
     }
    ]
   },
@@ -219,7 +293,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Cliffs of 9 yalm above the creek have no ledge",
@@ -253,6 +327,13 @@
       "ledge-164",
       "ledge-129"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "all six spots have their ledge, joined or ended at the plank and footbridges; the three added ones fit the heights too"
     }
    ]
   },
@@ -271,7 +352,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Creek edge pokes out through the wall",
@@ -294,6 +375,13 @@
       "water-edge.creek-k9-north",
       "water.creek-k9-north"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "water and edge end inside wall-47, nothing shows outside"
     }
    ]
   },
@@ -313,7 +401,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "No ledge at the west end of the north terrace",
@@ -335,6 +423,13 @@
      "changed": [
       "ledge-161"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-161 joins ledge-79.1 to wall-89"
     }
    ]
   },
@@ -353,7 +448,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "One-way arrow starts on the low court floor",
@@ -375,6 +470,44 @@
      "changed": [
       "drop.h8"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the tail stands on the terrace strip, the arrow crosses only ledge-157 and its head lies in the tunnel"
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "role": "cartographer",
+   "cell": "G-6/a1",
+   "box": [
+    830,
+    724,
+    962,
+    748
+   ],
+   "ids": [
+    "floor-32",
+    "floor-33"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The two new ways run on with solid sides",
+   "text": "Past the data's edge the sides of floor-32 and floor-33 are solid lines that fade out. At every other tunnel end of this map, such as floor-7, floor-8, floor-9 and floor-10, they are dashed, because rock lies over the way (E-02). These two are the same kind of tunnel under rock. Right: data-covered=\"yes\" on floor-32 and floor-33.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
