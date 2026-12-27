@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "e66b0cb870f66243adb5b82bab0ab1b1764fd08f",
+    "features.geojson": "1111f0b611ba7efc3425057d0b8d2bd929bba866",
+    "frame.json": "66f6b86fb89f090871dafb403f42ba1cd0db33ac",
+    "trim.json": "94b783bcab390cb97cb23105f2433671c4ced648",
+    "walkable.geojson": "ba522c857c3dac7718fa874280ad3a8ff0a623df"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -94,7 +111,7 @@
   },
   {
    "id": "northwest-stair",
-   "text": "The stair down to map 157/7. The round middle has no floor on this map; a rim of almost 2 yalm stands round it, so nobody drops in, and it is not marked as a hole. North of y 832 the way belongs to map 157/7 and fades out.",
+   "text": "The stair down to map 157/7. The round middle has no floor on this map; a rim of almost 2 yalm stands round it, so nobody drops in, and it is not marked as a hole. North of y 832 the steps belong to map 157/7, but they are drawn here as floor inside the whole outer wall, as on the game map (F004): the ring ends at the curved edge, and the way goes on down below the hall.",
    "applies_to": {
     "box": [
      772,
@@ -174,6 +191,21 @@
    },
    "outputs": {
     "drawing.svg": "2cda31aba9d80a9ce9504bab1b3f6846ff4e9688"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "e66b0cb870f66243adb5b82bab0ab1b1764fd08f",
+    "features.geojson": "1111f0b611ba7efc3425057d0b8d2bd929bba866",
+    "frame.json": "66f6b86fb89f090871dafb403f42ba1cd0db33ac",
+    "trim.json": "94b783bcab390cb97cb23105f2433671c4ced648",
+    "walkable.geojson": "ba522c857c3dac7718fa874280ad3a8ff0a623df"
+   },
+   "outputs": {
+    "drawing.svg": "f59eb6cd8892fad3d240cd84f054d1c67a5edb6b"
    }
   }
  ]

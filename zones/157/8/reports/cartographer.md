@@ -6,7 +6,7 @@ There was no feedback and there were no findings.
 - The hall, with its bays as plain arcs along the traced wall foot, and the block in its middle with slightly bowed sides.
 - The south corridor and the round room, with the small hole in the grating marked as a hole.
 - Four spiral stairs as plain floor. Each has its outer wall and the drop round its middle.
-- The way on to map 157/7 past the northwest stair, fading out.
+- The northwest stair down to map 157/7, whole inside its closed outer wall (since r1).
 - The main floor for the height tone is set to 111.5 yalm, the hall's own height.
 
 ## What differs from the game map, on purpose
@@ -24,3 +24,6 @@ There was no feedback and there were no findings.
 - The three stair tops are passages to map 157/9 and still have a line across. A wall is normally open at a passage, but here the way on lies above the floor of this map, and an open end read as a way from the hall onto the stair top.
 - The pillars are many, though thin. An editor may want them drawn.
 - I take it that people can drop through the hole in the round room: it has no rim and floor lies below. I have not seen it tried in the game.
+
+## r1
+- F004: fixed. The northwest stair has its whole outer wall, and its floor runs up to the curved edge without a fade. The ring round its middle is closed by a line of its own. North of y 832 this map's data has no floor: that part follows the game map and the finding.
