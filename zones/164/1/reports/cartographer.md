@@ -1,6 +1,13 @@
-# Report, map 164/1, r0
+# Report, map 164/1, r1
 
-First drawing, from the traced lines. There were no remarks and no findings.
+## This round
+
+- F001, fixed: the two ways to 164/2 have solid sides. The one past `_4kx` is 12 px wide, as the finding says 164/2 draws it. The walls and floor go on 6 px past that door, so that the sides run straight.
+- Nothing else in the drawing changed.
+
+## The drawing
+
+Drawn in r0 from the traced lines. There are no remarks.
 
 - All ground is laid stone, so every wall is built and straight. Corridor bends are plain 45 degree corners.
 - The gaps in the traced lines on the stairs are closed. Lines round crates, tables, shelves and pillars are left out.
@@ -14,7 +21,6 @@ What the checks still name: `_4k5` and `_4k6` are small doors 6 yalms up over th
 
 Unsure of:
 
-- How wide the ways past the doors `_4k0` and `_4kx` are: the sandbox has no geometry beyond them. They are drawn as wide as their openings.
 - The dashed sides of the way to 164/4 are drawn by hand, because compose added none there.
 - Whether the editors want the pillars of the halls shown.
 - The heights lie within one step of tone, so the exit way (up to 12) and the low corridor (-6) look alike. I left the tone as it is.

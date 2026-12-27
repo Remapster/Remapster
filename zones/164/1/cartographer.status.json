@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "5f64f39fcc1ee0fb141668a4b5c88c955150419c",
+    "features.geojson": "592d6385d2df7abce8fe0ce2199b18080dcc8b08",
+    "frame.json": "8da0e23eaec6f3c69f89865cc42abc8836fa5755",
+    "trim.json": "18418a2474726bc7709f3490a701dd308987f0ef",
+    "walkable.geojson": "08491e658263159600c8b8d40b9c5dd23e371770"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -110,6 +127,24 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "past-door-4kx",
+   "text": "The walls and floor-2 run 6 px past the door _4kx on purpose, beyond the end of this map's data at y 832. Without that, compose joins the sides of the way to the door's inner edges and they flare.",
+   "applies_to": {
+    "box": [
+     1238,
+     828,
+     1258,
+     842
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -126,6 +161,21 @@
    },
    "outputs": {
     "drawing.svg": "0126cb4abaf87336cae9f29a74806f6277833e8a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "5f64f39fcc1ee0fb141668a4b5c88c955150419c",
+    "features.geojson": "592d6385d2df7abce8fe0ce2199b18080dcc8b08",
+    "frame.json": "8da0e23eaec6f3c69f89865cc42abc8836fa5755",
+    "trim.json": "18418a2474726bc7709f3490a701dd308987f0ef",
+    "walkable.geojson": "08491e658263159600c8b8d40b9c5dd23e371770"
+   },
+   "outputs": {
+    "drawing.svg": "a14ea41330683ec483cd6bd4aa2a90a19407d560"
    }
   }
  ]
