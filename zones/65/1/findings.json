@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "65/1",
- "next_id": 9,
+ "next_id": 10,
  "rounds": [
   {
    "loop": 1,
@@ -510,6 +510,38 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F009",
+   "zone_finding": "F009",
+   "loop": 1,
+   "raised": 1,
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      1
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-6/c3",
+   "box": [
+    884,
+    760,
+    908,
+    776
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The four big doors do not show as on the other two maps",
+   "text": "65/2 and 65/3 draw the narrow opening of each big door across the way: two short built lines from the sides, about 6 px apart, as at (736, 992) and (1280, 1088) on 65/3 and at (1184, 704) on 65/2. The doors on 65/1 are the same, 4.0 yalms wide, which is about 6 px, but their ways run through at 10 to 12 px with no such lines: `_1t1` at (896, 768), `_1t3` at (544, 1184), `_1t4` at (1216, 1344) and `_1t5` at (1216, 1472). A doorway has its true width (R-06, Dungeon), and one kind of thing has one style (Z-01). Right: the same two short `rm-s-wall_built` lines at each, with the opening as wide as the door. Also in: D-9, J-11, J-12.",
+   "status": "open"
   }
  ]
 }
