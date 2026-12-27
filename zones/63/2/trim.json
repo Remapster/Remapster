@@ -1,0 +1,28 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cavern",
+   "why": "the tunnels, chambers and the walkways over the lava, all one storey",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "rock roofs over the tunnels, chambers and the lava hall"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "mag_camid"
+     ],
+     "why": "the flat lava surface, 3 to 13 yalm below the ways and running on under the rock: a liquid, nobody walks on it"
+    }
+   ]
+  }
+ ]
+}
