@@ -1,0 +1,196 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "1ad8ebdebebfcca5ae326ab2c7eb9c54aa6ceee3",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "dd5fa09cfe53b31c5af37c75cd97c7798031d64d",
+    "trim.json": "f7334fe1f5a4ee4dee7bf57f7df6cb4beb175c81",
+    "walkable.geojson": "a76cb2bedf6da55cfccf58825f00fcdcaf0f4ca6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stairs-down",
+   "text": "The opening amidships is the stairway down to the Lower Deck (223/101): people enter from the north, the steps go down to the south, and the low side at the south end stands, so its wall is closed there on purpose. Its floor is on the context layer, so compose fades it southwards, down the stairs; a pale patch with a narrow lighter rim shows there until the steps lie on it. Plain deck floor in its place gives a wrong shadow on the deck, as if the opening were raised. Steps and the name of the other map are for the decorator.",
+   "applies_to": {
+    "box": [
+     960,
+     864,
+     1088,
+     1028
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stern-stairs",
+   "text": "Broad stairs climb south from the deck (3.1 yalms, y 1184) to the landing of the raised cabin (6.5 yalms, y 1354). The two lines beside them are their railings and end free at the foot, at y 1176.",
+   "applies_to": {
+    "box": [
+     960,
+     1172,
+     1088,
+     1358
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "foredeck-steps",
+   "text": "Low, wide steps cross the whole deck on both sides of the fore mast, up northwards from 3.1 to about 5 yalms (y 740 to 590). People walk over them, so there is no ledge.",
+   "applies_to": {
+    "box": [
+     775,
+     588,
+     1273,
+     742
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "fore-mast",
+   "text": "The closed shape on the foredeck is the solid foot of the fore mast and its propeller. It is no hole and has no mark; its floor is left out.",
+   "applies_to": {
+    "box": [
+     968,
+     494,
+     1080,
+     744
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "engine-ring",
+   "text": "The inner ring in the raised cabin is the railing round the engine under the stern propeller. Nobody walks inside; the floor runs on under it, and it needs a landmark to make sense. The small drops of 1.4 yalms inside it are machinery and have no line.",
+   "applies_to": {
+    "box": [
+     914,
+     1450,
+     1134,
+     1670
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stern-walk",
+   "text": "The deck runs all the way round behind the raised cabin, under a cloth awning. The awning is no floor: there is no floor-L1 and no dashed wall.",
+   "applies_to": {
+    "box": [
+     800,
+     1444,
+     1248,
+     1776
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hull-outline",
+   "text": "The paler outer line is the ship's outline. Between it and the deck lie the ship's side and the carved bow, where nobody walks, so there is no floor. Small jogs at the four engine arms are ruled straight.",
+   "applies_to": {
+    "box": [
+     672,
+     195,
+     1376,
+     1809
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "outside-hull",
+   "text": "Left out: the four side engines on arms, at about (701,630), (1347,630), (679,1452) and (1369,1452), and a small platform on each side about 4 yalms below the deck, at about (640,1048) and (1408,1048), which nobody can reach. The decorator may add them as part of the ship's shape.",
+   "applies_to": {
+    "box": [
+     608,
+     576,
+     1440,
+     1504
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "1ad8ebdebebfcca5ae326ab2c7eb9c54aa6ceee3",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "dd5fa09cfe53b31c5af37c75cd97c7798031d64d",
+    "trim.json": "f7334fe1f5a4ee4dee7bf57f7df6cb4beb175c81",
+    "walkable.geojson": "a76cb2bedf6da55cfccf58825f00fcdcaf0f4ca6"
+   },
+   "outputs": {
+    "drawing.svg": "2fd2fd826aa8d4619545dd1c5a36aa286594e13f"
+   }
+  }
+ ]
+}
