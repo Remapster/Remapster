@@ -1,9 +1,9 @@
-# Map 159/3, round r0
+# Map 159/3, round r1
 
-No remarks or findings to answer.
+**This round:** F003 fixed. The garden is laid floor throughout; the two patches of natural ground are gone. Nothing else in the drawing changed. brief.md only gained our own handoff.
 
 - **Drawn:** the whole temple from the data: way in, west hall, junction, north hall, garden, library, chambers, east hall and the cave. The game map shows only the west and middle.
-- **Ground:** laid stone with straight walls everywhere, except the cave (natural) and the garden's lawn (natural ground inside built walls).
+- **Ground:** laid stone with straight walls everywhere, except the cave (natural). The garden is laid stone with moss on it, drawn as laid floor.
 - **Doors:** all 12 are open at their true width. The wall between each chamber and the corridor is one line.
 - **Curved stairs:** the tracer had no walls there; drawn from the edge of the floor.
 - **Left out on purpose:** pillars, furniture lines, the dark corner pieces round the round junctions, the small niches and roots over the pond.

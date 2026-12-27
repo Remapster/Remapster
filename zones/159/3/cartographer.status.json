@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "25fc71607824706fefb5c54ad6ca48dfe26e6ab3",
+    "features.geojson": "dfbe626137ea8bea361f86d06b107143917f68ac",
+    "frame.json": "3a1eb38b72a7ed4d045406a73a4f17e51368abed",
+    "trim.json": "f8181a965a148406980261fad8592a2959ead2f3",
+    "walkable.geojson": "dfc3e626d45fb74d1fd373b63f7576a263d37b3e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -62,7 +79,7 @@
   },
   {
    "id": "garden-pond",
-   "text": "The gap in the floor between the garden's walkway and the round wall is the pond, water at -2 yalm. It needs the decorator's water and its thin edge along the walkway; without them it looks like bare paper. svgq reports drops along the walkway: that is the pond's bed, meant. The two short ledges are the ends of the terraces, 1.5 to 2 yalm over the pond and walkway; they end in the open where the ground slopes together. The lighter strip is paving in the lawn. Large roots with flowers and water lilies stand here.",
+   "text": "The gap in the floor between the garden's walkway and the round wall is the pond, water at -2 yalm. It needs the decorator's water and its thin edge along the walkway; without them it looks like bare paper. svgq reports drops along the walkway: that is the pond's bed, meant. The two short ledges are the ends of the terraces, 1.5 to 2 yalm over the pond and walkway; they end in the open where the ground slopes together. The moss over the paving is not drawn: the garden is laid floor throughout, as on 159/1 and 159/2 (F003). Large roots with flowers and water lilies stand here.",
    "applies_to": {
     "box": [
      1107,
@@ -168,6 +185,21 @@
    },
    "outputs": {
     "drawing.svg": "66ea00df849d33628ff1f23dea123ac19785da21"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "25fc71607824706fefb5c54ad6ca48dfe26e6ab3",
+    "features.geojson": "dfbe626137ea8bea361f86d06b107143917f68ac",
+    "frame.json": "3a1eb38b72a7ed4d045406a73a4f17e51368abed",
+    "trim.json": "f8181a965a148406980261fad8592a2959ead2f3",
+    "walkable.geojson": "dfc3e626d45fb74d1fd373b63f7576a263d37b3e"
+   },
+   "outputs": {
+    "drawing.svg": "c5d727955a441769363a41f5a99e2c39cf780535"
    }
   }
  ]
