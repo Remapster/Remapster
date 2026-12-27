@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "194/4",
- "next_id": 3,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -85,6 +85,84 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F005",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "I-8",
+   "box": [
+    848,
+    976,
+    1396,
+    1136
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The name Dahlia Tower is missing",
+   "text": "The game map prints ~Dahlia Tower~ under the title, and the finished map has it nowhere. The towers of this zone are told apart by these names, and 194/14 shows its own. It is the only name of a place on this game map. Map 194/14 has its name as a place label near the drawing (place.amaryllis-tower); do it the same way here: type place, between two horizontal grid lines, clear of every line. There is room under the large hall, round (1216, 1166).",
+   "status": "open"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F007",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    985,
+    981,
+    1223,
+    1131
+   ],
+   "ids": [
+    "orb-nw-w",
+    "orb-nw-e",
+    "orb-ne-w",
+    "orb-ne-e",
+    "orb-sw-w",
+    "orb-sw-e",
+    "orb-se-w",
+    "orb-se-e",
+    "orb-north-w",
+    "orb-north-e",
+    "orb-south-w",
+    "orb-south-e"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The platforms have pairs of circles that the other maps do not have",
+   "text": "The raised platforms with a short flight of steps are the same object on 194/1, 194/2, 194/3 and 194/4: seen in 3D, each has two glass orbs at its front corners and one small device in the middle. 194/1 and 194/2 draw only the platform and its steps, 194/3 adds the device, 194/4 adds the orbs (Z-01: one drawing for one thing). The plain drawing of 194/1 and 194/2 is the clearest at this size, and the game map shows neither device nor orbs. Take out the twelve circles named here; the steps stay. Also in: I-8, I-9, J-8, J-9.",
+   "status": "open"
   }
  ]
 }
