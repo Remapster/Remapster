@@ -19,12 +19,29 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "829fbe66fe2e9c38752fc81861e7a98c492fee54",
+    "features.geojson": "4aba38db70249fb9d992c300c4df4362d0e00bd1",
+    "frame.json": "18da909415eb6b09c1ef998eed1fd20717a6317a",
+    "trim.json": "1b1f6bf5d856520057341cce995b655d8c850582",
+    "walkable.geojson": "b40d1c01bcca4ffe615ce4cec1ebb0310c00566f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "wreck-north-stairs",
-   "text": "Stairs on this wreck: two flights side by side up to the fore deck, a mast between them (this box). A broken flight goes up to the stern deck, left of the mast looking to the stern, at [1139, 641, 1152, 652].",
+   "text": "Stairs on this wreck: two flights side by side up to the fore deck, a mast between them (this box). A broken flight goes up to the stern deck, right of the mast looking to the stern, at [1148, 654, 1158, 663].",
    "applies_to": {
     "box": [
      1114,
@@ -61,7 +78,7 @@
   },
   {
    "id": "wreck-east-stairs",
-   "text": "Stairs on this wreck: two flights side by side up to the fore deck, a mast between them (this box). A broken flight goes up to the stern deck, left of the mast looking to the stern, at [1202, 869, 1208, 880].",
+   "text": "Stairs on this wreck: two flights side by side up to the fore deck, a mast between them (this box). A broken flight goes up to the stern deck, right of the mast looking to the stern, at [1189, 870, 1196, 879].",
    "applies_to": {
     "box": [
      1189,
@@ -98,7 +115,7 @@
   },
   {
    "id": "wreck-west-stairs",
-   "text": "Stairs on this wreck: two flights side by side up to the fore deck, a mast between them (this box). A broken flight goes up to the stern deck, left of the mast looking to the stern, at [855, 1119, 866, 1127].",
+   "text": "Stairs on this wreck: two flights side by side up to the fore deck, a mast between them (this box). A broken flight goes up to the stern deck, right of the mast looking to the stern, at [853, 1105, 864, 1112].",
    "applies_to": {
     "box": [
      884,
@@ -135,7 +152,7 @@
   },
   {
    "id": "wreck-south-stairs",
-   "text": "Stairs on this wreck: two flights side by side up to the fore deck, a mast between them (this box). A broken flight goes up to the stern deck, left of the mast looking to the stern, at [1081, 1200, 1093, 1212].",
+   "text": "Stairs on this wreck: two flights side by side up to the fore deck, a mast between them (this box). A broken flight goes up to the stern deck, left of the mast looking to the stern, at [1083, 1202, 1094, 1211].",
    "applies_to": {
     "box": [
      1058,
@@ -340,6 +357,21 @@
    },
    "outputs": {
     "drawing.svg": "5aa5c18eecd62f367f31ba6dcbaf20a663543fe4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "829fbe66fe2e9c38752fc81861e7a98c492fee54",
+    "features.geojson": "4aba38db70249fb9d992c300c4df4362d0e00bd1",
+    "frame.json": "18da909415eb6b09c1ef998eed1fd20717a6317a",
+    "trim.json": "1b1f6bf5d856520057341cce995b655d8c850582",
+    "walkable.geojson": "b40d1c01bcca4ffe615ce4cec1ebb0310c00566f"
+   },
+   "outputs": {
+    "drawing.svg": "1d50043d22daadd25ba90afbbcefaea9b6452e12"
    }
   }
  ]

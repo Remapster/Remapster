@@ -1,6 +1,8 @@
-# Ilrusi Atoll, map 55/8: cartographer, round r0
+# Ilrusi Atoll, map 55/8: cartographer, round r1
 
-No feedback and no findings came with this round.
+## This round
+- F001, fixed: the plank way to 55/5 is open. A piece of coast ran across its mouth; it is gone, and the shore's floor meets the planks.
+- Corrected in the handoff: the place of the broken stairs was on the wrong side for the north, east and west wrecks. The brief of r1 still quotes the old places. The drawing was not affected.
 
 ## Drawn
 - The islets, shores, caves, boulders, four wrecks and plank bridges, all on `floor-L0`. The rock is natural, the wrecks and planks are built.
