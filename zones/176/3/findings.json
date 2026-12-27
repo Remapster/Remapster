@@ -55,6 +55,39 @@
     "H-10": "hall narrows into the tunnel north, open; clean"
    },
    "summary": "The map reads well: tunnels, chambers, pillars and the pond follow the data and the game map, every way is open and nothing is cut off. One ledge in the west deck chamber stops short and leaves a way that is not there; besides that only two big boulders at the cave walls have no line."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T09:19Z",
+   "reviewed": {
+    "decor.svg": "1051119a6bf4460c785be8af1ec3711d14b9e494",
+    "drawing.svg": "b7f1c005c4a3bb77fbb02a8fc1480ac27b5e0096",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "89e76fe316322c2eab6efce1b734d0af1db6db04"
+   },
+   "coverage": {
+    "D-9": "unchanged; pond, its shore and ledge-12 right",
+    "C-10": "ledge-16 now stops at (435, 1320); the rock beside the deck rises from -18.0 to -17.0 between y 1320 and 1324, so the opening is a real way up; the platform is unchanged",
+    "D-10": "wall-18 closes the ledge to wall-13 along the ramp, the false way is gone; joins are clean",
+    "I-8": "unchanged, clean",
+    "J-8": "unchanged, clean",
+    "I-9": "unchanged, clean",
+    "J-9": "wall-19 follows the boulder's steep foot, joins wall-3 in the south and tapers in the north, where the ground rises gently; right",
+    "J-5": "unchanged, clean",
+    "J-6": "unchanged, clean",
+    "I-6": "wall-20 follows the boulder's steep foot from wall-1, open at the gentle south side; drawn like wall-19",
+    "H-6": "unchanged, clean",
+    "H-7": "unchanged, clean",
+    "I-7": "unchanged, clean",
+    "J-7": "unchanged, clean",
+    "K-8": "unchanged, clean",
+    "K-9": "wall unchanged; wall-19 joins it cleanly at the boulder's south end",
+    "E-9": "unchanged; ledge-8 and its arrow right",
+    "E-10": "unchanged, door open; clean",
+    "E-11": "unchanged, clean"
+   },
+   "summary": "Both findings of the last review are fixed and nothing new came up. The map follows the data and the game map, every way is open, and the ledges stand where the drops are."
   }
  ],
  "findings": [
@@ -73,7 +106,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "ledge-16 stops at the ramp and leaves a false way down to the low ground",
@@ -96,6 +129,13 @@
       "wall-18",
       "ledge-16"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-18 carries the ledge along the ramp to wall-13, so the false way is gone. The new opening at the west end is right too: measured, the rock beside the deck rises from -18.0 at y 1320 to -17.0 at y 1324, against a deck at -17.0, within the climb of 1.0."
     }
    ]
   },
@@ -114,7 +154,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "the big boulder at the east wall has no line",
@@ -137,6 +177,13 @@
       "wall-19",
       "wall-20"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-19 and wall-20 follow the steep foot of both boulders and are drawn alike. The open ends are right: measured, the ground rises there in steps of a few tenths of a yalm, so a closed line would shut a slope people can walk."
     }
    ]
   }

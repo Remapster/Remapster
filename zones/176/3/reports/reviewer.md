@@ -1,6 +1,6 @@
-# Review r0, map 176/3 (Sea Serpent Grotto)
+# Review r1, map 176/3 (Sea Serpent Grotto)
 
-All 39 cells seen. Two findings, both for the cartographer: ledge-16 stops short at the ramp (medium), two big boulders have no line (low).
+All 19 cells of this review seen. F001 and F002 are fixed; no new finding.
 
 ## What I am unsure of
 
@@ -8,4 +8,5 @@ All 39 cells seen. Two findings, both for the cartographer: ledge-16 stops short
 - **The dark gravel beds** (I-6, D-9, E-9, F-9, J-9): the data marks them as water. At D-9 and J-9, where I looked, no walkable floor lies on them. The game map shows plain ground and the 3D view gravel, so I left them as floor.
 - **The pond in D-9**: the 3D view shows a dry pit. It is filled because the game map draws it greenish.
 - **The middle chamber's tone**: it lies 10 yalm above the tunnels beside it and has the same colour. `mg tone` spreads the shades over 120 yalm at least, so I raised no finding. The ledges, shadows and arrows show the height.
-- **The boulders** in J-9 and I-6: the game map leaves them out, so leaving them out may be fine as well.
+- **The way up at the west end of ledge-16** (C-10): the heights allow it, but a thin slit in the walkable floor runs along x 435 down to y 1326, so the real opening may be narrower than the 10 px drawn.
+- **The boulders** in J-9 and I-6 now have a line, though the game map draws neither.
