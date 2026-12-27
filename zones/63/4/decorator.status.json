@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "a59907e9bd51484603a93983bf725f388943f283",
+    "edges.geojson": "700111bfd8b4aeeee623e6f532308c4336bc3302",
+    "features.geojson": "823a0ab083dd13a5025b4e63e9409b6b6286c78f",
+    "frame.json": "ff2f2975d003bf4732532863aba67c0101a26415",
+    "trim.json": "5850f5f599b6a26cf042f276936c32c367e94e63",
+    "walkable.geojson": "1d1086a28491b46d3ec5d014d88f39969bd97891"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -55,24 +73,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "hall-pillars-left-out",
-   "text": "Two rock pillars in the lake, at about (896, 1080) and (968, 1040), are left out on purpose, as on the game map: nobody reaches them.",
-   "applies_to": {
-    "box": [
-     878,
-     1026,
-     978,
-     1100
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
    "id": "no-labels",
    "text": "labels.json is empty on purpose: the game map prints only its title, and the brief lists no exits and no place names.",
    "for": [
@@ -83,18 +83,17 @@
    "at": "2026-12-27"
   },
   {
-   "id": "passage-sides-differ",
-   "text": "In the preview the ways past the passages at (800, 1024) and (736, 1280) have solid sides, the other five dashed ones. All seven are tunnels in rock. If E-02 wants them alike, floor-2 and floor-5 need data-covered=\"yes\".",
+   "id": "hall-pillars-drawn",
+   "text": "The two rock pillars in the lava are drawn for F002, from the texture map. The game map does not show them. Their outline is the thin shore line of the lake (rm-s-water_edge), as nobody reaches them.",
    "applies_to": {
     "box": [
-     720,
+     878,
+     1026,
      980,
-     812,
-     1318
+     1100
     ]
    },
    "for": [
-    "cartographer",
     "reviewer"
    ],
    "units": "px",
@@ -117,6 +116,23 @@
    },
    "outputs": {
     "decor.svg": "d04e08c20d2d7c1f8e44e39141ad3e6f2b158bfe",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "a59907e9bd51484603a93983bf725f388943f283",
+    "edges.geojson": "700111bfd8b4aeeee623e6f532308c4336bc3302",
+    "features.geojson": "823a0ab083dd13a5025b4e63e9409b6b6286c78f",
+    "frame.json": "ff2f2975d003bf4732532863aba67c0101a26415",
+    "trim.json": "5850f5f599b6a26cf042f276936c32c367e94e63",
+    "walkable.geojson": "1d1086a28491b46d3ec5d014d88f39969bd97891"
+   },
+   "outputs": {
+    "decor.svg": "cf48d6fb5b7693b3f75c2b12d3b7c0e4feeaf3a7",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
