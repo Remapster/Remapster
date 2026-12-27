@@ -1,0 +1,104 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "b998459b93886783e148445769a7e105d9bad50c",
+      "drawing.svg": "2eaf1e0242e1d5ab6a5a7d0ca9057a0c920d22c7",
+      "labels.json": "42c59a4df4482b660b7d71081e34a6f47800b82e",
+      "map.svg": "87aef154bde1be555312104211f21689e1d16c32"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "F-6/a1",
+       "severity": "medium",
+       "category": "design",
+       "title": "The way past the exit turns north, the arrow points west"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "E-6/d2",
+       "severity": "low",
+       "category": "design",
+       "title": "The exit arrow starts far from the end of the way"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "E-7/d2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The rock column at 688,884 is missing"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "G-6/c4",
+       "severity": "low",
+       "category": "missing",
+       "title": "Small rock columns in three caves are not drawn"
+      },
+      {
+       "id": "F005",
+       "role": "decorator",
+       "cell": "I-7/d2",
+       "severity": "low",
+       "category": "readability",
+       "title": "The flat hatches on the wrecks look like obstacles"
+      },
+      {
+       "id": "F006",
+       "role": "cartographer",
+       "cell": "I-7/c2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "A crumb of floor lies on the water beside the plank"
+      },
+      {
+       "id": "F007",
+       "role": "cartographer",
+       "cell": "J-9/c3",
+       "severity": "low",
+       "category": "missing",
+       "title": "The shore line has gaps between the two ways to 54/10"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 2 medium, 5 low, sent back from the cartographer"
+  }
+ ]
+}

@@ -1,0 +1,288 @@
+{
+ "format": "remapster-findings/2",
+ "map": "54/11",
+ "next_id": 8,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T12:47Z",
+   "reviewed": {
+    "decor.svg": "b998459b93886783e148445769a7e105d9bad50c",
+    "drawing.svg": "2eaf1e0242e1d5ab6a5a7d0ca9057a0c920d22c7",
+    "labels.json": "42c59a4df4482b660b7d71081e34a6f47800b82e",
+    "map.svg": "87aef154bde1be555312104211f21689e1d16c32"
+   },
+   "coverage": {
+    "K-3": "the sea thins out to paper; the coast line wall-57 tapers into it, clean",
+    "K-4": "coast of map 54/10 along the sea, one clean line",
+    "L-4": "coast goes on, clean, water up to the line",
+    "H-4": "reef without a way in, pale lines as meant (north-reef), outline follows the data",
+    "G-5": "shrine chamber closed all round, pillars drawn small, clean",
+    "H-5": "shrine, its tunnel and the round cave join; ledge-14 closes the short side of the rock, the ramp goes round it",
+    "J-4": "tip of the northeast reef, shore follows the rock; floating wood rightly left out",
+    "I-5": "spur and bare cliff do close off the pale reef (seen in 3D), though the game map draws a way; pale lines are right",
+    "J-5": "reef shore on the data, clean; the ledge round the knoll is in K-5",
+    "F-5": "only the end of the way past the exit, which turns north here; raised with F-6",
+    "F-6": "tunnel fits the data; the way past the exit turns north while arrow and game map go west: raised",
+    "K-5": "reef and knoll closed, coast opposite clean",
+    "L-5": "coast by the game map, its line paler at the east point where the sea thins; fine",
+    "K-6": "coast clean, water meets the line",
+    "L-6": "coast tapers out where the sea opens east (sea-open-sides), fine",
+    "G-6": "chamber, neck and tunnel fit; two of the three rock columns at the fork are not drawn: raised low",
+    "H-6": "reef shore, inlets and the big rock at 1010,815 fit the data and the game map",
+    "G-7": "cave with ledge-13 and door _1i8 open; ledges 2 and 3 stand on the edges of the high rock; the 14 yalm drop at 889,936 is the bowsprit",
+    "H-7": "way between cave and reef open, shore clean",
+    "I-6": "both reef arms and the aft of the north wreck fit; plank way on open; ledge-9 stands on the steep side of the rock",
+    "J-6": "reef neck and arm fit the data, shore clean; ledge-10 on the high rock",
+    "I-7": "north wreck open at all three planks; its flat hatches look like obstacles and a crumb of floor lies on the water at 1177,885: both raised low",
+    "J-7": "stern and bowsprit fit; the 16.6 yalm drop at 1229,911 is the bowsprit, no ledge needed",
+    "K-7": "open sea, coast point clean",
+    "L-7": "coast fades with the open sea at the east gap, as meant",
+    "K-8": "coast of map 54/10 clean",
+    "L-8": "coast clean, water to the line",
+    "E-7": "outline fits; the rock column at 688,884, on the game map as a ring, is missing: raised",
+    "F-7": "ledge-1 stands on the high cave mouth, the arrow goes from it down to the reef; pool shore fits",
+    "F-8": "ways to 54/8 open and fading, door _1i6 side open; land outline fits",
+    "M-7": "only the fading edge of the open sea, clean",
+    "G-8": "west wreck open at its planks north and south; pinnacle, side pool, ledge-4 and ledge-5 fit; hatches raised with I-7",
+    "H-8": "ridge, lagoon shore and plank to the south island fit; the arch leg at 1071,1060 closed",
+    "G-9": "shores of the south pool fit; islets left out, fine",
+    "H-9": "island, south wreck and its three ways fit; ledge-8 on the high rock; hatches raised with I-7",
+    "I-8": "reef way, pillars and lagoon shore fit; covered way through the ridge open at both mouths",
+    "J-8": "open sea and shore, clean",
+    "I-9": "shore, column at 1153,1175 and plank way at 1185,1170 open and in place",
+    "J-9": "both ways to 54/10 open and in place; the shore line between them has two gaps and a square end: raised low",
+    "F-9": "cave with ledge-12 and its ramp round the rock right; door _1i6 open; shores fit",
+    "F-10": "reef, tunnel and pool shore fit data and game map",
+    "K-9": "coast clean; a small bay the game map has at 1420,1090 is not in the coast as drawn from the zone's shape, fine",
+    "K-10": "southeast reef closed, outline and pool shore fit the data",
+    "G-10": "pool island pale as meant, rocks and shore fit; ledge-6 on the steep side of the rock",
+    "H-10": "high cave mouth with ledge-7 and its arrow, door _1i4 open, way to 54/7 fades",
+    "G-11": "neck and column cave fit; one of its four columns is not drawn: raised low with G-6",
+    "I-10": "way passes between the cliff and the arch leg, open; walls and shores fit",
+    "J-10": "spur parts the two reefs as in the data; southeast reef and its shore fit",
+    "I-11": "cave with ledge-15 and ramp round the rock, door _1i3 open, way to 54/7 fades",
+    "J-11": "southeast reef closed in the south, fits the data",
+    "E-11": "tunnels and big cave fit data and game map; boulders on the floor rightly not drawn",
+    "F-11": "column cave and ring tunnel fit; one of the four columns is not drawn: raised low with G-6",
+    "E-12": "south end of the big cave closed, fits",
+    "F-12": "south end of the big cave closed, fits"
+   },
+   "summary": "The map is close to done: reef, caves, shores and the three wrecks sit on the data, every way is open and it reads as drawn by hand. Two things need work: the way past the exit to Caedarva Mire turns north while its arrow points west, and a rock column that the game map shows in the west is missing. The rest is small."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "F-6/a1",
+   "box": [
+    717,
+    688,
+    762,
+    749
+   ],
+   "ids": [
+    "floor-28"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The way past the exit turns north, the arrow points west",
+   "text": "floor-28 follows the whole tunnel behind the exit: west, round a bend at 720,735, then north to 736,688 (also in: F-5), where it fades. The arrow and the name Caedarva Mire lie to the west, so the way seems to lead somewhere else than the arrow. The game map draws the way only to about x 745, going straight west, and E-02 asks for no more than the game map draws, or a short piece of at least 32 px. Right: end floor-28 at about x 728, straight on to the west between y 729 and 743, without the bend and the part to the north.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "E-6/d2",
+   "box": [
+    586,
+    716,
+    762,
+    756
+   ],
+   "ids": [
+    "exit.zone_line:z1ia"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The exit arrow starts far from the end of the way",
+   "text": "The tail of the arrow is at 670,736. The drawn way bends off at x 717 and ends at 736,688, so there is an empty gap between the two. E-05: the arrow starts where the drawn road ends. When the way past the exit is cut to about x 728 (finding on floor-28), start the arrow close to that end and move the name along with it.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "E-7/d2",
+   "box": [
+    681,
+    875,
+    697,
+    892
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The rock column at 688,884 is missing",
+   "text": "A rock column stands at the northwest corner of the cave pool and reaches the roof. The game map draws it as a ring at about 688,887, the twin of the one drawn as wall-27. The trim cuts it off, so the texture shows plain floor there, but the height map keeps its outline (x 681 to 696, y 876 to 891) and the 3D view from 715,870 to the southwest shows it standing. Right: a closed natural outline round it, as wall-27 has, with no floor inside, and the way west of it left open.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "cartographer",
+   "cell": "G-6/c4",
+   "box": [
+    913,
+    786,
+    936,
+    802
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Small rock columns in three caves are not drawn",
+   "text": "At the fork two of three columns are missing: at 918,798 (wall-t36e8f in walls.svg) and at 931,790. Only the largest, wall-tb98fa, is drawn. Each is about 8 by 7 px, some 15 square yalms, so above the 9 of W-08, and people walk round them. The two column caves have the same: the fourth, western column at about 719,1385 and at about 848,1449 is missing, while its three neighbours are drawn. Also in: F-11, G-11. Right: a small closed natural outline round each of these four.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "decorator",
+   "cell": "I-7/d2",
+   "box": [
+    1184,
+    860,
+    1221,
+    898
+   ],
+   "ids": [
+    "wreck-north.hatch-1",
+    "wreck-north.hatch-2",
+    "wreck-west.hatch-1",
+    "wreck-west.hatch-2",
+    "wreck-south.hatch-1",
+    "wreck-south.hatch-2"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The flat hatches on the wrecks look like obstacles",
+   "text": "The six hatches are gratings that lie flat in the deck: the data has walked floor over them and the height map shows no step. Filled with the paper colour and with a strong outline they read as boxes people walk round (R-05). Right: the outline alone, with the deck's floor showing inside. Also in: G-8, H-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "role": "cartographer",
+   "cell": "I-7/c2",
+   "box": [
+    1174,
+    883,
+    1184,
+    892
+   ],
+   "ids": [
+    "floor-5",
+    "floor-16"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "A crumb of floor lies on the water beside the plank",
+   "text": "At 1177,885, beside the plank from the north wreck to the rock in the southwest, a small piece of natural floor pokes out over the shore line onto the water. Right: the floor ends on the shore line there, and only the plank crosses to the hull.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "role": "cartographer",
+   "cell": "J-9/c3",
+   "box": [
+    1288,
+    1150,
+    1330,
+    1188
+   ],
+   "ids": [
+    "wall-59",
+    "wall-60"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The shore line has gaps between the two ways to 54/10",
+   "text": "wall-60 ends cut off square at 1291,1173, and from there to 1290,1186 water meets land with no line. In the same way there is no line from 1318,1154 to 1328,1153, where wall-59 begins with a square end. The game map draws the shore without a break (W-13). Right: wall-60 runs on to the west side of floor-27, and wall-59 to the north side of floor-26, so that the shore is one line up to each way.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
