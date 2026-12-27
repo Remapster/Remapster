@@ -71,6 +71,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "partly",
+     "text": "The points are set: main floor 40.21, highest 70.21 (mg does not take 70). The tone still does not change: the north tunnel, the path and the caves are all #eac883 in the preview. compose reports one region for the whole cavern and draws a single band. I also tried cutting the floor into pieces by height, with no effect, and took that out again. The bands came only with the main floor at 32 or lower (highest 30 above it): then the north tunnel is #f3e1bb and the path goes from shade to shade, but the caves turn #edd095, almost the paper's #edd08e, and you asked to keep 40.21. From these trials it looks as if compose shades a ramp only when most of the area lies at least one step off the main floor; I cannot see its code. The fix seems to belong in compose. If you would rather have the main floor at 32, say so."
     }
    ]
   },
@@ -89,6 +96,27 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "All seven pools are drawn as one closed rm-s-wall each along the rim in the texture, with the floor cut out inside and no pit or hole mark. The four in the round chambers are one shape, turned. The ring in the hall has its rock as a small closed line of its own (wall-7). The two beside the way into the hall touch the cave wall, as only 1 to 4 px of rock lie between; the way between them is 10 px wide, where the texture has about 8. A way past every pool stays open (svgq reach: no island). I could not see 63/2 and 63/4 from here, so I followed your description of them.",
+     "changed": [
+      "floor-1",
+      "wall-t844ff",
+      "wall-td67ba",
+      "wall-t45bb2",
+      "wall-ta3f04",
+      "wall-5",
+      "wall-6",
+      "wall-t9f463",
+      "wall-7",
+      "wall-tce352",
+      "wall-t0313a",
+      "wall-t20ad1"
      ]
     }
    ],

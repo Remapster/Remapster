@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "bbb8cd52d99ae4e3ba3314378de5a1a973c2c7d1",
+    "features.geojson": "645df884076fb1b0208975febd781ad6cf1c6e22",
+    "frame.json": "e6c226f0828c8623e94d49e799c2e2a763dc2d7b",
+    "trim.json": "80766b8b2c52839038a75c33daf2f4ff0750aa55",
+    "walkable.geojson": "b45a8323c14cc6be3125c6bacbbb3940d2117d50"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -99,7 +116,7 @@
   },
   {
    "id": "lava-pools",
-   "text": "Lava pools are left as plain floor, as on the game map; the data lets people cross them. They are in the four round chambers at about (738, 795), (1178, 990), (1118, 1061) and (1050, 1246), and in the hall at (980, 1320), (1001, 1323) and (1003, 1357), the last with a small rock in it.",
+   "text": "The seven lava pools are closed walls with the floor cut out, for the decorator's lava (F002): wall-t844ff, wall-td67ba, wall-t45bb2, wall-ta3f04 in the round chambers (one shape, turned), wall-5 and wall-6 beside the way into the hall, wall-t9f463 in the hall, a ring round the rock wall-7, which stays free. wall-5 and wall-6 share an edge with the cave wall: the 1 to 4 px of rock between pool and wall are left out. People can pass every pool. The sliver at (972, 1358), 1 to 2 px wide, is left out.",
    "applies_to": {
     "box": [
      716,
@@ -133,6 +150,24 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "one-tone",
+   "text": "The tone points are set to main floor 40.21 and highest 70.21 (F001), but the north tunnel and the path keep the tone of the caves: compose gives the cavern one tone area. This is no fault of the drawing; see the reply to F001.",
+   "applies_to": {
+    "box": [
+     871,
+     599,
+     1110,
+     875
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -149,6 +184,21 @@
    },
    "outputs": {
     "drawing.svg": "ff90ed97f9546d98299d0606c07f84b3a872ea0d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "bbb8cd52d99ae4e3ba3314378de5a1a973c2c7d1",
+    "features.geojson": "645df884076fb1b0208975febd781ad6cf1c6e22",
+    "frame.json": "e6c226f0828c8623e94d49e799c2e2a763dc2d7b",
+    "trim.json": "80766b8b2c52839038a75c33daf2f4ff0750aa55",
+    "walkable.geojson": "b45a8323c14cc6be3125c6bacbbb3940d2117d50"
+   },
+   "outputs": {
+    "drawing.svg": "bd18d89ca0d376bea9dc5015302dda3622f01c6b"
    }
   }
  ]
