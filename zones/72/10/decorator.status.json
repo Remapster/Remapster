@@ -20,18 +20,36 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "bbb1e9fa3241623c94465944ae45a22a32aa1d2c",
+    "edges.geojson": "b6933cde500e9e009f0ed51246e96921b4013b35",
+    "features.geojson": "073371fadca567a92f2a4b43972bf626f8121d71",
+    "frame.json": "92e56f204eaa00b9c590e9ef2eaa418e14bed671",
+    "trim.json": "efc99c10cb0d5eb6cf060f72dc1736464dd66ea6",
+    "walkable.geojson": "47be0f9050527fb4f34f41fdc932843ec4afc42b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "small-one-way-arrow",
-   "text": "The red one-way arrow at the hall's ledge is half the stencil's own size, on purpose. At full size it is about 96 px long, and the hall is too small for it: tried at the west side, it ran over a teleporter and the south wall. E-09 asks for room around the head, L-06 for the stencil's own size; E-09 was put first.",
+   "id": "one-way-arrow-place",
+   "text": "The red one-way arrow has the stencil's own size (F001). The ledge crosses it 20 px further along its shaft than the stencil's anchor, on purpose: with the anchor on the ledge no direction leaves the arrow clear in this hall. Its ink clears the platforms, the column and the walls by about 1.5 px; its light border pales the column and the wall beside the head a little.",
    "applies_to": {
     "box": [
+     1014,
      1040,
-     1064,
      1080,
-     1114
+     1122
     ]
    },
    "for": [
@@ -93,6 +111,23 @@
    },
    "outputs": {
     "decor.svg": "3cc49ccc8df1eaa8127c87716ffa2827de5932b4",
+    "labels.json": "d601a9f01cfaa34cdaf9ff99fff06791a33bfcba"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "bbb1e9fa3241623c94465944ae45a22a32aa1d2c",
+    "edges.geojson": "b6933cde500e9e009f0ed51246e96921b4013b35",
+    "features.geojson": "073371fadca567a92f2a4b43972bf626f8121d71",
+    "frame.json": "92e56f204eaa00b9c590e9ef2eaa418e14bed671",
+    "trim.json": "efc99c10cb0d5eb6cf060f72dc1736464dd66ea6",
+    "walkable.geojson": "47be0f9050527fb4f34f41fdc932843ec4afc42b"
+   },
+   "outputs": {
+    "decor.svg": "8e97d1048cc2f20c6e58ffba2677fc3cc30923f7",
     "labels.json": "d601a9f01cfaa34cdaf9ff99fff06791a33bfcba"
    }
   }

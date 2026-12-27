@@ -1,6 +1,10 @@
-# Decorator, map 72/10, round r0
+# Decorator, map 72/10, round r1
 
-There were no remarks and no findings.
+There are no remarks.
+
+## Findings
+
+- F001, fixed: the one-way arrow has the stencil's own size. In r0 I halved it after one try at the west side; a search over places and directions shows that the full size does fit on the east side.
 
 ## Drawn
 
@@ -13,6 +17,6 @@ There is no water on this map. The game map names nothing but the exit, so there
 
 ## Unsure of
 
-- The one-way arrow is half the stencil's own size (E-09 against L-06). At full size it ran over a teleporter and the south wall.
+- The one-way arrow fits tightly, about 1.5 px clear of the nearest lines, and the ledge crosses it 20 px past the stencil's anchor. Its light border pales the column and the wall beside the head a little.
 - The teleporters are not on the game map. They have the paper colour inside (L-01), though people can step onto them.
 - The exit's name is on one line and about 70 px lower than the game map prints it.
