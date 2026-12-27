@@ -184,6 +184,26 @@
       1,
       0
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Natural ledges now stand at the wide bays, each from the wall and open at the other end. They follow the height map where the ground rises from 41.9 to 43.5 yalms, so some lie a few px beside the stretches you list: the one on the north-east cavern's south side is at x 1181-1203, not 1186-1227. All nine bays you name are drawn, and two more with the same step and width: the north-west cavern's west side (731-738, 715-739) and east side (862-869, 733-757). The narrow strips are left out. svgq lint lists the eleven open ends; they are meant. I cannot see the drawing of 196/17 from here, so please compare the two.",
+     "changed": [
+      "ledge-5",
+      "ledge-6",
+      "ledge-7",
+      "ledge-8",
+      "ledge-9",
+      "ledge-10",
+      "ledge-11",
+      "ledge-12",
+      "ledge-13",
+      "ledge-14",
+      "ledge-15"
+     ]
     }
    ],
    "role": "cartographer",
@@ -218,6 +238,29 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Built and straight now: the north wall from (933,788) by (944,775) and (1040,775) to (1051,788), the two pieces at y 928 between the tunnels, and the corner from (1039,908) by (1039,917) to (1030,928). The traced lines are cut there; the walls beside the low ground stay natural. The shape comes from the game map and the data, as I cannot see the drawing of 196/1.",
+     "changed": [
+      "wall-20",
+      "wall-18",
+      "wall-19",
+      "wall-21",
+      "wall-t1b763",
+      "wall-t1b763.1",
+      "wall-ta4af5",
+      "wall-22",
+      "wall-t4d350",
+      "wall-t4d350.1",
+      "wall-t3cf90",
+      "floor-1",
+      "floor-2",
+      "floor-7"
      ]
     }
    ],
@@ -257,6 +300,18 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Each of the three ways has its own floor in the land's colour (rm-f-paper) between its two dashed lines. The dashed lines are as they were.",
+     "changed": [
+      "floor-16",
+      "floor-17",
+      "floor-18"
      ]
     }
    ],
@@ -298,6 +353,25 @@
       1,
       0
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Each pair of walls comes in to 6 px at y 1128 and the way past widens again: x 951-957, 989-995 and 1027-1033.",
+     "changed": [
+      "wall-tfa2c7",
+      "wall-ta4af5",
+      "wall-22",
+      "wall-t4d350",
+      "wall-t4d350.1",
+      "wall-16",
+      "floor-1",
+      "floor-13",
+      "floor-14",
+      "floor-15"
+     ]
     }
    ],
    "role": "cartographer",
@@ -337,6 +411,19 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The passage fades out now. Ending the walls at x 704 was not enough: compose adds walls only to a way past of about 28 px or more (the north-east passage loses its walls too when cut to 26 px), and only 23 px fit before the cavern's wall. So the map's floor and both walls end at x 695, and the way past runs from there to x 724.",
+     "changed": [
+      "floor-11",
+      "floor-1",
+      "wall-tfa2c7",
+      "wall-t1b763.1"
      ]
     }
    ],

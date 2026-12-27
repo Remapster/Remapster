@@ -36,12 +36,29 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f193dbd807c7d1d992dcab8f4511e88a7c8236a6",
+    "features.geojson": "7c1e807940b6d173e19579848a1cf461c9464c64",
+    "frame.json": "10281ead7a0824380fe5e83d420c5f6b96138c6d",
+    "trim.json": "120cc274c1191c44c17b301232c398d13c51e526",
+    "walkable.geojson": "de6a68082ca0502eff5d1d21c1c05651ec6fc00a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "north-deck-ways",
-   "text": "The three rail tracks of the hall floor (20 yalms) run through doors _5g5, _5g4 and _5g3 under the north deck (40 yalms) to map 196/16. The deck's edge crosses above the doors, so its line is closed on purpose; the dashed pairs on the deck are the ways under it. The game map does not show them. Links to 196/16 belong at their ends.",
+   "text": "The three rail tracks of the hall floor (20 yalms) run through doors _5g5, _5g4 and _5g3 under the north deck (40 yalms) to map 196/16. The deck's edge crosses above the doors, so its line is closed on purpose; the three strips in the land's colour with dashed sides are the ways under it. The game map does not show them. Links to 196/16 belong at their ends.",
    "applies_to": {
     "box": [
      944,
@@ -173,10 +190,10 @@
   },
   {
    "id": "west-passage",
-   "text": "The way to 196/17 goes down under the north-west cavern. It is cut short before the cavern's wall, and its two sides are drawn by hand because compose adds none there.",
+   "text": "The way to 196/17 goes down under the north-west cavern and stops short of the cavern's wall. The map's own floor ends at x 695, 9 px before the passage at x 704: compose adds and fades walls only for a way past of about 28 px or more, and only 23 px fit between x 704 and the cavern.",
    "applies_to": {
     "box": [
-     700,
+     690,
      726,
      730,
      746
@@ -227,6 +244,44 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "terrace-ledges",
+   "text": "Eleven short ledges stand at the wide bays of the rock terrace along the cavern walls (a step of about 2 yalms). Each starts on the wall and ends open on purpose, where the terrace narrows. The narrow strips between the bays have no line.",
+   "applies_to": {
+    "box": [
+     726,
+     660,
+     1262,
+     1130
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-doorways",
+   "text": "The three tunnels narrow to 6 px at y 1128: doors _5g2, _5g1 and _5g0. The way past them widens again.",
+   "applies_to": {
+    "box": [
+     946,
+     1120,
+     1038,
+     1140
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -258,6 +313,21 @@
    },
    "outputs": {
     "drawing.svg": "e136d2fe94f114da0462332e660d9d0dd0844828"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f193dbd807c7d1d992dcab8f4511e88a7c8236a6",
+    "features.geojson": "7c1e807940b6d173e19579848a1cf461c9464c64",
+    "frame.json": "10281ead7a0824380fe5e83d420c5f6b96138c6d",
+    "trim.json": "120cc274c1191c44c17b301232c398d13c51e526",
+    "walkable.geojson": "de6a68082ca0502eff5d1d21c1c05651ec6fc00a"
+   },
+   "outputs": {
+    "drawing.svg": "ed2d4dd3187efea9508b1ffeac00aa3d5ce92f49"
    }
   }
  ]
