@@ -25,6 +25,30 @@
     "K-8": "the round chamber is round and closed but for its way in; the machine stands in its middle with clear floor all round, and the drops listed there are its own foot"
    },
    "summary": "The map is clean and complete: the way in, the grid of chambers, the hall and the round chamber join, agree with the data and, where it draws them, with the game map, and every spot can be reached. Two blemishes remain: the narrow doorways of the two gates are not drawn, and the tower's name is missing under the title."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T06:43Z",
+   "reviewed": {
+    "decor.svg": "c51752bfabe0a56e8d446fc6b81161a2db48d082",
+    "drawing.svg": "60493adddd876d0202bee7a443a102b9c15c10ba",
+    "labels.json": "7318b65667ed635fb79c242446cd0bf304ab8bf6",
+    "map.svg": "9d979418b153aee1f35d95fe84db5d1a625bcc40"
+   },
+   "coverage": {
+    "H-2": "the line under the title says Map #4 only; the tower's name now stands by the drawing, so nothing is missing here",
+    "G-7": "unchanged: the way past the exit fades out and the arrow starts at its end",
+    "G-8": "unchanged: entrance stairs, turn chamber and stairs east join and are clean",
+    "H-8": "the two circles are gone, the platform and its steps read well without them; the narrow doorway of the gate at (992, 1024) is still not drawn (F001)",
+    "I-8": "the circles are gone from the chamber's and the hall's platform, ledges and steps are whole; door _5e6 is open",
+    "J-8": "the circle at the north platform is gone, its ledge is whole; door _5e7, the chamber and the pillars are unchanged",
+    "K-8": "unchanged: round chamber, machine and the floor round it are clean",
+    "H-9": "the two circles are gone, the platform and its steps are whole",
+    "I-9": "the circles are gone; Dahlia Tower begins here, clear of the walls and between two grid lines; the gate's doorway at (1120, 1088) is still not drawn (F001)",
+    "J-9": "the circle is gone; the end of Dahlia Tower stands on plain paper, clear of the hall's wall"
+   },
+   "summary": "The tower's name now stands under the large hall, and the six platforms are drawn plainly with their steps. The map is clean and complete, and every spot can be reached. One blemish stays open: the narrow doorways of the two gates are drawn as wide as the corridor."
   }
  ],
  "findings": [
@@ -56,6 +80,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The cartographer has not run since; both doorways, at (992, 1024) and (1120, 1088), are still drawn 12 px wide instead of 8."
     }
    ]
   },
@@ -71,7 +102,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "withdrawn",
    "loop": 1,
    "raised": 0,
    "title": "The tower's name is missing under the title",
@@ -83,6 +114,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "withdrawn",
+     "text": "Duplicate of F003, which asks for the same name as a place label by the drawing, as on 194/14. The label is there now, so the title needs no second name."
     }
    ]
   },
@@ -112,6 +150,13 @@
      "changed": [
       "place.dahlia-tower"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Dahlia Tower stands under the large hall, centred at (1216, 1166), as a place label between two horizontal grid lines and 13.8 px clear of the nearest wall."
     }
    ],
    "role": "decorator",
@@ -126,7 +171,7 @@
    "category": "missing",
    "title": "The name Dahlia Tower is missing",
    "text": "The game map prints ~Dahlia Tower~ under the title, and the finished map has it nowhere. The towers of this zone are told apart by these names, and 194/14 shows its own. It is the only name of a place on this game map. Map 194/14 has its name as a place label near the drawing (place.amaryllis-tower); do it the same way here: type place, between two horizontal grid lines, clear of every line. There is room under the large hall, round (1216, 1166).",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F004",
@@ -165,6 +210,13 @@
       "orb-south-w",
       "orb-south-e"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All twelve circles are gone; the six platforms keep their ledges and steps, and the machine is unchanged."
     }
    ],
    "role": "decorator",
@@ -193,7 +245,7 @@
    "category": "design",
    "title": "The platforms have pairs of circles that the other maps do not have",
    "text": "The raised platforms with a short flight of steps are the same object on 194/1, 194/2, 194/3 and 194/4: seen in 3D, each has two glass orbs at its front corners and one small device in the middle. 194/1 and 194/2 draw only the platform and its steps, 194/3 adds the device, 194/4 adds the orbs (Z-01: one drawing for one thing). The plain drawing of 194/1 and 194/2 is the clearest at this size, and the game map shows neither device nor orbs. Take out the twelve circles named here; the steps stay. Also in: I-8, I-9, J-8, J-9.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
