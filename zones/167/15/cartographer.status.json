@@ -1,0 +1,140 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "62d6686cc56ed31ec7b7bd82dc2b27da928af4a9",
+    "features.geojson": "19fd83f34647cfa26ce2f5f8f8685724c4541165",
+    "frame.json": "00196cf2a43b88b82977bb2d136e13c06fae56dd",
+    "trim.json": "79190c932c312481b1869fd700b20f2e598e3524",
+    "walkable.geojson": "3f9d65ff6418683d317114ab4eb6e87e87504023"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "gate-arches",
+   "text": "The pairs of short wall pieces across the corridors at (1072, 832), (977, 960) and (1024, 1007) are stone piers beside open barred gates. The opening between them is about 4 yalms, its true width (R-06 on the dungeon page). The game map leaves these piers out. svgq lint names them as stubs and loose ends: they are meant.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-gate",
+   "text": "A fourth gate of the same kind stands on the exit line to Chateau d'Oraguille, at y 784. Its piers are left out, so that the wall is open across the whole exit (E-01), as on the game map.",
+   "applies_to": {
+    "box": [
+     1005,
+     776,
+     1043,
+     792
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-way-short",
+   "text": "The way past the exit ends at y 752, 32 px past the exit line (E-02). The data's floor climbs on by stairs to y 640; that part is left out on purpose, as on the game map. The stairs begin at about y 757, so none need drawing here. The sides are set to solid (data-covered no): the ceiling over the way is the one all corridors here have, and the game map draws them solid.",
+   "applies_to": {
+    "box": [
+     1005,
+     640,
+     1043,
+     784
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "trap-door-stairs",
+   "text": "Stairs lead down west from 24 to 18 yalm, steps across the way between about x 668 and x 742, y 954 to 966. The drawing has plain floor there.",
+   "applies_to": {
+    "box": [
+     659,
+     954,
+     755,
+     966
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "trap-door",
+   "text": "The trap door _4n2 is plain floor with no line (R-07). svgq doors reports no line at it: that is meant.",
+   "applies_to": {
+    "box": [
+     634,
+     947,
+     659,
+     973
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cells",
+   "text": "The 19 cells are rooms behind doors and are drawn as room outlines without a data-sub-area, as the game's data keeps no rooms on this map. The 18 cells along the corridors have double barred gates, so their openings are 4 yalms wide, twice the size the brief gives for the door. The cell at (768, 1011) has a single door of 2 yalms.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "62d6686cc56ed31ec7b7bd82dc2b27da928af4a9",
+    "features.geojson": "19fd83f34647cfa26ce2f5f8f8685724c4541165",
+    "frame.json": "00196cf2a43b88b82977bb2d136e13c06fae56dd",
+    "trim.json": "79190c932c312481b1869fd700b20f2e598e3524",
+    "walkable.geojson": "3f9d65ff6418683d317114ab4eb6e87e87504023"
+   },
+   "outputs": {
+    "drawing.svg": "d2a5b42c196beed10fec43e29d207feaed9630f2"
+   }
+  }
+ ]
+}
