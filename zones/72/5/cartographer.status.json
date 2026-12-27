@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "591c5494432f3e982788243af4e49ac413fe0cd5",
+    "features.geojson": "8562d92286db0306a0b888b310ef335605732ae9",
+    "frame.json": "bededd2af2f336677579729837fde9ba60869c60",
+    "trim.json": "55645813ab3ec71d87fc321e8c0fe9200548001e",
+    "walkable.geojson": "c8f667eb17efb2f90437bc112e404a25930be3d3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -144,7 +161,18 @@
   },
   {
    "id": "platforms",
-   "text": "Low platforms with teal discs, 0.5 to 1 yalm high, at (832, 1088), (896, 1024), (896, 1152), (1024, 1024), (1024, 1152) and (1348, 1088), and the pillars in the halls and corridors, have no line. svgq drops lists their feet.",
+   "text": "Low platforms with teal discs, 0.5 to 1 yalm high, at (832, 1088), (896, 1024), (896, 1152), (1024, 1024), (1024, 1152) and (1348, 1088), have no line. Nor have the columns on the upper floor of the halls, the one at (960, 896) and the pillars along the corridors. svgq drops lists the feet of many of them.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "court-columns",
+   "text": "The six small closed outlines beside the balconies, at (1350, 1060), (1350, 1116), (934, 762), (986, 762), (934, 1415) and (986, 1415), are thick columns that people walk round (F004), not holes. The four in the north and south halls stand 2 px further from the balcony than in the data, so that their line stays clear of the ledge. Keep arrows clear of them.",
    "for": [
     "decorator",
     "reviewer"
@@ -168,6 +196,21 @@
    },
    "outputs": {
     "drawing.svg": "bc707e25a4297eb696c26d4dde9d3ba9520a9b03"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "591c5494432f3e982788243af4e49ac413fe0cd5",
+    "features.geojson": "8562d92286db0306a0b888b310ef335605732ae9",
+    "frame.json": "bededd2af2f336677579729837fde9ba60869c60",
+    "trim.json": "55645813ab3ec71d87fc321e8c0fe9200548001e",
+    "walkable.geojson": "c8f667eb17efb2f90437bc112e404a25930be3d3"
+   },
+   "outputs": {
+    "drawing.svg": "5b897ae0e91c347825f413fd018149239f8fe96b"
    }
   }
  ]
