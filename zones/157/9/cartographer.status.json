@@ -1,0 +1,238 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "13f018ac8d889278de1409322df2cca93373d8e5",
+    "features.geojson": "79509c9877f5d8a0154638cadf4200ca5a66250c",
+    "frame.json": "66d75c48cd0047abd0ad6085c66e273e33b8fcc9",
+    "trim.json": "3fb5094241220b08446c14461857672584404202",
+    "walkable.geojson": "d3148cbf04199041f8a363e1840ff3a71815ad24"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "spiral-ne",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1161,
+     777,
+     1271,
+     887
+    ]
+   },
+   "text": "Spiral stairs down to 157/8. The flight goes down clockwise round the open middle and passes under the curved ledge. The quarter below that ledge is floor of 157/8; it is drawn as floor inside the full circle, not on context, because the chamber wall stands all the way round and the game map shows the full circle. On context the fade broke that wall.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "well-ne",
+   "applies_to": {
+    "box": [
+     1161,
+     777,
+     1271,
+     887
+    ]
+   },
+   "text": "The open middle has data-hole: floor of 157/8 shows below it (mg view --of zone). A rim about 1.4 yalm over the floor stands round it, so people probably cannot drop in. The game map gives it no darker fill and leaves its circle open on one side. If it should stay plain, take off data-hole and let the floor go on in it.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "spiral-se",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1161,
+     1161,
+     1271,
+     1271
+    ]
+   },
+   "text": "Spiral stairs down to 157/8. The flight goes down clockwise round the open middle and passes under the curved ledge. The quarter below that ledge is floor of 157/8; it is drawn as floor inside the full circle, not on context, because the chamber wall stands all the way round and the game map shows the full circle. On context the fade broke that wall.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "well-se",
+   "applies_to": {
+    "box": [
+     1161,
+     1161,
+     1271,
+     1271
+    ]
+   },
+   "text": "The open middle has data-hole: floor of 157/8 shows below it (mg view --of zone). A rim about 1.4 yalm over the floor stands round it, so people probably cannot drop in. The game map gives it no darker fill and leaves its circle open on one side. If it should stay plain, take off data-hole and let the floor go on in it.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "spiral-sw",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     777,
+     1161,
+     887,
+     1271
+    ]
+   },
+   "text": "Spiral stairs down to 157/8. The flight goes down clockwise round the open middle and passes under the curved ledge. The quarter below that ledge is floor of 157/8; it is drawn as floor inside the full circle, not on context, because the chamber wall stands all the way round and the game map shows the full circle. On context the fade broke that wall.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "well-sw",
+   "applies_to": {
+    "box": [
+     777,
+     1161,
+     887,
+     1271
+    ]
+   },
+   "text": "The open middle has data-hole: floor of 157/8 shows below it (mg view --of zone). A rim about 1.4 yalm over the floor stands round it, so people probably cannot drop in. The game map gives it no darker fill and leaves its circle open on one side. If it should stay plain, take off data-hole and let the floor go on in it.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-to-draw",
+   "text": "Flights to draw: the northeast and southeast stairs go down from about (1216, 870) and (1216, 1254) clockwise to the west and on to the ledge; the southwest one from about (870, 1216) clockwise to the south and on to the ledge. A short way also leads up to the warp pad from the southeast, between its two side lines.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "basin-pool",
+   "applies_to": {
+    "box": [
+     1111,
+     1111,
+     1184,
+     1184
+    ]
+   },
+   "text": "The basin has walls and no floor on purpose: its bottom lies 3.5 yalm under the hall behind a rim, the data flags it as water and the game map fills it grey-green. It needs the pool, or it reads as solid. Its shape follows the data; the game map rounds the far end. A honeycomb door shuts it off from the southeast chamber.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "warp-pad-ledge",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     793,
+     793,
+     838,
+     838
+    ]
+   },
+   "text": "The circle is the edge of the warp pad, 2 yalm over the floor. It is open at the southeast, where the way up runs between two side rails; their free ends are meant.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-centre-solid",
+   "applies_to": {
+    "box": [
+     966,
+     966,
+     1082,
+     1082
+    ]
+   },
+   "text": "The square in the hall is solid, not a hole: no floor on this map and no mark.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "smooth-walls",
+   "text": "The pillars and scallops along the walls, up to 2 yalm deep, are left out on purpose, as on the game map. The corridors keep their true width, about 28 px, wider than on the game map. The lines are new ones along the traced ones, so svgq diff --traced lists the traced ids as dropped; the three it finds no line along are the straight ends of the data at the stairs.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "13f018ac8d889278de1409322df2cca93373d8e5",
+    "features.geojson": "79509c9877f5d8a0154638cadf4200ca5a66250c",
+    "frame.json": "66d75c48cd0047abd0ad6085c66e273e33b8fcc9",
+    "trim.json": "3fb5094241220b08446c14461857672584404202",
+    "walkable.geojson": "d3148cbf04199041f8a363e1840ff3a71815ad24"
+   },
+   "outputs": {
+    "drawing.svg": "d41e6281845c13d789e9638cd7297355162823bb"
+   }
+  }
+ ]
+}
