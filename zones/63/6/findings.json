@@ -42,6 +42,25 @@
     "G-10": "the lava pit wall-33 covers a rock floor that people reach from its south-west side; walls of the chamber are right"
    },
    "summary": "The map follows the data and the game map closely: every way, both passages and the three bridges are open, and chasms and pools read well. One fault: the lava pit in the south-west chamber is drawn over a piece of rock floor inside its ring. Nothing else needs a change."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T15:23Z",
+   "reviewed": {
+    "decor.svg": "dbb1a91dab922d6987daa387a9d4fbd2244c717c",
+    "drawing.svg": "6bd7a1049b2835f7bcb67cffcac17902ef8a4390",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "2ff8912aa867de6b8d1b87365d55b7a054e0a7eb"
+   },
+   "coverage": {
+    "F-9": "unchanged and clean; north pool as in the data",
+    "G-9": "unchanged; bridge, ledges and tunnel mouth open; lava ring at 853,1203 stays floor, see report",
+    "H-9": "unchanged; south ledge joins bridge and tunnel mouth openly",
+    "F-10": "unchanged; pool and end chamber clean",
+    "G-10": "pit wall-33 is now a C round the lava, both rock lobes are floor and the way in at 860,1250 is open"
+   },
+   "summary": "The lava pit in the south-west chamber now runs round the lava only, and the rock inside it is floor with an open way in. Nothing else changed, and the map is clean: every way, both passages and the three bridges are open."
   }
  ],
  "findings": [
@@ -61,7 +80,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The pit wall-33 covers the rock floor inside its ring of lava",
@@ -84,6 +103,13 @@
       "wall-33",
       "floor-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-33 follows the lava as a C, the two rock lobes are floor, and the way in from the south-west is clear; the west arm ends 7 px early, which keeps the rock and its way in legible and is fine"
     }
    ]
   }
