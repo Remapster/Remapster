@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "fd6d4f6f3cb418d74105401dd9cc2330b91e0a3a",
+    "features.geojson": "50ba0ca431bb5792c7ac1043bb65bd4898d155f9",
+    "frame.json": "a886558d5a65c9a33b49f57c099b635717563185",
+    "trim.json": "343b945ae3598e1c7271c1663eafa4d6ac9d1a62",
+    "walkable.geojson": "bd50e9e2e2253ef978ac19ea1cf42a1e0c501423"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -72,7 +89,7 @@
   },
   {
    "id": "south-lava",
-   "text": "This lava pit is not on the game map. It is drawn because it is larger than the pools and the data marks it as not floor. Its rock tongue is simplified to one bay.",
+   "text": "This lava pit is not on the game map. It is drawn because it is larger than the pools and the data marks it as not floor. It is a C round a rock floor of two lobes, which people reach from the south-west at 860,1250: that rock is floor. The narrow west arm of the lava ends at y 1243, about 7 px sooner than in the data, to keep the way in clear.",
    "applies_to": {
     "box": [
      850,
@@ -143,6 +160,21 @@
    },
    "outputs": {
     "drawing.svg": "84914ec631bc23465507ebf1683f85da4bf125a2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "fd6d4f6f3cb418d74105401dd9cc2330b91e0a3a",
+    "features.geojson": "50ba0ca431bb5792c7ac1043bb65bd4898d155f9",
+    "frame.json": "a886558d5a65c9a33b49f57c099b635717563185",
+    "trim.json": "343b945ae3598e1c7271c1663eafa4d6ac9d1a62",
+    "walkable.geojson": "bd50e9e2e2253ef978ac19ea1cf42a1e0c501423"
+   },
+   "outputs": {
+    "drawing.svg": "6bd7a1049b2835f7bcb67cffcac17902ef8a4390"
    }
   }
  ]

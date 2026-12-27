@@ -1,6 +1,8 @@
-# Lebros Cavern, map 63/6, round r0
+# Lebros Cavern, map 63/6, round r1
 
-No remarks and no findings to answer.
+## This round
+- F001, fixed: the lava pit in the south cave is now a C round the lava only. The rock inside it is floor, open to the south-west at 860,1250. Its narrow west arm ends about 7 px sooner than in the data.
+- Nothing else changed. The brief only gained my own notes from the last round.
 
 ## What I drew
 - The whole cave as natural ground with one natural wall round it, following the rock in the texturemap and simplified. The traced lines were a guide only: I drew the walls anew, so they have ids of their own.
