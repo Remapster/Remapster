@@ -1,9 +1,11 @@
-# Decorator report, map 63/1, round r0
+# Decorator report, map 63/1, round r1
 
-There were no remarks and no findings to answer.
+There were no remarks.
+
+- **F002:** fixed. The rocks in the three big pools are hall floor, so their shapes are out; the cartographer's ledges now draw their edges.
 
 - **Water:** none. The orange in the pictures is lava.
-- **Lava pools:** thin edges round the six small pools, and rocks in the five larger ones, traced from the texture map. The game map shows none of these.
+- **Lava pools:** thin edges round the six small pools, and a small rock in each of the two round ones, traced from the texture map. The game map shows none of these.
 - **Gorges:** nothing added. compose fills them as pits.
 - **Stairs:** none. The climbs are ramps.
 - **Labels:** none. The game map prints only the title, and the map has no exits to other zones.
