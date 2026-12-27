@@ -77,6 +77,87 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "regeneration ticket #358",
+   "new_remarks": [
+    "decorator:psoxja-one-arrow"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "2dc236901f67213947834af1fa53e3e8d5e352a6",
+      "drawing.svg": "eb62d653e0541578534fa2e937fd401af1cd1ce2",
+      "labels.json": "526ee7149813cfc542d16aa7148bd76862cc3e97",
+      "map.svg": "b141e02b57b5f6a0559820a8b579582ec3964c70"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F011",
+       "role": "compose",
+       "cell": "J-4/b4",
+       "severity": "low",
+       "category": "design",
+       "title": "The way past the exit to Fei'Yin is a pale box with a hard end"
+      }
+     ],
+     "remarks": {
+      "decorator:psoxja-one-arrow": "e4d9ef61a077"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "surveyor",
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "surveyor",
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:psoxja-one-arrow"
+    ],
+    "remarks": {
+     "decorator:psoxja-one-arrow": "e4d9ef61a077"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "fc1d9b931b2f69d5572f72b178a9cfaadaa83c08",
+      "frame.json": "75147c1e4f8b374fe87a70d0a90f7b0ef7317389",
+      "walkable.geojson": "01c05746e4cab4e9b744e1e5c648cc0410f1ee7e"
+     },
+     "cartographer": {
+      "edges.geojson": "72e85e2dbaf500127aabaa7dfc142e75e4b4c618",
+      "features.geojson": "fc1d9b931b2f69d5572f72b178a9cfaadaa83c08",
+      "frame.json": "75147c1e4f8b374fe87a70d0a90f7b0ef7317389",
+      "trim.json": "d95b924f2fa0f62f363f4969c6cb4249e5859242",
+      "walkable.geojson": "01c05746e4cab4e9b744e1e5c648cc0410f1ee7e"
+     },
+     "decorator": {
+      "decorator.feedback.json": "cf0b4cfdbedd6320719ca850c03c78b2d0dcd9ad",
+      "drawing.svg": "eb62d653e0541578534fa2e937fd401af1cd1ce2",
+      "edges.geojson": "72e85e2dbaf500127aabaa7dfc142e75e4b4c618",
+      "features.geojson": "fc1d9b931b2f69d5572f72b178a9cfaadaa83c08",
+      "frame.json": "75147c1e4f8b374fe87a70d0a90f7b0ef7317389",
+      "trim.json": "d95b924f2fa0f62f363f4969c6cb4249e5859242",
+      "walkable.geojson": "01c05746e4cab4e9b744e1e5c648cc0410f1ee7e"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -94,6 +175,21 @@
    "by": "reviewer",
    "at": "2026-12-23",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 3 started: regeneration ticket #358; first the surveyor"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }
