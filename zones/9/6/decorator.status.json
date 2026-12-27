@@ -56,43 +56,30 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "ee8750d33f577ecc7db046f69ab099d3bd3a18a3",
+    "edges.geojson": "06f8fd587c37b51543ba2ac121902effa63e1fe3",
+    "features.geojson": "2b9939bb6f06e474403c5646f9d4cb7c60ca4d7f",
+    "frame.json": "3f23bc2f61bcd6fe4724ec9e7dded5ef92b0db44",
+    "trim.json": "c3478141e11c5a8e1ac7ea2e3bb72ad6733e8c40",
+    "walkable.geojson": "445ca642e944d99d078b0ce2a77f586d4f5cf27b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "exit-name-spelling",
-   "text": "The exit label reads Beaucedine Glacier, as the game's map prints it. exits.json and the exit table of the brief spell it Beaucidine; that looks like a typing error in the zone's name data, which should be put right there.",
-   "applies_to": {
-    "feature": "exit.zone_line:z096"
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "drop-hole-mark",
-   "text": "The red arrow at the hole in the south-east room marks a one-way drop. The game's map does not draw the hole; it is in the 3D model and the marker drop_l stands on it.",
-   "applies_to": {
-    "box": [
-     1050,
-     1176,
-     1080,
-     1192
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-22"
-  },
-  {
    "id": "no-water-or-landmarks",
-   "text": "The game's map shows no water, no landmark symbols and no room names here, so none are drawn; the label Lift is the one addition. The open drops and their far walls are already in the floorplan.",
+   "text": "The game's map shows no water, no landmarks and no room names here, so none are drawn. The stairs and the label Elevator are the additions.",
    "applies_to": {
     "box": [
      836,
@@ -106,11 +93,11 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
    "id": "lift-label",
-   "text": "The label Lift is not on the game's map. It is there because the shaft is now drawn open, without floor, and would not explain itself. The word comes from the brief (lift @093).",
+   "text": "The label Elevator (E-10) is not on the game's map. It stands in the open shaft, as no platform shows at this level, and has the size of type door because the larger types do not fit in the circle.",
    "applies_to": {
     "box": [
      967,
@@ -124,7 +111,25 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-drawn",
+   "text": "The game's map draws no stairs. Texture, heights and 3D show steps in the east hall, in the north-west passage and in two flights on the way to Beaucedine Glacier. The second of these goes on past the zone line at x 1360; its lines stop where the way starts to fade.",
+   "applies_to": {
+    "box": [
+     851,
+     890,
+     1390,
+     1165
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -177,6 +182,23 @@
    "outputs": {
     "decor.svg": "dfd34d02c007e7f3fce61094881a80978c68cbf9",
     "labels.json": "b4305d17331504827fcd7e4b21ca1d9994964387"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "ee8750d33f577ecc7db046f69ab099d3bd3a18a3",
+    "edges.geojson": "06f8fd587c37b51543ba2ac121902effa63e1fe3",
+    "features.geojson": "2b9939bb6f06e474403c5646f9d4cb7c60ca4d7f",
+    "frame.json": "3f23bc2f61bcd6fe4724ec9e7dded5ef92b0db44",
+    "trim.json": "c3478141e11c5a8e1ac7ea2e3bb72ad6733e8c40",
+    "walkable.geojson": "445ca642e944d99d078b0ce2a77f586d4f5cf27b"
+   },
+   "outputs": {
+    "decor.svg": "b9426c3b158125062363938f9fecf781da874f96",
+    "labels.json": "40b525ea85a71a096a9c239ffa6314c48cf75046"
    }
   }
  ]
