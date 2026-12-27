@@ -1,6 +1,9 @@
-# Decorator, map 68/6, round r0
+# Decorator, map 68/6, round r1
 
-There were no remarks and no findings.
+There were no remarks.
+
+## Findings
+- F003 (the arrow's size): fixed. `oneway.fork` now has the stencil's own size, 112 by 40 px, and lies along the passage.
 
 ## Drawn
 - **Pool** (`water.pool`): the water east in the north chamber, in the pond colour, as the game map draws it green. It fills the space between the cartographer's shore and rock wall; no second edge.
@@ -10,5 +13,5 @@ There were no remarks and no findings.
 The game map has no other landmark or name. The climb in the south is a ramp, so there are no stairs. The plants and hanging roots in the cave are left out (L-09).
 
 ## Unsure
-- The arrow has half the size of its stencil, though L-06 asks for its own size. At full size it covers the walls and ends outside the tunnel. An editor may want to settle the size for narrow tunnels.
+- At its own size the arrow is wider than the tunnel: the wings of its head lie over both walls, and its light border pales them a little.
 - That the ledge works one way only comes from its height, about 3.5 yalm with no ramp; it was not tried in the game.
