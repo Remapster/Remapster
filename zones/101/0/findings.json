@@ -150,6 +150,18 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "wall-46 now runs M992,1259 L992,1276 L1002,1276, with a square corner. I checked every other ruined wall against the heights as well: the short legs of wall-54 and wall-55 lay 2 px off and are moved onto their walls. The rest stand on their walls.",
+     "changed": [
+      "wall-46",
+      "wall-54",
+      "wall-55"
+     ]
     }
    ]
   },
@@ -180,6 +192,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Right, the ruin ends at y 1419 and does not join the long wall. wall-47 now ends at (966, 1415), 9 px short of wall-32, so the way to the arch is open. It is drawn 4 px shorter than the ruin is, so that compose does not close it; the handoff says so.",
+     "changed": [
+      "wall-47"
+     ]
     }
    ]
   },

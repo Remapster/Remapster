@@ -16,3 +16,10 @@ Unsure:
 - Whether the shallow pieces of the river, which the data says people can wade through, should show as crossings.
 - Whether the smaller ruins are too many beside the game map.
 - Whether the land south of the ruined wall should have paler lines, as the game map shows it like the rest.
+
+# Round r1
+
+- F004: wall-47 ends at y 1415, short of the long wall, so the way to the tomb's arch is open. It had been joined by mistake.
+- F003: wall-46 has a square corner at (992, 1276).
+- All ruined walls were checked against the heights after that. The short legs of wall-54 and wall-55 lay 2 px off and were moved. Nothing else was changed.
+- The brief changed only by taking in this role's own handoff.
