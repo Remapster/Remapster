@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f7a7588e17e49bb2736a7bbea797be79e23de879",
+    "features.geojson": "8f332ab40341dcc7f0cedc026fa474be02734386",
+    "frame.json": "df4dbc9b42e2919c0d91e5803ca68ea8e6a9b03b",
+    "trim.json": "b9be5faffd6574da01cdffbd2345c218c472ed88",
+    "walkable.geojson": "493702506107a73ec57271bf7ed60f4be278a998"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -187,6 +204,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "steps-in-big-field",
+   "text": "Two rock steps stand in the big field, ledge-t89cd1 and ledge-5. Each starts on a wall and ends in the open, where the step becomes a slope people walk.",
+   "applies_to": {
+    "box": [
+     1000,
+     1026,
+     1068,
+     1068
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -203,6 +239,21 @@
    },
    "outputs": {
     "drawing.svg": "bcde3e52c021104b450667bf2112811098060896"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f7a7588e17e49bb2736a7bbea797be79e23de879",
+    "features.geojson": "8f332ab40341dcc7f0cedc026fa474be02734386",
+    "frame.json": "df4dbc9b42e2919c0d91e5803ca68ea8e6a9b03b",
+    "trim.json": "b9be5faffd6574da01cdffbd2345c218c472ed88",
+    "walkable.geojson": "493702506107a73ec57271bf7ed60f4be278a998"
+   },
+   "outputs": {
+    "drawing.svg": "79976464637d26dcb2f1eb8c12d3e8fb98f73f9d"
    }
   }
  ]
