@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "76046e54d7a1ad475f004cbce2841ba3c235bf68",
+    "edges.geojson": "bbabc59b795e5b9e59d3241dbce605b55d49d829",
+    "features.geojson": "828f24b5ace0a94fa053c1641094e09e12d60105",
+    "frame.json": "c166516b3f9ba8c000099c3267041db577fa6188",
+    "trim.json": "b9f5c87745a44cb36ca52f97a60b64db7e2ba08d",
+    "walkable.geojson": "05a666ff9aec0b652b85a94cb5c9276407fe6fa9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "crag-of-dem-front-view",
+   "text": "The Crag of Dem is drawn from the front, as the game map draws it, at the size of the real crag. The three small stair towers (north, west, south) and the six standing stones beside its east ridge are left out: the game map leaves them out too, and the north and south towers lie under the drawing. The ridge to the east is added since it blocks the way.",
+   "applies_to": {
+    "box": [
+     1120,
+     800,
+     1330,
+     956
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "roads-from-game-map",
+   "text": "The game map draws the roads, so they are here, traced from the texture. They end in the open on both sides south of the crag, near 1080, 976 and 1192, 975; the gap is in the data and on the game map too. The leader of Crag of Dem crosses the road and one wall, as on the game map: the road rings the crag on that side.",
+   "applies_to": {
+    "box": [
+     650,
+     484,
+     1398,
+     1310
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "windmills-and-crystal-ridge",
+   "text": "The 14 windmills and the crystal ridge are not on the game map. They stand in the data, people walk round them, and they are easy to know in the game. Rock stencils stand over the small rock outlines of the floorplan so that these do not read as holes.",
+   "applies_to": {
+    "box": [
+     640,
+     655,
+     1512,
+     1610
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "76046e54d7a1ad475f004cbce2841ba3c235bf68",
+    "edges.geojson": "bbabc59b795e5b9e59d3241dbce605b55d49d829",
+    "features.geojson": "828f24b5ace0a94fa053c1641094e09e12d60105",
+    "frame.json": "c166516b3f9ba8c000099c3267041db577fa6188",
+    "trim.json": "b9f5c87745a44cb36ca52f97a60b64db7e2ba08d",
+    "walkable.geojson": "05a666ff9aec0b652b85a94cb5c9276407fe6fa9"
+   },
+   "outputs": {
+    "decor.svg": "e04900d0e50cfb675a0119eca138348a690c561d",
+    "labels.json": "fb52f4795e3cfd05c2fcc70d61ad3204e04c52c6"
+   }
+  }
+ ]
+}
