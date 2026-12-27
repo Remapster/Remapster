@@ -1,0 +1,66 @@
+{
+  "labels": [
+    {
+      "anchor": {
+        "map": [
+          1019.76,
+          1312.12
+        ]
+      },
+      "arrow": {
+        "angle": 0.0,
+        "gap": 68,
+        "length": 60
+      },
+      "id": "exit.zone_line:z3z2",
+      "label": {
+        "align": "left",
+        "offset": [
+          158,
+          0
+        ],
+        "text": "Waughroon Shrine",
+        "valign": "middle",
+        "wrap": 400
+      },
+      "link": {
+        "zone": 144
+      },
+      "note": "exits: exits.json. One label for both ways out (z3z2 east, z3z4 south), 146 px apart (E-05); set beside the end of the east one and below the south one",
+      "style": "label.exit",
+      "type": "exit"
+    },
+    {
+      "id": "elevator",
+      "type": "door",
+      "anchor": {
+        "map": [
+          1118,
+          990
+        ]
+      },
+      "label": {
+        "text": "Elevator",
+        "offset": [
+          63,
+          62
+        ],
+        "align": "center",
+        "valign": "middle"
+      },
+      "leader": {
+        "points": [
+          [
+            30,
+            0
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot",
+        "attach": "top"
+      },
+      "note": "brief: handed on as lift, door _3z5; text as style guide E-10, the game map prints no name. Type door and moved out: no spot beside the lift is free of walls and grid lines, so it stands on the open canal (N-06) with a leader through the open side"
+    }
+  ],
+  "units": "px"
+}

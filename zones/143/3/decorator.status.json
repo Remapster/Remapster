@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "8b42b4ef5629874d9254286718169c8c884458e7",
+    "edges.geojson": "ad42c31df7cd8becbe70e45a89bf09d85e018853",
+    "features.geojson": "6f11b36f913f587d6fd301f551748fcbb0917072",
+    "frame.json": "7b83ff781484f1bec07ded1a9240821e661f9c51",
+    "trim.json": "773d864409b5c4ccf950debc9b572d2bd5ca89ad",
+    "walkable.geojson": "b9329eb64d59f7a509d02eb7a34440da879a4340"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-arrow-two-exits",
+   "text": "Both ways to Waughroon Shrine (east at (1020, 1312), south at (1121, 1206)) are 146 px apart and share one name (E-05). The label format holds one arrow per exit label, so only the east way has an arrow; the south way fades out just above the name.",
+   "applies_to": {
+    "box": [
+     1020,
+     1200,
+     1520,
+     1340
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "elevator-on-canal",
+   "text": "The name Elevator stands on the canal with a leader: beside the lift every spot lies on a wall or a grid line. Its text box comes within 1.4 px of the south bank and 2 px of the north bank, under the 3 px of N-06; in the preview the letters themselves are clear of both.",
+   "applies_to": {
+    "box": [
+     1108,
+     980,
+     1228,
+     1072
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "canal-longer",
+   "text": "The water follows the drawn banks from x 640 to x 1536, where the data ends, and compose fades both ends. The game map shows it from about x 780 to x 1408 only.",
+   "applies_to": {
+    "box": [
+     640,
+     1030,
+     1536,
+     1082
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "canal-engine",
+   "text": "The engine block east of the canal platform and the two tubs at its gates are not on the game map. They are drawn from the texture and the 3D view, to explain the platform and its gaps. The engine's west edge lies on the platform's east wall on purpose, which decor-check reports.",
+   "applies_to": {
+    "box": [
+     1036,
+     1044,
+     1074,
+     1074
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-cave",
+   "text": "The game map draws the way past the north passage as far as a round cave with a path to each side. The floorplan has only a straight strip there. E-02 asks for the way past as far as the game map draws it; the floor itself belongs to map 143/2.",
+   "applies_to": {
+    "box": [
+     1076,
+     760,
+     1160,
+     829
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "8b42b4ef5629874d9254286718169c8c884458e7",
+    "edges.geojson": "ad42c31df7cd8becbe70e45a89bf09d85e018853",
+    "features.geojson": "6f11b36f913f587d6fd301f551748fcbb0917072",
+    "frame.json": "7b83ff781484f1bec07ded1a9240821e661f9c51",
+    "trim.json": "773d864409b5c4ccf950debc9b572d2bd5ca89ad",
+    "walkable.geojson": "b9329eb64d59f7a509d02eb7a34440da879a4340"
+   },
+   "outputs": {
+    "decor.svg": "57349959bd9d5e6175c99cefc50c2e6293b95f50",
+    "labels.json": "88096a4ea65fbbd152ec147b5b5519bc3aaf7214"
+   }
+  }
+ ]
+}
