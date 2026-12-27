@@ -74,8 +74,8 @@ const LOOKS: [(&str, &str); 16] = [
     // What is written on ink: the name in the window of a pin, the seconds of the widescan, and the note at a marker.
     ("test-full-pin", "--full --pins 6 --pin-at 459,240 --type Meet"),
     ("named", "--full"),
-    ("named-night", "--full --theme looks/night"),
-    ("named-blueprint", "--full --theme looks/blueprint"),
+    ("named-midnight", "--full --theme midnight/midnight"),
+    ("named-blueprint", "--full --theme blueprint/blueprint"),
     ("test-full-notes", "--full --pins 6 --scan 0.2 --mouse 416,190"),
 ];
 
@@ -102,9 +102,7 @@ fn the_looks_are_as_they_were() {
     fs::create_dir_all(folder.join("settings")).unwrap();
     fs::write(folder.join("settings/default.toml"), SETTINGS).unwrap();
     fs::write(folder.join("settings/my-words.toml"), WORDS).unwrap();
-    for pack in ["chalk", "looks"] {
-        copy(&Path::new(THEMES).join(pack), &folder.join("themes").join(pack));
-    } // the map writes its own theme beside them
+    copy(&Path::new(THEMES).join("chalk"), &folder.join("themes/chalk")); // the map writes its own themes beside it
     let old = INDEX.replace(r#""zones": { "1": {"#, TONE);
     // As the maps of Dynamis are in the pack: on the ground of their paper.
     let brown = MAP.replacen("#edd08e", "#b99e80", 1);

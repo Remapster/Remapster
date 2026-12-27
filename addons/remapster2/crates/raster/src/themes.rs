@@ -32,7 +32,7 @@ use std::{
 
 /// The packages that are looked at. More of them than anybody has.
 const PACKAGES: usize = 100;
-/// So often we try to put our package into the folder, once for each look.
+/// So often we try to put our packages into the folder, once for each look.
 const TRIES: u32 = 5;
 /// Of the mistakes that chat hears of at once.
 const LINES: usize = 5;
@@ -47,7 +47,7 @@ struct Found {
     mark: u64,
     /// `None`: it cannot be used.
     package: Option<Package>,
-    /// It is the zip that we wrote, and nobody changed it. Any other package with its name goes before it.
+    /// It is a zip that we wrote, and nobody changed it. Any other package with its name goes before it.
     is_ours: bool,
     /// Another program holds it, so each look tries again.
     later: bool,
@@ -273,37 +273,43 @@ impl Themes {
         true
     }
 
-    /// Puts our package into the folder, once and when all that is there was looked at. The next step finds it.
+    /// Puts our packages into the folder, once and when all that is there was looked at. The next steps find them.
     fn ship(&mut self) {
-        let ours = Choice::default().package;
-        let is_other = |path: &Path| path.file_name().is_none_or(|name| !name.eq_ignore_ascii_case(ship::FILE));
-        let others = self.found.iter().filter(|(path, _)| is_other(path));
-        let others: Vec<_> =
-            others.filter(|(_, f)| f.package.as_ref().is_some_and(|package| package.about.name.is(&ours))).collect();
-        let folder = self.folder.join(ours.as_str());
-        let others = if folder.exists() || others.iter().any(|(_, found)| !found.is_zip) {
-            Others::Folder
-        } else if others.is_empty() {
-            Others::None
-        } else {
-            Others::Zip
-        };
-        match ship::ship(&self.folder, &self.settings, look::ZIP, others) {
-            Ok(is_new) => {
-                self.failed = 0;
-                self.left.extend(is_new.then(|| self.folder.join(ship::FILE)));
-            }
-            Err(why) => {
-                self.failed += 1;
-                if self.failed == TRIES {
-                    let ours = if self.find(Choice::default()).is_none() {
-                        " Until it can, it uses the theme that is inside the addon."
-                    } else {
-                        ""
-                    };
-                    self.console.push(format!("{why}{ours}"));
+        let mut failed = None;
+        for (name, zip) in look::SHIPPED {
+            let file = ship::file(name);
+            let is_other = |path: &Path| path.file_name().is_none_or(|name| !name.eq_ignore_ascii_case(&file));
+            let has_name = |found: &Found| found.package.as_ref().is_some_and(|p| p.about.name.is(&Name::new(name)));
+            let others: Vec<_> = self.found.iter().filter(|(path, found)| is_other(path) && has_name(found)).collect();
+            let others = if self.folder.join(name).exists() || others.iter().any(|(_, found)| !found.is_zip) {
+                Others::Folder
+            } else if others.is_empty() {
+                Others::None
+            } else {
+                Others::Zip
+            };
+            match ship::ship(&self.folder, &self.settings, (name, zip), others) {
+                Ok(is_new) => {
+                    // Another game may have written it just now, and then nobody here has seen it yet.
+                    let path = self.folder.join(file);
+                    let is_unseen = path.is_file() && !self.found.contains_key(&path);
+                    self.left.extend((is_new || is_unseen).then_some(path));
                 }
+                Err(why) => failed = failed.or(Some(why)),
             }
+        }
+        let Some(why) = failed else {
+            self.failed = 0;
+            return;
+        };
+        self.failed += 1;
+        if self.failed == TRIES {
+            let ours = if self.find(Choice::default()).is_none() {
+                " Until it can, it uses the theme that is inside the addon."
+            } else {
+                ""
+            };
+            self.console.push(format!("{why}{ours}"));
         }
     }
 
@@ -314,7 +320,7 @@ impl Themes {
         let whole = |says: String| vec![(path.into(), Mistake { line: 0, says })];
         let looked = guarded(|| {
             Ok(Open::new(path, is_zip).map(|open| {
-                found.is_ours = open.is(look::ZIP);
+                found.is_ours = look::SHIPPED.iter().any(|(_, zip)| open.is(zip));
                 (if is_zip { 0 } else { open.mark() }, Package::new(&open))
             }))
         });
@@ -481,7 +487,7 @@ impl Themes {
             }
         };
         let of_ours = "The one that is inside the addon stands in for it.";
-        let file = self.folder.join(ship::FILE);
+        let file = self.folder.join(ship::file(ours.package.as_str()));
         let there = self.named().get(ours.package.as_str()).map(|(path, ..)| path.to_path_buf());
         let there = there.or_else(|| file.exists().then_some(file));
         let again = match &there {

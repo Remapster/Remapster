@@ -1,8 +1,9 @@
-//! Puts our package `paper.zip` into the player's folder `themes`, and a newer one in its place as long as the player did not change
-//! it.
+//! Puts our packages, such as `paper.zip`, into the player's folder `themes`, and a newer one in the place of each as long as the
+//! player did not change it.
 //!
-//! The file `shipped-themes.toml` beside the settings has the hash of the one that we wrote last. It is not part of the settings: the
-//! folder `themes` is one for all characters, and a reset leaves it alone.
+//! A file beside the settings has the hash of the one that we wrote last, for each package its own, so that two games never write
+//! over what the other knows. It is not part of the settings: the folder `themes` is one for all characters, and a reset leaves it
+//! alone.
 use crate::{whole, zip};
 use std::{fs, io, path::Path};
 
@@ -16,10 +17,15 @@ pub enum Others {
     Folder,
 }
 
-/// The package in the folder `themes`.
-pub const FILE: &str = "paper.zip";
-/// Beside the settings.
-const KEPT: &str = "shipped-themes.toml"; // no character has a name with a -
+/// A package in the folder `themes`.
+pub fn file(name: &str) -> String {
+    format!("{name}.zip")
+}
+
+/// Beside the settings. No character has a name with a -. That of `paper` is from when it was the only one.
+fn kept(name: &str) -> String {
+    format!("shipped-{}.toml", if name == "paper" { "themes" } else { name })
+}
 
 /// FNV-1a. It has to be the same in every version of the addon, and only tells whether somebody changed the file.
 pub fn hash(data: &[u8]) -> u64 {
@@ -30,8 +36,8 @@ pub fn hash(data: &[u8]) -> u64 {
 ///
 /// The hash goes first, beside the one before it, and alone only at the end. So a game can stop at any step, and the next one still
 /// knows whose the file is.
-pub fn ship(themes: &Path, settings: &Path, ours: &[u8], others: Others) -> io::Result<bool> {
-    let (path, kept) = (themes.join(FILE), settings.join(KEPT));
+pub fn ship(themes: &Path, settings: &Path, (name, ours): (&str, &[u8]), others: Others) -> io::Result<bool> {
+    let (path, kept) = (themes.join(file(name)), settings.join(kept(name)));
     whole::clean(themes);
     whole::clean(settings);
     if others == Others::Folder {
@@ -59,7 +65,7 @@ pub fn ship(themes: &Path, settings: &Path, ours: &[u8], others: Others) -> io::
     if writes {
         last.retain(|hash| Some(*hash) == there);
         last.push(new);
-        put(&kept, &about(&last), Only::Any)?;
+        put(&kept, &about(name, &last), Only::Any)?;
         // Somebody may have put another one there meanwhile, and then that one stays.
         put(&path, ours, there.map_or(Only::Free, Only::Has))?;
         if read(&path)?.is_none_or(|data| hash(&data) != new) {
@@ -67,22 +73,23 @@ pub fn ship(themes: &Path, settings: &Path, ours: &[u8], others: Others) -> io::
         }
     }
     if last != [new] {
-        put(&kept, &about(&[new]), Only::Any)?;
+        put(&kept, &about(name, &[new]), Only::Any)?;
     }
     Ok(writes)
 }
 
-/// What `shipped-themes.toml` has in it.
-fn about(hashes: &[u64]) -> Vec<u8> {
+/// What the file with the hash has in it.
+fn about(name: &str, hashes: &[u64]) -> Vec<u8> {
     let hashes: Vec<_> = hashes.iter().map(|hash| format!("{hash:016x}")).collect();
     let head = format!(
-        "# The addon wrote themes/{FILE}, and this is how it knows that nobody changed it since. Leave this file alone."
+        "# The addon wrote themes/{}, and this is how it knows that nobody changed it since. Leave this file alone.",
+        file(name)
     );
-    format!("{head}\npaper = \"{}\"\n", hashes.join(" ")).into_bytes()
+    format!("{head}\n{name} = \"{}\"\n", hashes.join(" ")).into_bytes()
 }
 
 fn hashes(text: &str) -> Vec<u64> {
-    let value = text.lines().find_map(|line| line.trim().strip_prefix("paper = \"")?.strip_suffix('"'));
+    let value = text.lines().find_map(|line| line.trim().split_once(" = \"")?.1.strip_suffix('"'));
     value.unwrap_or_default().split(' ').filter_map(|hash| u64::from_str_radix(hash, 16).ok()).collect()
 }
 
@@ -150,18 +157,21 @@ mod tests {
         }
 
         fn ship(&self, ours: &[u8], others: Others) -> io::Result<bool> {
-            ship(&self.0.join("themes"), &self.0.join("settings"), ours, others)
+            ship(&self.0.join("themes"), &self.0.join("settings"), ("paper", ours), others)
         }
 
         fn has(&self) -> Option<Vec<u8>> {
-            read(&self.0.join("themes").join(FILE)).unwrap()
+            read(&self.0.join("themes").join("paper.zip")).unwrap()
         }
 
         /// What a player or a game that stopped left: the package, and the hash of what we wrote last.
         fn left(&self, there: Option<&[u8]>, kept: Option<&[u8]>) {
             for (file, data) in [
-                (self.0.join("themes").join(FILE), there.map(Into::into)),
-                (self.0.join("settings").join(KEPT), kept.map(|of| format!("paper = \"{:016x}\"\n", hash(of)).into())),
+                (self.0.join("themes").join("paper.zip"), there.map(Into::into)),
+                (
+                    self.0.join("settings").join("shipped-themes.toml"),
+                    kept.map(|of| format!("paper = \"{:016x}\"\n", hash(of)).into()),
+                ),
             ] {
                 fs::create_dir_all(file.parent().unwrap()).unwrap();
                 match data {
@@ -172,7 +182,7 @@ mod tests {
         }
 
         fn kept(&self) -> Vec<u64> {
-            let text = read(&self.0.join("settings").join(KEPT)).unwrap().unwrap_or_default();
+            let text = read(&self.0.join("settings").join("shipped-themes.toml")).unwrap().unwrap_or_default();
             hashes(&String::from_utf8(text).unwrap())
         }
 
@@ -223,7 +233,7 @@ mod tests {
         ] {
             here.left(there, kept);
             // Half of a file, as a game that stopped leaves it.
-            let half = beside(&here.0.join("themes").join(FILE));
+            let half = beside(&here.0.join("themes").join("paper.zip"));
             fs::write(&half, &TWO[..4]).unwrap();
             let row = format!("{there:?} {kept:?} {others:?}");
             assert_eq!(here.ship(TWO, others).unwrap(), new, "{row}");
@@ -242,7 +252,7 @@ mod tests {
     #[test]
     fn what_was_left_behind_goes() {
         let here = Here::new("old");
-        let old = beside(&here.0.join("themes").join(FILE));
+        let old = beside(&here.0.join("themes").join("paper.zip"));
         fs::write(&old, "x").unwrap();
         let time = std::time::SystemTime::now() - 2 * OLD;
         fs::File::options().write(true).open(&old).unwrap().set_modified(time).unwrap();
@@ -254,7 +264,7 @@ mod tests {
     #[test]
     fn nothing_is_written_over() {
         let here = Here::new("meanwhile");
-        let path = here.0.join("themes").join(FILE);
+        let path = here.0.join("themes").join("paper.zip");
         for place in [Only::Free, Only::Has(hash(TWO))] {
             fs::write(&path, MINE).unwrap();
             put(&path, ONE, place).unwrap();
@@ -279,7 +289,8 @@ mod tests {
         let here = Here::new("versions");
         for there in [ONE, TWO] {
             here.left(Some(there), None);
-            fs::write(here.0.join("settings").join(KEPT), about(&[hash(ONE), hash(TWO)])).unwrap();
+            fs::write(here.0.join("settings").join("shipped-themes.toml"), about("paper", &[hash(ONE), hash(TWO)]))
+                .unwrap();
             assert!(here.ship(b"the third paper", Others::None).unwrap());
             assert_eq!(here.kept(), [hash(b"the third paper")]);
         }
@@ -307,10 +318,11 @@ mod tests {
             for _ in 0..30 {
                 // On Windows two that put their file there in the same moment are in each other's way. The worker tries again later.
                 let tries = || {
-                    ship(&themes, &settings, &large(TWO), Others::None).inspect_err(|_| sleep(Duration::from_millis(5)))
+                    ship(&themes, &settings, ("paper", &large(TWO)), Others::None)
+                        .inspect_err(|_| sleep(Duration::from_millis(5)))
                 };
                 assert!((0..200).any(|_| tries().is_ok()), "{:?}", tries());
-                let there = read(&themes.join(FILE)).unwrap().unwrap();
+                let there = read(&themes.join("paper.zip")).unwrap().unwrap();
                 assert!(there == large(TWO) || there == large(ONE), "half of a file");
             }
             return;

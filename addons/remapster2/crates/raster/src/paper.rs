@@ -282,7 +282,7 @@ mod tests {
     /// A small file can ask for the work of a hundred pictures, and a program that is not done leaves half of one.
     #[test]
     fn a_picture_that_takes_long_or_is_not_whole_is_refused() {
-        let good = include_bytes!("../../../tests/themes/looks/night/pictures/mist.jpg");
+        let good = include_bytes!("../../../themes/midnight/midnight/pictures/mist.jpg");
         assert!(check(good).is_ok());
         for end in [good.len() / 2, good.len() - 2] {
             assert!(check(&good[..end]).is_err(), "cut at {end}");

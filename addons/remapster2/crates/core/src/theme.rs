@@ -587,7 +587,7 @@ mod tests {
             let theme = ours.clone().on(look);
             assert_eq!(theme.pin_names(), theme.colour(Tint::Ink));
         }
-        // Paper, ink and name of `night` and `blueprint` in `tests/themes`.
+        // Paper, ink and name of `midnight` and `blueprint` in the folder `themes`.
         for [paper, ink, name] in [["#161b33", "#10152b", "#dbe4f8"], ["#0f3f82", "#0a2f66", "#f2f7ff"]] {
             let mut theme = ours.clone();
             for (tint, text) in [(Tint::Paper, paper), (Tint::Ink, ink), (Tint::Name, name)] {
