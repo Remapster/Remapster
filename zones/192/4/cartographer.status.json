@@ -1,0 +1,138 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "b4b36aa7ea225794e29c19e7172292357d874aa1",
+    "features.geojson": "db96136f48b94742b1bc8c490a525bec11bdc5a4",
+    "frame.json": "d24d69decb1377ae10af963d932f3924ccec7579",
+    "trim.json": "fad5523ae943badb5d742efc50ed8f62eb0e83e8",
+    "walkable.geojson": "aa315c12888f9e0b909f2acba754322c1feb24bb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "way-down-past-exit",
+   "text": "The way down to Toraimarai Canal is not on the game map; the data has it. The zone line z5cc lies across it at (1056, 688). The floor from there to the open edge at (1088, 608) is real floor of the data, drawn as the way past the exit, so it fades out at its end.",
+   "applies_to": {
+    "box": [
+     984,
+     600,
+     1092,
+     784
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cells-are-floor",
+   "text": "The eight cells behind the doors of the side corridors are floor with walls, not rooms: the game does not list them as rooms and its map draws them like the corridors. Each doorway is about 4 px deep in the data; cell and corridor share one wall line here, as two lines would run together.",
+   "applies_to": {
+    "box": [
+     928,
+     840,
+     1120,
+     952
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-pillars-drawn",
+   "text": "The four closed squares in the hall are solid pillars, about 6 yalm wide, from floor to ceiling. They are neither holes nor pits. The game map leaves them out.",
+   "applies_to": {
+    "box": [
+     996,
+     868,
+     1052,
+     924
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "teleporter-platform-drawn",
+   "text": "A raised stone platform, top at 2.6 yalm, with a ledge on its sides and front. The gap in the front is its flight of steps, from about y 799 to 806, x 1053 to 1059: plain floor here, the stairs are the decorator's. It is no bridge, so it has no hidden walls.",
+   "applies_to": {
+    "box": [
+     1040,
+     784,
+     1072,
+     816
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-west-door",
+   "text": "The door _5c9 in the north wall of the north-west chamber is an opening narrower than the way behind it. The game map shows this wall closed. The two short strokes beside the opening are meant.",
+   "applies_to": {
+    "box": [
+     976,
+     776,
+     1008,
+     792
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "b4b36aa7ea225794e29c19e7172292357d874aa1",
+    "features.geojson": "db96136f48b94742b1bc8c490a525bec11bdc5a4",
+    "frame.json": "d24d69decb1377ae10af963d932f3924ccec7579",
+    "trim.json": "fad5523ae943badb5d742efc50ed8f62eb0e83e8",
+    "walkable.geojson": "aa315c12888f9e0b909f2acba754322c1feb24bb"
+   },
+   "outputs": {
+    "drawing.svg": "7f95dd8c0bd10d1a663d413c2d878565c37275fa"
+   }
+  }
+ ]
+}
