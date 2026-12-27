@@ -1,0 +1,118 @@
+# The map editor: the interface
+
+`mg edit [map ...]` starts a local server in this checkout and opens its page. This file fixes what the server, the page, compose and the agents' tools share. How to use the editor is in `docs/map-editor.md`.
+
+| file | what it has |
+|---|---|
+| `tools/mapgen/edit.py` | the command, the server, its guard, the compose jobs, the lists |
+| `tools/mapgen/editdoc.py` | a map's files as one state, and back; drafts; bringing a draft onto changed files. No HTTP in it |
+| `tools/mapgen/editpic.py` | the pictures of the map without what is edited live, and the drawing of one label, title or compass, with compose's own code |
+| `tools/mapgen/edit.html` | the page: one file, plain JavaScript |
+| `tools/mapgen/byhand.py` | the marks of what a person edited or removed, and how the agents' tools keep them |
+
+Positions and sizes are px of the 2048 px map everywhere between server and page.
+
+## What a map's files get
+
+**`labels.json`.** An entry that a person edited or added has `"by_hand": true`. The server sets it on save, on every entry that differs from the file; the page never has to. Three more fields, each absent when it is as the style has it:
+
+```json
+{"id": "shop.gems", "type": "building", "by_hand": true,
+ "look": {"size": 1.2, "opacity": 0.6, "glow": 0.5}, "...": "..."}
+```
+
+- `look.size`: a share of the style's size, 0.3 to 4. The smaller line below grows with it, and so does the distance from line to line. `label.wrap` stays in px.
+- `look.opacity`: the opacity of the letters, 0 to 1, in place of the style's.
+- `look.glow`: a share of the style's glow, 0 (none) to 3. On darker ground, where paper shows round a label in place of the glow, it is the share of that paper, at most 1.
+
+What a person removed is beside `labels`, whole, so that it can come back:
+
+```json
+{"units": "px", "labels": [...], "removed": [{"id": "exit.zone_line:z6e4", "...": "the whole entry"}]}
+```
+
+compose draws no label, and no generated exit label, whose id is in `removed`. The exit itself (exits.json, ornaments.json) is not touched. The key is absent when nothing was removed.
+
+**`title.json`, `compass.json`**: `by_hand`, as they have it (SPEC 43, 45).
+
+**`decor.svg`** (part 3): an element that a person made or changed has `data-by-hand="1"`.
+
+**The agents** leave all of it alone. `byhand.keep(old, new)` gives a labels.json with every `by_hand` entry of the old one as it was, every removed one still removed (the same id, or a new label with the same words), and says what it put back. agent-out, the seeding of exits, `fresh`, and `mg patch --update` go through it.
+
+## The state
+
+What the page edits, what a draft holds, and what is saved:
+
+```json
+{"labels": [ ... ], "removed": [ ... ], "title": {"at": [1024, 80]}, "compass": {"size": 0.8}}
+```
+
+- `labels`: the entries of labels.json, in its order, with their extra fields. After them come the exit labels that compose would draw by itself, each with `"_from": "exits"`. The page takes `_from` off an entry when it changes it. The server drops the others on save.
+- `label.text` may be an object (`{"key": "zone.name", ...}`). `drawn[id].text` is what it says. An edit replaces it by a string.
+- `title`, `compass`: `by_hand` of the two files, `{}` when nothing is set. Absent when the map has no such file.
+- Later parts add keys of their own: `remarks` (part 2), `decor` (part 3). The server and the page pass on what they do not know.
+
+A new label gets the id `<type>.<slug of its text>`, with `-2`, `-3` when that is taken. Its `note` is `by hand`.
+
+## The calls
+
+Every call needs the header `X-Edit-Token`. The server writes the token into the page in place of `__TOKEN__`. A picture has it as `?t=`. `Host` must be 127.0.0.1 or localhost with the server's port; `Origin`, when there is one, the server's own. Bodies and answers are JSON. An error is `{"error": "<a sentence for a person>"}` with 4xx or 5xx. A map in a URL is `<zone>/<id>`.
+
+| call | body | answer |
+|---|---|---|
+| `GET /` | | the page |
+| `GET /api/start` | | `{"maps": [Map], "open": ["230/0"], "styles": Styles, "themes": ..., "css": "<tokens.css>", "drafts": [Draft], "changed": [Changed]}` |
+| `GET /api/lists` | | `{"drafts": [Draft], "changed": [Changed]}` |
+| `PUT /api/open` | `{"open": ["230/0", "104/0"]}` | `{}`: the tabs, for the next start |
+| `GET /api/map/230/0` | | Doc |
+| `PUT /api/draft/230/0` | `{"state": State, "base": Base}` | `{"saved": "<time>"}` |
+| `DELETE /api/draft/230/0` | | `{}`: moved to `drafts/old/`, not deleted |
+| `POST /api/rebase/230/0` | `{"state": State, "base": Base}` | `{"doc": Doc, "state": State, "both": ["shop.gems"]}`: the person's changes on the files as they are now. `both`: what both changed; the person's stays |
+| `POST /api/draw/230/0` | `{"labels": [entry], "title": {}, "compass": {}}`, each optional | `{"labels": {"<id>": Drawn}, "title": Drawn, "compass": Drawn}` |
+| `POST /api/save/230/0` | `{"state": State, "base": Base, "compose": true}` | `{"doc": Doc, "job": "7"}`; 409 with `{"error": ..., "files": ["labels.json"]}` when a file is not as in `base.files` |
+| `POST /api/compose/230/0` | | `{"job": "8"}` |
+| `GET /api/job/7` | | `{"map": "230/0", "state": "waits" or "runs" or "done" or "failed", "seconds": 5.1, "said": "<lines>", "before": "<url>", "after": "<url>"}` |
+| `GET /pic/230/0/<stamp>/<name>.png` | | a picture (below), cached for good |
+| `GET /asset/...` | | a font or a sheet of paper, from a fixed list |
+
+**Map**: `{"map": "230/0", "zone": 230, "id": 0, "name": "Southern San d'Oria", "line": "Map #1 - First Floor" or null, "number": "230_1", "theme": "default", "alternate_of": "104/0" or null}`. Only maps with a `drawing.svg` (or `alternate.patch`) and a `map.svg`.
+
+**Draft**: `{"map": "230/0", "at": "<time>", "behind": ["labels.json"]}`. `behind`: files that changed since the draft began.
+
+**Changed**: `{"map": "230/0", "files": ["labels.json", "map.svg", "renders/map.webp"]}`, by `git status`.
+
+**Styles**: `[{"id": "building", "name": "Building", "type": "building", "style": null, "size": 34, "opacity": 0.85}]`. A style is a pair of `type` and `style` of an entry. For an exit: `label.exit`, `label.exit.city`, `label.exit.field`, `label.exit.residential`.
+
+**Base**: `{"files": {"labels.json": "<sha or null>", "title.json": ..., "compass.json": ...}, "state": State}`: the files the changes began from.
+
+**Doc**: what one tab needs.
+
+```json
+{"map": "230/0", "name": "...", "line": null, "alternate_of": null, "alternates": ["185/0"],
+ "base": Base, "draft": {"state": State, "base": Base, "at": "..."} or null, "behind": [],
+ "drawn": {"labels": {"<id>": Drawn}, "title": Drawn, "compass": Drawn},
+ "generated": {"title": {"at": [1024, 80], "size": 1, "title": "..."}, "compass": {"at": [1728, 1728], "size": 1}},
+ "pics": {"stamp": "ab12", "size": 4096, "below": "<url>", "grid": "<url>", "edge": "<url>" or null,
+          "paper": {"dark": "<url>", "light": "<url>"} or null, "whole": "<url>"},
+ "problems": ["<a sentence>"]}
+```
+
+`drawn` belongs to `base.state`. When the page takes the draft, it asks `/api/draw` for what differs.
+
+**Drawn**: one thing as SVG, in map units (512 viewBox), so that the page never draws a label itself:
+
+```json
+{"text": "<text ...>", "leader": "<g ...>" or "", "arrow": "<g ...>" or "", "says": "Gems by Kshama",
+ "box": [x0, y0, x1, y1], "turn": 45 or 0, "at": [x, y], "anchor": [x, y], "size": 34, "glow": 0.52, "on_tint": false,
+ "arrow_ends": [[x, y], [x, y]] or null}
+```
+
+`box` is the text block before it is turned, `at` the point that it turns about (anchor plus offset), both in px. `glow` is the opacity of the glow or of the paper round it. For a title or compass there are only `svg`, `box`, `at` and `size`.
+
+## The layers of the page
+
+From below: `below` (all under the labels), the glow, leaders and texts (one inline SVG, viewBox 0 0 512 512, with tokens.css and the three fonts of `addons/remapster2/themes/paper/paper/fonts/`), title and compass, `grid` (`mix-blend-mode: multiply`), `paper.dark` (multiply), `paper.light` (color-dodge), `edge`. Handles lie over all of it, in an SVG of screen px. `below` has no paper round the labels: the page draws it as it draws the glow. It shows where trees made way for labels when the map was last composed; that is right again after the next compose.
+
+## Files outside git
+
+`build/edit/` of the checkout, whatever `workDir` says, so two checkouts never share a draft: `drafts/<zone>-<id>.json` (`{"map", "at", "state", "base"}`), `drafts/old/`, `open.json`, `pics/<zone>-<id>/<stamp>/`, `server.json` (`{"url", "pid"}`; a second `mg edit` opens the page of the server that is there).
