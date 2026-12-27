@@ -1,9 +1,9 @@
-# Review r1 of 164/4
+# Review r0 of 164/4, after the zone review
 
-F001 is fixed on all five door decks. No new finding.
+The five ladders of F002 are drawn and stand where the texture shows them. No new finding.
 
-For the editors:
+Unsure of:
 
-- The way up to each iron door is a ladder. The style guide has no sign for one, so the map shows an unbroken line there, and a player cannot see from the map how to get up.
-- The hollow beside each mound: the game map draws a darker patch there, the map nothing. I took the roles' reason, that people walk through it.
-- The stubs behind the five iron doors are drawn, though the game map has none and the data lists no way on. They are walkable floor in the data.
+- F002 stays open for one point: whether the ladders look like ladder-platform on 164/2. That map is not in this folder. Somebody who sees both maps has to compare them. Here: rm-s-decoration, two rails 4.2 px apart and 8.5 px long, two rungs.
+- The ladders are wider than in the game, on purpose, so that they can be read.
+- As before: the hollows beside the mounds are not drawn, and the stubs behind the iron doors are, though the game map has them the other way round.

@@ -56,6 +56,32 @@
     "I-8": "Unchanged: east mound and stage are open where people walk."
    },
    "summary": "The map is clear and close to the game map. The five door decks now have their side wings, and each drop beside them has its line. Nothing is open."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T13:38Z",
+   "reviewed": {
+    "decor.svg": "bc2691088236cab34b2e762f2676d952040fb3dc",
+    "drawing.svg": "f33d2c3ae5103c1197b39c70587e90b9adfe903a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "f371241a0c66e4c44fa892436a7ab36b514d4ef9"
+   },
+   "coverage": {
+    "G-6": "Unchanged: the way north and its stairs are clean.",
+    "H-6": "The new ladder stands on the deck's edge beside the wing; the door is open.",
+    "G-7": "Unchanged: neck, west mound and stage are open where people walk.",
+    "H-7": "Unchanged: hall wall, middle mound and stage are clean.",
+    "I-6": "The ladder stands where the texture shows it, on the deck's edge beside the notch.",
+    "I-7": "Unchanged: both halls' walls follow the rock.",
+    "F-7": "Unchanged: the west wall follows the rock.",
+    "F-8": "The ladder stands where the texture shows it; it nearly fills the nook beside the wall but touches no wall but the deck's.",
+    "G-8": "Unchanged: both tunnel mouths are open.",
+    "J-7": "The ladder stands where the texture shows it, clear of the hall wall.",
+    "J-8": "The ladder stands where the texture shows it, clear of the hall wall.",
+    "I-8": "Unchanged: east mound and stage are open where people walk."
+   },
+   "summary": "The map is clear and close to the game map. Each of the five door decks now has its ladder, where the texture shows it, so a player sees the way up. Whether the ladders match the one on 164/2 cannot be seen from this map's folder."
   }
  ],
  "findings": [
@@ -154,6 +180,13 @@
       "ladder-platform-4",
       "ladder-platform-5"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "All five ladders are there. Each stands on the deck's edge beside the notch, where the texture shows it, in one style, and reads as a ladder. Still open is only the match with ladder-platform on 164/2: that drawing is not in this folder, so neither the decorator nor this review could compare style and size. The zone review can: here it is rm-s-decoration, two rails 4.2 px apart and 8.5 px long, two rungs. If they match, this is fixed; if not, the decorator needs the path and class of the other one."
     }
    ],
    "role": "decorator",
