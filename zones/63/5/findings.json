@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "63/5",
- "next_id": 4,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -41,6 +41,42 @@
     "I-11": "end cave closed and joined, the same end shape as the others; clean"
    },
    "summary": "The cavern is right and easy to follow: every tunnel, bridge and passage is open, the walls join, and the cleft reads as pits with the sloping path and two bridges between them. The one blemish is that the whole floor has a single tone, though the north tunnel lies about 20 yalm above the rest."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T15:40Z",
+   "reviewed": {
+    "decor.svg": "895a8c187196b20b10aec56d120886b9ee36d7bb",
+    "drawing.svg": "bd18d89ca0d376bea9dc5015302dda3622f01c6b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "6281dd0b2bce6db28a4df618df27f170f7a040d1"
+   },
+   "coverage": {
+    "G-5": "lines unchanged and clean; the high floor still has the tone of the caves",
+    "H-5": "chamber and way south open; the tone is still that of the caves",
+    "H-6": "tunnel open, door _jr3 flagged only for its box in the rock; the tone is still that of the caves",
+    "F-6": "the lava pool has the place and shape of the texture, ochre up to its line, with a way past on both sides; door _jr2 flagged only for its box in the rock",
+    "G-6": "tunnel to the north ledge open; unchanged and clean",
+    "F-7": "west pit closed and filled to its line; unchanged and clean",
+    "G-7": "west bridge and ledges open, joins hold; unchanged and clean",
+    "I-6": "tunnel open, door _jr4 flagged only for its box in the rock; clean",
+    "I-7": "path, ledge, east bridge and tunnel join up, door _jr8 open, flagged only for its box in the rock",
+    "J-7": "east pit closed, ledge tapers out against it; unchanged and clean",
+    "H-7": "sloping path open between the pits, but in one tone though it falls about 20 yalm; lines clean",
+    "G-8": "passage to 63/4 open and fading north; unchanged and clean",
+    "H-8": "tunnels and forks open, doors _jr5 and _jr6 flagged only for their boxes in the rock",
+    "I-8": "both pools drawn and filled up to their lines where the texture has them, with a way past each; door _jr7 flagged only for its box in the rock",
+    "I-9": "tunnel and end cave open and joined; unchanged and clean",
+    "G-9": "bend and joins hold; unchanged and clean",
+    "H-9": "loop and fork south open, door _jra flagged only for its box in the rock; clean",
+    "G-10": "west tunnel opens into the hall, door _jr9 flagged only for its box in the rock; clean",
+    "H-10": "chamber pool and the two pools beside the way into the hall are drawn and filled, the way between them stays open",
+    "G-11": "hall and bend south joined; clean",
+    "H-11": "ring pool drawn with its rock free in the middle and lava up to both lines, ways past on every side; passage to 63/9 open and fading",
+    "I-11": "end cave closed and joined on the redrawn line; clean"
+   },
+   "summary": "The seven lava pools are now drawn and filled, each where the texture has it and with a way past; tunnels, bridges and passages are all open. What is left is one low point for compose: the whole cavern has one tone, though the north tunnel lies about 20 yalm above the rest."
   }
  ],
  "findings": [
@@ -59,7 +95,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "withdrawn",
    "loop": 1,
    "raised": 0,
    "title": "the high north tunnel has the same tone as the caves 20 yalm below",
@@ -78,6 +114,13 @@
      "by": "cartographer",
      "reply": "partly",
      "text": "The points are set: main floor 40.21, highest 70.21 (mg does not take 70). The tone still does not change: the north tunnel, the path and the caves are all #eac883 in the preview. compose reports one region for the whole cavern and draws a single band. I also tried cutting the floor into pieces by height, with no effect, and took that out again. The bands came only with the main floor at 32 or lower (highest 30 above it): then the north tunnel is #f3e1bb and the path goes from shade to shade, but the caves turn #edd095, almost the paper's #edd08e, and you asked to keep 40.21. From these trials it looks as if compose shades a ramp only when most of the area lies at least one step off the main floor; I cannot see its code. The fix seems to belong in compose. If you would rather have the main floor at 32, say so."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "withdrawn",
+     "text": "It was sent to the wrong role: the cartographer set the points as asked and the tone did not change. A main floor at 32 is not wanted, as it would turn the caves almost to the colour of the paper. The point goes on in the new finding for compose."
     }
    ]
   },
@@ -118,6 +161,13 @@
       "wall-t0313a",
       "wall-t20ad1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All seven pools are closed lines with the floor cut out, at the places of the texture within a few px; the rock in the hall's ring has its own line, and a way past every pool is open. The two beside the way into the hall join the cave wall, which reads well."
     }
    ],
    "role": "cartographer",
@@ -132,7 +182,7 @@
    "category": "missing",
    "title": "7 lava pools in the floor are not drawn",
    "text": "The map shows plain floor where the texture and the height map have a lava pool. These are the same lava pools as on the other maps of the zone: a hole in the cave floor with a flat lava surface about 3 yalms down. The zone needs one drawing for them (exits.html, 'Several maps of one zone'). The model is map 63/2 and the bend pools of 63/4: a closed wall line, the floor cut out inside it, and lava in ochre (rm-f-canopy). Draw each pool as one closed rm-s-wall along its rim, simple, and take the floor out inside; no data-pit and no data-hole. A way past each pool must stay open. Places: F-6 [724, 782, 742, 802]; I-8 [1167, 981, 1185, 998]; I-8 [1112, 1053, 1130, 1072]; H-10 [1039, 1237, 1058, 1254]; H-10 [972, 1314, 988, 1326]; H-10 [995, 1317, 1008, 1330]; H-11 [993, 1347, 1014, 1367]. The last one is a ring with a rock in the middle, the two before it flank the way into the chamber. The positions are read off the texture; take the exact rims from it.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F003",
@@ -166,6 +216,13 @@
       "lava-pit-6",
       "lava-pit-7"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All seven pools have the ochre fill right up to their lines, nothing sticks out, and the rock in the ring stays free."
     }
    ],
    "role": "decorator",
@@ -180,7 +237,37 @@
    "category": "missing",
    "title": "7 lava pools have no lava",
    "text": "Goes with the cartographer's finding on the same pools. These are the same lava pools as on the other maps of the zone: a hole in the cave floor with a flat lava surface about 3 yalms down. The zone needs one drawing for them (exits.html, 'Several maps of one zone'). The model is map 63/2 and the bend pools of 63/4: a closed wall line, the floor cut out inside it, and lava in ochre (rm-f-canopy). Fill each with rm-f-canopy on the water layer, up to its wall line, as lava-pit-1 to lava-pit-6 on 63/4; a rock in the middle of a ring stays free, as in lava-pit-4 on 63/2. Places: F-6 [724, 782, 742, 802]; I-8 [1167, 981, 1185, 998]; I-8 [1112, 1053, 1130, 1072]; H-10 [1039, 1237, 1058, 1254]; H-10 [972, 1314, 988, 1326]; H-10 [995, 1317, 1008, 1330]; H-11 [993, 1347, 1014, 1367].",
-   "status": "open"
+   "status": "fixed"
+  },
+  {
+   "id": "F004",
+   "role": "compose",
+   "cell": "H-6/b3",
+   "box": [
+    871,
+    599,
+    1110,
+    875
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "the cavern has one tone though its north tunnel is 20 yalm higher",
+   "text": "Takes over F001. The north tunnel lies at about 60 yalm, the main floor at about 40, and the path between the pits falls from one to the other, but all of it is #eac883. H-01 wants higher floor lighter, and H-02 a long ramp that goes from shade to shade. The cartographer has set the points (main floor 40.21, highest 70.21), so one step is 7.5 yalm and the tunnel lies more than two steps up; map.svg still holds a single band, tone.L0.b0, over the whole floor. By the cartographer's trials the bands come only with a main floor at 32 or lower, which turns the caves almost to the colour of the paper, so that is no way out. Right would be the caves plain, the tunnel lighter and the path in shades between. Also in: G-5, H-5, H-7, I-7.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }

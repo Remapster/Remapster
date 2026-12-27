@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -68,7 +68,30 @@
    "at": "2026-12-27",
    "why": "zone review r0",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "895a8c187196b20b10aec56d120886b9ee36d7bb",
+      "drawing.svg": "bd18d89ca0d376bea9dc5015302dda3622f01c6b",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "6281dd0b2bce6db28a4df618df27f170f7a040d1"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "H-6/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "the cavern has one tone though its north tunnel is 20 yalm higher"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -83,7 +106,35 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "645df884076fb1b0208975febd781ad6cf1c6e22",
+      "frame.json": "e6c226f0828c8623e94d49e799c2e2a763dc2d7b",
+      "walkable.geojson": "b45a8323c14cc6be3125c6bacbbb3940d2117d50"
+     },
+     "cartographer": {
+      "edges.geojson": "bbb8cd52d99ae4e3ba3314378de5a1a973c2c7d1",
+      "features.geojson": "645df884076fb1b0208975febd781ad6cf1c6e22",
+      "frame.json": "e6c226f0828c8623e94d49e799c2e2a763dc2d7b",
+      "trim.json": "80766b8b2c52839038a75c33daf2f4ff0750aa55",
+      "walkable.geojson": "b45a8323c14cc6be3125c6bacbbb3940d2117d50"
+     },
+     "decorator": {
+      "drawing.svg": "bd18d89ca0d376bea9dc5015302dda3622f01c6b",
+      "edges.geojson": "bbb8cd52d99ae4e3ba3314378de5a1a973c2c7d1",
+      "features.geojson": "645df884076fb1b0208975febd781ad6cf1c6e22",
+      "frame.json": "e6c226f0828c8623e94d49e799c2e2a763dc2d7b",
+      "trim.json": "80766b8b2c52839038a75c33daf2f4ff0750aa55",
+      "walkable.geojson": "b45a8323c14cc6be3125c6bacbbb3940d2117d50"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -106,6 +157,16 @@
    "by": "zone-reviewer",
    "at": "2026-12-27",
    "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
