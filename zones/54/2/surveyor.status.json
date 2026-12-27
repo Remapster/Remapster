@@ -1,0 +1,167 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (reef 0.987; all floor 0.987); marked not floor, in none of these shares: 426.7 m.u.² of reached floor: reef.ops[0] 355.8 (tops of the cliffs, of the two rock arches and of the rock stacks, 18 to 76 yalms up: hilltops nobody can reach; the paths and caves end at 16); reef.ops[2] 364.1 (steps of the five cliff buttresses that close the path ends, and flanks of the two rock arches: bare rock from 12 yalms up, over a path at 3 to 9); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "4c269cb07a55fbb577278cefabfc4bd37c276e9d",
+    "frame.json": "ebe13872a45b9350883eade7599cc36f8d8cdbfe",
+    "walkable.geojson": "ad57e1c5b28ed1891e245d6f297e722a49a90ea6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-trim",
+   "text": "One trim, reef, shows the whole map. No walkable floor lies over other walkable floor: the caves lie inside the rock, beside the path. The upper-level pieces P50, P38, P58 and P51 in the brief are the tops of low boulders or ground, 3 to 8 yalms up, that lie on their own lower faces. Where the path is narrow people walk over them: draw plain floor there, no bridge and no dashed walls.",
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "buttresses",
+   "text": "The white bands across the path at five places are solid cliff that steps down into the sea. The path ends at them with a wall. The small white spots at their sea ends are the same rock: draw each band and its spot as one closed rock. Boxes in map units: 224 152 238 167; 288 200 304 216; 192 297 208 311; 176 264 191 280; 240 360 256 376.",
+   "applies_to": {
+    "box": [
+     192,
+     297,
+     208,
+     311
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-shore",
+   "text": "The shore west and north of the buttress at (200, 305) has floor in the data, but the cliff closes it off and the game map leaves it out. No way in was found, so it looks like a part players cannot reach (F-03: paler lines). The same goes for the small tips beyond the other four buttresses.",
+   "applies_to": {
+    "box": [
+     176,
+     262,
+     206,
+     311
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "arches",
+   "text": "P5 and P11 in the brief are the tops of two natural rock arches 32 to 40 yalms over the path, at (297, 272) and (245, 239). Nobody walks up there and the game map does not draw them. The trim removes them; the path runs on under them. No bridge and no dashed walls. The small loose pieces left in the white at (246, 247), (252, 241) and (290, 276) are their feet in the cliff, not floor.",
+   "applies_to": {
+    "box": [
+     288,
+     267,
+     307,
+     279
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "inner-caves",
+   "text": "The two chambers and the tunnels inside the loop, floor at 4 to 13 yalms, are true floor that the game map leaves out. The tunnels open on the loop at about (250, 270) and (280, 283). The door _jia at (264, 264) leads to the chambers. Room 578 is only the short piece at that door, under 7 by 4 yalms; 96.6 % of it shows. The white spots at the crossing by (263, 272) are rock pillars.",
+   "applies_to": {
+    "box": [
+     241,
+     249,
+     284,
+     285
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "openings",
+   "text": "The straight end of the floor at (264, 168) is the passage to 54/6: open. The south-west tunnel ends in the data at about (228, 352), while the brief puts the exit to Talacca Cove at (216, 345), on the tunnel's bend. Which of the two is the mouth is not clear from the data.",
+   "applies_to": {
+    "box": [
+     211,
+     331,
+     229,
+     356
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sea",
+   "text": "The dark surface at -1 yalm is the sea, on all sides of the path. The brief says the game map shows no water there, but it has a pale blue-grey tint round the path. The grey ground with stones in it, such as at (200, 224) and (264, 336), is shallow sea bed with rocks, not path.",
+   "applies_to": {
+    "box": [
+     176,
+     152,
+     352,
+     408
+    ]
+   },
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "islets-wrecks",
+   "text": "Flat islets at (248, 303) and (264, 352) are ground in the sea that the data does not join to the path; the game map leaves them out. The two rounds at (237, 225) and (223, 171) are rock stacks 36 and 22 yalms high, kept whole in the trim. The timber in the water, as at (309, 228), (228, 294) and (268, 326), is ship wreckage that the cut leaves in pieces; P168 in the brief is part of it: decoration, no floor, and the lines traced on it are strays.",
+   "applies_to": {
+    "box": [
+     220,
+     168,
+     315,
+     360
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "4c269cb07a55fbb577278cefabfc4bd37c276e9d",
+    "frame.json": "ebe13872a45b9350883eade7599cc36f8d8cdbfe",
+    "walkable.geojson": "ad57e1c5b28ed1891e245d6f297e722a49a90ea6"
+   },
+   "outputs": {
+    "trim.json": "dba447630d492fe16da0c7dc4b5643e94dcb34b6"
+   }
+  }
+ ]
+}

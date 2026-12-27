@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "7a194dd27b946f2bfd1a834d221d363261b716cb",
+    "edges.geojson": "43783f42adab95b0f86d52e24220e0ef28162697",
+    "features.geojson": "a85c0afe4a752c20ac70cc540381b8cba49eec0e",
+    "frame.json": "d67fd4ab278e1984ddf441f48bcc0eaf6e87355b",
+    "trim.json": "6266dca099e71890d5a98e479feb70e2ac9d7d8f",
+    "walkable.geojson": "fb6e653317fc845ec744501e17751f6eed7e4826"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "decor-empty",
+   "text": "decor.svg and labels.json are empty on purpose. The game map draws only the cave's outline: no water, landmark, building or name inside it (the zone's title and the compass are mapgen's). The data has no water here either (no water.webp).",
+   "applies_to": {
+    "box": [
+     880,
+     900,
+     1110,
+     1145
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramps-plain",
+   "text": "No stair lines on the two loft ramps. The texture does show lines across the climb, but in the 3D view they are the joins of planks on one smooth slope, without steps, so I read them as ramps (F-08). If the reviewer prefers lines there, two or three treads on each would fit.",
+   "applies_to": {
+    "box": [
+     1003,
+     1024,
+     1045,
+     1032
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-z1i7",
+   "text": "No label for exit z1i7 at (896, 1314): it leads inside this zone, exits.json lists no label for it, and no floor of this map lies there.",
+   "applies_to": {
+    "box": [
+     888,
+     1304,
+     904,
+     1324
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-passage-no-name",
+   "text": "The way west to map 54/3 has no name or arrow: it is a passage inside the zone, and the game map prints nothing there.",
+   "applies_to": {
+    "box": [
+     888,
+     1012,
+     942,
+     1036
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "7a194dd27b946f2bfd1a834d221d363261b716cb",
+    "edges.geojson": "43783f42adab95b0f86d52e24220e0ef28162697",
+    "features.geojson": "a85c0afe4a752c20ac70cc540381b8cba49eec0e",
+    "frame.json": "d67fd4ab278e1984ddf441f48bcc0eaf6e87355b",
+    "trim.json": "6266dca099e71890d5a98e479feb70e2ac9d7d8f",
+    "walkable.geojson": "fb6e653317fc845ec744501e17751f6eed7e4826"
+   },
+   "outputs": {
+    "decor.svg": "70dce3894622d124a358f64e95b72a2d201326e4",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

@@ -1,0 +1,104 @@
+{
+ "format": "remapster-findings/2",
+ "map": "54/8",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T12:21Z",
+   "reviewed": {
+    "decor.svg": "1169d71ca2d32bc2dd978538fd1f39bee22c714a",
+    "drawing.svg": "ccdb918e1e65558a4f061f2b5370a7880985227a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "bad77544a5ae0e3a9dfd015fda8dd7f2461b3478"
+   },
+   "coverage": {
+    "H-7": "only the north passage: open, dashed under the rock, fades out; clean",
+    "H-8": "caves, three rock pillars, gates and crate stack fit the data; all doors open; the drops the check lists are crates and goods, rightly without a line. The cells under two decks read as rooms on the deck, see the finding",
+    "I-8": "east cave with its large rock pillar, gate and east passage fit the data; the way round the pillar is open on both sides; clean",
+    "H-9": "only the south passage: open, dashed under the rock, fades out; clean"
+   },
+   "summary": "The caves, corridors, gates, rock pillars and the three open passages follow the data and read well. On two of the three wooden platforms the cells below are drawn as solid as walls on the deck, so half of each deck looks like rooms on the deck's own level."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T12:24Z",
+   "reviewed": {
+    "decor.svg": "1169d71ca2d32bc2dd978538fd1f39bee22c714a",
+    "drawing.svg": "902887929e73f599978dfb0ddc8a6cd3e0388c60",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "c93c7998b3668aaea9e2393cce1f4c1469800946"
+   },
+   "coverage": {
+    "H-7": "unchanged: the north passage is open and fades out; clean",
+    "H-8": "the cells' back walls and partitions are faint now, the deck edges, ramp sides and six door gaps stay; the drops the check lists are crates and goods; clean",
+    "I-8": "unchanged: the east cave, its rock pillar, the gate and the passage; clean",
+    "H-9": "unchanged: the south passage is open and fades out; clean"
+   },
+   "summary": "The three decks now read as open floors, with the cells faint below two of them and all six cell doors open. The caves, gates, rock pillars and passages are as before and follow the data. Nothing is left to change."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-8/a2",
+   "box": [
+    972,
+    1000,
+    1000,
+    1048
+   ],
+   "ids": [
+    "floor-8",
+    "floor-9"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The cells under two decks are drawn as walls on the deck",
+   "text": "Also in: H-8/a3. The back wall of the cells (y 1008 in floor-8, y 1040 in floor-9) and the partitions between them are solid, full-strength lines on the deck's colour. The height map and mg view show each deck as one open, flat floor at 19.3 yalm, from its front edge to the cave wall; the cells are about 3 yalm lower, under it. As drawn, a player takes the front half of the deck for three rooms on the deck's level, and the deck for a strip half as deep. The north-west platform (ledge-1), which has no cells, reads right. F-07 has a whole level above another drawn like a bridge: what lies below is covered, and where there is no room for two dashes it is one short, faint line, so crumbs of dashes are not the only other choice. Right looks like this: the decks' outer edges and ramp sides stay solid, the front keeps its three door gaps on each platform, and the back wall and the inner partitions are clearly fainter than the edges, as covered lines. Lines on walls-hidden get that from compose when they are short. Keep ledge-2 and ledge-3 and the six door openings. If compose or the room check does not allow it for a room's lines, say so in your reply.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The back walls and inner partitions of the cells are now short covered lines on walls-hidden, which compose draws at 2 px and well under half strength. The deck reads as one floor from front edge to cave wall. Deck edges, ramp sides (ledge-2, ledge-3) and the solid fronts stay, and all six doors are open. The front pieces between the doors now have their true width, about 3 px, so the door gaps are 3 px too. Compose and the doors check accept this. One side effect: the outlines floor-8 and floor-9 no longer enclose the cells, so svgq room reports only 1 and 13 % of the room's floor inside them.",
+     "changed": [
+      "floor-8",
+      "floor-9",
+      "wall-6",
+      "wall-7",
+      "wall-8",
+      "wall-9",
+      "wall-10",
+      "wall-11",
+      "wall-12",
+      "wall-13",
+      "wall-14",
+      "wall-15"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The back walls and partitions are thin, faint lines, clearly weaker than the deck edges, so each deck reads as one floor up to the cave wall. The edges, the ramp sides and the six door gaps are still there. That the room outline no longer encloses the cells follows from this and is fine."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "reef",
+   "why": "the shore, islets and caves, and the open decks of the three wrecks",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "main",
+     "level": 1
+    },
+    {
+     "source": "sub"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      255,
+      302.8,
+      261,
+      310.8
+     ],
+     "h": [
+      -1,
+      3.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "notfloor",
+     "box": [
+      145,
+      90,
+      345,
+      385
+     ],
+     "h": [
+      24,
+      80
+     ],
+     "why": "tops of the rock buttresses, cliffs and trees, 26 to 75 yalms up with no way to them; the highest floor people walk on is under 24"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "cave ceilings, buttresses and overhanging rock over the floor"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:2949",
+      "0:2950",
+      "0:2953"
+     ],
+     "why": "three free-standing rock pillars in the water: cut through they would be hollow rings, and no main way runs under them"
+    }
+   ]
+  },
+  {
+   "name": "hold",
+   "why": "the hold of the middle wreck, open at its broken stern, under the deck",
+   "target": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      255,
+      302.8,
+      261,
+      310.8
+     ],
+     "h": [
+      -1,
+      3.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 1.5,
+     "box": [
+      254.5,
+      303.2,
+      261,
+      311.2
+     ],
+     "why": "the deck over the hold of the middle wreck"
+    },
+    {
+     "op": "cut",
+     "h": 24,
+     "why": "cliff and tree tops, which only stand round the picture"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,159 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (reef 0.981; all floor 0.981); marked not floor, in none of these shares: 680.4 m.u.² of reached floor: reef.ops[1] 571.7 (cliff tops, rock pillars and cave roofs, 22 yalms and more up, over any way people walk); reef.ops[7] 19 (sea bed buried inside the solid outcrop 0:1164; people walk over its top, which counts and shows); reef.ops[8] 13.1 (sea bed buried inside the solid outcrop 0:1168; people walk over its top, which counts and shows); reef.ops[9] 10.8 (sea bed buried inside the solid outcrop 0:1541; people walk over its top, which counts and shows); reef.ops[10] 10 (sea bed buried inside the solid outcrop 0:1167; people walk over its top, which counts and shows); reef.ops[11] 8.8 (sea bed buried inside the solid outcrop 0:1186; people walk over its top, which counts and shows); reef.ops[12] 9.3 (sea bed buried inside the solid outcrop 0:1754; people walk over its top, which counts and shows); reef.ops[13] 6.5 (sea bed buried inside the solid outcrop 0:5551; people walk over its top, which counts and shows); reef.ops[14] 6.4 (sea bed buried inside the solid outcrop 0:1181; people walk over its top, which counts and shows); reef.ops[15] 12.8 (ground buried inside the leg of the arch 0:2921: rock from x 300.4 on); reef.ops[16] 5.2 (ground buried inside the leg of the arch 0:2938); reef.ops[17] 6.9 (sea bed buried inside the solid outcrop 0:1121; people walk over its top, which counts and shows); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "36f4789b03170c7c76a722b9df1c1ce19f88c9ec",
+    "frame.json": "348410d928b99b85ccf15c8d3fe7d01aad3fc5e7",
+    "walkable.geojson": "f2b8c72e27a2864ff040f167bff1fe6a4d38b849"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "arches",
+   "text": "Four natural arches of rock (0:2929, 0:2939, 0:2921, 0:2938) stand over ways people walk, at about 6 yalms. The trim cuts the span and keeps the outer leg, seen as a rounded rock at the water's edge. The leg is solid rock and not floor; people walk between it and the cliff. The top, 32 to 40 yalms up, is no floor.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "arch-boxes",
+   "text": "The legs of the arches, in map units: x 251 to 258, y 204 to 211; x 204 to 211, y 332 to 339; x 300 to 307, y 308 to 316; about x 265 to 268, y 263 to 268.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cliff-tops",
+   "text": "All floor from 22 yalms up is marked as not floor: cliff tops, rock pillars and cave roofs. The data calls it reached, but it lies above every way by 10 yalms or more with steep rock between. The seven places the cover lists under 'Floor no picture shows' are these.",
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "buried-ground",
+   "text": "Nine outcrops of the reef are hollow shells set on the sea bed, and the data has floor inside them. Their tops are walked on, count and show. The ground inside is marked as not floor. The same holds for the legs of the arches 0:2921 and 0:2938. Views from water level show no opening in the outcrops. Other small patches of this kind stay in the count as hidden.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wrecks",
+   "text": "Three wrecks lie across the water and are ways people walk: their decks are floor, reached by planks and rocks. The raised aft deck (about 10 to 13 yalms, over a main deck at 7 to 10) is reached by stairs. Its cabin has only a painted door as far as the views show, so the floor under it is not drawn. Masts, sails and rigging are cut.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "water",
+   "text": "The brief says the game map shows no water at the pools. The game map does tint them grey-green, and the 3D data has dark sea there. Take them for water. The stepped dark edge round the reef is sea bed just under or at the surface, not a built edge: follow the pale rim of the rock.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ridge-passage",
+   "text": "A way runs north to south through the ridge, under rock at 26 to 34 yalms. The trim shows its floor open.",
+   "applies_to": {
+    "box": [
+     278,
+     234,
+     284,
+     245
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shrine",
+   "text": "The pale shapes in the northwest chamber are mounds with pillars the trim cuts through: the mounds are floor, the small white holes are the pillars.",
+   "applies_to": {
+    "box": [
+     228,
+     148,
+     250,
+     171
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "boulders",
+   "text": "Three boulders in the southwest cave and one in the cave at x 231, y 184 stand on the floor. Floor runs on round them; what is hidden is only under them.",
+   "applies_to": {
+    "box": [
+     166,
+     360,
+     186,
+     378
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "No shape the game map draws is removed as far as the comparison shows. Taken away are cave ceilings, cliffs, trees on the cliff tops, the spans of the arches, masts and sails.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "36f4789b03170c7c76a722b9df1c1ce19f88c9ec",
+    "frame.json": "348410d928b99b85ccf15c8d3fe7d01aad3fc5e7",
+    "walkable.geojson": "f2b8c72e27a2864ff040f167bff1fe6a4d38b849"
+   },
+   "outputs": {
+    "trim.json": "5bda70e32b10434ec4e22503d069e4008c163ec0"
+   }
+  }
+ ]
+}

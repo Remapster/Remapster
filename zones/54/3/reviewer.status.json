@@ -1,0 +1,91 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "410ebf7228e5e16cbce9db0af6d704cda9793f2c",
+      "drawing.svg": "b4a3ac79e4dace067fb5886b4f59e1c0e1c644bf",
+      "labels.json": "ed9f4af0b7d655cb2a4432197f122f9e2bc8510d",
+      "map.svg": "526de1468220d9cd4823b2f518bc8f5d6bead1b0"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "H-9/a3",
+       "severity": "low",
+       "category": "design",
+       "title": "The coast of the south headland fades out with the water"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "G-7/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "The water north of the north-west headland ends in a straight edge"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "b7f911550d50c490040797b0e3beb0f71377cf9f",
+      "frame.json": "ef94572004c184ee24b5f3ff33ecd1c900f357d5",
+      "walkable.geojson": "e6581ca4c96ec0d355badb5f79c5436003f64ccf"
+     },
+     "cartographer": {
+      "edges.geojson": "e8f933358a5a384d789814cfcd9007693531e813",
+      "features.geojson": "b7f911550d50c490040797b0e3beb0f71377cf9f",
+      "frame.json": "ef94572004c184ee24b5f3ff33ecd1c900f357d5",
+      "trim.json": "2477b35bbfdf53f6789dc574fce58a5d5f15f666",
+      "walkable.geojson": "e6581ca4c96ec0d355badb5f79c5436003f64ccf"
+     },
+     "decorator": {
+      "drawing.svg": "b4a3ac79e4dace067fb5886b4f59e1c0e1c644bf",
+      "edges.geojson": "e8f933358a5a384d789814cfcd9007693531e813",
+      "features.geojson": "b7f911550d50c490040797b0e3beb0f71377cf9f",
+      "frame.json": "ef94572004c184ee24b5f3ff33ecd1c900f357d5",
+      "trim.json": "2477b35bbfdf53f6789dc574fce58a5d5f15f666",
+      "walkable.geojson": "e6581ca4c96ec0d355badb5f79c5436003f64ccf"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
