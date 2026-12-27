@@ -1,0 +1,147 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (halls 0.988, lower-way 1.000; all floor 0.990); marked not floor, in none of these shares: 32.2 m.u.² of reached floor: halls.ops[1] 32.2 (a loose quarter slab 4 yalms under the closed floor of the spiral room (-48.5), with nothing round it: no way leads to it); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "edbced2c611d9ad2dc4a66e57f1ce7e9e1998a6c",
+    "frame.json": "a6f0eb3eb6bea0bbf43958931ef4223a09513f3c",
+    "walkable.geojson": "c429ce9f55df933d22991e8bc6f4a738c1b26226"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "way-under-round-room",
+   "text": "The low way (floor -48) comes from the spiral room, turns east and runs on under the north round room (floor -32), then north to (272, 208), where the data ends: with the whole zone shown there is no floor beyond at that height. The trim lower-way shows it; the trim halls shows the round room over it. The exit to The Celestial Nexus is at (256, 224), just before the room, and the game map ends the way open there, so all that lies under the room is past the exit. The short floor stub north of the room at (269 to 275, 208 to 210) in the halls trim is this low way, not a door of the round room.",
+   "applies_to": {
+    "box": [
+     250,
+     208,
+     277,
+     229
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "spiral-room",
+   "text": "A ramp rises counterclockwise in this room, from -48 at its west side (about (246, 272)) round the south and east to -36 at the north (256, 263), where the passage to 178/1 goes on. The floor inside it and north-west of it is at -48.5. The step from the ramp to that floor is the curved line the game map draws from (257, 258) round the middle, about 12 yalms high at the north and nothing at the west. The halls trim has only part of that line in its wall lines, round the south of the middle; the lower-way trim has the foot of the ramp wall, also at (257 to 259, 258 to 266). Short strokes that reach in from the outer wall, as at (245, 280), (264, 283) and (267, 265), cross the ramp people walk on: no walls. In the lower-way trim two lines run side by side round the middle: the inner one is the edge people see, the outer one is the end of the floor under the ramp. The loose pieces in a ring round that trim's south and east are floor slabs behind the ramp's outer wall, no way.",
+   "applies_to": {
+    "box": [
+     242,
+     257,
+     271,
+     287
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-line-gap",
+   "text": "The inner corner of the low way has no wall line in the halls trim between (248, 228) and (244, 232). There is a wall; the floor runs round the corner without an opening. The lower-way trim shows it whole.",
+   "applies_to": {
+    "box": [
+     243,
+     226,
+     250,
+     234
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "corner-alcoves",
+   "text": "At (173, 225), (339, 225), (173, 319) and (339, 319). Four alcoves at the outer corners of the two halls, dark, with a floor at about -35.5, some 3.5 yalms under the hall, behind a low rim. The data says players do not reach them. They hold a honeycomb-patterned panel at their end. The data flags water in them and the brief reads the game map as plain ground, but the game map fills these four shapes with a grey-green of their own, unlike the floor. Look at both before choosing.",
+   "applies_to": {
+    "box": [
+     167,
+     215,
+     187,
+     235
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "warp-platforms",
+   "text": "The ring with a short arm in the middle of each round room, at (272, 224) and (240, 320), is a raised platform about 2 yalms over the floor, drawn on the game map as a circle with a small square. Its mesh is named zil_warp. The trims cut its upper parts (more than 1.9 yalms over the platform); the platform itself stays.",
+   "applies_to": {
+    "box": [
+     229,
+     312,
+     251,
+     329
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "slab-under-spiral",
+   "text": "Marked as not floor: a quarter slab at -52.5 under the closed floor of the spiral room (-48.5), 32 square map units. It stands alone in the void with no way to it, and the game map does not show it.",
+   "applies_to": {
+    "box": [
+     249,
+     271,
+     257,
+     279.5
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "edbced2c611d9ad2dc4a66e57f1ce7e9e1998a6c",
+    "frame.json": "a6f0eb3eb6bea0bbf43958931ef4223a09513f3c",
+    "walkable.geojson": "c429ce9f55df933d22991e8bc6f4a738c1b26226"
+   },
+   "outputs": {
+    "trim.json": "6761730a5c306019cd951bda735d2b29b4617fc8"
+   }
+  }
+ ]
+}

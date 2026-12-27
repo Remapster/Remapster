@@ -1,0 +1,9 @@
+{"format":"remapster-trim/2","trims":[
+{"name":"halls","why":"both halls, the ways to the round rooms, the round rooms and the spiral ramp",
+"target":[{"source":"main"}],
+"exclude":[{"box":[257.0,208.5,277.5,229.5],"h":[-49,-40]},{"box":[249,257,264.5,279.5],"h":[-53,-46.9]}],
+"ops":[{"op":"cut","above":1.9,"why":"ceilings, and the bulging foot of the rock walls that hangs over the edge of the ways 2.5 yalms up"},
+{"op":"notfloor","box":[249,271,257,279.5],"h":[-53,-52],"why":"a loose quarter slab 4 yalms under the closed floor of the spiral room (-48.5), with nothing round it: no way leads to it"}]},
+{"name":"lower-way","why":"the low way at -48 that runs on under the north round room, and the floor under the upper end of the spiral ramp",
+"target":[{"source":"main","box":[235,205,278,280],"h":[-49,-46.9]}],
+"ops":[{"op":"cut","h":-45.9,"why":"the north round room (floor at -32) and the upper turn of the spiral ramp, which lie over the low floor"}]}]}
