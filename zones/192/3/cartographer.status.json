@@ -1,0 +1,175 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "df404cafec370cadf06d58a3e754d0e43f47bdfd",
+    "features.geojson": "da238f0205899c1236155b5abea0921d438d42e7",
+    "frame.json": "d1c68dc034cadf628b911df363c5278a722dd7d3",
+    "trim.json": "c54fed1527f770b14439af5ae49898abbba9b215",
+    "walkable.geojson": "b2b38c6127c8efe84dc3f02f78dddb65ca7711da"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "exit-leg",
+   "text": "The way to West Sarutabaruta is drawn straight on to the east past the zone line at px x 1164, as the game map draws it. In the data the stairs climb east to about x 1184 and then turn north to y 960; that leg lies past the exit and is left out on purpose. Its sides are set solid, as on the game map and at the other three ways.",
+   "applies_to": {
+    "box": [
+     1160,
+     956,
+     1198,
+     1002
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "archway-drop",
+   "text": "The line across the archway at px x 1136 is a ledge, no closed wall: people drop 6 yalms from the corridor (16) into the small room (10) and cannot climb back. One way, from east to west: it needs the red arrow of E-09. The game map does not show the drop.",
+   "applies_to": {
+    "box": [
+     1128,
+     1044,
+     1144,
+     1068
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-seen",
+   "text": "Three flights of stairs, drawn as plain floor. First: from px x 1156 on the corridor at y 1120 east to the corner and up the leg at x 1184, 0 to 8 yalms at about y 1092. Second: from about y 1088 north to the corner and west at y 1056 to x 1156, 8 to 16 yalms. Third: from x 1156 at y 992 east to the exit, from 10 yalms up. The corners and the middle of the leg are flat landings.",
+   "applies_to": {
+    "box": [
+     1148,
+     980,
+     1196,
+     1132
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "round-hall-dome",
+   "text": "A solid stone dome on six feet stands in the middle of the round hall, about 7 yalms high and 26 px across its feet, centre px (1024,1024). People walk round it. Its floor is left plain for a landmark on top. The step in the floor round it is 1 yalm or less and has no line.",
+   "applies_to": {
+    "box": [
+     1010,
+     1010,
+     1038,
+     1038
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-pillars",
+   "text": "The two closed squares in the great hall are thick stone pillars up to the ceiling, no holes: they carry no mark on purpose. The game map leaves them out.",
+   "applies_to": {
+    "box": [
+     1016,
+     1144,
+     1096,
+     1160
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "door-north",
+   "text": "Door _5c8 between the great hall and the corridor north is a little narrower than the corridor, so its two jambs are only about 2 px each and hardly show beside the corridor walls. People walk through it to get on, so what lies behind is no room.",
+   "applies_to": {
+    "box": [
+     1046,
+     1106,
+     1066,
+     1120
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-walls",
+   "text": "mg view of the whole zone shows a plain stone wall right across both north corridors near px y 960, seen from this map (at y 975) and from 192/4 (at y 925). No door is listed there, and I could not tell whether it opens or can be walked through. The brief measures both as walked passages and the game map leaves them open, so they are drawn open. Please check.",
+   "applies_to": {
+    "box": [
+     984,
+     926,
+     1064,
+     976
+    ]
+   },
+   "for": [
+    "surveyor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "df404cafec370cadf06d58a3e754d0e43f47bdfd",
+    "features.geojson": "da238f0205899c1236155b5abea0921d438d42e7",
+    "frame.json": "d1c68dc034cadf628b911df363c5278a722dd7d3",
+    "trim.json": "c54fed1527f770b14439af5ae49898abbba9b215",
+    "walkable.geojson": "b2b38c6127c8efe84dc3f02f78dddb65ca7711da"
+   },
+   "outputs": {
+    "drawing.svg": "1af9a78964b9f555a476207c666a36d92d34c274"
+   }
+  }
+ ]
+}
