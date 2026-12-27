@@ -72,6 +72,30 @@
     "H-10": "columns and pond unchanged, clean"
    },
    "summary": "The map is right and readable. The middle way to Wajaom Woodlands now turns east clear of the round chamber, and both exit arrows start at the open ends of their roads. Only the light border of the red arrows is left, which is for compose and the editors."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T11:21Z",
+   "reviewed": {
+    "decor.svg": "b195352f726dd8fed343806b89ac766053cc76c2",
+    "drawing.svg": "6ffe34bcf4b9191cbf221210ffbac3d3d86c6228",
+    "labels.json": "c39a9f9496ee0e304cc6417da066f2188dad5b40",
+    "map.svg": "db0cde592fb74d664602bfeeba11482efbc1cbc3"
+   },
+   "coverage": {
+    "F-8": "dead end and junction unchanged, clean",
+    "G-8": "tunnel and round chamber unchanged, clean",
+    "G-9": "walls unchanged; the top of pillar wall-3 is now round and thin",
+    "H-8": "unchanged; the tail of one-way.crossing still fades the wall in c4 (F003)",
+    "H-9": "unchanged; the light border of one-way.crossing still fades ledge-1 and the walls (F003)",
+    "I-9": "unchanged; ledge-3 ends free on purpose, the bank becomes a slope beyond it",
+    "G-10": "ledge-5 and ledge-6 follow the foot of the two banks and join the chamber's wall; the shrine is unchanged",
+    "H-10": "the pond has a thin edge toward the floor and the cave wall behind it; the pillars are round and thin",
+    "G-11": "the chamber's south wall is unchanged, clean",
+    "H-11": "unchanged but for the thinner pillar wall-7, clean"
+   },
+   "summary": "The map is right and readable. The two banks beside the shrine now have their ledges, the pond has a thin edge toward the floor, and the pillars are round and light. Only the light border of the red arrows is left, which is for compose and the editors."
   }
  ],
  "findings": [
@@ -208,6 +232,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Unchanged: the light border still fades ledge-1, ledge-2, ledge-t7a2a1 and the walls beside them. ledge-t1541d is in K-8, which has not changed. It waits for compose and the editors."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Unchanged: the light border of one-way.crossing still fades ledge-1 and the walls beside it. The other three arrows are in cells that have not changed. It waits for compose and the editors."
     }
    ]
   },
@@ -238,6 +269,13 @@
       "ledge-5",
       "ledge-6"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-5 and ledge-6 run along the foot of the two banks and join the chamber's wall. Measured across them at nine places, the ground falls 1.4 to 2.5 yalms within 1 to 2 yalms, more than the climb. At the open ends, about (936,1227) and (906,1302), it rises gently, so the gaps are right and no red arrow is needed. The inner step has no line, which is fine: the finding asked for one line."
     }
    ],
    "role": "cartographer",
@@ -255,7 +293,7 @@
    "category": "missing",
    "title": "The raised bank has no line, 68/4 draws the same one",
    "text": "The halls of this zone have raised banks at their inner corners, with a steep edge of 1.5 to 2 yalms. 68/4 draws that edge as a ledge at (1050,1055); here the two banks beside the shrine in the great chamber, round (925,1250) and (925,1310) have none. By W-05 a drop of over 1 yalm that people cannot walk up has a line. Right: one plain line along the outer foot of the bank, as ledge-1 on 68/4. If the climb in the brief shows that people can walk up it, say so in the reply: then the line on 68/4 is the one to go.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F005",
@@ -283,6 +321,13 @@
      "changed": [
       "ledge-t504f0"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-t504f0 is now rm-s-water_edge, thin and lighter than the cave wall, which still stands behind the pond."
     }
    ],
    "role": "cartographer",
@@ -300,7 +345,7 @@
    "category": "design",
    "title": "The pond has a full wall line toward the floor",
    "text": "ledge-t504f0 runs between the floor and the pond as rm-s-wall, as strong as the cave wall, so the pond looks walled off. The same ponds on 68/2 and 68/6 have the thin edge there, rm-s-water_edge, as S-04 asks for ponds inside the floor. Right: the same line in the class rm-s-water_edge; the cave wall behind the pond stays.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F006",
@@ -332,6 +377,13 @@
       "wall-6",
       "wall-7"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-3 to wall-7 are now rm-s-wall: round, with a thin line and an open middle, at the same places."
     }
    ],
    "role": "cartographer",
@@ -353,7 +405,7 @@
    "category": "design",
    "title": "The pillars look heavier than on the other maps",
    "text": "The five pillars are drawn as rm-s-wall_built, sharp octagons with a thick line that nearly fills them. The same pillars on 68/5 and 68/7 are rm-s-wall: rounder, with a thin line and an open middle (W-01, closed outlines up to 16 px; Z-01). Right: the same outlines as rm-s-wall. Also in: G-10, H-11.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
