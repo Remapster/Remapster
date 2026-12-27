@@ -1,0 +1,89 @@
+{
+ "format": "remapster-findings/2",
+ "map": "178/5",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T08:32Z",
+   "reviewed": {
+    "decor.svg": "be37fafbd7c2c4049d0b7b8d749a70613f46a489",
+    "drawing.svg": "ac4a274ca39b8fa4e3fe14b9ab4fb0644714b7a8",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "a67b6de24e0c49ad9855e856f13418a62e1601db"
+   },
+   "coverage": {
+    "G-6": "chamber wall joins the corridor at both sides, the way in is open; the warp platform's ramp faces the corridor",
+    "F-7": "corridor's west wall runs clean from the bend to the hall, both corners join",
+    "G-7": "corridor and chamber mouth open, inner bend joins; the gate arch at its middle is rightly not a wall",
+    "H-6": "both round chambers closed towards each other, as in the data; both platforms sit about 3 px too far out, raised",
+    "I-6": "east chamber opens to its corridor, wall corners join; ramp of ledge-2 faces the corridor and is open there (its two free ends in lint are the ramp's sides)",
+    "H-7": "south halves of the chambers clean; the shade round the platforms is the drop's shadow, meant",
+    "I-7": "corridor bend joins, wall meets the hall's bay cleanly",
+    "E-7": "basin's round outer end where the game map has it; the spur behind the grille is left out like there, nobody walks it",
+    "E-8": "basin edge and the hall's west bay follow the game map",
+    "J-7": "corridor's outer wall and the hall's bay join; the gate arch's feet are rightly left out",
+    "K-7": "only the outer end of the north-east basin, round as on the game map",
+    "J-8": "both hall walls end on the basin's edge with no gap; the neck is as wide as in the data; the small pillar at b3 needs no line",
+    "K-8": "the hall's east bay runs smoothly into its wall",
+    "F-8": "walls end on the north-west basin's edge without a gap; hall floor plain and even, pillar under the size of a wall",
+    "G-8": "mirror of F-8, basin and walls join",
+    "F-9": "south-west basin and both walls join, floor even",
+    "G-9": "south-east basin and both walls join, floor even",
+    "H-8": "bays of the two halls stay apart, as in the data and on the game map",
+    "I-8": "east hall's north-west basin and walls join, floor even",
+    "H-9": "closed land between the halls, no way missing",
+    "I-9": "east hall's south-west basin and walls join, floor even",
+    "E-9": "west bay of the hall closed and smooth, basin top clean",
+    "E-10": "only the outer end of the south-west basin, filled up to its line",
+    "J-9": "south-east basin and both walls join, floor even",
+    "K-9": "east bay closed and smooth",
+    "J-10": "south corridor's wall joins hall and round chamber, way open",
+    "K-10": "basin's outer end; the undrawn traced line wall-tbdcf3 is the grille side of the spur nobody walks, rightly left out",
+    "F-10": "corridor to the south chamber open, wall corners join",
+    "G-10": "mirror of F-10, clean; gate arch rightly no wall",
+    "F-11": "round chamber closed, no exit in the data",
+    "G-11": "round chamber closed, wall smooth",
+    "H-10": "ends of two basins, clean; the undrawn traced line wall-t2178b is the grille side again, rightly left out",
+    "I-10": "corridor's west wall joins hall and round chamber",
+    "I-11": "round chamber closed, wall smooth",
+    "J-11": "round chamber closed, wall smooth; the rest is bare paper"
+   },
+   "summary": "The map follows the game map closely: two mirrored halls with their round chambers, corridors open throughout, walls joined, eight basins filled up to their line, no name or exit missing. One blemish: the round warp platforms stand about 3 px too far from the middle of the map."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-6/a4",
+   "box": [
+    930,
+    808,
+    1118,
+    858
+   ],
+   "ids": [
+    "ledge-1",
+    "ledge-2"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Both warp platforms stand about 3 px too far out",
+   "text": "ledge-1 is a circle round (960, 832), ledge-2 one round (1088, 832). In the height and texture maps the platforms are round (963, 832) and (1085, 832), with the same radius of 16 px, and the game map agrees. So the 2 yalm drop on the inner side lies outside the line, which is what the drops check reports at (978, 808) and (1070, 808). Right: move the two circles 3 px towards x = 1024 and leave the ramps' feet at x 936 and 1112; the ramps' sides then meet the circles at about x 949 and 1099. The decorator's lines warp.west.ramp-top and warp.east.ramp-top (now at x 946 and 1102) must follow to those points. Also in: G-6, G-7, H-7, I-6, I-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
