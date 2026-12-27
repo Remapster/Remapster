@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "35/1",
- "next_id": 2,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -115,6 +115,110 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "D-9",
+   "box": [
+    494,
+    1078,
+    530,
+    1112
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The lift machines are missing at the ends of the tower arms",
+   "text": "The six-sided room at the end of each tower arm is empty here. Map 35/2 draws a machine in the same rooms (for instance west-tower-machine-s with west-tower-machine-s-legs), 35/3 and 35/4 draw rings. In 3D the machine is the same on all four maps, seen from (512, 1062) to the south. A player who goes from one map to the next meets it at the same spot, but on this map the arm looks like an empty dead end (Z-01). Right: the machine as 35/2 draws it, a ring open towards the arm (rm-s-building) with three short legs (rm-s-decoration), in the middle of each room: (512, 1094), (890, 576), (1536, 826), (902, 1536) and (1414, 1536). In the middle hall at (1024, 1088) the platform and its bridge are drawn already; add there the ring round the platform's end and the legs, as central-machine and central-machine-legs on 35/2. Also in: G-5, L-6, G-12, K-12, H-9.",
+   "status": "open"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F004",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "G-7",
+   "box": [
+    880,
+    940,
+    912,
+    964
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "No one-way arrows at the four balconies",
+   "text": "The four balconies lie 6 yalms above the hall in front of them and have an open edge with no railing (seen in 3D from the hall): people can drop down and not get back up. 35/2 has a red arrow at each balcony of this kind (drop-1 to drop-6); here there is none, so one and the same place reads as a closed edge on this map (E-09, Z-01). Right: the stencil rm-one-way across the front edge of each, as on 35/2: at about (896, 950) and (1152, 950) pointing up, and at about (896, 1290) and (1152, 1290) pointing down. Also in: I-7, G-10, I-10.",
+   "status": "open"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F008",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "D-8",
+   "box": [
+    492,
+    940,
+    532,
+    980
+   ],
+   "ids": [
+    "wall-26",
+    "wall-54",
+    "wall-83",
+    "wall-112",
+    "wall-141",
+    "wall-181"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "title": "The shafts have pointed corners, on 35/2 and 35/3 blunt ones",
+   "text": "The shafts are alike on all three maps in the texture and the floor data: the four corners are wide and blunt. 35/2 (wall-18) and 35/3 (wall-122) draw them so; here each corner is a pointed diamond, so the same room looks like another one. Right: the outline of 35/2 at the same middles; the bridge and platform inside wall-181 stay. Also in: H-5, H-9, L-8, F-12, J-12.",
+   "status": "open"
   }
  ]
 }
