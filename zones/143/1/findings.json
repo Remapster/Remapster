@@ -67,6 +67,25 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "You are right, and I have no proof of a way through: the floor of level 0 there is the ground under the rock. The tunnel now ends in a rounded natural wall on each side of the heap at (928,972), (968,992), (992,907) and (1148,992), with the floor between left out. reach finds every part of the mine connected. The fifth heap, at (972,1056), stays open: in the data it blocks the tunnel as much as the others, but the game map leaves a gap there, and that is the only reason. With it closed too, reach still finds everything connected. The handoffs heaps-closed and heap-open replace pinches-open.",
+     "changed": [
+      "floor-1",
+      "wall-t5205d",
+      "wall-t46d40",
+      "wall-1",
+      "wall-4",
+      "wall-t95f6b",
+      "wall-teeaaa",
+      "wall-t23648",
+      "wall-5",
+      "wall-t1c20a"
+     ]
     }
    ]
   }
