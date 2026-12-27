@@ -1,0 +1,156 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "1e9301a90fe09713a47b4b028c0f664a38b2f071",
+    "edges.geojson": "49b4cfbbf90c1bd5a132e9beea321ea2841587b0",
+    "features.geojson": "d80d11dc5803d0d51c55ea36710262a3c28f55e7",
+    "frame.json": "446fc5b8fff65a02084e6a60a0418c91f50642a6",
+    "trim.json": "80066f2aa68213ff1b555c50809c36a9361d1786",
+    "walkable.geojson": "f57693f7839c66564223f21398b0a55f49d804bf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pits-water-drawn",
+   "text": "The four grated pits have the water colour on purpose: the game map fills them grey-green and water.webp has water there. The brief's column 'no water: plain ground' is wrong for all four.",
+   "applies_to": {
+    "box": [
+     855,
+     855,
+     1321,
+     1431
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tower-outside-line",
+   "text": "The faint lobed line round the whole floor is the outside of the tower as the game map draws it. The data has no shape for it, so its only source is the game map; it is drawn as a part nobody reaches. The exit arrow crosses it, as on the game map.",
+   "applies_to": {
+    "box": [
+     486,
+     486,
+     1554,
+     1554
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "spirals-differ",
+   "text": "The game map closes the ring of both spirals and draws a line at the east side. In the data the stairs fill three quarters only: the south-east quarter in the north-west and the north-east quarter in the south-west are level hall floor. The treads follow the data. They end at u 704, the passage to map 2 at 12 yalms, where the cartographer left the line out.",
+   "applies_to": {
+    "box": [
+     644,
+     772,
+     764,
+     1276
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stair-tops-look-open",
+   "text": "To judge: with the treads drawn, the top end of each spiral at u 704 still looks as if people could step from the hall onto the stairs, though the stairs are 12 yalms up there. A line at that edge would show the drop but would also close the passage to map 2. Nothing is drawn over it.",
+   "applies_to": {
+    "box": [
+     696,
+     848,
+     722,
+     1200
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-exit-sides",
+   "text": "compose dashes the sides of the way past the south exit (floor-4). The game map draws them as plain lines that fade out. data-covered=\"no\" on floor-4 would give that, if the way is to follow the game map.",
+   "applies_to": {
+    "box": [
+     1004,
+     1428,
+     1044,
+     1474
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "first-floor-line",
+   "text": "The game map prints '~First Floor~' under the title banner. It belongs to the title, which mapgen adds, and names no place, so it is not in labels.json.",
+   "applies_to": {
+    "box": [
+     860,
+     390,
+     1180,
+     450
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "1e9301a90fe09713a47b4b028c0f664a38b2f071",
+    "edges.geojson": "49b4cfbbf90c1bd5a132e9beea321ea2841587b0",
+    "features.geojson": "d80d11dc5803d0d51c55ea36710262a3c28f55e7",
+    "frame.json": "446fc5b8fff65a02084e6a60a0418c91f50642a6",
+    "trim.json": "80066f2aa68213ff1b555c50809c36a9361d1786",
+    "walkable.geojson": "f57693f7839c66564223f21398b0a55f49d804bf"
+   },
+   "outputs": {
+    "decor.svg": "00a6653b0ca0f6cf3cc533c03730c7e9cf98357c",
+    "labels.json": "9b66c39f1bc03e449a672273c897d16c81b7c784"
+   }
+  }
+ ]
+}
