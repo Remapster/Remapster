@@ -1,0 +1,120 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "2f808f0fc726fda2c71ef2b4a72540430976229d",
+      "drawing.svg": "5ceac6e1004d4eed5dda3a8bb1e64dc7879a2bc1",
+      "labels.json": "4a8c2b5857ab86ba6d6df19cf7260253a7a2ca04",
+      "map.svg": "ae4992a122fc744a3f6337dae423d00e846b31e4"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "F-5/c4",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "The red one-way arrow starts in the way to Inner Horutoto Ruins"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "F-5/b4",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "The way past z4p6 stops short, and its exit arrow leaves through the wall"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "H-8/a2",
+       "severity": "medium",
+       "category": "readability",
+       "title": "Tunnels at bed level have the same tone as the walkways 6 yalms above"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "G-7/a4",
+       "severity": "low",
+       "category": "design",
+       "title": "Only the way past z4p4 is dashed"
+      },
+      {
+       "id": "F005",
+       "role": "decorator",
+       "cell": "H-9/d4",
+       "severity": "low",
+       "category": "design",
+       "title": "The top tread sticks out past its flight"
+      },
+      {
+       "id": "F006",
+       "role": "compose",
+       "cell": "H-9/d4",
+       "severity": "low",
+       "category": "wrong",
+       "title": "The canal's shadow spills onto the higher landing"
+      },
+      {
+       "id": "F007",
+       "role": "compose",
+       "cell": "J-9/b2",
+       "severity": "low",
+       "category": "wrong",
+       "title": "A darker bar lies across the floor where the passage begins"
+      },
+      {
+       "id": "F008",
+       "role": "compose",
+       "cell": "F-5/a4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Walls past two exits have a small kink at the corner"
+      },
+      {
+       "id": "F009",
+       "role": "compose",
+       "cell": "F-5/c4",
+       "severity": "low",
+       "category": "readability",
+       "title": "The light border of the red arrow washes out the walls and the ledge"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 3 medium, 2 low, sent back from the cartographer"
+  }
+ ]
+}
