@@ -56,6 +56,18 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The last corner is now (996, 1077), and the tail keeps to x 997 or less; the hole in floor-1 follows it. The corner had been at (998, 1076) because compose otherwise pulled the free end of wall-15 onto the hole and slanted the wall. So wall-15 now runs up to (998, 1075) and back to the cell wall at (998, 1086): it has no free end, and it stands straight in the preview.",
+     "changed": [
+      "wall-52",
+      "floor-1",
+      "wall-15"
+     ]
     }
    ]
   },
@@ -109,6 +121,19 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The bend north of y 830 is now floor-2 in context and ends at y 768, where the data ends. floor-1, wall-1 and wall-2 stop at y 830, and the 32 px beyond the data are gone. compose judges the way covered and dashes its sides. I left that to compose and set no data-covered; I cannot see 200/2 from here, so please check that it is dashed there too.",
+     "changed": [
+      "floor-1",
+      "floor-2",
+      "wall-1",
+      "wall-2"
      ]
     }
    ],

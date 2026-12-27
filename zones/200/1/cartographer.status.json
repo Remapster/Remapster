@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "a1221c44a65af494bacd872ec2aba8119acf92bf",
+    "features.geojson": "551d266a6e555038f7b405ebd6fc1ef3d16194d2",
+    "frame.json": "deabe694f4a4202c56e37069833918a4503e3e60",
+    "trim.json": "4e1f4f5a5fac55116266bb7a45e3ed501a4cfa64",
+    "walkable.geojson": "b0c089873429ad3ec87dd9c6d4c1e0817f0fcee0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -80,7 +97,7 @@
   },
   {
    "id": "broken-stairs",
-   "text": "ledge-1 at y 941 is where the flight has collapsed: about 1.7 yalm down, from north to south. The game map does not show it. A rubble block about 1 yalm high at the west wall, (1051, 943), may let people climb back up; the pictures do not settle it. So a one-way arrow here needs a check in the game first.",
+   "text": "ledge-1 at y 941 is where the flight has collapsed: about 1.7 yalm down, from north to south. The game map does not show it. F002 asks the decorator for a red arrow here, as on 200/2. Still open: a rubble block about 1 yalm high at the west wall, (1051, 943), may let people climb back up; the pictures do not settle it.",
    "applies_to": {
     "box": [
      1048,
@@ -119,7 +136,7 @@
   },
   {
    "id": "north-bend",
-   "text": "The bend to the west in the entrance corridor is real floor. The game map leaves it out and puts its arrow there; the exit is at the north end, (864, 768).",
+   "text": "The exit to Sauromugue Champaign is at the pillars, y 830. The bend to the west north of it is real floor and is drawn as the way past the exit (floor-2, context), fading out at (864, 768) where the data ends, as on 200/2 (F003). The game map leaves the bend out. The exit's arrow can start at the new end.",
    "applies_to": {
     "box": [
      844,
@@ -190,6 +207,24 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "wall-15-end",
+   "text": "wall-15 runs up to (998, 1075) and back down to (998, 1086) on purpose: with a free end there, compose pulls it onto the hole wall-52 and the wall slants.",
+   "applies_to": {
+    "box": [
+     992,
+     1069,
+     1004,
+     1090
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -206,6 +241,21 @@
    },
    "outputs": {
     "drawing.svg": "34a3066d73467bde2b111b10d0085d16243bc47f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "a1221c44a65af494bacd872ec2aba8119acf92bf",
+    "features.geojson": "551d266a6e555038f7b405ebd6fc1ef3d16194d2",
+    "frame.json": "deabe694f4a4202c56e37069833918a4503e3e60",
+    "trim.json": "4e1f4f5a5fac55116266bb7a45e3ed501a4cfa64",
+    "walkable.geojson": "b0c089873429ad3ec87dd9c6d4c1e0817f0fcee0"
+   },
+   "outputs": {
+    "drawing.svg": "8e48fbc7a9c5a933da23f4a4e02d69824cb19ece"
    }
   }
  ]
