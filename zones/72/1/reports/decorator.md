@@ -1,18 +1,14 @@
-# Decorator, map 72/1, round r0
+# Decorator, map 72/1, round r1
 
-No findings and no feedback this round.
+## Findings
+- F003: the label "Zhayolm Remnants" stands at (1024, 384), where the game map prints it.
+- F004: a red one-way arrow crosses the ledge between the balcony and the east platform. It is slanted, as it fits in no other way at its fixed size.
+- F001: the cartographer has drawn the two terrace pillars as wall outlines (F005), so the decor has no circles there.
 
-## Drawn
-- North stairs: six treads, y 918 to 938, from the texture and the height map.
-- Three platforms with a disc in the main hall, at (982, 1098), (1066, 1098) and (1024, 1125).
-- The four large pillars round the middle of the main hall.
-- No water: the game map shows none and there is no water data.
-- No labels: the game map names nothing inside the ruins, and there are no exits.
-
-## Left out
-- The ornamental floor panels, the thin wall and terrace pillars and the scenery outside: small, or not useful to a player.
+## Unchanged from r0
+- North stairs (six treads), three platforms with a disc, four large pillars in the main hall. No water, as neither the game map nor the data shows any.
 
 ## Unsure of
-- The platforms' discs look like water in the game. They have no water colour, as neither the game map nor the data calls them water.
-- Whether people can drop from the main hall to the south terrace. There is no red arrow; it would not fit either.
-- The game map has "~Zhayolm Remnants~" under its title. I took it as part of the title, which mapgen adds. The preview shows no title, so I could not see whether that line comes with it.
+- The arrow's soft light border pales one terrace pillar and part of the terrace's east wall a little.
+- The arrow follows the finding and the data: I have not seen for myself that people can step over the low kerb.
+- If F002 puts Zhayolm Remnants into the title too, the name would stand there twice.
