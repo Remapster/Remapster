@@ -1,0 +1,78 @@
+{
+ "format": "remapster-findings/2",
+ "map": "141/0",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T09:22Z",
+   "reviewed": {
+    "decor.svg": "83a0fcdbf4eb64f5c8947e66154f660b6c1a3e3c",
+    "drawing.svg": "8ed4710bf130c64b4cf0da754ec902139d051e71",
+    "labels.json": "627073244d12ec78cd4a60c4b86c3a544f7686f2",
+    "map.svg": "1e878719e22eca9423dcbec46a7bb7afd0837d81"
+   },
+   "coverage": {
+    "F-6": "corridor bends match the height map and the game map, lines join",
+    "G-6": "yard, watchtower and the start of the plank bridge are right; the other round huts here stand on posts over floor and are rightly left out",
+    "F-7": "corridor walls follow the height map, nothing crosses the way",
+    "G-7": "both corridors match the game map; the logs overhead at 875,906 are rightly left out; door _3x1 and _3x5 belong to the lift in H-7",
+    "H-6": "bridge, half-round yard and bridge match height map and game map; the two huts on posts are rightly left out",
+    "I-6": "plank walkway and the path beside it keep their three lines as on the game map; watchtower right",
+    "I-7": "big hut opens to the west where the ramp is in the texture; paths match the game map; lint's free ends of wall-51 are that doorway",
+    "H-7": "lift platform, bridge and its label are right (E-10); wall-26 and wall-27 run along the gates' sides, not across, so the door check is fine; the leader crosses four lines, but no nearer land holds the name between the grid lines; paths and pockets match",
+    "J-6": "bridge and loop path match the game map, bridge ends join the walls",
+    "J-7": "hut opens on the west to its ramp and on the east to the tunnel, as in the data; the dashed tunnel to z3x4 leads on and the arrow starts at its end",
+    "E-8": "tunnel to z3x0 is dashed, open and fades; arrow and name follow on, clear of every line",
+    "F-8": "entrance yard and corridor match the game map, open to the tunnel",
+    "F-9": "corner yard follows the wall of the game map; the river west and south of it lies far below and is rightly not drawn",
+    "G-8": "two corridors and their cross way match height map and game map, towers at their feet",
+    "G-9": "yards and corridors right; the south tunnel leaves by an open mouth at 956,1190",
+    "H-8": "middle terrace, ridge and upper terrace right; the hut opens to the east (free ends of wall-55 are its doorway); short tunnel dashed and open at both ends",
+    "H-9": "terrace paths match; the dashed south tunnel runs under the terrace as in the lower trim; the watchtower at 992,1208 is left out over the tunnel's dashes, which is reasonable",
+    "I-8": "terraces and ridge right; the hut opens to the west where its ramp is, the free ends of wall-53 are that doorway",
+    "J-8": "walk-through hut is open west and east, the tunnel to z3x2 is dashed and open; walls match the game map",
+    "I-9": "winding path right; the south-east hut opens to the south-west where its ramp is, the free ends of wall-63 are that doorway",
+    "J-9": "path bend matches height map and game map, nothing across it",
+    "G-10": "foot of the yard and the exit's name are clear; the river here lies far below and is rightly not drawn",
+    "H-10": "terrace edge with its scallops and three war machines as in the data; the arrow of z3x6 crosses the terrace and its south wall: it starts at the drawn end of the tunnel (E-05) and its head is clear, so it stays",
+    "I-10": "east end of the south terrace with three war machines is right, lines join"
+   },
+   "summary": "The map shows the ways of the game map in their true shapes, with the huts, tunnels, lift and exits it leaves out. All four exits can be reached, and no wall crosses a way. Only the height tones are weak: the upper terraces all look alike."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "I-8/b2",
+   "box": [
+    960,
+    900,
+    1270,
+    1080
+   ],
+   "ids": [
+    "floor-2",
+    "floor-5"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The terraces from 44 to 84 yalm all have one tone",
+   "text": "The floor lies at about 44 yalm on the south terrace (1150,1225), 48 on the middle one (1000,1000), 60 on the upper one (1110,1020) and 84 on the top one (1200,1000), but all four have the same colour in the finished map. Only the yards and corridors at about 16 to 28 yalm are one shade darker. H-01 and H-02 ask for a tone that shows the height, one of five shades for each area, in a beastmen fort too. mg tone shows the main floor at 44 and none of the three heights set. Right would be: the top terrace, the upper terrace and the middle one can be told apart, and the low yards are darkest, though never as dark as water. Try a higher main floor, for instance about 60, so that the terraces below it step down in tone, and compare the result. If the tones cannot show it, say so in the reply. Also in: H-8, J-8, H-10, I-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

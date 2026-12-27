@@ -1,0 +1,147 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "caves",
+   "why": "the whole map: one storey of cave halls and tunnels, no floor over other floor",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2.0,
+     "why": "the cave roof over the halls and tunnels"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      160,
+      180,
+      225,
+      262
+     ],
+     "h": [
+      -36.8,
+      -25
+     ],
+     "why": "vent shafts high in the cave wall and the wall's upper shoulders, 3 yalm and more over the floor; nobody can climb there (floor here -40)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      160,
+      262,
+      193,
+      312
+     ],
+     "h": [
+      -36.8,
+      -25
+     ],
+     "why": "vent shafts high in the cave wall and the wall's upper shoulders, 3 yalm and more over the floor; nobody can climb there (floor here -40)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      225,
+      206,
+      276,
+      250
+     ],
+     "h": [
+      -46,
+      -35
+     ],
+     "why": "vent shafts high in the cave wall and the wall's upper shoulders, 3 yalm and more over the floor; nobody can climb there (floor here -50)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      277,
+      238,
+      285,
+      250
+     ],
+     "h": [
+      -46,
+      -35
+     ],
+     "why": "vent shafts high in the cave wall and the wall's upper shoulders, 3 yalm and more over the floor; nobody can climb there (floor here -50)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      240,
+      252,
+      272,
+      312
+     ],
+     "h": [
+      -46,
+      -35
+     ],
+     "why": "vent shafts high in the cave wall and the wall's upper shoulders, 3 yalm and more over the floor; nobody can climb there (floor here -50)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      206,
+      274,
+      240,
+      312
+     ],
+     "h": [
+      -46,
+      -35
+     ],
+     "why": "vent shafts high in the cave wall and the wall's upper shoulders, 3 yalm and more over the floor; nobody can climb there (floor here -50)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      193,
+      278,
+      206,
+      312
+     ],
+     "h": [
+      -46,
+      -35
+     ],
+     "why": "vent shafts high in the cave wall and the wall's upper shoulders, 3 yalm and more over the floor; nobody can climb there (floor here -50)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      288,
+      180,
+      345,
+      292
+     ],
+     "h": [
+      -56,
+      -44
+     ],
+     "why": "vent shafts high in the cave wall and the wall's upper shoulders, 3 yalm and more over the floor; nobody can climb there (floor here -60)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      272,
+      264,
+      288,
+      292
+     ],
+     "h": [
+      -56,
+      -44
+     ],
+     "why": "vent shafts high in the cave wall and the wall's upper shoulders, 3 yalm and more over the floor; nobody can climb there (floor here -60)"
+    }
+   ]
+  }
+ ]
+}

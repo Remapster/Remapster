@@ -1,0 +1,232 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "9e5a1b81083dfefad85a119159f6cd852d6a5130",
+    "features.geojson": "c9dc5de0f675ed95bdb86e0a049f12423b75a9ba",
+    "frame.json": "4c44257faa03cdfe90b28d0f3e3ad23bef64f81a",
+    "trim.json": "0ed1c692f66a88b4a2f52f22e10720f6720c1fc4",
+    "walkable.geojson": "f66476cb71d35b93b8801cc0dfcdd2ee7617b634"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "coast",
+   "text": "The coast is drawn by eye from the game map, as the data has no shore line. Sea lies west of the west coast, in the south bay, in the bay east of it and off the southeast coast. Where the sea touches the south field, the wall of the field is its shore. The coast lines end at the frame.",
+   "applies_to": {
+    "box": [
+     230,
+     66,
+     1984,
+     1984
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "banks",
+   "text": "The paler lines behind the coast are the inner edges of the narrow banks the game map draws. Nobody reaches the banks: they are land, not water.",
+   "applies_to": {
+    "box": [
+     576,
+     1340,
+     1230,
+     1620
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "towers",
+   "text": "Each Horutoto tower is a round built wall with laid floor, open at its door: northwest (816, 528) to the east, southwest (752, 1360) to the north, east (1216, 1024) to the east. The game map draws a white tower at each: it still needs its landmark, placed so that the door and the floor inside stay clear.",
+   "applies_to": {
+    "box": [
+     1184,
+     1004,
+     1240,
+     1044
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tower-stairs",
+   "text": "The two short dashed lines at each tower are the stairs down to the Horutoto Ruins, which run under the field: from the northwest tower to the west, from the southwest tower to the south, from the east tower to the west. The southwest one stops at the rock at (752, 1381), though the stairs go on under it to y 1391.",
+   "applies_to": {
+    "box": [
+     746,
+     1348,
+     765,
+     1404
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "northwest-stairs-end",
+   "meant": true,
+   "text": "The piece of covered way past the wall is the end of the stairs from the northwest tower. It runs under the cliff, so the wall crosses it on purpose.",
+   "applies_to": {
+    "box": [
+     783,
+     523,
+     808,
+     533
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pit",
+   "meant": true,
+   "text": "The filled shape at (1120, 1216) is a pit in the gap of the cliff. The clearing behind it is reached by nobody, so its lines are paler, and it is drawn only as far as the game map hints at it. Three stone tables stand there, at about (1139, 1205), (1142, 1216) and (1138, 1227): landmarks for the decorator.",
+   "applies_to": {
+    "box": [
+     1108,
+     1178,
+     1170,
+     1254
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gorges",
+   "text": "The ways to East Sarutabaruta (north) at (1388, 523) and to Giddeus at (748, 978) are drawn about 2 to 5 px wider than in the data, because the two wall lines closed them there.",
+   "applies_to": {
+    "box": [
+     1376,
+     512,
+     1402,
+     534
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "plateaus",
+   "text": "The two large closed outlines at (1005, 1135) and (960, 1295) are rock nobody walks on. The game map shows ranges of mountains there. The round one at (1247, 640) is a rock with a mountain on the game map.",
+   "applies_to": {
+    "box": [
+     870,
+     1058,
+     1080,
+     1342
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "outpost",
+   "text": "The small rectangle at (1022, 801) is the outpost's building, which stands where the game map has its red mark.",
+   "applies_to": {
+    "box": [
+     1016,
+     793,
+     1029,
+     810
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hillock",
+   "text": "The faint arch is the north side of Starfall Hillock, which people walk over. It is no wall.",
+   "applies_to": {
+    "box": [
+     1092,
+     688,
+     1212,
+     730
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "9e5a1b81083dfefad85a119159f6cd852d6a5130",
+    "features.geojson": "c9dc5de0f675ed95bdb86e0a049f12423b75a9ba",
+    "frame.json": "4c44257faa03cdfe90b28d0f3e3ad23bef64f81a",
+    "trim.json": "0ed1c692f66a88b4a2f52f22e10720f6720c1fc4",
+    "walkable.geojson": "f66476cb71d35b93b8801cc0dfcdd2ee7617b634"
+   },
+   "outputs": {
+    "drawing.svg": "c885cbb409a974a397b9707d90b31c5855d0618b"
+   }
+  }
+ ]
+}

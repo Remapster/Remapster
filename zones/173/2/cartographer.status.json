@@ -36,44 +36,42 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "4f3adf4deba74ad4e74feb51be8b29fb3ed22945",
+    "features.geojson": "4299e5eb6fb67c39543e6539b99e9a2030d8984a",
+    "frame.json": "4e59935fadc007d87749760cf3ea58e92cc98914",
+    "trim.json": "e8c68839d23c8c40292f4d4ec1ada53f5d5f055a",
+    "walkable.geojson": "1ecaef1f58a4fcf2b30e0287b6b2ad417d6e20c0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
+   "applies_to": {
+    "box": [
+     1066,
+     1048,
+     1112,
+     1132
+    ]
+   },
    "id": "rock-bridge",
-   "applies_to": {
-    "box": [
-     1066,
-     1048,
-     1112,
-     1132
-    ]
-   },
-   "text": "A natural rock bridge crosses the hall here at about 4.8 yalms, from the north gallery to the south one, with the hall floor at -1.5 below it. It is floor-L1. The surveyor's pictures and level table leave it out (one floor, nowhere over itself), but mg view shows it and the game's map draws it.",
+   "text": "A natural rock bridge crosses the hall here at about 4.8 yalms, from the north gallery to the south one, with the hall floor at -1.5 below it. It is floor-L1. The trim bridge shows it, the trim tunnel the floor below.",
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "bridge-missing-in-layer",
-   "applies_to": {
-    "box": [
-     1066,
-     1048,
-     1112,
-     1132
-    ]
-   },
-   "text": "The layer tunnel cuts away the rock bridge between the galleries (floor 4.8 yalms over the hall floor at -1.5, x about 1081 to 1095). It needs a level of its own in the pictures and in the walkable floor.",
-   "for": [
-    "surveyor"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "north-shelf",
    "applies_to": {
     "box": [
      1456,
@@ -82,6 +80,7 @@
      936
     ]
    },
+   "id": "north-shelf",
    "text": "The two north tunnels end on a shelf about 4 yalms over the hall. The line across its front is a drop, as on the game's map. The checks call the shelf an island: it is reached through the tunnels, from another map of the zone.",
    "for": [
     "decorator",
@@ -103,7 +102,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "stream-openings",
    "applies_to": {
     "box": [
      1694,
@@ -112,17 +110,17 @@
      1008
     ]
    },
-   "text": "Two holes in the floor, 5 to 11 yalms deep, with a land bridge between them. Finding F005 reads them as dry pits, to be filled as on map 173/1; the brief calls them a stream. The outlines hold for both. The tunnel mouths north and south are left out.",
+   "id": "stream-openings",
+   "text": "Two dry pits in the floor (wall-5 north, wall-t3089e south), 5 to 11 yalms deep, with a land bridge between them. Each is one closed line with data-pit=\"1\", and compose fills it: no fill, edge, water or red arrow by hand (W-12, E-09). The ticket (#350) asks for data-hole; W-12 names these two pits as its example and ranks before the ticket, and nobody walks at their bottom. The north pit's line is also the cave wall from (1701, 900) to (1730, 900): wall-t626de and wall-13 end on it. The south pit stops short of the south wall, with a narrow strip of rock between. The tunnel mouths north and south are left out.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "pools",
    "applies_to": {
     "box": [
      904,
@@ -131,6 +129,7 @@
      1328
     ]
    },
+   "id": "pools",
    "text": "Seven small pools are cut out of the floor and have a thin water edge: four in the passages and the hall, three along the shell cave's east wall. The game's map does not draw them. Each needs water, or it shows as a hole.",
    "for": [
     "decorator",
@@ -141,7 +140,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "shell",
    "applies_to": {
     "box": [
      1098,
@@ -150,6 +148,7 @@
      1270
     ]
    },
+   "id": "shell",
    "text": "Door _4t2 is the giant shell on the cave floor, not a doorway, so there is no wall or opening at it. It needs a landmark.",
    "for": [
     "decorator",
@@ -160,7 +159,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "altepa-loop",
    "applies_to": {
     "box": [
      172,
@@ -169,6 +167,7 @@
      1172
     ]
    },
+   "id": "altepa-loop",
    "text": "Past the zone line to Eastern Altepa Desert only a short straight stub is drawn, as context, under the arrow. The real tunnel bends west to a closed end at (224, 1160); that is left out on purpose.",
    "for": [
     "decorator",
@@ -179,7 +178,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "side-passages",
    "applies_to": {
     "box": [
      680,
@@ -188,6 +186,7 @@
      1335
     ]
    },
+   "id": "side-passages",
    "text": "The southern passage with the shell cave, and the lengths of the side tunnels up to the cuts, are not on the game's map. They are walkable floor.",
    "for": [
     "decorator",
@@ -227,6 +226,21 @@
    },
    "outputs": {
     "drawing.svg": "7f9a0b62238777335e76c4507565ecd752ea96b4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "4f3adf4deba74ad4e74feb51be8b29fb3ed22945",
+    "features.geojson": "4299e5eb6fb67c39543e6539b99e9a2030d8984a",
+    "frame.json": "4e59935fadc007d87749760cf3ea58e92cc98914",
+    "trim.json": "e8c68839d23c8c40292f4d4ec1ada53f5d5f055a",
+    "walkable.geojson": "1ecaef1f58a4fcf2b30e0287b6b2ad417d6e20c0"
+   },
+   "outputs": {
+    "drawing.svg": "6499286a34ea0b7b78d91cb33a7b7dc5d52836f8"
    }
   }
  ]

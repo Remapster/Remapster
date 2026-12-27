@@ -1,0 +1,61 @@
+{
+ "format": "remapster-findings/2",
+ "map": "54/4",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T12:20Z",
+   "reviewed": {
+    "decor.svg": "0af8095aab297088683685f11de0694748af35ac",
+    "drawing.svg": "028b3092d12bcba45b25a966ec0dcca2c763129e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "23e48cd686666d462a4172727e3475dbe87cb427"
+   },
+   "coverage": {
+    "H-7": "tunnel bend and open west passage follow the data and fade out; clean",
+    "H-8": "north chamber with three rock pillars, gate at 1088,992 and the open passage at 992,1022 agree with the data; clean; the short jambs wall-5 and wall-6 are the gate's sides and meant",
+    "I-8": "both chambers, the short way between them, the two decks and their ramps agree with texture and heights; the three cell doors are open; the drops listed here are crates or lie in the sealed store, so no line is missing; only a tiny round line end at 1130,1056",
+    "G-9": "west passage runs on past the gate and fades out; clean",
+    "H-9": "west chamber with two rock pillars, crossing, gates at 966,1120 and 1088,1120 and the open south passage agree with the data; clean; the short jambs wall-7 and wall-8 are the gate's sides and meant",
+    "I-9": "both decks, their ramps and the three cell doors agree with the data; 3D shows boards nailed across the south ramp only, so its stair lines are right; the drops listed here lie under the decks; two tiny round line ends at 1120,1129 and 1138,1129"
+   },
+   "summary": "The map follows the data closely: tunnels, five chambers, the four decks with their ramps and the four open passages are all there, and every spot can be reached. One tiny blemish at the line ends of two decks; nothing for a role to fix."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "I-9/b2",
+   "box": [
+    1117,
+    1126,
+    1141,
+    1133
+   ],
+   "ids": [
+    "wall-tc0af9",
+    "ledge-16",
+    "wall-t845c8"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Round line ends at the deck corners beside the cell doors",
+   "text": "The ends of wall-tc0af9 at (1120,1129) and ledge-16 at (1138,1129) are round in map.svg and stand about 1 px past the thinner room line floor-11 that meets them, which leaves a small notch. In drawing.svg both are built walls with square ends, as ledge-15 beside them still has. Right is a square end flush with the room line. It shows only when zoomed in. Also in: I-8, wall-t845c8 at (1130,1056), where floor-10 meets it.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

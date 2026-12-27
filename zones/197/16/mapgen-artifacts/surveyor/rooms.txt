@@ -1,0 +1,136 @@
+trim: out/trim.json
+rooms, lowest visible share first (95% or less is FLAG; report only). Shares are of the room's reached floor; "trims" gives each trim's targeted / visible share.
+room | box u0 v0 u1 v1 | floor h | storeys | stacked | visible | trims | top hider | over floor | markers | doors
+
+walkable pieces above level 0 under 20 yalm² (notfloor candidates: carts, crates, canopy tops)
+id | level | h (yalm) | box u0 v0 u1 v1 | area (yalm²) | on mesh | already not floor
+walkable.1.aa12a155 | 1 | [10.56, 16.16] | [225.5, 311.1, 228.8, 313.0] | 19.9 | 0:58 mi_rob_coi1 | 
+walkable.1.d16b9127 | 1 | [1.56, 5.06] | [188.0, 199.2, 194.1, 200.5] | 18.7 | 0:50 mi_rob_st1 | 
+walkable.1.a14b5812 | 1 | [2.56, 8.16] | [151.0, 257.5, 152.9, 260.8] | 18.4 | 0:69 mi_rob_coi1 | 
+walkable.1.e34cc16a | 1 | [2.56, 8.16] | [183.0, 193.5, 184.9, 196.8] | 18.4 | 0:79 mi_rob_coi1 | 
+walkable.1.dd2ac393 | 1 | [2.56, 8.16] | [177.5, 263.1, 180.8, 265.0] | 18.3 | 0:71 mi_rob_coi1 | 
+walkable.1.2b3e46c5 | 1 | [10.56, 16.16] | [219.2, 295.0, 222.5, 296.8] | 18.0 | 0:59 mi_rob_coi1 | 
+walkable.1.83ac3bb5 | 1 | [2.56, 8.16] | [267.2, 183.0, 270.5, 184.8] | 18.0 | 0:68 mi_rob_coi1 | 
+walkable.1.8c2c4734 | 1 | [2.56, 8.16] | [183.2, 235.2, 185.0, 238.5] | 18.0 | 0:70 mi_rob_coi1 | 
+walkable.1.dc2be118 | 1 | [2.56, 8.16] | [187.2, 183.0, 190.5, 184.8] | 18.0 | 0:80 mi_rob_coi1 | 
+walkable.1.c9567bc0 | 1 | [2.66, 3.26] | [204.0, 244.4, 206.4, 247.2] | 16.3 | 0:142 mk_roatua_st1 | 
+walkable.1.d6ab6ce4 | 1 | [7.26, 9.06] | [184.8, 244.0, 186.1, 248.0] | 16.0 | 0:81 mi_robtua_st1 | 
+walkable.1.dc15f230 | 1 | [9.46, 12.76] | [282.8, 297.6, 284.2, 300.3] | 15.3 | 0:97 mk_roatua_br1 | 
+walkable.1.1e5c3ff6 | 1 | [17.46, 20.76] | [249.6, 282.8, 252.3, 284.2] | 15.1 | 0:124 mk_roatua_br1 | 
+walkable.1.2d489384 | 1 | [7.06, 9.36] | [274.3, 258.4, 276.2, 260.2] | 14.5 | 0:127 mk_robtua_coi1 | 
+walkable.1.02637100 | 1 | [7.06, 9.36] | [226.4, 235.8, 228.2, 237.7] | 14.3 | 0:115 mk_robtua_coi1 | 
+walkable.1.60a1edc2 | 1 | [7.06, 9.36] | [258.4, 219.8, 260.2, 221.7] | 14.3 | 0:121 mk_robtua_coi1 | 
+walkable.1.5318bc9e | 1 | [8.86, 11.86] | [204.8, 250.8, 207.4, 253.3] | 13.1 | 0:142 mk_roatua_st1 | 
+walkable.1.e2dd6fff | 1 | [8.86, 11.86] | [282.8, 320.6, 285.3, 323.2] | 12.9 | 0:141 mk_roatua_st1 | 
+walkable.1.2d847c84 | 1 | [21.06, 24.16] | [199.0, 255.4, 201.3, 257.6] | 11.7 | 0:142 mk_roatua_st1 | 
+walkable.1.7980a788 | 1 | [9.36, 11.06] | [216.0, 299.4, 217.7, 302.5] | 11.7 | 0:59 mi_rob_coi1 | 
+walkable.1.c19014b6 | 1 | [2.96, 3.66] | [278.4, 256.8, 280.0, 258.4] | 11.7 | 0:870 _dad_w09b_m | 
+walkable.1.dcc372ca | 1 | [21.06, 24.16] | [287.4, 326.7, 289.6, 329.0] | 11.6 | 0:141 mk_roatua_st1 | 
+walkable.1.bbf2cd2a | 1 | [5.96, 6.66] | [265.2, 279.1, 266.5, 281.6] | 10.6 | 0:879 _dad_w09b_m | 
+walkable.1.39914c98 | 1 | [14.26, 17.56] | [212.5, 264.8, 214.1, 266.4] | 9.9 | 0:147 mi_tua_sco1 | 
+walkable.1.21d6a2c0 | 1 | [2.86, 3.56] | [249.5, 224.6, 251.2, 226.4] | 9.6 | 0:860 _dad_w09b_m | 
+walkable.1.b8af2f27 | 1 | [3.16, 3.86] | [255.2, 230.4, 256.8, 231.6] | 9.6 | 0:861 _dad_w09b_m | 
+walkable.1.1b3b766e | 1 | [4.46, 5.26] | [266.1, 196.7, 267.9, 198.3] | 9.5 | 0:863 _dad_w09b_m | 
+walkable.1.a8fabdbc | 1 | [3.36, 3.96] | [280.8, 228.4, 282.6, 229.6] | 9.3 | 0:913 _dad_w09b_m | 
+walkable.1.73c13e63 | 1 | [3.66, 4.36] | [276.0, 328.8, 277.6, 330.2] | 8.9 | 0:883 _dad_w09b_m | 
+walkable.1.b98447cc | 1 | [12.86, 13.36] | [219.2, 261.9, 220.8, 263.2] | 8.6 | 0:919 _dad_w09b_m | 
+walkable.1.d2693d4b | 1 | [12.76, 14.76] | [275.7, 226.9, 277.6, 228.3] | 8.1 | 0:99 mk_roatua_co1 | 
+walkable.1.0cdf8b9b | 1 | [9.36, 10.66] | [209.6, 199.5, 212.0, 201.0] | 6.5 | 0:94 mi_robtua_coi1 | 
+walkable.1.1bc854ed | 1 | [9.36, 10.66] | [273.6, 199.5, 276.0, 201.0] | 6.5 | 0:102 mi_robtua_coi1 | 
+walkable.1.6515b7d6 | 1 | [17.36, 18.66] | [225.6, 295.0, 228.0, 296.5] | 6.5 | 0:93 mi_robtua_coi1 | 
+walkable.1.ae246175 | 1 | [9.36, 10.66] | [279.5, 188.0, 281.0, 190.4] | 6.5 | 0:92 mi_robtua_coi1 | 
+walkable.1.d34dfd44 | 1 | [2.56, 3.16] | [271.6, 262.4, 273.0, 263.6] | 6.4 | 0:869 _dad_w09b_m | 
+walkable.1.4b1458b7 | 1 | [17.66, 20.06] | [272.7, 182.5, 274.9, 183.5] | 5.7 | 0:92 mi_robtua_coi1 | 
+walkable.1.e0ce9582 | 1 | [25.66, 28.06] | [232.5, 301.1, 233.5, 303.3] | 5.7 | 0:93 mi_robtua_coi1 | 
+walkable.1.eb4dcfb7 | 1 | [3.96, 4.66] | [264.0, 296.8, 265.2, 299.1] | 5.6 | 0:15 mi_tua_co1 | 
+walkable.1.42892250 | 1 | [2.76, 3.36] | [281.5, 330.4, 282.4, 331.9] | 5.5 | 0:884 _dad_w09b_m | 
+walkable.1.3dae8b9f | 1 | [14.66, 15.36] | [220.0, 311.2, 222.5, 312.0] | 4.9 | 0:57 mi_rob_coi1 | 
+walkable.1.7097d8ab | 1 | [17.66, 20.06] | [280.5, 192.7, 281.5, 194.9] | 4.8 | 0:102 mi_robtua_coi1 | 
+walkable.1.8fe1ff82 | 1 | [28.96, 29.66] | [245.8, 284.1, 246.5, 285.9] | 4.8 | 0:124 mk_roatua_br1 | 
+walkable.1.0d5d9b30 | 1 | [17.66, 19.56] | [264.5, 224.7, 265.5, 226.3] | 4.7 | 0:119 mk_robtua_coi2 | 
+walkable.1.26eb6e63 | 1 | [17.66, 19.56] | [232.5, 240.7, 233.5, 242.3] | 4.7 | 0:114 mk_robtua_coi2 | 
+walkable.1.3ed90951 | 1 | [17.66, 19.56] | [253.7, 232.5, 255.3, 233.5] | 4.7 | 0:120 mk_robtua_coi2 | 
+walkable.1.4b3722ac | 1 | [17.66, 19.56] | [269.7, 264.5, 271.3, 265.5] | 4.7 | 0:126 mk_robtua_coi2 | 
+walkable.1.aaadb5ba | 1 | [17.66, 19.56] | [221.7, 248.5, 223.3, 249.5] | 4.7 | 0:116 mk_robtua_coi2 | 
+walkable.1.bc489a4c | 1 | [17.66, 19.56] | [272.7, 246.6, 274.3, 247.5] | 4.7 | 0:125 mk_robtua_coi2 | 
+walkable.1.d309ef99 | 1 | [20.96, 21.66] | [284.1, 293.8, 285.9, 294.5] | 4.7 | 0:97 mk_roatua_br1 | 
+walkable.1.2efd0d54 | 1 | [17.66, 19.56] | [246.6, 221.7, 247.5, 223.3] | 4.6 | 0:123 mk_robtua_coi2 | 
+walkable.1.6c0aef0f | 1 | [17.66, 19.56] | [214.6, 237.7, 215.5, 239.3] | 4.6 | 0:117 mk_robtua_coi2 | 
+walkable.1.cba28192 | 1 | [17.66, 19.56] | [262.6, 253.7, 263.5, 255.3] | 4.6 | 0:98 mk_robtua_coi2 | 
+walkable.1.1c990eee | 1 | [7.96, 8.66] | [274.1, 229.0, 274.8, 231.2] | 4.3 | 0:99 mk_roatua_co1 | 
+walkable.1.84ed045e | 1 | [7.76, 8.46] | [259.8, 281.0, 260.9, 281.8] | 4.1 | 0:878 _dad_w09b_m | 
+walkable.1.0011d5fd | 1 | [14.66, 15.36] | [231.4, 305.5, 232.0, 308.0] | 4.0 | 0:58 mi_rob_coi1 | 
+walkable.1.7f9ac25f | 1 | [6.66, 7.36] | [184.0, 188.0, 184.6, 190.5] | 4.0 | 0:80 mi_rob_coi1 | 
+walkable.1.93e12e42 | 1 | [6.66, 7.36] | [209.5, 184.0, 212.0, 184.6] | 4.0 | 0:104 mi_rob_coi1 | 
+walkable.1.b3d057a3 | 1 | [6.66, 7.36] | [183.4, 257.5, 184.0, 260.0] | 4.0 | 0:71 mi_rob_coi1 | 
+walkable.1.efe3170a | 1 | [6.66, 7.36] | [177.5, 232.0, 180.0, 232.6] | 4.0 | 0:70 mi_rob_coi1 | 
+walkable.1.3ed261c9 | 1 | [6.66, 7.36] | [268.0, 199.4, 270.5, 200.0] | 3.8 | 0:60 mi_rob_coi1 | 
+walkable.1.8038848d | 1 | [6.66, 7.36] | [156.0, 263.4, 158.5, 264.0] | 3.8 | 0:69 mi_rob_coi1 | 
+walkable.1.0de5d3a6 | 1 | [4.66, 5.56] | [275.3, 326.1, 276.3, 327.2] | 3.3 | 0:141 mk_roatua_st1 | 
+walkable.2.9b085886 | 2 | [16.86, 17.56] | [278.0, 236.4, 279.3, 237.4] | 3.8 | 0:99 mk_roatua_co1 | 
+
+Look at each before you mark it (a stair landing or a balcony is floor). An op to paste for `mg extract trim <map> add-op <trim>`, with the why filled in. A piece is only the part of a thing that lies over other floor; the rest may count as level 0, so widen the box to take it all. `names` or `ids` take the floor on the whole mesh, which may be a whole shop and not only its ornament: keep `h` with them.
+walkable.1.aa12a155 {"op": "notfloor", "box": [225.4, 311.0, 228.9, 313.1], "h": [10.36, 16.36], "why": ""}
+walkable.1.d16b9127 {"op": "notfloor", "box": [187.9, 199.1, 194.2, 200.6], "h": [1.36, 5.26], "why": ""}
+walkable.1.a14b5812 {"op": "notfloor", "box": [150.9, 257.4, 153.0, 260.9], "h": [2.36, 8.36], "why": ""}
+walkable.1.e34cc16a {"op": "notfloor", "box": [182.9, 193.4, 185.0, 196.9], "h": [2.36, 8.36], "why": ""}
+walkable.1.dd2ac393 {"op": "notfloor", "box": [177.4, 263.0, 180.9, 265.1], "h": [2.36, 8.36], "why": ""}
+walkable.1.2b3e46c5 {"op": "notfloor", "box": [219.1, 294.9, 222.6, 296.9], "h": [10.36, 16.36], "why": ""}
+walkable.1.83ac3bb5 {"op": "notfloor", "box": [267.1, 182.9, 270.6, 184.9], "h": [2.36, 8.36], "why": ""}
+walkable.1.8c2c4734 {"op": "notfloor", "box": [183.1, 235.1, 185.1, 238.6], "h": [2.36, 8.36], "why": ""}
+walkable.1.dc2be118 {"op": "notfloor", "box": [187.1, 182.9, 190.6, 184.9], "h": [2.36, 8.36], "why": ""}
+walkable.1.c9567bc0 {"op": "notfloor", "box": [203.9, 244.3, 206.5, 247.3], "h": [2.46, 3.46], "why": ""}
+walkable.1.d6ab6ce4 {"op": "notfloor", "box": [184.7, 243.9, 186.2, 248.1], "h": [7.06, 9.26], "why": ""}
+walkable.1.dc15f230 {"op": "notfloor", "box": [282.7, 297.5, 284.4, 300.4], "h": [9.26, 12.96], "why": ""}
+walkable.1.1e5c3ff6 {"op": "notfloor", "box": [249.5, 282.7, 252.4, 284.4], "h": [17.26, 20.96], "why": ""}
+walkable.1.2d489384 {"op": "notfloor", "box": [274.2, 258.3, 276.3, 260.3], "h": [6.86, 9.56], "why": ""}
+walkable.1.02637100 {"op": "notfloor", "box": [226.3, 235.7, 228.3, 237.8], "h": [6.86, 9.56], "why": ""}
+walkable.1.60a1edc2 {"op": "notfloor", "box": [258.3, 219.7, 260.3, 221.8], "h": [6.86, 9.56], "why": ""}
+walkable.1.5318bc9e {"op": "notfloor", "box": [204.7, 250.7, 207.5, 253.4], "h": [8.66, 12.06], "why": ""}
+walkable.1.e2dd6fff {"op": "notfloor", "box": [282.7, 320.5, 285.4, 323.3], "h": [8.66, 12.06], "why": ""}
+walkable.1.2d847c84 {"op": "notfloor", "box": [198.9, 255.3, 201.4, 257.7], "h": [20.86, 24.36], "why": ""}
+walkable.1.7980a788 {"op": "notfloor", "box": [215.9, 299.3, 217.8, 302.6], "h": [9.16, 11.26], "why": ""}
+walkable.1.c19014b6 {"op": "notfloor", "box": [278.3, 256.7, 280.1, 258.5], "h": [2.76, 3.86], "why": ""}
+walkable.1.dcc372ca {"op": "notfloor", "box": [287.3, 326.6, 289.7, 329.1], "h": [20.86, 24.36], "why": ""}
+walkable.1.bbf2cd2a {"op": "notfloor", "box": [265.1, 279.0, 266.6, 281.7], "h": [5.76, 6.86], "why": ""}
+walkable.1.39914c98 {"op": "notfloor", "box": [212.4, 264.7, 214.2, 266.5], "h": [14.06, 17.76], "why": ""}
+walkable.1.21d6a2c0 {"op": "notfloor", "box": [249.4, 224.5, 251.3, 226.5], "h": [2.66, 3.76], "why": ""}
+walkable.1.b8af2f27 {"op": "notfloor", "box": [255.1, 230.3, 256.9, 231.7], "h": [2.96, 4.06], "why": ""}
+walkable.1.1b3b766e {"op": "notfloor", "box": [266.0, 196.6, 268.0, 198.4], "h": [4.26, 5.46], "why": ""}
+walkable.1.a8fabdbc {"op": "notfloor", "box": [280.7, 228.3, 282.7, 229.7], "h": [3.16, 4.16], "why": ""}
+walkable.1.73c13e63 {"op": "notfloor", "box": [275.9, 328.7, 277.7, 330.3], "h": [3.46, 4.56], "why": ""}
+walkable.1.b98447cc {"op": "notfloor", "box": [219.1, 261.8, 220.9, 263.3], "h": [12.66, 13.56], "why": ""}
+walkable.1.d2693d4b {"op": "notfloor", "box": [275.6, 226.8, 277.7, 228.4], "h": [12.56, 14.96], "why": ""}
+walkable.1.0cdf8b9b {"op": "notfloor", "box": [209.5, 199.4, 212.1, 201.1], "h": [9.16, 10.86], "why": ""}
+walkable.1.1bc854ed {"op": "notfloor", "box": [273.5, 199.4, 276.1, 201.1], "h": [9.16, 10.86], "why": ""}
+walkable.1.6515b7d6 {"op": "notfloor", "box": [225.5, 294.9, 228.1, 296.6], "h": [17.16, 18.86], "why": ""}
+walkable.1.ae246175 {"op": "notfloor", "box": [279.4, 187.9, 281.1, 190.5], "h": [9.16, 10.86], "why": ""}
+walkable.1.d34dfd44 {"op": "notfloor", "box": [271.5, 262.3, 273.1, 263.7], "h": [2.36, 3.36], "why": ""}
+walkable.1.4b1458b7 {"op": "notfloor", "box": [272.6, 182.4, 275.0, 183.6], "h": [17.46, 20.26], "why": ""}
+walkable.1.e0ce9582 {"op": "notfloor", "box": [232.4, 301.0, 233.6, 303.4], "h": [25.46, 28.26], "why": ""}
+walkable.1.eb4dcfb7 {"op": "notfloor", "box": [263.9, 296.7, 265.3, 299.2], "h": [3.76, 4.86], "why": ""}
+walkable.1.42892250 {"op": "notfloor", "box": [281.4, 330.3, 282.5, 332.0], "h": [2.56, 3.56], "why": ""}
+walkable.1.3dae8b9f {"op": "notfloor", "box": [219.9, 311.1, 222.6, 312.1], "h": [14.46, 15.56], "why": ""}
+walkable.1.7097d8ab {"op": "notfloor", "box": [280.4, 192.6, 281.6, 195.0], "h": [17.46, 20.26], "why": ""}
+walkable.1.8fe1ff82 {"op": "notfloor", "box": [245.7, 284.0, 246.6, 286.0], "h": [28.76, 29.86], "why": ""}
+walkable.1.0d5d9b30 {"op": "notfloor", "box": [264.4, 224.6, 265.6, 226.4], "h": [17.46, 19.76], "why": ""}
+walkable.1.26eb6e63 {"op": "notfloor", "box": [232.4, 240.6, 233.6, 242.4], "h": [17.46, 19.76], "why": ""}
+walkable.1.3ed90951 {"op": "notfloor", "box": [253.6, 232.4, 255.4, 233.6], "h": [17.46, 19.76], "why": ""}
+walkable.1.4b3722ac {"op": "notfloor", "box": [269.6, 264.4, 271.4, 265.6], "h": [17.46, 19.76], "why": ""}
+walkable.1.aaadb5ba {"op": "notfloor", "box": [221.6, 248.4, 223.4, 249.6], "h": [17.46, 19.76], "why": ""}
+walkable.1.bc489a4c {"op": "notfloor", "box": [272.6, 246.5, 274.4, 247.6], "h": [17.46, 19.76], "why": ""}
+walkable.1.d309ef99 {"op": "notfloor", "box": [284.0, 293.7, 286.0, 294.6], "h": [20.76, 21.86], "why": ""}
+walkable.1.2efd0d54 {"op": "notfloor", "box": [246.5, 221.6, 247.6, 223.4], "h": [17.46, 19.76], "why": ""}
+walkable.1.6c0aef0f {"op": "notfloor", "box": [214.5, 237.6, 215.6, 239.4], "h": [17.46, 19.76], "why": ""}
+walkable.1.cba28192 {"op": "notfloor", "box": [262.5, 253.6, 263.6, 255.4], "h": [17.46, 19.76], "why": ""}
+walkable.1.1c990eee {"op": "notfloor", "box": [274.0, 228.9, 274.9, 231.3], "h": [7.76, 8.86], "why": ""}
+walkable.1.84ed045e {"op": "notfloor", "box": [259.7, 280.9, 261.0, 281.9], "h": [7.56, 8.66], "why": ""}
+walkable.1.0011d5fd {"op": "notfloor", "box": [231.3, 305.4, 232.1, 308.1], "h": [14.46, 15.56], "why": ""}
+walkable.1.7f9ac25f {"op": "notfloor", "box": [183.9, 187.9, 184.7, 190.6], "h": [6.46, 7.56], "why": ""}
+walkable.1.93e12e42 {"op": "notfloor", "box": [209.4, 183.9, 212.1, 184.7], "h": [6.46, 7.56], "why": ""}
+walkable.1.b3d057a3 {"op": "notfloor", "box": [183.3, 257.4, 184.1, 260.1], "h": [6.46, 7.56], "why": ""}
+walkable.1.efe3170a {"op": "notfloor", "box": [177.4, 231.9, 180.1, 232.7], "h": [6.46, 7.56], "why": ""}
+walkable.1.3ed261c9 {"op": "notfloor", "box": [267.9, 199.3, 270.6, 200.1], "h": [6.46, 7.56], "why": ""}
+walkable.1.8038848d {"op": "notfloor", "box": [155.9, 263.3, 158.6, 264.1], "h": [6.46, 7.56], "why": ""}
+walkable.1.0de5d3a6 {"op": "notfloor", "box": [275.2, 326.0, 276.4, 327.3], "h": [4.46, 5.76], "why": ""}
+walkable.2.9b085886 {"op": "notfloor", "box": [277.9, 236.3, 279.4, 237.5], "h": [16.66, 17.76], "why": ""}

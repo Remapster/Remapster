@@ -1,0 +1,143 @@
+{
+ "format": "remapster-findings/2",
+ "map": "138",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T14:00Z",
+   "reviewed": {
+    "138/1": "94ac64e666a9066f81f41f521595381c8f4a785f",
+    "138/2": "63cd17b46ad302acc88563d82aeeff76473b361c",
+    "138/3": "34cb3325b1fa883daa6f3bae16af9af858143ed3",
+    "138/4": "16eeef69fb00f566cb1ba8b6b16635e79dc43751"
+   },
+   "summary": "The four maps fit together: the passage between 1 and 2, the two stairways between 2 and 3, and the holes from 2 to 3 and from 3 to 4 lie at the same places and are open on both sides. Names, exit labels, walls and stairs look like one hand. On map 3 the one-way drops in the rotundas lack their red arrows, and their shadows are missing.",
+   "taken": 1,
+   "sent": {
+    "138/3": 2
+   }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T14:16Z",
+   "reviewed": {
+    "138/1": "94ac64e666a9066f81f41f521595381c8f4a785f",
+    "138/2": "63cd17b46ad302acc88563d82aeeff76473b361c",
+    "138/3": "b426bddebe680b03eaf9d642b5335761eac9a4f3",
+    "138/4": "16eeef69fb00f566cb1ba8b6b16635e79dc43751"
+   },
+   "summary": "Map 138/3 now has its twelve red arrows in the rotundas, and nothing else on it changed, so the passages to maps 138/2 and 138/4 are as they were. The shadows in the rotundas are still missing; that is for compose.",
+   "taken": 2,
+   "end": "no open medium+"
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "138/3",
+   "role": "decorator",
+   "cell": "G-6/c4",
+   "box": [
+    870,
+    806,
+    922,
+    858
+   ],
+   "ids": [
+    "ledge-1",
+    "ledge-2",
+    "ledge-3",
+    "ledge-4",
+    "ledge-5",
+    "ledge-6",
+    "ledge-7",
+    "ledge-8",
+    "ledge-9",
+    "ledge-10",
+    "ledge-11",
+    "ledge-12"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The one-way drops into the four rotundas have no red arrow",
+   "text": "People drop from map 138/2 through its four round holes (floor at 24 yalms) into these rotundas. Twelve corridor mouths, three in each rotunda, stand over the rotunda floor: in the north-west one at about 8, 4 and 0 yalms, over a floor at about -4 (height map, castle trim). Someone can go from a mouth down to the rotunda floor, but not back up, so whether they land on a mouth or on the floor decides which halls they reach. The map shows only a closed outline round each mouth and does not say which way it works. E-09 asks for a red arrow across the edge of a drop that works one way only. Right: the stencil rm-one-way on the inner edge of each mouth (ledge-1 to ledge-12), tail in the corridor, head on the rotunda floor. The rotunda is about 52 px wide: if three arrows do not fit in one, say so and show what does. The holes on map 138/2 stay without an arrow (W-11). Also in: G-7, H-6, H-7, I-6, I-7, G-9, H-9, I-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Each of the twelve mouths has its red arrow across its inner edge, tail in the corridor, head on the rotunda floor, and the three heads in a rotunda keep apart. They are small, 28 % of the stencil's size, but they read at zoom 3, and at full size none would fit. No arrow touches a wall other than the edge it crosses."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "map": "138/3",
+   "role": "compose",
+   "cell": "G-6/c4",
+   "box": [
+    870,
+    806,
+    922,
+    858
+   ],
+   "ids": [
+    "ledge-1",
+    "ledge-2",
+    "ledge-3",
+    "ledge-4",
+    "ledge-5",
+    "ledge-6",
+    "ledge-7",
+    "ledge-8",
+    "ledge-9",
+    "ledge-10",
+    "ledge-11",
+    "ledge-12"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "No shadow at the foot of the drops in the four rotundas",
+   "text": "The mouths of the corridors stand about 4 to 12 yalms over the rotunda floor, and the floor under them has the same even tone as the mouths (#e4d7b9 on both sides of ledge-1). The drops of 4 yalms in the great hall of this map, and the ledges of maps 138/1, 138/2 and 138/4, have their soft shadow. H-06 asks for one at every drop. The image in the mask rm-drops of map.svg covers only the great hall (x and y about 876 to 1108 px), so the rotundas get none. Right: the shadow on the rotunda floor along ledge-1 to ledge-12. Also in: G-7, H-6, H-7, I-6, I-7, G-9, H-9, I-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "Still so: the rotunda floor along ledge-1 to ledge-12 has the same even tone as the mouths, with no shadow, while the great hall has one. The arrows did not change that, and compose has not answered."
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "138/1",
+  "138/2",
+  "138/3",
+  "138/4"
+ ]
+}

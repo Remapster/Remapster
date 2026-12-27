@@ -1,0 +1,93 @@
+finish: NOT OK, 1 of 4 checks to look at
+  lint: OK: nothing found
+  reach: OK: all 1 exits reachable, floor at all 8 ways to other maps, no island, no wall cuts a data floor piece, no way closed by the ink of a wall
+  doors: OK: all 31 doors open
+  drops: NOT OK, 25 beside walked floor with no drawn line, the tallest 3.7 yalm (4 more with a line just off, 0 elsewhere)
+
+== lint ==
+out/drawing.svg: nothing found
+
+== reach ==
+reach: OK: all 1 exits reachable, floor at all 8 ways to other maps, no island, no wall cuts a data floor piece, no way closed by the ink of a wall
+out/drawing.svg: reach from the exits (openings under 1.6 px count as shut)
+  way to 162/2: drawn  at 974,1028 H-8/a3
+  way to 162/2: drawn  at 974,1084 H-8/a4
+  way to 162/2: drawn  at 1008,1280 H-10/b3
+  way to 162/2: drawn  at 1008,832 H-7/b1
+  way to 162/2: drawn  at 1009,1084 H-8/b4
+  way to 162/2: drawn  at 1013,1031 H-8/b3
+  way to 162/2: drawn  at 1054,1088 H-9/c1
+  way to 162/2: drawn  at 1054,1024 H-8/c3
+  exit z4i0 to zone 161: reachable  at 1191.9,1056 I-8/d4
+  ink: judged by ../preview/map.svg
+  1 exits, 0 not reachable; 0 islands; 0 walls cut a data floor piece (the rooms' floors only: the street's is not in this folder)
+
+== doors ==
+doors: OK: all 31 doors open
+door _4ig at 976,834 H-7/a1: open, opening 10.0 of 9.6 px; wall-t3aec9 (walls, across), wall-td58f2 (walls, across), wall-t62365 (walls, along), wall-te46e0 (walls, along)
+door _4if at 994,848 H-7/b1: open, opening 12.8 of 9.6 px; wall-t62365 (walls, across), wall-te46e0 (walls, across)
+door _4ie at 1058,848 H-7/d1: open, opening 12.8 of 9.6 px; wall-tf79db (walls, across)
+door _4id at 944,862 G-7/d1: open, opening 12.8 of 9.6 px; wall-te46e0 (walls, across)
+door _4ic at 1008,866 H-7/b2: open, opening 12.8 of 9.6 px; wall-te46e0 (walls, across), wall-tf79db (walls, across)
+door _4ib at 1026,880 H-7/c2: open, opening 12.8 of 9.6 px; wall-te46e0 (walls, across), wall-tf79db (walls, across)
+door _4ia at 1058,880 H-7/d2: open, opening 12.8 of 9.6 px; wall-te46e0 (walls, across), wall-tf79db (walls, across)
+door _4i9 at 912,898 G-7/c3: open, opening 12.9 of 9.7 px; wall-te46e0 (walls, across)
+door _4i6 at 1072,898 H-7/d3: open, opening 12.9 of 9.7 px; wall-te46e0 (walls, across), wall-tf79db (walls, across)
+door _4i8 at 976,898.4 H-7/a3: open, opening 12.8 of 9.6 px; wall-te46e0 (walls, across)
+door _4i7 at 962,912 H-7/a3: open, opening 12.9 of 9.7 px; wall-te46e0 (walls, across), wall-t8ad8d (walls, across)
+door _4i5 at 1058,912 H-7/d3: open, opening 12.8 of 9.6 px; wall-te46e0 (walls, across)
+door _4i4 at 1008,930 H-7/b4: open, opening 12.8 of 9.6 px; wall-te46e0 (walls, across)
+door _4i3 at 1026,944 H-7/c4: open, opening 12.8 of 9.6 px; wall-te46e0 (walls, across), wall-t3baad (walls, across)
+door _4i2 at 944,958 G-7/d4: open, opening 10.0 of 9.7 px; wall-te46e0 (walls, along), wall-t8ad8d (walls, along), wall-t8db2f (walls, across), wall-t44700 (walls, across)
+door _4i1 at 992,958 H-7/b4: open, opening 10.0 of 9.7 px; wall-t8ad8d (walls, along), wall-t8db2f (walls, across), wall-t3baad (walls, along), wall-taf2ce (walls, across)
+door _4i0 at 1040,958 H-7/c4: open, opening 10.0 of 9.7 px; wall-tf79db (walls, along), wall-t3baad (walls, along), wall-taf2ce (walls, across), wall-t46873 (walls, across)
+door _mi2 at 944,1154 G-9/d3: open, opening 10.0 of 9.7 px; wall-t44700 (walls, across), wall-t3555e (walls, across), wall-tf3d0f (walls, along), wall-t31f6b (walls, along)
+door _mi1 at 992,1154 H-9/b3: open, opening 10.0 of 9.7 px; wall-t3555e (walls, across), wall-tf3d0f (walls, along), wall-t31f6b (walls, along), wall-tebb37 (walls, across)
+door _mi0 at 1040,1154 H-9/c3: open, opening 10.0 of 9.7 px; wall-t44d69 (walls, across), wall-tebb37 (walls, across), wall-tfdc2d (walls, along), wall-t90142 (walls, along)
+door _mi3 at 962,1168 H-9/a3: open, opening 12.9 of 9.7 px; wall-tf3d0f (walls, across), wall-t31f6b (walls, across)
+door _mi4 at 1072,1182 H-9/d3: open, opening 12.8 of 9.6 px; wall-t90142 (walls, across)
+door _mi5 at 994,1200 H-9/b4: open, opening 12.8 of 9.6 px; wall-t31f6b (walls, across)
+door _mi6 at 912,1214 G-9/c4: open, opening 12.9 of 9.7 px; wall-t31f6b (walls, across)
+door _mi7 at 1040,1214 H-9/c4: open, opening 12.9 of 9.7 px; wall-tfdc2d (walls, across), wall-t90142 (walls, across)
+door _mi9 at 994,1232 H-10/b1: open, opening 12.8 of 9.6 px; wall-tfdc2d (walls, across)
+door _mi8 at 1026,1232 H-10/c1: open, opening 12.9 of 9.7 px; wall-tfdc2d (walls, across), wall-t90142 (walls, across)
+door _mia at 930,1264 G-10/d2: open, opening 12.8 of 9.6 px; wall-t31f6b (walls, across)
+door _mib at 994,1264 H-10/b2: open, opening 12.8 of 9.6 px; wall-tfdc2d (walls, across), wall-t5cd2a (walls, across)
+door _mic at 1058,1264 H-10/d2: open, opening 12.8 of 9.6 px; wall-t90142 (walls, across)
+door _mid at 976,1278 H-10/a2: open, opening 10.0 of 9.6 px; wall-tfdc2d (walls, along), wall-t5cd2a (walls, along), wall-td128e (walls, across), wall-t4b2b5 (walls, across)
+out/drawing.svg: 31 doors: 31 open
+
+== drops ==
+layers keep, gallery, box 0 0 2048 2048: 29 drops over 1 yalm, 1 yalm or longer, with no drawn line within 2 yalm in out/drawing.svg; beside walked floor 29, 4 of them with a line just off, the tallest other 3.7 yalm
+beside walked floor, tallest first:
+    3.7 yalm down (3.4 to -0.2), 3.3 long  (917, 937) -> (916, 942)  keep
+    3.7 yalm down (3.4 to -0.1), 3.2 long  (981, 1167) -> (979, 1171)  keep
+    3.7 yalm down (3.4 to -0.2), 3.2 long  (1007, 1166) -> (1009, 1170)  keep
+    3.7 yalm down (3.4 to -0.2), 3.0 long  (1006, 1266) -> (1008, 1262)  keep
+    3.7 yalm down (3.4 to -0.2), 2.8 long  (912, 1230) -> (912, 1234)  keep
+    3.7 yalm down (3.4 to -0.2), 2.8 long  (946, 1264) -> (942, 1264)  keep
+    3.5 yalm down (3.4 to -0.2), 3.0 long  (918, 915) -> (915, 919)  keep
+    2.1 yalm down (1.6 to -0.5), 1.6 long  (1067, 951) -> (1066, 953)  keep
+    2.1 yalm down (2.1 to 0.0), 1.4 long  (1010, 1054) -> (1008, 1055)  keep
+    2.1 yalm down (2.1 to 0.0), 1.4 long  (976, 1057) -> (974, 1058)  keep
+    2.1 yalm down (2.1 to 0.0), 1.0 long  (974, 1054) -> (975, 1055)  keep
+    1.8 yalm down (13.2 to 11.4), 1.9 long  (1003, 811) -> (1003, 813)  keep
+    1.6 yalm down (1.3 to -0.2), 4.1 long  (976, 1197) -> (976, 1203)  keep
+    1.6 yalm down (1.6 to 0.0), 3.3 long  (974, 1030) -> (975, 1034)  keep  traced here, not drawn: wall-t47961
+    1.6 yalm down (1.6 to 0.0), 3.3 long  (1009, 1030) -> (1011, 1034)  keep
+    1.6 yalm down (1.6 to 0.0), 3.2 long  (975, 1078) -> (974, 1082)  keep  traced here, not drawn: wall-t046aa
+    1.6 yalm down (1.6 to 0.0), 3.2 long  (1011, 1078) -> (1009, 1082)  keep
+    1.0 yalm down (1.1 to 0.0), 3.8 long  (975, 1053) -> (976, 1059)  keep  traced here, not drawn: wall-t289b6
+    1.0 yalm down (1.1 to 0.0), 3.8 long  (1008, 1053) -> (1008, 1059)  keep  traced here, not drawn: wall-t9ae15
+    1.0 yalm down (0.6 to -0.5), 1.6 long  (972, 1256) -> (974, 1256)  keep
+    1.0 yalm down (1.1 to 0.0), 1.2 long  (977, 1031) -> (977, 1033)  keep  traced here, not drawn: wall-t47961
+    1.0 yalm down (1.1 to 0.0), 1.2 long  (1007, 1031) -> (1007, 1033)  keep  traced here, not drawn: wall-t52b5d
+    1.0 yalm down (1.1 to 0.0), 1.2 long  (977, 1079) -> (977, 1081)  keep  traced here, not drawn: wall-t046aa
+    1.0 yalm down (1.1 to 0.0), 1.2 long  (1007, 1079) -> (1007, 1081)  keep  traced here, not drawn: wall-t7791b
+    1.0 yalm down (0.6 to -0.5), 1.2 long  (978, 1256) -> (979, 1256)  keep
+beside walked floor, but a drawn line runs just off it (often the same bank, drawn at its other edge), tallest first:
+    8.0 yalm down (16.0 to 8.0), 5.6 long  (1053, 1052) -> (1053, 1060)  gallery  a drawn line 2.9 yalm off
+    7.2 yalm down (16.2 to 9.0), 3.8 long  (1056, 1053) -> (1056, 1059)  gallery  traced here, not drawn: wall-t685b3  a drawn line 2.8 yalm off
+    2.3 yalm down (15.9 to 13.6), 6.2 long  (1003, 1280) -> (1013, 1280)  keep  a drawn line 2 yalm off
+    2.3 yalm down (15.9 to 13.6), 5.6 long  (1003, 832) -> (1012, 832)  keep  a drawn line 2 yalm off
+  82.1 yalm in all

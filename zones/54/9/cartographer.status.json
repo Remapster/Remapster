@@ -1,0 +1,157 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "43783f42adab95b0f86d52e24220e0ef28162697",
+    "features.geojson": "a85c0afe4a752c20ac70cc540381b8cba49eec0e",
+    "frame.json": "d67fd4ab278e1984ddf441f48bcc0eaf6e87355b",
+    "trim.json": "6266dca099e71890d5a98e479feb70e2ac9d7d8f",
+    "walkable.geojson": "fb6e653317fc845ec744501e17751f6eed7e4826"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lofts",
+   "text": "Two wooden lofts, decks at 11.3 yalm over a cavern floor at 7.3, each with a plank ramp up from the middle of the cavern. The game map draws neither; they are drawn on purpose (M-01, W-05). The gap in each outline at y 1024 to 1032 is the ramp: a slope without steps, so no stairs there.",
+   "applies_to": {
+    "box": [
+     997,
+     1004,
+     1051,
+     1034
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "storerooms",
+   "text": "Under each loft lies a storeroom, floor 8.2 yalm, the lower storey of room 580. In the 3D views its outer sides are closed with boards and no doorway shows. Its outline runs under the edges of the loft, so no line of its own is drawn: a second one would only thicken the loft's.",
+   "applies_to": {
+    "box": [
+     997,
+     1004,
+     1051,
+     1034
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cavern-is-street",
+   "text": "The cavern behind door _1ii (room 580) is floor with walls and no room outline, because the game map draws it open to the tunnel (R-01). The tunnel narrows at y 1056 to the door's true width, 8 px (R-06).",
+   "applies_to": {
+    "box": [
+     997,
+     997,
+     1051,
+     1062
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-passage",
+   "text": "The way west through gate _1i2 to map 54/3 is open here; the game map closes it as a bulge. Outside the gate is open shore, so its sides are set to solid, not dashed (data-covered no).",
+   "applies_to": {
+    "box": [
+     888,
+     1012,
+     942,
+     1036
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pillars",
+   "text": "Six closed outlines are rock pillars people walk round, no holes or pits. The game map leaves them out.",
+   "applies_to": {
+    "box": [
+     944,
+     1003,
+     1046,
+     1104
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-z1i7",
+   "text": "No floor of this map lies at exit z1i7 (896, 1314), so nothing is drawn there. The surveyor thinks it belongs to another tunnel of the zone, and I agree: no label for it here.",
+   "applies_to": {
+    "box": [
+     888,
+     1304,
+     904,
+     1324
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "43783f42adab95b0f86d52e24220e0ef28162697",
+    "features.geojson": "a85c0afe4a752c20ac70cc540381b8cba49eec0e",
+    "frame.json": "d67fd4ab278e1984ddf441f48bcc0eaf6e87355b",
+    "trim.json": "6266dca099e71890d5a98e479feb70e2ac9d7d8f",
+    "walkable.geojson": "fb6e653317fc845ec744501e17751f6eed7e4826"
+   },
+   "outputs": {
+    "drawing.svg": "7a194dd27b946f2bfd1a834d221d363261b716cb"
+   }
+  }
+ ]
+}

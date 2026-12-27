@@ -1,0 +1,149 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "review",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "88082b84f492c4dca4748bfbb3da9b7b100e0150",
+    "edges.geojson": "3e8b6c7429d4fb7795988d0c0e3b10f28a33e84c",
+    "features.geojson": "8adec92a84e7aeb3858fc7d2b379855867b1a289",
+    "frame.json": "ef6e4c3cce8d4ff09abcd8ab92323c76439d4fe4",
+    "trim.json": "047161e0c6ea6c133151516c41f786b9465d54dd",
+    "walkable.geojson": "e93d7c33d88b53da8be7d4a8a7ce385501e24577"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "3d7f9679fe67bafa340ba5e35de3c674d88fa33b",
+    "edges.geojson": "3e8b6c7429d4fb7795988d0c0e3b10f28a33e84c",
+    "features.geojson": "8adec92a84e7aeb3858fc7d2b379855867b1a289",
+    "frame.json": "ef6e4c3cce8d4ff09abcd8ab92323c76439d4fe4",
+    "trim.json": "047161e0c6ea6c133151516c41f786b9465d54dd",
+    "walkable.geojson": "e93d7c33d88b53da8be7d4a8a7ce385501e24577"
+   }
+  }
+ ],
+ "handoff": [
+  {
+   "id": "channel-west-dry",
+   "text": "No water drawn on purpose, though the brief's water table lists this channel: the 3D view shows a bare stone bottom and the game map no water. It is a pit now, filled by compose (F001).",
+   "applies_to": {
+    "box": [
+     876,
+     864,
+     928,
+     928
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "channel-east-dry",
+   "text": "As channel-west-dry.",
+   "applies_to": {
+    "box": [
+     1120,
+     1120,
+     1172,
+     1184
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints only its title, and the brief lists no exits and no named places.",
+   "applies_to": {
+    "box": [
+     432,
+     752,
+     1616,
+     1296
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "slab-west-drawn",
+   "text": "The stone block with its lid is not on the game map; it comes from the data and shows what people walk round. Its two lamps are left out as too small.",
+   "applies_to": {
+    "box": [
+     588,
+     1012,
+     604,
+     1036
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "slab-east-drawn",
+   "text": "As slab-west-drawn; its lid is longer than the west one in the game too.",
+   "applies_to": {
+    "box": [
+     1445,
+     1012,
+     1461,
+     1036
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "88082b84f492c4dca4748bfbb3da9b7b100e0150",
+    "edges.geojson": "3e8b6c7429d4fb7795988d0c0e3b10f28a33e84c",
+    "features.geojson": "8adec92a84e7aeb3858fc7d2b379855867b1a289",
+    "frame.json": "ef6e4c3cce8d4ff09abcd8ab92323c76439d4fe4",
+    "trim.json": "047161e0c6ea6c133151516c41f786b9465d54dd",
+    "walkable.geojson": "e93d7c33d88b53da8be7d4a8a7ce385501e24577"
+   },
+   "outputs": {
+    "decor.svg": "f046f30659a09fd18b3b86a07c18a28229cb1ab0",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

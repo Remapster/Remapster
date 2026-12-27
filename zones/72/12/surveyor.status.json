@@ -1,0 +1,180 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (halls 0.998; all floor 0.995); marked not floor, in none of these shares: 390.8 m.u.² of reached floor: halls.ops[0] 217.1 (tops of the sea rocks outside the hall windows, which nobody can reach); halls.ops[2] 85.8 (north-west hall: cornices, capitals and arch tops high on the walls; the floor lies at -4.5 to 4.4); halls.ops[3] 87.9 (south-east hall: cornices, capitals and arch tops high on the walls; the floor lies at -4.5 to 4.4); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "10099ebcf105dc9afeb17316c4339f7c47611e86",
+    "frame.json": "cb5607928361c19dc9abe558c4afd70fd4a428d9",
+    "walkable.geojson": "7234f86e5190ccbecc51ccd27c99cb00eecd2409"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-upper-level",
+   "text": "Nothing of levels 1 and 2 is floor. P7, P8 and all the smaller pieces in the brief are cornices, capitals and arch tops high on the walls. They cross no floor as bridges: draw no floor-L1 and no dashed walls for them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sunken-floor-nw",
+   "text": "The window side of the north-west hall lies at -4.5, the rest of the hall at 0. The edge between them is a real drop of 4.5 yalms with a built wall as its face: straight at v 223, with a round balcony coming forward in the middle to about v 230. I saw no stairs or ramp down. The game map leaves this edge out.",
+   "applies_to": {
+    "box": [
+     211,
+     222,
+     237,
+     238
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sunken-floor-se",
+   "text": "The south-east hall is the same hall turned: its window side, west of u 289, lies at -4.5, with the same drop and round balcony.",
+   "applies_to": {
+    "box": [
+     274,
+     275,
+     289,
+     301
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "outer-terrace-nw",
+   "text": "The curved strip outside the arches is a terrace at -4 with a parapet. The data does not count it as reached, and the game map ends the hall at the arches. It stays in the picture and brings two long curved wall lines, the parapet's. The hall's own edge is the row of arches, at about v 238 in the middle; it has only short lines at the pillars in the preview.",
+   "applies_to": {
+    "box": [
+     201,
+     229,
+     247,
+     245
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "outer-terrace-se",
+   "text": "As outer-terrace-nw; here the row of arches is at about u 274 in the middle.",
+   "applies_to": {
+    "box": [
+     267,
+     265,
+     283,
+     311
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pools",
+   "text": "Each hall has two low square platforms with a round blue-green top and four posts: at (234.5, 218.5) and (224, 225.5) in the north-west, at (293.5, 277) and (286, 288) in the south-east. Their tops, 0.5 to 1 yalm high, are walkable in the data. The game map draws neither. The small round lines on the lower floor, two in each hall, are large pillars.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-bends",
+   "text": "The zone lines to Caedarva Mire stand at the doorways at (216, 176) and (336, 280). The last bend beyond each, up to (208, 168) and (344, 272), is the way past the exit. The game map draws the way only a little past the line.",
+   "applies_to": {
+    "box": [
+     204,
+     167,
+     216,
+     180
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "narrow-doorways",
+   "text": "The corridors narrow to about 3 map units at the doorways at (216, 176), (224, 184), (224, 200), (336, 280), (328, 288) and (312, 288). The way goes on through each; the gaps in the wall lines there are the door frames. Between (224, 188) and (224, 195), and between (316, 288) and (323, 288), stairs lead from the corridor at 4 down to 0.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "not-a-back-room",
+   "text": "The brief warns of floor behind door _203. That is the whole south-east hall, reached by its corridor and drawn by the game map: floor with walls, no room. The same goes for the north-west hall and door _204.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed",
+   "text": "Removed: ceilings, arches, door heads, the upper parts of walls and pillars, and the seven sea rocks outside the windows. The game map draws none of these. The three rock tops the cover lists as floor no picture shows are marked as not floor: they are separate from the halls and stand outside the windows.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "10099ebcf105dc9afeb17316c4339f7c47611e86",
+    "frame.json": "cb5607928361c19dc9abe558c4afd70fd4a428d9",
+    "walkable.geojson": "7234f86e5190ccbecc51ccd27c99cb00eecd2409"
+   },
+   "outputs": {
+    "trim.json": "798d47503c0fd66c064fec814f9385a1dda7e1f4"
+   }
+  }
+ ]
+}

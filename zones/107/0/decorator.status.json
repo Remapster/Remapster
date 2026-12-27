@@ -1,0 +1,154 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "a426f65f74c7d67e3304245d426fc421fbf70540",
+    "edges.geojson": "a98477bee9b018d507ccdae085e8752d9ae49051",
+    "features.geojson": "c4bb8917be3eeccd59743d55307373b6eac4b24d",
+    "frame.json": "23a6ed0a9678643966d642490967749749236a13",
+    "trim.json": "30019ca8b44b76df644e29dfe1ed7f4407a345ee",
+    "walkable.geojson": "1e8c9b4d41c280e4e82aaa0ba4b6d35279192fa1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "3a05be1128d354b74a56f9901931b30f52418397",
+    "edges.geojson": "a98477bee9b018d507ccdae085e8752d9ae49051",
+    "features.geojson": "c4bb8917be3eeccd59743d55307373b6eac4b24d",
+    "frame.json": "23a6ed0a9678643966d642490967749749236a13",
+    "trim.json": "30019ca8b44b76df644e29dfe1ed7f4407a345ee",
+    "walkable.geojson": "1e8c9b4d41c280e4e82aaa0ba4b6d35279192fa1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lighthouse-tower",
+   "text": "Morhen Lighthouse is drawn upright, as the game map draws it, with its foot on the closed part of the chamber. It lies over the middle of the chamber's north-east wall, a piece of its south wall and most of wall-11 on purpose; the arch and the east wall stay in sight.",
+   "applies_to": {
+    "box": [
+     1582,
+     1236,
+     1622,
+     1290
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "fumaroles-dry",
+   "text": "No water in the pits of The Fumaroles, though the brief flags some: the texture and the game map show dark holes only.",
+   "applies_to": {
+    "box": [
+     574,
+     960,
+     740,
+     1160
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "vomp-hill-name",
+   "text": "The game map prints Vomp Hill across the hill. The ledges the game map leaves out would run through it there, so it stands beside the hill, in the door type.",
+   "applies_to": {
+    "box": [
+     1260,
+     960,
+     1385,
+     1000
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bastok-header",
+   "text": "The game map's heading The Republic of Bastok with its emblem is left out: P-01 lists the nation header as not built yet.",
+   "applies_to": {
+    "box": [
+     1170,
+     400,
+     1540,
+     820
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "a426f65f74c7d67e3304245d426fc421fbf70540",
+    "edges.geojson": "a98477bee9b018d507ccdae085e8752d9ae49051",
+    "features.geojson": "c4bb8917be3eeccd59743d55307373b6eac4b24d",
+    "frame.json": "23a6ed0a9678643966d642490967749749236a13",
+    "trim.json": "30019ca8b44b76df644e29dfe1ed7f4407a345ee",
+    "walkable.geojson": "1e8c9b4d41c280e4e82aaa0ba4b6d35279192fa1"
+   },
+   "outputs": {
+    "decor.svg": "965a3747f32dc26ce75fcf9ee5b0b89f6004983d",
+    "labels.json": "1a403db9e6921ff30579d43b2cfeef44d4c36bd7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "3a05be1128d354b74a56f9901931b30f52418397",
+    "edges.geojson": "a98477bee9b018d507ccdae085e8752d9ae49051",
+    "features.geojson": "c4bb8917be3eeccd59743d55307373b6eac4b24d",
+    "frame.json": "23a6ed0a9678643966d642490967749749236a13",
+    "trim.json": "30019ca8b44b76df644e29dfe1ed7f4407a345ee",
+    "walkable.geojson": "1e8c9b4d41c280e4e82aaa0ba4b6d35279192fa1"
+   },
+   "outputs": {
+    "decor.svg": "822932f8bf25e074de8fdf232918a801ed2b3430",
+    "labels.json": "1a403db9e6921ff30579d43b2cfeef44d4c36bd7"
+   }
+  }
+ ]
+}

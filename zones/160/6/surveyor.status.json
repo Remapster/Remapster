@@ -1,0 +1,158 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (cave 0.996; all floor 0.996); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "d735801510d9503400319dd0136fedd315a445ed",
+    "frame.json": "32fb54387845f96be423d2c63c2ed9c8d0d5c201",
+    "walkable.geojson": "96b07b71095cf3121383e38e28183ec41f3fa678"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stream-bed",
+   "applies_to": {
+    "box": [
+     241,
+     203,
+     308,
+     272
+    ]
+   },
+   "text": "The dark ground in the north-east of the cave and along the whole east tunnel lies at about -36.5 yalm, 1 to 3 yalm under the ledges beside it. brief.md lists it as water, and the walkable floor leaves it out. The model shows only a dark pebbled bed with no water surface, `extract water` finds no water, and the game map draws plain ground. The zone line to Cloister of Tides (288, 240) lies in the middle of it, so it cannot be left as a gap: the ledges alone do not show the way. Whether to paint it as water or as low floor is open; the surveyor could not settle it from the data.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "dark-pools",
+   "applies_to": {
+    "box": [
+     232,
+     246,
+     266,
+     280
+    ]
+   },
+   "text": "Six small dark hollows in the cave floor, with the same pebbled bed as the stream. They are the small waters of brief.md and holes in the walkable floor. Treat them the same way as the stream bed. They are not pillars.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-exit",
+   "applies_to": {
+    "box": [
+     284,
+     203,
+     310,
+     246
+    ]
+   },
+   "text": "The exit to Cloister of Tides is at (288, 240), inside the tunnel. The model goes on behind it, round the bend and north to a straight cut at x 288, y 203 to 213, where nothing follows in the zone. The game map draws the tunnel only to about (309, 228) and leaves it open there. That is the way past the exit, not a further part of the map. The straight cut is no wall.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-passage",
+   "applies_to": {
+    "box": [
+     203,
+     312,
+     214,
+     320
+    ]
+   },
+   "text": "The straight edge at y 320 is the passage to map 160/2, not a wall: the tunnel goes on south there.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "niches",
+   "applies_to": {
+    "box": [
+     243,
+     235,
+     278,
+     269
+    ]
+   },
+   "text": "Two short rounded stubs in the cave wall, at (246, 237) and (275, 266), about 4 units wide. They end blind and hold no walkable floor. The game map shows small notches in the wall there. They are neither exits nor passages.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "nothing-lost",
+   "text": "The trim removes only the cave ceiling and the upper part of the walls. No shape the game map draws is removed. The 0.4% of floor still hidden is thin strips at the foot of leaning tunnel walls.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-line-gaps",
+   "applies_to": {
+    "box": [
+     216,
+     241,
+     302,
+     302
+    ]
+   },
+   "text": "The wall lines you start from have two gaps where the rock wall goes on: the north side of the south tunnel, about (218, 301) to (238, 297), and the south side of the east tunnel, about (278, 244) to (302, 245). The texture shows both walls, and the game map draws both. In the east tunnel many lines are double: the outer one is the rock wall, the inner one the edge of the ledge over the stream bed.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "d735801510d9503400319dd0136fedd315a445ed",
+    "frame.json": "32fb54387845f96be423d2c63c2ed9c8d0d5c201",
+    "walkable.geojson": "96b07b71095cf3121383e38e28183ec41f3fa678"
+   },
+   "outputs": {
+    "trim.json": "406539ffd157d1a106e5b1e903090a56fea98290"
+   }
+  }
+ ]
+}

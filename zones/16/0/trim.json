@@ -1,0 +1,37 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "memory",
+   "why": "the one storey of the map: five separate islands of floor, all at about the same height",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the decorative tiles hanging 20 and 40 yalms over the floor, and tall growths"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_udr_*",
+      "_lk*"
+     ],
+     "why": "scenery tiles with their glowing pools, 20 and 40 yalms under the floor (and the same growths overhead): nobody reaches them and the game map does not draw them"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "_ut_toot*"
+     ],
+     "why": "the Spire of Holla: the game map draws it, and no floor people walk on lies under it"
+    }
+   ]
+  }
+ ]
+}

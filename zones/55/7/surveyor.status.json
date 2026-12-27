@@ -1,0 +1,180 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (shore 0.981; all floor 0.981); marked not floor, in none of these shares: 424.7 m.u.² of reached floor: shore.ops[4] 52.8 (south-west pair, lower rock: its top, which nobody reaches, and the ground buried in it); shore.ops[5] 32.1 (south-west pair, upper rock: its top, which nobody reaches, and the ground buried in it); shore.ops[6] 69 (north pair, west rock: its top, which nobody reaches, and the ground buried in it); shore.ops[7] 24.4 (north pair, east rock: its top, which nobody reaches, and the ground buried in it); shore.ops[8] 28.4 (north-east pair, west rock: its top, which nobody reaches, and the ground buried in it); shore.ops[9] 48.4 (north-east pair, east rock: its top, which nobody reaches, and the ground buried in it); shore.ops[10] 70.5 (middle pair, north rock: its top, which nobody reaches, and the ground buried in it); shore.ops[11] 20 (middle pair, south rock: its top, which nobody reaches, and the ground buried in it); shore.ops[12] 21.1 (single rock in I-8: its top, which nobody reaches, and the ground buried in it); shore.ops[13] 13.5 (single rock in I-7: its top, which nobody reaches, and the ground buried in it); shore.ops[14] 19.1 (single rock in F-9: its top, which nobody reaches, and the ground buried in it); shore.ops[15] 13 (single rock in J-7: its top, which nobody reaches, and the ground buried in it); shore.ops[16] 12.6 (rock pillar in G-9: its top, which nobody reaches, and the ground buried in it); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "65250a3d1e2c9f8c234512bb583501d3d86fd6ed",
+    "frame.json": "d8bddcf36e8754f6c1df00ec5b04065446278779",
+    "walkable.geojson": "462cd2e7ee59304cc03a58f1b77fc6102538781c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rocks-stand",
+   "text": "The great rocks on the beach stand in the shore trim. The game map draws most of them as closed rings with the land's colour inside. The ground runs on under them in the data, and their tops count as floor there; both are marked notfloor, since nobody walks there. Four pairs: about (201,298) and (208,290); (245,225) and (254,225); (311,202) and (320,207); (240,277) and (241,287). Five single ones: (291,248), (275,223), (204,277), (311,238), (221,273).",
+   "applies_to": {
+    "box": [
+     196,
+     195,
+     326,
+     303
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-lines-square",
+   "text": "Wall lines at the rocks are partly straight or square: they follow the edges of the notfloor boxes, not the rock. Seen at (308-314,200-204), (288-294,245-251), (201-206,274-280) and at the four pairs. Draw each rock's uneven foot from the texture and the heights.",
+   "applies_to": {
+    "box": [
+     196,
+     195,
+     326,
+     303
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-gaps",
+   "text": "Between the two rocks of each pair people walk through a gap; it is open in the trim. Three had a broken timber gate over them (doors _jj3, _jj5, _jjc) and the fourth a rock that closes it (door _1jo). Those four objects are removed. The game map draws none of the gates.",
+   "applies_to": {
+    "box": [
+     202,
+     195,
+     319,
+     297
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "plank-bridges",
+   "text": "Plank bridges join the shore and the islets, about (224,313), (208,280), (225,276), (257,263), (279,227), (312,224) and (306,238). They are the way across, plain floor over water, and stay in the trim. The planks and beams scattered in the water are wreckage and no floor.",
+   "applies_to": {
+    "box": [
+     203,
+     220,
+     316,
+     316
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wreck",
+   "text": "The ship is part of the map: a gangway at (205,320) leads onto its deck and the game map fills it as floor. Its masts, yards and rigging are cut away. The lines inside the deck are rails, hatches, crates and mast feet; the game map shows only the hull's outline. Two flights of stairs at (199,326) and one at (191,328) lead between the deck's heights.",
+   "applies_to": {
+    "box": [
+     183,
+     319,
+     208,
+     336
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cut-shapes",
+   "text": "The trim removes no shape that the game map draws. Gone are cave ceilings, cliff tops with their trees, masts and yards, the three timber gates and the door rock. The game map's small ring at about (256,248) has no rock in the data; the nearest is a low one at (245,250).",
+   "applies_to": {
+    "box": [
+     240,
+     244,
+     260,
+     254
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-cliff-line",
+   "text": "The cliff on the west side of the long beach has wall lines only in pieces from about y 232 to 268; the picture and the heights show it whole.",
+   "applies_to": {
+    "box": [
+     240,
+     230,
+     248,
+     270
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "buried-ground",
+   "text": "Red left in the cover is ground sheets that run on under a mound or bank lying on them, as at (216,310), (207,315) and (205,312). The surface people walk on is the upper one, and it shows.",
+   "applies_to": {
+    "box": [
+     202,
+     308,
+     219,
+     319
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "65250a3d1e2c9f8c234512bb583501d3d86fd6ed",
+    "frame.json": "d8bddcf36e8754f6c1df00ec5b04065446278779",
+    "walkable.geojson": "462cd2e7ee59304cc03a58f1b77fc6102538781c"
+   },
+   "outputs": {
+    "trim.json": "7718128f71e5af4b553b26cbae31271b8a3c7cb7"
+   }
+  }
+ ]
+}

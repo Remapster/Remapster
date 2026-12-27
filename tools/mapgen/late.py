@@ -140,7 +140,7 @@ def plan(bundle, patch, files, labels):
 
 
 def _changed_by(of, head):
-    """[{commit, pr, title}] of what brought the changes to origin/master, the newest first."""
+    """[{commit, pr, title}] of what brought the changes to origin/master, the newest first. `pr`: None without one in this repository."""
     names = [os.path.relpath(os.path.join(of.zone, n), of.repo).replace(os.sep, '/') for n in head]
     p = subprocess.run(['git', '-C', of.repo, 'log', '--first-parent', '--format=%H%x1f%s%x1f%b%x1e', N.MAIN, '--', *names],
                        capture_output=True, stdin=subprocess.DEVNULL, check=True)
@@ -150,8 +150,9 @@ def _changed_by(of, head):
         then = N.on_main(of, commit)
         if all(then.get(n) == head[n][0] for n in head):
             return out
-        pr = re.match(r'Merge pull request #(\d+)|.*\(#(\d+)\)$', title)
-        out.append({'commit': commit, 'pr': pr and int(pr[1] or pr[2]), 'title': (body.strip().split('\n')[0] or title) if pr and pr[1] else title})
+        pr = re.match(r'Merge pull request (\S*)#(\d+)|.*\(#(\d+)\)$', title)      # [1]: of another repository, `AkadenTK/Remapster#7`
+        out.append({'commit': commit, 'pr': int(pr[2] or pr[3]) if pr and not pr[1] else None,
+                    'title': (body.strip().split('\n')[0] or title) if pr and pr[2] else title})
     return out
 
 

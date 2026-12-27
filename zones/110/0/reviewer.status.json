@@ -109,6 +109,86 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "regeneration ticket #440",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "cb802077162adcd89dd3abcbd82fe3bdc6e45a28",
+      "drawing.svg": "bd9b5b45a4ef093bcce5445deb50699817e4e16f",
+      "labels.json": "c00957cb9dee26381973ead2894e26e4e629cf16",
+      "map.svg": "fbd3645137a8b4d2426fccaac1811bd6c77a2e09"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "M-4/b4",
+       "severity": "low",
+       "category": "design",
+       "title": "Two of the three bridges have the colour of natural ground"
+      },
+      {
+       "id": "F005",
+       "role": "decorator",
+       "cell": "J-8/d2",
+       "severity": "low",
+       "category": "readability",
+       "title": "hill-27 runs into the wall of the massif"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "surveyor",
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "surveyor",
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "f2931c7e95b591a9fd2387e8a55584b2d30d7bed",
+      "frame.json": "a321d404d8a8307329b1f7b4622e1d52fcf72174",
+      "walkable.geojson": "37536fe82963db5bef7fa53860e09ab81f71d206"
+     },
+     "cartographer": {
+      "edges.geojson": "d80d4c02f400e8367d83a38757b4df45907c5b84",
+      "features.geojson": "f2931c7e95b591a9fd2387e8a55584b2d30d7bed",
+      "frame.json": "a321d404d8a8307329b1f7b4622e1d52fcf72174",
+      "trim.json": "b37cd94ebaa8a46ab4aca11085e1150c0b1c9557",
+      "walkable.geojson": "37536fe82963db5bef7fa53860e09ab81f71d206"
+     },
+     "decorator": {
+      "drawing.svg": "bd9b5b45a4ef093bcce5445deb50699817e4e16f",
+      "edges.geojson": "d80d4c02f400e8367d83a38757b4df45907c5b84",
+      "features.geojson": "f2931c7e95b591a9fd2387e8a55584b2d30d7bed",
+      "frame.json": "a321d404d8a8307329b1f7b4622e1d52fcf72174",
+      "trim.json": "b37cd94ebaa8a46ab4aca11085e1150c0b1c9557",
+      "walkable.geojson": "37536fe82963db5bef7fa53860e09ab81f71d206"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -131,6 +211,21 @@
    "by": "reviewer",
    "at": "2026-12-23",
    "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 2 started: regeneration ticket #440; first the surveyor"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

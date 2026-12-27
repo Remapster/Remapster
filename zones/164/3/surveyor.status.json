@@ -1,0 +1,184 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (tunnels 0.993, under-platform 1.000; all floor 0.993); marked not floor, in none of these shares: 98.8 m.u.² of reached floor: tunnels.ops[0] 15.4 (top of the ceiling slab of the upper hall); tunnels.ops[1] 18.8 (top of the ceiling slabs of the lower corridors, 7 yalms over their floor); tunnels.ops[2] 52.6 (stacked crates); tunnels.ops[3] 5.9 (shelves in the upper hall); tunnels.ops[4] 7.7 (roof of the open hut on the wooden stage); under-platform.ops[0] 7.7 (roof of the open hut on the wooden stage); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "aec4d2376258f1e85fd5c9d650ac232efc35f11a",
+    "frame.json": "4e0e3bc2c361ffa93ef7af096952dd5e35b5464e",
+    "walkable.geojson": "09d43316d754aad54eaa67f8c501d4ff6d8ba8ba"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-trims",
+   "text": "The trim tunnels shows the whole map with the ceilings off. The trim under-platform is only for the cave floor under the raised wooden platform at the cave's north-east door; take nothing else from it.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "raised-platform",
+   "text": "A wooden platform on posts at -2.8 yalms, 3 to 4 yalms over the cave floor, in front of door _mkh, with a ladder at its side. It is upper floor (P5). The cave floor runs on under it.",
+   "applies_to": {
+    "box": [
+     258.5,
+     216,
+     264,
+     221
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-behind-door",
+   "text": "The short black tunnel behind door _mkh. The data has floor in it, the game map does not draw it, and the brief lists no exit or passage there.",
+   "applies_to": {
+    "box": [
+     263.5,
+     212.5,
+     267,
+     217.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hut-roof",
+   "text": "The roof of an open hut (P4 in the brief) is removed and is no floor. The wooden stage under it, with a short ramp to the south-east, is floor. The dark things on it are shelves and crates.",
+   "applies_to": {
+    "box": [
+     248.5,
+     217,
+     256.5,
+     224.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ceilings-in-levels",
+   "text": "P7 in the brief, at 6 to 7 yalms, is the top of the ceiling and no floor. P9 is stacked crates. Neither is a bridge: draw nothing for them.",
+   "applies_to": {
+    "box": [
+     308,
+     260,
+     313,
+     265
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "upper-hall-p20",
+   "text": "P20 in the brief, 8 to 8.7 yalms in the north-west corner of the upper hall, is no bridge: in 3D only crates, shelves and a hanging rack are there. The hall is one floor at 6 yalms. The round thing in its middle is a stone furnace with a chimney (P16).",
+   "applies_to": {
+    "box": [
+     290,
+     208,
+     302,
+     221
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "plank-strip",
+   "text": "The dark strip along the west corridor is planking less than 0.1 yalm over the floor: no edge and no drop.",
+   "applies_to": {
+    "box": [
+     166,
+     240,
+     199,
+     253
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-end-differs",
+   "text": "The data turns north at the west end to door _4kv, the passage to 164/2; the game map draws a straight end there.",
+   "applies_to": {
+    "box": [
+     164,
+     238,
+     172,
+     251
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "nothing-removed",
+   "text": "No shape the game map draws is removed by the trims.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "aec4d2376258f1e85fd5c9d650ac232efc35f11a",
+    "frame.json": "4e0e3bc2c361ffa93ef7af096952dd5e35b5464e",
+    "walkable.geojson": "09d43316d754aad54eaa67f8c501d4ff6d8ba8ba"
+   },
+   "outputs": {
+    "trim.json": "b84b14168fe542205de789622e223216f1a98be2"
+   }
+  }
+ ]
+}

@@ -1,0 +1,131 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "review",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e90a446d695f4d575e4d66fba6fd9fc2e4de1d3d",
+    "edges.geojson": "2714d0b7e1c04c6a47f069a2bac7f2a260024579",
+    "features.geojson": "87022497e27820eb0f9b2792b54e0c7f1222cdc3",
+    "frame.json": "15397d4d30545fafa6d11ba8687d266c4520496e",
+    "trim.json": "98b45f6922fb9726ad03d2f443de2a94f41dd5b3",
+    "walkable.geojson": "7bc21693fab4430bc246d5849bf0a48a9e049f77"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "986a6f26bdc17a12102de8110e76cd8d1aa26d4f",
+    "edges.geojson": "2714d0b7e1c04c6a47f069a2bac7f2a260024579",
+    "features.geojson": "87022497e27820eb0f9b2792b54e0c7f1222cdc3",
+    "frame.json": "15397d4d30545fafa6d11ba8687d266c4520496e",
+    "trim.json": "98b45f6922fb9726ad03d2f443de2a94f41dd5b3",
+    "walkable.geojson": "7bc21693fab4430bc246d5849bf0a48a9e049f77"
+   }
+  }
+ ],
+ "handoff": [
+  {
+   "id": "strip-south",
+   "text": "The narrow strip south from J-12 to J-13 is not on the game map, which draws a short curl farther east instead, near (1315, 1620). The data has walked floor here, on top of a cliff about 23 yalms high, so it may be right; please check that players get there.",
+   "applies_to": {
+    "box": [
+     1240,
+     1600,
+     1280,
+     1735
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "falls-drawn",
+   "text": "The game map shows falls only as darker bands across the river. The two on the main river, each about 20 yalms high, have the waterfall stencil. The falls on the two narrow branches have none, as the river there is narrower than the stencil. A third band, near y 1290, has none either: the height map cannot show a drop there.",
+   "applies_to": {
+    "box": [
+     964,
+     1150,
+     1020,
+     1300
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "camp-tents",
+   "text": "Eleven tents and the throne at the cliff in I-10 are not on the game map. They stand in the texture map and mark the camps. Four of the tents were moved 5 to 13 px to keep clear of walls.",
+   "applies_to": {
+    "box": [
+     812,
+     1090,
+     1500,
+     1470
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "mountain-size",
+   "text": "The mountain is one stencil at 1.1 times its size, the most L-06 allows, so it is narrower than the one on the game map (132 px, not about 160).",
+   "applies_to": {
+    "box": [
+     1022,
+     730,
+     1225,
+     942
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "e90a446d695f4d575e4d66fba6fd9fc2e4de1d3d",
+    "edges.geojson": "2714d0b7e1c04c6a47f069a2bac7f2a260024579",
+    "features.geojson": "87022497e27820eb0f9b2792b54e0c7f1222cdc3",
+    "frame.json": "15397d4d30545fafa6d11ba8687d266c4520496e",
+    "trim.json": "98b45f6922fb9726ad03d2f443de2a94f41dd5b3",
+    "walkable.geojson": "7bc21693fab4430bc246d5849bf0a48a9e049f77"
+   },
+   "outputs": {
+    "decor.svg": "ac4aab364df891b42240f619e7a444779a22f2a3",
+    "labels.json": "1eb464ba3dde267cf19b7e1168f10a1bd0c8419c"
+   }
+  }
+ ]
+}

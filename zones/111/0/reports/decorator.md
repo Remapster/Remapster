@@ -1,21 +1,22 @@
 # Report, decorator, 111/0, r0
 
-Made
-- The Sea of Shumeyo, from the drawn coast to the edge of the map, and its name on three lines as printed.
-- The three pits, filled with the pond colour.
-- The six towers: four short buttresses round each room, and the lines of the stairs down to Pso'Xja.
-- All ten exit labels, placed with their arrows.
+Changed in this run, in labels.json only
+- Regeneration ticket: the Sea of Shumeyo has the type sea, one word to a line, at (1645, 992). No grid line runs through its words.
+- Feedback psoxja-one-arrow: each of the six Pso'Xja exits has one arrow from its tower to its label and no leader. The labels stand in free space: northwest tower to the west, north and middle towers to the north, southwest tower to the south, east and south towers to the south-east.
 
-Findings of earlier runs, kept
-- F001: the arrow of the middle tower starts at its stairway and is 15 px long. A leader without a head goes to the label.
-- F002: the arrow of the southwest tower ends before the road to Ranguemont Pass. Only a leader without a head crosses the road.
-- F003: the sea follows the cartographer's coast, which meets the cliff at both corners.
+Findings
+- F008: fixed. The covered way of the middle tower is clear; the arrow starts past it.
+- F009: fixed. The leader is gone, and the arrow goes south.
+- F001, kept only in part: the arrow of the middle tower starts at its tower, but is long again and crosses terraces. The feedback asks for this.
+- F002, kept: the arrow of the southwest tower does not cross the road to Ranguemont Pass.
+- F003, kept: the sea is unchanged and follows the coast.
+
+As before
+- The sea, the three pits drawn as ponds (the ticket says to leave them until #350 is answered), the towers with their stairs, and the four other exits.
 
 Unsure
-- The leaders of the middle, southwest and east towers cross two drawn lines, and svgq.py leaders names them. I found no nearer free place.
-- The label of the east tower has its text box about 1 px from the cliff line; the rule is 3 px. The letters themselves stand clear.
-- The arrow of the middle tower lies over its short covered way.
-- The pits are dry and dark in the texture. I followed the game map.
-- Where the sea ends in the north and south is my choice: no source shows a shore there.
-- The game map has outlines of high ground that the cartographer left out. I did not add them.
-- Trees and bones in the texture are left out, as the game map has none.
+- The arrow of the east tower is about 250 px long and crosses three drawn lines. The free ground north-east of the tower is nearer, but too narrow for the label.
+- The arrow of the middle tower crosses several terrace lines; no free space is nearer.
+- Three arrows start 21 px from the tower's middle, not 18, to stay off the covered way or the buttress.
+- water-names.json suggests (1662, 1006) for the sea's name; I took the ticket's position.
+- Where the sea ends in the north and south is still my choice: no source shows a shore there.

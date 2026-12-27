@@ -1,0 +1,5 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "caves", "why": "the whole map: one floor of halls, corridors and a cave tunnel, all between -1.8 and 2.2 yalms",
+   "target": [{"source": "main", "level": 0}],
+   "ops": [{"op": "cut", "above": 3, "why": "ceilings, arches and upper walls over the halls, corridors and tunnel"},
+           {"op": "notfloor", "box": [180, 150, 395, 365], "h": [5, 12], "why": "ledges on the walls, corner beams and arch tops 5.8 to 11.5 yalms up: no way leads there, the floor below is what people walk"}]}]}

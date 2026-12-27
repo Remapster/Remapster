@@ -1,0 +1,758 @@
+{
+ "format": "remapster-findings/2",
+ "map": "208",
+ "next_id": 19,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T12:57Z",
+   "reviewed": {
+    "208/1": "21e53817458de37f464761a24bfffe29636e2fb9",
+    "208/2": "42a78b93c7a47fbe840d90a767241ffafc15a7bb",
+    "208/3": "b20b55a4b4ac0d649cb0620e6348d30ebdfcc8b5",
+    "208/4": "c62a3981f96322719021db5a7606caa4f5e65543",
+    "208/5": "72ae715dcbdd20a01cbade231beff3cdfa834053",
+    "208/6": "e3ca7c08edf14607daf5a62fcee1a42e7105250e",
+    "208/7": "8073e461e07fef93e0ded5035da2eadbf3d6e820",
+    "208/8": "c9dc1bb5230423d55a6570ccc3fd996cdc1ff280"
+   },
+   "summary": "The eight maps fit together: the three passages (1 to 2, 3 to 8, 4 to 7) are open on both sides and meet at the right place, the names are the same everywhere, and no floor is missing from all maps or drawn twice. What does not fit is how the same things are drawn: the sand pits with their trap floors above all, and in small things the floor plates, rocks, egg racks, broken holes and the ways past the exits.",
+   "taken": 1,
+   "sent": {
+    "208/2": 2,
+    "208/3": 2,
+    "208/4": 2,
+    "208/5": 2,
+    "208/6": 2,
+    "208/8": 2
+   }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T13:13Z",
+   "reviewed": {
+    "208/1": "21e53817458de37f464761a24bfffe29636e2fb9",
+    "208/2": "9cb4855ef639073a743ec5699754de1867107488",
+    "208/3": "c680a8e143987b0fc83e3d2e295eff806e686e64",
+    "208/4": "40bebef7bb40fb9fa689f84a109195d4687f44a6",
+    "208/5": "eb3d81e03ea2ff87d51b7aac68ccce52b41d3c35",
+    "208/6": "7f76788f2f97f9d130d46ed6b90e084fe7240b7e",
+    "208/7": "8073e461e07fef93e0ded5035da2eadbf3d6e820",
+    "208/8": "3b0b65777697c7c4c4c8225721dc0c5e7a3aac86"
+   },
+   "summary": "All 17 findings are fixed, and the eight maps now draw their sand pits, rocks, floor plates, holes and exits alike. The three passages are still open on both sides. One hairline seam at an exit of map 2 is left, for compose.",
+   "taken": 2,
+   "end": "no open medium+"
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "208/3",
+   "role": "cartographer",
+   "cell": "K-6",
+   "box": [
+    1374,
+    734,
+    1421,
+    781
+   ],
+   "ids": [
+    "wall-t359fa",
+    "floor-17",
+    "wall-20",
+    "wall-21"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The trap floor in the cave is drawn as an open hole",
+   "text": "The zone has five such sand pits, each with the same trap floor (16 x 16 yalms in doors.md). Map 3 draws its one (_5sn) as a dark hole. Map 2 (_5so, _5sp), map 6 (_5sl) and map 8 (_5sm) draw plain floor, as R-07 of the dungeon page says: a trap floor is plain floor. A player takes this one for another kind of thing (Z-01). Right: take the closed outline wall-t359fa out and let floor-17 run on over it. The two dashed sides of the tunnel below (wall-20, wall-21) then need the tunnel's round end, dashed too, so that they join under the pit as on maps 2, 6 and 8. The open holes on maps 4 and 7 are broken floor with no trap floor and stay.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "the ring and its fill are gone, plain floor runs over the trap floor, and the tunnel's round end is dashed below it, as on maps 2, 6 and 8"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "map": "208/2",
+   "role": "cartographer",
+   "cell": "E-11",
+   "box": [
+    588,
+    1356,
+    690,
+    1446
+   ],
+   "ids": [
+    "floor-6",
+    "floor-7"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The sand pit has no line at its rim",
+   "text": "The floor drops about 4 yalms into the pit round (630, 1398), from 14.5 to 10.1. Its rim falls 2 to 3 yalms within about 1 yalm, which people cannot walk up (W-05). Map 6 draws this rim for the same pit (ledge-teab7c, ledge-3 round (650, 906)); here nothing shows that the ground drops. Right: a natural ledge along the rim, about through (604, 1424), (594, 1408), (592, 1398), (599, 1380), (611, 1365), (630, 1359), (654, 1356), joined to the cave's wall at its ends and open at the gentler part near (590, 1387), as map 6 is open on its east side. Look at the exact line in the height map. The pit round (1654, 1162) lacks its rim in the same way: about (1690, 1183), (1672, 1194), (1654, 1199), (1628, 1188), (1615, 1162), (1612, 1138), gentler near (1644, 1201). Also in: M-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "both pits have their rim as a natural ledge that joins the cave's wall and is open at the gentler side, as on map 6"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "map": "208/3",
+   "role": "cartographer",
+   "cell": "K-6",
+   "box": [
+    1356,
+    714,
+    1456,
+    806
+   ],
+   "ids": [
+    "floor-16",
+    "floor-17"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The sand pit has no line at its rim",
+   "text": "The floor drops about 4 yalms into the pit round (1398, 758), from -1.5 to -6. Its rim falls 2 to 3 yalms within about 1 yalm, which people cannot walk up (W-05). Map 6 draws this rim for the same pit (ledge-teab7c, ledge-3); here there is none. Right: a natural ledge along the rim, about through (1376, 795), (1363, 767), (1360, 758), (1367, 740), (1379, 725), (1398, 720), (1422, 716), joined to the cave's wall at its ends and open at the gentler part near (1359, 748). Look at the exact line in the height map. This is apart from the trap floor in its middle, which is a finding of its own.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "the rim is drawn on both sides of the gentler part and joins the cave's wall, as on maps 2 and 6"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "map": "208/8",
+   "role": "cartographer",
+   "cell": "G-7",
+   "box": [
+    862,
+    900,
+    942,
+    934
+   ],
+   "ids": [
+    "floor-6"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The sand pit has no line at its rim",
+   "text": "The G-7 chamber is a sand pit: from its neck in the south the floor drops from -1.4 to about -6 round (906, 886), 2 yalms of that within about 1 yalm at (906, 925). People cannot walk up that (W-05). Map 6 draws the rim of the same kind of pit (ledge-teab7c, ledge-3); here nothing shows the drop. Right: a natural ledge across the neck, about through (875, 917), (884, 924), (906, 925), (931, 911), joined to the walls on both sides. Look at the exact line in the height map, and leave it open only where the slope can be walked.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "a ledge crosses the neck and goes round the bowl. It has no opening, unlike the other pits, but this bowl is steep on all sides, so that and the red arrow into it are right"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "map": "208/4",
+   "role": "decorator",
+   "cell": "H-7",
+   "box": [
+    1010,
+    882,
+    1422,
+    1166
+   ],
+   "ids": [
+    "disc-1",
+    "disc-2",
+    "disc-3",
+    "disc-4"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The floor plates have no inner ring",
+   "text": "The round plates in front of the doors are the same thing on maps 3, 4, 5 and 7, with the same texture. Maps 3, 5 and 7 draw two rings, radius 12 and 5; map 4 draws only the outer one (Z-01). Right: a second circle of radius 5 at the centre of each of the four. Also in: K-7, K-8, I-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "all four plates have the inner ring, as on maps 3, 5 and 7"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "map": "208/3",
+   "role": "decorator",
+   "cell": "J-6",
+   "box": [
+    1297,
+    678,
+    1377,
+    744
+   ],
+   "ids": [
+    "rock-east",
+    "rock-south"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "Rocks in the cave are stencils of the open land",
+   "text": "The two rocks are drawn with the stencil rm-rock. A dungeon has no stencils of the open land (L-09), and maps 1 and 7 draw such rocks as closed natural outlines, in the rock's own shape (Z-01). Right: no stencil here. The cartographer has a finding for the outlines.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "both stencils are gone"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "map": "208/3",
+   "role": "cartographer",
+   "cell": "J-6",
+   "box": [
+    1297,
+    674,
+    1376,
+    748
+   ],
+   "ids": [
+    "floor-16"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The two rocks in the cave need outlines",
+   "text": "Maps 1 and 7 draw the big rocks in their caves as closed natural outlines with no floor inside. Here the rocks at (1361, 689), about 22 square yalms and 3.7 yalms tall, and at (1313, 735), about 19 square yalms and 3 yalms tall, are only stencils, which the decorator is to take out. Right: a closed rm-s-wall along each rock's foot, with the floor open inside, as on map 1 at (1049, 1238), and no hole mark.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "both rocks are closed natural outlines with no floor inside, as on map 1"
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "map": "208/2",
+   "role": "cartographer",
+   "cell": "M-10",
+   "box": [
+    1560,
+    1196,
+    1640,
+    1258
+   ],
+   "ids": [
+    "floor-8"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The big rocks in the caves are left out",
+   "text": "Map 1 draws the rocks in its caves from about 15 square yalms and 3 yalms tall as closed natural outlines; this map draws none of the same size, so the caves look like two levels of detail (Z-01). Here: (1574, 1212), 25 square yalms, and (1626, 1235), 14, in the east cave, and (573, 1318), 15, in the cave at E-11. Judge the rocks in the north cave the same way; smaller ones can stay out. Right: a closed rm-s-wall along each rock's foot, with the floor open inside and no hole mark.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "the big rocks in all four caves are outlined, in the shape the texture has; the low ones stay out, as on map 1"
+    }
+   ]
+  },
+  {
+   "id": "F009",
+   "map": "208/6",
+   "role": "cartographer",
+   "cell": "F-8",
+   "box": [
+    676,
+    966,
+    734,
+    1118
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The big rocks in the caves are left out",
+   "text": "Map 1 draws the rocks in its caves from about 15 square yalms and 3 yalms tall as closed natural outlines; this map draws none of the same size (Z-01). Here: (717, 985), 17 square yalms, and the pair at (690, 1110) and (708, 1100) in the west cave, and (1084, 864), 16 square yalms, in the north cave. Smaller ones can stay out. Right: a closed rm-s-wall along each rock's foot, with the floor open inside and no hole mark.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "the rocks named and the one at the crossing are outlined, and the ways round them stay open"
+    }
+   ]
+  },
+  {
+   "id": "F010",
+   "map": "208/8",
+   "role": "cartographer",
+   "cell": "H-7",
+   "box": [
+    996,
+    880,
+    1176,
+    1150
+   ],
+   "ids": [
+    "floor-7",
+    "floor-8",
+    "floor-10",
+    "floor-4"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The big rocks in the caves are left out",
+   "text": "Map 1 draws the rocks in its caves and side chambers from about 15 square yalms and 3 yalms tall as closed natural outlines; this map draws none of the same size (Z-01). Here: (1012, 894), 20 square yalms, (1164, 887), 17, (1036, 1134), 29, and (677, 726), 15. Smaller ones can stay out. Right: a closed rm-s-wall along each rock's foot, with the floor open inside and no hole mark.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "the four rocks are outlined as on map 1"
+    }
+   ]
+  },
+  {
+   "id": "F011",
+   "map": "208/8",
+   "role": "decorator",
+   "cell": "H-7",
+   "box": [
+    1012,
+    870,
+    1048,
+    928
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The egg racks of the H-7 chamber are left out",
+   "text": "Map 1 draws the racks of white eggs in its chamber at (1282, 1536) as thin lines with small circles (egg-rack-1 and the others). The H-7 chamber here has the same four-egg racks and shows nothing (Z-01). Right: the same drawing: two upright racks at x 1032 and x 1043, from y 873 to 899, and two level ones, from (1017, 911) to (1043, 912) and from (1014, 923) to (1041, 925), four eggs each.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "the four racks are there, two upright and two level. Beside map 1 they look the same: the same class for line and circles; the circles are 2 px in radius and 2.5 there, too little to see"
+    }
+   ]
+  },
+  {
+   "id": "F012",
+   "map": "208/3",
+   "role": "cartographer",
+   "cell": "D-9",
+   "box": [
+    532,
+    1137,
+    566,
+    1167
+   ],
+   "ids": [
+    "floor-1",
+    "wall-t84777",
+    "wall-t9b55a",
+    "wall-3"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The caved-in end of the side passage is laid floor",
+   "text": "The short dead ends of the halls are all alike: the last piece is caved in and its ground is earth. Maps 1, 2 and 8 give that piece natural floor (rm-f-floor_field); here it is laid floor to the end. The texture changes at x 563. Right: natural floor west of there, as on map 8 at (806, 1024) (F-01, Z-01).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "the caved-in end is natural floor with an uneven wall, as on maps 1, 2 and 8"
+    }
+   ]
+  },
+  {
+   "id": "F013",
+   "map": "208/4",
+   "role": "cartographer",
+   "cell": "F-7",
+   "box": [
+    746,
+    882,
+    797,
+    939
+   ],
+   "ids": [
+    "wall-t3d805",
+    "floor-5"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The broken hole has a built, straight edge",
+   "text": "The hole in the west hall is broken out of the floor, with a ragged edge. Map 7 has the same hole in the same kind of hall and draws it with a natural line (wall-1, rm-s-wall). Here it is rm-s-wall_built, with hard corners (Z-01). Right: the same outline as rm-s-wall, still closed and with its hole mark.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "the hole has a natural edge, closed and filled to the line, as on map 7"
+    }
+   ]
+  },
+  {
+   "id": "F014",
+   "map": "208/4",
+   "role": "cartographer",
+   "cell": "E-7",
+   "box": [
+    572,
+    880,
+    612,
+    941
+   ],
+   "ids": [
+    "floor-5",
+    "wall-t0edea",
+    "wall-t1189a"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The west end of the hall is cut off square",
+   "text": "The hall ends here at the edge of the data, at x 576: floor and walls stop square. Map 7 has the same end in its hall at (1344, 1011) and lets it fade out, as the game maps of both do. Right: the last 32 px or so of the floor in context, as floor-7 on map 7 has it, so that compose fades floor and walls (E-01, Z-01).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "floor and walls fade out at the west end, as at the east end of map 7's hall"
+    }
+   ]
+  },
+  {
+   "id": "F015",
+   "map": "208/2",
+   "role": "cartographer",
+   "cell": "J-7",
+   "box": [
+    1262,
+    905,
+    1298,
+    980
+   ],
+   "ids": [
+    "floor-13",
+    "floor-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The ways past the exits are dashed",
+   "text": "Past the exits the walls are drawn solid and fading on maps 1, 4, 6, 7 and 8, and dashed here, though the ways are of the same kind: roofed corridors and tunnels that run on, with nothing more over them than over the rest of the map. The game map draws the ways on in solid lines too, where it shows them. One zone has one style for this (Z-01, E-02). Right: data-covered=\"no\" on floor-13 and floor-2. Also in: C-13.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "the ways past both exits are solid and fade out"
+    }
+   ]
+  },
+  {
+   "id": "F016",
+   "map": "208/3",
+   "role": "cartographer",
+   "cell": "J-9",
+   "box": [
+    1262,
+    1116,
+    1298,
+    1172
+   ],
+   "ids": [
+    "floor-15",
+    "floor-19"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The ways past the exits are dashed",
+   "text": "Past the exits the walls are drawn solid and fading on maps 1, 4, 6, 7 and 8, and dashed here, though the ways are of the same kind: roofed corridors and tunnels that run on, with nothing more over them than over the rest of the map. The game map draws the ways on in solid lines too, where it shows them. One zone has one style for this (Z-01, E-02). Right: data-covered=\"no\" on floor-15 and floor-19. Also in: M-4.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "the ways past both exits are solid and fade out"
+    }
+   ]
+  },
+  {
+   "id": "F017",
+   "map": "208/5",
+   "role": "cartographer",
+   "cell": "I-5",
+   "box": [
+    1092,
+    622,
+    1140,
+    658
+   ],
+   "ids": [
+    "floor-4",
+    "floor-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The ways past the exits are dashed",
+   "text": "Past the exits the walls are drawn solid and fading on maps 1, 4, 6, 7 and 8, and dashed here, though the ways are of the same kind: roofed corridors and tunnels that run on, with nothing more over them than over the rest of the map. The game map draws the ways on in solid lines too, where it shows them. One zone has one style for this (Z-01, E-02). Right: data-covered=\"no\" on floor-4 and floor-2. Also in: D-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "the ways past both exits are solid and fade out"
+    }
+   ]
+  },
+  {
+   "id": "F018",
+   "map": "208/2",
+   "role": "compose",
+   "cell": "C-13",
+   "box": [
+    367,
+    1606,
+    405,
+    1612
+   ],
+   "ids": [
+    "floor-1",
+    "floor-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "A faint line crosses the floor at the south-west exit",
+   "text": "Where floor-1 meets floor-2 (context) at y 1610, a band about 1.5 px high, from y 1608.5 to 1610, is a little darker than the floor on both sides, from wall to wall. The two shapes share that edge in the drawing, so it looks as if their fills overlap when the map is put together. The floor past an exit goes on without a seam (E-02). Right: one even tone across the join.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "208/1",
+  "208/2",
+  "208/3",
+  "208/4",
+  "208/5",
+  "208/6",
+  "208/7",
+  "208/8"
+ ]
+}

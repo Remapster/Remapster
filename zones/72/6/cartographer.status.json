@@ -1,0 +1,245 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "474f39b9fa09bb1cf852020e8cc22f88f31685c5",
+    "features.geojson": "9b413812e5f2c7c4d0fe3b73f46805f95ce7204a",
+    "frame.json": "9fdb0634255cb3b8b0c018d567b9718abb53e295",
+    "trim.json": "2ebb90a210471c85318a16e02ec91ce3ba4d0d79",
+    "walkable.geojson": "b61292df5d860eb1e8a62e1d31737ea4a8b36a6e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "474f39b9fa09bb1cf852020e8cc22f88f31685c5",
+    "features.geojson": "9b413812e5f2c7c4d0fe3b73f46805f95ce7204a",
+    "frame.json": "9fdb0634255cb3b8b0c018d567b9718abb53e295",
+    "trim.json": "2ebb90a210471c85318a16e02ec91ce3ba4d0d79",
+    "walkable.geojson": "b61292df5d860eb1e8a62e1d31737ea4a8b36a6e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "sunken-hall-ledge",
+   "text": "The line along x 964 and round the half circle is a ledge, not a wall: the west hall lies 4.5 yalms under the entrance hall. The game map does not draw it. No stairs or ramp were found between the two floors. So people can only drop down here; how they leave the west hall is not in the data I have (the marker map_to_g stands at the foot of the ledge). The cut-off floor that reach reports is meant.",
+   "applies_to": {
+    "box": [
+     930,
+     960,
+     970,
+     1088
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-hall-columns",
+   "text": "The two small closed outlines at (954, 996) and (954, 1052) are thick round columns that people walk round (F003). They are no holes: nothing drops there. The piers of the west arches and the columns standing half in the walls are left out on purpose.",
+   "applies_to": {
+    "box": [
+     900,
+     956,
+     968,
+     1092
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-terrace-left-out",
+   "text": "The west wall is the row of arches, as on the game map. The terrace, parapet and rocks outside it are only seen, never walked, so nothing is drawn there.",
+   "applies_to": {
+    "box": [
+     720,
+     880,
+     929,
+     1140
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "platforms",
+   "text": "Two low platforms, each with a turquoise disc and four low posts, stand at (955, 1024) and (980, 980). F001 says people step on them and that the disc is no water; my first handoff called them basins with water, which no longer holds. The floor runs on under them. The dark gold squares in the hall are flat inlay.",
+   "applies_to": {
+    "box": [
+     944,
+     968,
+     996,
+     1036
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "corridor-climb",
+   "text": "The corridor climbs 4 yalms on the ribbed floor between about x 1077 and 1099. The floor is left plain there.",
+   "applies_to": {
+    "box": [
+     1076,
+     1012,
+     1100,
+     1036
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "doorways",
+   "text": "The four short pairs of lines across the corridor are its narrow doorways, at their true width. The game map draws none of them.",
+   "applies_to": {
+    "box": [
+     1050,
+     1010,
+     1166,
+     1102
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "past-the-exit",
+   "text": "The way past the exit is a short piece to x 1088. The data has a corner that turns south to a shut door at (1088, 1120); it lies past the exit and the game map does not draw it, so it is left out.",
+   "applies_to": {
+    "box": [
+     1072,
+     1072,
+     1124,
+     1124
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-doorway",
+   "text": "reach calls exit z20c not reachable because the wall runs across part of its zone line. That is meant: the exit is a narrow doorway, open from y 1083 to 1093, and the corridor leads through it. The zone line's box is wider than the doorway.",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1112,
+     1064,
+     1128,
+     1112
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-label-place",
+   "text": "The label Bhaflau Thickets and its arrow start on top of the halls. The game map has both south of the corridor, the arrow at about (1088, 1122) and the name under it.",
+   "applies_to": {
+    "box": [
+     840,
+     1040,
+     1130,
+     1140
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "474f39b9fa09bb1cf852020e8cc22f88f31685c5",
+    "features.geojson": "9b413812e5f2c7c4d0fe3b73f46805f95ce7204a",
+    "frame.json": "9fdb0634255cb3b8b0c018d567b9718abb53e295",
+    "trim.json": "2ebb90a210471c85318a16e02ec91ce3ba4d0d79",
+    "walkable.geojson": "b61292df5d860eb1e8a62e1d31737ea4a8b36a6e"
+   },
+   "outputs": {
+    "drawing.svg": "eb5c00a8504bf4ad839adb9506c6c620eb1168d6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "474f39b9fa09bb1cf852020e8cc22f88f31685c5",
+    "features.geojson": "9b413812e5f2c7c4d0fe3b73f46805f95ce7204a",
+    "frame.json": "9fdb0634255cb3b8b0c018d567b9718abb53e295",
+    "trim.json": "2ebb90a210471c85318a16e02ec91ce3ba4d0d79",
+    "walkable.geojson": "b61292df5d860eb1e8a62e1d31737ea4a8b36a6e"
+   },
+   "outputs": {
+    "drawing.svg": "d39f96f8dccd7602919c62bfce266380809471ee"
+   }
+  }
+ ]
+}

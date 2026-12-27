@@ -1,0 +1,217 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "540ba345ac7830b65d937e63d199793d83a851d0",
+      "drawing.svg": "36e2f4dbea56d9b8ebd2e5007fcc1114c4bf258b",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "f165ce75fad53139f752f8b0c5ca6684e5e19cbe"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "F-11/a2",
+       "severity": "medium",
+       "category": "design",
+       "title": "The floor shows no height: one tone from 38 to 70 yalm"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "G-4/c4",
+       "severity": "low",
+       "category": "design",
+       "title": "Four of the eight passages have dashed sides, the other four solid ones"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "540ba345ac7830b65d937e63d199793d83a851d0",
+      "drawing.svg": "728bf02b97eeed45ab9db379afefeafdb79b8616",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "3e625fc1feb59a73726e5e7d3aa41e2b063b6a36"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "G-7/d3",
+       "severity": "low",
+       "category": "design",
+       "title": "The tone jumps two shades at one edge on the climb over the chasm"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "0044270bdb8baf1c50cc98bf92a4fe73617d698a",
+      "frame.json": "815db8b584957b89977763dc1cd773d3aa00dc5d",
+      "walkable.geojson": "3c89c693cf13f5cd0abe9221c04d89edfaea46c4"
+     },
+     "cartographer": {
+      "edges.geojson": "d23106a05d5cd25855517be309e7fef42061c9c2",
+      "features.geojson": "0044270bdb8baf1c50cc98bf92a4fe73617d698a",
+      "frame.json": "815db8b584957b89977763dc1cd773d3aa00dc5d",
+      "trim.json": "a536031a355d0b905f53479d649621edc4c16605",
+      "walkable.geojson": "3c89c693cf13f5cd0abe9221c04d89edfaea46c4"
+     },
+     "decorator": {
+      "drawing.svg": "728bf02b97eeed45ab9db379afefeafdb79b8616",
+      "edges.geojson": "d23106a05d5cd25855517be309e7fef42061c9c2",
+      "features.geojson": "0044270bdb8baf1c50cc98bf92a4fe73617d698a",
+      "frame.json": "815db8b584957b89977763dc1cd773d3aa00dc5d",
+      "trim.json": "a536031a355d0b905f53479d649621edc4c16605",
+      "walkable.geojson": "3c89c693cf13f5cd0abe9221c04d89edfaea46c4"
+     }
+    }
+   }
+  },
+  {
+   "loop": 2,
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "why": "zone review r0",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "894f5f3bcbbe6117caf6e7c04e768dc68a276c90",
+      "drawing.svg": "7d84a65f1baff25ea81bab0db28a2963ac96a360",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "562cb3de96bd4e193753624d9f83e88a6bfd02f3"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "G-7/d3",
+       "severity": "low",
+       "category": "design",
+       "title": "The tone jumps two shades at one edge on the climb over the chasm"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "reviews": 1,
+   "zone": [
+    1,
+    0
+   ],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "0044270bdb8baf1c50cc98bf92a4fe73617d698a",
+      "frame.json": "815db8b584957b89977763dc1cd773d3aa00dc5d",
+      "walkable.geojson": "3c89c693cf13f5cd0abe9221c04d89edfaea46c4"
+     },
+     "cartographer": {
+      "edges.geojson": "d23106a05d5cd25855517be309e7fef42061c9c2",
+      "features.geojson": "0044270bdb8baf1c50cc98bf92a4fe73617d698a",
+      "frame.json": "815db8b584957b89977763dc1cd773d3aa00dc5d",
+      "trim.json": "a536031a355d0b905f53479d649621edc4c16605",
+      "walkable.geojson": "3c89c693cf13f5cd0abe9221c04d89edfaea46c4"
+     },
+     "decorator": {
+      "drawing.svg": "7d84a65f1baff25ea81bab0db28a2963ac96a360",
+      "edges.geojson": "d23106a05d5cd25855517be309e7fef42061c9c2",
+      "features.geojson": "0044270bdb8baf1c50cc98bf92a4fe73617d698a",
+      "frame.json": "815db8b584957b89977763dc1cd773d3aa00dc5d",
+      "trim.json": "a536031a355d0b905f53479d649621edc4c16605",
+      "walkable.geojson": "3c89c693cf13f5cd0abe9221c04d89edfaea46c4"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
+  }
+ ]
+}

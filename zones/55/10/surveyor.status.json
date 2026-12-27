@@ -1,0 +1,184 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (cavern 0.989; all floor 0.989); marked not floor, in none of these shares: 90.8 m.u.² of reached floor: cavern.ops[5] 30.5 (top of the tall rock on the island, 15 yalm over the ground: a hilltop nobody reaches); cavern.ops[6] 4 (top of the pillar at the shore, 26 yalm and more over the ground); cavern.ops[7] 46.1 (tops of the rock ridge; the way through it lies at 5); cavern.ops[8] 10.3 (wreckage afloat in the lagoon (planks, barrels, crates) and two bare rocks in it); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "aea36c28a61a717116b5abef0abd8271b3424b7d",
+    "frame.json": "d9326f7eac3560afc961fce4172a950266ee176b",
+    "walkable.geojson": "12a14807fa433f164c0ab581f81d03b062a3736b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rock-door",
+   "text": "A rock closes the way between the west and the east shore in the north. It is door _1ju and it opens, so the trim drops it: the way runs west to east between the north rock and the round rock, at height 5, and the game map draws the same gap. Leave it open. The rock ridge on both sides stays. Floor in the data under that ridge lies inside the rock and is no way: that is most of the red in the cover.",
+   "applies_to": {
+    "box": [
+     236,
+     197,
+     244,
+     204
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-rocks",
+   "text": "The wall lines miss two rocks that the game map draws. The north rock stands out from the rim to about 240,199.5 and makes the notch between the two lobes. The round rock south of the gap, about 236.5 to 244 by 202 to 208, stands at the edge of the water; the wall line runs along its north side only. The bulge of the picture north of 196 is the back of the rock, no floor.",
+   "applies_to": {
+    "box": [
+     234,
+     189,
+     246,
+     209
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pillar",
+   "text": "A pillar of rock, 36 yalm high, at the edge of the west shore. The game map draws it as a small circle; the wall lines have only a corner in the bank there.",
+   "applies_to": {
+    "box": [
+     232,
+     221.5,
+     238.5,
+     227.7
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "upper-ledge",
+   "text": "The cave in the north-east has two floors side by side: 10 in the north, reached from the west, and 15.6 in the south, joined on the east side. From it a tunnel leads south to a ledge at 15.5 over the shore, which lies about 7 yalm lower. The game map draws the edge of the ledge, from 257,227 round 265,236.5 to 271.5,227; the wall lines have only a stub of it at the east end. It is a drop people can only go down, by its height. The line across the cave at y 217.5 is the step between its two floors, and is real.",
+   "applies_to": {
+    "box": [
+     256,
+     209,
+     272,
+     238
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "island-rock",
+   "text": "The tall rock on the island (top at 26 yalm) is no floor. The game map draws it as an oval, about 252 to 260 by 251 to 261; the wall line round it is too square.",
+   "applies_to": {
+    "box": [
+     250,
+     249,
+     262,
+     263
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-rocks",
+   "text": "The small holes in the tunnel caves in the west and south-west are pillars of rock. Some have no wall line. The game map leaves them out.",
+   "applies_to": {
+    "box": [
+     190,
+     226,
+     257,
+     303
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-ends",
+   "text": "The wall lines close the ends of three tunnels: at 191,248 to map 55/9, at 224,296 to map 55/6 and at 312,289 to map 55/7. They are passages and stay open. The door _1jm at 240,296 is an opening inside this map.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wreckage",
+   "text": "Planks, barrels and crates float in the lagoon, and two bare rocks stand in it, at 243.5,238.5 and 225,255. None is floor; the game map leaves them out. The planks at 252,239 are a bridge to the island and are floor.",
+   "applies_to": {
+    "box": [
+     221,
+     236,
+     293,
+     292
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed",
+   "text": "The trim removes nothing the game map draws: tunnel ceilings, the trees and rock above the rim, the rock door, and four plates of water in the north-west where the game map shows land.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "aea36c28a61a717116b5abef0abd8271b3424b7d",
+    "frame.json": "d9326f7eac3560afc961fce4172a950266ee176b",
+    "walkable.geojson": "12a14807fa433f164c0ab581f81d03b062a3736b"
+   },
+   "outputs": {
+    "trim.json": "0f40a7d3cf0ddb6aac8afe0fc9020053a37ecf6e"
+   }
+  }
+ ]
+}

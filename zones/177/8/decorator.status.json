@@ -1,0 +1,95 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "review",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "f82e8cffbca1d9f362a121ea9d2d4c41a2507d9f",
+    "edges.geojson": "6694165dbb8e6f8c2e656dbbbe424ef85deee2a1",
+    "features.geojson": "fac3641887c7706c237844e93876200d55308a89",
+    "frame.json": "e933a8aafe8c54c2eee84508b98e17ada70fb2fc",
+    "trim.json": "5e39f726c71fd210b136faab595b177327db5501",
+    "walkable.geojson": "fe25d8be1eba978505fda27a2c28d1d06fad0aa9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "2289d2333e0e9acd075c3fbac6324f8496d2d43a",
+    "edges.geojson": "6694165dbb8e6f8c2e656dbbbe424ef85deee2a1",
+    "features.geojson": "fac3641887c7706c237844e93876200d55308a89",
+    "frame.json": "e933a8aafe8c54c2eee84508b98e17ada70fb2fc",
+    "trim.json": "5e39f726c71fd210b136faab595b177327db5501",
+    "walkable.geojson": "fe25d8be1eba978505fda27a2c28d1d06fad0aa9"
+   }
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "text": "The game map prints no name on this map but the title, and the brief has no exits. labels.json is empty on purpose; the passage to 177/1 has no label (E-04).",
+   "applies_to": {
+    "box": [
+     828,
+     744,
+     1220,
+     1210
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramp-stairs",
+   "text": "The game map draws the winding way plain, but height map and 3D view show steps across it from -16 to 0 yalm, so it has stair lines (F-08). They are 5 px apart, about 5 px along the middle of the bends, closer at the inner corner; they are not one line per real step.",
+   "applies_to": {
+    "box": [
+     872,
+     747,
+     1048,
+     832
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "f82e8cffbca1d9f362a121ea9d2d4c41a2507d9f",
+    "edges.geojson": "6694165dbb8e6f8c2e656dbbbe424ef85deee2a1",
+    "features.geojson": "fac3641887c7706c237844e93876200d55308a89",
+    "frame.json": "e933a8aafe8c54c2eee84508b98e17ada70fb2fc",
+    "trim.json": "5e39f726c71fd210b136faab595b177327db5501",
+    "walkable.geojson": "fe25d8be1eba978505fda27a2c28d1d06fad0aa9"
+   },
+   "outputs": {
+    "decor.svg": "3014b1cd1b5eb0bcdc501dccd897173920087189",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

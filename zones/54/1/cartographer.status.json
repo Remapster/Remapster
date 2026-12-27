@@ -1,0 +1,319 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "b7e56c59416fde0789fe9460567a482f175bf6d5",
+    "features.geojson": "1cd5838609c10599e2be0b222f732ab1810ccb31",
+    "frame.json": "fbb1e49820cb7a14bb2ff6b1774f8cde6122b6c7",
+    "trim.json": "6184640d357f5a250bf0f7592c9159e8ba436666",
+    "walkable.geojson": "87857c6c3c227bbcb49d1a320ab40d5041372b95"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "b7e56c59416fde0789fe9460567a482f175bf6d5",
+    "features.geojson": "1cd5838609c10599e2be0b222f732ab1810ccb31",
+    "frame.json": "fbb1e49820cb7a14bb2ff6b1774f8cde6122b6c7",
+    "trim.json": "6184640d357f5a250bf0f7592c9159e8ba436666",
+    "walkable.geojson": "87857c6c3c227bbcb49d1a320ab40d5041372b95"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "b7e56c59416fde0789fe9460567a482f175bf6d5",
+    "features.geojson": "1cd5838609c10599e2be0b222f732ab1810ccb31",
+    "frame.json": "fbb1e49820cb7a14bb2ff6b1774f8cde6122b6c7",
+    "trim.json": "6184640d357f5a250bf0f7592c9159e8ba436666",
+    "walkable.geojson": "87857c6c3c227bbcb49d1a320ab40d5041372b95"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "west-wreck-way",
+   "text": "The way west to map 54/10 is by planks from the high terrace onto a fourth wreck that lies on that map. Only its stern is drawn, as a way on.",
+   "applies_to": {
+    "box": [
+     600,
+     910,
+     700,
+     975
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wreck-stairs",
+   "text": "Stairs on the wreck decks, plain floor here: across the deck on both sides of the masts. North wreck near (938,730) and (955,755); middle wreck near (1052,1230), from the mid deck up to the east; south wreck near (1070,1283) and (1048,1305). The planks between wrecks and shore are bridges.",
+   "applies_to": {
+    "box": [
+     900,
+     700,
+     1105,
+     1340
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wreck-decks-plain",
+   "text": "The raised decks have ledges along their long sides only. Toward the mid deck there is none on purpose: stairs take up almost the whole width there. The middle wreck has one raised deck, at its east end; its west end is broken off. The dashed line in it is the end of the hold under its deck.",
+   "applies_to": {
+    "box": [
+     900,
+     700,
+     1105,
+     1340
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rocks",
+   "text": "Closed outlines without floor, at the shore and in the water, are solid rock: pillars and the feet of the three arches. The water must not run over them. The low stones in the shallows near (990,670) and (990,920) and (860,1060) are not drawn; nobody walks them. The same goes for the boulders in the three gate chambers and the two rocks on the islet at (1124,865).",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "strip-unreached",
+   "text": "The north-east strip is cut off by sheer rock at (915,610), measured on the heights, so it has pale lines. Its east end at x 1088 is open because the data ends there. The game map leaves it out. Unsure: nobody tested it in the game.",
+   "applies_to": {
+    "box": [
+     900,
+     390,
+     1090,
+     602
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "islets",
+   "text": "Three islets nobody can walk to are drawn with pale lines: (990,740), (1124,865), (864,1121).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-west-shore",
+   "text": "Nobody can reach this shore, so its lines are pale, as on map 54/10, where it goes on. The rock ridge at (795,1365) stands between it and the rest of this map. The game map does not draw it here.",
+   "applies_to": {
+    "box": [
+     765,
+     1345,
+     822,
+     1466
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "driftwood",
+   "text": "Broken hull pieces and planks in the water have no outline. They are in the data as floor, but no way leads to them.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "door-576",
+   "text": "Room 576 is only a doorway people walk through, so it is street: the walls narrow there to the door's width and there is no room outline.",
+   "applies_to": {
+    "box": [
+     1215,
+     655,
+     1236,
+     690
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "islet-a",
+   "text": "An islet nobody reaches, pale lines.",
+   "applies_to": {
+    "box": [
+     966,
+     712,
+     1017,
+     765
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "islet-b",
+   "text": "An islet nobody reaches, pale lines.",
+   "applies_to": {
+    "box": [
+     1093,
+     837,
+     1155,
+     893
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "islet-c",
+   "text": "An islet nobody reaches, pale lines.",
+   "applies_to": {
+    "box": [
+     839,
+     1098,
+     888,
+     1145
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-ways",
+   "text": "The ways past the two exits to Caedarva Mire end straight now: east at (1316,800), south at (1120,1508). The arrows start at those ends.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "b7e56c59416fde0789fe9460567a482f175bf6d5",
+    "features.geojson": "1cd5838609c10599e2be0b222f732ab1810ccb31",
+    "frame.json": "fbb1e49820cb7a14bb2ff6b1774f8cde6122b6c7",
+    "trim.json": "6184640d357f5a250bf0f7592c9159e8ba436666",
+    "walkable.geojson": "87857c6c3c227bbcb49d1a320ab40d5041372b95"
+   },
+   "outputs": {
+    "drawing.svg": "619fac7bd37f4c696431f671206ab3f453f20be7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "b7e56c59416fde0789fe9460567a482f175bf6d5",
+    "features.geojson": "1cd5838609c10599e2be0b222f732ab1810ccb31",
+    "frame.json": "fbb1e49820cb7a14bb2ff6b1774f8cde6122b6c7",
+    "trim.json": "6184640d357f5a250bf0f7592c9159e8ba436666",
+    "walkable.geojson": "87857c6c3c227bbcb49d1a320ab40d5041372b95"
+   },
+   "outputs": {
+    "drawing.svg": "d6c2d54c69fde5ccb9941866f3b24594f54325b4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "b7e56c59416fde0789fe9460567a482f175bf6d5",
+    "features.geojson": "1cd5838609c10599e2be0b222f732ab1810ccb31",
+    "frame.json": "fbb1e49820cb7a14bb2ff6b1774f8cde6122b6c7",
+    "trim.json": "6184640d357f5a250bf0f7592c9159e8ba436666",
+    "walkable.geojson": "87857c6c3c227bbcb49d1a320ab40d5041372b95"
+   },
+   "outputs": {
+    "drawing.svg": "7638c688f086a96ae877c50163447b5c595c4c54"
+   }
+  }
+ ]
+}

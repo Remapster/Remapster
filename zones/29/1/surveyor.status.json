@@ -1,0 +1,230 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "agent-out refused the attempt: extract cover fails (islands 0.000, caves 0.000)",
+   "failed": {
+    "id": "surveyor-failure-1",
+    "stage": "surveyor",
+    "loop": 1,
+    "errors": [
+     "cover: trim islands shows 0.000 of its floor (goal 0.98)",
+     "cover: trim caves shows 0.000 of its floor (goal 0.98)",
+     "cover: all trims show 0.000 of the floor (goal 0.98)"
+    ],
+    "outputs": "d5ef618b4e599288"
+   }
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "agent-out refused the attempt: extract cover fails (islands 0.000, caves 0.000)",
+   "failed": {
+    "id": "surveyor-failure-2",
+    "stage": "surveyor",
+    "loop": 1,
+    "errors": [
+     "cover: trim islands shows 0.000 of its floor (goal 0.98)",
+     "cover: trim caves shows 0.000 of its floor (goal 0.98)",
+     "cover: all trims show 0.000 of the floor (goal 0.98)"
+    ],
+    "outputs": "d5ef618b4e599288"
+   }
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "agent-out refused the attempt: extract cover fails (islands 0.000, caves 0.000)",
+   "failed": {
+    "id": "surveyor-failure-3",
+    "stage": "surveyor",
+    "loop": 1,
+    "errors": [
+     "cover: trim islands shows 0.000 of its floor (goal 0.98)",
+     "cover: trim caves shows 0.000 of its floor (goal 0.98)",
+     "cover: all trims show 0.000 of the floor (goal 0.98)"
+    ],
+    "outputs": "d5ef618b4e599288"
+   }
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "agent-out refused the attempt: extract cover fails (islands 0.000, caves 0.000)",
+   "failed": {
+    "id": "surveyor-failure-4",
+    "stage": "surveyor",
+    "loop": 1,
+    "errors": [
+     "cover: trim islands shows 0.000 of its floor (goal 0.98)",
+     "cover: trim caves shows 0.000 of its floor (goal 0.98)",
+     "cover: all trims show 0.000 of the floor (goal 0.98)"
+    ],
+    "outputs": "d5ef618b4e599288"
+   }
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (islands 0.987, caves 0.990; all floor 0.988); marked not floor, in none of these shares: 2253.7 m.u.² of reached floor: islands.ops[0] 2235.5 (a flat invisible sheet at -7.95 under and beside the main island: no ground is drawn at that height, and part of it hangs in the open air); islands.ops[1] 18.3 (floor on the trunks and crowns of trees, 5 to 10 yalms over the ground); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "59968d8c7a642ac351f19f7ab203ad9bd4a9063b",
+    "frame.json": "37f0ec949a8bb3afc4c482172324065cb491bd7d",
+    "walkable.geojson": "e374b36773a0c884240bf567ed49ab668c7fab5a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "state": "pending",
+ "handoff": [
+  {
+   "id": "islands-without-floor-data",
+   "text": "The small islands still have no floor data on their ground: all nine probed on the ground gave none, home point 1 at (168,259) too. The cover passes without them because it counts only floor the data has. They are real floor of the map and the game map draws them. Draw them from the islands trim; do not leave them out because walkable.geojson has none.",
+   "applies_to": {
+    "box": [
+     140,
+     175,
+     450,
+     300
+    ]
+   },
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-islands-missing",
+   "text": "Four islands the game map draws at about (124,250), (102,292), (111,327) and (132,195) have no geometry here. The geomagnetic fount marker (107,332) lies by the third. The zone's northern copy of the land, about 24 east and 200 south of it when moved onto this one, has terrain for the first three. The cover does not see this gap. It needs the data mended or an editor's decision.",
+   "applies_to": {
+    "box": [
+     95,
+     180,
+     142,
+     335
+    ]
+   },
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sheet-not-floor",
+   "text": "The data has a flat floor at -7.95 yalms under and round the main island, 2235 map units² of it. It is marked as not floor: nothing is drawn at that height, and where it reaches past the land it hangs in empty air. The dark band it makes in the floor pictures outside the land's edge is no ground: end the floor at the edge of the drawn land. The cover passes only with it left out, so please check this judgement.",
+   "applies_to": {
+    "box": [
+     218,
+     234,
+     398,
+     324
+    ]
+   },
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "false-bridges",
+   "text": "brief.md lists parts of the main island as level 1 pieces, many marked as crossing the floor (P8, P16, P21, P22, P25, P27, P30, P35, P40, P41). They look like level 1 only because the sheet at -7.95 lies under them. They are the island's ordinary ground at its edge, no bridges: no bar and no walls-hidden for them. The plateau P11 has no way under it either.",
+   "applies_to": {
+    "box": [
+     218,
+     234,
+     398,
+     324
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "square-holes",
+   "text": "White squares and straight cut edges in the southern high ground, such as at (308,284), (268,308), (323,310) and along y 336 to 352, are missing terrain, not pits or walls. The game map draws nothing there; let the high ground fade out as it does.",
+   "applies_to": {
+    "box": [
+     215,
+     278,
+     405,
+     358
+    ]
+   },
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "caves",
+   "text": "Two short caves the game map does not draw, both with floor data. West: mouth at (303,308), bends north, ends blind at (310,302). East: mouth at (345,316), bends south, ends blind at (342,323). Each goes on from the gully that leaves the main island there. Use the caves trim only inside its target boxes: its cut at 4 yalms also slices the hills and outer islands, and the holes and square lines there mean nothing.",
+   "applies_to": {
+    "box": [
+     298,
+     298,
+     350,
+     326
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "floating-rocks",
+   "text": "The clusters of small rocks with bushes between the islands are scenery the game map does not draw. They stay in the pictures because they hide next to no floor, but they bring many of the wall lines.",
+   "applies_to": {
+    "box": [
+     165,
+     155,
+     450,
+     362
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "trims-remove",
+   "text": "The islands trim removes trees and bushes of the main island only; the game map draws none. The caves trim removes everything over 4 yalms, so the hills, the central plateau and the southern high ground that the game map draws show only in the islands trim.",
+   "applies_to": {
+    "box": [
+     218,
+     234,
+     405,
+     358
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "59968d8c7a642ac351f19f7ab203ad9bd4a9063b",
+    "frame.json": "37f0ec949a8bb3afc4c482172324065cb491bd7d",
+    "walkable.geojson": "e374b36773a0c884240bf567ed49ab668c7fab5a"
+   },
+   "outputs": {
+    "trim.json": "dad0d570900ab568f160ebb1eda9defaa425cef6"
+   }
+  }
+ ]
+}

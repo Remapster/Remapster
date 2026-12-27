@@ -1,0 +1,266 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "1fac8598fe2fa2de40de12d4b5f7f7d25620d742",
+    "features.geojson": "62b6df9841cce50f8bb107be7de2cc700f609d35",
+    "frame.json": "0271023124058563bfdcc7b320d5a31624139d0d",
+    "trim.json": "887c3e3635238c855ae61b8c25186e14206a8ab0",
+    "walkable.geojson": "bc03bc81104e19227a5358b594032c2998616485"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "sealed-corridors",
+   "text": "Six short corridor ends lie behind the unbroken walls of the halls, seen closed in 3D at all six; their far ends open on nothing. The game map leaves them out. They are drawn by F-03 with paler lines (data-unreached), the hall walls run across them unbroken, and their far ends are open by E-01. No label or arrow belongs there.",
+   "applies_to": {
+    "feature": "sealed-corridors"
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sealed-nw",
+   "text": "Sealed corridor end, unreachable on purpose.",
+   "applies_to": {
+    "box": [
+     894,
+     856,
+     918,
+     872
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sealed-sw",
+   "text": "Sealed corridor end, unreachable on purpose.",
+   "applies_to": {
+    "box": [
+     920,
+     1002,
+     936,
+     1026
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sealed-n-hall-west",
+   "text": "Sealed corridor end, unreachable on purpose.",
+   "applies_to": {
+    "box": [
+     1022,
+     792,
+     1046,
+     808
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sealed-n-hall-north",
+   "text": "Sealed corridor end, unreachable on purpose.",
+   "applies_to": {
+    "box": [
+     1112,
+     766,
+     1128,
+     790
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sealed-s-hall-south",
+   "text": "Sealed corridor end, unreachable on purpose.",
+   "applies_to": {
+    "box": [
+     1048,
+     1066,
+     1064,
+     1090
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sealed-s-hall-east",
+   "text": "Sealed corridor end, unreachable on purpose.",
+   "applies_to": {
+    "box": [
+     1130,
+     1048,
+     1154,
+     1064
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-terrace",
+   "text": "Raised terrace at 72 yalm, about 4 yalm over the way beside it. No stairs or ramp up were found. Its edge has full lines, as on the game map, and no opening. The slightly wavy edge in the data is ruled straight. The data has an event point in the middle of each terrace (e4i6 here, e4i7 on the south one), so people may be brought up there by one; this was not checked.",
+   "applies_to": {
+    "box": [
+     918,
+     854,
+     980,
+     916
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-terrace",
+   "text": "As north-terrace: 72 yalm, no way up found, full lines.",
+   "applies_to": {
+    "box": [
+     918,
+     940,
+     980,
+     1002
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hidden-door",
+   "text": "The chamber and its narrow way are not on the game map. The surveyor says the brief lists no door there, but it does: _mio at (1005, 928). In 3D it looks like the wall round it. By R-07 it is an opening like any other. The opening and the way are drawn 8 px wide for 6.4 px in the data, so that the gap stays open between the 3 px lines.",
+   "applies_to": {
+    "box": [
+     1003,
+     904,
+     1080,
+     952
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "porch-steps",
+   "text": "Steps lead from the hall (68 yalm) up to the porch (70 yalm) at about x 918 to 922, y 916 to 940, climbing west. The game map draws lines across there. The drawing has plain floor.",
+   "applies_to": {
+    "box": [
+     916,
+     916,
+     924,
+     940
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "throne-room-way",
+   "text": "compose dashed the way west of the door _min as covered. It is an indoor corridor like the one to map 3 and solid on the game map, so its floor has data-covered=\"no\" and its walls are solid.",
+   "applies_to": {
+    "box": [
+     848,
+     920,
+     900,
+     936
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "1fac8598fe2fa2de40de12d4b5f7f7d25620d742",
+    "features.geojson": "62b6df9841cce50f8bb107be7de2cc700f609d35",
+    "frame.json": "0271023124058563bfdcc7b320d5a31624139d0d",
+    "trim.json": "887c3e3635238c855ae61b8c25186e14206a8ab0",
+    "walkable.geojson": "bc03bc81104e19227a5358b594032c2998616485"
+   },
+   "outputs": {
+    "drawing.svg": "284c79795008a3d4b0300718dd34d5cc09722814"
+   }
+  }
+ ]
+}

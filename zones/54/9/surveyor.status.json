@@ -1,0 +1,185 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (cave 0.997, stores 0.999; all floor 0.997); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "a85c0afe4a752c20ac70cc540381b8cba49eec0e",
+    "frame.json": "d67fd4ab278e1984ddf441f48bcc0eaf6e87355b",
+    "walkable.geojson": "fb6e653317fc845ec744501e17751f6eed7e4826"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lofts",
+   "text": "Two wooden lofts, west and east in the cavern: decks at 11.3 yalm, floor of the cavern at 7.3. A ramp leads up to each from the middle of the cavern (at v 256.1 to 257.9, west ramp u 251.0 to 254.0, east ramp u 257.9 to 260.8). The ramps are slopes of planks without steps. The game map draws neither loft nor ramp. The wall lines give only parts of the deck edges: take the outlines from the cave trim. The dark grating in each deck (about 252.7, 253.6 and 259.2, 253.6) is a mesh of its own at deck height, no hole.",
+   "applies_to": {
+    "box": [
+     249.4,
+     251.1,
+     262.6,
+     258.2
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "storerooms",
+   "text": "Under each loft lies a storeroom, floor 8.2 yalm, shown in the stores trim only. Its sides are boards and barred or slatted openings; I saw no doorway in the pictures, but did not check every side. The gratings in the decks may open. So it may be floor nobody reaches: decide between a covered lower outline and paler lines (F-03). The data counts it as room 580's lower storey.",
+   "applies_to": {
+    "box": [
+     249.4,
+     251.1,
+     262.6,
+     258.2
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stores-ramps",
+   "text": "The stores trim removes both ramps to show the ground under them. That is no way through: draw the ramps from the cave trim. The scraps of plank left at v 255.8 are what remains of the deck edge.",
+   "applies_to": {
+    "box": [
+     250.9,
+     255.5,
+     260.9,
+     258.2
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "room-580",
+   "text": "Room 580 is the cavern behind the door _1ii at (256, 264), with rock walls. Its floor is split between the two trims (63% in cave, 41% in stores, 99% together), so neither shows it whole. The game map draws the cavern open to the tunnel, as floor with walls.",
+   "applies_to": {
+    "box": [
+     249.4,
+     249.4,
+     262.6,
+     264.2
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-passage",
+   "text": "The straight edge at u 232 is where the data was cut: the way goes on west to map 54/3. The preview puts a wall line across it; it must be open. The game map draws it as a closed bulge.",
+   "applies_to": {
+    "box": [
+     231,
+     253.5,
+     235,
+     258
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pillars",
+   "text": "Two groups of three holes in the floor, by the west passage and south of the door, are rock pillars people walk round. The game map leaves them out.",
+   "applies_to": {
+    "box": [
+     236,
+     250,
+     262,
+     276
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-z1i7",
+   "text": "The brief lists exit z1i7 at px (896, 1314), map units (224, 328.5). No floor of this map lies there: it is at the south end of another tunnel of the zone. I think it does not belong on this map.",
+   "applies_to": {
+    "box": [
+     222,
+     326,
+     226,
+     331
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "dead-ends",
+   "text": "The ends at (256, 228), (272, 260) and (272, 284) are closed rock in the geometry, and the game map closes them too.",
+   "applies_to": {
+    "box": [
+     254,
+     227,
+     275,
+     285
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "a85c0afe4a752c20ac70cc540381b8cba49eec0e",
+    "frame.json": "d67fd4ab278e1984ddf441f48bcc0eaf6e87355b",
+    "walkable.geojson": "fb6e653317fc845ec744501e17751f6eed7e4826"
+   },
+   "outputs": {
+    "trim.json": "6266dca099e71890d5a98e479feb70e2ac9d7d8f"
+   }
+  }
+ ]
+}

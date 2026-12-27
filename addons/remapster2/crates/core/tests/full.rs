@@ -1,5 +1,6 @@
 //! The full map as the game sees it: what is drawn, what can be clicked and what is asked for.
-mod stand_in;
+mod helpers;
+use helpers::*;
 use rm_core::{
     draw::*,
     input::{Area, Full, Hits},
@@ -7,7 +8,6 @@ use rm_core::{
     widget::Widget,
     work::*,
 };
-use stand_in::*;
 
 const HERE: MapId = MapId { zone: 9, map: 0 };
 const UPSTAIRS: MapId = MapId { zone: 9, map: 1 };
@@ -674,6 +674,84 @@ fn the_pin_and_the_games_menus_decide_what_shows_and_where() {
     assert!(p.hits == nothing && p.g.list.vertices.is_empty(), "everything hides while zoning");
 }
 
+/// The game's menu stays: whoever asks for the map meanwhile gets it over that, pinned, and not later when the menu closes.
+#[test]
+fn under_a_menu_that_stays_the_map_opens_pinned() {
+    for open_before in [false, true] {
+        let mut p = Player::closed(SCREEN, 0.0, 0.0);
+        if open_before {
+            p.after(Action::ToggleFull);
+        }
+        p.now.menu_open = true;
+        p.settle();
+        assert_eq!(p.hits.full, Full::Hidden);
+        p.after(Action::ToggleFull);
+        (0..30).for_each(|_| _ = p.frame());
+        assert_eq!(p.hits.full, Full::Pinned);
+        // And the same button closes it.
+        p.after(Action::ToggleFull);
+        (0..30).for_each(|_| _ = p.frame());
+        assert_eq!(p.hits.full, Full::Hidden);
+        p.now.menu_open = false;
+        p.settle();
+        assert_eq!(p.hits.full, Full::Hidden, "it does not come later");
+    }
+    // A command is typed in a menu too, which is gone right after that.
+    let mut p = Player::closed(SCREEN, 0.0, 0.0);
+    p.now.menu_open = true;
+    p.settle();
+    p.act(Action::ToggleFull);
+    (0..3).for_each(|_| _ = p.frame());
+    p.now.menu_open = false;
+    p.settle();
+    assert_eq!(p.hits.full, Full::Open, "as always, and Escape closes it");
+}
+
+/// The line that a command is typed in counts as a menu of the game, so it hides the map that the command is to close.
+#[test]
+fn a_command_in_chat_closes_the_map_that_its_line_hides() {
+    for pinned in [false, true] {
+        let mut p = Player::closed(SCREEN, 0.0, 0.0);
+        for shows in [Full::Open, Full::Hidden, Full::Open] {
+            if pinned && shows == Full::Hidden {
+                p.after(Action::TogglePin);
+            }
+            p.now.menu_open = true;
+            (0..60).for_each(|_| _ = p.frame());
+            p.act(Action::ToggleFull);
+            (0..3).for_each(|_| _ = p.frame());
+            p.now.menu_open = false;
+            p.settle();
+            assert_eq!(p.hits.full, shows, "pinned: {pinned}");
+        }
+        // Twice in the same line: the second one takes back the first.
+        p.now.menu_open = true;
+        p.settle();
+        p.act(Action::ToggleFull);
+        p.act(Action::ToggleFull);
+        p.now.menu_open = false;
+        p.settle();
+        assert_eq!(p.hits.full, Full::Hidden);
+    }
+}
+
+/// The game has its menu open for as long as somebody lies there, up to an hour.
+#[test]
+fn a_fallen_player_can_open_the_map_with_the_key() {
+    let mut p = Player::closed(SCREEN, 0.0, 0.0);
+    p.now.menu_open = true;
+    p.settle();
+    assert!(!p.hits.toggles, "it may mean something else in a menu");
+    p.now.fallen = true;
+    p.settle();
+    assert!(p.hits.toggles);
+    p.after(Action::ToggleFull);
+    (0..30).for_each(|_| _ = p.frame());
+    assert!(p.hits.full == Full::Pinned && p.hits.toggles);
+    p.after(Action::ToggleFull);
+    assert_eq!(p.hits.full, Full::Hidden);
+}
+
 #[test]
 fn nothing_opens_while_everything_hides() {
     let mut p = Player::closed(SCREEN, 0.0, 0.0);
@@ -1131,7 +1209,7 @@ fn the_letters_beside_the_map_agree_with_the_position() {
 #[test]
 fn the_bar_is_dark_in_the_first_half_of_each_cell() {
     let mut p = Player::closed(SCREEN, 0.0, 0.0);
-    p.g = Game::new(&PAPER.replace("bar-dark = \"#a4814c\"", "bar-dark = \"#123456\""));
+    p.g = Game::new(&format!("{PAPER}{MAP_LOOK}[colours]\nbar-dark = \"#123456\""));
     p.settle();
     p.act(Action::ToggleFull);
     p.settle();
@@ -1172,15 +1250,9 @@ fn the_bar_is_dark_in_the_first_half_of_each_cell() {
 fn the_lines_of_the_grid_go_on_beside_the_letters() {
     const BETWEEN: Argb = 0x8010_2030;
     const RULE: Argb = 0xFF20_4060;
-    let look = [
-        ("on-ruler = \"#4e1904", "on-ruler = \"#204060"),
-        ("rule = 0.5              # how strong the lines", "rule = 1 #"),
-    ]
-    .iter()
-    .fold(PAPER.to_string(), |s, (from, to)| {
-        assert!(s.contains(from));
-        s.replace(from, to)
-    });
+    let from = "rule = 0.5              # how strong the lines";
+    assert!(PAPER.contains(from));
+    let look = PAPER.replace(from, "rule = 1 #") + MAP_LOOK + "[colours]\non-ruler = \"#204060\"";
     // Which sides have a strip: left, top, right, bottom.
     let some = [[true; 4], [false, true, false, false], [true, true, false, false], [false, false, true, true]];
     // On the larger screen the lines are two pixels thick.
@@ -1268,10 +1340,10 @@ fn the_lines_of_the_grid_go_on_beside_the_letters() {
 /// The cells that are marked in the strips are those of the position: the mouse's, and the player's only on their own map.
 #[test]
 fn the_marks_are_the_cells_of_the_mouse_and_of_the_player() {
-    let look =
-        [("mouse = 0.16", "mouse = 1"), ("you = 0.38", "you = 1"), ("on-ruler = \"#4e1904", "on-ruler = \"#123456")]
-            .iter()
-            .fold(PAPER.replace("arrow = \"#f0a63c", "arrow = \"#654321"), |s, (from, to)| s.replace(from, to));
+    let look = [("mouse = 0.16", "mouse = 1"), ("you = 0.38", "you = 1"), ("arrow = \"#f0a63c", "arrow = \"#654321")]
+        .iter()
+        .fold(PAPER.to_string(), |s, (from, to)| s.replace(from, to));
+    let look = look + MAP_LOOK + "[colours]\non-ruler = \"#123456\"";
     let mut p = Player::closed(SCREEN, 100.0, 60.0);
     p.g = Game::new(&look);
     p.settle();

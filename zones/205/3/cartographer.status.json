@@ -1,0 +1,228 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "e2fb802e75b79854917bbac19b66805e1a4edbb0",
+    "features.geojson": "533969321ede58ecb18ccf54cedfcead9115789f",
+    "frame.json": "264a361709f96d3e461971f9a8c451fe1e13b660",
+    "trim.json": "5a7edce9269ba3df1c7088299b3ac189ad4c99ae",
+    "walkable.geojson": "a101617e1c25035d62499c990510d856432fe7b8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "e2fb802e75b79854917bbac19b66805e1a4edbb0",
+    "features.geojson": "533969321ede58ecb18ccf54cedfcead9115789f",
+    "frame.json": "264a361709f96d3e461971f9a8c451fe1e13b660",
+    "trim.json": "5a7edce9269ba3df1c7088299b3ac189ad4c99ae",
+    "walkable.geojson": "a101617e1c25035d62499c990510d856432fe7b8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pits",
+   "text": "The two brown patches of the game map are drawn as pits (data-pit). The data has an unseen surface over each at the height of the ground around it (P9, P31), so people may be able to walk over them; the game map shows them brown, and nothing leads on below. The pit in the small chamber is the same case as this one, near (836, 974).",
+   "applies_to": {
+    "box": [
+     1086,
+     818,
+     1134,
+     872
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "small-hollows",
+   "text": "The dark hollows and cracks in the floor of both chambers and the ways between are left out on purpose: the game map shows none. The picture has them about 3 yalm deep; at the five hollows checked in the big chambers the floor data lies at about -4.8, some 1 yalm under the ground around.",
+   "applies_to": {
+    "box": [
+     700,
+     740,
+     1370,
+     1320
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-pillar",
+   "text": "The small closed outline is a pillar of rock about 9 yalm high that people walk round. The game map leaves it out. It is no pit and has no mark.",
+   "applies_to": {
+    "box": [
+     1072,
+     784,
+     1099,
+     810
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-passage",
+   "text": "The brief calls the passage to 205/2 here stairs. The data on this map is a rock slope, and I saw no steps in the pictures from above; the game map draws none.",
+   "applies_to": {
+    "box": [
+     934,
+     1210,
+     984,
+     1322
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "door-5p4",
+   "text": "Door _5p4 at (1088, 1728) stands about 60 yalm under this map and outside its floor. Nothing is drawn for it.",
+   "applies_to": {
+    "box": [
+     1080,
+     1720,
+     1096,
+     1736
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shelf-ledges",
+   "text": "F001: the ledge lines inside the wall of both big chambers are the fronts of rock shelves, 2 to 4 yalm over the floor. Ends that stop in the open are meant: there the front turns into a slope that looks gentle enough to walk up in the height map. The rock at the inner corner near (826, 1236) and the slopes at the bulges of the walls have no ledge.",
+   "applies_to": {
+    "box": [
+     680,
+     680,
+     1240,
+     1366
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shelf-closed-ne",
+   "meant": true,
+   "text": "This shelf is steep along its whole front, so its ledge meets the wall at both ends. People can drop off it and not climb up. No mistake.",
+   "applies_to": {
+    "box": [
+     955,
+     730,
+     978,
+     812
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shelf-closed-sw",
+   "meant": true,
+   "text": "The same as shelf-closed-ne, in the south chamber.",
+   "applies_to": {
+    "box": [
+     699,
+     1114,
+     723,
+     1198
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "e2fb802e75b79854917bbac19b66805e1a4edbb0",
+    "features.geojson": "533969321ede58ecb18ccf54cedfcead9115789f",
+    "frame.json": "264a361709f96d3e461971f9a8c451fe1e13b660",
+    "trim.json": "5a7edce9269ba3df1c7088299b3ac189ad4c99ae",
+    "walkable.geojson": "a101617e1c25035d62499c990510d856432fe7b8"
+   },
+   "outputs": {
+    "drawing.svg": "ddf4630e505f3cd3b480a7e52f04e6dc0d79a9d7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "e2fb802e75b79854917bbac19b66805e1a4edbb0",
+    "features.geojson": "533969321ede58ecb18ccf54cedfcead9115789f",
+    "frame.json": "264a361709f96d3e461971f9a8c451fe1e13b660",
+    "trim.json": "5a7edce9269ba3df1c7088299b3ac189ad4c99ae",
+    "walkable.geojson": "a101617e1c25035d62499c990510d856432fe7b8"
+   },
+   "outputs": {
+    "drawing.svg": "498e01a83b136cd558dc03e9b3e1ee105b1a7174"
+   }
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "surveyor",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "surveyor",
@@ -17,12 +17,39 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (castle 0.994; all floor 0.994); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "a9c1405fe969e41f5c3c9d8c5975cabc7a450061",
+    "frame.json": "f090fffad9ab5614c1a829689db13feb7e3e4a07",
+    "walkable.geojson": "437c259ebceb49d8836f0c1abe5cc60b685ebecd"
+   }
   }
  ],
  "handoff": [
   {
+   "applies_to": {
+    "box": [
+     226,
+     242,
+     271,
+     287
+    ]
+   },
    "id": "open-drop",
-   "text": "The two large openings inside the ring are drops to the floor of a hall that belongs to another map of the zone, not solid rock and not missing floor. The ring's inner edge is a ledge. The game's map draws both edges.",
+   "text": "The two large openings inside the ring are holes: open drops of about 16 yalm, from the ring at 15.7 to the floor of a hall at 0 that belongs to map 151/1. They are not solid rock and not missing floor. The ring's inner edge is a ledge, uneven, all the way round each; the game map draws both edges. The rules for holes and pits (W-11, W-12) hold, and E-09 says a hole has no red arrow. A rock tip at about (244, 252), top at 14.8, stands up from the hall in the north opening: it is not on this map.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
    "applies_to": {
     "box": [
      226,
@@ -31,34 +58,16 @@
      287
     ]
    },
-   "for": [
-    "cartographer",
-    "reviewer"
-   ],
-   "by": "surveyor",
-   "at": "2026-12-22"
-  },
-  {
    "id": "rock-pillars",
-   "text": "The four round bumps on the ring, at about (229, 258), (229, 269), (251, 274) and (258, 245), are the feet of rock pillars that rise to the ceiling, cut open by the trim. They hide a little floor at their feet, which the cover counts as hidden. The game's map does not draw them.",
-   "applies_to": {
-    "box": [
-     226,
-     242,
-     271,
-     287
-    ]
-   },
+   "text": "The four round bumps on the ring, at about (229, 258), (229, 269), (251, 274) and (258, 245), are the feet of rock pillars that rise to the ceiling, cut open by the trim. They hide a little floor at their feet, which the cover counts as hidden. The level 1 pieces there (P8, P9, P11, P12, P13 in the brief) are the slopes of these feet, not a bridge or a storey. The game map does not draw them.",
    "for": [
     "cartographer",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "ring-banks",
-   "text": "The darker strip along the ring's outer side is a sloping rock bank with small ledges at the foot of the wall. The room's edge is its outer side; the preview's wall lines have gaps there.",
    "applies_to": {
     "box": [
      225,
@@ -67,6 +76,8 @@
      288
     ]
    },
+   "id": "ring-banks",
+   "text": "The darker strip along the ring's outer side is a sloping rock bank with small ledges at the foot of the wall. The room's edge is its outer side; the preview's wall lines have gaps there.",
    "for": [
     "cartographer"
    ],
@@ -74,8 +85,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "wall-across-south-hall",
-   "text": "The line across the south hall at u 272 is real: a stone wall that is a door (_47n in the brief). Behind it is a closed end with two braziers and a small stand at the east wall, by doors _47q to _47t. The game's map draws the hall without this wall.",
    "applies_to": {
     "box": [
      270,
@@ -84,16 +93,17 @@
      316
     ]
    },
+   "id": "wall-across-south-hall",
+   "text": "The line across the south hall at u 272 is the closed stone door _47n (seen in 3D from both sides: it fills the whole width until it opens). By R-07 a door that opens by a lever or key is an opening like any other, with no sign and no label unless the game map names it, and it names none. The brief gives the door 4 yalm. Behind it is the end of the same hall, with two braziers and a small stand at the east wall by doors _47q to _47t. The game map draws the hall without this wall.",
    "for": [
     "cartographer",
+    "decorator",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "north-stairs",
-   "text": "The long north corridor climbs by stairs (the dark bands), and its side walls have few wall lines in the preview. Both sides are walled all the way: take them from the floor's edge. The same holds for the ends of the west corridor, about (184-208, 280), and the east one, about (320-329, 248).",
    "applies_to": {
     "box": [
      245,
@@ -102,25 +112,27 @@
      231
     ]
    },
+   "id": "north-stairs",
+   "text": "The long north corridor climbs by stairs (the dark bands), from 15.7 to 55.8, and its side walls have few wall lines in the preview. Both sides are walled all the way: take them from the floor's edge. The same holds for the ends of the west corridor, about (184-208, 280), which climbs to 31.8, and the east one, about (320-329, 248), which goes down to 7.8.",
    "for": [
-    "cartographer"
+    "cartographer",
+    "decorator"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
    "id": "open-ends",
-   "text": "Five corridors stop where the floor of this map ends and go on in another map of the zone: (248, 192), (224, 216), (320, 248), (208, 280) and (288, 296). Leave them open. The brief lists no exits because these are not zone lines.",
+   "text": "Four corridors go on at walking height in other maps of the zone, seen in 3D: (224, 216) west to 151/6, (320, 248) west to 151/1, (208, 280) east to 151/3 and (288, 296) east to 151/5. They are passages: leave them open. The brief lists no exits because these are not zone lines. The fifth passage in the brief, (248, 192) to 151/4, is not like them: see north-ledge.",
    "for": [
     "cartographer",
+    "decorator",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "idol-room",
-   "text": "The keyhole shape in this room is a ramp up to a raised platform with a dark metal idol on it (trap6_zou_b, the dark spot). The trim leaves the idol standing up to about 5 yalm over the room.",
    "applies_to": {
     "box": [
      276,
@@ -129,11 +141,60 @@
      252
     ]
    },
+   "id": "idol-room",
+   "text": "The keyhole shape in this room is a ramp up to a raised platform with a dark metal idol on it (trap6_zou_b, the dark spot). The trim leaves the idol standing up to about 5 yalm over the room.",
    "for": [
     "cartographer"
    ],
    "by": "surveyor",
    "at": "2026-12-22"
+  },
+  {
+   "id": "north-ledge",
+   "applies_to": {
+    "box": [
+     246,
+     190,
+     250,
+     197
+    ]
+   },
+   "text": "This corrects my earlier open-ends, which counted the north corridor as open; F001 was right. The floor data stops at v 192, but the floor runs on level at 55.8 to about v 195.5 and meets a stone face about 6 yalm high across the full width. Nobody can walk on south. On top of the face, at about 61.8, a corridor of 151/4 begins, open to this one, with no wall or railing on its edge. So the line there is a ledge with its high side south. By its shape it may be a one-way drop from 151/4 into this map (E-09); that people can jump down is not proven by the data. The game map only shows the corridor closed here.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "built-or-natural",
+   "applies_to": {
+    "box": [
+     226,
+     242,
+     271,
+     287
+    ]
+   },
+   "text": "Corridors, wide halls and square chambers have straight walls of laid stone. The ring is the uneven place: its inner edge and its outer banks are rough and bent. Its ground has the same earth texture as the corridors, so the texture does not decide the floor's kind.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "chambers",
+   "text": "The data has no rooms on this map: every chamber, also those behind the doors _473 and _471, belongs to the zone itself, so none is one the game keeps apart (R-02). The thin level 1 strips at 18.7 to 20 yalm along the chambers' sides are the top of a narrow ledge on the walls, 3 to 4 yalm over the floor, not floor to draw.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
   }
  ],
  "pending": [

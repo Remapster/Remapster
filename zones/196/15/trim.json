@@ -1,0 +1,11 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "mine", "why": "the whole mine: its caverns and tunnels, and the deep hall in the middle with its decks and stairs",
+   "target": [{"source": "main"}],
+   "ops": [{"op": "cut", "above": 2, "why": "rock ceilings of the caverns, and the vaults and timber frames of the tunnels"},
+           {"op": "notfloor", "names": ["koya01", "koya02", "yagura1"], "why": "roofs of the small sheds and tops of the lookout stands, nobody walks there"},
+           {"op": "drop", "names": ["koya01", "koya02", "yagura1"], "why": "small sheds and lookout stands that hide cavern floor; the game map draws none"}]},
+  {"name": "underpass", "why": "the same mine with the upper deck of the hall's south side and the hall's west ledge taken away: the way under the deck, from the west deck to the east deck, and the hall floor under the ledge",
+   "target": [{"source": "main"}],
+   "exclude": [{"box": [244.5, 223.5, 252.5, 232.0], "h": [37.5, 44]}, {"box": [232.5, 213.0, 236.8, 219.8], "h": [30.5, 34]}],
+   "ops": [{"op": "cut", "above": 2, "why": "rock ceilings and tunnel vaults, and the deck and ledge over the lower floor"},
+           {"op": "drop", "names": ["koya01", "koya02", "yagura1"], "why": "small sheds and lookout stands that hide cavern floor; the game map draws none"}]}]}

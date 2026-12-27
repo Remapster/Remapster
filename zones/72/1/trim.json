@@ -1,0 +1,65 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the main hall, its corridors and the three chambers, all on one level",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": 3.5,
+     "why": "ceilings, roofs, door lintels and wall tops: the floor lies between -4.5 and 1, but for the north stairs, kept below"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:176"
+     ],
+     "why": "the north stairs and their landing at 4 yalms, before the closed door"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      195,
+      215,
+      305,
+      300
+     ],
+     "h": [
+      7.5,
+      20
+     ],
+     "why": "cornices, arch mouldings, wall tops and ceiling frames 8 to 18 yalms up; no stairs or door leads there"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "ar_dr_futi1"
+     ],
+     "h": [
+      3.8,
+      4.4
+     ],
+     "why": "tops of the door frames"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "ar_ts_pole01_h"
+     ],
+     "h": [
+      3.0,
+      4.3
+     ],
+     "why": "tops of the short pillars round the pools"
+    }
+   ]
+  }
+ ]
+}

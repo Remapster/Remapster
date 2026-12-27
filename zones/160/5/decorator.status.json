@@ -1,0 +1,82 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e878ecc92585d463fb2c9e586c504f51f1b9f16d",
+    "edges.geojson": "e263ffaf32b19dc618909eb3aeb19cf2a714bd29",
+    "features.geojson": "d5758527d6b5ead2bcb1424948e3b88a9f75236d",
+    "frame.json": "d0bc585a7cfa845aeab5be1bbd9610d53283b6ff",
+    "trim.json": "936d535af07ea01bf75fcdb789adc5b50423818f",
+    "walkable.geojson": "78f7859b70bac2617b94633cf53f345caf2e37c6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pillars-as-landmark",
+   "text": "The six small circles are the roped stone pillars of the chamber, drawn from the texture and height maps. The game map does not show them. Their ropes hang overhead and are left out, as lines there would read as walls.",
+   "applies_to": {
+    "box": [
+     980,
+     980,
+     1072,
+     1072
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "one-way-at-ledge",
+   "text": "The red arrow marks the drop of about 5 yalms or more from the south-east tunnel into the chamber (E-09). By the data people get down and not back up; nobody tested it in the game, and the game map shows no line there. It crosses the ledge south-west of its middle, to keep clear of the pillars and the tunnel wall.",
+   "applies_to": {
+    "box": [
+     1030,
+     1015,
+     1092,
+     1110
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "e878ecc92585d463fb2c9e586c504f51f1b9f16d",
+    "edges.geojson": "e263ffaf32b19dc618909eb3aeb19cf2a714bd29",
+    "features.geojson": "d5758527d6b5ead2bcb1424948e3b88a9f75236d",
+    "frame.json": "d0bc585a7cfa845aeab5be1bbd9610d53283b6ff",
+    "trim.json": "936d535af07ea01bf75fcdb789adc5b50423818f",
+    "walkable.geojson": "78f7859b70bac2617b94633cf53f345caf2e37c6"
+   },
+   "outputs": {
+    "decor.svg": "aa0d2c8456312f783dbbcc11bb05d97af5343f49",
+    "labels.json": "218237a3e3a3cddca846a010401f83281e530d87"
+   }
+  }
+ ]
+}

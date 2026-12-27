@@ -1,0 +1,145 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "575484268d36fee8a686a564508c38432ca09cf7",
+    "edges.geojson": "a3b1da6fb7ecd1820d65f7fb4db46284f906a6b5",
+    "features.geojson": "49534210ab3c41455f7bae3d64326c8ddefb7601",
+    "frame.json": "73dc08163d71258a9026f467b202525e01793b97",
+    "trim.json": "9a4c6655d8602525735d637155f675c0ba6ba7b5",
+    "walkable.geojson": "a3a25bd85d8008ab0e26da4c023e15a119341ca9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "6bfb9f74cfd3bbf49eb202974aa8ab93daf73b0e",
+    "edges.geojson": "a3b1da6fb7ecd1820d65f7fb4db46284f906a6b5",
+    "features.geojson": "49534210ab3c41455f7bae3d64326c8ddefb7601",
+    "frame.json": "73dc08163d71258a9026f467b202525e01793b97",
+    "trim.json": "9a4c6655d8602525735d637155f675c0ba6ba7b5",
+    "walkable.geojson": "a3a25bd85d8008ab0e26da4c023e15a119341ca9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "arrows-small",
+   "text": "The ten red arrows at the balconies are the stencil at 28 % of its size, on purpose: the floor below each edge is only 17 px deep, and the full arrow ends outside the building.",
+   "applies_to": {
+    "box": [
+     1010,
+     482,
+     1038,
+     518
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "machine-drawing",
+   "text": "The machines are drawn after the words of F006 and the texture. The drawing of 35/2 is not in the decorator's folder, so nobody has compared the two yet.",
+   "applies_to": {
+    "box": [
+     876,
+     562,
+     900,
+     590
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "machine-on-platform-edge",
+   "text": "In the south room the machine's ring lies on the outline of the platform on purpose, as the brief's machine-bridge has it. Its three legs go out over the pit.",
+   "applies_to": {
+    "box": [
+     1010,
+     1074,
+     1038,
+     1102
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-names",
+   "text": "labels.json is empty on purpose: the game map prints only the title, and the brief lists no exits or names.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "575484268d36fee8a686a564508c38432ca09cf7",
+    "edges.geojson": "a3b1da6fb7ecd1820d65f7fb4db46284f906a6b5",
+    "features.geojson": "49534210ab3c41455f7bae3d64326c8ddefb7601",
+    "frame.json": "73dc08163d71258a9026f467b202525e01793b97",
+    "trim.json": "9a4c6655d8602525735d637155f675c0ba6ba7b5",
+    "walkable.geojson": "a3a25bd85d8008ab0e26da4c023e15a119341ca9"
+   },
+   "outputs": {
+    "decor.svg": "1c11693817b61e210dacaf596bbc548c5ff0f8e6",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "6bfb9f74cfd3bbf49eb202974aa8ab93daf73b0e",
+    "edges.geojson": "a3b1da6fb7ecd1820d65f7fb4db46284f906a6b5",
+    "features.geojson": "49534210ab3c41455f7bae3d64326c8ddefb7601",
+    "frame.json": "73dc08163d71258a9026f467b202525e01793b97",
+    "trim.json": "9a4c6655d8602525735d637155f675c0ba6ba7b5",
+    "walkable.geojson": "a3a25bd85d8008ab0e26da4c023e15a119341ca9"
+   },
+   "outputs": {
+    "decor.svg": "3151203792cd073a26e1138355f69bfeeaa5e78f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

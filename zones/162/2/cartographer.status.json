@@ -1,0 +1,177 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "476a836a52cbb1de01900364c935a99349b0938c",
+    "features.geojson": "97551c70463c359f4becd3b11d26a08e400355b8",
+    "frame.json": "f4b3846be02b7ff867e2cee18f3d8c049d19f148",
+    "trim.json": "01f62f5eddd94bfcff7c90e9000771028076b6d5",
+    "walkable.geojson": "599619b0450375c21e70401756a219b1995b9631"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "gallery-edge",
+   "text": "The inner edge of the gallery and its two east ends (x 1012) are ledges, not walls: the great hall lies 16 yalms below, on map 162/1. The game map draws a plain corridor in the form of a C, so the hall is left as paper and is not marked as a hole.",
+   "applies_to": {
+    "box": [
+     928,
+     992,
+     1013,
+     1120
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-beams",
+   "meant": true,
+   "text": "No floor here on purpose: the four passages of kind stairs to 162/1 in the brief are beams between the pillars of the great hall. They lead nowhere and the game map does not draw them.",
+   "applies_to": {
+    "box": [
+     944,
+     1008,
+     1024,
+     1104
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-ledge",
+   "meant": true,
+   "text": "No floor here on purpose: the ledge about 2 yalms wide that the data has along the hall's walls east of x 1012, with the passages to 162/1 at (1054, 1024) and (1054, 1088). The game map ends the gallery at x 1012. Nobody has checked in the game whether a player can get onto it.",
+   "applies_to": {
+    "box": [
+     1008,
+     988,
+     1060,
+     1124
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "one-level",
+   "text": "All floor is on floor-L0, also the gallery, which the brief has as piece P6 of level 1. The only floor under it is the plate at 10.2 that the surveyor marked as not floor, so there is no wall to hide.",
+   "applies_to": {
+    "box": [
+     928,
+     973,
+     1012,
+     1139
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "square-corners",
+   "text": "The chambers have corners cut off by about 2 yalms in the data. They are drawn square, as on the game map (W-07).",
+   "applies_to": {
+    "box": [
+     899,
+     835,
+     1021,
+     1277
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-stairs",
+   "text": "The west way is a stairway with low, broad steps (about 0.27 yalm each), drawn as plain floor. It climbs from 16 at the gallery to 48 at the west end. By the heights the steps lie, roughly, at x 770 to 792 and x 872 to 903 on the row y 1050 to 1062, at y 999 to 1048 in both upright parts, and along the top from about x 806 to 858. It is level from x 704 to about 770 and from about x 903 to the gallery. The game map draws no steps there.",
+   "applies_to": {
+    "box": [
+     704,
+     986,
+     928,
+     1062
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "candle-stands",
+   "text": "The small upright things about 3.5 yalms tall in the chambers, such as at (976, 848) and (913, 879), are free-standing candle stands. The game map does not draw them, so they have no line; the drops check lists nine of them. Its tenth, at (1008, 834), is the closed door of the north passage: the floor is level on both sides.",
+   "applies_to": {
+    "box": [
+     899,
+     832,
+     1021,
+     1277
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "476a836a52cbb1de01900364c935a99349b0938c",
+    "features.geojson": "97551c70463c359f4becd3b11d26a08e400355b8",
+    "frame.json": "f4b3846be02b7ff867e2cee18f3d8c049d19f148",
+    "trim.json": "01f62f5eddd94bfcff7c90e9000771028076b6d5",
+    "walkable.geojson": "599619b0450375c21e70401756a219b1995b9631"
+   },
+   "outputs": {
+    "drawing.svg": "6da38d649cc82ab462dcd9730430c2b4b8c2e96a"
+   }
+  }
+ ]
+}

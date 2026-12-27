@@ -1,0 +1,117 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "d4813263ebcea72f43421e0b017adc1a9996fb94",
+    "features.geojson": "3378891040aa4ce78da6fbe09df45f03589534de",
+    "frame.json": "85d52d7e9d9e90edf378d388e753e76e99a1f992",
+    "trim.json": "d0c8e3864572519d2b71f08f76967271b6c312fa",
+    "walkable.geojson": "54af6c5a2aaf65bc8a468baa79576b50af9149ec"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "deck-edges",
+   "text": "Nine wooden decks at about 19.2 yalm stand in the five halls, drawn as laid floor on floor-L1 with straight edges. The game map does not draw them. Each deck has a cell below it with the same outline, one yalm over the hall floor; the cells and the short steps to them are not drawn, because the deck covers them.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "deck-stairs",
+   "text": "Four decks have a flight of stairs; each lies in the narrow strip between two edge lines, which is open at the foot and to the deck on purpose. Flights, in px: x 1004 to 1016, y 801 to 807, climbing west; x 1005 to 1016, y 1049 to 1055, climbing west; x 769 to 775, y 1000 to 1011, climbing south; x 1273 to 1279, y 1000 to 1011, climbing south. The other five decks have no stairs in the data, so their edges are closed.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-pillars",
+   "text": "The groups of three small closed outlines where tunnels meet are rock pillars from floor to ceiling, two small and one larger. The game map leaves them out; people walk round them. They are no holes and get no mark.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-hall-rocks",
+   "text": "The two small closed outlines in the south hall are free-standing rocks, about 2 and 4 yalm high, not pillars or holes. The game map leaves them out.",
+   "applies_to": {
+    "box": [
+     998,
+     1241,
+     1018,
+     1266
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passages-narrow",
+   "text": "The ways at (795, 1120), (987, 1248) and (1254, 1120) run straight through a rock doorway, 12 px wide; the flared ends of the data there belong to the door and are left out. The way at (896, 1216) is as wide as its tunnel. The game map draws all four closed; the data shows floor of maps 2 and 3 behind them. svgq doors reports the side walls of the three doorways as running through the door's box: they stand beside the opening, which is open.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-gates",
+   "text": "An open wooden gate with a banner stands in the mouth of each hall, at (1024, 832), (1024, 1024), (800, 992), (1248, 992) and (1024, 1216). Nothing is drawn for them; the way is open.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "d4813263ebcea72f43421e0b017adc1a9996fb94",
+    "features.geojson": "3378891040aa4ce78da6fbe09df45f03589534de",
+    "frame.json": "85d52d7e9d9e90edf378d388e753e76e99a1f992",
+    "trim.json": "d0c8e3864572519d2b71f08f76967271b6c312fa",
+    "walkable.geojson": "54af6c5a2aaf65bc8a468baa79576b50af9149ec"
+   },
+   "outputs": {
+    "drawing.svg": "3ca48be70533c5870056d144f8d8ed59744b3783"
+   }
+  }
+ ]
+}

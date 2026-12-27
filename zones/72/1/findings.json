@@ -1,0 +1,323 @@
+{
+ "format": "remapster-findings/2",
+ "map": "72/1",
+ "next_id": 7,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T13:20Z",
+   "reviewed": {
+    "decor.svg": "1f6abe02a5c14b9f958a58005631e39047c9a2d1",
+    "drawing.svg": "7457dd7865b427a033026cdd311274ec02d291ac",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "d27d00a3723f0899b6606723eb42131ebb255151"
+   },
+   "coverage": {
+    "F-7": "west half of the northwest chamber: walls straight and joined, door gap at the south",
+    "G-7": "east half of the northwest chamber: walls joined; the gap at (832,957) is the doorway, so its two free ends in lint are right",
+    "F-8": "west side of the northwest corridor: straight and joined at the chamber",
+    "G-8": "west chamber and both corridors: walls join, three narrow doorways open, the door at (928,1056) is open",
+    "H-7": "north stair hall: closed at the north end, six thin stair lines across the climb, clear of the walls",
+    "H-8": "main hall, north part: walls join, the door at (1024,960) is open, the four pillars stand where the texture has them; the 1.4 to 1.6 yalm drops listed at pillar feet are small posts, no ledges",
+    "I-8": "east chamber and corridor: walls join, both narrow doorways open; the two free ends in lint at (1147,1021) and (1157,1021) are the sides of the doorway",
+    "G-9": "no floor here, only paper; the balcony outside the arc is rightly left out",
+    "H-9": "ledge of 4.5 yalms with its shadow, closed arc, three platforms in place; the terrace's two free pillars are missing",
+    "I-9": "no floor here, only paper; balcony and dark rock pillar are rightly left out"
+   },
+   "summary": "A small ruin, true to the data and the game map: hall, corridors, three chambers and the south arc are all there, with walls that join and doorways that are open. The drop to the south terrace has its line and shadow. Two blemishes: two free pillars on the terrace are not drawn, and the title lacks the game map's line Zhayolm Remnants."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T13:42Z",
+   "reviewed": {
+    "decor.svg": "c68c1530b5a0fa702d214dbb1f32d157a357229f",
+    "drawing.svg": "8b90ff9dc5466e26fc6d29d8ae9b7f6d96f86ae5",
+    "labels.json": "a48151c86aeb3b5d2a3f590bc05cc30f61b5cd36",
+    "map.svg": "86a60d8a57f588282e1c34e10a71afb0e5fd836c"
+   },
+   "coverage": {
+    "H-2": "title line Map #1 as before; the place's name now stands below it, in H-3",
+    "H-3": "Zhayolm Remnants stands where the game map prints it, clear of grid lines and of Map #1",
+    "G-7": "unchanged: northwest chamber's east half, walls joined, doorway open",
+    "H-7": "unchanged: stair hall with six thin stair lines, closed at the north",
+    "G-8": "unchanged: west chamber and corridors, doorways open",
+    "H-8": "walls and pillars as before; the tail of the red arrow lies on the hall floor between the south pillars",
+    "I-8": "unchanged: east chamber and corridor, walls joined, doorways open",
+    "G-9": "no floor here, only paper, as before",
+    "H-9": "the arrow crosses the ledge with its head on the terrace and touches no line; both pillars are drawn; the arrow's border pales the east wall",
+    "I-9": "no floor here, only paper; nothing of the arrow itself reaches in"
+   },
+   "summary": "The map is right and easy to read: hall, corridors, chambers and the low terrace match the data and the game map. The name Zhayolm Remnants, the red arrow at the drop and the two terrace pillars are now there, so all five findings are settled. One blemish is new: the arrow's light border pales the walls beside it."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "H-9/b2",
+   "box": [
+    992,
+    1122,
+    1056,
+    1131
+   ],
+   "ids": [
+    "pillar-nw",
+    "pillar-ne",
+    "pillar-sw",
+    "pillar-se"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The two free pillars on the south terrace are not drawn",
+   "text": "The four pillars of the main hall are drawn, but the two tall ones that stand free on the south terrace, at (996,1126) and (1052,1126), are not. In 3D they are as tall and as plain to see as those in the hall. Each takes about 6 by 7 px, 11 to 12 square yalms, more than the 9 that W-08 lets go. Right looks like this: one small circle at each spot, radius about 3 px, in the style of pillar-nw, on decorations. Keep the four in the hall as they are. The half pillars in the terrace's side walls, at (972,1120) and (1080,1120), need nothing.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Nothing changed in the decor: the cartographer has drawn both pillars as wall outlines (wall-t7c7a7, wall-t114b5) for F005, at the same two spots. Circles on top would draw them twice. The four in the hall stay as they are."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both pillars are drawn, as wall outlines by the cartographer; circles on top would draw them twice"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "H-2",
+   "box": [
+    964,
+    196,
+    1084,
+    236
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The title lacks the line Zhayolm Remnants",
+   "text": "Under the title the game map prints a second line, ~Zhayolm Remnants~, at about (1022,384). It is the only text that tells which part of the ruins this is. The finished map has Map #1 there and the name nowhere. The decorator's handoff no-names-in-ruins says the same, and is right that it is no label inside the map. For the editors to decide: show Zhayolm Remnants under the title, in place of Map #1 or with it.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the name now stands under the title as the label of F003, where the game map prints it; a second line in the title would show it twice"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Label \"Zhayolm Remnants\", type place, centred at (1024, 384), without the flourishes.",
+     "changed": [
+      "place.zhayolm-remnants"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Zhayolm Remnants stands centred at (1024,384), type place, clear of grid lines and the title"
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-3/c3",
+   "box": [
+    830,
+    340,
+    1220,
+    430
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The name Zhayolm Remnants is missing",
+   "text": "The game map prints ~Zhayolm Remnants~ under the title, at about (1024, 384). This map has no such label, while 72/2, 72/3 and 72/5 have theirs (Arrapago Remnants, Bhaflau Remnants, Nyzul Isle) at the same place. Without it a player cannot tell which of the look-alike maps this is (Z-01, N-03). Right: the label \"Zhayolm Remnants\", type place, centred at (1024, 384), without the flourishes, as on 72/2.",
+   "status": "fixed"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F007",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "rm-one-way in its own size, tail on the hall, head on the court, crossing the ledge between the half-round balcony and the east platform at about (1055, 1116). It is turned 55 degrees, down and to the right, not straight down: straight down it would lie on a platform, or on the pillar and the balcony's edge, and its tip would reach the arc. For the same reason its anchor is at (1043, 1102), about 14 px before the edge. The arrow touches no line; only its soft light border pales the pillar at (1052, 1126) and the court's east wall a little.",
+     "changed": [
+      "one-way-south"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the arrow crosses the ledge, tail on the hall and head on the terrace, clear of platforms, pillars and walls; the slant is needed at its fixed size"
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-9/c2",
+   "box": [
+    961,
+    1090,
+    1087,
+    1178
+   ],
+   "ids": [
+    "ledge-taf043"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "No one-way arrow at the drop into the low court",
+   "text": "At the south side of the hall the floor drops about 4.5 yalms to the low court in front of the arches. Only a low kerb stands on the edge, and the court has no stairs or ramp back up, so by the data it works one way (E-09). 72/6, 72/9 and 72/10 have a red arrow at the very same drop; here there is none, so the same place reads as harmless (Z-01). Right: the stencil rm-one-way across the ledge beside the half-round balcony, pointing down, in its own size, with its tail on the hall and its head on the court, clear of the platforms.",
+   "status": "fixed"
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F027",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Both pillars are drawn as small closed rm-s-wall_built outlines on their traced lines, at (996,1126) and (1052,1126), and the floor is cut out inside them. F001 asks the decorator for circles at the same spots; the handoff terrace-pillars says not to draw them twice.",
+     "changed": [
+      "wall-t7c7a7",
+      "wall-t114b5",
+      "floor-1"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-t7c7a7 and wall-t114b5 are closed outlines at (996,1126) and (1052,1126), with the floor cut out inside"
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-9/c2",
+   "box": [
+    991,
+    1121,
+    1057,
+    1131
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The columns in the low court are missing",
+   "text": "Beside the balcony stand thick round columns that people walk round, about 11.7 square yalms each in the traced walls, so above the 9 that may be left out (W-08). 72/8, 72/10 and 72/11 draw them at the same drop; here they are missing (Z-01). Right: a small closed rm-s-wall_built outline, as wall-t854ff on 72/10, at (996, 1126), (1052, 1126).",
+   "status": "fixed"
+  },
+  {
+   "id": "F006",
+   "role": "compose",
+   "cell": "H-9/d2",
+   "box": [
+    1040,
+    1112,
+    1088,
+    1162
+   ],
+   "ids": [
+    "one-way-south",
+    "wall-t9d5eb",
+    "ledge-taf043",
+    "wall-t114b5"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The red arrow's light border pales the walls beside it",
+   "text": "The soft light border of one-way-south lies on top of the ink. The terrace's east wall (wall-t9d5eb, x 1077, y 1118 to 1142) turns grey at full size, and the ledge (ledge-taf043) either side of the arrow and the pillar wall-t114b5 fade in part. The west side has full ink, so the two sides look different. E-09 asks for the border, but L-06 says a halo takes away fills and no line. Right: the border lightens the floor only, under the wall lines, and the red arrow stays on top. The arrow's place is fine; there is no better one at its fixed size.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

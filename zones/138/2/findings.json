@@ -1,0 +1,58 @@
+{
+ "format": "remapster-findings/2",
+ "map": "138/2",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T13:55Z",
+   "reviewed": {
+    "decor.svg": "7e11ef29fee4d9f7a61bdac92f0e43f9200fa614",
+    "drawing.svg": "b685b5190d7cc450cbf786331c654bd3407f2272",
+    "labels.json": "d6e01bf7d2e2e8d2b88dbac1200b5ee34e3d762e",
+    "map.svg": "63cd17b46ad302acc88563d82aeeff76473b361c"
+   },
+   "coverage": {
+    "S1": "The way to Castle Zvahl Keep [S] is open and fades out; walls and stairs run as in the original.",
+    "S2": "Rows 1 and 3 are crates and jars on floor that runs on under them, seen in 3D; row 2 is a slim pillar on the raised floor. All too small to draw, and no way changes.",
+    "S3": "Both side ways end at a solid wall at x 1152 in 3D, with no floor behind in the data; the drawing closes them and leaves the land behind empty. The middle way stays open. The castle wall runs on as the game map draws it. See the finding on the markers.",
+    "whole": "Same as the original but for I-8. The arrow points west out of the Keep way and its name is the nearest to the tip. No other way, wall, road, water or building differs in the game map or texture."
+   },
+   "summary": "The map matches its approved original except at the east door way, where the two side ways are closed as the 3D view and the floor data show. The middle way, the exit to the Keep and all ways to the other maps are open. Only the hand-set markers map_a and map_b no longer fit the drawing, which is for the editors."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "data",
+   "cell": "I-8/c1",
+   "box": [
+    1142,
+    966,
+    1160,
+    1018
+   ],
+   "ids": [
+    "map_a",
+    "map_b"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Markers map_a and map_b lie behind the closed side ways",
+   "text": "The hand-set markers map_a (1155, 974) and map_b (1155, 1016) lie about 3 px behind the walls that now close the two side ways. The 3D view of the whole zone shows a solid wall across each way at x 1152, the walkable floor ends there, and the brief lists no passage. The game map still draws both ways open. Either the markers were carried over from the original and should go, or the game moves players on from these two spots, and then the ways must be open as in the original. An editor who can check in the game should say which.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

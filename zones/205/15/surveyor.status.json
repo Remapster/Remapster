@@ -1,0 +1,137 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (tunnel 0.997, pit 0.989; all floor 0.982); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "1026895a785acbb8a449c771e475877933e6b19d",
+    "frame.json": "8ac09ca07d68d95accff252ce5a8b7315bd4f5f3",
+    "walkable.geojson": "17d01b76a35ce318cb29af3d23ecdc949f4b074c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-storeys",
+   "text": "The big chamber has two storeys. Tunnel trim: the chamber's floor and a rock bridge, both at about -20. Pit trim: the pit below, floor at about -29, running west to east under the bridge and into a small cave at each end. The game map draws the pit only as two darker patches beside the bridge, and does not draw the two caves. The pit's walls run on under the bridge: take them from the pit trim.",
+   "applies_to": {
+    "box": [
+     243,
+     230,
+     301,
+     250
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "flat-plane",
+   "text": "The walkable data has a flat, rectangular floor at -23.9 across the pit (piece P3, level 1), about 5 yalms over its bottom. The 3D geometry shows nothing there, so no picture shows it. It may be the surface of lava, but nothing in the data says so. Do not draw its straight edges: they run through solid rock. The true outline is the pit's in the pit trim. About 52 square map units of it inside rock are excluded from the pit trim's target.",
+   "applies_to": {
+    "box": [
+     252,
+     231,
+     292,
+     249
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "side-caves",
+   "text": "The small caves west and east of the pit are closed at their far ends. They lie lower than the chamber, with their own roof at -23.6, which both trims remove. In the tunnel trim a thin strip of the chamber's wall still stands over each cave mouth (x about 258 and 287): the way is open below it. The preview gives the caves no wall line in the tunnel trim; the pit trim has them, except round the south end of the west cave, which has to be drawn from the picture.",
+   "applies_to": {
+    "box": [
+     243,
+     230,
+     301,
+     250
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pit-rocks",
+   "text": "White holes in the pit trim are rock, not gaps: two pillars under the bridge (at 271,237 and 273,243), and four rock tips cut at -23.2. The preview outlines only the northern pillar.",
+   "applies_to": {
+    "box": [
+     258,
+     234,
+     286,
+     245
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-tunnel-strokes",
+   "text": "At about 254,178 and 258,183 the preview has short strokes reaching into the tunnel. The way is open there; the east one goes round a rock at the wall. The east wall has a gap in its line at about y 155 to 163, where the wall goes on.",
+   "applies_to": {
+    "box": [
+     250,
+     153,
+     263,
+     186
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The pit trim removes the rock bridge the game map draws, because the pit runs under it. The tunnel trim shows the bridge whole. No other shape of the game map is removed.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "1026895a785acbb8a449c771e475877933e6b19d",
+    "frame.json": "8ac09ca07d68d95accff252ce5a8b7315bd4f5f3",
+    "walkable.geojson": "17d01b76a35ce318cb29af3d23ecdc949f4b074c"
+   },
+   "outputs": {
+    "trim.json": "d971efc05d01b50a18210980eca53945633a39c2"
+   }
+  }
+ ]
+}

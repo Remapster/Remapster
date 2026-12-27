@@ -1,0 +1,199 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (turn-1 0.981, turn-2 0.982, turn-3 0.982, turn-4 0.982, turn-5 0.982, turn-6 0.982, turn-7 0.982, turn-8 0.982, turn-9 0.983, top 1.000; all floor 0.980); marked not floor, in none of these shares: 442.8 m.u.² of reached floor: turn-1.ops[1] 80.6 (north side: bulges of the rock wall that encloses the ramp, 2 to 7 yalm over it: a wall face nobody can climb to); turn-1.ops[2] 18.2 (north-east side: bulges of the rock wall that encloses the ramp, 2 to 7 yalm over it: a wall face nobody can climb to); turn-1.ops[3] 93.4 (east side: bulges of the rock wall that encloses the ramp, 2 to 7 yalm over it: a wall face nobody can climb to); turn-1.ops[4] 15 (south-east side: bulges of the rock wall that encloses the ramp, 2 to 7 yalm over it: a wall face nobody can climb to); turn-1.ops[5] 100.6 (south side: bulges of the rock wall that encloses the ramp, 2 to 7 yalm over it: a wall face nobody can climb to); turn-1.ops[6] 20.3 (south-west side: bulges of the rock wall that encloses the ramp, 2 to 7 yalm over it: a wall face nobody can climb to); turn-1.ops[7] 97.6 (west side: bulges of the rock wall that encloses the ramp, 2 to 7 yalm over it: a wall face nobody can climb to); turn-1.ops[8] 17 (north-west side: bulges of the rock wall that encloses the ramp, 2 to 7 yalm over it: a wall face nobody can climb to); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "bf2246921e9c1ff4ea7155d1198c74fa443919b2",
+    "frame.json": "818abea61693bcba0854b8b75d656a8d2274199c",
+    "walkable.geojson": "ed10353c08287bd5479ae5e5984811a62dc2aa6a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "same-turns",
+   "text": "One ramp of stairs winds clockwise up around a round shaft: nine trims, turn-1 (foot, -19 yalm) to turn-9 (end, 116 yalm), each 16 yalm over the one before. turn-2 to turn-8 have the same shape. The trim top is the flat floor at 143.4 yalm.",
+   "applies_to": {
+    "box": [
+     241,
+     241,
+     271,
+     271
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-seam",
+   "text": "In turn-1 to turn-8 the turn ends due north (x 256, y 243 to 251), where the next one starts. That seam, a dark slit in the picture, is where the trims meet, not a wall: the ramp runs on there. In turn-1 the pale gap beside it is no floor; the next turn passes over it.",
+   "applies_to": {
+    "box": [
+     254,
+     241,
+     266,
+     252
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-bulges",
+   "text": "The shaft is enclosed by a rock wall with bulges about 2 to 7 yalm over the ramp. Nobody can climb to them, so they are notfloor. The cut is only 1.5 yalm over the ramp because the wall leans in over its edge. The wall line belongs at the outer edge of the ramp, about 12.5 map units from the centre.",
+   "applies_to": {
+    "box": [
+     241,
+     241,
+     271,
+     271
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stubs",
+   "text": "Short strokes that stand inward from the outer wall in turn-1 to turn-9 are steps of the ramp, not walls.",
+   "applies_to": {
+    "box": [
+     241,
+     241,
+     271,
+     271
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "foot-passage",
+   "text": "The way out to the east at the foot (y 252.6 to 259.4) belongs to turn-1 only. The strip that shows there in turn-2 to turn-9 is that floor far below.",
+   "applies_to": {
+    "box": [
+     268,
+     252,
+     272,
+     260
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "turn-9-end",
+   "text": "In turn-9 the ramp ends north-west on a round landing at 116 yalm. The darker ground beside it is turn-8, far below.",
+   "applies_to": {
+    "box": [
+     242,
+     243,
+     254,
+     257
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shaft-centre",
+   "text": "The ring in the centre of turn-2 to turn-9 is the floor of the foot, seen down the shaft: no floor of those turns.",
+   "applies_to": {
+    "box": [
+     251,
+     251,
+     261,
+     261
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "top-floor",
+   "text": "In the trim top the two circles in the centre are the lift, as on the game map. This floor ends straight at x 240 and 272 and y 240 and 272 because the data ends there, not at walls. The only wall is north-west; its upper part, which leans in over the floor, is cut away.",
+   "applies_to": {
+    "box": [
+     240,
+     240,
+     272,
+     272
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gamemap-circle",
+   "text": "The game map also draws a large pale scalloped outline (about x 124 to 390, y 123 to 390). This map's data has no floor or wall there, so no trim shows it. No trim removes it either.",
+   "applies_to": {
+    "box": [
+     124,
+     123,
+     390,
+     390
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "bf2246921e9c1ff4ea7155d1198c74fa443919b2",
+    "frame.json": "818abea61693bcba0854b8b75d656a8d2274199c",
+    "walkable.geojson": "ed10353c08287bd5479ae5e5984811a62dc2aa6a"
+   },
+   "outputs": {
+    "trim.json": "ab902e64b3bbfc48f84c2b0ab1019704e9ae972a"
+   }
+  }
+ ]
+}

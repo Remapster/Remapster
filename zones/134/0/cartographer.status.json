@@ -19,12 +19,51 @@
    "by": "coordinator",
    "at": "2026-12-25",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "0c2bd70cc54dd59d9a68bdb7b70dca599d6e01ee",
+    "features.geojson": "69e73a21ee3793e6d247ac7a96576114ea842adf",
+    "frame.json": "218a2b146d200f7025807c307a024fb3429598e1",
+    "trim.json": "d95b924f2fa0f62f363f4969c6cb4249e5859242",
+    "walkable.geojson": "68074b4634baa3e6ec9057442daaaac223392aa2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "0c2bd70cc54dd59d9a68bdb7b70dca599d6e01ee",
+    "features.geojson": "69e73a21ee3793e6d247ac7a96576114ea842adf",
+    "frame.json": "218a2b146d200f7025807c307a024fb3429598e1",
+    "trim.json": "d95b924f2fa0f62f363f4969c6cb4249e5859242",
+    "walkable.geojson": "68074b4634baa3e6ec9057442daaaac223392aa2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "no-exits",
-   "text": "Row 7 to 16: all ten exits of the original are gone here, so the whole map is one closed area with no way out. reach calls it an island; that is right for this map.",
+   "text": "Rows 7 to 16: all ten exits of the original are gone here, so the whole map is one closed area with no way out. That is right for this map.",
    "applies_to": {
     "box": [
      694,
@@ -40,11 +79,11 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-25"
+   "at": "2026-12-27"
   },
   {
    "id": "ranguemont-blocked",
-   "text": "Rows 2, 4 and 7: rocks close the way at x 694 to 698. The piece behind them can be seen but not reached, so its lines are pale. The tunnel ends at x 652, where the ground of the original is gone. No exit label.",
+   "text": "Rows 2, 4 and 7: rocks close the way. The map ends at the wall at x 694 to 698. Floor and lines of the tunnel behind (x 652 to 694) are left out (E-11). No exit label, nothing drawn behind.",
    "applies_to": {
     "box": [
      650,
@@ -53,18 +92,17 @@
      1367
     ]
    },
-   "meant": true,
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-25"
+   "at": "2026-12-27"
   },
   {
    "id": "batallia-blocked",
-   "text": "Rows 1, 6 and 12: rocks, a fallen trunk and crystals close the way at y 1416 to 1424. The piece behind them cannot be reached, so its lines are pale. The tunnel ends at y 1459, where the ground of the original is gone. No exit label.",
+   "text": "Rows 1, 6 and 12: rocks and a fallen trunk close the way. The map ends at the wall at y 1417 to 1421. The tunnel behind (to y 1459) is left out (E-11). No exit label, nothing drawn behind.",
    "applies_to": {
     "box": [
      1062,
@@ -73,18 +111,17 @@
      1460
     ]
    },
-   "meant": true,
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-25"
+   "at": "2026-12-27"
   },
   {
    "id": "xarcabard-blocked",
-   "text": "Rows 5 and 9: a rockfall closes the way at x 819 to 822. The way behind it is still in the data, but no path reaches it: same shape as in the original, with pale lines. No exit label.",
+   "text": "Rows 5 and 9: a rockfall closes the way. The map ends at the wall at x 819 to 822. The way west of it is left out (E-11). No exit label, nothing drawn behind.",
    "applies_to": {
     "box": [
      703,
@@ -93,18 +130,17 @@
      820
     ]
    },
-   "meant": true,
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-25"
+   "at": "2026-12-27"
   },
   {
    "id": "feiyin-blocked",
-   "text": "Rows 3 and 16: a fallen gate lies across the mouth at y 581 to 585; the wall is drawn straight through at y 586. The hall behind it cannot be reached and has pale lines. Its sides are solid here and dashed in the original, because compose gives the lines it adds itself no pale tone. No exit label.",
+   "text": "Rows 3 and 16: a fallen grating closes the gate. The wall runs straight through at y 586. The hall behind it, floor and both sides, is left out (E-11), so F001 has nothing left to apply to. No exit label.",
    "applies_to": {
     "box": [
      1239,
@@ -113,18 +149,17 @@
      587
     ]
    },
-   "meant": true,
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-25"
+   "at": "2026-12-27"
   },
   {
    "id": "feiyin-behind",
-   "text": "The ground round the gate building was not reachable in the original either. Unchanged.",
+   "text": "The snow round the back of the gate building stays, with pale lines (F-03): the original draws it the same way, as land nobody reaches there either, so it is not land people can no longer reach (E-11). Its floor now also runs where the hall was, under the gate building. If the reviewer or an editor wants it left out, floor-9 and wall-5 go and the wall at y 586 stays.",
    "applies_to": {
     "box": [
      1168,
@@ -140,15 +175,15 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-25"
+   "at": "2026-12-27"
   },
   {
    "id": "grille-northwest",
-   "text": "The way down to Pso'Xja is shut by an iron grille on the stairs, about 2 px past the drawn end. The covered way keeps the length it has in the original and has a line of its own class across its end. No exit label. The stairs run down from the tower to the grille.",
+   "text": "An iron grille shuts the stairs down to Pso'Xja at y 897. People can walk as far as the grille, so that piece of the covered way stays, with a solid built wall across its end at the grille (F002); it is 2 px shorter than in the original. Any steps past y 897 go. No exit label.",
    "applies_to": {
     "box": [
      748,
-     894,
+     880,
      756,
      904
     ]
@@ -159,15 +194,15 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-25"
+   "at": "2026-12-27"
   },
   {
    "id": "grille-north",
-   "text": "The way down to Pso'Xja is shut by an iron grille on the stairs, about 2 px past the drawn end. The covered way keeps the length it has in the original and has a line of its own class across its end. No exit label. The stairs run down from the tower to the grille.",
+   "text": "An iron grille shuts the stairs down to Pso'Xja at y 897. People can walk as far as the grille, so that piece of the covered way stays, with a solid built wall across its end at the grille (F002); it is 2 px shorter than in the original. Any steps past y 897 go. No exit label.",
    "applies_to": {
     "box": [
      1100,
-     894,
+     880,
      1108,
      904
     ]
@@ -178,15 +213,15 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-25"
+   "at": "2026-12-27"
   },
   {
    "id": "grille-middle",
-   "text": "The way down to Pso'Xja is shut by an iron grille on the stairs, about 2 px past the drawn end. The covered way keeps the length it has in the original and has a line of its own class across its end. No exit label. The stairs run down from the tower to the grille.",
+   "text": "An iron grille shuts the stairs down to Pso'Xja at y 1057. People can walk as far as the grille, so that piece of the covered way stays, with a solid built wall across its end at the grille (F002); it is 2 px shorter than in the original. Any steps past y 1057 go. No exit label.",
    "applies_to": {
     "box": [
      1004,
-     1054,
+     1040,
      1012,
      1064
     ]
@@ -197,14 +232,14 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-25"
+   "at": "2026-12-27"
   },
   {
    "id": "grille-southwest",
-   "text": "The way down to Pso'Xja is shut by an iron grille on the stairs, about 2 px past the drawn end. The covered way keeps the length it has in the original and has a line of its own class across its end. No exit label. The stairs run down from the tower to the grille.",
+   "text": "An iron grille shuts the stairs down to Pso'Xja at x 865. People can walk as far as the grille, so that piece of the covered way stays, with a solid built wall across its end at the grille (F002); it is 2 px shorter than in the original. Any steps past x 865 go. No exit label.",
    "applies_to": {
     "box": [
-     862,
+     848,
      1196,
      872,
      1204
@@ -216,14 +251,14 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-25"
+   "at": "2026-12-27"
   },
   {
    "id": "grille-east",
-   "text": "The way down to Pso'Xja is shut by an iron grille on the stairs, about 2 px past the drawn end. The covered way keeps the length it has in the original and has a line of its own class across its end. No exit label. The stairs run down from the tower to the grille.",
+   "text": "An iron grille shuts the stairs down to Pso'Xja at x 1217. People can walk as far as the grille, so that piece of the covered way stays, with a solid built wall across its end at the grille (F002); it is 2 px shorter than in the original. Any steps past x 1217 go. No exit label.",
    "applies_to": {
     "box": [
-     1214,
+     1200,
      1036,
      1224,
      1044
@@ -235,17 +270,17 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-25"
+   "at": "2026-12-27"
   },
   {
    "id": "grille-south",
-   "text": "The way down to Pso'Xja is shut by an iron grille on the stairs, about 2 px past the drawn end. The covered way keeps the length it has in the original and has a line of its own class across its end. No exit label. The stairs run down from the tower to the grille.",
+   "text": "An iron grille shuts the stairs down to Pso'Xja at y 1311. People can walk as far as the grille, so that piece of the covered way stays, with a solid built wall across its end at the grille (F002); it is 2 px shorter than in the original. Any steps past y 1311 go. No exit label.",
    "applies_to": {
     "box": [
      1068,
      1304,
      1076,
-     1314
+     1328
     ]
    },
    "for": [
@@ -254,7 +289,7 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-25"
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -271,6 +306,51 @@
    },
    "outputs": {
     "drawing.svg": "5226f2d5b1fa42b49da974cf8997d490573f99f9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "0c2bd70cc54dd59d9a68bdb7b70dca599d6e01ee",
+    "features.geojson": "69e73a21ee3793e6d247ac7a96576114ea842adf",
+    "frame.json": "218a2b146d200f7025807c307a024fb3429598e1",
+    "trim.json": "d95b924f2fa0f62f363f4969c6cb4249e5859242",
+    "walkable.geojson": "68074b4634baa3e6ec9057442daaaac223392aa2"
+   },
+   "outputs": {
+    "drawing.svg": "7985545cf9582bec2e041a20bf6f2c46a979e1ce"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "0c2bd70cc54dd59d9a68bdb7b70dca599d6e01ee",
+    "features.geojson": "69e73a21ee3793e6d247ac7a96576114ea842adf",
+    "frame.json": "218a2b146d200f7025807c307a024fb3429598e1",
+    "trim.json": "d95b924f2fa0f62f363f4969c6cb4249e5859242",
+    "walkable.geojson": "68074b4634baa3e6ec9057442daaaac223392aa2"
+   },
+   "outputs": {
+    "drawing.svg": "585842a7ba60967899871e649a9f58638385eb2e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "0c2bd70cc54dd59d9a68bdb7b70dca599d6e01ee",
+    "features.geojson": "69e73a21ee3793e6d247ac7a96576114ea842adf",
+    "frame.json": "218a2b146d200f7025807c307a024fb3429598e1",
+    "trim.json": "d95b924f2fa0f62f363f4969c6cb4249e5859242",
+    "walkable.geojson": "68074b4634baa3e6ec9057442daaaac223392aa2"
+   },
+   "outputs": {
+    "drawing.svg": "b7480f8ccf00d6085749e6bfc57082a81644bfe1"
    }
   }
  ]

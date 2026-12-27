@@ -1,0 +1,234 @@
+{
+ "format": "remapster-findings/2",
+ "map": "94",
+ "next_id": 6,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T15:14Z",
+   "reviewed": {
+    "94/1": "60c65ed18a2e8ef4bf0a1e4dcc73aead1d54a9c9",
+    "94/2": "90d9a29ec5e6ecd6592375b1dbf0b2a69df3c6f0"
+   },
+   "summary": "The two maps join well: the passage south of the lake on 94/1 meets the forked bridge on 94/2, open on both, with the same width and place, and the names agree. They differ in how they show the same things: the floor of the country roads, the colour of the lakes, the south end of Blacktea River and the gates over the roads.",
+   "taken": 1,
+   "sent": {
+    "94/1": 2,
+    "94/2": 2
+   }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T15:20Z",
+   "reviewed": {
+    "94/1": "be686d814a05da539354f0a1b1cd90decdb53bdd",
+    "94/2": "c707413ec6cb2bcc0474e7bbb0a2e4b7ac194109"
+   },
+   "summary": "The two maps now look drawn by one hand. Roads, lakes, the end of Blacktea River and the road gates are shown the same way on both, and the passage still meets at the same place, open on both. All five findings are fixed and there are no new ones.",
+   "taken": 2,
+   "end": "no open medium+"
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "94/1",
+   "role": "cartographer",
+   "cell": "G-12",
+   "box": [
+    800,
+    1410,
+    906,
+    1610
+   ],
+   "ids": [
+    "floor-8",
+    "floor-9",
+    "floor-11",
+    "floor-13",
+    "floor-14",
+    "floor-15"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The country roads are laid floor here and natural ground on 94/2",
+   "text": "The road through the passage is rm-f-floor_built on this map and rm-f-floor_field on 94/2 (its floor-12 and floor-13), so the same piece of road is pale here and dark with a shaded edge there. In the texture and in 3D it is trodden earth between grass banks, on both maps, and its walls here are natural already. By F-01 that is natural ground: 94/2 is right. Set floor-8 and floor-9 (road south) to rm-f-floor_field, and the other roads of the same earth: floor-11 (between the lakes), floor-13 (crossroads), floor-14 and floor-15 (road east). The plank bridges floor-7, floor-10 and floor-12 stay laid. Look too at the winding road in floor-2, about y 630 to 800, and the glade in floor-16 north of ledge-102 and ledge-103: both are earth and grass between natural walls, and each shares its shape with built floor, so it would have to be split. Also in: F-12, F-13, G-13, I-9, J-9, K-9, L-9, M-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The road through the passage is natural ground with a shaded edge on both maps, and so are the crossroads, the road east, the piece between the lakes, the glade and the road at Odin's Gate. The bridges stay laid, and the floors change at the shore, the hall's mouth and the ledge."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "map": "94/2",
+   "role": "decorator",
+   "cell": "H-7",
+   "box": [
+    776,
+    762,
+    1530,
+    1306
+   ],
+   "ids": [
+    "water.pond"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The lake has the pond colour, those on 94/1 the lake colour",
+   "text": "water.pond is rm-f-pond, a clear green. On 94/1 the west lake and the north-east lake are rm-f-water. In the texture all three are the same dark water between grass banks, and in 3D this one and the west lake look alike; this one is about 235 yalms wide, as large as the others: a lake, not a pond. S-03 gives lakes and rivers one colour, and Z-01 asks for one style for one kind of thing. Set water.pond to rm-f-water, as Blacktea River on this map has it already. Its shape is fine.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The lake on 94/2 has the colour of the river and of the lakes on 94/1; its shape is unchanged."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "map": "94/1",
+   "role": "decorator",
+   "cell": "K-13",
+   "box": [
+    1312,
+    1560,
+    1434,
+    1712
+   ],
+   "ids": [
+    "water.blacktea-river",
+    "bank.blacktea-west",
+    "bank.blacktea-east"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "Blacktea River runs on past the end it has on 94/2",
+   "text": "Here the river goes on south to y 1712 and fades out. On 94/2 the same river is closed by its bank at y 756, which is y 1588 on this map. The data of 94/2 shows that end: the water stops in a rounded bank there and grass lies south of it. This map's own data stops at y 1568, so the end could not be seen from here. The last 125 px are drawn where the game has no water (S-01, M-03). End the river as 94/2 has it: from (1312, 1568) by (1325, 1587), (1344, 1588) and (1357, 1587) to (1370, 1568), with the bank line round it and no fade, and take out the two bank lines south of that. The game map lets it run on, but on both maps, so it does not decide between them.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The river on 94/1 ends in a closed, rounded bank at y 1587, the same place and nearly the same shape as on 94/2, with nothing left south of it."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "map": "94/2",
+   "role": "decorator",
+   "cell": "G-8",
+   "box": [
+    808,
+    976,
+    862,
+    1042
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The two gates have no towers, the same gates on 94/1 have them",
+   "text": "The gate over the road west and the one over the road south are each a plain line with a gap. The game has the same gate on 94/1 over the road east: an arch in a wall between two eight-sided towers, and there both towers are drawn (east-gate-north, east-gate-south, rm-f-paper rm-s-building, 18 px wide). Z-01 asks for one style for one kind of thing. Draw the towers here in the same way, at about (819, 987) and (852, 1032) for the west gate and (1003, 1090) and (1059, 1090) for the south gate. Keep the openings in the walls as they are. Where a tower would cover floor people walk on, draw only the part that lies outside the road. Also in: H-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both gates on 94/2 have two eight-sided towers like those on 94/1. The walls join them, and the openings are still there."
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "map": "94/1",
+   "role": "decorator",
+   "cell": "K-9",
+   "box": [
+    1400,
+    1084,
+    1418,
+    1159
+   ],
+   "ids": [
+    "east-gate-posts"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The gate over the road east is open across the whole road",
+   "text": "east-gate-posts are two stubs that end at the road's edge, so the gate looks 28 px wide. In the texture, the heights and 3D its walls stand in the road on both sides and leave an arch of about 10 px, from about y 1117 to 1127. The two gates of the same build on 94/2 are drawn that way, with the wall in the road and a gap of about 9 px. Let the two posts reach to about (1409, 1117) and (1409, 1127), and leave the arch open.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The walls of the east gate on 94/1 stand in the road and leave a narrow arch, as at the gates on 94/2."
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "94/1",
+  "94/2"
+ ]
+}

@@ -77,11 +77,9 @@ fn sound(data: &MapData) -> bool {
             points(&l.points)
                 && share(l.opacity)
                 && size(l.width)
-                && l.start.as_ref().is_none_or(|s| {
-                    share(s.opacity)
-                        && [s.r, s.width].into_iter().flatten().all(size)
-                        && s.points.as_deref().is_none_or(points)
-                })
+                && l.start
+                    .as_ref()
+                    .is_none_or(|s| share(s.opacity) && s.r.is_none_or(size) && s.points.as_deref().is_none_or(points))
         })
         && data.exits.iter().all(|e| place(e.x, e.y))
         && data.markers.iter().all(|m| word(&m.kind) && place(m.x, m.y))

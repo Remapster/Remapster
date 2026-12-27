@@ -133,6 +133,150 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "regeneration ticket #414",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "84e1dff86720d2d9fabafcc16b3f592bd3d74a18",
+      "drawing.svg": "bd22ec99e2ddceb3ff9198706fff413292a5a34b",
+      "labels.json": "0272c734552d6e4508cbf51ef79adb9fa91a2cca",
+      "map.svg": "9f81a54c8b119ab82590c46d0fdc6021a7bac188"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "data",
+       "cell": "J-8/b2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "the game map draws Devil's Finger as a tongue of land, this one as a pillar"
+      },
+      {
+       "id": "F007",
+       "role": "cartographer",
+       "cell": "I-8/a4",
+       "severity": "medium",
+       "category": "missing",
+       "title": "the hollow and the rock bank east of the abbey have no line"
+      },
+      {
+       "id": "F008",
+       "role": "cartographer",
+       "cell": "D-8/c4",
+       "severity": "low",
+       "category": "design",
+       "title": "three thin bank lines poke out past the shore wall"
+      },
+      {
+       "id": "F009",
+       "role": "compose",
+       "cell": "D-7/c4",
+       "severity": "low",
+       "category": "design",
+       "title": "the river is cut off straight in the west and north, but fades in the south"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "84e1dff86720d2d9fabafcc16b3f592bd3d74a18",
+      "drawing.svg": "a482c111dd2ef1fd26ae89d52a6b642d9d3f8e1d",
+      "labels.json": "0272c734552d6e4508cbf51ef79adb9fa91a2cca",
+      "map.svg": "f0e7c5a4a6f47094533cfed7d372886f691fcb46"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "data",
+       "cell": "J-8/b2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "the game map draws Devil's Finger as a tongue of land, this one as a pillar"
+      },
+      {
+       "id": "F009",
+       "role": "compose",
+       "cell": "D-7/c4",
+       "severity": "low",
+       "category": "design",
+       "title": "the river is cut off straight in the west and north, but fades in the south"
+      },
+      {
+       "id": "F010",
+       "role": "cartographer",
+       "cell": "H-7/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "four more thin bank lines poke out past the shore wall"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "surveyor",
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "surveyor",
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "e9ff96f8a6b19bba7967d9642e0e363b5d849d80",
+      "frame.json": "c5f1b228bab08b9e8cb846cdcfa5981e0bc36af1",
+      "walkable.geojson": "c90c772ff6bc76aec6c79319c5432c3950522e9b"
+     },
+     "cartographer": {
+      "edges.geojson": "5d954d4ff35f5dad2b29ef30e1d728d8a2bad05a",
+      "features.geojson": "e9ff96f8a6b19bba7967d9642e0e363b5d849d80",
+      "frame.json": "c5f1b228bab08b9e8cb846cdcfa5981e0bc36af1",
+      "trim.json": "c37fd6379522c994e94c0a8b4d9a5d41ce6db08b",
+      "walkable.geojson": "c90c772ff6bc76aec6c79319c5432c3950522e9b"
+     },
+     "decorator": {
+      "drawing.svg": "a482c111dd2ef1fd26ae89d52a6b642d9d3f8e1d",
+      "edges.geojson": "5d954d4ff35f5dad2b29ef30e1d728d8a2bad05a",
+      "features.geojson": "e9ff96f8a6b19bba7967d9642e0e363b5d849d80",
+      "frame.json": "c5f1b228bab08b9e8cb846cdcfa5981e0bc36af1",
+      "trim.json": "c37fd6379522c994e94c0a8b4d9a5d41ce6db08b",
+      "walkable.geojson": "c90c772ff6bc76aec6c79319c5432c3950522e9b"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -155,6 +299,26 @@
    "by": "reviewer",
    "at": "2026-12-23",
    "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 2 started: regeneration ticket #414; first the surveyor"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r1: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r1: no open medium+"
   }
  ]
 }

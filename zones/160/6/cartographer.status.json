@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "813728fdf0e05a2f94972305d60e2b97c2d2920e",
+    "features.geojson": "d735801510d9503400319dd0136fedd315a445ed",
+    "frame.json": "32fb54387845f96be423d2c63c2ed9c8d0d5c201",
+    "trim.json": "406539ffd157d1a106e5b1e903090a56fea98290",
+    "walkable.geojson": "96b07b71095cf3121383e38e28183ec41f3fa678"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stream-bed",
+   "text": "The dark pebbled bed in the north-east of the cave and along the east tunnel is drawn as plain low floor. The way to the exit runs along it, and neither the model nor the game map shows water there. The six small dark hollows west and south of it are plain floor too.",
+   "applies_to": {
+    "box": [
+     928,
+     942,
+     1152,
+     1120
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "banks-left-out",
+   "text": "Left out on purpose: the edge of the narrow banks along the stream bed. The banks are mostly about 2 yalms wide and drop 1.1 to 1.4 yalm, just over the climb. Tried in the preview, their line stood 5 to 8 px inside the rock wall and read as a second wall. The game map draws none. svgq finish still lists these drops.",
+   "applies_to": {
+    "box": [
+     996,
+     942,
+     1152,
+     1056
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "niches",
+   "text": "The two small bays at (985, 950) and (1098, 1062) are blind holes in the rock wall, raised above the stream bed. Nobody walks in them. They are drawn as bays because the game map draws them so. They are neither exits nor passages and need no label.",
+   "applies_to": {
+    "box": [
+     974,
+     940,
+     1110,
+     1074
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-exit-way",
+   "text": "The exit is at (1152, 960), inside the tunnel. The way past it is in context, round the bend to the north as on the game map, and marked as not covered: it is the same open tunnel. Its end is slanted so that both sides fade out together. The model goes on further, to a cut at (1152, 832), which is left out. The generated exit arrow points east from about (1244, 960), outside the tunnel, while the way itself turns north there: please check the arrow and the label.",
+   "applies_to": {
+    "box": [
+     1152,
+     866,
+     1330,
+     980
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "813728fdf0e05a2f94972305d60e2b97c2d2920e",
+    "features.geojson": "d735801510d9503400319dd0136fedd315a445ed",
+    "frame.json": "32fb54387845f96be423d2c63c2ed9c8d0d5c201",
+    "trim.json": "406539ffd157d1a106e5b1e903090a56fea98290",
+    "walkable.geojson": "96b07b71095cf3121383e38e28183ec41f3fa678"
+   },
+   "outputs": {
+    "drawing.svg": "2b6db4dec0c5b51f7ac59d10f10f217daa2db28d"
+   }
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+import json
+p='out/review-delta.json'; d=json.load(open(p))
+d['summary']="The map is in good shape: the mounds at the chamber walls now have their ledges, the banks beside them are single walls, and the pond edges are curved and even. All ways are open. What is left is one small closed cell at the stream, and two findings for compose: the missing height tone in the north-east and a tiny pale sliver."
+d['new']=[{"role":"cartographer","cell":"G-6/c3","box":[886,768,918,818],"ids":["ledge-8","wall-tc6950","floor-1"],"severity":"low","category":"design","title":"The shelf at the stream is still a closed cell",
+"text":"This answers your question in F006: yes, it should go the same way as the other banks. Behind ledge-8 the ground climbs from -7.9 yalm at the water to -2.9 at the rock (y 797, x 890 to 912), and nobody gets in, so it reads as a small closed cell of floor. Right would be one wall along the line of ledge-8, from 911,770 to 902,813, with the floor behind it and the piece of wall-tc6950 between those two points taken out (Z-01, W-07). The rest of wall-tc6950, from 902,813 on, stays. The sliver of F004 would go with it."}]
+d['changes']=[
+{"id":"F001","status":"fixed","why":"The ledge runs on along the whole bank and ends on the shore line at 903,680; the gentle south-east side stays open."},
+{"id":"F002","status":"fixed","why":"ledge-14 closes the side tunnel at the steep bank and joins both walls. The jumps of 2.6 to 3.2 yalm in the reply look like the cut edge of the roof, as the height falls back to about -6 right behind them. The floor itself rises about 2.4 yalm in 1.6 to 1.9 yalm of way, and in 3D that is a steep rock face, so the line is a fair judgement."},
+{"id":"F003","status":"open","why":"Still so: the north-east floor at about 20 yalm and the chambers at -8.5 are both #eac883, and floor-1 as a whole still lies in tone.L0.b0. It is for compose."},
+{"id":"F004","status":"open","why":"The sliver of bare paper inside ledge-8 at about 900,784 is still there. It would go if the shelf behind the line is taken out, as the new finding on ledge-8 asks."},
+{"id":"F005","status":"fixed","why":"ledge-9 to ledge-12 follow the steep edges in the height map, join the wall at one end and taper out where the ground is gentle. The fifth mound, in F-5, was found rightly and has ledge-13."},
+{"id":"F006","status":"fixed","why":"In G-4, F-7, G-7 and G-9 one wall runs along the foot of the bank and the floor behind it is gone; so too in F-5. The shelf at ledge-8, which was not named here, has a finding of its own."},
+{"id":"F007","status":"fixed","why":"The edges of the stream, the pond and the island are curved, show their full width and leave no gap beside the floor or the fill. The few tight bends look natural; the floor's edge need not change for them. I could not lay 153/1 beside it."}]
+json.dump(d,open(p,'w'),indent=1,ensure_ascii=False)

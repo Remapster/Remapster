@@ -37,7 +37,7 @@ pub struct Section<'a, 'r> {
 const MOST: usize = 20;
 
 /// A name in the file and what it stands for.
-pub type Names<T> = [(&'static str, T)];
+pub type Choices<T> = [(&'static str, T)];
 
 impl<'a> Reader<'a> {
     pub fn new(text: &'a str) -> Self {
@@ -306,7 +306,7 @@ impl Section<'_, '_> {
         });
     }
 
-    pub fn one<T: Copy>(&mut self, key: &'static str, names: &Names<T>, to: &mut T) {
+    pub fn one<T: Copy>(&mut self, key: &'static str, names: &Choices<T>, to: &mut T) {
         self.value(key, to, |value| {
             let found = value.as_str().and_then(|s| find(names, s));
             found.ok_or_else(|| format!("one of these, in quotes: {}", listed(names)))
@@ -314,7 +314,7 @@ impl Section<'_, '_> {
     }
 
     /// Each at most once.
-    pub fn many<T: Copy + PartialEq>(&mut self, key: &'static str, names: &Names<T>, to: &mut Vec<T>) {
+    pub fn many<T: Copy + PartialEq>(&mut self, key: &'static str, names: &Choices<T>, to: &mut Vec<T>) {
         self.value(key, to, |value| {
             let first = names.first().map_or("", |n| n.0);
             let wrong = || format!("a list such as {key} = [\"{first}\"]. In it can be {}", listed(names));
@@ -336,6 +336,20 @@ impl Section<'_, '_> {
             let fits = |s: &&str| s.chars().count() <= most && !s.chars().any(char::is_control);
             let needs = || format!("a text in quotes with at most {most} letters, such as {key} = \"text\"");
             value.as_str().filter(fits).map(Into::into).ok_or_else(needs)
+        });
+    }
+
+    /// One without a strength.
+    pub fn whole_colour(&mut self, key: &'static str, to: &mut Colour) {
+        let now = *to;
+        self.value(key, to, |value| {
+            let found = value.as_str().and_then(Colour::new).filter(|c| c.0[3] == 0xFF);
+            let needs = || {
+                format!(
+                    "a colour in quotes: # and six of 0-9 and a-f, such as {key} = \"{now}\", without a strength behind it"
+                )
+            };
+            found.ok_or_else(needs)
         });
     }
 
@@ -388,11 +402,11 @@ fn take<'a>(table: &mut DeTable<'a>, name: &str) -> Option<(usize, DeValue<'a>)>
     Some((value.span().start, value.into_inner()))
 }
 
-pub fn find<T: Copy>(names: &Names<T>, name: &str) -> Option<T> {
+pub fn find<T: Copy>(names: &Choices<T>, name: &str) -> Option<T> {
     names.iter().find(|(n, _)| n.eq_ignore_ascii_case(name.trim())).map(|(_, value)| *value)
 }
 
-pub fn listed<T>(names: &Names<T>) -> String {
+pub fn listed<T>(names: &Choices<T>) -> String {
     let mut all = String::new();
     for (n, (name, _)) in names.iter().enumerate() {
         let _ = write!(all, "{}{name}", if n == 0 { "" } else { ", " });

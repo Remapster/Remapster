@@ -1,0 +1,179 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "tunnels",
+   "why": "the tunnels, caves and halls, with the ground storey under the wooden lofts",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock ceiling over tunnels, caves and halls"
+    },
+    {
+     "op": "cut",
+     "h": 18.7,
+     "box": [
+      242.8,
+      209,
+      250.6,
+      255
+     ],
+     "why": "the wooden lofts of the three western halls, with their beams and crates: they hide the ground storey (floor 16.3, loft 19.0 to 19.3)"
+    },
+    {
+     "op": "cut",
+     "h": 18.7,
+     "box": [
+      277.4,
+      209,
+      285.2,
+      255
+     ],
+     "why": "the wooden lofts of the three eastern halls, as in the western ones"
+    },
+    {
+     "op": "cut",
+     "h": 18.7,
+     "box": [
+      258.8,
+      177,
+      266.6,
+      191
+     ],
+     "why": "the wooden lofts of the northern hall, as in the western ones"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "pai_k_mon00",
+      "_pai_k_nuno",
+      "pai_k_rope"
+     ],
+     "why": "the tops of the gate frames, with their cloths and ropes, over the hall doors"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      242,
+      176,
+      287,
+      256
+     ],
+     "h": [
+      22.5,
+      23.2
+     ],
+     "why": "the lamp beams along the front of the lofts and the tops of their posts, 3.7 yalms over the loft floor"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "pai_b_iwa00",
+      "pai_b_iwa09"
+     ],
+     "why": "the tops of two boulders in the cave at 282, 296"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "h": [
+      18.7,
+      23.2
+     ],
+     "box": [
+      242.8,
+      209,
+      250.6,
+      255
+     ]
+    },
+    {
+     "source": "main",
+     "h": [
+      18.7,
+      23.2
+     ],
+     "box": [
+      277.4,
+      209,
+      285.2,
+      255
+     ]
+    },
+    {
+     "source": "main",
+     "h": [
+      18.7,
+      23.2
+     ],
+     "box": [
+      258.8,
+      177,
+      266.6,
+      191
+     ]
+    }
+   ]
+  },
+  {
+   "name": "lofts",
+   "why": "the wooden lofts of the seven storage halls, with their stairs",
+   "target": [
+    {
+     "source": "main",
+     "h": [
+      19.0,
+      21.5
+     ],
+     "box": [
+      242.8,
+      209,
+      250.6,
+      255
+     ]
+    },
+    {
+     "source": "main",
+     "h": [
+      19.0,
+      21.5
+     ],
+     "box": [
+      277.4,
+      209,
+      285.2,
+      255
+     ]
+    },
+    {
+     "source": "main",
+     "h": [
+      19.0,
+      21.5
+     ],
+     "box": [
+      258.8,
+      177,
+      266.6,
+      191
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": 21.6,
+     "why": "the rock ceiling over the lofts (their floor is at 19.3, crates on it reach 21.3)"
+    }
+   ]
+  }
+ ]
+}

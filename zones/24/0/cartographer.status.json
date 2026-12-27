@@ -1,0 +1,229 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "e5bba26a1bc5963725862dfeece1db7038c451a6",
+    "features.geojson": "16f72f2d30262860b7eaca8e1a432d81099a785a",
+    "frame.json": "d4f7fa52129ce4c683e254144bbaa9f435604527",
+    "trim.json": "91661ded7acc097f331065ac6442ef066900af64",
+    "walkable.geojson": "df6651c16f459d3117494ab542a693e1ede3aed8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "valley-floor",
+   "text": "The floor is the valleys only, as on the game map. The walkable data also covers the hilltops, but a flood of the height map from the valleys never gets up there: the banks are too steep.",
+   "applies_to": {
+    "box": [
+     640,
+     700,
+     1540,
+     1310
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "terrace-ledges",
+   "text": "Five banks of about 7 yalms cross the valleys, each with one or two ramps. The game map does not draw them. The gaps between the ledges are the ramps and stay open.",
+   "applies_to": {
+    "box": [
+     720,
+     848,
+     1490,
+     1266
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "covered-tunnels",
+   "text": "The tunnel from (1296, 1060) to (1348, 976) and the dead end behind (1437, 1040) lie under the hill and are not on the game map, so they are covered ways. The other tunnels are open ways because the game map shows them.",
+   "applies_to": {
+    "box": [
+     1288,
+     964,
+     1464,
+     1066
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "narrow-ways",
+   "text": "Ways narrower than about 9 px are up to 1.3 px wider on each side than the data, so that the two walls do not close them. The two bridges are 7 px wide instead of about 5 for the same reason.",
+   "applies_to": {
+    "box": [
+     640,
+     700,
+     1540,
+     1310
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "river-lagoon-lines",
+   "text": "Rafeloux River: the inner pair of pale lines is the water's edge, the outer pair the top of the bank; water goes between the inner pair only. The lagoon's pale line is its shore. They are pale because nobody can get there.",
+   "applies_to": {
+    "box": [
+     520,
+     860,
+     960,
+     1412
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bay-under-cliff",
+   "text": "Between (1050, 1291) and (1126, 1259) the cliff wall of the floor is the coast as well, as on the game map. In the data the water starts some px south of it. Let the sea go up to the wall.",
+   "applies_to": {
+    "box": [
+     1048,
+     1255,
+     1130,
+     1300
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "coast-sources",
+   "text": "The coast follows the data where it has one. It follows the game map west of about x 690, in the south-east and on the outer east side, where the data ends. The north shore of the bay has square steps in the data and is drawn rounder. The island lies where the data has it, up to about 40 px from the game map's.",
+   "applies_to": {
+    "box": [
+     456,
+     640,
+     1830,
+     1700
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hut",
+   "text": "The hut in G-6 is one room, open at its two ramps. Its two doors (_0o0, _0o1) stand on an inner wall at x 930, in front of a storage strip nobody can walk into; at this size that wall would be a blot, so it is left out.",
+   "applies_to": {
+    "box": [
+     916,
+     770,
+     936,
+     786
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lookouts",
+   "text": "Three wooden lookouts stand at (752, 900), (988, 1024) and (1056, 1252). They are not in the drawing: plain floor lies under them. A landmark at each would help.",
+   "applies_to": {
+    "box": [
+     744,
+     892,
+     1064,
+     1260
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-east-ponds",
+   "text": "The small ponds south-east, around (1355, 1295), (1470, 1260), (1430, 1320) and (1490, 1390), have no line in the drawing. Their edges are yours.",
+   "applies_to": {
+    "box": [
+     1340,
+     1215,
+     1540,
+     1400
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "e5bba26a1bc5963725862dfeece1db7038c451a6",
+    "features.geojson": "16f72f2d30262860b7eaca8e1a432d81099a785a",
+    "frame.json": "d4f7fa52129ce4c683e254144bbaa9f435604527",
+    "trim.json": "91661ded7acc097f331065ac6442ef066900af64",
+    "walkable.geojson": "df6651c16f459d3117494ab542a693e1ede3aed8"
+   },
+   "outputs": {
+    "drawing.svg": "f20b9dc41bc086395197222a52353534f6c42c1e"
+   }
+  }
+ ]
+}

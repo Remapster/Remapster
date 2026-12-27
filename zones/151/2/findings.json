@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "151/2",
- "next_id": 6,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -62,6 +62,36 @@
     "I-10": "closed end now reads as a room of its own behind the stubs; braziers in place"
    },
    "summary": "The north corridor now ends at its wall, as in 3D and on the game's map, and the stone door's stubs stand clear of the grid line. The plan follows the floor data and the game's map throughout, and every way is open. Two low points are left, both for compose: no height tone on the climbs, and a rough wall end past its corner."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T07:42Z",
+   "reviewed": {
+    "decor.svg": "21406fc5e61a78d3648f6a716fa582fdd79cb84f",
+    "drawing.svg": "007461e1a3a7a3df98503215d9e4a972b27dc2ce",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "8c747a7212e33fa524db8a16091e69e067fef06d"
+   },
+   "coverage": {
+    "H-6": "corridor walled on both sides and closed at y 782; stairs faint; a stray line on the landings, no height tone",
+    "I-6": "north corridor walls join at the corner; treads run over the climb, one stray line per landing",
+    "H-7": "hall and bend join cleanly, true widths",
+    "I-7": "north corridor opens into the hall, corners join, no line across the way",
+    "G-7": "northwest hall joins, west way open and fading at (896, 864)",
+    "G-8": "west ring wall uneven, hole filled to its line; mouths of both halls open; wall-tda7f2 meets the corner at (904, 1043)",
+    "H-8": "north hole closed and filled to its line, no arrow; ring mouths open, walls join",
+    "I-8": "chambers and corridors join; the idol platform's two free ends are cut square",
+    "J-8": "east bend and chamber join, stairs down to the way at (1280, 992), which is open and fades",
+    "F-8": "chamber and west corridor walls join, west hall opens at true width",
+    "F-9": "stairs drawn over the west climb, a stray line on the landing at (769, 1120), no height tone",
+    "G-9": "west way open and fading at (832, 1120); ring's south-west corner and the south mouth join",
+    "H-9": "south hole filled to its line; Ring Room joins the ring at both mouths; south corridor joins",
+    "I-9": "corridor fork open, way at (1152, 1184) open and fading",
+    "H-10": "south hall joins; stone door _47n is a gap of the door's width, stubs clear of the grid line",
+    "I-10": "closed end of the south hall with two braziers, walls join"
+   },
+   "summary": "The map has today's style guide: straight built walls and light laid floor in the corridors, an uneven ring of natural ground, two holes filled to their lines, faded ways at the four passages, faint stairs on every climb, and rightly no labels. Every way is open and all walls join. Three low blemishes are left, all for compose: no height tone on the climbs, a stray stair line on each landing, and two free wall ends cut square."
   }
  ],
  "findings": [
@@ -226,7 +256,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The rough wall's end juts past the corner at the west hall",
@@ -245,6 +275,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "the point at (904, 1043) is still there in map.svg; it is compose's to fix, and only a blemish"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "at (904, 1043) the rough wall-tda7f2 now ends in a round corner on the straight wall-t15c1d; no point juts out"
     }
    ]
   },
@@ -272,6 +309,77 @@
     {
      "loop": 1,
      "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "still so in this drawing: tone.L0.b0 is the only tone, though the north corridor climbs from 15.6 to 55.7 yalm, the west one to 31.8, and the east one goes down to 7.9. H-02 wants a long ramp to go from shade to shade. Also in: I-6, I-7, F-9, J-8"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "role": "compose",
+   "cell": "I-7/b1",
+   "box": [
+    1112,
+    828,
+    1128,
+    841
+   ],
+   "ids": [
+    "stairs-north-1.half0",
+    "stairs-north-2.half1",
+    "stairs-north-4.half2",
+    "stairs-north-5.half3",
+    "stairs-west-2.half4"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "compose adds a stair line in the middle of each level landing",
+   "text": "map.svg has five stair lines that decor.svg does not have, one halfway between each two flights: at (1120, 834), (1120, 772), (1084, 736), (1028, 736) and (769, 1120). The height map is level there: 23.7 yalm from (1120, 840) to (1120, 827), 31.8 at (1120, 772), 39.9 at (1084, 736), 47.6 at (1028, 736), 23.7 at (769, 1120). So the flights run into each other and the landings read as stairs. Right: these five lines are gone and each landing is plain floor, as the decorator drew it. Also in: H-6, I-6, F-9.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "role": "compose",
+   "cell": "I-8/b1",
+   "box": [
+    1115,
+    984,
+    1124,
+    1000
+   ],
+   "ids": [
+    "ledge-t4d7e6"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The two free ends of the idol platform's line are cut off square",
+   "text": "ledge-t4d7e6 ends in the open at (1118, 988) and (1118, 996), on both sides of the ramp. In map.svg it is still one plain stroke with square ends at full width. W-10 wants a line that ends in the open to taper to a point. The line is only about 30 px long, so two tapers of 28 px do not fit; that may be why it got none. Right: both ends taper over a shorter length, and the line keeps its full width round the back of the platform.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"

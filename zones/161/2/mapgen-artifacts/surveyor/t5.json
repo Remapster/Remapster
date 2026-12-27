@@ -1,0 +1,454 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the halls and ways of level 0, with every way that runs under another open: the way to the Keep under the west hall, the low walk of the middle room under its two bridges, and the four underpasses of the ring",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      277.2,
+      230,
+      282.8,
+      234
+     ],
+     "h": [
+      23.5,
+      29
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      277.2,
+      262,
+      282.8,
+      266
+     ],
+     "h": [
+      23.5,
+      29
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      246,
+      213.2,
+      250,
+      218.8
+     ],
+     "h": [
+      23.5,
+      29
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      246,
+      277.2,
+      250,
+      282.8
+     ],
+     "h": [
+      23.5,
+      29
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings and roofs over the halls and ways"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      222.2,
+      185,
+      294,
+      312
+     ],
+     "h": [
+      26,
+      60
+     ],
+     "why": "tops of wall mouldings, arches, capitals and roofs: every floor people walk on here lies at 25.6 yalm or lower"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      209.5,
+      245.5,
+      222.5,
+      250.5
+     ],
+     "h": [
+      32.8,
+      33.3
+     ],
+     "why": "upper side of the ceiling of the way to the Keep, shut in between it and the west hall's floor"
+    }
+   ]
+  },
+  {
+   "name": "crossings",
+   "why": "the same halls with what crosses over: the west hall over the way to the Keep, the two bridges into the middle room, and the raised middle of the ring over its underpasses",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      210,
+      245,
+      222,
+      251
+     ],
+     "h": [
+      37.5,
+      44
+     ]
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      233,
+      246,
+      237.5,
+      250
+     ],
+     "h": [
+      23.8,
+      24.6
+     ]
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      242.5,
+      246,
+      247,
+      250
+     ],
+     "h": [
+      23.8,
+      24.6
+     ]
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      210,
+      246,
+      222,
+      250
+     ],
+     "h": [
+      23,
+      25
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      233,
+      246,
+      237.5,
+      250
+     ],
+     "h": [
+      19,
+      22.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      242.5,
+      246,
+      247,
+      250
+     ],
+     "h": [
+      19,
+      22.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      213,
+      246,
+      219,
+      250
+     ],
+     "h": [
+      37.5,
+      38.4
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      277.2,
+      230,
+      282.8,
+      234
+     ],
+     "h": [
+      19,
+      22.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      277.2,
+      262,
+      282.8,
+      266
+     ],
+     "h": [
+      19,
+      22.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      246,
+      213.2,
+      250,
+      218.8
+     ],
+     "h": [
+      19,
+      22.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      246,
+      277.2,
+      250,
+      282.8
+     ],
+     "h": [
+      19,
+      22.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings and roofs over the halls and ways"
+    }
+   ]
+  },
+  {
+   "name": "west-underpass",
+   "why": "the same halls with the west hall's underpass open: its floor at 38 lies over the way to the Keep and under the hall's raised middle",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      210,
+      245,
+      222,
+      251
+     ],
+     "h": [
+      37.5,
+      44
+     ]
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      233,
+      246,
+      237.5,
+      250
+     ],
+     "h": [
+      23.8,
+      24.6
+     ]
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      242.5,
+      246,
+      247,
+      250
+     ],
+     "h": [
+      23.8,
+      24.6
+     ]
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      210,
+      246,
+      222,
+      250
+     ],
+     "h": [
+      23,
+      25
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      233,
+      246,
+      237.5,
+      250
+     ],
+     "h": [
+      19,
+      22.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      242.5,
+      246,
+      247,
+      250
+     ],
+     "h": [
+      19,
+      22.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      277.2,
+      230,
+      282.8,
+      234
+     ],
+     "h": [
+      19,
+      22.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      277.2,
+      262,
+      282.8,
+      266
+     ],
+     "h": [
+      19,
+      22.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      246,
+      213.2,
+      250,
+      218.8
+     ],
+     "h": [
+      19,
+      22.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      246,
+      277.2,
+      250,
+      282.8
+     ],
+     "h": [
+      19,
+      22.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      210,
+      246,
+      222,
+      250
+     ],
+     "h": [
+      41,
+      47
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings and roofs over the halls and ways"
+    }
+   ]
+  }
+ ]
+}

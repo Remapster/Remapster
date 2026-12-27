@@ -1,0 +1,190 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "c0005e146c01c332d0d0b47b311915384cf39d3b",
+    "edges.geojson": "b8c36c1690736aaaf3b6f64a470c8663d75a9659",
+    "features.geojson": "fd5d56dfc30337d87f5a94b1efd67a933e6c6b4d",
+    "frame.json": "838ce277991bbaa7bc3dd0c7f634c0c0f25e3864",
+    "trim.json": "2fc3586116ea0414c4a09383135877f87b78acaa",
+    "walkable.geojson": "b22a08a57a18fd4301e351effddfb5bbfc18b921"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "crag-decor-gone",
+   "text": "Row 1: the Crag of Holla is taken out with its name, telepoints, posts and the long shard east of it. The texture map and the 3D view show open grass, and the game map draws nothing there.",
+   "applies_to": {
+    "box": [
+     1280,
+     960,
+     1592,
+     1144
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cave-names-gone",
+   "text": "Rows 12 to 14: both names Ordelle's Caves are taken out, one with its arrow, one with its leader. exits.json lists no exit, so the map has no exit label.",
+   "applies_to": {
+    "box": [
+     740,
+     840,
+     1110,
+     1270
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "road-ends",
+   "text": "Not in the table: the road ends earlier than on the original. The pieces that ran on toward the two closed ways, east past x 1552 and south past y 1460, are not in this zone's texture map, so they are taken out. The road's north end agrees with the texture map and stays.",
+   "applies_to": {
+    "box": [
+     1095,
+     900,
+     1592,
+     1495
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pond-west-whole",
+   "text": "Row 9: the pond at 976,881 lost the strip that ran north into the old cave mouth. Water and edge now follow the gap in the floor.",
+   "applies_to": {
+    "box": [
+     960,
+     850,
+     990,
+     895
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tree-28-moved",
+   "text": "Row 2: tree-28 stood across the wall of the closed east bay. It now stands beside tree-27, where the game map prints a tree at about 1484,920; it is 8 px east of that, to keep its distance from tree-27, and its tip touches the edge of the road.",
+   "applies_to": {
+    "box": [
+     1440,
+     880,
+     1620,
+     960
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ephemere-name",
+   "text": "This zone's game map prints no names. The Ephemere stays, with its place and leader, only because it is an approved name of the original; its note about the game map means the original's. No file here confirms the name for the Abyssea zone.",
+   "applies_to": {
+    "box": [
+     1030,
+     540,
+     1200,
+     950
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "trees-not-added",
+   "text": "The game map prints trees at about 1077,1160, 1101,1178, 1173,1175 and 1217,1185 that the approved decor does not have. The table lists nothing there, so none is added.",
+   "applies_to": {
+    "box": [
+     1060,
+     1140,
+     1235,
+     1210
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "maw-marker-place",
+   "text": "The marker maw_abyssea_right at 620,358 is not part of the drawing, and nothing is drawn for it. The 3D view from the floor at 643,395 shows no maw, so I cannot say whether its place on the rock is right.",
+   "applies_to": {
+    "box": [
+     610,
+     345,
+     660,
+     395
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "c0005e146c01c332d0d0b47b311915384cf39d3b",
+    "edges.geojson": "b8c36c1690736aaaf3b6f64a470c8663d75a9659",
+    "features.geojson": "fd5d56dfc30337d87f5a94b1efd67a933e6c6b4d",
+    "frame.json": "838ce277991bbaa7bc3dd0c7f634c0c0f25e3864",
+    "trim.json": "2fc3586116ea0414c4a09383135877f87b78acaa",
+    "walkable.geojson": "b22a08a57a18fd4301e351effddfb5bbfc18b921"
+   },
+   "outputs": {
+    "decor.svg": "62573016d129707acfa4429570e7e556b75f3e25",
+    "labels.json": "bc2ce622358315feb7bf1b58b75988da7d254884"
+   }
+  }
+ ]
+}

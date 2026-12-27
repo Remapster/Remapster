@@ -1,27 +1,21 @@
-# Port Jeuno, decorator, rounds r0 and r1
+# Port Jeuno, decorator, round r0
 
-## Round r1
-- **F023**: fixed. Both gate towers at the east end of the bridge have their outer side and read as closed blocks.
-- **F022**: fixed. The leader of Chocobo Stables leaves the room 12 px from its corner.
-- The changed drawing (the bridge's outer south line) touches nothing else of the decor.
+## Remarks
+- **labels-larger-again**: done. Both Air Travel Agency (region, on three lines) and San d'Oria, Kazham, Bastok and Windurst (place) have the type, place and line breaks the remark gives. The ids are the same. No other label was touched.
+- **terminal-counters**: done in the run of 2026-12-23 and unchanged: four counters in each of the eight terminal rooms.
 
-## Remark
-- **terminal-counters**: done. All eight terminal rooms (470, 473, 495, 498, 471, 472, 496, 497) have their four counters, traced from the texture map and checked in 3D in room 470. The space behind the counters has the paper colour.
+## Changed
+Only those six entries in `labels.json`. `decor.svg` is as it came.
 
-## Drawn
-- Water in the four docks, as the game map tints them.
-- The clock tower's arcs, the stone in the tower hall and the four boarding canopies.
-- Stairs: three flights in each agency hall, the short flights to the docks and on the dock walkways, both flights from the bridge, the curved ways north and south, the way west and the low step in the eight-sided hall.
-- All names of the game map and the four exits.
-
-## Earlier findings kept
-- F004: Air Travel Agency stands clear of all room walls.
-- F005: no arc or leader runs through Lower Jeuno.
-- F011: Duty-Free Shop stands clear of the agency block and the dock, and its leader crosses no hall.
-- F016: Kazham stands left of the grid line.
+## Checked
+- `svgq.py labels`: all 13 labels are clear. I looked at the six in the preview beside the game map.
+- `svgq.py decor-check`: nothing to report.
+- F004: Air Travel Agency keeps 4.5 px from the walls of the halls.
+- F005, F011: Lower Jeuno and Duty-Free Shop are unchanged.
+- F016: Kazham stands left of the grid line at x 1216. Its letters are clear of it in the preview, but its measured box ends right beside it.
 
 ## Unsure
-- Whether the sea round the port should be coloured. The game map does not, so I did not.
-- Air Travel Agency is small and pale in the door size; a larger one does not fit between the halls.
-- The leaders of the two shops cross the bridge's double south line, one line more than the style guide allows.
-- Lower Jeuno stands about 80 px from its arrow, so that it keeps clear of the arcs.
+- The ends of San d'Oria and Windurst reach into the part where the dock water fades. They read well there, and the places are given.
+- `svgq.py leaders` still reports the leaders of the two shops: each crosses its room's outline and the bridge's double south line, one line more than the style guide allows. Unchanged, as every other label is to stay where it is.
+- From the last run: whether the sea round the port should be coloured. The game map does not, so it is not drawn.
+- From the last run: Lower Jeuno stands about 80 px from its arrow, to keep clear of the arcs.

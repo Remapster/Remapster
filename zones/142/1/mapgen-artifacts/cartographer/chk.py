@@ -1,5 +1,4 @@
-import re
-from shapely.geometry import Polygon
-for i,d in re.findall(r'id="(floor-\d+)"[^>]* d="([^"]+)"',open('out/drawing.svg').read()):
-    r=[[tuple(map(int,p.split(','))) for p in re.findall(r'\d+,\d+',q)] for q in d.split('Z') if q.strip()]
-    p=Polygon(r[0],r[1:]);print(i,p.is_valid,p.area)
+p='out/report.md';t=open(p).read()
+t=t.replace('CHECKS\n','''- `lint` and `doors`: nothing found. `reach`: all three exits reachable; the twenty islands are the tops of the rocks, on purpose.
+- `drops`: 12 short drops beside walked floor have no line within 2 yalms, none longer than about 3 yalms. By their positions they lie at the cave walls, the exit tunnels and the bank of the east pool. The tallest, 2.5 yalms near (1176, 949), is at the foot of the rock spur, whose line runs close by.
+''');open(p,'w').write(t)

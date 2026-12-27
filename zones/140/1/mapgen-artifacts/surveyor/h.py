@@ -1,0 +1,14 @@
+import json
+C=["cartographer"];B=["cartographer","reviewer"]
+def h(i,f,t,b): return {"id":i,"for":f,"text":t,"applies_to":{"box":b}}
+L=[
+h("plateau-tunnels",B,"Tunnels run under the plateau, about 25 yalms below it: from the west mouth at (233,233), to a north mouth at (250,199) and an east mouth at (280,216). The game map does not draw them. The trim lower shows them whole; outpost shows only the parts that no upper floor covers. Take their walls from lower.",[232,198,282,238]),
+h("north-tunnel",B,"A tunnel runs north from the low ground at (281,180), under the upper path at (281,167), to a round place at (280,152). The data says players reach it; the game map does not draw it. The trim lower shows it whole.",[273,145,287,188]),
+h("fort-way",B,"The way to Fort Ghelsba starts under the round hut at (267,253), falls from about 37 to 20 yalms inside the hill, crosses the low ground on the bridge at (303-312,264) and goes on to the exit z3w4. The game map does not draw it. The trim outpost shows it whole; lower shows only its part under 24 yalms, so its west end there is no wall.",[256,248,353,268]),
+h("lower-cut-ends",C,"The trim lower holds only ground up to 24 yalms. The north path stops at about (266,168) there, and the plateau, the round hill and the hanging bridges are gone. These are ends of the trim, not walls: draw upper floor from outpost.",[232,160,300,268]),
+h("blind-caves",B,"Short dark dead ends in the hillsides, floor in the data, not on the game map: near (246,162), (237,197), (202,274), (237,282), (266,290), (237,326), (266,349), (278,349), (263,252), (281,262), and (296,197) under the round hill. The first eight show in both trims, the last three whole only in lower.",[199,159,300,353]),
+h("southwest-unreached",B,"The bowl south-west of the round hut is on the game map and in both trims, but the data says no path reaches it, so the wall tracer gives it no lines. Draw its edge from the picture.",[180,302,208,331]),
+h("river-tiles",B,"Two square tiles of hill, (304-320,160-176) and (336-352,288-304), are kept in outpost because the river bed on them rises to about 7 yalms and the cut took it away. In lower the river has gaps there. The straight tile edges, and the straight edges of the flat ground at (288-312,145-160) and (352-368,296-320), are ends of the data and no walls. Nobody reaches that ground and the game map draws only the river there.",[288,144,369,321]),
+h("removed-shapes",["reviewer"],"Removed in both trims: tree crowns in the south-east wood, the roofs of the two round huts at (203,305) and (267,253), tops of small towers and posts, and the hills more than 3 yalms over the nearest floor. The floor under the roofs and crowns now shows. The hilltops the cover lists under 'Floor no picture shows' are among them; nobody reaches them.",[136,144,369,384]),
+]
+json.dump(L,open('out/handoff.json','w'),indent=1)

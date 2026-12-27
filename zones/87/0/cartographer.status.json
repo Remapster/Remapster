@@ -1,0 +1,250 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "7b78f7c3cb5b45848610e41f7e132bc29935f2e7",
+    "features.geojson": "b6a0ec85fba431eb069b358f5a9753644c961e3e",
+    "frame.json": "a9d1551725e350170614c7f8671a44c282649300",
+    "trim.json": "c51540254fdd03181fed09215a2bd89103cfcc76",
+    "walkable.geojson": "00c62114341e280fab74f14b5aaed59bf9c1c006"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "kulatz-reached",
+   "text": "The brief says players do not reach Kulatz Bridge and West Gate. I drew them with full lines all the same: homepoint_1 (758, 1161) stands on this floor, the 3D view shows open stairs from Firewater Circle and from the arc stair and no barrier, and the data puts a water sheet at 9.95 over just this box, which probably took the walkable floor away. If it is closed after all, its walls need data-unreached.",
+   "applies_to": {
+    "box": [
+     504,
+     1144,
+     860,
+     1464
+    ]
+   },
+   "for": [
+    "surveyor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "kulatz-shops-shape",
+   "text": "The three long round-ended shapes on the south-east side of Kulatz Bridge are the whole shops, closed walls with floor inside. The game map fills only the round outer ends with gold. Between them stairs lead up to a landing: (735, 1275) to (757, 1300) and (681, 1329) to (703, 1354).",
+   "applies_to": {
+    "box": [
+     616,
+     1216,
+     816,
+     1416
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-gate-shut",
+   "text": "West Gate has shut doors, so its wall is closed, as on the game map. Two gold towers belong at about (518, 1384) and (572, 1432). The outline south-west of it, round the bare court, comes from the game map only; the data has little there.",
+   "applies_to": {
+    "box": [
+     480,
+     1340,
+     624,
+     1552
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "galkan-gate-shut",
+   "text": "The south gate of Galkan Bridge has shut doors in the bank wall. The line across it and the fading way beyond are as on the game map; no zone line is there. The walkable data stops at y 1498, but the floor runs on to the gate with nothing in the way.",
+   "applies_to": {
+    "box": [
+     1004,
+     1496,
+     1096,
+     1616
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "auction-house-gold",
+   "text": "The auction house is gold on the game map, so it has no outline, and the floor runs under it. Its oval in the data: x 596 to 672, y 930 to 1140, with front pillars at x 676. The two short pale lines at x 648 are low fences that end on it; they look loose until it is there. Doors _2f3 and _2f4 lie inside it.",
+   "applies_to": {
+    "box": [
+     584,
+     920,
+     684,
+     1154
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-gatehouses",
+   "text": "The two gatehouses of the north gate are gold on the game map: no rooms are drawn behind door _2f7. The street wall is their front at y 519; the terrace itself ends at 512. In the data they cover x 878 to 938 and 956 to 1016, y 462 to 519.",
+   "applies_to": {
+    "box": [
+     876,
+     460,
+     1018,
+     524
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gold-street-buildings",
+   "text": "The five shops of Gold Street have no outline and plain floor under them. The open tents are tent feet only. In [S] the houses the game map draws at (1000, 660), (1130, 595) and (1215, 1215) are three tents each in the data.",
+   "applies_to": {
+    "box": [
+     952,
+     560,
+     1646,
+     1290
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "metalworks-scenery",
+   "text": "I drew only the outer wall of the Metalworks. The tower, the five tanks, chimneys, round towers, trestles and the inner line of the wall are left to you. The north-west part of the wall, west of x 672, follows the game map, as the data has none there.",
+   "applies_to": {
+    "box": [
+     556,
+     560,
+     1516,
+     924
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "crane-decks",
+   "text": "Two L-shaped plank decks lead to the crane cabins (doors _2f5 and _2f6). They are walkable, though the game map leaves them out.",
+   "applies_to": {
+    "box": [
+     1086,
+     1244,
+     1170,
+     1332
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "residential-ends",
+   "text": "The two ways to the Residential Area end at x 1218 with an opening. Nothing is drawn past it (E-07).",
+   "applies_to": {
+    "box": [
+     1186,
+     716,
+     1236,
+     948
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-seen",
+   "text": "Stairs seen: (866-915, 704-742) winding, (928-979, 717-742), (1133-1171, 717-755), (1133-1171, 909-947), (954-992, 909-947), (1040-1073, 754-768), (1040-1073, 896-909), (915-928, 1024-1062), (777-823, 1144-1158) beside a plank ramp, the arc stair (851-978, 1178-1240), (1108-1133, 1062-1088), (1492-1529, 1088-1126) diagonal, (1043-1069, 1216-1280), (1190-1245, 1238-1276) diagonal, (1311-1338, 1280-1305), (1030-1070, 1344-1370), (864-917, 627-640).",
+   "applies_to": {
+    "box": [
+     848,
+     626,
+     1530,
+     1372
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "7b78f7c3cb5b45848610e41f7e132bc29935f2e7",
+    "features.geojson": "b6a0ec85fba431eb069b358f5a9753644c961e3e",
+    "frame.json": "a9d1551725e350170614c7f8671a44c282649300",
+    "trim.json": "c51540254fdd03181fed09215a2bd89103cfcc76",
+    "walkable.geojson": "00c62114341e280fab74f14b5aaed59bf9c1c006"
+   },
+   "outputs": {
+    "drawing.svg": "0c40a4c2a8efc81022090be03ca72847dabc1333"
+   }
+  }
+ ]
+}

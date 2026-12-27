@@ -92,6 +92,86 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "regeneration ticket #367",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "af43889a95af9e742d2d504f9e8a060ae7d59e93",
+      "drawing.svg": "526f6e296720019e569cbcc1e7c158e6a4d82402",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "b546de514a375ee7db3c02005123433c4a2e9bc2"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "F-10/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "South-west passage has dashed sides, the other three solid ones"
+      },
+      {
+       "id": "F004",
+       "role": "decorator",
+       "cell": "G-7/d4",
+       "severity": "low",
+       "category": "design",
+       "title": "The cave pools have the river colour, not the pond colour"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "surveyor",
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "surveyor",
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "fd871f0a85adbf712e8da33d5006a4310eda80fc",
+      "frame.json": "f3104400aee24ed3fd78ff82266f383f03200452",
+      "walkable.geojson": "79a63e6e4b3d9381f4c1a56d771dd7071484b9bf"
+     },
+     "cartographer": {
+      "edges.geojson": "ac88c0c3ad9b943c046c2ad52cfb38f758c68aff",
+      "features.geojson": "fd871f0a85adbf712e8da33d5006a4310eda80fc",
+      "frame.json": "f3104400aee24ed3fd78ff82266f383f03200452",
+      "trim.json": "fb841f57a40f6b4d4e56466a481b5d13192d75e0",
+      "walkable.geojson": "79a63e6e4b3d9381f4c1a56d771dd7071484b9bf"
+     },
+     "decorator": {
+      "drawing.svg": "526f6e296720019e569cbcc1e7c158e6a4d82402",
+      "edges.geojson": "ac88c0c3ad9b943c046c2ad52cfb38f758c68aff",
+      "features.geojson": "fd871f0a85adbf712e8da33d5006a4310eda80fc",
+      "frame.json": "f3104400aee24ed3fd78ff82266f383f03200452",
+      "trim.json": "fb841f57a40f6b4d4e56466a481b5d13192d75e0",
+      "walkable.geojson": "79a63e6e4b3d9381f4c1a56d771dd7071484b9bf"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -114,6 +194,21 @@
    "by": "reviewer",
    "at": "2026-12-22",
    "what": "loop 1 completed: review 2: no open med+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 2 started: regeneration ticket #367; first the surveyor"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: 2 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

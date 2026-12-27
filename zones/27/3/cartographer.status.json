@@ -1,0 +1,356 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "3e8b6c7429d4fb7795988d0c0e3b10f28a33e84c",
+    "features.geojson": "8adec92a84e7aeb3858fc7d2b379855867b1a289",
+    "frame.json": "ef6e4c3cce8d4ff09abcd8ab92323c76439d4fe4",
+    "trim.json": "047161e0c6ea6c133151516c41f786b9465d54dd",
+    "walkable.geojson": "e93d7c33d88b53da8be7d4a8a7ce385501e24577"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "3e8b6c7429d4fb7795988d0c0e3b10f28a33e84c",
+    "features.geojson": "8adec92a84e7aeb3858fc7d2b379855867b1a289",
+    "frame.json": "ef6e4c3cce8d4ff09abcd8ab92323c76439d4fe4",
+    "trim.json": "047161e0c6ea6c133151516c41f786b9465d54dd",
+    "walkable.geojson": "e93d7c33d88b53da8be7d4a8a7ce385501e24577"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-halves",
+   "text": "The map is two separate halves with no way between them on this map and no exit. People come and go by the wells and hatches. The two islands of svgq reach are these halves.",
+   "applies_to": {
+    "box": [
+     430,
+     840,
+     935,
+     1205
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "two-halves-east",
+   "text": "The east half, see two-halves.",
+   "applies_to": {
+    "box": [
+     1115,
+     750,
+     1620,
+     1298
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "floor-not-room",
+   "text": "The floor behind the doors is drawn as floor with walls, not as rooms: the game map draws the halls and corridors, and the inner corridor joins two halls. The inner corridors, slab chambers and channel chambers are not on the game map; they come from the data.",
+   "applies_to": {
+    "box": [
+     430,
+     840,
+     935,
+     1205
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wells",
+   "text": "The two wells with railing and ladder are holes: mg view --of zone shows a walked corridor of a lower map at the foot of each.",
+   "applies_to": {
+    "box": [
+     446,
+     1016,
+     462,
+     1032
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "well-east",
+   "text": "The east well, as in wells.",
+   "applies_to": {
+    "box": [
+     1586,
+     1016,
+     1602,
+     1032
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hatches-west",
+   "text": "Two open hatches, drawn 8 px wide (the frame is 7) so that the fill shows. They open into a large chamber of a lower map with a walkway round it: holes.",
+   "applies_to": {
+    "box": [
+     880,
+     887,
+     918,
+     912
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hatches-east",
+   "text": "Two open hatches, as in hatches-west.",
+   "applies_to": {
+    "box": [
+     1130,
+     1143,
+     1168,
+     1168
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "channel-west",
+   "text": "A dry channel sunk 2 yalms, with two short outlets at the east and south wall. Nobody walks in it: all three parts are pits, filled brown by compose, so it gets no water. The brief's water table lists it, but the 3D view shows a bare stone bottom. The slab people walk over between the channel and its outlets is plain floor.",
+   "applies_to": {
+    "box": [
+     874,
+     862,
+     930,
+     930
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "channel-east",
+   "text": "The same channel mirrored, see channel-west.",
+   "applies_to": {
+    "box": [
+     1118,
+     1118,
+     1174,
+     1186
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "store-racks",
+   "text": "The long closed shapes in the four halls are store racks 8 yalms high, one shape per row, with no floor inside. The game map leaves them out; people walk round them. The gap of about 1 yalm between rack and hall wall is closed on purpose.",
+   "applies_to": {
+    "box": [
+     708,
+     849,
+     828,
+     943
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "blind-stubs",
+   "text": "The stubs of floor outside the halls (north, south, and one at the side of the south-west and north-east halls) are left out: the hall walls are closed there in the 3D view of the south-west one, and no door is listed.",
+   "applies_to": {
+    "box": [
+     752,
+     830,
+     784,
+     853
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-corridor-ends",
+   "text": "The corridors behind doors _0rc and _0rd end open where the data ends, with no exit or passage listed. The loose wall ends there are meant. Not known whether people can get in.",
+   "applies_to": {
+    "box": [
+     1342,
+     750,
+     1475,
+     1296
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "chamber-doors",
+   "text": "Doors _0r0, _0r1, _0ra and _0rb stand about 4 px inside the corridor; their openings are drawn in the chamber wall, 16 px wide.",
+   "applies_to": {
+    "box": [
+     497,
+     984,
+     527,
+     1064
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "steps-to-wells",
+   "text": "Steps, 1 yalm down from the round chamber to the well chamber, across the way at x 482 to 493, y 1011 to 1037, and mirrored at x 1555 to 1566. Left as plain floor.",
+   "applies_to": {
+    "box": [
+     480,
+     1009,
+     495,
+     1039
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "slabs",
+   "text": "A low stone block with a lid and two lamps stands at (596, 1024) and (1452, 1024): nothing drawn. _ir6 is the lid of the east one, no opening.",
+   "applies_to": {
+    "box": [
+     588,
+     1012,
+     604,
+     1036
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "3e8b6c7429d4fb7795988d0c0e3b10f28a33e84c",
+    "features.geojson": "8adec92a84e7aeb3858fc7d2b379855867b1a289",
+    "frame.json": "ef6e4c3cce8d4ff09abcd8ab92323c76439d4fe4",
+    "trim.json": "047161e0c6ea6c133151516c41f786b9465d54dd",
+    "walkable.geojson": "e93d7c33d88b53da8be7d4a8a7ce385501e24577"
+   },
+   "outputs": {
+    "drawing.svg": "88082b84f492c4dca4748bfbb3da9b7b100e0150"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "3e8b6c7429d4fb7795988d0c0e3b10f28a33e84c",
+    "features.geojson": "8adec92a84e7aeb3858fc7d2b379855867b1a289",
+    "frame.json": "ef6e4c3cce8d4ff09abcd8ab92323c76439d4fe4",
+    "trim.json": "047161e0c6ea6c133151516c41f786b9465d54dd",
+    "walkable.geojson": "e93d7c33d88b53da8be7d4a8a7ce385501e24577"
+   },
+   "outputs": {
+    "drawing.svg": "3d7f9679fe67bafa340ba5e35de3c674d88fa33b"
+   }
+  }
+ ]
+}

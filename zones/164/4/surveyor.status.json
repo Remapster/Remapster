@@ -1,0 +1,163 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (halls 0.984, under-platforms 1.000; all floor 0.993); marked not floor, in none of these shares: 58.6 m.u.² of reached floor: halls.ops[2] 44.5 (canopy tops 4 yalms over the shacks' decks, no way up (F-05)); halls.ops[3] 14.1 (tops of crates (F-05)); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "cd4bc39e8c787c98cfed26f89e47f44e815be6b8",
+    "frame.json": "4f982d0ccbac038c5dba4fa0b6c10d9ab22752dd",
+    "walkable.geojson": "23768d7a189f6f7a658b71ce71a33c79f5cdad13"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "door-platforms",
+   "text": "Five wooden platforms on posts stand before the iron doors _mki, _mkj, _mkk, _mkl and _mkm: deck at -14.8, a ladder on each, walkable ground at -18.3 to -17.1 underneath. They are upper-level floor (P11 to P15). The halls trim shows the decks, the under-platforms trim the ground below. The other four stand like these: px (1066, 812), (1172, 811), (1237, 940), (1237, 1044).",
+   "applies_to": {
+    "box": [
+     199.5,
+     243.3,
+     205.5,
+     248.3
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "door-niches",
+   "text": "Behind each of the five iron doors the data has only a short dark stub, about 4 map units long, with no exit or passage listed. The game map draws none of the stubs.",
+   "applies_to": {
+    "box": [
+     196.5,
+     246.5,
+     201.5,
+     251.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "mounds",
+   "text": "The game map draws three mounds, at px (864, 926), (992, 926) and (1188, 992), each with a darker patch on one side: east on the west mound, west on the other two. On each stands a wooden stage, deck at about -10.4, with walkable ground at about -13 below it. The mounds' edges are traced best in the under-platforms trim, where the stages are gone; the halls trim gives mostly the square outlines of the decks. What the darker patch is was not checked.",
+   "applies_to": {
+    "box": [
+     210,
+     226,
+     224,
+     239
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shack-roofs",
+   "text": "P6, P7, P8, P9, P10 and P20 in brief.md, listed as crossing the floor, are the plank roofs of six open shacks, 4 yalms over their decks. They are canopy tops, not bridges (F-05): removed from both trims and marked as no floor. Do not draw them as bars. The decks below, with their ramps, are floor. The game map draws no shacks.",
+   "applies_to": {
+    "box": [
+     243.4,
+     220.3,
+     248.0,
+     222.3
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "clutter",
+   "text": "Crates, shelves, training targets and fences stand in the halls and give short stray lines, on the decks above all. They are no walls. P29 is a crate top, and P138, P229 and P231 lie on the stages among crates.",
+   "applies_to": {
+    "box": [
+     203,
+     221,
+     207,
+     232
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-stairs",
+   "text": "The way north to 164/1 is a built stairway with brick walls, rising from -18 to -5.9; the halls are natural rock. The data stops at v 192, where the way goes on. The under-platforms trim lacks its upper part because of its fixed cut: use the halls trim here.",
+   "applies_to": {
+    "box": [
+     214,
+     191.5,
+     234,
+     209
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "under-platforms-scope",
+   "text": "Use the under-platforms trim only for the ground under the five platforms and three stages and for the edges of the mounds. Everywhere else the halls trim is the one to draw from.",
+   "applies_to": {
+    "box": [
+     197,
+     191,
+     315,
+     287
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "cd4bc39e8c787c98cfed26f89e47f44e815be6b8",
+    "frame.json": "4f982d0ccbac038c5dba4fa0b6c10d9ab22752dd",
+    "walkable.geojson": "23768d7a189f6f7a658b71ce71a33c79f5cdad13"
+   },
+   "outputs": {
+    "trim.json": "a0ca7b0d6b3c78114a4c79897a0b34e9183c23dc"
+   }
+  }
+ ]
+}

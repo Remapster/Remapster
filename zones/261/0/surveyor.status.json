@@ -1,0 +1,203 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (ground 1.000; all floor 1.000); marked not floor, in none of these shares: 1021.9 m.u.² of reached floor: ground.ops[5] 367.9 (slivers on tree roots and trunks 13 to 21 yalms up, which no way leads to); ground.ops[6] 53.4 (the tops of the fallen logs high over the ways, which no way leads to); ground.ops[9] 456 (the sandy bed of the Senroh Sea round the headlands, 7 to 11 yalms under the ways; the game map draws sea there); ground.ops[10] 161.5 (the raised outer rim of the sea bed, where the sand ends; the game map draws open sea there); ground.ops[11] 12.8 (the raised outer rim of the sea bed, where the sand ends; the game map draws open sea there); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "91457de10335b37eb60ea5644aac769ca88a3661",
+    "frame.json": "325fa86004fae2341c1e127a9e90d11ed6e8837c",
+    "walkable.geojson": "e9b92bc0714bee522c47d0d7ab88d5addc359ea0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "plants-removed",
+   "text": "All plants are removed: the canopy, bushes, ferns, vines, palms, and the trunks and roots of the canopy trees. They hid nearly all the ways. The game map draws the woods between the ways and palms on the headlands; those are for the drawing, not for the pictures.",
+   "applies_to": {
+    "box": [
+     140,
+     150,
+     390,
+     370
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "banks-behind-ways",
+   "text": "The data counts the terraced banks beside the ways (up to about 10 yalms high) as walkable, out to the straight edges of the terrain blocks. The game map draws only the ways and has woods there. The first ledge beside the dark trodden ground is the edge that follows the game map; the short strokes further out are upper terraces. The straight block edges and the white rectangles are where the terrain ends, not walls.",
+   "applies_to": {
+    "box": [
+     145,
+     150,
+     355,
+     370
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "mounds",
+   "text": "Two round mounds with a great tree on top stand in the ring ways at (184, 304) and (216, 329) map units. Nobody climbs them; the way runs round them.",
+   "applies_to": {
+    "box": [
+     176,
+     296,
+     224,
+     336
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sih-gates-caves",
+   "text": "The two grey tunnels are the ways to Sih Gates: one from (164, 324) north-west to (148, 312), one from (238, 356) round to (236, 368), map units. The rock over their mouths is cut away, which leaves white strips beside the mouth: rock, no opening. The game map draws neither cave nor names Sih Gates.",
+   "applies_to": {
+    "box": [
+     146,
+     310,
+     247,
+     369
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sea-and-beaches",
+   "text": "The grey ground between and east of the headlands is the bare bed of the Senroh Sea; the pictures show no water surface. The pale sand at the head of each of the three bays (about 0 to 4 yalms under the ways) is beach that people reach; the sand then slopes down to 11 yalms under. The game map draws sea there. The deep bed is marked as no floor.",
+   "applies_to": {
+    "box": [
+     323,
+     228,
+     374,
+     337
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bay-trunks",
+   "text": "In the south bay a great mossy trunk leans on a small rock islet at (334, 308) map units, in the north bay a dead tree lies at the cliff at (342, 249) and a small rock stands on the beach at (336, 246). They are objects in the bay, not ways.",
+   "applies_to": {
+    "box": [
+     330,
+     244,
+     346,
+     312
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "adoulin-gate",
+   "text": "The road to Western Adoulin runs through a wooden gate with two towers at (352, 220) map units; only its posts are left in the picture. The way is open through the middle. The road goes on east to about (377, 220).",
+   "applies_to": {
+    "box": [
+     348,
+     214,
+     385,
+     226
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "great-tree",
+   "text": "The ring at (240, 168) map units is the foot of a single giant tree, about 60 yalms high, in the north clearing. Its crown is cut away, no floor is lost by it.",
+   "applies_to": {
+    "box": [
+     234,
+     162,
+     246,
+     173
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "fallen-logs",
+   "text": "Eight fallen logs lay across the ways, 5 to 15 yalms up. People walk under them and no way leads onto them, and the game map does not draw them. They are removed and are no bridges. Piece P7 of the brief is the trunk of a tree, not a floor.",
+   "applies_to": {
+    "box": [
+     169,
+     198,
+     336,
+     305
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "91457de10335b37eb60ea5644aac769ca88a3661",
+    "frame.json": "325fa86004fae2341c1e127a9e90d11ed6e8837c",
+    "walkable.geojson": "e9b92bc0714bee522c47d0d7ab88d5addc359ea0"
+   },
+   "outputs": {
+    "trim.json": "716e0fad2d35b82dccffe61f5ad910f55dbdff0d"
+   }
+  }
+ ]
+}

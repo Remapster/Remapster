@@ -1,0 +1,135 @@
+finish: NOT OK, 3 of 4 checks to look at
+  lint: NOT OK, 11 loose ends
+  reach: OK: nothing but 6 places a handoff says are meant
+  doors: NOT OK, 6 doors to look at: _5g5 shut at G-6/d4; _5g4 shut at H-6/b4; _5g3 shut at H-6/c4; _5gf no line at G-7/d1; _5ge no line at H-7/b1; _5gd no line at H-7/c1
+  drops: NOT OK, 47 beside walked floor with no drawn line, the tallest 4 yalm (17 more with a line just off, 9 elsewhere)
+
+== lint ==
+loose end: ledge-7: a free end at 804,671, no other wall within 13 px and no exit, door or walkway join near it  at 804,671
+loose end: ledge-10: a free end at 865,733, no other wall within 13 px and no exit, door or walkway join near it  at 865,733
+loose end: ledge-5: a free end at 1186,735, no other wall within 13 px and no exit, door or walkway join near it  at 1186,735
+loose end: ledge-9: a free end at 735,739, no other wall within 13 px and no exit, door or walkway join near it  at 735,739
+loose end: ledge-8: a free end at 797,802, no other wall within 13 px and no exit, door or walkway join near it  at 797,802
+loose end: ledge-6: a free end at 1181,866, no other wall within 13 px and no exit, door or walkway join near it  at 1181,866
+loose end: ledge-11: a free end at 804,927, no other wall within 13 px and no exit, door or walkway join near it  at 804,927
+loose end: ledge-13: a free end at 735,995, no other wall within 13 px and no exit, door or walkway join near it  at 735,995
+loose end: ledge-15: a free end at 1249,995, no other wall within 13 px and no exit, door or walkway join near it  at 1249,995
+loose end: ledge-14: a free end at 735,1053, no other wall within 13 px and no exit, door or walkway join near it  at 735,1053
+loose end: ledge-12: a free end at 804,1121, no other wall within 13 px and no exit, door or walkway join near it  at 804,1121
+out/drawing.svg: 11 loose ends
+
+== reach ==
+reach: OK: nothing but 6 places a handoff says are meant
+  meant: island 338.0 yalm² at H-6/a4 (meant: rock-mounds)
+  meant: island 333.8 yalm² at H-6/b4 (meant: rock-mounds)
+  meant: island 174.8 yalm² at G-6/d4 (meant: rock-mounds)
+  meant: island 164.2 yalm² at H-6/c4 (bounded by lines changed this round: wall-t3cf90) (meant: rock-mounds)
+  meant: island 107.3 yalm² at H-7/c2 (bounded by lines changed this round: wall-t3cf90) (meant: side-ledges)
+  meant: island 68.6 yalm² at G-7/d3 (meant: west-slope)
+out/drawing.svg: reach from the exits (openings under 1.6 px count as shut)
+  way to 196/1: drawn  at 953,1128 G-9/d2
+  way to 196/1: drawn  at 988,1130 H-9/a2
+  way to 196/1: drawn  at 992,1128 H-9/b2
+  way to 196/1: drawn  at 1030,1128 H-9/c2
+  way to 196/14: drawn  at 1312,730 J-6/d1
+  way to 196/16: drawn  at 953,808 G-6/d4
+  way to 196/16: drawn  at 988,810 H-6/a4
+  way to 196/16: drawn  at 992,808 H-6/b4
+  way to 196/16: drawn  at 1030,808 H-6/c4
+  way to 196/17: drawn  at 704,736 F-6/a2
+  island 338.0 yalm² at H-6/a4, box 961 811 985.5 853.5, cells H-6 H-7; walls round it: ledge-t04fb3, ledge-t0b6b5; ledge-t04fb3 shuts it (people can only drop into it there, 15.2 yalm, not get back); ledge-t0b6b5 shuts it (people can only drop out of it there, 5.3 yalm, not get in)
+  island 333.8 yalm² at H-6/b4, box 999 811 1023.5 853.5, cells H-6 H-7; walls round it: ledge-t04fb3, ledge-tefca8; ledge-t04fb3 shuts it (people can only drop into it there, 15.3 yalm, not get back); ledge-tefca8 shuts it (people can only drop out of it there, 5.1 yalm, not get in)
+  island 174.8 yalm² at G-6/d4, box 933 811 948.5 846.5, cells G-6 G-7; walls round it: ledge-t04fb3, ledge-t787be, wall-t66e2a; ledge-t04fb3 shuts it (people can only drop into it there, 15.4 yalm, not get back); ledge-t787be shuts it (people can only drop out of it there, 5.1 yalm, not get in)
+  island 164.2 yalm² at H-6/c4, box 1036 811 1050.5 846.5, cells H-6 H-7; walls round it: ledge-t04fb3, ledge-t728ce, wall-t3cf90; ledge-t04fb3 shuts it (people can only drop into it there, 15.5 yalm, not get back); ledge-t728ce shuts it (people can only drop out of it there, 5.1 yalm, not get in); bounded by lines changed this round: wall-t3cf90
+  island 107.3 yalm² at H-7/c2, box 1038 857 1052.5 879.5, cells H-7; walls round it: ledge-td78a2, wall-t3cf90; ledge-td78a2 shuts it (people can only drop out of it there, 12 yalm, not get in); bounded by lines changed this round: wall-t3cf90
+  island 68.6 yalm² at G-7/d3, box 937 905 946.5 927.5, cells G-7; walls round it: ledge-4, ledge-tf9cc5, wall-t66e2a; ledge-tf9cc5 shuts it (people can only drop out of it there, 12.1 yalm, not get in); ledge-4 shuts it (people can only drop into it there, 4.2 yalm, not get back)
+  ink: judged by ../preview/map.svg
+  not a split: ledge-1, the edge of an upper floor drawn over lower floor
+  not a split: ledge-tca048, the edge of an upper floor drawn over lower floor
+  not a split: ledge-3, the edge of an upper floor drawn over lower floor
+  0 exits, 0 not reachable; 6 islands; 0 walls cut a data floor piece (the rooms' floors only: the street's is not in this folder); 3 lines of another level split nothing
+
+== doors ==
+doors: NOT OK, 6 doors to look at: _5g5 shut at G-6/d4; _5g4 shut at H-6/b4; _5g3 shut at H-6/c4; _5gf no line at G-7/d1; _5ge no line at H-7/b1; _5gd no line at H-7/c1
+door _5g5 at 953.6,808.8 G-6/d4: shut, opening 0.0 of 6.4 px; ledge-t04fb3 (walls, along)
+door _5g4 at 992,808.8 H-6/b4: shut, opening 0.0 of 6.4 px; ledge-t04fb3 (walls, along)
+door _5g3 at 1030.4,808.8 H-6/c4: shut, opening 0.0 of 6.4 px; ledge-t04fb3 (walls, along)
+door _5gf at 953.6,857.9 G-7/d1: no line, opening 3.5 of 0.3 px; -
+door _5ge at 992,857.9 H-7/b1: no line, opening 3.5 of 0.3 px; -
+door _5gd at 1030.4,857.9 H-7/c1: no line, opening 3.5 of 0.3 px; -
+out/drawing.svg: 6 doors: 3 no line, 3 shut
+
+== drops ==
+layers mine, underpass, box 0 0 2048 2048: 73 drops over 1 yalm, 1 yalm or longer, with no drawn line within 2 yalm in out/drawing.svg; beside walked floor 64, 17 of them with a line just off, the tallest other 4 yalm
+beside walked floor, tallest first:
+    4.0 yalm down (32.0 to 27.9), 1.3 long  (963, 898) -> (964, 899)  mine
+    2.3 yalm down (22.5 to 19.7), 4.7 long  (1042, 889) -> (1038, 895)  mine
+    1.9 yalm down (41.4 to 39.4), 4.5 long  (749, 961) -> (748, 968)  mine
+    1.9 yalm down (42.3 to 40.2), 4.1 long  (1189, 1041) -> (1194, 1045)  mine
+    1.7 yalm down (41.3 to 39.6), 4.9 long  (852, 1099) -> (846, 1104)  mine
+    1.7 yalm down (41.7 to 40.0), 4.1 long  (1309, 757) -> (1315, 757)  mine
+    1.7 yalm down (21.6 to 19.9), 2.6 long  (955, 890) -> (954, 893)  mine
+    1.7 yalm down (21.6 to 19.9), 2.2 long  (935, 871) -> (935, 874)  underpass  traced here, not drawn: wall-tb71c9
+    1.5 yalm down (40.8 to 38.7), 9.5 long  (774, 1021) -> (784, 1032)  mine
+    1.4 yalm down (21.3 to 19.9), 4.3 long  (959, 886) -> (965, 887)  mine
+    1.3 yalm down (23.1 to 21.8), 6.2 long  (953, 895) -> (963, 895)  mine
+    1.3 yalm down (21.4 to 19.9), 5.4 long  (962, 887) -> (956, 892)  mine
+    1.3 yalm down (21.2 to 19.9), 1.9 long  (958, 894) -> (961, 894)  mine
+    1.3 yalm down (21.2 to 19.9), 1.6 long  (952, 854) -> (952, 856)  mine
+    1.3 yalm down (21.2 to 19.9), 1.6 long  (1032, 854) -> (1032, 856)  mine
+    1.3 yalm down (40.3 to 39.1), 1.3 long  (1238, 1012) -> (1237, 1013)  mine
+    1.2 yalm down (40.1 to 38.9), 1.3 long  (793, 682) -> (795, 682)  mine
+    1.2 yalm down (40.1 to 38.9), 1.3 long  (746, 729) -> (746, 731)  mine
+    1.2 yalm down (40.1 to 38.9), 1.3 long  (854, 741) -> (854, 743)  mine
+    1.2 yalm down (40.1 to 38.9), 1.3 long  (1177, 746) -> (1179, 746)  mine
+    1.2 yalm down (40.1 to 38.9), 1.3 long  (805, 790) -> (807, 790)  mine
+    1.2 yalm down (40.1 to 38.9), 1.3 long  (1189, 854) -> (1191, 854)  mine
+    1.2 yalm down (40.1 to 38.9), 1.3 long  (793, 938) -> (795, 938)  mine
+    1.2 yalm down (40.1 to 38.9), 1.3 long  (746, 985) -> (746, 987)  mine
+    1.2 yalm down (40.1 to 38.9), 1.3 long  (1238, 985) -> (1238, 987)  mine
+    1.2 yalm down (40.1 to 38.9), 1.3 long  (746, 1061) -> (746, 1063)  mine
+    1.2 yalm down (40.1 to 38.9), 1.3 long  (795, 1110) -> (793, 1110)  mine
+    1.1 yalm down (26.3 to 25.2), 1.9 long  (701, 729) -> (704, 729)  mine  traced here, not drawn: wall-tfa2c7 (its id is on a line elsewhere)
+    1.1 yalm down (26.3 to 25.2), 1.9 long  (701, 743) -> (704, 743)  mine  traced here, not drawn: wall-t1b763 (its id is on a line elsewhere)
+    1.1 yalm down (38.5 to 37.5), 1.9 long  (807, 750) -> (809, 751)  mine
+    1.1 yalm down (40.0 to 38.8), 1.9 long  (1140, 795) -> (1138, 795)  mine
+    1.1 yalm down (40.0 to 38.9), 1.7 long  (1233, 772) -> (1232, 774)  mine
+    1.1 yalm down (39.7 to 38.5), 1.7 long  (784, 1028) -> (785, 1030)  mine
+    1.1 yalm down (39.8 to 38.7), 1.6 long  (1142, 791) -> (1142, 793)  mine
+    1.1 yalm down (40.0 to 38.9), 1.6 long  (1228, 957) -> (1230, 957)  mine
+    1.1 yalm down (40.0 to 38.9), 1.6 long  (750, 1008) -> (751, 1010)  mine
+    1.1 yalm down (39.8 to 38.7), 1.6 long  (1213, 1013) -> (1215, 1013)  mine
+    1.1 yalm down (40.0 to 38.9), 1.6 long  (851, 1035) -> (850, 1037)  mine
+    1.1 yalm down (39.4 to 38.3), 1.4 long  (828, 991) -> (826, 992)  mine
+    1.1 yalm down (40.8 to 39.8), 1.3 long  (999, 1002) -> (997, 1003)  mine
+  and 7 more, 1.1 yalm down or less (--top 0: all)
+beside walked floor, but a drawn line runs just off it (often the same bank, drawn at its other edge), tallest first:
+    8.5 yalm down (30.4 to 19.9), 3.0 long  (952, 896) -> (950, 899)  mine  a drawn line 3.4 yalm off
+    5.7 yalm down (45.7 to 40.0), 1.0 long  (1028, 1116) -> (1028, 1115)  mine  a drawn line 2.1 yalm off
+    5.5 yalm down (45.5 to 40.0), 1.9 long  (1122, 1111) -> (1124, 1113)  mine  a drawn line 2.2 yalm off
+    5.3 yalm down (45.3 to 40.0), 5.3 long  (740, 855) -> (740, 863)  mine  a drawn line 2.3 yalm off
+    5.3 yalm down (45.3 to 40.0), 2.5 long  (1195, 1131) -> (1198, 1131)  mine  a drawn line 2.4 yalm off
+    5.1 yalm down (45.3 to 40.2), 2.8 long  (1054, 799) -> (1058, 799)  mine  a drawn line 2.2 yalm off
+    5.0 yalm down (45.1 to 40.0), 1.6 long  (1051, 798) -> (1053, 798)  mine  a drawn line 2.2 yalm off
+    4.9 yalm down (45.1 to 40.2), 2.8 long  (926, 799) -> (930, 799)  mine  a drawn line 2.2 yalm off
+    4.9 yalm down (44.8 to 40.0), 2.3 long  (913, 1061) -> (916, 1063)  mine  a drawn line 2.4 yalm off
+    4.6 yalm down (44.4 to 39.8), 2.2 long  (957, 1119) -> (957, 1122)  mine  a drawn line 2 yalm off
+    4.6 yalm down (44.8 to 40.2), 1.2 long  (1305, 785) -> (1304, 786)  mine  a drawn line 2.1 yalm off
+    3.2 yalm down (28.0 to 24.8), 1.6 long  (700, 730) -> (698, 730)  mine  a drawn line 2.7 yalm off
+    2.1 yalm down (42.3 to 40.2), 5.3 long  (956, 778) -> (964, 778)  mine  a drawn line 2 yalm off
+    2.1 yalm down (42.3 to 40.2), 5.3 long  (1020, 778) -> (1028, 778)  mine  traced here, not drawn: wall-t1b763 (its id is on a line elsewhere)  a drawn line 2 yalm off
+    1.5 yalm down (33.5 to 32.0), 1.6 long  (934, 863) -> (935, 865)  mine  traced here, not drawn: wall-tb71c9  a drawn line 2.3 yalm off
+    1.5 yalm down (33.5 to 32.0), 1.3 long  (935, 866) -> (934, 868)  mine  traced here, not drawn: wall-tb71c9  a drawn line 2.2 yalm off
+    1.1 yalm down (29.2 to 28.2), 1.6 long  (979, 900) -> (977, 901)  mine  a drawn line 2 yalm off
+elsewhere, tallest first:
+    8.0 yalm down (42.7 to 34.7), 3.6 long  (1253, 1118) -> (1251, 1123)  mine  a drawn line 2.4 yalm off
+    7.1 yalm down (42.9 to 35.8), 2.1 long  (1250, 1124) -> (1248, 1126)  mine  a drawn line 2.5 yalm off
+    1.9 yalm down (33.9 to 32.0), 7.3 long  (1065, 866) -> (1056, 873)  mine
+    1.9 yalm down (33.7 to 31.8), 4.0 long  (928, 867) -> (922, 869)  mine
+    1.9 yalm down (33.9 to 31.8), 1.6 long  (1059, 862) -> (1058, 864)  mine
+    1.9 yalm down (33.7 to 31.8), 1.3 long  (1058, 867) -> (1058, 866)  mine
+    1.5 yalm down (33.7 to 32.4), 2.3 long  (922, 871) -> (921, 874)  mine
+    1.3 yalm down (33.7 to 32.4), 1.6 long  (1061, 874) -> (1063, 874)  mine
+    1.2 yalm down (33.7 to 32.5), 1.3 long  (1065, 863) -> (1065, 864)  mine
+  left out: 284 yalm of drops that an earlier trim shows too
+  172.0 yalm in all

@@ -1,0 +1,241 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "fort",
+   "why": "the whole fort: ways, river, bridges and huts",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_dav_w02_h",
+      "_dav_w03_h",
+      "_dav_w04_h"
+     ],
+     "why": "trees whose crowns hide the ground"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_dav_w02_2",
+      "_davoi_chur_rf1",
+      "davoi_chur_rf2",
+      "_davoi_chur_rf3",
+      "davoi_chur_rf4",
+      "davoi_chur_top1"
+     ],
+     "why": "the roofs and tower top of Bellenorque Abbey, and one lone tree beyond the wall"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_davoi_house4"
+     ],
+     "why": "orc huts on stilts: roof and deck hide the ground people walk on beneath"
+    },
+    {
+     "op": "cut",
+     "above": 2.5,
+     "box": [
+      229.5,
+      237.2,
+      232.5,
+      243.8
+     ],
+     "why": "rock over the tunnel to Monastic Cavern"
+    },
+    {
+     "op": "cut",
+     "above": 2.5,
+     "box": [
+      261.5,
+      349,
+      264.5,
+      355.8
+     ],
+     "why": "rock over the tunnel to Monastic Cavern"
+    },
+    {
+     "op": "cut",
+     "above": 2.5,
+     "box": [
+      309.5,
+      301,
+      312.5,
+      307.8
+     ],
+     "why": "rock over the tunnel to Monastic Cavern"
+    },
+    {
+     "op": "cut",
+     "above": 2.5,
+     "box": [
+      348.3,
+      213.5,
+      355,
+      216.5
+     ],
+     "why": "rock over the tunnel to Monastic Cavern"
+    }
+   ]
+  },
+  {
+   "name": "under",
+   "why": "floor that lies under other floor: the cave mouth below the abbey hill, the way under the gangway of Devil's Finger, the foot of the lift",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      274,
+      267.5,
+      281,
+      274.5
+     ],
+     "h": [
+      -5,
+      -0.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      306,
+      259.5,
+      318.5,
+      265.5
+     ],
+     "h": [
+      -5,
+      -0.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      248,
+      264,
+      253.6,
+      270.7
+     ],
+     "h": [
+      1.5,
+      3.5
+     ]
+    }
+   ],
+   "exclude": [],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_dav_w02_h",
+      "_dav_w03_h",
+      "_dav_w04_h"
+     ],
+     "why": "trees whose crowns hide the ground"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_dav_w02_2",
+      "_davoi_chur_rf1",
+      "davoi_chur_rf2",
+      "_davoi_chur_rf3",
+      "davoi_chur_rf4",
+      "davoi_chur_top1"
+     ],
+     "why": "the roofs and tower top of Bellenorque Abbey, and one lone tree beyond the wall"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_davoi_house4"
+     ],
+     "why": "orc huts on stilts: roof and deck hide the ground people walk on beneath"
+    },
+    {
+     "op": "cut",
+     "above": 2.5,
+     "box": [
+      229.5,
+      237.2,
+      232.5,
+      243.8
+     ],
+     "why": "rock over the tunnel to Monastic Cavern"
+    },
+    {
+     "op": "cut",
+     "above": 2.5,
+     "box": [
+      261.5,
+      349,
+      264.5,
+      355.8
+     ],
+     "why": "rock over the tunnel to Monastic Cavern"
+    },
+    {
+     "op": "cut",
+     "above": 2.5,
+     "box": [
+      309.5,
+      301,
+      312.5,
+      307.8
+     ],
+     "why": "rock over the tunnel to Monastic Cavern"
+    },
+    {
+     "op": "cut",
+     "above": 2.5,
+     "box": [
+      348.3,
+      213.5,
+      355,
+      216.5
+     ],
+     "why": "rock over the tunnel to Monastic Cavern"
+    },
+    {
+     "op": "cut",
+     "above": 2.5,
+     "box": [
+      273.5,
+      267.0,
+      281.5,
+      275.0
+     ],
+     "why": "the abbey hill over the cave mouth to Monastic Cavern"
+    },
+    {
+     "op": "cut",
+     "above": 2.5,
+     "box": [
+      305.5,
+      259.0,
+      319.0,
+      266.0
+     ],
+     "why": "the rock and gangway over the ground below Devil's Finger"
+    },
+    {
+     "op": "cut",
+     "above": 2.5,
+     "box": [
+      247.5,
+      263.5,
+      254.1,
+      271.2
+     ],
+     "why": "the lift's upper landing and tower over its foot"
+    }
+   ]
+  }
+ ]
+}

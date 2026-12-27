@@ -1,0 +1,173 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "tunnel",
+   "why": "the cave tunnel from Wajaom Woodlands down to the pool, under its rock ceiling",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock ceiling of the tunnel"
+    },
+    {
+     "op": "cut",
+     "h": -32,
+     "box": [
+      248,
+      217.5,
+      254.5,
+      227
+     ],
+     "why": "the rock ceiling over the north-east of the pool: the cut above the floor leaves it standing, since there is no floor under it, only water"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      239.5,
+      217.5,
+      268,
+      252
+     ],
+     "h": [
+      -31.0,
+      15
+     ],
+     "why": "back of the tunnel's rock ceiling, which nobody walks on; the floor of this stretch lies at -37 to -32"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      258.5,
+      252,
+      269.5,
+      263
+     ],
+     "h": [
+      -28.8,
+      15
+     ],
+     "why": "back of the tunnel's rock ceiling, which nobody walks on; the floor of this stretch lies at -34 to -30, the west shelf of the cave included"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      257.5,
+      263,
+      269.5,
+      276
+     ],
+     "h": [
+      -29.0,
+      15
+     ],
+     "why": "back of the tunnel's rock ceiling, which nobody walks on; the floor of this stretch lies at -34 to -30"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      253.5,
+      263,
+      257.5,
+      276
+     ],
+     "h": [
+      -25.5,
+      15
+     ],
+     "why": "back of the tunnel's rock ceiling, which nobody walks on; the floor of this stretch lies at -31 to -27"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      249,
+      263,
+      253.5,
+      274
+     ],
+     "h": [
+      -18.0,
+      15
+     ],
+     "why": "back of the tunnel's rock ceiling, which nobody walks on; the floor of this stretch lies at -28 to -21"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      245,
+      263,
+      249,
+      269.5
+     ],
+     "h": [
+      -12.9,
+      15
+     ],
+     "why": "back of the tunnel's rock ceiling, which nobody walks on; the floor of this stretch lies at -22 to -13"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      240,
+      263,
+      245,
+      271
+     ],
+     "h": [
+      -9.5,
+      15
+     ],
+     "why": "back of the tunnel's rock ceiling, which nobody walks on; the floor of this stretch lies at -16 to -12"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      240,
+      271,
+      249,
+      273
+     ],
+     "h": [
+      -8.2,
+      15
+     ],
+     "why": "back of the tunnel's rock ceiling, which nobody walks on; the floor of this stretch lies at -13 to -10"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      240,
+      273,
+      250.5,
+      276.5
+     ],
+     "h": [
+      -4.2,
+      15
+     ],
+     "why": "back of the tunnel's rock ceiling, which nobody walks on; the floor of this stretch lies at -10 to -5"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      244,
+      276.5,
+      268.5,
+      292.5
+     ],
+     "h": [
+      -0.8,
+      15
+     ],
+     "why": "back of the tunnel's rock ceiling, which nobody walks on; the floor of this stretch lies at -5 to -1"
+    }
+   ]
+  }
+ ]
+}

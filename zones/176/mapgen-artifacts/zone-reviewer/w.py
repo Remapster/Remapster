@@ -1,0 +1,39 @@
+import json
+def f(m,role,cell,box,ids,sev,cat,title,text): return dict(map='176/%d'%m,role=role,cell=cell,box=box,ids=ids,severity=sev,category=cat,title=title,text=text)
+new=[
+f(2,'decorator','G-5',[866,600,930,676],['ledge-1','ledge-8','ledge-9'],'medium','missing','Three one-way drops have no red arrow, unlike those on maps 3, 4 and 5',
+"On maps 3, 4 and 5 the drops across a way have a red arrow (E-09), for example drop.west on 176/3 and drop-nw on 176/4. Map 2 has three drops of the same kind, each about 10 yalms by the heightmap, with only the line. A player who comes from the other maps reads them as a wall or as a way open both ways. Each needs a rm-one-way across its line, tail on the high floor and head on the low floor: ledge-1 near (898, 636), from the south-east (-20) down to the north-west (-30); ledge-8 near (1022, 1026), from the south-west (-10) down to the north-east (-20); ledge-9 near (1150, 1404), from the north-east (-10) down to the south-west (-20). Also in: H-8, I-11."),
+f(1,'decorator','M-10',[1636,1280,1694,1352],['ledge-t1027a'],'medium','missing','The one-way drop beside the passages to map 2 has no red arrow',
+"At ledge-t1027a the floor that comes in from map 2 (-10) ends about 10 yalms above the ring to the south-west (-20), by the heightmap and in 3D. It is the same kind of drop that has a red arrow on maps 3, 4 and 5 (E-09). Without it a player from the ring thinks this is the way to map 2, but that is reached from below only through the door at (1856, 1824). Put one rm-one-way across the line near (1661, 1315), tail on the north-east side, head on the floor of the ring, clear of the ring's inner wall."),
+f(2,'cartographer','H-3',[984,360,1086,490],['wall-t40067','wall-ta5844','wall-tb1a45','wall-t453f6','wall-t95680','wall-t2dfc8','wall-td56ec','wall-t93759'],'low','design','The mounds of the north chamber have wall outlines; map 4 draws the same mounds as circles',
+"The chamber behind the door on map 2 and the hall behind the door on 176/4 (G-11, H-11) hold the same mossy mounds with jars and chests on top, as the texture and the 3D view show. Map 4 draws each as one light brown circle with paper inside; map 2 draws heavy wall outlines, some round two mounds at once. One thing has one drawing in a zone (Z-01). Map 4's way is the simpler one: take out these eight outlines and leave plain floor there; the decorator draws the circles (a finding of its own). Keep the chamber's outer wall, wall-t73c4f, whole."),
+f(2,'decorator','H-3',[984,360,1086,490],['jar-1','jar-2','jar-3','jar-4','jar-5','jar-6','jar-7','jar-8','jar-9','jar-10','jar-11','jar-12'],'low','design','Draw the mounds of the north chamber as on map 4',
+"The twelve jar circles are 4 px wide and stand inside wall outlines, while 176/4 draws the same mounds as one circle each, mound-1 to mound-11: rm-f-paper with rm-s-decoration, radius 6 to 7. In place of each jar circle, draw one such circle at the mound's own size, at the same spot. The cartographer is asked to take out the wall outlines round them."),
+f(1,'decorator','N-14',[1698,1720,1768,1802],[],'low','missing','Bare mounds that map 4 draws are missing here',
+"The south-east chamber has three low mossy mounds, near (1757, 1731), (1708, 1761) and (1722, 1790), and the east ring two more near (1529, 1448) and (1556, 1446), in the texture. The matching cavern of 176/4 has the same three and draws them: mound-13 to mound-15, circles of radius 6, rm-f-paper with rm-s-decoration. Draw these five the same way, so that both caverns show the same detail. Also in: M-14, L-11."),
+f(1,'cartographer','C-6',[388,684,438,780],['floor-2'],'low','missing','The edge of the plank deck has no line; map 3 has one on the same deck',
+"The plank deck lies about 1.1 yalms above the rock beside it by the heightmap. On 176/3 the same kind of deck, about 1.4 yalms high, has a built line along its edge (ledge-16). Here only the colour changes, so the edge does not read as a drop (W-05). Draw one rm-s-wall_built along the deck's edge, from the wall at (433, 691) by (409, 691) and (409, 750) to (391, 750), and on to where the stairs begin at about (391, 768). Leave the stairs open."),
+f(5,'cartographer','I-5',[1116,682,1140,708],['wall-ta77b8','wall-t74260'],'low','correctness','Two small niches are drawn that maps 1 and 4 leave out',
+"The nubs at (1128, 695) and (998, 1352) look like short side ways. In 3D the second is a low, roped-off hole at the foot of the wall that nobody walks into. 176/4 has the same holes near (1545, 920) and (1434, 1032), and 176/1 near (1800, 1722) and (1689, 1832); both run the wall straight past them. Do the same here at both spots. Also in: H-11."),
+f(5,'cartographer','I-7',[1130,884,1176,908],['wall-tefec8','wall-t78e15'],'low','design','The doorway is drawn as bumps in the rock, on the other maps as two short jambs',
+"The door _4w9 stands at (1152, 896). On maps 1 to 3 a door in a tunnel is two short straight lines from the walls, such as wall-2 and wall-3 on 176/2, so a player knows it at once. Here the rock wall itself pinches in with rounded bumps, which reads as a narrow place and not as a door. Run both walls past it and draw the two short lines at y 896, with the same opening as now."),
+f(4,'cartographer','M-4',[1640,520,1712,580],['floor-2'],'low','design','The passage to map 1 has dashed sides, all other passages solid ones',
+"The way out to map 1 at (1663, 576) fades out with dashed sides. Its other side on 176/1, at (1151, 1760), is solid, and so is every other passage of the zone, all of them cave tunnels under the same rock. Dashes mean that something lies over the way (L-13), so this one reads as a different kind of passage. Set data-covered=\"no\" on floor-2, as 176/1 does on its floor-10."),
+]
+json.dump({"format":"remapster-review-delta/1","summary":"The five maps fit together: all eight passages lie where the other map says and are open on both, no floor is drawn twice beyond the strips, and none that a passage needs is missing. The main fault is that maps 3, 4 and 5 mark their one-way drops with red arrows while maps 1 and 2 leave four such drops unmarked. The rest is one kind of thing drawn in two ways: mounds, a deck's edge, a doorway, small niches and one passage.","new":new,"changes":[]},open('out/review-delta.json','w'),indent=1)
+open('out/report.md','w').write("""# Zone review r0, zone 176 (Sea Serpent Grotto)
+
+I looked at the five finished maps whole beside the game map, compared the eight listed passages from both sides, and looked closer at the drops, chambers and doors in the heightmap, the texture and partly in 3D.
+
+Nine findings: two medium, seven low. The two medium ones ask for red arrows at four drops, three on map 2 and one on map 1.
+
+## What I am unsure of
+
+- **Central chamber of map 1** (around 1280, 1560): the upper way stands about 7 yalms above the floor on both sides. People can probably jump off it, so an arrow could stand there too. I did not ask for one: it is an edge along a way, not a drop across one, and the chamber is already full.
+- **Drops**: that they work one way only comes from their height of about 10 yalms, not from a test in the game.
+- **Mounds**: maps 2 and 4 draw them in two ways. I chose map 4's circles because they are simpler. If people cannot step on the mounds, map 2's outlines could be defended, and map 4 would have to change instead.
+- **Niches**: I saw one on map 5 and one on map 4 in 3D. The others I judged by the texture alone.
+- **Dashed passage on map 4**: compose may have set the dashes for a reason in the data that I cannot see.
+- **Hall behind the door on map 4**: it is a room there, while the like chambers on maps 1, 2 and 3 are floor with walls. The game may keep that one apart, so I raised nothing.
+- **Dark, wet-looking ground** in several caverns is drawn as floor on all maps. The game map shows no water there, so I left it.
+""")

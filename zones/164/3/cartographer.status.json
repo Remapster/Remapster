@@ -1,0 +1,230 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "e7622de66edfab2c4135499c94792d7068e43b9f",
+    "features.geojson": "aec4d2376258f1e85fd5c9d650ac232efc35f11a",
+    "frame.json": "4e0e3bc2c361ffa93ef7af096952dd5e35b5464e",
+    "trim.json": "b84b14168fe542205de789622e223216f1a98be2",
+    "walkable.geojson": "09d43316d754aad54eaa67f8c501d4ff6d8ba8ba"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "e7622de66edfab2c4135499c94792d7068e43b9f",
+    "features.geojson": "aec4d2376258f1e85fd5c9d650ac232efc35f11a",
+    "frame.json": "4e0e3bc2c361ffa93ef7af096952dd5e35b5464e",
+    "trim.json": "b84b14168fe542205de789622e223216f1a98be2",
+    "walkable.geojson": "09d43316d754aad54eaa67f8c501d4ff6d8ba8ba"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stairs-seen",
+   "text": "Stairs, left as plain floor. West end: the corridor falls from 3.3 yalm at the corner (672, 992) both north to the passage and east to about x 700. West corridor: down from 0 to -6 yalm between about x 845 and 895. Corridor south of door _mk3: between y 962 and 985, and on from x 1062 to 1080. Way to the upper hall: between y 932 and 957 at x 1120, and between x 1128 and 1145 at y 928.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hut-stage",
+   "text": "Wooden stage with an open hut, 1.1 yalm over the cave floor. Its sides that drop have a ledge; the gap in the south-east is its ramp, and its north-west side is level with the rock. A small hut there would make the lines clear. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     995,
+     868,
+     1028,
+     900
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-stage",
+   "text": "Front edge of a low wooden stage with crates, a drop of 1.4 yalm. The line stops short of the cave walls on purpose: drawn to its full length, compose joins it to both walls and shuts the end of the cave off, though the walkable floor goes on past it.",
+   "applies_to": {
+    "box": [
+     968,
+     1058,
+     1000,
+     1088
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "platform",
+   "text": "Wooden platform on posts, 3 to 4 yalm over the cave floor, with a ladder in the notch of its south side. The cave wall runs on under it, dashed. Only the planks are laid floor; the rock behind them and the tunnel are natural floor on the same level.",
+   "applies_to": {
+    "box": [
+     1034,
+     852,
+     1068,
+     884
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-behind-door",
+   "text": "Short black tunnel behind door _mkh. The data has floor in it, closed all round, and nothing beyond on any map of the zone, so it is drawn as a short dead end and not as an exit. The game map leaves it out.",
+   "applies_to": {
+    "box": [
+     1052,
+     850,
+     1070,
+     870
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-end",
+   "text": "The west end turns north to door _4kv and map 164/2, as in the data. The game map draws a straight closed end there.",
+   "applies_to": {
+    "box": [
+     660,
+     924,
+     684,
+     1002
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cells",
+   "text": "The four cells are floor with walls, not rooms: the data keeps no room apart on this map, and the game map draws them like the corridor. The two thin walls between neighbouring cells are drawn as one.",
+   "applies_to": {
+    "box": [
+     1150,
+     958,
+     1218,
+     1026
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "left-out",
+   "text": "Left out as small: the rock pillar at (948, 990) and the four pillars of the upper hall, each under 9 square yalm. The round stone furnace in the middle of the hall at (1184, 858) could be a landmark.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-arm",
+   "text": "The east arm of the last hall ends at x 1294, as in the data; the game map draws it about 15 px shorter.",
+   "applies_to": {
+    "box": [
+     1258,
+     1046,
+     1298,
+     1066
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "e7622de66edfab2c4135499c94792d7068e43b9f",
+    "features.geojson": "aec4d2376258f1e85fd5c9d650ac232efc35f11a",
+    "frame.json": "4e0e3bc2c361ffa93ef7af096952dd5e35b5464e",
+    "trim.json": "b84b14168fe542205de789622e223216f1a98be2",
+    "walkable.geojson": "09d43316d754aad54eaa67f8c501d4ff6d8ba8ba"
+   },
+   "outputs": {
+    "drawing.svg": "82c44de5c9e523bcbc4b46ee0a7b8cdf018ff741"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "e7622de66edfab2c4135499c94792d7068e43b9f",
+    "features.geojson": "aec4d2376258f1e85fd5c9d650ac232efc35f11a",
+    "frame.json": "4e0e3bc2c361ffa93ef7af096952dd5e35b5464e",
+    "trim.json": "b84b14168fe542205de789622e223216f1a98be2",
+    "walkable.geojson": "09d43316d754aad54eaa67f8c501d4ff6d8ba8ba"
+   },
+   "outputs": {
+    "drawing.svg": "4b266c481f922698c9d268c309af92dc7bd322da"
+   }
+  }
+ ]
+}

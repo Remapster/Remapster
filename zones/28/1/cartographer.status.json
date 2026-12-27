@@ -1,0 +1,248 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "e66c404ac2308d77f025668086bd7ffd80f14902",
+    "features.geojson": "f16b4480e873d58a55298d00f9ea5da8322108fc",
+    "frame.json": "ad7627dc0f55451d48e7c417a3d6bfaa27f068fb",
+    "trim.json": "497caa96eddbd1fd2d5e90cb023aa686b12de1d4",
+    "walkable.geojson": "355a4d629898368f4f20b8179d398ecc2316f8e1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stairs",
+   "text": "Three stair pairs, each round a corner, left as plain floor: 16 down to 8 yalm at x 627-653, y 836-884 and x 653-696, y 883-909; 8 down to 0 at x 968-1011, y 883-909 and x 1011-1037, y 909-960; 8 down to 0 at x 840-883, y 1011-1037 and x 883-909, y 1037-1080. This box covers all three.",
+   "applies_to": {
+    "box": [
+     627,
+     836,
+     1037,
+     1080
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "chamber-steps",
+   "text": "A few low steps, 8 down to 7 yalm, lead from the chamber into the side chamber with the shaft.",
+   "applies_to": {
+    "box": [
+     786,
+     1139,
+     806,
+     1165
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rubble-north",
+   "text": "Rubble 2 to 4 yalm high blocks the corridor here; it is not drawn as a wall. Without a mark for it the corridor looks walkable. Past y 764 the walls are paler on purpose: nobody gets there. The end at x 928 is open because the data stops there.",
+   "applies_to": {
+    "box": [
+     883,
+     745,
+     909,
+     781
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rubble-northeast",
+   "text": "Rubble blocks the corridor here, as in the north; past y 890 the walls are paler on purpose. The game map does not draw this corridor. The end at x 1184 is open because the data stops there.",
+   "applies_to": {
+    "box": [
+     1139,
+     870,
+     1165,
+     905
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rubble-southeast",
+   "text": "Rubble blocks the corridor here, as in the north; past y 1290 the walls are paler on purpose. The game map does not draw this corridor. The end at x 1120 is open because the data stops there.",
+   "applies_to": {
+    "box": [
+     1139,
+     1272,
+     1165,
+     1305
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "closed-south-door",
+   "text": "A closed double door stands here, seen in 3D, that is not among the listed doors, so the chamber wall goes on across it. The short floor behind is out of reach, has paler walls and ends open at the edge of the data.",
+   "applies_to": {
+    "box": [
+     755,
+     1184,
+     781,
+     1217
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ladder-shaft",
+   "text": "A shaft with a railing and a ladder on its east side, about 20 yalm deep. It is marked as a pit: no walkable floor of any map of the zone was found at its foot. The game map does not show it.",
+   "applies_to": {
+    "box": [
+     819,
+     1146,
+     833,
+     1158
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-partitions",
+   "text": "The lines inside the six halls are real walls up to the ceiling, which the game map leaves out. Each is about 1 yalm thick and drawn as one line along its middle; the 2.5 yalm posts at their ends and corners are left out. The free ends and the gaps of 28 px are right: the gaps are the 18 doors.",
+   "applies_to": {
+    "box": [
+     964,
+     964,
+     1340,
+     1212
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-rooms",
+   "text": "brief.md lists six pieces of floor behind doors, to be drawn as rooms. They are only the strips of floor under the partitions: the middle of each partition lies in them, and the floor on both sides of it belongs to the main floor. So interiors is empty on purpose and the halls are floor with walls.",
+   "applies_to": {
+    "box": [
+     964,
+     964,
+     1340,
+     1212
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "thick-walls",
+   "text": "The walls between the halls are 8 px thick in the data and drawn with both faces, where the game map has one line.",
+   "applies_to": {
+    "box": [
+     1084,
+     964,
+     1220,
+     1212
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "coast-arrow",
+   "text": "The arrow and label to Misareaux Coast start out pointing north from the zone line, but the way turns west at y 768 and the game map points west there. They fit better at the west end, about (550,768).",
+   "applies_to": {
+    "box": [
+     540,
+     640,
+     660,
+     816
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "e66c404ac2308d77f025668086bd7ffd80f14902",
+    "features.geojson": "f16b4480e873d58a55298d00f9ea5da8322108fc",
+    "frame.json": "ad7627dc0f55451d48e7c417a3d6bfaa27f068fb",
+    "trim.json": "497caa96eddbd1fd2d5e90cb023aa686b12de1d4",
+    "walkable.geojson": "355a4d629898368f4f20b8179d398ecc2316f8e1"
+   },
+   "outputs": {
+    "drawing.svg": "1507c1b3e4b956ce33b76b0d00b676f6a73e7e3c"
+   }
+  }
+ ]
+}

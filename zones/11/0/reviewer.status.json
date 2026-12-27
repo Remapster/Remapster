@@ -1,0 +1,143 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "60859dde446b6324c0434f6befd51507e3114f1f",
+      "drawing.svg": "006bc3fde18d2e761576fa0a512064f4d2347369",
+      "labels.json": "63e3768ed7cb9b9f797db1e6b12c4cd00cb07f1e",
+      "map.svg": "9fea00bfa6941e6cf5efa9e67d7c29300183c016"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "I-11/d2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "wall-26 makes a slanted wedge where the deck has a square step"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "K-10/c3",
+       "severity": "medium",
+       "category": "missing",
+       "title": "No red one-way arrows at the two drops from the Newton Movalpolos walks into the hall"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "K-10/c4",
+       "severity": "low",
+       "category": "readability",
+       "title": "The ramp from the west walk to the south-west deck is nearly inked shut"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "F-13/c2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "wall-5 pinches the ramp south of the platform to a slanted wedge"
+      },
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "J-12/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "The way past exit z0be has solid sides, the other ways past have dashed ones"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "a99013ac15089e7a3b6e23a91e13f50628da1f80",
+      "drawing.svg": "c6db6731d246006fbbc0266853457e50e6f38e6a",
+      "labels.json": "63e3768ed7cb9b9f797db1e6b12c4cd00cb07f1e",
+      "map.svg": "f616b910e992cab93d405b411e271dc0245b62fd"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "29e6607241558753c0667126eae7d9b5a102b8c8",
+      "frame.json": "a024d23b859e8c5a92e6e61069b50ae08897d6e8",
+      "walkable.geojson": "3472da95d5b1b2d8c60e36971cd1a0180ad97a55"
+     },
+     "cartographer": {
+      "edges.geojson": "77e93fe7d1e3c5871da74ed7a11beb825c7a3dec",
+      "features.geojson": "29e6607241558753c0667126eae7d9b5a102b8c8",
+      "frame.json": "a024d23b859e8c5a92e6e61069b50ae08897d6e8",
+      "trim.json": "d62fc29e21976bb61a064cfaa85d0019e4b457f0",
+      "walkable.geojson": "3472da95d5b1b2d8c60e36971cd1a0180ad97a55"
+     },
+     "decorator": {
+      "drawing.svg": "c6db6731d246006fbbc0266853457e50e6f38e6a",
+      "edges.geojson": "77e93fe7d1e3c5871da74ed7a11beb825c7a3dec",
+      "features.geojson": "29e6607241558753c0667126eae7d9b5a102b8c8",
+      "frame.json": "a024d23b859e8c5a92e6e61069b50ae08897d6e8",
+      "trim.json": "d62fc29e21976bb61a064cfaa85d0019e4b457f0",
+      "walkable.geojson": "3472da95d5b1b2d8c60e36971cd1a0180ad97a55"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 medium, 4 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r1: no open medium+"
+  }
+ ]
+}

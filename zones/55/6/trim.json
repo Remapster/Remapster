@@ -1,0 +1,111 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "atoll",
+   "why": "the caves, the shore, the plank bridges, the tops of the rocks and the decks of the wreck: the map as one sees it from above",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      250,
+      272.8,
+      259,
+      285.5
+     ],
+     "h": [
+      0,
+      10.7
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      299.6,
+      257.8,
+      308,
+      265.9
+     ],
+     "h": [
+      0,
+      12.2
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      202.3,
+      260.8,
+      211.7,
+      270.1
+     ],
+     "h": [
+      0,
+      6.7
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock over the caves, the tree crowns over the shore, the masts and sails of the wreck"
+    }
+   ],
+   "tracing": {
+    "waist_yalm": 2
+   }
+  },
+  {
+   "name": "under",
+   "why": "the ground under the rocks, the scaffold and the plank bridges, which the atoll trim covers",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the cliffs and tree crowns over the ground, as in the atoll trim"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:5845",
+      "0:1427",
+      "0:1421",
+      "0:1425",
+      "0:6580",
+      "0:1838"
+     ],
+     "why": "the rocks that stand on the ground"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:5871",
+      "0:6450",
+      "0:6451",
+      "0:3971",
+      "0:6386"
+     ],
+     "why": "the scaffold between the two rocks, and the plank bridges, over the ground"
+    }
+   ],
+   "tracing": {
+    "waist_yalm": 2
+   }
+  }
+ ]
+}

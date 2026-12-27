@@ -1,0 +1,186 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (cavern 0.981; all floor 0.981); marked not floor, in none of these shares: 53.2 m.u.² of reached floor: cavern.ops[1] 34.2 (shelves high in the shaft wall, over the four tunnel mouths; 19 yalms above the path, nobody gets there); cavern.ops[2] 13 (shelves in the shaft wall over the two humps of the ring path; nobody gets there); cavern.ops[3] 6 (the bowl of the stone altar: 4 yalms up, people walk round it); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "dfea0ae8f2c149bb6e3485ea0b8e3f91b438ebf5",
+    "frame.json": "dcdc7d11212ec0c96dfc510fa897dc0e1444becd",
+    "walkable.geojson": "396b7103fb847b6a903fa1d908f6a3598ca38042"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "shaft-centre",
+   "text": "The middle of the ring is an open shaft: no floor and no geometry in this map's data, so the pictures are blank there. The gold patch the game map draws in it is the glowing bottom far below, seen with the whole zone; it belongs to another map's data. The trim did not remove it.",
+   "applies_to": {
+    "box": [
+     218,
+     214,
+     302,
+     302
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ring-gap-east",
+   "text": "The ring path breaks here. A hump at 3.9 to 6.4 yalms stands apart from the path (about -1.5 to 1 north of it, 1 to 4 south of it), with rock too steep to walk between them. The picture shows that rock as narrow necks; they are no walkable way in the data. The game map draws the path pinched to a point here.",
+   "applies_to": {
+    "box": [
+     292,
+     242,
+     304,
+     260
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ring-gap-south",
+   "text": "The same as ring-gap-east, mirrored: a hump at 3.9 to 6.4 yalms, apart from the path on both sides. The game map also pinches the path here.",
+   "applies_to": {
+    "box": [
+     242,
+     292,
+     260,
+     304
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pit-northwest",
+   "text": "A pit in the chamber floor: the rock seen lies at -4.1 yalms. The data also has an unseen flat floor over it at -1.9, which people stand on, and no picture can show it. The cover lists it for that reason. The traced line round it is the real rim.",
+   "applies_to": {
+    "box": [
+     188,
+     215,
+     199,
+     226
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pit-south",
+   "text": "The same pit as pit-northwest, in the southern chamber: rock at -4.1 yalms, unseen floor at -1.9.",
+   "applies_to": {
+    "box": [
+     222,
+     316,
+     233,
+     327
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "altar",
+   "text": "A stone altar with a wide bowl, wound with rope, about 5 yalms tall, stands on the ring path. The cut takes its bowl and leaves a pale stump. It is an object, not a wall or a raised floor; the game map does not draw it.",
+   "applies_to": {
+    "box": [
+     282,
+     283,
+     288,
+     290
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-shelves",
+   "text": "Six pieces of level 1 at 18 to 23 yalms (P25, P26, P34 to P37 in the brief) are shelves of the shaft wall high over the path, marked as not floor and cut away. They are no bridges: P25 and P26 do not cross the path. The game map draws none of them.",
+   "applies_to": {
+    "box": [
+     218,
+     218,
+     304,
+     304
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bend-rocks",
+   "text": "At the inner side of the tunnel bends small strips of floor run in under the rock, a unit or two wide. They stay hidden: the rock face seen is the wall.",
+   "applies_to": {
+    "box": [
+     155,
+     144,
+     336,
+     368
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "dfea0ae8f2c149bb6e3485ea0b8e3f91b438ebf5",
+    "frame.json": "dcdc7d11212ec0c96dfc510fa897dc0e1444becd",
+    "walkable.geojson": "396b7103fb847b6a903fa1d908f6a3598ca38042"
+   },
+   "outputs": {
+    "trim.json": "65158852253f74a1529f88d9ce2b53644fb1cd69"
+   }
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "champaign",
+   "why": "the whole open land, one level",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 4,
+     "box": [
+      393.4,
+      320.9,
+      400,
+      333.4
+     ],
+     "why": "rock over the side cave in L-10, whose floor is walkable"
+    },
+    {
+     "op": "cut",
+     "above": 4,
+     "box": [
+      242.4,
+      338.3,
+      244,
+      345.1
+     ],
+     "why": "rock and door frame over the way to Garlaige Citadel in H-10"
+    },
+    {
+     "op": "cut",
+     "above": 4,
+     "box": [
+      316,
+      330.4,
+      317.6,
+      337.1
+     ],
+     "why": "rock and door frame over the way to Garlaige Citadel in J-10"
+    }
+   ]
+  }
+ ]
+}

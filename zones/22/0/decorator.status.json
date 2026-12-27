@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "a9dfe682ef5c93b3bb4a7ce14baecfd6c39edd35",
+    "edges.geojson": "e6ee4e03a24ed3f3a6be0c88be4ac491513c16a9",
+    "features.geojson": "047de9a2aa36b140d10e092c0dc2e334fb457645",
+    "frame.json": "0cc024b2ba281e3de23b1e8d57c6edbae23b415f",
+    "trim.json": "0a8522b14e97e51a1bb8002d92f94c0183a32dd3",
+    "walkable.geojson": "4c39fabbef552377d89400507b42d45bef67fab7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "snow-trees",
+   "text": "The conifers stand where real firs grow on the snow patches of the eastern and southern grounds (texture and 3D view), so L-09 allows them. Close neighbours are drawn as one or two trees. The game map does not show them.",
+   "applies_to": {
+    "box": [
+     1430,
+     540,
+     1680,
+     830
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-fills",
+   "text": "The six rocks outlined by the cartographer have a rock fill just inside their outline, so that they do not read as pits. Where decor-check still lists one as a fill on a wall, it is meant.",
+   "applies_to": {
+    "box": [
+     1275,
+     1134,
+     1663,
+     1350
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "spire-label",
+   "text": "The tower stands past the exit z0m0, where the exit label was. The label is now left of the Spire and its ground, 138 px from the arrow, and names both the exit and the tower, so there is no second label.",
+   "applies_to": {
+    "box": [
+     418,
+     1056,
+     930,
+     1362
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-place-names",
+   "text": "The game map prints no name but the title, so the grounds have none. The memory receptacles are not drawn: they are markers (N-02).",
+   "applies_to": {
+    "box": [
+     280,
+     450,
+     1790,
+     1570
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "a9dfe682ef5c93b3bb4a7ce14baecfd6c39edd35",
+    "edges.geojson": "e6ee4e03a24ed3f3a6be0c88be4ac491513c16a9",
+    "features.geojson": "047de9a2aa36b140d10e092c0dc2e334fb457645",
+    "frame.json": "0cc024b2ba281e3de23b1e8d57c6edbae23b415f",
+    "trim.json": "0a8522b14e97e51a1bb8002d92f94c0183a32dd3",
+    "walkable.geojson": "4c39fabbef552377d89400507b42d45bef67fab7"
+   },
+   "outputs": {
+    "decor.svg": "a55c80ac65e1b040ca63266591d85ecd7de67d86",
+    "labels.json": "e7eda7385ca66f653210fd14820a5ebce311ca31"
+   }
+  }
+ ]
+}

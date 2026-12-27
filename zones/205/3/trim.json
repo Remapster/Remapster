@@ -1,0 +1,42 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the cave: its chambers, tunnels and the ways out, on one storey",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "ids": [
+      "0:168"
+     ],
+     "why": "a lone block 12 to 46 yalm up, away from this map's floor; it belongs to a map above"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      150,
+      150,
+      362,
+      362
+     ],
+     "h": [
+      6.5,
+      20
+     ],
+     "why": "the top of the rock around the cave, 7 to 18 yalm up: the game map draws plain rock there, no way"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock over the tunnels of the ways out, and the overhangs along the walls"
+    }
+   ]
+  }
+ ]
+}

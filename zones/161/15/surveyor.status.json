@@ -1,0 +1,169 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (castle 0.983, rotundas 1.000; all floor 0.996); marked not floor, in none of these shares: 201 m.u.² of reached floor: castle.ops[0] 201 (tops of ceiling ribs, door lintels, the rotundas' upper rim (24) and an object above the corridor ceiling (20): the highest real floor is 8.05); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "d47b613a34e0d1c75f3349dceaf7ecef921db5e6",
+    "frame.json": "56364a9d5f12060dfc43b70ec81d237072ad294b",
+    "walkable.geojson": "fda8edb9398a46b2ba857b5fb26a29925fa6fe7a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "walls-from-floor-edge",
+   "text": "The wall lines of the castle trim are few and broken: almost none along the corridors, the four corner halls and the great hall. The walls do stand there. Their upper parts lean over the floor, and the tracer needs those parts, but leaving them (cut at 8.9 yalm) hides 15 % of the floor and the cover fails. Take the walls from the edge of the floor (walkable.geojson, level 0) and the outline of the picture.",
+   "applies_to": {
+    "box": [
+     181,
+     181,
+     315,
+     315
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-stray-lines",
+   "text": "The straight traced lines at y 240 and y 256 in the great hall do not follow the floor. Three stretches lie on thin upright sheets of rock texture (mesh b_00, objects 0:3557 to 0:3559): x 245 to 251 at y 240 and at y 256, across the sunken cross, and x 261 to 267 at y 256. The rest lies on seams between floor pieces. The game map draws neither, and the floor data runs on through the sheets. Leave the lines out. Not certain: the sheets could be walls that open and close in the game.",
+   "applies_to": {
+    "box": [
+     230,
+     238,
+     267,
+     258
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-cross",
+   "text": "The great hall is four raised quarters at 4 yalm with a sunken cross at 0 between them, a drop of 4 yalm, as the game map draws it. The ways at 0 lead into the cross, the ways at 4 onto the quarters.",
+   "applies_to": {
+    "box": [
+     230,
+     230,
+     267,
+     267
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-hole",
+   "text": "In the middle of the cross is an open hole, marker drop_i. The chamber at about -23 below it belongs to another map. The data has no floor there, so none is missing. The game map does not draw the hole.",
+   "applies_to": {
+    "box": [
+     244,
+     244,
+     252,
+     253
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rotunda-balconies",
+   "text": "Each rotunda has its floor at -4 and three balconies over it, the ends of the ways at 0, 4 and 8; the way at -4 comes in on the floor. The castle trim shows the balconies, the rotundas trim the floor that runs on under them. The game map draws the balconies as small boxes.",
+   "applies_to": {
+    "box": [
+     217,
+     201,
+     279,
+     295
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rim-passages",
+   "text": "The passages to 161/2 that brief.md lists at 24 yalm are the upper rims of the rotundas, which are open at the top, and the two at 20 are an object above the ceiling of the way at (264, 222). None is a way at floor height here. The two real passages on foot are the ones at -4, at (248, 187) and (248, 309); the game map draws them on towards the middle.",
+   "applies_to": {
+    "box": [
+     217,
+     182,
+     279,
+     314
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "level-1-ribs",
+   "text": "Nearly all of floor-L1 and L2 is the tops of ceiling ribs and door lintels, no floor: do not draw them as bridges. The notfloor operation takes those above 8.5 yalm; lower ones, over the ways at -4 and 0, still count in the data. The real upper floor is the 12 balconies.",
+   "applies_to": {
+    "box": [
+     181,
+     181,
+     315,
+     315
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "d47b613a34e0d1c75f3349dceaf7ecef921db5e6",
+    "frame.json": "56364a9d5f12060dfc43b70ec81d237072ad294b",
+    "walkable.geojson": "fda8edb9398a46b2ba857b5fb26a29925fa6fe7a"
+   },
+   "outputs": {
+    "trim.json": "bdb4a38fcebbdd8ff86177f349be0e5263febf57"
+   }
+  }
+ ]
+}

@@ -37,12 +37,28 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "c572959b3626b1880b9fd81853e2d647dd2ec3cb",
+    "edges.geojson": "465e28a056ec09839c16f89b6bceac4e79f4fe8c",
+    "features.geojson": "16a137f912ceaed478a88277516ab9ddd82b1635",
+    "frame.json": "a5e6c752672c713f9e30fbf6d80bdb86354e9d88",
+    "trim.json": "2bec7ba165fe573215f4d8b4303f5bd038c95e39",
+    "walkable.geojson": "10cca959e1e73fe63486d461bdeabfaff02ca9e2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "loops-from-game-map",
-   "text": "The three corridor loops are drawn as ordinary floor from the game's map, though this map's data has no geometry there. The doorways to them are real and open on nothing. Other copies of the tower in the zone (seen with mg view --of zone at 1470,900 and 1540,1340) have such loops, and hand-placed markers stand in all three. Leg widths follow the data's door strips, mirrored.",
    "applies_to": {
     "box": [
      838,
@@ -51,6 +67,8 @@
      1210
     ]
    },
+   "id": "loops-from-game-map",
+   "text": "The three corridor loops are drawn as ordinary floor from the game's map; this map's own data has no geometry there. The surveyor measured the same loops in another copy of the tower (loops-measured): the drawn walls agree with it within about 1 px.",
    "for": [
     "surveyor",
     "decorator",
@@ -58,11 +76,9 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "long-rooms",
-   "text": "Three rooms are drawn long, as on the game's map: north-east (1030-1082, 838-954), upper west (838-954, 966-1018), lower east (1094-1210, 1030-1082). In this map's data each is a 52 px square closed by a real wall (y 890, x 890, x 1158). That wall is left out on purpose: other copies of the tower have the long room, the game uses one map for all, and the wall would cut off one leg of each loop.",
    "applies_to": {
     "box": [
      838,
@@ -71,6 +87,8 @@
      1082
     ]
    },
+   "id": "long-rooms",
+   "text": "Three rooms are drawn long, as on the game's map: north-east (1030-1082, 838-954), upper west (838-954, 966-1018), lower east (1094-1210, 1030-1082). In this map's data each is a 52 px square closed by a real wall (y 890, x 890, x 1158). That wall is left out on purpose: other copies of the tower have the long room, the game uses one map for all, and the wall would cut off one leg of each loop.",
    "for": [
     "surveyor",
     "decorator",
@@ -81,8 +99,84 @@
    "at": "2026-12-22"
   },
   {
+   "applies_to": {
+    "box": [
+     838,
+     838,
+     1210,
+     1210
+    ]
+   },
    "id": "narrow-doorways",
-   "text": "By note narrow-doorways, seven doorways are drawn at their measured width of 10 px, though the game's map shows them at full width: (992,890), (890,1056), (1158,992), (1030,1184), and the ways to the loops at (1082,864), (864,966), (1184,1082). They are open, not gaps to close. The south hall, the staircase corridor and the passages between paired rooms are full width in the data. The far leg of each loop stays at full width: it has no measured geometry. Pillars along the halls are left out.",
+   "text": "By remark narrow-doorways, seven doorways are drawn at their measured width of 10 px, though the game's map shows them at full width: (992,890), (890,1056), (1158,992), (1030,1184), and the ways to the loops at (1082,864), (864,966), (1184,1082). They are open, not gaps to close. The far leg of each loop, at (1082,928), (928,966), (1120,1082), stays at full width because the remark says to leave the loops as they are. The surveyor has now measured narrow doorways there too, in another copy of the tower, and R-06 would want them narrow: a question for the editors, not a mistake. Pillars along the halls are left out.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "applies_to": {
+    "box": [
+     890,
+     890,
+     1158,
+     1069
+    ]
+   },
+   "id": "hall-zone-lines",
+   "text": "The zone lines in the north, west and east halls (992,928), (928,1056), (1120,992) lead to other copies of this tower. The halls stay open and unbroken there, as on the game's map.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "applies_to": {
+    "box": [
+     880,
+     1344,
+     964,
+     1424
+    ]
+   },
+   "id": "stair-end",
+   "text": "The staircase walls stop at the zone line (y 1360) and a short way fades out to the south, as on the game's map. The way is marked data-covered=\"no\": compose dashed its sides because of the ceiling, but the whole tower has one, nothing else lies over the way, and the game's map draws it open. The data's landing round the corner to (960,1408) lies past the zone line and is left out.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-south",
+   "text": "Real stairs here, left as plain floor for the decorator (F-08). Steps run east to west across the whole width, x 883-909. First flight y 1228-1328, landing y 1328-1344, second flight from y 1344 on past the zone line at y 1360. The climb is north to south, 0 to about 10 yalms at the zone line.",
+   "applies_to": {
+    "box": [
+     883,
+     1228,
+     909,
+     1388
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-holes",
+   "text": "This map has no holes and no pits: the floor is closed everywhere in the data. The closed blocks inside the loops are solid, so they carry no mark.",
    "applies_to": {
     "box": [
      838,
@@ -97,64 +191,7 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "hall-zone-lines",
-   "text": "The zone lines in the north, west and east halls (992,928), (928,1056), (1120,992) lead to other copies of this tower. The halls stay open and unbroken there, as on the game's map.",
-   "applies_to": {
-    "box": [
-     890,
-     890,
-     1158,
-     1069
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "stair-end",
-   "text": "The staircase walls stop at the zone line (y 1360) and a short way fades out to the south, as on the game's map. The data's landing round the corner to (960,1408) lies past the zone line and is left out.",
-   "applies_to": {
-    "box": [
-     880,
-     1344,
-     964,
-     1424
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "exit-spelling",
-   "text": "The exit label comes in as 'Beaucidine Glacier'; the game's map prints 'Beaucedine Glacier'.",
-   "applies_to": {
-    "box": [
-     780,
-     1450,
-     1040,
-     1640
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -187,6 +224,22 @@
    },
    "outputs": {
     "drawing.svg": "b862d6b9d9fc9debc53882f2e47b048f4c796760"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "c572959b3626b1880b9fd81853e2d647dd2ec3cb",
+    "edges.geojson": "465e28a056ec09839c16f89b6bceac4e79f4fe8c",
+    "features.geojson": "16a137f912ceaed478a88277516ab9ddd82b1635",
+    "frame.json": "a5e6c752672c713f9e30fbf6d80bdb86354e9d88",
+    "trim.json": "2bec7ba165fe573215f4d8b4303f5bd038c95e39",
+    "walkable.geojson": "10cca959e1e73fe63486d461bdeabfaff02ca9e2"
+   },
+   "outputs": {
+    "drawing.svg": "81d86ee7db5a30945c3a9e79db1bc24875439cb2"
    }
   }
  ]

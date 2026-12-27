@@ -38,12 +38,29 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "840dba0959432117b68f0d9b69a985abbb4fc519",
+    "edges.geojson": "6c6b9771485cdf5113d826adce3551f7551c1d17",
+    "features.geojson": "7c899b479317892cefde6046fa48d7900f698aaf",
+    "frame.json": "a50a1dfdc20b60ba03bd81a1e7019fc424ca0cc1",
+    "trim.json": "9b6431b22baee288efc9327091755f8e45e45d76",
+    "walkable.geojson": "b81e7b099420e7909ce9e5e57851191c596b7105"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "lift-marks",
-   "text": "The game's map draws no lift marks and prints no names. The inset squares and the small circle are added so a player can tell the five lifts from plain rooms; the word Lift comes from the brief. The leader of lift.hall crosses three lines: the shaft's wall and the platform's edge, both the lift's own, and the hall's wall. The leaders report flags it.",
+   "id": "lifts-plain",
    "applies_to": {
     "box": [
      830,
@@ -52,16 +69,52 @@
      1218
     ]
    },
+   "text": "By E-10 the five lifts are plain platforms with the label Elevator. The inset squares and the small circle of the last run are gone on purpose, so decor.svg has no shapes. The game map draws no lifts and prints no names; that these are lifts comes from the brief.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
+  },
+  {
+   "id": "elevator-lettering",
+   "applies_to": {
+    "box": [
+     830,
+     830,
+     1218,
+     1218
+    ]
+   },
+   "text": "The five labels have the type building, not door as in the last run, because the picture of E-10 shows Elevator in upright letters. The text of the style guide names no type for a lift. The other maps of the zone should use the same one (Z-01).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-lift-leader",
+   "applies_to": {
+    "box": [
+     934,
+     934,
+     1045,
+     1045
+    ]
+   },
+   "text": "The leader of lift.hall crosses the platform's edge, which is the lift's own, and the hall's wall, the one line more that N-11 allows. The leaders report says it runs along wall-te09d0 for 16 px; in the preview it only crosses that shape twice, nearly square, and runs along no line.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
   },
   {
    "id": "hall-not-plain-circle",
-   "text": "The game's map draws the round hall as one plain closed circle. The drawing shows the ledges, bridge and platform that are there, as the cartographer handed on. No second circle is laid over it: it would close the seven passages.",
    "applies_to": {
     "box": [
      964,
@@ -70,12 +123,13 @@
      1084
     ]
    },
+   "text": "The game map draws the round hall as one plain closed circle. The drawing shows the ledges, bridge, platform and pit that are there, as the cartographer handed on. No second circle is laid over it: it would close the seven passages.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -111,6 +165,23 @@
    "outputs": {
     "decor.svg": "01b2e137502c00973fc1be3e73ad0485296d9669",
     "labels.json": "ede5583140f8c73e35b9409e63fd77d381478a41"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "840dba0959432117b68f0d9b69a985abbb4fc519",
+    "edges.geojson": "6c6b9771485cdf5113d826adce3551f7551c1d17",
+    "features.geojson": "7c899b479317892cefde6046fa48d7900f698aaf",
+    "frame.json": "a50a1dfdc20b60ba03bd81a1e7019fc424ca0cc1",
+    "trim.json": "9b6431b22baee288efc9327091755f8e45e45d76",
+    "walkable.geojson": "b81e7b099420e7909ce9e5e57851191c596b7105"
+   },
+   "outputs": {
+    "decor.svg": "43abf6b0fa6df6a1fca48d4a7b8c61b45fa57a1a",
+    "labels.json": "12f744227da1553a44269123046951764878e9b3"
    }
   }
  ]

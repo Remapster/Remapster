@@ -1,0 +1,200 @@
+{
+ "format": "remapster-findings/2",
+ "map": "194/3",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T06:28Z",
+   "reviewed": {
+    "decor.svg": "64427c60a629bc0c185c80138c417872591dc3d3",
+    "drawing.svg": "dae5f033920aa6f787ccb8f479f3378ad9c404bd",
+    "labels.json": "f329692879ebd9222e3d05225cfdb80212827ae0",
+    "map.svg": "555bec8f5027864d4948b3e622f7bb41964f00e8"
+   },
+   "coverage": {
+    "H-7": "north chamber closed and joined, open to the ring; platform with its two sides, front open for the steps; _5ef is a device stone, no doorway",
+    "I-7": "exit stairs fade out to the north, arrow starts at their end and points north as on the game map; label clear",
+    "I-8": "stairs lie over the ring and the room with solid sides, walls join at every crossing; _5e3 is hidden below the stairs, as reach lists it and the handoff explains; _5e9 open; _5ee is a device stone, no doorway",
+    "J-8": "round room open to the corridor, dome whole; _5ec is a small slot in the round room's east wall, seen in 3D, and no doorway, so the closed wall is right",
+    "H-8": "ring, pillars and stairs clean; stairs open onto the ring's west side; _5eg is a device stone, no doorway; _5e1 opens at about corridor width, the stubs are too short to show; the undrawn sides of the platform steps are 2.5 px long",
+    "H-9": "south chamber closed and joined, open to the ring through _5e2; _5eh and _5ei are device stones, no doorways",
+    "I-9": "ring corner and platform clean; _5ej is a device stone, no doorway"
+   },
+   "summary": "The map follows the game map's plan and adds the two chambers and the round room from the data. Walls join, the ways are open, the exit and its label stand where the game map has them. Only the tower's name under the title is missing, which is for the editors."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T06:42Z",
+   "reviewed": {
+    "decor.svg": "9a5dceaa42d67c1e8939a72b13d33fe03c01d861",
+    "drawing.svg": "dae5f033920aa6f787ccb8f479f3378ad9c404bd",
+    "labels.json": "d7f91845b8e3d93f319a92121a532e2ff16e5292",
+    "map.svg": "b45eebc76bcce97adb53f316b6638100b07c202b"
+   },
+   "coverage": {
+    "H-2": "title clear, still Map #3 under it; the tower's name now stands by the drawing",
+    "H-7": "device circle gone, platform sides and steps stay, chamber closed and open to the ring; _5ef is a device stone, no doorway",
+    "I-7": "unchanged: exit stairs fade out, arrow north from their end",
+    "H-8": "device circle gone, corner platform reads well; ring, pillars and stairs clean; _5eg is a device stone, no doorway",
+    "I-8": "device circle gone, platform and steps stay; stairs over the ring and the room unchanged; _5e3 hidden below the stairs as the handoff explains; _5ee is a device stone, no doorway",
+    "J-8": "unchanged: round room open to the corridor, dome whole; _5ec is a slot in the wall, no doorway",
+    "H-9": "both device circles gone, platforms and steps stay; south chamber open to the ring through _5e2; _5eh and _5ei are device stones, no doorways; the new label stands clear below",
+    "I-9": "device circle gone, corner platform and ring clean; _5ej is a device stone, no doorway"
+   },
+   "summary": "The tower's name now stands under the south chamber and the six device circles are gone; nothing else changed. Walls join, the ways are open and all names of the game map are there. Nothing is left open."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "H-2",
+   "box": [
+    890,
+    192,
+    1160,
+    240
+   ],
+   "ids": [
+    "title.line"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "accepted",
+   "loop": 1,
+   "raised": 0,
+   "title": "The tower's name is not under the title",
+   "text": "The game map prints ~Marguerite Tower~ under its title. The finished map has Map #3 there (title.line), and the tower's name is nowhere on it. Right would be Marguerite Tower as the line under the title, instead of or beside the number, if the editors want it. See the decorator's handoff tower-name-in-title.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "Marguerite Tower now stands by the drawing as a place label, as F002 asks and as on 194/14. The line under the title still says Map #3; that line is mapgen's, and the name is no longer missing."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F004",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Marguerite Tower is a place label under the south chamber, centred at (1056, 1250), between the grid lines at 1216 and 1344.",
+     "changed": [
+      "place.marguerite-tower"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "place.marguerite-tower stands centred under the south chamber, between the grid lines at 1216 and 1344, 34 px from the nearest wall, and reads well."
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    979,
+    912,
+    1268,
+    1200
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The name Marguerite Tower is missing",
+   "text": "The game map prints ~Marguerite Tower~ under the title, and the finished map has it nowhere. The towers of this zone are told apart by these names, and 194/14 shows its own. It is the only name of a place on this game map. Map 194/14 has its name as a place label near the drawing (place.amaryllis-tower); do it the same way here: type place, between two horizontal grid lines, clear of every line. There is room under the south chamber, round (1056, 1250).",
+   "status": "fixed"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F006",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The six circles are taken out. The platforms and their steps stay.",
+     "changed": [
+      "device-nw",
+      "device-ne",
+      "device-sw",
+      "device-se",
+      "device-north",
+      "device-south"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All six circles are gone; the platforms' sides and steps are still there in the four corners and both chambers."
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    979,
+    912,
+    1133,
+    1200
+   ],
+   "ids": [
+    "device-nw",
+    "device-ne",
+    "device-sw",
+    "device-se",
+    "device-north",
+    "device-south"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The platforms have a circle that the other maps do not have",
+   "text": "The raised platforms with a short flight of steps are the same object on 194/1, 194/2, 194/3 and 194/4: seen in 3D, each has two glass orbs at its front corners and one small device in the middle. 194/1 and 194/2 draw only the platform and its steps, 194/3 adds the device, 194/4 adds the orbs (Z-01: one drawing for one thing). The plain drawing of 194/1 and 194/2 is the clearest at this size, and the game map shows neither device nor orbs. Take out the six circles named here; the steps stay. Also in: H-7, H-9, I-8, I-9.",
+   "status": "fixed"
+  }
+ ]
+}

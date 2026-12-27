@@ -1,0 +1,97 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "review",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "a0ea3bdaf8e90f27220144e7442aaf4ae5a00af2",
+    "edges.geojson": "fa2284edcf6c94785c6ba823a133f8f929f7da3b",
+    "features.geojson": "c50cae2e7fe7fb711958d08f52be56ab90338802",
+    "frame.json": "30797f6735dbdebef3b888b2dba23553672ca55b",
+    "trim.json": "26f35e7acc77a5c842f547dfc563a469f89ed1a3",
+    "walkable.geojson": "3053e6ae4ea07330be211239c6384f7d0ebaccd0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "434ad052a27da5fe01788585ba5a011ccfe24a64",
+    "edges.geojson": "fa2284edcf6c94785c6ba823a133f8f929f7da3b",
+    "features.geojson": "c50cae2e7fe7fb711958d08f52be56ab90338802",
+    "frame.json": "30797f6735dbdebef3b888b2dba23553672ca55b",
+    "trim.json": "26f35e7acc77a5c842f547dfc563a469f89ed1a3",
+    "walkable.geojson": "3053e6ae4ea07330be211239c6384f7d0ebaccd0"
+   }
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ramps-no-stairs",
+   "text": "The climbs between the sand chambers and the higher tunnels have broken ribs of rock across them in the texture. They are ramps, not stairs: the height map rises evenly there, with no treads, and in 3D the ribs are flat patches of rock in the sand. The game map draws nothing there. So no stair lines (F-08). The places: near (1012, 610), (1080, 760), (895, 1040), (1025, 1155), (1150, 1000), (1140, 1400), (1312, 1400), (915, 1525) and (780, 1545).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "empty-decor",
+   "text": "decor.svg is empty on purpose. The game map shows no water, landmark, building or decoration, only the tunnel, and the data has no water here. The six large boulders that stand free on the sand are not on the game map either and are left out. The seventh, at (884, 1160), is part of the wall line.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-anchor",
+   "text": "The anchor of the Cape Teriggan label is (912, 320), 15 px east of the middle of the zone line. The road bends north-east past the line, and the arrow has to start at its drawn end.",
+   "applies_to": {
+    "box": [
+     872,
+     190,
+     1240,
+     324
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "a0ea3bdaf8e90f27220144e7442aaf4ae5a00af2",
+    "edges.geojson": "fa2284edcf6c94785c6ba823a133f8f929f7da3b",
+    "features.geojson": "c50cae2e7fe7fb711958d08f52be56ab90338802",
+    "frame.json": "30797f6735dbdebef3b888b2dba23553672ca55b",
+    "trim.json": "26f35e7acc77a5c842f547dfc563a469f89ed1a3",
+    "walkable.geojson": "3053e6ae4ea07330be211239c6384f7d0ebaccd0"
+   },
+   "outputs": {
+    "decor.svg": "201f24a53678bf2e5a5f9509fd8d58f4d7a71aae",
+    "labels.json": "a2a450796ca2667e1117f2ea7824d79616f8796d"
+   }
+  }
+ ]
+}

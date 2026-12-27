@@ -1,0 +1,121 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "488bc028fc17f4417f2e61b45ebf6fe2b40003e0",
+    "features.geojson": "cae7b18866d2f0674bf52fad7a9fdf602258623f",
+    "frame.json": "f8dafa79d88c37f681bf07dc88a50ef5253974e7",
+    "trim.json": "b0f6e5384fdb04121d44f118a0536d2788bcb539",
+    "walkable.geojson": "3531d4001692bb16c6d2ffaaf3992f802028ad83"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pits",
+   "text": "Four pits in the corners of the chambers, at px (854,1301), (940,1131), (1045,1109) and (1237,1109). Each is one closed line marked as a pit. The rim follows the edge of the walkable floor, so it lies up to about 10 px further into the chamber than the short line on the game map: the ground between slopes down and nobody walks there. The data has a flat water surface in each pit; the game map shows no water, so please draw none.",
+   "applies_to": {
+    "box": [
+     838,
+     1094,
+     1252,
+     1315
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-ends",
+   "text": "The walls stop on purpose at the two zone lines, (544,1408) for Cape Teriggan and (1403,800) for Valkurm Dunes. The data goes on to a small end chamber past each; it lies past the exit and the game map leaves it out, so only a short way is drawn. The way to Valkurm Dunes is marked as not covered, because the game map draws it openly.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "survival-guide",
+   "text": "The survival guide marker at (1433,857) falls on the tunnel's west wall, 2 px inside the floor, at about 40 yalm. It may belong to the end chamber beside it, at about 50 yalm, which is not drawn. Its height was not checked.",
+   "applies_to": {
+    "box": [
+     1416,
+     844,
+     1444,
+     880
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passage-north",
+   "text": "The passage to map 212/2 is drawn as far as the data goes, (864,1152), and a short way past it. The game map shows only an opening there, at about (864,1185).",
+   "applies_to": {
+    "box": [
+     852,
+     1116,
+     876,
+     1200
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-holes",
+   "text": "The narrow dark holes high in the chamber walls are left out on purpose, and the wall runs straight past them. The drops that svgq.py finish still lists are these holes, the sloping foot of the rock walls, and the undrawn end chambers.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "488bc028fc17f4417f2e61b45ebf6fe2b40003e0",
+    "features.geojson": "cae7b18866d2f0674bf52fad7a9fdf602258623f",
+    "frame.json": "f8dafa79d88c37f681bf07dc88a50ef5253974e7",
+    "trim.json": "b0f6e5384fdb04121d44f118a0536d2788bcb539",
+    "walkable.geojson": "3531d4001692bb16c6d2ffaaf3992f802028ad83"
+   },
+   "outputs": {
+    "drawing.svg": "b305e5f36fdb7cbd13760cdc3028668b77c245ce"
+   }
+  }
+ ]
+}

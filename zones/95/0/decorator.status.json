@@ -1,0 +1,156 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "68517ce489308324a1a091c9d8ce52d104d3cfc8",
+    "edges.geojson": "3bf4e32711468baf55ae94acb0cfe31864b2c713",
+    "features.geojson": "98323b23f5c388a017393d450620e12d73b9ba32",
+    "frame.json": "2462248abbe62d25c103a77c02ed62a5b8cbfeda",
+    "trim.json": "e1aaac4dc17c904bfeb322ab3298c8ee9822f7d9",
+    "walkable.geojson": "8bad3061a79ec17a474f228e39f273387f81b914"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "outpost-name-gone",
+   "text": "The label Outpost and its leader are gone: the outpost does not stand here and this game map does not print the name (rows 2, 25 and 29 of the table). The stone tower in its place has a small square for its top, and no name, as no file here names it.",
+   "applies_to": {
+    "box": [
+     980,
+     440,
+     1120,
+     830
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "yagudo-towers-drawn",
+   "text": "The game map does not draw the Yagudo towers. Four stand on the floor and help to see why the ways are closed, so each has a small plain circle (rows 6, 7, 8, 15 and 20). That in K-7 stands about 4 px and that in J-4 about 2 px off its true place, to stay clear of the wall line.",
+   "applies_to": {
+    "box": [
+     730,
+     466,
+     1408,
+     940
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-tower-in-f7",
+   "text": "At (745, 898) the 3D view shows a thick palm, not a Yagudo tower, so nothing is drawn there. The nearest tower stands on the rock at about (744, 930), out of reach.",
+   "applies_to": {
+    "box": [
+     738,
+     890,
+     752,
+     906
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "horutoto-symbols",
+   "text": "The three Horutoto towers keep the landmark of the original beside their solid outline. The one in the east moved up 2 px, because its outline is wider here. Their exits, names and arrows are gone.",
+   "applies_to": {
+    "box": [
+     1200,
+     974,
+     1232,
+     1040
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "small-changes-left-out",
+   "text": "New and gone ground without a drawing of its own: the craters and low barricades (rows 2, 3, 9, 10, 12 to 14, 16, 17, 19, 21 to 30) are walked through or too small, and the game map does not draw them. Row 11 is a Yagudo tower on the rock at (695, 717), out of reach. Row 18 is a tree. Rows 31 and 32 name no object and show nothing to draw. The road is drawn whole across the craters.",
+   "applies_to": {
+    "box": [
+     660,
+     520,
+     1348,
+     1376
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "fort-way-no-stairs",
+   "text": "The way to Fort Karugo-Narugo [S] is level in the height map and has no treads in the texture, so it has no stairs. The game map does not draw this way.",
+   "applies_to": {
+    "box": [
+     1088,
+     500,
+     1136,
+     604
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "68517ce489308324a1a091c9d8ce52d104d3cfc8",
+    "edges.geojson": "3bf4e32711468baf55ae94acb0cfe31864b2c713",
+    "features.geojson": "98323b23f5c388a017393d450620e12d73b9ba32",
+    "frame.json": "2462248abbe62d25c103a77c02ed62a5b8cbfeda",
+    "trim.json": "e1aaac4dc17c904bfeb322ab3298c8ee9822f7d9",
+    "walkable.geojson": "8bad3061a79ec17a474f228e39f273387f81b914"
+   },
+   "outputs": {
+    "decor.svg": "1008bbc38d1c80899e99dd006c66a48b7b110d11",
+    "labels.json": "267c8d27f3f3ec321f21e7371d826a0696b64fb3"
+   }
+  }
+ ]
+}

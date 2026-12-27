@@ -23,14 +23,6 @@ def file(theme):
     return f'paper-{theme}.jpg'
 
 
-def themes(tokens):
-    """{theme: what the index says of it}. paper: its colour without stains, as compose writes it. tint: a colour's new red, green and
-    blue, each from four numbers (tools/mapgen/paper.py)."""
-    def paper(name):
-        return '#%02x%02x%02x' % tuple(int(v) for v in np.round(P.Theme(tokens, name).paper * 255))
-    return {name: {'paper': paper(name), **{k: v for k, v in said.items() if k == 'tint'}} for name, said in P.themes(tokens).items()}
-
-
 def make(sheet, tokens):
     """{name in the pack: its bytes}, for every theme. `sheet`: the bytes of SHEET."""
     with Image.open(io.BytesIO(sheet)) as im:

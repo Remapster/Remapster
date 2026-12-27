@@ -1,0 +1,212 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (aqueduct 0.996; all floor 0.996); marked not floor, in none of these shares: 35.4 m.u.² of reached floor: aqueduct.ops[1] 23.3 (tops of the two door arches between the north-west tunnel and the round hall, 10 to 14 yalm up; the cut then sits on the real floor under them); aqueduct.ops[2] 12.2 (tops of the stone beams across the southern tunnels, 6 to 7 yalm over the walkways; the cut then sits on the walkways and takes the beams away); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "950c456677595ac9c2eca3aa70824f39c38fd126",
+    "frame.json": "5eecbd024a94fcbdf5da7b91bb793b57e91d5050",
+    "walkable.geojson": "d74e67c1ce78c699c4888fdb9eb38e985dd69c19"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rope-ladder",
+   "text": "The north-west tunnel floor is at 6 yalm, the round hall's at 0. They meet at a doorway with a rope ladder down into the hall, about at (193, 193). The 6 yalm drop needs its ledge inside the doorway, with the doorway itself a real way. The ladder can be climbed as far as the picture tells; I did not find that in the data, so it is not a one-way drop on my word.",
+   "applies_to": {
+    "box": [
+     189,
+     188,
+     198,
+     197
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "arches-removed",
+   "text": "The lintels of the two door arches here (10 to 14 yalm up) are cut away and marked as no floor. The walkable data counts their tops as floor (P10 on level 2, P34, P38 and others on level 1): draw no floor-L1 or floor-L2 for them. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     188,
+     187,
+     198,
+     198
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "beams-removed",
+   "text": "Stone beams cross the southern tunnels every 8 map units, 6 to 7 yalm over the walkways. The trim takes them away and marks their tops as no floor. In the walkable data they are most of the level 1 pieces, the ones at 6.17 to 6.97 yalm, and the thin bars across the channel in walkable.floor-L0.png look like the same beams. They are no bridges: draw none. The game map shows none.",
+   "applies_to": {
+    "box": [
+     203,
+     227,
+     312,
+     328
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "channel",
+   "text": "A channel about 1 yalm deep (bed at -1) runs along the middle of the southern tunnels, with a walkway on each side at 0. The data flags it as water and does not count its bed as reached floor. The picture shows a dark stone bed and no water surface, and the game map plain tunnel floor, with no channel. Whether it is drawn as water or as a dry channel is open. It starts at (302, 320) and ends inside the round hall's south-east doorway.",
+   "applies_to": {
+    "box": [
+     203,
+     217,
+     304,
+     328
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-ribs",
+   "text": "The preview's wall lines along the southern tunnels are broken every 8 map units by the ribs of the vault, and one short line cuts across the channel at about (224, 230). The tunnel walls are straight and unbroken: join them.",
+   "applies_to": {
+    "box": [
+     203,
+     217,
+     316,
+     328
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "channel-ends",
+   "text": "At (256, 235), (206, 288) and (224, 326) only the narrow channel runs on past the end of the walkways, as a low pipe; the northern one has bars across its mouth, the other two I did not look at up close. No reached floor and no exit is there. The game map ends these tunnels with a plain wall.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gutter-hall",
+   "text": "The small hall has a gutter 2 yalm deep (bed at 4, floor at 6) that bends through it and leaves by three low pipes. The gutter is not reached floor. Short slabs cross it at about (127, 123) and (123, 129). The three brown squares are flat grates in the floor, no holes.",
+   "applies_to": {
+    "box": [
+     116,
+     116,
+     137,
+     140
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gate-dais",
+   "text": "The north side of the entrance hall is a low ramp or step between two stone blocks, up to a shut gate at (320, 311). No floor lies behind it in this map's data. The cornice over the gate (P12, 8.97 yalm, which the brief says crosses the floor) is no bridge: draw none.",
+   "applies_to": {
+    "box": [
+     313,
+     309,
+     327,
+     318
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "beyond-game-map",
+   "text": "The game map of this map ends at the round hall. The tunnels and the small hall north-west of it are in this map's data and people walk them, so the trim shows them. The floor is cut straight at (80, 128) and (176, 128), where it goes on to halls of 27/2: leave both open. The tunnel at (96, 180) is a real dead end in the data.",
+   "applies_to": {
+    "box": [
+     79,
+     116,
+     197,
+     189
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "past-the-exit",
+   "text": "The line to Tavnazian Safehold is at about (320, 345). The floor goes on behind it through a small cave to (330, 392). The game map draws a straight way with an arrow there.",
+   "applies_to": {
+    "box": [
+     313,
+     340,
+     333,
+     395
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "950c456677595ac9c2eca3aa70824f39c38fd126",
+    "frame.json": "5eecbd024a94fcbdf5da7b91bb793b57e91d5050",
+    "walkable.geojson": "d74e67c1ce78c699c4888fdb9eb38e985dd69c19"
+   },
+   "outputs": {
+    "trim.json": "29b38b89d3536f40e376f5af1f490d422715b213"
+   }
+  }
+ ]
+}

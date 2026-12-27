@@ -1,0 +1,217 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (island 0.987, lower 0.997; all floor 0.997); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "e735d7501f85f5705b1eabd96dfdff140cf92c88",
+    "frame.json": "9ef71a9fd4e5d44b46b56fc5e6752527424dc513",
+    "walkable.geojson": "b6499726bded6289d851cdf5a69f515fccdb74d4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "vozold-is-floor",
+   "text": "Vozold Island counts as floor no path reaches, but players do get there: home point 1 and both entrances to Navukgo stand on it, and three ways from Halvung come out on it. Draw its two canyons (north, and south-west) as normal floor, not with the paler lines for unreached land. The cover does not count this floor; it was checked by eye only.",
+   "applies_to": {
+    "box": [
+     83,
+     170,
+     182,
+     318
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "vozold-wall-lines",
+   "text": "The wall lines follow reached floor, so the canyon walls and tunnels of Vozold Island have few or none. Take them from the picture and the heights of the island trim: the double rock edge round each canyon, and both sides of each tunnel.",
+   "applies_to": {
+    "box": [
+     83,
+     170,
+     182,
+     318
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "vozold-tunnels",
+   "text": "One tunnel system joins the north canyon (100, 215) with the south-west canyon (100, 257). Its two branches with round chambers at (116, 228) and (116, 244) lead east to Navukgo; the zone lines are at (121, 228) and (120.5, 244). The game map draws only the stubs. They are covered ways. Narrow gaps in a tunnel, such as at (111, 228) and (136, 291), come from the cuts: the floor runs on.",
+   "applies_to": {
+    "box": [
+     89,
+     215,
+     134,
+     257
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "vozold-volcano",
+   "text": "The game map draws a mountain in the middle of Vozold Island. Both trims remove it, since the tunnels run under it. The white and the sea behind it are land, not water or a hole: the coast is the outer edge of the rock.",
+   "applies_to": {
+    "box": [
+     102,
+     200,
+     163,
+     282
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "islet-west",
+   "text": "The west islet is reached from Halvung by the tunnel at (196, 300), and counts as unreached in the data too. Its floor is the low ground at (200, 288), height 14; the rock round it is at 30. The white rectangle south of it is missing rock top, not a hole.",
+   "applies_to": {
+    "box": [
+     185,
+     273,
+     214,
+     311
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-islet",
+   "text": "The brief calls this a floor behind a door, to draw as an outline in interiors. It is open ground under the sky between rock walls, and the game map draws it as open floor. Draw it as natural floor.",
+   "applies_to": {
+    "box": [
+     281,
+     369,
+     294,
+     382
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "two-levels",
+   "text": "Tunnels at 5 to 10 yalm run under canyon floor at 23 to 31: under the north-west canyon (219 to 237, 211 to 220), under (332 to 340, 235 to 237), and at (354 to 357, 251 to 254) a tunnel at -5 to 2 under floor at 15 to 20. The island trim shows the upper floor, the lower trim the tunnels.",
+   "applies_to": {
+    "box": [
+     218,
+     210,
+     357,
+     255
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramparts",
+   "text": "The paved bands with round turrets are ramparts, walked on top, 9 yalm over the ground. Five have a gate people pass under: (292, 254.4), (284, 254.5), (273.6, 244), (236, 241.6) and (250, 260). The island trim shows the walk on top, the lower trim the open gates.",
+   "applies_to": {
+    "box": [
+     228,
+     232,
+     300,
+     276
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "white-is-rock",
+   "text": "White between the canyons is rock removed above the tunnels, or land the data has no top for; it is never floor. Loose thin strips and small islands of ground in it are remains of cut rock: leave them out. Long straight edges on the coast and inland, with right angles, are the ends of terrain tiles, not walls or shores.",
+   "applies_to": {
+    "box": [
+     202,
+     160,
+     412,
+     336
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-blocks",
+   "text": "Removed: the high rock blocks over Zaralda Island, which the game map shows only as blank land between the ways. They cover the tunnels and the canyon edges. The volcano north of the floor and the coast rock stay.",
+   "applies_to": {
+    "box": [
+     202,
+     160,
+     412,
+     336
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "e735d7501f85f5705b1eabd96dfdff140cf92c88",
+    "frame.json": "9ef71a9fd4e5d44b46b56fc5e6752527424dc513",
+    "walkable.geojson": "b6499726bded6289d851cdf5a69f515fccdb74d4"
+   },
+   "outputs": {
+    "trim.json": "9208ba65d11aa7286896cfd1875b3aa8fe05ddb9"
+   }
+  }
+ ]
+}

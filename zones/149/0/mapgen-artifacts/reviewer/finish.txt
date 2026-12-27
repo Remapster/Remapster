@@ -1,0 +1,229 @@
+finish: NOT OK, 3 of 4 checks to look at
+  lint: NOT OK, 4 loose ends
+  reach: OK: nothing but 24 places a handoff says are meant
+  doors: NOT OK, 8 doors to look at: _45j no line at E-8/a2; _457 no line at H-8/c3; _458 no line at H-8/c3; _456 shut at H-8/b4; _451 no line at H-8/b4; _455 shut at H-8/b4; _45d no line at J-9/b4; _45h no line at H-10/b1
+  drops: NOT OK, 333 beside walked floor with no drawn line, the tallest 6.9 yalm (87 more with a line just off, 1220 elsewhere)
+
+== lint ==
+loose end: wall-1008: a free end at 1016,730, no other wall within 13 px and no exit, door or walkway join near it  at 1016,730
+loose end: wall-1009: a free end at 1016,743, no other wall within 13 px and no exit, door or walkway join near it  at 1016,743
+loose end: wall-51060: a free end at 1024,1069, no other wall within 13 px and no exit, door or walkway join near it  at 1024,1069
+loose end: ledge-9500: a free end at 1090,1070, no other wall within 13 px and no exit, door or walkway join near it  at 1090,1070
+drawing.svg: 4 loose ends
+
+== reach ==
+reach: OK: nothing but 24 places a handoff says are meant
+  meant: island 576.7 yalm² at I-6/b1 (on the brief's floor behind a door (627.5 yalm² at 1049 716 1133 760)) (meant: game-map-extra)
+  meant: island 142.1 yalm² at H-8/c2 (on the brief's floor behind a door (4627.5 yalm² at 994 991 1268 1220); on the brief's floor behind a door (1437.5 yalm² at 1009 1017 1081 1101)) (meant: hilltop)
+  meant: island 141.4 yalm² at H-9/c1 (on the brief's floor behind a door (4627.5 yalm² at 994 991 1268 1220); on the brief's floor behind a door (1437.5 yalm² at 1009 1017 1081 1101)) (meant: hilltop)
+  meant: island 116.5 yalm² at J-11/b3 (meant: river-bank-1)
+  meant: island 97.3 yalm² at E-8/c3 (meant: river-bank-2)
+  meant: island 97.3 yalm² at F-8/a3 (meant: river-bank-3)
+  meant: island 97.3 yalm² at G-8/a3 (meant: river-bank-4)
+  meant: island 95.4 yalm² at H-7/c4 (meant: river-bank-5)
+  meant: island 95.4 yalm² at D-8/c2 (meant: river-bank-6)
+  meant: island 95.4 yalm² at J-11/a2 (meant: river-bank-7)
+  meant: island 95.1 yalm² at H-6/d4 (meant: river-bank-8)
+  meant: island 93.4 yalm² at E-8/a4 (meant: river-bank-9)
+  meant: island 93.4 yalm² at G-8/c4 (meant: river-bank-10)
+  meant: island 92.4 yalm² at I-8/b4 (on the brief's floor behind a door (4627.5 yalm² at 994 991 1268 1220)) (meant: river-bank-11)
+  meant: island 90.7 yalm² at I-9/a2 (on the brief's floor behind a door (4627.5 yalm² at 994 991 1268 1220)) (meant: river-bank-12)
+  meant: island 74.7 yalm² at H-9/c2 (on the brief's floor behind a door (4627.5 yalm² at 994 991 1268 1220)) (meant: river-bank-13)
+  meant: island 64.7 yalm² at J-11/a4 (meant: river-bank-14)
+  meant: island 58.6 yalm² at I-10/d4 (meant: river-bank-15)
+  meant: island 53.5 yalm² at D-7/c4 (meant: river-bank-16)
+  meant: island 53.1 yalm² at I-9/a3 (on the brief's floor behind a door (4627.5 yalm² at 994 991 1268 1220)) (meant: river-bank-17)
+  meant: island 49.4 yalm² at I-9/c3 (on the brief's floor behind a door (4627.5 yalm² at 994 991 1268 1220)) (meant: river-bank-18)
+  meant: island 39.1 yalm² at I-8/a1 (meant: river-bank-19)
+  meant: island 36.8 yalm² at H-9/a1 (meant: river-bank-20)
+  meant: island 31.6 yalm² at H-8/b3 (on the brief's floor behind a door (4627.5 yalm² at 994 991 1268 1220); on the brief's floor behind a door (1437.5 yalm² at 1009 1017 1081 1101)) (meant: hilltop)
+  to look at, no problem by itself: the ink closes a gap of 4 px or less, the only way to the floor behind: H-8/c2 (1045,1010), 592 px² of floor
+drawing.svg: reach from the exits (openings under 1.6 px count as shut)
+  island 576.7 yalm² at I-6/b1, box 1050 718 1131.5 758.5, cells H-6 I-6; walls round it: wall-1008, wall-1011, wall-1024, wall-921, wall-tcaafd.1, wall-tcaafd.2, wall-tcaafd.3; on the brief's floor behind a door (627.5 yalm² at 1049 716 1133 760)
+  island 142.1 yalm² at H-8/c2, box 1031 1013 1079.5 1057, cells H-8; walls round it: ledge-969, ledge-972, ledge-981, ledge-t65edc.2; ledge-972 shuts it (people can only drop out of it there, 3.5 yalm, not get in); ledge-981 shuts it (people can only drop into it there, 4.7 yalm, not get back); on the brief's floor behind a door (4627.5 yalm² at 994 991 1268 1220); on the brief's floor behind a door (1437.5 yalm² at 1009 1017 1081 1101)
+  island 141.4 yalm² at H-9/c1, box 1027 1080 1087.5 1107.5, cells H-8 H-9; walls round it: ledge-966, ledge-971, ledge-980, wall-962; ledge-971 shuts it (people can only drop out of it there, 2.8 yalm, not get in); ledge-980 shuts it (people can only drop into it there, 4.5 yalm, not get back); on the brief's floor behind a door (4627.5 yalm² at 994 991 1268 1220); on the brief's floor behind a door (1437.5 yalm² at 1009 1017 1081 1101)
+  island 116.5 yalm² at J-11/b3, box 1251 1415 1266.5 1447, cells J-11; walls round it: wall-1001, wall-1018, wall-1019, wall-1021, wall-t12911.1
+  island 97.3 yalm² at E-8/c3, box 655 1033.5 692 1047.5, cells E-8; walls round it: wall-1002, wall-985
+  island 97.3 yalm² at F-8/a3, box 719 1033.5 756 1047.5, cells F-8; walls round it: wall-1002, wall-986
+  island 97.3 yalm² at G-8/a3, box 847 1033.5 884 1047.5, cells G-8; walls round it: wall-1005, wall-987
+  island 95.4 yalm² at H-7/c4, box 1033 908.5 1047.5 944, cells H-7; walls round it: wall-1010, wall-991
+  island 95.4 yalm² at D-8/c2, box 521 972.5 535.5 1008, cells D-8; walls round it: wall-1003, wall-982
+  island 95.4 yalm² at J-11/a2, box 1225 1356.5 1239.5 1392, cells J-11; walls round it: wall-1000, wall-1016
+  island 95.1 yalm² at H-6/d4, box 1065 780.5 1079.5 816, cells H-6; walls round it: wall-1011, wall-992
+  island 93.4 yalm² at E-8/a4, box 587 1065 625 1079, cells E-8; walls round it: wall-1004, wall-t5f3f5.2
+  island 93.4 yalm² at G-8/c4, box 907 1065 945 1079, cells G-8; walls round it: wall-1006, wall-988
+  island 92.4 yalm² at I-8/b4, box 1127 1066.5 1139.5 1101, cells I-8 I-9; walls round it: wall-974, wall-977, wall-tc2217.1, wall-tc2217.2; on the brief's floor behind a door (4627.5 yalm² at 994 991 1268 1220)
+  island 90.7 yalm² at I-9/a2, box 1072.5 1119 1114.5 1130.5, cells H-9 I-9; walls round it: wall-1012, wall-993; on the brief's floor behind a door (4627.5 yalm² at 994 991 1268 1220)
+  island 74.7 yalm² at H-9/c2, box 1012 1119 1047.5 1129, cells H-9; walls round it: wall-1007, wall-949, wall-957, wall-990; on the brief's floor behind a door (4627.5 yalm² at 994 991 1268 1220)
+  island 64.7 yalm² at J-11/a4, box 1229 1430.5 1240.5 1453.5, cells J-11; walls round it: wall-1016, wall-1019, wall-1020, wall-999, wall-t12911.1
+  island 58.6 yalm² at I-10/d4, box 1179 1306 1196 1321.5, cells I-10; walls round it: wall-1016, wall-998
+  island 53.5 yalm² at D-7/c4, box 538.5 923 553.5 939.5, cells D-7; walls round it: wall-1002, wall-983
+  island 53.1 yalm² at I-9/a3, box 1111 1173 1126 1189.5, cells I-9; walls round it: wall-1012, wall-995; on the brief's floor behind a door (4627.5 yalm² at 994 991 1268 1220)
+  island 49.4 yalm² at I-9/c3, box 1173.5 1175 1189.5 1189.5, cells I-9; walls round it: wall-997, wall-tc2217.2; on the brief's floor behind a door (4627.5 yalm² at 994 991 1268 1220)
+  island 39.1 yalm² at I-8/a1, box 1082 975 1107 983, cells H-8 I-8; walls round it: wall-1013, wall-994
+  island 36.8 yalm² at H-9/a1, box 981 1081.5 988.5 1102.5, cells H-8 H-9; walls round it: wall-1006, wall-te558c.1
+  island 31.6 yalm² at H-8/b3, box 1013 1041.5 1019.5 1062.5, cells H-8; walls round it: ledge-979, ledge-t65edc.1, ledge-t65edc.2; ledge-t65edc.1 shuts it (people can only drop out of it there, 5.6 yalm, not get in); ledge-979 shuts it (people can only drop into it there, 6.1 yalm, not get back); on the brief's floor behind a door (4627.5 yalm² at 994 991 1268 1220); on the brief's floor behind a door (1437.5 yalm² at 1009 1017 1081 1101)
+  exit z450 to zone 104: reachable  at 1311.2,831.9 J-6/c4
+  exit z452 to zone 150: reachable  at 1406.4,860.9 K-7/b1
+  exit z454 to zone 150: reachable  at 1244.7,1218.2 J-10/a1
+  exit z456 to zone 150: reachable  at 924.6,964.7 G-8/c1
+  exit z458 to zone 150: reachable  at 1052.5,1411.9 H-11/c3
+  exit z45a to zone 150: reachable  at 1109.1,1091.6 I-9/a1
+  ink: judged by map.svg
+  not a split: wall-51060, the edge of an upper floor drawn over lower floor
+  6 exits, 0 not reachable; 24 islands; 0 walls cut a data floor piece (the rooms' floors only: the street's is not in this folder); 1 lines of another level split nothing
+
+== doors ==
+doors: NOT OK, 8 doors to look at: _45j no line at E-8/a2; _457 no line at H-8/c3; _458 no line at H-8/c3; _456 shut at H-8/b4; _451 no line at H-8/b4; _455 shut at H-8/b4; _45d no line at J-9/b4; _45h no line at H-10/b1
+door _45j at 606.3,1000.8 E-8/a2: no line, opening 9.6 of 6.4 px; -
+door _457 at 1042.4,1044.7 H-8/c3: no line, opening 9.7 of 6.5 px; -
+door _458 at 1044.7,1054.1 H-8/c3: no line, opening 9.7 of 6.5 px; -
+door _456 at 1005.9,1064.3 H-8/b4: shut, opening 0.0 of 0.8 px; wall-51060 (walls, along)
+door _451 at 1004.1,1070.9 H-8/b4: no line, opening 3.6 of 0.4 px; -
+door _455 at 1003.9,1071.6 H-8/b4: shut, opening 0.0 of 0.8 px; wall-51060 (walls, along)
+door _45d at 1249.4,1187.7 J-9/b4: no line, opening 13.5 of 10.3 px; -
+door _45h at 995.4,1239.6 H-10/b1: no line, opening 9.6 of 6.4 px; -
+door _45g at 1129.1,737.5 I-6/b2: open, opening 9.6 of 6.4 px; wall-tcaafd.2 (walls, across)
+door _459 at 923.3,943.8 G-7/c4: open, opening 17.7 of 14.6 px; wall-t4e02e.1 (walls, along)
+door _45f at 1244.6,1029.7 J-8/a3: open, opening 14.4 of 11.2 px; wall-51050 (walls, across)
+door _452 at 1005.7,1065 H-8/b4: open, opening 3.6 of 0.4 px; wall-51060 (walls, across)
+door _450 at 999.4,1065.8 H-8/b4: open, opening 9.3 of 9.7 px; wall-964 (walls-hidden, along), wall-964 (walls-hidden, across), wall-51060 (walls, across), wall-962 (walls, across), wall-962 (walls, along)
+door _454 at 1003.5,1067.4 H-8/b4: open, opening 9.4 of 10.0 px; wall-964 (walls-hidden, along), wall-51060 (walls, across)
+door _45a at 1003.5,1067.4 H-8/b4: open, opening 8.8 of 9.1 px; wall-964 (walls-hidden, along), wall-51060 (walls, across)
+door _453 at 1003.5,1067.5 H-8/b4: open, opening 9.4 of 10.0 px; wall-964 (walls-hidden, along), wall-51060 (walls, across)
+door _45b at 1003.6,1067.5 H-8/b4: open, opening 12.3 of 9.1 px; wall-51060 (walls, across)
+door _45i at 1576.9,1121.7 L-9/d2: open, opening 9.6 of 6.4 px; wall-t307f6.2 (walls, across)
+door _45c at 1238.2,1186.5 J-9/a4: open, opening 16.4 of 13.2 px; wall-977 (walls, across)
+door _45e at 1256.4,1194.7 J-9/b4: open, opening 14.1 of 10.9 px; wall-t00bfc.1 (walls, across)
+drawing.svg: 20 doors: 6 no line, 12 open, 2 shut
+
+== drops ==
+layers fort, under, box 0 0 2048 2048: 1640 drops over 1 yalm, 1 yalm or longer, with no drawn line within 2 yalm in drawing.svg; beside walked floor 420, 87 of them with a line just off, the tallest other 6.9 yalm
+beside walked floor, tallest first:
+    6.9 yalm down (7.8 to 1.0), 8.1 long  (1066, 1056) -> (1071, 1067)  fort
+    6.7 yalm down (7.9 to 1.2), 2.2 long  (925, 949) -> (928, 949)  under
+    6.4 yalm down (15.5 to 9.2), 2.1 long  (1036, 1042) -> (1037, 1045)  fort  traced here, not drawn: wall-tc2cfe
+    5.6 yalm down (15.5 to 9.9), 27.9 long  (1059, 1044) -> (1036, 1085)  fort
+    5.6 yalm down (15.5 to 9.9), 18.6 long  (1060, 1050) -> (1066, 1079)  fort  traced here, not drawn: wall-te5d26
+    5.6 yalm down (15.5 to 9.9), 6.9 long  (1047, 1042) -> (1038, 1047)  fort
+    5.2 yalm down (15.5 to 9.9), 5.2 long  (1046, 1041) -> (1039, 1043)  fort
+    4.6 yalm down (-1.9 to -6.7), 6.9 long  (1250, 1229) -> (1239, 1228)  under  traced here, not drawn: wall-t48cef
+    4.5 yalm down (-0.7 to -5.3), 12.9 long  (1048, 1400) -> (1055, 1419)  under
+    3.7 yalm down (5.1 to 1.4), 1.6 long  (920, 949) -> (922, 949)  under
+    3.6 yalm down (2.9 to -0.8), 6.6 long  (1239, 1226) -> (1249, 1228)  fort  traced here, not drawn: wall-t00bfc (its id is on a line elsewhere)
+    3.4 yalm down (3.6 to -0.8), 3.6 long  (989, 1141) -> (984, 1143)  fort
+    3.3 yalm down (8.5 to 5.6), 6.5 long  (1013, 1094) -> (1021, 1100)  fort
+    3.3 yalm down (7.4 to 4.3), 5.2 long  (1093, 1009) -> (1096, 1017)  fort
+    3.1 yalm down (6.7 to 2.7), 5.7 long  (1134, 1052) -> (1136, 1060)  fort
+    2.9 yalm down (6.3 to 2.3), 5.9 long  (1120, 992) -> (1122, 1001)  fort
+    2.9 yalm down (7.4 to 3.6), 5.8 long  (978, 1129) -> (984, 1135)  fort
+    2.9 yalm down (5.4 to 1.4), 3.4 long  (800, 1038) -> (802, 1042)  fort
+    2.7 yalm down (2.9 to 0.1), 9.1 long  (786, 1119) -> (772, 1123)  fort
+    2.5 yalm down (12.4 to 9.9), 1.4 long  (1061, 1077) -> (1060, 1078)  fort
+    2.4 yalm down (-0.6 to -2.9), 9.5 long  (967, 1137) -> (981, 1141)  fort
+    2.4 yalm down (3.6 to 1.2), 2.9 long  (1071, 866) -> (1075, 865)  fort
+    2.4 yalm down (3.6 to 1.2), 2.9 long  (1199, 1250) -> (1203, 1249)  fort
+    2.4 yalm down (3.6 to 1.2), 1.9 long  (808, 1136) -> (806, 1138)  fort
+    2.2 yalm down (-1.1 to -3.3), 8.9 long  (985, 1159) -> (987, 1145)  fort
+    2.2 yalm down (-1.1 to -3.3), 7.9 long  (761, 921) -> (773, 923)  fort
+    2.2 yalm down (-1.1 to -3.3), 7.9 long  (1371, 1019) -> (1369, 1031)  fort
+    2.2 yalm down (-1.1 to -3.3), 7.9 long  (505, 1177) -> (517, 1179)  fort
+    2.2 yalm down (1.6 to -0.8), 7.5 long  (977, 1126) -> (973, 1137)  fort
+    2.2 yalm down (-1.1 to -3.3), 7.2 long  (743, 761) -> (743, 772)  fort
+    2.2 yalm down (-1.1 to -3.3), 7.2 long  (697, 857) -> (708, 857)  fort
+    2.2 yalm down (-1.1 to -3.3), 7.2 long  (828, 871) -> (839, 871)  fort
+    2.2 yalm down (-1.1 to -3.3), 7.2 long  (871, 1145) -> (871, 1156)  fort
+    2.2 yalm down (-1.1 to -3.3), 7.2 long  (921, 1212) -> (921, 1223)  fort
+    2.2 yalm down (-1.1 to -3.3), 7.2 long  (1337, 1241) -> (1348, 1241)  fort
+    2.2 yalm down (-1.1 to -3.3), 6.6 long  (825, 922) -> (835, 922)  fort
+    2.2 yalm down (-1.1 to -3.3), 6.3 long  (1469, 1126) -> (1479, 1127)  fort
+    2.2 yalm down (-1.1 to -3.3), 6.3 long  (1434, 1277) -> (1433, 1287)  fort
+    2.2 yalm down (-1.1 to -3.3), 6.1 long  (1274, 1053) -> (1283, 1050)  fort
+    2.2 yalm down (-1.1 to -3.3), 5.6 long  (710, 805) -> (701, 806)  fort
+  and 293 more, 2.2 yalm down or less (--top 0: all)
+beside walked floor, but a drawn line runs just off it (often the same bank, drawn at its other edge), tallest first:
+   12.3 yalm down (8.5 to -4.0), 8.1 long  (1254, 1052) -> (1267, 1053)  fort  a drawn line 3.8 yalm off
+   11.0 yalm down (5.8 to -5.2), 2.2 long  (1107, 1100) -> (1110, 1100)  under  a drawn line 2.6 yalm off
+    9.9 yalm down (6.5 to -3.5), 4.5 long  (1052, 782) -> (1055, 788)  fort  a drawn line 2.9 yalm off
+    9.9 yalm down (6.5 to -3.5), 4.2 long  (1060, 910) -> (1057, 916)  fort  traced here, not drawn: wall-te24f6  a drawn line 2.6 yalm off
+    9.9 yalm down (6.5 to -3.5), 4.2 long  (548, 974) -> (545, 980)  fort  a drawn line 2.6 yalm off
+    9.9 yalm down (6.5 to -3.5), 4.2 long  (590, 1052) -> (596, 1055)  fort  a drawn line 2.5 yalm off
+    9.9 yalm down (6.5 to -3.5), 4.2 long  (910, 1052) -> (916, 1055)  fort  traced here, not drawn: wall-t89de4  a drawn line 2.5 yalm off
+    9.9 yalm down (6.5 to -3.5), 4.2 long  (684, 1057) -> (690, 1060)  fort  traced here, not drawn: wall-t5f3f5 (its id is on a line elsewhere)  a drawn line 2.9 yalm off
+    9.9 yalm down (6.5 to -3.5), 4.2 long  (748, 1057) -> (754, 1060)  fort  traced here, not drawn: wall-t5f3f5 (its id is on a line elsewhere)  a drawn line 2.9 yalm off
+    9.9 yalm down (6.5 to -3.5), 4.2 long  (876, 1057) -> (882, 1060)  fort  a drawn line 2.9 yalm off
+    9.9 yalm down (6.5 to -3.5), 4.2 long  (1252, 1358) -> (1249, 1364)  fort  traced here, not drawn: wall-t69a64  a drawn line 2.5 yalm off
+    8.7 yalm down (6.3 to -2.8), 4.4 long  (1234, 1053) -> (1241, 1053)  fort  a drawn line 2.7 yalm off
+    8.0 yalm down (5.0 to -3.1), 1.3 long  (756, 1062) -> (758, 1063)  fort  a drawn line 2.3 yalm off
+    6.5 yalm down (3.8 to -2.7), 1.9 long  (1074, 805) -> (1072, 807)  fort  a drawn line 2.1 yalm off
+    6.5 yalm down (3.8 to -2.7), 1.2 long  (1038, 933) -> (1039, 934)  fort  a drawn line 2.1 yalm off
+    6.5 yalm down (3.8 to -2.7), 1.2 long  (526, 997) -> (527, 998)  fort  a drawn line 2.1 yalm off
+    6.5 yalm down (3.8 to -2.7), 1.2 long  (1230, 1381) -> (1231, 1382)  fort  a drawn line 2.1 yalm off
+    6.3 yalm down (2.5 to -3.8), 1.3 long  (1117, 1055) -> (1117, 1057)  fort  a drawn line 2.2 yalm off
+    6.3 yalm down (2.5 to -3.8), 1.3 long  (1118, 1055) -> (1118, 1057)  fort  a drawn line 2.2 yalm off
+    6.3 yalm down (2.7 to -3.6), 1.3 long  (1122, 1055) -> (1122, 1057)  fort  a drawn line 2.2 yalm off
+    6.3 yalm down (2.7 to -3.6), 1.3 long  (1123, 1055) -> (1123, 1057)  fort  a drawn line 2.2 yalm off
+    6.1 yalm down (8.5 to 2.1), 1.0 long  (1255, 1054) -> (1255, 1055)  fort  a drawn line 2.2 yalm off
+    5.6 yalm down (2.3 to -3.8), 8.4 long  (1109, 1068) -> (1115, 1079)  fort  traced here, not drawn: wall-t669dc  a drawn line 2.2 yalm off
+    5.4 yalm down (7.7 to 2.5), 4.7 long  (1008, 1078) -> (1013, 1083)  fort  traced here, not drawn: wall-t2b8b4  a drawn line 2.7 yalm off
+    5.0 yalm down (1.1 to -3.9), 1.3 long  (1050, 861) -> (1050, 863)  fort  a drawn line 2 yalm off
+    4.7 yalm down (2.7 to -2.2), 6.8 long  (1043, 1005) -> (1033, 1005)  fort  a drawn line 2.7 yalm off
+    4.3 yalm down (3.7 to -0.6), 2.3 long  (1104, 1077) -> (1101, 1079)  fort  a drawn line 2.5 yalm off
+    4.2 yalm down (5.9 to 1.8), 1.9 long  (1043, 861) -> (1043, 863)  fort  a drawn line 2.3 yalm off
+    4.2 yalm down (7.4 to 3.2), 1.9 long  (1107, 1055) -> (1107, 1057)  fort  a drawn line 2.5 yalm off
+    4.2 yalm down (5.9 to 1.8), 1.9 long  (1171, 1245) -> (1171, 1247)  fort  a drawn line 2.4 yalm off
+    3.6 yalm down (0.9 to -2.7), 1.9 long  (818, 1061) -> (821, 1061)  fort  traced here, not drawn: wall-tf8ce1  a drawn line 2.2 yalm off
+    3.5 yalm down (4.7 to 1.2), 4.8 long  (1071, 864) -> (1075, 859)  fort  a drawn line 2.7 yalm off
+    3.5 yalm down (4.7 to 1.2), 4.8 long  (1199, 1248) -> (1203, 1243)  fort  a drawn line 2.7 yalm off
+    3.3 yalm down (0.2 to -3.3), 4.1 long  (1241, 1231) -> (1247, 1231)  under  a drawn line 2.8 yalm off
+    3.3 yalm down (3.0 to -0.2), 1.0 long  (1099, 1078) -> (1100, 1078)  fort  traced here, not drawn: wall-t8873e  a drawn line 2.2 yalm off
+    3.1 yalm down (0.6 to -2.7), 3.8 long  (1248, 1428) -> (1245, 1433)  fort  traced here, not drawn: wall-t0faf7  a drawn line 2.4 yalm off
+    3.0 yalm down (3.6 to 0.6), 2.1 long  (785, 1002) -> (787, 1004)  fort  a drawn line 2.1 yalm off
+    2.5 yalm down (1.8 to -0.8), 1.7 long  (1102, 1079) -> (1104, 1080)  under  a drawn line 2.4 yalm off
+    2.2 yalm down (-1.1 to -3.3), 6.9 long  (1115, 1020) -> (1113, 1030)  fort  traced here, not drawn: wall-t41031 (its id is on a line elsewhere)  a drawn line 2.3 yalm off
+    2.2 yalm down (5.4 to 3.0), 3.0 long  (800, 1294) -> (798, 1297)  fort  a drawn line 2.3 yalm off
+  and 47 more, 2.2 yalm down or less (--top 0: all)
+elsewhere, tallest first:
+   16.1 yalm down (11.9 to -4.2), 1.3 long  (1250, 1225) -> (1250, 1226)  under
+   12.6 yalm down (11.9 to -0.7), 1.3 long  (1250, 1225) -> (1250, 1226)  fort
+    9.9 yalm down (7.6 to -2.2), 2.8 long  (972, 683) -> (976, 683)  fort
+    9.9 yalm down (7.6 to -2.2), 2.8 long  (1003, 716) -> (1003, 720)  fort
+    9.9 yalm down (7.6 to -2.2), 2.8 long  (491, 908) -> (491, 912)  fort
+    8.1 yalm down (4.7 to -3.5), 4.7 long  (516, 937) -> (509, 938)  fort
+    8.0 yalm down (4.6 to -3.5), 5.7 long  (515, 918) -> (507, 919)  fort  traced here, not drawn: wall-tcc9f7
+    7.8 yalm down (4.5 to -3.5), 7.9 long  (983, 699) -> (985, 711)  fort  traced here, not drawn: wall-tb150c (its id is on a line elsewhere)
+    7.8 yalm down (11.5 to 3.8), 2.7 long  (687, 749) -> (689, 752)  fort  a drawn line 2.9 yalm off
+    7.8 yalm down (11.5 to 3.8), 2.3 long  (1168, 877) -> (1167, 880)  fort  a drawn line 2.3 yalm off
+    7.8 yalm down (11.5 to 3.8), 2.3 long  (941, 880) -> (944, 881)  fort  a drawn line 2.2 yalm off
+    7.8 yalm down (11.5 to 3.8), 1.6 long  (912, 783) -> (914, 784)  fort  a drawn line 2.4 yalm off
+    7.8 yalm down (11.5 to 3.8), 1.6 long  (1490, 1072) -> (1488, 1073)  fort  a drawn line 2.4 yalm off
+    7.8 yalm down (11.5 to 3.8), 1.6 long  (1008, 1298) -> (1009, 1296)  fort  a drawn line 2.3 yalm off
+    7.8 yalm down (11.5 to 3.8), 1.3 long  (786, 1136) -> (784, 1137)  fort  a drawn line 2.6 yalm off
+    7.6 yalm down (4.3 to -3.1), 4.6 long  (960, 663) -> (967, 665)  fort  traced here, not drawn: wall-td2088
+    7.6 yalm down (4.3 to -3.1), 4.6 long  (471, 896) -> (473, 903)  fort  traced here, not drawn: wall-tee955
+    6.5 yalm down (11.5 to 5.0), 1.0 long  (838, 1179) -> (837, 1179)  fort  a drawn line 2.2 yalm off
+    6.1 yalm down (4.5 to -1.7), 1.3 long  (968, 665) -> (969, 665)  fort
+    6.1 yalm down (4.5 to -1.7), 1.3 long  (985, 712) -> (985, 713)  fort
+    6.1 yalm down (4.5 to -1.7), 1.3 long  (473, 904) -> (473, 905)  fort
+    5.5 yalm down (7.6 to -1.6), 8.8 long  (1002, 701) -> (1005, 714)  fort
+    5.4 yalm down (-0.6 to -6.2), 5.6 long  (1240, 1223) -> (1249, 1223)  fort
+    5.3 yalm down (9.2 to 3.9), 1.6 long  (1298, 794) -> (1296, 795)  fort
+    5.3 yalm down (9.2 to 3.9), 1.6 long  (1392, 805) -> (1390, 806)  fort
+    5.1 yalm down (8.1 to 3.0), 4.7 long  (1481, 1045) -> (1488, 1045)  fort  a drawn line 2.7 yalm off
+    5.1 yalm down (8.1 to 3.0), 4.7 long  (981, 1289) -> (981, 1296)  fort  a drawn line 2.7 yalm off
+    5.1 yalm down (8.1 to 3.0), 4.1 long  (661, 753) -> (661, 759)  fort  a drawn line 2.3 yalm off
+    5.1 yalm down (8.1 to 3.0), 3.8 long  (1195, 880) -> (1196, 885)  fort  a drawn line 2.4 yalm off
+    4.8 yalm down (9.5 to 4.3), 2.6 long  (1298, 789) -> (1299, 793)  fort
+    4.8 yalm down (9.5 to 4.3), 2.6 long  (1389, 807) -> (1390, 811)  fort
+    4.5 yalm down (8.1 to 3.9), 6.9 long  (960, 681) -> (970, 685)  fort
+    4.5 yalm down (8.1 to 3.9), 6.9 long  (489, 896) -> (493, 906)  fort
+    4.3 yalm down (10.3 to 5.6), 2.5 long  (686, 759) -> (683, 762)  fort  a drawn line 2.3 yalm off
+    4.3 yalm down (10.3 to 5.6), 2.5 long  (905, 786) -> (902, 789)  fort  a drawn line 2.2 yalm off
+    4.3 yalm down (10.3 to 5.6), 2.5 long  (954, 875) -> (951, 878)  fort  a drawn line 2.8 yalm off
+    4.3 yalm down (10.3 to 5.6), 2.5 long  (1170, 887) -> (1173, 890)  fort  a drawn line 2.4 yalm off
+    4.2 yalm down (-1.2 to -5.7), 8.1 long  (1396, 855) -> (1403, 866)  under
+    4.2 yalm down (0.5 to -3.6), 1.0 long  (1013, 732) -> (1013, 733)  fort  a drawn line 2.3 yalm off
+    3.9 yalm down (10.2 to 5.8), 2.1 long  (1479, 1068) -> (1481, 1070)  fort  a drawn line 2.4 yalm off
+  and 1180 more, 3.9 yalm down or less (--top 0: all)
+  left out: 10693 yalm of drops that an earlier trim shows too
+  6395.9 yalm in all

@@ -1,0 +1,51 @@
+trim: out/trim.json
+Floor no picture shows: 20 places of 20 m.u.² or more, 2861.8 m.u.² in all. The cover may pass all the same: this is a report, it fails nothing
+3 that people walk on or that cross like a bridge (what the trim marks as not floor comes last). Is one a bridge, a way or a deck the game map draws? Keep it in a trim, or say in handoff.json why not:
+  at 913,921 px (box [881, 885, 945, 953]): 180.4 m.u.², height 39 to 42.4, under it nothing; the data says players reach it
+  at 833,1129 px (box [817, 1114, 849, 1143]): 45.4 m.u.², height 18.9 to 21.1, under it nothing; the data says players reach it
+  at 1247,1182 px (box [1238, 1157, 1257, 1201]): 30.4 m.u.², height 19 to 21.2, under it other floor at -7; nobody reaches it, but it crosses from ground to ground
+17 that nobody reaches, 2605.6 m.u.², which no share counts. Most are roofs, hilltops and ledges, but a cave, a terrace or a room is still part of the map. Look at each beside the game map; what it draws needs a trim that shows it:
+  at 1088,836 px (box [1023, 733, 1222, 939]): 1630.7 m.u.², height 18.8 to 20.1, under it nothing; something is drawn over it (a cave, a room, or trees)
+  at 1386,1457 px (box [1359, 1430, 1411, 1486]): 130.3 m.u.², height 39 to 42.4, under it nothing; something is drawn over it (a cave, a room, or trees)
+  at 784,1145 px (box [762, 1120, 808, 1172]): 109.2 m.u.², height 19 to 22.4, under it nothing; something is drawn over it (a cave, a room, or trees)
+  at 578,1312 px (box [555, 1285, 599, 1338]): 97.2 m.u.², height 39.1 to 41.1, under it nothing; something is drawn over it (a cave, a room, or trees)
+  at 1267,1169 px (box [1242, 1143, 1286, 1203]): 92.3 m.u.², height 19.1 to 22.4, under it nothing; something is drawn over it (a cave, a room, or trees)
+  at 1617,1197 px (box [1594, 1181, 1646, 1216]): 75.5 m.u.², height 59 to 62.8, under it nothing; something is drawn over it (a cave, a room, or trees)
+  at 584,1261 px (box [569, 1239, 598, 1285]): 62.2 m.u.², height 39.1 to 45.2, under it nothing; something is drawn over it (a cave, a room, or trees)
+  at 1338,975 px (box [1323, 953, 1353, 995]): 56.6 m.u.², height 39.1 to 42.9, under it nothing; something is drawn over it (a cave, a room, or trees)
+  at 1303,557 px (box [1280, 548, 1330, 569]): 51.8 m.u.², height 59.1 to 61.1, under it nothing; something is drawn over it (a cave, a room, or trees)
+  at 585,936 px (box [570, 919, 598, 955]): 44.4 m.u.², height 39.9 to 43.5, under it nothing; something is drawn over it (a cave, a room, or trees)
+  smaller, place in px and m.u.²: 1346,797 44.4; 1123,1225 39.5; 1343,1308 36.8; 1133,1220 33.9; 865,853 25.5; 1444,710 23.5
+  and 1 more, which are smaller still, marked as not floor or not drawn at all
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+ravine | 30353.5 | 0.5 | 0.9891 | 0.0109 | 0.0000 | 0.0000 | 28962.4
+caves | 815.2 | 0.0 | 0.9998 | 0.0002 | 0.0000 | 0.0000 | 27498.4
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 31168.2 m.u.² (bare 0.5 left out), visible in a layer 0.9893, in no trim's target 0.0000; by bake {'main': 0.9893}; unreached floor visible in a trim 0.8934
+
+ravine: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:2126 ma_yama1 189.9 [220.2, 221.2, 236.3, 238.3] floor [39.0, 46.8] surface [41.5, 70.5]
+  0:2356 ma_yama3 45.5 [204.2, 278.4, 212.3, 285.9] floor [18.9, 22.3] surface [22.0, 37.6]
+  0:218 ma_cl_jo2_stb2_h 9.5 [266.8, 319.9, 270.6, 323.9] floor [-39.6, -33.2] surface [-20.3, -14.3]
+  0:63 ma_cl_jo2_stb1 6.3 [269.8, 319.1, 271.9, 323.1] floor [-39.9, -36.6] surface [-21.0, -19.9]
+  0:523 ma_cl_sta2_h 3.3 [274.1, 351.9, 281.1, 353.9] floor [-37.6, -35.3] surface [-20.0, -14.6]
+  0:525 ma_cl_sta2_h 3.3 [290.1, 399.9, 297.1, 401.9] floor [-17.6, -15.3] surface [0.0, 5.4]
+  0:522 ma_cl_sta2_h 3.2 [214.9, 304.1, 221.8, 306.1] floor [-17.6, -15.3] surface [0.0, 5.4]
+  0:549 ma_cl_sta2_h 3.2 [327.1, 283.1, 329.1, 290.1] floor [2.4, 4.7] surface [20.0, 25.4]
+  0:550 ma_cl_sta2_h 3.1 [338.1, 351.9, 340.1, 353.9] floor [23.2, 24.7] surface [40.0, 45.4]
+  0:1534 ma_cl_sta2_h 3.1 [338.1, 319.9, 340.1, 321.9] floor [3.2, 4.7] surface [20.0, 25.4]
+  0:519 ma_cl_sta2_h 3.0 [171.8, 224.2, 173.8, 226.1] floor [23.2, 24.7] surface [40.0, 45.4]
+  0:544 ma_cl_sta2_h 3.0 [439.0, 292.9, 440.9, 294.9] floor [63.2, 64.7] surface [80.0, 85.4]
+  0:257 ma_cl_coia2_h 2.4 [302.6, 288.6, 303.9, 290.9] floor [-16.9, -14.4] surface [20.4, 24.6]
+  0:600 ma_cl_sta4_h 2.4 [214.7, 305.6, 221.9, 307.1] floor [-17.6, -15.0] surface [-9.4, -0.0]
+  0:601 ma_cl_sta4_h 2.4 [273.9, 350.9, 281.4, 352.4] floor [-37.6, -35.0] surface [-29.4, -20.0]
+
+caves: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:166 ma_ca_co1 0.1 [294.1, 313.1, 294.1, 313.4] floor [-37.4, -37.4] surface [-34.1, -34.1]
+  0:1378 ma_ca_st2 0.1 [294.1, 305.4, 298.1, 312.9] floor [-37.4, -34.8] surface [-34.1, -32.5]
+  0:167 ma_ca_co2 0.0 [307.4, 287.9, 307.4, 287.9] floor [-14.2, -14.2] surface [-11.9, -11.9]
+  0:168 ma_ca_co2 0.0 [294.9, 293.6, 294.9, 293.6] floor [-24.2, -24.2] surface [-21.9, -21.9]
+passed (each layer and all floor at least 0.98): True
+cover run 4 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 4` brings it back); this text is in scratch/cover-history/004/cover.txt: read or grep it there rather than run cover again

@@ -1,0 +1,43 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "chamber",
+   "why": "the tunnel, the door and the round chamber: one floor",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2,
+     "why": "the roofs of the tunnel, the doorway and the chamber"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      330,
+      256,
+      352,
+      272
+     ],
+     "h": [
+      3.3,
+      14
+     ],
+     "why": "shelves and bulges in the walls and vault of the doorway and the chamber, over 3.3 yalms, no way up: the floor there lies at 0"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "dupricater"
+     ],
+     "why": "the machine in the middle of the chamber; the floor round and under it counts"
+    }
+   ]
+  }
+ ]
+}

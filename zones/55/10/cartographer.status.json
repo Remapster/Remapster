@@ -1,0 +1,184 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "64ee3ef40736b745c293aebce8eda4f27af365de",
+    "features.geojson": "aea36c28a61a717116b5abef0abd8271b3424b7d",
+    "frame.json": "d9326f7eac3560afc961fce4172a950266ee176b",
+    "trim.json": "0f40a7d3cf0ddb6aac8afe0fc9020053a37ecf6e",
+    "walkable.geojson": "12a14807fa433f164c0ab581f81d03b062a3736b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "plank-bridge",
+   "text": "The planks from the north shore to the island are a bridge and the only way there. The game map does not draw it. It is drawn as laid floor with straight edges; no water over it.",
+   "applies_to": {
+    "box": [
+     998,
+     938,
+     1024,
+     974
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lagoon",
+   "text": "Water fills the lagoon round the island up to the shore lines, also the narrow north arm up to the round rock, the channel north of the island and the small pool in the south. The land between the south tunnels and the lagoon is rock, not water: its coast runs from 986,1119 to 1006,1126.",
+   "applies_to": {
+    "box": [
+     874,
+     824,
+     1175,
+     1238
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rocks",
+   "text": "Closed outlines round rock, not holes or pits: the round rock in the north (960,819), the pillar (942,898), the tall rock on the island (1024,1024). Each could have a rock landmark.",
+   "applies_to": {
+    "box": [
+     930,
+     804,
+     1042,
+     1048
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-way",
+   "text": "The way between the north rock and the round rock is door _1ju. It opens, so it stays open.",
+   "applies_to": {
+    "box": [
+     944,
+     796,
+     978,
+     810
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-pillars",
+   "text": "The small closed outlines in the west and south tunnels are pillars of rock that people walk round. The game map leaves them out; the smallest cover about 15 square yalms, so they are kept.",
+   "applies_to": {
+    "box": [
+     776,
+     910,
+     1010,
+     1206
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "upper-ledge",
+   "text": "The ledge at 15.5 yalm lies about 7 yalm over the shore. People can only go down over it, so it needs the red arrow. The line in the cave north of it is the step between its two floors.",
+   "applies_to": {
+    "box": [
+     1024,
+     866,
+     1090,
+     950
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cave-boulder",
+   "text": "A boulder stands at the end of the step in the north-east cave, about 2.5 yalm over the upper floor. Its outline is closed on purpose; nobody needs to get onto it.",
+   "applies_to": {
+    "box": [
+     1048,
+     861,
+     1065,
+     880
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "door-widths",
+   "text": "The doors _1jm, _1jn and _1jt are openings in rock. The openings are drawn as wide as the walked floor, about 8 yalm; the game's door boxes are wider and reach into the rock. No line crosses the way.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "64ee3ef40736b745c293aebce8eda4f27af365de",
+    "features.geojson": "aea36c28a61a717116b5abef0abd8271b3424b7d",
+    "frame.json": "d9326f7eac3560afc961fce4172a950266ee176b",
+    "trim.json": "0f40a7d3cf0ddb6aac8afe0fc9020053a37ecf6e",
+    "walkable.geojson": "12a14807fa433f164c0ab581f81d03b062a3736b"
+   },
+   "outputs": {
+    "drawing.svg": "30bbcbb68dda6ae73c49c85010ef81ed7871b4e0"
+   }
+  }
+ ]
+}

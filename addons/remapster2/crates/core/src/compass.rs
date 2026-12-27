@@ -7,7 +7,7 @@ use crate::{
     behaviour::Behaviour,
     dots::Dots,
     draw::{Rect, WHITE},
-    layout::{along, even},
+    minimap::{along, even},
     scan::{Scan, Tip, Tracked},
     sheet::{Icon, Pictures, faint},
     state::{Kind, Name, Snapshot},

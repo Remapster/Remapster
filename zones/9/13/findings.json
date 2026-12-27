@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "9/13",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -23,7 +23,60 @@
     "J-7": "room and neck follow the floor; the hole at drop_v is open in the data and marked as a drop"
    },
    "summary": "Two mirrored lift halls with their side rooms and corridors on one floor. Walls, floor and door openings match the heights, the texture and the 3D views, and the composition is that of the game's map. The lifts and the four one-way drops it leaves out are added and readable. No fault found."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T06:44Z",
+   "reviewed": {
+    "decor.svg": "cb5b8b5d03eabcc7cd4ec07a0e4edb4869ec1e1e",
+    "drawing.svg": "828874fa68df75ee694a199c37571180425ba870",
+    "labels.json": "ef80728cbb4b393441bd59ad52923da41f6f1696",
+    "map.svg": "d98621003e32f7b7c285bf3bd527b2a6b44b555c"
+   },
+   "coverage": {
+    "F-7": "the room, its neck and the door at x 838 match the data; the hole is filled up to its line, no arrow, and has the size of the real opening",
+    "G-7": "both rooms, the necks and the three doors are open at their true width; the narrow point between passage and corridor is in the data too; hole filled; the two gaps lint names are the doors, 12 px wide between the line ends; the west leader stops beside its word (raised)",
+    "H-7": "round hall walls closed, the two halls apart as in the data and the game map; platform plain, its edge a drop when the lift is away; 3D shows no ring of open shaft wide enough for a pit fill",
+    "I-7": "mirror of G-7: rooms, necks and doors right, hole filled, platform plain; the leader crosses only the platform's own edge and the hall's wall, which N-11 allows, but stops beside its word (raised at G-7)",
+    "J-7": "the room, its neck and the hole match the data; outer walls closed",
+    "G-8": "corridor straight, half pillars left out as small bumps; the loose ends at y 1030 are the door frame, open; plain floor under the ceiling hatch",
+    "I-8": "mirror of G-8: corridor, door and room match the data; the loose ends at y 1030 are the door frame"
+   },
+   "summary": "Two mirrored lift halls with side rooms and south corridors, all on one floor, and brought to the style guide of today: straight built walls, laid floor in one tone, doors at their true width, four filled holes without arrows, and plain lift platforms named Elevator. Walls, floor and openings match the heights, the texture and the 3D views. One blemish: the leaders of the two labels stop beside the word."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "G-7/d1",
+   "box": [
+    930,
+    798,
+    962,
+    898
+   ],
+   "ids": [
+    "lift.west",
+    "lift.east"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The leaders of both Elevator labels stop beside the word, not at it",
+   "text": "The leader of lift.west ends at (938, 831), about 8 px right of the word's box (842 to 930, 798 to 826) and 5 px below it, right by the horizontal grid line at y 832. So the line hangs in the paper and does not lead to the word. lift.east is the mirror image: its leader ends at (1110, 831), 8 px left of its word. Right is a leader whose upper end points at the word itself, as in the example of N-11: for instance the label a little nearer to the lift's side, so that the line comes up under its last (west) or first (east) letters. Keep the word between the grid lines (N-05) and the dot in the middle of the platform. Also in: I-7.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
 }

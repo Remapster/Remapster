@@ -1,0 +1,119 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the whole cave: one floor, no way lies over another",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the cave's roof, hanging roots, branches and column shafts over the floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      206,
+      238,
+      300,
+      290
+     ],
+     "h": [
+      -2.4,
+      40
+     ],
+     "why": "backs of the ceiling rock, roots, leaning trunks and the tops of the broken columns: the highest ground, the terrace in the small chamber, ends at about -2.7 yalm"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      227,
+      244,
+      235.5,
+      256
+     ],
+     "h": [
+      -4.6,
+      -2.4
+     ],
+     "why": "ceiling rock and roots low over the west tunnel, whose floor is under -8 yalm here"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      236.5,
+      260,
+      246.5,
+      267
+     ],
+     "h": [
+      -4.6,
+      -2.4
+     ],
+     "why": "ceiling rock and roots over the way between the chambers, whose floor is under -7.5 yalm here"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      277,
+      264,
+      284,
+      281.5
+     ],
+     "h": [
+      -5.4,
+      -2.4
+     ],
+     "why": "ceiling rock and roots over the south-east tunnel, whose floor is under -7 yalm here"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      261,
+      238,
+      268,
+      243.6
+     ],
+     "h": [
+      -11,
+      -2.4
+     ],
+     "why": "ceiling rock over the way down to 68/5, whose floor is under -14 yalm here"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      273,
+      281.5,
+      300,
+      290
+     ],
+     "h": [
+      -16.6,
+      -2.4
+     ],
+     "why": "ceiling rock and roots over the south-east tunnel, whose floor is under -18 yalm here"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      281.5,
+      277,
+      300,
+      290
+     ],
+     "h": [
+      -23.9,
+      -16.6
+     ],
+     "why": "ceiling rock over the lower part of the south-east tunnel, whose floor is under -25 yalm here"
+    }
+   ]
+  }
+ ]
+}

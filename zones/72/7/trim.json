@@ -1,0 +1,50 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "ruins",
+   "why": "the arrival hall, the corridor and the stairs to Caedarva Mire",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings and roofs over the hall and the corridor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      224,
+      230,
+      292,
+      274
+     ],
+     "h": [
+      8,
+      17
+     ],
+     "why": "cornices, arch tops and wall ledges 8 yalms and more up, inside the hall and corridor walls: no stairs lead there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      183,
+      231,
+      202,
+      252
+     ],
+     "h": [
+      -7,
+      13
+     ],
+     "why": "the rock outside the hall windows, seen only through them: nobody can reach it"
+    }
+   ]
+  }
+ ]
+}

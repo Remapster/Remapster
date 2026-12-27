@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "151/6",
- "next_id": 8,
+ "next_id": 12,
  "rounds": [
   {
    "loop": 1,
@@ -62,6 +62,26 @@
     "I-9": "the south-east tower room joins the straight south wall, the east way fades out"
    },
    "summary": "The map is right and reads well. The way to the Altar Room can now be followed from the passage under the gallery to the garden, the gallery has its straight outer wall with the bays in front of it, and the tower on the island is filled. Nothing new was found."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2026-12-27T07:46Z",
+   "reviewed": {
+    "decor.svg": "4e13050f1578d54f1d6f21c7a9edbc72811d1a4e",
+    "drawing.svg": "1cae68e53f1ac1aecde1f7efda944b1978b91e01",
+    "labels.json": "b6eeaac480bbbdf5ee3078cc94e062e77d0c2126",
+    "map.svg": "6cbcd8ef845bef252afa71da6e20dc961a3da5d4"
+   },
+   "coverage": {
+    "G-7": "the covered way west runs in two dashed lines, open at both ends, no line across it; both bends follow the data",
+    "H-7": "four north bays and the corner tower join the straight wall; the dashed way reaches the gallery edge over the garden",
+    "H-8": "pool, island and tower foot match the data; garden wall uneven, gallery edge straight-built; the arrow's border bleaches lines",
+    "I-7": "north-east way open and fading, dashed as roofed; tower and bays join the wall; palms clear of the lines",
+    "I-8": "bays and stacked east ways right; arrow tail on the bay's line, bridge end has a lighter wedge and square line ends",
+    "I-9": "corner tower closed and joined; the east way fades out at its south end; its bend follows the game map"
+   },
+   "summary": "The map follows the style guide of today: straight built walls, uneven garden wall, natural and built floor, covered and faded ways out, the pool in the pond colour, one exit label. It has no hole or pit, as the data has none. Four small blemishes are left, three of them for compose."
   }
  ],
  "findings": [
@@ -457,6 +477,128 @@
    "title": "The tower on the island has no fill, on map 5 it has",
    "text": "The same tower stands in the middle of the island on maps 5 and 6. Map 5 fills it with the rock colour (its island-tower, rm-f-rock); here only its outline is drawn, with bare paper inside. Right: the same fill here, inside wall-td199f.",
    "status": "fixed"
+  },
+  {
+   "id": "F008",
+   "role": "decorator",
+   "cell": "I-8/a4",
+   "box": [
+    1090,
+    1060,
+    1112,
+    1074
+   ],
+   "ids": [
+    "drop.gallery"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "The red arrow's tail starts on the outline of a solid bay",
+   "text": "The tail of drop.gallery begins at about (1104,1067), on the front of the solid bay wall-t8d1a8, so the arrow seems to come out of the stone. E-09 has the tail on the level people come from. The clear gallery floor here is west of that bay, between about x 1072 and 1094. Right: the tail stands on that floor and touches no line, and the head stays in the garden clear of palm.6 (995,1066) and the south wall. If the stencil at its own size fits nowhere on the gallery's edge that way, say so in the reply.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F009",
+   "role": "compose",
+   "cell": "H-8/d4",
+   "box": [
+    1026,
+    1052,
+    1112,
+    1084
+   ],
+   "ids": [
+    "drop.gallery"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "The red arrow's light border bleaches the walls it passes",
+   "text": "The soft border of drop.gallery is laid over the lines, too: the gallery's edge at (1068,1070), the bay's front at (1105,1069), the south wall at (1031,1081) and both shore lines of the channel turn pale grey-brown there. L-06 lets the light round a symbol take away fills, but no line. Right: the border lightens floor and water only, and the wall lines keep their ink. Also in: I-8.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F010",
+   "role": "compose",
+   "cell": "I-8/a2",
+   "box": [
+    1098,
+    989,
+    1106,
+    995
+   ],
+   "ids": [
+    "floor-2",
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "A lighter wedge at the east end of the bridge",
+   "text": "The bridge's floor changes tone along a slanted line from (1101,989) to (1099,994): east of it the floor is clearly lighter, up to the end at x 1106. The slant is the edge of floor-1 and of the water under the bridge, not a step: the garden height map falls evenly there. Right: the bridge has one tone up to its end, or changes straight across its length, and what lies below does not show through.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F011",
+   "role": "compose",
+   "cell": "I-8/a2",
+   "box": [
+    1096,
+    985,
+    1109,
+    999
+   ],
+   "ids": [
+    "wall-t34ce4",
+    "wall-t6ae6a"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "The bridge's two edges are cut off square in the garden",
+   "text": "wall-t34ce4 and wall-t6ae6a end in the open garden at about x 1107, at full width and square. No line is within 6 px of the ends, and it is no door. W-10 has such an end taper to a point. In map.svg both are plain 27 px strokes with butt ends, so the taper was not applied; that they are shorter than its 28 px may be why. Right: both east ends run out to a point, with the way off the bridge open as it is.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }

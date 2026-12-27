@@ -1,0 +1,454 @@
+{
+ "format": "remapster-findings/2",
+ "map": "164/3",
+ "next_id": 9,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T13:11Z",
+   "reviewed": {
+    "decor.svg": "dfb18712b38044727877d8c5768a57f60138167e",
+    "drawing.svg": "82c44de5c9e523bcbc4b46ee0a7b8cdf018ff741",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "066cca8a4d33d11e4949432592644818dd7f10b2"
+   },
+   "coverage": {
+    "E-7": "the way past door _4kv is open and fades, but its sides are dashed, unlike the one in F-7: finding",
+    "F-7": "only the faded way past door _4k9, solid sides; open at the door",
+    "E-8": "corner, both stair flights and walls match the data; the turn north to _4kv is right though the game map closes it",
+    "F-8": "corridor with its bend and the branch north match data and game map; walls join, planks rightly without a line",
+    "G-7": "only the north end of the dead-end cave arm, closed and round as in the data",
+    "H-7": "cave outline, platform with the dashed wall under it, and the short tunnel are right; ledge-8 and ledge-9 end at the stage's ramp, so their free ends are meant; the drops have no visible shadow: finding. Drops listed at (1003, 880) are shelves",
+    "G-8": "stairs, door _mk2 and cave match the data; the pillar at (948, 990), listed under drops, is under 9 square yalm and rightly left out",
+    "H-8": "cave and stairs right; wall-5 is a real thin spur of rock that ends in the open; ledge-10 stops short of the walls for a good reason, but the crates touch it: finding",
+    "I-7": "hall, door _4kr, furnace, corridor and both flights match the data; the four small pillars are rightly left out",
+    "I-8": "junction and four cells match the data and the game map; all four cell doors open",
+    "J-8": "bend, door _mk5 and the T-shaped hall match the data; the east arm is right as long as the data has it"
+   },
+   "summary": "The map is sound: every corridor, hall, cell and cave has the shape of the data and is easy to match with the game map, all 11 doors are open and both ways to 164/2 are open. What is left is small: one of these two ways is dashed though both are the same kind of corridor, the drops in the cave have no visible shadow, and the crates on the south stage run into its ledge."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T13:41Z",
+   "reviewed": {
+    "decor.svg": "bea926e604cf9d87b132e1d547f58f27a83f3e91",
+    "drawing.svg": "4b266c481f922698c9d268c309af92dc7bd322da",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "2f7b407225785810239bee521ef4f5cc99d098c7"
+   },
+   "coverage": {
+    "E-7": "the way past door _4kv now has solid sides that fade, like the one in F-7",
+    "F-7": "gate _4k9 is open at the full width of the corridor, its walls run on without a step",
+    "E-8": "corner and both stair flights unchanged and right; the way north is solid now",
+    "F-8": "branch to the gate without jambs, walls join; the rest is unchanged and right",
+    "G-7": "north end of the dead-end arm, unchanged and right",
+    "G-8": "stairs, door _mk2 and cave unchanged and right",
+    "H-7": "planks laid, rock and tunnel behind them natural, ladder at the notch where 3D has it; still no shadow at the drops (F002)",
+    "H-8": "a strip of floor now parts the crates from ledge-10; cave and stairs unchanged",
+    "I-7": "four pillars round the furnace, where the texture has them, clear of it and of the walls; corridor and stairs unchanged",
+    "I-8": "junction and four cells unchanged and right, all doors open",
+    "J-8": "bend, door _mk5 and the T-shaped hall unchanged and right"
+   },
+   "summary": "The map is sound and all seven low findings are put right: both ways to 164/2 look alike, the gate has its width, the hall its pillars, the platform its ladder. Only the missing shadow at the cave's drops is left, which is for compose."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "E-7/d4",
+   "box": [
+    660,
+    924,
+    684,
+    962
+   ],
+   "ids": [
+    "floor-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The way past door _4kv is dashed, the one past _4k9 solid",
+   "text": "floor-2 (past door _4kv) has dashed sides, floor-3 (past door _4k9, at (800, 944)) solid ones. In 3D with the whole zone shown, both are the same thing: a built corridor of 164/2 under its own ceiling at the same height, with no rock, building or gate over it. Dashes say that something else covers the way (E-02, L-05), so a player reads a difference that is not there. Right: floor-2 looks like floor-3, solid sides that fade out; data-covered=\"no\" on floor-2 does it.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "floor-2 now has data-covered=\"no\", so its sides are solid and fade out like those of floor-3.",
+     "changed": [
+      "floor-2"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-2 has solid sides that fade out, the same as floor-3"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "H-7/c2",
+   "box": [
+    994,
+    864,
+    1060,
+    900
+   ],
+   "ids": [
+    "drops",
+    "wall-tcd7aa",
+    "ledge-8",
+    "ledge-9",
+    "ledge-10"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "No visible shadow at the foot of the cave's drops",
+   "text": "H-06 asks for a soft shadow on the lower ground along every drop, about 70 % at a storey. The platform's edge wall-tcd7aa stands 3 to 4 yalm over the cave floor, yet the floor right beside it has exactly the tone of the middle of the cave. In map.svg the mask rm-drops is almost empty: its highest value is 2 of 255, and only near (997 to 1019, 892 to 917). So ledge-8, ledge-9 (1.1 yalm) and ledge-10 (1.4 yalm) have none to be seen either. Right: a soft shadow on the cave floor along the platform's south-west and south-east sides, and a weaker one along the three ledges. Also in: H-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "still so: the mask rm-drops in the new map.svg has 2 of 255 as its highest value, and the floor beside the platform and the ledges shows no shadow"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "decorator",
+   "cell": "H-8/a4",
+   "box": [
+    974,
+    1064,
+    992,
+    1084
+   ],
+   "ids": [
+    "south-crates"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The crates on the south stage run into its ledge",
+   "text": "The north-east side of south-crates lies 3 to 4 px from the middle of ledge-10, so that with both line widths they touch at the south-east end and read as one blot at normal size. The ledge is in its right place. Right: a clear strip of floor between the two, for instance by moving only the north-east side of south-crates about 2 px to the south-west; the crates stay on the stage.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The crates' north-east side is moved south-west and set parallel to ledge-10, about 5 px from its middle line, which leaves some 2 px of clear floor. The south-west side moved by at most 1 px. The crates stay on the stage.",
+     "changed": [
+      "south-crates"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "about 2 px of clear floor lie between the crates and ledge-10, and the two sides run parallel"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Same change as for F001: floor-2 has solid sides now, as on 164/2.",
+     "changed": [
+      "floor-2"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-2 has solid sides now, as the finding asks"
+    }
+   ],
+   "role": "cartographer",
+   "cell": "E-7",
+   "box": [
+    662,
+    926,
+    682,
+    962
+   ],
+   "ids": [
+    "floor-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The west passage to 164/2 has dashed sides here and solid ones there",
+   "text": "floor-2 has dashed sides; 164/2 draws the same corridor (its floor-11, at 864, 1216) with solid ones, and floor-3 on this map, the next passage to 164/2, is solid too. Right: data-covered=\"no\" on floor-2.",
+   "status": "fixed"
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F004",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The two jambs at gate _4k9 are gone. The opening is now as wide as the corridor, 12 px between the lines and about 9 px clear. The 3D view shows the gate filling nearly the whole width.",
+     "changed": [
+      "wall-te88dc",
+      "wall-t3484d"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the jambs are gone and the opening is as wide as the corridor, about 9 px clear; in 3D the gate leaves only narrow posts at its sides"
+    }
+   ],
+   "role": "cartographer",
+   "cell": "F-7",
+   "box": [
+    790,
+    952,
+    810,
+    964
+   ],
+   "ids": [
+    "wall-te88dc",
+    "wall-t3484d"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "title": "The gate to 164/2 is about half its width",
+   "text": "This is the gate _4k9 of 164/2, 6.0 yalms wide, about 10 px. The two jambs here leave about 5 px open between their lines, as for a 3.5 yalm door, while 164/2 draws the same gate at its full width and the texture here shows floor about 10 px wide (x 795 to 805). Right: take the jambs back so that the opening is as wide as the gate.",
+   "status": "fixed"
+  },
+  {
+   "id": "F006",
+   "zone_finding": "F006",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Four 4 px squares in rm-f-ink_deco, centred on (1176, 850), (1192, 850), (1176, 866) and (1192, 866), as the texture shows them.",
+     "changed": [
+      "pillar-1",
+      "pillar-2",
+      "pillar-3",
+      "pillar-4"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "four 4 px squares stand where the texture shows the pillars"
+    }
+   ],
+   "role": "decorator",
+   "cell": "I-7",
+   "box": [
+    1158,
+    832,
+    1210,
+    884
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The square hall has its furnace but not its four pillars",
+   "text": "The same hall as on 164/2, where four pillars are drawn. The texture and height map show them here too, at about (1176, 850), (1192, 850), (1176, 866), (1192, 866), round the furnace in the middle. Right: the same 4 px squares as on 164/2, class rm-f-ink_deco.",
+   "status": "fixed"
+  },
+  {
+   "id": "F007",
+   "zone_finding": "F007",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "partly",
+     "text": "A ladder is drawn at the platform's south-east side, beside the notch. In the texture and in 3D it stands at about (1047, 880), not (1050, 878). Its style and size are my own choice: the drawing of 164/2 is not in my folder, so I could not compare the two. Please check it against ladder-platform there; if it differs, send me its path data and class.",
+     "changed": [
+      "ladder-platform"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "a ladder leads down from the platform beside the notch, where 3D and the texture have it, and it is easy to read. Whether style and size match ladder-platform on 164/2 cannot be seen from this folder; that is for the zone review"
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-7",
+   "box": [
+    1034,
+    864,
+    1062,
+    886
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The platform has no ladder, as the one on 164/2 has",
+   "text": "164/2 draws the ladder up to its platform (ladder-platform). The platform here is the same wooden one, and mg view from (1035, 885), yaw 45, shows its ladder at the notch, about (1050, 878). Without it the platform reads as a place with no way up. Right: a ladder in the same style and size as on 164/2.",
+   "status": "fixed"
+  },
+  {
+   "id": "F008",
+   "zone_finding": "F009",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "floor-6 is now the planks alone, laid. The ground behind them and the tunnel are a new piece, floor-24, natural floor on the same level.",
+     "changed": [
+      "floor-6",
+      "floor-24"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-6 is the planks alone, and floor-24 behind them and in the tunnel is natural floor, as in the texture"
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-7",
+   "box": [
+    1046,
+    850,
+    1070,
+    882
+   ],
+   "ids": [
+    "floor-6"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The rock behind the platform is laid floor here and natural on 164/4",
+   "text": "floor-6 gives the platform and the tunnel behind it one laid floor. In the texture only the planks are laid; the ground behind them and the tunnel are rock. 164/4 splits the same place that way (its floor-9 is the planks alone). Right: laid floor on the planks, natural floor behind them and in the tunnel.",
+   "status": "fixed"
+  }
+ ]
+}

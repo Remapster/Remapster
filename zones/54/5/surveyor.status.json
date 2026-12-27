@@ -1,0 +1,182 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (caves 0.981, cells 1.000; all floor 0.982); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "965f03249e7a7a3d49728e17f547f2a446fe4836",
+    "frame.json": "390175d12819b218768c1aff91c56435f201bb2b",
+    "walkable.geojson": "0dad9a15c53051b57b79208c7ff02d95f649088d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "platforms",
+   "text": "Five wooden platforms stand in the three chambers, decks at 19.3 yalm over ground at about 15.3, each with a ramp up at its west or east end. The game map does not draw them. The data has reached floor on the decks of the north-west platform of each southern chamber (211-218, 274-278 and 246-253, 274-278) only. On the other three decks (246-253 at y 258-262, 266-270 and 282-286) the data has no reached floor, though their ramps count as reached and the decks look the same in 3D. The caves trim keeps all five.",
+   "applies_to": {
+    "box": [
+     211,
+     257,
+     254,
+     287
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cells",
+   "text": "Room 582 is two rows of three barred cells, floor at 16.2 yalm, under the front of two platforms. They show in the cells trim only; the caves trim shows the deck over them. The doors _1iv, _1iw, _1ix (west) and _1iy, _1iz, _ji0 (east) are on their south side at y 277.5. In 3D a solid plank wall parts neighbouring cells; the wall lines do not show these partitions, nor the cells' outline.",
+   "applies_to": {
+    "box": [
+     211,
+     275,
+     253,
+     278
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "storerooms",
+   "text": "Under the other three platforms the cells trim shows plank floor at 16.2 yalm with crates and barrels. It is unreached in the data, and the brief lists no door for it.",
+   "applies_to": {
+    "box": [
+     246,
+     257,
+     253,
+     287
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "under-ramps",
+   "text": "The ground at 15.3 yalm under the ramps and decks stays hidden in the caves trim: it is the largest part of the 1.9% the cover reports hidden.",
+   "applies_to": {
+    "box": [
+     211,
+     257,
+     254,
+     287
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "door-frames",
+   "text": "The dark bars across the way at x 224 and x 240 (y 278-282), and at x 289.6 (y 231-233), are the tops of door frames (_1il, _1im, _1ib), not walls. The way is open there.",
+   "applies_to": {
+    "box": [
+     223,
+     278,
+     241,
+     282
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "open-ends",
+   "text": "The wall lines close the floor at passages to 54/10, where the data is cut: at about (224, 248), (256, 216), (288, 232) and (296, 256). These must be open; see the passages in the brief. The west end at (220, 264) and the south end at (232, 292) are real dead ends: rock with crates.",
+   "applies_to": {
+    "box": [
+     219,
+     211,
+     303,
+     293
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-pillars",
+   "text": "Two small rock pillars, at about (234.4, 249) and (231.3, 250.5), show as holes in the floor of the caves trim but get no wall line there. Two tracing settings did not bring them. The game map draws none of the pillars.",
+   "applies_to": {
+    "box": [
+     226,
+     243,
+     237,
+     253
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-ledge",
+   "text": "In the east chamber the way falls from about 16 yalm at the west door to about 8 at the south. A rock rises to about 19 at (293.5, 231); a drop runs south from it along x 294-295 to y 238. The way down goes round the north and east.",
+   "applies_to": {
+    "box": [
+     288,
+     225,
+     303,
+     239
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "965f03249e7a7a3d49728e17f547f2a446fe4836",
+    "frame.json": "390175d12819b218768c1aff91c56435f201bb2b",
+    "walkable.geojson": "0dad9a15c53051b57b79208c7ff02d95f649088d"
+   },
+   "outputs": {
+    "trim.json": "af1ccb585f39b52cc7e4461fc8c40f36ecd09092"
+   }
+  }
+ ]
+}

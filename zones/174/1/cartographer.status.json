@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "5daeb436b3e2c9ec9b0dfdbceda4561f6d2f7d1e",
+    "features.geojson": "d9c0cf91d119abb179f32a7c7a99a1af5100dd68",
+    "frame.json": "eb138f63571a08d00ea54940f7c296e45d13de74",
+    "trim.json": "4e7c120ca338f6098673517d0ab4649745840693",
+    "walkable.geojson": "7ffb6cc080f33291af04cb3daf1794157bfc4c2a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "terrace-ledge",
+   "text": "The arc is the edge of the upper terrace (about 20 to 23 yalm), 10 yalm or more over the lower way (about 9 to 11 yalm). The dashed line south of it is the foot of the rock, where the lower way ends under the terrace's lip. The low fence of posts and rope along the edge is not drawn.",
+   "applies_to": {
+    "box": [
+     988,
+     952,
+     1060,
+     1002
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "loop-and-north-east",
+   "text": "The game map leaves out the way that climbs from the lower way round to the terrace, and the way north-east to map 174/2. Both are walkable floor, so both are drawn. The rock inside the loop is a closed line without a hole mark on purpose: it is rock, no drop.",
+   "applies_to": {
+    "box": [
+     1055,
+     768,
+     1300,
+     1112
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "boulders",
+   "text": "Three large boulders, up to about 4 yalm high, with smaller ones between them, lie across the north hall. The floor runs on under them and no wall is drawn: they touch each other from side to side, but by the height map the lowest crossing, near u 1016, climbs less than 2 yalm without a step over 1 yalm. The game map draws none. They could be shown as rocks, with the hall left open.",
+   "applies_to": {
+    "box": [
+     984,
+     800,
+     1064,
+     862
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-end",
+   "text": "The zone line is at (1024, 1170), but the tunnel's floor bends east and runs on to a cut in the data at u 1088. It is drawn to there with its walls, then 34 px more that fade out. The game map stops at about v 1324 and points its arrow south below that. In the preview the exit's arrow starts at the zone line and crosses the west wall: it needs another place.",
+   "applies_to": {
+    "box": [
+     990,
+     1160,
+     1124,
+     1364
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "5daeb436b3e2c9ec9b0dfdbceda4561f6d2f7d1e",
+    "features.geojson": "d9c0cf91d119abb179f32a7c7a99a1af5100dd68",
+    "frame.json": "eb138f63571a08d00ea54940f7c296e45d13de74",
+    "trim.json": "4e7c120ca338f6098673517d0ab4649745840693",
+    "walkable.geojson": "7ffb6cc080f33291af04cb3daf1794157bfc4c2a"
+   },
+   "outputs": {
+    "drawing.svg": "2597fc44e8b05acf7f45bf951800549d218d75dc"
+   }
+  }
+ ]
+}

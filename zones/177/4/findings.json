@@ -1,0 +1,119 @@
+{
+ "format": "remapster-findings/2",
+ "map": "177/4",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T12:11Z",
+   "reviewed": {
+    "decor.svg": "5b919e78fa5960f2189322f74aa27054d4d087d3",
+    "drawing.svg": "91b7d066b9c7ceabaa48b2d669697f27bfa6868b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "31b63bab5111870f8e9dc4a1f5cccc4fc92f7458"
+   },
+   "coverage": {
+    "F-7": "west lobe of the main hall, follows the wall behind the pillars and the game map; clean",
+    "G-7": "north lobe and hall floor; outline as on the game map, six pillars left out with a reason; clean",
+    "F-8": "south-west lobe of the hall; clean",
+    "G-8": "south lobe and the corridor going south, open and joined; two pillar outlines are traced only, not drawn; clean",
+    "H-7": "hall's north-east mouth into the corridor is open, walls join; clean",
+    "I-7": "corridor bend, both walls follow the floor and the game map; clean",
+    "H-8": "east lobe of the hall; clean",
+    "I-8": "oval room drawn as floor, tubes left out, east way open; in 3D the north and south doorways are as narrow as drawn. Drops listed here are model edges below the floor; clean",
+    "F-9": "west chamber; door gap 18 px for _mxd (5.8 yalm). The two gaps lint names are the jambs of this door, joined to the corners and meant; clean",
+    "G-9": "corridor junction open, cells at 864 and 928 with 12 px doors as in the data; clean",
+    "H-9": "south corridor straight, cells at 992 and 1056 with 12 px doors as in the data; clean",
+    "I-9": "corridor bend and the south doorway join; the passage to 177/1 is open and fades out before the corridor; clean",
+    "J-8": "upper half of the ramp; steps from wall to wall seen in 3D, thin and faint, fanned at the bend. The drops listed are edges of the bulging walls and small ledges, no ledge lines needed; clean",
+    "J-9": "lower half of the ramp, open to the passage, walls follow the floor; drops listed are the same wall bulges; clean"
+   },
+   "summary": "The small palace map is clear and true: hall, corridors, oval room, west chamber, four cells and the stepped ramp match the game map and the data, all five doors are open, and the way to 177/1 runs on and fades. No findings."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T12:46Z",
+   "reviewed": {
+    "decor.svg": "5b919e78fa5960f2189322f74aa27054d4d087d3",
+    "drawing.svg": "4f25452ab872e184dcf675fb69463a8ada009246",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "e7fc62a8fbbebdfbc9bb27893dec5f24603e17a4"
+   },
+   "coverage": {
+    "F-8": "south-west lobe of the hall, unchanged; clean",
+    "G-8": "south lobe and corridor, unchanged and open; clean",
+    "F-9": "west chamber, unchanged; the two gaps lint names are the jambs of door _mxd and meant; clean",
+    "G-9": "cells at 864 and 928 are crosses that follow the texture and height map, doors 12 px, walls join; clean",
+    "H-8": "east lobe of the hall, unchanged; clean",
+    "I-8": "oval room and its doorways, unchanged; the drops listed are model edges below the floor; clean",
+    "H-9": "cells at 992 and 1056 are crosses like the other two, doors 12 px, walls join the corridor; clean",
+    "I-9": "corridor bend and the open, fading passage to 177/1, unchanged; clean"
+   },
+   "summary": "The four cells are now crosses after the data, with their doors open as before; nothing else changed. The map is clear and true, with no open findings."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F008",
+   "loop": 2,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      2,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The four cells are now crosses with four short, blunt arms and straight edges, after the traced walls, and the floor follows them. The openings to the corridor are as before, 12 px wide at the doors.",
+     "changed": [
+      "wall-14",
+      "wall-15",
+      "wall-16",
+      "wall-17",
+      "floor-1"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All four cells (wall-14 to wall-17) are straight-edged crosses with four short arms that follow the floor in the texture and height map; floor-1 follows them and the openings are still 12 px wide."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-9",
+   "box": [
+    843,
+    1165,
+    1077,
+    1211
+   ],
+   "ids": [
+    "wall-14",
+    "wall-15",
+    "wall-16",
+    "wall-17",
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The small rooms of 177/4 are rounds, on 177/2, 177/5, 177/6 and 177/9 they are crosses",
+   "text": "The small rooms at (864, 1190), (928, 1190), (992, 1190) and (1056, 1190) are drawn as rounds. In the data all small rooms of the zone have one shape, a cross with four short, blunt arms, and 177/2, 177/5, 177/6 and 177/9 draw that. The corners between the arms are about 8 px (2.5 yalms) deep and wide, so W-07 does not drop them. Z-01 wants one style for one kind of thing. Right: the straight-edged cross as at (1190, 992) on 177/2, after the traced walls, with the openings to the corridor as they are.",
+   "status": "fixed"
+  }
+ ]
+}

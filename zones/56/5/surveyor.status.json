@@ -1,0 +1,155 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (arena 0.982, under-decks 0.999; all floor 0.983); marked not floor, in none of these shares: 55.1 m.u.² of reached floor: arena.ops[4] 2.3 (the top beams of the gate frames, 5 yalm over the tunnel floor); arena.ops[5] 25.5 (ground of the arena buried inside the solid rock heap at its south wall (0:1112), whose top is at 11 to 15 yalm); arena.ops[6] 11.8 (ground buried inside the tall solid boulder 0:1111); arena.ops[7] 18.7 (the foot of the rock heap, sunk under the ground of the arena); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "331c33ec7c787f08c5659032aa6fe3a6cbfebe12",
+    "frame.json": "5a9ef5bb5d9781f7c7a45be6d0b2f16bc57cc83b",
+    "walkable.geojson": "c1b20bc9f03ee8d7782ba4fdae1b1db8f126d6ec"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "arena-ledges",
+   "text": "The arena has two high banks at about 15 yalm: one in the west (map units 242-253, 241-254), one in the east (260-270, 257-271). Each runs out to one end of the rope bridge. The ground beside them is at 4 to 8 yalm. The game map draws their edges as strong lines, but the traced wall lines give only short strokes there, because the data counts the steep slope as floor. Draw these ledges by the height picture and the game map.",
+   "applies_to": {
+    "box": [
+     242,
+     240,
+     270,
+     272
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rope-bridge",
+   "text": "A rope bridge at about 13 yalm runs north to south between the two banks. Low ground at 1.5 to 4 yalm passes under it, so west and east of the arena are joined below. The game map draws only two long lines there. The trim keeps the bridge.",
+   "applies_to": {
+    "box": [
+     254,
+     246,
+     258,
+     266
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "arena-pits",
+   "text": "The two large pits (north and south) and the two small ones beside the bridge have water at -1 to 0 yalm, in the data and in the 3D view, dark and with broken timber in it. The game map draws the pits as closed shapes without water colour. The square edges of the water in the pictures are the data's tiles, not a shore: take the rim of the pit.",
+   "applies_to": {
+    "box": [
+     250,
+     234,
+     262,
+     277
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cave-ledges",
+   "text": "In each of the four round caves between tunnel and arena a rock ledge parts a high half (about 15 yalm) from a low half (about 9 to 12) that leads to the arena. Boxes in map units: [240, 210, 254, 224], [272, 226, 286, 240], [226, 272, 240, 286], [258, 288, 272, 302]. The game map does not draw it. The square strokes in the traced lines there belong to this ledge, whose real shape is uneven. It looks like a one-way drop towards the arena; I could not prove that nobody can climb it.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "storage-decks",
+   "text": "Seven timber storage decks with goods stand in the four corner caves (two each in the north-west, south-west and south-east, one in the north-east): floor at 19.2 yalm, reached by a flight of steps from the cave floor at 15.3. Barred stores lie under them at 16.3; the trim under-decks shows those. Take only the seven deck boxes from under-decks: its fixed cut at 17.7 yalm also opens small holes in the round caves and darkens the tunnels to the arena, which are right in the trim arena. The game map draws no decks.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-doors",
+   "text": "The passages to 56/2 (px 928,826), 56/3 (1212,863), 56/6 (827,1121) and 56/7 (1155,1120) looked shut by rock in the 3D view of the whole zone. The data has doors at three of them (_1kd, _1ki, _1kj), and the brief names _1ke at the fourth. The game map draws no opening at any of them. The flared ends of the floor there are the data's edge.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-gates",
+   "text": "The trim arena removes the four timber gate frames in the tunnels before the corner caves (map units 216,224; 296,224; 216,288; 288,296), as they stand over the way. The doors in the one looked at stand open. The game map draws none of them, and I found no other shape of the game map that the trims remove.",
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "solid-rocks",
+   "text": "Two things in the arena are solid rock: a tall boulder at (250, 259) and a heap at the south wall at (256, 280), up to 15 yalm. The ground the data has inside them is marked as not floor; the marking boxes are square, so a narrow strip of open ground round each rock is marked too. The walkable ground runs up to the rock, so do not take the square for its outline.",
+   "applies_to": {
+    "box": [
+     248,
+     257,
+     260,
+     285
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "331c33ec7c787f08c5659032aa6fe3a6cbfebe12",
+    "frame.json": "5a9ef5bb5d9781f7c7a45be6d0b2f16bc57cc83b",
+    "walkable.geojson": "c1b20bc9f03ee8d7782ba4fdae1b1db8f126d6ec"
+   },
+   "outputs": {
+    "trim.json": "149a5251fa18aea225e7b47a85d237906b6e654b"
+   }
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "b685b5190d7cc450cbf786331c654bd3407f2272",
+    "edges.geojson": "19203bed2882420d6f9400f197897bdf5c7805b0",
+    "features.geojson": "aeabd18b8742be2bec8eef5f5009f49d6efbe604",
+    "frame.json": "a0785760d77b0f05adf1e4b781723bfe59c9ea21",
+    "trim.json": "1f79fb56faea9b0838e38b4853e3d988feb03f4e",
+    "walkable.geojson": "c24be0cb117076b129e021388c39eb9aef42bb99"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "castle-wall-closed",
+   "text": "Meant difference from the original: the castle wall east of the halls now runs on without gaps from its slanted ends to the middle way by door _3u3. In the original it is open where the two side ways pass; here both are closed at x 1152 (east-alcoves-closed), and the 3D view of the whole zone shows solid wall there. The game map draws the wall line across as well. The brief's table does not list this change.",
+   "applies_to": {
+    "box": [
+     1150,
+     940,
+     1190,
+     1044
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "table-rows-no-decor",
+   "text": "Rows 1 to 3 of the brief's table (crates and a jar in the two side rooms, a slim pillar in the middle room) change nothing in the decor: all are too small to draw, as the cartographer's handoff says. The game map prints no names, so the exit to Castle Zvahl Keep [S] is the only label.",
+   "applies_to": {
+    "box": [
+     966,
+     886,
+     1069,
+     1098
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "b685b5190d7cc450cbf786331c654bd3407f2272",
+    "edges.geojson": "19203bed2882420d6f9400f197897bdf5c7805b0",
+    "features.geojson": "aeabd18b8742be2bec8eef5f5009f49d6efbe604",
+    "frame.json": "a0785760d77b0f05adf1e4b781723bfe59c9ea21",
+    "trim.json": "1f79fb56faea9b0838e38b4853e3d988feb03f4e",
+    "walkable.geojson": "c24be0cb117076b129e021388c39eb9aef42bb99"
+   },
+   "outputs": {
+    "decor.svg": "7e11ef29fee4d9f7a61bdac92f0e43f9200fa614",
+    "labels.json": "d6e01bf7d2e2e8d2b88dbac1200b5ee34e3d762e"
+   }
+  }
+ ]
+}

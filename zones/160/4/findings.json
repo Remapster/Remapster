@@ -1,0 +1,227 @@
+{
+ "format": "remapster-findings/2",
+ "map": "160/4",
+ "next_id": 5,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T12:57Z",
+   "reviewed": {
+    "decor.svg": "04d0cb0810a9588d3e2a83f8c255e02f9bff94a0",
+    "drawing.svg": "469f6f178f8a5312c43d7a523de4f5a2c4110a86",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "04a58002dc0b2e6dc0755e4b054864dfa6e2d30e"
+   },
+   "coverage": {
+    "F-6": "gate gap _4g2 open and at its true width, west alcove wall follows the floor; the way north fades out as it should. _4g7 is a lantern, no door to open",
+    "G-6": "east side of the gate and alcove follow the floor, open to the north. _4g8 is a lantern, no door to open",
+    "F-7": "west wall follows the floor; ledge-1 stands on its 1.1 to 1.5 yalm drop and its free top end is where the drop fades out",
+    "G-7": "ledge-2 and ledge-3 stand on drops of 1.2 to 1.5 yalms, the gap at x 860 to 876 is a slope as said; the step near (864,866) is 0.8 to 1.2 yalm, too low to ask a line for",
+    "F-8": "wall follows the floor round the south-west corner; the dark patch is gravel in the 3D view and plain on the game map, so no water is right",
+    "G-8": "ledge-4 (1.3 yalms) and ledge-t8c133 (west and north side of a mound, a slope on its east side) stand on real drops; the south wall follows the rock",
+    "H-7": "tunnel walls follow the floor; a ramp with single low sills, so plain floor is right",
+    "H-8": "walls follow the floor; the height tone changes in one hard, angular step across the ramp at d1 to d2",
+    "I-8": "tunnel walls and the open way north to the next map follow the data",
+    "J-8": "east wall of the way north follows the floor and fades out past the passage; the faint line at y 1024 is the seam of the passage",
+    "H-9": "only the outer edge of the crossing's west wall, follows the floor",
+    "I-9": "crossing walls follow the floor, all four ways open; pillars-5 and pillars-6 stand on the solid pillars and leave the ways free",
+    "H-10": "west wall of the south way follows the floor and fades out past the passage",
+    "I-10": "east wall of the south way follows the floor; the faint line at y 1280 is the seam of the passage",
+    "J-9": "north wall of the east way follows the floor and stays open; the gate just past the passage is real in the 3D view. A corner of floor-5 shows outside the wall at c4",
+    "J-10": "south wall of the east way follows the floor and stays open; a corner of floor-5 shows outside the wall at c1"
+   },
+   "summary": "The map is right and easy to read: every way is open, the walls follow the floor, and the ledges stand on real drops. Only three small blemishes in what compose adds are left. Nothing for the three roles."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T13:17Z",
+   "reviewed": {
+    "decor.svg": "f420e9c0809d5de8d38ba4e5e732e4395b407917",
+    "drawing.svg": "469f6f178f8a5312c43d7a523de4f5a2c4110a86",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "57a46baf51bdc160d58abdc5e632d71c8e94c8cd"
+   },
+   "coverage": {
+    "F-6": "lantern-1 stands at its place (823,810), clear of the wall, and leaves the way to the gate open; the rest is as before",
+    "G-6": "lantern-2 stands at its place (842,810), a pair with lantern-1; gate and walls as before",
+    "F-7": "unchanged and clean; the lanterns are smaller than the pillars, so the two do not mix up",
+    "G-7": "unchanged and clean: pillars and ledges as before",
+    "H-7": "unchanged and clean",
+    "H-8": "unchanged: the hard tone edge of F003 is still there",
+    "I-8": "walls clean; the seam of F002 at y 1024 is still there",
+    "J-8": "wall clean and the way north open; the seam of F002 at y 1024 is still there",
+    "J-9": "wall clean and the way east open; the floor corner of F001 and the seam of F002 are still there",
+    "J-10": "wall clean and the way east open; the floor corner of F001 and the seam of F002 are still there"
+   },
+   "summary": "The map is right and easy to read, and the two lanterns at the north gate are now drawn as on 160/2. Only the three small blemishes in what compose adds are left."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "J-9/c4",
+   "box": [
+    1286,
+    1194,
+    1293,
+    1236
+   ],
+   "ids": [
+    "floor-5"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Corners of floor-5 show outside the wall at the east gate",
+   "text": "At (1289,1198) and (1289,1233) a small darker corner of the floor lies outside the wall line. compose rounds the wall at the gate, but the floor keeps its square corners. By W-01 the floor's edge runs exactly along the wall line, so the floor should end under the rounded wall. Also in: J-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "floor-5 still shows a small corner outside the rounded wall on both sides of the gate; compose has not changed it"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "J-8/a3",
+   "box": [
+    1196,
+    1020,
+    1236,
+    1028
+   ],
+   "ids": [
+    "floor-1",
+    "floor-3",
+    "floor-4",
+    "floor-5"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Faint seams across the floor at three passages",
+   "text": "A darker line about 1.5 px wide crosses the way where the floor past the passage begins: here at y 1024 (floor-3), at y 1280 (floor-4) and at x 1280 (floor-5). The floors meet exactly there in the drawing, so the line comes from the height tone lying twice over the join. By E-02 the floor goes on past a passage without a seam. Also in: I-8, H-10, I-10, J-9, J-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The faint darker line still crosses the floor at y 1024 and at x 1280; nothing changed at y 1280 either"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "compose",
+   "cell": "H-8/d1",
+   "box": [
+    1066,
+    968,
+    1080,
+    1002
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Hard, angular tone edge in the tunnel",
+   "text": "The ramp changes to the darker shade along a crooked edge with corners at (1069,972), (1069,988) and (1072,999). It runs lengthwise in the tunnel for about 27 px and looks like a cut-out patch, while the ground there falls evenly. The change of shade itself is right (H-02); its edge should run softly or simply across the way from wall to wall.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The same angular edge is still there from (1069,972) to (1072,999); compose has not changed it"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F008",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Both lanterns are drawn at (823, 810) and (842, 810), as circles of radius 3 in the paper colour with the decoration outline, as the finding gives them for 160/2.",
+     "changed": [
+      "lantern-1",
+      "lantern-2"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both lanterns are drawn as circles of radius 3 at (823,810) and (842,810), in the paper colour with the decoration outline; they touch no wall and the way between them is free"
+    }
+   ],
+   "role": "decorator",
+   "cell": "G-6",
+   "box": [
+    818,
+    805,
+    847,
+    815
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The two lanterns at the gate are not drawn, as they are on 160/2",
+   "text": "At the gate of 160/2 (E-5) the lanterns on their posts are drawn as small circles (lantern-1 to lantern-4). The same lanterns stand on both sides of this gate, at (823, 810) and (842, 810) (doors.md: _4g7, _4g8; the 3D view shows them), and are missing. One kind of thing has one style on all maps (Z-01). Draw both as on 160/2, circles of radius 3 with rm-f-paper rm-s-decoration.",
+   "status": "fixed"
+  }
+ ]
+}

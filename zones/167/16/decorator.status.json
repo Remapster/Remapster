@@ -1,0 +1,113 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "review",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "041f1241a102b0a4e2f394f7e1e8f32e5da1753e",
+    "edges.geojson": "a163772e5cd97c269c623c9582e4a938a8ff6ce0",
+    "features.geojson": "36db2ab3aa1abaa3d18b090106da33b247a3a8a8",
+    "frame.json": "831d3a57ed882079358e3ddaa4f040bdaca6850b",
+    "trim.json": "9b58b8e6c899e904e47f3be93abe33836ccd1083",
+    "walkable.geojson": "52a6381a695cd2eff816e02b05e00365a298bd31"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "ec2ac8b5bd060f741155e7098aeba961750ee193",
+    "edges.geojson": "a163772e5cd97c269c623c9582e4a938a8ff6ce0",
+    "features.geojson": "36db2ab3aa1abaa3d18b090106da33b247a3a8a8",
+    "frame.json": "831d3a57ed882079358e3ddaa4f040bdaca6850b",
+    "trim.json": "9b58b8e6c899e904e47f3be93abe33836ccd1083",
+    "walkable.geojson": "52a6381a695cd2eff816e02b05e00365a298bd31"
+   }
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-water",
+   "text": "No water is drawn, though the data flags water in the four chamber basins and the pits. Looked at in 3D from above in all four basins, and from inside the round basin, down to 0.2 yalm over its bottom: cobbled floor, no water surface; the dark band low on the basin walls is a darker course of stone. The game map shows no water either. They stay pits, as the cartographer drew them.",
+   "applies_to": {
+    "box": [
+     760,
+     848,
+     1384,
+     1320
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-arrow-east",
+   "text": "The arrow to West Ronfaure starts at the faded end of the way at x 676 and points east, and the name stands below it, both as on the game map. The zone line itself lies back on the stairs at (544, 1215), so the label's anchor was moved to (640, 1248).",
+   "applies_to": {
+    "box": [
+     536,
+     1200,
+     810,
+     1402
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-left-out",
+   "text": "Not drawn: the few steps at the heads of the sewer gutters away from the chamber mouths, such as at (736, 1145). They are only as wide as the gutter, which the floorplan leaves out (gutters-left-out). The steps in the chamber mouths go from side to side and are drawn, two lines each. The small landing at y 1214 on the entrance stairs is no deeper than the space between two lines and is not shown.",
+   "applies_to": {
+    "box": [
+     536,
+     900,
+     1320,
+     1400
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "041f1241a102b0a4e2f394f7e1e8f32e5da1753e",
+    "edges.geojson": "a163772e5cd97c269c623c9582e4a938a8ff6ce0",
+    "features.geojson": "36db2ab3aa1abaa3d18b090106da33b247a3a8a8",
+    "frame.json": "831d3a57ed882079358e3ddaa4f040bdaca6850b",
+    "trim.json": "9b58b8e6c899e904e47f3be93abe33836ccd1083",
+    "walkable.geojson": "52a6381a695cd2eff816e02b05e00365a298bd31"
+   },
+   "outputs": {
+    "decor.svg": "6994f60ecfeb7b194bf7b3c4292df5c016e98c9a",
+    "labels.json": "4301bd9ad88e0d88dc9cfb9235919c2fdb011d63"
+   }
+  }
+ ]
+}

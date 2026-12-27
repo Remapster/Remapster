@@ -1,0 +1,227 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "313b139647e7d4db9f3f40f4af8eeb04de7d8631",
+    "edges.geojson": "d207482f3f0f7aafb9861890995f3f00ced9d4d1",
+    "features.geojson": "4c269cb07a55fbb577278cefabfc4bd37c276e9d",
+    "frame.json": "ebe13872a45b9350883eade7599cc36f8d8cdbfe",
+    "trim.json": "dba447630d492fe16da0c7dc4b5643e94dcb34b6",
+    "walkable.geojson": "ad57e1c5b28ed1891e245d6f297e722a49a90ea6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "313b139647e7d4db9f3f40f4af8eeb04de7d8631",
+    "edges.geojson": "d207482f3f0f7aafb9861890995f3f00ced9d4d1",
+    "features.geojson": "4c269cb07a55fbb577278cefabfc4bd37c276e9d",
+    "frame.json": "ebe13872a45b9350883eade7599cc36f8d8cdbfe",
+    "trim.json": "dba447630d492fe16da0c7dc4b5643e94dcb34b6",
+    "walkable.geojson": "ad57e1c5b28ed1891e245d6f297e722a49a90ea6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "4b1cda32808f9b0fc17dd0945072f73cf7b3007b",
+    "drawing.svg": "313b139647e7d4db9f3f40f4af8eeb04de7d8631",
+    "edges.geojson": "d207482f3f0f7aafb9861890995f3f00ced9d4d1",
+    "features.geojson": "4c269cb07a55fbb577278cefabfc4bd37c276e9d",
+    "frame.json": "ebe13872a45b9350883eade7599cc36f8d8cdbfe",
+    "trim.json": "dba447630d492fe16da0c7dc4b5643e94dcb34b6",
+    "walkable.geojson": "ad57e1c5b28ed1891e245d6f297e722a49a90ea6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "4b1cda32808f9b0fc17dd0945072f73cf7b3007b",
+    "drawing.svg": "313b139647e7d4db9f3f40f4af8eeb04de7d8631",
+    "edges.geojson": "d207482f3f0f7aafb9861890995f3f00ced9d4d1",
+    "features.geojson": "4c269cb07a55fbb577278cefabfc4bd37c276e9d",
+    "frame.json": "ebe13872a45b9350883eade7599cc36f8d8cdbfe",
+    "trim.json": "dba447630d492fe16da0c7dc4b5643e94dcb34b6",
+    "walkable.geojson": "ad57e1c5b28ed1891e245d6f297e722a49a90ea6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "applies_to": {
+    "box": [
+     0,
+     430,
+     2048,
+     2048
+    ]
+   },
+   "id": "outer-coast",
+   "text": "The coast beyond the reef is drawn only near data and fades out on purpose where the data ends (remark assumed-coast, F004, F005): coast.north-west at (742, 560), coast.north-east at (1412, 598), coast.south at (938, 1556), coast.reef-west at (634, 1078), coast.headland at (400, 989) and coast.south-point at (426, 1386). The last piece of each is assumed. The headland and cove at about (326-467, 986-1304) follow the shore of map 54/3 (F002). Between them and the reef there is paper, as the 3D view of the zone shows neither shore nor water there, and tunnels of other maps run through it. Where the edge of water.sea has no line, its run is a choice, not a measured shore.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "applies_to": {
+    "box": [
+     704,
+     608,
+     1408,
+     1632
+    ]
+   },
+   "id": "sea-from-tint",
+   "text": "The brief says the game map shows no water, but it has a pale blue-grey tint on both sides of the path, and the data has sea there. So the sea is drawn.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "applies_to": {
+    "box": [
+     836,
+     668,
+     1260,
+     1380
+    ]
+   },
+   "id": "stacks-and-wrecks",
+   "text": "The two rock stacks at (893, 684) and (946, 899), the four groups of ship timber and the planks at (1024, 768) are in the data but not on the game map. They are added to help the player find the way. The timber is simplified, not traced.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "applies_to": {
+    "box": [
+     688,
+     1430,
+     920,
+     1550
+    ]
+   },
+   "id": "no-names",
+   "text": "The game map prints no name except the zone's title, so the only label is the exit to Talacca Cove. Its name stands left of the exit, because the coast leaves no room straight below it.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "313b139647e7d4db9f3f40f4af8eeb04de7d8631",
+    "edges.geojson": "d207482f3f0f7aafb9861890995f3f00ced9d4d1",
+    "features.geojson": "4c269cb07a55fbb577278cefabfc4bd37c276e9d",
+    "frame.json": "ebe13872a45b9350883eade7599cc36f8d8cdbfe",
+    "trim.json": "dba447630d492fe16da0c7dc4b5643e94dcb34b6",
+    "walkable.geojson": "ad57e1c5b28ed1891e245d6f297e722a49a90ea6"
+   },
+   "outputs": {
+    "decor.svg": "e9af8082c5b0e0a56b888c8ee7afecca3c86455e",
+    "labels.json": "906ef67efe185df713e40f9679f8b4cd891f9414"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "313b139647e7d4db9f3f40f4af8eeb04de7d8631",
+    "edges.geojson": "d207482f3f0f7aafb9861890995f3f00ced9d4d1",
+    "features.geojson": "4c269cb07a55fbb577278cefabfc4bd37c276e9d",
+    "frame.json": "ebe13872a45b9350883eade7599cc36f8d8cdbfe",
+    "trim.json": "dba447630d492fe16da0c7dc4b5643e94dcb34b6",
+    "walkable.geojson": "ad57e1c5b28ed1891e245d6f297e722a49a90ea6"
+   },
+   "outputs": {
+    "decor.svg": "899c655fc982c70b48a14c65fb4d033405619c11",
+    "labels.json": "906ef67efe185df713e40f9679f8b4cd891f9414"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "4b1cda32808f9b0fc17dd0945072f73cf7b3007b",
+    "drawing.svg": "313b139647e7d4db9f3f40f4af8eeb04de7d8631",
+    "edges.geojson": "d207482f3f0f7aafb9861890995f3f00ced9d4d1",
+    "features.geojson": "4c269cb07a55fbb577278cefabfc4bd37c276e9d",
+    "frame.json": "ebe13872a45b9350883eade7599cc36f8d8cdbfe",
+    "trim.json": "dba447630d492fe16da0c7dc4b5643e94dcb34b6",
+    "walkable.geojson": "ad57e1c5b28ed1891e245d6f297e722a49a90ea6"
+   },
+   "outputs": {
+    "decor.svg": "c4e0f17ec92fb6ca5afd6572840dcad29bd4936e",
+    "labels.json": "906ef67efe185df713e40f9679f8b4cd891f9414"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "4b1cda32808f9b0fc17dd0945072f73cf7b3007b",
+    "drawing.svg": "313b139647e7d4db9f3f40f4af8eeb04de7d8631",
+    "edges.geojson": "d207482f3f0f7aafb9861890995f3f00ced9d4d1",
+    "features.geojson": "4c269cb07a55fbb577278cefabfc4bd37c276e9d",
+    "frame.json": "ebe13872a45b9350883eade7599cc36f8d8cdbfe",
+    "trim.json": "dba447630d492fe16da0c7dc4b5643e94dcb34b6",
+    "walkable.geojson": "ad57e1c5b28ed1891e245d6f297e722a49a90ea6"
+   },
+   "outputs": {
+    "decor.svg": "f5aa297673c9127cb3f675d284693717510bb6ac",
+    "labels.json": "906ef67efe185df713e40f9679f8b4cd891f9414"
+   }
+  }
+ ]
+}

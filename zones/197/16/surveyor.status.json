@@ -1,0 +1,220 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (nest 0.992; all floor 0.982); marked not floor, in none of these shares: 461 m.u.² of reached floor: nest.ops[2] 173.8 (tops and shoulders of the boulders and columns, 2 to 7 yalms over the chamber floor with steep sides: nobody gets up there); nest.ops[3] 125 (west chamber: hollows and ledges high in the wall of this flat chamber, over 2.4 yalms above its floor: nobody gets up there); nest.ops[4] 37.4 (west chamber, north side (the hole at 144 to 153, 225 to 233 stays floor): hollows and ledges high in the wall of this flat chamber, over 2.4 yalms above its floor: nobody gets up there); nest.ops[5] 106 (northwest chamber: hollows and ledges high in the wall of this flat chamber, over 2.4 yalms above its floor: nobody gets up there); nest.ops[6] 54.1 (northeast chamber: hollows and ledges high in the wall of this flat chamber, over 2.4 yalms above its floor: nobody gets up there); nest.ops[7] 52.5 (south chamber: hollows and ledges high in the wall of this flat chamber, over 2.4 yalms above its floor: nobody gets up there); nest.ops[8] 4 (western round chamber: hollows high in the wall, near the ceiling, over 13 yalms above the chamber floor: nobody gets up there. The tunnel opening in the same wall lies lower and stays floor); nest.ops[9] 4 (northern round chamber: hollows high in the wall, near the ceiling, over 13 yalms above the chamber floor: nobody gets up there. The tunnel opening in the same wall lies lower and stays floor); nest.ops[10] 4 (southern round chamber: hollows high in the wall, near the ceiling, over 13 yalms above the chamber floor: nobody gets up there. The tunnel opening in the same wall lies lower and stays floor); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "88dfcc2963513382793800f05f0e365a2bbf20a8",
+    "frame.json": "a549fe8be704d13472f8ec5eaca5d936d28e62ae",
+    "walkable.geojson": "663a04ffc1b70264868845fa6ff3361838c33165"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "drop-north-chamber",
+   "text": "The tunnel from the east does not meet the floor of this round chamber. It climbs to an opening in the chamber wall about 7 to 9 yalms up; the chamber floor below is at about 0 to 2.5. So people drop from the tunnel into the chamber and cannot walk back up: a ledge at the lip, one way, from the tunnel (northeast) to the chamber (southwest). The wall preview draws no line at the lip. The lip lies over a little chamber floor.",
+   "applies_to": {
+    "box": [
+     257.5,
+     217,
+     264,
+     223
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "drop-west-chamber",
+   "text": "As drop-north-chamber: the tunnel from the northern round chamber ends in an opening high in the wall here, about 7 to 9 yalms up. One way, from the tunnel (northeast) into this chamber (southwest). The wall preview draws no line at the lip.",
+   "applies_to": {
+    "box": [
+     225.5,
+     233,
+     232,
+     239
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "drop-south-chamber",
+   "text": "As drop-north-chamber: the tunnel from the south ends in an opening high in the wall here, about 7 to 9 yalms up. One way, from the tunnel (southeast) into this chamber (northwest). The wall preview draws no line at the lip.",
+   "applies_to": {
+    "box": [
+     273.5,
+     257.5,
+     280,
+     264
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "boulders-removed",
+   "text": "Fifteen boulders and columns that stand free in the chambers are removed, as they hid floor and the game map draws none. People walk round them. Boxes in map units: columns 173.6,238.1 to 178.3,242.6; 159.4,251.3 to 166,257.8; 193.6,186.7 to 198.3,191.2; boulders 164.9,233.8 to 169.6,238.6; 167.1,256.7 to 171.9,261.4; 154.4,239.7 to 160.1,248.2; 253.7,225.3 to 257.7,229.4; 270,192.2 to 274.1,196.2; 266,186 to 271.5,192.8; 222.1,240.5 to 228.6,245.3; 223.1,303.9 to 228.9,309.6; 197.4,192.8 to 204.4,198.3; 267.1,251.2 to 272.9,256.9; 206.5,188.9 to 210.7,192.9; 218.3,235.4 to 222.5,239.4.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stray-loop",
+   "text": "The small line in the middle of the south chamber is no wall: it is a gap in the floor's data under a removed boulder.",
+   "applies_to": {
+    "box": [
+     222,
+     303,
+     228,
+     308
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "loose-crescent-north",
+   "text": "The crescent north of the northwest chamber, apart from its floor, is a hollow high in the wall, no floor. The chamber ends at the wall south of it.",
+   "applies_to": {
+    "box": [
+     195,
+     179.5,
+     206,
+     182.5
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "loose-crescent-west",
+   "text": "The crescent west of the west chamber, apart from its floor, is a hollow high in the wall, no floor. The chamber ends at the wall east of it.",
+   "applies_to": {
+    "box": [
+     147.5,
+     242,
+     151,
+     252
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-hole",
+   "text": "A hole in the wall of the west chamber, going up steeply to about 9 to 16 yalms and ending there. The game map draws it as a short stub, so it stays. Not known whether people can get up into it.",
+   "applies_to": {
+    "box": [
+     143.5,
+     225,
+     154,
+     235
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hollows",
+   "text": "The thin dark fingers round the small and round chambers are hollows in the wall, most of them too narrow or too high to walk into. The three or so wider arms of each round chamber are floor, dead ends, and the game map draws them.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passage-south",
+   "text": "The straight end of the way at about 264, 336 is where the data was cut, not a wall: the passage to 197/15, at about 16 yalms.",
+   "applies_to": {
+    "box": [
+     261,
+     334,
+     267,
+     338
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-east",
+   "text": "The straight end of the way at about 304, 200 is where this map's data stops. The game map does not draw the bend before it: it draws the way running straight east from the northeast chamber to Rolanberry Fields.",
+   "applies_to": {
+    "box": [
+     280,
+     180,
+     305,
+     204
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "88dfcc2963513382793800f05f0e365a2bbf20a8",
+    "frame.json": "a549fe8be704d13472f8ec5eaca5d936d28e62ae",
+    "walkable.geojson": "663a04ffc1b70264868845fa6ff3361838c33165"
+   },
+   "outputs": {
+    "trim.json": "7453172524948ed4d7f0fbaed47de3b34d07136c"
+   }
+  }
+ ]
+}

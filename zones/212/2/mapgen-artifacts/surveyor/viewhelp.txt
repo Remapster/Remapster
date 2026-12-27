@@ -1,0 +1,70 @@
+usage: python -m tools.mapgen view [-h] --at X,Y|CELL --yaw YAW
+                                   [--pitch PITCH] [--fov FOV] [--size WxH]
+                                   [--level Ln | --height YALMS]
+                                   [--of MAP|zone] [--out OUT]
+                                   [--client CLIENT] [--filter dark|detail]
+                                   [--local-contrast N] [--gamma N]
+                                   [--brightness N] [--contrast N]
+                                   [--saturation N]
+                                   zone [map]
+
+A perspective picture of the full textured geometry from a spot on a map.
+
+positional arguments:
+  zone                  zone id, such as 246, or the map key, such as 246/0
+  map                   the game's number of the map, 0 for most zones with
+                        one map (map1, map2, ...: Remapster's number); not
+                        with a map key
+
+options:
+  -h, --help            show this help message and exit
+  --at X,Y|CELL         the camera's position, in drawing pixels (0-2048), or
+                        a cell (H-8) or sub-cell (H-8/b3): its centre
+  --yaw YAW             degrees clockwise from the map's top (north)
+  --pitch PITCH         degrees, negative looks down (default 0, level)
+  --fov FOV             horizontal field of view in degrees (default 90)
+  --size WxH            picture size in pixels (default 1024x768)
+  --level Ln            stand on level n's floor (L0, L1, ...)
+  --height YALMS        the camera's height in yalms, outright
+  --of MAP|zone         the geometry of another map of the zone, by its
+                        number, or of the whole zone (default: this map's own)
+  --out OUT             the PNG to write (outside the repository; default
+                        under the run's views/, or the sandbox's views/
+                        through its mg)
+  --client CLIENT       FFXI install folder, for the first view of a map
+                        (default as mapgen)
+
+filters:
+  Other tones for the picture, to see more in it. A filtered picture says so and does not show the real colours. A preset and single values go together; the single values win.
+
+  --filter dark|detail  a preset: dark (local contrast 1, gamma 2, brightness
+                        0.9, saturation 1.3): dark water, banks and ground:
+                        what is in the dark parts; detail (local contrast
+                        1.5): ledges, terraces, banks and paving of one colour
+  --local-contrast N    0 to 4, 0 changes nothing: stretches the tones of each
+                        part of the picture on its own: ledges, banks, paving
+  --gamma N             0.25 to 4, 1 changes nothing: over 1 lifts the dark
+                        parts and leaves black and white; under 1 darkens
+  --brightness N        0.25 to 4, 1 changes nothing: times this much light
+  --contrast N          0.25 to 4, 1 changes nothing: away from middle grey
+                        over 1, towards it under 1
+  --saturation N        0 to 4, 1 changes nothing: stronger colours over 1,
+                        paler under 1, 0 for greys
+
+conventions:
+  X,Y      pixels of the map's 2048 x 2048 drawing (x right, y down), as in drawing.svg; map units x 4. --at also
+           takes a cell (H-8) or sub-cell (H-8/b3): its centre
+  --yaw    horizontal angle, degrees clockwise from the map's top: 0 up (north on the drawing), 90 right,
+           180 down, 270 left
+  --pitch  vertical angle, degrees: 0 level, negative looks down (-90 straight down, map top at the top), positive up
+  --fov    horizontal field of view, degrees (the vertical one follows from --size)
+  height   the camera stands 1.5 yalms over the lowest walkable floor at X,Y; --level Ln over level n's floor;
+           --height sets the camera's own height in yalms (world up, as the height maps), needed off the floor
+output     <work root>/runs/<zone>/<id>/views/view_<X>_<Y>_yaw<..>_pitch<..>_<level>.png and a .json sidecar
+           with the camera; through a sandbox's mg, the sandbox's views/. Renders are Square Enix data: never commit
+           them or attach them to GitHub.
+filters    --filter and the single values work on the whole picture, sky included; the name, the sidecar and a line
+           at the bottom say so. Local contrast goes by 128 px parts of the picture, so a spot changes with the view
+geometry   every mesh of the map, roofs and overhangs included (the untrimmed scene, cached as scene.pkl in the
+           map's cache folder; the first view of a map decodes the DATs). In a zone with several maps the other maps'
+           meshes are left out: --of zone shows them all, --of 3 those of map 3, at the same spot

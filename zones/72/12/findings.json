@@ -1,0 +1,270 @@
+{
+ "format": "remapster-findings/2",
+ "map": "72/12",
+ "next_id": 5,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T13:24Z",
+   "reviewed": {
+    "decor.svg": "469cdb50ac08d09fda31f56da22d883cb3b8e596",
+    "drawing.svg": "472b58fa99c865f82e653db10731bfb146d632a2",
+    "labels.json": "4b31d7538100a4e8a3247d04006bb48e732de4b2",
+    "map.svg": "64b5aca12a4ed75324cbfdcf2e44481a1c605f2b"
+   },
+   "coverage": {
+    "G-5": "exit way open to the west, walls taper and fade, corner closed; the narrow doorway at the zone line is not drawn",
+    "G-6": "corridor walls join; both inner doorways open (_204 at the lower one has its gap in wall-106 and wall-107); stairs faint, across the climb",
+    "F-7": "empty but for the tip of the hall corner at its east edge; clean",
+    "G-7": "outline joins all round; ledge and balcony are a sheer face in 3D, no stairs; the drops listed here are the low posts of the platforms, which need no line",
+    "H-7": "empty but for the tip of the hall corner at its west edge; clean",
+    "I-8": "empty but for the tip of the hall corner at its south edge; clean",
+    "I-9": "as G-7, turned: outline and ledge join, platforms sit on the texture's; the drops listed are their low posts",
+    "J-9": "corridor walls join; both inner doorways open (_203 has its gap in wall-206 and wall-207); stairs faint; the doorway at the exit is not drawn",
+    "I-10": "empty but for the tip of the hall corner at its north edge; clean",
+    "K-9": "corridor corner closed, exit way open to the north, walls taper and fade"
+   },
+   "summary": "Both halls, their corridors, exits and names are there and agree with the data and the game map; walls join, every way is open and the labels are clear. The ledge, the balcony and the stairs add what the game map leaves out. One blemish is left: the two doorways at the exits are drawn as wide as the corridor."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T13:41Z",
+   "reviewed": {
+    "decor.svg": "d5d1c440c4fdb73962bc2a7d55c231bd44dc9c09",
+    "drawing.svg": "e77962b2c226e5d6b09792c3e3e21eb39ebb8a33",
+    "labels.json": "4b31d7538100a4e8a3247d04006bb48e732de4b2",
+    "map.svg": "bcbadcc8dcf0f62eda653651e5d5fd65d8de88ad"
+   },
+   "coverage": {
+    "F-7": "empty but for the tip of the hall corner; clean",
+    "G-7": "red arrow crosses the ledge west of the balcony, tail on the hall, head on the court inside its walls; both columns drawn; outline still joins; listed drops are the platforms low posts",
+    "G-5": "wall-102 ends on the north wall, the exit way fades beyond it",
+    "G-6": "wall-103 and wall-102 leave the middle of the exit doorway open, so reach calling it shut is only its 40 px measure; inner doorways, _204 and stairs clean",
+    "I-9": "red arrow crosses the ledge south of the balcony, head inside the court; both columns drawn clear of the arrow; outline joins",
+    "J-9": "wall-203 ends on the corridor wall; inner doorways, _203 and stairs clean",
+    "I-10": "empty but for the tip of the hall corner; clean",
+    "K-9": "wall-202 ends on the corridor wall, the middle of the exit doorway is open, the way fades beyond it",
+    "H-7": "empty but for the tip of the hall corner; clean",
+    "I-8": "empty but for the tip of the hall corner; clean"
+   },
+   "summary": "The four open findings are fixed: both exit doorways have their frames, the columns stand on the lower floors, and a red arrow in each hall shows the drop to the lower floor. Walls join, every way is open and the labels are clear. Nothing new was found."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "G-5/b4",
+   "box": [
+    858,
+    690,
+    870,
+    718
+   ],
+   "ids": [
+    "wall-t114d2",
+    "wall-tf6eab"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The doorways at both exits are drawn as wide as the corridor",
+   "text": "At the zone line at (864, 704) the corridor narrows to a doorway about 6 px wide; the texture, the height map and the 3D view from (880, 704) looking west all show its frame. The map leaves it out, and the handoff exit-frames gives the game map as the reason. R-06 on the dungeon page asks for a doorway's true width also where the game map draws it as wide as the corridor, and the four doorways further in have it. Right looks like wall-104 and wall-105: a short wall from each side at u 864, ending on wall-t114d2 and wall-tf6eab, with the middle open, so that the exit stays open. Also in: J-9 and K-9, the doorway at (1344, 1120), between wall-t75481 and wall-tcae56.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Both exit doorways now have a short wall from each side, at u 864 and at v 1120, with the middle open.",
+     "changed": [
+      "wall-102",
+      "wall-103",
+      "wall-202",
+      "wall-203"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-102 and wall-103 at u 864, wall-202 and wall-203 at v 1120 end on the corridor walls and leave about 7 px open in the middle"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F015",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "One red arrow in each hall, in the stencil's own size, across the ledge beside the balcony: west of it in the north-west hall, south of it in the south-east hall, on the side away from the corner platform. Tail on the hall, head on the court, clear of walls, columns and platforms. The court is too shallow for the head with the anchor on the edge, so the arrow is slid back 16 and 15 px into the hall and crosses the edge about the middle of its shaft.",
+     "changed": [
+      "one-way-nw",
+      "one-way-se"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "one-way-nw and one-way-se cross the ledge beside the balcony, tail on the hall, head on the lower floor and inside its walls, clear of columns and platforms; sliding them back into the hall is right, as the head would otherwise lie on the curved wall"
+    }
+   ],
+   "role": "decorator",
+   "cell": "G-7/c3",
+   "box": [
+    833,
+    866,
+    959,
+    954
+   ],
+   "ids": [
+    "ledge-te06c7",
+    "ledge-taf7a6"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "No one-way arrow at the drop into the low court",
+   "text": "At the end of both halls (south of the north-west one, west of the south-east one) the floor drops about 4.5 yalms to the low court in front of the arches. Only a low kerb stands on the edge, and the court has no stairs or ramp back up, so by the data it works one way (E-09). 72/6, 72/9 and 72/10 have a red arrow at the very same drop; here there is none, so the same place reads as harmless (Z-01). Right: the stencil rm-one-way across the ledge beside the half-round balcony, pointing out of the hall, one arrow in each, in its own size, with its tail on the hall and its head on the court, clear of the platforms. Also in: I-9.",
+   "status": "fixed"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F035",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The four columns are drawn as small closed built outlines along their traced lines.",
+     "changed": [
+      "wall-tac3a0",
+      "wall-t8e604",
+      "wall-t324ef",
+      "wall-t6d52c"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-tac3a0, wall-t8e604, wall-t324ef and wall-t6d52c are small closed outlines at the four columns, clear of the ledge"
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-7/c3",
+   "box": [
+    863,
+    897,
+    929,
+    907
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The columns in the low court are missing",
+   "text": "Beside the balcony stand thick round columns that people walk round, about 11.7 square yalms each in the traced walls, so above the 9 that may be left out (W-08). 72/8, 72/10 and 72/11 draw them at the same drop; here they are missing (Z-01). Right: a small closed rm-s-wall_built outline, as wall-t854ff on 72/10, at (868, 902), (924, 902), (1146, 1124), (1146, 1180). Also in: I-9.",
+   "status": "fixed"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F037",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Same change as for F001, at the coordinates given.",
+     "changed": [
+      "wall-102",
+      "wall-103",
+      "wall-202",
+      "wall-203"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the same frames as in F001, at the coordinates asked for; both ways stay open"
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-6/b1",
+   "box": [
+    862,
+    690,
+    866,
+    718
+   ],
+   "ids": [
+    "wall-t114d2",
+    "wall-tf6eab"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The doorways at both exits are missing",
+   "text": "The texture shows a narrow doorway at each exit, at (864, 704) and at (1344, 1120), like those inside the corridors. 72/6, 72/7, 72/8, 72/9, 72/10 and 72/11 draw it at the same spot of their exits; here the corridor runs out at its full width (R-06 on the dungeon page, Z-01). Right: two short jambs at each, x 864 from y 692 to 699 and from 709 to 716, and y 1120 from x 1332 to 1339 and from 1349 to 1356. Keep the way open. Also in: K-9 (wall-t75481, wall-tcae56).",
+   "status": "fixed"
+  }
+ ]
+}

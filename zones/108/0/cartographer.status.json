@@ -1,0 +1,174 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "bbabc59b795e5b9e59d3241dbce605b55d49d829",
+    "features.geojson": "828f24b5ace0a94fa053c1641094e09e12d60105",
+    "frame.json": "c166516b3f9ba8c000099c3267041db577fa6188",
+    "trim.json": "b9f5c87745a44cb36ca52f97a60b64db7e2ba08d",
+    "walkable.geojson": "05a666ff9aec0b652b85a94cb5c9276407fe6fa9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "crag-of-dem",
+   "text": "The Crag of Dem has no wall lines on purpose: it is a landmark, and the game map draws it as one. It needs its landmark here to make sense. Its square middle (x 1152 to 1248, y 832 to 928), four corner feet and the ridge to the east (to x 1320, y 880) block the way. A small paler patch of floor near 1225, 880 comes from its height and should lie under the landmark.",
+   "applies_to": {
+    "box": [
+     1128,
+     800,
+     1328,
+     960
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "windmills",
+   "text": "14 stone windmills stand on the plain; nobody can enter them and the game map leaves them out. I drew plain floor. Each is about 9 px across and people walk round it. They would be good landmarks. Centres: 908, 773; 890, 707; 862, 706; 862, 986; 833, 770; 827, 1020; 801, 1155; 798, 800; 770, 1053; 766, 899; 738, 1055; 735, 1152; 832, 896; 767, 1155.",
+   "applies_to": {
+    "box": [
+     728,
+     696,
+     920,
+     1168
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "crystal-ridge",
+   "text": "A pale crystal ridge about 95 px long lies half buried here, from 1450, 748 to 1502, 660. I drew no line: the game map does not show it, and people pass under its raised parts. A landmark could show it.",
+   "applies_to": {
+    "box": [
+     1444,
+     652,
+     1512,
+     752
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gorge-banks",
+   "text": "The southern and eastern gorges are drawn along their bottom, as on the game map. The tops of the banks, 8 to 10 yalms higher, are left out on purpose, although the data counts many of them as reached. svgq drops lists their outer edges: these are the straight ends of the terrain.",
+   "applies_to": {
+    "box": [
+     800,
+     1160,
+     1368,
+     1568
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "blind-caves",
+   "text": "The dashed way at 452 to 476, 963 to 976 is a short tunnel that ends blind, with no exit. It is closed at its end on purpose. A second one is in the central hill, at 931 to 944, 835 to 860.",
+   "applies_to": {
+    "box": [
+     448,
+     958,
+     480,
+     980
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exits-north",
+   "text": "Past the exits to Valkurm Dunes and Pashhow Marshlands the real valley turns west. I drew the short way past each straight north, as the game map does. Nobody walks there.",
+   "applies_to": {
+    "box": [
+     870,
+     300,
+     1460,
+     460
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "small-rocks",
+   "text": "The seven small closed outlines on the floor are rocks people walk round, not holes. The game map leaves them out. They are near 928, 671; 825, 812 (three); 950, 1594; 679, 1174 and 650, 1030.",
+   "applies_to": {
+    "box": [
+     640,
+     655,
+     960,
+     1600
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "bbabc59b795e5b9e59d3241dbce605b55d49d829",
+    "features.geojson": "828f24b5ace0a94fa053c1641094e09e12d60105",
+    "frame.json": "c166516b3f9ba8c000099c3267041db577fa6188",
+    "trim.json": "b9f5c87745a44cb36ca52f97a60b64db7e2ba08d",
+    "walkable.geojson": "05a666ff9aec0b652b85a94cb5c9276407fe6fa9"
+   },
+   "outputs": {
+    "drawing.svg": "76046e54d7a1ad475f004cbce2841ba3c235bf68"
+   }
+  }
+ ]
+}

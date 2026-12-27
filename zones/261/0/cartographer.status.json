@@ -1,0 +1,206 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "5714b45884d5ae29dbdcd8fc98ec643b155fb8c6",
+    "features.geojson": "91457de10335b37eb60ea5644aac769ca88a3661",
+    "frame.json": "325fa86004fae2341c1e127a9e90d11ed6e8837c",
+    "trim.json": "716e0fad2d35b82dccffe61f5ad910f55dbdff0d",
+    "walkable.geojson": "e9b92bc0714bee522c47d0d7ab88d5addc359ea0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "banks-are-land",
+   "text": "Only the ways between the banks are drawn as floor, as on the game map. The data counts the terraced banks beside them (up to about 10 yalms high) as walkable too, out to the straight ends of the terrain. The wall is the first ledge beside the trodden ground, about 1.8 yalms up. The land behind it is for the woods and palms of the game map. Some harvesting and logging points lie up to 7 px behind the wall, on that bank.",
+   "applies_to": {
+    "box": [
+     580,
+     600,
+     1545,
+     1480
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-clearing",
+   "text": "The clearing and its way are missing on the game map, but people walk there. They are drawn from the data on purpose.",
+   "applies_to": {
+    "box": [
+     886,
+     656,
+     1016,
+     796
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "giant-tree",
+   "text": "A single giant tree, about 60 yalms high, stands in the north clearing at (963, 671), its foot about 14 px wide. The floor runs on under it with no outline: it needs a landmark there to make sense.",
+   "applies_to": {
+    "box": [
+     952,
+     660,
+     976,
+     684
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "beach-shore",
+   "text": "The three bays end at a shore line at about 4 yalms under the ways, where the sand starts to fall away to the bed of the sea. People walk down to it from the way; the game map draws that slope with hatching and fades it into the sea, without a line. The sea belongs right up to this line and to the coast.",
+   "applies_to": {
+    "box": [
+     1300,
+     940,
+     1360,
+     1264
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "coast-ends",
+   "text": "The coast ends open at (1539, 897) and (1402, 1313), where the data ends; the game map ends it near there too. Between (1433, 929) and (1445, 917) and between (1368, 1277) and (1376, 1292) the terrain has gaps: the coast is joined across them by hand.",
+   "applies_to": {
+    "box": [
+     1318,
+     890,
+     1545,
+     1318
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bay-objects",
+   "text": "Left out on purpose: the small rock islet at (1346, 1226) with the trunk leaning on it, the dead tree at (1368, 996) and the small rock on the beach at (1344, 984).",
+   "applies_to": {
+    "box": [
+     1320,
+     976,
+     1384,
+     1248
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sih-gates-caves",
+   "text": "The two ways to Sih Gates are caves under rock: covered ways with dashed sides from their mouths at (654, 1295) and (956, 1425). The game map shows only the mouths and does not name Sih Gates.",
+   "applies_to": {
+    "box": [
+     588,
+     1244,
+     660,
+     1304
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "mounds",
+   "text": "The closed outlines at (736, 1216) and (864, 1316) are mounds with a great tree on top that nobody climbs, not holes.",
+   "applies_to": {
+    "box": [
+     716,
+     1192,
+     884,
+     1336
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rieve-doors",
+   "text": "The nine doors of the brief stand across open ways: eight belong to the four barriers of the colonization rieves, one is in the clearing before the road to Western Adoulin. The ways are open there on purpose; no room or wall belongs to them.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "5714b45884d5ae29dbdcd8fc98ec643b155fb8c6",
+    "features.geojson": "91457de10335b37eb60ea5644aac769ca88a3661",
+    "frame.json": "325fa86004fae2341c1e127a9e90d11ed6e8837c",
+    "trim.json": "716e0fad2d35b82dccffe61f5ad910f55dbdff0d",
+    "walkable.geojson": "e9b92bc0714bee522c47d0d7ab88d5addc359ea0"
+   },
+   "outputs": {
+    "drawing.svg": "92667656c9f76a94005753232bc56c5c343627de"
+   }
+  }
+ ]
+}

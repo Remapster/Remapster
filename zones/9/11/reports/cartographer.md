@@ -1,15 +1,24 @@
-# Notes, map 9/11, round 2
+# Report, map 9/11, regeneration run, round 0
 
-## Notes answered
+## Remarks answered
 
-- north-rooms-only: done. The map holds the two north rooms, the corridor south to the warp at (992, 928) and the two east corridors to the warps at (1136, 864) and (1136, 928). Everything past the warps is removed: the round hall, its arms, the west and south-east wings, the south rooms and the glacier passage.
+- north-rooms-only: still followed. The map holds the two north rooms and their three corridors, each up to its warp: south at (992, 928), east at (1136, 864) and (1136, 928). Nothing is drawn past a warp.
 
-## Choices
+## Checked against the style guide of today
 
-- All walls are on the new traced lines. The traced lines stop up to 6 px short of the warps; the walls run on to them.
-- The corridor ends are open, with no wall and no floor past them.
-- The walls 2 px thick at the narrow doorways are one line each. Pilasters are left out.
+- Walls: all laid stone, so built and straight, 3 px. The shapes needed no change. The styles inside drawing.svg were old and now have the values of tokens.css.
+- Floors: laid floor at one height. No ledge is needed.
+- Holes and pits: the data shows none on this part of the map, so there is no mark.
+- Rooms: people walk through both north rooms to get on, so they stay floor with walls (R-01, R-02). The three narrow doorways keep their true width (R-06).
+- Exits: open at all three warps. The short, faint way past a passage (E-02, E-03) is not drawn, see below.
+- Labels are the decorator's.
+
+## Left out on purpose
+
+- Pilasters along the corridors, as small bumps (W-07).
+- The far end of the north-east loop, east of x 1136.
 
 ## Unsure
 
-- The note does not name the far end of the north-east loop, east of x 1136. It is left out, since "up to the warps" reads that way and the surveyor cut it too. Round 1 in git has it.
+- The faint way past the three warps. The style guide asks for at least 32 px. Remark north-rooms-only says "up to the warps" and "Everything past it goes", and feedback ranks before the style guide, so I left it out. The remark is older than the rule and may mean only the hall and wings it names. If so, three pieces of floor in `context` add it; the surveyor measured their sides.
+- The remark does not name the far end of the loop. Leaving it out is a reading of "up to the warps".

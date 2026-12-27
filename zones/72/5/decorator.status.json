@@ -1,0 +1,154 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "bc707e25a4297eb696c26d4dde9d3ba9520a9b03",
+    "edges.geojson": "591c5494432f3e982788243af4e49ac413fe0cd5",
+    "features.geojson": "8562d92286db0306a0b888b310ef335605732ae9",
+    "frame.json": "bededd2af2f336677579729837fde9ba60869c60",
+    "trim.json": "55645813ab3ec71d87fc321e8c0fe9200548001e",
+    "walkable.geojson": "c8f667eb17efb2f90437bc112e404a25930be3d3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "5b897ae0e91c347825f413fd018149239f8fe96b",
+    "edges.geojson": "591c5494432f3e982788243af4e49ac413fe0cd5",
+    "features.geojson": "8562d92286db0306a0b888b310ef335605732ae9",
+    "frame.json": "bededd2af2f336677579729837fde9ba60869c60",
+    "trim.json": "55645813ab3ec71d87fc321e8c0fe9200548001e",
+    "walkable.geojson": "c8f667eb17efb2f90437bc112e404a25930be3d3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "nyzul-isle-name",
+   "text": "Nyzul Isle is the only name the game map prints besides the title. It stands under the title there and names the whole map, not a spot in the open land. If mapgen's title takes it in as a second line, the label goes.",
+   "applies_to": {
+    "box": [
+     860,
+     350,
+     1190,
+     420
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-lifts",
+   "text": "No platform shows at _20r (1322, 1066) and _20s (1322, 1110): the floor there is level at 0 yalms, and the 3D view shows four candle stands round each spot. The data does not say they are lifts, so they have no shape and no Elevator label.",
+   "applies_to": {
+    "box": [
+     1308,
+     1052,
+     1336,
+     1124
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "arrows-set-back",
+   "text": "Each hall has one one-way arrow (F002). Its anchor lies 14 px back from the ledge, on the hall: the low court is only some 50 px deep there and the head reaches 60 px past the anchor, so on the edge itself the arrow would run through the outer wall. Whether people can really step off is still open in F001; if not, the three arrows go.",
+   "applies_to": {
+    "box": [
+     892,
+     700,
+     1410,
+     1476
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "platforms-and-pillars",
+   "text": "The six square platforms with a disc, the two round and two three-sided pillar bases in the chambers and the four round bases in the east hall are not on the game map. They come from the texture and height maps, and tell the like chambers apart. All have the paper colour; for the platforms F003 asks for it, as on the other maps of the zone.",
+   "applies_to": {
+    "box": [
+     800,
+     940,
+     1370,
+     1240
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "bc707e25a4297eb696c26d4dde9d3ba9520a9b03",
+    "edges.geojson": "591c5494432f3e982788243af4e49ac413fe0cd5",
+    "features.geojson": "8562d92286db0306a0b888b310ef335605732ae9",
+    "frame.json": "bededd2af2f336677579729837fde9ba60869c60",
+    "trim.json": "55645813ab3ec71d87fc321e8c0fe9200548001e",
+    "walkable.geojson": "c8f667eb17efb2f90437bc112e404a25930be3d3"
+   },
+   "outputs": {
+    "decor.svg": "01e57b27e3f5a68f349f944d62be5c8b9607dbcd",
+    "labels.json": "32f35531f373767505500e51b35913c590804ba2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "5b897ae0e91c347825f413fd018149239f8fe96b",
+    "edges.geojson": "591c5494432f3e982788243af4e49ac413fe0cd5",
+    "features.geojson": "8562d92286db0306a0b888b310ef335605732ae9",
+    "frame.json": "bededd2af2f336677579729837fde9ba60869c60",
+    "trim.json": "55645813ab3ec71d87fc321e8c0fe9200548001e",
+    "walkable.geojson": "c8f667eb17efb2f90437bc112e404a25930be3d3"
+   },
+   "outputs": {
+    "decor.svg": "dcef8e97bdd18c305ad2c530e5033721d89cf2a4",
+    "labels.json": "32f35531f373767505500e51b35913c590804ba2"
+   }
+  }
+ ]
+}

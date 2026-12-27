@@ -1,0 +1,234 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "shore",
+   "why": "the caves, the beaches, the plank bridges and the wreck's deck, without the cave ceilings and the rigging; the great rocks stand",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "cave ceilings, cliff tops with their trees, the masts and yards of the wreck"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:5850",
+      "0:3956",
+      "0:5823",
+      "0:3955",
+      "0:1070",
+      "0:1528",
+      "0:3759",
+      "0:1071",
+      "0:3751"
+     ],
+     "why": "the great rocks on the beach: the game map draws them as closed rings"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:5828",
+      "0:5829",
+      "0:5852"
+     ],
+     "why": "broken timber gates in the gaps between two great rocks (doors _jj5, _jjc, _jj3): people walk through under them"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:5824"
+     ],
+     "why": "the rock that closes the gap at door _1jo; the map shows a door as an opening"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      197.2,
+      294.2,
+      204,
+      301.3
+     ],
+     "h": [
+      -2,
+      30
+     ],
+     "why": "south-west pair, lower rock: its top, which nobody reaches, and the ground buried in it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      204.3,
+      287.5,
+      211.3,
+      293
+     ],
+     "h": [
+      -2,
+      30
+     ],
+     "why": "south-west pair, upper rock: its top, which nobody reaches, and the ground buried in it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      241.5,
+      221.5,
+      249,
+      228
+     ],
+     "h": [
+      -2,
+      30
+     ],
+     "why": "north pair, west rock: its top, which nobody reaches, and the ground buried in it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      251.5,
+      221.3,
+      257,
+      228.6
+     ],
+     "h": [
+      -2,
+      30
+     ],
+     "why": "north pair, east rock: its top, which nobody reaches, and the ground buried in it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      308.7,
+      199.5,
+      313.8,
+      204
+     ],
+     "h": [
+      -2,
+      30
+     ],
+     "why": "north-east pair, west rock: its top, which nobody reaches, and the ground buried in it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      316,
+      202.8,
+      324,
+      210.7
+     ],
+     "h": [
+      -2,
+      30
+     ],
+     "why": "north-east pair, east rock: its top, which nobody reaches, and the ground buried in it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      236.6,
+      273,
+      243.7,
+      281
+     ],
+     "h": [
+      -2,
+      30
+     ],
+     "why": "middle pair, north rock: its top, which nobody reaches, and the ground buried in it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      237.5,
+      284.2,
+      244.8,
+      289
+     ],
+     "h": [
+      -2,
+      30
+     ],
+     "why": "middle pair, south rock: its top, which nobody reaches, and the ground buried in it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      288.8,
+      244.8,
+      293.9,
+      250.8
+     ],
+     "h": [
+      -2,
+      30
+     ],
+     "why": "single rock in I-8: its top, which nobody reaches, and the ground buried in it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      273,
+      220.7,
+      276.7,
+      225.5
+     ],
+     "h": [
+      -2,
+      30
+     ],
+     "why": "single rock in I-7: its top, which nobody reaches, and the ground buried in it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      201,
+      274,
+      206,
+      279.4
+     ],
+     "h": [
+      -2,
+      30
+     ],
+     "why": "single rock in F-9: its top, which nobody reaches, and the ground buried in it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      308.6,
+      235.4,
+      313.4,
+      240.5
+     ],
+     "h": [
+      -2,
+      30
+     ],
+     "why": "single rock in J-7: its top, which nobody reaches, and the ground buried in it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      218.6,
+      270.5,
+      223.8,
+      275.2
+     ],
+     "h": [
+      -2,
+      30
+     ],
+     "why": "rock pillar in G-9: its top, which nobody reaches, and the ground buried in it"
+    }
+   ]
+  }
+ ]
+}

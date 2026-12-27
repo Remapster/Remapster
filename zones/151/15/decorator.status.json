@@ -20,12 +20,30 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "43ceddecc0b6c401324df776cb21e070025b5209",
+    "edges.geojson": "8da4bafe21044426120a4c792a0ac1c41a146083",
+    "features.geojson": "03112c0556dc5b887d3d0dc43c4a0fcadd570f42",
+    "frame.json": "f4d8872b3299f37052a2ced319fca1eef990f108",
+    "trim.json": "2645f7b385b7777d3f1f01527316fb7789fd26a2",
+    "walkable.geojson": "f0bea0b34efaf39a3409fd9d03e68b2a12898994"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "pool-not-on-gamemap",
-   "text": "The pool in the big hall, its four posts, the shrine statue with its dais and the one-way drop are not on the game's map. They come from the brief, the texture map and the 3D view.",
+   "text": "The pool in the big hall, its four posts, the shrine statue with its dais, the stairs and the one-way drop are not on the game's map. They come from the brief, the texture map, the height map and the 3D view. The pool is almost black in the texture; it has the pond colour as a basin inside the floor (S-03, S-04).",
    "applies_to": {
     "box": [
      1000,
@@ -39,17 +57,17 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
    "id": "exit-at-road-end",
-   "text": "The Altar Room arrow starts at the end of the drawn road, (768, 1312), not at the zone line at x 887.",
+   "text": "The Altar Room arrow starts 8 px past the end of the drawn road at x 839, not at the zone line at x 887 (E-05).",
    "applies_to": {
     "box": [
-     440,
-     1280,
+     520,
+     1224,
      888,
-     1344
+     1276
     ]
    },
    "for": [
@@ -57,11 +75,11 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
    "id": "trapdoor-unnamed",
-   "text": "The trapdoor room has no label: the game's map leaves the room out and prints no name for it.",
+   "text": "The trapdoor room has no label and no sign: the game's map prints no name for it (R-07).",
    "applies_to": {
     "box": [
      1168,
@@ -75,7 +93,43 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-from-heights",
+   "text": "The stairs in the north and the east corridor are real steps of about 0.7 yalm, one every 4.7 px, in the height map and the 3D view; from above the texture hardly shows them. They are drawn one line per 5 px, with gaps at the flat landings. The slope south of the one-way drop, y 1108 to 1144, is even and has no steps: a ramp, left plain.",
+   "applies_to": {
+    "box": [
+     960,
+     664,
+     1256,
+     1384
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "one-way-arrow-width",
+   "text": "The one-way arrow has the stencil's own size, but the corridor is only 12 px wide, so its soft border pales the walls beside it. It stands 1 px west and 4 px north of the middle of the drop, so that its head lies in the wide part of the corridor. The shaft and the west wing still touch the wall lines by about 1 px.",
+   "applies_to": {
+    "box": [
+     1104,
+     1034,
+     1136,
+     1136
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -94,6 +148,23 @@
    "outputs": {
     "decor.svg": "cffa42a891cdce187517551e306878d0ba82bfc7",
     "labels.json": "97c8e2e39c816ab2c19062ec1af21673498724d5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "43ceddecc0b6c401324df776cb21e070025b5209",
+    "edges.geojson": "8da4bafe21044426120a4c792a0ac1c41a146083",
+    "features.geojson": "03112c0556dc5b887d3d0dc43c4a0fcadd570f42",
+    "frame.json": "f4d8872b3299f37052a2ced319fca1eef990f108",
+    "trim.json": "2645f7b385b7777d3f1f01527316fb7789fd26a2",
+    "walkable.geojson": "f0bea0b34efaf39a3409fd9d03e68b2a12898994"
+   },
+   "outputs": {
+    "decor.svg": "9438f20a7e1d9a76b0b69b49b21eb7188f31a813",
+    "labels.json": "46b9ed0f11626409dd0318a113927a70ec45a3a4"
    }
   }
  ]

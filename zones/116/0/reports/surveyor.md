@@ -13,10 +13,17 @@ About 25 square map units: the buttresses of the towers and the housing over the
 
 ## Remarks and findings
 
-None this round.
+No remarks and no open findings this round.
+
+## This run
+
+The regeneration ticket is about the names of waters and the reach of the drawn sea. Neither depends on the trims, so `trim.json` is unchanged. I ran the cover again, looked at both trims, the three towers and the gate close up, and previewed the wall lines. I found nothing to correct.
+
+One entry is new in the handoff, `sea-data-edge`: the data holds only a strip of the sea, and its stepped south side is the end of the data, not a shore.
 
 ## Unsure
 
 - Whether nobody can step on the foot of a tower buttress. I judged by shape, not in the game.
 - Whether the maps should show the tower rooms open or as closed landmarks. The rule that all walkable floor shows decided for open.
 - The two pieces of ground behind the ponds near (208,312) and (216,328) stay in view, though nobody reaches them.
+- `water-names.json`, which the ticket names, is not in this folder, so I did not check the places of the names.

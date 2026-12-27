@@ -1,12 +1,12 @@
 //! The menu of a right click on the full map: what it has, where it is, and what closes it. Who gets which click is in `input`.
-mod stand_in;
+mod helpers;
+use helpers::*;
 use rm_core::{
     behaviour::Turning,
     input::{Area, Full, Hits, Mouse, MouseEvent, MouseKind},
     state::*,
     work::MapId,
 };
-use stand_in::*;
 
 const TURNS: [Action; 3] =
     [Action::Turn(Some(Turning::North)), Action::Turn(Some(Turning::You)), Action::Turn(Some(Turning::Camera))];

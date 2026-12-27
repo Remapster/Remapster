@@ -1,16 +1,25 @@
-# Report, review r1 of map 110/0 (Rolanberry Fields)
+# Report, review r0 of map 110/0 (Rolanberry Fields)
 
-All 55 cells of this review were looked at. No new findings. F001 and F002 are fixed. F003 (low, compose) stays open and goes to the editors.
+All 96 cells of this review were looked at. Two new findings, both low: one for compose (two of the three bridges come out in the colour of natural ground), one for the decorator (hill-27 runs into the wall of its massif). F003, the steps in the height tone, no longer shows and is closed.
+
+## The ticket
+
+- Bastore Sea stands at (1672, 1536), on coloured water, with the drawn sea going on under it to the edge of the map.
+- Fountain of Promises and Fountain of Partings stand west of their ponds, near where the game map prints them. Partings is 19 px lower than given, as a grid line would run through it.
+- `water-names.json` is not in my folder. I checked the positions against the notes in `labels.json` and the game map, not against the file itself.
 
 ## What I am unsure of
 
-- **The gap at `ledge-tf6445` (F001).** It lies where the bank is gentlest in the height map, about 45 degrees. I did not test in the game that people climb it there.
-- **The `reach` check.** In r0 it said OK while this way was shut. It says OK now too, so I relied on my own flood of the drawn floor. The editors may want to look at why the check missed it.
-- **Two trees of the game map are left out**, `cypress-14` and `cypress-24`, for want of room beside the road. I accepted that.
-- **The ruined walls south of the gate (I-6, J-6, J-7).** About 14 are left out under W-08, some about 30 px long. The rule can be read either way. I raised no finding.
-- **Brutus's Field and Dietmund's Field** stand away from where the game map prints them, as ledges and walls run there. I accepted that.
-- **The height tone (F003).** The edges are faint, and I judged them by eye.
+- **The bridges' colour.** Compose may do it on purpose, as the way past an exit goes on from the floor before it (E-02). The drawing has all three as laid floor.
+- **The leaders of the two fountains.** Names of ponds usually have none (N-08). I accepted them: the names stand about 200 px from their ponds, and the game map has leaders too.
+- **Three exit labels lie on the sea.** I accepted that: the bridges end there and the game map prints them there.
+- **The gap at `ledge-tf6445`.** It is open on the map. I did not test in the game that people climb the bank there.
+- **The ruined walls south of the gate** (I-6, J-6, J-7) are left out under W-08, as before. The rule can be read either way.
 
 ## Lines of the checks that are no findings
 
-The loose ends, labels, leaders and drops are those of r0, with one new loose end: the start of `ledge-tf6445`, which is meant. I did not go through all the drop lines one by one.
+- The loose ends are the open ends of ledges, the gates in the three stone walls and the two ends of the coast at the edge of the map.
+- `leaders` finds no floor at the fountains, as their leaders end in the ponds.
+- `labels` names boxes that come close to a line at Great Jeuno Bridge and Brutus's Field; the letters themselves keep clear.
+- `decor-check` names shell-4, which lies over the wall in the texture too.
+- I did not go through all the drop lines one by one.

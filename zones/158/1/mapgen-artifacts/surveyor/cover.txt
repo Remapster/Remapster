@@ -1,0 +1,33 @@
+trim: out/trim.json
+Floor no picture shows: 5 places of 20 m.u.² or more, 415.1 m.u.² in all. The cover may pass all the same: this is a report, it fails nothing
+5 that people walk on or that cross like a bridge (what the trim marks as not floor comes last). Is one a bridge, a way or a deck the game map draws? Keep it in a trim, or say in handoff.json why not:
+  at 1244,1192 px (box [1217, 1163, 1288, 1223]): 132.1 m.u.², height 143.5 to 145.7, under it nothing; the data says players reach it
+  at 998,1044 px (box [973, 1006, 1024, 1075]): 125.6 m.u.², height 112 to 117.2, under it nothing; the data says players reach it
+  at 1024,1023 px (box [1005, 1005, 1043, 1043]): 78.4 m.u.², height 78.9 to 81.1, under it nothing; the data says players reach it
+  at 1231,1229 px (box [1191, 1197, 1268, 1242]): 40.2 m.u.², height 143.5 to 145.2, under it nothing; the data says players reach it
+  at 822,1233 px (box [780, 1197, 858, 1242]): 38.8 m.u.², height 143.5 to 145.1, under it nothing; the data says players reach it
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+tower | 8692.9 | 47.6 | 0.9074 | 0.0835 | 0.0091 | 0.0000 | 111.5
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 8645.3 m.u.² (bare 47.6 left out), visible in a layer 0.9074, in no trim's target 0.0000; by bake {'main': 0.9074}; unreached floor visible in a trim 0.8400
+
+tower: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:125 zil_central2_p2 159.6 [241.9, 249.5, 261.5, 270.1] floor [78.9, 126.2] surface [143.4, 144.0]
+  0:59 zil_spiral5 120.9 [304.3, 289.9, 317.5, 303.9] floor [143.5, 156.0] surface [156.0, 160.0]
+  0:227 zil_spiral4_1 35.8 [304.1, 304.1, 318.1, 317.5] floor [143.6, 151.6] surface [152.0, 156.0]
+  0:30 zil_wco1 32.9 [241.3, 209.3, 266.9, 234.9] floor [143.9, 146.4] surface [146.5, 149.4]
+  0:226 zil_spiral4_1 31.7 [193.9, 304.3, 207.9, 317.5] floor [143.5, 151.6] surface [152.0, 156.0]
+  0:31 ii_tua_co1 31.5 [251.9, 187.9, 270.7, 206.7] floor [143.9, 146.4] surface [146.5, 149.4]
+  0:33 ii_robtua_coi1 30.1 [273.3, 187.9, 298.9, 204.3] floor [143.9, 146.7] surface [146.5, 149.4]
+  0:41 zil_robtua_coi3 30.0 [187.9, 273.3, 204.3, 298.9] floor [143.9, 146.5] surface [146.5, 149.4]
+  0:34 ii_robtua_coi1 29.8 [213.5, 219.1, 238.7, 228.1] floor [143.9, 146.6] surface [146.5, 149.4]
+  0:38 ii_robtua_coi1 29.8 [315.1, 213.5, 324.1, 238.7] floor [143.9, 146.6] surface [146.5, 149.4]
+  0:42 zil_robtua_coi3 29.6 [315.7, 273.3, 324.1, 298.7] floor [143.9, 146.7] surface [146.5, 149.4]
+  0:37 ii_robtua_coi1 29.3 [187.9, 213.5, 196.9, 238.7] floor [143.9, 146.5] surface [146.5, 149.4]
+  0:57 zil_spiral3 16.6 [290.5, 304.1, 303.9, 318.1] floor [143.5, 148.8] surface [148.0, 152.0]
+  0:44 zil_spiral3 16.2 [208.1, 304.1, 221.5, 318.1] floor [143.5, 148.8] surface [148.0, 152.0]
+  0:224 zil_central2_p1 15.2 [243.5, 250.5, 260.5, 260.7] floor [78.9, 124.7] surface [113.4, 127.5]
+passed (each layer and all floor at least 0.98): False
+cover run 1 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 1` brings it back); this text is in scratch/cover-history/001/cover.txt: read or grep it there rather than run cover again

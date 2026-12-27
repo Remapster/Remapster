@@ -1,0 +1,169 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (caves 0.997; all floor 0.997); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "e815389be1f1614c4d5cf400e14bdfe5605b4e04",
+    "frame.json": "6deab51939c4122f361368182c8977952ed6ace9",
+    "walkable.geojson": "840fdd7da51413621efc91a73c2c416d70a0b995"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "three-blocks",
+   "text": "Three rock blocks stand in the halls, about 7 yalm over the floor (tops -12.5, floor -19.7). The game map outlines each one. Their tops count as reached floor in the data, by the lower shoulder on one corner (north-east on the west block), so keep them as floor with a ledge round them. The wall lines catch only one or two sides of each: draw the whole outline from the height picture. I read the shoulder from heights, and did not test that players can climb it.",
+   "applies_to": {
+    "box": [
+     209,
+     225,
+     224,
+     239
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "block-middle",
+   "text": "The second block, see three-blocks.",
+   "applies_to": {
+    "box": [
+     241,
+     225,
+     255,
+     239
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "block-east",
+   "text": "The third block, see three-blocks.",
+   "applies_to": {
+    "box": [
+     289,
+     241,
+     303,
+     255
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "small-pools",
+   "text": "Map units: (221-223, 229-234), (241-243, 230-235) and (289-291, 245-250). At the foot of each block the data has a small water patch (px boxes in brief.md, Water). The game map draws a small darker shape at the same three spots, so they are probably pools. No water surface shows in the texture picture, where the ground there looks like the rest, and the trim removes none.",
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-pillar",
+   "text": "The small white hole in the tunnel is a rock pillar from floor to ceiling, cut through by the trim. People walk past on both sides. The game map does not draw it, and no wall line was traced for it.",
+   "applies_to": {
+    "box": [
+     234,
+     262,
+     239,
+     265
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-fin",
+   "text": "The narrow white slit is a thin rock wall between the tunnel and the dead end north of it. The game map draws it as a spur. The wall line stops short of it on the west side.",
+   "applies_to": {
+    "box": [
+     246,
+     259,
+     249,
+     265
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "inner-bank",
+   "text": "The short lines just inside the hall walls are pieces of the rock bank at the foot of the walls. The floor goes on behind them to the outer line, and the game map draws only the outer line.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "built-stairs",
+   "text": "The way north is a built stairway of laid stone with straight walls, down from -6 at the north end to -18 where the rock begins near y 208. All the rest is natural cave. Its wall lines have gaps on straight walls: close them. Only the north end at y 192 is open, the passage to 200/1.",
+   "applies_to": {
+    "box": [
+     214,
+     191,
+     234,
+     209
+    ]
+   },
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "loose-stones",
+   "text": "Dark slivers in the halls and just outside the walls are fallen stones and beams, no walls or floor.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "e815389be1f1614c4d5cf400e14bdfe5605b4e04",
+    "frame.json": "6deab51939c4122f361368182c8977952ed6ace9",
+    "walkable.geojson": "840fdd7da51413621efc91a73c2c416d70a0b995"
+   },
+   "outputs": {
+    "trim.json": "f14091980ef4e3095194127ac78367390884aefe"
+   }
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the halls and corridors, all on one storey",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings and vaults over the halls and corridors"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "isiwaku1"
+     ],
+     "why": "tops of the stone door frames, 5 to 6 yalm over the way through: nobody walks there; the cut then takes the lintels and leaves the jambs"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,200 @@
+{
+ "format": "remapster-findings/2",
+ "map": "159/3",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T09:47Z",
+   "reviewed": {
+    "decor.svg": "08724e7253ef826e92c358bc81e3c85728217a00",
+    "drawing.svg": "66ea00df849d33628ff1f23dea123ac19785da21",
+    "labels.json": "924000f7e2de635c84ce6ec97b2c352ac86c6093",
+    "map.svg": "a0e89da6934ec7dec7bcaecebd021d1511d04ac5"
+   },
+   "coverage": {
+    "E-7": "the way in fades out past its last bend, the arrow starts at its end; clean",
+    "F-7": "the bends of the way in match the texture, walls join, no wall across; clean",
+    "G-7": "curved stairs from the way in down to the hall, treads thin and across the climb; clean",
+    "H-7": "curved stairs at the corner, walls join; clean",
+    "G-8": "hall with its inner square open at door _4f2, four walls join; clean",
+    "H-8": "T junction with the round niche as in the texture; the ways are open",
+    "J-6": "end chamber behind door _4fx, open at its true width; the short jambs lint calls stubs belong to the door",
+    "I-7": "hall with inner square open at door _4f1 and the way south to the garden; clean",
+    "J-7": "side corridor and round niche as on the game map, the ways are open; clean",
+    "K-7": "the broken edge is sheer in 3D, so the one-way arrow east to west is plausible; its light border washes out the ledge",
+    "L-7": "corridor corner, walls join; clean",
+    "K-8": "four side chambers, each open at its door; clean",
+    "L-8": "east hall and inner square open at door _4f0; clean",
+    "I-8": "walled garden: lawn, paving and pond match the texture; the trunks are roots hanging from the ceiling, so no trees is right; the drops listed are the pond's bed; the free ends of ledge-1 and ledge-2 are cut square",
+    "J-8": "corridor corner, walls join; clean",
+    "I-9": "two chambers open at doors _4fc and _4fb, corridor walls join; clean",
+    "J-9": "library hall, doors _mf4 and _mfa open at true width; the bookcases inside are furniture and rightly left out",
+    "G-9": "round junction and rounded dead end as in the game map, walls join; clean",
+    "H-9": "curved stairs at the south corner, treads across the climb; clean",
+    "K-9": "the cave runs on and fades at its end, natural walls join the drawn way; clean",
+    "L-9": "curved stairs meet the cave, built wall changes to natural where the ground does; clean",
+    "K-10": "the Den of Rancor arrow starts at the end of the cave and points to its name; clean"
+   },
+   "summary": "The map shows every way, hall, chamber and door of the data, and all the game map draws. Both exits are reached and all 12 doors are open. Two small blemishes are left, both for compose."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T10:04Z",
+   "reviewed": {
+    "decor.svg": "08724e7253ef826e92c358bc81e3c85728217a00",
+    "drawing.svg": "c5d727955a441769363a41f5a99e2c39cf780535",
+    "labels.json": "924000f7e2de635c84ce6ec97b2c352ac86c6093",
+    "map.svg": "fea3a99406a8bec589802db55c2b683e0c04d3cb"
+   },
+   "coverage": {
+    "H-7": "curved stairs unchanged; clean",
+    "I-7": "hall and the way south to the garden unchanged, floor runs on without a seam; clean",
+    "H-8": "T junction and round niche unchanged; clean",
+    "I-8": "garden is one even laid floor, pond, its edge and both ledges kept; the ledges' free ends are still cut square",
+    "J-7": "side corridor, round niche and arrow head unchanged; clean",
+    "K-7": "ledge, arrow and stairs unchanged; the light border still washes out the ledge",
+    "J-8": "corridor corner unchanged; clean",
+    "H-9": "curved stairs at the south corner unchanged; clean",
+    "I-9": "two chambers and their doors unchanged; clean",
+    "J-9": "library hall unchanged, both doors open; clean"
+   },
+   "summary": "The garden is laid floor throughout now, and nothing else on the map changed. All ways are open, both exits are reached and all 12 doors are open. Two small blemishes stay open, both for compose."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "K-7/b3",
+   "box": [
+    1380,
+    883,
+    1390,
+    909
+   ],
+   "ids": [
+    "ledge-t5d4bd",
+    "one-way.broken-edge"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The arrow's light border washes out the ledge",
+   "text": "The soft border of the one-way arrow lies over ledge-t5d4bd, so the middle of the ledge turns pale grey and only its two ends are dark. L-06 lets a halo take away fills, but no line. Right: the ledge keeps its full ink up to the red of the arrow.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "the middle of ledge-t5d4bd is still pale under the arrow's light border"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "I-8/b2",
+   "box": [
+    1120,
+    988,
+    1184,
+    1006
+   ],
+   "ids": [
+    "ledge-1",
+    "ledge-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Free ends of the two garden ledges are cut square",
+   "text": "The north ends of ledge-1 (1127,992) and ledge-2 (1177,992) stop in the open at full width. W-10 asks for a point there. The place is right: the ground slopes together at that spot. Right: both lines thin out to a point at their north ends and keep full width at the garden wall.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "the north ends of ledge-1 and ledge-2 still stop square at full width"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The whole garden is laid floor now, one piece with the hall north of it (floor-35). floor-37 and floor-38 are gone. The walkway's edge along the pond, the garden's walls, ledge-1 and ledge-2 are unchanged.",
+     "changed": [
+      "floor-35",
+      "floor-37",
+      "floor-38"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-37 and floor-38 are gone, the garden is one laid floor with the hall north of it, with no patch, gap or seam; pond, pond edge and ledges are as before"
+    }
+   ],
+   "role": "cartographer",
+   "cell": "I-8",
+   "box": [
+    1107,
+    973,
+    1197,
+    1062
+   ],
+   "ids": [
+    "floor-37",
+    "floor-38"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "The garden has patches of natural ground that the same garden on 159/1 and 159/2 does not have",
+   "text": "The zone has three gardens of one kind: a paved terrace and walkway with a pond round it (159/1 F-9 to F-10, 159/2 G-8, 159/3 I-8). The texture shows the same moss over the paving in all three. 159/1 and 159/2 draw plain laid floor; only 159/3 lays floor-37 and floor-38 in the natural tone on it, with stepped edges, and they read as lower floor or a second path. One kind of thing has one drawing (Z-01), and the ground is laid stone with moss on it (F-01). Right: laid floor over the whole garden, as on the other two maps. The pond and its edge stay, and so do ledge-1 and ledge-2.",
+   "status": "fixed"
+  }
+ ]
+}

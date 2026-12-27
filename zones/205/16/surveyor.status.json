@@ -1,0 +1,182 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (caves 0.985, lower 0.989; all floor 0.983); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "590180095795979891e197f74b64ba5d0ecf381d",
+    "frame.json": "d92a0d153fed6a8250c903feeffb38f7e33d7496",
+    "walkable.geojson": "f847510deeddbeef5316a5b15ff59c71c7ac2d3a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-trims",
+   "text": "caves shows all floor with the upper floor on top. lower shows only what runs under it: the pits at E-10 without the bridge, and the tunnel at -40 at H-7. The rest of the lower picture (the crater) is in caves too; draw it from caves.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bridge-e10",
+   "text": "Between the two pits (the two dark shapes of the game map) a rock bridge at about -20 joins the north and south of the chamber. The pit floor is at about -28 and runs on under it. Each pit has a low side cave at about -29, west and east, which the game map does not draw. The cut over their low roofs is in caves too, so they show there as open floor.",
+   "applies_to": {
+    "box": [
+     148,
+     310,
+     204,
+     330
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lower-tunnel-h7",
+   "text": "A tunnel at about -40 opens in the north wall of the crater and runs north, under the way at -20, to map 205/18 (passage at px 1024,832). Its floor shows in lower only. It is a passage: leave its north end open.",
+   "applies_to": {
+    "box": [
+     249,
+     207,
+     269,
+     228
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pit-sheets",
+   "text": "The data has flat floor that nothing is drawn for, in and beside the pits: -23.9 at E-10, -12.9 and -10.9 at J-4, -21.9 at I-10 and J-9. Parts of it lie under the drawn rock of the pit rims, so the cover lists them under 'Floor no picture shows'. It is no ledge or bridge: draw the pit edges as the picture shows them, and not the box of piece P8 in the brief.",
+   "applies_to": {
+    "box": [
+     148,
+     110,
+     352,
+     330
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "crater-gaps",
+   "text": "Narrow white slits between the ledge round the crater (-20) and its inner wall, widest at (253,223) and (252,291), are left by the cut in steep rock. They are no holes: the wall runs on down there. Straight wall lines on the lava floor (squares round the middle, bars in lower) follow gaps in the walkable data, not walls.",
+   "applies_to": {
+    "box": [
+     208,
+     212,
+     304,
+     302
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stub-i10",
+   "text": "Removed: a stub going east from the cave at I-10. It belongs to a second copy of the cave piece in the same place, has no floor and is not on the game map. The cave is closed on the east.",
+   "applies_to": {
+    "box": [
+     295,
+     314,
+     304,
+     326
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pit-holes-lower",
+   "text": "The six white holes in the pits in lower are rock cut through at -24.2: the two in the middle are the feet of the bridge, the four small ones are rock cones standing in the pits.",
+   "applies_to": {
+    "box": [
+     162,
+     314,
+     190,
+     326
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "game-map-shapes",
+   "text": "The trims remove no shape the game map draws: the pits at E-10, I-10, J-4 and J-9, the lava in the middle and all the ways show in caves.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "missing-lines",
+   "text": "The preview gives no line round the small pit at J-4, north of the way (map units 324,122; floor about -14), which the game map draws, nor round most of the two side caves at E-10 in caves. Take the pit from the heightmap and the side caves from the lines of lower.",
+   "applies_to": {
+    "box": [
+     148,
+     112,
+     330,
+     330
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "590180095795979891e197f74b64ba5d0ecf381d",
+    "frame.json": "d92a0d153fed6a8250c903feeffb38f7e33d7496",
+    "walkable.geojson": "f847510deeddbeef5316a5b15ff59c71c7ac2d3a"
+   },
+   "outputs": {
+    "trim.json": "da1b0eb509dccd5d433ed6e8583865bbac41c79d"
+   }
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "6538373e05c94c4c10abb62e2fe38442ce3beeeb",
+    "edges.geojson": "171d63c00e6ea9c6304704fe87a4b364b30cc13e",
+    "features.geojson": "46322265c84e0b80083946bd284cd291e319f370",
+    "frame.json": "065eda011126fcb88b0afac0057c79a29e234ee4",
+    "trim.json": "5922349ef4a379531f1fa465c780e8cae236e09e",
+    "walkable.geojson": "13bd9419a521056e12d4767da4ef4425455f701a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "6538373e05c94c4c10abb62e2fe38442ce3beeeb",
+    "edges.geojson": "171d63c00e6ea9c6304704fe87a4b364b30cc13e",
+    "features.geojson": "46322265c84e0b80083946bd284cd291e319f370",
+    "frame.json": "065eda011126fcb88b0afac0057c79a29e234ee4",
+    "trim.json": "5922349ef4a379531f1fa465c780e8cae236e09e",
+    "walkable.geojson": "13bd9419a521056e12d4767da4ef4425455f701a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "exit-names-twice",
+   "text": "The game map prints Ceizak Battlegrounds and Foret de Hennetiel once each, with two arrows each. Here every exit has its own name, as both pairs lie over 160 px apart (E-05). The two south exits are close to that limit: about 171 px between the ends of the drawn ways, 220 px between the zone lines.",
+   "applies_to": {
+    "box": [
+     580,
+     1380,
+     1240,
+     1592
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cirdas-name",
+   "text": "The game map draws the way to Cirdas Caverns but prints no name or arrow there. The name comes from exits.json.",
+   "applies_to": {
+    "box": [
+     196,
+     512,
+     464,
+     660
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "6538373e05c94c4c10abb62e2fe38442ce3beeeb",
+    "edges.geojson": "171d63c00e6ea9c6304704fe87a4b364b30cc13e",
+    "features.geojson": "46322265c84e0b80083946bd284cd291e319f370",
+    "frame.json": "065eda011126fcb88b0afac0057c79a29e234ee4",
+    "trim.json": "5922349ef4a379531f1fa465c780e8cae236e09e",
+    "walkable.geojson": "13bd9419a521056e12d4767da4ef4425455f701a"
+   },
+   "outputs": {
+    "decor.svg": "8942ee697ce2d871e4d688a3476b49def4a30eaf",
+    "labels.json": "d5864d98ce9c74920287600d331819a813d036e1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "6538373e05c94c4c10abb62e2fe38442ce3beeeb",
+    "edges.geojson": "171d63c00e6ea9c6304704fe87a4b364b30cc13e",
+    "features.geojson": "46322265c84e0b80083946bd284cd291e319f370",
+    "frame.json": "065eda011126fcb88b0afac0057c79a29e234ee4",
+    "trim.json": "5922349ef4a379531f1fa465c780e8cae236e09e",
+    "walkable.geojson": "13bd9419a521056e12d4767da4ef4425455f701a"
+   },
+   "outputs": {
+    "decor.svg": "dfa1b7e4086ea4b67e208161d143418bc37cfcb1",
+    "labels.json": "d5864d98ce9c74920287600d331819a813d036e1"
+   }
+  }
+ ]
+}

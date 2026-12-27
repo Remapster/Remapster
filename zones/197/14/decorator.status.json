@@ -1,0 +1,95 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "14d96f92f4e98e90f694edfd00c9db730612e449",
+    "edges.geojson": "9e855fd222d8a1187ddda48ae18efc8f110471b0",
+    "features.geojson": "1b2f5d3d0b8b10c00c1f5fcfff8bf10e3255fa13",
+    "frame.json": "40bbfe1eb97753d18206e194910aaeefb306eac0",
+    "trim.json": "cd5fb946bf4e03af2e75ba8e8647fd449033164c",
+    "walkable.geojson": "093cef60230b35fb0a6504a0e34cc09ba84ff922"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "machine-landmark",
+   "text": "The game map does not draw the machine in the middle of the chamber. It is added as a landmark, as the cartographer suggested, because it is what the chamber holds and people walk round it. Its outline follows the texture map, simplified; the paper fill keeps it from reading as floor.",
+   "applies_to": {
+    "feature": "machine"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose. The game map prints no name but the title, this map has no exits, and nothing marks which map a passage leads to (E-04). The data's name for the machine, dupricater, is an internal model name, so it is not used as a label.",
+   "applies_to": {
+    "box": [
+     1248,
+     1024,
+     1408,
+     1088
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cave-wall-left-out",
+   "text": "The game map also draws a piece of cave wall north and south of the tunnel's mouth. It belongs to map 197/17 and the cartographer left it out, as this map has no data there. The decor does not add it either.",
+   "applies_to": {
+    "box": [
+     1104,
+     912,
+     1280,
+     1208
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "14d96f92f4e98e90f694edfd00c9db730612e449",
+    "edges.geojson": "9e855fd222d8a1187ddda48ae18efc8f110471b0",
+    "features.geojson": "1b2f5d3d0b8b10c00c1f5fcfff8bf10e3255fa13",
+    "frame.json": "40bbfe1eb97753d18206e194910aaeefb306eac0",
+    "trim.json": "cd5fb946bf4e03af2e75ba8e8647fd449033164c",
+    "walkable.geojson": "093cef60230b35fb0a6504a0e34cc09ba84ff922"
+   },
+   "outputs": {
+    "decor.svg": "03798e22a17a9f811aae5cf21c79832b9cc5b4cf",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

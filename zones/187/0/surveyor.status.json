@@ -17,6 +17,21 @@
    "by": "coordinator",
    "at": "2026-12-25",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (street 0.994, inside 0.994; all floor 0.994); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "530f40642bee6dd9f21545a1f894d4d51257b1fe",
+    "frame.json": "cd55e3fc41670ed38260095ba03ac2f2e5c72030",
+    "walkable.geojson": "f36cccfe9882ed134b21a8cfe66358281558cf34"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "pending": [
@@ -32,6 +47,136 @@
    "outputs": {
     "trim.json": "b2a44b8445f2cbac39118c21378d50d00b696c3e"
    }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "530f40642bee6dd9f21545a1f894d4d51257b1fe",
+    "frame.json": "cd55e3fc41670ed38260095ba03ac2f2e5c72030",
+    "walkable.geojson": "f36cccfe9882ed134b21a8cfe66358281558cf34"
+   },
+   "outputs": {
+    "trim.json": "1b78e507f8181db500074f21f97e8c9e29e620a3"
+   }
+  }
+ ],
+ "handoff": [
+  {
+   "id": "west-road-closed",
+   "text": "Exit at C-7 gone. The reached floor ends at the mouth of the cloth tunnel, about px 402,818 to 412,842; the wall belongs there. The road behind it is unreached in the data, so E-11 leaves it out. This replaces the older remark that it stays with paler lines. The trims still show that road and the traced lines still follow it: do not draw them. No barrier is visible in 3D.",
+   "applies_to": {
+    "box": [
+     34,
+     172,
+     103,
+     211
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-road-closed",
+   "text": "Exit at K-14 gone. The reached floor ends at the mouth of the cloth tunnel, about px 1330,1772 to 1354,1764; the wall belongs there. The road behind is unreached and is left out (E-11), though the trims and the traced lines still show it. This replaces the older remark that it stays with paler lines. No barrier is visible in 3D.",
+   "applies_to": {
+    "box": [
+     300,
+     441,
+     339,
+     509
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gate-closed",
+   "text": "Exit at B-13 gone. The reached floor ends in the archway, at about px x 286, y 1653 to 1675; the wall belongs there. Archway floor, stairs, hall and the bent way west to px x 84 are unreached and are left out (E-11). This replaces the older remark that the stairway stays with paler lines. The steps in front of the arch are on the reached side and stay. No barrier is visible in 3D.",
+   "applies_to": {
+    "box": [
+     21,
+     405,
+     71.5,
+     434
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "canal-passage-end",
+   "text": "Exit at H-4 gone. A shut stone door closes the only mouth seen, px 1026,389 to 1045,405 (north-east end); behind it stairs lead down to a dead end. If the door stays shut in the event, the whole passage lies behind a closing and E-11 leaves it out, with the wall at the door. The data counts its floor as walkable, but as a piece of its own that does not join the floor outside. Whether the door opens is not in the data I have. I would leave the passage out; the reviewer or an editor should confirm. The trim `inside` still shows it, so either choice can be drawn.",
+   "applies_to": {
+    "box": [
+     237.4,
+     96.6,
+     261.8,
+     124.7
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "manors-no-rooms",
+   "text": "This zone has no rooms at all: `extract rooms` lists none. The five manors and the large house at K-6 have shut doors and nothing drawn inside; the white holes in the trims are these empty buildings. Nobody can enter them here, so N-15 is for the decorator to apply to their names. Rows 1 to 6 of the brief's table are these missing insides.",
+   "for": [
+    "decorator",
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tower-way-open",
+   "text": "The short way into Heavens Tower from the ring is open up to a glowing shut door at its north end, and the data counts its floor as reached. It is not one of the closed ways: keep it as it is.",
+   "applies_to": {
+    "box": [
+     252,
+     200,
+     260,
+     215
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "forest-floor-in-data",
+   "text": "The data counts the forest ground beside the closed roads as walkable. It is the land around the map, as in the original: do not draw it as floor because a road through it goes.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
   }
  ]
 }

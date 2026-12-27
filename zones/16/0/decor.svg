@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">
+<defs><style id="rm-tokens">
+.rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-step{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-stair{fill:none;stroke:#432206;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.25}
+.rm-s-building{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-room{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-water_edge{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.6}
+.rm-s-decoration{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-detail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-slope{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
+.rm-s-wood{fill:none;stroke:#7e522e;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.5}
+.rm-s-room_below{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:5 3}
+.rm-s-grid{fill:none;stroke:#d9d0bb;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-ruler{fill:none;stroke:#b0888a;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-leader{fill:none;stroke:#6e4523;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-trail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.6;stroke-dasharray:5 3}
+.rm-s-ripple{fill:none;stroke:#5f6a4c;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-highlight{fill:none;stroke:#edd08e;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.7}
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+.rm-f-floor_field{fill:#eac883}
+.rm-f-road{fill:#f5e1b1}
+.rm-f-ink{fill:#432206}
+.rm-f-ink_deco{fill:#7e522e}
+.rm-f-water{fill:#8f8c62;fill-opacity:0.5}
+.rm-f-water_line{fill:#5f6a4c}
+.rm-f-pond{fill:#879a52;fill-opacity:0.5}
+.rm-f-vegetation{fill:#8dae7a;fill-opacity:0.5}
+.rm-f-tree{fill:#805c2e;fill-opacity:0.85}
+.rm-f-palm{fill:#4e2208}
+.rm-f-canopy{fill:#d1ac64}
+.rm-f-rock{fill:#c9ad7c}
+.rm-f-building{fill:#e8c058}
+.rm-f-snow{fill:#f6ecd4}
+.rm-f-sand{fill:#e6c27c}
+.rm-f-lava{fill:#b5482a;fill-opacity:0.7}
+.rm-f-crystal{fill:#a9bcc4}
+.rm-f-grid{fill:#ae8259}
+.rm-f-grid_shade{fill:#d9d0bb}
+.rm-f-margin{fill:#541f07}
+.rm-f-ruler{fill:#b4a38f}
+.rm-f-ruler_line{fill:#b0888a}
+.rm-f-compass{fill:#895d2c}
+.rm-f-compass_light{fill:#c9a46a}
+.rm-f-label{fill:#6e4523}
+.rm-f-label_light{fill:#977a54}
+.rm-f-label_exit_field{fill:#9c4c36}
+.rm-f-label_residential{fill:#5d5477}
+.rm-f-one_way{fill:#9c2f2a}
+.rm-f-one_way_light{fill:#fff3cf}
+.rm-c-paper{stroke:#edd08e}
+.rm-c-floor_built{stroke:#f1daa4}
+.rm-c-floor_field{stroke:#eac883}
+.rm-c-road{stroke:#f5e1b1}
+.rm-c-ink{stroke:#432206}
+.rm-c-ink_deco{stroke:#7e522e}
+.rm-c-water{stroke:#8f8c62}
+.rm-c-water_line{stroke:#5f6a4c}
+.rm-c-pond{stroke:#879a52}
+.rm-c-vegetation{stroke:#8dae7a}
+.rm-c-tree{stroke:#805c2e}
+.rm-c-palm{stroke:#4e2208}
+.rm-c-canopy{stroke:#d1ac64}
+.rm-c-rock{stroke:#c9ad7c}
+.rm-c-building{stroke:#e8c058}
+.rm-c-snow{stroke:#f6ecd4}
+.rm-c-sand{stroke:#e6c27c}
+.rm-c-lava{stroke:#b5482a}
+.rm-c-crystal{stroke:#a9bcc4}
+.rm-c-grid{stroke:#ae8259}
+.rm-c-grid_shade{stroke:#d9d0bb}
+.rm-c-margin{stroke:#541f07}
+.rm-c-ruler{stroke:#b4a38f}
+.rm-c-ruler_line{stroke:#b0888a}
+.rm-c-compass{stroke:#895d2c}
+.rm-c-compass_light{stroke:#c9a46a}
+.rm-c-label{stroke:#6e4523}
+.rm-c-label_light{stroke:#977a54}
+.rm-c-label_exit_field{stroke:#9c4c36}
+.rm-c-label_residential{stroke:#5d5477}
+.rm-c-one_way{stroke:#9c2f2a}
+.rm-c-one_way_light{stroke:#fff3cf}
+</style></defs>
+<g id="west-island" data-name="West Island">
+<path id="gate-end-west-arms" data-layer="decorations" class="rm-s-decoration" d="M409,761 L423,775 M423,761 L409,775"/>
+<circle id="gate-end-west" data-layer="decorations" class="rm-f-paper rm-s-decoration" cx="416" cy="768" r="5"/>
+</g>
+<g id="north-east-island" data-name="North-East Island">
+</g>
+<g id="middle-island" data-name="Middle Island">
+</g>
+<g id="south-west-island" data-name="South-West Island">
+<path id="gate-end-south-west-arms" data-layer="decorations" class="rm-s-decoration" d="M1049,1273 L1063,1287 M1063,1273 L1049,1287"/>
+<circle id="gate-end-south-west" data-layer="decorations" class="rm-f-paper rm-s-decoration" cx="1056" cy="1280" r="5"/>
+</g>
+<g id="south-east-island" data-name="South-East Island">
+<path id="spire-platform" data-layer="landmarks" class="rm-f-paper rm-s-decoration" d="M1461,994 C1463,993 1469,990 1474,988 C1479,986 1484,981 1490,979 C1496,977 1505,976 1510,977 C1515,978 1518,984 1521,988 C1524,992 1526,1000 1531,1004 C1536,1008 1542,1010 1548,1009 C1554,1008 1561,1005 1564,1000 C1567,995 1566,986 1564,981 C1562,976 1556,972 1550,970 C1544,968 1536,970 1531,968 C1526,966 1521,961 1518,956 C1515,951 1515,945 1515,940 C1515,935 1520,930 1520,924 C1520,918 1516,912 1513,906 C1510,900 1506,896 1501,890 C1496,884 1492,874 1486,869 C1480,864 1474,862 1468,859 C1462,856 1456,855 1453,851 C1450,847 1450,842 1451,836 C1452,830 1460,824 1462,817 C1464,810 1466,802 1465,797 C1464,792 1462,786 1455,784 C1448,782 1432,782 1425,784 C1418,786 1416,792 1415,797 C1414,802 1416,810 1418,817 C1420,824 1428,830 1429,836 C1430,842 1430,847 1427,851 C1424,855 1418,856 1412,859 C1406,862 1400,864 1394,869 C1388,874 1384,884 1379,890 C1374,896 1370,900 1367,906 C1364,912 1360,918 1360,924 C1360,930 1365,935 1365,940 C1365,945 1365,951 1362,956 C1359,961 1354,966 1349,968 C1344,970 1336,968 1330,970 C1324,972 1318,976 1316,981 C1314,986 1313,995 1316,1000 C1319,1005 1326,1008 1332,1009 C1338,1010 1344,1008 1349,1004 C1354,1000 1356,992 1359,988 C1362,984 1365,978 1370,977 C1375,976 1384,977 1390,979 C1396,981 1401,986 1406,988 C1411,990 1417,993 1419,994"/>
+<path id="spire-outer" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M1440,865 L1464,870 L1485,883 L1498,904 L1503,928 L1498,952 L1485,973 L1464,986 L1440,991 L1416,986 L1395,973 L1382,952 L1377,928 L1382,904 L1395,883 L1416,870Z"/>
+<path id="spire-tower" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M1455,893 L1475,913 L1475,943 L1455,963 L1425,963 L1405,943 L1405,913 L1425,893Z"/>
+<path id="spire-core" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M1448,909 L1459,920 L1459,936 L1448,947 L1432,947 L1421,936 L1421,920 L1432,909Z"/>
+<path id="gate-end-south-east-arms" data-layer="decorations" class="rm-s-decoration" d="M1369,1273 L1383,1287 M1383,1273 L1369,1287"/>
+<circle id="gate-end-south-east" data-layer="decorations" class="rm-f-paper rm-s-decoration" cx="1376" cy="1280" r="5"/>
+</g>
+</svg>

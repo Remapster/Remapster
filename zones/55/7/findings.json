@@ -1,0 +1,205 @@
+{
+ "format": "remapster-findings/2",
+ "map": "55/7",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T14:40Z",
+   "reviewed": {
+    "decor.svg": "e9065259bfc0379a8cf8834e95dba5a5f60aff6e",
+    "drawing.svg": "f2552e38710d0c689d9641bcdf3407003648957c",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "0a558be4e7da855ba38140f8c97c764e48f0c5ae"
+   },
+   "coverage": {
+    "K-5": "The dead end of the north-east tunnel closes as in the data and on the game map; clean.",
+    "J-6": "Beach wall, west rock and the inlet's shore follow the heights and the game map; the two thin spikes of the data are rightly left out.",
+    "K-6": "Tunnel mouth open, its bend and both shores match the data; clean.",
+    "G-7": "North cave with its four pillars as in the data (each well over 9 square yalms); the way to 55/10 is open and fades out dashed. Clean.",
+    "F-8": "Beach between cliff and shore as in the heights and on the game map; clean.",
+    "G-8": "Tunnel mouth open to the beach, shore and east cliff on the data; clean.",
+    "H-7": "North pair of rocks at the data's place with the gap between them open; door _jj5 is flagged only because its box reaches into the rocks. Shore matches.",
+    "I-7": "Rock, short plank bridge to the islet and the cliff standing in the water between the two beaches all match data and game map; bridge open.",
+    "H-8": "Long beach, bridge and round islet right; the small sea rock is at the data's place, paler as unreached.",
+    "I-8": "Islet, single rock and the plank way south to 55/8 open and fading; clean. The other 55/8 point here is sea floor and rightly has no opening.",
+    "J-7": "East rock, both plank bridges and the islet match the data; the ways across are open. Clean.",
+    "K-7": "The beach runs on open to 55/8 and fades; the coast line to the south-west is as on the game map, its free end is meant and the sea fades beside it.",
+    "J-8": "Only the foot of the rock and open sea; clean.",
+    "E-9": "West caves with their pillars as in the data, the way to 55/6 open and fading; door _1jh is flagged only by its box. Clean.",
+    "F-9": "Tunnel, two pairs' rocks and the shore match the heights; gaps between rocks open.",
+    "E-10": "Beach end and coast line to the west as on the game map; its free end is meant.",
+    "F-10": "Tunnel mouth, beach, gangway with its rock, and the wreck are right; ledges at the rock and by the stairs end open on purpose. The stairs fill nearly the whole front of the fore deck, so no ledge is needed there. The stern platform lacks its line, see the finding.",
+    "G-9": "Shores, rocks and the two plank bridges match the data, all open; the gap by the south-west pair is open too.",
+    "H-9": "Middle pair with the gap between the rocks open; door _1jo is flagged only by its box. Shore matches.",
+    "G-10": "Bridge to the islet open, plank way to 55/8 fades out; the 55/8 points at -0.9 are sea floor and need no floor.",
+    "F-11": "Only the way past the wreck's stern, fading out over the sea; clean."
+   },
+   "summary": "The map is clear and true to the data: beaches, caves, rocks, plank bridges and the wreck are at their place, every way across is open, and all passages to the other maps run on and fade. It has no names because the game map prints none. One small ledge is missing on the wreck's stern."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T15:15Z",
+   "reviewed": {
+    "decor.svg": "0fba73b7b9d2f7c1e4895b86bad92094bea048de",
+    "drawing.svg": "b20cf930aad741b20c8e7fdf14869bcf3ad87277",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "56c9553249f4ee1cc2a447fd9a8538730c7f01b5"
+   },
+   "coverage": {
+    "J-6": "Beach, both rocks and the inlet as before; clean.",
+    "K-6": "East beach and tunnel mouth as before; the wall runs on without a break into the changed part in K-7.",
+    "J-7": "Shores, bridges and rock as before; ways open.",
+    "K-7": "The mouth to 55/8 is now the 13 px gap between the two rocks of the zone's geometry, open and fading. The third rock in it is a door's, so leaving it out is right, as at _1jo. The sea has a faint straight edge south of the coast line, see the new finding.",
+    "K-5": "Dead end of the north-east tunnel unchanged to the eye; clean.",
+    "I-7": "Beach, rock, bridge and islet as before; the way across is open.",
+    "J-8": "Foot of the rock and open sea, which fades softly to the east here; clean.",
+    "E-9": "West caves and the way to 55/6 as before; clean.",
+    "F-9": "Tunnel cave, shore and rocks as before; gaps open.",
+    "E-10": "Coast line west of the beach as before; its free end is meant.",
+    "G-9": "Shores and both bridges as before, all open; clean.",
+    "G-10": "Islet, its bridge and the way south to 55/8 as before; clean.",
+    "F-10": "Two short ledges now stand at the stern platform with a small flight between them; the way up is open and the deck still reads well.",
+    "F-11": "The way past the wreck's stern fades out over the sea; clean."
+   },
+   "summary": "Both open findings are fixed: the wreck's stern platform has its ledges, and the east mouth to 55/8 is as narrow as the gap between the two rocks. Every way is open and nothing else changed for the worse. What is left is a faint straight edge of the sea south of the east coast line, low."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "F-10/b4",
+   "box": [
+    742,
+    1319,
+    755,
+    1340
+   ],
+   "ids": [
+    "floor-9"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The raised stern platform of the wreck has no ledge",
+   "text": "The stern end of the aft deck stands at about 11.2 yalm, the deck before it at 9.7: a drop of 1.5 yalm, over the 1 yalm that needs a line (W-05). The height map shows it from about (744,1321) to (747,1324) and from (750,1329) to (752,1337); between them, about (748,1326), the heights run without a step and the texture shows stairs. Right would be two short straight built ledges, like ledge-3, from the hull to each side of that way up, with the middle left open.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Two short built ledges from the hull, along the step of 1.5 yalm: (741,1314) to (745,1322) and (750,1332) to (755,1343). The way up between them is open.",
+     "changed": [
+      "ledge-4",
+      "ledge-5"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-4 and ledge-5 run from the hull along the 1.5 yalm step and leave the way up between them open, with two stair lines where the texture shows the steps."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The mouth is now 13 px, y 865 to 878 at x 1409, and the strip past it goes on at that width. North and south of it the coast follows the west foot of the two rocks, so the beach under them is gone. The view of 55/8 shows a third rock in the gap itself; I take it for the closing rock of door _1jr and left the way open, as at door _1jo.",
+     "changed": [
+      "floor-7",
+      "floor-12",
+      "wall-27",
+      "wall-30"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The mouth is 13 px wide, y 865 to 878, and the strip past it keeps that width. The 3D view of the whole zone shows the north rock's west foot and the south rock's top where the new walls run."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "K-7/c1",
+   "box": [
+    1385,
+    838,
+    1447,
+    882
+   ],
+   "ids": [
+    "floor-12"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "title": "The east passage to 55/8 is twice as wide as on 55/8",
+   "text": "Map 7 leaves the mouth about 32 px high (y 844 to 877). On 55/8 the same mouth is a gap of about 13 px between two rocks (its px y 609 to 622 at x 1212), which is y 865 to 878 at x 1404 here. The height map of 55/8 shows both rocks, and the 3D view of the whole zone shows rock in the mouth; the data of map 7 alone does not have it. Right: the way narrows to that gap, and the strip past it (floor-12) goes on at that width.",
+   "status": "fixed"
+  },
+  {
+   "id": "F003",
+   "role": "decorator",
+   "cell": "K-7/a4",
+   "box": [
+    1356,
+    920,
+    1376,
+    968
+   ],
+   "ids": [
+    "water.sea"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The sea ends in a faint straight edge south of the east coast line",
+   "text": "From the free end of coast.east at (1359,926) the edge of water.sea runs straight south-east to about (1370,960), and the colour stops at it at once: water on the west, bare paper on the east. S-05 wants no hard edge where the sea ends. It was there in the last review too, and I did not raise it then. Right: the fill reaches farther east below the end of the coast line, so that only the soft fade ends it. The coast line itself can stay.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

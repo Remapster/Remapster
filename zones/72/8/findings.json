@@ -1,0 +1,97 @@
+{
+ "format": "remapster-findings/2",
+ "map": "72/8",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T13:23Z",
+   "reviewed": {
+    "decor.svg": "4e683d58fbb764dacefb4e5920165a80497f048c",
+    "drawing.svg": "f8a8f0fc06f0e79d47bdf4db6e275ce0b9d9b5b3",
+    "labels.json": "3a09c220d718074aac7a033d31e258b397a971fb",
+    "map.svg": "42b98b6617b42e6caed1164d6ea1e0960e55c020"
+   },
+   "coverage": {
+    "G-8": "corridor and its bend agree with the data and the game map; the doorways at x 928, y 1056 and x 864 are open at about their true width; stairs lie where the texture has them; the way past the exit fades out. Reach calls z20a shut only because its zone line is wider than the doorway",
+    "H-8": "hall outline and corridor mouth agree with the data and the game map; the doorway at x 992 (door _20a) is open, the doors check only finds no wall line in it; north basin at its true place. The drops listed in the corridor are 1.4 yalms at most and lie at pillars and doorway frames, so they need no line",
+    "I-8": "the ledge closes the lower east part on its whole west side, with a shadow at its foot; arc and corners join and follow the end of the walkable floor; both pillars stand there in the 3D view; east basin at its true place. The part is cut off as the handoffs say: a real drop of about 5 yalms without stairs",
+    "G-9": "the corridor's south wall and corner agree with the data; the bend to the south past the exit is left out, as on the game map"
+   },
+   "summary": "A small, clean map: the corridor from Bhaflau Thickets, the hall and its lower east part agree with the data and with the game map's composition. The ways are open, the walls join, the drop has its line and shadow, and the exit is named and has its arrow. No findings."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T13:37Z",
+   "reviewed": {
+    "decor.svg": "b23e39b6fae3b85205f41f9ea1b65256e2b031d9",
+    "drawing.svg": "f8a8f0fc06f0e79d47bdf4db6e275ce0b9d9b5b3",
+    "labels.json": "3a09c220d718074aac7a033d31e258b397a971fb",
+    "map.svg": "70a42eb6a54792ffffae0f8d51bf3d227fad5a60"
+   },
+   "coverage": {
+    "G-8": "unchanged: corridor, doorways, stairs and the fading way past the exit are right. Reach calls z20a shut only because its zone line is wider than the doorway",
+    "H-8": "the arrow's tail starts inside the hall, clear of its west and south walls and of the corridor's mouth; the rest is unchanged. Door _20a is open; the drops listed are pillars and doorway frames",
+    "I-8": "the arrow crosses the ledge south of the balcony; its whole head lies on the lower floor and touches neither the pillar nor the south wall nor the arc; the rest is unchanged",
+    "G-9": "unchanged: the corridor's south wall and corner are right"
+   },
+   "summary": "The drop from the hall into the lower east part now has its red one-way arrow, and nothing else changed. The ways are open, the walls join, and the exit is named and has its arrow. Nothing is left open."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F013",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Added the stencil rm-one-way in its own size, pointing right, across the ledge south of the half-round balcony: tail on the hall, whole head on the court, clear of both platforms and the pillar. North of the balcony the platform is in the way. The arrow sits 16 px west of its usual anchor on the edge, because its tip would otherwise cross the outer arc.",
+     "changed": [
+      "one-way-hall-drop"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "one-way-hall-drop crosses ledge-t30bee south of the balcony, pointing right in its own size, with its tail in the hall and its head on the lower floor. The shift of 16 px to the west is right: it keeps the tip off the outer arc. The head is close to the pillar and the walls but touches none of them"
+    }
+   ],
+   "role": "decorator",
+   "cell": "I-8/a3",
+   "box": [
+    1060,
+    960,
+    1147,
+    1088
+   ],
+   "ids": [
+    "ledge-t30bee"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "No one-way arrow at the drop into the low court",
+   "text": "At the east side of the hall the floor drops about 4.5 yalms to the low court in front of the arches. Only a low kerb stands on the edge, and the court has no stairs or ramp back up, so by the data it works one way (E-09). 72/6, 72/9 and 72/10 have a red arrow at the very same drop; here there is none, so the same place reads as harmless (Z-01). Right: the stencil rm-one-way across the ledge beside the half-round balcony, pointing right, in its own size, with its tail on the hall and its head on the court, clear of the platforms.",
+   "status": "fixed"
+  }
+ ]
+}

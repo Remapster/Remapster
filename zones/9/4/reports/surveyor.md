@@ -1,23 +1,36 @@
 # Pso'Xja, map 9/4: survey
 
-First run: no notes and no findings to answer.
+Run for the regeneration ticket: bring the drawing to the style guide of today. No feedback and no open findings to answer.
 
-## Layers
+## Trims
 
-- `cross`: the picture the game's map draws. Four arms of square rooms, and the round hall between them, all at about -16 yalms. One cut at -14 takes the ceilings, the roofs of the four lift cages and the walls from 2 yalms up. A cut at 3 yalms over the floor was tried first: wall mouldings (-12 to -10) still hung over floor edges, and the lift rooms showed the inside of the lift machinery.
-- `pit`: the foot of the round hall, at -32, which lies under the hall's ledges, bridge and platform. One cut at -20. It also shows the four lift shaft bottoms (-20 to -19), which lie under the cages.
+`trim.json` is unchanged. I checked both trims again against the style guide's pages on floor, exits and dungeons, and found nothing to change.
+
+- `cross`: what the game map draws. Four arms of square rooms and the round hall between them, at about -16 yalms. One cut at -14 takes the ceilings, the roofs of the four lift cages and the walls from 2 yalms up.
+- `pit`: the foot of the round hall, at -32, under the hall's ledges, bridge and platform. One cut at -20. It also shows the four lift shaft bottoms.
 
 ## Cover
 
-Passes: cross 0.9997, pit 0.9966, whole floor 0.9865.
-In no layer's target: 0.0123 of the floor, nearly all of it thin strips at +16 to +20 along the room walls. That is over 30 yalms above this map's rooms, at the height of the next storey, so it was left out, not marked `notfloor`.
+Passes: cross 0.9997, pit 0.9966, whole floor 0.9865. 0.0123 of the floor is in no trim's target. The last run put nearly all of it at +16 to +20 along the room walls, over 30 yalms above these rooms; I did not go through it again.
+
+"Floor no picture shows" lists one place: the invisible disc at -16.8 across the round hall. Nothing is drawn there, so no trim can show it.
 
 ## Wall lines
 
-Previewed on both layers with the default settings. `city_deepest_line_yalm` 20 closes the hall's circle in `cross`, but draws the wall of the pit across the passage mouths, so it was not kept.
+Previewed on both trims with the default settings. Rooms and doorways are clean. In the round hall the lines are in pieces near the pillars, as before; the handoff says how they run on.
+
+## For the ticket
+
+What I could add for the next roles, in `handoff.json`:
+
+- `hall-ledges` (new): the four ledges, their parapets, and which one the bridge starts from.
+- `pit-under-hall`: the foot of the hall is a floor below, and only the lift shaft in the middle has no floor here.
+- `laid-floor` (new): all floor is laid stone.
+- `lift-rooms`: goes to the decorator too now, and says not to draw the shaft bottoms.
+
+Walls, exits and labels themselves belong to the other roles. The style guide's pages on walls and labels are not in this folder, so I did not check against them.
 
 ## Unsure
 
-- The shaft bottoms count as walkable floor in the data. They look like the space under a lift, not a place people go. They are shown in `pit` and not marked `notfloor`; dropping them from the drawing is reasonable.
-- The data has an invisible floor at -16.8 across the hall. Whether players can really stand on it, over the pit, was not settled.
-- The +16 strips were judged by height and place only.
+- Whether players can stand on the invisible disc at -16.8, over the pit. The data says they reach it; the 3D view shows open air.
+- The shaft bottoms count as walkable in the data. They look like the space under a lift, so I advise not to draw them. They are not marked `notfloor`.

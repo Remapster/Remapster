@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:rm="urn:remapster" width="2048" height="2048" viewBox="0 0 512 512">
-<metadata><rm:mapgen map="9/11" zone="9" map_id="11" file_id="5704" off_x="-272" off_y="-176" scale="4" vectors="1" tool="tools/mapgen compose" drawing="34b684c902d8919a" tokens="4c5f3b558da28fa5" level="3/4" edge="torn"/></metadata>
+<metadata><rm:mapgen map="9/11" zone="9" map_id="11" file_id="5704" off_x="-272" off_y="-176" scale="4" vectors="1" tool="tools/mapgen compose" drawing="9fdaac5ff2eec214" tokens="af33c661fbb3c55c" level="3/4" edge="torn"/></metadata>
 <defs><style id="rm-tokens">/* Generated from assets/style/tokens.json by tools/style/build.py. Change the tokens, not this block. */
 /* Strokes in px at 2048, for stencils and the preview: rm-s-NAME */
 .rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
@@ -47,6 +47,7 @@
 .rm-f-floor_edge{fill:#e3bd73}
 .rm-f-road{fill:#f5e1b1}
 .rm-f-edge_glow{fill:#926332;fill-opacity:0.8}
+.rm-f-pit{fill:#926332;fill-opacity:0.8}
 .rm-f-ink{fill:#432206}
 .rm-f-ink_deco{fill:#7e522e}
 .rm-f-water{fill:#8f8c62;fill-opacity:0.5}
@@ -83,6 +84,7 @@
 .rm-c-floor_edge{stroke:#e3bd73}
 .rm-c-road{stroke:#f5e1b1}
 .rm-c-edge_glow{stroke:#926332}
+.rm-c-pit{stroke:#926332}
 .rm-c-ink{stroke:#432206}
 .rm-c-ink_deco{stroke:#7e522e}
 .rm-c-water{stroke:#8f8c62}
@@ -123,7 +125,7 @@
 .rm-t-region{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:32px;fill:#6e4523;fill-opacity:0.6;font-weight:500;font-style:italic}
 .rm-t-door{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:26px;fill:#6e4523;fill-opacity:0.5;font-weight:500;font-style:italic}
 .rm-t-water{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:28px;fill:#6e4523;fill-opacity:0.6;font-weight:500;font-style:italic}
-.rm-t-sea{font-family:'Uncial Antiqua', serif;font-size:32px;fill:#977a54;font-weight:400;font-style:normal;text-transform:uppercase;letter-spacing:1.2em}
+.rm-t-sea{font-family:'Uncial Antiqua', serif;font-size:36px;fill:#6e4523;fill-opacity:0.6;font-weight:400;font-style:normal;text-transform:uppercase;letter-spacing:0.4em}
 .rm-t-grid{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:42px;fill:#541f07;font-weight:500;font-style:normal}
 /* The same labels in map units (512 viewBox), for generated maps: rm-mt-NAME */
 .rm-mt-zone_title{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:9.5px;fill:#6e4523;font-weight:600;font-style:normal;text-transform:uppercase}
@@ -135,7 +137,7 @@
 .rm-mt-region{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:8px;fill:#6e4523;fill-opacity:0.6;font-weight:500;font-style:italic}
 .rm-mt-door{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:6.5px;fill:#6e4523;fill-opacity:0.5;font-weight:500;font-style:italic}
 .rm-mt-water{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:7px;fill:#6e4523;fill-opacity:0.6;font-weight:500;font-style:italic}
-.rm-mt-sea{font-family:'Uncial Antiqua', serif;font-size:8px;fill:#977a54;font-weight:400;font-style:normal;text-transform:uppercase;letter-spacing:1.2em}
+.rm-mt-sea{font-family:'Uncial Antiqua', serif;font-size:9px;fill:#6e4523;fill-opacity:0.6;font-weight:400;font-style:normal;text-transform:uppercase;letter-spacing:0.4em}
 .rm-mt-grid{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:10.5px;fill:#541f07;font-weight:500;font-style:normal}
 /* Layers */
 #shading{mix-blend-mode:multiply}
@@ -161,12 +163,14 @@
 <g id="terrain.gen.roads"/>
 <g id="terrain.gen.tone"/>
 <g id="terrain.gen.context"/>
+<g id="terrain.gen.holes"/>
 </g>
 <g id="terrain.art" inkscape:groupmode="layer" inkscape:label="terrain.art"/>
 </g>
 <g id="shading" inkscape:groupmode="layer" inkscape:label="shading" clip-path="url(#rm-clip-torn)"><g id="shading.gen">
 <g id="shading.gen.tone"><g id="tone" opacity="0.35" clip-path="url(#rm-clip-floor)"><path id="tone.L0.b0" fill="#ffffff" d="M244.83,222.53 L244.82,222.54 L244.80,222.55 L244.79,222.57 L244.78,222.58 L244.76,222.60 L244.76,222.62 L244.75,222.64 L244.75,232.00 L251.25,232.00 L251.25,222.64 L251.24,222.62 L251.24,222.60 L251.22,222.58 L251.21,222.57 L251.20,222.55 L251.18,222.54 L251.17,222.53 L251.15,222.51 L251.14,222.51 L251.25,222.51 L251.25,222.50 L254.11,222.50 L254.13,222.49 L254.15,222.49 L254.17,222.47 L254.18,222.46 L254.20,222.45 L254.21,222.43 L254.22,222.42 L254.24,222.40 L254.24,222.38 L254.25,222.36 L254.25,219.25 L257.50,219.25 L257.50,238.36 L257.51,238.38 L257.51,238.40 L257.53,238.42 L257.54,238.43 L257.55,238.45 L257.57,238.46 L257.58,238.47 L257.60,238.49 L257.62,238.49 L257.64,238.50 L270.36,238.50 L270.38,238.49 L270.40,238.49 L270.42,238.47 L270.43,238.46 L270.45,238.45 L270.46,238.43 L270.47,238.42 L270.49,238.40 L270.49,238.38 L270.50,238.36 L270.50,235.25 L270.51,235.25 L270.51,235.14 L270.51,235.15 L270.53,235.17 L270.54,235.18 L270.55,235.20 L270.57,235.21 L270.58,235.22 L270.60,235.24 L270.62,235.24 L270.64,235.25 L284.00,235.25 L284.00,228.75 L270.64,228.75 L270.62,228.76 L270.60,228.76 L270.58,228.78 L270.57,228.79 L270.55,228.80 L270.54,228.82 L270.53,228.83 L270.51,228.85 L270.51,228.86 L270.51,228.75 L270.50,228.75 L270.50,219.25 L270.51,219.25 L270.51,219.14 L270.51,219.15 L270.53,219.17 L270.54,219.18 L270.55,219.20 L270.57,219.21 L270.58,219.22 L270.60,219.24 L270.62,219.24 L270.64,219.25 L284.00,219.25 L284.00,212.75 L270.64,212.75 L270.62,212.76 L270.60,212.76 L270.58,212.78 L270.57,212.79 L270.55,212.80 L270.54,212.82 L270.53,212.83 L270.51,212.85 L270.51,212.86 L270.51,212.75 L270.50,212.75 L270.50,209.64 L270.49,209.62 L270.49,209.60 L270.47,209.58 L270.46,209.57 L270.45,209.55 L270.43,209.54 L270.42,209.53 L270.40,209.51 L270.38,209.51 L270.36,209.50 L257.64,209.50 L257.62,209.51 L257.60,209.51 L257.58,209.53 L257.57,209.54 L257.55,209.55 L257.54,209.57 L257.53,209.58 L257.51,209.60 L257.51,209.62 L257.50,209.64 L257.50,212.75 L254.25,212.75 L254.25,209.64 L254.24,209.62 L254.24,209.60 L254.22,209.58 L254.21,209.57 L254.20,209.55 L254.18,209.54 L254.17,209.53 L254.15,209.51 L254.13,209.51 L254.11,209.50 L241.64,209.50 L241.62,209.51 L241.60,209.51 L241.58,209.53 L241.57,209.54 L241.55,209.55 L241.54,209.57 L241.53,209.58 L241.51,209.60 L241.51,209.62 L241.50,209.64 L241.50,222.36 L241.51,222.38 L241.51,222.40 L241.53,222.42 L241.54,222.43 L241.55,222.45 L241.57,222.46 L241.58,222.47 L241.60,222.49 L241.62,222.49 L241.64,222.50 L244.75,222.50 L244.75,222.51 L244.86,222.51 L244.85,222.51 Z"/></g></g>
 <g id="shading.gen.drops"/>
+<g id="shading.gen.holes"/>
 </g>
 </g>
 <g id="steps" inkscape:groupmode="layer" inkscape:label="steps" clip-path="url(#rm-clip-torn)"><g id="steps.gen">

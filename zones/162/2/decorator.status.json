@@ -1,0 +1,101 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "6da38d649cc82ab462dcd9730430c2b4b8c2e96a",
+    "edges.geojson": "476a836a52cbb1de01900364c935a99349b0938c",
+    "features.geojson": "97551c70463c359f4becd3b11d26a08e400355b8",
+    "frame.json": "f4b3846be02b7ff867e2cee18f3d8c049d19f148",
+    "trim.json": "01f62f5eddd94bfcff7c90e9000771028076b6d5",
+    "walkable.geojson": "599619b0450375c21e70401756a219b1995b9631"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stairs-on-game-map",
+   "applies_to": {
+    "box": [
+     764,
+     984,
+     900,
+     1064
+    ]
+   },
+   "text": "The cartographer's west-stairs entry says the game map draws no steps here. It draws a thin line across the way at the foot and head of each flight, near x 768 and 792, y 998 and 1050 on both upright parts, x 808 and 856, x 872 and 896. The heights and the 3D views show real steps between them, with level corners. Five flights are drawn, with lines 5 px apart, so there are fewer lines than steps. The floorplan is right as it is.",
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-labels",
+   "applies_to": {
+    "box": [
+     660,
+     796,
+     1024,
+     1316
+    ]
+   },
+   "text": "labels.json is empty on purpose: the game map prints no name but the title, the map has no exit to another zone, and passages to other maps of the zone get no name (E-04).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "candle-stands-left-out",
+   "applies_to": {
+    "box": [
+     899,
+     832,
+     1021,
+     1277
+    ]
+   },
+   "text": "The candle stands in the chambers are left out: the game map does not draw them, and they are only a few px wide. The great hall between the arms of the gallery stays plain paper, as on the game map; its floor is on map 162/1.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "6da38d649cc82ab462dcd9730430c2b4b8c2e96a",
+    "edges.geojson": "476a836a52cbb1de01900364c935a99349b0938c",
+    "features.geojson": "97551c70463c359f4becd3b11d26a08e400355b8",
+    "frame.json": "f4b3846be02b7ff867e2cee18f3d8c049d19f148",
+    "trim.json": "01f62f5eddd94bfcff7c90e9000771028076b6d5",
+    "walkable.geojson": "599619b0450375c21e70401756a219b1995b9631"
+   },
+   "outputs": {
+    "decor.svg": "d50b59e61280726ed087afbdc272573ff4d5367c",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

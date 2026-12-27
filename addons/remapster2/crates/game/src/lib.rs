@@ -35,7 +35,7 @@ mod parts {
 }
 // The stand-in's tests know the picture of these.
 #[cfg(feature = "standin")]
-#[path = "placeholder.rs"]
+#[path = "standin/core.rs"]
 mod parts;
 mod people;
 mod present;

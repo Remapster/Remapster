@@ -1,0 +1,167 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (tunnels 0.997; all floor 0.997); marked not floor, in none of these shares: 268.5 m.u.² of reached floor: tunnels.ops[1] 119.9 (tree roots, column tops and folds of the cave wall over the halls and the tunnels between them; the floor there is at -35 to -28); tunnels.ops[2] 23.6 (folds of the cave wall and roots in the west-east tunnel; its floor is at -34 to -32); tunnels.ops[3] 4.7 (roots and wall folds over the small cave; its raised mossy shelf, up to -27, stays floor); tunnels.ops[4] 3 (wall folds over the sloping tunnel; floor at -22 to -15); tunnels.ops[5] 2.1 (wall folds over the sloping tunnel; floor at -28 to -20); tunnels.ops[6] 0.2 (wall fold over the sloping tunnel; floor at -31 to -29); tunnels.ops[7] 1.5 (wall folds over the sloping tunnel; floor at -14 to -5.7); tunnels.ops[8] 17.3 (wall folds and roots over the tunnels to the passage to 68/3; floor at -6 to -4); tunnels.ops[9] 5.6 (wall folds over the tunnel; floor at -9 to -6.5); tunnels.ops[10] 6.6 (wall folds over the tunnel; floor at -12 to -9); tunnels.ops[11] 64.9 (tree roots and wall folds over the round cave and the tunnels round it; floor at -12.5 to -10); tunnels.ops[12] 5.6 (wall folds over the small cave; floor at -12 to -9); tunnels.ops[13] 7.2 (wall folds over the tunnel to the exit; floor at 14 to 18); tunnels.ops[14] 1.4 (wall folds over the steep tunnel; floor at 6 to 14); tunnels.ops[15] 3.1 (wall folds over the steep tunnel; floor at 0 to 7); tunnels.ops[16] 2.2 (wall folds over the steep tunnel; floor at -11 to 0); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8f8541c549351b5f2858598b845f99d99d1b9111",
+    "frame.json": "810908ff42b0c2fd75d717fb1eeeda2a3f816365",
+    "walkable.geojson": "5bc4342eaa56e5ccc6af77b133b9d183feebb17e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-floor",
+   "text": "The map has one floor. The brief lists 80 pieces on level 1 and 28 on level 2, many as crossing the floor: those over 3 to 4 yalm above the ground are tree roots, column tops and folds of the cave wall, no bridge and no upper way. The spots checked with mg view showed only such things. Draw no floor-L1 bars and no walls-hidden for them.",
+   "applies_to": {
+    "box": [
+     160,
+     170,
+     385,
+     356
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "round-cave-ground",
+   "text": "The brief has water in the round cave (901.9 square yalms) and the data counts its middle as unreached. In mg view it is dark mossy ground, level with its rim, with reeds, and the game map draws plain ground. Draw it as floor, not as water or a hole.",
+   "applies_to": {
+    "box": [
+     200,
+     303,
+     217,
+     321
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-east-cave",
+   "text": "The round cave in the north-east and its tunnel to the passage to 68/6 are walkable and open to the big hall. The game map leaves them out. Draw them.",
+   "applies_to": {
+    "box": [
+     359,
+     173,
+     384,
+     193
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-passage",
+   "text": "The tunnel west to the passage to 68/3 is walkable. The game map leaves it out. Draw it, open at its west end.",
+   "applies_to": {
+    "box": [
+     224,
+     268,
+     250,
+     275
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "open-ends",
+   "text": "Four ends are cuts of the data and stay open: 68/2 in the north, 68/3 in the west, 68/6 in the north-east, and the tunnel towards Wajaom Woodlands, which bends north at its east end and stops at y 312. The brief puts the exit line at px (713, 1281), before that bend; the game map fades the tunnel out near there. The traced lines are open at all four.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-columns",
+   "text": "Broken stone columns stand on the floor, up to about 20 yalm high, each about 2 map units wide or less. In map units: in the big hall near (354,199), (316,214), (321,217) and (340.5,217); in the north-east cave near (366,179), (371,179), (363,184), (373,184), (366,188) and (371,188). The trim cuts them to stumps and the wall lines leave them out. The game map draws none.",
+   "applies_to": {
+    "box": [
+     312,
+     174,
+     376,
+     220
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cave-shelf",
+   "text": "The small cave has a mossy shelf on its east side, 2 to 6 yalm over the floor at -34. It is a slope and counts as floor; the traced lines give its edge no line.",
+   "applies_to": {
+    "box": [
+     263,
+     250,
+     268,
+     262
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trim removes the cave roof, roots, vines and column tops. The game map draws none of them, so no shape of the game map is lost.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8f8541c549351b5f2858598b845f99d99d1b9111",
+    "frame.json": "810908ff42b0c2fd75d717fb1eeeda2a3f816365",
+    "walkable.geojson": "5bc4342eaa56e5ccc6af77b133b9d183feebb17e"
+   },
+   "outputs": {
+    "trim.json": "9a90bb8e6c0bd66ae35d007cc0491e99c947ce1a"
+   }
+  }
+ ]
+}

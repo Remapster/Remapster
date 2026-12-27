@@ -1,0 +1,252 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "ground",
+   "why": "the jungle floor, its ways and clearings, the shore and the road to Western Adoulin, under the tree canopy",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the tree canopy, which covers nearly all the ways"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_ke_back01_h",
+      "_ke_bush01_h",
+      "_ke_bush02_h",
+      "_ke_bush03_h",
+      "_ke_bush04_h",
+      "_ke_bush05_h",
+      "_ke_bush06_h",
+      "_ke_bush07_h",
+      "_ke_bush08_h",
+      "_ke_bush09_h",
+      "_ke_bush10_h",
+      "_ke_bush11_h",
+      "_ke_bush12_h",
+      "_ke_ceil01_h",
+      "_ke_ceil02_h",
+      "_ke_fern01_h",
+      "_ke_fern02_h",
+      "_ke_fern03_h",
+      "_ke_fern04_h",
+      "_ke_fern05_h",
+      "_ke_fern06_h",
+      "_ke_fern07_h",
+      "_ke_fern08_h",
+      "_ke_fern09_h",
+      "_ke_fern10_h",
+      "_ke_flow01_m",
+      "_ke_flow02_m",
+      "_ke_flow03_h",
+      "_ke_flow04_h",
+      "_ke_flow04b_h",
+      "_ke_flow04c_h",
+      "_ke_flow05_h",
+      "_ke_flow07_h",
+      "_ke_flow08_h",
+      "_ke_flow09_h",
+      "_ke_flow10_h",
+      "_ke_ivy01a_h",
+      "_ke_ivy01b_h",
+      "_ke_ivy01c_h",
+      "_ke_palm01_h",
+      "_ke_palm02_h",
+      "_ke_palm03_h",
+      "_ke_palm04_h",
+      "_ke_palm05_h",
+      "_ke_palm06_h",
+      "_ke_palm07_h",
+      "_ke_palm08_h",
+      "_ke_palm09_h",
+      "_ke_roof01_h",
+      "_ke_roof_fl01_m",
+      "_ke_roof_is_m",
+      "_ke_roof_os_m",
+      "_ke_roof_st_m",
+      "_ke_thic01_h",
+      "_ke_thic02_h",
+      "_ke_thic03_h",
+      "_ke_thic04_h",
+      "_ke_thic05_h",
+      "_ke_thic06_h",
+      "_ke_thic07_h",
+      "_ke_vine01_h",
+      "_ke_vine02_h",
+      "_ke_vine03_h",
+      "_ke_wood01_h",
+      "_ke_wood02_h",
+      "_ke_wood03_h",
+      "_ke_wood04_h",
+      "_ke_wood05_h",
+      "_ke_wood06_h",
+      "_ke_wood07_h"
+     ],
+     "why": "bushes, thickets, small trees, ferns, vines, flowers, palms and canopy pieces: plants that hide the floor and the foot of the banks; none is floor"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "ke_be_st_m",
+      "ke_cl01_m",
+      "ke_cl02_m",
+      "ke_cl03_m",
+      "ke_cl04_m",
+      "ke_cl05_m",
+      "ke_fl_m",
+      "ke_ro_co_m",
+      "ke_ro_cr_m",
+      "ke_ro_en01_m",
+      "ke_ro_en02_m",
+      "ke_ro_en03_m",
+      "ke_ro_st01_m",
+      "ke_ro_st02_m",
+      "ke_ro_tf_m",
+      "ke_rock01_h",
+      "ke_rock02_h",
+      "ke_rock03_h",
+      "ke_rock04_h",
+      "ke_rock05_h",
+      "ke_se01_m",
+      "ke_se02_m",
+      "ke_se03_m",
+      "ke_stone02",
+      "ke_stone03",
+      "ke_stone05",
+      "ke_stone06",
+      "ke_stone07",
+      "ke_stone08",
+      "ke_stone09",
+      "ke_wl_is_m",
+      "ke_wl_os_m",
+      "ke_wl_ro_m",
+      "ke_wl_st_m"
+     ],
+     "why": "the ground itself, its banks and rocks: mounds nobody climbs, cut open to holes otherwise"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_ke_trunk07",
+      "_ke_trunk08",
+      "_ke_trunk10",
+      "_ke_trunk11",
+      "ke_trunk03",
+      "ke_trunk05"
+     ],
+     "why": "trunks and roots of the canopy trees: they hide floor and the foot of the banks, and the cut leaves only stubs"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "ke_trunk09",
+      "_ke_moss01_h",
+      "_ke_moss02_h",
+      "_ke_moss03_h"
+     ],
+     "why": "eight fallen logs high over the ways, and the moss hanging from logs and trees: people walk under them"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "_ke_trunk07",
+      "_ke_trunk08",
+      "_ke_trunk10",
+      "_ke_trunk11",
+      "ke_trunk03"
+     ],
+     "h": [
+      13.0,
+      21.0
+     ],
+     "why": "slivers on tree roots and trunks 13 to 21 yalms up, which no way leads to"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "ke_trunk09"
+     ],
+     "h": [
+      9.0,
+      16.0
+     ],
+     "why": "the tops of the fallen logs high over the ways, which no way leads to"
+    },
+    {
+     "op": "cut",
+     "h": -0.5,
+     "box": [
+      237.6,
+      354.8,
+      241.6,
+      357.4
+     ],
+     "why": "the rock over the mouth of the cave to Sih Gates, so that the way in shows as one"
+    },
+    {
+     "op": "cut",
+     "h": -0.5,
+     "box": [
+      160.8,
+      322.6,
+      164.4,
+      325.1
+     ],
+     "why": "the rock over the mouth of the cave to Sih Gates, so that the way in shows as one"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      336.5,
+      228.0,
+      374.0,
+      337.0
+     ],
+     "h": [
+      -11.3,
+      -7.0
+     ],
+     "why": "the sandy bed of the Senroh Sea round the headlands, 7 to 11 yalms under the ways; the game map draws sea there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      360.5,
+      229.0,
+      374.0,
+      337.0
+     ],
+     "h": [
+      -11.3,
+      -1.0
+     ],
+     "why": "the raised outer rim of the sea bed, where the sand ends; the game map draws open sea there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      344.0,
+      328.5,
+      361.0,
+      337.0
+     ],
+     "h": [
+      -11.3,
+      -1.0
+     ],
+     "why": "the raised outer rim of the sea bed, where the sand ends; the game map draws open sea there"
+    }
+   ],
+   "tracing": {
+    "shortest_line_yalm": 12
+   }
+  }
+ ]
+}

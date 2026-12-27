@@ -1,0 +1,105 @@
+{
+ "format": "remapster-findings/2",
+ "map": "172/0",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T08:32Z",
+   "reviewed": {
+    "decor.svg": "16dcf98dfc9ca4e8a4dfe28d908719dcc21105fb",
+    "drawing.svg": "0de67cb62bb880f7842f0cd62d0e7d798d619851",
+    "labels.json": "55e235aa6d4687a5fba83466e43f427d945e70db",
+    "map.svg": "c88e158a1e8ee8f34d8bc4d34da59086a286f3e2"
+   },
+   "coverage": {
+    "H-4": "canal open at the data's edge as it should be, water fades; the four bank lines end at full width at y 512, neither tapered nor faded",
+    "H-5": "canal, both banks and both walls run through clean, no gap",
+    "E-7": "way past the Korroloka exit runs on dashed and fades, arrow starts clear of its end and points west",
+    "F-7": "tunnel walls follow the rock, exit open, slope is a ramp",
+    "H-6": "water work has deck, two arms and parapet at their true place; the island reach names is the parapet, meant and right; hall walls straight, door _4s1 open",
+    "G-7": "small cave and tunnel fit texture and game map, walls join the canal's wall",
+    "H-7": "bridge solid over the canal and open at both ends, banks run on under it; crossing and door _4s0 open, brick turns to rock at y 897 as in the texture",
+    "I-6": "four cells with cut corners and true, narrow doorways, corridor closed at its east end as in the texture; shelves rightly left out",
+    "I-7": "corridor runs true to the Bastok exit; the way past it is dashed, as rock lies over it, turns with the data and fades; arrow points east",
+    "H-8": "canal and banks clean; tunnel bend and the chamber's northwest corner follow the outer rock",
+    "I-8": "fork, dead end and both mouths into the chamber open and at their true width; crates rightly left out",
+    "H-9": "canal fades at the data's edge, its four lines end at full width at y 1152; chamber's west wall takes the outer edge, the 1.4 yalm rock step at (1055, 1128) is short and not on the game map, so no line is fine",
+    "I-9": "chamber outline true, rock pillar is a small closed outline; sheds and crates rightly left out; the steps of 1.4 yalm at (1185, 1112) and (1128, 1185) are short bits of the rocky rim, no line needed",
+    "J-8": "bend of the east tunnel has even width, walls join",
+    "J-9": "small cave closed all round as in the texture; both ways of the fork open; the 2.3 yalm drop at (1280, 1189) is the rock face behind the drawn wall",
+    "K-9": "dead end in the north and the wide bend fit the texture and the game map",
+    "J-10": "fork open three ways, cave in the south closed and of true shape",
+    "K-10": "wide tunnel closes in its blunt point as in the data",
+    "H-10": "side cave and fork true to the texture; the west way of the small loop is drawn open as on the game map, but rocks fill it at y 1334 to 1340 and the walkable floor stops on both sides, raised as a question for the editors",
+    "I-10": "east way of the loop and the tunnel at the top right have even width, walls join",
+    "H-11": "wide tunnel true; pool in pond green with a thin edge towards the floor, at the place where the game map has it",
+    "I-11": "junction open three ways, dead end in the east closed as in the texture"
+   },
+   "summary": "A clean, readable map: every way, chamber and dead end of the game map is there at its true place, and both exits, both doors, the bridge and the water work are right. Two small points are left, both for the editors: the canal's lines end blunt, and the data does not say for certain whether people can pass the rocks in the small loop."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "H-4/a3",
+   "box": [
+    960,
+    508,
+    1026,
+    540
+   ],
+   "ids": [
+    "wall-tf125f",
+    "wall-3",
+    "wall-tc844c",
+    "wall-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The canal's four lines end blunt while its water fades",
+   "text": "At the north end of the canal the water fades out softly, but the two walls and the two bank lines beside it stop at y 512 at full width, with a round cap. The banks' floor stops there on a hard edge too. A wall line that ends in the open tapers to a point (W-10), and the game map lets the canal's sides fade out with the water. Right would be: the walls taper over their last 28 px, and the bank lines and the banks' floor fade out with the water. Also in: H-9, the south end at y 1152, with the lines wall-t647ba, wall-t18253, wall-5 and wall-t089a6.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "data",
+   "cell": "H-10/c4",
+   "box": [
+    1046,
+    1328,
+    1064,
+    1344
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Can people pass the rocks in the small loop's west way?",
+   "text": "The west way of the small loop is drawn open, as on the game map. In the 3D view rocks lie across its whole width at y 1334 to 1340, about 1.2 to 4 yalm above the floor beside them, and the walkable floor stops on both sides of them. Both sides can be reached the other way round the loop, so nobody is cut off, but a player may be sent into a way that is shut. Somebody should try it in the game. If people can pass, the drawing is right as it is; if not, the rocks need to be shown there.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

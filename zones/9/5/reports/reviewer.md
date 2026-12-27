@@ -1,9 +1,17 @@
-# Notes, second look at map 9/5 (after the zone review)
+# Review r1 of map 9/5 (Pso'Xja), regeneration ticket
 
-- F001, F002 and F003 are fixed.
-- One new low finding, for compose: the floor at the head of the stairs from 9/6 (I-8) is very faint.
-- The label Lift stands above the round hall, 65 px from the platform, without a leader. It reads as the hall's name; a person may prefer it closer to the platform.
-- The round hall differs from the game's map on purpose: the game fills the whole circle as floor, this map leaves the lift shaft open. The data supports it.
-- Not in the game's map, but in the data: the stairs to the east gallery, the two stands with their devices, the drop hole and its arrow.
-- Reports looked at and judged fine: door _i9y (the device on the west stand), the way to 9/6 at (1068, 1095) (solid wall in 3D), and the loose end at (1108, 980) (the stair's parapet).
-- The crops of map.svg show no title banner and no compass, which the game's map has. Taken for part of the frame; no finding raised.
+F005 and F006 are fixed, and there is no new finding. The map follows the style guide of today in walls, floors, passages, holes and pit, and label.
+
+F005 and F006 are not duplicates of F002 and F003: they lie at the same things, but name other faults. What F002 and F003 asked for still holds, except that F006 took out the circle F003 had asked for and E-10 changed the name.
+
+## Unsure
+
+- The outline of the east hole (wall-te849f) is open on purpose at the foot of the stairs, though W-11 asks for a closed one. A closed line would shut the way. The fill is right in the finished map, but compose warns about it.
+- The foot of the stairs, y 1003, is the cartographer's measure from 3D views, to about 2 px.
+- The lift on 9/7 was drawn as a circle of radius 8, by F003, and other maps may still say Lift. Whether they should match this one (Z-01) is for the zone review.
+
+## Looked at and judged fine
+
+- The free end at (1108, 1003): the parapet ends there beside the open foot of the stairs.
+- The leader of Elevator, reported as running along a line for 16 px: it crosses the hall's one closed line twice, at clear angles.
+- Door _i9y (the device on the north-west stand), the way at (1068, 1095) (a wall top), and four drops in the north-east room (inside a room, W-05).

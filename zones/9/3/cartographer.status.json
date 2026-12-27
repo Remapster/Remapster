@@ -19,12 +19,29 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "1ef0cb339331453257e345b4d96eb49bd76dc85f",
+    "features.geojson": "d6db93c0225033f0e65b763910f9e5e7b47dc4ac",
+    "frame.json": "4184749806387c2c31f26a18395582c978ab0040",
+    "trim.json": "c108b9eff36661f6caca1c99c9d192604212e8b8",
+    "walkable.geojson": "ddbd54c625777833efd4546f6ae2c64dc72f9867"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "hall-shaft",
-   "text": "The middle of the round hall is left without floor on purpose: it is an open shaft down to map 9/4. The game's map draws a plain full circle. The walk is a ledge along the north and east wall from the northwest to the southeast passage. A second ledge joins the two southwest passages. The two ledges do not meet on this map: along the west and the south wall the shaft reaches the wall.",
+   "text": "The middle of the round hall is an open shaft: in 3D the walked hall of map 9/4 lies below. It is one closed line with data-hole (W-11), and compose fills it. The game map draws a plain full circle. The walk is a ledge along the north and east wall, from the northwest to the southeast passage; a second ledge joins the two southwest passages. They do not meet on this map: at the west and the south wall the shaft reaches the wall. No red arrow and no fill by hand.",
    "applies_to": {
     "box": [
      964,
@@ -33,17 +50,18 @@
      1084
     ]
    },
+   "meant": true,
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
    "id": "pits",
-   "text": "The square in the middle of three rooms is a pit with a low rim, open to map 9/4, so it has no floor. The game's map does not draw them. The doors _i9u, _i9v and _i9w lie flat at these pits (16 by 16 yalm slabs at floor height), not in a wall; svgq doors reports a wall through each, and no opening is needed.",
+   "text": "The square in the middle of three rooms is a hole down to a room of map 9/4 (W-11, data-hole). Its line now lies on the lip of the opening, 20 px wide; before it ran round the low rim, 26 px wide. The rim is 0.5 yalm high and is floor. The game map does not draw the holes. The doors _i9u, _i9v and _i9w lie flat here, not in a wall: svgq doors reports a wall through each, and no opening is needed.",
    "applies_to": {
     "box": [
      964,
@@ -52,17 +70,18 @@
      1148
     ]
    },
+   "meant": true,
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
    "id": "lift-rooms",
-   "text": "Four rooms are lift shafts (@097, @098, @099, @09a), centres (1056,864), (1184,1056), (864,1056), (992,1184). The pictures show no floor there. They are drawn as rooms with floor, as in the game's map, with their outline from the thin wall line. A lift landmark would help.",
+   "text": "Four rooms are the lifts @097, @098, @099 and @09a, centres (1056,864), (1184,1056), (864,1056), (992,1184). They are plain floor, though the pictures show none there. By E-10 a lift is a plain platform with the label \"Elevator\": the two squares and the name Lift of F001 are older than that rule.",
    "applies_to": {
     "box": [
      836,
@@ -77,11 +96,11 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
    "id": "room-walls",
-   "text": "The game's map draws each block as one open square with a small cross. The geometry has four rooms per block with narrow doorways, and that is drawn. The two west rooms north and south of y 1024 have solid wall between them. The two north rooms of that block join by a wide passage without a door.",
+   "text": "The game map draws each block as one open square with a small cross. The geometry has four rooms per block with narrow doorways, and that is drawn (R-06, dungeon page). They are chambers people walk through, so floor with walls and no room outlines (R-02). The two west rooms north and south of y 1024 have solid wall between them. The two north rooms of that block join by a wide passage without a door.",
    "applies_to": {
     "box": [
      836,
@@ -95,11 +114,11 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
    "id": "corridor-end",
-   "text": "Walls end at the zone line (y 1232). The way beyond is context, straight on to y 1293, and fades there, as the game's map fades it. The data's bend east past the line, to x 832, is left out on purpose: nobody walks there and it would point away from the exit. Small pillars along the corridor are left out.",
+   "text": "The way past the zone line (y 1232) is context, straight on to y 1270, about as far as the game map draws its walls; before it ran to y 1293. It is marked data-covered=\"no\", since compose dashed its sides and the game map has them solid. The bend east past the line, to x 832, is left out on purpose. Small pillars along the corridor are left out.",
    "applies_to": {
     "box": [
      752,
@@ -114,7 +133,25 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
+  },
+  {
+   "id": "corridor-stairs",
+   "text": "The corridor climbs by stairs across its full width, x 755 to 781: from y 1100 (0 yalm) to y 1200 (8 yalm), a landing to y 1218, then up again past the zone line. The floor is plain there; the stairs are yours (F-08). The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     752,
+     1096,
+     784,
+     1270
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -131,6 +168,21 @@
    },
    "outputs": {
     "drawing.svg": "e5f36d38647fccbe288fc9d1f5ba4426797c48c3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "1ef0cb339331453257e345b4d96eb49bd76dc85f",
+    "features.geojson": "d6db93c0225033f0e65b763910f9e5e7b47dc4ac",
+    "frame.json": "4184749806387c2c31f26a18395582c978ab0040",
+    "trim.json": "c108b9eff36661f6caca1c99c9d192604212e8b8",
+    "walkable.geojson": "ddbd54c625777833efd4546f6ae2c64dc72f9867"
+   },
+   "outputs": {
+    "drawing.svg": "2e0c146c350a7a5f1dc3359e7c1703f620197a43"
    }
   }
  ]

@@ -1,0 +1,131 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "review",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "ba55401e2df2b12daea9a9f4dfb1c759bc7290a5",
+    "edges.geojson": "25458322d00a2fede7b64e388e1dd91c78c56991",
+    "features.geojson": "dfea0ae8f2c149bb6e3485ea0b8e3f91b438ebf5",
+    "frame.json": "dcdc7d11212ec0c96dfc510fa897dc0e1444becd",
+    "trim.json": "65158852253f74a1529f88d9ce2b53644fb1cd69",
+    "walkable.geojson": "396b7103fb847b6a903fa1d908f6a3598ca38042"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "5d8237e1c12ec5d05baeb8279b7362ee26e17b1f",
+    "edges.geojson": "25458322d00a2fede7b64e388e1dd91c78c56991",
+    "features.geojson": "dfea0ae8f2c149bb6e3485ea0b8e3f91b438ebf5",
+    "frame.json": "dcdc7d11212ec0c96dfc510fa897dc0e1444becd",
+    "trim.json": "65158852253f74a1529f88d9ce2b53644fb1cd69",
+    "walkable.geojson": "396b7103fb847b6a903fa1d908f6a3598ca38042"
+   }
+  }
+ ],
+ "handoff": [
+  {
+   "id": "shaft-glow",
+   "text": "The gold shape in the shaft is the glowing bottom far below, the only landmark the game map draws here. It is traced from the game map and gold as there; it is no building and no floor. The brown round it is the fill compose gives the shaft.",
+   "applies_to": {
+    "box": [
+     966,
+     970,
+     1072,
+     1086
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "altar-drawn",
+   "text": "The small double circle on the ring path is the stone altar. The game map does not draw it; it is added at its true place and size, as people walk round it and can find their way by it.",
+   "applies_to": {
+    "box": [
+     1132,
+     1137,
+     1148,
+     1153
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints no name but the title, the map has no exit to another zone, and a passage to another map of the zone gets no label (E-04).",
+   "applies_to": {
+    "box": [
+     620,
+     530,
+     1390,
+     1520
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-stairs",
+   "text": "No stairs are drawn. The brief lists the north passage as stairs, but its texture is plain rock and its floor is level there. The west passage drops about 10 yalms with no lines across it, so it is a ramp and stays plain floor (F-08).",
+   "applies_to": {
+    "box": [
+     620,
+     530,
+     926,
+     1056
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "ba55401e2df2b12daea9a9f4dfb1c759bc7290a5",
+    "edges.geojson": "25458322d00a2fede7b64e388e1dd91c78c56991",
+    "features.geojson": "dfea0ae8f2c149bb6e3485ea0b8e3f91b438ebf5",
+    "frame.json": "dcdc7d11212ec0c96dfc510fa897dc0e1444becd",
+    "trim.json": "65158852253f74a1529f88d9ce2b53644fb1cd69",
+    "walkable.geojson": "396b7103fb847b6a903fa1d908f6a3598ca38042"
+   },
+   "outputs": {
+    "decor.svg": "b758ef9ef63a53c1a3dbbb4e19b4d5b80da7042e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

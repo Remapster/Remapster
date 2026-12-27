@@ -1,0 +1,146 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (keep 0.993; all floor 0.993); marked not floor, in none of these shares: 878.7 m.u.² of reached floor: keep.ops[1] 716.1 (collision-only plate at 10.2 (10.2 to 12.1 at its sides) inside the slab of the gallery: nothing is drawn on it, it runs on past the walls of the great hall, and the hall floor people walk on is at 0 and belongs to map 162/1); keep.ops[2] 162.7 (beams between the pillars of the great hall (kaza, kazari) and the moulding along its wall at 30 (ou02c, ou04c): 9 yalms and more over the gallery, nobody gets up there); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "97551c70463c359f4becd3b11d26a08e400355b8",
+    "frame.json": "f4b3846be02b7ff867e2cee18f3d8c049d19f148",
+    "walkable.geojson": "599619b0450375c21e70401756a219b1995b9631"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stair-walls",
+   "text": "The west stairway (climbs from 16 at the gallery to 57 at the west end, passage to 162/3) has no wall lines in the preview. No tracing setting tried gave them, and a higher cut gives a few but hides floor. It has a solid wall on both sides all the way: draw both from the edge of the floor, open at the west end and at the gallery.",
+   "applies_to": {
+    "box": [
+     176,
+     245,
+     233,
+     267
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "low-plate",
+   "text": "The data has walkable collision at 10.2 (10.2 to 12.1 at its sides) under the gallery, and brief.md and floor-L0 count it as floor, also where it sticks out past the walls. Nothing is drawn on it in the game, and the floor of the great hall is at 0 and is on map 162/1. The trim marks it as not floor: draw no floor and no dashed walls for it. The data flags it as reached; from the 3D views I take that for an error, but nobody has checked it in the game.",
+   "applies_to": {
+    "box": [
+     223,
+     242,
+     257,
+     286
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gallery",
+   "text": "The three-sided gallery at 16 runs round the great hall. Its inner edge and its two east ends are drops of 16 yalms to the hall floor of map 162/1. The game map draws it as a plain corridor in the form of a C.",
+   "applies_to": {
+    "box": [
+     232,
+     248,
+     253,
+     280
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "low-beams",
+   "text": "The narrow bars inside the great hall are beams between its pillars at 15 to 16, about 1 yalm wide and with gaps at the pillars. The trim leaves them visible because the data counts them as reached floor. The game map does not draw them and they lead nowhere, so I would leave them out. The passages to 162/1 of kind stairs in brief.md, at px (974, 1028), (974, 1084), (1009, 1084) and (1013, 1031), are these beams, not stairways.",
+   "applies_to": {
+    "box": [
+     236,
+     252,
+     256,
+     276
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-ledge",
+   "text": "A ledge about 2 yalms wide at 16 runs on from both east ends of the gallery along the walls of the hall to the east side, which is on map 162/1. The data counts it as reached floor, with passages at px (1054, 1024) and (1054, 1088). The game map ends the gallery at x 252 and does not draw the ledge. Whether a player gets past the pillar at x 252 was not checked in the game.",
+   "applies_to": {
+    "box": [
+     252,
+     247,
+     265,
+     281
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "upper-beams",
+   "text": "Removed and marked as not floor: the beams between the pillars and the moulding along the hall wall, at 19.5 and higher, over the gallery at 16. The game map draws none of them.",
+   "applies_to": {
+    "box": [
+     231,
+     247,
+     265,
+     281
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "97551c70463c359f4becd3b11d26a08e400355b8",
+    "frame.json": "f4b3846be02b7ff867e2cee18f3d8c049d19f148",
+    "walkable.geojson": "599619b0450375c21e70401756a219b1995b9631"
+   },
+   "outputs": {
+    "trim.json": "01f62f5eddd94bfcff7c90e9000771028076b6d5"
+   }
+  }
+ ]
+}

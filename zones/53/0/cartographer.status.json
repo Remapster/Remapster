@@ -1,0 +1,226 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "dd037c9583a1bdd4744f9dce7a0a8a6330c63ed7",
+    "features.geojson": "4ed7a6669e48c288e1e3fb578b3dd63abd3361ea",
+    "frame.json": "8964438b20f5bad3fd22114ce0af57d6eb0dc568",
+    "trim.json": "0553313bb735055596cc740c7b359b1220391810",
+    "walkable.geojson": "c06f6eb17c2a5246e5186875c645cac34c691511"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "dd037c9583a1bdd4744f9dce7a0a8a6330c63ed7",
+    "features.geojson": "4ed7a6669e48c288e1e3fb578b3dd63abd3361ea",
+    "frame.json": "8964438b20f5bad3fd22114ce0af57d6eb0dc568",
+    "trim.json": "0553313bb735055596cc740c7b359b1220391810",
+    "walkable.geojson": "c06f6eb17c2a5246e5186875c645cac34c691511"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "gold-buildings",
+   "text": "Three buildings the game map fills with gold have no outline here (R-06); plain floor lies under them: about (935,787)-(973,819), (947,846)-(986,877) and (973,1136)-(1011,1168). In the north half the lines at v 787 and v 877 are at once a building's side and the side wall of the steps beside it, so the gold shapes should end on them. Past the building's corner each line goes on as a parapet beside the steps: west to (922,787) and east to (998,877).",
+   "applies_to": {
+    "box": [
+     930,
+     780,
+     1015,
+     1172
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "steps",
+   "text": "Flights of steps, left as plain floor. From the walkway (6 yalms) to the street (0): (1018,766)-(1037,801) down to the south; (896,890)-(929,909) down to the east; (896,1011)-(929,1030) down to the east; (991,1011)-(1024,1030) down to the west. On the raised blocks: (922,774)-(961,787) down to the east; (959,877)-(998,890) down to the west. The way down to the low quay, (896,1126)-(922,1139), falls 2 yalms to the east; look whether it is a ramp or steps. The pier also slopes down to the south, v 1229 to 1254.",
+   "applies_to": {
+    "box": [
+     883,
+     755,
+     1037,
+     1254
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "closed-gates",
+   "text": "The four small dashed recesses under the walkway, at (960,749), (877,832), (877,1088) and (1043,1088), are shut gates in arches at street level. The walkway passes over them. They are no exits, and the game map does not show them.",
+   "applies_to": {
+    "box": [
+     871,
+     743,
+     1049,
+     1097
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "middle-way",
+   "text": "Two ways join the halves. The west one (u 898 to 920) lies at the walkway's height. The middle one (u 949 to 971) lies at street level and runs under the walkway at both ends, so the walkway's solid edges cross it there on purpose. It has a roof, but the game map shows it openly, so its sides are solid.",
+   "applies_to": {
+    "box": [
+     898,
+     909,
+     971,
+     1011
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ropes-at-the-dock",
+   "text": "The thin lines of the game map left and right of the south building (v 1138 and v 1167, u 947 to 1037) are two sign gates and low ropes between posts, about 0.8 yalm high. No wall is drawn (W-05, W-08).",
+   "applies_to": {
+    "box": [
+     947,
+     1134,
+     1037,
+     1170
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stall-bays",
+   "text": "Three bays in the walkway's outer edge, which the game map leaves out, are shop stalls with a counter: (899,726)-(918,736), (1056,874)-(1066,893) and (854,1130)-(864,1149).",
+   "applies_to": {
+    "box": [
+     854,
+     726,
+     1066,
+     1149
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-ways",
+   "text": "The ways past the three exits turn a corner soon after the zone line; the short piece drawn follows that bend. They are roofed corridors, so dashed sides are right. The game map draws gate posts at (993,722) and (1029,722), and the like at the other two exits; they are not in this drawing.",
+   "applies_to": {
+    "box": [
+     785,
+     657,
+     1135,
+     1048
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "harbour-land",
+   "text": "The lines from (864,1242) west to (768,1299) and from (1056,1242) east to (1203,1299) are the harbour's edge as the game map draws it: water to the south, land without floor to the north. The two harbour towers stand on that land. The ferry has no floor and no outline here.",
+   "applies_to": {
+    "box": [
+     768,
+     1210,
+     1203,
+     1340
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "dd037c9583a1bdd4744f9dce7a0a8a6330c63ed7",
+    "features.geojson": "4ed7a6669e48c288e1e3fb578b3dd63abd3361ea",
+    "frame.json": "8964438b20f5bad3fd22114ce0af57d6eb0dc568",
+    "trim.json": "0553313bb735055596cc740c7b359b1220391810",
+    "walkable.geojson": "c06f6eb17c2a5246e5186875c645cac34c691511"
+   },
+   "outputs": {
+    "drawing.svg": "0330a5f6a690f810a18cdfacf0b7646056bfb4ce"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "dd037c9583a1bdd4744f9dce7a0a8a6330c63ed7",
+    "features.geojson": "4ed7a6669e48c288e1e3fb578b3dd63abd3361ea",
+    "frame.json": "8964438b20f5bad3fd22114ce0af57d6eb0dc568",
+    "trim.json": "0553313bb735055596cc740c7b359b1220391810",
+    "walkable.geojson": "c06f6eb17c2a5246e5186875c645cac34c691511"
+   },
+   "outputs": {
+    "drawing.svg": "54fdc5a088408cc10c8a326384d660066395a8f6"
+   }
+  }
+ ]
+}

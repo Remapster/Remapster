@@ -1,0 +1,189 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "0c40a4c2a8efc81022090be03ca72847dabc1333",
+    "edges.geojson": "7b78f7c3cb5b45848610e41f7e132bc29935f2e7",
+    "features.geojson": "b6a0ec85fba431eb069b358f5a9753644c961e3e",
+    "frame.json": "a9d1551725e350170614c7f8671a44c282649300",
+    "trim.json": "c51540254fdd03181fed09215a2bd89103cfcc76",
+    "walkable.geojson": "00c62114341e280fab74f14b5aaed59bf9c1c006"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "0c40a4c2a8efc81022090be03ca72847dabc1333",
+    "edges.geojson": "7b78f7c3cb5b45848610e41f7e132bc29935f2e7",
+    "features.geojson": "b6a0ec85fba431eb069b358f5a9753644c961e3e",
+    "frame.json": "a9d1551725e350170614c7f8671a44c282649300",
+    "trim.json": "c51540254fdd03181fed09215a2bd89103cfcc76",
+    "walkable.geojson": "00c62114341e280fab74f14b5aaed59bf9c1c006"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "west-water",
+   "text": "The water under the cliff in the west and north-west follows the game map and the shore line in the drawing; water.webp has a gap there, though the texture shows the same dark water. In the north and east it ends where the game map lets it fade, though the data has more.",
+   "applies_to": {
+    "box": [
+     320,
+     424,
+     690,
+     1350
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tents-gold",
+   "text": "The houses the game map fills with gold at (1000, 660), (1130, 595) and (1215, 1215), and its two small ones near (990, 1130) and (1100, 1178), are tents in the data. I drew each tent as a plain gold shape at its true place and size. The name Sororo - Scribe and Notary points to the middle one of its three.",
+   "applies_to": {
+    "box": [
+     955,
+     560,
+     1320,
+     1253
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "kulatz-gold-ends",
+   "text": "Only the round outer ends of the three bridge shops are gold, as on the game map; the front halves stay floor.",
+   "applies_to": {
+    "box": [
+     640,
+     1240,
+     816,
+     1410
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "landmarks-over-walls",
+   "text": "The chimneys and the two trestles lie over the wall of the Metalworks and the cliff line on purpose, as on the game map. The strip south of the crossing (crossing-south-strip) shares its edge with the terrace wall. decor-check lists all of them.",
+   "applies_to": {
+    "box": [
+     484,
+     555,
+     1010,
+     1110
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "metalworks-leader",
+   "text": "The leader of Metalworks ends inside its outer wall, beside the large tank: there is no floor there. From the place where the game map prints the name it would cross four walls.",
+   "applies_to": {
+    "box": [
+     1460,
+     780,
+     1740,
+     840
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "firewater-basin",
+   "text": "The green place has the shape of the basin in the data, not the plain circle of the game map; the tower is the small ring, as there.",
+   "applies_to": {
+    "box": [
+     776,
+     1012,
+     876,
+     1112
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "0c40a4c2a8efc81022090be03ca72847dabc1333",
+    "edges.geojson": "7b78f7c3cb5b45848610e41f7e132bc29935f2e7",
+    "features.geojson": "b6a0ec85fba431eb069b358f5a9753644c961e3e",
+    "frame.json": "a9d1551725e350170614c7f8671a44c282649300",
+    "trim.json": "c51540254fdd03181fed09215a2bd89103cfcc76",
+    "walkable.geojson": "00c62114341e280fab74f14b5aaed59bf9c1c006"
+   },
+   "outputs": {
+    "decor.svg": "0f52eaf8d8da0d1a01bee451c5d3720547dd046e",
+    "labels.json": "cfc84026e05af0caa4b50a1cf9e571dc06fe21a1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "0c40a4c2a8efc81022090be03ca72847dabc1333",
+    "edges.geojson": "7b78f7c3cb5b45848610e41f7e132bc29935f2e7",
+    "features.geojson": "b6a0ec85fba431eb069b358f5a9753644c961e3e",
+    "frame.json": "a9d1551725e350170614c7f8671a44c282649300",
+    "trim.json": "c51540254fdd03181fed09215a2bd89103cfcc76",
+    "walkable.geojson": "00c62114341e280fab74f14b5aaed59bf9c1c006"
+   },
+   "outputs": {
+    "decor.svg": "76ebfcbc8923d3a7057218925aa2a4f47a5d6bee",
+    "labels.json": "b9ea72cc39501e9dc249471936af6c466389333f"
+   }
+  }
+ ]
+}

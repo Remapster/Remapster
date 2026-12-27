@@ -1,0 +1,41 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "islands",
+   "why": "the floating islands of the site, all in the open",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_tu_w01_h",
+      "_tu_w05b_h",
+      "_tu_w05c_h",
+      "_tu_w07_h",
+      "_tu_w08_h",
+      "_tu_w08b_h",
+      "_tu_w08c_h",
+      "_rat_w04_h",
+      "_rat_w05_h",
+      "_rat_w05l_h",
+      "_rat_w05p_h",
+      "_rat_w06_m"
+     ],
+     "why": "trees and bushes over the ground of the islands; the game map draws none"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "_tu_w01_h"
+     ],
+     "why": "crowns of the great trees: canopy tops, not floor"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,189 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the cave way and the hall in its middle, without the rock ceiling",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock ceiling over the tunnels and the hall"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      215.0,
+      277.5,
+      217.2,
+      290.8
+     ],
+     "h": [
+      -43.35,
+      -42.8
+     ],
+     "why": "plate of the middle pit where it lies under solid rock, west of the pit"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      218.0,
+      274.3,
+      222.0,
+      276.6
+     ],
+     "h": [
+      -43.35,
+      -42.8
+     ],
+     "why": "plate of the middle pit under solid rock, north-west of the pit"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      229.0,
+      274.3,
+      231.5,
+      279.0
+     ],
+     "h": [
+      -43.35,
+      -42.8
+     ],
+     "why": "plate of the middle pit under solid rock, north of the pit"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      235.8,
+      284.5,
+      237.9,
+      294.0
+     ],
+     "h": [
+      -43.35,
+      -42.8
+     ],
+     "why": "plate of the middle pit under solid rock, east of the pit"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      211.5,
+      260.3,
+      213.0,
+      270.7
+     ],
+     "h": [
+      -43.05,
+      -42.8
+     ],
+     "why": "plate of the north pit under solid rock, west of the pit"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      223.7,
+      260.3,
+      225.1,
+      270.7
+     ],
+     "h": [
+      -43.05,
+      -42.8
+     ],
+     "why": "plate of the north pit under solid rock, east of the pit"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      213.0,
+      260.3,
+      214.8,
+      262.0
+     ],
+     "h": [
+      -43.05,
+      -42.8
+     ],
+     "why": "plate of the north pit under solid rock, north-west of the pit"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      222.2,
+      260.3,
+      223.7,
+      263.0
+     ],
+     "h": [
+      -43.05,
+      -42.8
+     ],
+     "why": "plate of the north pit under solid rock, north-east of the pit"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      241.3,
+      275.5,
+      251.7,
+      276.8
+     ],
+     "h": [
+      -43.05,
+      -42.8
+     ],
+     "why": "plate of the east pit under solid rock, north of the pit"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      241.3,
+      287.6,
+      251.7,
+      289.1
+     ],
+     "h": [
+      -43.05,
+      -42.8
+     ],
+     "why": "plate of the east pit under solid rock, south of the pit"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      241.3,
+      276.8,
+      243.3,
+      278.5
+     ],
+     "h": [
+      -43.05,
+      -42.8
+     ],
+     "why": "plate of the east pit under solid rock, north-west of the pit"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      241.3,
+      286.1,
+      243.5,
+      287.6
+     ],
+     "h": [
+      -43.05,
+      -42.8
+     ],
+     "why": "plate of the east pit under solid rock, south-west of the pit"
+    }
+   ]
+  }
+ ]
+}

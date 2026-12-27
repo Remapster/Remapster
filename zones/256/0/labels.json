@@ -1,0 +1,381 @@
+{
+  "labels": [
+    {
+      "anchor": {
+        "map": [
+          1532,
+          1128
+        ]
+      },
+      "arrow": {
+        "angle": 0,
+        "gap": 196,
+        "length": 46
+      },
+      "id": "exit.zone_line:z744",
+      "label": {
+        "align": "left",
+        "offset": [
+          270,
+          14
+        ],
+        "text": "Eastern Adoulin",
+        "valign": "middle",
+        "wrap": 320
+      },
+      "link": {
+        "zone": 257
+      },
+      "note": "exits.json: the exit label compose generates (rid:z744>z753); past the arrow, which starts where the bridge ends",
+      "style": "label.exit.city",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          1193,
+          1498
+        ]
+      },
+      "id": "exit.zone_line:z746",
+      "label": {
+        "align": "left",
+        "offset": [
+          117,
+          0
+        ],
+        "text": "Rala Waterways",
+        "valign": "middle"
+      },
+      "link": {
+        "zone": 258
+      },
+      "note": "exits.json: the exit label compose generates (rid:z746>z761); on the water: no room on the land by the way; leader in place of an arrow, which would lie on the square",
+      "style": "label.exit.field",
+      "type": "exit",
+      "leader": {
+        "points": [],
+        "shape": "straight",
+        "start": "dot"
+      }
+    },
+    {
+      "anchor": {
+        "map": [
+          1356,
+          1000
+        ]
+      },
+      "arrow": {
+        "angle": 225,
+        "gap": 4,
+        "length": 40
+      },
+      "id": "exit.zone_line:z74a",
+      "label": {
+        "align": "center",
+        "offset": [
+          -161,
+          -76
+        ],
+        "text": "Rala Waterways",
+        "valign": "middle"
+      },
+      "link": {
+        "zone": 258
+      },
+      "note": "exits.json: the exit label compose generates (rid:z74a>z765); on open land, clear of the square; the game map does not print it",
+      "style": "label.exit.field",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          754,
+          685
+        ]
+      },
+      "arrow": {
+        "angle": 0,
+        "gap": 4,
+        "length": 30
+      },
+      "id": "exit.zone_line:z748",
+      "label": {
+        "align": "right",
+        "offset": [
+          18,
+          97.5
+        ],
+        "text": "Rala Waterways",
+        "valign": "middle",
+        "wrap": 240
+      },
+      "link": {
+        "zone": 258
+      },
+      "note": "exits.json: the exit label compose generates (rid:z748>z763); just below the arrow, set to the right so that both lines keep clear of the coast; the game map does not print it",
+      "style": "label.exit.field",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          443,
+          1107
+        ]
+      },
+      "arrow": {
+        "angle": 180,
+        "gap": 50,
+        "length": 40
+      },
+      "id": "exit.zone_line:z742",
+      "label": {
+        "align": "right",
+        "offset": [
+          -109,
+          -19
+        ],
+        "text": "Ceizak Battlegrounds",
+        "valign": "middle",
+        "wrap": 320
+      },
+      "link": {
+        "zone": 261
+      },
+      "note": "exits.json: the exit label compose generates (rid:z742>z79b); on the land of the way, the arrow from the end of the drawn road",
+      "style": "label.exit.field",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          942,
+          1491
+        ]
+      },
+      "arrow": {
+        "angle": 135,
+        "gap": 46,
+        "length": 48
+      },
+      "id": "exit.residential:zms8",
+      "label": {
+        "align": "center",
+        "offset": [
+          -47,
+          159
+        ],
+        "text": {
+          "key": "exit.residential"
+        },
+        "valign": "middle"
+      },
+      "note": "exits.json: the exit label compose generates (rid:zms8); gamemap: printed at (820, 1656), moved off the city wall",
+      "style": "label.exit.residential",
+      "type": "exit"
+    },
+    {
+      "id": "place.platea",
+      "type": "door",
+      "anchor": {
+        "map": [
+          1020,
+          1088
+        ]
+      },
+      "label": {
+        "text": "Platea Triumphus",
+        "offset": [
+          -16,
+          -84
+        ],
+        "align": "center",
+        "valign": "middle"
+      },
+      "note": "gamemap: printed at (1119, 1006), across the wall; moved inside the square, in the size that fits there"
+    },
+    {
+      "id": "place.big-bridge",
+      "type": "place",
+      "anchor": {
+        "map": [
+          1560,
+          1088
+        ]
+      },
+      "label": {
+        "text": "Big Bridge",
+        "offset": [
+          -7,
+          -32
+        ],
+        "align": "center",
+        "valign": "middle"
+      },
+      "note": "gamemap: printed at (1580, 1087)"
+    },
+    {
+      "id": "place.jorius",
+      "type": "region",
+      "anchor": {
+        "map": [
+          560,
+          1088
+        ]
+      },
+      "label": {
+        "text": "Jorius Yett",
+        "offset": [
+          -15,
+          -20
+        ],
+        "align": "center",
+        "valign": "middle"
+      },
+      "note": "gamemap: printed at (560, 1219); moved into the street it names"
+    },
+    {
+      "id": "hall.couriers",
+      "type": "building",
+      "anchor": {
+        "map": [
+          871,
+          951
+        ]
+      },
+      "label": {
+        "text": "Couriers' Coalition",
+        "offset": [
+          -131,
+          -81
+        ],
+        "align": "right",
+        "valign": "middle"
+      },
+      "note": "gamemap: printed at (324, 603); moved off the city wall",
+      "leader": {
+        "points": [
+          [
+            -81,
+            -81
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      }
+    },
+    {
+      "id": "hall.pioneers",
+      "type": "building",
+      "anchor": {
+        "map": [
+          650,
+          1003
+        ]
+      },
+      "label": {
+        "text": "Pioneers' Coalition",
+        "offset": [
+          -61.5,
+          -78
+        ],
+        "align": "center",
+        "valign": "middle"
+      },
+      "note": "gamemap: printed at (326, 807); moved off the city wall",
+      "leader": {
+        "points": [],
+        "shape": "straight",
+        "start": "dot"
+      }
+    },
+    {
+      "id": "hall.mummers",
+      "type": "building",
+      "anchor": {
+        "map": [
+          850,
+          1363
+        ]
+      },
+      "label": {
+        "text": "Mummers'\nCoalition",
+        "offset": [
+          -76,
+          151
+        ],
+        "align": "center",
+        "valign": "middle"
+      },
+      "note": "gamemap: printed at (380, 1496); moved to the water by the hall, as its leader crossed the city wall",
+      "leader": {
+        "points": [],
+        "shape": "straight",
+        "start": "dot"
+      }
+    },
+    {
+      "id": "hall.inventors",
+      "type": "building",
+      "anchor": {
+        "map": [
+          1272,
+          1250
+        ]
+      },
+      "label": {
+        "text": "Inventors' Coalition",
+        "offset": [
+          228,
+          168
+        ],
+        "align": "left",
+        "valign": "middle"
+      },
+      "note": "gamemap: printed at (1712, 1417)",
+      "leader": {
+        "points": [
+          [
+            168,
+            168
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      }
+    },
+    {
+      "id": "auction",
+      "type": "building",
+      "anchor": {
+        "map": [
+          672,
+          1274
+        ]
+      },
+      "label": {
+        "text": "Western Auction House",
+        "offset": [
+          -194,
+          132
+        ],
+        "align": "right",
+        "valign": "middle"
+      },
+      "note": "gamemap: printed at (391, 1382); moved left off the city wall",
+      "leader": {
+        "points": [
+          [
+            -132,
+            132
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      }
+    }
+  ],
+  "units": "px"
+}
