@@ -1,0 +1,163 @@
+{
+ "format": "remapster-findings/2",
+ "map": "56/9",
+ "next_id": 5,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T14:58Z",
+   "reviewed": {
+    "decor.svg": "2e0ac94bcd88613d32cf75c3f093cd795c92527b",
+    "drawing.svg": "7a4553868c078668190dc6cb5e00a889a6ce8c88",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "2479e38508120c339dc9759fa346d53dce075615"
+   },
+   "coverage": {
+    "F-7": "tunnel and ramp chamber follow the data, open to map 7 at _1kt; wall-26 is the drop beside the ramp",
+    "G-7": "chamber and its passage at _1ku are right and open",
+    "F-8": "wall-65 closes the storehouse's west deck off from its stairs; the east deck is open, the hall's west rim is right",
+    "G-8": "the three rocks of the chamber at c3 to d4 are not drawn; hall, bank and pool are right",
+    "H-7": "chamber with its three rocks and the east stub follow the data",
+    "I-7": "west bank and rim are right; three boulders of the chamber have no outline",
+    "H-8": "tunnels, ramp chamber and three rocks follow the data; _1kv is open though wall-2 and wall-3 are its two sides",
+    "I-8": "tunnel bend and ramp chamber are right; the arrow's head lies on the low ground",
+    "J-7": "east bank, pool and tunnel bend follow the data; the arrow's head lies on the low ground, its shaft over the pool's corner",
+    "J-8": "three rocks, ramp chamber and the hall's south rim follow the data",
+    "K-8": "three rocks, the south stub and the open passage to map 10 are right",
+    "G-9": "banks and both rope bridges join as in the data; the arrow drop.west-north-east-bank ends tight between pool and bridge",
+    "H-9": "rim, pool, standing rock and the blind tunnel follow the data",
+    "I-9": "three rocks, tunnel bend and ramp chamber follow the data; wall-29 is the drop beside the ramp",
+    "J-9": "the big chamber's south-east rim follows the data",
+    "F-9": "south chamber, gate _jk8, bank and south-west low ground follow the data; the way is open",
+    "F-10": "only the blind end of the tunnel from G-10, as in the data",
+    "G-10": "three rocks and the ramp chamber follow the data, the way at _jk9 is open"
+   },
+   "summary": "The cave map follows the data and the game map closely: tunnels, ramps, both halls with their banks, pools and rope bridges are right, and the passages are open. Two faults must go back: a wall closes the storehouse's west deck, and one chamber lacks its three standing rocks. One arrow stands too tight."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "G-8/d3",
+   "box": [
+    912,
+    1034,
+    944,
+    1074
+   ],
+   "ids": [
+    "floor-1",
+    "wall-td483f"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The three standing rocks of the chamber are not drawn",
+   "text": "The chamber is drawn as one open floor, but three rocks stand in it, and nobody can walk there. The texture and the height map of both trims have no floor at about (928-941, 1037-1051), (915-922, 1049-1057) and (922-929, 1061-1070); the traced line wall-td483f runs round the largest. The other chambers of this shape have their three rocks, such as wall-17, wall-18 and wall-19 in H-8. Right: three closed natural outlines at these places, drawn like those, with the floor of floor-1 cut out inside them.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "F-8/a4",
+   "box": [
+    709,
+    1052,
+    728,
+    1066
+   ],
+   "ids": [
+    "wall-65"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "wall-65 closes the west deck off from its stairs",
+   "text": "In the finished map the south line of the west deck runs on to the cave wall, so the deck is a closed box and its stairs lead nowhere. In drawing.svg wall-65 ends at (717, 1056), only 6 px short of the cave wall, and compose closes gaps that small. In the height map the deck at 19 goes on without a step from y 1037 to 1064 at x 711 to 717, west of the stairs; the east deck shows this opening beside wall-67. Right: end wall-65 farther east, at about x 719 to 720, so that an opening stays in map.svg between it and the cave wall. Look at the finished map after it, as reach does not report this.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "decorator",
+   "cell": "G-9/b2",
+   "box": [
+    844,
+    1040,
+    892,
+    1144
+   ],
+   "ids": [
+    "drop.west-north-east-bank"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The arrow's head is wedged between two pools and the bridge",
+   "text": "The arrow's tip lies at about (878, 1139), between the pool edges wall-51 and wall-52 and some 8 px from the bridge line wall-63, and its shaft runs over the corner of the rock outline wall-7. E-09 wants the head on the lower level with room around it. A place with more room: across wall-36 from the bank on its east side, pointing west at about y 1110, so that the head lies on the open low ground near x 855 to 885.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "cartographer",
+   "cell": "I-7/b3",
+   "box": [
+    1106,
+    911,
+    1142,
+    946
+   ],
+   "ids": [
+    "floor-1",
+    "wall-tf3c57"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Three boulders in the chamber have no outline",
+   "text": "The texture and the height map show three boulders on the floor at about (1107-1117, 912-922), (1133-1140, 917-925) and (1122-1134, 936-945), 3 to 6 yalms high over ground at 15; wall-tf3c57 traces the last one. They are as large as the small rocks that are drawn elsewhere, such as wall-16 and wall-19, so a player expects open floor here. The game map draws neither kind. Right: a small closed natural outline round each, with the floor cut out inside, as at those rocks.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
