@@ -128,6 +128,18 @@
       1,
       0
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The enclosed basin and the two pools beside the bridge are rm-f-pond now. water.lake stays rm-f-water.",
+     "changed": [
+      "water.pool",
+      "water.stream-east",
+      "water.stream-west"
+     ]
     }
    ],
    "role": "decorator",
@@ -164,6 +176,17 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "One rm-one-way on each bank, in its own size: west across ledge-3 at (863, 1017), pointing south; east across ledge-4 at (929, 1034), pointing north. Tails on the bank at about 15 yalms, heads on the hall's floor at about 4 to 7, clear of water and walls; each crosses only its ledge.",
+     "changed": [
+      "drop.west",
+      "drop.east"
      ]
     }
    ],

@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -33,6 +33,24 @@
     "trim.json": "324af325035ecd739282505a0d1fcca02646330c",
     "walkable.geojson": "ee758be404c3d94a750777c510fdecd40d73f45e"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "efa34fbc560d533df8f68ec551f43121db085669",
+    "edges.geojson": "4011ac22431613048730a61f787ae0b5fa6218e2",
+    "features.geojson": "b95057cee9a5e2050dd6452957e2b49a30ba6559",
+    "frame.json": "eb78593baa5761cacc1b9abe10149cef7a1e837f",
+    "trim.json": "324af325035ecd739282505a0d1fcca02646330c",
+    "walkable.geojson": "ee758be404c3d94a750777c510fdecd40d73f45e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -71,24 +89,6 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
-  },
-  {
-   "id": "gully-drops",
-   "text": "No one-way arrows in the gully: reach says people could only drop over ledge-3 and ledge-t54298.1 (over 10 yalms), but nothing in the data here shows that the game lets them, and the game map marks nothing.",
-   "applies_to": {
-    "box": [
-     845,
-     960,
-     950,
-     1090
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -106,6 +106,23 @@
    },
    "outputs": {
     "decor.svg": "3445f0e24ec8860d3b4b3b639aee33939f14471e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "efa34fbc560d533df8f68ec551f43121db085669",
+    "edges.geojson": "4011ac22431613048730a61f787ae0b5fa6218e2",
+    "features.geojson": "b95057cee9a5e2050dd6452957e2b49a30ba6559",
+    "frame.json": "eb78593baa5761cacc1b9abe10149cef7a1e837f",
+    "trim.json": "324af325035ecd739282505a0d1fcca02646330c",
+    "walkable.geojson": "ee758be404c3d94a750777c510fdecd40d73f45e"
+   },
+   "outputs": {
+    "decor.svg": "f6db41ceb0caf6cd3640702c0c28a37a0dd5ec4a",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
