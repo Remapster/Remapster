@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "169/2",
- "next_id": 6,
+ "next_id": 9,
  "rounds": [
   {
    "loop": 1,
@@ -379,6 +379,113 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F006",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "E-9",
+   "box": [
+    461,
+    1050,
+    776,
+    1267
+   ],
+   "ids": [
+    "wall-110",
+    "wall-111",
+    "wall-112"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "The west tunnels are pale here, but map 1 leads into them by an open way",
+   "text": "wall-110 and wall-111 (tunnels west of the west hall) and wall-112 (round room east of it, box 888,1229 to 947,1267) carry data-unreached, so they are drawn pale, as a part nobody can reach. Map 169/1 shows its way at (1088, 1184) open and at full strength, and it leads to (576, 1056) here. passages.json lists it as a floor passage 7 yalms wide. In mg view --of zone the canal bed of map 1 runs level (-21.5) through an open arch into this tunnel, with no step, bars or door, just as at the way at (1280, 1120) of map 1, whose tunnel is walked. doors.md of either map lists no door there. At the other end the tunnel opens by the same arch into the middle channel of the west hall (776, 1248), and that channel runs on under the bridge to the arch at (888, 1248) and the round room. walkable.geojson of map 2 leaves all of this out, but that of map 1 reaches the mouth at x 1087. Right: the lines at full strength, as on the other tunnels. If you have data that shows the way is shut, say which, for then map 1 must close it.",
+   "status": "open"
+  },
+  {
+   "id": "F007",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "E-9",
+   "box": [
+    461,
+    1101,
+    947,
+    1267
+   ],
+   "ids": [
+    "pillar.west-1",
+    "pillar.west-2",
+    "pillar.west-3",
+    "pillar.middle"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "Four pillars are pale with the west tunnels",
+   "text": "pillar.west-1, pillar.west-2, pillar.west-3 and pillar.middle carry data-unreached because their rooms do. Those rooms are reached from map 169/1 by the open way at (576, 1056); the cartographer has a finding on the walls wall-110, wall-111 and wall-112. Right: these four at full strength, as pillar.north, pillar.east and pillar.south. Keep them the same as the walls of their rooms: if the cartographer shows that the way is shut, they stay as they are.",
+   "status": "open"
+  },
+  {
+   "id": "F008",
+   "zone_finding": "F006",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-6",
+   "box": [
+    800,
+    735,
+    870,
+    865
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "title": "The same height has another tone than on map 1",
+   "text": "The tunnels and canal beds lie at about -21.5 yalms on both maps. Map 169/1 shows them a clear shade darker than the walkways at -16; here the tunnels have the plain tone of the walkways and the beds are lighter than on map 1. A player who takes the way at (832, 800), (1344, 928) on map 1, goes from dark floor to light floor at one height. Map 1 has its three heights set (-42.5, -12.5, 77.5); here none is set, so the main floor is -16.56 and one step down takes 15 yalms, not 7.5. Right: set the heights with ./mg tone so that floor at -21.5 is one shade below the walkways here too; map 1's three heights are the first to try. See that the high floor in the middle, up to 9 yalms, still looks right. Also in: G-7, F-8, I-9, H-10, I-10, J-10.",
+   "status": "open"
   }
  ]
 }
