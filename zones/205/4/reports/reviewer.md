@@ -1,11 +1,11 @@
-# Review r1 of 205/4, Ifrit's Cauldron
+# Review r0 after the zone review, 205/4, Ifrit's Cauldron
 
-F001 is fixed: both patches (G-10 and K-9) are gold now. No new finding, none open.
+F002, F003 and F004 are fixed. One new finding, low, for compose: six of the sixteen ledges have no shadow at their foot. They are the ones that shut their shelf off at both ends.
 
 What I am unsure of:
 
-- **What the two patches are.** The game map fills them with gold; the data has only a hollow about 3.5 yalms deep in the rock. They have no name in the data or on the game map. The east one is paler there, but both are drawn alike here.
-- **The other hollows in the chambers and tunnels.** They are 2 to 3 yalms deep in the drawn mesh, but the walkable floor runs over them and the game map shows none, so I accept that they have no line. `drops` lists their edges for that reason.
-- **Tone.** The chambers lie about 4 yalms lower than the tunnels, yet all the floor has one tone. That is how mapgen sets it for a map with so little height, so it is no finding.
+- **The likeness to the other maps.** F002 to F004 compare this map with maps 3, 5 and 17. Their drawings are not in this folder, so I judged pits and ledges by this map's data and the style guide only. The zone reviewer should compare them.
+- **The hollows inside the chambers and tunnels.** They are 2 to 3 yalms deep and stay without line or mark. The walkable floor runs over them, the game map shows none and no finding asks for them. But the walkable floor also ran over the two corner pits, which are now drawn. If the other maps draw such hollows, these should follow.
+- **Which shelves can be walked onto.** Ten ledges end free and six are closed. That rests on the cartographer's measure of 50 degrees; I checked the lines against the height map, not each slope.
 
-`doors` lists _5p4, which has no floor on this map: nothing to draw.
+`lint` lists the ten free ledge ends and `reach` the six closed shelves: both are meant. `drops` lists the hollows and rock slope outside the walls. `doors` lists _5p4, which has no floor on this map.

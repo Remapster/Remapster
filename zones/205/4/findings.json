@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "205/4",
- "next_id": 5,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -66,6 +66,44 @@
     "J-8": "unchanged: the tunnel is open all the way, wall-3 joins its neighbours"
    },
    "summary": "The two patches in the southwest and east bends are gold now, as on the game map, and read as landmarks. Nothing else changed: the walls join, and the exit and all three passages are open. No finding is left."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T11:39Z",
+   "reviewed": {
+    "decor.svg": "ac898365513eb401bf5227a69eae60f57943abc8",
+    "drawing.svg": "c13570cb12f6b3e0c52f553a9fad028fce15e85d",
+    "labels.json": "6ac6421d3eae5f8256b2bc7d2661b0db98f8a97a",
+    "map.svg": "cd37cff7cd92f4b38d0c4af64501fc4c1f2f1708"
+   },
+   "coverage": {
+    "F-6": "the corner tip and the north wall, now behind the shelf: joined",
+    "G-6": "tunnel to 205/2 open and fading; wall-tac94b meets it at the corner without a gap",
+    "F-7": "ledge-1 and ledge-2 stand at the drop of the height map, the walls behind the shelf; both join the wall at their closed ends. ledge-2 has no shadow at its foot, see the compose finding",
+    "G-7": "ledge-5 and ledge-1 stand at the drop and end free where the slope eases, the tunnel mouth is open",
+    "I-6": "tunnel to 205/2 open and fading; wall-tb6c36 meets it at the corner without a gap",
+    "J-6": "the corner tip and the north wall behind the shelf: joined",
+    "I-7": "ledge-14 closes its shelf at both ends, as its handoff says; ledge-15 ends free west of it; the tunnel mouth is open. No shadow at the foot of ledge-14, see the compose finding",
+    "J-7": "ledge-15 and ledge-16 end free, the way out to the southeast is open; ledge-13 has no shadow at its foot, same compose finding",
+    "I-8": "the shelf walls of the two chambers touch this cell at its north and south edges only: joined",
+    "J-8": "the tunnel south is open all the way at its true width; ledge-13 and ledge-9 end on wall-te2891 without a gap",
+    "F-8": "ledge-3 stands at the drop and ends free to the north where the slope eases; ledge-4 joins the wall at its west end but has no shadow at its foot, see the compose finding",
+    "G-8": "ledge-6 ends free and clear of the way south, which stays open; ledge-4 closes its shelf, as its handoff says",
+    "F-9": "only the tip of the southwest nook: joined",
+    "G-9": "ledge-4 ends on wall-tafd02 at the tunnel mouth without narrowing it; the tunnel is open down to the pit",
+    "H-8": "tunnel to 205/16 open and fading; the north wall of the chamber joins its corner",
+    "H-9": "ledge-7 closes its shelf, as its handoff says, and ledge-8 leaves the tunnel mouth open; ledge-7 has no shadow at its foot, see the compose finding",
+    "I-9": "ledge-8, ledge-11 and ledge-12 stand at the drop of the height map, their free ends are where the slope eases; the waist stays wide open",
+    "G-10": "wall-6 is a closed pit in the brown of a pit, filled up to its line, with the hollow's extent in the height map; the gold is gone and the way round the corner is open",
+    "H-10": "south walls wall-4 and wall-t38044 join behind the shelf, no gap",
+    "I-10": "only the walls behind the southern shelves touch its top edge, wall-t38044 and wall-t730ce: they run on into I-9 without a gap",
+    "J-9": "ledge-10 and ledge-12 leave the mouths of the north and east tunnels open; ledge-9 closes its shelf, as its handoff says",
+    "K-9": "wall-7 is a closed pit in the brown of a pit with the hollow's extent in the height map; wall-ted7c7 meets it, the gold is gone",
+    "J-10": "south wall wall-t730ce and wall-1 join, no gap",
+    "K-10": "the foot of the pit wall-7 is filled up to its line and wall-5 meets it; the way past it, about 15 px wide, and the way to Yhoator Jungle are open"
+   },
+   "summary": "The two corner pits are drawn as pits, the gold is gone, and all three chambers have their ledges at the drop, with the walls behind the shelves. The exit and all three passages are open and the lines join. One blemish is left for compose: six of the sixteen ledges have no shadow at their foot."
   }
  ],
  "findings": [
@@ -150,6 +188,13 @@
       "wall-5",
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-6 and wall-7 are closed pits, filled brown up to their lines, and match the extent of both hollows in the height map; the walls meet them, and the way round each corner is open, about 15 px wide at the east one"
     }
    ],
    "role": "cartographer",
@@ -164,7 +209,7 @@
    "category": "design",
    "title": "The two pits in the tunnel corners are not drawn as pits",
    "text": "At (895,1225) and (1408,1205) the ground drops from about 0 to -3.7 yalms with steep sides and no way on, the same pits as on maps 3, 5 and 17, which draw them as pits (W-12). Here the floor runs on under a gold shape. Right: one closed wall line with data-pit=\"1\" round each, and its floor taken out. The way round the corner stays open. Also in: G-10, K-9.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F003",
@@ -195,6 +240,13 @@
       "hollow-east",
       "hollow-east-edge"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the four gold shapes are gone and both places have the brown of a pit; this replaces what F001 asked for"
     }
    ],
    "role": "decorator",
@@ -215,7 +267,7 @@
    "category": "wrong",
    "title": "Two pits are filled with gold like buildings",
    "text": "Gold is the fill of a building here, and these are pits about 3.7 yalms deep. Maps 3, 5 and 17 show the same pits in the brown of a pit, so a player coming from map 2 or 16 reads two different things (Z-01, W-12). Right: take these four shapes out once the cartographer has marked the pits; compose fills them. Also in: G-10, K-9.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F004",
@@ -277,6 +329,13 @@
       "wall-ted7c7",
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-1 to ledge-16 stand at the drop round all three chambers with the walls behind the shelves; no drop at a shelf is left without a line, and every tunnel mouth is open. Free ends where the slope eases, and six closed shelves, are right as the cartographer explains them. Map 5 is not in this folder, so the likeness to it is not checked here"
     }
    ],
    "role": "cartographer",
@@ -291,7 +350,42 @@
    "category": "missing",
    "title": "The ledges round the three chambers are missing, map 5 has them",
    "text": "The chamber floor lies at -4 yalms and a shelf runs round it at about 0. Between them the ground drops by 3 to 4 yalms within 1 to 2 yalms, more than people can climb. Map 5 has the same kind of chamber and draws this ledge inside its wall (its ledge-1 to ledge-12); here the shelf and the chamber are one flat floor without a line (W-05, Z-01). You can see it at (780,900): -0.3 at x 776, -4.0 at x 782. Right: ledge lines at the drop as on map 5, where the shelf is wide enough to show, and open where a tunnel slopes down into the chamber. Also in: F-7, F-8, G-7, I-7, J-7, H-9, I-9, J-9.",
-   "status": "open"
+   "status": "fixed"
+  },
+  {
+   "id": "F005",
+   "role": "compose",
+   "cell": "F-7/c3",
+   "box": [
+    776,
+    857,
+    810,
+    932
+   ],
+   "ids": [
+    "ledge-2",
+    "ledge-4",
+    "ledge-7",
+    "ledge-9",
+    "ledge-13",
+    "ledge-14"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "Six ledges have no shadow at their foot, the other ten have one",
+   "text": "All sixteen ledges stand on the same drop of about 3.5 yalms, so each needs the soft shadow on the chamber floor along its foot (H-06). It is there at the ledges with a free end, for example at ledge-5 and ledge-16, where the floor about 12 px from the line is near (223,186,116). At ledge-2, ledge-4, ledge-7, ledge-9, ledge-13 and ledge-14 the floor at that distance is near (233,199,129), as it is beside any cave wall. These six are the ledges that meet the wall at both ends and shut their shelf off, so the shadow seems to be left out where the upper side cannot be reached. Right: the same shadow along these six. Also in: F-8, G-8, H-9, I-7, J-7, I-9, J-9.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
