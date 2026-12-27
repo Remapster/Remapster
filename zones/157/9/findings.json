@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "157/9",
- "next_id": 3,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -176,6 +176,143 @@
      "text": "The two points are gone. The pool ends blunt, its water follows the new walls, and it stays clear of the southeast chamber."
     }
    ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-3",
+   "box": [
+    930,
+    390,
+    1118,
+    446
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The name Ninth Floor is missing",
+   "text": "The game map prints ~Ninth Floor~ under the title, and labels.json of this map is empty. Maps 157/5 and 157/7 have theirs (Fifth Floor, Seventh Floor), so a player who changes maps loses the name of the floor (N-03, Z-01). Right: the label \"Ninth Floor\", type place, centred at x 1024, y about 417, without the tildes, as on 157/5 and 157/7.",
+   "status": "open"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F009",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    964,
+    964,
+    1084,
+    1084
+   ],
+   "ids": [
+    "wall-5"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The central pillar is a plain square, unlike on 157/6 and 157/8",
+   "text": "The floor's edge round the pillar is the same on all floors: four gently bowed sides that meet in corners at about (974,974). 157/6 and 157/8 draw it so. Here it is a square whose corners at 966 and 1082 lie about 8 px out on the floor (Z-01, M-03). Right: the outline of 157/8, wall-t01488.",
+   "status": "open"
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F014",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-4",
+   "box": [
+    480,
+    480,
+    1560,
+    1560
+   ],
+   "ids": [
+    "tower.outline"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "title": "The tower's outline lies off centre",
+   "text": "Its centre is at about (1016,1016), while the tower's centre, by the pillar and the round chambers, is (1024,1024), where 157/4, 157/5 and 157/8 have the outline. It seems traced from the game map without the shift that lines the game map up with the data. The line jumps when a player changes maps (Z-01). Right: move it 8 px east and 8 px south.",
+   "status": "open"
+  },
+  {
+   "id": "F006",
+   "zone_finding": "F017",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "F-6",
+   "box": [
+    799,
+    799,
+    823,
+    823
+   ],
+   "ids": [
+    "warp-pad.ring"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The ring on the northwest platform is on this map only",
+   "text": "The same small platforms on 157/4, 157/6 and 157/7 have no inner ring, and the game map shows none (Z-01). Right: leave out the circle warp-pad.ring; the platform's own outline stays.",
+   "status": "open"
   }
  ]
 }
