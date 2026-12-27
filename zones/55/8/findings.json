@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "55/8",
- "next_id": 4,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -192,6 +192,79 @@
      "text": "The coast still has no line between the end of the shore's wall at (999,1303) and (992,1321), and the same holds near (780,1250). It is for compose, which has not changed it."
     }
    ]
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F004",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-10/b3",
+   "box": [
+    970,
+    1268,
+    1026,
+    1314
+   ],
+   "ids": [
+    "floor-113"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "The low shore fades out as a passage to 55/4, which has none there",
+   "text": "floor-113 leads the low shore south and fades out like a passage. 55/4 shows no floor and no opening there. In the data of 55/4 the floor goes on only to its px y 787 (y 1299 here) and ends at the rock; the next shore on 55/4 begins 25 px farther south and is drawn as out of reach. A player looks on 55/4 for a way that is not there. Right: keep this last piece of floor on map 8 and close it with a wall at its real end, about y 1299, from x 972 to 1000, narrowing to the coast at about x 992, y 1304.",
+   "status": "open"
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F005",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "I-7/d1",
+   "box": [
+    1182,
+    810,
+    1214,
+    910
+   ],
+   "ids": [
+    "floor-61",
+    "floor-64",
+    "floor-67",
+    "floor-70"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The four wrecks have no ledge at the stern deck, unlike those of the other maps",
+   "text": "All wrecks of the zone are the same ship. Its stern deck lies about 3 yalms above the middle deck, and only the stern stairs lead up (compare the 3D views at 1200,825 here and at 1105,900 on 55/4). 55/4, 55/5, 55/7 and 55/9 draw that drop as a line across the ship that leaves the stairs open; map 8 draws none on any of its four, so the deck reads as flat. Right: on each wreck one built line across the ship at the stern stairs, open at the stairs, as wall-59 and wall-60 on 55/4. Also at: 1137,660; 873,1114; 1082,1220.",
+   "status": "open"
   }
  ]
 }
