@@ -1,0 +1,130 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (halls 0.999; all floor 0.998); marked not floor, in none of these shares: 670 m.u.² of reached floor: halls.ops[1] 132.3 (ledges on the walls, pillars and door lintels of the square hall, its corridors and side chambers; the floor here is at 0 to 2); halls.ops[2] 67 (window sills, pillar tops and the ledge under the roof of the garden; its floor is at -1.5 to 0.7); halls.ops[3] 136.2 (wall ledges round the eight-sided hall, its corridors and the G-7 crossing; the floor is at 0); halls.ops[4] 5.1 (wall ledge and roots at the foot of the northern stairs, floor at 0 to 1); halls.ops[5] 87.8 (wall ledges and lintels of the H corridor, its side chambers and the wide halls; the floor is at 0); halls.ops[6] 41.1 (wall ledges of the wide hall in I-8/J-8; the floor is at 0); halls.ops[7] 61.6 (wall ledges and roots of the J corridor and the wide hall in J-6; the floor is at 0); halls.ops[8] 73.7 (wall ledges and lintels of the K corridor and its two side chambers; the floor is at 0 to 1); halls.ops[9] 25.4 (wall ledges of the upper corridor in F-6; the floor is at 8); halls.ops[10] 46.5 (wall ledges of the upper corridor in I-3/J-3; the floor is at 8); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "35f6314a91cac7a3190b5c22b38c37dd28811983",
+    "frame.json": "ea919796ddaf3e31ac984e886008ad2a36af0443",
+    "walkable.geojson": "7baff332f56853ce19c0ec5d7d46b403835edfae"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stairs-no-lines",
+   "text": "The four long stairs up to the exits and to the upper corridor in I-3 have no wall lines in the preview; five tracing settings were tried singly and none brought them. They have built walls on both sides: join the lines of the corridor above and below, along the edge of the steps, round at the turns. Stairs at (map units) 224,200; 192,165; 288,205; 350,98.",
+   "applies_to": {
+    "box": [
+     178,
+     92,
+     358,
+     228
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "garden-pond",
+   "text": "The garden is a roofed hall with a pond round a raised way (floor about -1.5) and a round island, joined by a short bridge at 192,302. The dark ground on both sides is a real pond with water lilies, though the brief says the game map shows no water: the game map leaves the whole garden out. The green crumbs of floor in the pond are roots, leaves and plants, no ground to walk on. The preview's lines on the island's east side follow tree roots, not a wall.",
+   "applies_to": {
+    "box": [
+     177,
+     278,
+     207,
+     337
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "not-on-game-map",
+   "text": "The game map does not draw the garden (F-9, F-10) nor the part north of the J-7 crossing: the hall in J-6, the K corridor with two side chambers and the upper corridor to I-3. The data has reached floor there, so the trim shows it.",
+   "applies_to": {
+    "box": [
+     288,
+     80,
+     368,
+     215
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "chamber-doors",
+   "text": "The eight side chambers off the H, K and row 11 corridors and the one inside the square hall in F-11 each stand behind a door. The trim cuts their lintels away, so doorway and corridor read as one floor; crumbs of the door frames stay. Take the door widths from the brief.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "open-ends",
+   "text": "The floor ends open, with no wall in the data, at 288,84 (upper corridor), 178,160 and 272,190 (stair tops). The west end at 144,352 is the passage to 159/2. The preview closes some of these ends with a line: that is the edge of the data.",
+   "applies_to": {
+    "box": [
+     144,
+     80,
+     300,
+     356
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-ledges",
+   "text": "Marked as no floor: ledges on walls, pillars, lintels and window sills, 2.5 yalms or more over the floor below. That is all of level 1 in the brief apart from tiny crumbs, so nothing there is a bridge or an upper storey. No shape the game map draws is removed.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "35f6314a91cac7a3190b5c22b38c37dd28811983",
+    "frame.json": "ea919796ddaf3e31ac984e886008ad2a36af0443",
+    "walkable.geojson": "7baff332f56853ce19c0ec5d7d46b403835edfae"
+   },
+   "outputs": {
+    "trim.json": "144d376e5c5add52d052809522fdbbcea4eb6f6f"
+   }
+  }
+ ]
+}
