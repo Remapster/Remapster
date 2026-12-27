@@ -1,0 +1,104 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "6195af2a129649dbadd093528bff665c7858f77d",
+      "drawing.svg": "f539122106a4ca1709fc669c0ac7f957d83c0bd3",
+      "labels.json": "24dd2d960e35301f066ad13a5ac50a41c2ab24e5",
+      "map.svg": "0efe27afbe9bef4c0c85d3f0c8f80311a4865f72"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "I-5/b3",
+       "severity": "low",
+       "category": "missing",
+       "title": "the hall's way to Northern San d'Oria has no arrow"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "G-6/d3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "two neck lines stand beside the steep rock, not on it"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "I-10/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "short free walls end square instead of in a point"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "G-10/d4",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "the floor's cut-out makes Knightwell a jagged shape"
+      },
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "H-11/c3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "west corner of the long field wall stands 4 px too far east"
+      },
+      {
+       "id": "F006",
+       "role": "decorator",
+       "cell": "F-12/d2",
+       "severity": "low",
+       "category": "readability",
+       "title": "the arrow to La Theine Plateau all but touches the cliff"
+      },
+      {
+       "id": "F007",
+       "role": "cartographer",
+       "cell": "G-13/c1",
+       "severity": "low",
+       "category": "readability",
+       "title": "two cut-off hills read as stray strokes"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 medium, 5 low, sent back from the cartographer"
+  }
+ ]
+}

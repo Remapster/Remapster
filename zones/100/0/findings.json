@@ -1,0 +1,285 @@
+{
+ "format": "remapster-findings/2",
+ "map": "100/0",
+ "next_id": 8,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T11:23Z",
+   "reviewed": {
+    "decor.svg": "6195af2a129649dbadd093528bff665c7858f77d",
+    "drawing.svg": "f539122106a4ca1709fc669c0ac7f957d83c0bd3",
+    "labels.json": "24dd2d960e35301f066ad13a5ac50a41c2ab24e5",
+    "map.svg": "0efe27afbe9bef4c0c85d3f0c8f80311a4865f72"
+   },
+   "coverage": {
+    "E-4": "covered way to Ghelsba Outpost opens cleanly, dashed sides fade out, walls join",
+    "F-4": "both cliff lines run on unbroken along the way, nothing to raise",
+    "F-5": "west cliff joined, road starts as on the game map, trees in place",
+    "G-4": "only the north cliff cuts the corner, joined and natural",
+    "G-5": "north cliff unbroken, road and trees as on the game map",
+    "H-5": "cliff joins the city wall; hall in the wall arm is right by the inside trim and meant",
+    "I-5": "both gates' ways open and dashed; hall's way to Northern San d'Oria has no arrow, see finding",
+    "H-6": "saddles between the hills are walkable, so open is right; wall-tb0847 is off the steep neck",
+    "I-6": "south gate open, city wall joined, way past it dashed and fading",
+    "F-6": "west tower filled dark as on the game map, cliff bulges round it, road spur right",
+    "G-6": "large hill outlined on its rock; short line wall-10 sits beside the steep neck, see finding",
+    "F-7": "west cliff and the wedge of rock join, tree in place",
+    "G-7": "road and four trees follow the game map, nothing cut off",
+    "J-6": "city wall and its paler east side join; the arrow head stops about 5 px short of the line",
+    "I-7": "cliff south of the gate joined, floor right up to it",
+    "J-7": "arch to East Ronfaure open, sides fade, cliff beyond it tapers as on the game map",
+    "E-7": "corner of the west bay joined, natural line",
+    "E-8": "covered way to Bostaunieux Oubliette open and dashed; the tall drop listed here is the rock over its mouth",
+    "F-8": "bay, road and trees as on the game map, cliffs unbroken",
+    "H-7": "tree group and road follow the game map, rock nose of the cliff closed",
+    "H-8": "three small hills on their rock; the saddle between is walkable in the data, so it stays open",
+    "I-8": "east cliff joined over the whole cell",
+    "G-8": "hill row on its rock with walkable saddles, large hill's outline closed",
+    "F-9": "west cliff joined, runs on to the Outpost",
+    "G-9": "Outpost house at its place, leader ends in it and crosses only the cliff; road fork right",
+    "H-9": "hill, arch and saddles match the heights; short lines wall-5 and wall-13 lie on the neck",
+    "I-9": "rock spur and road as in the texture, arch over the low hillock right",
+    "H-10": "large hill right; ruined walls at their places, their open ends partly square, see finding",
+    "I-10": "hill right; ruined wall pieces match the heights, open ends partly square, see finding",
+    "J-9": "way to East Ronfaure open between two joined cliffs, no seam at the exit",
+    "K-9": "way past the exit fades out, arrow starts just beyond it",
+    "J-10": "east cliff runs down unbroken, nothing beyond it",
+    "F-10": "west cliff joined, field wall at its place, leader of the Outpost clear",
+    "G-10": "road and trees right; west half of the pond is angular, see finding",
+    "F-11": "west cliff and corridor right; field walls end at the cliff as in the data",
+    "G-11": "ridge joined, road ends as on the game map; pond corner at (940,1371) is a spike, see finding",
+    "H-11": "pond's east end angular, see the finding of G-10; name clear of lines; west corner of the long wall 4 px off",
+    "I-11": "long field wall solid in 3D and on the game map, so closed is right though the walkable floor runs on; east tower right",
+    "H-12": "ridge and hill outlines closed, hill in the south at its rock",
+    "I-12": "hills with walkable saddles, all on their rock",
+    "J-11": "east cliff takes the long wall's end cleanly, short wall beyond it ends with the data",
+    "J-12": "ridge closed, arch right; stray wedge at the data's edge, see finding",
+    "F-12": "corridor to La Theine Plateau open; the arrow's head is about 1 px from the west cliff, see finding",
+    "G-12": "field wall and hills at their places, ends taper",
+    "F-13": "ridge end closed, exit name clear of it; floor ends straight with the data, which is meant",
+    "G-13": "small hill right; half outline at the data's edge looks stray, see finding"
+   },
+   "summary": "A sound map: cliffs join, all exits but the meant one are reached, names, roads and trees follow the game map. The pond Knightwell is jagged where the game has a rounded shore, and that sends the map back. The rest are blemishes: an arrow head too close to a cliff, a missing arrow, a few short lines out of place."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "I-5/b3",
+   "box": [
+    1106,
+    644,
+    1140,
+    668
+   ],
+   "ids": [
+    "exit.zone_line:z2s2"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "the hall's way to Northern San d'Oria has no arrow",
+   "text": "The way out of the wall arm (exit z2sa, floor-9) is drawn open and fading at (1106, 656), but no arrow starts there. The shared name stands for both ways (E-05), yet only the gate at y 688 has an arrow, so the upper opening looks unexplained. Right: a second arrow from the end of the drawn way at about (1140, 656) towards the same name, clear of the lower arrow. The name stays single.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "G-6/d3",
+   "box": [
+    934,
+    770,
+    980,
+    796
+   ],
+   "ids": [
+    "wall-10",
+    "wall-tb0847"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "two neck lines stand beside the steep rock, not on it",
+   "text": "The short lines between the small hills should mark the steep part of each neck. wall-10 runs (935,771) to (940,779), where the walkable floor goes through; the blocked piece lies at about (941,775) to (947,781), which is left open. wall-tb0847 runs (964,794) to (972,788); the blocked piece lies at about (972,794) to (978,787). wall-3 and wall-2 are on theirs. Right: end each of the two lines at the far end of its blocked piece, and leave the walkable gap where the data has it.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "compose",
+   "cell": "I-10/b2",
+   "box": [
+    1120,
+    1262,
+    1134,
+    1282
+   ],
+   "ids": [
+    "wall-t51787",
+    "wall-tf0c71",
+    "wall-tcf844",
+    "wall-te13a6",
+    "wall-t98438"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "short free walls end square instead of in a point",
+   "text": "A wall that ends in the open tapers (W-10). On short free-standing pieces the taper is missing at one end or at both: wall-t51787 is square at both ends, wall-tf0c71 at its east end, wall-tcf844 at its west end, wall-te13a6 at its east end, wall-t98438 at its south end. The lines in drawing.svg are plain, so the taper is what fails on lines this short. Right: a point at each open end, shorter where the line is short. Also in: H-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "cartographer",
+   "cell": "G-10/d4",
+   "box": [
+    900,
+    1316,
+    1020,
+    1372
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "the floor's cut-out makes Knightwell a jagged shape",
+   "text": "The pond has straight sides and sharp spikes, at (904,1319), (940,1371) and (1014,1369), so it reads as a broken shard. The texture and the game map show a rounded pond that widens at the bends. The water lies under the floor, so only the cut-out in floor-1 can put it right; I agree with the decorator's handoff pond-outline. Right: a hole that follows the dark water of texture:field with soft bends: round west end at x 903 to 910; the bulge at the north-east corner out to about (954,1320); the south-west bulge from about (934,1366) to (944,1370), not a spike; the swellings at x 975 to 985, y 1349 and y 1370; round east end at about (1017,1366). The data's walkable edge cuts two of these bulges off, so follow the texture there. The decorator then sets water-knightwell and edge-knightwell to the new edge. Also in: G-11, H-11.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "cartographer",
+   "cell": "H-11/c3",
+   "box": [
+    1038,
+    1422,
+    1048,
+    1456
+   ],
+   "ids": [
+    "wall-t54704"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "west corner of the long field wall stands 4 px too far east",
+   "text": "wall-t54704 turns south at x 1044. The texture and the height map have the corner and the short arm at x 1040. Right: the corner at (1040,1424) and the arm down to the cliff line at x 1040, ending on it. The wall itself stays closed.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "role": "decorator",
+   "cell": "F-12/d2",
+   "box": [
+    786,
+    1530,
+    812,
+    1562
+   ],
+   "ids": [
+    "exit.zone_line:z2sc"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "the arrow to La Theine Plateau all but touches the cliff",
+   "text": "The west wing of the arrow's head, at about (790,1533), ends about 1 px from the ink of the cliff line wall-tfe6b5, so at normal size the two run together. Right: an arrow of up to 52 px, whose head is smaller (E-05), or one a few px farther east, so that both wings stand clear of the two cliffs. It stays in the corridor and starts at the zone line.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "role": "cartographer",
+   "cell": "G-13/c1",
+   "box": [
+    894,
+    1592,
+    908,
+    1611
+   ],
+   "ids": [
+    "wall-tee415",
+    "wall-t144b1"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "two cut-off hills read as stray strokes",
+   "text": "wall-tee415 at (896 to 905, 1594 to 1609) is half the outline of a small hill that the data cuts off at x 896. Both ends taper on the floor, so it looks like a loose hook. wall-t144b1 at (1304 to 1311, 1526 to 1545) in J-12 does the same at x 1311 and makes a barb on wall-t1087f. Right: bring each outline to the floor's end and take the floor out inside it, so that it reads as a rock at the edge. Also in: G-12, J-12.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
