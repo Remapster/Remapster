@@ -36,6 +36,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "a388a3182461aac888396baf6c78f54b301b44ed",
+    "features.geojson": "950717a7cb7fc7142d7999a17e61963651470bc1",
+    "frame.json": "c845b53b228269584c9f0abe49162a58922ed754",
+    "trim.json": "7476b548d09109deb9be5da046c7f1f4bb96f714",
+    "walkable.geojson": "ebadcf4e4904224bf17be04a9b54f49c70903d87"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -98,13 +115,13 @@
   },
   {
    "id": "lava-pools",
-   "text": "The five closed ledges in the great hall are the shores of lava pools, 1.1 to 2.5 yalm down to the ground the data has over the lava. They are no pits, because the data lets people stand there. The lava is inside each line. In the three big ones it is C-shaped: the rock it bends round is hall floor, joined to the hall by a neck people walk over, so put no lava and no line on it. The two round pools have a small rock in the middle that is not drawn; the decorator may add it.",
+   "text": "All eleven lava pools now have one drawing, as on 63/2 and 63/4: a closed wall line with the floor cut out inside it. Until they are filled they show bare paper. Decorator: fill each with rm-f-canopy up to its line, and take out your thin edges pool.west, pool.hall-1 to pool.hall-4 and pool.south. The lines are ledge-431 to ledge-437, ledge-t39db3, ledge-t4f631, ledge-t16069 (west) and ledge-t56071 (south). In the three big ones the lava is C-shaped: the rock it bends round is hall floor, so put no lava on it. The rocks in the two round ones stay yours. The lines carry no pit or hole mark, so that compose does not fill them brown.",
    "applies_to": {
     "box": [
-     982,
-     982,
+     797,
+     976,
      1142,
-     1110
+     1383
     ]
    },
    "for": [
@@ -116,26 +133,8 @@
    "at": "2026-12-27"
   },
   {
-   "id": "small-pools",
-   "text": "Six smaller lava pools have no line from me, as the ground over them lies under 1 yalm lower than the floor: px 806,993; 1003,982; 1000,1003; 1109,1000; 1129,1003; 987,1374. Draw their edges if you show lava.",
-   "applies_to": {
-    "box": [
-     780,
-     970,
-     1140,
-     1385
-    ]
-   },
-   "for": [
-    "decorator"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
    "id": "gates",
-   "text": "A rock gate stands across each of the four passages in the zone's geometry, so all four ways on are marked as covered and look alike. The game map closes and rounds these ends.",
+   "text": "A rock gate stands across each of the four passages in the zone's geometry. The ways on have solid sides all the same, as on 63/2 and 63/3 (F005). The game map closes and rounds these ends.",
    "applies_to": {
     "box": [
      855,
@@ -153,94 +152,18 @@
    "at": "2026-12-27"
   },
   {
-   "id": "pool-1",
-   "text": "The C-shaped lava of a big pool: a drop all round the C, so an island on purpose. The rock inside the bend is hall floor and not part of it.",
+   "id": "pools-by-wall",
+   "text": "The four small pools at the hall wall, ledge-434 to ledge-437, sit 1 to 3 px further into the hall than in the data, so that their line and the wall do not run into one.",
    "applies_to": {
     "box": [
-     1029,
-     981,
-     1070,
-     1019
+     996,
+     976,
+     1137,
+     1012
     ]
    },
-   "meant": true,
    "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "pool-2",
-   "text": "The C-shaped lava of a big pool: a drop all round the C, so an island on purpose. The rock inside the bend is hall floor and not part of it.",
-   "applies_to": {
-    "box": [
-     1029,
-     1029,
-     1067,
-     1070
-    ]
-   },
-   "meant": true,
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "pool-3",
-   "text": "The C-shaped lava of a big pool: a drop all round the C, so an island on purpose. The rock inside the bend is hall floor and not part of it.",
-   "applies_to": {
-    "box": [
-     981,
-     1042,
-     1019,
-     1084
-    ]
-   },
-   "meant": true,
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "pool-4",
-   "text": "Lava pool: a drop on all sides, an island on purpose.",
-   "applies_to": {
-    "box": [
-     991,
-     1091,
-     1015,
-     1111
-    ]
-   },
-   "meant": true,
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "pool-5",
-   "text": "Lava pool: a drop on all sides, an island on purpose.",
-   "applies_to": {
-    "box": [
-     1119,
-     1027,
-     1143,
-     1047
-    ]
-   },
-   "meant": true,
-   "for": [
+    "decorator",
     "reviewer"
    ],
    "units": "px",
@@ -277,6 +200,21 @@
    },
    "outputs": {
     "drawing.svg": "4110445cafbef50192e878439025af20bedb5b2e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "a388a3182461aac888396baf6c78f54b301b44ed",
+    "features.geojson": "950717a7cb7fc7142d7999a17e61963651470bc1",
+    "frame.json": "c845b53b228269584c9f0abe49162a58922ed754",
+    "trim.json": "7476b548d09109deb9be5da046c7f1f4bb96f714",
+    "walkable.geojson": "ebadcf4e4904224bf17be04a9b54f49c70903d87"
+   },
+   "outputs": {
+    "drawing.svg": "4507f682a3bb16a45500903351e5066b1ebdbe0b"
    }
   }
  ]
