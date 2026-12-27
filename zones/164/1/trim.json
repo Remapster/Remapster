@@ -1,0 +1,91 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "corridors",
+   "why": "the corridors, store rooms and halls of the citadel; no walkable floor lies over other floor on this map",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings over the corridors and rooms, and the cargo platforms hanging under them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      207,
+      223,
+      305,
+      305
+     ],
+     "h": [
+      -3.3,
+      -2.7
+     ],
+     "why": "an invisible sheet 3 yalms under the corridors, in blocks of 16 map units: the game draws nothing on it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      236,
+      191,
+      315,
+      219
+     ],
+     "h": [
+      6.4,
+      7.3
+     ],
+     "why": "cargo platforms hanging on ropes under the ceiling, north corridor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      236,
+      214,
+      240,
+      218
+     ],
+     "h": [
+      0.8,
+      1.3
+     ],
+     "why": "cargo platform hanging on ropes over the low west end of the north corridor (floor -6)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      207,
+      240.5,
+      305,
+      305
+     ],
+     "h": [
+      0.5,
+      7.3
+     ],
+     "why": "the floor here is flat at 0: what is higher is hanging cargo platforms, crates, tables and shelves"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      287.5,
+      191,
+      305,
+      209
+     ],
+     "h": [
+      0.5,
+      7.3
+     ],
+     "why": "tables, shelves, crates, platforms and the lintels of the doorways in the three north store rooms and their corridor, floor 0"
+    }
+   ]
+  }
+ ]
+}
