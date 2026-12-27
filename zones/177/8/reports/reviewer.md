@@ -1,11 +1,9 @@
-# Review r0, map 177/8
+# Review r0 of the second loop, map 177/8
 
-No finding above low.
+All five open findings are fixed. No new finding.
 
 What I am unsure of:
 
-- **Middle chamber (H-8).** Measured, its sides are about 2.5 yalm too far out each. The game map draws it wide too, and walkable.geojson counts the strips, so I raised it as low.
-- **Passage to 177/1 (G-7).** The way past it is 14 px long, not the 32 px of E-02. I took the cartographer's reason: a longer piece would lie on the north-west hall. It is faint and has no side walls.
-- **Tone of the ramp (G-6, H-6).** It climbs 16 yalm and stays in one tone. One step of tone is 15 yalm here, so this follows from compose's settings, and the stair lines show the climb. No finding, but an editor may want it otherwise (H-02).
-- **Stair lines.** They close up to about 2 px at the inner corners of the bends. The middle of the way keeps 5 px, so I left it.
-- **Cells.** They lie behind doors, but the data keeps none of them apart as a room, so floor with walls is right (R-02).
+- **Necks to the north-south corridors (G-7, I-7, G-9, I-9).** The cartographer asked. They are 20 px wide between their walls, while the posts at their ends leave about 12 px. I left them at 20 px, as the posts stand out by only about 1.2 yalm. An editor may want them as narrow as the four doorways to the north and south corridors.
+- **Likeness to the other maps.** I see only 177/8 here, so I could not hold the crosses, the necks and the fading way against 177/2, 177/3 and 177/7. The zone review can.
+- **Tone of the ramp (G-6, H-6).** It climbs 16 yalm in one tone, because one step of tone is 15 yalm in compose's settings. No finding, but an editor may want it from shade to shade (H-02).

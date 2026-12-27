@@ -31,6 +31,35 @@
     "J-9": "only the east tip of the south-east hall, closed and joined"
    },
    "summary": "A clear, simple map that matches the game map: four halls, the ring of corridors, eight cells, the middle chamber and the stepped way up to 177/1 are all there, closed where they should be and open at every door. Two blemishes only: the middle chamber is about 2.5 yalm too wide on its east and west side, and small dark spots show where two wall paths meet in a straight wall."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T12:48Z",
+   "reviewed": {
+    "decor.svg": "3014b1cd1b5eb0bcdc501dccd897173920087189",
+    "drawing.svg": "2289d2333e0e9acd075c3fbac6324f8496d2d43a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "9b47b3be4056f07849931c51c0c7daf38d79cc91"
+   },
+   "coverage": {
+    "G-6": "west leg of the ramp now fades out with both walls; stair lines as before",
+    "F-7": "west tip of the north-west hall, closed, unchanged",
+    "G-7": "way to 177/1 fades out before the hall, hall wall untouched; new narrow neck at (960,896) joins the hall",
+    "H-6": "east bend unchanged and right",
+    "H-7": "both cells are now crosses after the traced walls, doors open; corridor ends in narrow necks at the halls; no thick spot left",
+    "I-7": "north-east hall closed, new neck at (1088,896) right; the south neck at 20 px is the width between its walls, fine",
+    "J-7": "east tip of the hall, unchanged",
+    "I-8": "both cells are crosses after the traced walls, doors open, no thick spot left",
+    "G-8": "both cells are crosses after the traced walls, doors open, no thick spot left",
+    "F-9": "west tip of the south-west hall, unchanged",
+    "G-9": "south-west hall closed, new neck at (960,1152) joins it, north neck open",
+    "H-8": "middle chamber now as wide as its floor, closed, neck open",
+    "H-9": "both cells are crosses with open doors, corridor ends in narrow necks; _4xx still fills an open neck at its true width",
+    "I-9": "south-east hall closed, new neck at (1088,1152) joins it, north neck open",
+    "J-9": "east tip of the south-east hall, unchanged"
+   },
+   "summary": "The map is clear and complete, and all five open findings are fixed: the middle chamber has its true width, the small rooms are crosses, the four doorways of the halls are narrow, the way to 177/1 fades out before the hall, and no wall joint shows in a straight wall. Nothing new was found; every door is open and every wall joins."
   }
  ],
  "findings": [
@@ -50,7 +79,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The middle chamber is too wide on its east and west side",
@@ -73,6 +102,13 @@
       "wall-11",
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The sides run at x 1002 and x 1046, where the flat floor at -16 yalm ends in the height map, and join the slanted sides; the coffer still stands on the floor."
     }
    ]
   },
@@ -101,7 +137,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Small dark spots where two wall paths meet in a straight wall",
@@ -133,6 +169,13 @@
       "wall-10",
       "wall-11"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "No dark spot shows in the middle of a straight wall at normal size; all ten joints lie at corners."
     }
    ]
   },
@@ -168,6 +211,13 @@
       "wall-10",
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All eight small rooms are crosses with four short arms along the traced walls, and their doors are open at the same places and width."
     }
    ],
    "role": "cartographer",
@@ -190,7 +240,7 @@
    "category": "design",
    "title": "The small rooms of 177/8 are eight-sided, on 177/2, 177/5, 177/6 and 177/9 they are crosses",
    "text": "The small rooms at (992, 936), (1056, 936), (992, 1190), (1056, 1190), (856, 992), (856, 1056), (1190, 992) and (1190, 1056) are drawn as eight-sided. In the data all small rooms of the zone have one shape, a cross with four short, blunt arms, and 177/2, 177/5, 177/6 and 177/9 draw that. The corners between the arms are about 8 px (2.5 yalms) deep and wide, so W-07 does not drop them. Z-01 wants one style for one kind of thing. Right: the straight-edged cross as at (1190, 992) on 177/2, after the traced walls, with the openings to the corridor as they are.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F004",
@@ -221,6 +271,13 @@
       "wall-1",
       "wall-2"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The floor and both walls fade out together past the edge and are gone before the hall; the hall's wall is whole."
     }
    ],
    "role": "cartographer",
@@ -240,7 +297,7 @@
    "category": "design",
    "title": "The way to 177/1 ends square and does not fade out",
    "text": "Both walls of the stairs stop square at y 832, and a pale patch of floor without sides lies past them. On 177/2 to 177/6 and 177/9 the walls run on and fade out with the floor (E-02, E-03). The oval hall below leaves no room for 32 px. Right: as on 177/3, where the hall is as close: let floor-2 begin inside the stairs, about 20 px before the edge, so that its floor and both walls fade out together before the hall. Do not touch the hall's wall.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F005",
@@ -277,6 +334,13 @@
       "wall-11",
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All four doorways are necks 12 px wide between the posts of the texture map, closed on both sides. The necks to the north-south corridors stay at 20 px: that is the width between their walls, and the posts there stand out by only about 4 px (1.2 yalm), a jog W-07 leaves out."
     }
    ],
    "role": "cartographer",
@@ -303,7 +367,7 @@
    "category": "correctness",
    "title": "Four doorways of the oval halls are as wide as the corridor",
    "text": "At (960, 896), (1088, 896), (960, 1152) and (1088, 1152) the corridor runs into the oval hall at its full width, 29 px. The texturemap shows a doorway between posts there, about 12 px wide, and 177/7, which has the same four halls, draws it so. R-06: a doorway has its true width, also where the game map draws it as wide as the corridor. Right: a narrow neck at each of the four, as at (960, 896) on 177/7. The doorways to the north-south corridors on this map are already narrowed. Also in: I-7, H-9.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
