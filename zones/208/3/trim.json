@@ -1,0 +1,155 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "caves",
+   "why": "the halls, their corridors and the upper cave, whole, with the sand in its sinkhole (K-6)",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      343,
+      182,
+      364,
+      197
+     ],
+     "h": [
+      -7,
+      2.5
+     ]
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      343,
+      182,
+      368,
+      198
+     ],
+     "h": [
+      -23,
+      -8
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      366,
+      111,
+      454,
+      200
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the ceilings of the halls, corridors and tunnels, 6 yalms and more over the floor"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:563"
+     ],
+     "why": "the lower tunnel's west end, 15 yalms under the upper cave: beside the cave it looked like a way on"
+    },
+    {
+     "op": "drop",
+     "box": [
+      366,
+      111,
+      454,
+      200
+     ],
+     "h": [
+      -23,
+      19
+     ],
+     "why": "the rest of the lower tunnel; the trim lower-tunnel shows it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      91,
+      183,
+      272,
+      358
+     ],
+     "h": [
+      5.7,
+      6.6
+     ],
+     "why": "tops of the wall cornices in the halls, 6 yalms over their floor; nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      272,
+      183,
+      297,
+      201
+     ],
+     "h": [
+      5.7,
+      6.6
+     ],
+     "why": "the same cornice in the east end of the hall at G-6 to I-6"
+    }
+   ]
+  },
+  {
+   "name": "lower-tunnel",
+   "why": "the tunnel east from under the sinkhole (K-6) to Western Altepa Desert; its west end lies under the upper cave",
+   "target": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      343,
+      182,
+      368,
+      198
+     ],
+     "h": [
+      -23,
+      -8
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      368,
+      111,
+      454,
+      200
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the upper cave over the tunnel's west end, and the tunnel's own ceiling"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:562",
+      "0:568"
+     ],
+     "why": "the floor of the upper cave round the sinkhole, of which the cut left a scrap west of the tunnel"
+    }
+   ]
+  }
+ ]
+}
