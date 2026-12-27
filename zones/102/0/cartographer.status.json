@@ -1,0 +1,312 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "bbe366056df84234c0bc20bd4c5821f063374b1a",
+    "features.geojson": "be7b5651a463dbee6dbbe71238dcd8cfaed5c29b",
+    "frame.json": "12a0a7472694ae0ed4075f25fb2bd05d245428a9",
+    "trim.json": "cf54a1abf04f8184676944e071d2ab071ae6e0c1",
+    "walkable.geojson": "288719da46c5787c240675696cfe3b4cfd6cc4e4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "gorge-northwest-closed",
+   "text": "The gorge at C-5/D-5: no path reaches its floor in the data, and its banks are steep all round. It is drawn as floor inside a closed ledge, as the game map draws it, not as a pit. Its rim lines keep full strength, as they are the drops beside walked floor.",
+   "applies_to": {
+    "box": [
+     385,
+     518,
+     536,
+     730
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gorge-west-closed",
+   "text": "The gorge at E-8/F-9: the same as the gorge at C-5. No path reaches its floor; closed ledge, plain floor, no pit mark.",
+   "applies_to": {
+    "box": [
+     583,
+     1000,
+     730,
+     1208
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ledges-round-gorges",
+   "text": "Known difference from the game map: long ledges on the open ground round the gorges, 4 to 7 yalms high in the height map. The game map leaves them out, but players have to walk round them. The gaps are meant, they are the ways through: (493,771), (669,819), (802,926), (1246,787), (572,1100), (700,1248), (1043,1213), (1437,1333). A small one may be left at (408,708).",
+   "applies_to": {
+    "box": [
+     400,
+     530,
+     1550,
+     1425
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "basin-g11",
+   "text": "The low ledge at G-11 shuts off the ground west of it: in the height map and in 3D it is one rock face about 6 yalms high from rock to rock, so no gap is drawn. The walkable data does run across it. Not sure whether players get up there somewhere.",
+   "applies_to": {
+    "box": [
+     818,
+     1331,
+     892,
+     1426
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gorge-ramps",
+   "text": "Two gorges have a walk down between two ledges: F-7 from (793,752) north, H-6 from (1045,854) west. The south gorge at K-6 is open at its south-west tip (1293,882); the slope there is steep. The gorge at H-10 and the north gorge at K-6 are entered only by tunnels and caves.",
+   "applies_to": {
+    "box": [
+     700,
+     680,
+     1525,
+     890
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-east",
+   "text": "The tunnel between the two gorges at K-6 runs under the rock, so the solid rock walls cross its dashed sides. It is one way, not cut.",
+   "applies_to": {
+    "box": [
+     1416,
+     650,
+     1526,
+     748
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cave-h10-under-ledge",
+   "text": "The cave way from the gorge at H-10 runs under a ledge of the ground above; the ledge crosses its dashed sides on purpose.",
+   "applies_to": {
+    "box": [
+     1033,
+     1214,
+     1078,
+     1260
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cave-exit-h6",
+   "text": "The cave way at (976,874) ends at the pond: the way on past the exit runs under the water, so no floor is drawn past it.",
+   "applies_to": {
+    "box": [
+     966,
+     852,
+     1006,
+     892
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ponds-open",
+   "text": "The floor has a hole without a line for each of the four waters: the lake at H-7, the pond at (976,880), and the ponds at (1360,1425) and (1487,1328). They need their water and shore. The brief's 'no water' for the last two is wrong: the texture map shows dark water and the game map a green pond at each.",
+   "applies_to": {
+    "box": [
+     960,
+     870,
+     1500,
+     1440
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "crag-of-holla",
+   "text": "The walls show what stops a player: the closed middle with its arm to the east, and the four corner feet. The white body reaches further, about (1291,971) to (1429,1109), and people walk under its edge. The landmark goes on top. The three small telepoint stands, at (1360,976), (1296,1040) and (1360,1104), and the six posts beside the arm have no wall; steps lead off each stand.",
+   "applies_to": {
+    "box": [
+     1284,
+     958,
+     1486,
+     1122
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "fallen-shard",
+   "text": "The long shape is a fallen white piece of the Crag, which the game map does not draw. It needs the look of the Crag to make sense.",
+   "applies_to": {
+    "box": [
+     1520,
+     1052,
+     1571,
+     1098
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hollow-rock",
+   "text": "A short dead-end hollow inside the rock, drawn as a covered way with one mouth. The same for the cave with the pale stone at (893,1392). Neither is an exit.",
+   "applies_to": {
+    "box": [
+     1124,
+     836,
+     1142,
+     866
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "terrain-end-e10",
+   "text": "At E-10 the ground runs on to the end of the data at x 577. It is no exit, and the game map closes it, so a wall is drawn there.",
+   "applies_to": {
+    "box": [
+     575,
+     1277,
+     612,
+     1302
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "high-shelves",
+   "text": "Shelves on top of the cliffs, with straight outer edges, count as walkable in the data but lie behind the rock wall. They are left out as hilltops nobody reaches.",
+   "applies_to": {
+    "box": [
+     320,
+     440,
+     1632,
+     1510
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "bbe366056df84234c0bc20bd4c5821f063374b1a",
+    "features.geojson": "be7b5651a463dbee6dbbe71238dcd8cfaed5c29b",
+    "frame.json": "12a0a7472694ae0ed4075f25fb2bd05d245428a9",
+    "trim.json": "cf54a1abf04f8184676944e071d2ab071ae6e0c1",
+    "walkable.geojson": "288719da46c5787c240675696cfe3b4cfd6cc4e4"
+   },
+   "outputs": {
+    "drawing.svg": "45abf7b5abc4fad2e968bce1851d1e3c31582271"
+   }
+  }
+ ]
+}
