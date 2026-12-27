@@ -1,6 +1,6 @@
-# Cartographer, map 56/8, round r0
+# Cartographer, map 56/8, rounds r0 and r1
 
-No feedback and no findings to answer. This is the first drawing.
+r0 was the first drawing. r1: F001 fixed, the two bank lines under the rope bridge are gone; nothing else in the drawing changed.
 
 ## How it is drawn
 - Cave outlines come from the surveyor's height map, simplified, and checked against the traced lines: 96% of the traced length has a drawn line within 3 px. Most walls have new ids, as each runs along several traced lines.

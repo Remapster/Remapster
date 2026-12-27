@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "4011ac22431613048730a61f787ae0b5fa6218e2",
+    "features.geojson": "b95057cee9a5e2050dd6452957e2b49a30ba6559",
+    "frame.json": "eb78593baa5761cacc1b9abe10149cef7a1e837f",
+    "trim.json": "324af325035ecd739282505a0d1fcca02646330c",
+    "walkable.geojson": "ee758be404c3d94a750777c510fdecd40d73f45e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -84,7 +101,7 @@
   {
    "id": "under-the-bridge",
    "meant": true,
-   "text": "The bridge is the only floor of level 1 in the gully; the rock blocks at its ends are solid and drawn as floor of level 0. On the gully floor people walk from the west side to the east side under the bridge, on the strip of land at v 1020 to 1028 between the two pools. reach reports the west side as an island because the bridge's edges cross that strip. The short dashes on the bridge are the banks below; compose should drop them once the water lies there.",
+   "text": "The bridge is the only floor of level 1 in the gully; the rock blocks at its ends are solid and drawn as floor of level 0. On the gully floor people walk from the west side to the east side under the bridge, on the strip of land at v 1020 to 1028 between the two pools. reach reports the west side as an island because the bridge's edges cross that strip. The banks below the bridge are left out on purpose (F-07).",
    "applies_to": {
     "box": [
      838,
@@ -210,6 +227,21 @@
    },
    "outputs": {
     "drawing.svg": "f04701f4c3125b57d69eac38c8f97377c065d1ea"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "4011ac22431613048730a61f787ae0b5fa6218e2",
+    "features.geojson": "b95057cee9a5e2050dd6452957e2b49a30ba6559",
+    "frame.json": "eb78593baa5761cacc1b9abe10149cef7a1e837f",
+    "trim.json": "324af325035ecd739282505a0d1fcca02646330c",
+    "walkable.geojson": "ee758be404c3d94a750777c510fdecd40d73f45e"
+   },
+   "outputs": {
+    "drawing.svg": "51d53a65f304dc05abe0f39e96c1525fb8b3560e"
    }
   }
  ]
