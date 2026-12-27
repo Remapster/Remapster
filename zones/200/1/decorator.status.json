@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "34a3066d73467bde2b111b10d0085d16243bc47f",
+    "edges.geojson": "a1221c44a65af494bacd872ec2aba8119acf92bf",
+    "features.geojson": "551d266a6e555038f7b405ebd6fc1ef3d16194d2",
+    "frame.json": "deabe694f4a4202c56e37069833918a4503e3e60",
+    "trim.json": "4e1f4f5a5fac55116266bb7a45e3ed501a4cfa64",
+    "walkable.geojson": "b0c089873429ad3ec87dd9c6d4c1e0817f0fcee0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "broken-stairs-no-arrow",
+   "text": "No red one-way arrow at ledge-1 on purpose. The height map gives 2.0 yalm on the upper side, 0.1 on the floor below, and a rubble block at 1.0 yalm against the west wall, (1050 to 1053, 942 to 943). So the way back up may be two rises of about 1.0 yalm, just at the limit of what people walk over. The pictures do not settle it; it needs a check in the game. If people cannot climb back, add rm-one-way at (1056, 941), turned 90 degrees.",
+   "applies_to": {
+    "box": [
+     1048,
+     934,
+     1064,
+     952
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "broken-stairs-one-tread",
+   "text": "The upper rest of the broken flight is only 6 px long and has one stair line, y 937, with ledge-1 at y 941 as its lower end. With a second line at y 933 or 934, compose drew a line of its own (stair-mid-north-5.half0, y 926) across the flat landing between the two flights.",
+   "applies_to": {
+    "box": [
+     1048,
+     920,
+     1064,
+     942
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-label-raised",
+   "text": "The exit label stands about 2 px off the height the game map prints it at, and its arrow is shorter than there (52 px): the entrance corridor is drawn on north to its true end, which the game map leaves out, so the arrow starts at y 736.",
+   "applies_to": {
+    "box": [
+     750,
+     580,
+     1000,
+     740
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "34a3066d73467bde2b111b10d0085d16243bc47f",
+    "edges.geojson": "a1221c44a65af494bacd872ec2aba8119acf92bf",
+    "features.geojson": "551d266a6e555038f7b405ebd6fc1ef3d16194d2",
+    "frame.json": "deabe694f4a4202c56e37069833918a4503e3e60",
+    "trim.json": "4e1f4f5a5fac55116266bb7a45e3ed501a4cfa64",
+    "walkable.geojson": "b0c089873429ad3ec87dd9c6d4c1e0817f0fcee0"
+   },
+   "outputs": {
+    "decor.svg": "a5631a304e0de1f98e74354d6b94d25ffaeface0",
+    "labels.json": "75a08faa515f60facbd50bf0bbd037b3c8f45ae6"
+   }
+  }
+ ]
+}
