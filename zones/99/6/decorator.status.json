@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -51,12 +51,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "aabebdf4c13f44f51290fd6ec39a24eaafdc25d1",
+    "edges.geojson": "ba08a6a1feae2176f078fd0ec836846af5bb1162",
+    "features.geojson": "720f734251e9093a51293fb131a1346be6013e0e",
+    "frame.json": "c0c6941d6d191b9ef8b8a8fcb4cbb4b73ca5beb5",
+    "trim.json": "338e9b18e1cf3194a3cb26a2a75f8c436c9cab1a",
+    "walkable.geojson": "d524e324b424763521c712a2797b9ecbf3575726"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "tower-foot",
-   "text": "Table row 2. The octagon in the middle of the round deck is the foot of the new tower. It is filled with the paper colour, and the pond stops at it, so that it reads as a solid tower and not as a hole. The small tower fill of the original is gone. The game map shows only a round island here.",
    "applies_to": {
     "box": [
      1042,
@@ -65,6 +76,8 @@
      1006
     ]
    },
+   "id": "tower-foot",
+   "text": "Table row 2. The octagon in the middle of the round deck is the foot of the new tower. It is filled with the paper colour, and the pond stops at it, so that it reads as a solid tower and not as a hole. The small tower fill of the original is gone. The game map shows only a round island here.",
    "for": [
     "reviewer"
    ],
@@ -73,8 +86,6 @@
    "at": "2026-12-25"
   },
   {
-   "id": "west-chamber-plain",
-   "text": "Table row 1. The chamber has a dais under half a yalm high, about 14 px across, with a small object on it, and crystals hanging from above. They are left out as too small to help; the chamber stays plain floor. The game map does not show the chamber.",
    "applies_to": {
     "box": [
      851,
@@ -83,6 +94,8 @@
      1005
     ]
    },
+   "id": "west-chamber-plain",
+   "text": "Table row 1. The chamber has a dais under half a yalm high, about 14 px across, with a small object on it, and crystals hanging from above. They are left out as too small to help; the chamber stays plain floor. The game map does not show the chamber.",
    "for": [
     "reviewer"
    ],
@@ -91,8 +104,6 @@
    "at": "2026-12-25"
   },
   {
-   "id": "no-labels",
-   "text": "The game map prints no name inside this map, and the zone has no exit here, so labels.json is empty on purpose.",
    "applies_to": {
     "box": [
      840,
@@ -101,12 +112,32 @@
      1120
     ]
    },
+   "id": "no-labels",
+   "text": "The game map prints no name inside this map, and the zone has no exit here, so labels.json is empty on purpose.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-25"
+  },
+  {
+   "id": "gallery-drop",
+   "applies_to": {
+    "box": [
+     1008,
+     1049,
+     1106,
+     1080
+    ]
+   },
+   "text": "The red arrow drop.gallery came with the original's change on master and is kept as it is. The drop is here too: the gallery floor is at 16 yalm, the garden at about 0. Wooden shields stand along the edge, with gaps between them in the 3D view. Whether a player fits through the gaps was not tested; the table lists no difference here.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
