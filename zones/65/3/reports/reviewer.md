@@ -1,10 +1,10 @@
-# Review r0 of map 65/3 (Mamook)
+# Review r0 of map 65/3 (Mamook), after the zone review
 
-The map fits the data and every way is open. Three findings: one medium for `compose` (the one-way arrow), two low for the `decorator`.
+Seven findings are fixed. Two stay open: F001 (the arrow, for the editors) and F006 (the streams). One is new, medium, for the `cartographer`: cut the streams out of floor-1, which hides them.
 
 What I am unsure of:
 
-- **The one-way arrow in K-9.** The stencil has one size, and that is too long for this chamber. The editors would have to allow a smaller one. That people cannot climb back up the bank is measured (3.5 yalm over about 3 px), not tried in the game.
-- **The terrace in the north-west corner of the west court (F-7).** I found no way up either: both its ends stand 5 to 7 yalm over the ground. F-03 could ask for paler lines there, as for a part nobody reaches. I raised nothing, because its outer wall is also the outline of the court on the game map. The same goes for the corner tiers.
-- **The bank south of the plank bridge in I-8.** wall-42 ends at the bridge. South of it the ground still falls about 2 yalm, but less steeply, and `drops` does not list it, so I left it without a line.
-- **The dark strips in both courts.** The data flags them as water; the game map shows plain ground, so they stay ground.
+- **Whether the streams should be water.** The data flags them and 65/1 draws them, but the game map shows none and in 3D the beds look like dark, leafy mud. I followed the zone review.
+- **Likeness to 65/1.** My sandbox holds 65/3 only. The rings of the houses, the creases of the rock and the jar huts are checked here, but not against 65/1.
+- **The jar huts (I-7, I-8).** They are 7 px wide, and with their openings the pair looks more like two hooks than two huts. The size is true, and F007 asks for this drawing, so I raised nothing.
+- **The arrow (F001).** It needs a smaller size, which the style guide does not have.

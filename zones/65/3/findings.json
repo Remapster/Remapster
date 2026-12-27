@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "65/3",
- "next_id": 10,
+ "next_id": 11,
  "rounds": [
   {
    "loop": 1,
@@ -34,6 +34,38 @@
     "K-9": "drop-bank is too big for its chamber and hides the bank it stands for, see findings; the passage at 1408,1152 is open"
    },
    "summary": "The map is sound: walls, terraces, ramps, bridges, doors and passages fit the heights, and every way is open. The one real fault is the one-way arrow at the bank in K-9: it is far bigger than the chamber, and its border bleaches the lines round it. What the terrace in the north-west corner of the west court shows is right: its ends stand 5 to 7 yalm over the ground, so the ledge stays closed."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T11:09Z",
+   "reviewed": {
+    "decor.svg": "672d2ee57ac98e2cb8e43c2ddbe30b7e77019183",
+    "drawing.svg": "3fd79e439d7adabbf63fc6be8c30492691231b27",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "db53e8b1309e896136d0c7129b2a9a1bd096c86a"
+   },
+   "coverage": {
+    "E-6": "floor-4 runs due north now, dashed and fading",
+    "F-6": "floor-5 runs due west now, dashed; the two ways meet at their faded ends, as on 65/1",
+    "E-7": "clean: the way and the side chamber as before",
+    "F-7": "wall-59 and the terrace are right as before; the stream water.stream-west does not show, see F006",
+    "E-8": "clean: the cave and the dais as before",
+    "F-8": "water.stream-west is hidden under floor-1, see F006; door _1t2 and the ledges are right as before",
+    "G-7": "house-north is a half circle with a ring now, with the way before it open; wall-35 ends blunt where the hidden stream runs, see the new finding",
+    "H-7": "clean: the tunnel to the east court as before",
+    "G-8": "house-south is drawn like house-north; wall-31 and wall-32 end blunt beside the hidden stream, see the new finding",
+    "H-8": "house-west stands right with the terrace open before it; both chambers as before",
+    "I-7": "the jar huts floor-8 and floor-9 stand at their doors, both open; they are tiny, so they read as rings at most",
+    "I-8": "the rock is filled with creases; the bridges are right; water.stream-east is hidden, see F006, and wall-39 ends blunt beside it",
+    "H-9": "clean: terrace corner and tier as before",
+    "I-9": "house-east is drawn like the other three; the end of water.stream-east is hidden, see F006, and wall-47 ends blunt beside it",
+    "J-8": "clean: tunnel, tier and door _1t6 as before; the way past the passage is dashed now",
+    "J-9": "wall-58 is right; the arrow still pales the tunnel wall at the east edge, see F001",
+    "K-8": "the way past the passage is dashed and fades",
+    "K-9": "the arrow is anchored on the bank now, but still too big and still pales the lines, see F001; the way at 1408,1152 is dashed"
+   },
+   "summary": "The passages, the four houses, the two jar huts and the rock are put right. The two streams are drawn but do not show, because the floor lies over them: the cartographer has to cut them out. The one-way arrow is still too big for its chamber, which only the editors can settle. Everything else is as sound as before."
   }
  ],
  "findings": [
@@ -64,6 +96,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The arrow has the same size: its head lies in the narrow tunnel south of the chamber, and its border still pales wall-57, wall-17, wall-18 and wall-25. With the anchor moved, its tail now starts a little past the edge of the map. It waits for the editors: a smaller size for narrow places, and a border that lies under the lines."
     }
    ]
   },
@@ -82,7 +121,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The arrow's anchor lies 7 px south of the bank",
@@ -104,6 +143,13 @@
      "changed": [
       "drop-bank"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The anchor is at 1347,1120, on wall-57."
     }
    ]
   },
@@ -125,7 +171,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Slivers of floor show between the houses' fill and their walls",
@@ -150,6 +196,13 @@
       "house-west",
       "house-east"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The new half circles cover the inside of all four houses; no floor shows between fill and line."
     }
    ]
   },
@@ -180,6 +233,13 @@
       "floor-4",
       "floor-5"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-5 runs due west and floor-4 due north, and they meet at their faded ends near 704,800."
     }
    ],
    "role": "cartographer",
@@ -198,7 +258,7 @@
    "category": "correctness",
    "title": "The two west passages to 65/1 turn off at a slant",
    "text": "floor-5 runs from (736, 800) up to the north-west, 17 px higher at its end. floor-4 leans 5 px to the west. On 65/1 the same ways go on straight: from (608, 1184), which is (736, 800) here, due west, and from (576, 1216), which is (704, 832) here, due north. In the data both ways are straight at the edge too. So the two maps do not line up (E-01). Right: floor-5 as a straight piece due west, x 736 to 702, y 795 to 805; floor-4 due north, x 699 to 709, y 832 to 798. The two would then touch near (704, 800): floor-5 may be as short as 32 px and floor-4 32 px too, and if they still meet, that is where they meet on 65/1 as well.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F005",
@@ -229,6 +289,13 @@
       "floor-6",
       "floor-7"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All four ways past the passages have dashed sides on the finished map."
     }
    ],
    "role": "cartographer",
@@ -249,7 +316,7 @@
    "category": "design",
    "title": "The passages have solid sides here and dashed ones on 65/1",
    "text": "The passages between 65/1 and 65/3 are tunnels: `mg view` at (1408, 1165), looking north, shows the rock closing over the way. On 65/1 the sides past the edge are dashed, on 65/3 the same four are solid. E-02 has them dashed where rock lies over the way, and Z-01 wants one style for one kind of thing. Right: dashed here too; `data-covered=\"yes\"` on these four floors does it. Also in: F-6, F-7.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F006",
@@ -278,6 +345,13 @@
       "water.stream-west",
       "water.stream-east"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The streams are drawn along the banks in the texture, but floor-1 hides both, so the finished map shows none. The decorator's part is done; it stays open until the cartographer has cut them out, which is a new finding of this review."
     }
    ],
    "role": "decorator",
@@ -321,6 +395,13 @@
       "floor-8",
       "floor-9"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Two small round rooms stand at 1115,955 and 1112,962, where the heights show the huts, each open at its door. I cannot see 65/1 from here, so I did not compare them with its pairs."
     }
    ],
    "role": "cartographer",
@@ -335,7 +416,7 @@
    "category": "missing",
    "title": "The pair of small round huts at the doors _1tj and _1tk is missing",
    "text": "Two round huts stand at about (1115, 955) and (1112, 965): the texture shows them, `mg view` at (1112, 970) shows a hut on short legs with a door, and doors.md lists `_1tj` at (1113, 953) and `_1tk` at (1110, 963). 65/1 draws all seven of its pairs as small rooms, each open at its door (floor-17 to floor-30, `rm-s-room`). Here is plain floor. Right: two small round rooms drawn as on 65/1, each open at its door.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F008",
@@ -370,6 +451,13 @@
       "house-dome-west",
       "house-dome-east"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All four are half circles 40 px wide with an outline and a ring, the round side to the court, and the terrace before each stays open. I cannot see 65/1 from here: whether the ring has the same size and place is for the zone review."
     }
    ],
    "role": "decorator",
@@ -390,7 +478,7 @@
    "category": "design",
    "title": "The four big huts are drawn otherwise than the same huts on 65/1",
    "text": "The huts built into the hillside round the courts look the same in the texture of both maps, and in 3D (here at (895, 985)) show a round front with a door under a wide roof. 65/1 draws each as a half circle about 40 px wide, outlined with `rm-s-building`, with a small ring for the dome (`house.f8`, `house-dome.f8`). Here each is a flat paper lens about 25 px wide with no outline of its own and no ring, and does not read as a hut. Z-01: one drawing for one landmark. Right: the drawing of 65/1 at all four, turned to its own side of the court. Also in: G-8, H-8, I-9.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F009",
@@ -419,6 +507,13 @@
       "rock-hilltop",
       "rock-crease-hilltop"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The rock has the rock colour and two creases inside wall-tf2465. I cannot see 65/1 from here, so the creases are not compared with it."
     }
    ],
    "role": "decorator",
@@ -436,7 +531,37 @@
    "category": "design",
    "title": "The rock on the mound is empty here and filled on 65/1",
    "text": "On the mound at the end of the walkway stands a tall rock overgrown with green. 65/1 has the same on two mounds and fills it with the rock colour and a few creases (`rock.i8`, `rock-crease.i8`, `rock.k9`). Here only the outline stands, with paper inside. Z-01. Right: the fill and creases of 65/1, inside wall-tf2465.",
-   "status": "open"
+   "status": "fixed"
+  },
+  {
+   "id": "F010",
+   "role": "cartographer",
+   "cell": "G-7/b4",
+   "box": [
+    770,
+    930,
+    1175,
+    1110
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "floor-1 hides the two streams: they must be cut out of it",
+   "text": "The decorator has drawn water.stream-west and water.stream-east for F006, but floor-1 lies over both and compose puts water under the floor, so the finished map still shows two dry courts. The texture shows both beds, and the walkable floor has a gap along them. Right: two holes in floor-1, exactly along the outlines the decorator gives in the handoff streams-need-floor-cut, with no wall or ledge along them, as the thin edge is the decorator's. floor-2 and floor-3, the plank bridges, stay whole above the east one. Both courts stay in one piece: people get round the east end of the west stream, near 920,978, and round the north end of the east one, near 1102,970. The ledges wall-31, wall-32, wall-35, wall-39 and wall-47 end blunt on the finished map, although they end in the open, because the hidden water edge counts as a line they meet; with the streams showing they meet it in fact, so leave them. Also in: F-7, F-8, G-8, I-8, I-9.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }

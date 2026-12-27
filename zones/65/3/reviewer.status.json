@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -84,7 +84,46 @@
    "at": "2026-12-27",
    "why": "zone review r0",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "672d2ee57ac98e2cb8e43c2ddbe30b7e77019183",
+      "drawing.svg": "3fd79e439d7adabbf63fc6be8c30492691231b27",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "db53e8b1309e896136d0c7129b2a9a1bd096c86a"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "K-9/a2",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The one-way arrow is too big for the chamber and bleaches the lines under it"
+      },
+      {
+       "id": "F006",
+       "role": "decorator",
+       "cell": "G-7/b4",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The streams in both courts are not drawn, though 65/1 has them"
+      },
+      {
+       "id": "F010",
+       "role": "cartographer",
+       "cell": "G-7/b4",
+       "severity": "medium",
+       "category": "missing",
+       "title": "floor-1 hides the two streams: they must be cut out of it"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -99,7 +138,35 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "the one review after zone review r0, open: 2 medium",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "ec7500cda897960db151056f2a6f24d778148126",
+      "frame.json": "4be0875e772040e1187bfbc0160d0dcc49729c7f",
+      "walkable.geojson": "6591317e2805af4ad0f59edfa4cf9370ff5216cd"
+     },
+     "cartographer": {
+      "edges.geojson": "cb99de90f052c402fd41bd352799a201f66d263d",
+      "features.geojson": "ec7500cda897960db151056f2a6f24d778148126",
+      "frame.json": "4be0875e772040e1187bfbc0160d0dcc49729c7f",
+      "trim.json": "34a10bef961167935d1251a40aa8914c5ac13f20",
+      "walkable.geojson": "6591317e2805af4ad0f59edfa4cf9370ff5216cd"
+     },
+     "decorator": {
+      "drawing.svg": "3fd79e439d7adabbf63fc6be8c30492691231b27",
+      "edges.geojson": "cb99de90f052c402fd41bd352799a201f66d263d",
+      "features.geojson": "ec7500cda897960db151056f2a6f24d778148126",
+      "frame.json": "4be0875e772040e1187bfbc0160d0dcc49729c7f",
+      "trim.json": "34a10bef961167935d1251a40aa8914c5ac13f20",
+      "walkable.geojson": "6591317e2805af4ad0f59edfa4cf9370ff5216cd"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -122,6 +189,16 @@
    "by": "zone-reviewer",
    "at": "2026-12-27",
    "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: 2 medium"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: the one review after zone review r0, open: 2 medium"
   }
  ]
 }
