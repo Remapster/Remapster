@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "160/8",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -27,5 +27,42 @@
    "summary": "A small, clean cave map: the round room, the crossing with its two chambers and the way to map 160/7 have the shape of the data and the composition of the game map. Every way is open, the walls join, and nothing on the game map is missing. No findings."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F004",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-6",
+   "box": [
+    952,
+    823,
+    968,
+    839
+   ],
+   "ids": [
+    "lantern-pillar",
+    "lantern-pillar-light"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The lantern pillar of the round room is drawn otherwise than on 160/1",
+   "text": "It is the same lantern pillar as in the two round chambers of 160/1 and the one of 160/2, but has a radius of 6 and a dark dot in it. One landmark has one drawing (Z-01). Draw it as on 160/1: lantern-pillar with radius 7, without lantern-pillar-light.",
+   "status": "open"
+  }
+ ]
 }
