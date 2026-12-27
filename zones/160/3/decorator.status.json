@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "3e9df5fef47feda42fdf8cbf88cedaab729f2b23",
+    "edges.geojson": "60b92dac65e403993eda2ff83cce71c8f511a50b",
+    "features.geojson": "e4a59d6074a3e9789210e20d36ae6a7a7cc71365",
+    "frame.json": "dc91ab38da5d0ab7b333ff8d763c7c22bfd9c080",
+    "trim.json": "0aa0ebb50603e2d521d70a004b47b8e25c50ad0f",
+    "walkable.geojson": "133594a39d613cac727e764c6354158db8da2b5e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "drops-one-way",
+   "text": "Both north corridors end over the low hall in a steep face: the ground falls about 6 to 7 yalm within about 10 px. Each has a one-way arrow from the corridor into the hall (E-09). That people cannot climb back is judged from the steepness; nobody has tried it in the game. The game map draws no line or arrow there. If a climb back turns out possible, the arrows go.",
+   "applies_to": {
+    "box": [
+     660,
+     1060,
+     940,
+     1172
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-names-no-water",
+   "text": "labels.json is empty on purpose: the game map prints no name but the title, and the brief has no exits, only passages to other maps of the zone, which get no label (E-04). The map has no water.",
+   "applies_to": {
+    "box": [
+     640,
+     840,
+     1345,
+     1260
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "slopes-are-ramps",
+   "text": "The slopes at the north-west tunnel to map 160/1 (about 10 yalm) and in the south-east corridor (about 10 yalm) have no lines across them in the texture: ramps, so no stairs are drawn (F-08).",
+   "applies_to": {
+    "box": [
+     1036,
+     1024,
+     1206,
+     1252
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "small-things-left-out",
+   "text": "Left out because the game map draws none and they are about 8 px or smaller: two single stone pillars at (788, 1152) and (819, 1138), and the two stone lanterns before the grate at (906, 949) and (906, 971). The hanging banners and cloths are overhead and are left out too.",
+   "applies_to": {
+    "box": [
+     780,
+     940,
+     912,
+     1174
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "3e9df5fef47feda42fdf8cbf88cedaab729f2b23",
+    "edges.geojson": "60b92dac65e403993eda2ff83cce71c8f511a50b",
+    "features.geojson": "e4a59d6074a3e9789210e20d36ae6a7a7cc71365",
+    "frame.json": "dc91ab38da5d0ab7b333ff8d763c7c22bfd9c080",
+    "trim.json": "0aa0ebb50603e2d521d70a004b47b8e25c50ad0f",
+    "walkable.geojson": "133594a39d613cac727e764c6354158db8da2b5e"
+   },
+   "outputs": {
+    "decor.svg": "02175afb1e7ae4085bc95d3fee7572266263d605",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
