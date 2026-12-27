@@ -20,6 +20,19 @@
     "195/16": 2,
     "195/17": 2
    }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T09:22Z",
+   "reviewed": {
+    "195/14": "d11f5a0f43a39e6d85685035fe3036a18e90a182",
+    "195/15": "6faeae3e923f0fe2e279e3e80e6f8427bea08b2f",
+    "195/16": "99b9b660175208597419735f9321aa90939bc98c",
+    "195/17": "a42f44d10c5fd9029c38e0871c8da9eda4a9d9b4"
+   },
+   "summary": "All three findings are fixed. The ten holes from 195/15 down to 195/16 are drawn, 195/17 no longer has stone objects of its own, and the exits look alike on all maps. The passages still line up and are open on both maps.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -39,7 +52,7 @@
    ],
    "severity": "high",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The holes that drop down to map 195/16 are not drawn",
@@ -51,6 +64,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All ten holes are on the map at the places named, each a closed line filled darker up to it, over the gaps in walkable.geojson. The other pits stay floor and there is no red arrow."
     }
    ]
   },
@@ -78,7 +98,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Coffins and a pedestal are drawn here and on no other map of the zone",
@@ -90,6 +110,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The eight coffins and the pedestal are gone; both side rooms and the tunnel's end are plain floor, as on 195/15 and 195/16."
     }
    ]
   },
@@ -114,7 +141,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The sides of the six exits are dashed here and solid on the other maps",
@@ -126,6 +153,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The sides of all six exits are solid now and fade out before the arrow, as on 195/15 and 195/17."
     }
    ]
   }
