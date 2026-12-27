@@ -1,0 +1,58 @@
+{
+ "format": "remapster-findings/2",
+ "map": "212",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T08:08Z",
+   "reviewed": {
+    "212/1": "186f24d062ef57c4ce9b73c0c9d3c3f0561b20d0",
+    "212/2": "53fbdf0638e41b1eaa9e84e523b63a4d60b44e29"
+   },
+   "summary": "The two maps fit together. The one passage is open on both, at the same place, with the same width and height, and it fades out on both. The floor is split cleanly between them, and walls, floor tone and ornament look like one hand. One difference is left: the same kind of pit is drawn larger and rounder on 212/1 than on 212/2.",
+   "taken": 1
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "212/1",
+   "role": "cartographer",
+   "cell": "G-10",
+   "box": [
+    838,
+    1287,
+    868,
+    1315
+   ],
+   "ids": [
+    "wall-3",
+    "wall-2",
+    "wall-4",
+    "wall-1"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The four pits are larger than the same pits on 212/2",
+   "text": "The corner pits of this zone are one shape in the data, at the same scale on both maps, but the maps draw them in two ways (Z-01). On 212/2 the line runs along the edge of the dark hollow, and the pit is a small wedge of about 20 by 18 px (its wall-9, for example). Here the line follows the edge of the walkable floor and takes in the shallow grey shelf in front, so the pits are round blobs of about 26 by 24 px. The heights show where the drop is: at wall-3 the floor is at about 10 yalms, the shelf is flat at about 8.8, and the ground falls away only from about (851,1299), down to about 1. The game map has the small wedge too, with a slanted edge towards the floor from about (842,1309) to (861,1293). Right would be: the side of each pit that faces the floor runs along the edge of the dark hollow, as on 212/2, and floor-1 covers the shelf up to that line. The side against the rock can stay, and the walls beside it must still join. Also in: H-9 (wall-2), G-9 (wall-4), J-9 (wall-1).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "212/1",
+  "212/2"
+ ]
+}
