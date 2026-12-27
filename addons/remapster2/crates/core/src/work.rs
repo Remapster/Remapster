@@ -209,6 +209,8 @@ pub struct Wanted {
     pub map: Option<MapId>,
     /// The player's character, empty before there is one: its settings are wanted.
     pub me: Name,
+    /// See `Snapshot`: a theme can follow that.
+    pub game_window: u8,
     /// What the player changed.
     pub keep: Arc<Keep>,
     /// Make a zip of this package. Another number for each time that somebody asks; 0 is nobody yet.

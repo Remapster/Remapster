@@ -12,6 +12,7 @@ use std::{
     alloc::{GlobalAlloc, Layout, System},
     cell::Cell,
     collections::VecDeque,
+    ffi::{CStr, c_char},
     hint::black_box,
     sync::{
         Mutex,
@@ -166,6 +167,27 @@ pub fn note_can_hide(can: bool) {
     CAN_HIDE.store(can.into(), SeqCst);
 }
 
+/// Which look the game's own windows have, as the core got it.
+#[unsafe(no_mangle)]
+pub extern "system" fn standin_window() -> u32 {
+    WINDOW.load(SeqCst)
+}
+static WINDOW: AtomicU32 = AtomicU32::new(0);
+
+/// Reads a file of the game, of at most `most` bytes. Says how long it is, or -1.
+///
+/// # Safety
+/// `name` ends with a zero, and `to` has room for `most` bytes.
+#[unsafe(no_mangle)]
+pub unsafe extern "system" fn standin_game_file(name: *const c_char, to: *mut u8, most: u32) -> i32 {
+    // SAFETY: as above.
+    let name = unsafe { CStr::from_ptr(name) }.to_string_lossy();
+    let Some(file) = crate::win::game_file(&name, most as usize) else { return -1 };
+    // SAFETY: no file is longer than `most`.
+    unsafe { to.copy_from_nonoverlapping(file.as_ptr(), file.len()) };
+    file.len() as i32
+}
+
 /// How many seconds before the last start somebody scanned, or -1.
 #[unsafe(no_mangle)]
 pub extern "system" fn standin_scanned() -> f32 {
@@ -209,6 +231,7 @@ pub fn order() -> Option<Order> {
 
 pub fn note(s: &Snapshot) {
     FRAMES.fetch_add(1, SeqCst);
+    WINDOW.store(s.game_window.into(), SeqCst);
     let map = s.map.map_or(-1.0, f32::from);
     let yes = |b: bool| f32::from(u8::from(b));
     let [x, y] = s.mouse.unwrap_or([-1.0; 2]);

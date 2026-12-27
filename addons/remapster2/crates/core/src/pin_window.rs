@@ -167,7 +167,7 @@ impl PinWindow {
         hits.closes = true;
         hits.typing = self.field.is_some();
         hits.buttons.push(Button { does: Action::Nothing, area: Area::of(all) });
-        p.stretch(Icon::Menu, all, false, WHITE);
+        p.window(Icon::Menu, all, WHITE);
 
         let (left, base) = (all.x + pad, (row / 2.0 + theme.text.size.menu * a.scale * 0.35).round());
         let gold = theme.colour(Tint::Gold).premultiplied();

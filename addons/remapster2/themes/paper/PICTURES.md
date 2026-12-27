@@ -59,6 +59,7 @@ Every picture in these tables is an SVG file. The markers at the end are PNG fil
 | Picture | What it is |
 |---|---|
 | `menu`, `menu-row` | under a menu, and under the entry below the mouse, both stretched |
+| `menu-bar`, `title-bar` | only in windows like those of the game: under every entry, and behind a title, both stretched |
 | `check` | an entry that is on |
 | `centre-here`, `copy`, `open-map`, `details`, `eye`, `eye-closed` | centre here, copy the position, open the map, show details, watch, hide |
 | `add-pin`, `edit-pin`, `delete-pin` | the entries for pins |

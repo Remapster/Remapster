@@ -146,7 +146,7 @@ impl Names {
         {
             self.labels = self.next.take().unwrap_or_default();
             self.placing = false;
-            self.title = Some((subject, Sheet::new(Tex::Labels, size, places, &[])));
+            self.title = Some((subject, Sheet::new(Tex::Labels, size, places, &[], &Default::default())));
             uploads.push(Upload { to: Tex::Labels, pixels });
         }
     }

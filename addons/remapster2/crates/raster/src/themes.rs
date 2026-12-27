@@ -36,8 +36,16 @@ const PACKAGES: usize = 100;
 const TRIES: u32 = 5;
 /// Of the mistakes that chat hears of at once.
 const LINES: usize = 5;
+/// Our theme that looks like the game's own windows. Its pack with this name is the first of their eight looks and stands in for all others.
+/// Those are packs too, from `game-2` on, which it takes by itself. No list has them.
+const GAME: &str = "game";
+const LOOK: &str = "game-";
 /// Of a file that makes us stumble. It costs that file, and not the map.
 const BROKEN: &str = "The map cannot read this file.";
+
+fn game(pack: &str) -> Choice {
+    Choice::new(Name::new(GAME), Name::new(pack))
+}
 
 /// A zip or a folder in `themes`.
 struct Found {
@@ -99,6 +107,8 @@ pub struct Themes {
     /// Counts the looks: each has another folder in it that nobody uses.
     turn: usize,
     chosen: PerWidget<Choice>,
+    /// The look of the game's own windows, which our theme `game` follows.
+    game_window: u8,
     /// Those that are not there for a widget, and whether that was told.
     missing: BTreeMap<(Widget, Choice), bool>,
     uses: Uses,
@@ -154,6 +164,7 @@ impl Themes {
             left: VecDeque::new(),
             turn: 0,
             chosen: PerWidget::default(),
+            game_window: 0,
             missing: BTreeMap::new(),
             uses: Uses::default(),
             worn: PerWidget::new(|w| ours[w].0.clone()),
@@ -189,6 +200,15 @@ impl Themes {
             self.chosen = chosen;
             self.missing.retain(|(widget, of), _| chosen[*widget] == *of);
             (self.changed, self.waits, self.loading) = (true, false, None);
+        }
+    }
+
+    pub fn follow(&mut self, game_window: u8) {
+        if self.game_window != game_window {
+            self.game_window = game_window;
+            if self.chosen.iter().any(|(_, of)| *of == game(GAME)) {
+                (self.changed, self.waits, self.loading) = (true, false, None);
+            }
         }
     }
 
@@ -367,7 +387,8 @@ impl Themes {
         for (.., package) in named.values() {
             let of = package.about.name;
             // That of ours is there already, and for every widget: what the player's one lacks comes from the one in memory.
-            let others = package.packs.iter().filter(|pack| !Choice::new(of, pack.name).is_ours());
+            let is_look = |pack: &Pack| of.is(&Name::new(GAME)) && pack.key.starts_with(LOOK);
+            let others = package.packs.iter().filter(|pack| !Choice::new(of, pack.name).is_ours() && !is_look(pack));
             packs.extend(others.map(|pack| work::Pack { package: of, name: pack.name, has: pack.has }));
         }
         let mut twice = BTreeSet::new();
@@ -402,7 +423,8 @@ impl Themes {
     // ---- Reading what was chosen ----
 
     fn usable(&self, of: Choice, widget: Widget) -> Option<Use> {
-        let (path, found, pack) = self.find(of).filter(|(.., pack)| pack.has[widget])?;
+        let look = (of == game(GAME)).then(|| self.find(game(&format!("{LOOK}{}", self.game_window)))).flatten();
+        let (path, found, pack) = look.or_else(|| self.find(of)).filter(|(.., pack)| pack.has[widget])?;
         Some(Use { of, package: path.into(), is_zip: found.is_zip, pack: pack.key.clone(), base: pack.base.clone() })
     }
 

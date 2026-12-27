@@ -2,6 +2,7 @@
 use rm_core::{
     draw::Pixels,
     map_look::{Looks, MapLook, MapTint, Sheet, Tone},
+    parts::Shape,
     settings::{Choice, Settings},
     state::Name,
     theme::{Theme, Tint},
@@ -206,7 +207,10 @@ impl Run {
     }
 
     fn others(&self) -> impl Iterator<Item = &rm_core::work::Pack> {
-        self.now().packs.iter().filter(|p| !["midnight", "blueprint", "dark-clean"].contains(&p.package.as_str()))
+        self.now()
+            .packs
+            .iter()
+            .filter(|p| !["midnight", "blueprint", "dark-clean", "game"].contains(&p.package.as_str()))
     }
 
     /// Draws a picture as a widget has it.
@@ -409,6 +413,7 @@ const MIST: &[u8] = include_bytes!("../../../themes/midnight/midnight/pictures/m
 /// The name of what lies over the maps, and how large its file is.
 fn sheet(run: &Run, widget: Widget, tone: Tone) -> (String, usize) {
     match &run.looks(widget)[tone as usize].sheet {
+        Some(Sheet::Game(_)) => ("game".into(), 0),
         None => (String::new(), 0),
         Some(Sheet::Old(tone)) => (tone.name().into(), 0),
         Some(Sheet::Own(own)) => (own.name.clone(), own.data.len()),
@@ -670,7 +675,7 @@ fn a_zip_comes_with_a_word_on_what_is_hard_to_see() {
 #[test]
 fn our_packages_are_there_to_choose() {
     let here = Here::new("shipped");
-    let ours = ["paper", "midnight", "blueprint", "dark-clean"];
+    let ours = ["paper", "midnight", "blueprint", "dark-clean", "game"];
     let source = |name: &str| Path::new(env!("CARGO_MANIFEST_DIR")).join("../../themes").join(name);
     let zip = |name: &str| fs::read(source(&format!("{name}.zip"))).unwrap();
     let there = |name: &str| fs::read(here.0.join(format!("themes/{name}.zip"))).ok();
@@ -718,6 +723,35 @@ fn our_packages_are_there_to_choose() {
         );
         here.remove(&format!("{name}-1.0.zip"));
     }
+}
+
+/// `game` takes the look that the windows of the game have, and its first one when nobody knows. Players only see the one theme.
+#[test]
+fn the_theme_game_follows_the_windows_of_the_game() {
+    let here = Here::new("game");
+    let mut run = here.start();
+    run.choose_all(["game/game", "game/game", OURS]);
+    run.says(&[]);
+    let packs = run.now().packs.iter().filter(|pack| pack.package.as_str() == "game");
+    assert_eq!(packs.map(|pack| pack.name.text()).collect::<Vec<_>>(), ["game"]);
+    let mut papers = BTreeSet::new();
+    for (window, look) in [(0, 1), (3, 3), (1, 1), (2, 2), (4, 4), (5, 5), (6, 6), (7, 7), (8, 8), (9, 1)] {
+        run.wanted.game_window = window;
+        run.says(&[]);
+        assert_eq!(run.worn(), ["game/game"; 2]);
+        for widget in Widget::MAPS {
+            assert_eq!(run.theme(widget).game.window, look as f32, "{window}");
+            assert_eq!(
+                run.theme(widget).place.shape == Shape::Square,
+                widget == MINI,
+                "{window}: what all have together"
+            );
+            assert!(run.looks(widget).iter().all(|of| of.sheet == Some(Sheet::Game(look))), "{window}");
+            papers.extend(run.looks(widget).iter().map(|of| of.colour(MapTint::Paper).0));
+        }
+        assert_eq!(run.theme(Widget::Compass).game.window, 0.0);
+    }
+    assert_eq!(papers.len(), 8 * Tone::ALL.len(), "each look and each kind of zone has its own paper");
 }
 
 /// A font whose letters are all this much farther apart.

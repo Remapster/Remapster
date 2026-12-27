@@ -2,11 +2,12 @@
 use crate::{
     font, guarded,
     look::{Icons, Look},
-    marker, svg,
+    marker, skin, svg,
 };
 use resvg::usvg::{FontdbResolver, Group, Node, Text, Tree};
 use rm_core::{
     draw::Pixels,
+    sheet::GAME,
     work::{Art, ArtRequest, Done, OnSheet},
 };
 use std::collections::HashMap;
@@ -117,6 +118,12 @@ fn sheet(request: &ArtRequest, icons: &Icons, fonts: &FontdbResolver) -> (Pixels
         }
         let drawn = match item {
             Art::None => Err(String::new()),
+            Art::Icon { name, size } if let Some(n) = GAME.iter().position(|of| of == name) => {
+                let game = icons.game.as_ref().map(|game| [&game.pattern, &game.frame][n]);
+                let picture = game.map(|picture| skin::scaled(picture, *size, n == 0));
+                let place = OnSheet { w: *size, h: *size, ..Default::default() };
+                picture.map(|picture| (place, picture)).ok_or_else(String::new)
+            }
             Art::Icon { name, size } => match icons.get(name) {
                 Ok(svg) => guarded(|| icon(svg, *size, css, fonts)),
                 Err(e) => {

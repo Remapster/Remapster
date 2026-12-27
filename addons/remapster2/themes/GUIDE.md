@@ -85,7 +85,15 @@ Their files are in the folders `midnight`, `blueprint` and `dark-clean` beside t
 - `blueprint` leaves out trees, rocks and mountains.
 - `dark-clean` puts a disc under each marker, and another one in Dynamis.
 
-What this guide says about `paper.zip` is true for `midnight.zip`, `blueprint.zip` and `dark-clean.zip` as well. To make your own out of one of them, copy its folder into your folder `themes`, give both folders and the `name` in `package.toml` a new name, and go on from there.
+What this guide says about `paper.zip` is true for `midnight.zip`, `blueprint.zip`, `dark-clean.zip` and `game.zip` as well. To make your own out of one of them, copy its folder into your folder `themes`, give both folders and the `name` in `package.toml` a new name, and go on from there.
+
+## Like the windows of the game: game
+
+With `//rmap theme game` the windows, the maps and the compass look like the game's own windows. The theme follows the window type that you have chosen in the game, under Config, Windows, Shared, also when you change it. The pattern and the frame come from your own copy of the game, which the addon only reads.
+
+Its files are in the folder `game` beside this guide. The pack `game` is window type 1 and has what all of them have together. The packs `game-2` to `game-8` have the colours of the others. You cannot choose those: the addon takes the right one.
+
+Your own theme can use the game's windows too. All that it needs is `window = 6` below `[game]` in its `theme.toml`, with a number from 1 to 8. It stays with that window type, whatever the player has in the game. For the same pattern on the maps, put `picture = 6` below `[background]` in `map.toml`. It lies only where there is no floor. If the game's file cannot be read, your own `menu.svg` and the colour `paper` have its place, so make them fit.
 
 ## The words in this guide
 

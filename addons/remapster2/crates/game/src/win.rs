@@ -6,7 +6,10 @@ use std::{
     ptr::{null, null_mut},
 };
 use windows_sys::Win32::{
-    Foundation::{HMODULE, HWND, RECT, SYSTEMTIME},
+    Foundation::{CloseHandle, GENERIC_READ, HMODULE, HWND, INVALID_HANDLE_VALUE, RECT, SYSTEMTIME},
+    Storage::FileSystem::{
+        CreateFileA, FILE_ATTRIBUTE_NORMAL, FILE_SHARE_READ, FILE_SHARE_WRITE, OPEN_EXISTING, ReadFile,
+    },
     System::{
         Diagnostics::Debug::ReadProcessMemory,
         LibraryLoader::*,
@@ -39,6 +42,40 @@ pub fn own_folder() -> Option<PathBuf> {
     // A path that did not fit fills the buffer.
     let path = name.get(..length).filter(|p| !p.is_empty() && p.len() < name.len())?;
     Some(PathBuf::from(OsString::from_wide(path)).parent()?.to_owned())
+}
+
+/// A file of the game, such as "ROM/0/14.DAT", from the folder that the game itself was loaded from. It is only read, and asked for
+/// with the same call and the same way of writing the path as the game has: that is what XIPivot looks for, so the files of a mod come
+/// through. `None`: it is not there, or longer than `most`.
+pub fn game_file(name: &str, most: usize) -> Option<Vec<u8>> {
+    let mut path = vec![0u8; 1024];
+    // SAFETY: the name of the module ends with a zero, and the buffer's length goes with it.
+    let length = unsafe {
+        let game = GetModuleHandleA(c"FFXiMain.dll".as_ptr().cast());
+        if game.is_null() { 0 } else { GetModuleFileNameA(game, path.as_mut_ptr(), path.len() as u32) }
+    } as usize;
+    path.truncate(length);
+    // No second byte of a letter in the code pages of the game is a stroke that is followed by this name.
+    let folder = path.len().checked_sub("FFXiMain.dll".len()).filter(|_| length < 1024)?;
+    path.truncate(folder);
+    path.extend(b"//");
+    path.extend(name.bytes().chain([0]));
+    let mut content = vec![0; most + 1];
+    let mut got = 0;
+    // SAFETY: the path ends with a zero. The handle is used only if it is one, and closed once. At most `content.len()` bytes are written.
+    unsafe {
+        let share = FILE_SHARE_READ | FILE_SHARE_WRITE;
+        let file =
+            CreateFileA(path.as_ptr(), GENERIC_READ, share, null(), OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, null_mut());
+        if file == INVALID_HANDLE_VALUE {
+            return None;
+        }
+        let ok = ReadFile(file, content.as_mut_ptr(), content.len() as u32, &mut got, null_mut());
+        CloseHandle(file);
+        (ok != 0).then_some(())?;
+    }
+    content.truncate(got as usize);
+    (got as usize <= most).then_some(content)
 }
 
 pub fn lowest_priority() {

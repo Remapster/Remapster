@@ -214,7 +214,7 @@ impl Edit {
         let at = |share: f32| Rect { x, y: (screen.h * share - h / 2.0).round(), w, h };
         let free = |r: &Rect| widgets.iter().all(|w| r.and(*w).w * r.and(*w).h == 0.0);
         let all = [at(0.5), at(0.2), at(0.85)].into_iter().find(free).unwrap_or(at(0.5));
-        p.stretch(Icon::Menu, all, false, WHITE);
+        p.window(Icon::Menu, all, WHITE);
         hits.buttons.push(Button { does: Action::Nothing, area: Area::of(all) });
         hits.panel = Some(Area::of(all));
         let base = (row / 2.0 + theme.text.size.menu * s * 0.35).round();

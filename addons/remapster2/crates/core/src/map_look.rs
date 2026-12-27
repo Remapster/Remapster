@@ -95,6 +95,8 @@ pub enum Sheet {
     Old(Tone),
     /// A picture of a theme.
     Own(Picture),
+    /// The pattern of one of the game's own windows, from 1 to 8.
+    Game(u8),
 }
 
 /// A JPEG from the folder `pictures` of a theme.
@@ -112,6 +114,7 @@ impl Sheet {
         match self {
             Self::Old(tone) => tone.name(),
             Self::Own(picture) => &picture.name,
+            Self::Game(_) => "of the game",
         }
     }
 }
@@ -164,6 +167,7 @@ impl MapLook {
         r.section("background", |s| {
             s.value("picture", &mut self.sheet, |value| match (value.as_bool(), value.as_str()) {
                 (Some(old), _) => Ok(old.then_some(Sheet::Old(Tone::Normal))),
+                _ if let Some(n @ 1..=8) = value.as_integer().and_then(|n| n.as_str().parse().ok()) => Ok(Some(Sheet::Game(n))),
                 (_, Some(name)) if name.len() <= 100 && [".jpg", ".jpeg"].iter().any(|end| name.to_lowercase().ends_with(end)) => {
                     Ok(Some(Sheet::Own(Picture { name: name.to_lowercase(), data: Arc::default() })))
                 }
@@ -269,7 +273,7 @@ mod tests {
         assert_eq!((look.read("[background]\npicture = false"), look.sheet.clone()), (vec![], None));
         assert_eq!(look.read("[background]\npicture = \"Stars.JPG\""), []);
         assert!(matches!(&look.sheet, Some(Sheet::Own(own)) if own.name == "stars.jpg" && own.data.is_empty()));
-        for wrong in ["1", "\"stars.png\"", "\"\"", "[]"] {
+        for wrong in ["0", "9", "\"stars.png\"", "\"\"", "[]"] {
             assert_eq!(look.read(&format!("[background]\npicture = {wrong}"))[0].line, 2, "{wrong}");
             assert_eq!(look.sheet.as_ref().map(Sheet::name), Some("stars.jpg"));
         }

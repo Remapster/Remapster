@@ -43,7 +43,7 @@ pub fn say_box(p: &mut Pictures, theme: &Theme, scale: f32, from: f32, at: [f32;
     let x = at[0].min(clip.x + clip.w - edge).max(clip.x + edge);
     let y = at[1] + if at[1] - away - half[1] > clip.y { -away } else { away };
     let [x, y] = [x, y].map(f32::round);
-    p.stretch(Icon::Tip, Rect { x: x - half[0], y: y - half[1], w: 2.0 * half[0], h: 2.0 * half[1] }, false, WHITE);
+    p.window(Icon::Tip, Rect { x: x - half[0], y: y - half[1], w: 2.0 * half[0], h: 2.0 * half[1] }, WHITE);
     [x - width / 2.0, y + theme.text.size.menu * scale * 0.35]
 }
 
@@ -55,6 +55,6 @@ pub fn note_half(p: &Pictures, word: Word, scale: f32) -> [f32; 2] {
 /// What a button does, beside it.
 pub fn note(p: &mut Pictures, word: Word, middle: [f32; 2], half: [f32; 2], size: f32) {
     let area = Area { middle, half, round: false };
-    p.stretch(Icon::Tip, area.rect(), false, WHITE);
+    p.window(Icon::Tip, area.rect(), WHITE);
     p.word(word, middle, size, WHITE);
 }

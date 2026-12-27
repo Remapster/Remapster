@@ -44,7 +44,7 @@ fn each_zip_is_what_its_folder_has() {
     let themes = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../themes");
     let folders = fs::read_dir(&themes).unwrap().flatten().map(|entry| entry.path()).filter(|path| path.is_dir());
     let folders: Vec<_> = folders.collect();
-    assert_eq!(folders.len(), 4);
+    assert_eq!(folders.len(), 5);
     for folder in folders {
         let mut files = Vec::new();
         list(&folder, "", &mut files);

@@ -108,4 +108,16 @@ On a real Windows, with each launcher that you have.
 | Look into your folder `themes` after the first start. Delete `paper.zip` while the map runs, then reload the addon. | It is there after the start. The look does not change when it goes, chat says so once, and the reload brings it back. |
 | Change a colour in `paper.zip` and reload. Then type `rmap reset`. | The other colour shows, and the file is still yours after a reload and a reset. |
 | Put a text file with the name `paper.zip` into its place and reload. | The map looks as at the start. Chat has one line, and the console of Windower (on Ashita the newest file in `logs`) says which file and why. |
-| Look for `midnight.zip`, `blueprint.zip` and `dark-clean.zip` in your folder `themes`. Choose `midnight` for the minimap and `blueprint` for the full map, open and close the full map a few times, and go to Dynamis. | Each has its own colours at once or within a second, with no piece of the other look in it. Dynamis is violet on the minimap. |
+| Look for `midnight.zip`, `blueprint.zip`, `dark-clean.zip` and `game.zip` in your folder `themes`. Choose `midnight` for the minimap and `blueprint` for the full map, open and close the full map a few times, and go to Dynamis. | Each has its own colours at once or within a second, with no piece of the other look in it. Dynamis is violet on the minimap. |
+
+## 8. The theme game (5 minutes)
+
+On a real Windows, with each launcher that you have. The window type is in the game's menu under Config, Windows, Shared.
+
+| do | should happen |
+|---|---|
+| Choose the theme `game`, open the full map and its settings, and compare them with a window of the game. | The pattern, the frame and the colours are the same. The list of themes has `game` once. |
+| Go through all eight window types in the game. | The minimap and the compass follow within a second, and nothing flickers. |
+| Go to Dynamis, to a zone of the past and to Abyssea, if you can. | The maps have another shade in each, and all names can be read. |
+| Close the game, load it again, and look at the map before and after you take a character. | The type is right at the latest a second after the character is there. |
+| With XIPivot or another mod that changes the windows of the game: look at both. | Ours look like the changed ones. Tell us either way, as nobody has tried it yet. |

@@ -215,7 +215,7 @@ impl Menu {
         let height = count as f32 * high + lines_high + 2.0 * pad;
         let all = place(self.over, [width.round().min(within.w), height.min(within.h)], within, px(theme.away));
 
-        p.stretch(Icon::Menu, all, false, WHITE);
+        p.window(Icon::Menu, all, WHITE);
         // A text that is wider than the window ends at the border.
         p.clip = p.clip.and(all);
         let (base, middle) = (text * scale * 0.35, (high / 2.0).round());
@@ -248,13 +248,10 @@ impl Menu {
             }
             let at = Rect { x: all.x + px(3.0), y, w: all.w - 2.0 * px(3.0), h: high };
             let area = Area { middle: at.middle(), half: [at.w / 2.0, at.h / 2.0], round: false };
-            if let Some(does) = row.does {
-                if mouse.is_some_and(|m| area.has(m)) {
-                    p.stretch(Icon::MenuRow, at, false, WHITE);
-                }
-                hits.choices.push(Button { does, area });
-            }
-            let look = faint(WHITE, if row.does.is_some() { 1.0 } else { theme.quiet });
+            let over = row.does.is_some() && mouse.is_some_and(|m| area.has(m));
+            let look = p.entry_ground(at, true, over);
+            hits.choices.extend(row.does.map(|does| Button { does, area }));
+            let look = faint(look, if row.does.is_some() { 1.0 } else { theme.quiet });
             p.icon(row.icon, [(all.x + pad + icon / 2.0).round(), y + middle], 0.0, look);
             p.entry(row.word, [all.x + text_start, y + middle + base], look);
             let right = all.x + all.w - pad;

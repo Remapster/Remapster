@@ -10,7 +10,7 @@ use crate::{
     minimap::Layout,
     paint::{Paint, quad},
     panel::part_name,
-    parts::Part,
+    parts::{Part, Shape},
     scan::{Sight, Tip},
     sheet::{Icon, Pictures, faint, weather_name},
     state::{Action, Layer, Snapshot},
@@ -199,6 +199,9 @@ impl Core {
         picture.icon(Icon::Arrow, view.middle, heading + turn, WHITE);
         let paint = Paint { tex: Tex::Frame, part: whole, color: WHITE, mask: None };
         quad(picture.list, layout.screen, frame.corners(), paint);
+        if picture.sheet.game.is_some() && theme.place.shape == Shape::Square {
+            picture.game_frame(layout.view, WHITE);
+        }
         let north = layout.north.map(|size| layout.north_spot(turn, size));
         self.dots.draw_edges(&mut picture, &scene, layout, dot, north);
         let tracked = self.scan.draw_tracked(&mut picture, &sight, holds, mouse, None, Some((layout, north)));
@@ -226,19 +229,19 @@ impl Core {
                 Part::North => {}
                 Part::Position => {
                     if let Some(cell) = zones::cell(map, now.at) {
-                        picture.icon(Icon::Pill, middle, 0.0, WHITE);
+                        picture.pill(item.area(), WHITE);
                         picture.position(middle, size, cell);
                     }
                 }
                 Part::Clock => {
                     if let Some(time) = now.time {
-                        picture.icon(Icon::Pill, middle, 0.0, WHITE);
+                        picture.pill(item.area(), WHITE);
                         picture.clock(time, middle, size);
                     }
                 }
                 Part::Day => {
                     if let Some(time) = now.time {
-                        picture.icon(Icon::Pill, middle, 0.0, WHITE);
+                        picture.pill(item.area(), WHITE);
                         picture.day(time, middle);
                     }
                 }

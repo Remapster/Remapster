@@ -11,6 +11,9 @@ use std::{
     process::Command,
 };
 
+#[path = "../../../tests/window.rs"]
+mod window;
+
 const HERE: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/looks");
 const THEMES: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../tests/themes");
 /// What goes with the look for tests: it is set in another way, and has some other words.
@@ -53,7 +56,7 @@ const SHEET: &[u8] = include_bytes!("../../../tests/paper.jpg.zst");
 
 /// Each with what the preview tool gets. What begins with "old" has the tone, what begins with "test" the look for tests, and what
 /// begins with "named" the map with the names of its colours.
-const LOOKS: [(&str, &str); 16] = [
+const LOOKS: [(&str, &str); 18] = [
     ("old-full", "--full --crowd 9 --eye 6,43"),
     ("paper", "--crowd 9 --mouse 100,100 --eye 6,43 --camera 300"),
     (
@@ -76,6 +79,9 @@ const LOOKS: [(&str, &str); 16] = [
     ("named", "--full"),
     ("named-midnight", "--full --theme midnight/midnight"),
     ("named-blueprint", "--full --theme blueprint/blueprint"),
+    // With a made-up window of the game, and without one.
+    ("named-game", "--full --settings --theme game/game --game . --game-window 1"),
+    ("named-game-2", "--full --settings --theme game/game --game . --game-window 2"),
     ("test-full-notes", "--full --pins 6 --scan 0.2 --mouse 416,190"),
 ];
 
@@ -114,6 +120,8 @@ fn the_looks_are_as_they_were() {
         }
     }
     fs::write(folder.join("old/paper-dynamis.jpg.zst"), SHEET).unwrap();
+    fs::create_dir_all(folder.join("ROM/0")).unwrap();
+    fs::write(folder.join("ROM/0/14.DAT"), window::file()).unwrap();
     let mut wrong = Vec::new();
     std::thread::scope(|s| {
         let all = LOOKS.map(|(name, options)| {
@@ -133,7 +141,10 @@ fn the_looks_are_as_they_were() {
                 let done = tool.args(options.split(' ')).output().unwrap();
                 let said = String::from_utf8_lossy(&done.stderr);
                 // The small pack here has the old paper of one tone only.
-                let fine = |line: &str| line.starts_with("The paper \"default\" of the maps is flat");
+                let fine = |line: &str| {
+                    line.starts_with("The paper \"default\" of the maps is flat")
+                        || name == "named-game-2" && line.starts_with("The paper \"of the game\" of the maps is flat")
+                };
                 assert!(done.status.success() && said.lines().all(|l| l.is_empty() || fine(l)), "{name}: {said}");
                 let kept = Path::new(HERE).join(format!("{name}.png"));
                 if std::env::var_os("KEEP").is_some() {
