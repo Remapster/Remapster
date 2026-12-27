@@ -1,0 +1,80 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "b2bf6f3940ee56a1518f944593b7928bf659a632",
+      "drawing.svg": "f7b818d291967f73b058f85aefda14dda34c357c",
+      "labels.json": "bd66d202d25763e5114dc2078c44e6b13c3b2cf5",
+      "map.svg": "ccfd58ea634860f4b259169b11a2a627a2c05b10"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "L-11/a3",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The arch closes the way to the Residential Area"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "F-7/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The Optistery's leader runs along the street's edge"
+      },
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "L-11/d1",
+       "severity": "low",
+       "category": "missing",
+       "title": "The gate wall lacks its outermost east tower"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "K-11/d2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The front terrace has lost its two bays"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 medium, 3 low, sent back from the cartographer"
+  }
+ ]
+}
