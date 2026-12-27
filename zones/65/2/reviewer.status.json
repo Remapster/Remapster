@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -198,7 +198,46 @@
    "at": "2026-12-27",
    "why": "zone review r2",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "13cf9deac2ef3fc4f95aee1f7d5dd73dd856b81a",
+      "drawing.svg": "df093281c569c9a1248d789fe88c6242ee3a90fd",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "5c0f790839e121da95ca91542b01a1bb0c01a7bf"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "H-7/b3",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The one-way arrows grey the walls and cover the narrow tunnels"
+      },
+      {
+       "id": "F005",
+       "role": "data",
+       "cell": "I-5/b4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Marker map_d lies off the floor"
+      },
+      {
+       "id": "F008",
+       "role": "compose",
+       "cell": "J-6/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "The long climb to the north gets no change of tone"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -213,7 +252,35 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "6790f2efa865d7505d6750b1413a74c22fa14136",
+      "frame.json": "3324657f91a1c418d061a1720f291fec2ee3516e",
+      "walkable.geojson": "c05543e2f09e782d3e0c1b919a99e456c8a925e2"
+     },
+     "cartographer": {
+      "edges.geojson": "663beb0efab874a1ab262ac5be6693af78588879",
+      "features.geojson": "6790f2efa865d7505d6750b1413a74c22fa14136",
+      "frame.json": "3324657f91a1c418d061a1720f291fec2ee3516e",
+      "trim.json": "4d768e4589c051330e7e6dad1a9ce5e253a43f6a",
+      "walkable.geojson": "c05543e2f09e782d3e0c1b919a99e456c8a925e2"
+     },
+     "decorator": {
+      "drawing.svg": "df093281c569c9a1248d789fe88c6242ee3a90fd",
+      "edges.geojson": "663beb0efab874a1ab262ac5be6693af78588879",
+      "features.geojson": "6790f2efa865d7505d6750b1413a74c22fa14136",
+      "frame.json": "3324657f91a1c418d061a1720f291fec2ee3516e",
+      "trim.json": "4d768e4589c051330e7e6dad1a9ce5e253a43f6a",
+      "walkable.geojson": "c05543e2f09e782d3e0c1b919a99e456c8a925e2"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -251,6 +318,16 @@
    "by": "zone-reviewer",
    "at": "2026-12-27",
    "what": "loop 3 started: zone review r2; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }

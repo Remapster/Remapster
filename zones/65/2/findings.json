@@ -68,6 +68,39 @@
     "G-11": "end of the south dead end closed and in place"
    },
    "summary": "The cave map is clean: walls, chambers, dead ends and doors match the data and the game map. The open tunnel end in the northeast now runs on and fades out, both jambs show at every door that lacked one, and the tails of the red arrows start on the floor. What is left is for compose and the data: the arrows are too large for the narrow tunnels and grey the walls, and the high north has no lighter tone."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-27T11:32Z",
+   "reviewed": {
+    "decor.svg": "13cf9deac2ef3fc4f95aee1f7d5dd73dd856b81a",
+    "drawing.svg": "df093281c569c9a1248d789fe88c6242ee3a90fd",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "5c0f790839e121da95ca91542b01a1bb0c01a7bf"
+   },
+   "coverage": {
+    "I-5": "door _1t0, chamber, dead end and ledge-3 right, clean",
+    "J-5": "tunnel bend matches the data, clean; same tone as the low floor (F008)",
+    "H-6": "tunnel bend follows the data, clean",
+    "I-6": "the way past the mouth now has dashed sides that join the walls and fade out; the rest is clean",
+    "H-7": "door _1t8 and ledge-1 right; the west arrow still greys and covers the walls (F001)",
+    "I-7": "door _1t7, chamber and ledge-2 right; the east arrow still greys the walls (F001)",
+    "J-6": "chamber and climb follow the data; still one tone along the climb (F008)",
+    "G-8": "loop round wall-4 follows the data, clean",
+    "H-8": "door _1t9 and the ways right; the head of the west arrow covers the east wall (F001)",
+    "G-9": "two dead ends closed and in place",
+    "H-9": "tunnels and junctions follow the data, all open",
+    "I-8": "chambers and ledge-4 right; the head of the east arrow covers the east wall (F001)",
+    "I-9": "tunnel bend and dead end follow the data, clean",
+    "E-10": "round chamber and its tunnel follow the data, clean",
+    "F-10": "hall and dead ends follow the data, door _1tc open",
+    "F-11": "ends of the two south dead ends closed and in place",
+    "G-10": "door _1tb open, chamber and tunnels follow the data",
+    "H-10": "door _1ta open, ledge-5 on its drop with the ramp open",
+    "G-11": "end of the south dead end closed and in place"
+   },
+   "summary": "The cave map is clean, and nothing is left for the cartographer or the decorator. The way past the open tunnel end now has dashed sides that fade out. Still open are the red one-way arrows, too large for the narrow tunnels, the single tone of the high north, and the marker map_d off the floor; these are for compose and the data."
   }
  ],
  "findings": [
@@ -110,6 +143,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "The glow still greys walls and ledges, now also wall-5 and wall-2 beside the west arrow. Since the arrows moved for F002, their shafts also cover wall corners: at about (999, 916) and (1000, 950) in the west and (1126, 945) in the east. That comes from the size of the stencil, not from the place: no place in these tunnels keeps tail, shaft and head clear of the walls. It needs a smaller arrow for narrow ways and a halo that leaves lines alone."
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Nothing has changed here: the glow still greys the walls and both ledges, and shafts and heads cover the wall corners at about (999, 916), (1000, 950) and (1126, 945). It needs a smaller arrow for narrow ways and a halo that leaves lines alone; that is for the editors."
     }
    ]
   },
@@ -293,6 +333,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "The marker is still at (1127, 678), off the floor. Nobody has answered yet; it is for the editors."
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The marker is still at (1127, 678), off the floor, and nobody has answered. It is for the editors."
     }
    ]
   },
@@ -420,6 +467,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Not a duplicate of F004: that one was a darker band across the tunnel mouth at x = 1152, and it is still fixed. This one is about the height tone of the whole climb; only the boxes overlap. The floor still has one tone (#eac883) in the north, the middle and the west."
     }
    ]
   },
@@ -449,6 +503,13 @@
      "changed": [
       "floor-2"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both sides of floor-2 are dashed now, join the walls at x = 1152 and fade out to the west. The floor goes on without a seam."
     }
    ],
    "role": "cartographer",
@@ -466,7 +527,7 @@
    "category": "design",
    "title": "The way out at the west side has solid sides, all others in the zone are dashed",
    "text": "floor-2 goes on past the edge with solid sides. The way is a cave tunnel like the others, and on 65/1 and 65/3 the sides of every way past the edge are now dashed, those at (864, 736) and (928, 736) on 65/1 too. E-02 has them dashed where rock lies over the way, and Z-01 wants one style. Right: `data-covered=\"yes\"` on floor-2, as on 65/1 and 65/3.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
