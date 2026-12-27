@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "completed",
+ "state": "review",
  "loops": [
   {
    "loop": 2,
@@ -92,6 +92,23 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "regeneration ticket #360",
+   "new_remarks": [
+    "decorator:pond-green-water",
+    "decorator:labels-dots-inside"
+   ],
+   "rounds": [],
+   "ticket": true,
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": []
   }
  ],
  "history": [
@@ -114,6 +131,11 @@
    "by": "reviewer",
    "at": "2026-12-23",
    "what": "loop 2 completed: r1: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 3 started: regeneration ticket #360; first the decorator"
   }
  ]
 }
