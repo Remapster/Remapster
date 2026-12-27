@@ -44,6 +44,48 @@
     "K-11": "closed east end of the chamber, clean"
    },
    "summary": "The map is complete and true to the data: all tunnels, chambers, bridges, ledges and the ramp are there and open, and the chasm reads as a drop. One patch of wrong tone at the chasm is for compose; the only other point is a small difference in how the passages are drawn."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T15:36Z",
+   "reviewed": {
+    "decor.svg": "85eecb4f0f766b3c7cb8edbc857aa72470af61fe",
+    "drawing.svg": "874da12cc755007bd5dd24cb10495b07dfe36581",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "9a7db927da257c495bf554087cd13f10a0316532"
+   },
+   "coverage": {
+    "G-5": "passage _1rg open and fading, unchanged",
+    "H-5": "passage _1rd open and fading, north end of the gorge closed, doorway _jrc narrow but open",
+    "G-6": "lava pool now outlined and filled in ochre, the way round its east and south side is open; doorway _jrb narrow but open",
+    "H-6": "tunnels meet the west ledge, bridge at y 800 open; unchanged",
+    "I-6": "empty paper, as on the game map",
+    "H-7": "bridge at y 864 open, tunnels join the west ledge, doorway _jrd narrow but open",
+    "I-7": "passage _1ro now has solid sides that fade like the others; doorway _jrh narrow but open",
+    "F-7": "fading end of passage _1rn, unchanged",
+    "E-8": "lava pool outlined and filled in ochre, the way round its east and south side leads on to passage _1rs",
+    "F-8": "tunnel right, doorway _jre narrow but open; unchanged",
+    "E-7": "lava pool outlined and filled in ochre; the way past it is open on every side, narrowest at the north-east, into passage _1rn",
+    "G-7": "tunnel as on the game map, clean",
+    "G-8": "tunnel fork right, doorway _jrf narrow but open",
+    "H-8": "ramp, ledges and blind tunnel right; the light tone at the foot of the ramp is still there (F001)",
+    "J-7": "lava pool outlined and filled in ochre, the way round its north and east side is open; passage _1ro open",
+    "J-8": "tunnel right, doorway _jrk narrow but open",
+    "I-8": "foot of the north-east tunnel and bend of the east tunnel, clean",
+    "I-9": "east tunnel joins the east ledge, clean",
+    "J-9": "tunnel ends in a closed chamber at solid rock, no pool in the data here",
+    "G-9": "tunnel right, doorway _jri narrow but open",
+    "H-9": "bridge at y 1120 open and tunnels join; the hard-edged light tone round it is still there (F001)",
+    "G-10": "lava pool outlined and filled in ochre, the way round its east and south side is open; passage _1ru has solid sides now",
+    "H-10": "bridge at y 1248 open, ledges right",
+    "I-10": "south-east tunnel opens off the east ledge, clean",
+    "H-11": "south end of the gorge closed, still brown as it should be",
+    "I-11": "tunnel right, doorway _jrj narrow but open",
+    "J-11": "both lava pools now ochre, no longer the brown of the gorge; the way between them is open",
+    "K-11": "closed east end of the chamber, clean"
+   },
+   "summary": "The seven lava pools are now outlined and filled in ochre, each with an open way past it, and all six passages have solid sides. The ways, walls and gorge are as before and right. Only the wrong tone on the low ledges and bridge at the gorge is left, for compose."
   }
  ],
  "findings": [
@@ -75,6 +117,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Unchanged: the west ledge, the bridge at y 1120 and part of the east ledge still have the tone of the north-east tunnel (237, 208, 149), the higher ramp and the tunnel to the west the plain one (234, 200, 131), with the same hard edges near (1039, 1116), (1054, 1042) and at x 1080."
     }
    ]
   },
@@ -94,7 +143,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Two of the six passages have dashed sides, the others solid",
@@ -117,6 +166,13 @@
       "floor-6",
       "floor-7"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The ways past _1ro and _1ru have solid sides that fade, like the other four."
     }
    ]
   },
@@ -151,6 +207,13 @@
       "wall-13",
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-9 to wall-13 are closed lines along the rims in the texture, the floor is cut out inside, and a way past each pool is open."
     }
    ],
    "role": "cartographer",
@@ -165,7 +228,7 @@
    "category": "missing",
    "title": "5 lava pools in the floor are not drawn",
    "text": "The map shows plain floor where the texture and the height map have a lava pool. These are the same lava pools as on the other maps of the zone: a hole in the cave floor with a flat lava surface about 3 yalms down. The zone needs one drawing for them (exits.html, 'Several maps of one zone'). The model is map 63/2 and the bend pools of 63/4: a closed wall line, the floor cut out inside it, and lava in ochre (rm-f-canopy). Draw each pool as one closed rm-s-wall along its rim, simple, and take the floor out inside; no data-pit and no data-hole. A way past each pool must stay open. Places: G-6 [917, 719, 935, 739]; E-7 [669, 920, 688, 939]; E-8 [656, 1045, 675, 1062]; G-10 [913, 1237, 932, 1255]; J-7 [1234, 858, 1252, 874]. The positions are read off the texture; take the exact rims from it.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F004",
@@ -197,6 +260,13 @@
       "lava-pit-4",
       "lava-pit-5"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "lava-pit-1 to lava-pit-5 fill the five pools in ochre right up to their lines."
     }
    ],
    "role": "decorator",
@@ -211,7 +281,7 @@
    "category": "missing",
    "title": "5 lava pools have no lava",
    "text": "Goes with the cartographer's finding on the same pools. These are the same lava pools as on the other maps of the zone: a hole in the cave floor with a flat lava surface about 3 yalms down. The zone needs one drawing for them (exits.html, 'Several maps of one zone'). The model is map 63/2 and the bend pools of 63/4: a closed wall line, the floor cut out inside it, and lava in ochre (rm-f-canopy). Fill each with rm-f-canopy on the water layer, up to its wall line, as lava-pit-1 to lava-pit-6 on 63/4; a rock in the middle of a ring stays free, as in lava-pit-4 on 63/2. Places: G-6 [917, 719, 935, 739]; E-7 [669, 920, 688, 939]; E-8 [656, 1045, 675, 1062]; G-10 [913, 1237, 932, 1255]; J-7 [1234, 858, 1252, 874].",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F005",
@@ -240,6 +310,13 @@
       "wall-7",
       "wall-8"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-7 and wall-8 have no pit mark and no brown fill any more; the six outlines of the gorge keep theirs."
     }
    ],
    "role": "cartographer",
@@ -258,7 +335,7 @@
    "category": "design",
    "title": "Lava pools are filled brown like the deep gorge",
    "text": "wall-7, wall-8 carry data-pit, so compose fills them in the dark brown of the gorge. On 63/2, 63/4 and 63/10 such a pool is ochre, so the same pool looks like two different things from map to map. These are the same lava pools as on the other maps of the zone: a hole in the cave floor with a flat lava surface about 3 yalms down. The zone needs one drawing for them (exits.html, 'Several maps of one zone'). The model is map 63/2 and the bend pools of 63/4: a closed wall line, the floor cut out inside it, and lava in ochre (rm-f-canopy). Take data-pit off these outlines only and leave the lines and the cut floor as they are. The gorge outlines keep data-pit: they are deep shafts, and all maps draw them brown alike.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F006",
@@ -287,6 +364,13 @@
       "lava-pit-6",
       "lava-pit-7"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "lava-pit-6 and lava-pit-7 fill both pools in ochre up to their lines; nothing was added in the gorge."
     }
    ],
    "role": "decorator",
@@ -305,7 +389,7 @@
    "category": "design",
    "title": "Lava pools need the ochre lava fill",
    "text": "Goes with the cartographer's finding on wall-7, wall-8: once data-pit is off, the pools are empty. Fill each with rm-f-canopy on the water layer, up to its wall line, as on 63/4. Nothing goes into the gorge.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F007",
@@ -334,6 +418,13 @@
       "floor-6",
       "floor-7"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-6 and floor-7 have data-covered=\"no\" and their sides are drawn solid. The other maps of the zone are not in this folder."
     }
    ],
    "role": "cartographer",
@@ -352,7 +443,7 @@
    "category": "design",
    "title": "Passage sides are dashed here and solid on the other map",
    "text": "The strips floor-6, floor-7 have dashed sides, while the other side of the same doors on 63/5 and 63/8 has solid ones. Every passage in the zone is the same tunnel through rock, and most are solid. Set data-covered=\"no\" on them, as compose now decides by itself; the other four passages here are already solid.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
