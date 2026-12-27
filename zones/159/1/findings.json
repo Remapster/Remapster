@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "159/1",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -79,6 +79,43 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "I-6",
+   "box": [
+    1139,
+    777,
+    1165,
+    817
+   ],
+   "ids": [
+    "floor-17",
+    "floor-18",
+    "floor-19"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The ways out to Yhoator Jungle have dashed sides here and solid ones on 159/2 and 159/3",
+   "text": "The way past each of the three exits has dashed sides on this map. The same built corridors to the same zone are solid and fade out on 159/2 (H-5) and 159/3 (E-7), where their floors have data-covered=\"no\"; floor-17, floor-18 and floor-19 have no such mark, so compose judged them covered. Nothing sets these corridors apart from those on the other maps. Right: solid sides that fade out, with data-covered=\"no\" on the three floors. Also in: F-5, J-3.",
+   "status": "open"
   }
  ]
 }
