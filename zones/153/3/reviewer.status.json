@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -92,7 +92,46 @@
    "at": "2026-12-27",
    "why": "zone review r0",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "c38b448eeaae5b92450375c637f53d26e5323bc6",
+      "drawing.svg": "da01ca51e0483b46c29bd9955fa1a9d787f7dad2",
+      "labels.json": "d1c70c017c810fba4a383404f776bb409d6ec18a",
+      "map.svg": "4d9bf6d1b6d4262c911640722403219b270f2254"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "J-8/c2",
+       "severity": "medium",
+       "category": "design",
+       "title": "No height tone on the north-east tunnels, 28 yalm up"
+      },
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "G-6/c3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Pale sliver between floor and ledge-8"
+      },
+      {
+       "id": "F008",
+       "role": "cartographer",
+       "cell": "G-6/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The shelf at the stream is still a closed cell"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -107,7 +146,35 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "21cde82c2f6cfe40b58a6bf40675eb3900a1bba3",
+      "frame.json": "e62c9bd047f72d463afcb160d573b9805139d6c9",
+      "walkable.geojson": "8b5d7138079acf8a1cd70ec5008fd28637b78ef9"
+     },
+     "cartographer": {
+      "edges.geojson": "78adb4f82d5b1a44f55446c2e8554e19a8b04753",
+      "features.geojson": "21cde82c2f6cfe40b58a6bf40675eb3900a1bba3",
+      "frame.json": "e62c9bd047f72d463afcb160d573b9805139d6c9",
+      "trim.json": "e324b1639806d29a47fe2afa41d1ce8951725c6b",
+      "walkable.geojson": "8b5d7138079acf8a1cd70ec5008fd28637b78ef9"
+     },
+     "decorator": {
+      "drawing.svg": "da01ca51e0483b46c29bd9955fa1a9d787f7dad2",
+      "edges.geojson": "78adb4f82d5b1a44f55446c2e8554e19a8b04753",
+      "features.geojson": "21cde82c2f6cfe40b58a6bf40675eb3900a1bba3",
+      "frame.json": "e62c9bd047f72d463afcb160d573b9805139d6c9",
+      "trim.json": "e324b1639806d29a47fe2afa41d1ce8951725c6b",
+      "walkable.geojson": "8b5d7138079acf8a1cd70ec5008fd28637b78ef9"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -130,6 +197,16 @@
    "by": "zone-reviewer",
    "at": "2026-12-27",
    "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

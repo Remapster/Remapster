@@ -1,19 +1,20 @@
-# Review r0, map 153/3 (The Boyahda Tree)
+# Review r0 after the zone review, map 153/3 (The Boyahda Tree)
 
-All 45 cells were looked at. The map is in good shape: four new findings, none of medium or worse for a role.
+All 43 cells asked for were looked at. Five findings are fixed (F001, F002, F005, F006, F007), two for compose stay open (F003, F004), and one is new.
 
-## Findings
+## New
 
-- cartographer, low: the hillock's ledge (`ledge-tf06ad`) stops about 25 px before its bank does (G-5).
-- cartographer, low: a steep bank in the blind side tunnel has no line (J-11).
-- compose, medium: the north-east tunnels, 28 yalm higher, have the same tone as the chambers (I-8, J-7, J-8, J-9).
-- compose, low: a tiny pale sliver beside `ledge-8` (G-6).
+- cartographer, low: the small shelf at the stream (`ledge-8`, G-6) is still a closed cell. The cartographer asked whether it should go the way of the other banks: yes.
+
+## Still open, for compose
+
+- F003, medium: the north-east tunnels, 28 yalm higher, have the same tone as the chambers.
+- F004, low: a tiny pale sliver beside `ledge-8`. It goes if the new finding is followed.
 
 ## What I am unsure of
 
-- **Water.** Nothing in the data says whether players can wade the pond and the stream. The way east to map 2 and the south-west chamber can only be reached through water on this map. Someone who knows the zone should confirm it.
-- **The way to the Cloister of Storms.** The bank at I-10 is a real drop of about 3.5 yalm in 3D, so on this map people cannot get up to the exit from the middle chamber. I found no other way to it on this map.
-- **Bank in the side tunnel.** It is about 2.4 yalm up in 1.6 yalm of way, but the walkable data runs over it. I could not tell whether people can walk up.
-- **Tone.** That compose gives the whole joined floor one tone is what I read from `map.svg`; I did not see its code.
-- **Shelves at the chamber walls** (G-4, F-7, G-7, G-9). They look a little like closed rooms, but they are real shelves with a drop, so I raised nothing.
-- **One-way arrows.** Their light border makes the ledge under them paler for a few px. I took that as part of the arrow.
+- **Side tunnel (F002).** Whether people can walk up the bank is a judgement from the heights and the 3D picture. Part of the evidence in the cartographer's reply looks like the cut edge of the roof, not the floor. It is a blind end, so little hangs on it.
+- **Map 153/1.** Its files are not in my folder. That the ledges, walls and pond edges now match it I can only judge from the zone review's words.
+- **Narrow bank in F-6.** The west wall there still has a thin strip of steep bank inside it, with no line. I took it as too narrow to matter.
+- **Water.** Nothing in the data says whether players can wade the pond and the stream. The way east to map 2 and the south-west chamber can only be reached through water on this map.
+- **The way to the Cloister of Storms.** From the middle chamber people cannot climb the bank at I-10, and I found no other way to the exit on this map. Someone who knows the zone should confirm both.

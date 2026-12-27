@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "153/3",
- "next_id": 8,
+ "next_id": 9,
  "rounds": [
   {
    "loop": 1,
@@ -61,6 +61,63 @@
     "K-12": "way past the exit runs on and fades; arrow starts at its end, points south, name stands clear below it"
    },
    "summary": "The map shows the game map's chambers and tunnels in their true shape, plus the west chamber, the three ways to other maps and the exit the game map leaves out. All ways are open, walls join, and both one-way banks are real. What is left are small line faults and a height tone that is missing in the north-east."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T09:25Z",
+   "reviewed": {
+    "decor.svg": "c38b448eeaae5b92450375c637f53d26e5323bc6",
+    "drawing.svg": "da01ca51e0483b46c29bd9955fa1a9d787f7dad2",
+    "labels.json": "d1c70c017c810fba4a383404f776bb409d6ec18a",
+    "map.svg": "4d9bf6d1b6d4262c911640722403219b270f2254"
+   },
+   "coverage": {
+    "F-3": "unchanged: the way north to map 4 runs on and fades, open",
+    "F-4": "way north opens into the chamber; the new wall at the foot of the bank joins it",
+    "G-4": "ledge-9 follows the steep edge of the mound, joins the wall in the east and tapers out in the west where the ground is gentle; wall-t9922f is now one wall at the foot, no closed cell left",
+    "H-4": "north-east bend unchanged, clean",
+    "H-5": "pool's edge is now curved and even; its ends meet the walls, the mouth of the way east stays open",
+    "I-5": "way east runs on and fades, open",
+    "F-5": "ledge-13 follows the fifth mound's steep edge and tapers out in the south; the bank beside it is one wall at the foot",
+    "G-5": "ledge-tf06ad now runs along the whole bank to 903,680; the stream's edge is curved and lies whole on the floor's edge",
+    "F-6": "west wall unchanged, clean; the narrow bank inside it is too thin to need a line",
+    "G-6": "stream's edge curved; pale sliver inside ledge-8 still there (F004), and the shelf behind it is a closed cell (finding)",
+    "H-6": "south-east bend unchanged, clean",
+    "F-7": "ledge-10 follows the mound's steep south and east edge, joins the wall and tapers out in the north; wall-tfa5e9 is one wall at the foot",
+    "G-7": "ledge-11 follows the mound's north and west edge and joins the wall; wall-tb0ebe is one wall at the foot, the spike is gone",
+    "F-8": "both ways south unchanged and open",
+    "G-8": "way to the middle chamber open, walls join",
+    "H-8": "middle chamber's north-east bend unchanged",
+    "I-8": "hairpin unchanged; the climb still shows no change of tone (F003)",
+    "H-9": "east wall and tunnel mouth unchanged, open",
+    "I-9": "tunnels and their fork unchanged, open",
+    "J-8": "walls unchanged and right; floor 28 yalm up still has the chambers' colour (F003)",
+    "J-9": "blind south end unchanged; same missing tone (F003)",
+    "E-9": "north-west bend unchanged, clean",
+    "D-10": "rock face unchanged, half-strong outline and full cliff line",
+    "E-10": "north shore and island now have a curved, even edge without gaps beside it",
+    "F-9": "tunnel mouth into the west chamber unchanged, open",
+    "G-9": "ledge-12 follows the mound's steep south and east edge, joins the wall and tapers out in the north; wall-27 is one wall at the foot",
+    "F-10": "north shore and island curved, meet the wall cleanly",
+    "G-10": "chamber's south-west corner and tunnel mouth open, clean",
+    "H-10": "tunnel south of the rock unchanged, open",
+    "I-10": "east bank with its ledge and one-way arrow unchanged and right",
+    "H-11": "tunnel south unchanged, clean",
+    "I-11": "south-east tunnel's bend unchanged, open",
+    "J-10": "bend of the south-east tunnel unchanged, open",
+    "J-11": "ledge-14 closes the side tunnel at the steep bank, joined to both walls; the chamber's ways stay open",
+    "D-11": "rock face's south half unchanged, right",
+    "E-11": "south shore and island curved and even, ends meet the wall",
+    "E-12": "south-west bend unchanged, clean",
+    "F-11": "pond's south shore and island curved; east wall and blind tunnel end unchanged",
+    "G-11": "west bank, ledge and arrow unchanged and right",
+    "F-12": "chamber opens into the south tunnel, unchanged",
+    "G-12": "tunnel round the corner unchanged, open",
+    "J-12": "tunnel to the exit unchanged, open",
+    "K-12": "way past the exit, arrow and name unchanged and right"
+   },
+   "summary": "The map is in good shape: the mounds at the chamber walls now have their ledges, the banks beside them are single walls, and the pond edges are curved and even. All ways are open. What is left is one small closed cell at the stream, and two findings for compose: the missing height tone in the north-east and a tiny pale sliver."
   }
  ],
  "findings": [
@@ -79,7 +136,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The hillock's ledge stops before its bank does",
@@ -101,6 +158,13 @@
      "changed": [
       "ledge-tf06ad"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The ledge runs on along the whole bank and ends on the shore line at 903,680; the gentle south-east side stays open."
     }
    ]
   },
@@ -120,7 +184,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Steep bank in the blind side tunnel has no line",
@@ -142,6 +206,13 @@
      "changed": [
       "ledge-14"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-14 closes the side tunnel at the steep bank and joins both walls. The jumps of 2.6 to 3.2 yalm in the reply look like the cut edge of the roof, as the height falls back to about -6 right behind them. The floor itself rises about 2.4 yalm in 1.6 to 1.9 yalm of way, and in 3D that is a steep rock face, so the line is a fair judgement."
     }
    ]
   },
@@ -173,6 +244,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Still so: the north-east floor at about 20 yalm and the chambers at -8.5 are both #eac883, and floor-1 as a whole still lies in tone.L0.b0. It is for compose."
     }
    ]
   },
@@ -204,6 +282,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The sliver of bare paper inside ledge-8 at about 900,784 is still there. It would go if the shelf behind the line is taken out, as the new finding on ledge-8 asks."
     }
    ]
   },
@@ -237,6 +322,13 @@
       "ledge-12",
       "ledge-13"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-9 to ledge-12 follow the steep edges in the height map, join the wall at one end and taper out where the ground is gentle. The fifth mound, in F-5, was found rightly and has ledge-13."
     }
    ],
    "role": "cartographer",
@@ -251,7 +343,7 @@
    "category": "missing",
    "title": "The raised mounds at the walls have no ledge, though the same mounds on map 1 have one",
    "text": "The halls of 153/1 and 153/3 are built of the same pieces. On 153/1 each round mound at the wall has a line along its steep side (ledge-2, ledge-3, ledge-4, ledge-5 and others there) that tapers out where the ground becomes walkable. Here four such mounds have none and read as flat floor. Measured heights: in G-4 the floor is at -5.3 at (902,548) and -8.5 at (902,554), the same values as at ledge-2 of 153/1, 384 px further west. Also in: F-7 (-5.5 at 804,905 to -8.7 at 812,905), G-7 (-5.4 at 858,890 to -8.4 at 854,890), G-9 (-5.4 at 931,1160 to -8.6 at 939,1160). That is a drop of about 3 yalms within a few px, well over the 1 yalm of W-05. Right is one ledge along the steep edge of each mound, from the wall round to where the slope can be walked, as on 153/1. In G-4 it runs about (940,506), (934,530), (924,544), (909,551), (891,551), (880,546), which is ledge-2 moved 384 px east. The mounds in F-7, G-7 and G-9 are turned, so take their edges from the height map.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F006",
@@ -293,6 +385,13 @@
       "wall-t1108c",
       "wall-tbadca"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "In G-4, F-7, G-7 and G-9 one wall runs along the foot of the bank and the floor behind it is gone; so too in F-5. The shelf at ledge-8, which was not named here, has a finding of its own."
     }
    ],
    "role": "cartographer",
@@ -313,7 +412,7 @@
    "category": "design",
    "title": "The bank beside each mound is a closed strip here and a single wall on map 1",
    "text": "Beside each mound a steep bank climbs to the rock. 153/1 puts one wall along its foot and draws no floor behind it, such as wall-7 at (463,520) to (508,486). Here the same bank has a line at its foot and the wall behind it, so it looks like a small closed cell of floor nobody can enter. Also in: F-7 (ledge-tfa5e9), G-7 (ledge-tb0ebe), G-9 (ledge-7). To match 153/1 (Z-01, W-07), let the wall follow the line at the foot in these four places and take out the floor behind it.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F007",
@@ -349,6 +448,13 @@
       "water-stream",
       "water-west-pond"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The edges of the stream, the pond and the island are curved, show their full width and leave no gap beside the floor or the fill. The few tight bends look natural; the floor's edge need not change for them. I could not lay 153/1 beside it."
     }
    ],
    "role": "decorator",
@@ -372,7 +478,39 @@
    "category": "design",
    "title": "The pond edges are thinner and more angular than on map 1",
    "text": "The stream here is the same piece as the pools of 153/1, but its edge is made of straight pieces with corners and shows clearly thinner than edge.west-pool and edge.south-pool there. Also in: E-10, F-10, E-11, F-11 (the west pond). The edges of 153/1 are on the layer decorations, these are on water; that may be why. Right is the edge as on 153/1: curved, and as wide (Z-01, S-04). The fills should follow the same curves.",
-   "status": "open"
+   "status": "fixed"
+  },
+  {
+   "id": "F008",
+   "role": "cartographer",
+   "cell": "G-6/c3",
+   "box": [
+    886,
+    768,
+    918,
+    818
+   ],
+   "ids": [
+    "ledge-8",
+    "wall-tc6950",
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The shelf at the stream is still a closed cell",
+   "text": "This answers your question in F006: yes, it should go the same way as the other banks. Behind ledge-8 the ground climbs from -7.9 yalm at the water to -2.9 at the rock (y 797, x 890 to 912), and nobody gets in, so it reads as a small closed cell of floor. Right would be one wall along the line of ledge-8, from 911,770 to 902,813, with the floor behind it and the piece of wall-tc6950 between those two points taken out (Z-01, W-07). The rest of wall-tc6950, from 902,813 on, stays. The sliver of F004 would go with it.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
