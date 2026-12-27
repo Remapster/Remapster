@@ -1,0 +1,72 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "e19bcd92ecb9bb6bf6e724a13ad0bcd71a59b0b3",
+      "drawing.svg": "08e362815411a920c5f3cb3124faa744d2e79f65",
+      "labels.json": "9c032229a9fd8e24d2ec8bbcbf9c2c8497529f3c",
+      "map.svg": "506428804c667eb3e1a31dcab097bf26bd5ff5c3"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "E-10/d3",
+       "severity": "medium",
+       "category": "design",
+       "title": "The floor has one tone from -34 to 16 yalm"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "F-10/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "The exit arrow points past its name"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "K-6/c3",
+       "severity": "low",
+       "category": "missing",
+       "title": "Four thick stone columns in the big hall are left out"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 medium, 2 low, sent back from the cartographer"
+  }
+ ]
+}

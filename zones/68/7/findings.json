@@ -1,0 +1,134 @@
+{
+ "format": "remapster-findings/2",
+ "map": "68/7",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T10:42Z",
+   "reviewed": {
+    "decor.svg": "e19bcd92ecb9bb6bf6e724a13ad0bcd71a59b0b3",
+    "drawing.svg": "08e362815411a920c5f3cb3124faa744d2e79f65",
+    "labels.json": "9c032229a9fd8e24d2ec8bbcbf9c2c8497529f3c",
+    "map.svg": "506428804c667eb3e1a31dcab097bf26bd5ff5c3"
+   },
+   "coverage": {
+    "K-5": "top of the north-east cave: outline closed and smooth, nothing else here",
+    "L-5": "tunnel to 68/6 runs on past the cut and fades, open",
+    "L-6": "east side of the north-east cave: outline clean, mouth of the tunnel to 68/6 open; the drops reported here are the thin columns, rightly without a line",
+    "K-6": "north-east cave opens into the big hall between the two walls, no line across; north wall of the hall joins; the thick column at (1412, 796) has no outline (finding)",
+    "I-6": "way north to 68/2 open and fading; the 1.4 yalm drop at (1181, 823) is a mossy slope whose east side is walked up (3D view), no ledge",
+    "J-6": "north-west wall of the hall follows the data and the game map; the mound at (1312, 830) is a slope, no ledge needed",
+    "I-7": "both tunnels open and joined, width true",
+    "J-7": "tunnel opens into the hall, south wall clean; two thick columns at (1264, 857) and (1283, 869) have no outline (finding in K-6)",
+    "K-7": "loop round the rock: both ways open, rock outline closed; matches the game map; the column at (1361, 867) has no outline (finding in K-6)",
+    "H-7": "west end of the west-east tunnel closed as in the data",
+    "I-8": "east end of the west-east tunnel closed as in the data, outline clean",
+    "H-8": "small cave, bend and sloping tunnel open and joined; the mossy shelf in d3 is a slope without a line",
+    "G-8": "tunnel to 68/3 runs on past the cut and fades, open",
+    "G-9": "lower side of the 68/3 tunnel and the bend going south: clean, open",
+    "H-9": "three-way junction with the 68/3 tunnel open, no line across",
+    "F-9": "label clear of the grid lines and walls",
+    "F-10": "way to Wajaom Woodlands fades past the zone line as on the game map; its arrow points past the name (finding); round cave closed and plain, as on the game map",
+    "G-10": "loop round the rock open on both sides, rock outline closed; no water, as on the game map",
+    "E-10": "steep tunnel to the exit open from end to end, sides follow the data; same tone as the hall 50 yalm below (finding)",
+    "E-11": "bend of the steep tunnel closed and clean, no gap at the point of the rock",
+    "F-11": "dead end in the south closed; the widening at (742, 1340) kept as on the game map"
+   },
+   "summary": "The map is sound: every way of the data is drawn and open, the outlines follow the data and keep the look of the game map, and the three passages and the exit fade out as they should. What is missing is the height: 50 yalm of climb show in one single tone. Two small things besides: the exit arrow points past its name, and four thick stone columns in the big hall are left out."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "E-10/d3",
+   "box": [
+    644,
+    1273,
+    713,
+    1373
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The floor has one tone from -34 to 16 yalm",
+   "text": "The big hall lies at about -34 yalm, the round cave at -11, the tunnel by the passage to 68/3 at -5 and the tunnel to the exit at 16, yet all have the same colour in map.svg: #eac883 at (1340, 810), (995, 1110) and (672, 1310). The map holds one tone shape, tone.L0.b0, white, over the whole of floor-1. H-01 wants higher floor lighter than the main floor, and H-02 a long ramp that goes from shade to shade. By `mg tone 68/7` the main floor is -33.33 and one step is 15 yalm, so the round cave should be about one step lighter and the exit tunnel three. Right looks like this: the hall plain or darker, and the sloping tunnel in H-8 and the steep one in E-11 and E-10 each going lighter shade by shade up to the exit. I could not see the cause. Two things to try: other points with `mg tone`, with the main floor nearer the middle heights, so that the hall gets darker; or floor-1 divided at the slopes, as it is one shape for the whole map. If neither changes the finished map, say so in your reply; then it is for compose. Also in: G-8, H-8, G-9, H-9, F-10, G-10, E-11, F-11.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "F-10/b1",
+   "box": [
+    752,
+    1228,
+    783,
+    1270
+   ],
+   "ids": [
+    "exit.zone_line:z1w6"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The exit arrow points past its name",
+   "text": "The arrow to Wajaom Woodlands leans to the right at -55 degrees, and its tip at about (782, 1228) is already to the right of the name, which ends at x 769. It points at empty paper beside the round cave, not at the name, as the arrows in E-05 do. Starting it at the end of the drawn way is right, and so is not having it level. Turned to about straight up from (748, 1276), and a little shorter if needed, its tip would end just under the last letters of the name. The tunnel in the data bends north there as well. Keep the tip clear of the text, which ends at y 1211, and of the grid line at y 1216.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "K-6/c3",
+   "box": [
+    1407,
+    791,
+    1417,
+    801
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Four thick stone columns in the big hall are left out",
+   "text": "The handoffs give the columns as 8 px wide or less. Measured in the height map, the four in the big hall are 8 to 10 px, 5 to 6 yalm, across at the foot: (1407 to 1417, 796), (1260 to 1269, 857), (1279 to 1287, 869), (1356 to 1366, 867). That is about 20 to 30 square yalms each, over the 9 square yalms up to which W-08 leaves a hole round a post out, and in the 3D view they are solid masonry towers that a player walks round. W-01 has a thin line for just such small closed outlines. Right would be one small closed wall round each of these four, with the floor cut out inside and no hole or pit mark. The six thin ones in the north-east cave are rightly left out. The game map draws none of the ten, so if you hold that this decides it, say so. Also in: J-7, K-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
