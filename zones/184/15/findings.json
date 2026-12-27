@@ -1,0 +1,91 @@
+{
+ "format": "remapster-findings/2",
+ "map": "184/15",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T07:13Z",
+   "reviewed": {
+    "decor.svg": "215beeca9a67382d6fc0db63fbc74860e3011f53",
+    "drawing.svg": "385f7dc2defea3406f5e45a34f8ff6f322098fe4",
+    "labels.json": "81a0b789069b444df20bf801149eb4c521f98349",
+    "map.svg": "04cfde09d0c8f3f25b67776d4e62bf9004a8c39c"
+   },
+   "coverage": {
+    "H-5": "the way past the passage to 184/1 runs on open and fades out",
+    "H-6": "stepped bend with its treads, both walls whole and joined",
+    "I-6": "corridor bend, open over its whole width; gate _543 stands in the rock on both sides",
+    "L-5": "round chamber, its wall whole",
+    "M-5": "round chamber, its wall whole",
+    "L-6": "corridor opens into the round chamber, walls join at both corners; the pale tower outline stops short of the wall",
+    "M-6": "south-east of the round chamber, clean",
+    "G-6": "stepped bend with treads across the climb, both walls whole",
+    "F-7": "short flight at the west, then plain corridor; walls whole",
+    "G-7": "branch meets the corridor, mouth open and both corners joined",
+    "J-6": "plain corridor, both walls whole",
+    "K-6": "bulge of the corridor and the stepped way south, mouth open, corners joined; tower outline ends at the wall as on the game map",
+    "J-7": "north-west wall of the hall, whole",
+    "K-7": "stepped way opens into the hall, corners joined, treads across the climb",
+    "D-7": "only the pale tower outline, as on the game map; no floor here in the data",
+    "E-7": "corridor open at the data's west edge with both walls to the end; lint's two loose ends are this open end, meant",
+    "H-7": "plain corridor, both walls whole",
+    "I-7": "stepped bend, walls whole, treads across the climb; this bend is beyond what the game map draws but is real floor",
+    "I-8": "short flight between the spiral stairs and the hall corridor, walls joined",
+    "L-7": "hall mouth and corridor to the north cell, walls whole; the tower outline stops at both walls",
+    "M-7": "cell with an opening as wide as door _540; floor with walls, as the game keeps no room apart",
+    "L-8": "corridor to the middle cell, mouth open, walls whole",
+    "M-8": "cell with an opening as wide as door _541, clean",
+    "F-8": "the way past the passage to 184/1 follows the game map's bend west and fades out",
+    "F-9": "stepped bend with treads, both walls whole and joined to the round hall",
+    "G-9": "round hall, both doorways open at their true width, walls joined; the inlaid pattern of its floor is left out, as on the game map",
+    "H-8": "the top turn of the spiral stairs ends at y 1024 about 15 yalms over the way in, with no line: raised. The dashed line is the wall under that turn; lint's three loose ends are here",
+    "J-8": "corridor opens into the hall, both corners joined",
+    "K-8": "hall floor and its south-east wall, whole",
+    "J-9": "south way out of the hall, open, walls whole",
+    "K-9": "way to the south cell, open, walls whole",
+    "H-9": "stepped bend with treads, walls whole",
+    "H-10": "plain bend, walls whole",
+    "I-10": "plain corridor, walls whole",
+    "L-9": "south cell with an opening as wide as door _542; the tower outline stops at the cell's wall on both sides",
+    "J-10": "stepped bend with treads, walls whole"
+   },
+   "summary": "The basement is all there: every way is open, the walls join, the treads and the pale tower outline follow the data and the game map. One spot misleads: at the spiral stairs the top turn runs without an edge into the floor about 15 yalms below it."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-8/d2",
+   "box": [
+    1040,
+    1004,
+    1080,
+    1038
+   ],
+   "ids": [
+    "floor-2",
+    "wall-16",
+    "wall-tb78a3"
+   ],
+   "severity": "medium",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "the top turn of the spiral stairs has no edge above the way in",
+   "text": "The top turn (floor-2) ends at y 1024, x 1043 to 1077, at -4.2 yalms. The way in from the corridor passes in front of it and under it at -19.1 to -19.3, about 15 yalms lower. No line stands between the two, so both read as one floor: a player who comes in from the corridor seems able to turn north onto the last treads, while the climb really starts in the south-east. W-05 asks for a line at a drop people cannot walk up, and F-07 gives an upper level solid edges. Your handoff stairs-top leaves the edge open as the data's end (E-01), but here floor of this same map lies below it. The brief lists no passage there, and walls.svg has a line along y 1024 in the trim stairs-top. Right would be one ledge along the end of floor-2, from the end of wall-tb78a3 at (1043, 1024) to the end of wall-16 at (1077, 1024). The way in below it, y 1024 to 1037, stays open.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
