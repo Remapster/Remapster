@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -108,7 +108,30 @@
    "at": "2026-12-27",
    "why": "zone review r0",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "6c05356310d9f1a061e58e4981de24e57097da78",
+      "drawing.svg": "2b1df5167ccf9826245c3287485d6c16ca04d9cc",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "28e230043a6c6c6aedab36ec8bbef48008499554"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "H-2/c1",
+       "severity": "low",
+       "category": "missing",
+       "title": "The game map's subtitle Beetle's Burrow is not on the map"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -121,7 +144,35 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "fddbc7a3d4cfe4fed1a606dc45c9a3854561fbe5",
+      "frame.json": "7a4caa35fbf5b4c5197f47e34dcdf6f6179b3910",
+      "walkable.geojson": "a77d5db6743ed74396a38c97a296758c2e6f8253"
+     },
+     "cartographer": {
+      "edges.geojson": "36be84d941c0a951710c0c4a070b1e3905d10288",
+      "features.geojson": "fddbc7a3d4cfe4fed1a606dc45c9a3854561fbe5",
+      "frame.json": "7a4caa35fbf5b4c5197f47e34dcdf6f6179b3910",
+      "trim.json": "0f95be9c1c8126cbc05d17d53daa32b28189f413",
+      "walkable.geojson": "a77d5db6743ed74396a38c97a296758c2e6f8253"
+     },
+     "decorator": {
+      "drawing.svg": "2b1df5167ccf9826245c3287485d6c16ca04d9cc",
+      "edges.geojson": "36be84d941c0a951710c0c4a070b1e3905d10288",
+      "features.geojson": "fddbc7a3d4cfe4fed1a606dc45c9a3854561fbe5",
+      "frame.json": "7a4caa35fbf5b4c5197f47e34dcdf6f6179b3910",
+      "trim.json": "0f95be9c1c8126cbc05d17d53daa32b28189f413",
+      "walkable.geojson": "a77d5db6743ed74396a38c97a296758c2e6f8253"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -149,6 +200,16 @@
    "by": "zone-reviewer",
    "at": "2026-12-27",
    "what": "loop 2 started: zone review r0; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

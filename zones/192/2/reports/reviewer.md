@@ -1,8 +1,8 @@
-# Review r1 of map 192/2
+# Review of map 192/2 after the zone review (loop 2, r0)
 
-The seven cells asked for are looked at. Nothing medium or worse is open.
+The ten cells asked for are looked at. Nothing medium or worse is open.
 
-- **F001, dwelling in G-8: fixed.** The gallery has a ledge, open at the steps and at the way in.
+- **F003, devices on the six platforms: fixed.** Each has its dot where the texture shows the device. I judged them by the finding's description of 192/1; I do not have that map here.
 - **F002, subtitle: open (low).** The game map says ~Beetle's Burrow~, the finished map says Map #2. The editors decide.
 
 ## Unsure

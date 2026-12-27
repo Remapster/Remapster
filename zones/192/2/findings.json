@@ -61,6 +61,30 @@
     "H-2": "the subtitle still says Map #2, F002 stays open for the editors"
    },
    "summary": "The dwelling's gallery now has its ledge, open at the steps and at the way in, and nothing else changed. The ways are open and the map follows the data and the game map. Only the subtitle is left, a question for the editors."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T08:21Z",
+   "reviewed": {
+    "decor.svg": "6c05356310d9f1a061e58e4981de24e57097da78",
+    "drawing.svg": "2b1df5167ccf9826245c3287485d6c16ca04d9cc",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "28e230043a6c6c6aedab36ec8bbef48008499554"
+   },
+   "coverage": {
+    "C-10": "passage to map 3 unchanged, open and fading; clean",
+    "D-10": "device-n, -s and -nw stand on the platform tops as in the texture, clear of ledges and steps; door _5c4 is as wide as its corridor as before; clean",
+    "D-11": "device-sw stands in the middle of its platform; corridor and square room unchanged; clean",
+    "E-10": "device-ne stands in the middle of its platform; hall wall and corridor stairs unchanged; clean",
+    "F-10": "caves and paving unchanged; clean",
+    "E-11": "device-se stands in the middle of its platform; corridor end unchanged; clean",
+    "F-11": "cave loop unchanged and open; clean",
+    "D-12": "round chamber and dome unchanged; clean",
+    "F-9": "dead-end cave unchanged; clean",
+    "H-2": "the subtitle still says Map #2, F002 stays open for the editors"
+   },
+   "summary": "The six platforms in the hall now have the dot for their device, each where the texture shows it, and nothing else changed. The ways are open and the map follows the data and the game map. Only the subtitle is left, a question for the editors."
   }
  ],
  "findings": [
@@ -143,6 +167,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "The subtitle still says Map #2 and Beetle's Burrow is nowhere on the map. It waits for the editors."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The subtitle still says Map #2 and Beetle's Burrow is nowhere on the map. It waits for the editors."
     }
    ]
   },
@@ -177,6 +208,13 @@
       "device-sw",
       "device-se"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All six platforms have a dot of r 2 in rm-f-ink_deco where the texture shows the round device, clear of the ledges and steps. The 1 px shift of device-n and device-s is right: it keeps them off the ledge."
     }
    ],
    "role": "decorator",
@@ -199,7 +237,7 @@
    "category": "missing",
    "title": "The six platforms lack the device that 192/1 draws on the same platforms",
    "text": "In the 3D view the raised platforms in this hall are the same as the six on 192/1: a flight of steps between two posts, and a small round device in the middle of the top. 192/1 draws that device as a dot (device-nw and five more: circle, r 2, rm-f-ink_deco, on decorations); here the platforms are empty, so one kind of thing is drawn in two ways (Z-01). Right is the same dot on each of the six, in the middle of the platform top as the texture shows it, about (544, 1281), (544, 1343), (489, 1257), (599, 1257), (489, 1367) and (599, 1367). The steps and ledges stay. Also in: D-11, E-10, E-11.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
