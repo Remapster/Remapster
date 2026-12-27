@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "70ecf0580b05acb84095c6edbefebe402fb5cc9a",
+    "edges.geojson": "e1eb43a88db678eca5e4647ca1e0e476bac7b980",
+    "features.geojson": "232115ee7d97c1fd6c55cdcb97da5aca464593b4",
+    "frame.json": "28a337bf74bd05789206328288bd289f547f528a",
+    "trim.json": "f816f07d77dabaa885c88aad6f45274497095a3b",
+    "walkable.geojson": "380570af46c64fc7b471738c3f2e2103c10b611b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "floor-plate",
+   "text": "The two rings before the west door are the round patterned plate in the corridor's floor (texture map, corridors trim). The game map leaves it out. It is walked on, so it has no fill, and no label, as no file here names it.",
+   "applies_to": {
+    "box": [
+     882,
+     1010,
+     910,
+     1038
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-label-moved",
+   "text": "The label of the exit to the Western Altepa Desert and its arrow stand at the south end of the drawn way, (1664, 736), not at the zone line (1546, 632), which lies inside the cave.",
+   "applies_to": {
+    "box": [
+     1460,
+     740,
+     1870,
+     895
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-plinths",
+   "text": "The row of low plinths and broken slabs along the middle of the hall is left out: each is only about 6 px wide, and the game map shows none.",
+   "applies_to": {
+    "box": [
+     1000,
+     990,
+     1344,
+     1020
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "70ecf0580b05acb84095c6edbefebe402fb5cc9a",
+    "edges.geojson": "e1eb43a88db678eca5e4647ca1e0e476bac7b980",
+    "features.geojson": "232115ee7d97c1fd6c55cdcb97da5aca464593b4",
+    "frame.json": "28a337bf74bd05789206328288bd289f547f528a",
+    "trim.json": "f816f07d77dabaa885c88aad6f45274497095a3b",
+    "walkable.geojson": "380570af46c64fc7b471738c3f2e2103c10b611b"
+   },
+   "outputs": {
+    "decor.svg": "72abf74d6271516ee9408a4e92e1737c7dd1b8da",
+    "labels.json": "d3ab33ca0134cca89020e340656c20e7ba3a2834"
+   }
+  }
+ ]
+}
