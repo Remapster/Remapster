@@ -61,6 +61,80 @@
     ],
     "outputs": "3d16cd0d664b3033"
    }
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (caves 0.981; all floor 0.981); marked not floor, in none of these shares: 129.7 m.u.² of reached floor: caves.ops[1] 33.4 (vent shafts high in the cave wall and the wall's upper shoulders, 3 yalm and more over the floor; nobody can climb there (floor here -40)); caves.ops[2] 13.2 (vent shafts high in the cave wall and the wall's upper shoulders, 3 yalm and more over the floor; nobody can climb there (floor here -40)); caves.ops[3] 8.8 (vent shafts high in the cave wall and the wall's upper shoulders, 3 yalm and more over the floor; nobody can climb there (floor here -50)); caves.ops[4] 1.8 (vent shafts high in the cave wall and the wall's upper shoulders, 3 yalm and more over the floor; nobody can climb there (floor here -50)); caves.ops[5] 20.8 (vent shafts high in the cave wall and the wall's upper shoulders, 3 yalm and more over the floor; nobody can climb there (floor here -50)); caves.ops[6] 4.4 (vent shafts high in the cave wall and the wall's upper shoulders, 3 yalm and more over the floor; nobody can climb there (floor here -50)); caves.ops[7] 3.4 (vent shafts high in the cave wall and the wall's upper shoulders, 3 yalm and more over the floor; nobody can climb there (floor here -50)); caves.ops[8] 40.2 (vent shafts high in the cave wall and the wall's upper shoulders, 3 yalm and more over the floor; nobody can climb there (floor here -60)); caves.ops[9] 3.8 (vent shafts high in the cave wall and the wall's upper shoulders, 3 yalm and more over the floor; nobody can climb there (floor here -60)); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8c7716f08ed3c31327fd5a941258f2ba33c5ed04",
+    "frame.json": "905e694f98ad19de93f54b129a14d578dd013086",
+    "walkable.geojson": "7c4512e87434d59ca71cf9b0b7d8fa4bd30500ae"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "state": "pending",
+ "handoff": [
+  {
+   "id": "one-storey",
+   "text": "One trim shows everything. The floor lies at about -40 in the west, -50 in the middle and -60 in the east, with slopes between; no floor lies over other floor. The level 1 pieces in the data are vent shafts and wall shoulders, not a storey.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lava-pools",
+   "text": "Three holes in the pictures, about at 312,196, 324,207 and 312,241, are not pits or pillars. The game map draws red there, the rock round them glows, and the data has floor in them at about -60.5 but no drawn surface: they look like lava pools. The first two run on into the dark red alcoves at 311,189 and 331,207. No trim can show their surface; they are nearly all of the floor the cover still misses. The traced lines run across the mouths of both alcoves and close them off, and trace the edge of the pool at 312,241 as if it were a wall. Whether people can walk on the pools is not known.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "vent-shafts",
+   "text": "The spikes along the walls of the halls and bends are vent shafts: small holes 3 yalm and more up in the rock, which nobody can climb to. The trim marks them as not floor and cuts most of them off; stubs and loose crumbs remain, as at 230,238, 276,234, 282,242, 198,290, 230,270 and 250,258. They are no openings: the wall runs on past them. The game map draws them as squiggles in the wall line.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "reach-off",
+   "text": "The data of this map was made with the search for reached floor switched off, so all floor counts as reached. It does not tell what players can really get to.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8c7716f08ed3c31327fd5a941258f2ba33c5ed04",
+    "frame.json": "905e694f98ad19de93f54b129a14d578dd013086",
+    "walkable.geojson": "7c4512e87434d59ca71cf9b0b7d8fa4bd30500ae"
+   },
+   "outputs": {
+    "trim.json": "9b07cc0e98d3d5bb707f736e2d5224618a3fcbfa"
+   }
   }
  ]
 }
