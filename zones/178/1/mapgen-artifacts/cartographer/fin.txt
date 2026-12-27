@@ -1,0 +1,186 @@
+finish: NOT OK, 3 of 4 checks to look at
+  lint: NOT OK, 10 loose ends
+  reach: OK: nothing but 5 places a handoff says are meant
+  doors: NOT OK, 21 doors to look at: _4y5 no line at F-7/d3; _4y2 no line at J-7/a3; _4y4 no line at H-7/a4; _4y3 no line at I-7/a3; _4yq no line at H-7/b4; _4yp no line at H-7/c4; _4yr no line at F-8/d3; _4yo no line at J-8/a3; _my6 no line at G-9/d1; _myb no line at I-9/a2; _my7 no line at G-9/d3; _mya no line at I-9/a3; _my8 no line at G-9/d4; _4ys no line at F-9/d4; _4yn no line at J-9/a4; _4y6 no line at F-10/c1; _4y1 no line at J-10/c2; _4y7 no line at G-10/d3; _4y0 no line at I-10/a4; _4yt no line at H-10/b4; _4ym no line at H-10/c4
+  drops: NOT OK, 172 beside walked floor with no drawn line, the tallest 3.6 yalm (49 more with a line just off, 28 elsewhere)
+
+== lint ==
+loose end: ledge-3: a free end at 631,640, no other wall within 13 px and no exit, door or walkway join near it  at 631,640
+loose end: ledge-4: a free end at 649,640, no other wall within 13 px and no exit, door or walkway join near it  at 649,640
+loose end: ledge-8: a free end at 1399,640, no other wall within 13 px and no exit, door or walkway join near it  at 1399,640
+loose end: ledge-7: a free end at 1417,640, no other wall within 13 px and no exit, door or walkway join near it  at 1417,640
+loose end: ledge-6: a free end at 512,1399, no other wall within 13 px and no exit, door or walkway join near it  at 512,1399
+loose end: ledge-10: a free end at 1536,1399, no other wall within 13 px and no exit, door or walkway join near it  at 1536,1399
+loose end: ledge-5: a free end at 512,1417, no other wall within 13 px and no exit, door or walkway join near it  at 512,1417
+loose end: ledge-9: a free end at 1536,1417, no other wall within 13 px and no exit, door or walkway join near it  at 1536,1417
+loose end: ledge-11: a free end at 951,1472, no other wall within 13 px and no exit, door or walkway join near it  at 951,1472
+loose end: ledge-12: a free end at 969,1472, no other wall within 13 px and no exit, door or walkway join near it  at 969,1472
+out/drawing.svg: 10 loose ends
+
+== reach ==
+reach: OK: nothing but 5 places a handoff says are meant
+  meant: island 99.3 yalm² at E-5/b3 (bounded by lines changed this round: wall-1, wall-61) (meant: side-stub-nw)
+  meant: island 99.3 yalm² at K-5/d3 (bounded by lines changed this round: wall-23, wall-62) (meant: side-stub-ne)
+  meant: island 99.3 yalm² at G-11/c4 (bounded by lines changed this round: wall-49, wall-65) (meant: side-stub-s)
+  meant: island 99.3 yalm² at D-11/d4 (bounded by lines changed this round: wall-21, wall-63) (meant: side-stub-sw)
+  meant: island 99.3 yalm² at L-11/b4 (bounded by lines changed this round: wall-41, wall-64) (meant: side-stub-se)
+out/drawing.svg: reach from the exits (openings under 1.6 px count as shut)
+  way to 178/15: drawn  at 1024,1134 H-9/c2
+  way to 178/2: drawn  at 672,896 E-7/d3
+  way to 178/2: drawn  at 1376,896 K-7/b3
+  island 99.3 yalm² at E-5/b3, box 588 657 611.5 676.5, cells E-5; walls round it: wall-1, wall-61; bounded by lines changed this round: wall-1, wall-61
+  island 99.3 yalm² at K-5/d3, box 1437 657 1460.5 676.5, cells K-5; walls round it: wall-23, wall-62; bounded by lines changed this round: wall-23, wall-62
+  island 99.3 yalm² at G-11/c4, box 908 1436 931.5 1455.5, cells G-11; walls round it: wall-49, wall-65; bounded by lines changed this round: wall-49, wall-65
+  island 99.3 yalm² at D-11/d4, box 529 1437 548.5 1460.5, cells D-11; walls round it: wall-21, wall-63; bounded by lines changed this round: wall-21, wall-63
+  island 99.3 yalm² at L-11/b4, box 1500 1437 1519.5 1460.5, cells L-11; walls round it: wall-41, wall-64; bounded by lines changed this round: wall-41, wall-64
+  exit z4y0 to zone 130: reachable  at 960,1529 H-12/a2
+  exit z4y6 to zone 130: reachable  at 1593.1,1408 L-11/d2
+  exit z4y8 to zone 130: reachable  at 1408,582.9 K-5/b1
+  exit z4ya to zone 130: reachable  at 640,583 E-5/b1
+  exit z4yc to zone 130: reachable  at 454.9,1408 D-11/a3
+  ink: judged by ../preview/map.svg
+  5 exits, 0 not reachable; 5 islands; 0 walls cut a data floor piece (the rooms' floors only: the street's is not in this folder)
+
+== doors ==
+doors: NOT OK, 21 doors to look at: _4y5 no line at F-7/d3; _4y2 no line at J-7/a3; _4y4 no line at H-7/a4; _4y3 no line at I-7/a3; _4yq no line at H-7/b4; _4yp no line at H-7/c4; _4yr no line at F-8/d3; _4yo no line at J-8/a3; _my6 no line at G-9/d1; _myb no line at I-9/a2; _my7 no line at G-9/d3; _mya no line at I-9/a3; _my8 no line at G-9/d4; _4ys no line at F-9/d4; _4yn no line at J-9/a4; _4y6 no line at F-10/c1; _4y1 no line at J-10/c2; _4y7 no line at G-10/d3; _4y0 no line at I-10/a4; _4yt no line at H-10/b4; _4ym no line at H-10/c4
+door _4y5 at 800,896 F-7/d3: no line, opening 14.4 of 11.2 px; -
+door _4y2 at 1248,896 J-7/a3: no line, opening 14.4 of 11.2 px; -
+door _4y4 at 960,928 H-7/a4: no line, opening 14.4 of 11.2 px; -
+door _4y3 at 1088,928 I-7/a3: no line, opening 14.4 of 11.2 px; -
+door _4yq at 1011.4,953.5 H-7/b4: no line, opening 4.8 of 1.6 px; -
+door _4yp at 1036.6,953.5 H-7/c4: no line, opening 4.8 of 1.6 px; -
+door _4yr at 822,1034 F-8/d3: no line, opening 4.8 of 1.6 px; -
+door _4yo at 1226,1034 J-8/a3: no line, opening 4.8 of 1.6 px; -
+door _my6 at 935.2,1104 G-9/d1: no line, opening 9.2 of 6.0 px; -
+door _myb at 1112.8,1136 I-9/a2: no line, opening 9.2 of 6.0 px; -
+door _my7 at 935.2,1168 G-9/d3: no line, opening 9.2 of 6.0 px; -
+door _mya at 1112.8,1168 I-9/a3: no line, opening 9.2 of 6.0 px; -
+door _my8 at 935.2,1200 G-9/d4: no line, opening 9.2 of 6.0 px; -
+door _4ys at 822,1206 F-9/d4: no line, opening 4.8 of 1.6 px; -
+door _4yn at 1226,1206 J-9/a4: no line, opening 4.8 of 1.6 px; -
+door _4y6 at 768,1248 F-10/c1: no line, opening 14.4 of 11.2 px; -
+door _4y1 at 1280,1248 J-10/c2: no line, opening 14.4 of 11.2 px; -
+door _4y7 at 960,1312 G-10/d3: no line, opening 14.4 of 11.2 px; -
+door _4y0 at 1088,1312 I-10/a4: no line, opening 14.4 of 11.2 px; -
+door _4yt at 1011.3,1337.5 H-10/b4: no line, opening 4.8 of 1.6 px; -
+door _4ym at 1036.6,1337.5 H-10/c4: no line, opening 4.8 of 1.6 px; -
+door _my9 at 1072,1255.2 H-10/d2: open, opening 9.2 of 6.0 px; wall-52 (walls, across)
+out/drawing.svg: 22 doors: 21 no line, 1 open
+
+== drops ==
+layers halls, spiral-bottom, spiral-middle, box 0 0 2048 2048: 249 drops over 1 yalm, 1 yalm or longer, with no drawn line within 2 yalm in out/drawing.svg; beside walked floor 221, 49 of them with a line just off, the tallest other 3.6 yalm
+beside walked floor, tallest first:
+    3.6 yalm down (-30.5 to -34.2), 6.2 long  (998, 1164) -> (1002, 1172)  spiral-bottom  traced here, not drawn: wall-t068c6
+    3.6 yalm down (-14.5 to -18.2), 6.2 long  (998, 1164) -> (1002, 1172)  spiral-middle  traced here, not drawn: wall-t068c6
+    2.8 yalm down (7.1 to 4.6), 4.1 long  (681, 873) -> (681, 879)  halls
+    2.7 yalm down (-20.0 to -22.8), 1.9 long  (1025, 1126) -> (1025, 1129)  spiral-bottom
+    2.6 yalm down (2.0 to -0.6), 2.1 long  (870, 984) -> (872, 986)  halls
+    2.6 yalm down (2.0 to -0.6), 2.1 long  (1190, 984) -> (1192, 986)  halls
+    2.6 yalm down (2.0 to -0.6), 2.1 long  (858, 984) -> (856, 986)  halls
+    2.6 yalm down (2.0 to -0.6), 2.1 long  (1178, 984) -> (1176, 986)  halls
+    2.6 yalm down (2.0 to -0.6), 2.1 long  (856, 998) -> (858, 1000)  halls
+    2.6 yalm down (2.0 to -0.6), 2.1 long  (872, 998) -> (870, 1000)  halls
+    2.6 yalm down (2.0 to -0.6), 2.1 long  (1176, 998) -> (1178, 1000)  halls
+    2.6 yalm down (2.0 to -0.6), 2.1 long  (1192, 998) -> (1190, 1000)  halls
+    2.6 yalm down (2.0 to -0.6), 2.1 long  (870, 1304) -> (872, 1306)  halls
+    2.6 yalm down (2.0 to -0.6), 2.1 long  (1190, 1304) -> (1192, 1306)  halls
+    2.6 yalm down (2.0 to -0.6), 2.1 long  (858, 1304) -> (856, 1306)  halls
+    2.6 yalm down (2.0 to -0.6), 2.1 long  (1178, 1304) -> (1176, 1306)  halls
+    2.6 yalm down (2.0 to -0.6), 2.1 long  (856, 1318) -> (858, 1320)  halls
+    2.6 yalm down (2.0 to -0.6), 2.1 long  (872, 1318) -> (870, 1320)  halls
+    2.6 yalm down (2.0 to -0.6), 2.1 long  (1176, 1318) -> (1178, 1320)  halls
+    2.6 yalm down (2.0 to -0.6), 2.1 long  (1192, 1318) -> (1190, 1320)  halls
+    2.6 yalm down (3.2 to 0.5), 1.6 long  (867, 992) -> (865, 993)  halls
+    2.6 yalm down (3.2 to 0.5), 1.6 long  (1187, 992) -> (1185, 993)  halls
+    2.6 yalm down (3.2 to 0.5), 1.6 long  (867, 1312) -> (865, 1313)  halls
+    2.6 yalm down (3.2 to 0.5), 1.6 long  (1187, 1312) -> (1185, 1313)  halls
+    2.5 yalm down (7.7 to 4.8), 4.0 long  (1367, 873) -> (1367, 879)  halls
+    2.3 yalm down (1.6 to -0.6), 1.6 long  (860, 987) -> (859, 988)  halls  traced here, not drawn: wall-tbc93c
+    2.3 yalm down (1.6 to -0.6), 1.6 long  (1180, 987) -> (1179, 988)  halls  traced here, not drawn: wall-teca3f
+    2.3 yalm down (1.6 to -0.6), 1.6 long  (859, 996) -> (860, 997)  halls  traced here, not drawn: wall-tbc93c
+    2.3 yalm down (1.6 to -0.6), 1.6 long  (1179, 996) -> (1180, 997)  halls  traced here, not drawn: wall-teca3f
+    2.3 yalm down (1.6 to -0.6), 1.6 long  (860, 1307) -> (859, 1308)  halls  traced here, not drawn: wall-t81398
+    2.3 yalm down (1.6 to -0.6), 1.6 long  (1180, 1307) -> (1179, 1308)  halls  traced here, not drawn: wall-td0955
+    2.3 yalm down (1.6 to -0.6), 1.6 long  (859, 1316) -> (860, 1317)  halls  traced here, not drawn: wall-t81398
+    2.3 yalm down (1.6 to -0.6), 1.6 long  (1179, 1316) -> (1180, 1317)  halls  traced here, not drawn: wall-td0955
+    1.8 yalm down (1.6 to -0.2), 1.6 long  (868, 987) -> (869, 988)  halls  traced here, not drawn: wall-tbc93c
+    1.8 yalm down (1.6 to -0.2), 1.6 long  (1188, 987) -> (1189, 988)  halls  traced here, not drawn: wall-teca3f
+    1.8 yalm down (1.6 to -0.2), 1.6 long  (869, 996) -> (868, 997)  halls
+    1.8 yalm down (1.6 to -0.2), 1.6 long  (1189, 996) -> (1188, 997)  halls
+    1.8 yalm down (1.6 to -0.2), 1.6 long  (868, 1307) -> (869, 1308)  halls  traced here, not drawn: wall-t81398
+    1.8 yalm down (1.6 to -0.2), 1.6 long  (1188, 1307) -> (1189, 1308)  halls  traced here, not drawn: wall-td0955
+    1.8 yalm down (1.6 to -0.2), 1.6 long  (869, 1316) -> (868, 1317)  halls
+  and 132 more, 1.8 yalm down or less (--top 0: all)
+beside walked floor, but a drawn line runs just off it (often the same bank, drawn at its other edge), tallest first:
+   15.8 yalm down (-4.2 to -20.0), 8.7 long  (1025, 1126) -> (1025, 1140)  spiral-middle  a drawn line 3.9 yalm off
+    7.4 yalm down (1.0 to -7.5), 2.6 long  (1047, 1150) -> (1049, 1153)  halls  a drawn line 2.7 yalm off
+    5.3 yalm down (5.3 to -0.0), 3.8 long  (1342, 861) -> (1342, 867)  halls  a drawn line 2.8 yalm off
+    4.8 yalm down (4.8 to -0.0), 3.8 long  (706, 861) -> (706, 867)  halls  a drawn line 2.8 yalm off
+    3.5 yalm down (-2.7 to -6.1), 3.4 long  (1040, 1132) -> (1044, 1136)  halls  a drawn line 2.4 yalm off
+    3.1 yalm down (3.1 to -0.0), 2.8 long  (942, 1063) -> (938, 1065)  halls  traced here, not drawn: wall-t6ad71  a drawn line 2.5 yalm off
+    3.1 yalm down (3.1 to -0.0), 2.8 long  (1106, 1063) -> (1110, 1065)  halls  traced here, not drawn: wall-t11c47  a drawn line 2.5 yalm off
+    3.1 yalm down (3.1 to -0.0), 2.8 long  (937, 1066) -> (935, 1070)  halls  traced here, not drawn: wall-t6ad71  a drawn line 2.5 yalm off
+    3.1 yalm down (3.1 to -0.0), 2.8 long  (1111, 1066) -> (1113, 1070)  halls  traced here, not drawn: wall-t11c47  a drawn line 2.5 yalm off
+    3.1 yalm down (3.1 to -0.0), 2.8 long  (935, 1234) -> (937, 1238)  halls  traced here, not drawn: wall-t6ad71  a drawn line 2.5 yalm off
+    3.1 yalm down (3.1 to -0.0), 2.8 long  (1113, 1234) -> (1111, 1238)  halls  traced here, not drawn: wall-tea136  a drawn line 2.5 yalm off
+    3.1 yalm down (3.1 to -0.0), 2.8 long  (938, 1239) -> (942, 1241)  halls  traced here, not drawn: wall-t6ad71  a drawn line 2.5 yalm off
+    3.1 yalm down (3.1 to -0.0), 2.8 long  (1110, 1239) -> (1106, 1241)  halls  traced here, not drawn: wall-tea136  a drawn line 2.5 yalm off
+    3.1 yalm down (3.0 to -0.0), 1.3 long  (1187, 1101) -> (1189, 1102)  halls  a drawn line 2.7 yalm off
+    3.1 yalm down (3.0 to -0.0), 1.0 long  (927, 923) -> (927, 924)  halls  a drawn line 2.3 yalm off
+    3.1 yalm down (3.0 to -0.0), 1.0 long  (757, 1243) -> (757, 1244)  halls  a drawn line 2.2 yalm off
+    2.9 yalm down (2.9 to -0.0), 1.0 long  (1077, 923) -> (1076, 924)  halls  a drawn line 2.3 yalm off
+    2.8 yalm down (2.7 to -0.0), 7.8 long  (799, 944) -> (808, 953)  halls  a drawn line 2.4 yalm off
+    2.8 yalm down (2.7 to -0.0), 7.8 long  (1249, 944) -> (1240, 953)  halls  a drawn line 2.4 yalm off
+    2.8 yalm down (2.7 to -0.0), 5.3 long  (934, 1073) -> (934, 1081)  halls  a drawn line 2 yalm off
+    2.8 yalm down (2.7 to -0.0), 5.3 long  (1114, 1073) -> (1114, 1081)  halls  a drawn line 2 yalm off
+    2.8 yalm down (2.7 to -0.0), 5.3 long  (934, 1223) -> (934, 1231)  halls  a drawn line 2 yalm off
+    2.8 yalm down (2.7 to -0.0), 5.3 long  (1114, 1223) -> (1114, 1231)  halls  a drawn line 2 yalm off
+    2.8 yalm down (2.8 to -0.0), 5.0 long  (934, 1116) -> (934, 1124)  halls  a drawn line 2 yalm off
+    2.8 yalm down (2.8 to -0.0), 5.0 long  (1114, 1116) -> (1114, 1124)  halls  a drawn line 2 yalm off
+    2.8 yalm down (2.8 to -0.0), 5.0 long  (934, 1180) -> (934, 1188)  halls  a drawn line 2 yalm off
+    2.8 yalm down (2.8 to -0.0), 5.0 long  (1114, 1180) -> (1114, 1188)  halls  a drawn line 2 yalm off
+    1.9 yalm down (2.3 to 0.3), 2.4 long  (1042, 979) -> (1045, 980)  halls  traced here, not drawn: wall-t8bbe6  a drawn line 2.3 yalm off
+    1.9 yalm down (2.3 to 0.3), 2.4 long  (1042, 1363) -> (1045, 1364)  halls  traced here, not drawn: wall-t3ab24  a drawn line 2.3 yalm off
+    1.9 yalm down (-20.0 to -21.9), 1.7 long  (1040, 1132) -> (1042, 1133)  spiral-bottom  a drawn line 2.3 yalm off
+    1.9 yalm down (-4.0 to -5.9), 1.7 long  (1040, 1132) -> (1042, 1133)  spiral-middle  a drawn line 2.3 yalm off
+    1.6 yalm down (-26.4 to -27.9), 1.6 long  (1023, 1178) -> (1025, 1178)  spiral-bottom  traced here, not drawn: wall-ta2b11  a drawn line 2 yalm off
+    1.6 yalm down (-10.4 to -11.9), 1.6 long  (1023, 1178) -> (1025, 1178)  spiral-middle  traced here, not drawn: wall-ta2b11  a drawn line 2 yalm off
+    1.3 yalm down (2.0 to 0.1), 2.3 long  (1048, 968) -> (1050, 970)  halls  a drawn line 2.2 yalm off
+    1.3 yalm down (2.0 to 0.1), 2.3 long  (1048, 1352) -> (1050, 1354)  halls  a drawn line 2.2 yalm off
+    1.3 yalm down (4.8 to 3.5), 1.2 long  (676, 859) -> (675, 860)  halls  a drawn line 2.1 yalm off
+    1.3 yalm down (4.8 to 3.5), 1.2 long  (1372, 859) -> (1373, 860)  halls  a drawn line 2.1 yalm off
+    1.3 yalm down (-5.6 to -7.0), 1.0 long  (1297, 881) -> (1298, 881)  spiral-middle  a drawn line 2.3 yalm off
+    1.2 yalm down (1.5 to -0.0), 1.9 long  (1000, 1159) -> (999, 1161)  halls  traced here, not drawn: wall-t4b927  a drawn line 2.3 yalm off
+    1.2 yalm down (-2.4 to -3.5), 1.6 long  (1022, 1126) -> (1020, 1127)  halls  traced here, not drawn: wall-tbe109  a drawn line 2 yalm off
+  and 9 more, 1.1 yalm down or less (--top 0: all)
+elsewhere, tallest first:
+    1.9 yalm down (-1.9 to -3.8), 5.9 long  (706, 654) -> (715, 654)  halls
+    1.9 yalm down (-1.9 to -3.8), 5.9 long  (1333, 690) -> (1342, 690)  halls
+    1.9 yalm down (-1.9 to -3.8), 5.9 long  (526, 1333) -> (526, 1342)  halls
+    1.9 yalm down (-1.9 to -3.8), 5.9 long  (1486, 1333) -> (1486, 1342)  halls
+    1.9 yalm down (-1.9 to -3.8), 5.6 long  (706, 846) -> (714, 846)  halls
+    1.9 yalm down (-1.9 to -3.8), 5.6 long  (1282, 846) -> (1290, 846)  halls
+    1.9 yalm down (-1.9 to -3.8), 5.6 long  (758, 882) -> (766, 882)  halls
+    1.9 yalm down (-1.9 to -3.8), 5.6 long  (1334, 882) -> (1342, 882)  halls
+    1.9 yalm down (-1.9 to -3.8), 5.6 long  (754, 1282) -> (754, 1290)  halls
+    1.9 yalm down (-1.9 to -3.8), 5.6 long  (1330, 1282) -> (1330, 1290)  halls
+    1.9 yalm down (-1.9 to -3.8), 5.6 long  (718, 1334) -> (718, 1342)  halls
+    1.9 yalm down (-1.9 to -3.8), 5.6 long  (1294, 1334) -> (1294, 1342)  halls
+    1.9 yalm down (-1.9 to -3.8), 5.3 long  (1282, 654) -> (1290, 654)  halls
+    1.9 yalm down (-1.9 to -3.8), 5.3 long  (758, 690) -> (766, 690)  halls
+    1.9 yalm down (-1.9 to -3.8), 5.3 long  (562, 1282) -> (562, 1290)  halls
+    1.9 yalm down (-1.9 to -3.8), 5.3 long  (1522, 1282) -> (1522, 1290)  halls
+    1.3 yalm down (-22.7 to -24.0), 5.1 long  (1044, 1124) -> (1050, 1128)  spiral-bottom
+    1.3 yalm down (-34.7 to -35.8), 5.1 long  (1000, 1126) -> (996, 1132)  spiral-bottom
+    1.3 yalm down (-18.7 to -19.8), 5.1 long  (1000, 1126) -> (996, 1132)  spiral-middle
+    1.3 yalm down (-26.2 to -27.5), 1.6 long  (1052, 1173) -> (1051, 1175)  spiral-bottom
+    1.2 yalm down (-10.4 to -11.5), 4.2 long  (1052, 1172) -> (1049, 1177)  halls
+    1.2 yalm down (-6.5 to -7.6), 3.5 long  (1044, 1124) -> (1048, 1126)  halls
+    1.2 yalm down (-2.4 to -3.5), 3.3 long  (997, 1128) -> (996, 1132)  halls
+    1.2 yalm down (-7.1 to -8.3), 2.5 long  (1048, 1125) -> (1050, 1128)  spiral-middle
+    1.1 yalm down (-27.0 to -28.2), 2.3 long  (1050, 1176) -> (1048, 1178)  spiral-bottom
+    1.1 yalm down (-11.3 to -12.5), 1.2 long  (1050, 1176) -> (1049, 1177)  spiral-middle
+    1.1 yalm down (-30.8 to -31.9), 1.0 long  (1003, 1180) -> (1004, 1180)  spiral-bottom
+    1.1 yalm down (-14.8 to -15.9), 1.0 long  (1003, 1180) -> (1004, 1180)  spiral-middle
+  left out: 58 yalm of drops that an earlier trim shows too
+  593.4 yalm in all

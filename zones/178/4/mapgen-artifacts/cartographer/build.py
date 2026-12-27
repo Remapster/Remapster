@@ -2,7 +2,7 @@
 import re
 def ch(axis, edge, s, vert=False):
     """side chamber: axis = its place along the corridor, edge = the corridor's wall, s = -1/+1 the side"""
-    p=[(-6,0),(-6,14),(-18,14),(-18,33),(-9,33),(-9,42),(9,42),(9,33),(18,33),(18,14),(6,14),(6,0)]
+    p=[(-6,0),(-6,6),(-18,18),(-18,30),(-6,42),(6,42),(18,30),(18,18),(6,6),(6,0)]
     return [((edge+s*b,axis+a) if vert else (axis+a,edge+s*b)) for a,b in p]
 def L(pts): return ' L'.join(f'{x},{y}' for x,y in pts)
 def xs(edge,s,row): return [q for x in row for q in ch(x,edge,s)]
@@ -56,4 +56,5 @@ for half in ('north','south'):
             out.append(f'<path id="{k}-{n[k]}" class="{B}" data-layer="walls" d="{d}"/>')
         out.append('</g>')
 s=open('drawing.svg').read()
+if '</defs>' in s: s=s[:s.index('</defs>')+7]+'\n</svg>\n'
 open('out/drawing.svg','w').write(s.replace('</svg>','\n'.join(out)+'\n</svg>'))
