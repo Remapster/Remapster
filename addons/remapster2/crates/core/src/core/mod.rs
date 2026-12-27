@@ -19,6 +19,7 @@ use crate::{
     marks::Marks,
     menu::Menu,
     names::{self, Names},
+    open::Open,
     pack,
     packets::Order,
     paint::{Paint, quad},
@@ -93,10 +94,7 @@ pub struct Core {
     full: Full,
     /// The menu of a right click on the full map, or that of the minimap's layers.
     menu: Option<Menu>,
-    panel: Option<Panel>,
-    /// The game had no menu open since the panel opened.
-    panel_free: bool,
-    edit: Option<Edit>,
+    open: Open,
     /// The last frame of the full map had tiles, and with them names and dots.
     map_drawn: bool,
     hidden: bool,
@@ -269,7 +267,7 @@ impl Core {
         if shows && self.full.visible(now.menu_open) {
             return !now.menu_open;
         }
-        let ours = self.panel.is_some() || self.edit.is_some() || self.menu.is_some();
+        let ours = !self.open.is_none() || self.menu.is_some();
         self.behaviour.over || ours && !now.menu_open
     }
 
@@ -290,8 +288,8 @@ impl Core {
         if screen != self.screen {
             self.screen = screen;
             self.menu = None;
-            self.edit.iter_mut().for_each(Edit::drop);
-            self.panel.iter_mut().for_each(Panel::forget);
+            self.open.edit_mut().into_iter().for_each(Edit::drop);
+            self.open.panel_mut().into_iter().for_each(Panel::forget);
             self.pins.window.iter_mut().for_each(pin_window::PinWindow::forget);
             self.ask_for_art(true);
         }
@@ -309,7 +307,7 @@ impl Core {
         }
 
         if !now.me.is_empty() {
-            self.me = now.me;
+            self.turn_to(now.me);
         }
         let now = &Snapshot { visible: now.visible && self.known(), ..*now };
         (self.visible, self.menu_open, self.number) = (now.visible, now.menu_open, now.number);
@@ -349,7 +347,7 @@ impl Core {
                 let from = list.batches.len();
                 self.compass(passed, now, list);
                 // What opens over the widgets lies over the compass too, so then all of it is drawn at one place.
-                if self.panel.is_none() && self.edit.is_none() && self.menu.is_none() {
+                if self.open.is_none() && self.menu.is_none() {
                     list.over = from..list.batches.len();
                 }
                 self.over_widgets(now, list);
@@ -369,17 +367,7 @@ impl Core {
         }
         // The window of a pin is on the full map, and what the game asks for comes before it.
         self.pins.window.take_if(|_| !full || now.menu_open);
-        // The command for them is typed in a menu of the game, too.
-        if let Some(edit) = &mut self.edit {
-            edit.free |= !now.menu_open;
-            if !shows || full || now.menu_open && edit.free {
-                self.edit = None;
-            }
-        }
-        self.panel_free |= !now.menu_open;
-        if !shows || now.menu_open && self.panel_free {
-            self.panel = None;
-        }
+        self.open.close_what_ended(shows, full, now.menu_open);
     }
 
     fn front(&self) -> Widget {
@@ -388,7 +376,7 @@ impl Core {
 
     fn settings_panel(&mut self, now: &Snapshot, list: &mut DrawList) {
         let shows = self.behaviour.minimap && !self.full_visible();
-        if self.panel.is_none() {
+        if self.open.panel().is_none() {
             return;
         }
         let one = self.files.as_ref().is_some_and(|files| {
@@ -404,7 +392,7 @@ impl Core {
         let compass = [place.width, place.height];
         let what = panel::Now { behaviour: &self.behaviour, minimap, compass, names, one, can_hide: !self.cannot_hide };
         let sheet = &self.sheets.ready[Widget::Fullmap];
-        let (Some(panel), Some(layout), Some(sheet)) = (&mut self.panel, &self.layout, sheet) else { return };
+        let (Some(panel), Some(layout), Some(sheet)) = (self.open.panel_mut(), &self.layout, sheet) else { return };
         let mut p = Pictures { list, clip: layout.screen, sheet };
         let (screen, over) = ([layout.scale, layout.screen.w, layout.screen.h], shows.then_some(layout.view));
         panel.draw(&mut p, &self.themes[Widget::Fullmap], &what, screen, over, now.mouse, &mut self.hits);

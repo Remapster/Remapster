@@ -8,7 +8,6 @@ use crate::{
     layout::Layout,
     menu::Menu,
     pack,
-    panel::Panel,
     pin_window::{After, Field},
     pins::Pin,
     places::{HEIGHTS, Part, SIZES, Shape, WIDTHS},
@@ -35,9 +34,9 @@ impl Core {
             Action::OpenMenu(at) => self.menu = self.menu_at(at),
             Action::CloseMenu | Action::Copy(_) | Action::Nothing => {}
             Action::Escape if menu.is_some() => {}
-            Action::Escape if self.edit.is_some() => self.edit = None,
+            Action::Escape if self.open.edit().is_some() => self.open.close(),
             Action::Escape if self.pins.window.is_some() => self.pins.window = None,
-            Action::Escape if self.panel.is_some() => self.panel = None,
+            Action::Escape if !self.open.is_none() => self.open.close(),
             Action::Escape if !self.full.pinned() => self.full.close(),
             Action::Escape => {}
             Action::Details => self.menu = menu.and_then(Menu::details),
@@ -71,8 +70,8 @@ impl Core {
                     let on = [b.minimap, true, b.compass][widget as usize];
                     own.on[widget] = widget.stays().then_some(!on);
                 });
-                if !self.any_stays() {
-                    self.edit = None;
+                if !self.any_stays() && self.open.edit().is_some() {
+                    self.open.close();
                 }
             }
             Action::ToggleByHeight => self.change(|own, now| own.by_height = Some(!now.behaviour.by_height)),
@@ -108,11 +107,9 @@ impl Core {
             Action::ZipTheme(name) => self.zip = (self.zip.0 + 1, name),
             Action::Reset | Action::ResetAll => {
                 if self.known() {
-                    self.own = Settings::default();
-                    if action == Action::ResetAll {
-                        self.shared = Settings::default();
-                    }
-                    self.edit = None;
+                    let all = action == Action::ResetAll;
+                    let shared = if all { Settings::default() } else { self.shared.clone() };
+                    self.replace(Settings::default(), shared);
                     self.put_together();
                     self.keep(1);
                 }
@@ -122,34 +119,39 @@ impl Core {
                     // Who somebody watches is their own affair.
                     let watched = std::mem::take(&mut self.shared.watched);
                     let own = Settings { watched: self.own.watched.take(), ..Default::default() };
-                    self.shared = Settings { watched, ..self.own.over(&self.shared) };
-                    self.own = own;
+                    let shared = Settings { watched, ..self.own.over(&self.shared) };
+                    self.replace(own, shared);
                     self.put_together();
                     self.keep(0);
                 }
             }
             Action::Settings => {
-                let open = self.panel.is_none() && self.can_show();
-                (self.panel, self.panel_free) = (open.then(Panel::default), false);
-                (self.edit, self.pins.window) = (None, None);
+                if self.open.panel().is_none() && self.can_show() {
+                    self.open.show_panel()
+                } else {
+                    self.open.close()
+                }
+                self.pins.window = None;
             }
-            Action::Tab(tab) => self.panel.iter_mut().for_each(|panel| panel.tab = tab),
+            Action::Tab(tab) => self.open.panel_mut().into_iter().for_each(|panel| panel.tab = tab),
             Action::Edit => {
-                let begins = self.edit.is_none() && self.can_show() && self.known() && self.any_stays();
+                let begins = self.open.edit().is_none() && self.can_show() && self.known() && self.any_stays();
                 if !self.any_stays() {
                     self.says = Some("Switch on the minimap or the compass first, there is nothing to move.".into());
                 }
-                self.edit = begins.then(|| Edit::new(self.own.clone()));
                 if begins {
-                    self.panel = None;
+                    self.open.begin_edit(Edit::new(self.own.clone()));
                     self.full.close();
+                } else if self.open.edit().is_some() {
+                    self.open.close();
                 }
             }
             Action::Undo => {
-                if let Some(mut edit) = self.edit.take() {
+                if let Some(edit) = self.open.edit_mut() {
                     edit.drop();
-                    self.change(|own, _| edit.undo(own));
-                    self.edit = Some(edit);
+                    let mut own = self.own.clone();
+                    edit.undo(&mut own);
+                    self.change(|to, _| *to = own);
                 }
             }
             // The same button closes it.
@@ -162,7 +164,7 @@ impl Core {
             }
             // Nothing opens for later while everything hides.
             Action::ToggleFull if self.can_show() => {
-                (self.edit, self.panel) = (None, None);
+                self.open.close();
                 self.pins.window = None;
                 self.full.toggle(self.menu_open);
             }
@@ -205,7 +207,7 @@ impl Core {
                 if let Some((id, map)) = self.shown_map()
                     && let Some(at) = Pin::place(map.world(units))
                 {
-                    self.panel = None;
+                    self.open.close();
                     self.pins.add(id, at);
                     self.show_pins();
                     // A window with a name to write opens, and people write. Chat would say it to everybody around.
@@ -213,7 +215,7 @@ impl Core {
                 }
             }
             Action::EditPin(pin) => {
-                self.panel = None;
+                self.open.close();
                 self.pins.edit(pin);
             }
             Action::DeletePin(pin) => self.pins.delete(pin),
@@ -242,7 +244,7 @@ impl Core {
                 }
             }
             Action::Hold(hold, at) => {
-                if let Some(edit) = &mut self.edit {
+                if let Some(edit) = self.open.edit_mut() {
                     edit.hold(hold, at, desk(&self.behaviour, &self.layout, &self.strip), self.number);
                 } else if let Some(window) = &self.window {
                     self.full.hold(hold, at, window);
@@ -252,9 +254,9 @@ impl Core {
                 if self.pins.window.as_ref().is_some_and(|w| w.held.is_some()) {
                     self.drag_pin(at, None);
                     self.pins.window.iter_mut().for_each(|w| w.held = None);
-                } else if self.edit.is_some() {
+                } else if self.open.edit().is_some() {
                     self.drag(at, None);
-                    self.edit.iter_mut().for_each(Edit::drop);
+                    self.open.edit_mut().into_iter().for_each(Edit::drop);
                 } else if let Some(window) = &self.window {
                     self.full.drop(at, window);
                 }
@@ -330,7 +332,7 @@ impl Core {
 
     /// The mouse is here while something is held in the edit mode.
     pub(super) fn drag(&mut self, at: [f32; 2], number: Option<u32>) {
-        let Some(edit) = &self.edit else { return };
+        let Some(edit) = self.open.edit() else { return };
         if !edit.holding() {
             return;
         }

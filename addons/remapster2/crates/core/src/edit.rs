@@ -33,8 +33,6 @@ pub struct Edit {
     /// As they were when it began.
     before: Settings,
     held: Option<Held>,
-    /// The game had no menu open since it began. The command for it is typed in one.
-    pub free: bool,
 }
 
 /// What shows, and so can be changed.
@@ -92,7 +90,7 @@ const CORNERS: [(bool, bool); 4] = [(false, false), (true, false), (true, true),
 
 impl Edit {
     pub fn new(before: Settings) -> Self {
-        Self { before, held: None, free: false }
+        Self { before, held: None }
     }
 
     pub fn holding(&self) -> bool {

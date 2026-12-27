@@ -851,3 +851,31 @@ fn a_change_is_handed_on_once() {
     assert_eq!(wanted.keep.own.locked, Some(false));
     assert!(d.g.core.wanted().is_none());
 }
+
+/// What the edit mode could undo is not the player's own any more.
+#[test]
+fn sharing_ends_the_edit_mode() {
+    let mut d = Desk::new(PAPER);
+    d.act(Action::Edit);
+    assert!(!d.hits.holds.is_empty());
+    d.act(Action::Share);
+    assert!(d.hits.holds.is_empty());
+}
+
+/// Not even the full map, which comes back after a cutscene.
+#[test]
+fn nothing_stays_open_for_another_character() {
+    for open in [Action::ToggleFull, Action::Settings, Action::Edit] {
+        let mut d = Desk::new(PAPER);
+        d.wait();
+        let shows = |d: &Desk| (d.hits.full != Full::Hidden, d.hits.closes, d.hits.holds.is_empty());
+        let before = shows(&d);
+        d.act(open);
+        assert_ne!(shows(&d), before, "{open:?}");
+        d.now.me = Name::new("Other");
+        let own = Some((d.now.me, Settings::default()));
+        d.g.core.done(Done::Files(Box::new(Files { own, ..read(PAPER, PAPER) })));
+        d.wait();
+        assert_eq!(shows(&d), before, "{open:?}");
+    }
+}
