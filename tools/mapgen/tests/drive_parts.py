@@ -29,6 +29,7 @@ class Parts(Drive):
         self.remarks()
         self.remarks_there()
         self.older_draft()
+        self.bad_file()
         self.shapes()
         self.nodes()
         self.new_shapes()
@@ -38,6 +39,11 @@ class Parts(Drive):
 
     def pictures(self):
         self.wait('[...document.querySelectorAll("#stage > img")].every(i => i.complete && i.naturalWidth)', 'the pictures', 30)
+
+    def keys(self, text):
+        for c in text:
+            self.b.key(c)
+            time.sleep(.01)
 
     def draw(self, name, a, b, **more):
         self.button(name)
@@ -53,10 +59,34 @@ class Parts(Drive):
         b.click(self.at('[700, 900]'))
         self.wait("!!document.querySelector('dialog[open]')", 'it asks who writes')
         self.shot('who')
+        b.key('Enter')
+        self.ok('Enter chooses nobody', js("!!document.querySelector('dialog[open]')"))
         self.button('Spalose')
         self.wait("document.activeElement.classList.contains('remark')", 'the text of the remark')
-        b.type('Move this wall to the left')
+        self.keys('Move thish')
+        self.wait("tab.hasDraft && !tab.before && !tab.keeping && START.drafts.some(d => d.map === tab.map)", 'a pause: the draft is kept')
+        self.quiet()
+        b.key('Backspace')
+        self.keys(' wall here, richly')
+        for _ in range(13):
+            b.key('Backspace')
+        self.keys(' to the left')
+        self.ok('each key goes into the text', js("document.activeElement.value") == 'Move this wall to the left' and js('pins') and js('tool') == 'select')
         self.shot('remark')
+        high = 'document.activeElement.offsetHeight'
+        h = js(high)
+        k = js('tab.undo.length')
+        for _ in range(5):
+            b.key('Enter', SHIFT)
+        self.quiet()
+        grown = js(high)
+        js("document.activeElement.style.height = '200px'")
+        time.sleep(.1)
+        for _ in range(5):
+            b.key('Backspace')
+        self.quiet()
+        self.ok(f'the field grows from {h} to {grown}, and a height that a person gives stays', grown > h + 40 and abs(js(high) - 200) < 3 and js("document.activeElement.value") == 'Move this wall to the left')
+        js('textHigh = 0')
         n = js('oneRemark(tab)')
         self.ok('a remark for the decorator', js('tab.state.remarks.length') == there + 1 and n['role'] == 'decorator' and n['by'] == 'Spalose' and n['text'] == 'Move this wall to the left')
         self.draw('Circle', '[700, 900]', '[760, 900]')
@@ -85,6 +115,17 @@ class Parts(Drive):
         b.drag(p, [p[0] + 20, p[1] + 20])
         self.ok('a corner changes it', js('oneRemark(tab).drawings[2].box[2]') > now[2] + 20)
         self.shot('reshaped')
+        p, d = self.at('[oneRemark(tab).pin[0], oneRemark(tab).pin[1] - HEAD_UP / tab.view.z]'), js('oneRemark(tab)')
+        b.drag(p, [p[0] + 30, p[1] + 12])
+        now = js('oneRemark(tab)')
+        by = [now['pin'][k] - d['pin'][k] for k in (0, 1)]
+        self.ok(f'the drawings go along with the pin by {by}', by[0] > 50 and abs(now['drawings'][0]['at'][0] - d['drawings'][0]['at'][0] - by[0]) < .1 and abs(now['drawings'][3]['points'][0][1] - d['drawings'][3]['points'][0][1] - by[1]) < .1)
+        b.drag([p[0] + 30, p[1] + 12], p, mods=ALT)
+        self.ok('with Alt the pin goes alone', js('oneRemark(tab).drawings') == now['drawings'] and abs(js('oneRemark(tab).pin[0]') - d['pin'][0]) < 3)
+        b.key('z', CTRL)
+        b.key('z', CTRL)
+        self.ok('undone', js('oneRemark(tab)') == d)
+        b.click(self.at('[oneRemark(tab).drawings[2].box[0], oneRemark(tab).drawings[2].box[1] + 20]'))
         k = js('tab.undo.length')
         b.key('Delete')
         self.ok('Delete takes the chosen drawing', js('oneRemark(tab).drawings.length') == 3)
@@ -92,13 +133,52 @@ class Parts(Drive):
         self.ok('undo brings it back', js('oneRemark(tab).drawings.length') == 4 and js('tab.undo.length') == k)
         js("document.querySelector('#panel select').value = 'cartographer'; document.querySelector('#panel select').dispatchEvent(new Event('change'))")
         self.ok('for the cartographer, and still chosen', js('oneRemark(tab).role') == 'cartographer')
+        b.key('c')
+        self.ok('the tool for a circle', js('tool') == 'draw')
+        b.key('Delete')
+        self.quiet()
+        self.ok('without its remark the drawing tool goes', js('tool') == 'select' and not js('oneRemark(tab)'))
+        b.drag(self.at('[300, 300]'), self.at('[350, 350]'))
+        b.key('z', CTRL)
+        js("showRemark(tab, 'cartographer:_1')")
         b.key('h')
         self.quiet()
         self.ok('H hides them', js('pins') is False and js("!hitAt([700, 900 - HEAD_UP / tab.view.z])?.startsWith('remark')") and js("!$('over').innerHTML.includes(REMARK)"))
         self.shot('hidden')
         js("document.querySelectorAll('.remarks button')[0].click()")
         self.ok('the list shows them again and goes there', js('pins') and js('!!oneRemark(tab)'))
+        was = js('oneRemark(tab)')
+        b.key('Enter')
+        js('document.activeElement.setSelectionRange(3, 3)')
+        self.keys(' rch')
+        b.key('Backspace')
+        now = js('oneRemark(tab)')
+        self.ok('the words of a remark that was there', now['text'] == was['text'][:3] + ' rc' + was['text'][3:] and (now['by'], now['at']) == ('Spalose', time.strftime('%Y-%m-%d')))
+        self.shot('words-changed')
+        for _ in range(3):
+            b.key('Backspace')
+        self.ok('and as they were', js('same(oneRemark(tab), tab.base.state.remarks[0])'))
+        b.key('Escape')
+        role = js("(e => [e.value, e.value === 'reviewer' ? 'decorator' : 'reviewer'])(document.querySelector('#panel select'))")
+        order = js('tab.state.remarks.map(idOf)')
+        for r in (role[1], role[0]):
+            js(f"document.querySelector('#panel select').value = '{r}'; document.querySelector('#panel select').dispatchEvent(new Event('change'))")
+            self.quiet()
+        self.ok('to another role and back: the order as it was', js('tab.state.remarks.map(idOf)') == order)
         self.shot('went-there')
+        b.key('0')
+        self.quiet()
+        js("panBy(300, 200)")
+        self.quiet()
+        b.key('r')
+        b.click(self.at('[-60, 400]'))
+        self.wait("document.activeElement.classList.contains('remark')", 'one at the edge')
+        self.keys('Edge')
+        self.draw('Circle', '[20, 300]', '[-80, 300]')
+        c = js('oneRemark(tab)')
+        self.ok('nothing gets off the map', c['pin'][0] >= 0 and c['drawings'][0]['at'][0] - c['drawings'][0]['r'] >= -.01)
+        js('select(tab, tab.sel)')
+        b.key('Delete')
         b.key('0')
         b.key('r')
         b.click(self.at('[1400, 1500]'))
@@ -119,8 +199,6 @@ class Parts(Drive):
 
     def remarks_there(self):
         b, js = self.b, self.js
-        js("showRemark(tab, 'cartographer:move-this-wall-to-the')")
-        b.key('c', CTRL)
         self.open('245', '245/0')
         self.pictures()
         self.shot('remarks-there')
@@ -134,6 +212,12 @@ class Parts(Drive):
         self.ok('and removed', js('tab.state.remarks.length') == n - 1)
         b.key('z', CTRL)
         self.ok('and there again', js('tab.state.remarks.length') == n and not js('tab.dirty'))
+        js("showRemark(tab, idOf(tab.state.remarks.find(r => r.box && r._more.why && !r.pin)))")
+        was = js('oneRemark(tab)')
+        b.key('x', CTRL)
+        b.key('v', CTRL)
+        self.ok('cut and pasted here it is the same', js('oneRemark(tab)') == was and not js('tab.dirty'))
+        js("clip = {map: '230/0', times: 0, things: [['remark', tabs[0].state.remarks.find(r => idOf(r) === 'cartographer:move-this-wall-to-the')]]}")
         b.key('v', CTRL)
         self.ok('a copied remark goes to another map', js('oneRemark(tab).text') == 'Move this wall to the left' and js('oneRemark(tab).id') == '_1' and js('tab.state.remarks.length') == n + 1)
         self.wait('!tab.touched && !tab.keeping', 'the draft is kept')
@@ -161,6 +245,23 @@ class Parts(Drive):
             self.ready()
             b.key('m')
             self.ok('and its labels are still the only change', js("same({...tab.state, labels: 0}, {...tab.base.state, labels: 0})"))
+
+    def bad_file(self):
+        """A file of remarks that nobody can read: the map opens without them, and the file is left alone."""
+        b, js = self.b, self.js
+        path = os.path.join(self.repo, 'zones/123/0/reviewer.feedback.json')
+        old = open(path, 'rb').read() if os.path.exists(path) else None
+        with open(path, 'w') as fh:
+            fh.write('{"map": "123/0", "remarks": null}')
+        self.open('123', '123/0')
+        said = js("(tab.doc.problems || []).join(' ')")
+        self.ok(f'a file of a wrong form is said: {said}', 'reviewer.feedback.json' in said and js("!tab.state.remarks.some(r => r.role === 'reviewer')"))
+        self.shot('bad-file')
+        js("closeTab(tab)")
+        if old is None:
+            os.remove(path)
+        else:
+            open(path, 'wb').write(old)
 
     # ---- shapes
 

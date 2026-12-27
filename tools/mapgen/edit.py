@@ -273,7 +273,7 @@ class Editor:
         maps = self.maps()
         m = next(m for m in maps if m['map'] == key)
         base, draft = editdoc.read(b), editdoc.draft(b)
-        problems += filter(None, [editdoc.unreadable(b)])
+        problems += editdoc.problems(b)
         return {**{k: m[k] for k in ('map', 'name', 'line', 'alternate_of')}, 'alternates': [x['map'] for x in maps if x['alternate_of'] == key],
                 'base': base, 'draft': draft and {**{k: draft[k] for k in ('state', 'base', 'at')}, 'rev': editdoc.rev(draft)},
                 'behind': editdoc.behind(b, draft['base']) if draft else [],

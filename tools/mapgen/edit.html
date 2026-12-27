@@ -142,6 +142,7 @@ pre.said { white-space: pre-wrap; overflow-wrap: anywhere; font: 12px/1.45 ui-mo
 dialog { background: var(--panel); color: var(--text); border: 1px solid #4a4f57; border-radius: 10px; padding: 18px 20px; box-shadow: 0 16px 60px #000c; max-width: min(560px, 92vw); max-height: 88vh; }
 dialog::backdrop { background: #0009; }
 dialog h1 { font-size: 16px; font-weight: 600; margin: 0 0 8px; }
+dialog h1:focus { outline: none; }
 dialog p { margin: 0 0 10px; }
 dialog .acts { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; flex-wrap: wrap; }
 dialog.tall .acts { flex-direction: column; } dialog.tall .acts button { text-align: left; padding: 8px 12px; }
@@ -274,7 +275,7 @@ const mapOf = key => START.maps.find(m => m.map === key) || { map: key, name: ke
 const shortName = m => m.name + (m.line ? ' ' + (m.line.match(/#\d+/) || ['(' + m.line + ')'])[0] : '');
 
 const newTab = key => ({
-  map: key, mode: 'labels', nodes: null, made: null, doc: null, base: null, state: null, undo: [], redo: [], before: null, merge: null, sel: [], node: null, view: null,
+  map: key, mode: 'labels', nodes: null, made: null, doc: null, base: null, state: null, undo: [], redo: [], before: null, merge: null, sel: [], node: null, homes: {}, view: null,
   shown: { label: {} }, wrong: new WeakSet(), dirty: false, kept: null, job: null, result: null, compare: false, split: SIDE / 2, busy: '',
 });
 
@@ -312,8 +313,8 @@ function step(t, from, to) {                             // undo and redo
   t[to].push({ state: t.state, sel: t.sel, node: t.node });
   const was = t.state;
   t.state = s.state; t.node = null; t.merge = null;
-  if (was.decor !== s.state.decor) t.mode = 'shapes';    // where one sees what came back
-  else if (['labels', 'removed', ...ONES].some(k => was[k] !== s.state[k])) t.mode = 'labels';
+  if (!same(was.decor, s.state.decor)) t.mode = 'shapes';                      // where one sees what came back
+  else if (['labels', 'removed', ...ONES].some(k => !same(was[k], s.state[k]))) t.mode = 'labels';
   t.sel = s.sel.filter(k => exists(t, k) && ORDER[t.mode].includes(splitKey(k)[0]));
   changed(t);
 }
@@ -375,7 +376,7 @@ async function elsewhere(t, e) {                         // another window has w
 }
 async function lists() {
   try { Object.assign(START, await call('GET', '/api/lists')); } catch (e) { return; }
-  panelSign = ''; paint(); if (!tab) paintStart();
+  paint(); if (!tab) paintStart();
 }
 
 // The state as the server gives it, with the objects of `like` for all that is equal: what was drawn is known by its object.
@@ -441,7 +442,7 @@ async function behind(t, files) {
   } catch (e) { failed('That did not work. Your changes are still here.', e); } finally { done(); }
   return false;
 }
-const nameOf = (t, id) => { const e = t.state.labels.find(e => e.id === id); return e ? said(t, e).replace(/\n/g, ' ') || id : ONE_NAME[id] || (remarksOf(t.state).some(r => r.id === id) ? 'Remark ' + (remarksOf(t.state).findIndex(r => r.id === id) + 1) : id); };
+const nameOf = (t, id) => { const e = t.state.labels.find(e => e.id === id); return e ? said(t, e).replace(/\n/g, ' ') || id : ONE_NAME[id] || (remark(t, id) ? `Remark ${numberOf(t, id)}: ${remark(t, id).text.slice(0, 60)}` : item(t, id) ? `A shape: ${itemName(item(t, id))}` : id); };
 
 function finish(t) {                                     // what is being typed, on the map or in a field, counts
   endTyping();
@@ -468,7 +469,11 @@ async function save(t, compose) {
   } catch (e) {
     t.saving = null; t.touched = true;
     if (e.code === 409) { paintTabs(); await behind(t, e.body.files || []); }
-    else { failed('Not everything could be saved. Your changes are kept, save again.', e); keepDraft(t); }
+    else {
+      failed('Not everything could be saved. Your changes are kept, save again.', e); keepDraft(t);
+      const n = e.message.match(/^Remark (\d+)/), r = n && remarksOf(t.state)[n[1] - 1];
+      if (r && t === tab) showRemark(t, idOf(r));
+    }
   }
   paint(); paintTabs();
 }
@@ -480,8 +485,7 @@ function adopt(t, doc, sent) {                           // after a save: the ne
     for (const k of Object.keys(now)) if (now[k] !== sent[k]) state[k] = now[k];
     if (now.labels !== sent.labels) state.labels = now.labels.map(e => was.has(e) && by.get(e.id) || e);
   }
-  const sel = t.sel.map(k => { const i = remarksOf(sent).findIndex(r => k === 'remark:' + idOf(r)), r = i >= 0 && remarksOf(base)[i]; return r ? 'remark:' + idOf(r) : k; });      // a new remark got its id
-  if (state.remarks === base.remarks) t.sel = sel;
+  if (state.remarks === base.remarks) t.sel = t.sel.map(k => idAfterSave(k, sent, base));
   takeDoc(t, doc, state);
 }
 async function watch(t, job) {
@@ -743,6 +747,7 @@ let asked = 0;
 function paint() { asked ||= requestAnimationFrame(paintNow); }
 function paintNow() {
   asked = 0;
+  if (tool === 'draw' && !oneRemark(tab)) { tool = 'select'; cursor(); }       // its remark went: nothing to draw for
   const t = tab, there = !!t?.state;
   $('stage').hidden = !there; $('empty').hidden = !!t; $('wait').hidden = !(t && !t.state);
   if (t && !t.state) $('wait').querySelector('span').textContent = t.failed || t.busy, $('wait').querySelector('i').hidden = !!t.failed;
@@ -1220,7 +1225,7 @@ function paste(t) {
   if (t.mode !== mode) return;
   const by = t.map === clip.map ? 24 * ++clip.times : 0, sel = [];
   let state = t.state;
-  for (const [k, thing] of clip.things) { let key; [state, key] = KINDS[k].paste(state, t, thing, [by, by]); sel.push(key); }
+  for (const [k, thing] of clip.things) { let key; [state, key] = KINDS[k].paste(state, t, thing, [by, by], t.map === clip.map); sel.push(key); }
   commit(t, state, sel); t.node = null;
 }
 function addLine(t, id) {                                // the text stays; the line begins below it, or above where there is no room
@@ -1251,22 +1256,34 @@ const idOf = r => `${r.role}:${r.id}`, remarksOf = state => state.remarks || [];
 const remark = (t, id, state = t.state) => remarksOf(state).find(r => idOf(r) === id);
 const setRemark = (state, id, f) => ({ ...state, remarks: state.remarks.map(r => idOf(r) === id ? f(r) : r) });
 const numberOf = (t, id) => remarksOf(t.state).findIndex(r => idOf(r) === id) + 1;
-function withRemark(state, r) {                          // after the last one of its role
-  const at = role => ROLES.findIndex(([k]) => k === role), all = remarksOf(state), i = all.findIndex(x => at(x.role) > at(r.role));
+function withRemark(t, state, r) {                       // by role, then as the files have them, then the new ones
+  const was = new Map(remarksOf(t.base.state).map((x, i) => [idOf(x), i])), at = x => [ROLES.findIndex(([k]) => k === x.role), was.get(idOf(x)) ?? 1e5 + (+x.id.slice(1) || 0)];
+  const all = remarksOf(state), a = at(r), i = all.findIndex(x => { const b = at(x); return b[0] > a[0] || b[0] === a[0] && b[1] > a[1]; });
   return { ...state, remarks: i < 0 ? [...all, r] : [...all.slice(0, i), r, ...all.slice(i)] };
 }
+function idAfterSave(k, sent, base) {                    // a new remark got its id: the same one of its role, for a save leaves each role's as they are
+  const r = remarksOf(sent).find(r => k === 'remark:' + idOf(r)), own = (s, role) => remarksOf(s).filter(x => x.role === role);
+  if (!r) return k;
+  const now = own(base, r.role)[own(sent, r.role).indexOf(r)];
+  return now && now.text === r.text.trim() ? 'remark:' + idOf(now) : k;
+}
+const today = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(v => String(v).padStart(2, '0')).join('-'); };
+const onMap = p => p.map(v => clamp(r2(v), 0, SIDE));
 function newRemarkId(state) { let n = 1; while (remarksOf(state).some(r => r.id === `_${n}`)) n++; return `_${n}`; }
 async function writer(again) {                           // who writes: asked once
   if (EDITORS.includes(by) && !again) return by;
-  const got = await ask('Who are you?', ['Your remarks carry this name. The browser keeps it.'], EDITORS.map(n => [n, n, 'line']));
+  const asking = ask('Who are you?', ['Your remarks carry this name. The browser keeps it.'], EDITORS.map(n => [n, n, 'line'])), head = document.querySelector('dialog[open] h1');
+  head.tabIndex = -1; head.focus();                      // Enter takes neither of the two
+  const got = await asking;
   if (got) { by = got; try { localStorage.setItem('edit.by', by); } catch (e) {} panelSync(); }
   return got;
 }
 async function newRemark(t, p) {
   const name = await writer();
   if (!name || tab !== t) return;
-  const r = { id: newRemarkId(t.state), role: 'decorator', by: name, text: '', pin: p.map(Math.round), drawings: [] };
-  commit(t, withRemark(t.state, r), ['remark:' + idOf(r)]);
+  const r = { id: newRemarkId(t.state), role: 'decorator', by: name, text: '', pin: onMap(p).map(Math.round), drawings: [] };
+  delete t.homes[r.id];
+  commit(t, withRemark(t, t.state, r), ['remark:' + idOf(r)]);
   t.node = null;
   setTool('select'); typeRemark(t);
 }
@@ -1280,7 +1297,7 @@ function dropUnwritten(t, stay = []) {                   // a pin without a word
 }
 function remarksReady(t) {                               // before a save: each has a text
   dropUnwritten(t);
-  const r = remarksOf(t.state).find(r => !r.text.trim());
+  const was = new Map(remarksOf(t.base.state).map(r => [idOf(r), r])), r = remarksOf(t.state).find(r => !r.text.trim() && !same(r, was.get(idOf(r))));
   if (!r) return true;
   showRemark(t, idOf(r)); typeRemark(t);
   note(`Remark ${numberOf(t, idOf(r))} has no text yet. Write what should be done there, then save again.`, { bad: true });
@@ -1316,8 +1333,18 @@ const movedDrawing = (d, by) => {
   return d.shape === 'circle' ? { ...d, at: m(d.at) } : d.shape === 'arrow' ? { ...d, from: m(d.from), to: m(d.to) } : d.shape === 'rectangle' ? { ...d, box: [...m(d.box.slice(0, 2)), ...m(d.box.slice(2))] } : { ...d, points: d.points.map(m) };
 };
 const setDrawing = (r, i, f) => ({ ...r, drawings: r.drawings.map((d, n) => n === i ? f(d) : d) });
+// How far drawings and a pin can go together and stay on the map
+function within(points, by) {
+  const b = points.length ? roundPoints(points) : [0, 0, SIDE, SIDE];
+  return by.map((v, i) => clamp(v, Math.min(-b[i], 0), Math.max(SIDE - b[i + 2], 0)));
+}
+const pointsOf = d => d.shape === 'circle' ? [d.at] : d.shape === 'arrow' ? [d.from, d.to] : d.shape === 'rectangle' ? [d.box.slice(0, 2), d.box.slice(2)] : d.points;
 KINDS.remark = {
-  tip: 'Drag to move it. Its text is in the panel', loose: true, frame: false,
+  tip(t, id) {
+    const r = remark(t, id), part = mouse && partAt(r, toMap(mouse), 7 / t.view.z);
+    return boxOnly(r) ? 'This remark has only a box, which does not move. Click to read it' : part != null ? 'Drag to move this drawing alone' : r.drawings.length ? 'Drag to move the pin with its drawings. Alt: the pin alone' : 'Drag to move the pin. Click to read it';
+  },
+  loose: true, frame: false,
   ids: () => [],                                         // a frame round labels takes no remarks, and nothing snaps to them
   has: (t, id) => !!remark(t, id),
   geom(t, id) { const b = extentOf(remark(t, id)); return b && { box: b, at: b.slice(0, 2), turn: 0 }; },
@@ -1330,7 +1357,12 @@ KINDS.remark = {
   press(t, id, p) { t.node = t.sel.length === 1 ? partAt(remark(t, id), p, 7 / t.view.z) ?? null : null; },
   move(state, t, id, dx, dy) {
     const n = t.sel.length === 1 ? t.node : null;
-    return setRemark(state, id, r => n !== null ? setDrawing(r, n, d => movedDrawing(d, [dx, dy])) : r.pin ? { ...r, pin: add(r.pin, [dx, dy]).map(r2) } : r);
+    return setRemark(state, id, r => {
+      if (n !== null) return setDrawing(r, n, d => movedDrawing(d, within(pointsOf(d), [dx, dy])));
+      if (!r.pin) return r;
+      const alone = gesture?.ev?.altKey, by = within([r.pin, ...(alone ? [] : r.drawings.flatMap(pointsOf))], [dx, dy]);
+      return { ...r, pin: add(r.pin, by).map(r2), ...(!alone && { drawings: r.drawings.map(d => movedDrawing(d, by)) }) };
+    });
   },
   handles(t, id) {
     const d = remark(t, id).drawings[t.node];
@@ -1342,7 +1374,7 @@ KINDS.remark = {
     return out(d.points, 'node', 'Drag to bend the line');
   },
   drag: (state, t, id, hd, from, to) => setRemark(state, id, r => setDrawing(r, t.node, d => {
-    const p = add(hd.p, sub(to, from)).map(r2);
+    const p = onMap(add(hd.p, sub(to, from)));
     if (d.shape === 'circle') return { ...d, r: r2(Math.max(dist(d.at, p), 4)) };
     if (d.shape === 'arrow') return { ...d, [hd.i ? 'to' : 'from']: p };
     if (d.shape === 'line') return { ...d, points: d.points.map((q, i) => i === hd.i ? p : q) };
@@ -1353,14 +1385,16 @@ KINDS.remark = {
   drop(t, id, i) { t.node = null; commit(t, setRemark(t.state, id, r => ({ ...r, drawings: r.drawings.filter((_, n) => n !== i) }))); },
   nudge(state, t, id, i, by) { return this.move(state, t, id, ...by); },
   remove: (state, t, id) => ({ ...state, remarks: state.remarks.filter(r => idOf(r) !== id) }),
-  copy: (t, id) => without(remark(t, id), 'at', '_more'),
-  paste(state, t, r, by) {
-    const m = p => add(p, by), id = newRemarkId(state), new_ = { ...r, id, pin: r.pin && m(r.pin), drawings: r.drawings.map(d => movedDrawing(d, by)) };
-    if (boxOnly(r)) Object.assign(new_, { pin: m(r.box.slice(0, 2)), box: null });
-    return [withRemark(state, new_), 'remark:' + idOf(new_)];
+  copy: (t, id) => remark(t, id),
+  paste(state, t, r, by, here) {                         // cut and put back on its map it is the same one; a copy is new; on another map it keeps what it says
+    if (here && !remark(t, idOf(r), state)) return [withRemark(t, state, r), 'remark:' + idOf(r)];
+    const w = here ? r : withBox({ ...r, _more: r._more?.why ? { why: r._more.why } : {} }), go = within([...(w.pin ? [w.pin] : []), ...w.drawings.flatMap(pointsOf)], by);
+    const copy = { ...without(w, 'at'), id: newRemarkId(state), pin: w.pin && add(w.pin, go).map(r2), drawings: w.drawings.map(d => movedDrawing(d, go)) };
+    delete t.homes[copy.id];
+    return [withRemark(t, state, copy), 'remark:' + idOf(copy)];
   },
   panel: remarkPanel,
-  sign: (t, id) => { const r = remark(t, id); return [r.role, r.drawings.length, !!r.pin, t.node, remarksSign(t)].join(); },
+  sign: (t, id) => { const r = remark(t, id); return [r.role, r.id, r.drawings.length, !!r.pin, t.node, remarksSign(t)].join(); },
 };
 
 // How they look: a white line under the coloured one, so that it reads on any ground
@@ -1390,7 +1424,7 @@ function overRemarks() {
   });
   return out.join('');
 }
-function thin(points, off = 1.5) {                       // the points that a line needs to stay within `off` px of itself
+function thin(points, off) {                       // the points that a line needs to stay within `off` px of itself
   if (points.length < 3) return points;
   const a = points[0], b = points.at(-1);
   let far = 0, at = 0;
@@ -1420,40 +1454,57 @@ TOOLS.remark = {
 };
 TOOLS.draw = {
   cur: 'crosshair', get hint() { return DRAWINGS.find(d => d[0] === drawAs)[2].replace(/ \(.\)$/, '') + '. Esc: no drawing'; },
-  down(q, p) {
-    const t = tab, id = t.sel[0].slice(7), shape = drawAs, state = t.state, points = [p], had = withBox(remark(t, id)).drawings.length;
+  down(q, at) {
+    if (!oneRemark(tab)) return void setTool('select');
+    const t = tab, id = t.sel[0].slice(7), shape = drawAs, state = t.state, p = onMap(at), points = [p], had = withBox(remark(t, id)).drawings.length;
     const put = d => { live(t, setRemark(state, id, r => { const w = withBox(r); return { ...w, drawings: [...w.drawings, d] }; })); t.node = had; };
     return {
       type: 'tool',
       move(g) {
-        const a = p.map(Math.round), b = g.to.map(Math.round);
-        if (shape === 'line') { if (dist(points.at(-1), g.to) * t.view.z >= 2) points.push(g.to); put({ shape, points: [...points] }); }
+        const a = p.map(Math.round), to = onMap(g.to), b = to.map(Math.round);
+        if (shape === 'line') { if (dist(points.at(-1), to) * t.view.z >= 2) points.push(to); put({ shape, points: [...points] }); }
         else if (dist(a, b) >= 2) put(shape === 'circle' ? { shape, at: a, r: r2(dist(a, b)) } : shape === 'arrow' ? { shape, from: a, to: b } : { shape, box: [...a, ...b] });
       },
       end() {
-        if (shape === 'line' && points.length > 1) put({ shape, points: thin(points).map(p => p.map(r2)) });
+        if (shape === 'line' && points.length > 1) put({ shape, points: thin(points, Math.min(1 / t.view.z, 1)).map(p => p.map(r2)) });
         settle(t); setTool('select');
       },
     };
   },
-  panel: t => remarkPanel(t, t.sel[0].slice(7)),
+  panel: t => oneRemark(t) ? remarkPanel(t, t.sel[0].slice(7)) : [],
 };
+let textHigh = 0;                                        // how high a person made the field of a remark
+function fitText(e) {                                    // as high as its text, up to 12 lines
+  if (!e.isConnected) return;
+  e.style.height = 'auto';
+  e.style.height = (textHigh || clamp(e.scrollHeight + 2, 58, 236)) + 'px';
+  e.fits = e.offsetHeight;
+}
 function remarkPanel(t, id) {
   const r = () => remark(t, id) || { text: '', drawings: [] }, put = f => commit(t, setRemark(t.state, id, f));
   const text = h('textarea', { cls: 'text remark', spellcheck: false, placeholder: 'What should be done here?', tip: 'What should be done, in plain words. Esc: back to the map', 'aria-label': 'Text of the remark' });
   let rest = 0;                                          // a pause in the typing is a step of undo, and the draft has it
-  text.addEventListener('input', () => { live(t, setRemark(t.state, id, x => ({ ...x, text: text.value }))); clearTimeout(rest); rest = setTimeout(() => { if (t.before && !gesture) settle(t); }, 1500); });
+  const theirs = () => remark(t, id, t.base.state);      // as it is in the file
+  text.addEventListener('focus', () => { if (!EDITORS.includes(by)) writer().then(n => { if (n && text.isConnected) text.focus(); }); });
+  text.addEventListener('beforeinput', ev => { if (!EDITORS.includes(by)) ev.preventDefault(); });
+  text.addEventListener('input', () => {
+    const was = theirs(), own = !was ? { by } : was.text === text.value ? { by: was.by, at: was.at } : { by, at: today() };      // whoever changes the words answers for them
+    fitText(text); live(t, setRemark(t.state, id, x => ({ ...x, ...own, text: text.value }))); clearTimeout(rest); rest = setTimeout(() => { if (t.before && !gesture) settle(t); }, 1500); });
   text.addEventListener('blur', () => { if (t.before) settle(t); });
   text.addEventListener('keydown', ev => { if (ev.key === 'Escape' || ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); $('view').focus(); } });
   sync(() => { if (document.activeElement !== text && text.value !== r().text) text.value = r().text; });
+  requestAnimationFrame(() => fitText(text));
+  new ResizeObserver(() => { if (text.fits && Math.abs(text.offsetHeight - text.fits) > 1) textHigh = text.offsetHeight; }).observe(text);
   const role = h('select', { tip: 'Who should read it', 'aria-label': 'Whom it is for', style: 'width:100%;font-size:12px', onchange: () => {
-    let to = { ...r(), role: role.value };
-    if (remarksOf(t.state).some(x => idOf(x) === idOf(to))) to = { ...to, id: newRemarkId(t.state) };
-    commit(t, withRemark({ ...t.state, remarks: t.state.remarks.filter(x => idOf(x) !== id) }, to), ['remark:' + idOf(to)]);
+    const was = r(), home = t.homes[was.id];             // its own id again, when it had to give that up on the way
+    let to = { ...was, role: role.value };
+    if (home?.role === to.role) to.id = home.id;
+    if (remarksOf(t.state).some(x => idOf(x) === idOf(to))) { to = { ...to, id: newRemarkId(t.state) }; t.homes[to.id] = home || { role: was.role, id: was.id }; }
+    commit(t, withRemark(t, { ...t.state, remarks: t.state.remarks.filter(x => idOf(x) !== id) }, to), ['remark:' + idOf(to)]);
   } }, ROLES.map(([k, name]) => h('option', { value: k }, name)));
   sync(() => { role.value = r().role; });
   const name = h('span', { cls: 'grow small muted' }), other = h('button', { cls: 'reset', tip: 'Who writes: Akaden or Spalose', onclick: async () => { const n = await writer(true); if (n) put(x => ({ ...x, by: n })); } }, 'Change');
-  sync(() => { name.textContent = `From ${r().by || 'nobody'}${r().at ? ', ' + r().at : ''}`; });
+  sync(() => { const x = r(), was = theirs(); name.textContent = `From ${x.by || 'nobody'}${x.at ? ', ' + x.at : ''}${was && was.text !== x.text && was.by !== x.by ? `. You changed the words of ${was.by || 'nobody'}, so they are yours now` : ''}`; });
   const stays = BOX_COUNTS.includes(r()._more?.kind), one = t.node !== null && r().drawings[t.node];
   return [
     section([h('span', {}, `Remark ${numberOf(t, id)}`), h('button', { cls: 'reset', tip: 'Take this remark away, with its drawings', onclick: () => { t.node = null; removeSel(t); } }, 'Remove')], text,
@@ -1465,7 +1516,7 @@ function remarkPanel(t, id) {
       !r().pin && h('button', { cls: 'line', tip: 'A pin with its number, in the middle of what you see now', onclick: () => put(x => ({ ...withBox(x), pin: toMap([$('view').clientWidth / 2, $('view').clientHeight / 2]).map(v => Math.round(clamp(v, 0, SIDE))) })) }, 'Put a pin on the map')),
     ...remarksPart(t, id)];
 }
-const remarksSign = t => JSON.stringify(remarksOf(t.state).map(r => [r.role, r.id, r.text.slice(0, 160)])) + pins;
+const remarksSign = t => remarksOf(t.state).map(r => idOf(r) + !!spotOf(r)).join() + pins;      // not their texts: the panel stays while one types
 function remarksPart(t, at) {                            // the list in the panel
   const all = remarksOf(t.state);
   if (!('remarks' in t.state)) return [];
@@ -1474,10 +1525,11 @@ function remarksPart(t, at) {                            // the list in the pane
     if (on) requestAnimationFrame(() => { e.scrollTop = on.offsetTop - e.offsetTop - 60; });
     return e;
   };
+  const words = id => { const e = h('span'); sync(() => { const w = remark(t, id)?.text.trim() || 'No text yet'; if (e.textContent !== w) e.textContent = w; }); return e; };
   return [section([h('span', {}, all.length ? `Remarks (${all.length})` : 'Remarks'), h('button', { cls: 'reset', tip: (pins ? 'Hide' : 'Show') + ' all remarks on the map (H)', disabled: !all.length, onclick: () => setPins(!pins) }, pins ? 'Hide' : 'Show')],
     !all.length && h('p', { cls: 'small muted' }, 'None yet. R puts one on the map, for those who draw it.'),
     all.length > 0 && list(all.map((r, i) => h('button', { cls: idOf(r) === at ? 'on' : '', tip: spotOf(r) ? 'Go there on the map' : 'It has no place on the map', onclick: () => showRemark(t, idOf(r)) },
-      h('b', { cls: spotOf(r) ? '' : 'none' }, String(i + 1)), h('span', {}, r.text.trim() || 'No text yet')))))];
+      h('b', { cls: spotOf(r) ? '' : 'none' }, String(i + 1)), words(idOf(r))))))];
 }
 function remarkKey(k) {                                  // -> whether the key was for a remark
   const d = oneRemark(tab) && DRAWINGS.find(d => d[3] === k);
@@ -1951,7 +2003,7 @@ TOOLS.free = {
   cur: 'crosshair', get hint() { return `Draw with the button held down${kindNow().closed ? '; its two ends are joined' : ''}. Esc: no shape`; },
   down(q, p) {
     const t = tab, points = [p];
-    return { points, move(g) { if (dist(points.at(-1), g.to) * t.view.z >= 2) points.push(g.to); }, end() { addShape(t, thin(points)); } };
+    return { points, move(g) { if (dist(points.at(-1), g.to) * t.view.z >= 2) points.push(g.to); }, end() { addShape(t, thin(points, Math.min(1 / t.view.z, 1))); } };
   },
   panel: shapePanel,
 };
@@ -2122,8 +2174,8 @@ addEventListener('keydown', ev => {
   if (f) return;
   if (k === '?') { did(); help(); return; }
   if (!tab?.state) return;
-  if (c && k === 'z') { did(); (ev.shiftKey ? redo : undo)(tab); return; }
-  if (c && k === 'y') { did(); redo(tab); return; }
+  if (c && k === 'z') { did(); if (!gesture) (ev.shiftKey ? redo : undo)(tab); return; }
+  if (c && k === 'y') { did(); if (!gesture) redo(tab); return; }
   if (k === ' ' && !ev.target.closest('button')) { did(); if (!space) { space = true; cursor(); } return; }
   if (k === 'Escape') { if (gesture) endGesture(true); else if (tab.compare) { tab.compare = false; paint(); } else if (tool !== 'select') setTool('select'); else if (tab.nodes) { tab.nodes = tab.node = null; paint(); } else select(tab, []); cursor(); return; }
   if (!c && k === '0') return fit();
@@ -2168,7 +2220,7 @@ document.addEventListener('click', ev => {               // after a click on a b
 let panelSign = '', syncs = [];                          // the panel is built anew when its sign changes, else only its values are
 function paintPanel() {
   const t = tab, one = t?.state && t.sel.length === 1 && exists(t, t.sel[0]) ? t.sel[0] : null, e = one?.startsWith('label:') && entry(t, one.slice(6));
-  const sign = !t?.state ? 'none' : [t.map, t.mode, t.compare, tool, t.sel.join(), e && [!!e.leader, !!e.arrow, e.type === 'exit', !!e.label.sub], one ? kindOf(one)[0].sign?.(t, splitKey(one)[1]) ?? one : remarksSign(t) + (shaping(t) ? t.state.decor.removed : t.state.removed || []).map(x => x.id).join() + ONES.map(k => t.state[k] && drawn.get(t.state[k]) === null), !one && t.result?.id].join('|');
+  const sign = !t?.state ? 'none' : [t.map, t.mode, t.compare, tool, t.sel.join(), e && [!!e.leader, !!e.arrow, e.type === 'exit', !!e.label.sub], one ? kindOf(one)[0].sign?.(t, splitKey(one)[1]) ?? one : remarksSign(t) + (shaping(t) ? t.state.decor.removed : t.state.removed || []).map(x => x.id).join() + ONES.map(k => t.state[k] && drawn.get(t.state[k]) === null), !t.sel.length && [t.result?.id, JSON.stringify([START.drafts, START.changed])]].join('|');
   if (sign !== panelSign) {
     panelSign = sign; syncs = [];
     const top = $('panel').scrollTop;

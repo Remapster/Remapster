@@ -305,7 +305,7 @@ def _merge(name, was, mine, new):
     three = was, mine, new
     if any(three) and _ids(*(x or [] for x in three)):
         got, both = _merged(*({_key(x): x for x in xs or []} for xs in three), lambda a, b: a == b)
-        return got, [i for _, i in both]
+        return got, [f'{role}:{i}' if role else i for role, i in both]
     if any(three) and all(isinstance(x or {}, dict) and _ids(*(x or {}).values()) for x in three):
         got = {k: _merge(k, *((x or {}).get(k) for x in three)) for k in dict.fromkeys(k for x in (new, mine) for k in x or {})}
         out = {k: v for k, (v, _) in got.items() if v is not None}
@@ -330,7 +330,7 @@ def rebase(state, base, now):
         got, clash = _merge(k, *(x.get(k) for x in (base, mine, now)))
         both += clash
         if got is not None:
-            out[k] = got
+            out[k] = editremarks.in_order(got) if k == 'remarks' else got
     return copy.deepcopy(out), both
 
 
@@ -368,6 +368,11 @@ def unreadable(bundle):
     """A sentence when a draft of the map was damaged, else None."""
     p = _draft(bundle) + UNREADABLE
     return f'An earlier draft of this map cannot be read. It is kept as {p}' if os.path.exists(p) else None
+
+
+def problems(bundle):
+    """What a person has to know of the map's files, as sentences."""
+    return [*filter(None, [unreadable(bundle)]), *editremarks.problems(_data(bundle))]
 
 
 def rev(got):

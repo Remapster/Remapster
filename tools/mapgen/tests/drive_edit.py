@@ -23,7 +23,7 @@ import time
 import urllib.request
 
 HERE = os.path.realpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
-KEYS = {'Enter': 13, 'Escape': 27, 'Delete': 46, 'ArrowLeft': 37, 'ArrowUp': 38, 'ArrowRight': 39, 'ArrowDown': 40, ' ': 32}
+KEYS = {'Backspace': 8, 'PageUp': 33, 'PageDown': 34, 'Enter': 13, 'Escape': 27, 'Delete': 46, 'ArrowLeft': 37, 'ArrowUp': 38, 'ArrowRight': 39, 'ArrowDown': 40, ' ': 32}
 ALT, CTRL, SHIFT = 1, 2, 8
 
 
