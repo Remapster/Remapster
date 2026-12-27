@@ -1,6 +1,6 @@
 # The map editor
 
-Move, restyle, add and remove the labels of a finished map by hand, in your browser, and write remarks on it for the agents that draw the maps. Everything runs on your own computer. Nothing reaches the others until you send it with git.
+Change the labels, stencils and shapes of a finished map by hand, in your browser, and write remarks on it for the agents that draw the maps. Everything runs on your own computer. Nothing reaches the others until you send it with git.
 
 You need a GitHub account that can see this repository, and about 2 GB of free disk space. You do not need the game or Claude.
 
@@ -102,7 +102,9 @@ It says `Already up to date` or lists what came in.
 
 **2. Edit.** Choose a map, move things, and look at the keys behind the button `?`. The editor keeps your changes as a draft every few seconds, so a crash costs nothing. A draft is only on your computer.
 
-**Shapes** are the trees, towers, ponds, woods and all else that lies on the land. **Shapes** at the top, or `M`, goes there and back. Click one to move, turn, mirror or size it. A double click shows the nodes of a pond, a river or a wood. The tools at the left add a stencil or a new shape. What you remove is in the list **Removed** and can be brought back. Walls and floors cannot be changed here: write a remark. While you edit, shapes look plainer than on the finished map, and Save and compose shows them as they will be.
+**Shapes** are the trees, towers, ponds, woods and all else that lies on the land. **Shapes** at the top, or `M`, goes there and back. Click one, then drag it to move it; one more click at the same place chooses what lies under it. Handles turn and size it. Only stencils, such as trees and towers, can be mirrored. Circles, rectangles and straight lines have handles for their size but cannot be turned, and a group only moves. A double click shows the nodes of a pond, a river or a wood. The tools at the left add a stencil or a new shape. Most shapes have a width, a road or a river too, so draw all the way round them. What you remove is in the list **Removed** and can be brought back.
+
+Walls and floors cannot be changed here: write a [remark](#remarks). Water lies under the floor, so a pond that you draw where people can walk does not show on the finished map. Write a remark for that as well. While you edit, shapes look plainer than on the finished map, and Save and compose shows them as they will be: narrow water away from walls gets faint, and a wood gets its trees where floors, lines and names leave room.
 
 **3. Save and compose.** This writes the files of the map and draws it anew, with a picture before and after. The first time for a large outdoor map can take a minute or two. Do this for every map you want to send. A map that was only saved still has its old picture.
 

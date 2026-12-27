@@ -18,7 +18,8 @@ from .drive_edit import ALT, CTRL, SHIFT, Drive, until
 
 class Parts(Drive):
     PARTS = (('remarks', 'remarks_there', 'older_draft', 'bad_file', 'over_a_save', 'without_text', 'left'),
-             ('older_shapes', 'shapes', 'nodes', 'new_shapes', 'compose', 'alternate', 'left_shape'))
+             ('older_shapes', 'shapes', 'nodes', 'new_shapes', 'compose', 'alternate', 'left_shape',
+              'by_nodes', 'small_things', 'one_below', 'at_the_edge', 'a_group', 'said', 'back_in_place', 'order_alone', 'compose_while_drawing'))
 
     def pictures(self):
         self.wait('[...document.querySelectorAll("#stage > img")].every(i => i.complete && i.naturalWidth)', 'the pictures', 30)
@@ -622,6 +623,7 @@ class Parts(Drive):
         b.key('v', CTRL)
         two = js('oneItem(tab).id')
         self.ok('a copy lies over it', two != self.pond['id'] and js(f"itemsOf(tab.state).findIndex(i => i.id === '{two}') > itemsOf(tab.state).findIndex(i => i.id === '{self.pond['id']}')"))
+        self.quiet_frame()
         self.button('Behind the next one')
         self.ok('and now behind it', js(f"itemsOf(tab.state).findIndex(i => i.id === '{two}') < itemsOf(tab.state).findIndex(i => i.id === '{self.pond['id']}')"))
         b.key('Delete')
@@ -700,6 +702,339 @@ class Parts(Drive):
         self.ok('closed during the save of a new stencil: it is there once, and no question', js('itemsOf(tab.state).length') == n + 1 and js('tab.dirty') and not js("!!document.querySelector('dialog[open]')"))
         b.key('s', CTRL)
         self.wait('!tab.saving && !tab.dirty', 'saved')
+
+    # ---- faults of the first review
+
+    def in_shapes(self):
+        self.open('104', '104/0')
+        self.b.key('Escape')
+        self.b.key('Escape')
+        if not self.js('shaping(tab)'):
+            self.b.key('m')
+        self.ready()
+        self.b.key('0')
+        self.quiet()
+
+    def slow(self, a, b):
+        """As a hand drags: many steps, and seen by the page one by one."""
+        self.b.drag(a, b, steps=10, pause=.04)
+        self.quiet_frame()
+
+    def count(self):
+        return self.js('itemsOf(tab.state).length')
+
+    def undo_all(self, step):
+        while self.js('tab.undo.length') > step:
+            self.b.key('z', CTRL)
+        self.b.key('Escape')
+
+    def by_nodes(self):
+        """What one draws by nodes is not lost, whatever comes between."""
+        b, js = self.b, self.js
+        self.in_shapes()
+        js("keepLast({kind: 'pond-edged'})")
+        start, places = js('tab.undo.length'), [[300 + 70 * i, 1500 + 60 * (i % 2)] for i in range(4)]
+        b.click(self.at("formOf(itemsOf(tab.state).find(i => i.tag === 'use' && hitAt(formOf(i).use.at) === 'item:' + i.id)).use.at"))
+        self.ok('a stencil is chosen', js('tab.sel.length') == 1)
+
+        def pen(n):
+            b.key('p')
+            for p in places[:n]:
+                b.click(self.at(json.dumps(p)))
+                time.sleep(.03)
+            return js('tab.pen?.length')
+        n = self.count()
+        self.ok('four nodes', pen(4) == 4)
+        b.key('z', CTRL)
+        self.ok('Ctrl+Z takes back the last node and nothing else', js('tab.pen.length') == 3 and js('tab.undo.length') == start and js('tool') == 'pen')
+        b.key('y', CTRL)
+        b.key('Delete')
+        self.ok('Delete too, and not the stencil that was chosen before', js('tab.pen.length') == 2 and self.count() == n)
+        b.key('z', CTRL)
+        b.key('z', CTRL)
+        self.ok('back to none', js('tab.pen') is None and js('tab.undo.length') == start and js('tool') == 'pen')
+        for k, mods, tool, mode in (('m', 0, 'select', 'labels'), ('r', 0, 'remark', 'shapes'), ('v', 0, 'select', 'shapes'), ('t', 0, 'stencil', 'shapes'), ('f', 0, 'free', 'shapes')):
+            n = self.count()
+            pen(4)
+            b.key(k, mods)
+            self.quiet_frame()
+            self.ok(f'{k.upper()} ends the shape', self.count() == n + 1 and js('tab.pen') is None and (js('tool'), js('tab.mode')) == (tool, mode))
+            b.key('Escape')
+            if mode == 'labels':
+                b.key('m')
+                self.ready()
+            b.key('z', CTRL)
+            self.ok('one step of undo', self.count() == n)
+        pen(2)
+        b.key('t')
+        self.ok('two nodes are too few: they stay, and it says so', js('tab.pen.length') == 2 and js("$('notes').textContent").startswith('This needs 3 nodes. The 2 so far stay'))
+        b.key('p')
+        b.click(self.at(json.dumps(places[2])))
+        b.key('Enter')
+        self.ok('P goes on with them', self.count() == n + 1 and js('formOf(oneItem(tab)).segs.length') == 4)
+        b.key('z', CTRL)
+        pen(4)
+        self.open('230', '230/0')
+        self.open('104', '104/0')
+        self.ok('to another map and back: it is there', self.count() == n + 1 and js('tab.pen') is None)
+        pen(4)
+        b.key('Escape')
+        self.ok('Esc drops it', self.count() == n + 1 and js('tab.pen') is None and js('tool') == 'select')
+        b.key('z', CTRL)
+        pen(4)
+        b.key('s', CTRL)
+        self.wait('!tab.saving && !tab.dirty', 'saved')
+        i = js('oneItem(tab).id')
+        self.ok('Ctrl+S saves it', self.count() == n + 1 and i in self.decor())
+        b.key('Delete')
+        places[:] = [[x, y + 200] for x, y in places]
+        pen(4)
+        b.call('Page.navigate', url='about:blank')
+        time.sleep(.3)
+        b.call('Page.navigate', url=self.server.url)
+        self.wait("typeof tab !== 'undefined' && tab?.map === '104/0' && !!tab.state", 'the page', 20)
+        self.ok('the page is closed: the draft has it', self.count() == n + 1 and js('tab.dirty') and js("itemsOf(tab.state).some(i => i.attrs.d?.startsWith('M300,1700'))"))
+        b.key('m')
+        self.ready()
+        js("select(tab, ['item:' + itemsOf(tab.state).find(i => i.attrs.d?.startsWith('M300,1700')).id])")
+        b.key('Delete')
+        b.key('s', CTRL)
+        self.wait('!tab.saving && !tab.dirty', 'saved')
+
+    def decor(self, key='104/0'):
+        with open(os.path.join(self.repo, 'zones', key, 'decor.svg'), encoding='utf-8') as fh:
+            return fh.read()
+
+    def small_things(self):
+        """Things of a few px on the screen move at the second and the third drag too."""
+        b, js = self.b, self.js
+        self.in_shapes()
+        start = js('tab.undo.length')
+        small = {'circle': {'cx': '400', 'cy': '1700', 'r': '6'}, 'rect': {'x': '500', 'y': '1700', 'width': '12', 'height': '10'}, 'line': {'x1': '600', 'y1': '1700', 'x2': '620', 'y2': '1712'},
+                 'ellipse': {'cx': '700', 'cy': '1700', 'rx': '14', 'ry': '5'}, 'path': {'d': 'M800,1700 L814,1700 L808,1712 Z'}, 'use': {'href': '#rm-tuft', 'x': '900', 'y': '1700', 'width': '24', 'height': '16'}}
+        for tag, attrs in small.items():
+            cls = {} if tag == 'use' else {'class': 'rm-s-stair' if tag == 'line' else 'rm-f-ink_deco'}
+            js(f"addItem(tab, {{id: 'hand.{tag}-test', area: null, layer: '{'stairs' if tag == 'line' else 'decorations'}', tag: '{tag}', attrs: {json.dumps({**attrs, **cls})}, inside: null}}); select(tab, [])")
+            size = lambda: js(f"(b => [b[2] - b[0], b[3] - b[1]].map(r2))(formOf(item(tab, 'hand.{tag}-test')).box)")
+            was, wrong = size(), []
+            for way in ([30, 12], [-20, 15], [25, -10]):
+                p = self.at(f"middleOf(formOf(item(tab, 'hand.{tag}-test')).box)")
+                self.slow(p, [p[0] + way[0], p[1] + way[1]])
+                q = self.at(f"middleOf(formOf(item(tab, 'hand.{tag}-test')).box)")
+                wrong += [] if max(abs(q[k] - p[k] - way[k]) for k in (0, 1)) < 1.1 and max(abs(x - y) for x, y in zip(size(), was)) < .03 else [(way, p, q, size())]
+            self.ok(f'a small {tag} of {was} px keeps its form over three drags {wrong}', not wrong and js('tab.sel') == [f'item:hand.{tag}-test'])
+            if tag in ('circle', 'line'):
+                self.shot(f'small-{tag}')
+        js("select(tab, ['item:hand.circle-test'])")
+        p = self.grip('radius', 0)
+        self.slow(p, [p[0] + 20, p[1]])
+        self.ok('its handle still makes a circle larger', abs(float(self.item('hand.circle-test')['attrs']['r']) - 6 - 20 / js('tab.view.z')) < 1)
+        js("select(tab, ['item:hand.line-test'])")
+        p, was = self.grip('node', 1), self.item('hand.line-test')['attrs']
+        self.slow(p, [p[0] + 20, p[1]])
+        now = self.item('hand.line-test')['attrs']
+        self.ok('and an end of the line moves alone', now['x1'] == was['x1'] and float(now['x2']) > float(was['x2']) + 20)
+        js("select(tab, ['item:hand.use-test'])")
+        p = self.grip('size', 2)
+        self.slow(p, [p[0] + 500, p[1] + 300])
+        self.ok('a corner makes a stencil no larger than the slider', abs(js("formOf(oneItem(tab)).use.h") - 4 * 16) < .1 and js("$('panel').querySelector('input.num').value") == '400')
+        self.undo_all(start)
+
+    def one_below(self):
+        """One more click at a place chooses what lies below."""
+        b, js = self.b, self.js
+        self.in_shapes()
+        start, p = js('tab.undo.length'), self.at('[420, 1720]')
+        for i, r in enumerate((60, 40, 20)):
+            js(f"addItem(tab, {{id: 'hand.pile-{i}', area: null, layer: 'decorations', tag: 'circle', attrs: {{class: 'rm-f-ink_deco', cx: '420', cy: '1720', r: '{r}'}}, inside: null}})")
+        b.key('Escape')
+        got = []
+        for _ in range(4):
+            b.click(p)
+            got.append(js('tab.sel[0]'))
+            time.sleep(.6)
+        self.ok(f'down the pile and from its top again: {got}', got[:3] == ['item:hand.pile-2', 'item:hand.pile-1', 'item:hand.pile-0'] and got[3] != got[2])
+        b.key('Escape')
+        for _ in range(2):
+            b.click(p)
+            time.sleep(.6)
+        self.slow(p, [p[0] + 40, p[1]])
+        self.ok('a drag then moves the one that is chosen', float(self.item('hand.pile-1')['attrs']['cx']) > 450 and self.item('hand.pile-2')['attrs']['cx'] == '420')
+        self.undo_all(start)
+
+    def at_the_edge(self):
+        """No middle and no node gets off the map."""
+        b, js = self.b, self.js
+        self.in_shapes()
+        start = js('tab.undo.length')
+        js('zoomTo(.4)')
+        js("panBy(200, 60)")
+        self.quiet_frame()
+        on = lambda: js("(f => (f.use ? [f.use.at] : [middleOf(f.box), ...f.segs.map(s => s.p)]).every(p => p.every(v => v >= 0 && v <= SIDE)))(formOf(oneItem(tab)))")
+        b.key('t')
+        b.click(self.at('[-200, 700]'))
+        self.ok('a stencil put beside the map stands on its edge', on() and js('formOf(oneItem(tab)).use.at[0]') == 0)
+        b.key('Escape')
+        p = self.at('formOf(oneItem(tab)).use.at')
+        self.slow([p[0] + 3, p[1]], [p[0] - 60, p[1] + 20])
+        self.ok('it cannot be dragged off', on() and js('tab.sel.length') == 1)
+        for _ in range(3):
+            b.key('ArrowLeft', SHIFT)
+        self.ok('nor pushed by the keys', on())
+        js("keepLast({kind: 'pond'})")
+        b.key('p')
+        for q in ('[-150, 1000]', '[150, 1000]', '[150, 1200]', '[-150, 1200]'):
+            b.click(self.at(q))
+        b.key('Enter')
+        self.ok('nor a node set outside', on() and js('formOf(oneItem(tab)).box[0]') == 0)
+        b.key('n')
+        p = self.at('nodesOf(formOf(oneItem(tab)).segs).nodes[1].p')
+        self.slow(p, [p[0] - 200, p[1]])
+        self.ok('nor a node that is dragged', on() and js('nodesOf(formOf(oneItem(tab)).segs).nodes[1].p[0]') == 0)
+        for _ in range(2):
+            b.key('ArrowLeft', SHIFT)
+        self.ok('or pushed', on())
+        b.key('Escape')
+        self.undo_all(start)
+
+    def a_group(self):
+        """A copy of a group has no id of the first one in it."""
+        b, js = self.b, self.js
+        self.in_shapes()
+        inside = '<path id="inner.a" class="rm-f-ink_deco" d="M400,1700 L440,1700 L420,1740 Z"/><circle class="rm-f-ink_deco" id="inner.b" cx="460" cy="1720" r="12"/>'
+        js(f"addItem(tab, {{id: 'hand.group', area: null, layer: 'decorations', tag: 'g', attrs: {{}}, inside: {json.dumps(inside)}}})")
+        b.key('c', CTRL)
+        b.key('v', CTRL)
+        b.key('d', CTRL)
+        ids = re.findall(r'\sid="([^"]+)"', ' '.join(i['inside'] or '' for i in js('itemsOf(tab.state)')))
+        self.ok(f'each id is there once: {ids}', sorted(ids) == ['inner.a', 'inner.b'] and js("itemsOf(tab.state).filter(i => i.tag === 'g').length") == 3)
+        b.key('s', CTRL)
+        self.wait('!tab.saving && !tab.dirty', 'saved')
+        ids = re.findall(r'\sid="([^"]+)"', self.decor())
+        self.ok('in the file too', len(ids) == len(set(ids)))
+        js("select(tab, itemsOf(tab.state).filter(i => i.tag === 'g').map(i => 'item:' + i.id))")
+        b.key('Delete')
+        b.key('s', CTRL)
+        self.wait('!tab.saving && !tab.dirty', 'saved')
+
+    def said(self):
+        """What is too small for compose, or lies where it does not show, is said; and the sizes and names are those of tokens.json."""
+        b, js = self.b, self.js
+        self.in_shapes()
+        start = js('tab.undo.length')
+        with open(os.path.join(self.repo, 'assets/style/tokens.json'), encoding='utf-8') as fh:
+            t = json.load(fh)
+        w = t['woods']
+        self.ok('the sizes of compose', js('FADE') == t['fills']['water']['fade_px'] and js('TREES') == {'size': w['size'], 'vary': w['vary'], 'clear': w['clear_px']})
+        self.ok('what stands', js("[...STANDING].map(s => s.slice(4))") == w['standing'])
+
+        def pen(kind, size):
+            js(f"document.querySelectorAll('.note').forEach(e => e.remove()); keepLast({{kind: '{kind}'}})")
+            b.key('p')
+            for x, y in ((0, 0), (size, 0), (size, size), (0, size)):
+                b.click(self.at(f'[{400 + x}, {1600 + y}]'))
+            b.key('Enter')
+            self.quiet_frame()
+            return js("$('notes').textContent")
+        self.ok('a narrow pond fades', 'faint on the finished map' in pen('pond', 50))
+        self.shot('said-water')
+        self.ok('its panel says where water lies', 'under the floor' in js("$('panel').textContent"))
+        b.key('z', CTRL)
+        self.ok('a wide one is not talked about', pen('pond', 150) == '')
+        b.key('z', CTRL)
+        self.ok('nor one with an edge', pen('pond-edged', 50) == '')
+        b.key('z', CTRL)
+        self.ok('a wood smaller than a tree', 'A tree needs 38 x 43 px' in pen('wood-tree', 30))
+        b.key('z', CTRL)
+        self.ok('a wood for a few', pen('wood-tree', 90) == '')
+        b.key('z', CTRL)
+        n = self.count()
+        js("keepLast({kind: 'road'})")
+        b.key('f')
+        self.slow(self.at('[400, 1600]'), self.at('[700, 1650]'))
+        self.ok('a road drawn as a line: draw round it', self.count() == n and 'draw all the way round it' in js("$('notes').textContent"))
+        self.shot('said-road')
+        b.key('Escape')
+        # what stands lies over the rest, whatever its place in the file
+        self.ok('as compose lays them', js("""(() => { const g = [...tab.stage.decor.items.children].at(-1), us = [...g.children]; return us.length === itemsOf(tab.state).filter(stands).length && us.every(e => e.localName === 'use'); })()"""))
+        i = js("itemsOf(tab.state).filter(stands).map(i => i.id)[0]")
+        js(f"select(tab, ['item:{i}'])")
+        self.quiet_frame()
+        self.ok('a tree has no buttons for an order that does not count', js("!$('panel').querySelector('[aria-label=\"Order\"]') && $('panel').textContent.includes('stands lower on the map is in front')"))
+        self.undo_all(start)
+
+    def back_in_place(self):
+        """What was removed and saved goes back to its place in the order."""
+        b, js = self.b, self.js
+        self.in_shapes()
+        was = js('itemsOf(tab.state).map(i => i.id)')
+        # three in a row of one area, so that what stood before the third is gone as well
+        k = js("itemsOf(tab.state).findIndex((i, n, all) => n > 3 && [-1, 1, 2, 3].every(d => all[n + d]?.area === i.area))")
+        ids = was[k:k + 3]
+        js(f"select(tab, {json.dumps(['item:' + i for i in ids])})")
+        b.key('Delete')
+        b.key('s', CTRL)
+        self.wait('!tab.saving && !tab.dirty', 'removed and saved')
+        self.open('230', '230/0')
+        b.call('Page.reload')
+        self.wait("typeof tab !== 'undefined' && !!tab?.state", 'the page', 20)
+        self.in_shapes()
+        gone = js("tab.state.decor.removed.map(i => [i.id, i.after])")
+        self.ok(f'the state has the old places: {gone}', dict(gone).get(ids[0]) == was[k - 1] and dict(gone).get(ids[2]) == ids[1])
+        for i in (ids[2], ids[0], ids[1]):
+            js(f"itemBack(tab, '{i}')")
+        self.ok('each is where it was', js('itemsOf(tab.state).map(i => i.id)') == was and js("itemsOf(tab.state).every(i => !('after' in i))"))
+        b.key('s', CTRL)
+        self.wait('!tab.saving && !tab.dirty', 'saved')
+        self.ok('in the file too', js('itemsOf(tab.state).map(i => i.id)') == was)
+
+    def order_alone(self):
+        """A draft in which only the order is another is a change, also when the file changed since."""
+        b, js = self.b, self.js
+        self.in_shapes()
+        i = js("itemsOf(tab.state).find(i => !stands(i) && neighbour(tab, i.id, 2)?.area === i.area).id")
+        js(f"select(tab, ['item:{i}'])")
+        b.key('PageUp', SHIFT)
+        want = js('itemsOf(tab.state).map(i => i.id)')
+        self.ok('to the front', js('tab.dirty') and want != js('tab.base.state.decor.items.map(i => i.id)'))
+        self.wait('!tab.touched && !tab.keeping', 'the draft is kept')
+        self.ok('the page tells it from the files', not js('alike(tab.state, tab.base.state)'))
+        b.call('Page.navigate', url='about:blank')
+        path = os.path.join(self.repo, 'zones/104/0/decor.svg')
+        text = self.decor()
+        with open(path, 'w', encoding='utf-8') as fh:
+            fh.write(text.replace('</svg>', '<!-- somebody was here --></svg>'))
+        b.call('Page.navigate', url=self.server.url)
+        self.wait("!!document.querySelector('dialog[open]')", 'the question about the changed file', 20)
+        self.shot('order-asked')
+        self.button('Put my changes on the new files')
+        self.wait("$('notes').textContent.includes('are on the new files') && !document.querySelector('dialog[open]')", 'they are on it', 20)
+        self.ok('the order is still another', js('tab.dirty') and js('itemsOf(tab.state).map(i => i.id)') == want)
+        b.key('s', CTRL)
+        self.wait('!tab.saving && !tab.dirty', 'saved')
+        self.ok('and saved', js('itemsOf(tab.state).map(i => i.id)') == want)
+
+    def compose_while_drawing(self):
+        """A compose that ends leaves what one is doing alone."""
+        b, js = self.b, self.js
+        self.in_shapes()
+        js("keepLast({kind: 'pond-edged'})")
+        b.key('s', CTRL | SHIFT)
+        self.wait('!!tab.job', 'compose begins')
+        b.key('p')
+        for q in ('[400, 1600]', '[500, 1600]', '[500, 1700]'):
+            b.click(self.at(q))
+        self.wait('!tab.job', 'compose ends', 90)
+        self.wait("$('notes').textContent.includes('is composed')", 'the note')
+        self.shot('composed-while-drawing')
+        self.ok('the pen and its nodes stay, and there is a note', js('tool') == 'pen' and js('tab.pen.length') == 3 and not js('tab.compare'))
+        self.button('Compare before and after')
+        self.wait('tab.compare', 'the comparison')
+        self.ok('asked for, it opens, and the shape is there', js('tab.pen') is None and js('oneItem(tab)?.attrs.class') == 'rm-f-pond rm-s-water_edge')
+        self.shot('back-to-shapes')
+        self.button('Back to the shapes')
+        self.ok('back', not js('tab.compare') and js('shaping(tab)'))
+        b.key('z', CTRL)
 
     def git(self):
         return subprocess.run(['git', '-C', self.repo, 'status', '--porcelain', '--', 'zones'], stdout=subprocess.PIPE, encoding='utf-8').stdout.replace(' M ', '').replace('?? ', '').split('\n')[:-1]
