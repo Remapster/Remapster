@@ -1,12 +1,13 @@
 # The map editor
 
-Move, restyle, add and remove the labels of a finished map by hand, in your browser. Everything runs on your own computer. Nothing reaches the others until you send it with git.
+Move, restyle, add and remove the labels of a finished map by hand, in your browser, and write remarks on it for the agents that draw the maps. Everything runs on your own computer. Nothing reaches the others until you send it with git.
 
 You need a GitHub account that can see this repository, and about 2 GB of free disk space. You do not need the game or Claude.
 
 - [Set up on Windows](#set-up-on-windows), once
 - [Set up on Linux](#set-up-on-linux), once
 - [Work on maps](#work-on-maps), every time
+- [Remarks](#remarks), for what you cannot change by hand
 - [When something goes wrong](#when-something-goes-wrong)
 
 ## Set up on Windows
@@ -97,9 +98,7 @@ git pull
 
 It says `Already up to date` or lists what came in.
 
-**2. Edit.** Choose a map, move things, and look at the keys under Help. The editor keeps your changes as a draft every few seconds, so a crash costs nothing. A draft is only on your computer.
-
-**Remarks** are notes to those who draw the map: a wall that is in the wrong place, a tree that should go. Press `R`, click on the map and write what should be done. The first time, the editor asks for your name. Below the text you choose whom it is for, and the four buttons draw a circle, an arrow, a rectangle or a freehand line. Remarks are never part of the picture, so **Save** is enough for them. `H` hides them.
+**2. Edit.** Choose a map, move things, and look at the keys behind the button `?`. The editor keeps your changes as a draft every few seconds, so a crash costs nothing. A draft is only on your computer.
 
 **Shapes** are the trees, towers, ponds, woods and all else that lies on the land. **Shapes** at the top, or `M`, goes there and back. Click one to move, turn, mirror or size it. A double click shows the nodes of a pond, a river or a wood. The tools at the left add a stencil or a new shape. What you remove is in the list **Removed** and can be brought back. Walls and floors cannot be changed here: write a remark. While you edit, shapes look plainer than on the finished map, and Save and compose shows them as they will be.
 
@@ -111,11 +110,11 @@ If other things on the map look a little different afterwards, such as the colou
 
 ```
 git switch -c labels-jeuno
-git add zones
+git add zones ':!*.feedback.json'
 git status
 ```
 
-`git status` lists in green what will be sent. For each map that is `map.svg`, `renders/map.webp` and what you changed, such as `labels.json`, `decor.svg` for shapes, `alternate.patch` for the shapes of an [S] map, or a file that ends in `.feedback.json` for remarks. A map with nothing but remarks has only that last one. All of it lies in `zones/`. A map you did not touch? See below, before you go on.
+`git status` lists in green what will be sent. For each map that is `map.svg`, `renders/map.webp` and what you changed, such as `labels.json`, `decor.svg` for shapes, or `alternate.patch` for the shapes of an [S] map. All of it lies in `zones/`. Files that end in `.feedback.json` stay in red: they are your [remarks](#remarks), and go into a pull request of their own. A map you did not touch? See below, before you go on.
 
 ```
 git commit -m "Labels of Port Jeuno and Lower Jeuno moved by hand"
@@ -133,7 +132,28 @@ The last line prints the address of the pull request. Open it and look at your m
 git switch labels-jeuno
 ```
 
-Edit, save and compose, then `git add zones`, `git commit -m "More labels"` and `git push`.
+Edit, save and compose, then `git add zones ':!*.feedback.json'`, `git commit -m "More labels"` and `git push`.
+
+## Remarks
+
+Walls and floors cannot be changed in the editor. A remark tells the agent that draws the map what is wrong there. It is never part of the picture.
+
+**1. Write it.** Press `R` and click where it belongs. Type what should be different, and choose whom it is for. "Walls and floors" is the usual one for what you cannot move yourself. The first time, the editor asks who you are.
+
+**2. Show it.** With the remark chosen, draw on the map: `C` a circle, `A` an arrow, `B` a rectangle, `F` a line by hand. `H` hides all remarks and shows them again. The remarks that others wrote are in the same list.
+
+**3. Save.** Remarks need no composing.
+
+**4. Send them in a pull request of their own, without the label.** When it is merged, GitHub opens a ticket for each map with a new remark, and an agent takes it from there. With the label `mapgen-pr`, or together with new labels of the same map, a remark can be passed over. Send your labels first, as above, then:
+
+```
+git switch master
+git switch -c remarks-jeuno
+git add '*.feedback.json'
+git commit -m "Remarks on Port Jeuno"
+git push -u origin remarks-jeuno
+gh pr create --fill
+```
 
 ## When something goes wrong
 

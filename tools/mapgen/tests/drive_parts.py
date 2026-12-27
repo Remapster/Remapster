@@ -1,4 +1,4 @@
-"""python -m tools.mapgen.tests.drive_parts CHECKOUT [--shots DIR] [--reset]: drives the remarks and the shapes of the page of `mg edit`.
+"""python -m tools.mapgen.tests.drive_parts CHECKOUT [--part N] [--shots DIR] [--reset]: drives the remarks and the shapes of the page of `mg edit`.
 
 Like drive_edit, whose browser and rules it has: a throwaway checkout, with the maps 230/0, 245/0, 82/0, 103/0, 104/0, 111/0 and 123/0. It places remarks, writes and
 draws, saves them and looks at the files; then it moves, turns, reshapes, adds and removes stencils and shapes, saves, composes, and looks
@@ -17,30 +17,8 @@ from .drive_edit import ALT, CTRL, SHIFT, Drive, until
 
 
 class Parts(Drive):
-    def run(self):
-        b, js = self.b, self.js
-        b.call('Page.navigate', url=self.server.url)
-        self.wait("typeof START !== 'undefined' && START.maps.length > 0 && !!document.querySelector('#empty input')", 'the start page')
-        b.type('230')
-        b.key('Enter')
-        self.wait("tab?.map === '230/0' && !!tab.state", '230/0 opens', 30)
-        self.quiet()
-        self.pictures()
-        self.remarks()
-        self.remarks_there()
-        self.older_draft()
-        self.bad_file()
-        self.over_a_save()
-        self.left()
-        self.ok('no error in the page' + ''.join('\n' + e for e in b.errors), not b.errors)
-        self.older_shapes()
-        self.shapes()
-        self.nodes()
-        self.new_shapes()
-        self.compose()
-        self.alternate()
-        self.left_shape()
-        self.ok('no error in the page' + ''.join('\n' + e for e in b.errors), not b.errors)
+    PARTS = (('remarks', 'remarks_there', 'older_draft', 'bad_file', 'over_a_save', 'left'),
+             ('older_shapes', 'shapes', 'nodes', 'new_shapes', 'compose', 'alternate', 'left_shape'))
 
     def pictures(self):
         self.wait('[...document.querySelectorAll("#stage > img")].every(i => i.complete && i.naturalWidth)', 'the pictures', 30)
@@ -235,23 +213,29 @@ class Parts(Drive):
         self.wait("typeof tabs !== 'undefined' && tabs.length === 2 && tab?.map === '245/0' && !!tab.state", 'the page again', 20)
         self.ok('the draft has it', js('tab.dirty') and js("remark(tab, 'cartographer:_1').drawings.length") == 4)
 
+    def older(self, key, bare):
+        """A draft of the page as it was before the remarks and the shapes. `bare`: one that does not name them at all."""
+        js = self.js
+        doc = js(f"call('GET', '/api/map/{key}')")
+        state = json.loads(json.dumps(doc['base']['state']))
+        e = state['labels'][0]
+        e['label']['text'] = 'An older draft'
+        e.pop('_from', None)
+        if bare:
+            del state['remarks'], state['decor']
+        os.makedirs(os.path.join(self.repo, 'build/edit/drafts'), exist_ok=True)
+        with open(os.path.join(self.repo, 'build/edit/drafts', key.replace('/', '-') + '.json'), 'w', encoding='utf-8') as fh:
+            json.dump({'map': key, 'at': '2026-12-27T12:00:00', 'state': state, 'base': doc['base']}, fh)
+        self.open(key.split('/')[0], key)
+        self.ok(f'a draft from before opens on {key}', js("tab.dirty && !document.querySelector('dialog[open]') && tab.state.labels[0].label.text") == 'An older draft')
+        self.only_labels()
+
+    def only_labels(self):
+        self.ok('and its labels are the only change', self.js("same({...tab.state, labels: 0}, {...tab.base.state, labels: 0})"))
+
     def older_draft(self):
-        """A draft of the page as it was before the remarks and the shapes, and one that does not name them at all."""
-        b, js = self.b, self.js
-        for key, bare in (('111/0', False), ('103/0', True)):
-            doc = js(f"call('GET', '/api/map/{key}')")
-            state = json.loads(json.dumps(doc['base']['state']))
-            e = state['labels'][0]
-            e['label']['text'] = 'An older draft'
-            e.pop('_from', None)
-            if bare:
-                del state['remarks'], state['decor']
-            with open(os.path.join(self.repo, 'build/edit/drafts', key.replace('/', '-') + '.json'), 'w', encoding='utf-8') as fh:
-                json.dump({'map': key, 'at': '2026-12-27T12:00:00', 'state': state, 'base': doc['base']}, fh)
-            self.open(key.split('/')[0], key)
-            self.ok(f'a draft from before opens on {key}', js("tab.dirty && !document.querySelector('dialog[open]') && tab.state.labels[0].label.text") == 'An older draft'
-                    and js('same(tab.state.decor, tab.base.state.decor) && same(tab.state.remarks, tab.base.state.remarks)'))
-            self.ok('and its labels are still the only change', js("same({...tab.state, labels: 0}, {...tab.base.state, labels: 0})"))
+        self.older('111/0', False)
+        self.older('103/0', True)
 
     def bad_file(self):
         """A file of remarks that nobody can read: the map opens without them, and the file is left alone."""
@@ -283,26 +267,32 @@ class Parts(Drive):
         b.key('r')
         b.click(self.at('[1200, 1700]'))
         self.wait("document.activeElement.classList.contains('remark')", 'a new remark')
+        b.key('s', CTRL)
         self.keys('Widen it')
+        self.ok('Ctrl+S before the first letter says that a text is missing, and the field stays', js("$('notes').textContent.includes('has no text yet')") and js('oneRemark(tab)?.text') == 'Widen it')
         js("window.real = fetch; window.fetch = async (u, o) => { const r = await real(u, o); if (/api.save/.test(u)) await wait(1200); return r; }")
-        js("save(tab); 0")
+        for _ in ' it':
+            b.key('ArrowLeft')
+        b.key('s', CTRL)
         self.wait('!!tab.saving', 'saving')
-        js("(e => { e.focus(); e.setSelectionRange(5, 5); })($('panel').querySelector('textarea.remark'))")
         n = 0
         while js('!!tab.saving'):
             b.key('abc'[n % 3])
             n += 1
             time.sleep(.08)
         self.quiet_frame()
+        self.keys('xy')
+        b.key('Backspace')
+        b.key('Backspace')
         self.keys('hr')
         want = 'Widen' + ''.join('abc'[i % 3] for i in range(n)) + 'hr it'
-        self.ok(f'the field keeps the focus and the cursor while a save gives the remark its id: {js("oneRemark(tab)?.text")}', n > 3 and js('oneRemark(tab).text') == want and js('oneRemark(tab).id') == 'widen-it' and js('pins') and js('tool') == 'select')
+        self.ok(f'the field keeps the focus and the cursor after Ctrl+S, while the save gives the remark its id: {js("oneRemark(tab)?.text")}', n > 3 and js('oneRemark(tab).text') == want and js('oneRemark(tab).id') == 'widen-it' and js('pins') and js('tool') == 'select')
         js('window.fetch = real')
         b.key('s', CTRL)
         self.wait('!tab.saving && !tab.dirty', 'saved')
         got = next(r for r in self.file('230/0', 'decorator.feedback.json')['remarks'] if r['id'] == 'widen-it')
         self.ok('and its place is in the file', got['text'] == want and got['units'] == 'px' and got['applies_to'] == {'box': [1184, 1684, 1216, 1716], 'cell': 'I-13'})
-        js("showRemark(tab, 'decorator:widen-it')")
+        b.key('Escape')                                   # out of the field, which a save leaves as it is
         b.key('0')
         self.draw('Circle', '[100, 100]', '[2000, 2000]')
         self.ok('a circle is no wider than a save takes', js('oneRemark(tab).drawings[0].r') == 2048)
@@ -332,9 +322,7 @@ class Parts(Drive):
             self.wait('!!tab.saving', 'saving')
             until(lambda: any(r['text'] == words for r in self.file('230/0', 'decorator.feedback.json')['remarks']), 'the file has it')
             if more:
-                b.key('Enter')
-                js('document.activeElement.setSelectionRange(99, 99)')
-                self.keys(' and more')
+                self.keys(' and more')                    # the field is still open
             b.call('Page.navigate', url='about:blank')
             time.sleep(.3)
             b.call('Page.navigate', url=self.server.url)
@@ -350,12 +338,11 @@ class Parts(Drive):
     # ---- shapes
 
     def older_shapes(self):
-        b, js = self.b, self.js
-        self.open('103', '103/0')
-        b.key('m')
+        self.older('103/0', True)
+        self.b.key('m')
         self.ready()
-        b.key('m')
-        self.ok('a draft without shapes has those of the files', js("same({...tab.state, labels: 0}, {...tab.base.state, labels: 0})"))
+        self.b.key('m')
+        self.only_labels()
 
     def ready(self):
         self.wait('!!tab.stage?.decor?.ready && !asked', 'the shapes are drawn', 30)

@@ -129,6 +129,15 @@ class Guard(Served):
 
 
 class Calls(Served):
+    def test_a_connection_that_the_page_dropped_is_no_traceback_and_another_fault_is(self):
+        for fault, told in ((ConnectionResetError(), False), (ConnectionAbortedError(), False), (ValueError('x'), True)):
+            with contextlib.redirect_stderr(io.StringIO()) as err:
+                try:
+                    raise fault
+                except Exception:
+                    self.server.handle_error(None, ('127.0.0.1', 1))
+            self.assertEqual('Traceback' in err.getvalue(), told)
+
     def test_the_start_has_the_maps_and_the_tabs(self):
         self.assertEqual(self.call('PUT', '/api/open', {'open': [MAP, '999/9', MAP]}), (200, {}))
         got = self.call('GET', '/api/start')[1]

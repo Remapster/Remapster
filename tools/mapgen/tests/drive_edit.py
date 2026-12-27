@@ -1,11 +1,14 @@
-"""python -m tools.mapgen.tests.drive_edit CHECKOUT [--shots DIR] [--reset]: drives the page of `mg edit` in headless Chromium.
+"""python -m tools.mapgen.tests.drive_edit CHECKOUT [--part N] [--shots DIR] [--reset]: drives the page of `mg edit` in headless Chromium.
 
 It opens maps of a throwaway checkout and does with the mouse and the keys what a person does: choose, zoom, drag, type, add, bend a line, remove,
 undo, switch tabs, reload, save, compose. After each step it looks at the page's state, at what is drawn and at the files, and takes
 screenshots. It needs `chromium` (or $CHROMIUM) and nothing beside Python: a small client of the DevTools protocol is below.
 
-It changes zones/ of CHECKOUT, so give it one that nobody works in, with the maps 230/0, 104/0, 82/0 and 245/0. With changes in zones/ it
+It changes zones/ of CHECKOUT, so give it one that nobody works in, with the maps 230/0, 104/0, 82/0, 151/1 and 245/0. With changes in zones/ it
 refuses, unless `--reset` lets it put zones/ back to git and clear the drafts. It never touches the checkout that it is run from.
+
+The steps are in three parts that do not need each other: each begins with zones/ as in git and no drafts. `--part 2` runs one, so that
+they can run side by side, each in a checkout of its own; without it they run one after the other, and zones/ is put back in between.
 """
 import argparse
 import base64
@@ -185,8 +188,8 @@ class Server:
 class Drive:
     """What a person does in the editor, and what is looked at after it."""
 
-    def __init__(self, repo, server, shots):
-        self.repo, self.server, self.shots, self.n, self.b = repo, server, shots, 0, Browser()
+    def __init__(self, repo, server, shots, part=1):
+        self.repo, self.server, self.shots, self.part, self.n, self.b = repo, server, shots, part, 0, Browser()
         self.js = self.b.js
 
     def ok(self, what, test):
@@ -202,7 +205,7 @@ class Drive:
     def shot(self, name):
         self.n += 1
         time.sleep(.3)
-        self.b.shot(os.path.join(self.shots, f'{self.n:02d}-{name}.png'))
+        self.b.shot(os.path.join(self.shots, f'{self.part}-{self.n:02d}-{name}.png'))
 
     def wait(self, code, what, seconds=10):
         try:
@@ -250,7 +253,11 @@ class Drive:
     def saved(self, key, i):
         return next((e for e in self.file(key, 'labels.json')['labels'] if e['id'] == i), None)
 
-    # ---- the steps
+    # ---- the steps, in parts that do not need each other
+
+    PARTS = (('move', 'edit', 'look', 'alignment', 'leader', 'add', 'remove', 'tabs', 'save', 'compose', 'behind', 'typed', 'typing_on', 'answers'),
+             ('title', 'slowly', 'line', 'exits', 'back', 'under', 'numbers', 'many', 'snapping', 'several', 'arrow', 'fields', 'nameless'),
+             ('leaving', 'closed', 'older', 'stopped', 'asked', 'broken', 'sizes'))
 
     def run(self):
         b, js = self.b, self.js
@@ -264,40 +271,15 @@ class Drive:
         self.ok('the map opens from the start page', js('tab.state.labels.length') >= 21)
         self.wait('[...document.querySelectorAll("#stage > img")].every(i => i.complete && i.naturalWidth)', 'the pictures', 30)
         self.shot('map')
-
-        i = 'place.victory-square'
-        self.move(i)
-        self.edit(i)
-        self.look(i)
-        self.alignment()
-        self.leader()
-        self.add()
-        self.remove()
-        self.tabs()
-        self.save()
-        self.compose()
-        self.behind()
-        self.typed()
-        self.answers()
-        self.title()
-        self.slowly()
-        self.snapping()
-        self.several()
-        self.arrow()
-        self.fields()
-        self.leaving()
-        self.closed()
-        self.older()
-        self.stopped()
-        self.asked()
-        self.broken()
-        self.sizes()
+        for step in self.PARTS[self.part - 1]:
+            getattr(self, step)()
         # the question of `behind` begins with a 409, and the server was away for a while
         b.errors = [e for e in b.errors if not (' 409 ' in e and ('/api/save/' in e or '/api/draft/' in e) or 'ERR_CONNECTION_REFUSED' in e)]
         self.ok('no error in the page' + ''.join('\n' + e for e in b.errors), not b.errors)
 
-    def move(self, i):
+    def move(self):
         b, js = self.b, self.js
+        i = 'place.victory-square'
         was, p = self.label(i), self.middle(i)
         b.click(p)
         self.ok('a click selects', js('tab.sel') == [f'label:{i}'])
@@ -340,8 +322,9 @@ class Drive:
         b.key('0')
         self.ok('0: the whole map', abs(js('tab.view.z') - z) < 1e-6)
 
-    def edit(self, i):
+    def edit(self):
         b, js = self.b, self.js
+        i = 'place.victory-square'
         b.click(self.middle(i), clicks=2)
         self.wait("!$('typing').hidden", 'a double click opens the text')
         self.shot('typing')
@@ -352,8 +335,9 @@ class Drive:
         self.ok('the text is changed', self.label(i)['label']['text'] == 'Victory\nSquare of San d’Oria' and js("$('typing').hidden"))
         self.ok('typing is one step', js('tab.undo.length') == 3)
 
-    def look(self, i):
+    def look(self):
         b, js = self.b, self.js
+        i = 'place.victory-square'
         b.click(self.middle(i))
         for _ in range(4):
             b.wheel(self.middle(i), -240)
@@ -574,8 +558,15 @@ class Drive:
         self.wait("tab.compare && document.querySelectorAll('#stage > img').length > 5 && [...document.querySelectorAll('#stage > img')].every(i => i.complete)", 'the two pictures', 20)
         time.sleep(.5)
         self.shot('compare')
-        b.key('Escape')
+        was = js('tab.state.labels')
+        b.key('z', CTRL)
         self.quiet()
+        self.ok('undo during the comparison goes back to the labels, so that it is seen', not js('tab.compare') and js("$('divider').hidden") and js('tab.state.labels') != was)
+        b.key('Escape')
+        self.button('Compare before and after')
+        b.key('y', CTRL)
+        self.quiet()
+        self.ok('and redo', not js('tab.compare') and js('tab.state.labels') == was)
         self.wait('[...document.querySelectorAll("#stage > img")].every(i => i.complete && i.naturalWidth)', 'the pictures', 30)
         self.shot('after')
 
@@ -666,6 +657,113 @@ class Drive:
         e = self.label(i)
         b.key('ArrowRight')
         self.ok('after a slider the arrow keys move the label', self.label(i)['look'] == e['look'] and self.label(i)['label']['offset'] != e['label']['offset'])
+
+    def nameless(self):
+        """235/0 has an exit's arrow without a name: it is there, and a save of another label leaves it as it was."""
+        i, other = 'exit.residential:zmrc', 'place.firewater-circle'
+        self.open('235', '235/0')
+        was = self.saved('235/0', i)
+        self.ok('an arrow without a name is drawn', self.js(f'!!tab.shown.label[{json.dumps(i)}]?.d'))
+        self.shot('nameless')
+        self.b.click(self.middle(other))
+        self.b.key('ArrowRight')
+        self.b.key('s', CTRL)
+        self.wait('!tab.dirty && !tab.saving', 'it is saved')
+        self.ok('the arrow without a name is in the file as it was', self.saved('235/0', i) == was)
+        self.ok('and the label has moved', self.saved('235/0', other).get('by_hand') is True)
+
+    def typing_on(self):
+        """Ctrl+S in the middle of typing, on the map and in the panel, also with a save that takes a second: the field, the cursor and
+        what is typed meanwhile stay, and that is a new change."""
+        b, js = self.b, self.js
+        i = 'place.manor'
+        there = lambda: js("(f => [f.id || f.getAttribute('aria-label'), f.value, f.selectionStart, f.selectionEnd])(document.activeElement)")
+        text = lambda key: js('tab.state.title.title') if key == 'title:' else self.label(key[6:])['label']['text']
+        filed = lambda key: self.file('230/0', 'title.json')['by_hand'].get('title') if key == 'title:' else self.saved('230/0', key[6:])['label']['text']
+
+        def slowly(words):
+            for c in words:
+                b.key('Backspace') if c == '<' else b.type(c)
+                time.sleep(.09)
+        js('window.slow = fetch; window.late = 0; window.fetch = async (u, o) => { if (/api.save/.test(u)) await wait(late); return slow(u, o); }')
+        for late in (0, 1000):
+            js(f'late = {late}')
+            for where, key in (('typing', f'label:{i}'), ('Text', f'label:{i}'), ('Name', 'title:')):
+                b.key('Escape')
+                b.key('Escape')
+                self.quiet()
+                n = js('tab.state.labels.length')
+                b.click(self.middle(i) if where != 'Name' else self.at('centre(KINDS.title.geom(tab))'), clicks=2 if where != 'Text' else 1)
+                if where == 'Text':
+                    self.field('Text')
+                b.key('a', CTRL)
+                b.type(f'Old {late} m')
+                b.key('ArrowLeft')
+                was = there()
+                b.key('s', CTRL)
+                self.ok(f'{where}: the field and the cursor stay after Ctrl+S', there() == was and was[0] == where)
+                slowly('water <<< big < ')                # longer than the save takes
+                self.wait('!tab.saving', 'saved')
+                self.ok(f'{where}: and when the save ends: {there()[1]!r}', there() == [where, f'Old {late} wat big m', len(f'Old {late} wat big '), len(f'Old {late} wat big ')])
+                self.ok('the file has what was there at Ctrl+S', filed(key) == f'Old {late} m')
+                self.ok('what was typed since is a new change', js('tab.dirty') and text(key) == f'Old {late} wat big m')
+                b.key('Backspace')
+                b.key('s', CTRL)
+                self.wait('!tab.saving', 'saved again')
+                self.ok('no label is gone, and all is saved', js('tab.state.labels.length') == n and filed(key) == f'Old {late} wat bigm' and not js('tab.dirty') and there()[0] == where)
+                b.key('Escape')
+                self.quiet()
+                self.ok('leaving the field is no change', not js('tab.dirty') and js('document.activeElement.id') == 'view')
+                b.key('z', CTRL)
+                self.ok('undo takes back what came after the first save', text(key) == f'Old {late} m')
+                b.key('y', CTRL)
+            b.click(self.middle(i))
+            self.quiet()                                  # the banner's panel has such a field too
+            self.field('Size in %')
+            b.key('a', CTRL)
+            b.type('12')
+            b.key('s', CTRL)
+            b.type('x')
+            b.key('Backspace')
+            b.type('0')
+            self.wait('!tab.saving', 'saved')
+            self.ok('a number goes on too', there()[:2] == ['Size in %', '120'] and self.label(i))
+            b.key('Escape')
+            self.ok('and counts', self.label(i)['look']['size'] == 1.2)
+            self.saving()
+            n = js('tab.state.labels.length')
+            b.key('t')
+            b.click(self.at('[1500, 1850]'))
+            self.wait("!$('typing').hidden", 'a new label')
+            b.key('s', CTRL)
+            slowly('Wells<')
+            self.wait('!tab.saving', 'saved')
+            self.ok('a new label that has no text yet at Ctrl+S', there()[:2] == ['typing', 'Well'] and js('tab.state.labels.length') == n + 1)
+            b.key('s', CTRL)
+            slowly('s')
+            self.wait('!tab.saving', 'saved')
+            new = js('tab.sel[0].slice(6)')
+            self.ok(f'it is saved, and typing goes on: {new}', filed(f'label:{new}') == 'Well' and there()[1] == 'Wells')
+            b.key('Escape')
+            self.quiet()
+            b.key('Delete')
+            self.ok('and it can be removed', js('tab.state.labels.length') == n)
+            self.saving()
+        js('window.fetch = slow')
+        b.click(self.middle(i))
+        self.field('Text')
+        b.type('x')
+        b.key('s', CTRL | SHIFT)
+        self.wait('!!tab.job', 'compose begins')
+        while js('!!tab.job'):
+            slowly('y<')
+        slowly('yy<')
+        self.wait("$('notes').textContent.includes('is composed') || tab.before", 'composed')
+        self.ok('a compose that ends leaves the field too', there()[0] == 'Text' and not js('tab.compare') and self.label(i))
+        b.key('Escape')
+        self.wait("$('notes').textContent.includes('is composed')", 'the note, once the field is left')
+        js("commit(tab, {...tab.state, title: {}})")
+        self.saving()
 
     def answers(self):
         """Nothing is lost while an answer is on its way, or when the files change during a compose, or another window writes."""
@@ -773,10 +871,15 @@ class Drive:
             b.click(self.middle(key[6:]), mods=SHIFT)
         self.ok('Shift+click takes one out', sorted(js('tab.sel')) == sorted(f'label:{i}' for i in three))
         self.shot('several')
+        before = {i: self.label(i) for i in three}
         self.button('Left edges in one line')
         self.quiet()
         x = [self.box(i)[0] for i in three]
         self.ok('left edges in one line', max(x) - min(x) < .1)
+        self.ok('the one that did not move is as it was', sum(self.label(i) == before[i] for i in three) == 1)
+        self.button('Left edges in one line')
+        self.quiet()
+        self.ok('once more changes nothing', js('tab.undo.length') == n + 1)
         self.button('The same space between them, from top to bottom')
         self.quiet()
         rows = sorted((self.box(i) for i in three), key=lambda v: v[1] + v[3])
@@ -838,6 +941,10 @@ class Drive:
                 self.ok(f'the compass stops at a crossing of the grid: {here}', here != at and all((v - 64) % 128 == 0 for v in here))
                 b.key('z', CTRL)
                 self.quiet()
+                n = js('tab.undo.length')
+                b.drag(p, [p[0] - 8, p[1] - 5])
+                self.quiet()
+                self.ok('a compass that snaps back to where it was is no change', js('tab.undo.length') == n and js('tab.state.compass') == {})
             b.drag(p, [p[0] - 30, p[1] - 14 if k == 'compass' else p[1] + 20], mods=CTRL)
             self.quiet()
             self.ok(f'the {k} moves freely with Ctrl', abs((at[0] - js(f'tab.state.{k}.at[0]')) * js('tab.view.z') - 30) < 2)
@@ -958,9 +1065,156 @@ class Drive:
         self.wait("tab.map !== '245/0'", 'the tab is closed')
         self.open('230', '230/0')
 
+    def line(self):
+        """The banner: a double click and Enter begin with its name; its automatic line goes and comes back with a click; a name that is too long."""
+        b, js = self.b, self.js
+        js("openMap('151/1')")
+        self.wait("tab.map === '151/1' && !!tab.state", '151/1 opens', 60)
+        self.quiet()
+        there = lambda: js("/Map #1/.test(drawn.get(tab.state.title).svg)")
+        self.ok('the banner has its automatic line', there())
+        p = self.at('centre(KINDS.title.geom(tab))')
+        name = lambda: js("document.activeElement.getAttribute('aria-label')") == 'Name'
+        b.click(p, clicks=2)
+        self.ok('a double click on the banner goes to its name', name())
+        b.key('Escape')
+        b.key('Enter')
+        self.ok('and Enter', name())
+        b.key('Escape')
+        b.mouse('Moved', [p[0] + 1, p[1]])
+        self.ok('which the hint says', js("$('hint').textContent.includes('Double click')"))
+        b.mouse('Moved', self.at('centre(KINDS.compass.geom(tab))'))
+        self.ok('and not of the compass', not js("$('hint').textContent.includes('Double click')"))
+        self.button('No line')
+        self.quiet()
+        self.ok('the line is off', js('tab.state.title') == {'line': ''} and not there())
+        self.shot('no-line')
+        self.saving()
+        self.ok('also in the file', self.file('151/1', 'title.json')['by_hand'] == {'line': ''})
+        self.button('Line below: automatic')
+        self.quiet()
+        self.ok('and automatic again', js('tab.state.title') == {} and there())
+        self.saving()
+        self.field('Name')
+        b.type('The longest name that anybody ever gave to a castle of the Yagudo, with all its towers and all its stairs')
+        self.wait("[...document.querySelectorAll('#panel p')].some(p => !p.hidden && p.textContent.includes('wider than the map'))", 'a banner that is wider than the map says so')
+        self.shot('long-name')
+        b.key('a', CTRL)
+        b.key('Backspace')
+        b.key('Escape')
+        self.quiet()
+        self.ok('a short one does not', js("![...document.querySelectorAll('#panel p')].some(p => !p.hidden && p.textContent.includes('wider than the map'))") and not js('tab.dirty'))
+        js("openMap('230/0')")
+        self.quiet()
+
+    def exits(self):
+        """An arrow of an exit goes and comes on its own; the name stays."""
+        b, js = self.b, self.js
+        b.key('Escape')
+        n, box = js('tab.undo.length'), lambda i: self.box(i)
+        near = lambda p, q: max(abs(v - w) for v, w in zip(p, q)) < 1
+        i = 'exit.zone_line:z6e2'
+        b.click(self.middle(i))
+        e, was = self.label(i), box(i)
+        self.button('Remove the arrow')
+        self.quiet()
+        self.ok('the arrow is gone, the name stays', self.label(i) == {k: v for k, v in e.items() if k != 'arrow'} and near(box(i), was) and not js(f"drawn.get(entry(tab, '{i}')).arrow"))
+        self.button('Add an arrow')
+        self.quiet()
+        now = self.label(i)['arrow']
+        self.ok(f'an arrow again, much as it was: {now}', near(box(i), was) and all(abs(now[k] - e['arrow'][k]) < 6 for k in now))
+        self.undone(n)
+        js(f"""commit(tab, change(tab.state, '{i}', e => ({{...without(e, 'arrow'), anchor: {{map: [500, 1500]}}, label: {{text: 'West', offset: [0, 0]}}}})), ['label:{i}'])""")
+        self.quiet()
+        was = box(i)
+        self.button('Add an arrow')
+        self.quiet()
+        ends, now = js(f"drawn.get(entry(tab, '{i}')).arrow_ends"), box(i)
+        self.ok(f'a name that lies on its exit stays, with the arrow towards it: {ends}, {now}', near(now, was) and ends[0][1] < ends[1][1] < now[1] and now[0] < ends[1][0] < now[2])
+        self.shot('exit-arrow')
+        self.undone(n)
+
+    def back(self):
+        """What is removed and brought back is exactly as it was."""
+        b, js = self.b, self.js
+        self.ok('nothing is changed', not js('tab.dirty'))
+        ids = ['place.lion-square', 'exit.zone_line:z6e2', 'place.squire-alley']
+        order = js('tab.state.labels.map(e => e.id)')
+        for saved in (False, True):
+            for i in ids:
+                b.click(self.middle(i))
+                b.key('Delete')
+            if saved:
+                self.saving()
+            for _ in ids:
+                b.key('Escape')
+                self.button('Put it on the map again')
+            self.quiet()
+            self.ok('back where they stood in the list' + ', after a save too' * saved, js('tab.state.labels.map(e => e.id)') == order)
+            if not saved:
+                self.ok('and nothing is changed', not js('tab.dirty'))
+        self.saving()
+        self.ok('and the file is as in git', not subprocess.run(['git', '-C', self.repo, 'status', '--porcelain', '--', 'zones/230/0/labels.json'], stdout=subprocess.PIPE).stdout)
+
+    def under(self):
+        """A label under an empty corner of the compass can be clicked; and nothing is dropped off the map."""
+        b, js = self.b, self.js
+        n, i = js('tab.undo.length'), 'place.lion-square'
+        js(f"(b => commit(tab, change(tab.state, '{i}', e => ({{...e, anchor: {{map: [b[0] + 20, b[1] + 20]}}}})), []))(KINDS.compass.geom(tab).box)")
+        self.quiet()
+        b.click(self.middle(i))
+        self.ok('a label under a corner of the compass', js('tab.sel') == [f'label:{i}'])
+        b.click(self.at('centre(KINDS.compass.geom(tab))'))
+        self.ok('and the compass', js('tab.sel') == ['compass:'])
+        for key in (f'label:{i}', 'title:'):
+            p = self.at(f"centre((([K, id]) => K.geom(tab, id))(kindOf('{key}')))")
+            b.click(p)
+            b.drag(p, [60, 400] if key == 'title:' else [p[0], 762], mods=CTRL)
+            self.quiet()
+            c = js(f"(b => [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2])(boxNow(tab, '{key}'))")
+            self.ok(f'the middle stays on the map: {c}', all(-.1 <= v <= 2048.1 for v in c))
+        self.undone(n)
+
+    def numbers(self):
+        b, js = self.b, self.js
+        i = 'exit.zone_line:z6e2'
+        b.key('Escape')
+        b.click(self.middle(i))
+        e, n = self.label(i), js('tab.undo.length')
+        for name in ('Widest line in px', 'Turned by, in degrees', 'Size in %'):
+            self.field(name)
+            b.key('a', CTRL)
+            b.type('abc')
+            b.key('Escape')
+            self.quiet()
+            self.ok(f'letters in "{name}" change nothing, Esc leaves it', self.label(i) == e and js('tab.undo.length') == n and js("document.activeElement.id") == 'view' and js('tab.sel') == [f'label:{i}'] and js(f"document.querySelector('#panel [aria-label=\"{name}\"]').value") != 'abc')
+        self.field('Widest line in px')
+        b.key('a', CTRL)
+        b.type('300')
+        b.key('Escape')
+        self.ok('a number counts', self.label(i)['label']['wrap'] == 300)
+        self.undone(n)
+
+    def many(self):
+        """More tabs than fit: the row moves, the open one shows, the names can be read."""
+        b, js = self.b, self.js
+        js("START.maps.slice(0, 14).forEach(m => tabs.some(t => t.map === m.map) || tabs.push(newTab(m.map))), openMap(tabs.at(-1).map)")
+        self.wait('!!tab.state', 'the last one opens', 60)
+        seen = lambda: js("(([r, l]) => r.left >= l.left - 1 && r.right <= l.right + 1)([document.querySelector('.tab.sel'), $('tablist')].map(e => e.getBoundingClientRect()))")
+        self.ok('the active tab shows', seen() and js("$('tablist').scrollWidth > $('tablist').clientWidth"))
+        self.ok('the names are whole', js("[...document.querySelectorAll('.tab')].every(e => e.offsetWidth >= 249 || e.children[0].scrollWidth <= e.children[0].clientWidth)"))
+        self.shot('many-tabs')
+        for _ in range(12):
+            b.wheel(self.tab_at(js("Math.max(0, [...document.querySelectorAll('.tab')].findIndex(e => e.getBoundingClientRect().left >= 0))")), -300)
+        self.wait("$('tablist').scrollLeft === 0", 'the wheel moves the row')
+        b.click(self.tab_at(0))
+        self.wait("tab === tabs[0] && !!tab.state", 'the first one')
+        js("(keep => { tabs = tabs.filter(t => keep.includes(t.map)); keepTabs(); openMap('230/0'); paintTabs(); })(['230/0'])")
+        self.quiet()
+
     def composing(self):
         self.b.key('s', CTRL | SHIFT)
-        self.wait('!tab.saving && !tab.job && !tab.dirty && tab.compare', 'saved and composed', 60)
+        self.wait('!tab.saving && !tab.job && !tab.dirty && tab.compare', 'saved and composed', 120)
         self.b.key('Escape')
 
     def saving(self):
@@ -1002,26 +1256,25 @@ class Drive:
         b.key('ArrowRight', SHIFT)
         want = self.label(i)
         b.call('Page.navigate', url='about:blank')
-        path = os.path.join(self.repo, 'build/edit/drafts/230-0.json')
-        until(lambda: os.path.exists(path) and any(e == want for e in json.load(open(path, encoding='utf-8'))['state']['labels']), 'the draft of a change right before the page is closed', 5)
-        self.ok('a change right before the page is closed is in the draft', True)
+        time.sleep(1)                                      # it is in the draft by now, or set aside in the browser until the page is back
         file = os.path.join(self.repo, 'zones/230/0/labels.json')
         with open(file, encoding='utf-8') as fh:
             text = fh.read()
-        with open(file, 'w', encoding='utf-8') as fh:
-            fh.write(text.replace('Guard Dog', 'Watchdog'))
+        with open(file, 'w', encoding='utf-8', newline='\n') as fh:
+            fh.write(text.replace('Watchdog', 'Guard Dog'))
         b.call('Page.navigate', url=self.server.url)
         self.wait("typeof tab !== 'undefined' && !!tab?.state && !!document.querySelector('dialog[open]')", 'the files changed while the page was away: a question', 20)
         self.shot('behind-at-start')
         self.button('Keep looking at my changes as they are')
         self.quiet()
-        self.ok('the draft is shown', self.label(i) == want and 'Guard Dog' in self.label('place.watchdog-alley')['label']['text'])
+        self.ok('a change right before the page is closed is back', self.label(i) == want)
+        self.ok('the draft is shown', 'Watchdog' in self.label('place.watchdog-alley')['label']['text'])
         b.key('s', CTRL)
         self.wait("!!document.querySelector('dialog[open]')", 'saving asks again')
         self.button('Drop my changes and take the new files')
         self.wait('!tab.dirty', 'the files as they are')
         self.quiet()
-        self.ok('the new files', self.label(i) != want and 'Watchdog' in self.label('place.watchdog-alley')['label']['text'])
+        self.ok('the new files', self.label(i) != want and 'Guard Dog' in self.label('place.watchdog-alley')['label']['text'])
         old = os.path.join(self.repo, 'build/edit/drafts/old')
         self.ok('the dropped draft is kept', any(want in json.load(open(os.path.join(old, f), encoding='utf-8'))['state']['labels'] for f in os.listdir(old)))
 
@@ -1138,6 +1391,7 @@ class Drive:
     def stopped(self):
         b, js = self.b, self.js
         i = 'place.manor'
+        self.wait('!START.drafts.some(d => d.map === tab.map)', 'the lists have come')
         self.server.stop()
         b.click(self.middle(i))
         b.key('ArrowLeft', SHIFT)
@@ -1155,6 +1409,8 @@ class Drive:
 
     def asked(self):
         """`mg edit 104` while the editor runs and 104 is one of the tabs: its page shows that one."""
+        self.open('104', '104/0')
+        self.open('230', '230/0')
         self.ok('230 is shown', self.js('tab.map') == '230/0' and self.js("tabs.some(t => t.map === '104/0')"))
         subprocess.run([sys.executable, '-m', 'tools.mapgen', 'edit', '--no-browser', '104'], cwd=self.repo, check=True, stdout=subprocess.DEVNULL)
         for key in ('104/0', '230/0'):
@@ -1201,11 +1457,19 @@ class Drive:
         self.b.key('?')
         self.shot('keys')
         self.ok('all keys are seen at once', self.js("(d => d.scrollHeight <= d.clientHeight)(document.querySelector('dialog[open]'))"))
+        self.b.key('Escape')
+        self.b.size(1100, 500)
+        self.b.key('?')
+        self.ok('in a small window they begin at the top', self.js("(d => d.scrollTop === 0 && d.scrollHeight > d.clientHeight)(document.querySelector('dialog[open]'))"))
+        self.shot('keys-small')
+        self.b.key('Escape')
+        self.b.size(1366, 768)
 
 
 def main(what=Drive, doc=__doc__):
     p = argparse.ArgumentParser(description=doc, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('checkout')
+    p.add_argument('--part', type=int, choices=range(1, len(what.PARTS) + 1), help='only this part of the steps (default: all, one after the other)')
     p.add_argument('--shots', help='where the screenshots go (default: build/edit/shots of the checkout)')
     p.add_argument('--reset', action='store_true', help='put zones/ of the checkout back to git and clear its drafts, before and after')
     a = p.parse_args()
@@ -1226,20 +1490,26 @@ def main(what=Drive, doc=__doc__):
         raise SystemExit(f'zones/ of {repo} has changes. With --reset they are thrown away')
     shots = a.shots or os.path.join(repo, 'build/edit/shots')
     os.makedirs(shots, exist_ok=True)
+    parts, made = [a.part] if a.part else range(1, len(what.PARTS) + 1), 0
     for n in os.listdir(shots):
-        if re.fullmatch(r'\d\d-.*\.png', n):
+        if re.fullmatch(rf'[{"".join(map(str, parts))}]-\d\d-.*\.png', n):
             os.remove(os.path.join(shots, n))
-    server, drive = Server(repo), None
-    try:
-        drive = what(repo, server, shots)
-        drive.run()
-        print(f'All steps passed in {time.time() - T0:.0f} s. {drive.n} screenshots in {shots}')
-    finally:
-        if drive:
-            if sys.exc_info()[0]:
-                print('\n'.join(drive.b.errors))
-            drive.b.close()
-        server.stop()
+    for part in parts:
+        if part != parts[0]:
+            reset()
+        print(f'Part {part}', flush=True)
+        server, drive = Server(repo), None
+        try:
+            drive = what(repo, server, shots, part)
+            drive.run()
+            made += drive.n
+        finally:
+            if drive:
+                if sys.exc_info()[0]:
+                    print('\n'.join(drive.b.errors))
+                drive.b.close()
+            server.stop()
+    print(f'All steps {f"of part {a.part} " if a.part else ""}passed in {time.time() - T0:.0f} s. {made} screenshots in {shots}')
     if a.reset:
         reset()
 

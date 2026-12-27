@@ -474,6 +474,11 @@ class Server(http.server.ThreadingHTTPServer):
         self.editor = editor
         self.url = f'http://127.0.0.1:{self.server_address[1]}/'
 
+    def handle_error(self, request, client_address):
+        """A page that is closed or loaded again drops what it asked for. That is no fault, and a traceback looks like a crash."""
+        if not isinstance(sys.exc_info()[1], ConnectionError):
+            super().handle_error(request, client_address)
+
 
 # ---- the command ------------------------------------------------------------------------------------------------------------
 
