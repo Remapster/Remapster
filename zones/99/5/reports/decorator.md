@@ -1,23 +1,22 @@
 # Decorator's report, 99/5, r0
 
-There were no remarks and no findings. The map is an alternate, so I changed only what differs from the original.
+There were no remarks and no findings for me. This run takes over what changed on the original, 151/5. I looked at the whole map again beside the game map, the texture and height maps and 3D, and changed one thing.
 
-- **Pool**: filled where the original's east bridge was; it runs on under the new platform.
-- **Tower**: the mark of the old tower is gone. The new tower is the closed shaft in the drawing.
-- **South stairway**: stair lines on its three legs, 5 px apart, none on the landings.
-- **East room**: the two braziers are replaced by the one fire stand that is there now.
-- **Kept**: the seven palms; all stand where the texture map shows them.
-- **Labels**: none. The game map prints no name but its title, and the map has no exits.
+## Changed
+
+- **Pool edge**: the edge still had a gap and a small spike at (1098, 996), left from the original's east bridge, which this zone does not have. It is now one unbroken line, `pool-edge`, on the cartographer's shore.
+
+## Kept
+
+- **Pool**: filled where the east bridge was; it runs on under the platform.
+- **South stairway**: stair lines on its three legs, none on the landings. The height map shows it going down from 0 to -16 with level corners, and 3D shows steps.
+- **East room**: one fire stand at (1248, 992). 3D shows it, and no braziers.
+- **Palm**: the one palm that is in the decor now, see below.
+- **Labels**: none. The game map prints no name in the drawn area, and the map has no exits.
 
 ## Unsure
 
-- Whether stairs should show in a covered way. F-08 excludes only rooms and buildings.
-- The two braziers: the brief's table does not list them as gone, but 3D shows none.
-- Two fire bowls on pillars on the platform, at about (1038, 974) and (1074, 974), are left out: they stand on the platform's edge line and beside the island's dashes, and would blur both.
-- In the preview the passage to the west at (948, 1056) shows a faint seam where its floor meets the piece in context. It is not in the decor.
-
-# r1
-
-There were no findings for me. The floorplan changed only at the south stairway: its west leg now runs on north under the gallery, with dashed sides. The decor stays as it was. The stair lines still fit between the sides, and I drew none on the new piece: it lies under the gallery, past the end of this map's data.
-
-Unsure: on the gallery the new dashes cross the older ones of the west passage at about (992, 1060). That corner is a little busy, but both ways can still be followed.
+- **Palms**: the last run had seven, this run's decor came with one. I take that for the change on master and left it. The texture map still shows all seven, so if it was not meant, the other six are to be put back.
+- **Stairs in a covered way**: F-08 excludes only rooms and buildings, so I kept them.
+- **Fire bowls on the platform**, at about (1038, 974) and (1074, 974): left out, as they would blur with the platform's edge and the island's dashes.
+- **For compose**: F001 and F003 are not mine and I did not work on them. The dashed sides of the south stairway still stop without a fade.

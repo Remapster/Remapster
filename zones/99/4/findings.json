@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "99/4",
- "next_id": 6,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -45,6 +45,26 @@
     "H-9": "The passage to 99/3 is open, with solid sides that fade out as in the original and on the game map. The corridor is unchanged."
    },
    "summary": "The three fixes hold: the passage to 99/3 has solid sides again, the north drop has the one-way arrow, and the way past it goes on and fades. The arena is still without shadows, because this map's data lacks it; that is for the editors. New is one blemish: the arrow's light border makes the lines under it pale."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-27T08:45Z",
+   "reviewed": {
+    "decor.svg": "60767f25e20b32ad3b8f02b32af83d274663cce5",
+    "drawing.svg": "8202c893aca2325cb3a8acd9ec7098ee68fb7074",
+    "labels.json": "0c1a24d0a51eae9faa037ec473753e5a4d33ffcd",
+    "map.svg": "a0540d5dfe0d748b55ef5a13540710143f4dd1bc"
+   },
+   "coverage": {
+    "S1": "The 3D view shows two fire stands and no statue in the trap room, so bowl-trap-1 and bowl-trap-2 are right. The name Trap Floor should go (new finding). The arena stands in the zone view, so it is right to keep it although this map's data has no ground there; its drops have no shadow (F001).",
+    "S2": "The side walls past the drop end square at y 576, and the floor beyond has no sides (F004, open again). The arrow still pales the drop line and the walls (F005). One arrow only, pointing north.",
+    "S3": "The two west rooms and their corridors are as in the original and the game map. The new lamps hang from the ceiling and change no floor or wall, so nothing is drawn for them.",
+    "S4": "The two east rooms, the halls and the fire stands are as in the original. The new lamps hang from the ceiling, so nothing is drawn for them.",
+    "S5": "The passage to 99/3 is open, with solid sides that fade out, as in the original.",
+    "whole": "Beside the original only the way past the north drop, the trap room and its name differ. The game map and texture show no other way, wall, road, water or building. The map has no exits to other zones, so there are no exit names or arrows to check."
+   },
+   "summary": "The map follows its original, and the two fire stands in place of the statue in the trap room are right for this zone. The way past the north drop is broken again: its side walls end square at y 576 instead of fading out. The arena still has no drop shadows, because this map's data lacks it. The name Trap Floor is gone from the original but still stands here."
   }
  ],
  "findings": [
@@ -79,6 +99,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Nothing changed: the data of this map still has no arena, so the ramps and the ground under the terrace have no shadow. It waits for the editors' decision on the cut."
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Still so: the group for drop shadows (shading.gen.drops) is empty in map.svg and filled in original.svg. The arena's ground now has the darker edge of natural ground, so it looks less flat, but the drops at the terrace and bridges have no shadow of their own. It waits for the editors' decision on the cut."
     }
    ]
   },
@@ -215,6 +242,13 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "The way goes on 32 px from y 588 to y 556 with solid sides that fade out. The 3D view of the zone shows the corridor going on north there and then turning east."
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "It is back in another form. wall-9, wall-10 and floor-1 now run north to y 576, as in the original, but floor-2 still covers y 556 to y 588. So compose adds no sides past y 576: both walls stop square at about y 574, and the floor beyond has no walls. In the original floor-2 covers y 544 to y 576, joins the end of floor-1, and the walls go on and fade out. Right: give floor-2 the original's shape, (986, 544) to (998, 576), with data-covered=\"no\", and leave wall-9, wall-10, floor-1 and ledge-4 as they are."
     }
    ],
    "role": "cartographer",
@@ -232,7 +266,7 @@
    "category": "design",
    "title": "The way on past the north drop is a pale stub without walls",
    "text": "Below the drop the floor in context is only 12 px long, without walls or fade, as on 99/2. Right: at least 32 px north from y 588 with its sides going on and fading (E-02). It is the corridor that 99/2 draws at (992, 766).",
-   "status": "fixed"
+   "status": "open"
   },
   {
    "id": "F005",
@@ -257,6 +291,43 @@
    "history": [
     {
      "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Still so: the drop line ledge-4 at y 588 is grey-brown, and so are parts of both walls beside the arrow. The original shows the same, so it is for compose on both maps."
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "role": "decorator",
+   "cell": "H-7/c2",
+   "box": [
+    1010,
+    850,
+    1122,
+    878
+   ],
+   "ids": [
+    "trap-floor"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The name Trap Floor is still here, though the original has lost it",
+   "text": "original.svg has no name at the trap room any more, and this map still has the label trap-floor. The trap door _2r8 is no difference listed for this zone, so there is no reason for the two maps to differ. R-07 has a trap floor as plain floor, with a label only where the game map or a remark names it; the game map prints no name here and there is no remark. Right: take the label trap-floor out of labels.json. The fire stands bowl-trap-1 and bowl-trap-2 stay.",
+   "history": [
+    {
+     "loop": 3,
      "round": 0,
      "by": "reviewer",
      "status": "open",

@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "99/5",
- "next_id": 4,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -40,6 +40,23 @@
     "I-8": "The pool runs on between the east spur and the shore; the bridge to the east room is open. As before."
    },
    "summary": "The stairway down to 99/1 now runs on under the gallery with both sides dashed, so it no longer ends at the wall. The rest of the map is as it was. Two blemishes are left, both for compose: the end of that way does not fade, and the shore under the new bridge is not dashed."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-27T08:45Z",
+   "reviewed": {
+    "decor.svg": "776a877d5d6ca46158118cc7ec343a92f96e36bf",
+    "drawing.svg": "9d6cea297e7e8e29b11c0b1bef6d3915843451a5",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "e57e61364f59b6a62f49b3731f2f8d1466755695"
+   },
+   "coverage": {
+    "S1": "The platform, its spurs and the west bridge fit the data; the pool closes in the east and the shore under the bridge is now left out (F001 fixed). The stairway's mouth is open. The one palm stands exactly where the changed original has it. The south way still ends without a fade (F003), and one covered line lost its dashes there. lint's loose end of wall-7 and reach's two islands are meant: both ways run on at another level.",
+    "S2": "The room and its opening are as on the original. One dot in the middle in place of the two braziers fits row 4, whose raised plate shows at the same point in the height map. Door _kr1 stands on that plate and needs no opening in a wall.",
+    "whole": "Beside the original only the listed places differ in shape; no road, wall, water or building is missed. The map has no exits and no labels. A pale patch lies at the start of the east bridge, which the original does not have."
+   },
+   "summary": "The map follows its original as changed on master, the single palm included, and keeps what this zone has otherwise: the platform round the tower with its west bridge, the closed pool and the covered stairway in the south. All ways are open. Only low blemishes are left, all for compose."
   }
  ],
  "findings": [
@@ -58,7 +75,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The shore under the new bridge is a solid line across it",
@@ -77,6 +94,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "wall-2.2 still crosses the bridge as one solid line; compose has not changed it"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "compose now leaves wall-2.2 out under the bridge: the group is empty in map.svg and the crop shows clear floor. F-07 asks for that where water lies along a line under a narrow bridge."
     }
    ]
   },
@@ -162,6 +186,73 @@
    "history": [
     {
      "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "both dashed sides still stop at y 1054 at full strength, with no fade"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "compose",
+   "cell": "I-8/b2",
+   "box": [
+    1139,
+    986,
+    1170,
+    1005
+   ],
+   "ids": [
+    "tone.light"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "A pale patch with straight edges at the start of the east bridge",
+   "text": "Where the east gallery meets the bridge to the east room, a patch lighter than the floor round it lies from about (1139, 993) to (1169, 998), with straight and slanted edges that follow no wall. The height map shows no step there: the floor is nearly level at about 16 yalms. The original has one even tone at this place. The tone changes 15 yalms above the main floor, close to the height of this floor, which may be the cause; I did not trace it. Right would be: one even tone from the gallery over the bridge (H-01), with no patch of its own under 40 square yalms (H-04).",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "compose",
+   "cell": "H-8/b4",
+   "box": [
+    985,
+    1056,
+    1008,
+    1063
+   ],
+   "ids": [
+    "wall-t3942e"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The covered side of the west passage turns faint and solid where the south way crosses it",
+   "text": "wall-t3942e is the south side of the passage to 99/1 at (960, 1056), covered by the gallery. West of x 984 it is dashed at full strength; from x 986 to 1007 it is two faint, unbroken pieces. On the original the whole line is dashed. compose seems to cut it at the sides of the covered way (wall-7 and wall-8) and to treat the short pieces like a line under a narrow bridge. What covers it is the wide gallery, so the line should be dashed over its whole length (F-07, L-05).",
+   "history": [
+    {
+     "loop": 3,
      "round": 0,
      "by": "reviewer",
      "status": "open",
