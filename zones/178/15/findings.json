@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "178/15",
- "next_id": 9,
+ "next_id": 11,
  "rounds": [
   {
    "loop": 1,
@@ -521,6 +521,77 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F009",
+   "zone_finding": "F014",
+   "loop": 2,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      2,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "I-7",
+   "box": [
+    1096,
+    884,
+    1118,
+    908
+   ],
+   "ids": [
+    "ledge-1",
+    "ledge-2"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The steps up to the warp platforms are not drawn, on 178/3 and 178/4 they are",
+   "text": "The way up to each warp platform is a flight of steps between two side walls: low, close 3D views show treads and risers on this map as on 178/3 and 178/4. My findings of r0 called it a smooth ramp and asked for it plain on all maps; that was wrong. F-08 asks for stair lines, and one model has one drawing (Z-01). Right: four rm-s-stair lines across each flight, about 4 px apart, between the two sides of the ledge, as stairs.dais-na-1 to -4 on 178/4. The ledges stay, and no line closes the foot. Also in: G-10.",
+   "status": "open"
+  },
+  {
+   "id": "F010",
+   "zone_finding": "F019",
+   "loop": 2,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      2,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-9",
+   "box": [
+    966,
+    1030,
+    1082,
+    1146
+   ],
+   "ids": [
+    "ramp-foot"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The spiral way has steps, drawn on 178/1 and not here",
+   "text": "The spiral is one stairway that goes down from 178/1 into this map. 178/1 draws stair lines on its part (stairs-spiral). Here the same steps go on, in 3D from (1062, 1095), yaw 10, with clear treads and risers, and the way is plain (F-08, Z-01). Right: rm-s-stair lines from the middle ring to the outer wall, turning with the way, from ramp-foot at the west round the south and east side up to ledge-tec311 at the north, 4 to 6 px apart at the middle of the way.",
+   "status": "open"
   }
  ]
 }
