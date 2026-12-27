@@ -19,12 +19,27 @@
    "by": "coordinator",
    "at": "2026-12-24",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "4cd437451cc74198b4e2223cbbfc83ee60c8f4b4",
+    "features.geojson": "aa4b5015de23872ce95910b03bdeb9d5894f4c2a",
+    "frame.json": "b3c58f126e6f182986081e5175a84c857ec6db9d",
+    "trim.json": "06fc27bc2eb3b65430db238f6cb550f0a86cb4c9",
+    "walkable.geojson": "773bf2e10174ee69bc59b1c8febb3fae28a3cc6d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "closed-tower-gate",
-   "text": "The gate to Delkfutt's Tower is closed by roots (zil_in_hani_m), so the great wall runs on across it on purpose. The way behind it is laid floor with paler lines, nobody reaches it, and it ends where the game's floor ends, at the foot of the tower. The original draws it as an open exit. No exit label and no arrow here. The roots are not drawn; the decorator may show them if the game map's look allows it.",
    "applies_to": {
     "box": [
      756,
@@ -33,18 +48,18 @@
      781
     ]
    },
+   "id": "closed-tower-gate",
    "meant": true,
+   "text": "The gate to Delkfutt's Tower is closed by roots (zil_in_hani_m), so the great wall runs on across it on purpose. By E-11 the way behind it is left out, floor and walls. Decorator: no stairs, exit label or arrow there. The tower itself is a landmark of the game map and stays. The roots are not drawn.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-24"
+   "at": "2026-12-27"
   },
   {
-   "id": "closed-north-west-cave",
-   "text": "Six new rocks lie across the cave at (573, 688); the line there is on purpose. The way west of them is drawn with paler lines, nobody reaches it, and it is closed at its end, since the exit in D-5 is gone. The brief's table lacks the rocks. No exit label here.",
    "applies_to": {
     "box": [
      458,
@@ -53,18 +68,18 @@
      696
     ]
    },
+   "id": "closed-north-west-cave",
    "meant": true,
+   "text": "Six rocks (qf_rock1, qf_rock2) close the cave at (573, 688): the wall there is on purpose, and by E-11 the way west of it, to x 460, is left out. Decorator: no name, exit label or arrow there.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-24"
+   "at": "2026-12-27"
   },
   {
-   "id": "closed-south-east-cave",
-   "text": "Five new rocks lie across the cave at (1136, 1379); the line there is on purpose. The way south of them has paler lines, nobody reaches it, and it is closed where the game's floor ends, at y 1427. The original's way went on to y 1444, past the data, as an exit. No exit label here.",
    "applies_to": {
     "box": [
      1126,
@@ -73,18 +88,18 @@
      1430
     ]
    },
+   "id": "closed-south-east-cave",
    "meant": true,
+   "text": "Five rocks (qf_rock1, qf_rock2) close the cave at (1136, 1379): the wall there is on purpose, and by E-11 the way south of it, to y 1427, is left out. The game map still shows that way. Decorator: no name, exit label or arrow there.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-24"
+   "at": "2026-12-27"
   },
   {
-   "id": "field-is-the-map",
-   "text": "The map has no exit left, so svgq reach calls the whole snow field with its caves an island. It is the floor players are on: it keeps full strength.",
    "applies_to": {
     "box": [
      574,
@@ -93,18 +108,18 @@
      1380
     ]
    },
+   "id": "field-is-the-map",
    "meant": true,
+   "text": "The map has no exit left on purpose: all three are closed. The snow field with its caves is the floor players are on, at full strength.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-24"
+   "at": "2026-12-27"
   },
   {
-   "id": "gate-pillars",
-   "text": "The two small closed squares before the gate are pillars, unchanged from the original.",
    "applies_to": {
     "box": [
      820,
@@ -113,7 +128,9 @@
      795
     ]
    },
+   "id": "gate-pillars",
    "meant": true,
+   "text": "The two small closed squares before the gate are pillars, unchanged from the original.",
    "for": [
     "decorator",
     "reviewer"
@@ -124,14 +141,25 @@
   },
   {
    "id": "main-floor-20",
-   "text": "The main floor of the height tone is set to 20 yalms by hand: the snow field, the middle height of the drawn floor. mg's own value, -6.5, came from the three far ends only, since the data counts the field as not reached. The low south-east cave has the plain colour as well.",
+   "text": "The main floor of the height tone is set to 20 yalms by hand: the snow field. The floor with the most area lies at 19.85. The low south-east cave has nearly the plain colour as well.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-24"
+   "at": "2026-12-27"
+  },
+  {
+   "id": "plateau-ledges",
+   "text": "The paler lines ledge-1 to ledge-6 are plateau edges that nobody reaches in the original either. They are not behind a closing, so E-11 does not take them out.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -148,6 +176,21 @@
    },
    "outputs": {
     "drawing.svg": "d2d8e5ab2fdbdb0971f9ceb950bcf7c235200f0e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "4cd437451cc74198b4e2223cbbfc83ee60c8f4b4",
+    "features.geojson": "aa4b5015de23872ce95910b03bdeb9d5894f4c2a",
+    "frame.json": "b3c58f126e6f182986081e5175a84c857ec6db9d",
+    "trim.json": "06fc27bc2eb3b65430db238f6cb550f0a86cb4c9",
+    "walkable.geojson": "773bf2e10174ee69bc59b1c8febb3fae28a3cc6d"
+   },
+   "outputs": {
+    "drawing.svg": "c288b1445348411501aee99b6efb630e5cfc70eb"
    }
   }
  ]
