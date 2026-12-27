@@ -21,6 +21,25 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "19873474714fadafa4b2fb46a43b3c947ce47d37",
+    "drawing.svg": "61c921f5f5fdd7c3f15b9e3932126fdb3c2f75ee",
+    "edges.geojson": "79d6b77784ca73992b75d987e728954dd2cd78aa",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "ff6b9c77857a130935854776189257b5e63ca248",
+    "trim.json": "298503745f69df52023ac073a4b9a406a534c4ac",
+    "walkable.geojson": "041504c6b061eff5598015aa872b081469e371b3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -62,7 +81,7 @@
   },
   {
    "id": "deck-stairs-top",
-   "text": "The treads of the deck stairs run on over the dashed wall at y 891 to the open top at y 869: the flight lies over the landing there and leads to the Main Deck (223/0). The real steps are 12.8 px deep; the lines are 6 px apart as F-08 sets.",
+   "text": "The treads of the deck stairs run on over the dashed wall at y 891 up to the line at y 869 (wall-13), the edge of the drop to the landing: the flight lies over the landing there and leads to the Main Deck (223/0). The real steps are 12.8 px deep; the lines are 6 px apart as F-08 sets.",
    "applies_to": {
     "box": [
      973,
@@ -95,6 +114,24 @@
    },
    "outputs": {
     "decor.svg": "e491cf2f51723146c9f35593c38936399048b305",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "19873474714fadafa4b2fb46a43b3c947ce47d37",
+    "drawing.svg": "61c921f5f5fdd7c3f15b9e3932126fdb3c2f75ee",
+    "edges.geojson": "79d6b77784ca73992b75d987e728954dd2cd78aa",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "ff6b9c77857a130935854776189257b5e63ca248",
+    "trim.json": "298503745f69df52023ac073a4b9a406a534c4ac",
+    "walkable.geojson": "041504c6b061eff5598015aa872b081469e371b3"
+   },
+   "outputs": {
+    "decor.svg": "3b39fe0024a8a1017c3f11e9cb575cdbe9398b2b",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
