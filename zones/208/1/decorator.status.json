@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "311ee3010c9a618b0e0e1d1f77beecfdb68e65a3",
+    "edges.geojson": "d817c9d314550b095fb0f44ec9b74ea2b7270e4b",
+    "features.geojson": "f69cead419ca20317d075889650c00f9ff112fc0",
+    "frame.json": "5ffbf0a1153e0a5995b4fd9a8741f66d240900d8",
+    "trim.json": "fb410f629db97ac256f9a67eb6eedd4afedcae20",
+    "walkable.geojson": "9fa3662e415841feb83fc1b057c99f74cfb2a1b7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "slopes-are-ramps",
+   "text": "No stairs on this map: the climbs in the two desert corridors (x 595 to 620 at y 640, y 660 to 690 at x 640, y 470 to 560 at x 1536) are smooth in the height map and in 3D, with no lines across them in the texture. They stay plain floor (F-08).",
+   "applies_to": {
+    "box": [
+     590,
+     460,
+     1552,
+     700
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "broken-slabs-no-arrows",
+   "text": "No red one-way arrows at the broken south ends of the great hall and the square hall: people walk between hall and sand through the gap in the ledge, so the ledge is no one-way route, and the slab tops are too small and lead nowhere.",
+   "applies_to": {
+    "box": [
+     1136,
+     845,
+     1300,
+     916
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "egg-racks-drawn",
+   "text": "The six rows of eggs in slings in the middle east chamber are drawn from the data as a small decoration. The game map does not show them; they set this chamber apart from the five others.",
+   "applies_to": {
+    "box": [
+     1255,
+     1500,
+     1308,
+     1564
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "311ee3010c9a618b0e0e1d1f77beecfdb68e65a3",
+    "edges.geojson": "d817c9d314550b095fb0f44ec9b74ea2b7270e4b",
+    "features.geojson": "f69cead419ca20317d075889650c00f9ff112fc0",
+    "frame.json": "5ffbf0a1153e0a5995b4fd9a8741f66d240900d8",
+    "trim.json": "fb410f629db97ac256f9a67eb6eedd4afedcae20",
+    "walkable.geojson": "9fa3662e415841feb83fc1b057c99f74cfb2a1b7"
+   },
+   "outputs": {
+    "decor.svg": "68faa0fab1a22886db73883fb4cd5a3c25a4dfd2",
+    "labels.json": "5f753eb328079418b3c0dcead6aa819a74837fd8"
+   }
+  }
+ ]
+}
