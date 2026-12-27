@@ -1,0 +1,129 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (chamber 0.995; all floor 0.995); marked not floor, in none of these shares: 32.8 m.u.² of reached floor: chamber.ops[1] 29.9 (the sill along the walls of chamber and anteroom and the faces of the machine up there: over 3 yalm above the floor, no stair or ramp leads up); chamber.ops[2] 4.4 (the machine in the middle of the chamber: its sloping body and the edge of its opening are no floor); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8827d878bc941d76e262ccf576729f9c95d2a778",
+    "frame.json": "f14cd00bc767db1a84f9909b82c0e77bef27c9c1",
+    "walkable.geojson": "d42d13e4bc99d9443cf80dff22f2c7f5577b1c29"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "west-wall",
+   "text": "At the west end (u 320) a brick wall fills the arch over the full height (mesh 0:232 t_22b), and the game map draws a line across there. The brief measures walkable floor running on to map 200/3 at the same spot. I take it for a secret wall that lets people through, but could not confirm that from the data. The trim keeps the wall, so the traced line closes the way: open it if the passage counts.",
+   "applies_to": {
+    "box": [
+     318,
+     261,
+     322,
+     267
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "machine",
+   "text": "The thing in the middle of the chamber is a machine about 10 yalm high (mesh dupricater), with a main body, two arms and an opening to the west. The game map does not draw it. The trim shows it cut through at 3 yalm, so floor shows inside its outline; nobody walks there. The traced line follows only its east side. People walk all round it.",
+   "applies_to": {
+    "box": [
+     342,
+     261,
+     347,
+     267
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "chamber-outline",
+   "text": "The traced outline of the chamber has gaps: the whole west side, north and south of the way in, and pieces in the south and south-east. The wall is closed there; the only opening is the way in at u 337, v 263 to 265. Take the missing pieces from the texture. The notches between the bays are the feet of ribs that carry the vault. The game map draws a plain circle.",
+   "applies_to": {
+    "box": [
+     336,
+     256,
+     352,
+     272
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-sill",
+   "text": "The level 1 pieces along the chamber wall (P2, P3, P6 to P12 in the brief) are a sill in the wall 3.5 to 5 yalm up, with no way up; P33 is the machine. Neither is floor, so nothing belongs on floor-L1. The narrow strip of floor behind the wall face is the hollow behind the low grilles, not a walkway.",
+   "applies_to": {
+    "box": [
+     336,
+     256,
+     352,
+     272
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "anteroom",
+   "text": "The corridor (u 320 to 330) is rough rock, the anteroom and the chamber are smooth and built. The door between them stands at u 330.6. Dark strips at u 336 beside the anteroom are the ends of its side hollows, not openings.",
+   "applies_to": {
+    "box": [
+     320,
+     260,
+     337,
+     268
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8827d878bc941d76e262ccf576729f9c95d2a778",
+    "frame.json": "f14cd00bc767db1a84f9909b82c0e77bef27c9c1",
+    "walkable.geojson": "d42d13e4bc99d9443cf80dff22f2c7f5577b1c29"
+   },
+   "outputs": {
+    "trim.json": "0b4c87bc056fcfe581f9ca12f7c06adc7249bd82"
+   }
+  }
+ ]
+}
