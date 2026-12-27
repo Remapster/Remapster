@@ -1,6 +1,11 @@
-# Batallia Downs, 105/0, round r0
+# Batallia Downs, 105/0, round r1
 
-No findings and no feedback were open. This is the first drawing.
+The drawing is that of r0 with three findings worked in.
+
+## This round
+- F003: every burrow goes on through its passage to an open mouth at the foot of the mound. Mound arches stop short of the passages.
+- F008: floor and coast share their points beside both bridges, and the rock edge ends on the coast in one join.
+- F009: both bridges are laid floor with straight sides, each a piece of its own.
 
 ## What I drew
 - One floor for the downs, with its edge at the foot of the rock. It comes from the walkable floor and the slope of the ground; the traced lines there run higher up the rock, so most of them are not used. Three rock masses stand inside it.

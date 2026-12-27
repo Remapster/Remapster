@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "dff64e970917fba92f002db5ccfedbd42413dbe4",
+    "features.geojson": "e18700ed8bfd9400f36b562d4e366b2c0f6b9642",
+    "frame.json": "a221e6c7e7fa078456e3a7e08e1638b9d7e9c234",
+    "trim.json": "d3deffeb0cf721f6c0ee48a1acac0cb7857f409c",
+    "walkable.geojson": "af95cfc685bc78cd07fc00da0bbe8e5fa8de8fd4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -44,7 +61,7 @@
   },
   {
    "id": "burrows-dashed",
-   "text": "Under each of the fifteen mounds lies a burrow, drawn as a covered way with dashed sides (E-08) and an open mouth. The game map does not draw them. The seven large ones are also open at the far end, where the exit to The Eldieme Necropolis is. No floor-L1 piece is drawn for the mounds: they are the same ground as the downs around them. No floor is drawn past these exits, as it would lie on the open downs.",
+   "text": "Under each of the fifteen mounds lies a burrow, drawn as a covered way with dashed sides (E-08). Its narrow passage comes out at the foot of the mound, with an open mouth: that is where people go in. The passages are drawn about 7 px wide, the data has 4. The seven large burrows are also open at the other, wider end, where the exit to The Eldieme Necropolis is. The game map draws none of them. No floor-L1 piece is drawn for the mounds: they are the same ground as the downs around them. No floor is drawn past these exits, as it would lie on the open downs.",
    "for": [
     "decorator",
     "reviewer"
@@ -74,7 +91,7 @@
   },
   {
    "id": "bridges-wider",
-   "text": "Both bridges are drawn about 10 px wide, wider than the data (about 4 px), as the game map does, so that they read. They follow the data's direction: the bridge to Rolanberry Fields leans west, where the game map draws it straight south. The curved piece and the second span past the Artisan Bridge are left out.",
+   "text": "Both bridges are laid floor with straight sides, pieces of their own (floor-26, floor-27), drawn about 10 px wide, wider than the data (about 4 px), as the game map does, so that they read. They follow the data's direction: the bridge to Rolanberry Fields leans west, where the game map draws it straight south. The curved piece and the second span past the Artisan Bridge are left out.",
    "applies_to": {
     "box": [
      1440,
@@ -173,6 +190,21 @@
    },
    "outputs": {
     "drawing.svg": "a2c5ea1e10c96e37954051998353f41df82bfbdf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "dff64e970917fba92f002db5ccfedbd42413dbe4",
+    "features.geojson": "e18700ed8bfd9400f36b562d4e366b2c0f6b9642",
+    "frame.json": "a221e6c7e7fa078456e3a7e08e1638b9d7e9c234",
+    "trim.json": "d3deffeb0cf721f6c0ee48a1acac0cb7857f409c",
+    "walkable.geojson": "af95cfc685bc78cd07fc00da0bbe8e5fa8de8fd4"
+   },
+   "outputs": {
+    "drawing.svg": "39bb955001a404c8a487e179d195f5c972fb76c5"
    }
   }
  ]
