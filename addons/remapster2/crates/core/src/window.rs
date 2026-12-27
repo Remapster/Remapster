@@ -50,6 +50,8 @@ pub struct Window {
     /// Of the notes, of the floors' numbers, and how strong the quieter of two texts is.
     note: f32,
     numbers: f32,
+    /// Of the names of decks.
+    names: f32,
     second: f32,
     /// The header is below the map, and the strip at its right.
     below: bool,
@@ -141,6 +143,7 @@ impl Window {
             ruler,
             note: theme.text.size.tips * scale,
             numbers: theme.text.size.numbers * scale,
+            names: theme.text.size.menu * scale,
             second: theme.text.size.second,
             below: full.header_below,
             right: full.strip_right,
@@ -380,7 +383,8 @@ impl Window {
         }
     }
 
-    /// The game's own numbers of the zone's maps, one below the other at the end of the strip.
+    /// The game's own numbers of the zone's maps, one below the other at the end of the strip. The numbers of decks are ours and
+    /// tell nobody anything, so those have their names, a word on each line, where there is room.
     fn floors(&self, c: &mut Controls, zone: u16, floors: &Zone, content: &Content) {
         let (count, s) = (floors.maps.len() as f32, self.scale);
         if count < 2.0 {
@@ -390,22 +394,44 @@ impl Window {
         let start = self.switch(Layer::ALL.len() - 1).1 + (5.0 * s).round();
         let step = (c.tool + 5.0 * s).min((end - start) / count);
         let x = self.strip();
-        for (n, map) in floors.maps.keys().enumerate() {
+        // The frame around a name is wider than the one around a number, with a little of the strip on both sides.
+        let wide = self.all.w - self.map.w - ((self.sizes.band + 8.0) * s).round();
+        for (n, (map, about)) in floors.maps.iter().enumerate() {
             let id = MapId { zone, map: *map };
             let middle = [x, (end - (count - n as f32 - 0.5) * step).round()];
-            let area = Area { middle, half: [c.tool / 2.0, step / 2.0], round: false };
+            let name = about.name.as_deref().filter(|_| !floors.decks.is_empty()).unwrap_or_default();
+            let words = || name.split_whitespace();
+            let lines = words().count() as f32;
+            let named = lines > 0.0 && lines * self.names <= step && words().all(|w| c.p.written(w) <= wide);
+            let half = [if named { wide } else { c.tool } / 2.0, step / 2.0];
+            let area = Area { middle, half, round: false };
+            let frame = |p: &mut Pictures, icon: Icon, color: Argb| {
+                if named {
+                    let to = Rect { x: x - half[0], y: middle[1] - c.tool / 2.0, w: wide, h: c.tool };
+                    p.stretch(icon, to, false, color);
+                } else {
+                    p.icon(icon, middle, 0.0, color);
+                }
+            };
             let chosen = content.map == Some(id);
-            c.p.icon(if chosen { Icon::Chosen } else { Icon::Floor }, middle, 0.0, WHITE);
+            frame(&mut c.p, if chosen { Icon::Chosen } else { Icon::Floor }, WHITE);
             if !chosen {
                 if c.over(area) {
-                    c.p.icon(Icon::Chosen, middle, 0.0, faint(WHITE, self.sizes.hover));
+                    frame(&mut c.p, Icon::Chosen, faint(WHITE, self.sizes.hover));
                 }
                 c.hits.buttons.push(Button { does: Action::Go(id), area });
             }
-            c.p.number(*map, middle, self.numbers, self.text);
+            if named {
+                for (n, word) in (0..).zip(words()) {
+                    let line = n as f32 - (lines - 1.0) / 2.0 + 0.35;
+                    c.p.write(word, [x - c.p.written(word) / 2.0, middle[1] + line * self.names], self.text);
+                }
+            } else {
+                c.p.number(*map, middle, self.numbers, self.text);
+            }
             if content.home == Some(id) {
-                let corner = [middle[0] + 18.0 * s, middle[1] - 16.0 * s];
-                c.p.icon(Icon::Here, corner, 0.0, WHITE);
+                let [right, up] = if named { [half[0] - 3.0 * s, 21.0 * s] } else { [18.0 * s, 16.0 * s] };
+                c.p.icon(Icon::Here, [middle[0] + right, middle[1] - up], 0.0, WHITE);
             }
         }
     }

@@ -206,6 +206,44 @@ fn a_box_that_makes_no_sense_is_left_out_and_the_map_stays() {
     }
 }
 
+#[test]
+fn decks_that_make_no_sense_are_left_out_and_the_zone_stays() {
+    let read = |decks: &str| {
+        let pack = Pack::new("decks", &[]);
+        let map = r#"{ "file": "a", "name": null, "scale": 1, "off_x": 0, "off_y": 0 }"#;
+        let file = format!(
+            r#"{{ "format": 4, "names": {{}}, "zones": {{ "9": {{ "type": "city", "maps": {{ "0": {map} }}{decks} }} }} }}"#
+        );
+        fs::write(pack.0.join("index.json.zst"), compress_to_vec(file.as_bytes(), Fastest)).unwrap();
+        let mut worker =
+            Worker::new(Folders { maps: pack.0.clone(), themes: PathBuf::new(), settings: PathBuf::new() });
+        let zone = index(&mut worker).zones[&9].clone();
+        assert_eq!(zone.maps.len(), 1, "{decks}");
+        zone.decks.len()
+    };
+    let good = r#"{ "map": 101, "x": [-10, 10], "n": [null, 21], "h": [0, null] }"#;
+    assert_eq!(read(&format!(r#", "decks": [{good}, {good}]"#)), 2);
+    assert_eq!(read(""), 0);
+    for bad in [
+        r#"{ "map": 1, "x": [10, -10], "n": [0, 1], "h": [0, 1] }"#,
+        r#"{ "map": 1, "x": [0, 1], "n": [0, 1e99], "h": [0, 1] }"#,
+        r#"{ "map": 1, "x": [0, 1], "n": [0, 1] }"#,
+        r#"{ "map": 1, "x": [0, 1, 2], "n": [0, 1], "h": [0, 1] }"#,
+        r#"{ "map": 1, "x": ["0", 1], "n": [0, 1], "h": [0, 1] }"#,
+        r#"{ "map": 256, "x": [0, 1], "n": [0, 1], "h": [0, 1] }"#,
+        r#"{ "map": -1, "x": [0, 1], "n": [0, 1], "h": [0, 1] }"#,
+        "7",
+    ] {
+        // One bad box and all of them go: what comes after it would hold places that are not its own.
+        assert_eq!(read(&format!(r#", "decks": [{good}, {bad}]"#)), 0, "{bad}");
+    }
+    for bad in ["7", "null", "{}", "\"x\""] {
+        assert_eq!(read(&format!(r#", "decks": {bad}"#)), 0, "{bad}");
+    }
+    // Every character is looked for in each of them.
+    assert_eq!(read(&format!(r#", "decks": [{}]"#, vec![good; 1000].join(","))), 0);
+}
+
 /// At level 0 a tile has all four borders at the map's edge.
 #[test]
 fn a_tile_has_the_right_place_colours_and_borders() {

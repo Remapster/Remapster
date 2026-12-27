@@ -9,8 +9,12 @@
 //! ```
 //! Every file is one zstd frame with its checksum, so a damaged file is found when it is unpacked.
 //! Map places are map units: 0 to 512 across the map, x right, y down.
-use crate::{map_look::Tone, state::Layer, work::MapId};
-use serde::Deserialize;
+use crate::{
+    map_look::Tone,
+    state::{Layer, World},
+    work::MapId,
+};
+use serde::{Deserialize, Deserializer, de::IgnoredAny};
 use std::collections::BTreeMap;
 
 pub const FORMAT: u32 = 4;
@@ -34,9 +38,18 @@ pub struct Index {
 }
 
 impl Index {
-    /// Whether there is such a map. `None` of a zone without any map here, as nobody knows which it has.
+    /// Whether there is such a map. `None` of a zone without any map here, as nobody knows which it has. Where the place says
+    /// the map, each that it says is there.
     pub fn has(&self, id: MapId) -> Option<bool> {
-        self.zones.get(&id.zone).map(|z| z.maps.contains_key(&id.map))
+        self.zones.get(&id.zone).map(|z| !z.decks.is_empty() || z.maps.contains_key(&id.map))
+    }
+
+    /// The map that somebody is on. `said`: the game's own number, which counts only in a zone without decks.
+    pub fn map_at(&self, zone: u16, said: Option<u8>, at: World) -> Option<u8> {
+        match self.zones.get(&zone).map(|z| &z.decks[..]) {
+            None | Some([]) => said,
+            Some(decks) => Some(decks.iter().find(|d| d.holds(at)).map_or(0, |d| d.map)),
+        }
     }
 
     /// Of a zone, whether it has a map or not.
@@ -76,6 +89,53 @@ pub struct Zone {
     pub kind: String,
     /// By the game's number of the map. Only maps that can be drawn are here.
     pub maps: BTreeMap<u8, Map>,
+    /// Of a ship, on whose decks the game says the same number: the first one that holds a place has its map, and a place in none
+    /// is on map 0. Empty in every other zone, and when the pack has a list that makes no sense.
+    #[serde(default, deserialize_with = "decks")]
+    pub decks: Vec<Deck>,
+}
+
+/// A box in the world, in yalms: to the east, to the north and up, at the feet of a character.
+#[derive(Clone, Debug, Deserialize, PartialEq)]
+pub struct Deck {
+    pub map: u8,
+    pub x: Side,
+    pub n: Side,
+    pub h: Side,
+}
+
+/// From where to where. `None` is an open end.
+pub type Side = [Option<f32>; 2];
+
+/// Only which map a player sees depends on them, so a bad list costs no more than that: the game's number counts then.
+fn decks<'de, D: Deserializer<'de>>(from: D) -> Result<Vec<Deck>, D::Error> {
+    /// Everybody near the player is looked for in each, five times a second. The pack tool stops at more.
+    const MANY: usize = 100;
+    #[derive(Deserialize)]
+    #[serde(untagged)]
+    enum Read {
+        Good(Vec<Deck>),
+        Bad(IgnoredAny),
+    }
+    Ok(match Read::deserialize(from)? {
+        Read::Good(all) if all.len() <= MANY && all.iter().all(Deck::is_sound) => all,
+        Read::Good(_) | Read::Bad(_) => Vec::new(),
+    })
+}
+
+impl Deck {
+    fn is_sound(&self) -> bool {
+        let sound = |[from, to]: Side| {
+            [from, to].into_iter().flatten().all(f32::is_finite) && from.zip(to).is_none_or(|(from, to)| from < to)
+        };
+        [self.x, self.n, self.h].into_iter().all(sound)
+    }
+
+    fn holds(&self, at: World) -> bool {
+        [(self.x, at.east), (self.n, at.north), (self.h, at.height)]
+            .into_iter()
+            .all(|([from, to], v)| v.is_finite() && from.is_none_or(|from| from <= v) && to.is_none_or(|to| v <= to))
+    }
 }
 
 #[derive(Clone, Debug, Deserialize, PartialEq)]
@@ -198,7 +258,7 @@ impl Exit {
 
 impl Map {
     /// Map units of a place in the world.
-    pub fn units(&self, at: crate::state::World) -> [f32; 2] {
+    pub fn units(&self, at: World) -> [f32; 2] {
         [self.scale * at.east - self.off_x, -self.scale * at.north - self.off_y]
     }
 
@@ -208,7 +268,80 @@ impl Map {
     }
 
     /// As `units`, but `None` for what is farther than any map reaches, or no number at all.
-    pub fn place(&self, at: crate::state::World) -> Option<[f32; 2]> {
+    pub fn place(&self, at: World) -> Option<[f32; 2]> {
         Some(self.units(at)).filter(|at| at.iter().all(|v| v.abs() < 1e5))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// As the pack has them for the ferries 220 and 46 and the airship 223. Zone 9 has no list.
+    fn ships() -> Index {
+        let zone = |decks: &str| format!(r#"{{ "type": "city", "maps": {{}}{decks} }}"#);
+        let below = r#"{ "map": 101, "x": [-10, 10], "n": [-24, 21], "h": [0, 6.9] }"#;
+        let ferry = |stairs: &str| zone(&format!(r#", "decks": [{{ "map": 0, {stairs} }}, {below}]"#));
+        let airship = zone(
+            r#", "decks": [{ "map": 101, "x": [-2.1, 2.1], "n": [-0.5, 7.2], "h": [-6, 3.05] },
+                { "map": 101, "x": [-13, 13], "n": [-25, 29], "h": [-8, 0.3] }]"#,
+        );
+        let (first, second) = (
+            ferry(r#""x": [-2, 4], "n": [-18.2, -10], "h": [4.0, null]"#),
+            ferry(r#""x": [-6.4, 4], "n": [-18.3, -10], "h": [2.9, null]"#),
+        );
+        let zones = format!(r#"{{ "220": {first}, "46": {second}, "223": {airship}, "9": {} }}"#, zone(""));
+        serde_json::from_str(&format!(r#"{{ "format": 4, "zones": {zones}, "names": {{}} }}"#)).unwrap()
+    }
+
+    fn on(zone: u16, said: Option<u8>, [east, north, height]: [f32; 3]) -> Option<u8> {
+        ships().map_at(zone, said, World { east, north, height })
+    }
+
+    #[test]
+    fn the_place_says_which_deck_it_is() {
+        for (zone, at, map) in [
+            // The four places that were read in the game.
+            (220, [0.0, 26.49, 7.66], 0),
+            (220, [0.0, -22.0, 7.99], 0),
+            (220, [0.0, -10.0, 7.16], 0),
+            (220, [0.0, 0.0, 2.10], 101),
+            // Where the upper stairs end and the lower ones begin, and beside the stairs at the same height.
+            (220, [0.0, -15.0, 4.0], 0),
+            (220, [0.0, -15.0, 3.99], 101),
+            (220, [5.0, -15.0, 4.5], 101),
+            (46, [-6.0, -15.0, 2.9], 0),
+            (46, [-6.0, -15.0, 2.8], 101),
+            // The open end.
+            (220, [0.0, -15.0, 1e9], 0),
+            // In no box: beside the ship, below it, and no place at all.
+            (220, [50.0, 0.0, 2.0], 0),
+            (220, [0.0, 0.0, -3.0], 0),
+            (220, [f32::NAN; 3], 0),
+            (223, [0.0, 5.0, 3.0], 101),
+            (223, [0.0, 5.0, 3.1], 0),
+            (223, [8.0, 5.0, 0.2], 101),
+            (223, [8.0, 5.0, 3.0], 0),
+        ] {
+            // Whatever the game says, such as the 6 at the bow.
+            for said in [Some(0), Some(6), Some(101), None] {
+                assert_eq!(on(zone, said, at), Some(map), "{zone} {at:?} {said:?}");
+            }
+        }
+    }
+
+    #[test]
+    fn without_a_list_the_game_says_it() {
+        for zone in [9, 10] {
+            for said in [Some(0), Some(6), None] {
+                assert_eq!(on(zone, said, [0.0, 0.0, 2.0]), said);
+            }
+        }
+    }
+
+    #[test]
+    fn a_map_0_that_the_place_says_is_no_jump() {
+        let map = |zone| MapId { zone, map: 0 };
+        assert_eq!([220, 9, 10].map(|zone| ships().has(map(zone))), [Some(true), Some(false), None]);
     }
 }

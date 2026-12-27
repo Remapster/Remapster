@@ -25,6 +25,7 @@ UNITS = 512
 FLOOR = 'terrain.gen.walkable-L'     # the groups of map.svg with the drawn floor, one for each level (mapgen's SPEC 11)
 NEAR = 24 / PX                # a marker stands on a floor that is this near
 BESIDE = 32                   # an exit is at most one grid cell from the floor: an icon may stand at the end of the drawn way
+DECKS = 100                   # as many boxes as the addon takes for a ship (crates/core/src/pack.rs)
 TRAVEL = ('homepoint', 'survival_guide', 'waypoint', 'protowaypoint')     # they stand where a player stands
 
 
@@ -143,6 +144,28 @@ class Atlas:
             # A same_as map may have a place in the old addon, as the ships have. What lies on it there would be lost: _place stops for that.
             if m.entry.get('part_of') and m.entry.get('remapster') is not None:
                 raise Stop(f'{m.key}: is a part of {m.home}, but has an old floor of its own')
+
+        for zone, doc in self.zones.items():
+            if 'decks' in doc and not (isinstance(doc['decks'], list) and 0 < len(doc['decks']) <= DECKS and all(self._is_deck(zone, d) for d in doc['decks'])):
+                raise Stop(f'zone {zone}: the decks in zone.json are not each a map of the zone with its x, n and h, from the lower end to the higher one')
+        for zone in self.zones:
+            ship = self.ship(zone)
+            for i in {d['map'] for d in self.zones[ship]['decks']} if ship not in (None, zone) else ():
+                if f'{zone}/{i}' not in self.maps or self.maps[f'{zone}/{i}'].entry.get('same_as') != f'{ship}/{i}':
+                    raise Stop(f'zone {zone}: has the decks of zone {ship}, but no map {i} that is the same_as {ship}/{i}')
+
+    def _is_deck(self, zone, deck):
+        """Whether an entry of zone.json's decks is as docs/mapgen/SPEC.md, section 32, has it."""
+        def side(ends):
+            known = [v for v in ends if v is not None] if isinstance(ends, list) and len(ends) == 2 else [None]
+            return all(type(v) in (int, float) and abs(v) < 1e5 for v in known) and (len(known) < 2 or known[0] < known[1])
+        return (isinstance(deck, dict) and deck.keys() == {'map', 'x', 'n', 'h'} and type(deck['map']) is int and f'{zone}/{deck["map"]}' in self.maps
+                and all(side(deck[k]) for k in 'xnh'))
+
+    def ship(self, zone):
+        """The zone whose decks this one has: itself, or the one that its maps are the same as. None: it has none."""
+        homes = {int(m.entry['same_as'].split('/')[0]) for m in self.maps.values() if m.zone == zone and m.entry.get('same_as')}
+        return next((z for z in (zone, *sorted(homes)) if 'decks' in self.zones[z]), None)
 
     def _place(self, zone):
         """Puts the zone's markers on its maps, the hand-placed ones first. Of the generated ones only those that no hand-placed

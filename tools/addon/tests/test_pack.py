@@ -123,6 +123,54 @@ class Pack(unittest.TestCase):
         with self.assertRaisesRegex(Stop, 'no floor'):
             self.build()
 
+    def decks(self, *decks, **maps):
+        """The zones of the index when zone 7 has these decks, and zone 9 shows its maps."""
+        self.repo.zone(7, **{'m1': {'name': 'Main Deck'}, 'm2': {'part_of': '7/1', 'name': 'Lower Deck'}, 'm3': {}})
+        path = os.path.join(self.repo.root, 'zones/7/zone.json')
+        with open(path, encoding='utf-8') as fh:
+            doc = json.load(fh)
+        self.repo.put('zones/7/zone.json', {**doc, 'decks': list(decks)})
+        self.repo.zone(9, **(maps or {'m1': {'same_as': '7/1', 'name': 'Z'}}))
+        return json.loads(self.build()['index.json'])['zones']
+
+    def test_the_decks_of_a_ship(self):
+        decks = [{'map': 1, 'x': [-2, 4], 'n': [-18.2, -10], 'h': [4.0, None]}, {'map': 1, 'x': [-10, 10], 'n': [-24, 21], 'h': [None, 6.9]}]
+        zones = self.decks(*decks)
+        # A ship that looks like it has the same decks with the same names, and carries nothing itself
+        for zone in '79':
+            self.assertEqual((zones[zone]['decks'], zones[zone]['maps']['1']['name']), (decks, 'Main Deck'))
+        self.assertEqual(zones['7']['maps']['2']['name'], 'Lower Deck')       # drawn on the other, but with its own name
+        self.repo.zone(7, m1={'name': 'Main Deck'})
+        zones = json.loads(self.build()['index.json'])['zones']
+        self.assertTrue(all('decks' not in z for z in zones.values()))
+        self.assertEqual([zones[z]['maps']['1']['name'] for z in '79'], ['Main Deck', None])     # as before, without decks
+
+    def test_decks_that_make_no_sense(self):
+        good = {'map': 1, 'x': [-2, 4], 'n': [-18.2, -10], 'h': [4.0, None]}
+        for bad in ({**good, 'map': 8}, {**good, 'map': None}, {**good, 'map': '1'}, {**good, 'x': [4, -2]}, {**good, 'x': [4, 4]}, {**good, 'h': [0]},
+                    {**good, 'h': [float('nan'), 1]}, {**good, 'h': [0, float('inf')]}, {**good, 'h': ['0', 1]}, {**good, 'h': [False, 1]},
+                    {**good, 'z': [0, 1]}, {k: v for k, v in good.items() if k != 'n'}, 7):
+            with self.subTest(bad), self.assertRaisesRegex(Stop, 'zone 7: .*decks'):
+                self.decks(good, bad)
+        for decks in ([], [good] * 101):
+            with self.assertRaisesRegex(Stop, 'zone 7: .*decks'):
+                self.decks(*decks)
+
+    def test_decks_that_nobody_has_drawn_yet(self):
+        deck = {'map': 3, 'x': [-2, 4], 'n': [-18.2, -10], 'h': [4.0, None]}
+        zones = self.decks(deck, m1={'same_as': '7/1'}, m3={'same_as': '7/3'})
+        self.assertEqual([(zones[z]['decks'], '3' in zones[z]['maps']) for z in '79'], [([deck], False)] * 2)
+        self.repo.zone(8, m0={}, m101={})
+        with open(os.path.join(self.repo.root, 'zones/8/zone.json'), encoding='utf-8') as fh:
+            doc = json.load(fh)
+        self.repo.put('zones/8/zone.json', {**doc, 'decks': [{**deck, 'map': 101}]})
+        self.assertNotIn('8', json.loads(self.build()['index.json'])['zones'])    # none of its maps
+
+    def test_decks_of_a_ship_with_other_maps(self):
+        deck = {'map': 2, 'x': [-2, 4], 'n': [-18.2, -10], 'h': [4.0, None]}
+        with self.assertRaisesRegex(Stop, 'zone 9: .*7/2'):
+            self.decks(deck)
+
     def test_names_of_zones(self):
         # zone.json's first, then the list of zones. Nothing names 6 and 8, where the exits lead
         self.repo.zone(9, m1={'same_as': '7/1'}, name=None)

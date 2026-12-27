@@ -5,7 +5,7 @@ use rm_core::{
     input::{Area, Button, Full, Hits, Typed},
     packets::Order,
     scan::Heard,
-    state::{Action, Cell, Chord, Crowd, Hold, Key, Name, Snapshot},
+    state::{Action, Cell, Chord, Crowd, Hold, Key, Name, Snapshot, World},
     widget::{PerWidget, Widget},
     work::{ArtRequest, Done, MapId, TILE, TileKey, Wanted},
 };
@@ -171,6 +171,9 @@ impl Core {
     }
     pub fn paste(&mut self, text: &str) {
         crate::standin::note_typed(&format!("Pasted({text}) "));
+    }
+    pub fn map_at(&self, _zone: u16, said: Option<u8>, _at: World) -> Option<u8> {
+        said
     }
     pub fn crowd(&mut self, crowd: &Crowd) {
         crate::standin::note_crowd(crowd);

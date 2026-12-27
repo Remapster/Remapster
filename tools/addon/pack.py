@@ -211,9 +211,13 @@ def build(atlas, folder):
         if home.zone != m.zone and any(e['zone'] == home.zone for e in data['exits']):
             raise Stop(f'{m.key} shows the drawing of {home.key}, whose exits within zone {home.zone} would leave zone {m.zone}')
         check_theme(atlas, m, home)
-        zone = zones.setdefault(m.zone, {'type': atlas.zones[m.zone]['type'], 'maps': {}})
+        ship = atlas.ship(m.zone)
+        decks = {'decks': atlas.zones[ship]['decks']} if ship is not None else {}
+        zone = zones.setdefault(m.zone, {'type': atlas.zones[m.zone]['type'], 'maps': {}, **decks})
+        # The decks have the names of the ship that this one looks like
+        named = home if ship not in (None, m.zone) and home.zone == ship else m
         # zone.json gives the only map of a zone the zone's name, and that one the launcher knows
-        own = m.entry['name'] if m.entry['name'] != atlas.zones[m.zone]['name'] else None
+        own = named.entry['name'] if named.entry['name'] != atlas.zones[named.zone]['name'] else None
         zone['maps'][m.id] = {'file': name, 'name': own, 'scale': home.frame.scale, 'off_x': home.frame.off_x, 'off_y': home.frame.off_y,
                               'box': drawn_part(home, data)}
     if not drawn:

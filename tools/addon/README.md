@@ -34,6 +34,7 @@ The markers and exits are in `zones/<zone>/`, each with its place in the world a
 - The name is `null` unless a map has one of its own.
 - `walls` has the wall lines near each place whose name has a leader, so that the addon can keep the name clear of them. Names of exits need none: they have a plate.
 - `arrow` of an exit is the arrow that is drawn beside its name, from its start to its tip. When the addon moves the name in, it stays beyond the tip.
+- `decks` in the `zone.json` of a ship says which place is on which map, as the game says the same number on every deck ([SPEC 32](../../docs/mapgen/SPEC.md)). The index takes it over as it is. A zone whose maps are the `same_as` of a ship's gets the list and the names of that ship, and carries neither. The build stops for a map that the zone does not have, for ends in the wrong order, and for anything that is no number.
 
 **Tones.** The index has the tone of each zone (`zones/world.json`, by way of mapgen, where it is called a theme), unless it is the normal one. How a tone looks is in the addon's theme. The pack has the paper of every tone, also of those without a finished map. A map whose `map.svg` has the colours of another theme than its zone stops the build, which says what to run. `leaks.py` makes the papers again from the commit and compares them byte for byte, as a picture could be anything.
 

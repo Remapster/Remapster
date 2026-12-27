@@ -30,7 +30,7 @@ use crate::{
     settings::{Choice, Settings},
     sheet::Pictures,
     sheets::Sheets,
-    state::{Crowd, Name, Snapshot},
+    state::{Crowd, Name, Snapshot, World},
     theme::Theme,
     tiles::{Reach, Tiles, Viewed},
     view::{View, Zoom},
@@ -178,7 +178,12 @@ impl Core {
     /// Everybody near the player, when there is a new list.
     pub fn crowd(&mut self, crowd: &Crowd) {
         let index = &self.index;
-        self.dots.take(crowd, |id| index.has(id));
+        self.dots.take(crowd, |s| index.map_at(crowd.zone, s.map, s.at), |id| index.has(id));
+    }
+
+    /// The map that somebody is on, from the game's own number and their place. See `Index::map_at`.
+    pub fn map_at(&self, zone: u16, said: Option<u8>, at: World) -> Option<u8> {
+        self.index.map_at(zone, said, at)
     }
 
     /// A packet about a widescan or tracking.
@@ -330,7 +335,8 @@ impl Core {
         self.scan.advance(self.clock, now.visible.then_some(now.zone));
         if now.visible {
             let index = &self.index;
-            self.floor.see(self.clock, now.number, now.zone, now.map, |id| index.has(id));
+            let map = index.map_at(now.zone, now.map, now.at);
+            self.floor.see(self.clock, now.number, now.zone, map, |id| index.has(id));
         }
         self.close_what_ended(now);
         self.hits.opens = self.behaviour.open;
