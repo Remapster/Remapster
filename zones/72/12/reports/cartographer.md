@@ -1,26 +1,21 @@
-# Report, map 72/12, round r0
+# Report, map 72/12, round r1
 
-There were no remarks and no findings.
+## Findings
+- F001 and F004, fixed: the doorways at both exits, (864, 704) and (1344, 1120), have their door frames, with the middle open.
+- F003, fixed: the two columns on each lower floor are drawn as small closed outlines.
 
-## Drawn
-- Two halls, each with its corridor to Caedarva Mire. They have the same shape, the south-east one turned by 90 degrees, so both have the same lines.
-- All walls are built and straight. Traced lines were joined across the gaps at the door frames.
-- The drop of 4.5 yalms inside each hall, with its round balcony. The game map does not show it.
-- The doorways inside the corridors, at their narrow width (R-06).
+Nothing else in the drawing changed.
 
-## Left out on purpose
-- The terrace and parapet outside the arches: the game map ends at the arches, and the data does not count the terrace as reached.
-- The door frames at the two zone lines, so that the exits are open (E-01).
-- The bend past each exit. The way past runs straight for 32 px.
-- The two large pillars on each lower floor. I tried them, and they were blots at this size.
-- The low platforms with the round blue-green tops, and the stairs: these are for the decorator.
+## The drawing as a whole
+- Two halls of the same shape, the south-east one turned by 90 degrees, each with its corridor to Caedarva Mire.
+- The drop of 4.5 yalms inside each hall and all the narrow doorways are drawn, though the game map has neither.
+- Left out on purpose: the terrace outside the arches and the bend past each exit. The stairs and the low platforms are for the decorator.
 
 ## Unsure
-- Pillars: traced, each is about 12 square yalms, so W-08 would allow an outline. The game map has none.
-- Exit frames: R-06 asks for a doorway's true width, E-01 and the brief for an open exit. I followed the second.
-- The lower floors: neither the surveyor nor the height map shows a way back up. I did not find out whether players can get down there.
+- The columns are small: with a 3 px line only a dot of floor shows inside. I cannot see the other maps of the zone from here, so I could not compare the size.
+- The lower floors: neither the surveyor nor the height map shows a way back up.
 
 ## Checks
-- `svgq finish` still lists the two lower floors and the exit of the other hall; the handoff explains them.
-- It lists no line at the doors, which means they are open. Doors _20r and _20s lie at (2026, 1834) and (2026, 1878), far from any floor of this map, and are not drawn.
-- The drops it lists were not drawn: those I looked at are posts and pillar bases.
+- `svgq reach` calls both exits shut because it expects an opening of 40 px. The doorways are open, about 7 px clear; the handoff marks this as meant.
+- `svgq doors` finds no line across the doors, so they are open. Doors _20r and _20s lie far from this map's floor.
+- The drops listed are posts, pillar bases and the terrace that is left out.

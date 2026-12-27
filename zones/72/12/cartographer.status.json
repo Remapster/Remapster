@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f74e4fb0c9017f40a54c8fad4d5683266c2d3bc3",
+    "features.geojson": "10099ebcf105dc9afeb17316c4339f7c47611e86",
+    "frame.json": "cb5607928361c19dc9abe558c4afd70fd4a428d9",
+    "trim.json": "798d47503c0fd66c064fec814f9385a1dda7e1f4",
+    "walkable.geojson": "7234f86e5190ccbecc51ccd27c99cb00eecd2409"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -120,24 +137,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "exit-frames",
-   "text": "The door frames right at the two zone lines, (864, 704) and (1344, 1120), are left out so that each exit is fully open, as on the game map. In the data the opening there is about 6 px wide. The four doorways further in have their frames, which the game map leaves out.",
-   "applies_to": {
-    "box": [
-     1332,
-     1088,
-     1357,
-     1165
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
    "id": "exit-ways",
    "text": "The way past each exit is drawn straight for 32 px and marked as not covered, because the game map draws its walls solid. In the data it bends after that; the bend is left out.",
    "applies_to": {
@@ -203,8 +202,48 @@
    "at": "2026-12-27"
   },
   {
+   "id": "exit-frame-nw",
+   "text": "The door frame at the zone line is drawn with its true narrow opening, about 7 px clear (R-06); the game map draws the exit as wide as the corridor. The way through is open, though svgq reach calls it shut because it expects 40 px.",
+   "applies_to": {
+    "box": [
+     858,
+     690,
+     870,
+     718
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-frame-se",
+   "text": "The door frame at the zone line is drawn with its true narrow opening, about 7 px clear (R-06); the game map draws the exit as wide as the corridor. The way through is open, though svgq reach calls it shut because it expects 40 px.",
+   "applies_to": {
+    "box": [
+     1330,
+     1114,
+     1358,
+     1126
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
    "id": "pillars",
-   "text": "Two large pillars stand on each lower floor: (868, 902) and (924, 902), (1146, 1124) and (1146, 1180). They are left out as on the game map. Traced, each is about 12 square yalms, a little over the limit in W-08; outlined, they were blots.",
+   "text": "The four small closed outlines on the lower floors, at (868, 902), (924, 902), (1146, 1124) and (1146, 1180), are large round columns, not holes. The game map leaves them out.",
    "for": [
     "decorator",
     "reviewer"
@@ -228,6 +267,21 @@
    },
    "outputs": {
     "drawing.svg": "472b58fa99c865f82e653db10731bfb146d632a2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f74e4fb0c9017f40a54c8fad4d5683266c2d3bc3",
+    "features.geojson": "10099ebcf105dc9afeb17316c4339f7c47611e86",
+    "frame.json": "cb5607928361c19dc9abe558c4afd70fd4a428d9",
+    "trim.json": "798d47503c0fd66c064fec814f9385a1dda7e1f4",
+    "walkable.geojson": "7234f86e5190ccbecc51ccd27c99cb00eecd2409"
+   },
+   "outputs": {
+    "drawing.svg": "e77962b2c226e5d6b09792c3e3e21eb39ebb8a33"
    }
   }
  ]
