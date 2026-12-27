@@ -1,16 +1,20 @@
-# Review r0 of 208/3, Quicksand Caves
+# Review of 208/3, Quicksand Caves, after the zone review
 
-All 44 cells looked at. No findings.
+All 21 cells looked at. The six findings F001 to F006 are fixed. No new ones.
+
+## Where my last review was wrong
+
+- I took the sand pit's rim for a slope people walk. Measured now, it falls 2 to 3 yalms within 1 to 2 yalms on the north and south-west, so the ledge of F002 is right.
+- I judged the open hole at K-6 right. The zone's other maps draw the same trap floor as plain floor, so F001 goes before that.
 
 ## What the checks list, and why it is fine
 
-- `_5sn` "wall through": it is the lid of the sinkhole at K-6, drawn as a hole. No wall closes a way.
-- z5se not reachable: people get to the lower tunnel only by dropping through the sinkhole.
-- 25 drops with no line: I looked at them by cell, not one by one in 3D. In the cave they are boulders, the free rocks and the sandy slope round the sinkhole; in the exit corridor the drop lies under the wall line.
+- z5se not reachable: people get to the lower tunnel only through the trap floor at K-6.
+- 18 drops with no line: the ones I followed up are boulders at the cave's walls, or lie under a wall line. I did not look at each in 3D.
 
 ## What I am unsure of
 
-- **Sinkhole (K-6).** It could count as a trap floor (R-07, plain floor) or as a hole people drop through (W-11). In 3D it is an open shaft, so I judge the hole right. The other maps of the zone should draw their sinkholes the same way (Z-01).
-- **Round plates (E-7, F-10).** They are real raised stone plates, but the game map does not draw them. They stand in front of the two doors, so an editor may read them as door signs (R-07). I left them in.
-- **Seven pillars in the main hall.** The game map leaves them out. The heights give the first one 36 by 36 px, and 3D shows it as solid. I did not measure the other six.
-- **Passage to map 8 (D-11).** I saw this map only, so I did not check that the two ends line up.
+- **Gap in the pit's rim (K-6, about (1365, 740) to (1358, 753)).** The ground still falls about 2.7 yalms within 2.7 yalms there. It is gentler than the rest, but I cannot tell from the data whether people walk back up.
+- **The trap floor has no sign.** On the map nothing says that people fall through at K-6. That follows R-07.
+- **Other maps of the zone.** I see this map only, so I take the comparisons with maps 1, 2, 4, 6, 7 and 8 from the findings.
+- **Round plates (E-7, F-10).** Still drawn, though the game map leaves them out. The zone review raised nothing on them here.

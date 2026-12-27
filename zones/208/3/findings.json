@@ -60,6 +60,41 @@
     "H-11": "side hall's south-east corner joins"
    },
    "summary": "The map is clean and reads like the game map, with true door widths and the lower tunnel the game map leaves out. Halls, cave and tunnel are whole, both exits and the passage are open, and the labels are clear. No findings."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T13:03Z",
+   "reviewed": {
+    "decor.svg": "d079cb707fa70a00409ef73f24ceb35a6ff87414",
+    "drawing.svg": "4cdfc3e0618b2f24d385e625a54f84821bba9449",
+    "labels.json": "990ca7cf0619fb224a65c6fb74161237eb40d6e7",
+    "map.svg": "c680a8e143987b0fc83e3d2e295eff806e686e64"
+   },
+   "coverage": {
+    "K-5": "wall-23 closes round the rock's foot, no stencil left; the drops listed are boulders at the cave's wall",
+    "L-5": "tunnel bend unchanged, walls whole",
+    "K-6": "floor runs on over the trap floor, the tunnel's round end is dashed under it; ledge-25 and ledge-26 stand on the rim and join the cave's wall, open in the west where the slope is gentler",
+    "L-6": "tunnel bend unchanged, walls whole",
+    "I-5": "cave way unchanged; the drops listed are boulders against its walls",
+    "J-5": "way opens into the cave, walls whole; no trace of the taken-out stencil",
+    "I-6": "cave's mouth open into the hall, hall's end closed",
+    "J-6": "wall-24 closes round the rock's foot, no stencil left, cave's wall whole",
+    "M-4": "way past exit z5se now solid and fading, the arrow starts at its end",
+    "N-4": "walls run on into the way past the exit without a break",
+    "M-5": "tunnel unchanged, walls whole",
+    "N-5": "tunnel bend unchanged, walls whole",
+    "H-6": "hall unchanged, long straight walls",
+    "E-8": "hall's west wall unchanged and whole",
+    "D-9": "caved-in end is natural floor from x 563 where the texture changes, its wall uneven from there and joined to the built walls",
+    "E-9": "short corridor opens into the hall, both corners join",
+    "E-10": "hall's west wall unchanged and whole, pillars closed",
+    "I-9": "corridor unchanged, corners join",
+    "J-9": "way past exit z5s4 now solid and fading, the arrow starts at its end; the 1.2 yalm drop listed lies under the east wall line",
+    "I-10": "corridor unchanged, corners join",
+    "J-10": "corridor unchanged, corners join"
+   },
+   "summary": "All six findings of the zone review are fixed. The cave now has its sand pit with a ledge at the rim, plain floor over the trap floor and two rock outlines; the caved-in end is natural floor and both ways past the exits are solid. Nothing new found."
   }
  ],
  "findings": [
@@ -93,6 +128,13 @@
       "wall-20",
       "wall-21"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-t359fa is gone and floor-17 runs on over the trap floor (R-07); wall-20 and wall-21 meet in the tunnel's round end, dashed under the pit"
     }
    ],
    "role": "cartographer",
@@ -113,7 +155,7 @@
    "category": "design",
    "title": "The trap floor in the cave is drawn as an open hole",
    "text": "The zone has five such sand pits, each with the same trap floor (16 x 16 yalms in doors.md). Map 3 draws its one (_5sn) as a dark hole. Map 2 (_5so, _5sp), map 6 (_5sl) and map 8 (_5sm) draw plain floor, as R-07 of the dungeon page says: a trap floor is plain floor. A player takes this one for another kind of thing (Z-01). Right: take the closed outline wall-t359fa out and let floor-17 run on over it. The two dashed sides of the tunnel below (wall-20, wall-21) then need the tunnel's round end, dashed too, so that they join under the pit as on maps 2, 6 and 8. The open holes on maps 4 and 7 are broken floor with no trap floor and stay.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F002",
@@ -144,6 +186,13 @@
       "floor-16",
       "floor-17"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-25 and ledge-26 stand on the rim, where the heights fall 2 to 3 yalms within 1 to 2 yalms, and both join the cave's wall. The gap in the west is at the gentler part. In the south and east the slope runs up to the cave's wall itself, so ending at (1368, 781) is right"
     }
    ],
    "role": "cartographer",
@@ -162,7 +211,7 @@
    "category": "missing",
    "title": "The sand pit has no line at its rim",
    "text": "The floor drops about 4 yalms into the pit round (1398, 758), from -1.5 to -6. Its rim falls 2 to 3 yalms within about 1 yalm, which people cannot walk up (W-05). Map 6 draws this rim for the same pit (ledge-teab7c, ledge-3); here there is none. Right: a natural ledge along the rim, about through (1376, 795), (1363, 767), (1360, 758), (1367, 740), (1379, 725), (1398, 720), (1422, 716), joined to the cave's wall at its ends and open at the gentler part near (1359, 748). Look at the exact line in the height map. This is apart from the trap floor in its middle, which is a finding of its own.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F003",
@@ -191,6 +240,13 @@
       "rock-east",
       "rock-south"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both rock stencils are gone and nothing is left in their place but the outlines"
     }
    ],
    "role": "decorator",
@@ -209,7 +265,7 @@
    "category": "design",
    "title": "Rocks in the cave are stencils of the open land",
    "text": "The two rocks are drawn with the stencil rm-rock. A dungeon has no stencils of the open land (L-09), and maps 1 and 7 draw such rocks as closed natural outlines, in the rock's own shape (Z-01). Right: no stencil here. The cartographer has a finding for the outlines.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F004",
@@ -239,6 +295,13 @@
       "wall-24",
       "floor-16"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-23 and wall-24 are closed natural outlines on the rocks as the texture shows them, with no floor inside and no hole mark"
     }
    ],
    "role": "cartographer",
@@ -256,7 +319,7 @@
    "category": "design",
    "title": "The two rocks in the cave need outlines",
    "text": "Maps 1 and 7 draw the big rocks in their caves as closed natural outlines with no floor inside. Here the rocks at (1361, 689), about 22 square yalms and 3.7 yalms tall, and at (1313, 735), about 19 square yalms and 3 yalms tall, are only stencils, which the decorator is to take out. Right: a closed rm-s-wall along each rock's foot, with the floor open inside, as on map 1 at (1049, 1238), and no hole mark.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F005",
@@ -288,6 +351,13 @@
       "wall-t84777",
       "wall-t9b55a"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-22 is natural floor west of x 563, where the texture changes, and wall-3 is uneven from the same point and joins the built walls"
     }
    ],
    "role": "cartographer",
@@ -308,7 +378,7 @@
    "category": "design",
    "title": "The caved-in end of the side passage is laid floor",
    "text": "The short dead ends of the halls are all alike: the last piece is caved in and its ground is earth. Maps 1, 2 and 8 give that piece natural floor (rm-f-floor_field); here it is laid floor to the end. The texture changes at x 563. Right: natural floor west of there, as on map 8 at (806, 1024) (F-01, Z-01).",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F006",
@@ -337,6 +407,13 @@
       "floor-15",
       "floor-19"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the walls past z5s4 and z5se are solid and fade out, in J-9 and in M-4"
     }
    ],
    "role": "cartographer",
@@ -355,7 +432,7 @@
    "category": "design",
    "title": "The ways past the exits are dashed",
    "text": "Past the exits the walls are drawn solid and fading on maps 1, 4, 6, 7 and 8, and dashed here, though the ways are of the same kind: roofed corridors and tunnels that run on, with nothing more over them than over the rest of the map. The game map draws the ways on in solid lines too, where it shows them. One zone has one style for this (Z-01, E-02). Right: data-covered=\"no\" on floor-15 and floor-19. Also in: M-4.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
