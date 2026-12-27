@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "af7b5ce40fef33525b80a3fc50e39ad79ced24c7",
+    "edges.geojson": "2bf84810a63c088ae0b1adc14e724dd8cedfa503",
+    "features.geojson": "0d73135504b28110846db7c80b4036b9303a2cd6",
+    "frame.json": "557076889b57c888eb015260487918965521713f",
+    "trim.json": "7d469b7af08c0ee3b303db76e0ed23ef485bc7bb",
+    "walkable.geojson": "3d47c393df295ca35ca9705af7df3ed44132ec99"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ivy-marks",
+   "text": "The small vines at the two ledges are drawn on purpose, though the game map has none. The 3D view shows one vine hanging from the top of each ledge to the low north side; people climb there.",
+   "applies_to": {
+    "box": [
+     1000,
+     1155,
+     1232,
+     1320
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lava-pits",
+   "text": "The game map fills the nine pits with red. Here compose fills them as pits, and I add no lava colour (M-04, W-11). The part of the four large ones that the game map draws behind the wall is left out: it is no floor.",
+   "applies_to": {
+    "box": [
+     796,
+     652,
+     1432,
+     1084
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "yahse-twice",
+   "text": "The game map prints Yahse Hunting Grounds once for two roads. The roads end about 370 px apart, more than the 160 px within which exits share a label (E-05), so each has its own.",
+   "applies_to": {
+    "box": [
+     888,
+     1340,
+     1830,
+     1690
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cirdas-name",
+   "text": "The game map draws the road to Cirdas Caverns but prints no name or arrow there. Both come from the exit data.",
+   "applies_to": {
+    "box": [
+     370,
+     1370,
+     645,
+     1660
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "af7b5ce40fef33525b80a3fc50e39ad79ced24c7",
+    "edges.geojson": "2bf84810a63c088ae0b1adc14e724dd8cedfa503",
+    "features.geojson": "0d73135504b28110846db7c80b4036b9303a2cd6",
+    "frame.json": "557076889b57c888eb015260487918965521713f",
+    "trim.json": "7d469b7af08c0ee3b303db76e0ed23ef485bc7bb",
+    "walkable.geojson": "3d47c393df295ca35ca9705af7df3ed44132ec99"
+   },
+   "outputs": {
+    "decor.svg": "416282719f95ea27e37db35a62c44ece6e7d9715",
+    "labels.json": "f0a8b57c3bf5d4890fe16c302bb709c05e4a48f4"
+   }
+  }
+ ]
+}
