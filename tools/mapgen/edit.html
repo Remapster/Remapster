@@ -1,0 +1,1387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Map editor</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23d9b36c'/%3E%3Cpath d='M4 4h8M8 4v8' stroke='%2317191c' stroke-width='2'/%3E%3C/svg%3E">
+<!--
+The page of `mg edit` (docs/mapgen/EDITOR.md is the interface with the server). One file, plain JavaScript. Its parts, in order:
+  helpers, server      small tools; every call to the server
+  tabs, store          a tab is one open map; its state is immutable, so undo is a list of states; drafts, saving, composing
+  drawn                what the server drew of each entry: the page never works out a label's look
+  view                 zoom and pan; the layers of the map; the handles over them
+  kinds                what can be selected: label, title, compass. A new kind is one more entry of KINDS with the same functions
+  tools                pointer, keys, typing on the map
+  panels, dialogs      the side at the right, the chooser, questions
+Positions are px of the 2048 px map; the SVG of a label is in units of 4 px.
+-->
+<style>
+@font-face { font-family: 'Crimson Pro'; font-weight: 200 900; font-style: normal; src: url('/asset/CrimsonPro%5Bwght%5D.ttf?t=__TOKEN__'); }
+@font-face { font-family: 'Crimson Pro'; font-weight: 200 900; font-style: italic; src: url('/asset/CrimsonPro-Italic%5Bwght%5D.ttf?t=__TOKEN__'); }
+@font-face { font-family: 'Uncial Antiqua'; src: url('/asset/UncialAntiqua-Regular.ttf?t=__TOKEN__'); }
+:root {
+  color-scheme: dark;
+  --bg: #1b1b1d; --bar: #202226; --panel: #24272b; --field: #191b1e; --line: #34383e; --text: #dcd9d2; --muted: #969ba4;
+  --hover: #2f3338; --on: #3a4250; --accent: #8fb8ea; --warn: #e5a768; --bad: #ee8d80; --good: #8fc69a; --paper: #edd08e;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font: 13px/1.4 system-ui, "Segoe UI", sans-serif; }
+body { display: grid; grid-template: 38px minmax(0, 1fr) 26px / 44px minmax(0, 1fr) 288px; }
+body.start { grid-template-columns: 44px minmax(0, 1fr) 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { background: none; border: 1px solid transparent; border-radius: 5px; padding: 4px 9px; cursor: pointer; }
+button:hover:not(:disabled) { background: var(--hover); }
+button:disabled { opacity: .4; cursor: default; }
+button.line { border-color: var(--line); background: var(--panel); }
+button.line:hover:not(:disabled) { background: var(--hover); }
+button.main { background: #35507a; border-color: #4a6a9c; color: #fff; }
+button.main:hover:not(:disabled) { background: #3f5e8e; }
+button.on { background: var(--on); border-color: #536078; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+input, select, textarea { background: var(--field); border: 1px solid var(--line); border-radius: 5px; padding: 4px 7px; min-width: 0; }
+input[type=range] { padding: 0; border: 0; background: none; accent-color: var(--accent); width: 100%; margin: 0; height: 18px; }
+input[type=checkbox] { accent-color: var(--accent); margin: 0; }
+svg.i { width: 18px; height: 18px; display: block; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+[hidden] { display: none !important; }
+
+#tabs { grid-column: 1 / -1; display: flex; align-items: stretch; background: var(--bar); border-bottom: 1px solid var(--line); min-width: 0; }
+#tablist { display: flex; align-items: stretch; min-width: 0; overflow: hidden; flex: 0 1 auto; }
+.tab { display: flex; align-items: center; gap: 7px; padding: 0 5px 0 12px; border-right: 1px solid var(--line); cursor: pointer; min-width: 74px; max-width: 250px; flex: 0 1 auto; color: var(--muted); position: relative; border-radius: 0; }
+.tab span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tab:hover { background: var(--hover); }
+.tab.sel { background: var(--bg); color: var(--text); box-shadow: inset 0 2px 0 var(--accent); }
+.tab .x { padding: 2px; border-radius: 4px; opacity: .65; flex: none; }
+.tab .x svg { width: 14px; height: 14px; }
+.tab .x:hover { opacity: 1; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--warn); flex: none; }
+.spin { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--muted); border-top-color: var(--accent); animation: spin .8s linear infinite; flex: none; }
+@keyframes spin { to { transform: rotate(1turn); } }
+#tabs .gap { flex: 1; }
+#tabs .do { display: flex; gap: 6px; align-items: center; padding: 0 10px; flex: none; }
+#plus { padding: 0 11px; border-radius: 0; flex: none; }
+
+#tools { background: var(--bar); border-right: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 7px 0; }
+#tools button { width: 34px; height: 34px; padding: 0; display: grid; place-items: center; }
+#tools hr { width: 24px; border: 0; border-top: 1px solid var(--line); margin: 4px 0; }
+
+#view { position: relative; overflow: hidden; outline: none; touch-action: none; user-select: none; -webkit-user-select: none; min-width: 0; }
+#stage { position: absolute; left: 0; top: 0; width: 2048px; height: 2048px; transform-origin: 0 0; isolation: isolate; }
+#stage.moves { will-change: transform; }
+#stage > * { position: absolute; left: 0; top: 0; width: 2048px; height: 2048px; display: block; pointer-events: none; }
+#stage > svg { overflow: visible; }
+#over { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#typing { position: absolute; left: 0; top: 0; transform-origin: 0 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: rgba(255, 246, 220, .3); outline: 1.5px solid #2f6fc4; outline-offset: 4px;
+          resize: none; overflow: hidden; user-select: text; -webkit-user-select: text; caret-color: #20140a; }
+#divider { position: absolute; top: 0; bottom: 0; width: 24px; margin-left: -12px; cursor: ew-resize; }
+#divider::before { content: ''; position: absolute; left: 11px; top: 0; bottom: 0; width: 2px; background: #fff; box-shadow: 0 0 0 1px #000a; }
+#divider::after { content: ''; position: absolute; left: 1px; top: 50%; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px #000a, 0 2px 6px #0008; }
+#divider b { position: absolute; top: 12px; padding: 2px 9px; background: #17191cdd; border-radius: 4px; font-weight: 500; white-space: nowrap; }
+#divider b:first-child { right: 20px; } #divider b:last-child { left: 20px; }
+#empty { position: absolute; inset: 0; overflow: auto; padding: 34px 24px; display: flex; justify-content: center; }
+#empty .in { width: min(960px, 100%); }
+#empty h1 { font-size: 22px; font-weight: 600; margin: 0 0 14px; }
+#wait { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); display: flex; gap: 10px; align-items: center; color: var(--muted); }
+#notes { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; flex-direction: column; gap: 6px; align-items: center; max-width: min(720px, 94%); z-index: 3; }
+.note { background: #101214f2; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 6px; padding: 7px 8px 7px 12px; display: flex; gap: 10px; align-items: center; box-shadow: 0 4px 16px #0008; }
+.note.bad { border-left-color: var(--bad); } .note.good { border-left-color: var(--good); }
+.note span { white-space: pre-wrap; max-height: 30vh; overflow: auto; }
+
+#panel { background: var(--panel); border-left: 1px solid var(--line); overflow-y: auto; scrollbar-width: thin; }
+#panel section { padding: 11px 14px 12px; border-bottom: 1px solid var(--line); display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); }
+#panel h2, #empty h2 { font-size: 12px; font-weight: 600; margin: 0; color: var(--muted); display: flex; justify-content: space-between; align-items: center; min-height: 24px; }
+#panel h1 { font-size: 15px; font-weight: 600; margin: 0; overflow-wrap: anywhere; }
+#panel p { margin: 0; }
+.row { display: flex; gap: 8px; align-items: center; min-width: 0; }
+.row > .grow { flex: 1; min-width: 0; }
+.slide { display: grid; grid-template-columns: 1fr auto auto; gap: 1px 7px; align-items: center; }
+.slide input[type=range] { grid-column: 1 / -1; }
+.num { width: 50px; text-align: right; padding: 2px 5px; font-variant-numeric: tabular-nums; }
+button.reset { font-size: 11.5px; padding: 2px 6px; color: var(--accent); }
+button.reset:disabled { color: var(--muted); }
+.seg { display: flex; }
+.seg button { flex: 1; border: 1px solid var(--line); border-radius: 0; margin-left: -1px; padding: 4px 6px; display: grid; place-items: center; min-width: 32px; white-space: nowrap; }
+.seg button:first-child { border-radius: 5px 0 0 5px; margin-left: 0; } .seg button:last-child { border-radius: 0 5px 5px 0; }
+.seg button.on { border-color: #536078; }
+textarea.text { width: 100%; min-height: 58px; resize: vertical; }
+.pick { width: 100%; display: flex; align-items: center; gap: 8px; text-align: left; padding: 5px 8px; }
+.pick .name { flex: 1; }
+.sample { background: var(--paper); border-radius: 3px; height: 26px; width: 84px; flex: none; padding: 0 3px; }
+.list { position: fixed; background: #1d1f23; border: 1px solid #4a4f57; border-radius: 7px; padding: 4px; box-shadow: 0 8px 28px #000a; z-index: 10; max-height: 60vh; overflow: auto; display: grid; margin: 0; color: inherit; inset: auto; }
+.files { display: grid; gap: 2px; }
+.files button { text-align: left; padding: 5px 7px; display: grid; }
+.files b { font-weight: 500; }
+.files .muted { font-size: 12px; overflow-wrap: anywhere; }
+kbd { font: 12px ui-monospace, Consolas, monospace; background: var(--field); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; white-space: nowrap; }
+pre.said { white-space: pre-wrap; overflow-wrap: anywhere; font: 12px/1.45 ui-monospace, Consolas, monospace; margin: 0; color: var(--muted); max-height: 40vh; overflow: auto; user-select: text; }
+
+#status { grid-column: 1 / -1; display: flex; align-items: center; gap: 18px; background: var(--bar); border-top: 1px solid var(--line); padding: 0 6px 0 12px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; }
+#status .hint { flex: 1; overflow: hidden; text-overflow: ellipsis; }
+#status button { padding: 0 7px; font-size: 12px; height: 20px; }
+#at { min-width: 118px; } #cell { min-width: 34px; } #zoom { min-width: 40px; text-align: right; }
+
+dialog { background: var(--panel); color: var(--text); border: 1px solid #4a4f57; border-radius: 10px; padding: 18px 20px; box-shadow: 0 16px 60px #000c; max-width: min(560px, 92vw); max-height: 88vh; }
+dialog::backdrop { background: #0009; }
+dialog h1 { font-size: 16px; font-weight: 600; margin: 0 0 8px; }
+dialog p { margin: 0 0 10px; }
+dialog .acts { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; flex-wrap: wrap; }
+dialog.tall .acts { flex-direction: column; } dialog.tall .acts button { text-align: left; padding: 8px 12px; }
+.maps { display: grid; gap: 1px; overflow: auto; }
+.maps button { display: flex; gap: 10px; text-align: left; padding: 6px 9px; align-items: baseline; }
+.maps button.at { background: var(--on); }
+.maps .z { width: 46px; color: var(--muted); font-variant-numeric: tabular-nums; flex: none; }
+.maps .grow { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chooser input { width: 100%; font-size: 15px; padding: 8px 11px; margin-bottom: 8px; }
+dialog.choose { width: 620px; } dialog.choose .maps { height: min(480px, 60vh); align-content: start; }
+#empty .cols { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; align-items: start; }
+#empty .maps { height: calc(100vh - 210px); align-content: start; }
+.keys { display: grid; grid-template-columns: auto 1fr; gap: 5px 16px; align-items: baseline; margin: 0 0 8px; }
+@media (max-width: 1100px) { #empty .cols { grid-template-columns: 1fr; } #empty .maps { height: 50vh; } }
+</style>
+<style id="mapcss"></style>
+</head>
+<body>
+<header id="tabs"><div id="tablist" role="tablist"></div><button id="plus"></button><div class="gap"></div><div class="do" id="do"></div></header>
+<nav id="tools" aria-label="Tools"></nav>
+<main id="view" tabindex="0" aria-label="The map">
+  <div id="stage" hidden></div>
+  <svg id="over"></svg>
+  <textarea id="typing" hidden spellcheck="false" aria-label="The text of the label"></textarea>
+  <div id="divider" hidden><b>Before</b><b>After</b></div>
+  <div id="empty" hidden></div>
+  <div id="wait" hidden><i class="spin"></i><span></span></div>
+  <div id="notes" aria-live="polite"></div>
+</main>
+<aside id="panel"></aside>
+<footer id="status"><span id="at"></span><span id="cell"></span><span class="hint" id="hint"></span><span id="kept"></span>
+<span class="row" style="gap:2px"><button id="out"></button><span id="zoom"></span><button id="in"></button><button id="fit"></button><button id="full"></button></span></footer>
+<script>
+'use strict';
+// ---- helpers ------------------------------------------------------------------------------------------------------------
+const TOKEN = '__TOKEN__', SIDE = 2048, U = 4;
+const $ = id => document.getElementById(id);
+const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
+const r2 = v => Math.round(v * 100) / 100;
+const add = (a, b) => [a[0] + b[0], a[1] + b[1]], sub = (a, b) => [a[0] - b[0], a[1] - b[1]];
+const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+const turned = (p, c, deg) => {
+  const t = deg * Math.PI / 180, x = p[0] - c[0], y = p[1] - c[1];
+  return [c[0] + x * Math.cos(t) - y * Math.sin(t), c[1] + x * Math.sin(t) + y * Math.cos(t)];
+};
+const without = (o, ...keys) => { const r = { ...o }; for (const k of keys) delete r[k]; return r; };
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const MAC = /Mac/.test(navigator.platform), CTRL = MAC ? 'Cmd' : 'Ctrl';
+
+function same(a, b) {                                    // equal, whatever the order of the keys
+  if (a === b) return true;
+  if (!a || !b || typeof a !== 'object' || typeof b !== 'object' || Array.isArray(a) !== Array.isArray(b)) return false;
+  const k = Object.keys(a).filter(x => a[x] !== undefined), l = Object.keys(b).filter(x => b[x] !== undefined);
+  return k.length === l.length && k.every(x => Object.hasOwn(b, x) && same(a[x], b[x]));
+}
+function h(tag, props, ...kids) {                        // an element: on* are listeners, `tip` its tooltip, the rest properties or attributes
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v == null || v === false) continue;
+    if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (k === 'tip') { e.title = v; if (!e.textContent) e.setAttribute('aria-label', v); }
+    else if (k === 'cls') e.className = v;
+    else if (k in e && k !== 'list' && k !== 'style') e[k] = v;
+    else e.setAttribute(k, v);
+  }
+  e.append(...kids.flat().filter(x => x != null && x !== false));
+  return e;
+}
+const ICONS = {
+  select: 'M6 3l12 9-6 1-3 6z', label: 'M5 6V4h14v2M12 4v16M9 20h6', undo: 'M8 5L4 9l4 4M4 9h9a6 6 0 010 12h-3', redo: 'M16 5l4 4-4 4M20 9h-9a6 6 0 000 12h3',
+  help: 'M7.500 8.500a4.500 4.500 0 117.500 3c-1.700 1.400-3 2-3 4M12 19.500v.01', plus: 'M12 5v14M5 12h14', close: 'M6 6l12 12M18 6L6 18',
+  left: 'M4 6h16M4 12h9M4 18h13', center: 'M4 6h16M8 12h8M6 18h12', right: 'M4 6h16M11 12h9M7 18h13',
+  top: 'M4 4h16M12 20V9M8 12l4-4 4 4', middle: 'M4 12h16M12 3v5M10 6l2 2 2-2M12 21v-5M10 18l2-2 2 2', bottom: 'M4 20h16M12 4v11M8 12l4 4 4-4',
+  down: 'M7 10l5 5 5-5', map: 'M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2zM9 4v14M15 6v14', trash: 'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13',
+  straight: 'M4 18L20 6', elbow: 'M4 18V7h16', curve: 'M4 18Q4 7 20 7',
+  none: 'M4 12h16', dot: 'M9 12h11M5.500 12a1.500 1.500 0 103 0 1.500 1.500 0 10-3 0', ring: 'M10 12h10M4 12a3 3 0 106 0 3 3 0 10-6 0', square: 'M9 12h11M4 9.500h5v5H4z', arrow: 'M4 12h16M10 7l-6 5 6 5',
+};
+function icon(name) {
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('class', 'i'); s.setAttribute('aria-hidden', 'true'); p.setAttribute('d', ICONS[name]); s.append(p);
+  return s;
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+// ---- server ---------------------------------------------------------------------------------------------------------------
+class Refused extends Error { constructor(code, body) { super(body.error || 'Something went wrong.'); this.code = code; this.body = body; } }
+let away = null;                                         // the note that says that the server does not answer
+async function call(method, url, body, more) {
+  let r;
+  try {
+    r = await fetch(url, { method, headers: { 'X-Edit-Token': TOKEN, 'Content-Type': 'application/json' }, body: body && JSON.stringify(body), ...more });
+  } catch (e) {
+    away ||= note('The editor is not running any more. Start it again and keep this window open: your changes are still here.', { bad: true });
+    throw new Refused(0, { error: 'The editor is not running any more.' });
+  }
+  away?.remove(); away = null;
+  const got = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Refused(r.status, got);
+  return got;
+}
+function note(text, { bad, good, act, stay } = {}) {     // a line at the bottom of the map; an error stays until it is closed
+  const e = h('div', { cls: 'note' + (bad ? ' bad' : good ? ' good' : ''), role: bad ? 'alert' : 'status' }, h('span', {}, text),
+    act && h('button', { cls: 'line', onclick: () => { e.remove(); act[1](); } }, act[0]),
+    h('button', { tip: 'Close this message', onclick: () => e.remove() }, icon('close')));
+  $('notes').append(e);
+  while ($('notes').children.length > 4) $('notes').firstChild.remove();
+  if (!bad && !stay) setTimeout(() => e.remove(), 7000);
+  return e;
+}
+const failed = (what, e) => { if (e.code !== 0) note(`${what} ${e.message}`, { bad: true }); if (!(e instanceof Refused)) console.error(e); };
+
+// ---- tabs and store --------------------------------------------------------------------------------------------------------
+let START = { maps: [], styles: [], drafts: [], changed: [] };
+let tabs = [], tab = null;                               // the open maps, and the one that is shown
+const mapOf = key => START.maps.find(m => m.map === key) || { map: key, name: key, zone: +key.split('/')[0] };
+const shortName = m => m.name + (m.line ? ' ' + (m.line.match(/#\d+/) || ['(' + m.line + ')'])[0] : '');
+
+const newTab = key => ({
+  map: key, doc: null, base: null, state: null, undo: [], redo: [], before: null, merge: null, sel: [], node: null, view: null,
+  shown: { label: {} }, wrong: new WeakSet(), dirty: false, kept: null, job: null, result: null, compare: false, split: SIDE / 2, busy: '',
+});
+
+function select(t, keys, nodeAt = null) {
+  t.sel = keys; t.node = nodeAt;
+  paint();
+}
+// A gesture calls live() for every step and settle() at its end: one step of undo. commit() is both at once.
+function live(t, state) {
+  t.before ||= { state: t.state, sel: t.sel, node: t.node };
+  t.state = state;
+  paint();
+}
+function settle(t, merge = null) {
+  const was = t.before;
+  t.before = null;
+  if (!was || was.state === t.state || same(was.state, t.state)) { if (was) t.state = was.state; return paint(); }
+  const now = Date.now();
+  if (!(merge && t.merge?.name === merge && now - t.merge.at < 900)) t.undo.push(was);
+  if (t.undo.length > 300) t.undo.shift();
+  t.merge = merge && { name: merge, at: now };
+  t.redo = [];
+  changed(t);
+}
+function commit(t, state, sel = t.sel, merge = null) { if (t.before) settle(t); live(t, state); t.sel = sel; settle(t, merge); }
+function cancel(t) { if (t.before) { t.state = t.before.state; t.sel = t.before.sel; t.before = null; } paint(); }
+function step(t, from, to) {                             // undo and redo
+  if (!t?.state) return;
+  endTyping();
+  if (t.before) settle(t);
+  const s = t[from].pop();
+  if (!s) return;
+  t[to].push({ state: t.state, sel: t.sel, node: t.node });
+  t.state = s.state; t.sel = s.sel.filter(k => exists(t, k)); t.node = null; t.merge = null;
+  changed(t);
+}
+const undo = t => step(t, 'undo', 'redo'), redo = t => step(t, 'redo', 'undo');
+
+function changed(t) {
+  t.dirty = !same(t.state, t.base.state);
+  t.touched = true;
+  clearTimeout(t.timer);
+  t.timer = setTimeout(() => keepDraft(t), 1000);
+  paint(); paintTabs();
+}
+async function keepDraft(t, leaving) {                   // the draft on the server is as the tab is
+  clearTimeout(t.timer);
+  if (!t.touched || !t.state || t.saving) return;
+  if (t.keeping && !leaving) { t.timer = setTimeout(() => keepDraft(t), 300); return; }
+  t.touched = false; t.keeping = true;
+  try {
+    if (t.dirty) {
+      const body = { state: t.state, base: t.base };
+      const small = leaving && JSON.stringify(body).length < 60000;       // more than that a browser does not send while it leaves
+      t.kept = new Date();
+      await call('PUT', `/api/draft/${t.map}`, body, { keepalive: !!small });
+    } else {
+      t.kept = null;
+      await call('DELETE', `/api/draft/${t.map}`, undefined, { keepalive: !!leaving });
+    }
+    if (START.drafts.some(d => d.map === t.map) !== t.dirty) lists();
+  } catch (e) {
+    t.kept = null; t.touched = true;
+    if (e.code !== 0) failed('The draft could not be kept.', e);
+    t.timer = setTimeout(() => keepDraft(t), 5000);
+  }
+  t.keeping = false;
+  paintStatus();
+}
+async function lists() {
+  try { Object.assign(START, await call('GET', '/api/lists')); } catch (e) { return; }
+  panelSign = ''; paint(); if (!tab) paintStart();
+}
+
+// The state as the server gives it, with the objects of `like` for all that is equal: what was drawn is known by its object.
+function intern(state, like) {
+  const by = new Map((like.labels || []).map(e => [e.id, e])), out = { ...state };
+  for (const k of Object.keys(out)) if (same(out[k], like[k])) out[k] = like[k];
+  if (out.labels !== like.labels) out.labels = (state.labels || []).map(e => same(e, by.get(e.id)) ? by.get(e.id) : e);
+  return out;
+}
+function takeDoc(t, doc, state) {                        // a tab's files are as `doc` says; its state is `state`, or the files'
+  t.doc = doc; t.base = doc.base;
+  remember(t, doc.base.state, doc.drawn);
+  t.state = state ? intern(state, doc.base.state) : doc.base.state;
+  t.dirty = !same(t.state, t.base.state);
+  t.sel = t.sel.filter(k => exists(t, k));
+  t.stage = null;
+}
+async function load(t) {
+  if (t.doc || t.busy) return;
+  t.busy = 'Opening the map ...'; paint();
+  try {
+    const doc = await call('GET', `/api/map/${t.map}`);
+    takeDoc(t, doc);
+    t.busy = '';
+    for (const p of doc.problems || []) note(p, { bad: true });
+    if (doc.draft) {
+      t.state = intern(doc.draft.state, doc.base.state); t.kept = new Date();
+      t.dirty = !same(t.state, t.base.state);
+      if (doc.behind.length) { t.base = doc.draft.base; t.dirty = true; paint(); paintTabs(); await behind(t, doc.behind); }
+      else if (t.dirty) note(`${shortName(mapOf(t.map))}: your unsaved changes are back.`);
+    }
+  } catch (e) { t.busy = ''; t.failed = e.message; failed('The map could not be opened.', e); }
+  paint(); paintTabs();
+}
+// The files changed since the person's changes began: their choice.
+async function behind(t, files) {
+  const got = await ask('The files of this map changed', [
+    `Since you began with ${mapOf(t.map).name}, somebody or something else changed ${files.join(', ')}. Your changes are not lost.`],
+    [['Put my changes on the new files', 'rebase', 'main'], ['Keep looking at my changes as they are', 'look'], ['Drop my changes and take the new files', 'drop']], 'tall');
+  try {
+    if (got === 'rebase') {
+      const r = await call('POST', `/api/rebase/${t.map}`, { state: t.state, base: t.base });
+      takeDoc(t, r.doc, r.state);
+      t.undo = []; t.redo = []; changed(t);
+      if (r.both.length) await ask('Changed by both', ['These were changed in the files and by you. Yours stay, so have a look at them:', h('ul', {}, r.both.map(id => h('li', {}, nameOf(t, id))))], [['All right', 'ok', 'main']]);
+      else note('Your changes are on the new files.', { good: true });
+      return true;
+    }
+    if (got === 'drop') {
+      await call('DELETE', `/api/draft/${t.map}`);
+      takeDoc(t, await call('GET', `/api/map/${t.map}`));
+      t.undo = []; t.redo = []; t.touched = false; t.kept = null; paint(); paintTabs(); lists();
+    }
+  } catch (e) { failed('That did not work.', e); }
+  return false;
+}
+const nameOf = (t, id) => { const e = t.state.labels.find(e => e.id === id); return e ? said(t, e).replace(/\n/g, ' ') || id : { title: 'The title', compass: 'The compass' }[id] || id; };
+
+async function save(t, compose) {
+  if (!t?.state || t.saving) return;
+  endTyping();
+  if (t.before) settle(t);
+  if (t.job) return note('This map is being composed. Save again when it is done.');
+  clearTimeout(t.timer);
+  while (t.keeping) await wait(30);
+  t.saving = compose ? 'Saving and composing' : 'Saving'; paintTabs(); paintStatus();
+  const sent = t.state;
+  try {
+    const r = await call('POST', `/api/save/${t.map}`, { state: sent, base: t.base, compose: !!compose });
+    adopt(t, r.doc, sent);
+    t.kept = null; t.saving = null;
+    if (t.state !== t.base.state) changed(t);
+    if (r.job) { t.compare = false; watch(t, r.job); }
+    else note(`${shortName(mapOf(t.map))} is saved. The picture of the map is made by Save and compose.`, { good: true });
+    lists();
+  } catch (e) {
+    t.saving = null; t.touched = true;
+    if (e.code === 409) { paintTabs(); if (await behind(t, e.body.files || [])) note('Have a look, then save again.'); }
+    else { failed('Nothing was saved.', e); keepDraft(t); }
+  }
+  paint(); paintTabs();
+}
+function adopt(t, doc, sent) {                           // after a save: the new files, with what was changed since it was sent
+  const now = t.state, base = doc.base.state, was = new Set(sent.labels), by = new Map(base.labels.map(e => [e.id, e]));
+  let state = base;
+  if (now !== sent) {
+    state = { ...base };
+    for (const k of Object.keys(now)) if (now[k] !== sent[k]) state[k] = now[k];
+    if (now.labels !== sent.labels) state.labels = now.labels.map(e => was.has(e) && by.get(e.id) || e);
+  }
+  takeDoc(t, doc, state);
+}
+async function watch(t, job) {
+  t.job = { id: job, state: 'waits', seconds: 0 }; paintTabs();
+  try {
+    for (;;) {
+      const j = await call('GET', `/api/job/${job}`);
+      t.job = { ...j, id: job };
+      if (j.state === 'done' || j.state === 'failed') break;
+      paintStatus(); await wait(400);
+    }
+    const j = t.job, name = shortName(mapOf(t.map));
+    t.job = null; t.result = j;
+    if (j.state === 'done') {
+      const sent = t.state;
+      while (t.before || gesture) await wait(100);
+      const doc = await call('GET', `/api/map/${t.map}`);
+      adopt(t, doc, sent === t.state && !t.dirty ? sent : { ...t.base.state });
+      const open = () => { show(t); t.compare = true; paint(); };
+      if (t === tab && !t.dirty && $('typing').hidden) open();
+      else note(`${name} is composed.`, { good: true, stay: true, act: ['Compare before and after', open] });
+    } else note(`${name} is saved, but could not be composed:\n${j.said}`, { bad: true });
+  } catch (e) { t.job = null; if (e.code) failed('Composing was not followed to its end.', e); }
+  lists(); paint(); paintTabs();
+}
+
+function openMap(key, at) {
+  let t = tabs.find(t => t.map === key);
+  if (!t) { t = newTab(key); tabs.push(t); keepTabs(); }
+  show(t);
+}
+const keepTabs = () => call('PUT', '/api/open', { open: tabs.map(t => t.map) }).catch(() => {});
+function show(t) {
+  endTyping();
+  if (tab?.before) settle(tab);
+  if (gesture) endGesture(true);
+  tab = t;
+  try { localStorage.setItem('edit.tab', t ? t.map : ''); } catch (e) {}
+  panelSign = '';
+  if (t) load(t);
+  paint(); paintTabs();
+  if (!document.querySelector('dialog[open]')) $('view').focus({ preventScroll: true });
+}
+async function closeTab(t) {
+  endTyping();
+  if (t.saving || t.job) return note('This map is being composed. Close it when that is done.');
+  if (t.dirty || !t.doc && START.drafts.some(d => d.map === t.map)) {
+    show(t);
+    const got = await ask(`Save the changes to ${shortName(mapOf(t.map))}?`, ['Without saving they are dropped.'], [['Save', 'save', 'main'], ['Discard', 'drop'], ['Cancel', null]]);
+    if (!got) return;
+    while (t.busy) await wait(50);
+    if (got === 'save') { await save(t); if (t.dirty) return; }
+    else { clearTimeout(t.timer); while (t.keeping) await wait(30); t.touched = false; try { await call('DELETE', `/api/draft/${t.map}`); } catch (e) { return failed('The changes could not be dropped.', e); } lists(); }
+  } else await keepDraft(t);
+  const i = tabs.indexOf(t);
+  tabs.splice(i, 1); keepTabs();
+  if (tab === t) show(tabs[Math.min(i, tabs.length - 1)] || null); else paintTabs();
+}
+function paintTabs() {
+  $('tablist').replaceChildren(...tabs.map(t => {
+    const m = mapOf(t.map), works = t.saving || t.job;
+    const e = h('div', { cls: 'tab' + (t === tab ? ' sel' : ''), role: 'tab', 'aria-selected': String(t === tab), tip: `${m.name}${m.line ? ', ' + m.line : ''} (${m.number || m.map})`,
+      onmousedown: ev => { if (ev.button === 1) { ev.preventDefault(); closeTab(t); } else if (ev.button === 0 && t !== tab) show(t); } },
+      works ? h('i', { cls: 'spin' }) : (t.dirty || !t.doc && START.drafts.some(d => d.map === t.map)) && h('i', { cls: 'dot', tip: 'Not saved yet' }),
+      h('span', {}, shortName(m)),
+      h('button', { cls: 'x', tip: 'Close this map', onmousedown: ev => ev.stopPropagation(), onclick: () => closeTab(t) }, icon('close')));
+    return e;
+  }));
+  document.title = (tab ? (tab.dirty ? '• ' : '') + shortName(mapOf(tab.map)) + ' - ' : '') + 'Map editor';
+  const no = !tab?.state || !!tab.saving || !!tab.job;
+  $('do').replaceChildren(
+    h('button', { cls: 'line', id: 'save', disabled: no || !tab.dirty, tip: `Write your changes to the files of the map (${CTRL}+S)`, onclick: () => save(tab) }, 'Save'),
+    h('button', { cls: 'main', id: 'compose', disabled: no, tip: `Save, then make the finished picture of the map (${CTRL}+Shift+S)`, onclick: () => save(tab, true) }, 'Save and compose'));
+  paintStatus();
+}
+
+// ---- drawn -----------------------------------------------------------------------------------------------------------------
+const drawn = new WeakMap();                             // an entry (or by_hand of a title or compass) -> what the server drew of it
+const ONES = ['title', 'compass'];
+function remember(t, state, got) {
+  for (const e of state.labels || []) if (got.labels?.[e.id]) put(t, e, got.labels[e.id]);
+  for (const k of ONES) if (state[k] && k in got) drawn.set(state[k], got[k]);
+}
+function put(t, e, d) { if (d.error) t.wrong.add(e); else drawn.set(e, d); }
+const blank = e => typeof e.label?.text === 'string' && !e.label.text.trim();
+
+async function drawMissing(t) {                          // one request at a time: what changed meanwhile is asked for after it, only as it is then
+  if (t.drawing || !t.state) return;
+  const labels = t.state.labels.filter(e => !drawn.has(e) && !t.wrong.has(e) && !blank(e)), ask = {};
+  if (labels.length) ask.labels = labels.map(e => without(e, '_from'));
+  const ones = ONES.filter(k => t.state[k] && !drawn.has(t.state[k])).map(k => [k, t.state[k]]);
+  for (const [k, v] of ones) ask[k] = v;
+  if (!labels.length && !ones.length) return;
+  t.drawing = true;
+  try {
+    const got = await call('POST', `/api/draw/${t.map}`, ask);
+    for (const e of labels) { const d = got.labels?.[e.id] || { error: 'it did not come' }; if (d.error && !t.before) note(`${said(t, e) || e.id} cannot be drawn: ${d.error}.`, { bad: true }); put(t, e, d); if (!d.error) t.shown.label[e.id] = { e, d }; }
+    for (const [k, v] of ones) { const d = got[k]; if (d?.error) note(`The ${k} cannot be drawn: ${d.error}`, { bad: true }); drawn.set(v, d?.error ? null : d); }
+  } catch (e) {
+    if (e.code) { for (const x of labels) t.wrong.add(x); for (const [, v] of ones) drawn.set(v, null); failed('That could not be drawn.', e); } else await wait(1500);
+  }
+  t.drawing = false;
+  if (t === tab) paint();
+}
+function shownOf(t, e) {                                 // {e, d}: the drawing of an entry, or the last one there was of its label
+  const d = drawn.get(e);
+  if (d) return t.shown.label[e.id] = { e, d };
+  return t.shown.label[e.id];
+}
+// The box of a text as the browser sets it: the server's is an estimate, and mostly wider. Its height is the server's, which leaves
+// out the empty space over and under the letters.
+let boxes = new WeakMap();
+function measure(d, node) {
+  try {
+    const b = node.getBBox(), m = (node.getAttribute('transform') || '').match(/matrix\(([-\d.]+) 0 0 1 ([-\d.]+)/), w = m ? +m[1] : 1, x = m ? +m[2] : 0;
+    if (b.width) boxes.set(d, [(b.x * w + x) * U, d.box[1], ((b.x + b.width) * w + x) * U, d.box[3]]);
+  } catch (e) {}                                         // it is not on the page now
+}
+const said = (t, e) => typeof e.label?.text === 'string' ? e.label.text : shownOf(t, e)?.d.says ?? '';
+
+// ---- the view: zoom, pan, layers ---------------------------------------------------------------------------------------------
+const NS = 'http://www.w3.org/2000/svg';
+const toMap = p => [(p[0] - tab.view.x) / tab.view.z, (p[1] - tab.view.y) / tab.view.z];
+const toView = p => [p[0] * tab.view.z + tab.view.x, p[1] * tab.view.z + tab.view.y];
+const MINZ = .1, MAXZ = 12;
+function fit(t = tab) {
+  if (!t) return;
+  const w = $('view').clientWidth, hh = $('view').clientHeight, z = Math.min(w, hh) / SIDE * .985;
+  t.view = { z, x: (w - SIDE * z) / 2, y: (hh - SIDE * z) / 2, fit: true };
+  paintView();
+}
+function zoomTo(z, at) {                                 // the point `at` of the view stays where it is
+  if (!tab?.view) return;
+  at ||= [$('view').clientWidth / 2, $('view').clientHeight / 2];
+  z = clamp(z, MINZ, MAXZ);
+  const m = toMap(at);
+  tab.view = { z, x: at[0] - m[0] * z, y: at[1] - m[1] * z };
+  paintView();
+}
+function panBy(dx, dy) {
+  const v = tab.view, w = $('view').clientWidth, hh = $('view').clientHeight, s = SIDE * v.z, keep = 80;
+  tab.view = { z: v.z, x: clamp(v.x + dx, keep - s, w - keep), y: clamp(v.y + dy, keep - s, hh - keep) };
+  paintView();
+}
+let still = 0;
+function paintView() {                                   // while it moves the layers are only moved; afterwards the browser draws them sharp
+  if (!tab?.view) return;
+  const { x, y, z } = tab.view, s = $('stage');
+  s.classList.add('moves');
+  clearTimeout(still); still = setTimeout(() => s.classList.remove('moves'), 180);
+  s.style.transform = `translate(${x}px, ${y}px) scale(${z})`;
+  $('zoom').textContent = Math.round(z * 100) + ' %';
+  paintOver();
+}
+function layer(tag, cls, html) {
+  const e = tag === 'svg' ? document.createElementNS(NS, 'svg') : document.createElement(tag);
+  e.setAttribute('class', cls);
+  if (tag === 'svg') { e.setAttribute('viewBox', '0 0 512 512'); e.innerHTML = html || ''; }
+  return e;
+}
+function picture(url, blend) {
+  const e = h('img', { alt: '', draggable: false, decoding: 'async', src: url });
+  if (blend) e.style.mixBlendMode = blend;
+  return e;
+}
+function buildStage(t) {                                 // the layers of EDITOR.md, from below
+  const p = t.doc.pics, s = { below: picture(p.below), under: layer('svg', 'under', `<defs>${p.defs}</defs><g></g><g></g><g></g>`), glow: layer('svg', 'glow', '<g></g>'), over: layer('svg', 'texts', '<g></g><g></g>'), nodes: new Map(), order: '' };
+  s.glow.style.mixBlendMode = 'screen';
+  s.groups = { paper: s.under.children[1], lines: s.under.children[2], tinted: s.under.children[3], glow: s.glow.children[0], text: s.over.children[0], ones: s.over.children[1] };
+  s.all = [s.below, s.under, s.glow, s.over, picture(p.grid, 'multiply')];
+  if (p.paper) s.all.push(picture(p.paper.dark, 'multiply'), picture(p.paper.light, 'color-dodge'));
+  if (p.edge) s.all.push(picture(p.edge));
+  const large = h('img', { alt: '', decoding: 'async', src: p.below_large || p.below });
+  large.decode().then(() => { s.below.src = large.src; }, () => {});
+  s.below.onerror = () => note('The picture of this map could not be made. Close the map and open it again.', { bad: true });
+  if ($('mapcss').textContent !== p.css) $('mapcss').textContent = p.css || START.css;
+  $('stage').replaceChildren(...s.all);
+  return s;
+}
+const bareIds = svg => svg.replace(/ id="[^"]*"/g, '');
+// How the drawing of an entry has to be moved, turned and sized to lie where the entry is now: nothing once it is drawn anew.
+function shift(e, s) {
+  const g = geomOf(e, s), d = s.d;
+  if (s.e === e) return '';
+  return `translate(${g.at[0] / U} ${g.at[1] / U}) rotate(${g.turn - d.turn}) scale(${g.ratio}) translate(${-d.at[0] / U} ${-d.at[1] / U})`;
+}
+function paintLabels(t) {
+  const s = t.stage, order = t.state.labels.map(e => { const g = shownOf(t, e); return e.id + (g ? +g.d.on_tint : '-'); }).join('\n');
+  if (s.order !== order) {                               // another set of labels, or another order: all anew
+    for (const g of Object.values(s.groups)) if (g !== s.groups.ones) g.replaceChildren();
+    s.nodes.clear(); s.order = order;
+  }
+  for (const e of t.state.labels) {
+    const got = shownOf(t, e);
+    if (!got) continue;
+    let n = s.nodes.get(e.id);
+    if (!n) {
+      const g = () => document.createElementNS(NS, 'g');
+      n = { glow: g(), lines: g(), text: g() };
+      const dark = got.d.on_tint;
+      n.glow.setAttribute('filter', `url(#rm-label-${dark ? 'paper' : 'glow'})`);
+      s.groups[dark ? 'paper' : 'glow'].append(n.glow); s.groups.lines.append(n.lines); s.groups[dark ? 'tinted' : 'text'].append(n.text);
+      s.nodes.set(e.id, n);
+    }
+    const typing = typed?.t === t && typed.id === e.id;
+    if (n.d !== got.d) {
+      n.d = got.d;
+      const text = bareIds(got.d.text);
+      n.text.innerHTML = text; n.lines.innerHTML = bareIds(got.d.leader + got.d.arrow);
+      n.glow.innerHTML = got.d.on_tint ? `<g style="fill-opacity:1">${text.replace('<text', '<text style="fill-opacity:1"')}</g>` : text;
+      n.glow.setAttribute('opacity', got.d.glow);
+    }
+    if (!boxes.has(got.d)) measure(got.d, n.text.querySelector('text'));
+    const move = shift(e, got), from = got.d.anchor, to = anchorOf(e, got.d);
+    n.text.setAttribute('transform', move); n.glow.setAttribute('transform', move);
+    n.lines.setAttribute('transform', move ? `translate(${(to[0] - from[0]) / U} ${(to[1] - from[1]) / U})` : '');
+    n.text.style.visibility = typing ? 'hidden' : ''; n.glow.style.visibility = typing ? 'hidden' : '';
+    n.lines.style.visibility = got.d.leader && !e.leader ? 'hidden' : '';
+  }
+  for (const k of ONES) {                                // title and compass
+    const v = t.state[k], d = v && drawn.get(v), last = t.shown[k];
+    if (d) t.shown[k] = { v, d };
+    if (d === null) t.shown[k] = null;
+    const got = t.shown[k];
+    let n = s.nodes.get('=' + k) || s.nodes.set('=' + k, document.createElementNS(NS, 'g')).get('=' + k);
+    if (!n.parentNode) s.groups.ones.append(n);
+    if (n.d !== (got?.d || null)) { n.innerHTML = got ? bareIds(got.d.svg) : ''; n.d = got?.d || null; }
+    if (got) {
+      const g = oneGeom(t, k), r = g.ratio;
+      n.setAttribute('transform', got.v === v ? '' : `translate(${g.at[0] / U} ${g.at[1] / U}) scale(${r}) translate(${-got.d.at[0] / U} ${-got.d.at[1] / U})`);
+    }
+  }
+}
+
+// All that depends on the state is drawn by paint(), once per frame.
+let asked = 0;
+function paint() { asked ||= requestAnimationFrame(paintNow); }
+function paintNow() {
+  asked = 0;
+  const t = tab, there = !!t?.state;
+  $('stage').hidden = !there; $('empty').hidden = !!t; $('wait').hidden = !(t && !t.state);
+  if (t && !t.state) $('wait').querySelector('span').textContent = t.failed || t.busy, $('wait').querySelector('i').hidden = !!t.failed;
+  document.body.classList.toggle('start', !t);
+  if (!t) paintStart();
+  if (there) {
+    if (!t.view) fit(t);
+    if (!t.stage || $('stage').firstChild !== t.stage.below) { t.stage = buildStage(t); paintView(); }
+    paintLabels(t);
+    drawMissing(t);
+    paintCompare(t);
+  } else $('divider').hidden = true;
+  paintOver(); paintPanel(); paintStatus(); placeTyping(); paintTools();
+}
+function paintCompare(t) {
+  const on = t.compare && t.result?.after, s = t.stage;
+  $('divider').hidden = !on;
+  if (!on) { if (s.cmp) { s.cmp.forEach(e => e.remove()); s.cmp = null; } return; }
+  if (!s.cmp) { s.cmp = [picture(t.result.before || t.result.after), picture(t.result.after)]; $('stage').append(...s.cmp); }
+  s.cmp[1].style.clipPath = `inset(0 0 0 ${t.split}px)`;
+  $('divider').style.left = toView([t.split, 0])[0] + 'px';
+}
+
+// ---- kinds: what can be selected ----------------------------------------------------------------------------------------------
+// Each has: geom(t, id) -> {box, at, turn}; hit(t, p, tol) -> id; move(state, t, id, dx, dy); handles(t, id) -> [{k, p, look, tip}];
+// drag(state, t, id, handle, from, to, event) -> state; remove(state, t, id); panel(t, id) -> sections. States are never changed in place.
+const splitKey = key => { const i = key.indexOf(':'); return [key.slice(0, i), key.slice(i + 1)]; };
+const entry = (t, id, state = t.state) => state.labels.find(e => e.id === id);
+const exists = (t, key) => { const [k, id] = splitKey(key); return k === 'label' ? !!entry(t, id) : !!t.state[k]; };
+const change = (state, id, f) => ({ ...state, labels: state.labels.map(e => e.id === id ? f(without(e, '_from')) : e) });
+const anchorOf = (e, d) => e.anchor?.map || d?.anchor || [0, 0];
+const pinned = e => !!(e.leader || e.arrow);             // its anchor is where a line or an arrow begins
+const setLabel = (e, more) => ({ ...e, label: { ...e.label, ...more } });
+const clean = o => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined));
+function setLook(e, k, v) {
+  const look = clean({ ...e.look, [k]: v });
+  return Object.keys(look).length ? { ...e, look } : without(e, 'look');
+}
+function shiftText(e, d, by) {                           // the text moves; the anchor stays when something begins there
+  if (pinned(e)) return setLabel(e, { offset: add(e.label.offset || [0, 0], by).map(r2) });
+  return { ...e, anchor: { ...without(e.anchor || {}, 'world'), map: add(anchorOf(e, d), by).map(r2) } };
+}
+function shiftAnchor(e, d, by) {                         // the anchor moves; text and nodes stay where they are on the map
+  const back = p => sub(p, by).map(r2);
+  const out = setLabel({ ...e, anchor: { ...without(e.anchor || {}, 'world'), map: add(anchorOf(e, d), by).map(r2) } }, { offset: back(e.label.offset || [0, 0]) });
+  return e.leader ? { ...out, leader: { ...e.leader, points: (e.leader.points || []).map(back) } } : out;
+}
+function geomOf(e, s) {
+  const d = s.d, at = add(anchorOf(e, d), e.label?.offset || [0, 0]), ratio = (e.look?.size ?? 1) / (s.e.look?.size ?? 1);
+  return { at, ratio, turn: e.label?.rotate || 0, size: d.size * ratio, box: (boxes.get(d) || d.box).map((v, i) => at[i % 2] + (v - d.at[i % 2]) * ratio) };
+}
+function oneGeom(t, k) {
+  const { v, d } = t.shown[k], now = t.state[k], ratio = (now.size ?? d.size) / (v.size ?? d.size), at = now.at || d.at;
+  return { at, ratio, turn: 0, size: d.size * ratio, box: d.box.map((x, i) => at[i % 2] + (x - d.at[i % 2]) * ratio) };
+}
+const corners = (g, pad = 0) => { const [a, b, c, d] = g.box; return [[a - pad, b - pad], [c + pad, b - pad], [c + pad, d + pad], [a - pad, d + pad]].map(p => turned(p, g.at, g.turn)); };
+const centre = g => turned([(g.box[0] + g.box[2]) / 2, (g.box[1] + g.box[3]) / 2], g.at, g.turn);
+const inBox = (g, p, pad) => { const q = turned(p, g.at, -g.turn), b = g.box; return q[0] >= b[0] - pad && q[0] <= b[2] + pad && q[1] >= b[1] - pad && q[1] <= b[3] + pad; };
+function near(p, a, b) {                                 // how far a point is from a piece of a line
+  const l = dist(a, b) ** 2, u = l ? clamp(((p[0] - a[0]) * (b[0] - a[0]) + (p[1] - a[1]) * (b[1] - a[1])) / l, 0, 1) : 0;
+  return dist(p, [a[0] + u * (b[0] - a[0]), a[1] + u * (b[1] - a[1])]);
+}
+const PAD = 7;                                           // screen px between a text and its frame
+
+// The leader as the server drew it: the anchor, the nodes, and what comes after them (a corner of its own, the end at the text).
+function leaderOf(e, s) {
+  const m = s.d.leader.match(/ d="([^"]+)"/), nums = m ? m[1].match(/-?[\d.]+/g).map(v => v * U) : [], path = [];
+  for (let i = 0; i + 1 < nums.length; i += 2) path.push([nums[i], nums[i + 1]]);
+  const a = anchorOf(e, s.d), pts = [a, ...(e.leader.points || []).map(p => add(a, p))];
+  const rest = path.slice(1 + (s.e.leader?.points || []).length);
+  return { pts, rest: rest.length ? rest : [add(a, e.label.offset || [0, 0])] };
+}
+
+const KINDS = {};
+KINDS.label = {
+  geom: (t, id) => { const e = entry(t, id), s = e && shownOf(t, e); return s ? geomOf(e, s) : null; },
+  hit(t, p, tol) {
+    const all = [...t.state.labels].reverse().filter(e => shownOf(t, e));
+    const text = all.find(e => inBox(geomOf(e, shownOf(t, e)), p, tol / 2));
+    if (text) return text.id;
+    const line = all.find(e => {
+      const s = shownOf(t, e), ends = s.d.arrow_ends;
+      if (e.leader && s.d.leader) { const l = leaderOf(e, s), q = [...l.pts, ...l.rest]; if (q.some((b, i) => i && near(p, q[i - 1], b) <= tol)) return true; }
+      return e.arrow && ends && near(p, ends[0], ends[1]) <= tol * 1.5;
+    });
+    return line?.id;
+  },
+  move: (state, t, id, dx, dy) => change(state, id, e => shiftText(e, shownOf(t, entry(t, id))?.d, [dx, dy])),
+  handles(t, id) {
+    const e = entry(t, id), s = shownOf(t, e);
+    if (!s) return [];
+    const g = geomOf(e, s), z = tab.view.z, c = corners(g, PAD / z), out = [];
+    const up = mid(c[0], c[1]), rot = turned([(g.box[0] + g.box[2]) / 2, g.box[1] - (PAD + 24) / z], g.at, g.turn);
+    if (e.leader) {
+      const { pts, rest } = leaderOf(e, s), all = [...pts, rest.length > 1 ? rest[0] : mid(pts.at(-1), rest[0])];
+      out.push({ k: 'start', p: pts[0], look: 'ring', tip: 'Drag: where the line begins. The text stays' });
+      pts.slice(1).forEach((p, i) => out.push({ k: 'node', i, p, look: 'node', on: t.node === i, tip: 'Drag to bend the line. Alt+click or Delete takes this node away' }));
+      pts.forEach((p, i) => out.push({ k: 'mid', i, p: i < pts.length - 1 ? mid(p, pts[i + 1]) : all.at(-1), look: 'small', tip: 'Drag to add a node' }));
+    }
+    c.forEach((p, i) => out.push({ k: 'size', i, p, look: 'square', cur: (i % 2) === (Math.round(g.turn / 90) & 1) ? 'nwse-resize' : 'nesw-resize', tip: 'Drag to change the size' }));
+    out.push({ k: 'rotate', p: rot, from: up, look: 'circle', cur: 'grab', tip: 'Drag to turn. Shift: steps of 15 degrees' });
+    if ((g.box[3] - g.box[1]) * z > 14) {                // the width at which lines break: on the sides that can move
+      const align = e.label.align, y = (g.box[1] + g.box[3]) / 2;
+      if (align !== 'right') out.push({ k: 'wrap', i: 1, p: turned([g.box[2] + PAD / z, y], g.at, g.turn), turn: g.turn, look: 'bar', cur: 'ew-resize', tip: 'Drag to set how wide a line may be' });
+      if (align !== 'left') out.push({ k: 'wrap', i: -1, p: turned([g.box[0] - PAD / z, y], g.at, g.turn), turn: g.turn, look: 'bar', cur: 'ew-resize', tip: 'Drag to set how wide a line may be' });
+    }
+    return out;
+  },
+  drag(state, t, id, hd, from, to, ev) {
+    const e = entry(t, id, state), g = hd.g, by = sub(to, from).map(Math.round), d = hd.d;
+    const node = (i, f) => change(state, id, x => ({ ...x, leader: { ...x.leader, points: f([...(x.leader.points || [])]) } }));
+    if (hd.k === 'start') return change(state, id, x => shiftAnchor(x, d, by));
+    if (hd.k === 'node') return node(hd.i, p => (p[hd.i] = add(p[hd.i], by).map(r2), p));
+    if (hd.k === 'mid') { t.node = hd.i; return node(hd.i, p => (p.splice(hd.i, 0, sub(add(hd.p, by), anchorOf(e, d)).map(Math.round)), p)); }
+    if (hd.k === 'rotate') {
+      const c = centre(g), a = p => Math.atan2(p[1] - c[1], p[0] - c[0]) * 180 / Math.PI;
+      let turn = g.turn + a(to) - a(from);
+      turn = ev.shiftKey ? Math.round(turn / 15) * 15 : Math.abs(((turn % 90) + 90) % 90 - 45) > 43.5 ? Math.round(turn / 90) * 90 : Math.round(turn);
+      return this.turn(state, t, id, turn, g, d);
+    }
+    if (hd.k === 'size') {                               // the other corner stays where it is
+      const c = corners(g, PAD / tab.view.z), p0 = c[hd.i], f = corners(g)[(hd.i + 2) % 4], v = sub(p0, f), w = add(v, sub(to, from));
+      const was = e.look?.size ?? 1, size = r2(clamp(was * (v[0] * w[0] + v[1] * w[1]) / (v[0] ** 2 + v[1] ** 2), .3, 4)), r = size / was;
+      return change(state, id, x => setLook(shiftText(x, d, [(f[0] - g.at[0]) * (1 - r), (f[1] - g.at[1]) * (1 - r)]), 'size', size === 1 ? undefined : size));
+    }
+    if (hd.k === 'wrap') {
+      const a = turned(from, g.at, -g.turn)[0], b = turned(to, g.at, -g.turn)[0], both = !e.label.align || e.label.align === 'center' ? 2 : 1;
+      const wide = Math.round(clamp(g.box[2] - g.box[0] + (b - a) * hd.i * both, 30, 1600));
+      return change(state, id, x => setLabel(x, { wrap: wide }));
+    }
+    return state;
+  },
+  turn(state, t, id, turn, g, d) {                       // about the middle of the text, not about its anchor
+    turn = r2(((turn + 180) % 360 + 360) % 360 - 180);
+    const by = sub(turned(g.at, centre(g), turn - g.turn), g.at);
+    return change(state, id, x => { const y = shiftText(x, d, by); return turn ? setLabel(y, { rotate: turn }) : { ...y, label: without(y.label, 'rotate') }; });
+  },
+  align(state, t, id, k, v) {                            // the text stays where it is: only the side from which it grows changes
+    const e = entry(t, id, state), s = shownOf(t, e), g = geomOf(e, s), [x0, y0, x1, y1] = g.box;
+    const at = k === 'align' ? [{ left: x0, right: x1 }[v] ?? (x0 + x1) / 2, g.at[1]]
+      : [g.at[0], { top: y0, bottom: y1 - .05 * g.size }[v] ?? (y0 + y1) / 2 - .075 * g.size];
+    const by = sub(turned(at, g.at, g.turn), g.at);
+    return change(state, id, x => setLabel(shiftText(x, s.d, by), { [k]: v }));
+  },
+  remove(state, t, id) {
+    const e = entry(t, id, state), old = t.base.state.labels.some(x => x.id === id);
+    return { ...state, labels: state.labels.filter(x => x !== e), ...(old && { removed: [...(state.removed || []).filter(x => x.id !== id), without(e, '_from')] }) };
+  },
+  panel: labelPanel,
+};
+for (const k of ONES) KINDS[k] = {                       // the title and the compass: there is one of each
+  geom: t => t.state[k] && t.shown[k] ? oneGeom(t, k) : null,
+  hit(t, p, tol) { const g = this.geom(t); return g && inBox(g, p, tol / 2) ? '' : undefined; },
+  move: (state, t, id, dx, dy) => ({ ...state, [k]: { ...state[k], at: add(state[k].at || t.shown[k].d.at, [dx, dy]).map(r2) } }),
+  handles(t) {
+    const g = this.geom(t);
+    return g ? corners(g, PAD / tab.view.z).map((p, i) => ({ k: 'size', i, p, look: 'square', cur: i % 2 ? 'nesw-resize' : 'nwse-resize', tip: 'Drag to change the size' })) : [];
+  },
+  drag(state, t, id, hd, from, to) {
+    const size = r2(clamp(hd.g.size * dist(add(hd.p, sub(to, from)), hd.g.at) / dist(hd.p, hd.g.at), .3, 3));
+    return { ...state, [k]: { ...state[k], at: state[k].at || hd.g.at, size } };
+  },
+  remove: state => ({ ...state, [k]: { ...state[k], hidden: true } }),
+  panel: t => onePanel(t, k),
+};
+const kindOf = key => { const [k, id] = splitKey(key); return [KINDS[k], id]; };
+const ORDER = ['compass', 'title', 'label'];             // what lies on top is hit first
+function hitAt(p) {
+  const tol = 7 / tab.view.z;
+  for (const k of ORDER) { const id = KINDS[k].hit(tab, p, tol); if (id !== undefined) return `${k}:${id}`; }
+  return null;
+}
+function handleAt(q) {                                   // the handle under a point of the view: only when one thing is selected
+  if (tab.sel.length !== 1 || typed) return null;
+  const [k, id] = kindOf(tab.sel[0]), g = k.geom(tab, id), inside = g && inBox(g, toMap(q), 0);
+  let best = null, far = 1e9;
+  for (const x of k.handles(tab, id)) {
+    const l = dist(toView(x.p), q), reach = x.look === 'small' ? 9 : inside && 'size rotate wrap'.includes(x.k) ? 4 : 12;
+    if (l <= reach && l < far) { best = x; far = l; }
+  }
+  return best && { ...best, key: tab.sel[0], g, d: k === KINDS.label ? shownOf(tab, entry(tab, id)).d : null };
+}
+
+// What lies over the map, in px of the screen: frames and handles, each line dark and light at once so that it shows on any ground
+let hover = null;
+function paintOver() {
+  const o = $('over');
+  if (!tab?.state || !tab.view || tab.compare) { o.innerHTML = ''; return; }
+  const out = [], pt = p => toView(p).map(v => v.toFixed(1)).join(','), two = (d, wide = 1.5, col = '#6fb0ff') => `<path d="${d}" fill="none" stroke="#0b1420" stroke-opacity=".55" stroke-width="${wide + 2}"/><path d="${d}" fill="none" stroke="${col}" stroke-width="${wide}"/>`;
+  const frame = (key, wide, col) => {
+    const [k, id] = kindOf(key), g = k.geom(tab, id);
+    if (g) out.push(two('M' + corners(g, PAD / tab.view.z).map(pt).join('L') + 'Z', wide, col));
+    return g;
+  };
+  if (hover && !gesture && !tab.sel.includes(hover) && exists(tab, hover)) frame(hover, 1, '#d6e8ff');
+  for (const key of tab.sel) if (!(typed && 'label:' + typed.id === key) && exists(tab, key)) frame(key);
+  if (tab.sel.length === 1 && !typed && exists(tab, tab.sel[0])) {
+    const [k, id] = kindOf(tab.sel[0]), e = k === KINDS.label && entry(tab, id), hs = k.handles(tab, id);
+    if (e?.leader && hs.length) { const l = leaderOf(e, shownOf(tab, e)); out.push(two('M' + [...l.pts, ...l.rest].map(pt).join('L'), 1)); }
+    for (const x of hs) {
+      const [px, py] = toView(x.p), fill = x.on ? '#6fb0ff' : '#fff', line = 'stroke="#1d4f8f" stroke-width="1.5"';
+      if (x.from) out.push(two(`M${pt(x.from)}L${px},${py}`, 1));
+      if (x.look === 'square') out.push(`<rect x="${px - 4.5}" y="${py - 4.5}" width="9" height="9" fill="#fff" ${line}/>`);
+      if (x.look === 'node') out.push(`<rect x="${px - 4.5}" y="${py - 4.5}" width="9" height="9" fill="${fill}" ${line} transform="rotate(45 ${px} ${py})"/>`);
+      if (x.look === 'circle') out.push(`<circle cx="${px}" cy="${py}" r="5" fill="#fff" ${line}/>`);
+      if (x.look === 'ring') out.push(`<circle cx="${px}" cy="${py}" r="6" fill="#ffffff55" stroke="#fff" stroke-width="4"/><circle cx="${px}" cy="${py}" r="6" fill="none" stroke="#1d4f8f" stroke-width="1.5"/>`);
+      if (x.look === 'small') out.push(`<circle cx="${px}" cy="${py}" r="3.5" fill="#cfe3ff" ${line}/>`);
+      if (x.look === 'bar') out.push(`<rect x="${px - 3}" y="${py - 7}" width="6" height="14" rx="2" fill="#fff" ${line} transform="rotate(${x.turn} ${px} ${py})"/>`);
+    }
+  }
+  if (gesture?.type === 'new' && gesture.moved) out.push(two(`M${pt(gesture.from)}L${pt(gesture.to)}`), `<circle cx="${toView(gesture.from)[0]}" cy="${toView(gesture.from)[1]}" r="4" fill="#fff" stroke="#1d4f8f" stroke-width="1.5"/>`);
+  o.innerHTML = out.join('');
+  if (tab.compare === false && !$('divider').hidden) $('divider').hidden = true;
+}
+
+// ---- tools: pointer, wheel ----------------------------------------------------------------------------------------------------
+let tool = 'select', gesture = null, space = false, mouse = null;
+let last = { style: 'building', line: false };           // of a new label
+try { last = { ...last, ...JSON.parse(localStorage.getItem('edit.last') || '{}') }; } catch (e) {}
+const keepLast = more => { last = { ...last, ...more }; try { localStorage.setItem('edit.last', JSON.stringify(last)); } catch (e) {} };
+function setTool(name) { tool = name; panelSign = ''; paint(); cursor(); }
+const inView = ev => { const b = $('view').getBoundingClientRect(); return [ev.clientX - b.left, ev.clientY - b.top]; };
+function cursor() {
+  let c = 'default', tip = '';
+  if (gesture?.type === 'pan') c = 'grabbing';
+  else if (space) c = 'grab';
+  else if (tab?.state && mouse && !tab.compare) {
+    if (tool === 'label') { c = 'text'; tip = 'Click: a new label. Drag: a label with a line that begins where you press'; }
+    else {
+      const hd = gesture?.type === 'handle' ? gesture.hd : handleAt(mouse);
+      hover = hd || gesture ? null : hitAt(toMap(mouse));
+      if (hd) { c = hd.cur || 'pointer'; tip = hd.tip; } else if (gesture?.type === 'move' || hover) { c = 'move'; tip = 'Drag to move. Double click to change the text'; }
+    }
+  }
+  $('view').style.cursor = c;
+  $('hint').textContent = tab?.compare ? 'Drag the line to compare. Esc goes back to the labels' : tip || (tab?.state ? 'Click a label to change it. T: a new label. ?: all keys' : '');
+}
+$('view').addEventListener('pointerdown', ev => {
+  if (!tab?.state || ev.target.closest('#notes, #empty, #typing, #divider')) return;
+  const q = inView(ev), p = toMap(q);
+  mouse = q;
+  endTyping();
+  $('view').focus({ preventScroll: true });
+  if (gesture) return;
+  if (ev.button === 1 || ev.button === 0 && (space || tab.compare)) gesture = { type: 'pan', q };
+  else if (ev.button !== 0) return;
+  else if (tool === 'label') gesture = { type: 'new', q, from: p, to: p };
+  else {
+    if (tab.before) settle(tab);
+    const hd = handleAt(q);
+    if (hd && hd.k === 'node' && ev.altKey) { dropNode(tab, splitKey(hd.key)[1], hd.i); ev.preventDefault(); return; }
+    if (hd) { gesture = { type: 'handle', q, from: p, hd, state: tab.state }; if (hd.k === 'node') { tab.node = hd.i; } else tab.node = null; }
+    else {
+      const key = hitAt(p);
+      if (ev.shiftKey && key) return select(tab, tab.sel.includes(key) ? tab.sel.filter(k => k !== key) : [...tab.sel, key]);
+      if (!key) select(tab, []);
+      else { if (!tab.sel.includes(key)) select(tab, [key]); else tab.node = null; gesture = { type: 'move', q, from: p, state: tab.state }; }
+    }
+  }
+  if (gesture) { gesture.pointer = ev.pointerId; $('view').setPointerCapture(ev.pointerId); }
+  ev.preventDefault(); cursor(); paint();
+});
+$('view').addEventListener('pointermove', ev => {
+  mouse = inView(ev);
+  if (!tab?.state) return;
+  const p = toMap(mouse), g = gesture;
+  $('at').textContent = `${Math.round(p[0])}, ${Math.round(p[1])} px`;
+  const c = [Math.floor((p[0] - 64) / 128), Math.floor((p[1] - 64) / 128)];
+  $('cell').textContent = c.every(v => v >= 0 && v < 15) ? `${'ABCDEFGHIJKLMNO'[c[0]]}-${c[1] + 1}` : '';
+  if (!g) { const was = hover; cursor(); if (was !== hover) paintOver(); return; }
+  if (g.type === 'pan') { panBy(mouse[0] - g.q[0], mouse[1] - g.q[1]); g.q = mouse; if (tab.compare) paintCompare(tab); return; }
+  if (!g.moved && dist(mouse, g.q) < 3) return;          // a click with a shaking hand moves nothing
+  g.moved = true; g.to = p; g.ev = ev;
+  drag(g);
+});
+function drag(g) {
+  if (g.type === 'move') {
+    let by = sub(g.to, g.from).map(Math.round);
+    if (g.ev.shiftKey) by = Math.abs(by[0]) > Math.abs(by[1]) ? [by[0], 0] : [0, by[1]];
+    live(tab, tab.sel.reduce((s, key) => { const [k, id] = kindOf(key); return k.move(s, tab, id, ...by); }, g.state));
+  } else if (g.type === 'handle') { const [k, id] = kindOf(g.hd.key); live(tab, k.drag(g.state, tab, id, g.hd, g.from, g.to, g.ev)); }
+  else paintOver();
+}
+function endGesture(stop) {
+  const g = gesture;
+  gesture = null;
+  if (!g || !tab) return;
+  if (stop) { if (g.type !== 'pan') cancel(tab); }
+  else if (g.type === 'new') newLabel(g.from, g.moved ? g.to : null);
+  else if (g.type !== 'pan') settle(tab);
+  cursor(); paint();
+}
+$('view').addEventListener('pointerup', ev => { if (gesture?.pointer === ev.pointerId) endGesture(); });
+$('view').addEventListener('pointercancel', () => endGesture(true));
+$('view').addEventListener('pointerleave', () => { if (!gesture) { mouse = null; hover = null; $('at').textContent = $('cell').textContent = ''; paintOver(); } });
+$('view').addEventListener('auxclick', ev => ev.preventDefault());
+$('view').addEventListener('dblclick', ev => {
+  if (!tab?.state || tab.compare || tool !== 'select' || ev.target.closest('#notes, #empty, #typing, #divider')) return;
+  const key = hitAt(toMap(inView(ev)));
+  if (key?.startsWith('label:') && !handleAt(inView(ev))) typeText(tab, key.slice(6));
+});
+// A wheel zooms, two fingers on a touchpad move the map, a pinch (which comes as Ctrl+wheel) zooms.
+let wheel = { at: 0, pad: false };
+$('view').addEventListener('wheel', ev => {
+  if (!tab?.view || ev.target.closest('#empty, .note')) return;
+  ev.preventDefault();
+  const now = performance.now(), line = ev.deltaMode === 1 ? 30 : ev.deltaMode === 2 ? 400 : 1;
+  if (now - wheel.at > 250) wheel.pad = ev.deltaMode === 0 && (ev.deltaX !== 0 && !ev.shiftKey || Math.abs(ev.deltaY) < 40 && !(ev.wheelDeltaY && ev.wheelDeltaY % 120 === 0));
+  wheel.at = now;
+  if (ev.ctrlKey || ev.metaKey) zoomTo(tab.view.z * Math.exp(-clamp(ev.deltaY * line, -60, 60) * (wheel.pad || Math.abs(ev.deltaY) < 40 ? .012 : .0035)), inView(ev));
+  else if (wheel.pad || ev.shiftKey) panBy(-ev.deltaX * line - (ev.shiftKey && !ev.deltaX ? ev.deltaY * line : 0), ev.shiftKey ? 0 : -ev.deltaY * line);
+  else zoomTo(tab.view.z * Math.exp(-clamp(ev.deltaY * line, -240, 240) * .0018), inView(ev));
+  if (typed) placeTyping();
+  if (tab.compare) paintCompare(tab);
+}, { passive: false });
+$('divider').addEventListener('pointerdown', ev => { $('divider').setPointerCapture(ev.pointerId); ev.preventDefault(); });
+$('divider').addEventListener('pointermove', ev => { if ($('divider').hasPointerCapture(ev.pointerId)) { tab.split = clamp(toMap(inView(ev))[0], 0, SIDE); paintCompare(tab); } });
+new ResizeObserver(() => { if (tab?.view) { if (tab.view.fit) fit(); else paintView(); if (tab.stage) paintCompare(tab); } }).observe($('view'));
+
+// ---- what one can do with labels -------------------------------------------------------------------------------------------------
+const slug = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'label';
+function freeId(state, type, text) {
+  const taken = new Set([...state.labels, ...(state.removed || [])].map(e => e.id)), id = `${type}.${slug(text)}`;
+  for (let n = 1; ; n++) if (!taken.has(n > 1 ? `${id}-${n}` : id)) return n > 1 ? `${id}-${n}` : id;
+}
+const styleOf = e => START.styles.find(s => s.type === e.type && (s.style || null) === (e.style || null)) || START.styles.find(s => s.type === e.type);
+const withStyle = (e, s) => ({ ...(s.style ? { ...e, style: s.style } : without(e, 'style')), type: s.type });
+
+async function newLabel(from, to) {                      // `to`: the drag of a line ended there, where the text goes
+  const t = tab, s = START.styles.find(s => s.id === last.style) || START.styles[0], id = freeId(t.state, s.type, 'new label');
+  if (!to && last.line) to = add(from, [70, from[1] > 200 ? -70 : 70]);
+  const by = to ? sub(to, from).map(Math.round) : [0, 0], flat = Math.abs(by[0]) >= Math.abs(by[1]) * .6;
+  const e = withStyle({ id, type: s.type, anchor: { map: from.map(Math.round) }, label: { text: '', offset: by, align: !to || !flat ? 'center' : by[0] < 0 ? 'right' : 'left', valign: 'middle' },
+    ...(to && { leader: { points: [], shape: 'straight', start: 'dot' } }), note: 'by hand' }, s);
+  setTool('select');
+  try {                                                  // the look of the letters that will be typed
+    const got = await call('POST', `/api/draw/${t.map}`, { labels: [setLabel(e, { text: 'A' })] });
+    if (got.labels[id].error) throw new Refused(400, got.labels[id]);
+    t.shown.label[id] = { e, d: got.labels[id] };
+  } catch (x) { return failed('A label cannot begin here.', x); }
+  if (tab !== t) return;
+  live(t, { ...t.state, labels: [...t.state.labels, e] });
+  t.sel = ['label:' + id];
+  typeText(t, id, true);
+}
+function removeSel(t) {
+  if (!t.sel.length) return;
+  if (t.node !== null && t.sel.length === 1) return dropNode(t, splitKey(t.sel[0])[1], t.node);
+  const exits = t.sel.filter(k => k.startsWith('label:') && entry(t, k.slice(6))?.type === 'exit').length;
+  commit(t, t.sel.reduce((s, key) => { const [k, id] = kindOf(key); return k.remove(s, t, id); }, t.state), []);
+  if (exits) note(`The name${exits > 1 ? 's' : ''} and arrow${exits > 1 ? 's' : ''} are off the map. The exit${exits > 1 ? 's themselves stay' : ' itself stays'}.`);
+}
+function dropNode(t, id, i) {
+  t.node = null;
+  commit(t, change(t.state, id, e => ({ ...e, leader: { ...e.leader, points: e.leader.points.filter((_, n) => n !== i) } })));
+}
+function bringBack(t, id) {
+  const e = t.state.removed.find(e => e.id === id), left = t.state.removed.filter(x => x !== e);
+  commit(t, { ...t.state, labels: [...t.state.labels.filter(x => x.id !== id), e], removed: left }, ['label:' + id]);
+}
+let clip = null;                                         // {map, labels, times}
+function copySel(t) {
+  const labels = t.sel.filter(k => k.startsWith('label:')).map(k => entry(t, k.slice(6))).filter(Boolean);
+  if (labels.length) clip = { map: t.map, times: 0, labels: labels.map(e => { const s = shownOf(t, e); return { ...without(e, '_from', 'by_hand', 'link', 'room'), anchor: { map: anchorOf(e, s?.d) }, label: { ...e.label, text: said(t, e) } }; }) };
+  return labels.length;
+}
+function paste(t) {
+  if (!clip) return;
+  const by = t.map === clip.map ? 24 * ++clip.times : 0;
+  let state = t.state;
+  const sel = [];
+  for (const e of clip.labels) {
+    const id = freeId(state, e.type, e.label.text);
+    state = { ...state, labels: [...state.labels, { ...e, id, anchor: { map: add(e.anchor.map, [by, by]) }, note: 'by hand' }] };
+    sel.push('label:' + id);
+  }
+  commit(t, state, sel);
+}
+function addLine(t, id) {                                // the text stays; the line begins below it, or above where there is no room
+  const e = entry(t, id), s = shownOf(t, e), g = geomOf(e, s), c = corners(g), low = Math.max(...c.map(p => p[1])), high = Math.min(...c.map(p => p[1]));
+  let state = t.state;
+  const a = anchorOf(e, s.d);
+  if (!e.arrow && inBox(g, a, 20)) { const to = [centre(g)[0], low < 1900 ? low + 70 : high - 70]; state = change(state, id, x => shiftAnchor(x, s.d, sub(to, a).map(Math.round))); }
+  commit(t, change(state, id, x => ({ ...x, leader: { points: [], shape: 'straight', start: 'dot' } })));
+}
+
+// ---- typing on the map ---------------------------------------------------------------------------------------------------------
+let typed = null;                                        // {t, id, fresh, was}
+function typeText(t, id, fresh = false) {
+  const e = entry(t, id), a = $('typing');
+  if (!e || !shownOf(t, e)) return;
+  typed = { t, id, fresh, was: e };
+  t.sel = ['label:' + id]; t.node = null;
+  a.value = said(t, e); a.hidden = false;
+  paintNow(); a.focus(); a.select(); cursor();
+}
+function placeTyping() {
+  if (!typed) return;
+  const a = $('typing'), { t, id } = typed, e = entry(t, id), s = e && shownOf(t, e), el = t.stage?.nodes.get(id)?.text.querySelector('text');
+  if (t !== tab || !s || !el) return;
+  const g = geomOf(e, s), z = t.view.z, c = getComputedStyle(el), size = parseFloat(c.fontSize) * U * g.ratio * z, line = el.querySelectorAll('tspan');
+  const ys = [...new Set([...line].map(x => x.getAttribute('y')).filter(Boolean).map(Number))], own = (el.getAttribute('transform') || '').match(/matrix\(([\d.]+)/), wide = own ? +own[1] : 1;
+  const high = ys.length > 1 && line.length > 1 ? (ys[1] - ys[0]) * U * g.ratio * z : size * (wide > 1 ? 16 / 9 : 1.05);
+  Object.assign(a.style, { fontFamily: c.fontFamily, fontStyle: c.fontStyle, fontWeight: c.fontWeight, color: c.fill, opacity: Math.max(+c.fillOpacity, .7), fontSize: size + 'px', lineHeight: high + 'px',
+    textTransform: wide > 1 ? 'uppercase' : 'none', letterSpacing: wide > 1 ? '.4em' : 'normal', textAlign: e.label.align || 'center' });
+  const wrap = e.label.wrap ? e.label.wrap * z / wide : 0;
+  a.style.whiteSpace = wrap ? 'pre-wrap' : 'pre';
+  a.style.width = '10px'; a.style.height = '0';
+  const w = wrap ? wrap : Math.max(a.scrollWidth, size * .6) + 2;
+  a.style.width = w + 'px';
+  a.style.height = Math.max(a.scrollHeight, high) + 'px';
+  const pen = placeTyping.pen ||= document.createElement('canvas').getContext('2d');
+  pen.font = `${c.fontStyle} ${c.fontWeight} ${size}px ${c.fontFamily}`;
+  const m = pen.measureText('A'), base = (high - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 + m.fontBoundingBoxAscent;
+  const top = (ys[0] * U - s.d.at[1]) * g.ratio * z - base, left = { left: 0, right: -w }[e.label.align] ?? -w / 2, at = toView(g.at);
+  a.style.transform = `translate(${at[0]}px, ${at[1]}px) rotate(${g.turn}deg) scaleX(${wide}) translate(${left}px, ${top}px)`;
+}
+function endTyping() {
+  if (!typed) return;
+  const { t, id, fresh, was } = typed, a = $('typing'), text = a.value.replace(/[ \t]+$/gm, '').replace(/^\s+|\s+$/g, '');
+  typed = null; a.hidden = true;
+  if (fresh && !text) cancel(t);
+  else {
+    const now = text ? text === said(t, was) ? was : setLabel(entry(t, id), { text }) : was;
+    let next = { ...t.state, labels: t.state.labels.map(e => e.id === id ? now === was ? was : without(now, '_from') : e) };
+    if (fresh) {
+      const own = freeId({ ...t.state, labels: t.state.labels.filter(e => e.id !== id) }, now.type, text);
+      next = change(next, id, e => ({ ...e, id: own })); t.shown.label[own] = t.shown.label[id]; t.sel = ['label:' + own];
+    }
+    if (!same(next, t.state)) live(t, next); else t.state = next;
+    settle(t);
+  }
+  if (document.activeElement === a) $('view').focus({ preventScroll: true });
+  cursor(); paint();
+}
+$('typing').addEventListener('input', () => {
+  const { t, id } = typed;
+  live(t, change(t.state, id, e => setLabel(e, { text: $('typing').value })));
+});
+$('typing').addEventListener('blur', () => { if (document.hasFocus()) endTyping(); });
+$('typing').addEventListener('keydown', ev => {
+  if (ev.key === 'Escape' || ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) { endTyping(); ev.preventDefault(); ev.stopPropagation(); }
+});
+
+// ---- keys ------------------------------------------------------------------------------------------------------------------------
+const KEYS = [
+  ['The map', [['Mouse wheel', 'Zoom towards the mouse'], ['Space + drag, middle button', 'Move the map'], ['0', 'The whole map'], ['1', '100 %'], ['+  -', 'Zoom in, zoom out'], [`${CTRL}+O`, 'Open a map']]],
+  ['Labels', [['V', 'Select'], ['T', 'New label: click, or drag for one with a line'], ['Double click, Enter', 'Change the text'], ['Esc', 'End typing, let go of the selection'], ['Arrow keys', 'Move by 1 px, with Shift by 10 px'], ['Shift while dragging', 'Straight across or down; turns in steps of 15 degrees'], ['Shift + click', 'Select several'], ['Delete', 'Remove the label, or the selected node of its line'], ['Alt + click a node', 'Take the node away']]],
+  ['Changes', [[`${CTRL}+C  X  V`, 'Copy, cut, paste, also into another map'], [`${CTRL}+D`, 'Another one of the same'], [`${CTRL}+Z`, 'Undo'], [`${CTRL}+Shift+Z, ${CTRL}+Y`, 'Redo'], [`${CTRL}+S`, 'Save'], [`${CTRL}+Shift+S`, 'Save and compose']]],
+];
+const help = () => ask('All keys', KEYS.map(([name, rows]) => h('div', {}, h('p', { cls: 'muted', style: 'margin:10px 0 5px' }, name), h('div', { cls: 'keys' }, rows.flatMap(([k, v]) => [h('kbd', {}, k), h('span', {}, v)])))), [['Close', null, 'main']]);
+const inField = e => !!e?.closest?.('input:not([type=range], [type=checkbox]), textarea, select');
+addEventListener('keydown', ev => {
+  if (document.querySelector('dialog[open]')) return;
+  const c = ev.ctrlKey || ev.metaKey, k = ev.key.length === 1 ? ev.key.toLowerCase() : ev.key, f = inField(ev.target);
+  const did = () => ev.preventDefault();
+  if (c && k === 's') { did(); if (!ev.repeat) save(tab, ev.shiftKey); return; }
+  if (c && k === 'o') { did(); choose(); return; }
+  if (c && k === '0') { did(); fit(); return; }
+  if (c && k === '1') { did(); zoomTo(1); return; }
+  if (f) return;
+  if (k === '?') { did(); help(); return; }
+  if (!tab?.state) return;
+  if (c && k === 'z') { did(); (ev.shiftKey ? redo : undo)(tab); return; }
+  if (c && k === 'y') { did(); redo(tab); return; }
+  if (k === ' ' && !ev.target.closest('button')) { did(); if (!space) { space = true; cursor(); } return; }
+  if (k === 'Escape') { if (gesture) endGesture(true); else if (tab.compare) { tab.compare = false; paint(); } else if (tool !== 'select') setTool('select'); else select(tab, []); cursor(); return; }
+  if (!c && k === '0') return fit();
+  if (!c && k === '1') return zoomTo(1);
+  if (k === '+' || k === '=') { did(); return zoomTo(tab.view.z * 1.25); }
+  if (k === '-') { did(); return zoomTo(tab.view.z / 1.25); }
+  if (tab.compare || gesture) return;
+  if (c && 'cxvd'.includes(k)) {
+    if (k === 'v') { did(); paste(tab); } else if (tab.sel.length) {
+      did();
+      if (k === 'd') { const was = clip; if (copySel(tab)) paste(tab); clip = was; } else if (copySel(tab) && k === 'x') { tab.node = null; removeSel(tab); }
+    }
+    return;
+  }
+  if (c) return;
+  if (k === 'v') return setTool('select');
+  if (k === 't') return setTool('label');
+  if (k === 'Delete' || k === 'Backspace') { did(); return removeSel(tab); }
+  if (k === 'Enter' && !ev.target.closest('button') && tab.sel.length === 1 && tab.sel[0].startsWith('label:')) { did(); return typeText(tab, tab.sel[0].slice(6)); }
+  const by = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[k];
+  if (by && tab.sel.length && !ev.target.closest('input')) {
+    did();
+    const n = ev.shiftKey ? 10 : 1;
+    if (tab.node !== null && tab.sel.length === 1) return commit(tab, change(tab.state, splitKey(tab.sel[0])[1], e => ({ ...e, leader: { ...e.leader, points: e.leader.points.map((p, i) => i === tab.node ? add(p, by.map(v => v * n)) : p) } })), tab.sel, 'nudge');
+    commit(tab, tab.sel.reduce((s, key) => { const [K, id] = kindOf(key); return K.move(s, tab, id, by[0] * n, by[1] * n); }, tab.state), tab.sel, 'nudge' + tab.sel);
+  }
+});
+addEventListener('keyup', ev => { if (ev.key === ' ') { space = false; cursor(); } });
+addEventListener('blur', () => { space = false; });
+const leave = () => { if (typed) endTyping(); for (const t of tabs) if (t.touched) keepDraft(t, true); };
+addEventListener('pagehide', leave);
+document.addEventListener('visibilitychange', () => { if (document.hidden) leave(); });
+document.addEventListener('click', ev => {               // after a click on a button the keys belong to the map again
+  if (ev.detail && ev.target.closest('#tools button, #panel button, #do button, #status button') && !document.querySelector('dialog[open], .list')) $('view').focus({ preventScroll: true });
+});
+
+// ---- panels -----------------------------------------------------------------------------------------------------------------------
+let panelSign = '', syncs = [];                          // the panel is built anew when its sign changes, else only its values are
+function paintPanel() {
+  const t = tab, one = t?.state && t.sel.length === 1 && exists(t, t.sel[0]) ? t.sel[0] : null, e = one?.startsWith('label:') && entry(t, one.slice(6));
+  const sign = !t?.state ? 'none' : [t.map, t.compare, tool, t.sel.join(), e && [!!e.leader, !!e.arrow, e.type === 'exit', !!e.label.sub], one || (t.state.removed || []).map(x => x.id).join(), !one && t.result?.id].join('|');
+  if (sign !== panelSign) {
+    panelSign = sign; syncs = [];
+    const top = $('panel').scrollTop;
+    let parts;
+    if (!t?.state) parts = [];
+    else if (t.compare) parts = resultPanel(t);
+    else if (tool === 'label') parts = newPanel(t);
+    else if (one) { const [k, id] = kindOf(one); parts = k.panel(t, id); }
+    else if (t.sel.length) parts = manyPanel(t);
+    else parts = mapPanel(t);
+    $('panel').replaceChildren(...parts.flat().filter(Boolean)); $('panel').scrollTop = top;
+  }
+  for (const f of syncs) f();
+}
+const sync = f => { syncs.push(f); };
+const section = (name, ...kids) => h('section', {}, name && h('h2', {}, name), ...kids);
+// A slider with its number and the button that takes the value off the entry. get() is null when it is as the style has it.
+function slider({ name, get, set, plain, lo, hi, log, unit = '%', tip, reset = 'As the style' }) {
+  const to = v => log ? Math.log2(v) : v, back = v => log ? 2 ** v : v, stepBy = log ? .01 : (hi - lo) / 200;
+  const range = h('input', { type: 'range', min: to(lo), max: to(hi), step: stepBy, tip, 'aria-label': name }), num = h('input', { cls: 'num', tip: `${name} in ${unit}`, 'aria-label': `${name} in ${unit}`, inputMode: 'numeric' });
+  const off = h('button', { cls: 'reset', tip: `${name}: as the style has it`, onclick: () => { set(undefined); settle(tab); } }, reset);
+  range.addEventListener('input', () => { let v = r2(back(+range.value)); if (Math.abs(v - plain()) < (hi - lo) * .012) v = plain(); set(v === plain() ? undefined : v); });
+  range.addEventListener('change', () => settle(tab));
+  num.addEventListener('change', () => { const v = parseFloat(num.value.replace(',', '.')); if (isFinite(v)) { const x = r2(clamp(v / 100, lo, hi)); set(x === r2(plain()) ? undefined : x); settle(tab); } panelSync(); });
+  num.addEventListener('keydown', ev => { if (ev.key === 'Enter') num.blur(); });
+  sync(() => {
+    const v = get(), now = v ?? plain();
+    if (document.activeElement !== range || Math.abs(back(+range.value) - now) > .02) range.value = to(now);
+    if (document.activeElement !== num) num.value = Math.round(now * 100);
+    off.disabled = v == null;
+  });
+  return h('div', { cls: 'slide' }, h('span', {}, name), h('span', { cls: 'row', style: 'gap:3px' }, num, h('span', { cls: 'muted' }, unit)), off, range);
+}
+const panelSync = () => { for (const f of syncs) f(); };
+function seg(options, get, set, name) {                  // [[value, icon or word, tooltip]]
+  const all = options.map(([v, what, tip]) => h('button', { tip, 'aria-label': tip, onclick: () => set(v) }, ICONS[what] ? icon(what) : what));
+  sync(() => all.forEach((b, i) => { const on = get() === options[i][0]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); }));
+  return h('div', { cls: 'seg', role: 'group', 'aria-label': name }, all);
+}
+// The styles with a small sample of each, drawn by the server on this map
+const samples = {};
+function sampleOf(t, s) {
+  const e = h('span', { cls: 'sample' }), theme = mapOf(t.map).theme || '';
+  const key = theme + s.id;
+  samples[key] ||= call('POST', `/api/draw/${t.map}`, { labels: [withStyle({ id: 's', anchor: { map: [1024, 1024] }, label: { text: 'Name', align: 'center' } }, s)] }).then(g => g.labels.s, () => { delete samples[key]; return null; });
+  samples[key].then(d => {
+    if (!d?.text) return;
+    const svg = layer('svg', '', bareIds(d.text)), [a, b, c, f] = d.box, high = 52 / U;
+    svg.setAttribute('viewBox', `${(a + c) / 2 / U - high * 1.5} ${(b + f) / 2 / U - high / 2} ${high * 3} ${high}`); svg.style.cssText = 'width:100%;height:100%;display:block'; e.append(svg);
+  });
+  return e;
+}
+function stylePick(t, get, set, only) {
+  const b = h('button', { cls: 'pick line', tip: 'The style of the label', 'aria-haspopup': 'listbox' });
+  let was = null;
+  sync(() => { const s = get(); if (s !== was) { was = s; b.replaceChildren(h('span', { cls: 'name' }, s?.name || 'Another style'), s ? sampleOf(t, s) : '', icon('down')); } });
+  b.addEventListener('click', () => {
+    const all = START.styles.filter(only), box = b.getBoundingClientRect(), list = h('dialog', { cls: 'list', role: 'listbox' });
+    list.style.cssText = `left:${box.left}px;width:${box.width}px;`;
+    list.append(...all.map(s => h('button', { cls: 'pick' + (s === get() ? ' on' : ''), role: 'option', onclick: () => { list.close(); set(s); } }, h('span', { cls: 'name' }, s.name), sampleOf(t, s))));
+    list.addEventListener('keydown', ev => { const i = [...list.children].indexOf(document.activeElement), d = { ArrowDown: 1, ArrowUp: -1 }[ev.key]; if (d) { ev.preventDefault(); list.children[(i + d + all.length) % all.length].focus(); } });
+    list.addEventListener('click', ev => { if (ev.target === list) list.close(); });
+    list.addEventListener('close', () => { list.remove(); $('view').focus({ preventScroll: true }); });
+    document.body.append(list); list.showModal();
+    list.style.top = Math.min(box.bottom + 3, innerHeight - list.offsetHeight - 8) + 'px'; list.style.margin = '0';
+    (list.querySelector('.on') || list.firstChild)?.focus();
+  });
+  return b;
+}
+function labelPanel(t, id) {
+  const e = () => entry(t, id) || {}, lb = () => e().label || {}, set = (f, merge) => commit(t, change(t.state, id, f), t.sel, merge), K = KINDS.label;
+  const text = h('textarea', { cls: 'text', spellcheck: false, tip: 'The text. Enter begins a new line', 'aria-label': 'Text' });
+  text.addEventListener('input', () => { if (text.value.trim()) live(t, change(t.state, id, x => setLabel(x, { text: text.value }))); });
+  text.addEventListener('blur', () => { if (t.before) settle(t); panelSync(); });
+  text.addEventListener('keydown', ev => { if (ev.key === 'Escape' || ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); $('view').focus(); } });
+  sync(() => { const v = said(t, e()); if (document.activeElement !== text && text.value !== v) text.value = v; });
+  const turn = h('input', { cls: 'num', type: 'text', inputMode: 'numeric', tip: 'Turned by, in degrees', 'aria-label': 'Turned by, in degrees' });
+  const turnTo = v => { const s = shownOf(t, e()); if (s) commit(t, K.turn(t.state, t, id, v, geomOf(e(), s), s.d)); };
+  turn.addEventListener('change', () => { const v = parseFloat(turn.value.replace(',', '.')); if (isFinite(v)) turnTo(v); });
+  turn.addEventListener('keydown', ev => { if (ev.key === 'Enter') turn.blur(); });
+  const wrap = h('input', { cls: 'num', inputMode: 'numeric', placeholder: 'no', tip: 'The widest a line may be, in px. Empty: lines break only where you begin a new one', 'aria-label': 'Widest line in px' });
+  wrap.addEventListener('change', () => { const v = parseFloat(wrap.value); set(x => isFinite(v) && v > 0 ? setLabel(x, { wrap: Math.round(clamp(v, 30, 1600)) }) : { ...x, label: without(x.label, 'wrap') }); });
+  wrap.addEventListener('keydown', ev => { if (ev.key === 'Enter') wrap.blur(); });
+  const wrapOff = h('button', { cls: 'reset', tip: 'Lines break only where you begin a new one', onclick: () => set(x => ({ ...x, label: without(x.label, 'wrap') })) }, 'Off');
+  const turnOff = h('button', { cls: 'reset', tip: 'Level', onclick: () => turnTo(0) }, 'Level');
+  sync(() => { const l = lb(); if (document.activeElement !== turn) turn.value = r2(l.rotate || 0); if (document.activeElement !== wrap) wrap.value = l.wrap ? Math.round(l.wrap) : ''; wrapOff.disabled = !l.wrap; turnOff.disabled = !l.rotate; });
+  const look = k => ({ get: () => e().look?.[k], set: v => live(t, change(t.state, id, x => setLook(x, k, v))) });
+  const line = e().leader, lead = more => set(x => ({ ...x, leader: { ...x.leader, ...more } }));
+  return [
+    section(h('span', {}, e().type === 'exit' ? 'Name of an exit' : 'Label'), text,
+      lb().sub && h('p', { cls: 'small muted' }, `Smaller line below: ${typeof lb().sub === 'string' ? lb().sub : 'the number of the map'}`)),
+    section('Style', stylePick(t, () => styleOf(e()), s => { keepLast({ style: s.id }); set(x => withStyle(x, s)); }, s => (s.type === 'exit') === (e().type === 'exit')),
+      slider({ name: 'Size', ...look('size'), plain: () => 1, lo: .3, hi: 4, log: true, tip: 'Size, as a share of the style' }),
+      slider({ name: 'Opacity', ...look('opacity'), plain: () => styleOf(e())?.opacity ?? 1, lo: 0, hi: 1, tip: 'Opacity of the letters' }),
+      slider({ name: 'Glow', ...look('glow'), plain: () => 1, lo: 0, hi: 2, tip: 'The light round the letters, as a share of the style' })),
+    section('Alignment',
+      h('div', { cls: 'row' }, h('div', { cls: 'grow' }, seg([['left', 'left', 'Lines begin at the left; the text grows to the right'], ['center', 'center', 'Lines are centred; the text grows to both sides'], ['right', 'right', 'Lines end at the right; the text grows to the left']], () => lb().align || 'center', v => commit(t, K.align(t.state, t, id, 'align', v)), 'Alignment across')),
+        h('div', { cls: 'grow' }, seg([['top', 'top', 'The top stays when the text gets more lines'], ['middle', 'middle', 'The middle stays when the text gets more lines'], ['bottom', 'bottom', 'The bottom stays when the text gets more lines']], () => lb().valign || 'middle', v => commit(t, K.align(t.state, t, id, 'valign', v)), 'Alignment down'))),
+      h('div', { cls: 'row' }, h('span', { cls: 'grow' }, 'Widest line'), wrap, h('span', { cls: 'muted' }, 'px'), wrapOff),
+      h('div', { cls: 'row' }, h('span', { cls: 'grow' }, 'Turned by'), turn, h('span', { cls: 'muted' }, '°'), turnOff)),
+    line ? section(h('span', {}, 'Line'),
+      seg([['straight', 'straight', 'Straight'], ['elbow', 'elbow', 'With a corner'], ['curve', 'curve', 'Curved']], () => e().leader?.shape || 'straight', v => lead({ shape: v }), 'Shape of the line'),
+      h('span', { cls: 'small muted' }, 'It begins with'),
+      seg([['none', 'none', 'Nothing'], ['dot', 'dot', 'A dot'], ['ring', 'ring', 'A ring'], ['square', 'square', 'A square'], ['arrow', 'arrow', 'An arrowhead']], () => e().leader?.start || 'none', v => lead({ start: v }), 'Start of the line'),
+      h('span', { cls: 'small muted' }, 'It meets the text at'),
+      seg([['auto', 'Auto', 'The nearest side'], ['left', 'Left', 'The left side'], ['right', 'Right', 'The right side'], ['top', 'Top', 'The top'], ['bottom', 'Bottom', 'The bottom']], () => e().leader?.attach || 'auto', v => set(x => ({ ...x, leader: v === 'auto' ? without(x.leader, 'attach') : { ...x.leader, attach: v } })), 'Side of the text'),
+      h('button', { cls: 'line', tip: 'The text stays', onclick: () => { t.node = null; set(x => without(x, 'leader')); } }, 'Remove the line'))
+      : section('Line', h('button', { cls: 'line', tip: 'A thin line from the text to what it names', onclick: () => addLine(t, id) }, 'Add a line')),
+    section(null, h('button', { cls: 'line', tip: 'Delete', onclick: () => { t.node = null; removeSel(t); } }, e().type === 'exit' ? 'Remove this name' : 'Remove this label'),
+      e().type === 'exit' && h('p', { cls: 'small muted' }, 'The exit itself stays.')),
+  ];
+}
+function onePanel(t, k) {
+  const v = () => t.state[k] || {}, put = (more, off = []) => live(t, { ...t.state, [k]: without({ ...v(), ...more }, ...off) });
+  const own = h('button', { cls: 'line', tip: 'Take back what was changed by hand', onclick: () => commit(t, { ...t.state, [k]: {} }) }, 'Place it by itself');
+  sync(() => { own.disabled = !Object.keys(v()).length; });
+  return [section(k === 'title' ? 'Title' : 'Compass', h('p', { cls: 'small muted' }, 'Drag it to where it should be.'),
+    slider({ name: 'Size', get: () => v().size, set: s => s === undefined ? put({}, ['size']) : put({ size: s }), plain: () => t.doc.generated?.[k]?.size ?? 1, lo: .3, hi: 3, log: true, tip: 'Size', reset: 'By itself' }),
+    h('button', { cls: 'line', tip: 'Delete', onclick: () => removeSel(t) }, 'Hide it'), own)];
+}
+const manyPanel = t => [section(`${t.sel.length} selected`, h('button', { cls: 'line', tip: 'Delete', onclick: () => removeSel(t) }, 'Remove them'))];
+function newPanel(t) {
+  const line = h('input', { type: 'checkbox', checked: last.line, onchange: ev => keepLast({ line: ev.target.checked }) });
+  return [section('New label', h('p', { cls: 'small muted' }, 'Click on the map and type. Drag instead, from what it names to where the text should be, for a label with a line.'),
+    stylePick(t, () => START.styles.find(s => s.id === last.style), s => { keepLast({ style: s.id }); panelSync(); }, () => true),
+    h('label', { cls: 'row', tip: 'A click makes a label with a line too' }, line, 'With a line'))];
+}
+function resultPanel(t) {
+  return [section('Composed', h('p', {}, `The finished map was made in ${Math.round(t.result.seconds)} s. Left of the line is the map before, right of it the new one.`),
+    h('button', { cls: 'main', tip: 'Esc', onclick: () => { t.compare = false; paint(); cursor(); } }, 'Back to the labels')), saidPart(t)];
+}
+const saidPart = t => section('What it said', h('pre', { cls: 'said' }, t.result.said || 'Nothing to remark.'));
+function filesList(kind) {
+  const all = START[kind];
+  if (!all.length) return h('p', { cls: 'small muted' }, 'None.');
+  return h('div', { cls: 'files' }, all.map(d => {
+    const has = START.maps.some(m => m.map === d.map);
+    return h('button', { disabled: !has, tip: has ? 'Open this map' : 'A file of the whole zone', onclick: () => openMap(d.map) }, h('b', {}, has ? shortName(mapOf(d.map)) : `Zone ${d.map}`), h('span', { cls: 'muted' }, kind === 'changed' ? d.files.join(', ') : d.behind.length ? 'Its files changed since' : ''));
+  }));
+}
+const listParts = () => [section('Maps with unsaved changes', filesList('drafts')), section('Saved, not committed yet', filesList('changed'))];
+function mapPanel(t) {
+  const m = mapOf(t.map), gone = t.state.removed || [], hidden = ONES.filter(k => t.state[k]?.hidden), names = keys => keys.map(k => shortName(mapOf(k))).join(', ');
+  return [
+    h('section', {}, h('h1', {}, m.name), m.line && h('p', { cls: 'muted' }, m.line),
+      t.doc.alternate_of && h('p', { cls: 'small muted' }, `This map is made from ${names([t.doc.alternate_of])}. Its labels are its own.`),
+      t.doc.alternates?.length > 0 && h('p', { cls: 'small muted' }, `${names(t.doc.alternates)} ${t.doc.alternates.length > 1 ? 'are' : 'is'} made from this map. Labels are not shared.`)),
+    (gone.length > 0 || hidden.length > 0) && section(`Removed (${gone.length + hidden.length})`, h('div', { cls: 'files' },
+      gone.map(e => h('div', { cls: 'row' }, h('span', { cls: 'grow' }, typeof e.label?.text === 'string' ? e.label.text.replace(/\n/g, ' ') : e.id), h('button', { cls: 'reset', tip: 'Put it on the map again', onclick: () => bringBack(t, e.id) }, 'Bring back'))),
+      hidden.map(k => h('div', { cls: 'row' }, h('span', { cls: 'grow' }, k === 'title' ? 'The title' : 'The compass'), h('button', { cls: 'reset', tip: 'Put it on the map again', onclick: () => commit(t, { ...t.state, [k]: without(t.state[k], 'hidden') }, [k + ':']) }, 'Bring back'))))),
+    t.result?.state === 'done' && section('Composed', h('button', { cls: 'line', tip: 'The finished map before and after', onclick: () => { t.compare = true; paint(); } }, 'Compare before and after')),
+    ...listParts()];
+}
+function paintStatus() {
+  const t = tab, j = t?.job;
+  $('kept').textContent = !t?.state ? '' : j ? (j.state === 'waits' ? 'Waits for another map' : `Composing, ${Math.round(j.seconds)} s`) : t.saving ? t.saving + ' ...' : t.dirty ? t.kept && !t.touched ? 'Not saved. Draft kept ' + t.kept.toTimeString().slice(0, 5) : 'Not saved' : 'Saved';
+}
+function paintTools() {
+  const b = (name, tip, act, on, off) => h('button', { tip, 'aria-label': tip, cls: on ? 'on' : '', disabled: off, onclick: act }, icon(name)), t = tab, no = !t?.state;
+  const sign = [tool, no, t?.undo.length > 0, t?.redo.length > 0].join();
+  if (paintTools.was === sign) return;
+  paintTools.was = sign;
+  $('tools').replaceChildren(b('select', 'Select and move (V)', () => setTool('select'), tool === 'select', no), b('label', 'New label (T)', () => setTool('label'), tool === 'label', no), h('hr'),
+    b('undo', `Undo (${CTRL}+Z)`, () => undo(tab), false, no || !t.undo.length), b('redo', `Redo (${CTRL}+Shift+Z)`, () => redo(tab), false, no || !t.redo.length), h('hr'),
+    b('help', 'All keys (?)', help));
+}
+
+// ---- dialogs, the chooser, the start page ---------------------------------------------------------------------------------------
+function ask(title, body, buttons, cls = '') {           // -> the value of the button, null for Esc
+  return new Promise(done => {
+    const d = h('dialog', { cls, 'aria-label': title }, h('h1', {}, title), ...body.map(x => typeof x === 'string' ? h('p', {}, x) : x),
+      h('div', { cls: 'acts' }, buttons.map(([name, value, look]) => h('button', { cls: look || 'line', autofocus: look === 'main', onclick: () => { d.value = value; d.close(); } }, name))));
+    d.addEventListener('close', () => { d.remove(); $('view').focus({ preventScroll: true }); done(d.value ?? null); });
+    document.body.append(d); d.showModal();
+  });
+}
+function chooser(open) {                                 // the search with its list of maps
+  const field = h('input', { type: 'search', placeholder: 'Search by name or number', 'aria-label': 'Search a map by name or number', autofocus: true }), list = h('div', { cls: 'maps' });
+  let at = 0;
+  const fill = () => {
+    const words = field.value.toLowerCase().split(/\s+/).filter(Boolean), have = new Set(tabs.map(t => t.map));
+    const hits = START.maps.filter(m => { const s = `${m.name} ${m.line || ''} ${m.number || ''} ${m.map}`.toLowerCase(); return words.every(w => s.includes(w)); });
+    if (words.length === 1 && /^\d+$/.test(words[0])) hits.sort((a, b) => (b.zone === +words[0]) - (a.zone === +words[0]));
+    list.replaceChildren(...hits.map((m, i) => h('button', { tabIndex: -1, onclick: () => open(m.map), onmousemove: () => mark(i) }, h('span', { cls: 'z' }, String(m.number || m.zone)), h('span', { cls: 'grow' }, m.name, m.line && h('span', { cls: 'muted' }, '  ' + m.line)), have.has(m.map) && h('span', { cls: 'muted small' }, 'open'))));
+    if (!hits.length) list.append(h('p', { cls: 'muted', style: 'padding:8px' }, 'No finished map has that name or number.'));
+    mark(0);
+  };
+  const mark = i => { list.children[at]?.classList.remove('at'); at = i; list.children[at]?.classList.add('at'); };
+  field.addEventListener('input', fill);
+  field.addEventListener('keydown', ev => {
+    const n = list.querySelectorAll('button').length, d = { ArrowDown: 1, ArrowUp: -1, PageDown: 10, PageUp: -10 }[ev.key];
+    if (d && n) { ev.preventDefault(); mark(clamp(at + d, 0, n - 1)); list.children[at].scrollIntoView({ block: 'nearest' }); }
+    if (ev.key === 'Enter' && n) { ev.preventDefault(); list.children[at].click(); }
+  });
+  fill();
+  return h('div', { cls: 'chooser' }, field, list);
+}
+function choose() {
+  endTyping();
+  const d = h('dialog', { cls: 'choose', 'aria-label': 'Open a map' }, chooser(key => { d.close(); openMap(key); }));
+  d.addEventListener('click', ev => { if (ev.target === d) d.close(); });
+  d.addEventListener('close', () => { d.remove(); $('view').focus({ preventScroll: true }); });
+  document.body.append(d); d.showModal();
+}
+let startSign = '';
+function paintStart() {
+  if ($('empty').hidden) return;
+  const sign = JSON.stringify([START.maps.length, START.drafts, START.changed]);
+  if (startSign === sign && $('empty').firstChild) return;
+  startSign = sign;
+  const words = $('empty').querySelector('input')?.value;
+  const c = chooser(openMap), side = h('div', {}, listParts());
+  $('empty').replaceChildren(h('div', { cls: 'in' }, h('h1', {}, 'Open a map'), h('div', { cls: 'cols' }, c, side)));
+  side.querySelectorAll('section').forEach(s => { s.style.marginBottom = '22px'; });
+  if (words) { c.firstChild.value = words; c.firstChild.dispatchEvent(new Event('input')); }
+  if (!document.querySelector('dialog[open]')) c.firstChild.focus();
+}
+
+// ---- the start --------------------------------------------------------------------------------------------------------------------
+$('plus').append(icon('plus')); $('plus').title = `Open a map (${CTRL}+O)`; $('plus').setAttribute('aria-label', 'Open a map'); $('plus').onclick = choose;
+for (const [id, name, tip, act] of [['out', '-', 'Zoom out (-)', () => zoomTo(tab?.view.z / 1.25)], ['in', '+', 'Zoom in (+)', () => zoomTo(tab?.view.z * 1.25)], ['fit', 'Fit', 'The whole map (0)', () => fit()], ['full', '100 %', 'One px of the map is one of the screen (1)', () => zoomTo(1)]]) Object.assign($(id), { textContent: name, title: tip, onclick: () => { if (tab?.view) act(); } });
+(async () => {
+  try { START = await call('GET', '/api/start'); } catch (e) { return failed('The editor could not begin.', e); }
+  $('mapcss').textContent = START.css;
+  tabs = START.open.map(newTab);
+  let was = null;
+  try { was = localStorage.getItem('edit.tab'); } catch (e) {}
+  show(tabs.find(t => t.map === was) || tabs[0] || null);
+  document.fonts.addEventListener('loadingdone', () => { boxes = new WeakMap(); paint(); });
+})();
+</script>
+</body>
+</html>
