@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e77962b2c226e5d6b09792c3e3e21eb39ebb8a33",
+    "edges.geojson": "f74e4fb0c9017f40a54c8fad4d5683266c2d3bc3",
+    "features.geojson": "10099ebcf105dc9afeb17316c4339f7c47611e86",
+    "frame.json": "cb5607928361c19dc9abe558c4afd70fd4a428d9",
+    "trim.json": "798d47503c0fd66c064fec814f9385a1dda7e1f4",
+    "walkable.geojson": "7234f86e5190ccbecc51ccd27c99cb00eecd2409"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -78,14 +96,32 @@
    "at": "2026-12-27"
   },
   {
-   "id": "no-one-way-arrows",
-   "text": "The ledges to the lower floors have no one-way arrow: the notes of the earlier roles call those floors islands with no way down or back found, and nothing here shows that people drop there.",
+   "id": "arrow-slid-back-nw",
+   "text": "The one-way arrow's anchor is not on the ledge but 16 px back in the hall, on purpose: with it on the edge the head would lie on the curved wall. The shaft still crosses the ledge.",
    "applies_to": {
     "box": [
-     843,
-     888,
-     949,
-     921
+     845,
+     838,
+     870,
+     938
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "arrow-slid-back-se",
+   "text": "The one-way arrow's anchor is not on the ledge but 15 px back in the hall, on purpose: with it on the edge the head would lie on the curved wall. The shaft still crosses the ledge.",
+   "applies_to": {
+    "box": [
+     1110,
+     1179,
+     1209,
+     1203
     ]
    },
    "for": [
@@ -111,6 +147,23 @@
    },
    "outputs": {
     "decor.svg": "469cdb50ac08d09fda31f56da22d883cb3b8e596",
+    "labels.json": "4b31d7538100a4e8a3247d04006bb48e732de4b2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "e77962b2c226e5d6b09792c3e3e21eb39ebb8a33",
+    "edges.geojson": "f74e4fb0c9017f40a54c8fad4d5683266c2d3bc3",
+    "features.geojson": "10099ebcf105dc9afeb17316c4339f7c47611e86",
+    "frame.json": "cb5607928361c19dc9abe558c4afd70fd4a428d9",
+    "trim.json": "798d47503c0fd66c064fec814f9385a1dda7e1f4",
+    "walkable.geojson": "7234f86e5190ccbecc51ccd27c99cb00eecd2409"
+   },
+   "outputs": {
+    "decor.svg": "d5d1c440c4fdb73962bc2a7d55c231bd44dc9c09",
     "labels.json": "4b31d7538100a4e8a3247d04006bb48e732de4b2"
    }
   }
