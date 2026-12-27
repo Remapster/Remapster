@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "94/1",
- "next_id": 5,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -328,6 +328,118 @@
      "text": "both ledges swing back in their bay down to y 1410 and come forward to the stairs, as in the data and on the game map"
     }
    ]
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-12",
+   "box": [
+    800,
+    1410,
+    906,
+    1610
+   ],
+   "ids": [
+    "floor-8",
+    "floor-9",
+    "floor-11",
+    "floor-13",
+    "floor-14",
+    "floor-15"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "The country roads are laid floor here and natural ground on 94/2",
+   "text": "The road through the passage is rm-f-floor_built on this map and rm-f-floor_field on 94/2 (its floor-12 and floor-13), so the same piece of road is pale here and dark with a shaded edge there. In the texture and in 3D it is trodden earth between grass banks, on both maps, and its walls here are natural already. By F-01 that is natural ground: 94/2 is right. Set floor-8 and floor-9 (road south) to rm-f-floor_field, and the other roads of the same earth: floor-11 (between the lakes), floor-13 (crossroads), floor-14 and floor-15 (road east). The plank bridges floor-7, floor-10 and floor-12 stay laid. Look too at the winding road in floor-2, about y 630 to 800, and the glade in floor-16 north of ledge-102 and ledge-103: both are earth and grass between natural walls, and each shares its shape with built floor, so it would have to be split. Also in: F-12, F-13, G-13, I-9, J-9, K-9, L-9, M-10.",
+   "status": "open"
+  },
+  {
+   "id": "F006",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "K-13",
+   "box": [
+    1312,
+    1560,
+    1434,
+    1712
+   ],
+   "ids": [
+    "water.blacktea-river",
+    "bank.blacktea-west",
+    "bank.blacktea-east"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "title": "Blacktea River runs on past the end it has on 94/2",
+   "text": "Here the river goes on south to y 1712 and fades out. On 94/2 the same river is closed by its bank at y 756, which is y 1588 on this map. The data of 94/2 shows that end: the water stops in a rounded bank there and grass lies south of it. This map's own data stops at y 1568, so the end could not be seen from here. The last 125 px are drawn where the game has no water (S-01, M-03). End the river as 94/2 has it: from (1312, 1568) by (1325, 1587), (1344, 1588) and (1357, 1587) to (1370, 1568), with the bank line round it and no fade, and take out the two bank lines south of that. The game map lets it run on, but on both maps, so it does not decide between them.",
+   "status": "open"
+  },
+  {
+   "id": "F007",
+   "zone_finding": "F005",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "K-9",
+   "box": [
+    1400,
+    1084,
+    1418,
+    1159
+   ],
+   "ids": [
+    "east-gate-posts"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "title": "The gate over the road east is open across the whole road",
+   "text": "east-gate-posts are two stubs that end at the road's edge, so the gate looks 28 px wide. In the texture, the heights and 3D its walls stand in the road on both sides and leave an arch of about 10 px, from about y 1117 to 1127. The two gates of the same build on 94/2 are drawn that way, with the wall in the road and a gap of about 9 px. Let the two posts reach to about (1409, 1117) and (1409, 1127), and leave the arch open.",
+   "status": "open"
   }
  ]
 }
