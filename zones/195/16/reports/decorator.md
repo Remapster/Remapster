@@ -1,5 +1,6 @@
-# Decorator, map 195/16, round r1
+# Decorator, map 195/16, round r2
 
+- This round: only the sides of the six exit ways changed in the drawing. Nothing of the decor or the labels had to move.
 - F002: four red arrows lay on tunnel walls. They are moved and turned, and clear of the wall lines now.
 - F001: the label of exit z5f2 is moved 14 px to the right, away from its arrow.
 
