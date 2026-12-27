@@ -1,10 +1,9 @@
-# Review r0 of map 72/11
+# Review of map 72/11 after the zone review
 
-The map is clean. No finding goes to the surveyor, the cartographer or the decorator; one low question goes to the editors.
+F002, F003 and F004 are fixed. Nothing new was found, and nothing goes back to a role.
 
 Unsure of:
 
-- **The lower hall.** I cannot tell from the data whether people can drop from the balcony into it. The 3D view shows a low rim without a railing and a drop of 4.5 yalms. If they can, the ledge needs a red arrow (E-09); if nobody gets there, its lines should be paler (F-03).
-- **The balcony platform.** It looks like the teleporter at (982, 982), and the marker `map_to_l` stands near it at (1033, 926). It may lead to another map, but the brief lists no passage there. It is drawn as a platform without a name, which is right either way.
-
-Checks: `doors` flags `_209`, whose opening is right (the walls end just outside its search band), and the lids `_20r` and `_20s`, which lie far off the drawn floor. The drops without a line beside walked floor are the bases of columns, at most 1.6 yalms high.
+- **The drop into the lower hall (F001, open, for the editors).** The red arrow now says people can drop down there. The data does not prove it. If the game stops people at the edge, the arrow must go and the lower hall's walls become paler (F-03). The same answer counts for 72/6, 72/9 and 72/10, which have the arrow too, as the zone review says.
+- **The arrow's fit.** At its fixed size it nearly fills the hall from south to north: about 3 px are left to the north wall and to the east column. It touches no line. A smaller arrow would sit better, but the style guide has only one size.
+- **The other maps.** I see only this map, so I took the zone review's word for how they draw the platforms, stairs and arrow.
