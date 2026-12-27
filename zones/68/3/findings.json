@@ -1,0 +1,143 @@
+{
+ "format": "remapster-findings/2",
+ "map": "68/3",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T10:44Z",
+   "reviewed": {
+    "decor.svg": "b195352f726dd8fed343806b89ac766053cc76c2",
+    "drawing.svg": "99097195efddde001aa90cd7d7a391f38c89dcdd",
+    "labels.json": "33f902d90ddc5fc25e9e880048d8b03732c91153",
+    "map.svg": "4a3c6e7afd910fc5f065c747c6c6e3e153665297"
+   },
+   "coverage": {
+    "G-4": "the closed north end of the tunnel, clean",
+    "G-5": "the walls are clean; the arrow one-way.north and its halo cover the narrow tunnel and fade ledge-2 and the walls beside it",
+    "H-5": "the passage to 68/5 is open, runs on and fades out",
+    "E-6": "the way to Halvung is open and fades out, the arrow goes on from it",
+    "E-7": "tunnel with both walls joined, clean",
+    "F-7": "tunnel and dead end in the west follow the data, clean",
+    "G-6": "the way to Wajaom Woodlands is open; the head of one-way.north covers both walls of the tunnel in d1",
+    "H-6": "the round hall is right; one-way.hall crosses ledge-t7a2a1 and has room for its head, but its halo fades the ledge and the walls of the passage; the drop at 1034,785 is a rock 1.6 yalm long",
+    "G-7": "junction and round chamber follow the data, plain floor as the game map has it; floor-5 ends 9 px under the chamber's wall",
+    "H-7": "the tunnel round to the hall is closed and joined, clean",
+    "J-7": "the eastern way to Wajaom Woodlands is open, its arrow starts at the road's end and points at the name, which is clear of lines",
+    "F-8": "dead end and junction follow the data, clean",
+    "G-8": "tunnel and the north of the south round chamber are clean; its dark middle is plain floor, as on the game map; the drops listed at 808,993 and 856,983 are banks of 1.1 to 1.2 yalm at the tunnel's edge",
+    "G-9": "the chamber opens into the tunnel east, walls join, clean",
+    "H-8": "the tunnel south from the exit is clean; the tail of one-way.crossing fades the wall in c4",
+    "H-9": "ledge-1 divides the crossing where the heights do; the halo of one-way.crossing fades it and the walls, and the head covers the walls of the south tunnel in d3",
+    "I-8": "dead end and tunnel follow the data, clean",
+    "I-9": "clean; ledge-3 ends free on purpose: beyond it the bank becomes a slope from -14.4 to -13 that people can walk, so the way past is right",
+    "J-8": "tunnels are clean, ledge-4 rightly leaves a way past in the north; the head of one-way.east covers both walls of the tunnel in d3 and d4",
+    "K-8": "ledge-t1541d divides the crossing where the heights do and the passage to 68/7 is open; one-way.east fades the ledge and the walls; the drop at 1371,996 is a bank of 1.2 yalm along the wall, not across the way",
+    "J-9": "tunnel loop closed and joined, clean",
+    "K-9": "the closed end of the south stub, as in the data",
+    "G-10": "shrine stairway, platform and tower are there; the chamber's walls join them; the drops listed without a line are a fallen trunk, roots and low mounds, seen in 3D",
+    "H-10": "four columns, the pond and its bank as in the data",
+    "G-11": "the south wall of the great chamber, clean",
+    "H-11": "the tunnel to the end chamber is closed and joined, clean"
+   },
+   "summary": "The tunnels, chambers and ledges follow the data, and every exit and passage is open. What the map adds to the game map (the shrine, the columns, the pond, the north-east and south-east tunnels) is right in 3D. The middle way to Wajaom Woodlands runs up against the round chamber and its arrow starts beside it, and the halo of the red arrows washes out the walls and ledges under them."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "G-7/d4",
+   "box": [
+    916,
+    912,
+    940,
+    962
+   ],
+   "ids": [
+    "floor-5"
+   ],
+   "severity": "medium",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The way to Wajaom Woodlands runs up against the round chamber",
+   "text": "floor-5, the way past the exit at (928,960), goes straight north and ends at y 928. The wall of the round chamber passes about 9 px above it, so the road seems to lead into the chamber, which it does not join. The game map shows no such thing: there this way turns aside and ends in the open. Bend floor-5 to one side, as floor-4 does at the exit at (928,768). East fits best, because the shared name Wajaom Woodlands lies there: for instance up to about y 940 and then east, at least 32 px long in all (E-02), clear of the chamber's wall above and of the tunnel below. Its open end then points into empty land. The arrow is a finding of its own for the decorator.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "G-7/d4",
+   "box": [
+    934,
+    756,
+    1030,
+    950
+   ],
+   "ids": [
+    "exit.zone_line:z1wi",
+    "exit.zone_line:z1wc"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Two exit arrows start beside their road, not at its end",
+   "text": "E-05: the arrow of an exit starts where the drawn road ends. exit.zone_line:z1wi starts at about (942,943), to the right of the east wall of floor-5 and 15 px below its open end at y 928, so it seems to come out of the wall. exit.zone_line:z1wc starts at about (968,773), some 13 px under the open end of floor-4 at (968,760). Start each one just past the middle of its road's open end and let it point at the shared name from there. floor-5 is to be bent by the cartographer in this round: place the arrow of z1wi by its new end. The shared name itself is fine where it is. Also in: H-6, H-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "compose",
+   "cell": "H-9/d2",
+   "box": [
+    1040,
+    1096,
+    1072,
+    1156
+   ],
+   "ids": [
+    "one-way.crossing",
+    "one-way.north",
+    "one-way.east",
+    "one-way.hall"
+   ],
+   "severity": "medium",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The light border of the red arrows washes out walls and ledges",
+   "text": "The light border of the stencil rm-one-way lies over the wall lines and lightens them to a pale grey-brown. L-06 says that a halo takes away fills but no line. In these tunnels, about 12 to 16 px wide, it fades both walls for most of the arrow's length and also the ledge that the arrow is there to explain: ledge-1 at one-way.crossing, ledge-2 at one-way.north, ledge-t1541d at one-way.east, ledge-t7a2a1 at one-way.hall. Right would be the border under the wall lines, so that they stay full ink. For the editors to decide as well: the stencil is 112 px long and its head about 21 px wide, wider than the tunnels, so at three of the four places the head covers both walls and cannot have the room round it that E-09 asks for. A smaller size for narrow ways would solve that; the decorator may not scale it (L-06). Also in: G-5, G-6, H-6, H-8, J-8, K-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
