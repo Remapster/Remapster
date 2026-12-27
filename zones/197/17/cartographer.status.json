@@ -1,0 +1,157 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "b413a48707618f1618f989318dd4b40a6b202f1e",
+    "features.geojson": "77078ea44bbb24d2576e101296ecfc0d1c9c5571",
+    "frame.json": "93957cfcfa6dd5211278b781ecc5c203214a43f4",
+    "trim.json": "3c87b1f8354aaf79537664f62eecfd30f766fd46",
+    "walkable.geojson": "247caa421ff622268b274f999e1b10cf2f2d5fc9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "burrow-holes-closed",
+   "text": "The wall is closed across the dark claws south of the small chamber and south-west of the western end chamber. They are small burrow holes high in the wall, not ways. The game map shows two short points at the small chamber; they are left out for the same reason.",
+   "applies_to": {
+    "box": [
+     830,
+     1125,
+     910,
+     1165
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "burrow-holes-west",
+   "text": "Same as burrow-holes-closed: the wall is closed across the claws in the south-west corner of the end chamber.",
+   "applies_to": {
+    "box": [
+     440,
+     930,
+     475,
+     962
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bays-of-the-ring",
+   "text": "The bays along both walls of the ring end in a narrow strip of rock 9 to 10 yalms up, 2 to 3 yalms deep. It is the wall leaning out, not floor on another level. The wall line runs behind it, as on the game map, and there is no ledge in front. The small double notches between the bays are left out on purpose, up to about 4 px.",
+   "applies_to": {
+    "box": [
+     910,
+     845,
+     1266,
+     1202
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-passage",
+   "text": "The way east to 197/14 is open and runs on a little. The game map does not draw it; the data has it.",
+   "applies_to": {
+    "box": [
+     1250,
+     1040,
+     1320,
+     1072
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-east-passage",
+   "text": "The tunnel climbs about 16 yalms from the ring to the passage to 197/15 at its end, which runs on south for 32 px and fades just short of the ring's wall. It passes high above the ring and does not join it. The brief calls the way stairs; the pictures show a ramp of bare ground without steps, so it needs none drawn.",
+   "applies_to": {
+    "box": [
+     1172,
+     784,
+     1266,
+     870
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "boulders-and-pods",
+   "text": "Loose boulders, hanging pods, web and the pale rings have no line and no floor of their own. The game map draws none.",
+   "applies_to": {
+    "box": [
+     640,
+     850,
+     1244,
+     1190
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "b413a48707618f1618f989318dd4b40a6b202f1e",
+    "features.geojson": "77078ea44bbb24d2576e101296ecfc0d1c9c5571",
+    "frame.json": "93957cfcfa6dd5211278b781ecc5c203214a43f4",
+    "trim.json": "3c87b1f8354aaf79537664f62eecfd30f766fd46",
+    "walkable.geojson": "247caa421ff622268b274f999e1b10cf2f2d5fc9"
+   },
+   "outputs": {
+    "drawing.svg": "c6f8d9f81e583e2d7eef18c5f7e1f181556c8f9c"
+   }
+  }
+ ]
+}
