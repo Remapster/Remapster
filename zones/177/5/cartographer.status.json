@@ -1,0 +1,155 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "5aba0932e0c3a8ef7023462863c82a385945cce2",
+    "features.geojson": "33028337c178fc11d781d86bc270bdf4a028b6d6",
+    "frame.json": "d1f9bd10fa6200919b02d8a337392ecb286b41cc",
+    "trim.json": "36364a8bce02d46e25f36fd4f608aa9b0e5d317e",
+    "walkable.geojson": "b7eb1a03b1d5f36fd7dfadbc082054355b25937f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stairs",
+   "text": "The whole way round the two bends is a stairway with rough rock steps, from about 0 yalm at the passage (y 832) down to -16 at (1024, 832). It is drawn as plain floor; the stairs are the decorator's.",
+   "applies_to": {
+    "box": [
+     868,
+     740,
+     1052,
+     834
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stair-walls",
+   "text": "The stairway walls stand inside the traced lines on purpose: the floor slab runs on behind the rock there. Measured in the 3D view, the rock meets the floor where the wall is drawn, up to 6 px further in. The short traced lines in the bends are bulges of the rock and are left out.",
+   "applies_to": {
+    "box": [
+     868,
+     740,
+     1052,
+     834
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "niches",
+   "text": "The corridor walls run straight past the niches of the rock, about 1 yalm deep (W-07). The round halls are drawn as plain circles without their wall pillars, as on the game map, and the cells as round chambers. The free-standing pillars in the halls are under 9 square yalms and are left out (W-08).",
+   "applies_to": {
+    "box": [
+     868,
+     832,
+     1340,
+     1214
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gates",
+   "text": "The gates _mx8 and _mx5 fill the corridor from rock to rock and have no frame, so the walls have no narrowing at them. svgq doors reports 'no line' for both; the way is open.",
+   "applies_to": {
+    "box": [
+     1120,
+     940,
+     1236,
+     1172
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cells",
+   "text": "The four small cells behind _mx3, _mx4, _mx6 and _mx7 are floor with walls, not rooms: the data keeps none apart (R-02). Each way in is 12 px wide, the true width of its door.",
+   "applies_to": {
+    "box": [
+     968,
+     968,
+     1212,
+     1212
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "grates",
+   "text": "A round disc with a honeycomb pattern, about 35 px in radius, lies in the floor of both eastern halls, centres (1152, 896) and (1280, 1152). It is level with the floor within half a yalm and the game map does not show it, so no line is drawn round it.",
+   "applies_to": {
+    "box": [
+     1096,
+     840,
+     1336,
+     1208
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "5aba0932e0c3a8ef7023462863c82a385945cce2",
+    "features.geojson": "33028337c178fc11d781d86bc270bdf4a028b6d6",
+    "frame.json": "d1f9bd10fa6200919b02d8a337392ecb286b41cc",
+    "trim.json": "36364a8bce02d46e25f36fd4f608aa9b0e5d317e",
+    "walkable.geojson": "b7eb1a03b1d5f36fd7dfadbc082054355b25937f"
+   },
+   "outputs": {
+    "drawing.svg": "f5faa5848554e8d447744419ca7cb07f9ed4f21f"
+   }
+  }
+ ]
+}
