@@ -20,12 +20,30 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "313b139647e7d4db9f3f40f4af8eeb04de7d8631",
+    "edges.geojson": "d207482f3f0f7aafb9861890995f3f00ced9d4d1",
+    "features.geojson": "4c269cb07a55fbb577278cefabfc4bd37c276e9d",
+    "frame.json": "ebe13872a45b9350883eade7599cc36f8d8cdbfe",
+    "trim.json": "dba447630d492fe16da0c7dc4b5643e94dcb34b6",
+    "walkable.geojson": "ad57e1c5b28ed1891e245d6f297e722a49a90ea6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "outer-coast",
-   "text": "The four coast lines beyond the data (coast.north-west, coast.north-east, coast.south-west, coast.south) close off the land where the sea would otherwise end without a line (S-04, S-05). The first three follow the cliffs and caves of the zone's other maps loosely, as seen with mg view --of zone; the cove in the west at about (445, 1200) is simplified to one smooth coast. South of about y 1500 no data shows the shore: coast.south, and coast.south-west below about y 1330, are assumed.",
+   "text": "The four coast lines beyond the data (coast.north-west, coast.north-east, coast.south-west, coast.south) close off the land where the sea would otherwise end without a line (S-04, S-05). coast.south-west follows the shore of map 54/3 from about y 990 to y 1300, traced from mg view --of 3 (F002). The rest of the coast in the north follows the zone's other maps loosely. South of about y 1500, and in the south-west below about y 1300, no data shows the shore: those lines are assumed. Known and left as it is: two cave tunnels of other maps, at about (430-500, 880-980) and (535-620, 970-1040), reach north past coast.south-west, so they lie under the sea here. Neither is on this map.",
    "applies_to": {
     "box": [
      0,
@@ -111,6 +129,23 @@
    },
    "outputs": {
     "decor.svg": "e9af8082c5b0e0a56b888c8ee7afecca3c86455e",
+    "labels.json": "906ef67efe185df713e40f9679f8b4cd891f9414"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "313b139647e7d4db9f3f40f4af8eeb04de7d8631",
+    "edges.geojson": "d207482f3f0f7aafb9861890995f3f00ced9d4d1",
+    "features.geojson": "4c269cb07a55fbb577278cefabfc4bd37c276e9d",
+    "frame.json": "ebe13872a45b9350883eade7599cc36f8d8cdbfe",
+    "trim.json": "dba447630d492fe16da0c7dc4b5643e94dcb34b6",
+    "walkable.geojson": "ad57e1c5b28ed1891e245d6f297e722a49a90ea6"
+   },
+   "outputs": {
+    "decor.svg": "899c655fc982c70b48a14c65fb4d033405619c11",
     "labels.json": "906ef67efe185df713e40f9679f8b4cd891f9414"
    }
   }
