@@ -35,6 +35,27 @@
     "H-10": "passage behind the gate _4k9 runs on and fades"
    },
    "summary": "The map is clean and reads at once: corridors, cells, halls and caves follow the data and keep the game map's composition, with the northern corridors, three halls and the exit it leaves out. All ways are open and the exit is named. No findings."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T13:38Z",
+   "reviewed": {
+    "decor.svg": "1318c15e02b5dd158656236ce916f07315f19211",
+    "drawing.svg": "3d6d79ef44b80397408f12dff3b732ff2ab6af64",
+    "labels.json": "f55d27cd8957bfb199fd106755f4a274cd9247d6",
+    "map.svg": "b1c3ef71ae6b7d178740963c18ebbb82316add42"
+   },
+   "coverage": {
+    "H-7": "unchanged and clean: cave arms and the ring's north-east room as in the data",
+    "I-7": "unchanged and clean: corridors, treads and the open _4kz",
+    "H-8": "unchanged and clean: ring, cell door and bent corridor",
+    "I-8": "the tunnel behind _mkg is now a short stub of natural ground, closed by the wall where the data ends; platform, ledge and ladder as before, the way through the gate is open",
+    "H-9": "unchanged and clean: cave arm, three cells and gate hall",
+    "I-9": "wall-tcf0f0 only wavers a little differently along the cave bend; it still joins the built wall at _mk1",
+    "H-10": "unchanged: passage behind _4k9 runs on and fades"
+   },
+   "summary": "The tunnel behind the gate _mkg now ends at the wall, so F001 is fixed. The rest of the map is as it was: clean, every way open, the exit named. No new findings."
   }
  ],
  "findings": [
@@ -66,6 +87,13 @@
       "wall-tf2597",
       "wall-tcf0f0"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-16 is floor of this map and ends at about (1195,1061) to (1190,1067), where texture and height map end; wall-tf2597 and wall-tcf0f0 run along both sides and join across the end. No dashes, no fade, and no line across the gate."
     }
    ],
    "role": "cartographer",
@@ -85,7 +113,7 @@
    "category": "wrong",
    "title": "The shut tunnel at the platform is drawn as an open passage",
    "text": "Behind the platform a short tunnel runs south-east behind the gate _mkg (1183, 1055). floor-16 is on context, so its sides are dashed and fade out, as at a passage to another map. No exit, passage or game map has a way here: the data's floor ends at about (1192, 1064) in the dark. Maps 164/3 (gate _mkh) and 164/4 (gates _mki to _mkm) have the same gate and tunnel and draw it as a short stub closed by the wall. A player would look for a map behind this one. Right: the tunnel is floor of this map up to its true end, about (1195, 1061) to (1190, 1067), with natural walls on both sides that join across that end; nothing goes on or fades past it.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
