@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "39fa719370d8f4f51e16681d5f921b75d48bb576",
+    "edges.geojson": "b8cf5823bff7f6ccb8f7c927aeb4c0d6c3c0cf73",
+    "features.geojson": "1c26098ec327fcfdc6075f9d40c0837d8f61a2e8",
+    "frame.json": "b1e4b512f19d25bf76390a620ced07486333da57",
+    "trim.json": "10ffc067221a28a78cb9f70734748d7e94f6e99c",
+    "walkable.geojson": "beaed89cde94947222778ecbdc98923638bd2e23"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -61,7 +79,7 @@
   },
   {
    "id": "stair-treads",
-   "text": "The treads are spaced for reading, 7.5 degrees apart, not one per step of the game. They close up to about 2.5 px at the inner rim because the flights are fanned. On both stairs down they stop at x=704, where this map's data ends; the fading piece past it is left plain.",
+   "text": "The treads are spaced for reading, 7.5 degrees apart, not one per step of the game. They close up to about 2.5 px at the inner rim because the flights are fanned. The 3D view shows real steps the whole way round, also on the parts that belong to 184/1 and 184/3. On the stairs down they stop just before the curved edge of the upper floor, under which the flight goes on. On the stair up none is drawn right beside the line at y=1219, so that it does not look double.",
    "applies_to": {
     "box": [
      640,
@@ -93,6 +111,23 @@
    },
    "outputs": {
     "decor.svg": "2cc67331f1937b260925505e23c4998835622540",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "39fa719370d8f4f51e16681d5f921b75d48bb576",
+    "edges.geojson": "b8cf5823bff7f6ccb8f7c927aeb4c0d6c3c0cf73",
+    "features.geojson": "1c26098ec327fcfdc6075f9d40c0837d8f61a2e8",
+    "frame.json": "b1e4b512f19d25bf76390a620ced07486333da57",
+    "trim.json": "10ffc067221a28a78cb9f70734748d7e94f6e99c",
+    "walkable.geojson": "beaed89cde94947222778ecbdc98923638bd2e23"
+   },
+   "outputs": {
+    "decor.svg": "c1a559ceb5b7df35d98e48126b0461dcbce07900",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

@@ -1,10 +1,10 @@
-# Report, 184/2, round r0
+# Report, 184/2, round r1
 
-There were no remarks and no findings.
+There were no remarks and no findings for me. The floorplan now carries all three stairs round their rings, so I carried the treads on with them: down to the curved edge of the upper floor on both stairs down, and up to the line at y=1219 on the south-east stair. The tread that lay 3 px beside that line is gone. The tower outline is unchanged; none of the other changes to the floorplan touch it.
 
 ## Drawn
 
-- Treads on the three spiral stairs: north-west and south-west down to 184/1, south-east up to 184/3. The 3D view of the south-east stair shows real steps; for the two stairs down I went by the height map, the streaks in the texture and the cartographer's handoff.
+- Treads on the three spiral stairs: north-west and south-west down to 184/1, south-east up to 184/3. The 3D view shows real steps on all three, also past the edge of this map's data.
 - The scalloped outline of the tower, traced from the game map, as a pale line.
 
 ## Not drawn
