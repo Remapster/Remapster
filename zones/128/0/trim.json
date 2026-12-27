@@ -1,0 +1,292 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "valley",
+   "why": "the valley floor and the two tunnels that lead to it",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "notfloor",
+     "box": [
+      192,
+      224,
+      247,
+      244
+     ],
+     "h": [
+      2.5,
+      30
+     ],
+     "why": "cliffs and hilltops round the valley, above the cliff foot at 2.5 yalms: nobody can reach them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      252,
+      224,
+      320,
+      244
+     ],
+     "h": [
+      2.5,
+      30
+     ],
+     "why": "cliffs and hilltops round the valley, above the cliff foot at 2.5 yalms: nobody can reach them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      247,
+      224,
+      252,
+      229
+     ],
+     "h": [
+      2.5,
+      30
+     ],
+     "why": "cliffs and hilltops round the valley, above the cliff foot at 2.5 yalms: nobody can reach them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      247,
+      229,
+      252,
+      234.5
+     ],
+     "h": [
+      4.5,
+      30
+     ],
+     "why": "cliff over the north cave; its floor and the sand ramp up to it reach 4.3 yalms"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      203.5,
+      244,
+      320,
+      252
+     ],
+     "h": [
+      2.5,
+      30
+     ],
+     "why": "cliffs and hilltops round the valley, above the cliff foot at 2.5 yalms: nobody can reach them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      192,
+      252,
+      320,
+      276.5
+     ],
+     "h": [
+      2.5,
+      30
+     ],
+     "why": "cliffs and hilltops round the valley, above the cliff foot at 2.5 yalms: nobody can reach them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      192,
+      276.5,
+      244,
+      288
+     ],
+     "h": [
+      2.5,
+      30
+     ],
+     "why": "cliffs and hilltops round the valley, above the cliff foot at 2.5 yalms: nobody can reach them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      249,
+      276.5,
+      308,
+      288
+     ],
+     "h": [
+      2.5,
+      30
+     ],
+     "why": "cliffs and hilltops round the valley, above the cliff foot at 2.5 yalms: nobody can reach them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      244,
+      283,
+      249,
+      288
+     ],
+     "h": [
+      2.5,
+      30
+     ],
+     "why": "cliffs and hilltops round the valley, above the cliff foot at 2.5 yalms: nobody can reach them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      244,
+      276.5,
+      249,
+      283
+     ],
+     "h": [
+      4.5,
+      30
+     ],
+     "why": "cliff over the south cave; its floor and the sand ramp up to it reach 4.3 yalms"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      316,
+      276.5,
+      320,
+      288
+     ],
+     "h": [
+      2.5,
+      30
+     ],
+     "why": "cliffs and hilltops round the valley, above the cliff foot at 2.5 yalms: nobody can reach them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      192,
+      244,
+      199.5,
+      252
+     ],
+     "h": [
+      10.4,
+      30
+     ],
+     "why": "hilltop over the west tunnel, whose own floor lies at 5 to 10 yalms"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      199.5,
+      244,
+      203.5,
+      252
+     ],
+     "h": [
+      6.5,
+      30
+     ],
+     "why": "cliffs beside the west tunnel's mouth; the sand slope there climbs to 5.7 yalms"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      308,
+      280.5,
+      316,
+      288
+     ],
+     "h": [
+      10.4,
+      30
+     ],
+     "why": "hilltop over the south-east tunnel, whose own floor lies at 5 to 10 yalms"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      308,
+      276.5,
+      316,
+      280.5
+     ],
+     "h": [
+      6.5,
+      30
+     ],
+     "why": "cliffs beside the south-east tunnel's mouth; the sand slope there climbs to 5.7 yalms"
+    },
+    {
+     "op": "cut",
+     "above": 2.5,
+     "box": [
+      145,
+      240,
+      192,
+      270
+     ],
+     "why": "ceiling of the west tunnel"
+    },
+    {
+     "op": "cut",
+     "above": 2.5,
+     "box": [
+      192,
+      244,
+      203.5,
+      252
+     ],
+     "why": "the hill over the inner end of the west tunnel"
+    },
+    {
+     "op": "cut",
+     "above": 2.5,
+     "box": [
+      258,
+      288,
+      320,
+      318
+     ],
+     "why": "ceiling of the south-east tunnel"
+    },
+    {
+     "op": "cut",
+     "above": 2.5,
+     "box": [
+      308,
+      276.5,
+      316,
+      288
+     ],
+     "why": "the hill over the inner end of the south-east tunnel"
+    },
+    {
+     "op": "cut",
+     "above": 1.5,
+     "box": [
+      248.4,
+      229,
+      251.8,
+      232.7
+     ],
+     "why": "roof of the short cave in the north cliff"
+    },
+    {
+     "op": "cut",
+     "above": 1.5,
+     "box": [
+      244.2,
+      279.3,
+      247.6,
+      283
+     ],
+     "why": "roof of the short cave in the south cliff"
+    }
+   ]
+  }
+ ]
+}

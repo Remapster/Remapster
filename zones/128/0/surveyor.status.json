@@ -1,0 +1,185 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (valley 1.000; all floor 1.000); marked not floor, in none of these shares: 4057.5 m.u.² of reached floor: valley.ops[0] 450.8 (cliffs and hilltops round the valley, above the cliff foot at 2.5 yalms: nobody can reach them); valley.ops[1] 598.5 (cliffs and hilltops round the valley, above the cliff foot at 2.5 yalms: nobody can reach them); valley.ops[2] 24.9 (cliffs and hilltops round the valley, above the cliff foot at 2.5 yalms: nobody can reach them); valley.ops[3] 13.4 (cliff over the north cave; its floor and the sand ramp up to it reach 4.3 yalms); valley.ops[4] 518.5 (cliffs and hilltops round the valley, above the cliff foot at 2.5 yalms: nobody can reach them); valley.ops[5] 1231.1 (cliffs and hilltops round the valley, above the cliff foot at 2.5 yalms: nobody can reach them); valley.ops[6] 527.6 (cliffs and hilltops round the valley, above the cliff foot at 2.5 yalms: nobody can reach them); valley.ops[7] 460 (cliffs and hilltops round the valley, above the cliff foot at 2.5 yalms: nobody can reach them); valley.ops[8] 24.9 (cliffs and hilltops round the valley, above the cliff foot at 2.5 yalms: nobody can reach them); valley.ops[9] 13.5 (cliff over the south cave; its floor and the sand ramp up to it reach 4.3 yalms); valley.ops[10] 46 (cliffs and hilltops round the valley, above the cliff foot at 2.5 yalms: nobody can reach them); valley.ops[11] 55.1 (hilltop over the west tunnel, whose own floor lies at 5 to 10 yalms); valley.ops[12] 19.1 (cliffs beside the west tunnel's mouth; the sand slope there climbs to 5.7 yalms); valley.ops[13] 55 (hilltop over the south-east tunnel, whose own floor lies at 5 to 10 yalms); valley.ops[14] 19.1 (cliffs beside the south-east tunnel's mouth; the sand slope there climbs to 5.7 yalms); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "03445a32af8f1f7917f7250e8d37a73e8fe00fef",
+    "frame.json": "54e4c573b461509fd8412bb9a1f3013b6080b2a3",
+    "walkable.geojson": "8a87445608b0557032290cd0a3d575c257cd1459"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hills-are-no-floor",
+   "text": "The data counts the cliffs and hilltops round the valley as walkable floor, on level 0 too. They are not: the valley floor ends at the foot of the cliffs, at about 2.5 yalms. The wall line of the valley trim follows that foot. Draw no floor outside it, except the two tunnels.",
+   "applies_to": {
+    "box": [
+     192,
+     224,
+     320,
+     288
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-bridges",
+   "text": "The upper-level pieces P1 to P4 of the brief are no bridges or bars, though it says that P1 and P2 cross the floor. They are the hill over the inner ends of the two tunnels, and the trim marks them as no floor. Draw no floor-L1 there.",
+   "applies_to": {
+    "box": [
+     192,
+     244,
+     204,
+     252
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-bridges-east",
+   "text": "As no-bridges: P2 and P3 are the hill over the inner end of the south-east tunnel.",
+   "applies_to": {
+    "box": [
+     308,
+     276,
+     316,
+     288
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-west",
+   "text": "A tunnel under the hill, from the valley's north-west corner to the exit to Cape Teriggan. The trim opens its roof. The game map shows it as a pale way with an arrow. The traced line closes its outer end at (149 to 154, 256): the wall is open there.",
+   "applies_to": {
+    "box": [
+     149,
+     244,
+     204,
+     267
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-south-east",
+   "text": "A second tunnel of the same shape, from the valley's south-east corner to a second exit to Cape Teriggan. The data says players reach it, but the game map does not draw it. The trim opens its roof. The traced line closes its outer end at (262 to 267, 304): the wall is open there.",
+   "applies_to": {
+    "box": [
+     261,
+     276,
+     316,
+     315
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "two-short-caves",
+   "text": "Two short caves in the cliffs, dead ends 3 to 4 map units deep, with a dark back and a short ramp up to each. Their floor is at 3.5 to 4.3 yalms and the data says players reach it. North cave: this box. South cave: box 244, 279, 248, 283. The trim opens their roofs; the paper-coloured squares round them and round the tunnels' inner ends are the cut, not a shape of the land. The traced line in the caves is rough: follow the picture.",
+   "applies_to": {
+    "box": [
+     248,
+     229,
+     252,
+     233
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ledge-east-corridor",
+   "text": "A bank crosses the way to the eastern part from cliff to cliff. From the west it rises gently to 2.1 yalms, then at u 295 to 297 it falls about 3.5 yalms to the east as a steep rock face. The tracer gives it no line, because the data counts the face as floor. It needs a ledge line. The game map does not draw it. Whether players can climb back west is not known from the data: check before drawing a one-way arrow.",
+   "applies_to": {
+    "box": [
+     291,
+     252,
+     298,
+     262
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hill-removed-over-tunnels",
+   "text": "The trim removes the hill over the tunnels' inner ends and over the two short caves, and the tunnel ceilings. The game map draws none of these as shapes of their own. The rest of the hills stays.",
+   "applies_to": {
+    "box": [
+     192,
+     224,
+     320,
+     288
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "03445a32af8f1f7917f7250e8d37a73e8fe00fef",
+    "frame.json": "54e4c573b461509fd8412bb9a1f3013b6080b2a3",
+    "walkable.geojson": "8a87445608b0557032290cd0a3d575c257cd1459"
+   },
+   "outputs": {
+    "trim.json": "51a0c01a8d01c20425e351919552164203e15383"
+   }
+  }
+ ]
+}
