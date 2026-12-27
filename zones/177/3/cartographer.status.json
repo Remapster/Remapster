@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "66393fcfd0057b83d22d91443a4784f3fb286511",
+    "features.geojson": "fef6a34124911a028b44a9854de4838950fcf37a",
+    "frame.json": "979f3eab665a4cb48e1ef25cbbdbe0bc9da04cd8",
+    "trim.json": "9aae920963d0b027c8ef439894124b66e7d7553c",
+    "walkable.geojson": "dfe7c4a5ef5a681e3bd087b083bdbede1d460144"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -116,6 +133,25 @@
    "at": "2026-12-27"
   },
   {
+   "id": "side-rooms-crosses",
+   "text": "The four small chambers are crosses, as in the data and on the other maps of the zone (F001). The game map draws them round.",
+   "applies_to": {
+    "box": [
+     972,
+     838,
+     1078,
+     1210
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
    "id": "great-hall-pillars",
    "text": "Round pillars, about 3 yalm wide, stand in a ring in the great hall, near (1216,960), (1171,992), (1171,1024), (1171,1056), (1216,1088), (1260,1056), (1260,1024). The game map does not show them, so the floor is plain there.",
    "applies_to": {
@@ -135,7 +171,7 @@
   },
   {
    "id": "simplified-edges",
-   "text": "The scalloped corridor walls, the half pillars on the great hall's wall and the corner nooks of the small chambers are left out: they are about 1.5 yalm deep or little more, and the game map has none of them.",
+   "text": "The scalloped corridor walls and the half pillars on the great hall's wall are left out: they are about 1.5 yalm deep or little more, and the game map has none of them.",
    "applies_to": {
     "box": [
      940,
@@ -166,6 +202,21 @@
    },
    "outputs": {
     "drawing.svg": "2d26d08d05d0ec45a15f9cc1c1abffd67eaea442"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "66393fcfd0057b83d22d91443a4784f3fb286511",
+    "features.geojson": "fef6a34124911a028b44a9854de4838950fcf37a",
+    "frame.json": "979f3eab665a4cb48e1ef25cbbdbe0bc9da04cd8",
+    "trim.json": "9aae920963d0b027c8ef439894124b66e7d7553c",
+    "walkable.geojson": "dfe7c4a5ef5a681e3bd087b083bdbede1d460144"
+   },
+   "outputs": {
+    "drawing.svg": "2cf790da85eb47595c8368b202db6bab52cb3fc5"
    }
   }
  ]

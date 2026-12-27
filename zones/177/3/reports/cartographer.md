@@ -1,6 +1,7 @@
-# Report, 177/3, round r0
+# Report, 177/3, round r1
 
-There were no remarks and no findings.
+There were no remarks. One finding:
+- F001 (small rooms are crosses on the other maps of the zone): fixed. The four small chambers are now straight-edged crosses after the traced walls. Their openings to the corridor are as they were. Nothing else in the drawing changed. The brief's changes only repeat my own handoff.
 
 ## What I drew
 - One laid floor (level 0) for the whole map, with built walls: west ramp, two oval halls, corridors with four small chambers, great hall, coffer chamber.
@@ -10,7 +11,7 @@ There were no remarks and no findings.
 ## Moved or left out on purpose
 - The oval halls' outline comes from the walkable floor and the thin ring, not from the traced lines, which follow the edge of the missing mesh.
 - The traced line from the ramp to the south oval hall and the short strokes at the ramp's corners are left out.
-- Scalloped walls, half pillars and small nooks are ruled straight, as on the game map.
+- Scalloped walls and half pillars are ruled straight, as on the game map.
 - The openings between the oval halls and the corridors are narrower than on the game map: that is their true width.
 - The twelve small level 1 pieces along the ramp are slivers of its leaning walls (45 square yalms in all). They have no floor of their own.
 - The heights of the tone are not set; the measured main floor (-16) is right.
