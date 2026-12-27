@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -108,7 +108,38 @@
    "at": "2026-12-27",
    "why": "zone review r0",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "ae873afd1e250dc984c6ec812f49ab1991a3d94f",
+      "drawing.svg": "b02fdd49c5e7afa04fde9d2f36176fbe94e474cd",
+      "labels.json": "a23fb3de939b5be8d3722c1de5516b8305bda298",
+      "map.svg": "31c2d6853adb8c6d924f05a3711052285a1a1445"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "H-8/b4",
+       "severity": "low",
+       "category": "wrong",
+       "title": "Compose adds a stair line where the rock has no step"
+      },
+      {
+       "id": "F006",
+       "role": "decorator",
+       "cell": "J-12/a1",
+       "severity": "low",
+       "category": "missing",
+       "title": "The drops beside the raised walkway of the south chamber have no red arrow"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -123,7 +154,35 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "ddf8c1afe2bb087c232b6abadab2a86ff4e8c21d",
+      "frame.json": "8bd6537930ae73f969cb0afb117d80b542e63049",
+      "walkable.geojson": "837a498923120809d0373bad514efbab4fa1d66a"
+     },
+     "cartographer": {
+      "edges.geojson": "5b91456df59e14817fdb96c8610098a4144b723a",
+      "features.geojson": "ddf8c1afe2bb087c232b6abadab2a86ff4e8c21d",
+      "frame.json": "8bd6537930ae73f969cb0afb117d80b542e63049",
+      "trim.json": "e2552aeb949b488c56827c2de50a7ecbfd662b51",
+      "walkable.geojson": "837a498923120809d0373bad514efbab4fa1d66a"
+     },
+     "decorator": {
+      "drawing.svg": "b02fdd49c5e7afa04fde9d2f36176fbe94e474cd",
+      "edges.geojson": "5b91456df59e14817fdb96c8610098a4144b723a",
+      "features.geojson": "ddf8c1afe2bb087c232b6abadab2a86ff4e8c21d",
+      "frame.json": "8bd6537930ae73f969cb0afb117d80b542e63049",
+      "trim.json": "e2552aeb949b488c56827c2de50a7ecbfd662b51",
+      "walkable.geojson": "837a498923120809d0373bad514efbab4fa1d66a"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -151,6 +210,16 @@
    "by": "zone-reviewer",
    "at": "2026-12-27",
    "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

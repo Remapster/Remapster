@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "176/1",
- "next_id": 6,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -117,6 +117,56 @@
     "H-9": "unchanged, both arms of the fork open and clean"
    },
    "summary": "The stage in the plank chamber now has its ledge, open at the rope ramp, so every fault a role can fix is gone. Only the extra stair line that compose adds in the two climbing tunnels is left."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T09:45Z",
+   "reviewed": {
+    "decor.svg": "ae873afd1e250dc984c6ec812f49ab1991a3d94f",
+    "drawing.svg": "b02fdd49c5e7afa04fde9d2f36176fbe94e474cd",
+    "labels.json": "a23fb3de939b5be8d3722c1de5516b8305bda298",
+    "map.svg": "31c2d6853adb8c6d924f05a3711052285a1a1445"
+   },
+   "coverage": {
+    "C-5": "stage ledge as before; the new deck edge starts cleanly at the east wall",
+    "C-6": "the deck's east edge has its built line from the wall to the stairs, corners square, the stairs open; the rock beside it is closed off on purpose (plank-edge)",
+    "B-7": "unchanged, both walls whole",
+    "C-7": "unchanged, door _4w2 open at its true width",
+    "D-6": "unchanged, both walls whole",
+    "E-6": "unchanged, both walls whole",
+    "D-7": "unchanged, tunnel open into the west chamber",
+    "E-7": "unchanged, chamber corner whole",
+    "F-6": "mound-6 stands on the mossy disc in the texture, clear of the walls",
+    "G-6": "unchanged, only the wall above",
+    "F-7": "unchanged, three ways open",
+    "G-7": "unchanged, both walls whole",
+    "G-5": "unchanged, walls whole",
+    "H-8": "unchanged; the extra stair line of compose is still there (F002)",
+    "H-9": "unchanged, both arms open",
+    "K-10": "unchanged, both walls whole",
+    "L-10": "only the soft border of the arrow's head reaches in, walls whole",
+    "K-11": "unchanged, both walls whole",
+    "L-11": "mound-4 and mound-5 stand on the two discs in the texture, clear of the walls",
+    "M-10": "the red arrow crosses the ledge, tail on the way in from 176/2, head on the ring's floor between the walls and touching neither",
+    "N-10": "unchanged, way to 176/2 fades out",
+    "M-11": "unchanged, ring below the ledge wide open",
+    "N-11": "unchanged, only the wall of the way to 176/2",
+    "K-12": "unchanged, way out east open",
+    "L-12": "unchanged, both walls whole",
+    "L-13": "unchanged, tunnel opens into the south-east chamber",
+    "M-12": "unchanged, both walls whole",
+    "N-12": "unchanged, top of the chamber whole",
+    "M-13": "unchanged, west wall whole",
+    "N-13": "mound-1 at the cell's south edge, clear of the wall, the rest unchanged",
+    "L-14": "unchanged, wall whole",
+    "M-14": "mound-2 and mound-3 stand in the dark gravel as in the texture, clear of the wall",
+    "N-14": "mound-1 and mound-3 at their places in the data, tunnel to door _4w5 unchanged",
+    "O-14": "unchanged, door _4w5 open, way to 176/2 fades out",
+    "K-9": "unchanged, hall's south-east wall whole",
+    "M-9": "unchanged, only the faded end of the way to 176/2"
+   },
+   "summary": "The deck edge, the red arrow at the drop by map 176/2 and the six mounds are in and well placed. Two low points are left: the raised walkway of the south chamber has no arrows for the same kind of drop, and compose still adds one stair line too many in each climbing tunnel."
   }
  ],
  "findings": [
@@ -203,6 +253,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "the map still shows a fifth line between stairs.central-3 and stairs.central-4; it is for compose, so for the editors, and no role can fix it"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "the map still shows a fifth stair line between stairs.central-3 and stairs.central-4; it is for compose, so for the editors"
     }
    ]
   },
@@ -232,6 +289,13 @@
      "changed": [
       "drop.map2-ledge"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "drop.map2-ledge crosses the ledge with its tail on the upper way and its head on the ring's floor; the head keeps about 5 px from the walls on both sides"
     }
    ],
    "role": "decorator",
@@ -249,7 +313,7 @@
    "category": "missing",
    "title": "The one-way drop beside the passages to map 2 has no red arrow",
    "text": "At ledge-t1027a the floor that comes in from map 2 (-10) ends about 10 yalms above the ring to the south-west (-20), by the heightmap and in 3D. It is the same kind of drop that has a red arrow on maps 3, 4 and 5 (E-09). Without it a player from the ring thinks this is the way to map 2, but that is reached from below only through the door at (1856, 1824). Put one rm-one-way across the line near (1661, 1315), tail on the north-east side, head on the floor of the ring, clear of the ring's inner wall.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F004",
@@ -282,6 +346,13 @@
       "mound-5",
       "mound-6"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the five mounds stand on their discs in the texture and the data, all alike; mound-6 stands on a sixth disc of the same kind"
     }
    ],
    "role": "decorator",
@@ -296,7 +367,7 @@
    "category": "missing",
    "title": "Bare mounds that map 4 draws are missing here",
    "text": "The south-east chamber has three low mossy mounds, near (1757, 1731), (1708, 1761) and (1722, 1790), and the east ring two more near (1529, 1448) and (1556, 1446), in the texture. The matching cavern of 176/4 has the same three and draws them: mound-13 to mound-15, circles of radius 6, rm-f-paper with rm-s-decoration. Draw these five the same way, so that both caverns show the same detail. Also in: M-14, L-11.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F005",
@@ -324,6 +395,13 @@
      "changed": [
       "ledge-43"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-43 runs as asked from the east wall along the planks to the stairs and on to the rock wall, and the stairs stay open"
     }
    ],
    "role": "cartographer",
@@ -341,7 +419,38 @@
    "category": "missing",
    "title": "The edge of the plank deck has no line; map 3 has one on the same deck",
    "text": "The plank deck lies about 1.1 yalms above the rock beside it by the heightmap. On 176/3 the same kind of deck, about 1.4 yalms high, has a built line along its edge (ledge-16). Here only the colour changes, so the edge does not read as a drop (W-05). Draw one rm-s-wall_built along the deck's edge, from the wall at (433, 691) by (409, 691) and (409, 750) to (391, 750), and on to where the stairs begin at about (391, 768). Leave the stairs open.",
-   "status": "open"
+   "status": "fixed"
+  },
+  {
+   "id": "F006",
+   "role": "decorator",
+   "cell": "J-12/a1",
+   "box": [
+    1220,
+    1448,
+    1340,
+    1690
+   ],
+   "ids": [
+    "ledge-t5b001",
+    "ledge-1"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The drops beside the raised walkway of the south chamber have no red arrow",
+   "text": "The walkway stands about 7 to 8 yalm above the chamber floor on both sides (-3 to -11), and the 3D view from (1255,1478) looking south shows its edge open, with no fence. It is the same kind of drop as the one in M-10, which now has its arrow (F003), so E-09 asks for one here too. Right: one rm-one-way on each side, tail on the walkway, head on the chamber floor: to the west across ledge-t5b001, to the east across ledge-1. The middle of the walkway is too narrow for the tail, so look for the spots at its wide north and south ends, and turn the arrow as the room asks; it must keep clear of the ponds, the dashed lines, the walls and the other edge. The files do not prove that people can jump down here, and they did not for M-10 either; if an editor knows that they cannot, this falls away. Also in: J-13.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
