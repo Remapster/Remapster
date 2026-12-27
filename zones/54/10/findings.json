@@ -124,6 +124,71 @@
     "K-12": "pale coast closed, corner fades out"
    },
    "summary": "The five findings for the cartographer and the decorator are put right: the ledges, the rail, the doorways, the water by the eastern wreck and the coast. The map is clean and every way is open. Two findings for compose stay open: the fading lines of the northern horns and the ledges paled by the red arrows."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T13:18Z",
+   "reviewed": {
+    "decor.svg": "12d75260e86604e7407ea75bc8c80096e02788c3",
+    "drawing.svg": "2ea92d41ea2cbaae0537d2ece101107d591a3e22",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "42fd56a45ea634bd022ee756492aaf9b6d7ad8ca"
+   },
+   "coverage": {
+    "I-4": "unchanged, hall corner clean",
+    "J-4": "unchanged; the horn's lines still fade out while its floor stays (F001)",
+    "I-5": "unchanged, way round the rock open; coast.horn rightly pale",
+    "J-5": "unchanged; the horn's lines still fade (F001)",
+    "E-5": "unchanged, horn pale, rock tip closed",
+    "F-5": "unchanged, shore and pillared cave clean",
+    "G-5": "unchanged, tunnels and chamber join",
+    "H-5": "unchanged, hall and tunnel bend clean",
+    "E-6": "coast.west is as strong as the walls now, and runs on cleanly",
+    "F-6": "unchanged, shores and rocks closed",
+    "G-6": "unchanged, shores and bridge join",
+    "H-6": "unchanged, strait and halls clean",
+    "I-6": "unchanged; coast.point stays pale beside the unreached point",
+    "J-6": "coast.north-east strong, and thins out in the north with the sea",
+    "E-7": "strong coast beside the wreck, both read apart",
+    "F-7": "unchanged, ledge-21 and shore clean",
+    "G-7": "unchanged, isle and bridges clean",
+    "H-7": "unchanged, way under the arch open",
+    "I-7": "lone isle stays pale, the coast at its east is strong",
+    "E-8": "unchanged, isle's shore clean",
+    "F-8": "unchanged, plank bridges join",
+    "G-8": "unchanged, wreck and landings clean",
+    "H-8": "unchanged, isles clean",
+    "G-9": "unchanged, shore and bridge clean",
+    "H-9": "unchanged, isles and rocks clean",
+    "I-8": "unchanged but for the strong coast at its east side",
+    "J-8": "both coasts strong; coast.east ends at the edge of the way to 54/1 and leaves it open",
+    "I-9": "unchanged, shore and hull clean",
+    "J-9": "coast.stern is strong and joins its two walls with no gap",
+    "C-9": "coast.west strong, follows the game map",
+    "C-10": "coast.west strong down to the way to 54/11",
+    "D-10": "the coasts meet the rock on both sides of the way to 54/11, which stays open",
+    "F-9": "unchanged, landing ledges clean",
+    "F-10": "unchanged, door and covered way clean",
+    "G-10": "unchanged; the arrows' light border still pales both ledges (F007)",
+    "K-9": "coast.east strong and joined",
+    "J-10": "unchanged, cave chambers clean",
+    "K-10": "unchanged, shore and rock tip closed",
+    "E-10": "unchanged, shores and rocks clean",
+    "D-11": "coast.south-west strong, the unreached corner beside it stays pale and both read apart",
+    "E-11": "coast.south-west strong at its south-west, bay and chamber unchanged",
+    "F-11": "unchanged, open way fades out",
+    "G-11": "unchanged, pool and tunnel clean",
+    "H-10": "unchanged, shore clean",
+    "I-10": "unchanged, isle and bay clean",
+    "H-11": "unchanged, pillared cave clean",
+    "I-11": "unchanged, doorway and covered way clean",
+    "J-11": "unchanged, walls clean",
+    "K-11": "both coasts strong and joined to the sides of the way to 54/1, which stays open",
+    "J-12": "unreached bay and coast.bay stay pale, meeting the strong coast at the east edge",
+    "K-12": "coast.south-east strong, the unreached corner still fades out"
+   },
+   "summary": "The coast has the strength of the walls now, all the way round, and only the reef nobody reaches is pale. It crosses no way and leaves no gap. Nothing is left for the roles; two findings for compose stay open: the fading lines of the northern horns and the ledges paled by the red arrows."
   }
  ],
  "findings": [
@@ -159,6 +224,13 @@
     {
      "loop": 1,
      "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "compose has not changed it: wall-60 and wall-11 still thin out to nothing in the north while the floor inside keeps its colour"
+    },
+    {
+     "loop": 2,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "compose has not changed it: wall-60 and wall-11 still thin out to nothing in the north while the floor inside keeps its colour"
@@ -436,6 +508,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "compose has not changed it: both ledges are still pale beside the arrows"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "compose has not changed it: both ledges are still pale beside the arrows"
     }
    ]
   },
@@ -470,6 +549,13 @@
       "coast.south-east",
       "coast.stern"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the five coast lines and coast.stern are as strong as the walls, and coast.bay, coast.horn and coast.point rightly stay pale beside reef nobody reaches"
     }
    ],
    "role": "decorator",
@@ -491,7 +577,7 @@
    "category": "design",
    "title": "The coast is pale here and strong on the maps beside it",
    "text": "The outline of the land has half its strength on this map, and full strength on 54/1 (coast.west, coast.bank) and 54/11, which share this water. The game map draws them all alike. Coast looks like a natural wall also where nobody can walk; the half strength is for islets and for floor nobody reaches. Take data-unreached off these five lines. coast.bay, beside the reef nobody reaches, can stay pale.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }

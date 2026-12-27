@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -156,7 +156,38 @@
    "at": "2026-12-27",
    "why": "zone review r0",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "12d75260e86604e7407ea75bc8c80096e02788c3",
+      "drawing.svg": "2ea92d41ea2cbaae0537d2ece101107d591a3e22",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "42fd56a45ea634bd022ee756492aaf9b6d7ad8ca"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "J-4/a3",
+       "severity": "medium",
+       "category": "readability",
+       "title": "the lines of the two northern horns fade away while their floor stays"
+      },
+      {
+       "id": "F007",
+       "role": "compose",
+       "cell": "G-10/b2",
+       "severity": "low",
+       "category": "readability",
+       "title": "the light border of the red arrows wipes out the ledges they cross"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -169,7 +200,35 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "e503a81d62047dd6fefedd35538d6dc839d96a23",
+      "frame.json": "40d312929fe1f79edeb80b0f3524eafb53f90f09",
+      "walkable.geojson": "3193412bc4b1391f97502553b4c9294a8bccd94e"
+     },
+     "cartographer": {
+      "edges.geojson": "7ea0a8c96e397d4ceae50676be4e4e9db9aa2694",
+      "features.geojson": "e503a81d62047dd6fefedd35538d6dc839d96a23",
+      "frame.json": "40d312929fe1f79edeb80b0f3524eafb53f90f09",
+      "trim.json": "a8c043188f448ac15cd3345a17759868d1d67c66",
+      "walkable.geojson": "3193412bc4b1391f97502553b4c9294a8bccd94e"
+     },
+     "decorator": {
+      "drawing.svg": "2ea92d41ea2cbaae0537d2ece101107d591a3e22",
+      "edges.geojson": "7ea0a8c96e397d4ceae50676be4e4e9db9aa2694",
+      "features.geojson": "e503a81d62047dd6fefedd35538d6dc839d96a23",
+      "frame.json": "40d312929fe1f79edeb80b0f3524eafb53f90f09",
+      "trim.json": "a8c043188f448ac15cd3345a17759868d1d67c66",
+      "walkable.geojson": "3193412bc4b1391f97502553b4c9294a8bccd94e"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -197,6 +256,16 @@
    "by": "zone-reviewer",
    "at": "2026-12-27",
    "what": "loop 2 started: zone review r0; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
