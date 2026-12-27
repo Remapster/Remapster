@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "fd867b4702d6db13b17c8004cd76e662bea9a2fa",
+    "features.geojson": "35f6314a91cac7a3190b5c22b38c37dd28811983",
+    "frame.json": "ea919796ddaf3e31ac984e886008ad2a36af0443",
+    "trim.json": "144d376e5c5add52d052809522fdbbcea4eb6f6f",
+    "walkable.geojson": "7baff332f56853ce19c0ec5d7d46b403835edfae"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "west-drop",
+   "text": "The line across the west passage is a real drop of 1.9 yalm: the floor broke away, high on the west side (2), low on the east (0). By its height people get down going east and not back up, so it wants a one-way arrow pointing east (E-09). The game map ends the way here with a rounded end; the data goes on to map 159/2.",
+   "applies_to": {
+    "box": [
+     640,
+     1390,
+     690,
+     1426
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "garden-pond",
+   "text": "The bare paper between the garden's outer wall and the thin line is the pond: fill it with water. The thin line (rm-s-water_edge) is the shore of the raised way, the bridge and the round island, already drawn, so no second pond edge is needed. Not on the game map. Drops reported in it are roots and plants.",
+   "applies_to": {
+    "box": [
+     708,
+     1116,
+     828,
+     1306
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs",
+   "text": "Stairs, left as plain floor: G-6 from (896,816) up round the corner at (896,768) to (846,768); I-7 from (1203,896) up round the corner at (1152,896) to about (1152,846); K-3 from (1408,435) up round the corner at (1408,384) to (1357,384); west passage, x 595 to 618, climbing east. The garden's floor also slopes down from y 1325 to 1312.",
+   "applies_to": {
+    "box": [
+     576,
+     371,
+     1421,
+     1421
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exits-end-at-zone-lines",
+   "text": "The three ways to Yhoator Jungle stop at their zone lines (y 690, y 817, x 1331), with a short way past. The data has more floor beyond: stairs in F-5 and I-6, and the winding upper corridor in I-3/J-3. The zone line fills the corridor's whole width, so nobody walks there in this zone. The game map ends both of its exits at the same spots.",
+   "applies_to": {
+    "box": [
+     640,
+     320,
+     1335,
+     830
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "doors-narrow",
+   "text": "The doorways at (768,923), (768,1350) and (1280,861) have the true width of their doors, narrower than the corridor. The game map draws the first as wide as the corridor and leaves out what lies behind the other two (R-06).",
+   "applies_to": {
+    "box": [
+     755,
+     861,
+     1293,
+     1351
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "fd867b4702d6db13b17c8004cd76e662bea9a2fa",
+    "features.geojson": "35f6314a91cac7a3190b5c22b38c37dd28811983",
+    "frame.json": "ea919796ddaf3e31ac984e886008ad2a36af0443",
+    "trim.json": "144d376e5c5add52d052809522fdbbcea4eb6f6f",
+    "walkable.geojson": "7baff332f56853ce19c0ec5d7d46b403835edfae"
+   },
+   "outputs": {
+    "drawing.svg": "b11b27851c6a8b47894e9b482c9dbe584d91f6e7"
+   }
+  }
+ ]
+}
