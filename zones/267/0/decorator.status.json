@@ -1,0 +1,140 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "b3de8bf4baeb86b9459ad6b90a3ac2789be55996",
+    "edges.geojson": "0333a1fb2e34dcfdea49238e6a70086f8ba70df9",
+    "features.geojson": "3ef51f061dbe013992c57cc0899c37e6489428d6",
+    "frame.json": "e81528f638fbb8dfa34fc3326e13da7cf496d005",
+    "trim.json": "e1dcd3708e72e37340fcb51b149d8d1222f1e03e",
+    "walkable.geojson": "9cb7e0013fe2a9fb4454a72f5fd9dae9e7e6bce0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "crevasse-no-arrow",
+   "text": "The rim of the crevasse is a drop people are said to go down over. No red arrow is drawn: the stencil is 112 px long, the crevasse 12 to 25 px wide, so the head lies past it on the next field and hides the rims. The fall itself was not tested in the game.",
+   "applies_to": {
+    "box": [
+     868,
+     1348,
+     984,
+     1458
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ice-ledge-no-arrow",
+   "text": "The line across the east field gets no red arrow. In the height map the ice falls 1 to 3 yalms to the north along most of it, but there are gaps with no step over 0.45 yalm between neighbouring points, both ways, and the data joins the floor over it. The gaps are read from the height map, not tried in the game.",
+   "applies_to": {
+    "box": [
+     1288,
+     900,
+     1372,
+     918
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-hollow-no-water",
+   "text": "No water is drawn in the hollow. The data flags it at -22.5, but the texture, the 3D view and the game map show bare rock and a filled shape. It stays a pit.",
+   "applies_to": {
+    "box": [
+     1248,
+     1014,
+     1312,
+     1052
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-gate-drawn",
+   "text": "The gate at the west end is a landmark the game map does not have; the 3D view shows a tall carved block that closes the way. It has no label or arrow, as the brief names no exit there. Four of the six columns are drawn, larger than true to be seen, the west two moved 4 px east off the wall. The two at the edge of the chasm are left out: they would lie on its line.",
+   "applies_to": {
+    "box": [
+     780,
+     1020,
+     868,
+     1050
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ranges-moved",
+   "text": "The mountains stand where the game map has them, but some are moved to keep clear of caves the game map leaves out: the one at (768, 950) is about 45 px east, as two hills, and the single one at (1215, 870) is two hills. Mountains are the stencil in its own size, so a range is several of them.",
+   "applies_to": {
+    "box": [
+     440,
+     480,
+     1640,
+     1610
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "b3de8bf4baeb86b9459ad6b90a3ac2789be55996",
+    "edges.geojson": "0333a1fb2e34dcfdea49238e6a70086f8ba70df9",
+    "features.geojson": "3ef51f061dbe013992c57cc0899c37e6489428d6",
+    "frame.json": "e81528f638fbb8dfa34fc3326e13da7cf496d005",
+    "trim.json": "e1dcd3708e72e37340fcb51b149d8d1222f1e03e",
+    "walkable.geojson": "9cb7e0013fe2a9fb4454a72f5fd9dae9e7e6bce0"
+   },
+   "outputs": {
+    "decor.svg": "ea74daaef2c458fa815042903cc3b1ab37fd2aed",
+    "labels.json": "c9871e4b1e471f1f06c062d9974372f197304940"
+   }
+  }
+ ]
+}
