@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -92,7 +92,38 @@
    "at": "2026-12-27",
    "why": "zone review r0",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "d4c022082d470b33d7bf9d7e0815df0941176a58",
+      "drawing.svg": "9acce3e0d722c2e9c367b80d932efdca642b7e5e",
+      "labels.json": "4fa827486e01cc6b3286f99bfebe506266b12310",
+      "map.svg": "34e4ef566e0e74f2f52c7bbda87f209b8176b0af"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "H-6/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "the three ways under the north deck show as strips on it and end hard"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "H-7/a1",
+       "severity": "low",
+       "category": "wrong",
+       "title": "lighter patches with hard edges inside the two middle mounds"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -107,7 +138,35 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "854db3916d5a5305dd42b0b1d26d13c484aefdab",
+      "frame.json": "58acc236897100344111faf3846dd544dfaccf51",
+      "walkable.geojson": "e15f71845e966f8ac058b28533f90652e90d52d3"
+     },
+     "cartographer": {
+      "edges.geojson": "21ce27eb5d2ac96cc8f4eb49576ed47016cc122d",
+      "features.geojson": "854db3916d5a5305dd42b0b1d26d13c484aefdab",
+      "frame.json": "58acc236897100344111faf3846dd544dfaccf51",
+      "trim.json": "942bc7bd8c198fd4f8da2410ddbfc63d906050e4",
+      "walkable.geojson": "e15f71845e966f8ac058b28533f90652e90d52d3"
+     },
+     "decorator": {
+      "drawing.svg": "9acce3e0d722c2e9c367b80d932efdca642b7e5e",
+      "edges.geojson": "21ce27eb5d2ac96cc8f4eb49576ed47016cc122d",
+      "features.geojson": "854db3916d5a5305dd42b0b1d26d13c484aefdab",
+      "frame.json": "58acc236897100344111faf3846dd544dfaccf51",
+      "trim.json": "942bc7bd8c198fd4f8da2410ddbfc63d906050e4",
+      "walkable.geojson": "e15f71845e966f8ac058b28533f90652e90d52d3"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -130,6 +189,16 @@
    "by": "zone-reviewer",
    "at": "2026-12-27",
    "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

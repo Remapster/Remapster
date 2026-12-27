@@ -31,6 +31,31 @@
     "H-10": "entrance tunnel fades out past the zone line, arrow and name of Konschtat Highlands stand clear; the forks beyond the line are rightly left out"
    },
    "summary": "The map is clear and true: every tunnel, chamber and fork of the game map is there, the great cavern shows its levels and stairs, and both exits are open and named. What is left are blemishes: two chamber corners, the shore of the pools, and two matters of tone in the great cavern."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T07:06Z",
+   "reviewed": {
+    "decor.svg": "d4c022082d470b33d7bf9d7e0815df0941176a58",
+    "drawing.svg": "9acce3e0d722c2e9c367b80d932efdca642b7e5e",
+    "labels.json": "4fa827486e01cc6b3286f99bfebe506266b12310",
+    "map.svg": "34e4ef566e0e74f2f52c7bbda87f209b8176b0af"
+   },
+   "coverage": {
+    "G-6": "the chamber's north side now has its shoulder and drops to the tunnel at (892, 793); the west covered way has its new width",
+    "H-6": "three covered ways 12 px wide, even and parallel; the strips of tone and hard ends stay for compose; the solid line over the doors is the deck's edge, so the shut doors are none",
+    "G-7": "nothing changed, tunnel and cavern side still right; the levers listed as doors are none",
+    "H-7": "nothing changed: stairs open between the flights, so lint's four loose ends are meant; patches in the mounds are still there",
+    "I-6": "the north-east chamber keeps its width down to y 822 and then turns in to the tunnel; wall and floor run together",
+    "I-7": "tunnel open past the new corner, fork east unchanged and open",
+    "J-7": "the pool's shore is one soft bow from wall to wall, water filled up to it, no gap and no corner",
+    "F-7": "the west pool has a bowed shore from wall to wall and is filled up to it; tunnel unchanged",
+    "G-8": "nothing changed; fork and side chamber open and joined",
+    "H-8": "nothing changed; crossing and side chamber open",
+    "I-8": "nothing changed; both tunnels and their join open"
+   },
+   "summary": "The map is clear and true, and the changes of this round are all good: both chambers have their corners, the pools a soft shore, and the three ways under the north deck their real width. Only two low matters of tone in the great cavern are left, both for compose."
   }
  ],
  "findings": [
@@ -63,6 +88,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The ways are wider now, and the strips still lie on the deck in another tone; strip and dashes still stop at full strength at y 778."
     }
    ]
   },
@@ -90,6 +122,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Both middle mounds still show the lighter patch with its angular edge; nothing changed there. A fainter one shows in the west mound, near (938, 835)."
     }
    ]
   },
@@ -110,7 +149,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "two corner chambers lose a corner",
@@ -134,6 +173,13 @@
       "wall-9",
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-tf9bd4 runs to a corner at (886, 786) and drops to (892, 793); wall-9 stays at x 1198 down to y 822 and turns in to (1191, 827). Both follow the walkable floor and the shoulders of the game map, and floor-1 goes with them."
     }
    ]
   },
@@ -152,7 +198,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "the shore of both pools is angular",
@@ -174,6 +220,13 @@
      "changed": [
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both shores are soft bows towards the tunnel that meet the wall without a corner, and the water follows them."
     }
    ]
   },
@@ -211,6 +264,13 @@
       "wall-14",
       "wall-15"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Floor and both dashed sides of each way are 12 px wide: x 948 to 960, 986 to 998 and 1024 to 1036, the widths the finding names for 196/15."
     }
    ],
    "role": "cartographer",
@@ -236,7 +296,7 @@
    "category": "correctness",
    "title": "The three covered ways to 196/15 are narrower than the tunnels they lead into",
    "text": "They are 8 px wide here (950-958, 988-996, 1026-1034). On 196/15 the same tunnels are 12 px wide north of the doors (948-960, 986-998, 1024-1036), as in the data, and its own covered ways to 196/16 under the same platform have those 12 px too. Right: the same three widths here, with the floor and both dashed sides moved together. Only the doorway itself at y 809 is narrower, about 6 px.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F006",
@@ -267,6 +327,13 @@
       "water.east-pool",
       "water.east-pool-edge"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both pools now have one bowed shore from wall to wall with the water up to it, as the finding describes for 196/15; the edge line meets the wall at both ends."
     }
    ],
    "role": "decorator",
@@ -287,7 +354,7 @@
    "category": "design",
    "title": "The two pools end in a hard corner; the same pool on 196/15 has a curved shore",
    "text": "The tunnel with a pool at its end is on 196/1 twice and on 196/15 once (water.pool, at (1245,1120)). On 196/15 the shore is one bowed line from wall to wall. Here it starts with a level piece and a square corner, at (1296,918) and (752,919), and goes on in straight pieces, which looks cut out. One drawing for one landmark (Z-01). Right: one bowed shore from wall to wall, as on 196/15, with the water filled up to it. Also in: F-7.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
