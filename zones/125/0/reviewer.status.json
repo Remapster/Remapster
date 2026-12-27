@@ -1,0 +1,96 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "e50b9e25e15df3a6d7f2160263d32ba710797fc9",
+      "drawing.svg": "c08b548956943a109cd5ce8890b5b2d525975b50",
+      "labels.json": "598151230490c0966c273e9d7d23799f84b1d30b",
+      "map.svg": "c57496f174814f197984cc6e4d97edc7c2a28350"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "E-9/a3",
+       "severity": "medium",
+       "category": "missing",
+       "title": "Both ponds are hidden under floor-1"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "M-8/c1",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "Cliff lines stop short of the dashed sides at three exit mouths"
+      },
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "K-8/d2",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The arrow to Eastern Altepa Desert ends at the name Quicksand Caves"
+      },
+      {
+       "id": "F004",
+       "role": "decorator",
+       "cell": "C-10/c1",
+       "severity": "medium",
+       "category": "readability",
+       "title": "Three covered ways to Quicksand Caves have no arrow"
+      },
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "J-6/b1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The cliff line runs into a thin spike"
+      },
+      {
+       "id": "F006",
+       "role": "compose",
+       "cell": "D-11/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "The open end of the plateau ruin is cut off square"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 4 medium, 1 low, sent back from the cartographer"
+  }
+ ]
+}
