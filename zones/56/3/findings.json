@@ -1,0 +1,138 @@
+{
+ "format": "remapster-findings/2",
+ "map": "56/3",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T14:56Z",
+   "reviewed": {
+    "decor.svg": "553c3ea109a7bda06fb6d38ca0d39670539aedfa",
+    "drawing.svg": "278d54f513b0bcd92bc35212b45a93e435e88e63",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "103d5291c7694ac73935319def9640b4b6e5b645"
+   },
+   "coverage": {
+    "G-6": "the way north to 56/1 is open at door _1k3 and runs on dashed and fading; clean",
+    "F-7": "round chamber with its rock and cliff line parting low from high floor, as the heights show; way to 56/2 open at _1k7",
+    "G-7": "north room and the east round chamber follow the data; the rock and its cliff join the wall",
+    "J-6": "passage west to 56/1 open and fading; the short dead end at b4 is in the data and on the game map",
+    "K-6": "passage east to 56/4 open at _1k5 and fading; walls meet",
+    "J-7": "corridor and north-east room follow the data; the east hall wall runs smoothly. The north terrace's missing arrow is right: 96 px of arrow fit neither between ledge and hall wall nor past the standing rock",
+    "K-7": "corner of the north-east room, clean",
+    "F-8": "hall's west wall, pit and standing rock drawn; passage to 56/2 dashed and fading",
+    "G-8": "both terraces, bridge and small pits are there and the ways over and under the bridge are open",
+    "H-7": "column junction with passage east to 56/1, round chamber with rock and cliff, way into the east hall open",
+    "I-7": "chamber, junction and north terrace as in the heights; standing rock wall-22 leaves room to walk round; the terrace has no arrow, looked at with J-7",
+    "H-8": "east wall of the west hall and west wall of the east hall follow the data; middle room open on both sides",
+    "I-8": "south terrace, bridge end and passage south to 56/4 open",
+    "J-8": "south-east curve of the east hall, clean",
+    "E-9": "passage west to 56/2 open and fading",
+    "F-9": "corridor and west room follow the data; walls meet",
+    "G-9": "junction with its three columns, gate _jk0 and door _1k9 open; corridor clean",
+    "H-9": "round chamber with rock and cliff, two junctions, all ways open",
+    "G-10": "passage west to 56/5 open and fading",
+    "H-10": "two store rooms with decks and stairs, passage at the west open; the flights lie on natural ground colour though they are planks",
+    "I-9": "junction, gate _1kf and passage east to 56/4 open and fading; clean",
+    "I-10": "third store room; the west deck has no steps, so nobody gets up, yet its line is at full strength"
+   },
+   "summary": "The map shows every way of the game map with true shapes: all passages are open, both halls have their terraces, bridges and pits, and no wall closes a way. Only three blemishes are left: the terraces and the hall floor below them have nearly the same tone, the flights of the store decks have the colour of natural ground, and one deck nobody can reach is drawn at full strength."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "G-8/b2",
+   "box": [
+    832,
+    964,
+    962,
+    1092
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The terraces and the hall floor below have nearly the same tone",
+   "text": "The terraces lie at about 14 to 16 yalm, the hall floor beside them at about 3 to 9, but both have nearly the same tone (H-01, H-02). Only the ledge and its shadow tell the upper way from the lower one. The tone runs from -44.67 to 75.33 yalm with the main floor at 15.33, so the 11 yalm between them hardly show. Right looks like this: the hall floor is visibly a step darker than the terraces and still lighter than the pits. Try a higher lowest point with ./mg tone 56/3 --lowest, look at both halls, and keep the main floor. Also in: F-8, H-8, I-7, I-8, J-7, J-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "H-10/b1",
+   "box": [
+    1001,
+    1240,
+    1012,
+    1248
+   ],
+   "ids": [
+    "floor-4",
+    "floor-5",
+    "floor-6",
+    "floor-8"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The flights up to the store decks have the colour of natural ground",
+   "text": "The texture shows wooden planks on the four flights, as on the decks, but floor-4, floor-5, floor-6 and floor-8 stop at the top step, so the flights lie on natural ground colour and a tone edge runs across the top of each (F-01: laid floor has its own colour). Right looks like this: each of these four floors goes on over its flight to the foot of the steps, at x 1002, 1047, 1066 and 1130, between y 1240 and 1248. The stair lines stay as they are. Also in: I-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "I-10/a2",
+   "box": [
+    1095,
+    1240,
+    1111,
+    1266
+   ],
+   "ids": [
+    "ledge-t8a7b4"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The deck without steps is drawn like one people can reach",
+   "text": "The west deck of the third store room lies at 19.3 yalm over ground at 15.2. Neither the texture nor the heights have steps to it; at (1105,1245) stand only crates. So nobody gets up, and its line should have half its opacity (F-03): data-unreached=\"1\" on ledge-t8a7b4. The floor stays as it is, and so does the room's own wall beside it.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

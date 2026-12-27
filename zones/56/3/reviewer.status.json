@@ -1,0 +1,99 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "553c3ea109a7bda06fb6d38ca0d39670539aedfa",
+      "drawing.svg": "278d54f513b0bcd92bc35212b45a93e435e88e63",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "103d5291c7694ac73935319def9640b4b6e5b645"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "G-8/b2",
+       "severity": "low",
+       "category": "readability",
+       "title": "The terraces and the hall floor below have nearly the same tone"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "H-10/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "The flights up to the store decks have the colour of natural ground"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "I-10/a2",
+       "severity": "low",
+       "category": "design",
+       "title": "The deck without steps is drawn like one people can reach"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "ad58579e7ff2db613fbd247108df793d7ef94562",
+      "frame.json": "ed8b0361e8afd8921c397223210c971addbc1b7d",
+      "walkable.geojson": "35b340f14ee20f8ae33a1b68e01e501a9415d75c"
+     },
+     "cartographer": {
+      "edges.geojson": "79302c1ae61ee1f9259c558cb3fca2d9c7580526",
+      "features.geojson": "ad58579e7ff2db613fbd247108df793d7ef94562",
+      "frame.json": "ed8b0361e8afd8921c397223210c971addbc1b7d",
+      "trim.json": "b851e8bf0be170e6ccabe9db1599112bb5fd9ced",
+      "walkable.geojson": "35b340f14ee20f8ae33a1b68e01e501a9415d75c"
+     },
+     "decorator": {
+      "drawing.svg": "278d54f513b0bcd92bc35212b45a93e435e88e63",
+      "edges.geojson": "79302c1ae61ee1f9259c558cb3fca2d9c7580526",
+      "features.geojson": "ad58579e7ff2db613fbd247108df793d7ef94562",
+      "frame.json": "ed8b0361e8afd8921c397223210c971addbc1b7d",
+      "trim.json": "b851e8bf0be170e6ccabe9db1599112bb5fd9ced",
+      "walkable.geojson": "35b340f14ee20f8ae33a1b68e01e501a9415d75c"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 3 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
