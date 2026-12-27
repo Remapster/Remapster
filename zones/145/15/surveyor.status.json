@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "surveyor",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "surveyor",
@@ -17,12 +17,20 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (caves 0.996; all floor 0.996); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "66a002ad10fa9696a46cdf5b138fab2da41b06a1",
+    "frame.json": "6544f68e939085b875694157d4a81fca834541f3",
+    "walkable.geojson": "1a4a8ae9f5db27bc46b872bfb43ae419cd32d540"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "central-cave",
-   "text": "The central cave and its passage are floor and the game map draws them. The data calls them unreached because no path on this map leads there; the way in is the passage to map 145/1 at the south end, (248, 256), which stays open. The wall lines cover only its north chamber: draw both sides from y 235 to 256 from the picture.",
    "applies_to": {
     "box": [
      242,
@@ -31,16 +39,16 @@
      257
     ]
    },
+   "id": "central-cave",
+   "text": "The central cave and its passage are floor and the game map draws them. The data calls them unreached because no path on this map leads there; the way in is the passage to map 145/1 at the south end, (248, 256), which stays open. The wall lines cover only its north chamber: draw both sides from y 235 to 256 from the picture. People reach it from map 145/1, so it is no unreached part in the sense of F-03: its lines keep their full strength, without data-unreached.",
    "for": [
     "cartographer",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
   },
   {
-   "id": "central-cave-notch",
-   "text": "The small notch in both sides of this passage at y 249 is where two cuts of the trim meet, not a shape of the rock. Draw the sides straight through it.",
    "applies_to": {
     "box": [
      245,
@@ -49,6 +57,8 @@
      251
     ]
    },
+   "id": "central-cave-notch",
+   "text": "The small notch in both sides of this passage at y 249 is where two cuts of the trim meet, not a shape of the rock. Draw the sides straight through it.",
    "for": [
     "cartographer",
     "reviewer"
@@ -57,8 +67,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "west-chamber-ring",
-   "text": "The wall lines run inside this chamber along the pots and crates at its edge. The true wall is the outer edge of the floor in the picture; the strip behind the pots and crates is floor.",
    "applies_to": {
     "box": [
      195,
@@ -67,15 +75,15 @@
      205
     ]
    },
+   "id": "west-chamber-ring",
+   "text": "The wall lines run inside this chamber along the pots and crates at its edge. The true wall is the outer edge of the floor in the picture; the strip behind the pots and crates is floor. A lower waist_yalm (0.5) was tried: the ring goes, but so does the chamber's north wall, so the setting stays at its default.",
    "for": [
     "cartographer"
    ],
    "by": "surveyor",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
   },
   {
-   "id": "built-chambers",
-   "text": "The two north-west chambers and the short ways at them have walls of laid stone under woven canopies, which the trim removes; their ground is earth. The passages south of the door at (200, 208) are rock. The dark round things are pots, the one in the middle of each chamber a fire stand.",
    "applies_to": {
     "box": [
      195,
@@ -84,15 +92,15 @@
      209
     ]
    },
+   "id": "built-chambers",
+   "text": "The two north-west chambers and the short ways at them have walls of laid stone; their ground is earth, so natural floor (F-01). The passages south of the door at (200, 208) are rock. The game keeps no room apart behind that door: the chambers are floor with walls, not rooms (R-02). In the west chamber the dark round things are pots; in the middle of each chamber stands a fire stand.",
    "for": [
     "cartographer"
    ],
    "by": "surveyor",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
   },
   {
-   "id": "north-stub",
-   "text": "A short way leads north out of the east chamber and ends in the open at y 192: the zone has no floor beyond it at this height. The game map does not draw it, no path reaches it, and the brief lists no exit or passage there. The trim shows it, as it is floor in the data; whether to draw it is open.",
    "applies_to": {
     "box": [
      214,
@@ -101,16 +109,16 @@
      196
     ]
    },
+   "id": "north-stub",
+   "text": "A short way north of the east chamber, ending at y 192, shows in the trim because it is floor in the data. Seen from inside the chamber, solid stone stands across its mouth; the game map does not draw it. It was left out in the last run (F001): keep it out and the chamber's north wall closed.",
    "for": [
     "cartographer",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
   },
   {
-   "id": "passage-145-0",
-   "text": "The passage to map 145/0 that the brief lists at (219, 200), height -10.6, lies at the height of the woven canopy over the east chamber, 6 yalms above the floor. It looks like no way at all: leave the chamber's wall closed there.",
    "applies_to": {
     "box": [
      217,
@@ -119,12 +127,50 @@
      202
     ]
    },
+   "id": "passage-145-0",
+   "text": "The passage to map 145/0 that the brief lists at (219, 200), height -10.6, lies on the woven canopy that runs round the walls of the east chamber, 6 yalms above the floor. A canopy top is no floor (F-05) and this is no way: leave the chamber's wall closed there.",
    "for": [
     "cartographer",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-pits",
+   "text": "The trim's picture shows no hole or pit in the floor of this map. The five small round spots in the east chamber are stone stumps with a bone on top, standing on the floor; the dark hexagons in the west chamber are pots. Draw no pit for them.",
+   "applies_to": {
+    "box": [
+     195,
+     195,
+     221,
+     205
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "canopies-removed",
+   "text": "The trim removes the rock ceiling and the woven canopies round the walls of the two north-west chambers. The game map draws neither; no shape it draws is removed.",
+   "applies_to": {
+    "box": [
+     195,
+     195,
+     221,
+     205
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
   }
  ],
  "pending": [

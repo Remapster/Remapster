@@ -38,12 +38,47 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "ac3bb73c6f07094782f7da9df3265245a9552a90",
+    "edges.geojson": "e4f675e7c9c26cf15a6fde16bb5df166868cdf73",
+    "features.geojson": "3f678696fc1efb829e051af82c8bae0c824f2c2c",
+    "frame.json": "83ebeef104c458a5d1d76bb8ae0342e40d982ab2",
+    "trim.json": "a82e51ccad86373923d0f5aa75ebba3214ce3c23",
+    "walkable.geojson": "e561d3743a5f058637372ee4f85d58d5eef18a53"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "ac3bb73c6f07094782f7da9df3265245a9552a90",
+    "edges.geojson": "e4f675e7c9c26cf15a6fde16bb5df166868cdf73",
+    "features.geojson": "3f678696fc1efb829e051af82c8bae0c824f2c2c",
+    "frame.json": "83ebeef104c458a5d1d76bb8ae0342e40d982ab2",
+    "trim.json": "a82e51ccad86373923d0f5aa75ebba3214ce3c23",
+    "walkable.geojson": "e561d3743a5f058637372ee4f85d58d5eef18a53"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "gate-huts-closed",
-   "text": "The two domed huts at the ways south are drawn closed, as the game map draws them. People walk through both by arched doorways: the lines are landmark lines, not walls, and the floor under them is open.",
+   "id": "gate-huts-open",
    "applies_to": {
     "box": [
      900,
@@ -52,34 +87,34 @@
      1514
     ]
    },
+   "text": "The two domed huts at the ways south, here and at (1190,1494), are landmark lines, open at their two doorways, with no fill: the way runs through. The game map draws them closed; the doorways are from the height map and the 3D view (F004).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
   },
   {
-   "id": "gate-hut-east-closed",
-   "text": "The east one of the two huts of gate-huts-closed: the same holds.",
+   "id": "den-pool-west-not-on-game-map",
    "applies_to": {
     "box": [
-     1165,
-     1476,
-     1213,
-     1512
+     674,
+     1484,
+     692,
+     1513
     ]
    },
+   "text": "The game map does not colour this pool. The data has water here, of the same shape and depth as the east pool, which it does colour, and the floorplan leaves the floor open for it. So both are ponds with the thin edge of S-04.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
   },
   {
-   "id": "pools-not-on-game-map",
-   "text": "The pool in the west dead end and the pit pool with its rock are not on the game map. The data has water at both, and the floorplan leaves them open with a water edge, so they are filled like the pool in the east dead end, which the game map colours. The rock keeps the wall line of the floorplan.",
+   "id": "central-pit-no-water",
    "applies_to": {
     "box": [
      902,
@@ -88,16 +123,16 @@
      1343
     ]
    },
+   "text": "The pond that lay on the central pit is gone: compose fills the pit brown (W-11, W-12). The rock beside it has no fill of its own now: the floor is cut out there and the paper shows (L-01).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
   },
   {
    "id": "waded-channels-plain",
-   "text": "The dark channels in the three north camps, the one under the stone bridge and the small puddles are left without water: people wade them, the floorplan has floor there and the game map shows plain ground.",
    "applies_to": {
     "box": [
      796,
@@ -106,6 +141,7 @@
      868
     ]
    },
+   "text": "The dark channels in the three north camps, the one under the stone bridge and the small puddles are left without water: people wade them, the floorplan has floor there and the game map shows plain ground.",
    "for": [
     "reviewer"
    ],
@@ -115,7 +151,6 @@
   },
   {
    "id": "palms-added",
-   "text": "The three palms are not on the game map. Palms grow in these camps in the game; the spots follow the rings of grass round their trunks, moved up to about 15 px to keep clear of walls and lines.",
    "applies_to": {
     "box": [
      976,
@@ -124,12 +159,31 @@
      1814
     ]
    },
+   "text": "The three palms are not on the game map. Palms grow in these camps in the game, seen in 3D (L-09 allows them then). They stand for the many there; their spots are near real ones, not exact.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
+  },
+  {
+   "id": "one-way-arrows",
+   "applies_to": {
+    "box": [
+     880,
+     1180,
+     1010,
+     1320
+    ]
+   },
+   "text": "Two arrows on this ledge, one for each side of its corner, west and south; one on the ledge in the east camp, at (1254,1447). The first is turned to 145 and the east one to 42 degrees instead of square to the edge, so that the heads keep clear of the walls, the bridge and the tower hut.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -165,6 +219,40 @@
    "outputs": {
     "decor.svg": "a2526f57ae4acefb45178686369a75a807fb80ac",
     "labels.json": "e779c20d9fc76f07fff8ec47f21108c5827191e3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "ac3bb73c6f07094782f7da9df3265245a9552a90",
+    "edges.geojson": "e4f675e7c9c26cf15a6fde16bb5df166868cdf73",
+    "features.geojson": "3f678696fc1efb829e051af82c8bae0c824f2c2c",
+    "frame.json": "83ebeef104c458a5d1d76bb8ae0342e40d982ab2",
+    "trim.json": "a82e51ccad86373923d0f5aa75ebba3214ce3c23",
+    "walkable.geojson": "e561d3743a5f058637372ee4f85d58d5eef18a53"
+   },
+   "outputs": {
+    "decor.svg": "e46614a0a1eed7dd29ef6dd11b896c81bae5fe36",
+    "labels.json": "6a364f22c094b866951d9586029c57d016c8fd2d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "ac3bb73c6f07094782f7da9df3265245a9552a90",
+    "edges.geojson": "e4f675e7c9c26cf15a6fde16bb5df166868cdf73",
+    "features.geojson": "3f678696fc1efb829e051af82c8bae0c824f2c2c",
+    "frame.json": "83ebeef104c458a5d1d76bb8ae0342e40d982ab2",
+    "trim.json": "a82e51ccad86373923d0f5aa75ebba3214ce3c23",
+    "walkable.geojson": "e561d3743a5f058637372ee4f85d58d5eef18a53"
+   },
+   "outputs": {
+    "decor.svg": "a5be7f46e3cfe7faaf3864dac61acb6728dffeed",
+    "labels.json": "6a364f22c094b866951d9586029c57d016c8fd2d"
    }
   }
  ]
