@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "0f4c72e3357916d10345ce1a3955d0af066bf863",
+    "features.geojson": "fa507c567cb954a8d99400d5b49be633b0bd79c1",
+    "frame.json": "d515da87c5e2817a7ced19b02db141cd85a0498d",
+    "trim.json": "dc0d6e16e865e4ee5c7968f607d018411e213db5",
+    "walkable.geojson": "a198bbedb44faeb1cccd566f7ce431a4f6ea8206"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -119,7 +136,7 @@
   },
   {
    "id": "storehouse-decks",
-   "text": "Two wooden decks at 19 with floor at 15 under them. The stairs lie between the two south lines of each: x 717 to 728 and x 744 to 755, y 1056 to 1064. The decorator can draw the steps there.",
+   "text": "Two wooden decks at 19 with floor at 15 under them. The stairs lie between the two south lines of each: x 717 to 728 and x 744 to 755, y 1056 to 1064. The gap between the upper of these lines and the cave wall is the way from the stairs to the deck. The decorator can draw the steps there.",
    "applies_to": {
     "box": [
      708,
@@ -213,6 +230,24 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "hall-boulders",
+   "text": "The boulders of the chamber in I-7 have an outline since F004. Others of about that size in the two halls have none, for example at (1262, 934), (1186, 935), (878, 1182), (882, 1140), (938, 1172) and (796, 992).",
+   "applies_to": {
+    "box": [
+     772,
+     836,
+     1280,
+     1216
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -229,6 +264,21 @@
    },
    "outputs": {
     "drawing.svg": "7a4553868c078668190dc6cb5e00a889a6ce8c88"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "0f4c72e3357916d10345ce1a3955d0af066bf863",
+    "features.geojson": "fa507c567cb954a8d99400d5b49be633b0bd79c1",
+    "frame.json": "d515da87c5e2817a7ced19b02db141cd85a0498d",
+    "trim.json": "dc0d6e16e865e4ee5c7968f607d018411e213db5",
+    "walkable.geojson": "a198bbedb44faeb1cccd566f7ce431a4f6ea8206"
+   },
+   "outputs": {
+    "drawing.svg": "1100bf743a1a61d0f0174daa504429b7f7adbd70"
    }
   }
  ]

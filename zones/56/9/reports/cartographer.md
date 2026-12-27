@@ -23,3 +23,10 @@ There were no remarks and no findings.
 
 ## Heights
 The floor tones run from -15 over 15 (main floor) to 105 yalms, set with `mg tone`, so that the low ground of the halls is one tone darker than the banks and tunnels. With the default points both had nearly the same tone.
+
+# Round r1
+
+- F001: the three standing rocks of the chamber in G-8 are drawn, with the floor cut out inside.
+- F002: the west deck of the storehouse is open to its stairs; the line of the east deck is shortened to match.
+- F004: the three boulders of the chamber in I-7 have an outline, with the floor cut out inside.
+- Unsure: boulders of about the same size stand in the two halls without an outline. They are left as they were, as no finding names them; the handoff lists examples.
