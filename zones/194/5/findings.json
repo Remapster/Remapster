@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "194/5",
- "next_id": 3,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -89,6 +89,75 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    716,
+    742,
+    1206,
+    1087
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The name Amaryllis Tower is missing",
+   "text": "The game map prints ~Amaryllis Tower~ under the title, as on 194/1 and 194/14. The passage in the west leads to 194/14, which has the name; this map, the largest part of the tower, has none. It is the only name of a place on this game map. Map 194/14 has its name as a place label near the drawing (place.amaryllis-tower); do it the same way here: type place, between two horizontal grid lines, clear of every line. There is room under the caves, round (980, 1140).",
+   "status": "open"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F008",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "F-8",
+   "box": [
+    716,
+    972,
+    756,
+    1012
+   ],
+   "ids": [
+    "tower-pedestals",
+    "tower-dome",
+    "stairs-tower-step"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The dome is drawn otherwise than on the other three maps",
+   "text": "The round chamber with the dome is the same on 194/2, 194/3, 194/4 and 194/5: the four 3D views from its door are alike, dome, pedestals and low ring step. 194/2, 194/3 and 194/4 draw it as two circles, one in the other. Here it is a small circle with six dark dots, which reads as a nut, inside a pale ring (Z-01: one drawing for one landmark). Draw it as on 194/3 (dome, r 8, and dome-top, r 3), centred on (736, 992), in place of the three shapes named here.",
+   "status": "open"
   }
  ]
 }
