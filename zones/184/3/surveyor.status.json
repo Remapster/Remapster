@@ -1,0 +1,135 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (third-floor 0.992; all floor 0.992); marked not floor, in none of these shares: 208.7 m.u.² of reached floor: third-floor.ops[1] 203.2 (narrow tops of wall ornaments 4 to 8 yalms over the halls and corridors (floor there 31.4 to 32); nobody can reach them); third-floor.ops[2] 2.2 (ledge on the south wall of the stair chamber, over the spiral stair, which is at 28 to 31 here); third-floor.ops[3] 2.2 (ledge on the east wall of the stair chamber, over the spiral stair, which is at 28 to 31 here); third-floor.ops[4] 1.2 (ledge on the south-east wall of the stair chamber, over the spiral stair, which is at 28 to 31 here); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "432e5780beae10ad7daae7aba1a6b33ea4b5ce59",
+    "frame.json": "fedf4bc86fad6336fa1598a1f30613ea07cd5804",
+    "walkable.geojson": "1802f5f1a41f803622c1f095da288a0c81023cb8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "channels",
+   "text": "Four channels leave the hall at (258,195), (194,254), (226,284) and (286,284), their bottom at 28.2, about 3 yalms under the hall's floor, each behind a grate. The data flags them as water and nobody walks there. The brief says 'no water: plain ground', but the game map fills all four with a grey-green unlike its floor: treat them as water, not floor. The small level 0 pieces at their outer ends (28.45 to 28.95) are crumbs of the channel, not walkways.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "warp-platforms",
+   "text": "P8 at (212,203) and P6 at (204,309) are not bridges, though the brief says they cross the floor. Each is the round top of a warp device, 2.3 yalms over the chamber's floor, with a short ramp towards the middle of the room. The game map draws each as a circle with a small circle at the ramp. Nothing runs through under them: no dashed walls.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-ledges",
+   "text": "All other level 1 pieces in the brief are tops of wall ornaments or ledges on walls, out of reach. The trim marks them notfloor. Draw no floor for them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stair-chamber",
+   "text": "The spiral stair goes down clockwise from the south-east chamber to 184/2, from 32 to 28. The data of this map ends on straight lines at u=304 and v=304, so the south-west quarter is empty and the straight wall line at u=304 is the cut of the data, not a wall. The scraps at (290 to 303, 304 to 318) are pieces of the outer wall's foot. The game map draws the chamber as a full circle with the stair in it. The round hole at (304,304) is the middle of the stair, with a low wall round it.",
+   "applies_to": {
+    "box": [
+     288,
+     288,
+     321,
+     320
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-hole",
+   "text": "The floor of the south chamber has a real round hole, about 12 map units wide, at (256,320). The data has a drop marker and a passage to 184/2 there. The game map does not draw the hole. The east chamber at (320,256) has the same ring, but its middle is closed: floor all over.",
+   "applies_to": {
+    "box": [
+     249,
+     313,
+     263,
+     327
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "corridor-walls",
+   "text": "In the south corridor and the two east corridors the walls lean inwards and hide a strip of floor up to 1.4 map units wide on each side. The picture shows these corridors a little too narrow there; walkable.geojson has the true edge.",
+   "applies_to": {
+    "box": [
+     315,
+     213,
+     325,
+     299
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "nothing-removed",
+   "text": "The trim removes only ceilings and upper walls. It removes no shape the game map draws. The square in the middle of the hall is solid, without floor, in the data too.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "432e5780beae10ad7daae7aba1a6b33ea4b5ce59",
+    "frame.json": "fedf4bc86fad6336fa1598a1f30613ea07cd5804",
+    "walkable.geojson": "1802f5f1a41f803622c1f095da288a0c81023cb8"
+   },
+   "outputs": {
+    "trim.json": "b39a0b56d9926a58c54a6d093b85f7b5c3a0a65d"
+   }
+  }
+ ]
+}

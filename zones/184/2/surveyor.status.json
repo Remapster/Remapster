@@ -1,0 +1,233 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (floor2 0.996, stairs-up 0.997; all floor 0.994); marked not floor, in none of these shares: 603.2 m.u.² of reached floor: floor2.ops[1] 460.2 (tops of the bulges in the corridor walls, 4 to 8 yalms over the floor; nobody gets up there); floor2.ops[2] 57.7 (the same bulges, and the web of strands over the corridor at 256,303); floor2.ops[3] 35.2 (the same bulges, along the south-east corridor); floor2.ops[4] 50.2 (a hollow under the floor of the stair room, the underside of the stair model; the floor at 15.4 to 16 closes it); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "1c26098ec327fcfdc6075f9d40c0837d8f61a2e8",
+    "frame.json": "b1e4b512f19d25bf76390a620ced07486333da57",
+    "walkable.geojson": "beaed89cde94947222778ecbdc98923638bd2e23"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stairs-up-turn",
+   "text": "The spiral stair to the third floor (184/3) climbs anticlockwise by three quarters of a turn: from the east (about 16 yalms) over the north (20) and the west (24) to the south, where it ends at 28 yalms in a straight edge at x=304. That edge is where the data was cut, not a wall: a passage. floor2 shows the stair only up to about 20 yalms and the floor of the round room; stairs-up shows all of it.",
+   "applies_to": {
+    "box": [
+     289,
+     289,
+     319,
+     320
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-up-under",
+   "text": "Under the upper half of the stair (north-west and south-west quarter) lies the floor of the round room, at 15.4 to 16 yalms. The way from the south room to the east corridor runs through this room, under the stair's south end. In floor2 the line at x=304, y=290 to 299 is the side of the stair, a real drop; west of it is the lower floor.",
+   "applies_to": {
+    "box": [
+     289,
+     289,
+     319,
+     320
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "third-floor-ring",
+   "text": "In stairs-up a round piece of floor at 31.6 yalms lies over the south room. It is the floor of the third floor (184/3) round a hole, and belongs to that map. The game map shows only the second-floor room here. I suggest not to draw the ring or its lines on this map; draw the room from floor2. The brief lists it as piece P2.",
+   "applies_to": {
+    "box": [
+     241,
+     306,
+     271,
+     334
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "third-floor-patch",
+   "text": "The brief's piece P35 (level 2, 32 to 34 yalms) over the spiral stair is floor of the third floor (184/3) that the data puts here without any geometry to show. No trim can show it, and I suggest not to draw it.",
+   "applies_to": {
+    "box": [
+     289,
+     296,
+     310,
+     305
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lattice",
+   "text": "Both trims remove a lattice of branching strands that stands across the corridor at y=303.6 (meshes 0:257 and 0:258). The game map draws the corridor open there, so draw no wall across. The data does not say whether players can pass the lattice.",
+   "applies_to": {
+    "box": [
+     250,
+     302,
+     262,
+     305
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "corridor-corners",
+   "text": "Two corridors touch at their corners here but do not join: one runs from the west to the north, the other from the south to the east. A wall stands between them, as on the game map.",
+   "applies_to": {
+    "box": [
+     250,
+     186,
+     262,
+     198
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "holes",
+   "text": "The round east room has a hole of about 3 map units in its middle, down to the first floor (184/1). The round west room has the same spot closed by a plug (meshes 0:218, 0:219): plain floor. The south room lies under the hole of the third floor, and its own floor is whole.",
+   "applies_to": {
+    "box": [
+     315,
+     251,
+     325,
+     261
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-down-north",
+   "text": "Spiral stair down to the first floor (184/1). The straight edges at x=176 and the missing south-west quarter are where the data was cut: a passage, not walls. The loose pieces of rim round the missing quarter are no floor to draw by themselves.",
+   "applies_to": {
+    "box": [
+     161,
+     193,
+     192,
+     223
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-down-south",
+   "text": "Spiral stair down to the first floor (184/1), the mirror of the one in the north. The straight edges at x=176 and the missing north-west quarter are where the data was cut: a passage, not walls. The loose pieces of rim are no floor to draw by themselves.",
+   "applies_to": {
+    "box": [
+     161,
+     289,
+     192,
+     319
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-bulges",
+   "text": "The brief lists some sixty small level 1 pieces along the corridors (19 to 24 yalms, under 10 square yalms each). They are the tops of bulges in the corridor walls, 4 to 8 yalms over the floor, marked as not floor. Draw none of them.",
+   "applies_to": {
+    "box": [
+     145,
+     150,
+     360,
+     330
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "game-map-extras",
+   "text": "The game map draws two shapes the data has no geometry for: the large scalloped outline of the tower round the whole map, and a small square in the middle of the central hall. In the data the middle of that hall is one closed block, larger than the square and with notched sides. No trim removed anything there.",
+   "applies_to": {
+    "box": [
+     122,
+     122,
+     390,
+     390
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "1c26098ec327fcfdc6075f9d40c0837d8f61a2e8",
+    "frame.json": "b1e4b512f19d25bf76390a620ced07486333da57",
+    "walkable.geojson": "beaed89cde94947222778ecbdc98923638bd2e23"
+   },
+   "outputs": {
+    "trim.json": "10ffc067221a28a78cb9f70734748d7e94f6e99c"
+   }
+  }
+ ]
+}

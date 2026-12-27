@@ -1,0 +1,83 @@
+finish: NOT OK, 3 of 4 checks to look at
+  lint: NOT OK, 3 loose ends, 6 stubs
+  reach: OK: all 0 exits reachable, floor at all 2 ways to other maps, no island, no wall cuts a data floor piece, no way closed by the ink of a wall
+  doors: NOT OK, 1 door to look at: _543 wall through at I-6/c3
+  drops: NOT OK, 21 beside walked floor with no drawn line, the tallest 2.6 yalm (20 more with a line just off, 0 elsewhere)
+
+== lint ==
+loose end: wall-tf47f0: a free end at 576,881, no other wall within 26 px and no exit, door or walkway join near it  at 576,881
+loose end: wall-t3a0f3: a free end at 576,911, no other wall within 26 px and no exit, door or walkway join near it  at 576,911
+loose end: wall-tb78a3: a free end at 1040,1034, no other wall within 26 px and no exit, door or walkway join near it  at 1040,1034
+stub: wall-10: a wall 6.0 px long (under 6.4)  at 1602,884
+stub: wall-11: a wall 6.0 px long (under 6.4)  at 1602,908
+stub: wall-12: a wall 6.0 px long (under 6.4)  at 1602,1012
+stub: wall-13: a wall 6.0 px long (under 6.4)  at 1602,1036
+stub: wall-14: a wall 6.0 px long (under 6.4)  at 1474,1140
+stub: wall-15: a wall 6.0 px long (under 6.4)  at 1474,1164
+out/drawing.svg: 3 loose ends, 6 stubs
+
+== reach ==
+reach: OK: all 0 exits reachable, floor at all 2 ways to other maps, no island, no wall cuts a data floor piece, no way closed by the ink of a wall
+out/drawing.svg: reach from the exits (openings under 3.2 px count as shut)
+  way to 184/1: drawn  at 768,1087 F-8/c4
+  way to 184/1: drawn  at 1024,703 H-5/c4
+  ink: judged by the width each line gets (preview/map.svg is older than the drawing; ./mg compose <map> --preview makes one)
+  not a split: wall-16, the edge of an upper floor drawn over lower floor
+  not a split: ledge-18, the edge of an upper floor drawn over lower floor
+  0 exits, 0 not reachable; 0 islands; 0 walls cut a data floor piece (the rooms' floors only: the street's is not in this folder); 2 lines of another level split nothing
+
+== doors ==
+doors: NOT OK, 1 door to look at: _543 wall through at I-6/c3
+door _543 at 1154.8,793.7 I-6/c3: wall through by wall-t80fe0, opening 51.1 of 44.7 px; wall-teb6bf (walls, across), wall-t80fe0 (walls, across)
+door _540 at 1601.5,896.1 M-7/a3: open, opening 18.0 of 18.7 px; wall-10 (walls, along), wall-11 (walls, along)
+door _541 at 1601.5,1024.1 M-8/a3: open, opening 18.0 of 18.7 px; wall-12 (walls, along), wall-13 (walls, along)
+door _542 at 1473.5,1152.1 L-9/a3: open, opening 18.0 of 18.7 px; wall-14 (walls, along), wall-15 (walls, along)
+out/drawing.svg: 4 doors: 3 open, 1 wall through
+
+== drops ==
+layers basement, stairs-top, box 0 0 2048 2048: 41 drops over 1 yalm, 1 yalm or longer, with no drawn line within 2 yalm in out/drawing.svg; beside walked floor 41, 20 of them with a line just off, the tallest other 2.6 yalm
+beside walked floor, tallest first:
+    2.6 yalm down (-17.6 to -20.8), 2.6 long  (1248, 1262) -> (1254, 1260)  basement
+    2.1 yalm down (-17.6 to -20.8), 2.8 long  (1006, 1176) -> (1006, 1184)  basement
+    1.7 yalm down (-10.8 to -12.7), 5.6 long  (912, 792) -> (912, 810)  basement
+    1.6 yalm down (-10.5 to -11.9), 2.0 long  (788, 1128) -> (786, 1134)  basement
+    1.5 yalm down (-9.1 to -10.6), 2.6 long  (930, 784) -> (924, 786)  basement
+    1.5 yalm down (-17.3 to -18.6), 2.6 long  (1262, 1252) -> (1264, 1246)  basement
+    1.5 yalm down (-10.6 to -11.9), 1.7 long  (914, 786) -> (918, 788)  basement
+    1.5 yalm down (-17.4 to -18.7), 1.6 long  (992, 1170) -> (996, 1170)  basement
+    1.4 yalm down (-18.6 to -19.8), 2.0 long  (1006, 1170) -> (1000, 1172)  basement  traced here, not drawn: wall-tbc26a
+    1.4 yalm down (-15.9 to -17.4), 1.3 long  (1392, 870) -> (1396, 872)  basement
+    1.4 yalm down (-15.9 to -17.4), 1.3 long  (1424, 870) -> (1420, 872)  basement
+    1.4 yalm down (-22.6 to -24.0), 1.2 long  (1154, 794) -> (1158, 794)  basement  traced here, not drawn: wall-teb6bf (its id is on a line elsewhere)
+    1.3 yalm down (-10.8 to -12.1), 2.5 long  (976, 1022) -> (976, 1028)  basement
+    1.3 yalm down (-8.9 to -10.8), 2.5 long  (752, 1120) -> (752, 1128)  basement
+    1.2 yalm down (-2.6 to -3.7), 2.0 long  (1004, 744) -> (1006, 750)  basement
+    1.2 yalm down (-18.6 to -19.8), 2.0 long  (1128, 876) -> (1134, 878)  basement
+    1.2 yalm down (-18.6 to -19.8), 2.0 long  (1260, 1256) -> (1262, 1262)  basement
+    1.1 yalm down (-14.8 to -16.3), 2.5 long  (1024, 1072) -> (1030, 1072)  basement
+    1.1 yalm down (-6.9 to -8.1), 1.9 long  (1020, 976) -> (1024, 976)  basement  traced here, not drawn: wall-t5e0aa (its id is on a line elsewhere)
+    1.1 yalm down (-21.2 to -22.5), 1.6 long  (1394, 788) -> (1394, 792)  basement
+    1.1 yalm down (-21.2 to -22.5), 1.6 long  (1422, 788) -> (1422, 792)  basement
+beside walked floor, but a drawn line runs just off it (often the same bank, drawn at its other edge), tallest first:
+    3.1 yalm down (-1.5 to -4.9), 1.7 long  (998, 748) -> (994, 750)  basement  a drawn line 2.7 yalm off
+    3.1 yalm down (-17.5 to -20.9), 1.7 long  (1134, 866) -> (1132, 870)  basement  a drawn line 2.7 yalm off
+    3.0 yalm down (-9.7 to -12.7), 2.5 long  (800, 1134) -> (792, 1134)  basement  a drawn line 2.7 yalm off
+    2.6 yalm down (-17.8 to -20.8), 2.2 long  (1040, 1164) -> (1040, 1170)  basement  a drawn line 2 yalm off
+    2.3 yalm down (-21.7 to -24.0), 2.8 long  (1440, 776) -> (1448, 776)  basement  traced here, not drawn: wall-td48c1 (its id is on a line elsewhere)  a drawn line 2 yalm off
+    2.1 yalm down (-10.8 to -12.9), 1.9 long  (880, 804) -> (880, 808)  basement  a drawn line 2 yalm off
+    2.1 yalm down (-21.9 to -24.0), 1.4 long  (1144, 788) -> (1146, 790)  basement  traced here, not drawn: wall-teb6bf (its id is on a line elsewhere)  a drawn line 2.3 yalm off
+    1.7 yalm down (-21.3 to -23.1), 1.3 long  (1392, 782) -> (1392, 784)  basement  a drawn line 2 yalm off
+    1.7 yalm down (-21.3 to -23.1), 1.3 long  (1424, 782) -> (1424, 784)  basement  a drawn line 2 yalm off
+    1.6 yalm down (-0.3 to -2.0), 6.6 long  (1038, 724) -> (1040, 744)  basement  a drawn line 2.3 yalm off
+    1.6 yalm down (-9.5 to -10.9), 1.3 long  (786, 1122) -> (786, 1124)  basement  traced here, not drawn: wall-t1a1ef (its id is on a line elsewhere)  a drawn line 2.3 yalm off
+    1.5 yalm down (-16.3 to -18.0), 6.6 long  (1294, 1236) -> (1296, 1256)  basement  a drawn line 2.3 yalm off
+    1.5 yalm down (-17.2 to -18.7), 2.2 long  (1122, 912) -> (1128, 912)  basement  a drawn line 2.1 yalm off
+    1.5 yalm down (-5.2 to -6.7), 1.6 long  (1022, 974) -> (1026, 974)  basement  traced here, not drawn: wall-t5e0aa (its id is on a line elsewhere)  a drawn line 2 yalm off
+    1.3 yalm down (-8.4 to -9.7), 4.7 long  (930, 754) -> (944, 754)  basement  a drawn line 2 yalm off
+    1.3 yalm down (-8.5 to -9.8), 3.1 long  (754, 1110) -> (754, 1118)  basement  a drawn line 2.3 yalm off
+    1.3 yalm down (-18.9 to -20.2), 2.8 long  (1030, 1154) -> (1034, 1160)  basement  a drawn line 2.2 yalm off
+    1.3 yalm down (-16.8 to -18.0), 1.9 long  (986, 1138) -> (990, 1138)  basement  a drawn line 2 yalm off
+    1.3 yalm down (-13.3 to -14.6), 1.6 long  (1022, 1074) -> (1026, 1074)  basement  a drawn line 2 yalm off
+    1.3 yalm down (-18.7 to -20.0), 1.2 long  (1024, 1148) -> (1026, 1150)  basement  traced here, not drawn: wall-t6d465  a drawn line 2.2 yalm off
+  left out: 159 yalm of drops that an earlier trim shows too
+  96.3 yalm in all

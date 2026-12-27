@@ -1,0 +1,82 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "third-floor",
+   "why": "the one storey of this map: halls, ring corridor, round chambers and their stairs",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "main",
+     "level": 1
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings and upper walls over the halls, corridors and round chambers"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      180,
+      180,
+      340,
+      340
+     ],
+     "h": [
+      36.0,
+      40.2
+     ],
+     "why": "narrow tops of wall ornaments 4 to 8 yalms over the halls and corridors (floor there 31.4 to 32); nobody can reach them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      305.1,
+      315.6,
+      310.9,
+      318.5
+     ],
+     "h": [
+      33.25,
+      34.15
+     ],
+     "why": "ledge on the south wall of the stair chamber, over the spiral stair, which is at 28 to 31 here"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      315.8,
+      305.1,
+      318.5,
+      310.9
+     ],
+     "h": [
+      33.25,
+      34.15
+     ],
+     "why": "ledge on the east wall of the stair chamber, over the spiral stair, which is at 28 to 31 here"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      312.4,
+      312.9,
+      315.3,
+      315.3
+     ],
+     "h": [
+      33.25,
+      34.15
+     ],
+     "why": "ledge on the south-east wall of the stair chamber, over the spiral stair, which is at 28 to 31 here"
+    }
+   ]
+  }
+ ]
+}

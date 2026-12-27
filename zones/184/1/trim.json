@@ -1,0 +1,195 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the first floor: halls and corridors, with the floor under the two spiral stairs",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 1.8,
+     "why": "ceilings, arches and the corridor walls, which lean in over their own floor from 2.4 yalms up"
+    },
+    {
+     "op": "cut",
+     "above": 0.5,
+     "box": [
+      176,
+      193,
+      191,
+      208
+     ],
+     "why": "first flight of the north-west spiral stairs, over the low floor under it; the stairs trim shows it"
+    },
+    {
+     "op": "cut",
+     "above": 0.5,
+     "box": [
+      176,
+      304,
+      191,
+      319
+     ],
+     "why": "first flight of the south-west spiral stairs, over the low floor under it; the stairs trim shows it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      192,
+      150,
+      362,
+      372
+     ],
+     "h": [
+      3.2,
+      8.2
+     ],
+     "why": "shelves on the walls and arches of halls and corridors, 3 to 8 yalms up: nobody gets there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      154,
+      226,
+      176,
+      287
+     ],
+     "h": [
+      3.2,
+      8.2
+     ],
+     "why": "the same shelves in the west corridor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      161,
+      303.5,
+      176.2,
+      310
+     ],
+     "h": [
+      -5,
+      -3
+     ],
+     "why": "foot of the stairs' core (0:147), sunk 4 yalms under the hall's floor: closed on all sides"
+    }
+   ]
+  },
+  {
+   "name": "stairs",
+   "why": "the two spiral stairs, whole, from the first floor up to the second at 12 yalms",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      176,
+      193,
+      191,
+      208
+     ],
+     "h": [
+      0.3,
+      4.3
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      161,
+      193,
+      176,
+      222.5
+     ],
+     "h": [
+      4,
+      12.6
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      176,
+      304,
+      191,
+      319
+     ],
+     "h": [
+      0.3,
+      4.3
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      161,
+      289.5,
+      176,
+      319
+     ],
+     "h": [
+      4,
+      12.6
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2,
+     "why": "walls and vaults over the stairs"
+    },
+    {
+     "op": "cut",
+     "h": 3,
+     "box": [
+      191,
+      150,
+      362,
+      372
+     ],
+     "why": "ceilings of the halls and corridors east of the stairs"
+    },
+    {
+     "op": "cut",
+     "h": 3,
+     "box": [
+      150,
+      150,
+      191,
+      193
+     ],
+     "why": "ceiling of the hall north of the north-west stairs"
+    },
+    {
+     "op": "cut",
+     "h": 3,
+     "box": [
+      150,
+      222.5,
+      191,
+      289.5
+     ],
+     "why": "ceilings between the two stairs"
+    },
+    {
+     "op": "cut",
+     "h": 3,
+     "box": [
+      150,
+      319,
+      191,
+      372
+     ],
+     "why": "ceiling of the hall south of the south-west stairs"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,173 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (basement 0.996, stairs-top 0.997; all floor 0.989); marked not floor, in none of these shares: 707.8 m.u.² of reached floor: basement.ops[1] 95.2 (west corridor (floor -19 to -16): humps of the rock wall, 3 yalms or more over the walking floor, no way up); basement.ops[2] 371.7 (hall, cells and their corridors (floor -16 to -16.6, lower on the slopes): humps of the rock wall, 2 yalms or more over the walking floor, no way up); basement.ops[3] 94 (north corridor (floor -24 to -22): humps of the rock wall, 2 yalms or more over the walking floor, no way up); basement.ops[4] 44.8 (south corridor (floor -24): humps of the rock wall, 3 yalms or more over the walking floor, no way up); basement.ops[5] 9.8 (round hall (floor -16): the heads of its two doorways, 7 yalms up); basement.ops[6] 15.5 (bend at I-7, upper half: humps of the rock wall, 1 yalm or more over the walking floor, no way up); basement.ops[7] 2.6 (bend at I-7, lower half: humps of the rock wall, 2 yalms or more over the walking floor, no way up); basement.ops[8] 14.8 (bend at J-10, upper half: humps of the rock wall, 1 yalm or more over the walking floor, no way up); basement.ops[9] 2.5 (bend at J-10, lower half: humps of the rock wall, 2 yalms or more over the walking floor, no way up); basement.ops[10] 14.6 (bend at H-9, upper half: humps of the rock wall, 1 yalm or more over the walking floor, no way up); basement.ops[11] 2.5 (bend at H-9, lower half: humps of the rock wall, 2 yalms or more over the walking floor, no way up); basement.ops[12] 13.2 (bend at F-9, upper half: humps of the rock wall, 1 yalm or more over the walking floor, no way up); basement.ops[13] 2.6 (bend at F-9, lower half: humps of the rock wall, 2 yalms or more over the walking floor, no way up); basement.ops[14] 12.8 (bend at G-6, upper half: humps of the rock wall, 1 yalm or more over the walking floor, no way up); basement.ops[15] 2.5 (bend at G-6, lower half: humps of the rock wall, 2 yalms or more over the walking floor, no way up); basement.ops[16] 12.9 (bend at H-6, upper half: humps of the rock wall, 1 yalm or more over the walking floor, no way up); basement.ops[17] 2.5 (bend at H-6, lower half: humps of the rock wall, 2 yalms or more over the walking floor, no way up); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "22aa692e17d96590332d35eb6eacaa27fc012ae7",
+    "frame.json": "8f5eaa21123cb42cabdb8739851f12f828cd4f28",
+    "walkable.geojson": "66a5a396b6edfe66b7b599545fdf1e16e40ddebb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stairs-two-trims",
+   "text": "The spiral stairs at H-8 lie over their own foot. The trim basement shows the foot (-19.4) and the way east into the corridor, with the top turn cut away; the trim stairs-top is the same map with the top turn (-7.75 to -2.65) in place. Everything else is the same in both. The top turn ends in a straight edge at y 256; the floor below runs on under it.",
+   "applies_to": {
+    "box": [
+     242,
+     242,
+     271,
+     270
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-top-open",
+   "text": "The top turn climbs clockwise to -4 and ends at y 256 (x 261 to 268) in an open edge. In the 3D view of the zone the hall of the floor above opens there, but no floor joins the last step in the data, and the brief lists no passage. It looks like the way up to 184/1: leave the edge open, not a wall.",
+   "applies_to": {
+    "box": [
+     260,
+     253,
+     270,
+     258
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shared-lines",
+   "text": "Lines that both trims have are in the wall lines once. The north wall of the corridor at I-8 and the north-west wall of the hall can therefore stand in the stairs-top group only; they belong to the whole map.",
+   "applies_to": {
+    "box": [
+     268,
+     218,
+     350,
+     256
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-humps",
+   "text": "All small level 1 pieces except P2 are humps of the rock wall, about 2 to 8 yalms over the floor, with no way up. They are no bridges and no floor: do not draw them in floor-L1, and draw no walls-hidden for them. A few tiny ones are still in the data. The two highest pairs, in the round hall at G-9, are the heads of its doorways.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-way",
+   "text": "The data has more floor than the game map: from the bend at I-7 a corridor runs west along row 7 to E-7, with a branch at G-7 up to the passage at (1024, 703) px. The game map stops the way at about (288, 205). It is real floor, joined to the rest without a gap, so it is in both trims.",
+   "applies_to": {
+    "box": [
+     144,
+     173,
+     294,
+     230
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-end-open",
+   "text": "The corridor on row 7 ends in the west at x 144 in a straight open edge. Nothing of the zone lies beyond it, and the brief lists neither exit nor passage there. It is the edge of the data, not a wall: leave it open. The wall lines close it with a point at (136, 224): cut that.",
+   "applies_to": {
+    "box": [
+     134,
+     218,
+     150,
+     230
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bend-walls",
+   "text": "The wall lines have gaps along the stepped bends (F-9, G-6, H-6, H-9, I-7, J-10) and the short stairs at E-7/F-7 and I-8, because the rock wall leans and the steps break it. The walls go on there without a gap: follow the edge of the floor. Short double strokes inside the bends are steps, and the points at (307, 328) and near (275, 214) are strays.",
+   "applies_to": {
+    "box": [
+     144,
+     173,
+     326,
+     327
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "game-map-differs",
+   "text": "At F-8/F-9 the game map takes the way on from (192, 270) to the west at about (176, 254). In the data this map ends at y 272, at the passage to 184/1; the rest belongs to that map. The large pale outline of the tower round the basement on the game map has no geometry in this map: no trim removed it.",
+   "applies_to": {
+    "box": [
+     174,
+     250,
+     200,
+     274
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "22aa692e17d96590332d35eb6eacaa27fc012ae7",
+    "frame.json": "8f5eaa21123cb42cabdb8739851f12f828cd4f28",
+    "walkable.geojson": "66a5a396b6edfe66b7b599545fdf1e16e40ddebb"
+   },
+   "outputs": {
+    "trim.json": "e8ab0ff3f3bc83b5190152a1d4304a1da7d39ce1"
+   }
+  }
+ ]
+}
