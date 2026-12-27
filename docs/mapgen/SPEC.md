@@ -1870,7 +1870,7 @@ The rule on ways whose exits are gone was new to the second reviews. Nearly ever
 
 The order of the pieces, their groups, and `labels.json` without the exits are merged too. An edit that is not in the patch yet goes in first; when a pull changed the patch too, mg stops as ever. The command prints the list and keeps it in the run folder. If a file of the map is open in Inkscape, load it again after the update: saving the old one takes the changes out, and mg cannot tell that from an edit. When a version has an id twice or a piece without one, it changes nothing and says so. Then decide the listed pieces, and `mg run 82` goes on with the decorator, compose and a review.
 
-`mg alternates --late --json` prints per alternate `map`, `original`, `from` and `to` (the blobs), `changed_by` (`commit`, `pr`, `title`), `pieces` (`file`, `id`, `what`: new, gone, changed or moved, `kind`, `cell`, `box`, `goes`, `beside`), `decide` (`file`, `id`, `why`) and `pictures`: the original before and after, and the alternate before and after, with the numbers of the pieces. One that cannot be merged has `cannot` instead.
+`mg alternates --late --json` prints per alternate `map`, `original`, `from` and `to` (the blobs), `changed_by` (`commit`, `pr`, `title`; no `pr` when it was a pull request of another repository), `pieces` (`file`, `id`, `what`: new, gone, changed or moved, `kind`, `cell`, `box`, `goes`, `beside`), `decide` (`file`, `id`, `why`) and `pictures`: the original before and after, and the alternate before and after, with the numbers of the pieces. One that cannot be merged has `cannot` instead.
 
 git's own three-way merge will not do: with a line for each point it was wrong without a word 16 times in 660 made-up cases. The merge by piece was never, nor in 64,000 random ones. The trim, the title and the feedback of an original are not brought over.
 
@@ -1949,6 +1949,12 @@ Which roles run for a ticket with no changed file:
 With changed files as well, the earlier of the two first steps counts.
 
 **Claims.** All of us use one GitHub account, so an assignee says nothing. A claim is a comment with `bot` and `editor` of `local.settings.json`; of two at the same moment the lower comment number holds, and the other one is taken back. A claim that lost stays void. `mg q release` gives a ticket back. What was claimed on this computer is in `<work root>/queue/<zone>-<id>.json`.
+
+**Only members count** (Akaden, 2026-12-27). In a public repository everybody can open issues and comment, and what a ticket says goes to agents with a shell. So:
+
+- The queue reads only the issues and comments of the repository's owner, members and collaborators (GitHub's `author_association`), and of the workflow, `github-actions[bot]`. A stranger's claim, release, reason or list of changes does nothing, and a stranger's issue is no ticket, whatever its label and markers.
+- Each ticket's conversation is locked when it is opened: GitHub then takes comments only from those who may write to the repository. A lock that fails is a warning, since strangers are left out anyway.
+- GitHub lets the workflow unlock an issue, but not comment on a locked one. So its comment unlocks the ticket, writes and locks it again. When another command locks it in between, it tries again, up to three times.
 
 **Muted tickets** (Akaden, 2026-12-26). `gh` runs as a person's account, and GitHub subscribes that account to each ticket it opens or comments on. With `"muteTickets": true` in `local.settings.json` (section 29; off without it, since each person decides for their own notifications) `mg q regen`, `claim`, `release` and `next` set the tickets they wrote on to "ignored" for that account, with GraphQL's `updateSubscription`. "Ignored" stays silent through later comments, "unsubscribed" does not.
 

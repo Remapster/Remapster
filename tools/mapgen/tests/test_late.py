@@ -132,6 +132,18 @@ class Late(Changed):
         doc = L.late(self.b, False)
         return doc and {p['id']: (p['what'], p['goes']) for p in doc['pieces']}
 
+    def test_a_pull_request_of_another_repository(self):
+        """The history of a repository that moved names the old one's pull requests in full. Their numbers are none of this one's."""
+        for title, pr, said in (('Merge pull request #7 from a/b\n\nThe walls', 7, 'The walls'),
+                                ('Merge pull request AkadenTK/Remapster#7 from a/b\n\nThe walls', None, 'The walls'),
+                                ('The walls (AkadenTK/Remapster#7)', None, 'The walls (AkadenTK/Remapster#7)'),
+                                ('By hand', None, 'By hand')):
+            with self.subTest(title):
+                self.change(title, drawing=DRAWING.replace('L880,272', f'L880,{300 + len(title)}'))
+                doc = L.late(self.b, False)
+                self.assertEqual([(x['pr'], x['title']) for x in doc['changed_by']][0], (pr, said))
+                self.assertIn('#7' if pr else doc['changed_by'][0]['commit'][:9], L.text(doc)[0])
+
     def test_three_places(self):
         """One that both changed, one near a change of the alternate, one far from all: the list, then the update."""
         near = '<path id="wall-9" class="rm-s-wall_built" d="M896,60 L896,90"/></g>'
