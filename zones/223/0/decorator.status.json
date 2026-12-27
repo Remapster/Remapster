@@ -1,0 +1,139 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "19873474714fadafa4b2fb46a43b3c947ce47d37",
+    "drawing.svg": "2fd2fd826aa8d4619545dd1c5a36aa286594e13f",
+    "edges.geojson": "1ad8ebdebebfcca5ae326ab2c7eb9c54aa6ceee3",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "dd5fa09cfe53b31c5af37c75cd97c7798031d64d",
+    "trim.json": "f7334fe1f5a4ee4dee7bf57f7df6cb4beb175c81",
+    "walkable.geojson": "a76cb2bedf6da55cfccf58825f00fcdcaf0f4ca6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-water",
+   "text": "No water is drawn round the ship, as the remark no-sea asks. The paper outside stays plain.",
+   "applies_to": {
+    "box": [
+     64,
+     64,
+     1984,
+     1984
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-names",
+   "text": "The map has no labels. There is no game map and no exit to another zone, and the only name in the data is Lower Deck, the other map of the zone: by E-04 nothing on a map says which map a passage leads to. The cartographer's note stairs-down asks for that name; the style guide goes before it.",
+   "applies_to": {
+    "box": [
+     964,
+     860,
+     1084,
+     1028
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-down-rim",
+   "text": "compose fades the floor of the stairway to paper in the middle and leaves a paler rim along the side walls and the south end. The steps lie over it, but the rim still shows a little. It comes from the floor on the context layer, not from the decor.",
+   "applies_to": {
+    "box": [
+     964,
+     940,
+     1084,
+     1028
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "foredeck-steps",
+   "text": "The low steps beside the fore mast are about 25 px deep in the game. They are drawn with lines 6 px apart, as F-08 says, so there are more lines than steps.",
+   "applies_to": {
+    "box": [
+     771,
+     588,
+     1277,
+     742
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "outside-hull",
+   "text": "The four side engines, the two platforms, the rail, the ribs and the carved bow are scenery nobody can reach, so their lines are pale. The propellers are left out, as they would cover the deck.",
+   "applies_to": {
+    "box": [
+     608,
+     195,
+     1440,
+     1809
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "19873474714fadafa4b2fb46a43b3c947ce47d37",
+    "drawing.svg": "2fd2fd826aa8d4619545dd1c5a36aa286594e13f",
+    "edges.geojson": "1ad8ebdebebfcca5ae326ab2c7eb9c54aa6ceee3",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "dd5fa09cfe53b31c5af37c75cd97c7798031d64d",
+    "trim.json": "f7334fe1f5a4ee4dee7bf57f7df6cb4beb175c81",
+    "walkable.geojson": "a76cb2bedf6da55cfccf58825f00fcdcaf0f4ca6"
+   },
+   "outputs": {
+    "decor.svg": "3dabd4bd708a4aa0d1de3dd66fca452336d5933a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
