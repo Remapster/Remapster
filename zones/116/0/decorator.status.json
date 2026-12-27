@@ -43,12 +43,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "c909f7e0fe5fecca97958435894159fd4bf24e08",
+    "edges.geojson": "2e49a38371d21d9c29abdf162d9ba2070d194884",
+    "features.geojson": "93ef47ceaf033f8426b0c92c3bb996b12c39c267",
+    "frame.json": "a8fe6ff0ddfcfe2aefc297c3dd1967d4a082fa92",
+    "trim.json": "4b83200457c1d60c159c0fbe60fe9d427ee1d5ac",
+    "walkable.geojson": "63946641180f00e882e190481d5a2ec74b9930bb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "ponds-behind-gates",
-   "text": "The two small ponds are filled as ponds although the game map leaves these spots plain (S-01): the data and the texture both show dark water there, and it explains why nobody walks through.",
    "applies_to": {
     "box": [
      815,
@@ -57,6 +73,8 @@
      1330
     ]
    },
+   "id": "ponds-behind-gates",
+   "text": "The two small ponds are filled as ponds although the game map leaves these spots plain (S-01): the data and the texture both show dark water there, and it explains why nobody walks through.",
    "for": [
     "reviewer"
    ],
@@ -65,8 +83,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "towers-from-above",
-   "text": "The game map draws the three towers as white towers seen from the side. Here each is its round wall with four buttresses seen from above, in the paper colour, at its true place, so that the room, its doorway and the stairs stay readable. No tower stencil: it would cover the room.",
    "applies_to": {
     "box": [
      950,
@@ -75,6 +91,8 @@
      1424
     ]
    },
+   "id": "towers-from-above",
+   "text": "The game map draws the three towers as white towers seen from the side. Here each is its round wall with four buttresses seen from above, in the paper colour, at its true place, so that the room, its doorway and the stairs stay readable. No tower stencil: it would cover the room.",
    "for": [
     "reviewer"
    ],
@@ -83,8 +101,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "sea-east-of-coast",
-   "text": "The shore line ends at (1596,1852), as on the game map. The water goes on from there to the edge of the map (S-05), so its north edge has no line east of that point. The same holds at the Windurst crest between (390,1304) and (547,1315), where the game map puts the Windurst emblem.",
    "applies_to": {
     "box": [
      1596,
@@ -93,17 +109,17 @@
      1984
     ]
    },
+   "id": "sea-east-of-coast",
+   "text": "The shore line ends at (1596,1852), as on the game map. The water goes on from there to the edge of the map (S-05), so its north edge has no line east of that point; compose fades it. The same holds at the Windurst crest between (390,1304) and (547,1315), where the game map puts the Windurst emblem.",
    "for": [
     "cartographer",
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
   },
   {
-   "id": "title-and-emblem-left-out",
-   "text": "The title banner, the compass and the Windurst emblem of the game map are ornaments and not built yet (P-01). The words The Federation of Windurst are there as a plain label.",
    "applies_to": {
     "box": [
      210,
@@ -112,12 +128,32 @@
      1320
     ]
    },
+   "id": "title-and-emblem-left-out",
+   "text": "The title banner, the compass and the Windurst emblem of the game map are ornaments and not built yet (P-01). The words The Federation of Windurst are there as a plain label.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-23"
+  },
+  {
+   "id": "lake-name-given-position",
+   "applies_to": {
+    "box": [
+     654,
+     1315,
+     808,
+     1375
+    ]
+   },
+   "text": "Lake Tepokalipuka stands exactly where water-names.json puts it, close to where the game map prints it. svgq labels reports the grid line y=1344 there: it runs through the gap between the two lines of the name and touches no letter. The name is about 135 px south of the lake. The game map has a leader there; it is left out, as lakes are named without one (N-08) and water-names.json gives none. If the name reads as too far from its lake, a leader to the water would be the remedy.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -170,6 +206,23 @@
    "outputs": {
     "decor.svg": "0d3d8e4cada7c012300d57cd3b2e1cdc5a43539e",
     "labels.json": "d1f910d83e9fe35967d62cdfb7856ba549d06e5c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "c909f7e0fe5fecca97958435894159fd4bf24e08",
+    "edges.geojson": "2e49a38371d21d9c29abdf162d9ba2070d194884",
+    "features.geojson": "93ef47ceaf033f8426b0c92c3bb996b12c39c267",
+    "frame.json": "a8fe6ff0ddfcfe2aefc297c3dd1967d4a082fa92",
+    "trim.json": "4b83200457c1d60c159c0fbe60fe9d427ee1d5ac",
+    "walkable.geojson": "63946641180f00e882e190481d5a2ec74b9930bb"
+   },
+   "outputs": {
+    "decor.svg": "f678d6ec024d7086ccfc6910a6991a572801a0cf",
+    "labels.json": "1ed9cd25469520c6696ac24b6a0ca66d2c737536"
    }
   }
  ]
