@@ -1,0 +1,211 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "42c9baae8679ae22520f6f54070a7bf5962a2984",
+    "features.geojson": "393d9a14049d6df4dc675d5b85f01c29d68283d9",
+    "frame.json": "2c685c5d1e4a4ad53b283fb16d973fccfa78b7a8",
+    "trim.json": "ec917ad99d72443c8ad0c2c8377fa2de3f977b5e",
+    "walkable.geojson": "3b64637e880e468a848be087595f06b99945c570"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "spiral",
+   "text": "The central spiral has three turns, one over the other. The drawing shows the top one: the landing on the south and east side, and the way down that starts in the north-west and turns clockwise. The line from the pillar to the east wall is a ledge, an 8 yalm drop from the landing to the way down. The passage to map 178/15 is at the bottom of the lowest turn, at 1024,1134, under the drawn floor, so no opening shows there: it needs a label. The game map leaves the north of the pillar open; the pillar is solid all round.",
+   "applies_to": {
+    "box": [
+     984,
+     1112,
+     1064,
+     1192
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "outlet-west",
+   "text": "Dark shaft beside the great hall, nearly 4 yalms deep, that nobody reaches; the game map draws it as a filled shape. Drawn as a pit (data-pit) on purpose. The water flag there is wrong.",
+   "applies_to": {
+    "box": [
+     784,
+     1352,
+     824,
+     1390
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "outlet-east",
+   "text": "As outlet-west: a pit on purpose, no water.",
+   "applies_to": {
+    "box": [
+     1224,
+     1352,
+     1264,
+     1390
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "side-stub-north-west",
+   "text": "Each of the five entrance halls has a short bent dead end opposite its inner corridor. The data has walkable floor there and the game map leaves it out. The others are at 1456,664, 536,1452, 1512,1452 and 912,1448. No exit is recorded at any of them, so they are closed.",
+   "applies_to": {
+    "box": [
+     584,
+     652,
+     614,
+     680
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exits-straight",
+   "text": "At all five exits the data's corridor bends away just past the zone line. The way past is drawn straight on, as on the game map.",
+   "applies_to": {
+    "box": [
+     630,
+     540,
+     660,
+     612
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "fountains",
+   "text": "The four great halls have a round fountain in the middle, at 864,992, 1184,992, 864,1312 and 1184,1312, with an outer radius of about 17 px. The floor runs on under it, and the game map draws it as a ring with a fainter ring round it.",
+   "applies_to": {
+    "box": [
+     840,
+     968,
+     888,
+     1016
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "undrawn-floor",
+   "text": "The oval rooms and the long halls between them are plain floor on purpose: people walk at height -0.1 over what the pictures show as pits or as nothing.",
+   "applies_to": {
+    "box": [
+     712,
+     636,
+     760,
+     900
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "door-widths",
+   "text": "The eight corridor doors are 11 px wide in corridors of 16 px. The ribs that narrow them stand out under 1.5 yalms each side, so they are left out (W-07). The twelve cells of the inner ring have mouths of 8 px, a little wider than their 6 px doors, so that they stay open between the lines.",
+   "applies_to": {
+    "box": [
+     916,
+     1024,
+     1132,
+     1280
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "entrance-steps",
+   "text": "The exit end of each of the five entrance halls is about 1.7 yalms higher than the rest. The two short curved lines are the drop on either side; the way between them is a slope, open on purpose. The game map does not draw this.",
+   "applies_to": {
+    "box": [
+     610,
+     608,
+     670,
+     646
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "42c9baae8679ae22520f6f54070a7bf5962a2984",
+    "features.geojson": "393d9a14049d6df4dc675d5b85f01c29d68283d9",
+    "frame.json": "2c685c5d1e4a4ad53b283fb16d973fccfa78b7a8",
+    "trim.json": "ec917ad99d72443c8ad0c2c8377fa2de3f977b5e",
+    "walkable.geojson": "3b64637e880e468a848be087595f06b99945c570"
+   },
+   "outputs": {
+    "drawing.svg": "dfacc564b922e642ce8e66547faab0b52c7e0230"
+   }
+  }
+ ]
+}
