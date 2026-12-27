@@ -1,0 +1,54 @@
+{
+ "format": "remapster-findings/2",
+ "map": "158/4",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T11:50Z",
+   "reviewed": {
+    "decor.svg": "427bae0dc2799d7f9b883b823c03540784cbd77b",
+    "drawing.svg": "b16e3f9d39e8574ae2c6fccdb78108157ae0067f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "e6a7975b328e4168a89df00e503bcd4ac101be46"
+   },
+   "coverage": {
+    "H-8": "ring closed and clean, shaft rightly a pit, no line at the seam is right; the steps of the spiral stairs are missing"
+   },
+   "summary": "The ring, its shaft and the faint outline of the tower are all there, at the right place and as the game map has them. One thing is missing: the way round the shaft is a spiral staircase with real steps, and the map shows it as plain floor."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "H-8/c1",
+   "box": [
+    974,
+    973,
+    1076,
+    1074
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The spiral is a staircase, but no stairs are drawn",
+   "text": "The handoffs no-labels-no-exits and no-line-at-the-seam call the way round the shaft a smooth ramp. The data has steps. Along y 985 the floor of the top turn is flat at 103.0 yalm up to x 1012, 103.25 at x 1013 to 1015, 103.5 at x 1016 to 1018, 103.75 at x 1019 to 1021 and 104.0 from about x 1023: treads 3 to 4 px deep, each 0.25 yalm higher. The other three turns have the same steps at the same places. The profile in the west, along x 990, rises in flat stretches too. The risers show in 3D: ./mg view 158/4 0 --at 1000,985 --yaw 90 --pitch -5 --height 103.2 --fov 70 --filter detail. From above the rough rock texture hides them, so the texture alone reads as a ramp; but F-08 calls a ramp a slope without steps, and this has steps. Right: thin rm-s-stair lines on the layer stairs, fanned round the whole ring, each pointing at the centre (1024, 1024) and running from the shaft's line wall-1 to the outer wall wall-t282ce. The real steps are closer than the 4 to 6 px of F-08, so draw fewer lines than steps, about 5 to 7 px apart halfway across the ring, so that they do not crowd at the shaft. Carry them on evenly across the seam in the south (x 1024), with no stronger line there. The floor and both walls stay as they are.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
