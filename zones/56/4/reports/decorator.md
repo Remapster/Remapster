@@ -1,4 +1,4 @@
-# Decorator, map 56/4 (Periqia), r0
+# Decorator, map 56/4 (Periqia), r1
 
 No remarks and no findings this round.
 
@@ -7,8 +7,9 @@ No remarks and no findings this round.
 - Stairs: five flights to the storehouse decks, three treads each, 4 px apart.
 - Labels: none. The game map prints only the zone's title, and there is no exit to another zone.
 
-## For the cartographer
-- The west deck of the east chamber has no stairway. Crates stand on the chamber floor there (x 973-985, y 1368-1376), though the brief says each deck has one. The floorplan shows deck there; see `east-chamber-west-deck` in the handoff.
+## Round r1
+- The cartographer closed the west deck of the east chamber, which has no stairway (F002). My handoff entry on it is settled and taken out.
+- The other changes (ledge-12, two nooks of the cavern, the sides of one passage) touch no water and no stairs. decor.svg and labels.json are as in r0.
 
 ## Unsure of
 - One-way arrows: none drawn. The rock spurs stand 5 to 14 yalm over the cavern floor, but nothing in this folder says whether people can drop down.
