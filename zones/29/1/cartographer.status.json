@@ -36,18 +36,35 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "9ad85e62f775e9aa4c52bf0f8c054b47d1f672f6",
+    "features.geojson": "59968d8c7a642ac351f19f7ab203ad9bd4a9063b",
+    "frame.json": "37f0ec949a8bb3afc4c482172324065cb491bd7d",
+    "trim.json": "dad0d570900ab568f160ebb1eda9defaa425cef6",
+    "walkable.geojson": "e374b36773a0c884240bf567ed49ab668c7fab5a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "islands-in-the-air",
    "meant": true,
-   "text": "Every island stands alone in the air and the zone data lists no exits. Players move between them by warps, so the pieces that svgq.py reach reports are meant.",
+   "text": "The main island and the central plateau stand alone in the air and the zone data lists no exits, so the pieces that svgq.py reach reports are meant.",
    "applies_to": {
     "box": [
-     340,
-     690,
-     1720,
+     870,
+     930,
+     1620,
      1420
     ]
    },
@@ -61,7 +78,7 @@
   },
   {
    "id": "west-islands-from-game-map",
-   "text": "The four western islands at about (528,785), (496,1003), (408,1168) and (444,1310) have no geometry in this folder. Their outlines are taken from the game map alone, good to a few px. They are drawn because the game map shows them and the geomagnetic fount (428,1328) stands on the last one. Trace them again when the data is mended, or let an editor decide.",
+   "text": "The four western islands at about (528,785), (496,1003), (408,1168) and (444,1310) have no geometry in this folder. Their outlines are taken from the game map alone, good to a few px. Trace them again when the data is mended, or let an editor decide.",
    "applies_to": {
     "box": [
      360,
@@ -80,17 +97,18 @@
    "at": "2026-12-27"
   },
   {
-   "id": "islands-without-floor-data",
-   "text": "The twelve other small islands have no walkable floor in the data either. They are drawn from the height map, as the surveyor asked, and the game map shows the same twelve. An island at about (1040,750) and the high rocks at about (560-740,1090-1450) are in the data but not on the game map, and are left out.",
+   "id": "small-islands-outlines-only",
+   "text": "The sixteen small islands are pale outlines without floor on purpose (F004): this map's data has no floor on them, and the zone review says people walk on them on map 29/2. An island at about (1040,750) and the high rocks at about (560-740,1090-1450) are in the data but not on the game map, and are left out.",
    "applies_to": {
     "box": [
-     570,
+     360,
      700,
      1700,
-     1180
+     1340
     ]
    },
    "for": [
+    "decorator",
     "reviewer"
    ],
    "units": "px",
@@ -192,14 +210,14 @@
    "at": "2026-12-27"
   },
   {
-   "id": "zone-markers-in-the-air",
-   "text": "The two markers named zone, at (655,1097) and (1764,1105), lie over empty air: the height map has no ground there and the game map draws none, so no floor is drawn for them. The home point (672,1036) and the geomagnetic fount (428,1328) stand on drawn floor.",
+   "id": "markers-off-the-floor",
+   "text": "No marker of this map lies on drawn floor. The home point (672,1036) and the geomagnetic fount (428,1328) lie inside the pale outlines of two small islands, which have no floor since F004, though the brief asks for floor under both. The two markers named zone, at (655,1097) and (1764,1105), lie over empty air. Please check whether these markers belong to map 29/2 before icons are placed here.",
    "applies_to": {
     "box": [
-     640,
-     1085,
+     420,
+     1020,
      1780,
-     1120
+     1340
     ]
    },
    "for": [
@@ -240,6 +258,21 @@
    },
    "outputs": {
     "drawing.svg": "0c3a0bdd7f5e8a48ff3c9f9c48925fbc6bf0527a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "9ad85e62f775e9aa4c52bf0f8c054b47d1f672f6",
+    "features.geojson": "59968d8c7a642ac351f19f7ab203ad9bd4a9063b",
+    "frame.json": "37f0ec949a8bb3afc4c482172324065cb491bd7d",
+    "trim.json": "dad0d570900ab568f160ebb1eda9defaa425cef6",
+    "walkable.geojson": "e374b36773a0c884240bf567ed49ab668c7fab5a"
+   },
+   "outputs": {
+    "drawing.svg": "8d2b87040aa3f472643a6fc03d3b95e2f53b6160"
    }
   }
  ]
