@@ -1,0 +1,258 @@
+{
+ "units": "px",
+ "labels": [
+  {
+   "anchor": {
+    "map": [
+     1184,
+     1075
+    ]
+   },
+   "arrow": {
+    "angle": 180.0,
+    "gap": 0,
+    "length": 48
+   },
+   "id": "exit.zone_line:z6h2",
+   "label": {
+    "text": "Bostaunieux Oubliette",
+    "align": "left",
+    "valign": "middle",
+    "offset": [
+     -48,
+     -39
+    ],
+    "wrap": 600
+   },
+   "link": {
+    "zone": 167
+   },
+   "note": "exits: exits.json z6h2 (not on the game map); moved off the Audience Chamber to the paper above its way, arrow on the way itself",
+   "style": "label.exit.field",
+   "type": "exit"
+  },
+  {
+   "id": "exit.northern-san-doria",
+   "type": "exit",
+   "anchor": {
+    "map": [
+     1088,
+     1237
+    ]
+   },
+   "label": {
+    "text": "Northern San d'Oria",
+    "offset": [
+     0,
+     168
+    ],
+    "align": "center",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1089, 1405); zone id from the marker in features.geojson; not in exits.json, see handoff south-exit-label",
+   "style": "label.exit.city",
+   "link": {
+    "zone": 231
+   },
+   "arrow": {
+    "angle": 90.0,
+    "gap": 4,
+    "length": 84
+   }
+  },
+  {
+   "id": "room.trion",
+   "type": "building",
+   "anchor": {
+    "map": [
+     966,
+     884
+    ]
+   },
+   "label": {
+    "text": "Prince Royal Trion\nI D'Oraguille's Room",
+    "offset": [
+     85,
+     -244
+    ],
+    "align": "center",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1051, 657)",
+   "leader": {
+    "points": [],
+    "shape": "straight",
+    "start": "dot"
+   },
+   "room": 374
+  },
+  {
+   "id": "place.central-garden",
+   "type": "place",
+   "anchor": {
+    "map": [
+     938,
+     961
+    ]
+   },
+   "label": {
+    "text": "Central Garden",
+    "offset": [
+     -191,
+     -157
+    ],
+    "align": "right",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (589, 811)",
+   "leader": {
+    "points": [
+     [
+      -138,
+      -157
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot"
+   }
+  },
+  {
+   "id": "place.audience-chamber",
+   "type": "place",
+   "anchor": {
+    "map": [
+     1100,
+     1040
+    ]
+   },
+   "label": {
+    "text": "Audience Chamber",
+    "offset": [
+     190,
+     -169
+    ],
+    "align": "left",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1485, 871)",
+   "leader": {
+    "points": [
+     [
+      150,
+      -169
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot"
+   }
+  },
+  {
+   "id": "place.great-hall",
+   "type": "place",
+   "anchor": {
+    "map": [
+     1103,
+     1178
+    ]
+   },
+   "label": {
+    "text": "Great Hall",
+    "offset": [
+     65,
+     94
+    ],
+    "align": "left",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1395, 998); moved south of the hall: from there its leader would cross the way to the Oubliette and four walls (N-11)",
+   "leader": {
+    "points": [
+     [
+      30,
+      94
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot"
+   }
+  },
+  {
+   "id": "room.pieuje",
+   "type": "building",
+   "anchor": {
+    "map": [
+     966,
+     1088
+    ]
+   },
+   "label": {
+    "text": "Prince Regent Pieuje\nI D'Oraguille's Room",
+    "offset": [
+     -160,
+     -52
+    ],
+    "align": "right",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (591, 1088); moved up, the grid line at y 1088 runs through it there",
+   "leader": {
+    "points": [],
+    "shape": "straight",
+    "start": "dot"
+   },
+   "room": 375
+  },
+  {
+   "id": "room.royal-knights",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1002,
+     1180
+    ]
+   },
+   "label": {
+    "text": "Royal Knights' Quarters",
+    "offset": [
+     -136,
+     0
+    ],
+    "align": "right",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (621, 1195)",
+   "leader": {
+    "points": [],
+    "shape": "straight",
+    "start": "dot"
+   },
+   "room": 372
+  },
+  {
+   "id": "room.temple-knights",
+   "type": "building",
+   "anchor": {
+    "map": [
+     1174,
+     1180
+    ]
+   },
+   "label": {
+    "text": "Temple Knights' Quarters",
+    "offset": [
+     110,
+     0
+    ],
+    "align": "left",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1546, 1196)",
+   "leader": {
+    "points": [],
+    "shape": "straight",
+    "start": "dot"
+   },
+   "room": 371
+  }
+ ]
+}
