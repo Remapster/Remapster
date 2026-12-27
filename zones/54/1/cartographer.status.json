@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "b7e56c59416fde0789fe9460567a482f175bf6d5",
+    "features.geojson": "1cd5838609c10599e2be0b222f732ab1810ccb31",
+    "frame.json": "fbb1e49820cb7a14bb2ff6b1774f8cde6122b6c7",
+    "trim.json": "6184640d357f5a250bf0f7592c9159e8ba436666",
+    "walkable.geojson": "87857c6c3c227bbcb49d1a320ab40d5041372b95"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -79,7 +96,7 @@
   },
   {
    "id": "rocks",
-   "text": "Closed outlines without floor, at the shore and in the water, are solid rock: pillars and the feet of the three arches. The water must not run over them. The low stones in the shallows near (990,670) and (990,920) and (860,1060) are not drawn; nobody walks them.",
+   "text": "Closed outlines without floor, at the shore and in the water, are solid rock: pillars and the feet of the three arches. The water must not run over them. The low stones in the shallows near (990,670) and (990,920) and (860,1060) are not drawn; nobody walks them. The same goes for the boulders in the three gate chambers and the two rocks on the islet at (1124,865).",
    "for": [
     "decorator",
     "reviewer"
@@ -111,25 +128,6 @@
   {
    "id": "islets",
    "text": "Three islets nobody can walk to are drawn with pale lines: (990,740), (1124,865), (864,1121).",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "low-knob",
-   "text": "The low rock shelf west of the ramp is reached only by dropping in from the ramp.",
-   "applies_to": {
-    "box": [
-     1056,
-     1175,
-     1082,
-     1214
-    ]
-   },
-   "meant": true,
    "for": [
     "reviewer"
    ],
@@ -241,6 +239,16 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "exit-ways",
+   "text": "The ways past the two exits to Caedarva Mire end straight now: east at (1316,800), south at (1120,1508). The arrows start at those ends.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -257,6 +265,21 @@
    },
    "outputs": {
     "drawing.svg": "619fac7bd37f4c696431f671206ab3f453f20be7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "b7e56c59416fde0789fe9460567a482f175bf6d5",
+    "features.geojson": "1cd5838609c10599e2be0b222f732ab1810ccb31",
+    "frame.json": "fbb1e49820cb7a14bb2ff6b1774f8cde6122b6c7",
+    "trim.json": "6184640d357f5a250bf0f7592c9159e8ba436666",
+    "walkable.geojson": "87857c6c3c227bbcb49d1a320ab40d5041372b95"
+   },
+   "outputs": {
+    "drawing.svg": "d6c2d54c69fde5ccb9941866f3b24594f54325b4"
    }
   }
  ]

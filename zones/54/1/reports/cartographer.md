@@ -1,6 +1,6 @@
-# Report, cartographer, 54/1, round r0
+# Report, cartographer, 54/1, round r1
 
-There were no remarks and no findings.
+**Round r1.** Seven findings (F001, F003 to F008), all fixed; what was done with each is in replies.json. There are no remarks. The rest of the drawing is as in r0.
 
 **How it was drawn.** The floor comes from the walkable floor of the data, simplified; its edge is the wall line. Walls that run along a traced line carry that line's id. Drops inside the floor were read off the height map and drawn by hand.
 
@@ -15,7 +15,7 @@ There were no remarks and no findings.
 
 **What the checks still list**
 - Ways "with no drawn floor" at F-8, F-11 and G-10 are water or the foot of the shore. At the four doors to 54/4 they are the ledges over the door frames.
-- Loose ends: ledges that run out where the ground becomes a slope, and the open end of the north-east strip.
+- Loose ends (8): ledges that run out where the ground becomes a slope, and the open end of the north-east strip.
 - Drops with no line: mostly driftwood, rock tops and steep but walkable slopes. The list was looked at from the top, not to its end.
 
 **Unsure**
