@@ -1,0 +1,138 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "ee34f4ef050259f14dad4e5d854e70b0fbe05783",
+    "features.geojson": "9d3d25a0c35d97592c7b4918322ceeba932a4705",
+    "frame.json": "f3c30ee916df53edd2bfad9785f0e2afcd0977d1",
+    "trim.json": "cc9e950f3bee6d9db0e04c6bb47a3fa2e946eecc",
+    "walkable.geojson": "05c9d935b2e5200a34b6a3d31f0a992c3c22fa0d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "plain-ring",
+   "text": "The chamber wall is one plain circle, as on the game map. The wall face really runs in and out by about 1 yalm at pillars and bays; that is left out on purpose. The sills of the bays are no floor.",
+   "applies_to": {
+    "box": [
+     578,
+     1475,
+     636,
+     1533
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "monument",
+   "text": "The solid stone monument in the middle of the chamber has no wall line; the two traced lines round its foot are left out on purpose. It is a landmark for the decorator, about x 599 to 615, y 1496 to 1513, with two arms to the east. The game map does not draw it. Door _5d1 lies inside it and needs no opening.",
+   "applies_to": {
+    "box": [
+     598,
+     1495,
+     616,
+     1514
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "neck",
+   "text": "The mouth between chamber and anteroom is open. It is drawn 10 px wide at the line centres, where the data has about 6.5 px between the wall faces, so that a clear gap stays between the 3 px lines. Keep it free.",
+   "applies_to": {
+    "box": [
+     628,
+     1498,
+     642,
+     1510
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "door-5d0",
+   "text": "The short step in the walls at x 660 to 664 is the frame of door _5d0, the only narrow place between anteroom and tunnel. The game map leaves it out. Laid floor ends and cave ground begins there.",
+   "applies_to": {
+    "box": [
+     658,
+     1494,
+     666,
+     1514
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "way-to-193-15",
+   "text": "Past x = 704 the tunnel belongs to 193/15. Only a short piece to x = 740 is drawn and fades. The game map goes on to a fork at about x 725 to 747 with two arms and a large cave; these are left out as floor of 193/15.",
+   "applies_to": {
+    "box": [
+     704,
+     1490,
+     745,
+     1516
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "ee34f4ef050259f14dad4e5d854e70b0fbe05783",
+    "features.geojson": "9d3d25a0c35d97592c7b4918322ceeba932a4705",
+    "frame.json": "f3c30ee916df53edd2bfad9785f0e2afcd0977d1",
+    "trim.json": "cc9e950f3bee6d9db0e04c6bb47a3fa2e946eecc",
+    "walkable.geojson": "05c9d935b2e5200a34b6a3d31f0a992c3c22fa0d"
+   },
+   "outputs": {
+    "drawing.svg": "40457bb42e125a52739291a677171d3636da0b58"
+   }
+  }
+ ]
+}

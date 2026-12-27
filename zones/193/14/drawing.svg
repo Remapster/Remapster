@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048" data-tone-main="-28">
+<defs><style id="rm-tokens">
+.rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-room{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-water_edge{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.6}
+.rm-s-detail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-slope{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
+.rm-s-room_below{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:5 3}
+.rm-s-trail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.6;stroke-dasharray:5 3}
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+.rm-f-floor_field{fill:#eac883}
+</style></defs>
+<g id="chamber" data-name="Round chamber">
+<path id="floor-1" class="rm-f-floor_built" data-layer="floor-L0" d="M633,1499 A26,26 0 1 0 633,1509 Z"/>
+<path id="wall-te139d" class="rm-s-wall_built" data-layer="walls" d="M633,1499 A26,26 0 1 0 633,1509"/>
+</g>
+<g id="anteroom" data-name="Anteroom">
+<path id="floor-2" class="rm-f-floor_built" data-layer="floor-L0" d="M633,1499 L640,1496 L660,1496 L660,1499 L664,1499 L664,1509 L660,1509 L660,1512 L640,1512 L633,1509 Z"/>
+<path id="wall-t0003c" class="rm-s-wall_built" data-layer="walls" d="M633,1499 L640,1496 L660,1496 L660,1499 L664,1499"/>
+<path id="wall-1" class="rm-s-wall_built" data-layer="walls" d="M633,1509 L640,1512 L660,1512 L660,1509 L664,1509"/>
+</g>
+<g id="tunnel" data-name="Cave tunnel">
+<path id="floor-3" class="rm-f-floor_field" data-layer="floor-L0" d="M664,1499 L669,1498 L676,1494 L687,1496 L704,1496 L704,1511 L688,1511 L680,1508 L673,1512 L664,1509 Z"/>
+<path id="floor-4" class="rm-f-floor_field" data-layer="context" d="M704,1496 L722,1497 L740,1496 L740,1511 L722,1510 L704,1511 Z"/>
+<path id="wall-2" class="rm-s-wall" data-layer="walls" d="M664,1499 L669,1498 L676,1494 L687,1496 L704,1496"/>
+<path id="wall-3" class="rm-s-wall" data-layer="walls" d="M664,1509 L673,1512 L680,1508 L688,1511 L704,1511"/>
+</g>
+</svg>
