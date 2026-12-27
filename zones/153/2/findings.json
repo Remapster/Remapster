@@ -1,0 +1,88 @@
+{
+ "format": "remapster-findings/2",
+ "map": "153/2",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T08:49Z",
+   "reviewed": {
+    "decor.svg": "5add82625429fbc7ba2a1bf4889514fa37ae5e5c",
+    "drawing.svg": "f8ca8b7ddce6299503603cefb40016b03f99b07d",
+    "labels.json": "bee8c406538a5a94fdbbf76dc1f1ce1e46b6ea67",
+    "map.svg": "503c6c9e4a86b0aedf156e04f9b06c21e33bf2d6"
+   },
+   "coverage": {
+    "H-5": "the north passage runs on past the edge, open, and fades out; clean",
+    "E-6": "the northwest passage fades out open, as on the game map; clean",
+    "F-6": "mouth of the northwest passage open, both walls join the cavern; clean",
+    "F-7": "west cavern wall follows the outer traced line, floor up to it; clean",
+    "G-6": "north cavern wall with its bulge follows the data; clean",
+    "H-6": "the stream reaches the lip and the way is open; the 12 yalm fall in the passage has no sign on the map, see the finding for data",
+    "G-7": "floor and the pond's northwest corner, shore line complete; clean",
+    "H-7": "north stream widens into the pond, both banks lined; clean",
+    "I-6": "northeast cavern wall round the corner, floor up to it; clean",
+    "I-7": "wall joins, pond corner lined, floor as in the texture; clean",
+    "J-7": "wall of the northeast bay follows the data; clean",
+    "E-8": "west passage fades out open; clean",
+    "F-8": "west stream ends at the lip, the way on is open, walls join; the steep fall is judged with H-6",
+    "F-9": "west wall with its niches on the outer traced line; clean",
+    "G-8": "west stream meets the pond, both banks lined, nothing missing; clean",
+    "H-8": "the island with the great tree, a symbol on the trunk's place; shore closed; clean",
+    "G-9": "southwest corner of the pond, bank as in the texture; clean",
+    "H-9": "south stream leaves the pond, banks lined; clean",
+    "I-8": "east stream leaves the pond, banks lined; clean",
+    "J-8": "east stream ends at the lip, way open, walls join; the steep fall is judged with H-6",
+    "I-9": "pond's southeast corner and the wall below it follow the data; clean",
+    "J-9": "southeast wall of the bay, joined and in place; clean",
+    "K-8": "east passage fades out open past the edge; clean",
+    "F-10": "southwest corner of the cavern wall in place; clean",
+    "G-10": "mouth of the southwest passage open, walls join; clean",
+    "G-11": "southwest passage fades out open; clean",
+    "H-10": "south stream runs into the basin, wall-t647f6 joins the cavern wall; clean",
+    "I-10": "east bank of the basin and the wall's niches as in the texture; clean",
+    "H-11": "basin wall along the foot of the rock, water up to it; clean",
+    "I-11": "the strip between basin and wall is open and leads into the southeast tunnel; clean",
+    "I-12": "the southeast tunnel's bend, both walls in place; clean",
+    "J-12": "tunnel open across the exit, past it a short piece that fades; clean",
+    "J-13": "arrow starts where the drawn tunnel ends and points along it, its label just below, clear of all lines; clean"
+   },
+   "summary": "The map is complete and easy to read: the cavern, the pond with its streams, the island's tree, the five passages and the exit are in place, and every wall joins. One question is left for the editors: whether people can climb the steep falls in the north, west and east passages. Nothing is asked of the roles."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "data",
+   "cell": "H-6/b1",
+   "box": [
+    1008,
+    704,
+    1037,
+    750
+   ],
+   "ids": [
+    "floor-7",
+    "floor-8",
+    "floor-9"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Can people climb the falls in the north, west and east passages?",
+   "text": "Past the lip of the north passage the ground falls from about 16.6 yalms at y 750 to 4.9 at y 704, at its steepest about 50 degrees, down a bare rock face in the 3D view. The map shows this as plain, level floor. The west and east passages fall the same way. Also in: F-8, J-8. The evidence disagrees: the walkable floor breaks off on the slope in all three (in the north between about y 742 and 736), which speaks for a drop nobody can walk up; but the hand-placed markers there are map_from_f, map_from_c and map_from_b, while the two level passages have map_a and map_d, which may mean that people arrive by these three. Somebody who knows the zone or can try it in the game has to say. If people can only go down, each needs a ledge line at its top (W-05) and a red one-way arrow down (E-09). If they can walk both ways, the map is right as it is.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
