@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "bafb2d0ae6b010c09f98b60bebcfb7d7566e24a3",
+    "edges.geojson": "0505643cfb762b9de9ce7d900324d8641237266e",
+    "features.geojson": "29bdd8483dd206df10512697114c0747241206dc",
+    "frame.json": "e4a4c5fdad609098094ba9bdcc8361720fb4dff5",
+    "trim.json": "865378a7855bdee4b90b1b4962382143252264d7",
+    "walkable.geojson": "d4f9de4701bdf8bf1ee5c313895b431a68e58cff"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "text": "The game map prints no name on this map but the title, and the brief lists no exit to another zone, only passages. labels.json is empty on purpose.",
+   "applies_to": {
+    "box": [
+     700,
+     860,
+     1310,
+     1190
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ruin-drawn",
+   "text": "The round stone ruin at the west cave wall is drawn from the texture, the heights and the 3D view; the game map does not show it. Paper inside, as roots shut its archways, with one inner line for the inside of its thick wall. The low platform round it is walked over and is not drawn.",
+   "applies_to": {
+    "box": [
+     757,
+     968,
+     788,
+     1016
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "puddle-left-out",
+   "text": "The only water in the data, about 6 by 4 px, lies in a small dent in the ruin's platform, right at its wall. No water shows there in the texture or the 3D view and the game map has none, so it is not drawn.",
+   "applies_to": {
+    "box": [
+     780,
+     978,
+     786,
+     982
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramps-plain",
+   "text": "The four ways the brief calls stairs are earth ramps: the texture and heights show an even slope with no steps. They stay plain floor (F-08).",
+   "applies_to": {
+    "box": [
+     820,
+     892,
+     1164,
+     1156
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "bafb2d0ae6b010c09f98b60bebcfb7d7566e24a3",
+    "edges.geojson": "0505643cfb762b9de9ce7d900324d8641237266e",
+    "features.geojson": "29bdd8483dd206df10512697114c0747241206dc",
+    "frame.json": "e4a4c5fdad609098094ba9bdcc8361720fb4dff5",
+    "trim.json": "865378a7855bdee4b90b1b4962382143252264d7",
+    "walkable.geojson": "d4f9de4701bdf8bf1ee5c313895b431a68e58cff"
+   },
+   "outputs": {
+    "decor.svg": "db4965b59821220c9c10949fdd42a201746cf177",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
