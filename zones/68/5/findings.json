@@ -58,6 +58,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The paper now reaches the cave wall all along the back of the ruin; no strip of floor shows in the preview. I first tried the wall's own points as you gave them, but compose smooths the wall up to about 2 px away from them and draws the ruin over it, so the fill covered part of the wall and left it thin. The back edge therefore follows the inner edge of the wall as the finished map shows it. decor-check still names ruin-fill, because it measures against the unsmoothed line.",
+     "changed": [
+      "ruin-fill"
+     ]
     }
    ]
   },

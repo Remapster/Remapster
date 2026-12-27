@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "f1a3085bace734dfd555d62e0f8b3c8be462416c",
+    "edges.geojson": "0505643cfb762b9de9ce7d900324d8641237266e",
+    "features.geojson": "29bdd8483dd206df10512697114c0747241206dc",
+    "frame.json": "e4a4c5fdad609098094ba9bdcc8361720fb4dff5",
+    "trim.json": "865378a7855bdee4b90b1b4962382143252264d7",
+    "walkable.geojson": "d4f9de4701bdf8bf1ee5c313895b431a68e58cff"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -94,6 +112,19 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "ruin-fill-edge",
+   "text": "decor-check says ruin-fill lies on wall-t3aa40. That is known: its back edge follows the wall as compose smooths it, so that no floor shows between them and the wall is hardly narrower.",
+   "applies_to": {
+    "feature": "ruin-fill"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -111,6 +142,23 @@
    },
    "outputs": {
     "decor.svg": "db4965b59821220c9c10949fdd42a201746cf177",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "f1a3085bace734dfd555d62e0f8b3c8be462416c",
+    "edges.geojson": "0505643cfb762b9de9ce7d900324d8641237266e",
+    "features.geojson": "29bdd8483dd206df10512697114c0747241206dc",
+    "frame.json": "e4a4c5fdad609098094ba9bdcc8361720fb4dff5",
+    "trim.json": "865378a7855bdee4b90b1b4962382143252264d7",
+    "walkable.geojson": "d4f9de4701bdf8bf1ee5c313895b431a68e58cff"
+   },
+   "outputs": {
+    "decor.svg": "a24be5aaf87d8289a870a8618f369c5f53fdf7c9",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
