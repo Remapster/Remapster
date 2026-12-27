@@ -1,0 +1,64 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "f7f283fb383682e5f0fde025c7a44a4074df2f78",
+      "drawing.svg": "afe96939bda2acfbc423642c9fb1fa82292d3962",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "881d61629dae281dbb1f6feb0fc8dd1d142a585e"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "I-7/c1",
+       "severity": "low",
+       "category": "wrong",
+       "title": "A fifth rock step that the cave does not have"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "E-11/c4",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The pool in the south-west chamber is drawn as a pit"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 medium, sent back from the cartographer"
+  }
+ ]
+}
