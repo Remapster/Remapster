@@ -195,7 +195,7 @@ impl PinWindow {
 
         // The symbols lie on the maps' paper, as they will there.
         d.p.fill(cells, theme.colour(Tint::Paper).premultiplied());
-        let ink = theme.colour(Tint::Ink).premultiplied();
+        let [ink, on_ink] = [Tint::Ink, Tint::OnInk].map(|tint| theme.colour(tint).premultiplied());
         for (n, (_, symbol)) in Symbol::ALL.into_iter().enumerate() {
             let at = cell_of(n);
             d.framed(at, Action::PinSymbol(symbol), pin.look.symbol == symbol, ink);
@@ -225,7 +225,7 @@ impl PinWindow {
             let digit = [b'0' + n];
             let text = if n == 0 { "-" } else { std::str::from_utf8(&digit).unwrap_or_default() };
             let start = at.middle()[0] - d.p.written(text) / 2.0;
-            d.p.write(text, [start, y + base], WHITE);
+            d.p.write(text, [start, y + base], theme.colour(Tint::Text).premultiplied());
         }
         y += row + gap;
 
@@ -240,10 +240,10 @@ impl PinWindow {
                 if std::mem::take(&mut field.clicked) && clicked {
                     field.caret = a.mouse.map_or(field.caret, |m| field.near(d.p, m[0] - inside.x));
                 }
-                field.draw(d.p, inside, y + base, thin, a.clock);
+                field.draw(d.p, inside, y + base, thin, a.clock, on_ink);
             }
             None if pin.name.is_empty() => _ = d.p.entry(Word::Name, [inside.x, y + base], faint(WHITE, 0.45)),
-            None => d.p.write(&pin.name, [inside.x, y + base], WHITE),
+            None => d.p.write(&pin.name, [inside.x, y + base], on_ink),
         }
         d.p.clip = clip;
         y += row + gap;
@@ -278,7 +278,7 @@ impl Field {
         self.text[..count].iter().map(|c| p.written(c.encode_utf8(&mut [0; 4]))).sum()
     }
 
-    fn draw(&mut self, p: &mut Pictures, inside: Rect, base: f32, thin: f32, clock: f64) {
+    fn draw(&mut self, p: &mut Pictures, inside: Rect, base: f32, thin: f32, clock: f64, color: Argb) {
         let caret = self.width(p, self.caret);
         let hidden = (self.width(p, self.text.len()) + thin - inside.w).max(0.0);
         self.shift = self.shift.clamp(caret + thin - inside.w, caret.max(0.0)).clamp(0.0, hidden).round();
@@ -286,12 +286,12 @@ impl Field {
         for c in &self.text {
             let mut one = [0; 4];
             let one = c.encode_utf8(&mut one);
-            p.write(one, [start, base], WHITE);
+            p.write(one, [start, base], color);
             start += p.written(one);
         }
         if (((clock - self.since) / BLINK) as u64).is_multiple_of(2) {
             let (high, x) = ((inside.h * 0.62).round(), (inside.x - self.shift + caret).round());
-            p.fill(Rect { x, y: inside.y + ((inside.h - high) / 2.0).round(), w: thin, h: high }, WHITE);
+            p.fill(Rect { x, y: inside.y + ((inside.h - high) / 2.0).round(), w: thin, h: high }, color);
         }
     }
 }

@@ -91,8 +91,8 @@ pub(crate) use named;
 
 named! {
     /// A colour of the theme. The pictures take it by its name: `fill-ink`, `stroke-ink`.
-    Tint, 38:
-    Paper "paper", Grid "grid", Button "button", Ink "ink", Gold "gold", Arrow "arrow", Text "text", OnInk "on-ink", Ruler "ruler", OnRuler "on-ruler", BarDark "bar-dark", BarLight "bar-light", Panel "panel", Cream "cream",
+    Tint, 39:
+    Paper "paper", Grid "grid", Button "button", Ink "ink", Gold "gold", Arrow "arrow", Text "text", OnInk "on-ink", OnButton "on-button", Ruler "ruler", OnRuler "on-ruler", BarDark "bar-dark", BarLight "bar-light", Panel "panel", Cream "cream",
     Party "party", Alliance "alliance", Pet "pet", Player "player", Npc "npc", Monster "monster", Target "target", Watched "watched", Scan "scan", Tracked "tracked", Cone "cone", ConeEdge "cone-edge",
     Fire "fire", Earth "earth", Water "water", Wind "wind", Ice "ice", Lightning "lightning", Light "light", Dark "dark",
     PinRed "pin-red", PinGreen "pin-green", PinBlue "pin-blue", PinPurple "pin-purple",
@@ -379,11 +379,17 @@ impl Theme {
             r.top(|s| _ = s.take("base")); // whoever looks for the files reads it
         }
         r.section("colours", |s| {
+            let [ink, on_button] = [Tint::Ink, Tint::OnButton].map(|tint| tint as usize);
+            let is_ink = self.colours[on_button] == self.colours[ink];
             for ((name, tint), colour) in Tint::ALL.into_iter().zip(&mut self.colours) {
                 // Else a theme could hide the dots and leave the rings around those that somebody watches.
                 let dot =
                     matches!(tint, Tint::Party | Tint::Alliance | Tint::Pet | Tint::Player | Tint::Npc | Tint::Monster);
                 s.colour(name, if dot { Self::LEAST_ALPHA } else { 0 }, colour);
+            }
+            // The pictures on the buttons have the colour of ink until somebody gives them one of their own.
+            if is_ink && !s.has(Tint::OnButton.name()) {
+                self.colours[on_button] = self.colours[ink];
             }
         });
         r.section("text", |s| {
@@ -591,6 +597,18 @@ mod tests {
         // A corner of its own has nothing of the one below it.
         assert_eq!(theme.read("[place]\ncorner = \"left\"", None).0, []);
         assert_eq!((theme.place.offset, theme.place.size), ([0.0; 2], ours.place.size));
+    }
+
+    #[test]
+    fn the_pictures_on_the_buttons_are_ink_until_they_have_a_colour() {
+        let mut theme = Theme::ours(Widget::Minimap);
+        let mut read = |text: &str| {
+            assert_eq!(theme.read(&format!("[colours]\n{text}"), None).0, []);
+            [Tint::Ink, Tint::OnButton].map(|tint| theme.colour(tint).0[0])
+        };
+        assert_eq!(read("ink = \"#010203\""), [1, 1]);
+        assert_eq!(read("ink = \"#020203\"\non-button = \"#f00000\""), [2, 0xF0]);
+        assert_eq!(read("ink = \"#030203\""), [3, 0xF0], "a pack that goes on from that one");
     }
 
     #[test]

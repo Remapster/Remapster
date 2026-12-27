@@ -40,6 +40,8 @@ pub struct Window {
     bar: Rect,
     gold: Argb,
     paper: Argb,
+    text: Argb,
+    on_ink: Argb,
     grid: Argb,
     sizes: theme::Window,
     /// The strips with the letters and numbers of the cells.
@@ -120,6 +122,8 @@ impl Window {
             bar,
             gold: theme.colour(Tint::Gold).premultiplied(),
             paper: theme.colour(Tint::Paper).premultiplied(),
+            text: theme.colour(Tint::Text).premultiplied(),
+            on_ink: theme.colour(Tint::OnInk).premultiplied(),
             grid: theme.colour(Tint::Grid).premultiplied(),
             sizes,
             ruler,
@@ -368,7 +372,7 @@ impl Window {
                 }
                 c.hits.buttons.push(Button { does: Action::Go(id), area });
             }
-            c.p.number(*map, middle, self.numbers);
+            c.p.number(*map, middle, self.numbers, self.text);
             if content.home == Some(id) {
                 let corner = [middle[0] + 18.0 * s, middle[1] - 16.0 * s];
                 c.p.icon(Icon::Here, corner, 0.0, WHITE);
@@ -418,7 +422,7 @@ impl Window {
         };
         let share = left / REST as f32;
         c.p.arc(middle, self.scan.w / 2.0 - 5.0 * s, 2.5 * s, [TAU * (1.0 - share), TAU], self.gold, None);
-        c.p.number(left.ceil() as u8, middle, self.numbers);
+        c.p.number(left.ceil() as u8, middle, self.numbers, self.on_ink);
         c.name(middle, Word::Scan);
     }
 

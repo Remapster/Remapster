@@ -125,6 +125,8 @@ A colour is `#` and six characters, as a paint program shows it. All colours tha
 
 The pictures use the same colours. If you change `ink`, every dark line in every icon changes with it.
 
+For a dark theme leave `ink` dark, as it is around all dots too, and a light rim there makes them hard to see. Give the pictures on the buttons a light colour of their own, `on-button`, such as `button = "#22303a"` with `on-button = "#e4ecf2"`.
+
 Six colours belong to the maps and follow the zone: `paper`, `grid`, `ruler`, `on-ruler`, `bar-dark` and `bar-light`. In Dynamis they are others than in a town. If you give one of them a value of your own, it is the same in every zone. With another `paper`, the old paper ends where the map ends, and your colour lies around it.
 
 The dots of other players cannot be hidden: a dot that is too small or too faint to see is a mistake, and the map says so.

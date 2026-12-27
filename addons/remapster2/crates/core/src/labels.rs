@@ -243,7 +243,7 @@ impl Labels {
             placed: 0,
             scale,
             look: Look { sizes, pad: theme.names.pad, tip: theme.text.size.icons },
-            tips: theme.style(theme.text.size.weight, Tint::Text),
+            tips: theme.style(theme.text.size.weight, Tint::OnInk),
             font: Some(&theme.names.font).filter(|f| !f.is_empty()).map(|f| escaped(f)),
             opening,
             art: art.collect(),
