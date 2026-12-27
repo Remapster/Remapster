@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "72/12",
- "next_id": 2,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -59,6 +59,110 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F015",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "G-7/c3",
+   "box": [
+    833,
+    866,
+    959,
+    954
+   ],
+   "ids": [
+    "ledge-te06c7",
+    "ledge-taf7a6"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "No one-way arrow at the drop into the low court",
+   "text": "At the end of both halls (south of the north-west one, west of the south-east one) the floor drops about 4.5 yalms to the low court in front of the arches. Only a low kerb stands on the edge, and the court has no stairs or ramp back up, so by the data it works one way (E-09). 72/6, 72/9 and 72/10 have a red arrow at the very same drop; here there is none, so the same place reads as harmless (Z-01). Right: the stencil rm-one-way across the ledge beside the half-round balcony, pointing out of the hall, one arrow in each, in its own size, with its tail on the hall and its head on the court, clear of the platforms. Also in: I-9.",
+   "status": "open"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F035",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-7/c3",
+   "box": [
+    863,
+    897,
+    929,
+    907
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The columns in the low court are missing",
+   "text": "Beside the balcony stand thick round columns that people walk round, about 11.7 square yalms each in the traced walls, so above the 9 that may be left out (W-08). 72/8, 72/10 and 72/11 draw them at the same drop; here they are missing (Z-01). Right: a small closed rm-s-wall_built outline, as wall-t854ff on 72/10, at (868, 902), (924, 902), (1146, 1124), (1146, 1180). Also in: I-9.",
+   "status": "open"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F037",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-6/b1",
+   "box": [
+    862,
+    690,
+    866,
+    718
+   ],
+   "ids": [
+    "wall-t114d2",
+    "wall-tf6eab"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The doorways at both exits are missing",
+   "text": "The texture shows a narrow doorway at each exit, at (864, 704) and at (1344, 1120), like those inside the corridors. 72/6, 72/7, 72/8, 72/9, 72/10 and 72/11 draw it at the same spot of their exits; here the corridor runs out at its full width (R-06 on the dungeon page, Z-01). Right: two short jambs at each, x 864 from y 692 to 699 and from 709 to 716, and y 1120 from x 1332 to 1339 and from 1349 to 1356. Keep the way open. Also in: K-9 (wall-t75481, wall-tcae56).",
+   "status": "open"
   }
  ]
 }
