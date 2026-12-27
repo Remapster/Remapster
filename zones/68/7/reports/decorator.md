@@ -1,12 +1,11 @@
-# Decorator, map 68/7, r0
+# Decorator, map 68/7, r1
 
-No remarks and no findings this round.
+- **F002, fixed**: the exit arrow points straight up from the end of the drawn way and ends under the last letters of Wajaom Woodlands. The label has not moved.
+- **New floorplan**: four thick columns in the big hall now have walls. They touch nothing of the decorator's, and need no decor.
+
+As before:
 
 - **Decor**: none. The game map shows plain caves without a landmark. The slopes are ramps without steps.
 - **Water**: none. The data flags the round cave (F-10), but it is dry, mossy ground in 3D and on the game map.
-- **Label**: Wajaom Woodlands, the only name on the game map, in two lines above the tunnel as there. The arrow starts at the end of the drawn way and turns up to the name.
 
-Unsure of:
-
-- The arrow. The game map has it level, above the tunnel. From the end of the way there is too little room for a level one before the next tunnel.
-- The stone columns in the big hall and the north-east cave. Players see them, but the game map draws none, so they are left out.
+Unsure of: nothing new. The game map has the arrow level, above the tunnel; here it differs on purpose.

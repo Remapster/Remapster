@@ -20,12 +20,30 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "73642d894f3aca50b0ac40738da125ecea1268ed",
+    "edges.geojson": "8ab868b1d3d974ce67ff2615c818eba5d9553d3f",
+    "features.geojson": "8f8541c549351b5f2858598b845f99d99d1b9111",
+    "frame.json": "810908ff42b0c2fd75d717fb1eeeda2a3f816365",
+    "trim.json": "9a90bb8e6c0bd66ae35d007cc0491e99c947ce1a",
+    "walkable.geojson": "5bc4342eaa56e5ccc6af77b133b9d183feebb17e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "exit-arrow-turned",
-   "text": "The game map has the arrow above the tunnel, level, pointing east. Here it starts at the end of the drawn way (E-05) and turns up to the name: a level one from there points at the wall of the next tunnel, about 45 px away, and seems to lead into it.",
+   "text": "The game map has the arrow above the tunnel, level, pointing east. Here it starts at the end of the drawn way (E-05) and points straight up to the name: a level one from there points at the wall of the next tunnel, about 45 px away, and seems to lead into it.",
    "applies_to": {
     "box": [
      740,
@@ -60,14 +78,14 @@
    "at": "2026-12-27"
   },
   {
-   "id": "columns-left-out",
-   "text": "The stone columns in the big hall and in the north-east cave are left out on purpose: the game map draws none, and they are 8 px wide or less.",
+   "id": "thin-columns-left-out",
+   "text": "The six thin stone columns in the north-east cave are left out on purpose: the game map draws none. The four thick ones in the big hall are the cartographer's walls.",
    "applies_to": {
     "box": [
-     1240,
-     696,
-     1510,
-     890
+     1440,
+     700,
+     1506,
+     770
     ]
    },
    "for": [
@@ -104,6 +122,23 @@
    "outputs": {
     "decor.svg": "e19bcd92ecb9bb6bf6e724a13ad0bcd71a59b0b3",
     "labels.json": "9c032229a9fd8e24d2ec8bbcbf9c2c8497529f3c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "73642d894f3aca50b0ac40738da125ecea1268ed",
+    "edges.geojson": "8ab868b1d3d974ce67ff2615c818eba5d9553d3f",
+    "features.geojson": "8f8541c549351b5f2858598b845f99d99d1b9111",
+    "frame.json": "810908ff42b0c2fd75d717fb1eeeda2a3f816365",
+    "trim.json": "9a90bb8e6c0bd66ae35d007cc0491e99c947ce1a",
+    "walkable.geojson": "5bc4342eaa56e5ccc6af77b133b9d183feebb17e"
+   },
+   "outputs": {
+    "decor.svg": "e19bcd92ecb9bb6bf6e724a13ad0bcd71a59b0b3",
+    "labels.json": "9f0ab16670fe36e9d0434ae61f9f3f726abd4796"
    }
   }
  ]
