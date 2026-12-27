@@ -1,0 +1,235 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "street",
+   "why": "the caves, the open gully in the middle with its rope bridge, and the upper decks of the seven wooden storehouses",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "main",
+     "level": 1
+    }
+   ],
+   "exclude": [
+    {
+     "box": [
+      178.7,
+      217.7,
+      186.6,
+      222.6
+     ],
+     "h": [
+      15,
+      18.5
+     ]
+    },
+    {
+     "box": [
+      178.7,
+      225.5,
+      186.6,
+      230.5
+     ],
+     "h": [
+      15,
+      18.5
+     ]
+    },
+    {
+     "box": [
+      178.7,
+      233.4,
+      186.6,
+      238.6
+     ],
+     "h": [
+      15,
+      18.5
+     ]
+    },
+    {
+     "box": [
+      258.7,
+      273.3,
+      266.7,
+      278.5
+     ],
+     "h": [
+      15,
+      18.5
+     ]
+    },
+    {
+     "box": [
+      258.7,
+      281.3,
+      266.7,
+      286.7
+     ],
+     "h": [
+      15,
+      18.5
+     ]
+    },
+    {
+     "box": [
+      293.3,
+      273.3,
+      301.3,
+      278.5
+     ],
+     "h": [
+      15,
+      18.5
+     ]
+    },
+    {
+     "box": [
+      293.3,
+      281.3,
+      301.3,
+      286.7
+     ],
+     "h": [
+      15,
+      18.5
+     ]
+    },
+    {
+     "box": [
+      218.4,
+      244.6,
+      227.3,
+      267.3
+     ],
+     "h": [
+      -1,
+      12
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "notfloor",
+     "names": [
+      "pai_k_mon00",
+      "pai_k_rope"
+     ],
+     "why": "the lintels and ropes of the wooden gates across the tunnels: nobody stands there"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "pai_b_iwa09",
+      "pai_a_iwa08"
+     ],
+     "why": "tops of free-standing rocks, up to 36 yalms high: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      205,
+      222,
+      242,
+      290
+     ],
+     "h": [
+      25,
+      80
+     ],
+     "why": "the tops and ledges of the cliffs round the gully, 10 to 60 yalms over its floor: hilltops nobody reaches"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock roof over the caves, the cliffs and tall rocks round the gully, all over head height"
+    }
+   ]
+  },
+  {
+   "name": "under",
+   "why": "the lowest floor everywhere: the ground storey of the seven storehouses, and the stream bed under the rope bridge and its two rock abutments; the rest is the same floor as in street",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock roof over the caves, as in street, so that the ways round about read the same"
+    },
+    {
+     "op": "cut",
+     "h": 18.4,
+     "box": [
+      178.7,
+      217.7,
+      186.6,
+      238.6
+     ],
+     "why": "the upper decks, at 19.2, of the storehouses in this part; their ground storey is at 16.3"
+    },
+    {
+     "op": "cut",
+     "h": 18.4,
+     "box": [
+      258.7,
+      273.3,
+      266.7,
+      286.7
+     ],
+     "why": "the upper decks, at 19.2, of the storehouses in this part; their ground storey is at 16.3"
+    },
+    {
+     "op": "cut",
+     "h": 18.4,
+     "box": [
+      293.3,
+      273.3,
+      301.3,
+      286.7
+     ],
+     "why": "the upper decks, at 19.2, of the storehouses in this part; their ground storey is at 16.3"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:866",
+      "0:867",
+      "0:869",
+      "0:870",
+      "0:871",
+      "0:872",
+      "0:873",
+      "0:874",
+      "0:875",
+      "0:876",
+      "0:1050"
+     ],
+     "why": "the rope bridge and the two rocks it hangs from: the ground of the gully runs on under their overhang"
+    }
+   ],
+   "exclude": [
+    {
+     "box": [
+      218.4,
+      244.6,
+      229.6,
+      267.3
+     ],
+     "h": [
+      12,
+      21
+     ]
+    }
+   ]
+  }
+ ]
+}
