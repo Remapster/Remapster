@@ -1,0 +1,283 @@
+{
+ "format": "remapster-findings/2",
+ "map": "29/2",
+ "next_id": 8,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T11:43Z",
+   "reviewed": {
+    "decor.svg": "32a93a9de355a28e566fd967202772e78fe9af9f",
+    "drawing.svg": "d8c1508bf57bfbd5e4eb0911d55a274f0bad01cf",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "3bd7e011d423919991929a36580bd83192ededa4"
+   },
+   "coverage": {
+    "D-6": "island-7: closed rim on the turf edge; the notches north and west are cracks in the height map and on the game map",
+    "E-6": "north-west rim of island-2 follows the turf; the floating rocks are rightly left out, the game map has none",
+    "E-7": "island-2: rim and the southern notches agree with the height map and the game map, floor is whole",
+    "F-6": "corners of island-2 and island-1 follow the turf edge; the loose rocks between them are scenery",
+    "G-6": "north rim of island-1 is smooth and on the turf edge, its bends agree with the game map",
+    "F-7": "east rim of island-2 and west tip of island-1 are closed and in place",
+    "G-7": "island-1: one whole floor, the stepped south-west rim as in the height map",
+    "H-6": "north-west tip of island-10 meets the turf corner; the L-shaped rock to the north is scenery, absent from the game map",
+    "I-6": "north rim of island-10 with its notch over the crack, as on the game map",
+    "H-7": "west side of island-10 with its notch; the pale top of the central land's coast begins in the south, joined",
+    "I-7": "island-10's inner bend and island-16 both closed and on the turf edge",
+    "J-6": "island-5: rim along the turf, the rocky slope outside left out as elsewhere; the lowest island stays lighter than water",
+    "K-6": "west part of island-11 follows the ledge and the inner bend; loose rocks are scenery",
+    "J-7": "island-8: four notches over the four cracks, as on the game map; the coast's tip in the south-east is pale and joined",
+    "K-7": "island-15 closed and in place, south end of island-11 clean",
+    "L-6": "east rim of island-11 with its notch over the crack",
+    "L-7": "south tip of island-11 and west side of island-3 closed, notches as on the game map",
+    "M-7": "island-3: rim on the turf edge, floor whole, stepped north-east side as in the height map",
+    "D-8": "island-4: closed, simple rim on the turf edge; rocks beside it are scenery",
+    "C-9": "island-9: heart-like shape as in the height map and on the game map, lighter as it lies higher",
+    "E-8": "island-12: closed, waist between the two cracks as on the game map; the way through stays about 20 px wide",
+    "F-8": "island-14: closed round rim on the upper turf; the rocks north-west are scenery",
+    "G-8": "west coast of the central land follows the height map, pale as nobody reaches it; no floor there in the data, so none is right",
+    "H-8": "coast and hill line agree with the height map; the game map's gap through the hill at a3 to b3 is not in the data, where the hill runs on",
+    "G-9": "coast in place and unbroken, straight west side as in the height map",
+    "H-9": "both hill sides run on without a break; west end of the double line round the inner pit is closed",
+    "I-8": "north coast bay follows the height map, the loose rocks in it are left out as on the game map; top of the inner double line closed",
+    "J-8": "coast, hill line and north end of the inner plateau in place and unbroken; the game map's second hill line is left out, which the data bears out",
+    "I-9": "double line round the plateau in its moat: right place, both closed, as the game map has two lines too",
+    "J-9": "L-shaped plateau closed and on its rock edge; the small ring sits on the mound of the height map",
+    "K-8": "the plateau in its bay and the coast round it are apart all the way, as in the height map; nothing touches or crosses",
+    "L-8": "stepped north-east coast in place, unbroken",
+    "K-9": "two round hills and the long hill line lie on the slopes of the height map, all closed or running on",
+    "L-9": "east bay follows the height map; the rocks in it are left out as on the game map",
+    "M-8": "south tip of island-3 closed and on the turf edge",
+    "M-9": "island-6: closed, notches over the two cracks as on the game map, light as it lies high",
+    "C-10": "west half of island-13: rim closed, south edge along the paved platform; the paving is drawn as natural ground",
+    "D-10": "east half of island-13 closed and on the turf edge",
+    "G-10": "coast runs on by the game map past the cut, in long straight legs; the hill line the game map has at d2 to d3 is missing",
+    "H-10": "wall-22 stops at 972,1244 where the game map runs on; the open hill line wall-27 is there, coarser than on the game map",
+    "G-11": "the coast's end tapers out as on the game map, but in straight legs",
+    "H-11": "south end of wall-27 tapers in the open as the game map's line does",
+    "I-10": "south foot of the low ground closed in one line, east end of wall-27 tapers; the rest is empty, as nothing walkable or on the game map is there",
+    "J-10": "both ends of wall-18 stop at the cut of the data at y 1244 and taper; the game map has no line here to go on with",
+    "K-10": "hill lines and the closed plateau in place; both ends of hill-arc are cut off square",
+    "L-10": "coast and hill line run apart and unbroken, as in the height map; the rocks in the bay are left out",
+    "K-11": "south end of the T-shaped plateau closed, on the rock edge of the texture",
+    "L-11": "coast and hill line stop at the cut of the data; both ends have a small hook",
+    "M-10": "east coast in place with its notch, nothing else to draw",
+    "M-11": "south-east corner of the coast closed; the walkable-looking corner further south has no floor in this data and is not on the game map"
+   },
+   "summary": "The 16 walkable islands are all there, closed, and on their true rims, and the floor, tones and positions agree with the data and the game map. The faults are in the scenery nobody reaches: one hill line of the game map breaks off in the south, and a few lines look built or are cut off square."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "I-9/b2",
+   "box": [
+    1068,
+    1068,
+    1174,
+    1170
+   ],
+   "ids": [
+    "wall-19",
+    "wall-20"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "the lines round the inner plateau look built",
+   "text": "wall-19 and wall-20 go round a plateau of rock and grass on the central land, but run in long straight legs with sharp corners at an even distance, so that the pair reads as the double wall of a ruin. The texture shows only natural rock there, and the game map draws both lines as wavy as the coast. Right is a few soft bends in each long leg (for example the east leg of wall-19 at x 1171, the north leg at y 1102 and the south leg at y 1138), taken from the rock edge in the height map, with the corners rounder, like wall-17 beside them. Position and closed shape are right and stay. Also in: H-9, I-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "H-10/a1",
+   "box": [
+    944,
+    1236,
+    990,
+    1340
+   ],
+   "ids": [
+    "wall-22"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "a hill line of the game map breaks off at the data's cut",
+   "text": "wall-22 ends at 972,1244, but the game map carries this hill line on for about 100 px: from there a small bulge east to about 980,1256, back west along y 1270 to 956,1272, down by 948,1290 and 960,1302, and out at about 962,1335. south-lines says the open ends stop where the game map lets its lines run out; for this one that is not so. The coast beside it (wall-17) and the hill to the east (wall-27) are drawn past the same cut by the game map, so the gap looks like a slip. Right is wall-22 going on along the game map's line to about 962,1335 and tapering there, with data-unreached as now. It must stay clear of wall-17. Also in: G-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "G-10/c3",
+   "box": [
+    836,
+    1258,
+    948,
+    1392
+   ],
+   "ids": [
+    "wall-17",
+    "wall-27"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "the lines drawn by the game map alone are too straight",
+   "text": "South of y 1258 wall-17 runs in straight legs of 20 to 35 px with hard corners (at 882,1309, 920,1342 and 912,1362), and so does wall-27 (corners at 1012,1272 and 1060,1262). North of the cut the same coast is wavy, so the change of hand shows. The game map draws both parts with small bays: for the coast at about 912,1280, 916,1296 and 895,1332. Right is those bays and a few more points per leg; the course as a whole and the tapered ends stay. Also in: G-11, H-10, H-11, I-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "cartographer",
+   "cell": "L-11/b2",
+   "box": [
+    1474,
+    1386,
+    1522,
+    1404
+   ],
+   "ids": [
+    "wall-17",
+    "wall-22"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "small hooks at two line ends in the south-east",
+   "text": "The end of wall-17 turns back sharply at 1514,1396 and runs 8 px to 1519,1402, and wall-22 ends in a tiny hook at 1476,1397. Both read as slips of the pen where the data is cut off. Right is wall-17 ending in a taper at about 1514,1396 and wall-22 at 1478,1399, without the last point.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "cartographer",
+   "cell": "C-10/d4",
+   "box": [
+    424,
+    1318,
+    446,
+    1330
+   ],
+   "ids": [
+    "floor-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "the paved platform is drawn as natural ground",
+   "text": "The texture shows a paved stone platform on the south edge of island-13, at about 425 to 445,1319 to 1328, where the geomagnetic fount stands. F-01 and W-03 ask for laid floor where the ground is built, and give no smallest size. stone-platform explains the choice by its size, but it is some 250 square yalms and the one built spot on the map. Right is a small straight-edged piece of rm-f-floor_built over that spot, with floor-2 round it. Its west and north edges rise about 1 yalm in the height map (42.8 to between 43.5 and 44.2) and its east end runs out level, so people can walk on; whether that edge needs a ledge is for the cartographer to measure (W-05).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "role": "decorator",
+   "cell": "K-10/a4",
+   "box": [
+    1346,
+    1290,
+    1397,
+    1337
+   ],
+   "ids": [
+    "hill-arc"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "both ends of hill-arc are cut off square",
+   "text": "hill-arc ends in the open at 1350,1316 and 1393,1333 with square cuts, while every other open line on the map tapers to a point, as W-10 asks. As rm-s-building it is not tapered by compose. Right is the same arc in a class that compose draws as a natural wall (S-04 names rm-s-decoration for the outline of land away from the floor), so that both ends taper; if that does not taper it either, hand the line to the cartographer as a wall line. Place and shape are fine.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "role": "data",
+   "cell": "M-9/d1",
+   "box": [
+    640,
+    1080,
+    1780,
+    1120
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "two zone markers but no exit in the data",
+   "text": "The data has zone markers at 655,1097 (zone 31) and 1764,1105 (zone 25), but exits.json is empty and the brief lists no exit, so the map names no way out and a player cannot see where to leave. Both markers stand in the open air: the first some 50 px south of island-12, the second some 80 px east of island-6. Please check whether these are exits of this map, and from which island each is reached; if so, they belong in exits.json. If the exits belong to the zone's other map, this can be withdrawn. Also near: E-9, N-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
