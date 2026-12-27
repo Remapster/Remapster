@@ -1,0 +1,80 @@
+{
+ "format": "remapster-findings/2",
+ "map": "63/6",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T15:20Z",
+   "reviewed": {
+    "decor.svg": "dbb1a91dab922d6987daa387a9d4fbd2244c717c",
+    "drawing.svg": "84914ec631bc23465507ebf1683f85da4bf125a2",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "cfa1f1b2a0a52cbc05e635e867366740ad7f052f"
+   },
+   "coverage": {
+    "F-5": "way north past door _1rh runs on and fades, open; clean",
+    "E-6": "chamber, both lava pools and the causeway match picture and game map; hollows rightly left out",
+    "F-6": "tunnel to the north passage open at full width, walls follow the data; clean",
+    "E-7": "second chamber, same pools and causeway as the first, walls on the rock; clean",
+    "F-7": "tunnel down to the west chasm follows the data and the game map; plain slope, clean",
+    "G-6": "north end of the west chasm follows the rock rim, closed and filled; no floor there",
+    "G-7": "bridge open and as in the data, ledges end where the rock closes; door _1rp is flagged only because its box is wider than the tunnel, the way is open",
+    "H-7": "junctions and loop follow the data; steps in the floor are gentle ramps; clean",
+    "H-6": "small chamber and tunnel right; the lava hole at 1062,738 is left as floor: the data has floor at 8.9 over it, level with the rest, and the game map omits it",
+    "I-6": "way east past door _1ri runs on open and fades like the north one; clean",
+    "I-7": "junction, mouth to the east chasm and the bridge open; the short ledges end at the rock as in the data",
+    "J-7": "only the east rim of the chasm at the border; bare paper as on the game map",
+    "I-8": "ledge from the bridge to the tunnel mouth is open all along; west ledge tapers out as in the data",
+    "J-8": "tunnel from the chasm down to the east chamber at true width; clean",
+    "F-8": "no floor here in data or game map; bare paper is right",
+    "G-8": "south part of the west chasm on the rock rim; ledges end where they do in the data",
+    "F-9": "north pool of the south-west chamber matches the other three chambers",
+    "G-9": "rock bridge and both ledges open, tunnel mouth clear; lava ring at 853,1203 left as floor, see report",
+    "H-8": "hall with its rock pillar and the small chamber right; lava hole at 985,1054 left as floor, the data has floor at 8.9 over it",
+    "H-9": "south ledge joins bridge and tunnel mouth openly; both ledges taper out like the data",
+    "F-10": "pool, causeway side and the end chamber follow data and game map",
+    "I-9": "both chasm ends closed on the rock rim, the bend to the end chamber is right",
+    "J-9": "both pools and the causeway right; the lava ring at 1293,1172 and the two holes by the tunnel mouth left as floor, see report",
+    "I-10": "end chamber is a dead end in 3D too, closed rightly",
+    "J-10": "round south end follows the data; clean",
+    "G-10": "the lava pit wall-33 covers a rock floor that people reach from its south-west side; walls of the chamber are right"
+   },
+   "summary": "The map follows the data and the game map closely: every way, both passages and the three bridges are open, and chasms and pools read well. One fault: the lava pit in the south-west chamber is drawn over a piece of rock floor inside its ring. Nothing else needs a change."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "G-10/b1",
+   "box": [
+    850,
+    1220,
+    892,
+    1260
+   ],
+   "ids": [
+    "wall-33",
+    "floor-1"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The pit wall-33 covers the rock floor inside its ring of lava",
+   "text": "In the texture and height maps this lava is a ring open to the south-west, not a full pool. Inside it lies a rock floor of two joined lobes, about x 855 to 870, y 1232 to 1250 and x 868 to 883, y 1242 to 1254, at 8 to 9 yalms, the height of the chamber floor beside it (9.1 to 9.8); the lava lies at 6. It joins the chamber floor without a step at the gap round 860,1250 (8.7, 9.1, 9.8 yalms going south at x 860). The pit fill covers about 120 square yalms of that rock, two fifths of the pit, so the map says nobody can walk there; the small bay at 868,1242 shows little of it. Right: keep the pit, but lead its one closed line round the lava only, as a C: outer rim about as now on the north and east, and the inner side round both lobes, open at 860,1250, with the rock as floor in floor-1. The west arm of the lava is only 3 to 6 px wide; it may be simplified or end sooner, as long as the rock stays floor and its way in stays open.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
