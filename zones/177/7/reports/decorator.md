@@ -1,4 +1,4 @@
-# Decorator, map 177/7, round r0
+# Decorator, map 177/7, rounds r0 and r1
 
 There were no remarks and no findings.
 
@@ -19,3 +19,13 @@ There were no remarks and no findings.
 - In the bends the lines are closer than 4 px at the inner wall and wider than 6 px at the outer one. A fan cannot avoid that in so tight a bend.
 
 Checked: `decor-check` finds nothing, and I looked at the preview of the whole map beside the game map.
+
+## Round r1
+
+No findings or remarks for me. The drawing changed in two places: the eight cells are crosses now, and the way to map 177/1 begins at y 812 and fades out.
+
+- Nothing of mine lies in the cells.
+- The last four treads touch the changed way. They still run from wall to wall, so `decor.svg` and `labels.json` are unchanged.
+- The last tread, at y 829, lies at the start of the fade and does not fade with it. It is faint and reads well in the preview, so I left it.
+
+`decor-check` again finds nothing, and I looked at the new preview beside the game map.

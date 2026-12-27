@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,6 +20,19 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "b7f7d4979ee574eef9fda5c032c73b15f6df92d5",
+    "edges.geojson": "9304ff751f9926c490a32c1dc14f841cbb3ea506",
+    "features.geojson": "5c6a6288313c9a93a65221a1aa0a31accec629bd",
+    "frame.json": "6896ab212aa5bc7ff90011b8e2bb229e7463c580",
+    "trim.json": "a05985f539dd9d9240a018fc1ccc5750a1bb909e",
+    "walkable.geojson": "c56fc18fdf61727fcd8fe8787f2ae38a22deb01b"
+   }
   }
  ],
  "handoff": [
@@ -68,6 +81,24 @@
      846,
      1222,
      1202
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "treads-in-the-fade",
+   "text": "The treads run on over the start of floor-2 (stair-37 to stair-40, y 812 to 829), as it is the same flight. The way fades from about y 826, so only the last tread, stair-40 at y 829, lies in the fade, and it does not fade with it. It is faint and its ends still meet the walls there, so it stays.",
+   "applies_to": {
+    "box": [
+     1130,
+     808,
+     1174,
+     840
     ]
    },
    "for": [
