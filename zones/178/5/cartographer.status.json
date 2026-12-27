@@ -1,0 +1,153 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "6c99352386cf9333d52ae26a000258905f063594",
+    "features.geojson": "6b62054175b2438170224c5ff544937ce7a52327",
+    "frame.json": "f67825a3fafab21b87bede509a4f1b3017c6fd5d",
+    "trim.json": "700f24272deca8211859d9f023d06a9c237ede99",
+    "walkable.geojson": "8d6af3e68e684bac695c2d9b6187a4270f39d8dc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "basins",
+   "text": "The eight closed dumbbell outlines at the corners of the halls (wall-2, wall-4, wall-t8a9b9, wall-tffa1f, wall-t3a5c7, wall-te9f47, wall-t85c12, wall-t38719) are the basins of the surveyor's corner-pools, about 3 yalms under the hall. The game map fills them grey-green. They have no floor and no hole or pit mark: the decorator fills them as water, right up to the line. Their edge is already drawn as a wall, because the floor drops there by more than people can walk up.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "basin-shape",
+   "text": "Each basin has the game map's shape, set on the measured water: a wide outer end, a neck between the rocks, a round end in the hall. The spur behind the honeycomb grille at the outer end is left out on purpose, as on the game map; nobody walks there.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "warp-platform-west",
+   "text": "ledge-1 is the edge of the round warp platform, 2 yalms high. It is open to the west on purpose: a ramp leads up there. The two free ends are the ramp's sides. The game map also draws a line across the ramp's foot and one across its top; people walk over both, so neither is a wall. The device's small arms are left out.",
+   "applies_to": {
+    "box": [
+     930,
+     808,
+     984,
+     858
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "warp-platform-east",
+   "text": "ledge-2 is the same platform in the east chamber, mirrored, with its ramp to the east.",
+   "applies_to": {
+    "box": [
+     1064,
+     808,
+     1118,
+     858
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-hall-closed",
+   "meant": true,
+   "text": "The west hall has no exit and no floor to the east hall: the data has none. It is no unreached part, its walls keep their full strength.",
+   "applies_to": {
+    "box": [
+     672,
+     766,
+     1022,
+     1410
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-hall-closed",
+   "meant": true,
+   "text": "The same holds for the east hall. It is the exact mirror of the west hall about x = 1024.",
+   "applies_to": {
+    "box": [
+     1026,
+     766,
+     1376,
+     1410
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "smooth-walls",
+   "text": "The rock knobs along the walls, up to 2.5 yalms deep but narrow, the shallow bays of the corridors, the pillars and the feet of the gate arches are left out on purpose, as on the game map. So the drawn walls lie a few px off the traced lines there.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "6c99352386cf9333d52ae26a000258905f063594",
+    "features.geojson": "6b62054175b2438170224c5ff544937ce7a52327",
+    "frame.json": "f67825a3fafab21b87bede509a4f1b3017c6fd5d",
+    "trim.json": "700f24272deca8211859d9f023d06a9c237ede99",
+    "walkable.geojson": "8d6af3e68e684bac695c2d9b6187a4270f39d8dc"
+   },
+   "outputs": {
+    "drawing.svg": "ac4a274ca39b8fa4e3fe14b9ab4fb0644714b7a8"
+   }
+  }
+ ]
+}
