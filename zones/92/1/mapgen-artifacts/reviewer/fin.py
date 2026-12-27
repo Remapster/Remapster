@@ -1,21 +1,25 @@
 import json
-p='out/review-delta.json';d=json.load(open(p))
-d['summary']="The rim, the sunken ways, the six gates, the exit and the covered ways stand where the data and the game map have them. But every way between the levels is shut: the bank walls run across both ends of all eight footbridges and across four ramps, so six pieces of high ground look unreachable. Two small blemishes besides."
-d['new'].append({"role":"decorator","cell":"F-9/d4","box":[706,744,1286,1363],"ids":["rock.basin-west","rock.basin-east","rock.pit","rock.north-court"],"severity":"low","category":"design","title":"Four rock stencils in a dungeon",
-"text":"L-09 leaves stencils of the open land out of a dungeon, and a beastmen fort counts as one (T-01). The four rocks stand for pillars of about 6 to 10 px that the game map does not draw, and each stencil is two to three times as wide as its pillar, while three like pillars in the narrow ways have none. Right: these four go, and the basin floor stays plain. Also in: G-9, F-11, J-6."})
-json.dump(d,open(p,'w'),indent=1,ensure_ascii=False)
+p='out/review-delta.json'; d=json.load(open(p))
+d['summary']="The sunken ways are green now, inside the banks and with the bridges, ramps, islands and high ground left free, so high and low ground read apart at once. All ways are still open. Three low blemishes are left, all at the west exit."
+d['remarks']={"decorator:green-mud":"followed"}
+d['new']=[{"role":"compose","cell":"E-7/a1","box":[590,858,600,874],"ids":["mud.north-west-ways"],"severity":"low","category":"design",
+"title":"The green mud ends in a straight upright edge at the west exit",
+"text":"mud.north-west-ways stops at x 592 with a hard upright edge, at full strength, while the floor and the banks beside it fade out over the next 8 px or so. The decorator's handoff green-mud-drawn says it ends there because compose does not fade it. E-02 asks for all of the way past an exit to fade at the open end, and the game map draws the green on to about x 576. Right: compose fades the mud together with the floor past the exit; the decorator can then draw it on to x 576. Also in: E-7/a2."}]
+d['changes']=[
+{"id":"F005","status":"open","why":"Still there at zoom 16: a strip 1 px wide and about 5 px long above the wall at x 608, y 766 to 771, and a thinner point below the wall at y 957 to 962; lint names the north one. The cartographer did not run since it was raised."},
+{"id":"F006","status":"open","why":"Still there, fainter: the edge at about x 608 to 610 shows through the green and on the ground beside both banks. It is seen only close up."}]
+json.dump(d,open(p,'w'),indent=1)
 open('out/report.md','w').write("""# Review r0 of map 92/1, Beadeaux [S]
 
-Two high findings and two low ones. The map goes back to the cartographer.
+The remark green-mud is followed: the sunken ways are green, inside the banks, and the bridges, ramps, islands and high ground are free of it. All 44 cells were looked at. Reach finds every way open.
 
-- All eight footbridges are closed at both ends by the bank walls.
-- Four ramps between the sunken ways and the high ground are closed. No role mentioned them; the texture, the height map and the game map show them. I searched every bank wall in the height map for slopes of this kind and found these four.
-- Low: the end of the north-east covered way runs into the wall beside it, and four rock stencils stand in a dungeon.
+Three low findings are left, all at the west exit: the sliver of floor (F005, cartographer), the faint seam (F006, compose), and a new one: the green ends in a hard upright edge where the floor beside it fades (compose).
 
 ## Unsure
 
-- The handoffs mark six islands as meant, and so `reach` reports OK. I judge that wrong: they are reached by the footbridges and ramps. After the repair `reach` should list none of them.
-- The rock stencils: L-09 makes an exception only for trees that grow in the dungeon itself. An editor may want the same for real rocks.
-- The game map tints the sunken ways green. I agree with the decorator that there is no water, so this is no finding. The levels differ only a little in tone; an editor may want more.
-- The search looked at the height map only. A ramp hidden under a tree could be missed.
+- The hard edge of the green depends on whether compose can fade a shape on decorations. If it is not to, an editor may accept the edge.
+- A bare strip of about 1 to 2 px stays between the green and the banks. The remark asks for the fill just inside the banks, so I raised nothing.
+- I did not open map 147/1 beside this one: it is not in the sandbox. I judged the green by the remark's words and the game map.
+- lint still lists the two dashed ends of the north-east covered way as loose. They are meant: the way fades out there.
+- The drops check lists many spots with no line. I took the tallest for the rocks, trees and huts that the cartographer's handoff leaves out, and did not check each one.
 """)
