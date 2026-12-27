@@ -1,16 +1,15 @@
-# Review r0 of 72/3
+# Review of 72/3 after the zone review
 
-No findings. All 10 cells were looked at.
+F001 to F005 are fixed. No new findings. All 8 cells asked for were looked at.
 
 ## Unsure
 
-- **How people get to the terrace.** It lies 4.5 yalms under the hall, and neither the data's shapes nor the 3D views show stairs or a ramp. If players can jump down from the parapet and not get back, E-09 asks for a red arrow across the ledge. Nothing in the data settles this, so no finding was raised. An editor who knows Bhaflau Remnants can say.
-- **North stairs.** The game map stops at the door at (1024, 960). The stairs behind it are walkable floor in the data, so they are rightly drawn (F-02, M-01). Whether players ever pass that door was not checked.
-- **Basins and column bases.** The game map has none of them. They are real in the texture and in 3D, and help people find their way, so they were accepted. The basins' bases can be stepped on, though the paper colour reads as closed floor.
+- **The red arrow is tight in its place.** In its own size it is long for a court about 55 px deep: the tip ends about 4 px from the outer wall, and it crosses the ledge at the balcony's corner. Its soft light border makes about 20 px of the ledge there clearly paler, and touches the west column and the balcony's platform. It still reads as hall to court, so it was accepted. If editors want the ledge at full strength, the border is compose's, or the stencil would have to be smaller here.
+- **One way or not.** That the drop can be jumped down and not climbed comes from the data and the zone review; it was not tried in the game.
+- **North stairs.** Whether players ever pass the door at (1024, 960) is not known. The floor behind it is walkable in the data.
 
 ## What the tools print, and why it is no finding
 
-- Doors `_20b` and `_20q`: both openings are there, 10 px between the line ends; the wall ends lie just outside the tool's search. `_20w` is a lid in the floor at the same place as `_20q`.
-- Doors `_20r` and `_20s` (C-5) lie in the floor, far from anything this map draws.
-- Drops with no line: poles round the basins, column feet and door frames. None is an edge of walked floor.
+- Doors `_20b`, `_20q`, `_20w`: the openings are there; the wall ends lie just outside the tool's search. `_20r` and `_20s` lie in the floor at C-5, far from this map's drawing.
+- Drops with no line: poles round the platforms, column feet and door frames, as before.
 - Reach: the two islands are explained by the handoffs no-exits and terrace-drop.
