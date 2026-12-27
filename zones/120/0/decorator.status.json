@@ -1,0 +1,156 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "c391d3db9aaf2a54bd86b179e29c9e1945cb7162",
+    "edges.geojson": "23618afa9d3c4764a3d721e431854c655920fa5b",
+    "features.geojson": "4c56b357172f2e3a2a4765d9fdd0b4d5d7514351",
+    "frame.json": "6b8de913cd251ee42bc75a449fa2b36c93816b1a",
+    "trim.json": "b5eaba7caaffbd7616e14cae946605a7a0905b83",
+    "walkable.geojson": "147a444acac92d0e1cce3d4e7bea22db8b05ff41"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "port-jeuno-name",
+   "text": "The game map prints The Grand Duchy of Jeuno at the west exit. The label is the zone's name, Port Jeuno, as E-04 and exits.json have it.",
+   "applies_to": {
+    "box": [
+     128,
+     590,
+     528,
+     780
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "garlaige-exits",
+   "text": "The game map does not name the two Garlaige Citadel exits. They are 295 px apart, so each has its own label. The land south of them is narrow: the arrows are short and the names stand beside them.",
+   "applies_to": {
+    "box": [
+     940,
+     1340,
+     1450,
+     1480
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-exit-names-on-water",
+   "text": "Port Jeuno, Rolanberry Fields and the two bridge names stand on open sea, as on the game map: there is no land where these ways end.",
+   "applies_to": {
+    "box": [
+     128,
+     590,
+     600,
+     1090
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "craters-open",
+   "text": "The six craters are rings without a fill, as on the game map. People walk through them, so a paper fill would wrongly say no floor.",
+   "applies_to": {
+    "box": [
+     1240,
+     700,
+     1410,
+     870
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "crystal-ridges-drawn",
+   "text": "Both white crystal ridges are drawn, with paper inside, in the shape the texture shows. The game map marks the south one with a broken line and the north one with a ragged dark line.",
+   "applies_to": {
+    "box": [
+     850,
+     830,
+     1165,
+     1295
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "fort-stairs",
+   "text": "The stairs in the ruined forts are left out: each flight is about 4 by 7 px, one or two faint specks, and the upper walk it leads to is not drawn.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "terrace-arrows",
+   "text": "The terrace ledges have no one-way arrows. People can walk round each through the gaps beside it, and an arrow is longer than most of the ledges.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "c391d3db9aaf2a54bd86b179e29c9e1945cb7162",
+    "edges.geojson": "23618afa9d3c4764a3d721e431854c655920fa5b",
+    "features.geojson": "4c56b357172f2e3a2a4765d9fdd0b4d5d7514351",
+    "frame.json": "6b8de913cd251ee42bc75a449fa2b36c93816b1a",
+    "trim.json": "b5eaba7caaffbd7616e14cae946605a7a0905b83",
+    "walkable.geojson": "147a444acac92d0e1cce3d4e7bea22db8b05ff41"
+   },
+   "outputs": {
+    "decor.svg": "07b225179bd0deedb0b1a68cd811e63d61c3c7f4",
+    "labels.json": "a58fd01077fc35c1cda2aa714c649ff436bc2c8e"
+   }
+  }
+ ]
+}
