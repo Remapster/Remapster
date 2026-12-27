@@ -29,6 +29,32 @@
     "J-10": "exit open and fading, arrow starts at the road's end and points south, name below it as on the game map"
    },
    "summary": "The map shows every way of the data and the game map: the cave with its loop, the laid corridor with its two side chambers, both passages and the exit to Batallia Downs. All ways are open, the walls join, and the exit's name and arrow stand as on the game map. Only two low blemishes that compose makes are left."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T09:19Z",
+   "reviewed": {
+    "decor.svg": "1bf45c57f81643b8aabc3c8da61eabd05e2ec071",
+    "drawing.svg": "667f9e48adda9ee3d78ad8eb135d9d40dcd20a66",
+    "labels.json": "475ba3498eafcfbdffb9473b7de59f0d05ab28bb",
+    "map.svg": "a42f44d10c5fd9029c38e0871c8da9eda4a9d9b4"
+   },
+   "coverage": {
+    "I-6": "laid corridor bends east, walls joined, unchanged, clean",
+    "J-6": "passage to 195/15 open and fading, unchanged, clean",
+    "I-7": "the eight stones are gone, both chambers are plain floor with open doorways; the extra tread at y 896 is still there (F001)",
+    "G-7": "unchanged; the faint strip at x 896 is still there (F002), the rest is clean",
+    "H-7": "unchanged; the extra tread at x 1027 is still there (F001), the rest is clean",
+    "H-8": "unchanged; junction and loop open, the small drops are rubble and the foot of the rock wall",
+    "I-8": "only the south chamber's wall at the top edge, whole and joined, clean",
+    "H-9": "unchanged; loop round the rock open, walls joined, clean",
+    "I-9": "unchanged; cave way south and the start of the exit branch, clean",
+    "I-10": "the pedestal is gone, the floor runs on plain and the wall closes the dead end as on the game map",
+    "J-9": "unchanged; the lighter tone from about x 1235 is the ramp's next shade, as meant",
+    "J-10": "unchanged; exit open and fading, arrow starts at the road's end and points south"
+   },
+   "summary": "The stones in the side chambers and the pedestal in the south are gone, as on the other maps of the zone; nothing else changed. All ways are open, the walls join, and the exit's name and arrow stand as on the game map. Two low blemishes that compose makes are left."
   }
  ],
  "findings": [
@@ -60,6 +86,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Both added treads are still in map.svg: stair-west-5.half0 at x 1027 and stair-north-low-5.half1 at y 896. compose has to stop adding them; the decorator has nothing to change."
     }
    ]
   },
@@ -91,6 +124,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The faint strip at x 896 still crosses the west passage. It comes from compose's height tone; the drawing has not changed."
     }
    ]
   },
@@ -128,6 +168,13 @@
       "coffin-south-4",
       "pedestal"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All nine named shapes are gone from decor.svg and from the map. Both chambers and the dead end are plain floor, no mark is left behind, and nothing else changed."
     }
    ],
    "role": "decorator",
@@ -153,7 +200,7 @@
    "category": "design",
    "title": "Coffins and a pedestal are drawn here and on no other map of the zone",
    "text": "The two side rooms have eight brown coffins and the tunnel's end at (1190, 1303) has a pedestal. The same coffins stand in the crypts of 195/16, for example round (416, 544), (480, 608) and (1696, 1248), and in the chamber of 195/15 at (1312, 1120); the same pedestals stand in tunnel ends of 195/16 at (1376, 1513), (658, 805), (1240, 800), (1440, 855) and (919, 1254). None of those is drawn, and the game map shows none on 195/17 either. One kind of thing has one drawing in a zone (Z-01). Right: leave out the nine shapes named in ids, as the other maps do. Also in: I-10.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
