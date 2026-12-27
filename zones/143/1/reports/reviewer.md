@@ -1,15 +1,10 @@
-# Review r0 of map 143/1, Palborough Mines
+# Review r1 of map 143/1, Palborough Mines
 
-One finding, high, for the cartographer: tunnels that heaps of rock block are drawn open. Everything else is clean.
+F001 is fixed, and there is no new finding.
 
 ## What I am unsure of
 
-- **Whether the heaps can be passed.** The game map closes four of the five narrow places: (928,971), (968,992), (992,907) and (1147,992). 3D shows boulders from wall to wall. Against that, the walkable floor of level 0 runs through all five. On the height map, sampled every 1 px, the easiest line over a heap has steps of 0.95 yalm at the first two places, just under the climb of 1.0, and 1.2 to 1.4 at the other three. It is steep and zigzags along the rock. Nobody has tried it in the game; a short visit would settle it.
-- **The fifth heap, (972,1056).** It looks the same in 3D, but the game map leaves a small gap there. I left that one to the cartographer's judgement. It lies on the direct way from the exit to the lift hall, so it matters most to a player.
-- **That all parts stay reachable with the heaps closed.** I followed this on the drawing; I did not run reach on a changed drawing.
+- **The heap at (972,1056), left open.** In the data it blocks the tunnel as much as the four that are now closed. It is open only because the game map leaves a gap there. It lies on the direct way from the exit to the lift hall, so a player would notice if it is wrong. If it is closed, the way round over G-8 and H-7 remains.
+- **The four closed heaps.** The game map and the 3D view agree that they are blocked, but nobody has tried them in the game. The walkable floor of level 0 does run through them, most likely as the ground under the rock.
 
-## Looked at and left alone
-
-- The step of 1.4 yalm in the great hall, about 10 px long, has no line. People walk round it on both sides.
-- The height tone hardly shows, though the floor spans about 20 yalm. `mg tone` spreads its shades over at least 120 yalm, so this is as built.
-- The game map's water is greener than ours. It is a channel, so it has the colour of rivers.
+One short visit to the mine would settle both.

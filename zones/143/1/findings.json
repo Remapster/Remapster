@@ -30,6 +30,34 @@
     "I-9": "the ledge between the south hall and the water hall is a cliff of about 15 yalm with a fence on top; it joins the walls on both sides, and no arrow is right"
    },
    "summary": "The mine has its true shape, all its ways, the lift, the water and the exit label, and reads as drawn by hand. The ledges in the two upper caves agree with the measured heights and leave the climb open. One thing can lead a player wrong: heaps of rock fill the tunnel in five narrow places, the game map closes four of them, and the map draws all five as plain open tunnel."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T08:04Z",
+   "reviewed": {
+    "decor.svg": "6acdfb6257cc4dc19500ac8651003a38c9d845a9",
+    "drawing.svg": "d3537bad5a1cc6ffb18902f146769d2a0a9a4a52",
+    "labels.json": "9f9dbbb43b17be4233ffd843ee0e3b8314e5ad2c",
+    "map.svg": "099f796251687e007bc40168c0dc68759f39e170"
+   },
+   "coverage": {
+    "F-6": "only the west rim of the north-west cave; unchanged and clean",
+    "G-6": "the cave's ledges and the climb between them are unchanged and right; the passage is open and fades",
+    "I-6": "the passage north is open and fades; its east side is now wall-5, drawn in the same place",
+    "F-7": "dead-end chamber and tunnel; unchanged and clean",
+    "G-7": "the tunnel south of the chamber runs into its new rounded end just below, in G-8; the ledge in the great hall is unchanged; clean",
+    "H-7": "the tunnel at (992,907) ends in a rounded wall above and below the heap, joined to its sides; land lies between",
+    "I-7": "the ledges of the cave and the chamber below are unchanged; wall-5 meets the ledges as before; clean",
+    "J-7": "the loop is unchanged in place; clean",
+    "F-8": "the exit tunnel fades and the arrow stands in the game map's row; clean",
+    "G-8": "the tunnel at (928,971) ends on both sides of the heap, and the one going east ends at about x 962; both as on the game map, with no gap in the walls",
+    "H-8": "the tunnel from the east ends at about x 973, past the heap; the way at (972,1056) is open, narrow, as the game map has it",
+    "I-8": "the tunnel from the north ends at about x 1152 and the wall of the water hall runs on unbroken past the heap; lift, water, label and leader are unchanged. The west bank that the ink nearly closes at (1099,1069) is a dead-end strip, as narrow in the data",
+    "H-9": "the loop to the south hall; clean",
+    "I-9": "the south hall and its ledge are unchanged; clean"
+   },
+   "summary": "The four tunnels that heaps of rock block now end on each side of the heap, as on the game map, and every part of the mine can still be reached. The rest is as it was: true shape, all ways, lift, water and exit label in place. Nothing is left to fix."
   }
  ],
  "findings": [
@@ -55,7 +83,7 @@
    ],
    "severity": "high",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Tunnels that heaps of rock block are drawn open",
@@ -86,6 +114,13 @@
       "wall-5",
       "wall-t1c20a"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "At (928,971), (968,992), (992,907) and (1147,992) the tunnel now ends in a rounded natural wall on each side of the heap, the floor between is out, and the walls join. reach finds the exit and all three ways to other maps. The fifth heap, at (972,1056), stays open because the game map leaves a gap there: a fair reason, and the handoff heap-open says so."
     }
    ]
   }
