@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,6 +20,19 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "543903c56151bb74d74f6d07a19acd894158fb05",
+    "edges.geojson": "b29848b87bf7fec547bbd8fbb66bba44379ee6e9",
+    "features.geojson": "f1e336812e12dbc0ebca64514a87b04523ad6f71",
+    "frame.json": "03d1e2b379dfe414db0e4e3d6b0ae0d207b45086",
+    "trim.json": "813dd534f140b5b65a3e9aa119b05ac79af44eed",
+    "walkable.geojson": "4b6ae76ea2d790475125dc7ba4177c35774dcccf"
+   }
   }
  ],
  "handoff": [
@@ -32,24 +45,6 @@
      920,
      1200,
      1160
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "columns-not-drawn",
-   "text": "The five broken columns in the big chamber, about 8 px wide each, are not drawn: the game map leaves them out.",
-   "applies_to": {
-    "box": [
-     984,
-     984,
-     1128,
-     1124
     ]
    },
    "for": [

@@ -8,5 +8,8 @@ No remarks and no findings to answer.
 
 ## Unsure
 
-- The five broken columns are left out, as on the game map. They could be small landmarks if the editors want them.
 - The west label could stand higher on one line; I kept the two lines of the game map.
+
+## r1
+
+No findings for me. The cartographer added the five pillars (F003) and the upper bank of the mound (F002). I looked at the new preview: neither touches a label, and the pillars have the paper colour inside and do not look like pits. They need nothing from me, so `decor.svg` and `labels.json` are unchanged. I took my note `columns-not-drawn` out of the handoff, as the pillars are now drawn.
