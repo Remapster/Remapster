@@ -94,6 +94,45 @@
     "L-12": "way ends open at the zone line, arrow and name stand clear of each other"
    },
    "summary": "The map follows the data closely and has the game map's look: ways, bridges, shores, gold houses and all names are there and in place. One thing misleads: the arch before the Residential Area reads as a wall across the way. The other findings are small ones at the gate before it and at the Optistery's leader."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T14:49Z",
+   "reviewed": {
+    "decor.svg": "028c7419dd8dfa2d252f4abfc4d2f35d78e728b8",
+    "drawing.svg": "76dcc1a68882984bc41fd99d2f937e1643f31772",
+    "labels.json": "f3c8ff86530c52a5c70dce843c18548784026a9b",
+    "map.svg": "60c65ed18a2e8ef4bf0a1e4dcc73aead1d54a9c9"
+   },
+   "coverage": {
+    "J-10": "unchanged and right: river between its banks",
+    "K-10": "unchanged and right: road south between its banks",
+    "J-11": "unchanged and right: river banks run on",
+    "K-11": "terrace has its bay, the arch is a light line and the way reads open; the free part of the third west tower ends at the bank",
+    "L-10": "unchanged and right: bank of road and glade one line",
+    "M-10": "unchanged and right: road east fades out open",
+    "L-11": "third east tower stands in its place in the wall, terrace has its bay, the way under the arch reads open",
+    "F-6": "leader starts its slant clear of everything; road and shore as before",
+    "G-6": "unchanged and right",
+    "F-7": "the Optistery leader crosses the street edge once, well away from both corners",
+    "G-7": "unchanged and right: street edge, gold house, terrace stairs",
+    "E-8": "unchanged and right: guild house, court edge",
+    "F-8": "the leader's dot stands in the middle of the Optistery's west house, clear of its lines",
+    "E-9": "unchanged and right: deck and its way to the court open",
+    "F-9": "unchanged; Huntsman's Court keeps clear of the walls, the labels tool flags its box only",
+    "E-6": "the leader crosses the shore once, level with its name",
+    "D-7": "unchanged and right: shore",
+    "E-7": "unchanged and right: shore and water",
+    "F-5": "unchanged and right: Odin's Gate court and road",
+    "G-5": "unchanged and right: east side of court and road",
+    "G-8": "unchanged and right: gold house, stairs beside ledge-101",
+    "G-9": "unchanged and right: basin closed, stairs south of it",
+    "J-12": "unchanged and right: river between both banks",
+    "K-12": "unchanged and right: river fades out, the way ends open",
+    "L-12": "unchanged and right: the way ends open, arrow and name clear"
+   },
+   "summary": "All four findings of the last review are put right. The way to the Residential Area now reads as open under its arch, and the gate wall and terrace before it have their true shape. I found nothing new; the map is ready for the editors."
   }
  ],
  "findings": [
@@ -112,7 +151,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The arch closes the way to the Residential Area",
@@ -134,6 +173,13 @@
      "changed": [
       "residential-arch"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the arch is a thinner, lighter line, whole and in its place; the way reads open between its two full walls, and reach finds the exit"
     }
    ]
   },
@@ -152,7 +198,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The Optistery's leader runs along the street's edge",
@@ -174,6 +220,13 @@
      "changed": [
       "building.optistery"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the upright stands at x 768 and crosses the street's edge once, away from both corners; the dot is still in the middle of the house"
     }
    ]
   },
@@ -193,7 +246,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The gate wall lacks its outermost east tower",
@@ -217,6 +270,13 @@
       "gate-tower-0",
       "gate-tower-0-fill"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the third east tower stands at (1564, 1355) like the others, and the free part of the west one ends at the bank"
     }
    ]
   },
@@ -236,7 +296,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The front terrace has lost its two bays",
@@ -259,6 +319,13 @@
       "ledge-102",
       "ledge-103"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both ledges swing back in their bay down to y 1410 and come forward to the stairs, as in the data and on the game map"
     }
    ]
   }

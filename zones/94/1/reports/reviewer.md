@@ -1,10 +1,10 @@
-# Review r0 of 94/1, Windurst Waters [S]
+# Review r1 of 94/1, Windurst Waters [S]
 
-All 78 cells looked at. Four findings: one medium (the arch before the Residential Area reads as a wall), three low.
+The 25 cells of this review looked at. F001 to F004 are fixed, nothing new found.
 
 ## Unsure
 
-- **The arch.** The game map draws it as a closed curve too, and the decorator kept it for that reason (residential-arch). I still raise it, as our line has the strength of a wall. If the editors want it as it is, the finding can be accepted.
+- **The arch.** The game map draws it as strong as the walls. Ours is now lighter, so that the way reads open (F001). If the editors want it dark, that is theirs to say.
 - **Floor colour of the roads.** Every floor is laid floor (`rm-f-floor_built`), also the roads outside the town and the glade. The texture shows cobbles there with wide grass edges, so I did not raise it, but the glade could be natural ground as well (F-01).
 - **The road to map 94/2.** The game map has an arrow at its south end, at about (832, 1650). Ours has none. The style guide asks for no arrow at a passage, so this is no finding.
 - **Yards beside the gate.** Two low fences, left out as clutter (left-out), keep people off the ground left and right of the way behind the gate. The map shows it as plain floor, as the brief asks for floor nobody reaches.
