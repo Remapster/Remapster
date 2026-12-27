@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "55",
- "next_id": 16,
+ "next_id": 19,
  "rounds": [
   {
    "loop": 1,
@@ -31,6 +31,25 @@
     "55/8": 2,
     "55/9": 2
    }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T15:22Z",
+   "reviewed": {
+    "55/1": "7529ad865c839562fa96f0798c00c945348f9a71",
+    "55/10": "191878af4588cd5e7fdc505cf9c127b2dcae6285",
+    "55/2": "43405271c3efc3404b386ff4c47598033e0aae31",
+    "55/3": "7d31b31329b0a102cdae7c38194e8231be6d342a",
+    "55/4": "8942dfde90b240cd941020f1a349217757fd45ac",
+    "55/5": "c6ac7bb595d397fea9fb6bc4a0cc68f72e85c60c",
+    "55/6": "3f9728fc39a1cb6f304d8d9255acf29717478d5d",
+    "55/7": "56c9553249f4ee1cc2a447fd9a8538730c7f01b5",
+    "55/8": "5b93e5eab25a341a4d361c262165a2db5c82f52f",
+    "55/9": "406ce1608fd0bdd502b3e55717c018cb8cdcfb92"
+   },
+   "summary": "All 15 findings are fixed: the mouths line up at the same width, no way leads to a map that has none there, tunnels are dashed on both sides and the wrecks have one drawing, but for a small step at the stern end on 55/7 and 55/6. Only that is left, as three low findings.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -50,7 +69,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The passage south to 55/2 is twice as wide as on 55/2",
@@ -62,6 +81,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The way narrows to x 1375 to 1387 and lines up with the gap on 55/2, at the same width."
     }
    ]
   },
@@ -81,7 +107,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The east passage to 55/8 is twice as wide as on 55/8",
@@ -93,6 +119,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The mouth is y 865 to 878 and lines up with the gap between the rocks on 55/8, at the same width."
     }
    ]
   },
@@ -114,7 +147,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Floor runs open to 55/2 where 55/2 has a closed rock",
@@ -126,6 +159,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The open floor is gone and the rock is one closed outline, at the same place and about the same size as on 55/2. Its shape is a little more pointed, but no way shows on either map."
     }
    ]
   },
@@ -145,7 +185,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The low shore fades out as a passage to 55/4, which has none there",
@@ -157,6 +197,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The low shore is closed by a wall at about y 1298 and no longer looks like a way to 55/4."
     }
    ]
   },
@@ -179,7 +226,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The four wrecks have no ledge at the stern deck, unlike those of the other maps",
@@ -191,6 +238,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All four wrecks have one line across at the stern deck, open at the stairs, as on 55/4."
     }
    ]
   },
@@ -212,7 +266,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The wreck has no ledge across at its stern stairs and is drawn unlike the others",
@@ -224,6 +278,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The lines along the sides are gone; one line crosses at the stern stairs, open there, and both gangways are open."
     }
    ]
   },
@@ -244,7 +305,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The wreck has extra lines along its stern deck",
@@ -256,6 +317,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The lines along the sides are gone; one line across is left, open at the stairs."
     }
    ]
   },
@@ -278,7 +346,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Both wrecks have extra lines along the stern deck",
@@ -290,6 +358,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both wrecks have one line across, open at the stairs, and none along the sides. The line has a slight bend, which is no matter."
     }
    ]
   },
@@ -310,7 +385,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The wreck has extra lines along its stern deck",
@@ -322,6 +397,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The lines along the sides are gone; one line across is left, at the same place in the ship as on the other maps."
     }
    ]
   },
@@ -342,7 +424,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Hatches on this wreck only",
@@ -354,6 +436,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both hatches are gone. The short flight that the decorator asks about is a new finding."
     }
    ]
   },
@@ -374,7 +463,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Tunnel passages solid here, dashed on the other map",
@@ -386,6 +475,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both strips are dashed, as on 55/9 and 55/2."
     }
    ]
   },
@@ -405,7 +501,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Tunnel passages solid here, dashed on the other map",
@@ -417,6 +513,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The strip is dashed, as on 55/6."
     }
    ]
   },
@@ -436,7 +539,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Tunnel passages solid here, dashed on the other map",
@@ -448,6 +551,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The strip is dashed, as on 55/8."
     }
    ]
   },
@@ -468,7 +578,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Tunnel passages solid here, dashed on the other map",
@@ -480,6 +590,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both strips are dashed, as on 55/7 and 55/9."
     }
    ]
   },
@@ -500,7 +617,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Tunnel passages solid here, dashed on the other map",
@@ -509,6 +626,109 @@
     {
      "loop": 1,
      "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both strips are dashed, as on 55/10 and 55/6."
+    }
+   ]
+  },
+  {
+   "id": "F016",
+   "map": "55/7",
+   "role": "cartographer",
+   "cell": "F-10/b4",
+   "box": [
+    738,
+    1311,
+    758,
+    1346
+   ],
+   "ids": [
+    "ledge-4",
+    "ledge-5"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "A second line across the wreck, on this map only",
+   "text": "ledge-4 and ledge-5 are new and cross the ship near its stern end. The last step at the stern is only about 1.3 yalms high (9.75 to 11.05), the same on every wreck, and no other wreck has a line or stairs there, but for the short flight on 55/6 and 55/7. One drawing for one landmark: leave these two out and keep ledge-3 as the one line across.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F017",
+   "map": "55/7",
+   "role": "decorator",
+   "cell": "F-10/b4",
+   "box": [
+    744,
+    1321,
+    755,
+    1332
+   ],
+   "ids": [
+    "stair.wreck-10",
+    "stair.wreck-11"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "A short flight at the wreck's stern end that the other wrecks do not have",
+   "text": "stair.wreck-10 and stair.wreck-11 are new. Only 55/6 has such a flight too. The last step at the stern is only about 1.3 yalms high (9.75 to 11.05), the same on every wreck, and no other wreck has a line or stairs there, but for the short flight on 55/6 and 55/7. One drawing for one landmark: leave these two out.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F018",
+   "map": "55/6",
+   "role": "decorator",
+   "cell": "H-11/a2",
+   "box": [
+    963,
+    1390,
+    974,
+    1401
+   ],
+   "ids": [
+    "stair-10",
+    "stair-11"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "A short flight at the wreck's stern end that the other wrecks do not have",
+   "text": "The answer to the decorator's question on F010: only 55/7 has this short flight too. The last step at the stern is only about 1.3 yalms high (9.75 to 11.05), the same on every wreck, and no other wreck has a line or stairs there, but for the short flight on 55/6 and 55/7. One drawing for one landmark: take out stair-10 and stair-11.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
