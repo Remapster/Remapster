@@ -1,0 +1,64 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "540ba345ac7830b65d937e63d199793d83a851d0",
+      "drawing.svg": "36e2f4dbea56d9b8ebd2e5007fcc1114c4bf258b",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "f165ce75fad53139f752f8b0c5ca6684e5e19cbe"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "F-11/a2",
+       "severity": "medium",
+       "category": "design",
+       "title": "The floor shows no height: one tone from 38 to 70 yalm"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "G-4/c4",
+       "severity": "low",
+       "category": "design",
+       "title": "Four of the eight passages have dashed sides, the other four solid ones"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
+  }
+ ]
+}
