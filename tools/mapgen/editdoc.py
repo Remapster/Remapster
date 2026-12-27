@@ -21,6 +21,7 @@ import json
 import os
 import re
 import tempfile
+import threading
 import time
 from types import SimpleNamespace
 
@@ -339,32 +340,78 @@ def _draft(bundle):
     return folder(bundle.repo, 'drafts', flat(bundle.map) + '.json')
 
 
+UNREADABLE = '.unreadable'                  # after the name of a draft that is damaged
+LOCK = threading.RLock()                    # one draft at a time is written, moved or read
+SEEN = {}                                   # {(draft's path, window): the number of the last it sent}
+
+
+class Elsewhere(Exception):
+    """Another window wrote the map's draft since this one loaded it. `rev`: of that draft."""
+
+    def __init__(self, rev):
+        super().__init__('This map is also open in another window, and that one has newer changes.')
+        self.rev = rev
+
+
 def draft(bundle):
     """The map's draft, None without one."""
-    data = data_of(_draft(bundle))
-    try:
-        return None if data is None else json.loads(data)
-    except ValueError:                            # not ours: it stays where it is, under another name
-        os.replace(_draft(bundle), _draft(bundle) + '.unreadable')
-        return None
+    with LOCK:
+        data = data_of(_draft(bundle))
+        try:
+            return None if data is None else json.loads(data)
+        except ValueError:                        # not ours: it stays where it is, under another name
+            osys.replace(_draft(bundle), _draft(bundle) + UNREADABLE)
+            return None
 
 
-def keep_draft(bundle, state, base):
-    """Keep what a person changed. Returns the time."""
-    at = stamp()
-    atomic_write(_draft(bundle), json.dumps({'map': bundle.map, 'at': at, 'state': state, 'base': base}, ensure_ascii=False))
-    return at
+def unreadable(bundle):
+    """A sentence when a draft of the map was damaged, else None."""
+    p = _draft(bundle) + UNREADABLE
+    return f'An earlier draft of this map cannot be read. It is kept as {p}' if os.path.exists(p) else None
 
 
-def put_away(bundle):
-    """Move the map's draft to drafts/old/, where the last OLD of each map are."""
-    if not os.path.exists(_draft(bundle)):
-        return
-    old = folder(bundle.repo, 'drafts', 'old')
-    os.makedirs(old, exist_ok=True)
-    osys.replace(_draft(bundle), os.path.join(old, f'{flat(bundle.map)}.{time.time_ns()}.json'))
-    for p in sorted(glob.glob(os.path.join(glob.escape(old), f'{flat(bundle.map)}.*.json')))[:-OLD]:
-        osys.remove(p)
+def rev(got):
+    """Which writing of a draft this is, by window and number; None without a draft, and of one that no window signed."""
+    return f'{got["by"]}:{got["n"]}' if got and got.get('by') else None
+
+
+def _late(bundle, by, n):
+    """Whether the window `by` sent something newer of this map than its `n`: requests can overtake each other when a page closes."""
+    if not by or not isinstance(n, (int, float)):
+        return False
+    key = _draft(bundle), by
+    late = n < SEEN.get(key, n)
+    SEEN[key] = max(n, SEEN.get(key, n))
+    return late
+
+
+def keep_draft(bundle, state, base, by=None, n=None, over=None):
+    """Keep what a person changed. Returns the time. `by`: the window it comes from, `n`: its number there; an older one than the last
+    changes nothing. `over`: the `rev` of the draft that the window began from. Elsewhere when another window's draft is there."""
+    with LOCK:
+        if _late(bundle, by, n):
+            return stamp()
+        there = draft(bundle)
+        if by and there and there.get('by') not in (None, by) and rev(there) != over:
+            raise Elsewhere(rev(there))
+        at = stamp()
+        atomic_write(_draft(bundle), json.dumps({'map': bundle.map, 'at': at, **({'by': by, 'n': n} if by else {}), 'state': state, 'base': base},
+                                                ensure_ascii=False))
+        return at
+
+
+def put_away(bundle, by=None, n=None):
+    """Move the map's draft to drafts/old/, where the last OLD of each map are. `by`, `n`: as for `keep_draft`, so that a draft which the
+    window sent before, and which comes in after this, does not bring it back."""
+    with LOCK:
+        _late(bundle, by, n)
+        if not os.path.exists(_draft(bundle)):
+            return
+        old = folder(bundle.repo, 'drafts', 'old')
+        os.makedirs(old, exist_ok=True)
+        osys.replace(_draft(bundle), os.path.join(old, f'{flat(bundle.map)}.{time.time_ns()}.json'))
+        for p in sorted(glob.glob(os.path.join(glob.escape(old), f'{flat(bundle.map)}.*.json')))[:-OLD]:
+            osys.remove(p)
 
 
 def drafts(repo='.'):

@@ -1,4 +1,5 @@
 """The state of the map editor (editdoc.py): the files as they were but for what changed, a draft on changed files, the drafts."""
+import concurrent.futures
 import copy
 import glob
 import json
@@ -274,6 +275,35 @@ class Rebase(unittest.TestCase):
 
 
 class Drafts(Repo):
+    def test_an_older_draft_of_a_window_changes_nothing_not_even_after_it_was_put_away(self):
+        base = E.read(self.b)
+        E.keep_draft(self.b, {'v': 2}, base, 'a', 2)
+        E.keep_draft(self.b, {'v': 1}, base, 'a', 1)
+        self.assertEqual(E.draft(self.b)['state'], {'v': 2})
+        E.put_away(self.b, 'a', 4)
+        E.keep_draft(self.b, {'v': 3}, base, 'a', 3)
+        self.assertIsNone(E.draft(self.b))
+
+    def test_a_window_does_not_write_over_the_draft_of_another_unless_it_says_so(self):
+        base = E.read(self.b)
+        E.keep_draft(self.b, {'v': 'a'}, base, 'a', 1)
+        with self.assertRaises(E.Elsewhere) as e:
+            E.keep_draft(self.b, {'v': 'b'}, base, 'b', 1)
+        E.keep_draft(self.b, {'v': 'b'}, base, 'b', 2, over=e.exception.rev)
+        self.assertRaises(E.Elsewhere, E.keep_draft, self.b, {'v': 'a'}, base, 'a', 2)
+        self.assertEqual(E.draft(self.b)['state'], {'v': 'b'})
+
+    def test_many_drafts_at_once_leave_a_whole_one_and_a_damaged_one_is_told(self):
+        base = E.read(self.b)
+        with concurrent.futures.ThreadPoolExecutor(8) as pool:
+            list(pool.map(lambda n: E.keep_draft(self.b, {'n': n, 'text': 'x' * 100000}, base), range(60)))
+        self.assertEqual(len(E.draft(self.b)['state']['text']), 100000)
+        self.assertIsNone(E.unreadable(self.b))
+        with open(E._draft(self.b), 'w') as fh:
+            fh.write('{"map"')
+        self.assertIsNone(E.draft(self.b))
+        self.assertIn('cannot be read', E.unreadable(self.b))
+
     def test_a_draft_is_kept_listed_and_put_away_and_the_last_ones_stay(self):
         state, base = self.state()
         E.keep_draft(self.b, {**state, 'unknown': 5}, base)

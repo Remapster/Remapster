@@ -228,7 +228,11 @@ class Editor:
     def start(self, _):
         with open(os.path.join(self.repo, 'assets/style/tokens.css'), encoding='utf-8') as fh:
             css = fh.read()
-        return {'maps': self.maps(), 'open': self.open(), 'styles': pic().styles(self.repo), 'themes': self.themes, 'css': css,
+        wanted = editdoc.folder(self.repo, 'show.json')
+        show = json.loads(editdoc.data_of(wanted) or b'null')
+        if show:
+            os.remove(wanted)                    # once: a page that is loaded again stays where it was
+        return {'maps': self.maps(), 'open': self.open(), 'show': show, 'styles': pic().styles(self.repo), 'themes': self.themes, 'css': css,
                 'stencils': editdecor.stencils(self.repo), 'kinds': editdecor.kinds(), **self.lists(None)}
 
     def lists(self, _):
@@ -269,8 +273,9 @@ class Editor:
         maps = self.maps()
         m = next(m for m in maps if m['map'] == key)
         base, draft = editdoc.read(b), editdoc.draft(b)
+        problems += filter(None, [editdoc.unreadable(b)])
         return {**{k: m[k] for k in ('map', 'name', 'line', 'alternate_of')}, 'alternates': [x['map'] for x in maps if x['alternate_of'] == key],
-                'base': base, 'draft': draft and {k: draft[k] for k in ('state', 'base', 'at')},
+                'base': base, 'draft': draft and {**{k: draft[k] for k in ('state', 'base', 'at')}, 'rev': editdoc.rev(draft)},
                 'behind': editdoc.behind(b, draft['base']) if draft else [],
                 'drawn': self.drawn(b, base['state']), 'generated': editdoc.generated(b), 'pics': self.pics(b), 'problems': problems}
 
@@ -281,10 +286,13 @@ class Editor:
         return self.drawn(self.bundle(key), body)
 
     def put_draft(self, key, body):
-        return {'saved': editdoc.keep_draft(self.bundle(key), *state_of(body))}
+        try:
+            return {'saved': editdoc.keep_draft(self.bundle(key), *state_of(body), *signed(body), body.get('over'))}
+        except editdoc.Elsewhere as e:
+            raise Refused(409, str(e), other=True, rev=e.rev) from None
 
-    def drop_draft(self, key, _):
-        editdoc.put_away(self.bundle(key))
+    def drop_draft(self, key, body):
+        editdoc.put_away(self.bundle(key), *signed(body or {}))
         return {}
 
     def rebase(self, key, body):
@@ -300,7 +308,7 @@ class Editor:
         except editdoc.Behind as e:
             raise Refused(409, str(e), files=e.files) from None
         log.info('%s: saved %s', key, ', '.join(wrote) or 'nothing new')
-        editdoc.put_away(b)
+        editdoc.put_away(b, *signed(body))
         return {'doc': self.doc(key), **(self.compose(key) if body.get('compose') else {'job': None})}
 
     def compose(self, key, _=None):
@@ -317,6 +325,12 @@ def state_of(body):
     if not isinstance(state, dict) or not isinstance(base, dict) or not isinstance(base.get('files'), dict) or not isinstance(base.get('state'), dict):
         raise Refused(400, 'The changes did not arrive whole. Nothing was written.')
     return state, base
+
+
+def signed(body):
+    """(the window a request came from, its number there); (None, None) of one that does not say."""
+    by, n = body.get('by'), body.get('n')
+    return (by, n) if isinstance(by, str) and by and isinstance(n, int) else (None, None)
 
 
 # ---- the server -------------------------------------------------------------------------------------------------------------
@@ -508,6 +522,7 @@ def main(argv, repo='.'):
             raise SystemExit(f'{k} is no finished map: the editor needs its drawing and its map.svg')
     if keys:
         editor.put_open({'open': list(dict.fromkeys([*editor.open(), *keys]))})
+        atomic_write(editdoc.folder(repo, 'show.json'), json.dumps(keys[0]))
     show = lambda url: None if a.no_browser else threading.Thread(target=webbrowser.open, args=(url,), daemon=not there).start()
     there = running(repo)
     if there:

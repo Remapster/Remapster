@@ -63,11 +63,11 @@ Every call needs the header `X-Edit-Token`. The server writes the token into the
 | call | body | answer |
 |---|---|---|
 | `GET /` | | the page |
-| `GET /api/start` | | `{"maps": [Map], "open": ["230/0"], "styles": Styles, "themes": ..., "css": "<tokens.css>", "drafts": [Draft], "changed": [Changed]}` |
+| `GET /api/start` | | `{"maps": [Map], "open": ["230/0"], "show": "230/0" or null, "styles": Styles, "themes": ..., "css": "<tokens.css>", "drafts": [Draft], "changed": [Changed]}` |
 | `GET /api/lists` | | `{"drafts": [Draft], "changed": [Changed]}` |
 | `PUT /api/open` | `{"open": ["230/0", "104/0"]}` | `{}`: the tabs, for the next start |
 | `GET /api/map/230/0` | | Doc |
-| `PUT /api/draft/230/0` | `{"state": State, "base": Base}` | `{"saved": "<time>"}` |
+| `PUT /api/draft/230/0` | `{"state": State, "base": Base, "by": "<window>", "n": 12, "over": "<rev>" or null}` | `{"saved": "<time>"}`; 409 with `{"error": ..., "other": true, "rev": "<rev>"}` when another window wrote the draft since |
 | `DELETE /api/draft/230/0` | | `{}`: moved to `drafts/old/`, not deleted |
 | `POST /api/rebase/230/0` | `{"state": State, "base": Base}` | `{"doc": Doc, "state": State, "both": ["shop.gems"]}`: the person's changes on the files as they are now. `both`: what both changed; the person's stays |
 | `POST /api/draw/230/0` | `{"labels": [entry], "title": {}, "compass": {}}`, each optional | `{"labels": {"<id>": Drawn}, "title": Drawn, "compass": Drawn}` |
@@ -78,6 +78,8 @@ Every call needs the header `X-Edit-Token`. The server writes the token into the
 | `GET /asset/<name>?t=<token>` | | `CrimsonPro[wght].ttf`, `CrimsonPro-Italic[wght].ttf`, `UncialAntiqua-Regular.ttf` (in a CSS url the brackets as `%5B`, `%5D`), or a sheet of paper |
 
 The page's Content-Security-Policy runs its own `<script>` alone: no `onclick=` in the HTML, no `eval`. Styles may be inline.
+
+**Which window**: `by` is a random id of the window, `n` rises with each request of it. The calls for a draft and `save` take both; without them nothing is compared. A draft with an older `n` than the last of that window changes nothing (when a page closes, requests overtake each other). `over` is the `rev` of the draft that the window loaded, from Doc or from a 409, and lets it go on from there.
 
 **Map**: `{"map": "230/0", "zone": 230, "id": 0, "name": "Southern San d'Oria", "line": "Map #1 - First Floor" or null, "number": "230_1", "theme": "default", "alternate_of": "104/0" or null}`. Only maps with a `drawing.svg` (or `alternate.patch`) and a `map.svg`.
 
@@ -93,7 +95,7 @@ The page's Content-Security-Policy runs its own `<script>` alone: no `onclick=` 
 
 ```json
 {"map": "230/0", "name": "...", "line": null, "alternate_of": null, "alternates": ["185/0"],
- "base": Base, "draft": {"state": State, "base": Base, "at": "..."} or null, "behind": [],
+ "base": Base, "draft": {"state": State, "base": Base, "at": "...", "rev": "<rev>"} or null, "behind": [],
  "drawn": {"labels": {"<id>": Drawn}, "title": Drawn, "compass": Drawn},
  "generated": {"title": {"at": [1024, 80], "size": 1, "title": "..."}, "compass": {"at": [1728, 1728], "size": 1}},
  "pics": {"stamp": "ab12", "size": 4096, "below": "<url>", "below_large": "<url>", "grid": "<url>", "edge": "<url>" or null,
@@ -124,7 +126,7 @@ From below: `below` (all under the labels), the glow, leaders and texts (one inl
 
 ## Files outside git
 
-`build/edit/` of the checkout, whatever `workDir` says, so two checkouts never share a draft: `drafts/<zone>-<id>.json` (`{"map", "at", "state", "base"}`), `drafts/old/`, `open.json`, `pics/<zone>-<id>/<stamp>/`, `composed/<zone>-<id>/job-<n>/` (`before.webp`, `after.webp`), `token` (kept, so that a page that was open goes on when the editor is started again), `server.json` (`{"url", "pid"}`: a second `mg edit` opens the page of the server that is there).
+`build/edit/` of the checkout, whatever `workDir` says, so two checkouts never share a draft: `drafts/<zone>-<id>.json` (`{"map", "at", "state", "base"}`), `drafts/old/`, `open.json`, `show.json` (the map that `mg edit 230` asked for, until the page took it), `pics/<zone>-<id>/<stamp>/`, `composed/<zone>-<id>/job-<n>/` (`before.webp`, `after.webp`), `token` (kept, so that a page that was open goes on when the editor is started again), `server.json` (`{"url", "pid"}`: a second `mg edit` opens the page of the server that is there).
 
 ## Part 2: remarks
 
