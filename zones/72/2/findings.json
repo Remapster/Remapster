@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "72/2",
- "next_id": 2,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -61,6 +61,228 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-7/c4",
+   "box": [
+    970,
+    911,
+    1078,
+    962
+   ],
+   "ids": [
+    "basin-north-water",
+    "basin-west-water",
+    "basin-east-water"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "The discs of the platforms are filled as ponds",
+   "text": "The turquoise disc is the top of a low platform that people step on: the walkable floor runs across it, and the game map shows no water here (S-01). The same platforms are drawn without water on 72/1, 72/4, 72/5, 72/8, 72/9, 72/10, 72/11 and 72/12, so one thing reads as a pond here and as a platform there (Z-01). Right: these circles as plain rm-s-decoration rings without the pond fill, as on 72/1 (platform-west-disc). Keep their place and size.",
+   "status": "open"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F008",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-7/c3",
+   "box": [
+    961,
+    871,
+    1087,
+    958
+   ],
+   "ids": [
+    "ledge-t9e50b"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "No one-way arrow at the drop into the low court",
+   "text": "At the north side of the hall the floor drops about 4.5 yalms to the low court in front of the arches. Only a low kerb stands on the edge, and the court has no stairs or ramp back up, so by the data it works one way (E-09). 72/6, 72/9 and 72/10 have a red arrow at the very same drop; here there is none, so the same place reads as harmless (Z-01). Right: the stencil rm-one-way across the ledge beside the half-round balcony, pointing up, in its own size, with its tail on the hall and its head on the court, clear of the platforms.",
+   "status": "open"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F017",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-7/c4",
+   "box": [
+    970,
+    911,
+    1078,
+    962
+   ],
+   "ids": [
+    "basin-north",
+    "basin-west",
+    "basin-east"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The platforms are drawn otherwise than on the other maps",
+   "text": "On most maps of the zone (72/1, 72/7, 72/8, 72/9, 72/10, 72/12) the same platform is a plain square with a paper fill and a thin brown rm-s-decoration outline (Z-01: one drawing for one kind of thing). Here the outline is the dark rm-s-building, as heavy as a wall. Right: rm-s-decoration.",
+   "status": "open"
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F024",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-9/c2",
+   "box": [
+    1012,
+    1108,
+    1036,
+    1132
+   ],
+   "ids": [
+    "stair-south-1",
+    "stair-south-2",
+    "stair-south-3",
+    "stair-south-4",
+    "stair-south-5",
+    "stair-south-6"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The stair lines stop short of the walls",
+   "text": "The lines are 12 px long in a corridor of 24 px. The height map climbs across the whole width, and the same flight goes from side to side on 72/1, 72/4, 72/5, 72/6, 72/7, 72/8, 72/9, 72/10 and 72/12 (F-08, Z-01). Right: each line from wall to wall, x 1014 to 1034.",
+   "status": "open"
+  },
+  {
+   "id": "F006",
+   "zone_finding": "F028",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-7/c3",
+   "box": [
+    991,
+    917,
+    1057,
+    927
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The columns in the low court are missing",
+   "text": "Beside the balcony stand thick round columns that people walk round, about 11.7 square yalms each in the traced walls, so above the 9 that may be left out (W-08). 72/8, 72/10 and 72/11 draw them at the same drop; here they are missing (Z-01). Right: a small closed rm-s-wall_built outline, as wall-t854ff on 72/10, at (996, 922), (1052, 922).",
+   "status": "open"
+  },
+  {
+   "id": "F007",
+   "zone_finding": "F036",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-8/d4",
+   "box": [
+    826,
+    978,
+    1038,
+    1190
+   ],
+   "ids": [
+    "wall-t9e50b",
+    "wall-t3e85d",
+    "wall-tc94d1",
+    "wall-td87b6",
+    "wall-t7efe8",
+    "wall-t2d97a",
+    "wall-t7d070"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The doorways are drawn as necks, on the other maps as a gap in one wall",
+   "text": "Each doorway here has two walls 5 px apart with a neck between them. On the other eleven maps the same doorway is one wall line with a gap (for instance wall-1 and wall-2 on 72/10), and 72/3, whose rooms are the same turned over, looks plainly different beside this map (Z-01). Right: one line with the gap at each doorway. Keep every opening where it is and as wide as it is. Also in: F-9, G-9, H-9.",
+   "status": "open"
   }
  ]
 }
