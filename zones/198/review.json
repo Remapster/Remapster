@@ -17,6 +17,18 @@
    "sent": {
     "198/16": 2
    }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T10:04Z",
+   "reviewed": {
+    "198/14": "69732c35c9b127081157109e174f11d5126369a9",
+    "198/15": "39850438e84c0e00bfafe4b942a5773c5c935a20",
+    "198/16": "af9745608c05fe6ef21ae25d1bca9dbe5365e703"
+   },
+   "summary": "Map 198/16 now draws six of its eight pits as 198/15 draws its own, and its walls keep the bends of the rock as those of 198/15 do. All nine passages are still open on both sides. The two openings in tunnels stay undrawn, for a good reason. Nothing new.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -38,7 +50,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "accepted",
    "loop": 1,
    "raised": 0,
    "title": "The eight pits are not drawn, though map 198/15 draws its five",
@@ -50,6 +62,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "accepted",
+     "text": "Six pits, wall-2 to wall-7, are drawn in the shape of their openings, filled and lined as on 198/15. The two in the tunnels, near (729, 931) and (1305, 995), are not. The texture bears out the reply: each opening reaches the south wall and leaves a rim of about 3 px on the north, so its outline would close a tunnel that the walkable floor runs through. The choice is with the editors, in the finding on the map."
     }
    ]
   },
@@ -69,7 +88,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The cave walls are smoother than those of 198/15",
@@ -81,6 +100,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The walls of the whole map now keep the small bends and corners of the rock. Beside 198/15 they look drawn by one hand, and they still meet its walls at the passages."
     }
    ]
   }
