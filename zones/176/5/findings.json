@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "176/5",
- "next_id": 5,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -234,6 +234,78 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F007",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "I-5",
+   "box": [
+    1116,
+    682,
+    1140,
+    708
+   ],
+   "ids": [
+    "wall-ta77b8",
+    "wall-t74260"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "title": "Two small niches are drawn that maps 1 and 4 leave out",
+   "text": "The nubs at (1128, 695) and (998, 1352) look like short side ways. In 3D the second is a low, roped-off hole at the foot of the wall that nobody walks into. 176/4 has the same holes near (1545, 920) and (1434, 1032), and 176/1 near (1800, 1722) and (1689, 1832); both run the wall straight past them. Do the same here at both spots. Also in: H-11.",
+   "status": "open"
+  },
+  {
+   "id": "F006",
+   "zone_finding": "F008",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "I-7",
+   "box": [
+    1130,
+    884,
+    1176,
+    908
+   ],
+   "ids": [
+    "wall-tefec8",
+    "wall-t78e15"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The doorway is drawn as bumps in the rock, on the other maps as two short jambs",
+   "text": "The door _4w9 stands at (1152, 896). On maps 1 to 3 a door in a tunnel is two short straight lines from the walls, such as wall-2 and wall-3 on 176/2, so a player knows it at once. Here the rock wall itself pinches in with rounded bumps, which reads as a narrow place and not as a door. Run both walls past it and draw the two short lines at y 896, with the same opening as now.",
+   "status": "open"
   }
  ]
 }
