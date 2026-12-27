@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "0126cb4abaf87336cae9f29a74806f6277833e8a",
+    "edges.geojson": "5f64f39fcc1ee0fb141668a4b5c88c955150419c",
+    "features.geojson": "592d6385d2df7abce8fe0ce2199b18080dcc8b08",
+    "frame.json": "8da0e23eaec6f3c69f89865cc42abc8836fa5755",
+    "trim.json": "18418a2474726bc7709f3490a701dd308987f0ef",
+    "walkable.geojson": "08491e658263159600c8b8d40b9c5dd23e371770"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-landmarks",
+   "text": "The game map shows no water, landmark or gold building here, and prints one name, that of the exit. So the decor is stairs only. Its block of 12 rooms is not in the data (rooms-differ), so it is left out here too.",
+   "applies_to": {
+    "box": [
+     830,
+     764,
+     1260,
+     1220
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-thinned",
+   "text": "The real steps are about 1.6 px apart. They are drawn 4 to 5 px apart (F-08), so each flight has fewer lines than steps. The lines run from wall to wall, though in the game the steps are on the kerbs and the middle track is a smooth slope.",
+   "applies_to": {
+    "box": [
+     856,
+     844,
+     1084,
+     956
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-label-place",
+   "text": "The game map's arrow starts at the end of its shorter road, at about y 795. The drawn road goes on to y 732, so the arrow starts at y 740 and is 52 px long. The label stands about 5 px higher and 17 px further west than printed, centred over the arrow.",
+   "applies_to": {
+    "box": [
+     730,
+     580,
+     1000,
+     745
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "0126cb4abaf87336cae9f29a74806f6277833e8a",
+    "edges.geojson": "5f64f39fcc1ee0fb141668a4b5c88c955150419c",
+    "features.geojson": "592d6385d2df7abce8fe0ce2199b18080dcc8b08",
+    "frame.json": "8da0e23eaec6f3c69f89865cc42abc8836fa5755",
+    "trim.json": "18418a2474726bc7709f3490a701dd308987f0ef",
+    "walkable.geojson": "08491e658263159600c8b8d40b9c5dd23e371770"
+   },
+   "outputs": {
+    "decor.svg": "e4746e92eb018e9ff49a495084e78aa666e1882e",
+    "labels.json": "3d34195a2b57bc1c16422b8564ac4edf98583d49"
+   }
+  }
+ ]
+}
