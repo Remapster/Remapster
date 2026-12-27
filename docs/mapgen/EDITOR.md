@@ -148,6 +148,8 @@ In the file such a remark is
 
 `box` goes round the pin and all drawings, `cell` is the cell of the pin. `drawings` are px in every file and every sandbox, never scaled. A remark that came another way (`mg feedback add`) shows with its box as its place, or without one, and stays as it is but for what a person changes.
 
+A new remark's `id` starts with `_` (`_1`, `_2`, ...) until the save gives it one from its first words. `by` is needed: ask once and keep it. `at` may be absent. `pin` may be null. `drawings` may be empty. `box` (px or null) is only told: the place of a remark that has no pin. The save thins out a line drawn by hand to what is needed within 1 px, and rounds to 0.1 px. A pin alone has a box of 32 px. The box of an `exclude`, `floor` or `review` remark is what the tools act on, and stays. The file of a role whose last remark went stays, with an empty list.
+
 ## Part 3: stencils and shapes
 
 `tools/mapgen/editdecor.py` reads and writes `decor.svg` (and with it an alternate's patch). In the state:
@@ -163,5 +165,9 @@ In the file such a remark is
 - A stencil is a `use` with `href`, `x`, `y`, `width`, `height` and `transform`. `GET /api/start` has `"stencils": [{"id": "tower", "name": "Tower", "size": [w, h], "anchor": [ax, ay], "symbol": "<symbol ...>"}]`: those that a decor may use.
 - `"kinds"`, also from `/api/start`: the shapes that a person can add, each with a name, layer, class, whether it is closed, and more attributes such as `data-tree`.
 - Unchanged items keep their text in the file as it is. A changed or new one has `data-by-hand="1"`.
-- `pics.bare` is `below` without all that comes from decor.svg, for as long as shapes are edited. The page draws the items over it by itself, with the css and the symbols. It is plainer than what compose makes of them (soft edges, woods full of trees, paper round symbols), and right again after Save and compose.
+- `pics.bare` (2048 px) and `pics.bare_large` (4096 px) are the land alone: `below` without all that comes from decor.svg, and without the paper, so they are see-through. While shapes are edited the page shows, from below: a rect of the paper (`rm-f-paper`), the items of the layer water, `bare`, then those of stairs, landmarks and decorations, with the css and the symbols. It is plainer than what compose makes of them (soft edges, fading sea, woods full of trees, coasts as walls, paper round symbols, what stands lower in front), and right again after Save and compose.
 - compose still decides what may be drawn. `editdecor.check(item)` refuses anything else: another class, an inline style, a script, a picture.
+- `inside` is null for all but a `g`. A moved `g` gets `transform="translate(x y)"`, and nothing else; the save puts the way into its shapes, so the new Doc has no transform. A shape has none either: move its points. A `use` may have translate, rotate and scale; `translate(2X 0) scale(-1 1)` mirrors one whose middle is at X. A wood is its outline, with `data-tree`.
+- The page gives a new or pasted item its id (letters, digits, `. _ - :`), one that no item, removed item or label has. The save refuses one of drawing.svg.
+- `area: null` on a new item: the save puts it in the area of the drawing whose pieces are nearest. The order counts within an area. The areas are drawn in the order of the file, so to bring an item before one of another area, give it that one's `area` and place it next to it in `items`.
+- A removed item goes from `items` to `removed`; an item that is in neither counts as removed, so none is lost. One that was never saved can just go.

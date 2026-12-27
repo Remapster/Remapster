@@ -18,7 +18,7 @@ You draw the floorplan: walls and floors, nothing else. The goal is the game map
 
 - `terms.md`: the words to use. Only these, also in what you write.
 - `START.md`: the message for this round. After a break in your context, read it and this file again.
-- `cartographer.feedback.json`: what the editors want on this map. It goes before the style guide and this role guide.
+- `cartographer.feedback.json`: what the editors want on this map. It goes before the style guide and this role guide. A remark with `drawings` was made on the map: what its `text` calls the circle, the arrow or the line is there, with its place and shape in px of the 2048 px map, and `pin` is the spot it is about.
 - `style-guide/`: how the maps look. Its pages (`*.html`) hold the rules, and the picture of the same name in `sheets/` shows them under their ids, right and wrong. Yours are `index.html`, `walls.html`, `floor.html`, `exits.html` and the page of this map's type. Read them in two commands, half of them each, as a longer output is cut, and look at their sheets before you draw.
 - `brief.md`: levels, exits, the ways to the other maps of the zone, water, floor nobody walks, the doors and rooms, and what the surveyor tells you. Read it once, whole. Where the map is an alternate, "What differs from the original" lists the places to change: the drawing is the original's, finished and approved, and you leave the rest of it alone. The steps below are then for those places only.
 - `walls.svg`: the wall lines traced from the geometry, your starting point. A wall that several trims have is there once: `data-also` names the other trims, and `--trim` finds it in each.

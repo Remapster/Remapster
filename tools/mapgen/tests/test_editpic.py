@@ -57,6 +57,15 @@ class OfAMap(unittest.TestCase):
         self.assertLessEqual(int(np.ptp(there, axis=(0, 1)).max()), 2)             # the lake alone
         self.assertNotEqual(at(1280, 1440), at(1600, 600))
 
+    def test_bare_has_the_land_alone_on_nothing(self):
+        bare, below = self.picture(E.BARE), self.picture(E.BELOW)
+        self.assertEqual((bare.shape, bare[1140, 1600, 3], bare[20, 20, 3]), ((2048, 2048, 4), 0, 0))     # the lake, the paper
+        self.assertEqual(self.picture(E.BARE_SHARP).shape[0], E.LARGE)
+        paper = below[20, 20, :3]
+        seen = paper + (bare[..., :3] - paper) * bare[..., 3:] / 255
+        same = np.abs(seen - below[..., :3]).max(axis=2) <= 12
+        self.assertTrue(same[:1000].all())        # north of the lake it is the map as it was
+
     def test_the_grid_alone_is_on_nothing(self):
         grid = self.picture(E.GRID)
         self.assertEqual((grid[2050, 2050, 3], grid.shape[0]), (0, E.LARGE))

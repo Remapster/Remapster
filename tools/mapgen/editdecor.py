@@ -24,7 +24,8 @@ from .layout import BY_HAND, NS, REMOVED, SIZE
 files, keys = ('decor.svg',), ('decor',)
 XLINK = '{%s}' % LY.XLINK
 HIDDEN = {BY_HAND: REMOVED, 'display': 'none'}
-# What the groups of map.svg hold that is from decor.svg alone; nothing of it is elsewhere, but for the paper round symbols (`rm-halo`)
+# What the groups of map.svg hold that is from decor.svg alone; nothing of it is elsewhere, but for the paper round
+# symbols (`rm-halo`). editpic takes them out for `pics.bare`
 BARE = ('water.gen.fill', 'water.gen.edge', 'terrain.gen.roads', 'steps.gen.stairs', 'thin.decorations.gen.decor', 'thin.buildings.gen.landmarks',
         'buildings.gen.landmarks', 'decorations.gen.decor', 'decorations.gen.stencils.standing')
 
@@ -377,10 +378,3 @@ def stencils(repo='.'):
 def kinds():
     """[{id, name, layer, class, closed, attrs}] of the shapes that a person can add, each a path."""
     return [dict(zip(('id', 'name', 'layer', 'class', 'closed', 'attrs'), (k, *v, {})[:6])) for k, v in KINDS.items()]
-
-
-def bare_ids(bundle):
-    """The ids of the elements of the map's map.svg to take out for the map without its decor (`pics.bare`)."""
-    with open(os.path.join(bundle.zone, 'map.svg'), encoding='utf-8') as fh:
-        text = fh.read()
-    return [i for i in BARE if f'id="{i}"' in text]

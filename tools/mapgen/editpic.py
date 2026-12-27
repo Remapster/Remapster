@@ -28,6 +28,7 @@ from . import compass as CO
 from . import compose as C
 from . import draw as D
 from . import edge as EG
+from . import editdecor
 from . import layout as LY
 from . import paper as PR
 from . import picture as P
@@ -41,7 +42,8 @@ KEEP = 3                            # stamps of a map: `whole` of the map before
 SMALL, LARGE = 2048, 4096           # px of `below`: the one to begin with, and the sharp one
 OUTSIDE = '#1b1b1d'                 # what lies outside a torn edge: the page's own ground
 BELOW, SHARP, GRID, EDGE, WHOLE = 'below.png', 'below-large.png', 'grid.png', 'edge.png', 'whole.png'
-PICTURES = BELOW, SHARP, GRID, EDGE, WHOLE
+BARE, BARE_SHARP = 'bare.png', 'bare-large.png'                         # for the shapes of decor.svg, which the page then draws by itself
+PICTURES = BELOW, SHARP, GRID, EDGE, WHOLE, BARE, BARE_SHARP
 LIVE = 'labels.gen', 'ornaments.gen', 'grid.gen', 'texture.gen'         # what `below` is without
 SVG = C.SVG
 HALO = 'url(#rm-halo)'
@@ -136,7 +138,7 @@ def pics(bundle):
         torn = EG.drawn(fh.read(4096))
     sheet = {i.rpartition('.')[2]: f for i, _, f in PR.files(theme.name)}
     return {'stamp': stamp, 'size': LARGE, 'below': BELOW, 'below_large': SHARP, 'grid': GRID, 'edge': EDGE if torn else None,
-            'paper': None if PR.missing(theme.name, bundle.repo) else sheet, 'whole': WHOLE,
+            'paper': None if PR.missing(theme.name, bundle.repo) else sheet, 'whole': WHOLE, 'bare': BARE, 'bare_large': BARE_SHARP,
             'css': css(bundle), 'defs': glows(bundle)}
 
 
@@ -171,6 +173,8 @@ def _make(bundle, stamp, name):
         if name == SHARP:                        # nobody waits for this one, so the ground for `draw` comes with it
             _tint(bundle, stamp)
         return _png(svg, SMALL if name == BELOW else LARGE)
+    if name in (BARE, BARE_SHARP):
+        return _png(_land(bundle), SMALL if name == BARE else LARGE)
     if name == WHOLE:
         with _rsvgs, open(_map(bundle), 'rb') as fh:
             img = P.render(fh.read(), bundle.repo)
@@ -204,11 +208,19 @@ def _below(bundle):
     root = EG.off(_read(bundle))
     if C.by_id(root, 'labels.on-tint') is not None:
         C.halo(_bare(root), _tokens(bundle.repo), (), C.hidden_ids(bundle.map, bundle.repo), addon=False)
-    for i in LIVE:
-        el = C.by_id(root, i)
+    return _without(root, LIVE)
+
+
+def _without(root, ids):
+    for el in (C.by_id(root, i) for i in ids):
         if el is not None:
             el.getparent().remove(el)
     return etree.tostring(root)
+
+
+def _land(bundle):
+    """The map without its labels, its decor and its paper: what is left is see-through, so that the page can lay it over the water."""
+    return _without(_bare(EG.off(_read(bundle))), (*LIVE, *editdecor.BARE, 'paper'))
 
 
 def _alone(root, *parts):
