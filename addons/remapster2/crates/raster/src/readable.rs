@@ -65,7 +65,7 @@ impl Notes {
                 if on == "floor" {
                     // A dot has a ring around it, and one of the two is enough.
                     let dots = [Tint::Party, Tint::Alliance, Tint::Pet, Tint::Player, Tint::Npc, Tint::Monster];
-                    let seen = dots.map(|dot| theme.colour(dot).contrast(ground));
+                    let seen = dots.map(|dot| theme.map_colour(dot).contrast(ground));
                     let ring = theme.map_colour(Tint::Ring).contrast(ground);
                     hard("dots", seen.into_iter().fold(f32::INFINITY, f32::min).max(ring));
                 }

@@ -271,7 +271,7 @@ impl Board {
         let size = (even(theme.sizes.pins * scale) as u32).max(1);
         let looks = keys.looks.iter().map(|look| Art::Pin {
             symbol: look.symbol.name().into(),
-            css: rules("pin", theme.colour(look.colour.tint())),
+            css: rules("pin", theme.map_colour(look.colour.tint())),
             number: look.number,
             size,
         });
@@ -475,7 +475,7 @@ fn ways(width: f32, size: f32, half: f32, scale: f32) -> [Rect; 4] {
 
 /// The colour of a swatch in the window.
 pub fn colour(theme: &Theme, colour: PinColour) -> Argb {
-    theme.colour(colour.tint()).premultiplied()
+    theme.map_colour(colour.tint()).premultiplied()
 }
 
 #[cfg(test)]

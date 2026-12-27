@@ -184,6 +184,9 @@ impl Core {
             let over = mouse.filter(|m| window.open_map(*m, view)).and_then(|m| Cell::of(view.units(m)));
             window.ruler(&mut picture, view, [over, you]);
         } else {
+            if let Some((_, view)) = &shown {
+                window.beside(&mut picture, view);
+            }
             window.shade(&mut picture);
         }
         let content = Content {

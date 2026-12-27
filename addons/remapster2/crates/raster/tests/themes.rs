@@ -224,8 +224,8 @@ impl Run {
 
     fn drawn_in(&mut self, widget: Widget, art: Art, tone: Tone) -> Pixels {
         let version = self.wanted.art[widget].version + 1;
-        let request =
-            ArtRequest { version, widget, tone, css: self.theme(widget).css(), items: vec![art], ..Default::default() };
+        let (css, map_css) = (self.theme(widget).css(), self.theme(widget).map_css());
+        let request = ArtRequest { version, widget, tone, css, map_css, items: vec![art], ..Default::default() };
         let other = self.wanted.art.clone();
         self.wanted.art = PerWidget::new(|w| if w == widget { Arc::new(request.clone()) } else { other[w].clone() });
         loop {

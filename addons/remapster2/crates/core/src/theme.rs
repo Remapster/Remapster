@@ -671,7 +671,7 @@ mod tests {
     /// With `paper-map` the windows keep what the theme says, and what lies on the maps has all of it from ours, also in Dynamis.
     #[test]
     fn a_theme_can_leave_the_maps_to_ours() {
-        let text = "[game]\npaper-map = true\n[colours]\nink = \"#010203\"\narrow = \"#040506\"\n[text]\nfont = \"Arial\"\nrim = 0.2\nmenu = 20\n";
+        let text = "[game]\npaper-map = true\n[colours]\nink = \"#010203\"\narrow = \"#040506\"\npin-red = \"#00ffff\"\n[text]\nfont = \"Arial\"\nrim = 0.2\nmenu = 20\n";
         let (ours, mut theme) = (Theme::ours(Widget::Fullmap), Theme::ours(Widget::Fullmap));
         assert_eq!(theme.read(text, None).0, []);
         let without = {
