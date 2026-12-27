@@ -1,6 +1,11 @@
-# Review r0, map 178/4
+# Review r0 after the zone review, map 178/4
 
-No findings. All 30 cells were looked at.
+No new findings. The 9 cells asked for were looked at; the notes further down are from the first review, where all 30 were.
+
+- F001 accepted: the flights on the platforms have real steps in 3D, so their stair lines stay (F-08).
+- F002 fixed: both standing stones are gone, nothing is left behind.
+
+For the zone: F001 was raised so that all maps draw the platform alike (Z-01). If it is the same model on the other maps, those need the stair lines. I see only this map and cannot check it. I looked at the steps in 3D at H-7 only; the other three flights here I take to be the same.
 
 What the tools flag, and why it is fine:
 
@@ -13,4 +18,3 @@ What I am unsure of:
 
 - The oval halls: the 3D view shows no visible floor at height 0, only the basin with a balcony at each door. The walkable data has floor right across and the game map draws a plain hall, so I agree with the plain floor. The pictures alone cannot prove it.
 - The throat in front of the oval halls' side doorways (x 880 to 896 at G-6, y 759 to 777) is a little narrower than the corridor but drawn at the corridor's width. It is about 1.1 to 1.6 yalms a side, around the 1.5 yalms of W-07, so I left it. I measured only the one at G-6; the traced lines show the same at G-9, I-8 and I-11.
-- The standing stones are not on the game map. They are tall and stand on open floor, so I take them as landmarks.

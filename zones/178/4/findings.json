@@ -46,6 +46,29 @@
     "J-11": "oval hall whole, blind niche east, open only north and west as in the data"
    },
    "summary": "The map is complete and clean: two separate networks of corridors, side chambers, round and oval halls, matching the data and the game map. Every doorway is open at its place, every wall joins, and nothing needs a role. No findings."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T08:50Z",
+   "reviewed": {
+    "decor.svg": "668bff4a7e0edc29ee0e833865b9ac81cc266aab",
+    "drawing.svg": "dcd86381f3e377eb4558faaf825a59ab4ed37c03",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "a53bbb44450ef41bc68ea42d6a1a58a9a49c91a8"
+   },
+   "coverage": {
+    "I-6": "corridor opens into the round hall, walls join; unchanged",
+    "H-7": "unchanged; the dais and its four stair lines, see F001",
+    "I-7": "unchanged; round hall wall and dais ledge whole",
+    "J-6": "standing stone and rock are gone, plain even floor left, hall wall whole; door _my5 is that stone, not an opening",
+    "J-7": "side chambers open to the way, unchanged",
+    "F-10": "side chambers and way unchanged, clean",
+    "G-10": "unchanged, way and round hall wall whole",
+    "F-11": "standing stone and rock are gone, plain even floor left, hall whole; door _my4 is that stone, not an opening",
+    "G-11": "hall opens east, side chamber clean, unchanged"
+   },
+   "summary": "The map is complete and clean. The two standing stones are gone and left nothing behind. The stair lines on the four platforms stay, because the flights have real steps. No new findings."
   }
  ],
  "findings": [
@@ -72,6 +95,13 @@
      "by": "decorator",
      "reply": "refused",
      "text": "The flight has steps; it is not a smooth ramp. mg view 178 4 --at 1070,897 --yaw 10 --pitch -35 --height 2.6 --filter detail shows separate treads with upright risers between the side walls. The height map climbs from -0.4 to 1.7 yalm in small jumps with level bits between them (at y 896: x 1066-1067, 1069-1070, 1072-1073); each step is only 2 to 3 px wide, so from above it looks like an even slope. F-08 asks for stair lines on stairs. If the platform is one model on all maps, Z-01 is met by the same four lines on the other maps' platforms. I have not seen those maps. If you still want the plain form for the whole zone, I will take the sixteen lines out."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "The decorator's reason holds. In 3D from (1070, 897), yaw 10, pitch -35, height 2.6, the flight at H-7 has separate treads with upright risers, and the height map climbs from -0.4 to 1.7 yalms in jumps with level bits between. It is no smooth ramp, so F-08 asks for the stair lines. What is left of Z-01 is for the other maps of the zone: if their platforms are the same model, they need the same lines."
     }
    ],
    "role": "decorator",
@@ -104,7 +134,7 @@
    "category": "wrong",
    "title": "Stair lines on the ramps of the warp platforms",
    "text": "The warp platform is one model on all maps of this zone: a round platform about 2 yalms up, with a smooth ramp between two low side walls. The five maps draw it in five ways (Z-01). The one drawing that fits them all is the ledge alone: a ring open at the ramp, with the ramp's two sides, the ramp plain and open at its foot. This map draws stairs on the ramp. The texture and the height map show an even slope without steps, which is plain floor (F-08). Right: leave out these sixteen stair lines. Also in: G-8, H-10, I-9.",
-   "status": "open"
+   "status": "accepted"
   },
   {
    "id": "F002",
@@ -135,6 +165,13 @@
       "stone.south-rock",
       "stone.south"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "stone.north-rock, stone.north, stone.south-rock and stone.south are gone from J-6 and F-11; the floor there is plain and even, and nothing else changed."
     }
    ],
    "role": "decorator",
@@ -155,7 +192,7 @@
    "category": "design",
    "title": "The standing stones are drawn on this map only",
    "text": "The same standing stone with a sign on it is in the halls of 178/2, for instance at (1004, 981) and (1044, 940), and of 178/3, for instance at (748, 917), and neither map draws it. No game map of the zone shows one. One kind of thing is drawn one way in a zone (Z-01), and what is shown comes from the game map (M-03). Right: leave out the four shapes here. Also in: F-11.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
