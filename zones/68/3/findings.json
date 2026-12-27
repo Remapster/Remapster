@@ -42,6 +42,36 @@
     "H-11": "the tunnel to the end chamber is closed and joined, clean"
    },
    "summary": "The tunnels, chambers and ledges follow the data, and every exit and passage is open. What the map adds to the game map (the shrine, the columns, the pond, the north-east and south-east tunnels) is right in 3D. The middle way to Wajaom Woodlands runs up against the round chamber and its arrow starts beside it, and the halo of the red arrows washes out the walls and ledges under them."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T10:48Z",
+   "reviewed": {
+    "decor.svg": "b195352f726dd8fed343806b89ac766053cc76c2",
+    "drawing.svg": "c17d2e7cee91c01fe6620f0a67dde2c88da847dd",
+    "labels.json": "c39a9f9496ee0e304cc6417da066f2188dad5b40",
+    "map.svg": "54af4d2c4ae535aa51bcbfb75f0d84ba2d45a7fc"
+   },
+   "coverage": {
+    "G-5": "as in r0: walls clean, one-way.north still fades ledge-2 and the walls beside it (F003)",
+    "H-5": "the passage to 68/5 is open and fades out, unchanged",
+    "G-6": "floor-4 bends east and fades out, tunnel walls clean",
+    "H-6": "the arrow of z1wc now starts at the open end of floor-4 and keeps clear of the round hall",
+    "G-7": "floor-5 now turns east and ends open below the round chamber, 10 px clear of its wall; it no longer points at the chamber",
+    "H-7": "the arrow of z1wi starts at the open end of floor-5 and points at the shared name, clear of all walls",
+    "F-7": "tunnels unchanged, clean",
+    "F-8": "dead end and junction unchanged, clean",
+    "G-8": "the walls run on into the bent way past the exit without a seam, the rest is clean",
+    "H-8": "tunnel shape as before, clean; the tail of one-way.crossing still fades the wall in c4 (F003)",
+    "H-9": "ledge-1 is right; one-way.crossing still fades it and the walls, and its head covers the south tunnel's walls (F003)",
+    "I-8": "unchanged, clean",
+    "I-9": "unchanged; ledge-3 ends free on purpose, the bank becomes a slope beyond it",
+    "G-9": "chamber and tunnel unchanged but for a slight shift of the wall's hand-drawn wobble, clean",
+    "G-10": "shrine, stairway and tower unchanged, clean",
+    "H-10": "columns and pond unchanged, clean"
+   },
+   "summary": "The map is right and readable. The middle way to Wajaom Woodlands now turns east clear of the round chamber, and both exit arrows start at the open ends of their roads. Only the light border of the red arrows is left, which is for compose and the editors."
   }
  ],
  "findings": [
@@ -60,7 +90,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The way to Wajaom Woodlands runs up against the round chamber",
@@ -82,6 +112,13 @@
      "changed": [
       "floor-5"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-5 turns east at about y 945 and ends open at x 973, about 10 px clear of the round chamber's wall and joined to the tunnel without a seam. It no longer seems to lead into the chamber."
     }
    ]
   },
@@ -101,7 +138,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Two exit arrows start beside their road, not at its end",
@@ -124,6 +161,13 @@
       "exit.zone_line:z1wc",
       "exit.zone_line:z1wi"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both arrows start just past the open end of their road, z1wc at floor-4 and z1wi at floor-5, and clear every wall. That of z1wc is steeper than straight at the name, which is fine: straight it would run into the round hall."
     }
    ]
   },
@@ -157,6 +201,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Unchanged: the light border still fades ledge-1, ledge-2, ledge-t7a2a1 and the walls beside them. ledge-t1541d is in K-8, which has not changed. It waits for compose and the editors."
     }
    ]
   }
