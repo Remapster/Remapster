@@ -1,0 +1,130 @@
+{
+ "format": "remapster-findings/2",
+ "map": "208/2",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T12:36Z",
+   "reviewed": {
+    "decor.svg": "e9760217eef8e381f35791da9e8f1d1ac94de459",
+    "drawing.svg": "02829e69933671f2b631c047d0cf5716201d8eff",
+    "labels.json": "efb141e941aa99676e1303d1e4fafbe212d6e769",
+    "map.svg": "42a78b93c7a47fbe840d90a767241ffafc15a7bb"
+   },
+   "coverage": {
+    "J-5": "the passage to 208/1 is open, its walls run on a little and fade out; no name, as E-04 asks",
+    "I-6": "the tunnel's bend has both walls joined and even, natural ground, same course as the game map",
+    "J-6": "both walls of the bend run on unbroken into the passage, width as in the texture",
+    "I-7": "tunnel bend, both walls whole, no step or gap at the turn",
+    "J-7": "the way past the exit fades out, the arrow starts just above its end and touches nothing; the bend east beyond is rightly left out, the game map ends before it",
+    "G-7": "north-west side of the north cave, one closed natural line, agrees with the texture",
+    "H-7": "mouth of the tunnel to the north-east is open and true in width",
+    "G-8": "mouth of the tunnel to the west gallery is open, both walls whole",
+    "H-8": "south-east wall of the cave is whole; the drops listed here are the sides of loose rocks, which the game map leaves out",
+    "F-8": "tunnel bend, both walls whole; the drop near (756,1086) is a rock head leaning on the wall, no ledge",
+    "F-9": "cave tunnel and the south niche both open into the gallery, natural and built walls meet cleanly; ground changes at the gallery wall as in the texture",
+    "G-9": "the gallery narrows to the corridor with both corners joined, way open",
+    "J-8": "corridor to the exit, straight built walls, open at the zone line, dashes begin beyond it",
+    "I-9": "corridor and hall join openly, corner whole; the pillar stands free with paper inside",
+    "J-9": "both corners of the bend are joined, the way round is open",
+    "C-9": "west niche ends in a small natural round end, as on the game map, no gap where built turns natural",
+    "D-9": "niche and cave tunnel open into the gallery, corners joined",
+    "D-10": "tunnel into the cave at E-11 has both walls whole and widens as in the texture",
+    "E-9": "plain length of the gallery, both walls straight and whole",
+    "E-10": "north-east corner of the cave cuts in front of the rock head, as the game map does; the line is whole",
+    "F-10": "south niche: outline follows the wall lines; the change from laid to natural floor sits 9 px too far south (low finding)",
+    "H-9": "corridor opens into the hall, corner whole; pillar drawn as a closed square, as the surveyor found it",
+    "H-10": "south-west corner of the hall is joined, floor even round the pillar",
+    "I-10": "the hall narrows to the way south, open at its true width",
+    "L-9": "west wall of the east cave cuts in front of the rock head, as the game map does; whole",
+    "M-9": "outer wall whole; trap floor _5sp is plain floor as R-07 asks, so no line at its ring; the steep rim west of it has no line either, and the walkable data runs over it unbroken",
+    "L-10": "mouth of the cave tunnel open, both walls whole",
+    "M-10": "south-east wall of the cave whole, agrees with the texture",
+    "H-11": "west niche ends in a round natural end like the one at C-9, line whole, floor changes where the texture does",
+    "I-11": "way from the hall and the niche both open into the south gallery, corners joined",
+    "J-11": "plain length of the south gallery, both walls straight and whole",
+    "K-10": "north niche ends round, line whole, floor changes at the same place as in the texture",
+    "K-11": "the niche opens into the gallery at its true width, corners joined",
+    "L-11": "east end of the gallery is closed, the cave tunnel beside it opens cleanly",
+    "D-11": "south-west wall of the cave whole, agrees with the texture",
+    "E-11": "the lower tunnel is dashed where the cave covers it and solid from the cave's south wall on; doors flags _5so only because wall-7 below runs through it, which is the covered tunnel; trap floor is plain floor",
+    "D-12": "fork of the lower tunnels is open three ways, all walls whole",
+    "E-12": "tunnel bend, both walls whole; the stray stub line of the upper trim is rightly left out",
+    "C-12": "bend of the west tunnel, both walls whole",
+    "D-13": "tunnel bend south of the fork, both walls whole",
+    "C-13": "the way past the exit is open and fades, arrow and name clear below it; a faint darker band crosses the way at the zone line (low finding for compose)",
+    "E-13": "tunnel bend, both walls whole",
+    "E-14": "tunnel bend before the cave, both walls whole",
+    "F-14": "the tunnel opens into the cave without a line across, walls joined",
+    "G-14": "basin drawn as a pit with a closed line and fill up to it; the data shows a dry drop nobody reaches, so no water is right; cave walls meet its line"
+   },
+   "summary": "The map agrees with the game map and the data: every way is open, the walls join, both exits are named and the lower tunnels are clearly told apart from the cave above them. Two blemishes are left: the floor of the niche at F-10 changes in the wrong place, and a faint band crosses the west exit."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "F-10/c1",
+   "box": [
+    752,
+    1226,
+    786,
+    1242
+   ],
+   "ids": [
+    "floor-9",
+    "floor-11"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The floor of the niche changes 9 px too far south",
+   "text": "In texture:upper the laid floor of the south niche ends at y 1229 and natural ground begins there. On the map floor-9 runs on to y 1238 before floor-11 starts. In the niches at C-9, H-11 and K-10 the change sits where the texture has it. Right: the shared edge of floor-9 and floor-11 at y 1229, from x 755 to 781, with the built walls ending and wall-4 starting there too. The round end itself is right.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "C-13/b1",
+   "box": [
+    367,
+    1607,
+    405,
+    1611
+   ],
+   "ids": [
+    "floor-1",
+    "floor-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "A faint darker band crosses the way at the west exit",
+   "text": "At the zone line, y 1608 to 1609, a band about 1.5 px high runs across the whole way, about 6 of 255 darker than the floor on both sides (221,188,122 against 227,194,126). It lies where the drawn floor-1 and floor-2 meet, at y 1610, so it looks like an overlap of the two toned floors. E-02 asks that the floor goes on without a seam. Right: the same tone on both sides and across the join.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
