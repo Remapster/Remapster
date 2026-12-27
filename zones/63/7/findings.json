@@ -1,0 +1,75 @@
+{
+ "format": "remapster-findings/2",
+ "map": "63/7",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T15:20Z",
+   "reviewed": {
+    "decor.svg": "69863ee61fcb8c6a96256b584fcebfa2d47fda9b",
+    "drawing.svg": "1cde8b9fcf979de4f8f776bfa61b8264f4be5d3e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "f6069696affead50fd9fad4447c97fbe99fbf437"
+   },
+   "coverage": {
+    "G-5": "the way to 63/3 runs on past the cut, open, and fades out",
+    "G-6": "tunnel from the north and the top of the west chamber follow the texture; walls join, clean",
+    "H-6": "the bend and the fork south are open and as wide as in the data; clean",
+    "H-7": "the hall is open to all four ways, its low basin has no line as it is walked over; clean",
+    "F-7": "the way to 63/2 is open and fades out past the cut; its darker shade is the low end of the climb",
+    "G-7": "west chamber, ring and arm to 63/2 match the texture; the darker shade from a3 is the ramp going down from about 20 to 10 yalm, meant by H-02",
+    "G-8": "the tunnel is open at door _1rj: the doors tool counts its side walls, no line crosses; west end of the gorge is a closed pit",
+    "I-7": "the chamber's lava pool is a pit; the way round it is open on the east and south side, as in the texture",
+    "J-8": "east end of the gorge is one closed pit on the dark rock ring and the game map's outline; clean",
+    "H-8": "gorge ledges and the west bridge are open and lie on the walkable floor; pits filled up to their lines",
+    "I-8": "tunnel meets the north ledge, east bridge open; door _1rk is flagged for its side walls only, no line crosses the way",
+    "H-9": "dead-end chamber with its small nook is as in the data and on the game map; both tunnels to the gorge are open",
+    "I-9": "the loop and the tunnel to the gorge follow the texture; clean",
+    "F-8": "the bend down to 63/6 is open and joins the main tunnel; clean",
+    "F-9": "the way to 63/6 is open and fades out; darker shade is the low end of the ramp, as at 63/2",
+    "G-9": "fork to the dead-end chamber and the way south are open; the bump at c4 is in the texture and on the game map",
+    "G-10": "west side of the south hall follows the texture; walls join, clean",
+    "H-10": "hall and narrow way south are open and true; the floor's tone changes in a straight line at the cell's lower edge, see the finding in H-11",
+    "H-11": "pool is a pit with open floor round it, way to 63/8 is open; the floor's tone changes in a straight line at y 1344"
+   },
+   "summary": "The map follows the data and the game map: every tunnel, chamber, gorge ledge and rock bridge is drawn, and all four passages are open. One blemish is left for compose: a straight change of floor tone across level floor at the south end."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "H-11/b1",
+   "box": [
+    982,
+    1336,
+    1002,
+    1352
+   ],
+   "ids": [
+    "tone.L0.b0",
+    "tone.L1.b1",
+    "floor-1",
+    "floor-9"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Floor tone changes in a straight line across level floor",
+   "text": "At y 1344 the tunnel floor turns from plain (#eac883) to lighter (#edd095) along a straight line from wall to wall. The height map gives 50.05 yalm on both sides, at (992, 1343) and at (992, 1347), so there is no step or ramp. The line is where floor-1 (level 0) meets floor-9 (level 1): the tone follows the level pieces, tone.L0.b0 and tone.L1.b1, and not the height. Right is one even tone across the join (H-01), with any change of shade where the floor climbs. Also in: H-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
