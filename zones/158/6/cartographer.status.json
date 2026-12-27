@@ -1,0 +1,242 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "36bde6f5127942a1e51be259241b189d037eb790",
+    "features.geojson": "842029fd88af58135bfdcbd1e9d2f32259072659",
+    "frame.json": "ce8146cdcf194f1d67130bef8680698c31dfff80",
+    "trim.json": "5a5cebf78d57cc6977e3f89e356368e914824ee1",
+    "walkable.geojson": "dcb88d6eae960c07b787a2c3e840cb85bf85e193"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-ring",
+   "text": "The tower's eight turns lie over each other. They are drawn as one ring round the shaft, as on the game map, with floor-2 on floor-L1. The round chamber at the foot lies under the ring and is not drawn apart. No line marks where the ramp starts in the south-east, nor the seam in the north (x 1024, y 976 to 1005).",
+   "applies_to": {
+    "box": [
+     970,
+     970,
+     1078,
+     1078
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shaft-hole",
+   "text": "The shaft is marked data-hole because walked floor of level 0 lies at its bottom. A curb 1.2 to 1.4 yalm high runs round it on the ramp's side, more than the 1.0 yalm climb. If the curb is held to stop people from dropping in, data-pit would be the mark. Its line is of the built class because the curb is an even circle.",
+   "applies_to": {
+    "box": [
+     1004,
+     1004,
+     1044,
+     1044
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tower-mouth-open",
+   "text": "The ring is open to the corridor in the east, where people walk in at the foot. On the higher turns rock closes this spot. The game map draws a line across it.",
+   "applies_to": {
+    "box": [
+     1066,
+     1004,
+     1080,
+     1044
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tower-wall-foot",
+   "text": "The ring's outer line follows the foot of the rock beside the ramp, measured on base and turn2, about 5 px inside the traced lines, which follow the shelves above.",
+   "applies_to": {
+    "box": [
+     968,
+     968,
+     1080,
+     1080
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "way-up-passage",
+   "text": "The zone line z4e6 lies across the ramp at about 42 yalms and leads inside this zone; z4e5 beside it is an arrival. The ring goes on there, so there is no opening and no way beyond in context.",
+   "applies_to": {
+    "box": [
+     986,
+     968,
+     1034,
+     1010
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-shown",
+   "text": "The game map draws only the start of the hall, as a fork near x 1260 to 1290. The whole hall and its five corridors are drawn because the data has walkable floor there, joined to the corridor.",
+   "applies_to": {
+    "box": [
+     1212,
+     828,
+     1604,
+     1170
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "open-corridor-ends",
+   "text": "The five corridors end open where the data ends: (1408, 832), (1600, 896), (1600, 1024), (1216, 1152), (1472, 1152). The brief names no exit or passage there, so nothing is drawn beyond and they need no label. The loose ends lint lists are these.",
+   "applies_to": {
+    "box": [
+     1212,
+     828,
+     1604,
+     1170
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pillars-left-out",
+   "text": "The small round rock pillars along the hall's wall and the shallow scallops of the corridors are left out on purpose: the wall runs past them.",
+   "applies_to": {
+    "box": [
+     1131,
+     832,
+     1600,
+     1166
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "corridor-steps",
+   "text": "The corridor climbs from -19 to -16 yalms going east, in low steps, between about x 1090 and x 1132. The floor is plain there. The game map has lines across the corridor near x 1095, 1138 and 1216; the last is where the door _4e1 stands.",
+   "applies_to": {
+    "box": [
+     1088,
+     1004,
+     1134,
+     1044
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "door-4e1",
+   "text": "The door _4e1 stands across the corridor at x 1216. The way is open there at the corridor's full width: the height map shows no narrower frame. The door's box is 19 px wide, the corridor 28.",
+   "applies_to": {
+    "feature": "_4e1"
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "even-tone",
+   "text": "The tone's points are set to -140, -16 and 140 yalms on purpose, so that the whole map has one shade. With the points mapgen works out, a hard, jagged edge of tone lay across the ring, where the levels are divided and not where the ramp has a step.",
+   "applies_to": {
+    "box": [
+     970,
+     970,
+     1600,
+     1166
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "36bde6f5127942a1e51be259241b189d037eb790",
+    "features.geojson": "842029fd88af58135bfdcbd1e9d2f32259072659",
+    "frame.json": "ce8146cdcf194f1d67130bef8680698c31dfff80",
+    "trim.json": "5a5cebf78d57cc6977e3f89e356368e914824ee1",
+    "walkable.geojson": "dcb88d6eae960c07b787a2c3e840cb85bf85e193"
+   },
+   "outputs": {
+    "drawing.svg": "ce12ec6cd944e7b4e2d79007b97e821439bf3834"
+   }
+  }
+ ]
+}
