@@ -1,6 +1,11 @@
-# Decorator, map 177/1, r0
+# Decorator, map 177/1, r1
 
-There were no remarks or findings to answer.
+This round:
+
+- **F002, fixed:** the names of the west and east exits are 41 px higher, clear of the lone round rooms.
+- **New floorplan:** the stairs now end earlier at some exits and two passages are longer. No tread lies past the new ends, so the stairs are unchanged. The northwest and northeast arrows start 12 px farther out, clear of the longer passages.
+
+The map as a whole:
 
 - **Stairs:** ten flights, 37 treads each, from the start of the climb to the landing at 24 yalms. They are about 4.7 px apart on straight parts and fanned at the three bends. The 3D view shows real steps, not a ramp. The start and the end of each flight were checked on the height map, on both halves of the map.
 - **Water, landmarks, gold buildings, woods:** none. The brief lists no water, and the game map draws only halls, corridors and exit names.

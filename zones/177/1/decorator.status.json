@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "cdba308605017d95a1f3ad0a52749bce3c8ca80d",
+    "edges.geojson": "e88cffa5117f0717b4a652ea19bad250e471209f",
+    "features.geojson": "4060c963293caea7ffe7734a679c4f1aa9de406c",
+    "frame.json": "5a32c78ee87662020bea9359b74e9e4b66684f6a",
+    "trim.json": "5729697006d05e434c0d5366c919527a47dc0122",
+    "walkable.geojson": "35adba1f6279b3f2789ccf906147d3acbbc4c69c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -43,11 +61,11 @@
   },
   {
    "id": "exit-arrows-past-halls",
-   "text": "Six exits are doors over a hall or corridor (the exit-over-floor entries). For z4x0, z4x2, z4xg and z4x6 the arrow starts past the hall below, on the exit's own axis. For z4xi and z4x4 it is raised 28 px, as the game map draws it, so that it does not run over the hall.",
+   "text": "Eight exits are doors over a hall or corridor (the exit-stairs-end entries). For z4x0, z4x2, z4xg and z4x6 the arrow starts past the hall below, on the exit's own axis. For z4xi and z4x4 it is raised 28 px, as the game map draws it, so that it does not run over the hall. For z4xe and z4x8 it starts 38 px past the end of the stairs, beyond the passage to the next map that now runs up beside them.",
    "applies_to": {
     "box": [
      330,
-     1040,
+     400,
      1718,
      1700
     ]
@@ -76,6 +94,23 @@
    "outputs": {
     "decor.svg": "959ce0895b1c9d5d037b46db57f286ca1d43595e",
     "labels.json": "e6c4d6ea8ad8c67e972a26af6309a5d886b54ea3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "cdba308605017d95a1f3ad0a52749bce3c8ca80d",
+    "edges.geojson": "e88cffa5117f0717b4a652ea19bad250e471209f",
+    "features.geojson": "4060c963293caea7ffe7734a679c4f1aa9de406c",
+    "frame.json": "5a32c78ee87662020bea9359b74e9e4b66684f6a",
+    "trim.json": "5729697006d05e434c0d5366c919527a47dc0122",
+    "walkable.geojson": "35adba1f6279b3f2789ccf906147d3acbbc4c69c"
+   },
+   "outputs": {
+    "decor.svg": "959ce0895b1c9d5d037b46db57f286ca1d43595e",
+    "labels.json": "155391540908f8de21d78305ce2afa4167d115c0"
    }
   }
  ]
