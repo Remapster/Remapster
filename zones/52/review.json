@@ -16,6 +16,17 @@
    "sent": {
     "52/2": 2
    }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T09:30Z",
+   "reviewed": {
+    "52/1": "e027b2859a6d4ffd6afd84aaa83dd68bacca9f48",
+    "52/2": "ce9bcf1e00537b1458bb219954d66b7640001959"
+   },
+   "summary": "The two maps now look like one zone: 52/2 has the same woods as 52/1, and its real mountains stayed. The drop on Tandjana Islet has its red arrow. Only the unnamed south tunnel of 52/2 is open, and that is for the editors.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -104,7 +115,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The woods are drawn as hills, on 52/1 as trees",
@@ -116,6 +127,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "No hill is left on 52/2. Woods of the same small trees as on 52/1 stand where the game map draws its groups, and the four mountains stayed. The two groups moved to clear the Jade Sepulcher name still read as the game map's."
     }
    ]
   },
@@ -135,7 +153,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The one-way drop on Tandjana Islet has no red arrow",
@@ -147,6 +165,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The red arrow crosses the ledge from the upper floor in the east to the lower ground in the west, clear of the pool and the walls, and the ledge line stays. That players can drop there is likely, not proved."
     }
    ]
   },
@@ -175,6 +200,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "The south tunnel still has no name and no arrow, and exits.json still has no exit for it. An editor has to say where it leads, or that it is a dead end."
     }
    ]
   }
