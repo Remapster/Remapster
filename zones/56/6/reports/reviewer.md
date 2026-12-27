@@ -1,12 +1,13 @@
-# Review r0 of 56/6, Periqia
+# Review after the zone review, 56/6, Periqia
 
-The map is in good order. All 14 cells were looked at; there are two findings, both low.
+All five open findings are fixed. Two new ones, both low, are about the red arrows.
 
 Unsure of:
 
-- **Rock in the round cave (G-9/a2):** the game map leaves it out, W-05 asks for a line. It is low because the cave is wide and nobody goes wrong there.
-- **The two lofts without a stair (F-7, H-10):** neither the pictures nor the 3D view show a stair. Whether F-03 is meant for something as small as a loft is for the editors to say.
-- **Lofts as a whole:** the game map draws the six store chambers as plain outlines. The lofts are floor people walk on, so F-02 lets them show, but they are the busiest thing on the map.
-- **Passage to 56/2 (G-6):** open here by the data and the brief, closed on the game map. Left as it is.
+- **Size of the arrows:** each is about 96 px long, some 60 yalms on this map, and the four are now the strongest thing in the halls. The stencil has one size, so this is no finding; the editors may want a smaller one for maps of this scale.
+- **One arrow for each bank:** each bank has a ledge on two sides and an arrow on one only. F004 asks for one at each bank, so I left it.
+- **The light border over lines:** E-09 asks for the border and L-06 keeps lines out of a halo. I read them together; the editors may see it otherwise.
+- **Whether people can drop there:** I took this from the zone review. This folder shows the heights, but not that the game lets people jump.
+- **The rock in the round cave and the paler lofts** are drawn as the style guide has them; the game map shows neither.
 
-The checks: lint names three short door jambs, which are right. Drops lists natural slopes, crates and posts under the lofts, and things in the water; only the rock in the round cave became a finding. Reach names two places at the east edge, both explained: the pool bed and the rock with the way past it to the north.
+The checks: lint names three short door jambs, which are right. Reach names two places at the east edge, both explained. Labels: none on this map.

@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "56/6",
- "next_id": 6,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -30,6 +30,34 @@
     "H-10": "store chamber; the west loft has no stair (3D view agrees), its lines should be paler: see the finding in F-7"
    },
    "summary": "Ways, levels, water, rope bridges and all passages match the data and the game map, and every spot can be reached. Two small things are left: a rock in the round cave without an outline, and two lofts nobody can reach drawn at full strength."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T15:13Z",
+   "reviewed": {
+    "decor.svg": "fdfa12cb44c7305d5f2f38bca3e81549ff8d122b",
+    "drawing.svg": "ce223f91e5003963c814a17e1f4ccd8c0d5d9121",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "67dcaf67a13b1b766cda073b2b86f9bc24903e6e"
+   },
+   "coverage": {
+    "G-6": "way to 56/2 now has dashed sides like the one to 56/5; round chamber unchanged; clean",
+    "H-6": "unchanged, way to 56/5 open; clean",
+    "G-7": "pools greener now, two red arrows across the ledges of the north banks; the tip of the north-east one is in the tunnel mouth, see the finding",
+    "H-7": "unchanged, tunnels and pillars; clean",
+    "F-7": "east loft without a stair is paler now, the rest unchanged; clean",
+    "F-8": "unchanged: store chamber, door _jk5 open, spiral chamber; clean",
+    "G-8": "pools greener, arrow drop-north-west goes from the bank over wall-49 to the lower floor, clear of water and walls",
+    "H-8": "two arrows from the banks over wall-44 and wall-47 to the lower floor, clear of the pools; pools greener, the ravine keeps its colour",
+    "I-8": "unchanged, ravine water-5 and both ways east; clean",
+    "F-9": "west side of the round cave, unchanged; clean",
+    "G-9": "the rock in the round cave has its closed outline and no floor inside; the rest unchanged; clean",
+    "H-9": "unchanged, door _jk6 open, junction and store chamber; clean",
+    "G-10": "unchanged, spiral chamber and store chamber; clean",
+    "H-10": "west loft without a stair is paler now; clean"
+   },
+   "summary": "All five open findings are put right: the rock has its outline, the two lofts step back, the basins are greener, the four banks have their arrows and the way to 56/2 is dashed. Two blemishes of the new arrows are left, both low."
   }
  ],
  "findings": [
@@ -48,7 +76,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The rock in the round cave has no outline",
@@ -71,6 +99,13 @@
       "wall-tf3713",
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The rock at 853,1137 has one closed natural outline, no floor inside and no hole or pit fill."
     }
    ]
   },
@@ -92,7 +127,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Two lofts without a stair are drawn as if people could reach them",
@@ -115,6 +150,13 @@
       "wall-76",
       "wall-85"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-76 and wall-85 are drawn at half strength in the finished map, and both floors are as they were."
     }
    ]
   },
@@ -147,6 +189,13 @@
       "water-3",
       "water-4"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "water-1 to water-4 show the greener pond colour, and water-5 keeps that of the river."
     }
    ],
    "role": "decorator",
@@ -167,7 +216,7 @@
    "category": "design",
    "title": "The enclosed basins have the colour of rivers and sea, on other maps that of ponds",
    "text": "The same basins under the same rope bridges are the greener rm-f-pond on 56/4, 56/5, 56/7 and 56/9, and rm-f-water here. Ponds have the greener colour (S-03), and one kind of thing has one style on all maps (Z-01). water-1 to water-4 are enclosed basins and the pools beside the two bridges. Make these four rm-f-pond. water-5 stays rm-f-water: it is the ravine that goes on as water.ravine on 56/7.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F004",
@@ -198,6 +247,13 @@
       "drop-south-east",
       "drop-south-west"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Each of the four banks has one red arrow across its ledge, tail on the bank at about 15 yalms, head on the lower floor, clear of the pools."
     }
    ],
    "role": "decorator",
@@ -212,7 +268,7 @@
    "category": "missing",
    "title": "The one-way drops of the halls have no arrow",
    "text": "On the upper bank at the bridge's end the floor is at about 15 yalms, and the hall's floor below the ledge at about 5 to 8. Nobody climbs back up there, so it is a one-way drop (E-09). 56/3 and 56/9 have the red arrow at the same ledges of the same kind of hall; this map has none. Four banks: 930,925 and 861,983 at the north bridge, 1059,984 and 990,1054 at the south one. Set the stencil rm-one-way across the ledge, tail on the bank, head on the lower floor, clear of water and lines.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F005",
@@ -240,6 +296,13 @@
      "changed": [
       "floor-16"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The sides of the way to 56/2 are dashed and fade out, like those of the way to 56/5."
     }
    ],
    "role": "cartographer",
@@ -257,7 +320,70 @@
    "category": "design",
    "title": "The north passage has solid sides, on 56/2 dashed ones",
    "text": "Each of these passages is a tunnel with a door and rock over it, and the map on the other side shows its sides dashed. Here they are solid, so one passage looks open on one map and covered on the other (E-02, Z-01). Put data-covered=\"yes\" on the floor of the way past: floor-16 (to 56/2).",
-   "status": "open"
+   "status": "fixed"
+  },
+  {
+   "id": "F006",
+   "role": "decorator",
+   "cell": "G-7/d1",
+   "box": [
+    914,
+    834,
+    940,
+    862
+   ],
+   "ids": [
+    "drop-north-east"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The tip of the north-east arrow is in the tunnel mouth",
+   "text": "The head of drop-north-east ends at about 927,839, between the two walls of the tunnel that goes north from the hall (its mouth is at about v 850). So it reads a little as the way into the tunnel and not as the drop to the hall's floor, and E-09 wants room around the head. Right: the same arrow about 8 to 10 px farther south, still across wall-42, with its tail on the bank clear of wall-43 and its tip in the hall.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "role": "compose",
+   "cell": "G-7/d3",
+   "box": [
+    924,
+    892,
+    942,
+    906
+   ],
+   "ids": [
+    "wall-42",
+    "wall-44",
+    "wall-47",
+    "wall-49"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The arrows' light border fades the ledge lines",
+   "text": "Beside each red arrow the ledge it crosses is washed out to a pale brown for about 8 px on both sides, here wall-42, so the drop looks partly open just where the arrow marks it. The hall's east wall at about 942,865 is paler beside the arrow too. E-09 asks for a soft light border, but L-06 lets a halo take no line. Right: the border lightens the floor only, and the lines keep their full colour up to the arrow. Also in: G-8 (wall-49), H-8 (wall-44, wall-47).",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
