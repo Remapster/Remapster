@@ -216,6 +216,7 @@ impl Core {
         self.names.draw(list, subject, start, clip, [window.scale, window.second()]);
         // Out of the way of the pins that it has to look at.
         let mut edited = self.pins.window.take();
+        let from = list.vertices.len();
         if let (Some(on), Some(edited)) = (pins, &mut edited)
             && let Some(pin) = self.pins.get(edited.pin)
             && let Some(at) = on.map.place(pin.world())
@@ -244,6 +245,10 @@ impl Core {
         if let Some(menu) = &self.menu {
             let mut picture = Pictures { list, clip: window.all, sheet };
             menu.draw(&mut picture, theme, window.scale, window.all, now.mouse, &mut self.hits);
+        }
+        // Whoever types has to see it. The map stays under the game's menu.
+        if self.pins.window.is_some() {
+            list.over_from(from);
         }
     }
 }

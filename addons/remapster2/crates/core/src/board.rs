@@ -8,6 +8,7 @@ use crate::{
     pack::{self, UNITS},
     pin_window::PinWindow,
     pins::{Change, Look, Pin, PinColour, Symbol, has_room},
+    read::Colour,
     sheet::{Pictures, Sheet},
     theme::{Theme, Tint, rules},
     view::View,
@@ -365,7 +366,7 @@ impl Board {
             let place = ways(p.written(&own.pin.name), size, half, scale)[way].moved(at);
             [place.x, place.y + place.h * 0.78]
         };
-        let [paper, ink] = [Tint::Paper, Tint::Ink].map(|tint| theme.colour(tint).premultiplied());
+        let [paper, letters] = [theme.colour(Tint::Paper), theme.pin_names()].map(Colour::premultiplied);
         for (own, at) in shown() {
             let start = start(&Pictures { list, clip, sheet: main }, own, at);
             Pictures { list, clip, sheet }.spell(&own.pin.name, start, paper, |c| keys.letter(c));
@@ -373,7 +374,7 @@ impl Board {
         let mut p = Pictures { list, clip, sheet: main };
         for (own, at) in shown() {
             let start = start(&p, own, at);
-            p.write(&own.pin.name, start, ink);
+            p.write(&own.pin.name, start, letters);
         }
     }
 
