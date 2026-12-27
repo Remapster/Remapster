@@ -1,0 +1,101 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "8175c1bd7710bc4c2f333a0bb6192f185d2aa3bd",
+    "edges.geojson": "326029e1a2f2872ff56f5c23818858fee69e6086",
+    "features.geojson": "03445a32af8f1f7917f7250e8d37a73e8fe00fef",
+    "frame.json": "54e4c573b461509fd8412bb9a1f3013b6080b2a3",
+    "trim.json": "51a0c01a8d01c20425e351919552164203e15383",
+    "walkable.geojson": "8a87445608b0557032290cd0a3d575c257cd1459"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-landmarks",
+   "text": "decor.svg is empty on purpose. The game map draws no water, landmark, tree, hill or building here, and its only name is that of the western exit, Cape Teriggan. The texture shows knee- to waist-high shrubs on the sand and a few trees on the hilltops; the game map has none of them, so no stencils stand for them (L-07, L-08).",
+   "applies_to": {
+    "box": [
+     768,
+     896,
+     1280,
+     1152
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ledge-east-no-arrow",
+   "text": "No red one-way arrow at ledge-1 (E-09). The rock face falls about 3 to 3.5 yalms to the east, most of it within about 3 yalms, so roughly 45 degrees or steeper; in 3D it is a rock band from cliff to cliff. Whether players can climb back west is not known: the data counts the face as floor. Somebody must try it in the game: if they cannot, add the arrow at (1184, 1028), pointing east; if they can, ledge-1 should be opened or removed.",
+   "applies_to": {
+    "box": [
+     1180,
+     1008,
+     1192,
+     1048
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "second-exit-label",
+   "text": "The south-east exit has its own name and arrow, though the game map draws neither that tunnel nor the name: the data has the exit. It is 486 px from the western one, too far to share a name (E-05).",
+   "applies_to": {
+    "box": [
+     660,
+     1216,
+     1100,
+     1284
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "8175c1bd7710bc4c2f333a0bb6192f185d2aa3bd",
+    "edges.geojson": "326029e1a2f2872ff56f5c23818858fee69e6086",
+    "features.geojson": "03445a32af8f1f7917f7250e8d37a73e8fe00fef",
+    "frame.json": "54e4c573b461509fd8412bb9a1f3013b6080b2a3",
+    "trim.json": "51a0c01a8d01c20425e351919552164203e15383",
+    "walkable.geojson": "8a87445608b0557032290cd0a3d575c257cd1459"
+   },
+   "outputs": {
+    "decor.svg": "bc86600acf02d7d9e6d88f76ba25440afbda20da",
+    "labels.json": "ee6ac75b0042263ef7549aff17e3fea82a28bce7"
+   }
+  }
+ ]
+}
