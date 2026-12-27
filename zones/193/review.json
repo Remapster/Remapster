@@ -1,0 +1,59 @@
+{
+ "format": "remapster-findings/2",
+ "map": "193",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T10:15Z",
+   "reviewed": {
+    "193/1": "b5d353c32935cbe3d4570a079909c309b941e305",
+    "193/14": "de69643835f8442aa30121996c9374543c81eff9",
+    "193/15": "0cd4228e8bcdf004a2122958e005a6456ea22554",
+    "193/2": "464b30cb7f42492a919abc239f66366eb3379179"
+   },
+   "summary": "The four maps fit together: all seven passages lie at the same place and are open on both sides, and walls, slopes, drops and the exit name are drawn alike. One thing misleads: on 193/14 the dead end south of the passage fades out like a way that goes on, while 193/15 and the game map close it.",
+   "taken": 1
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "193/14",
+   "role": "cartographer",
+   "cell": "F-12",
+   "box": [
+    756,
+    1552,
+    812,
+    1586
+   ],
+   "ids": [
+    "floor-4"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The dead end in the south looks like a way on",
+   "text": "Past the passage at (704, 1504) the way forks. Both arms of floor-4 fade out at their east end, so both look as if they lead on. Only the north arm does, to the west hall of 193/15. The south arm is a dead end: the game map of 193/14 closes it with a round end at about (806, 1568), the walkable floor of 193/15 ends there, and 193/15 draws it closed at (804, 1567). Right: the south arm ends in a closed wall at about (806, 1568), as on the game map, and does not fade out to nothing there; for example a wall round its end, from about (796, 1560) by (806, 1568) to (782, 1579). The north arm stays open and fading at (802, 1440).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "193/1",
+  "193/2",
+  "193/14",
+  "193/15"
+ ]
+}
