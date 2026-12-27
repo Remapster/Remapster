@@ -193,6 +193,49 @@
     "cartographer:gone-exits-k6": "followed"
    },
    "summary": "The three caves at K-3 and K-6 are now closed where their ground ends, as the editors asked, and their mouths stay open. Both exits, the closed gates, the ramp at F-9 and the new south-east edge agree with this zone's data, and every way can be followed. One blemish is raised: the south side tunnel at C-8 is still open at its end."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-27T00:49Z",
+   "reviewed": {
+    "decor.svg": "9d3ae85a43ed35bc4ed59cf2499b3ccd9bbb576d",
+    "drawing.svg": "afbc25959949b71937fb3cb9ffc869d4d9bf4b3b",
+    "labels.json": "f0a0143c20295d331a917f5de6d3fcb7146367f7",
+    "map.svg": "039cf1ca7390fdad215e0c59c717f20fdee94936"
+   },
+   "coverage": {
+    "S1": "only plants and rocks gone; walls and road.north as in the original, clean",
+    "S2": "the cave at K-3 is dashed, open to the field and closed at its end by wall-92; the palisade pieces at J-3 are passed on foot and left out",
+    "S3": "only small barricades differ; wall and road clean",
+    "S4": "watchtower.i6 stands south of the ramp, both ledges and the turn of the way show",
+    "S5": "the cave at K-6 west is closed at its end by wall-93 and open to the field; the rest only plants and rocks",
+    "S6": "the cave at K-6 east is closed at its end by wall-94 and open to the field",
+    "S9": "the way at E-7 ends at the palisade's line, closed by wall-81; nothing is drawn behind it",
+    "S10": "the three legs of the ramp at F-9 are open, both towers stand clear of it",
+    "S11": "the gate to Grauberg [S] is open at the door and the way past it fades; watchtower.g8 clear of the creek",
+    "S12": "only small barricades and lanterns are new; creek, bridge and road as in the original",
+    "S7": "the south side tunnel of the lost exit is taken out whole and the bank closed there; the north one is closed at its end and stays pale",
+    "S8": "the gorge's banks and low bridge are pale, nobody reaches them; twin towers and watchtower.d8 stand clear",
+    "S13": "watchtower.i7 stands on its terrace, clear of the ledges; barricades too small to draw",
+    "S14": "only plants gone; ledges as in the original",
+    "S15": "watchtower.i8 fits between the ledges; Zegham Hill has its letters clear of the lines",
+    "S16": "road.bastok turns south in the open field, clear of the walls",
+    "S17": "wall-71 follows this zone's rock without a gap down to the gate",
+    "S18": "the former way at L-8 is closed by wall-71, no floor or wall left behind it; the notch at K-8 is this zone's rock",
+    "S19": "only plants gone and thin wall ruins under 30 px, too small to draw; the edge follows this zone's rock",
+    "S20": "no road in the eastern field, as the original's road to L-8 is gone from the ground",
+    "S21": "only plants gone; wall as in the original",
+    "S22": "the round fort stands for the lost guard house, without a name; watchtower.e11 beside the road",
+    "S23": "the way at H-11 ends at the shut gate, closed by wall-72 corner to corner; nothing behind it",
+    "S24": "watchtower.h9 clear of wall-10 and the road; the rest barricades and plants",
+    "S25": "only a plant gone; wall as in the original",
+    "S26": "the gate to Bastok Markets [S] is open between its two towers, the road leads into it and the way past fades; the decor on wall-3 and wall-71 that decor-check names is the gate itself",
+    "S27": "the way at E-11 ends at the shut gate, wall-84 lies along it and joins both walls; nothing left of the way to E-12",
+    "S28": "only plants gone; wall as in the original",
+    "whole": "beside the original: all lost exits are closed or left out, both new ones have arrow and name with the right name nearest the tip; the road to the south-east gate follows the texture. The pale lines of the gorge, also the part of wall-42 at E-8 away from the listed places, come from its being out of reach. Door _2g0 has its opening between the gate halves; the loose ends of ledge-75, ledge-76 and ledge-tc1a13 are the open turns of the ramp; Zegham Hill and the leader of Drachenfall are as in the original"
+   },
+   "summary": "The ticket is met: the ways at E-7, E-11 and H-11 end at a closed wall on the palisade and the two shut gates, and no floor, line, stairs or name is left behind them. The south side tunnel at C-8, the way to a lost exit, is taken out too, which settles the last open finding. Both exits are open and named, no building has a name, and nothing new was found."
   }
  ],
  "findings": [
@@ -356,7 +399,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The south side tunnel at C-8 is open at its end, though its exit is gone",
@@ -368,6 +411,26 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The open end is gone, but in another way than proposed: the whole south tunnel is taken out, not closed at its far end. It was the way to the lost exit and nobody can reach it, so by E-11 nothing of it is drawn, no floor, pale lines or dashes. The bank's line now runs on to the wall at (437, 1056), where the tunnel began. The north tunnel was no exit and stays as it was.",
+     "changed": [
+      "wall-47",
+      "wall-48",
+      "floor-28",
+      "wall-30"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the whole south tunnel is gone, floor and both walls, and the bank's line meets the wall near (437, 1056) without a gap; E-11 asks for just that at a lost exit, so it is better than the closing line proposed"
     }
    ]
   }

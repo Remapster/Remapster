@@ -1,20 +1,17 @@
 # North Gustaberg [S], 88/0, round r0
 
-There was no feedback and no open finding. I checked the last run's decor and labels against the floorplan, the texture and the game map, and changed nothing in them.
+This run is for ticket #350: nothing may be drawn behind a closing, and a building nobody can enter has no name. There was no feedback and no open finding. I checked the decor and the labels against the new floorplan and found nothing to take out, so `decor.svg` and `labels.json` are unchanged.
 
-## What is on the map
+## The ticket
 
-- **Road:** the east road runs south to the gate of Bastok Markets [S], as the ground does here.
-- **Landmarks new in this zone:** the round fort at D-10, the twin-towered house at E-9, ten watchtowers and the gate to Bastok Markets [S].
-- **Removed from the original:** the hut at D-10 and the label Outpost.
-- **Exits:** both labels stand on open paper, with their arrows at the end of the drawn ways.
-- **Kept from the original:** water, bridges, the other roads and the names the game map prints.
-- **Earlier findings:** F001, F002 and F003 are still fixed.
+- **Behind the closings at E-7, E-11 and H-11:** the decor has no stairs, landmark, road, name or arrow there. The preview shows plain paper behind each closed wall.
+- **The side tunnel at C-8, taken out by the cartographer:** nothing of the decor lay on it. The creek still ends cleanly at the bank.
+- **Stairs:** the decor has none anywhere on this map.
+- **Names of buildings:** none are left. Outpost, the only one of the original, was already removed in an earlier run. The labels are two creeks, the waterfall, Zegham Hill and the two exits.
+- **handoff.json:** I added a note on the closings, and took the hut behind the palisade at E-7 out of the note on things left out for lack of room.
 
 ## Unsure
 
-- The game map still shows the original's road through K-8 to L-8. I followed the ground.
-- The game map draws none of the watchtowers. Five stand off their true place, by 2 to 18 px, and the one at J-9 is left out because it would hide the road.
-- The beastmen's towers at J-3 and E-7 are left out: the ways there are too narrow for a symbol.
-- The arrow of Grauberg [S] is turned from 330 to 300 degrees to stay clear of the leader of Drachenfall.
-- `labels`, `leaders` and `decor-check` still report a few places. I looked at Zegham Hill, the end of the leader of Drachenfall, the bridges and the new landmarks on the preview: they read well, and handoff.json names those kept from the original.
+- The foot of the gorge can no longer be reached, but no gate or wall closes it off. It stays with paler lines, as the cartographer drew it, and so do the creek, the waterfall and the planks of the low bridge. If the editors want the gorge left out too, those planks go with it.
+- The label Grauberg [S] stands north-east of the closed way at E-7. Its arrow and the open way at F-7 show where it belongs, so I left it.
+- `decor-check` and `labels` still say NOT OK, for the fort, the house, the gate to Bastok Markets [S], the bridges and Zegham Hill. The drawing under these has not changed for this ticket as far as I can see, and they read well on the preview.
