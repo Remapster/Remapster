@@ -1,13 +1,15 @@
-# Zone review r0, 274 (Outer Ra'Kaznar)
+# Zone review r1, 274 (Outer Ra'Kaznar)
 
-Both maps are whole and match their game maps. They meet only at the lift; `passages.json` lists no passage. No floor is drawn on both maps, and I saw none missing from both.
+The square halls of 274/1 and the lift labels of 274/2 are fixed, and now match the other map. The six holes of 274/1 stay holes. Two new findings: one low for the cartographer of 274/2, one medium for `data`.
 
-Four findings: three medium (square halls and holes on 274/1, lift labels on 274/2) and one low (corridor widths on 274/1).
+## Corrected from r0
+
+- **Corridor widths (F004).** I asked 274/1 to widen its corridors. That was wrong: I had measured the floor slab, not the walls. The traced walls on both maps fit 274/1. I withdrew F004 and raised it on 274/2, as low. It is a blemish and misleads nobody.
+- **Holes (F002).** I took them for pits because no floor lies below. By the replies, markers in the data lead from them to this zone.
 
 ## Unsure
 
-- **The lift as the passage.** Both maps have the same shaft with four platforms, at about 140 yalms on 274/1 and -100 on 274/2. That it joins them is my reading of this, not something the data says.
-- **East gate of 274/1 (N-7).** It is drawn as an open way that fades out, with no name, and `exits.json` is empty. In 3D a large pale gate closes it. I do not know where it leads. The similar east end of 274/2 (L-8) has a plain dark door and is drawn closed. No finding, as nothing here says which zone it would be.
-- **West chambers.** 274/1 (C-7) has a small platform in the middle, 274/2 (C-8) steps at the wall. The textures differ too, so I take them for two different things. They may be warps.
-- **Corridor widths.** 274/1 follows the walkable floor and 274/2 the floor's edge in the texture. I chose 274/2 as the model because the doorways then show. The other way round would also make them alike.
-- **Lift platforms.** They are about 36 px across on 274/1 and 32 px on 274/2. Too small to raise.
+- **Where the six holes land.** Neither the replies nor my files say.
+- **East gate of 274/1 (N-7).** That it leads to zone 267 comes from the cartographer's reply; `features.geojson` is not in my sandbox. `exits.json` is empty, so I raised it for `data`.
+- **The lift as the passage.** `passages.json` is empty. That the lift joins the maps is my reading of the two matching shafts.
+- **West chambers.** 274/1 (C-7) and 274/2 (C-8) are drawn differently, but so are their textures. They may be warps.
