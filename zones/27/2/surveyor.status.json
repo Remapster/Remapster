@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (aqueduct 0.999; all floor 0.998); marked not floor, in none of these shares: 1263.2 m.u.² of reached floor: aqueduct.ops[1] 506.9 (tops of lintels, door frames and pillar capitals, and the top of the shaft at C-8: the highest walked floor is at 6 to 7 yalm); aqueduct.ops[2] 461.8 (tops of the arches over the mouths of the halls, capitals and lamp brackets: walked floor lies at 0 or 6, with only ladders between); aqueduct.ops[3] 77.4 (water outlets high in the hall walls at 8.4 yalm, dry: no stair or ladder leads up); aqueduct.ops[4] 77.3 (water outlets high in the hall walls at 8.4 yalm, dry: no stair or ladder leads up); aqueduct.ops[5] 65.8 (water outlets high in the hall walls at 8.4 yalm, dry: no stair or ladder leads up); aqueduct.ops[6] 6 (ribs across the ceiling of the sewer tunnels, walked floor there is at 0); aqueduct.ops[7] 2.3 (ribs across the ceiling of the sewer tunnels, walked floor there is at 0); aqueduct.ops[8] 4 (ribs across the ceiling of the sewer tunnels, walked floor there is at 0); aqueduct.ops[9] 12.8 (ribs across the ceiling of the sewer tunnels, walked floor there is at 0); aqueduct.ops[10] 19.6 (small water outlets in the walls of the small rooms, 2 to 8 yalm up: no way to reach them); aqueduct.ops[11] 19.7 (small water outlets in the walls of the small rooms, 2 to 8 yalm up: no way to reach them); aqueduct.ops[12] 23.5 (small water outlets in the walls of the small rooms, 2 to 8 yalm up: no way to reach them); aqueduct.ops[13] 5.6 (small water outlets in the walls of the small rooms, 2 to 8 yalm up: no way to reach them); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "2461fbbd1c6e33c03abcc51d04bdfff02c85a028",
+    "frame.json": "8dba19a9f3d41e66bcf0fea1be814e3ddf988936",
+    "walkable.geojson": "8c702ab6fa04fd4e843f1a9f85e736717055b816"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "nothing-of-gamemap-removed",
+   "text": "The trim removes only ceilings, upper walls, lintels and arch tops. No shape the game map draws is gone.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "floor-the-gamemap-omits",
+   "text": "The data has walked floor the game map does not draw, and the trim shows it: the small room at C-8 with its tunnel down to the hall at C-9; the tunnels at 6 yalm from G-6 by the room at I-5 to the halls at I-6 and K-5; the hall at K-4/K-5 with the sewer north of it up to J-2; and the two short tunnels at G-10 and K-10 that lead to map 27/1.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ladder-doorways",
+   "text": "Six doorways join a hall at 0 yalm to a tunnel at 6 yalm by a ladder, at map units (224,192), (289,193), (97,289), (353,159), (223,319) and (353,319). The way is open there: a drop with a ladder, no wall across. The lintels over them are cut away.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-pits",
+   "text": "The dark eight-sided and half-round areas in the halls are pits, about 6 yalm deep, and the data says nobody reaches their bottom. The two long pits of each large hall have a bridge of plain floor between them. Drains lead from the pits under the hall floor; their lines are kept out with city_deepest_line_yalm 5.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-outlets",
+   "text": "The short stubs on the outside of the halls and of the small rooms are water outlets high in the wall, about 8.4 yalm up in the halls and 2 to 8 in the small rooms. No stair or ladder was seen to them. They are marked as not floor, though walkable.geojson and the brief list them (P39 to P58). Dark stains on the hall floor lie below them. Slivers of two of them stay in the picture at (184,229) and (184,325).",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "brief-upper-pieces",
+   "text": "None of the pieces the brief lists on levels 1 and 2 is a bridge or floor to draw, also those with 'crosses the floor: yes'. They are outlets, arch tops, capitals and ceiling ribs.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sewer-channels",
+   "text": "In the sewer tunnels a channel, its bed 1 yalm lower, runs between two walkways. The data calls it water, the game map shows plain ground, and in the 3D views the bed looks dry. The data also says the bed is not reached, but it is one step down from the walkways. The trim shows it; whether it is drawn as water is open.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stubs-at-8",
+   "text": "The narrow stubs at (108,256), (147,256) and (428,256), up a few steps behind the small rooms, are walked floor. The one at C-8 has a shaft going up to about 26 yalm. Ladders go up the end walls of all three stubs (seen in 3D), so they look like ways to another map, though the brief lists no passage there.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "2461fbbd1c6e33c03abcc51d04bdfff02c85a028",
+    "frame.json": "8dba19a9f3d41e66bcf0fea1be814e3ddf988936",
+    "walkable.geojson": "8c702ab6fa04fd4e843f1a9f85e736717055b816"
+   },
+   "outputs": {
+    "trim.json": "fe9153c8d737dbf29504ca45968867477ac67b49"
+   }
+  }
+ ]
+}

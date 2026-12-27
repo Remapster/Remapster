@@ -1,0 +1,176 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (halls 1.000; all floor 1.000); marked not floor, in none of these shares: 1132.9 m.u.² of reached floor: halls.ops[1] 1132.9 (tops of the store racks, door heads, wall ledges and beams, 3 yalms and more over the floor; only small ladders lean on the racks); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8adec92a84e7aeb3858fc7d2b379855867b1a289",
+    "frame.json": "ef6e4c3cce8d4ff09abcd8ab92323c76439d4fe4",
+    "walkable.geojson": "e93d7c33d88b53da8be7d4a8a7ce385501e24577"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "game-map-leaves-out-floor",
+   "text": "The game map draws only the two outer loops: four halls, the corridors between them and the two well chambers. The data and the halls trim also have, on both sides, the inner corridor between the halls with a side corridor to a chamber with a stone slab, a chamber beyond one hall (doors _0re and _0rj), and in the east two corridors north and south. The trim removes nothing the game map draws: only ceilings, beams, lamps, door heads and rack tops.",
+   "applies_to": {
+    "box": [
+     108,
+     188,
+     404,
+     324
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hidden-doors",
+   "text": "Doors _0re, _0rf, _0rg, _0rh, _0ri, _0rj, _0rk and _0rl are listed at the ends of the inner corridors and at the chambers. From inside, _0re and _0rk look like plain brick wall; the others were not looked at. They are openings like any other door. The rows of small doors _0rm to _0rv and _0rw to _ir5 beside the inner corridors are 0.6 yalm wide, 2 yalms over the floor: wall lamps, not openings.",
+   "applies_to": {
+    "box": [
+     186,
+     222,
+     326,
+     290
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "store-racks",
+   "text": "Each of the four halls has two rows of wooden store racks, about 8 yalms high, between its pillars, near v 218 and 230 in the north halls and v 282 and 294 in the south halls. walkable.floor-L0 counts their shelves (28.4) and floor-L1 their tops (32) as floor: they are furniture, marked as not floor. The upper-level pieces P10 to P21 of the brief are these tops, not bridges. The data has no floor under the racks, so people walk round them. The trim cuts them at 26.7, so the wall lines show them as rows of small boxes: take each row as one plain long shape.",
+   "applies_to": {
+    "box": [
+     177,
+     212,
+     335,
+     300
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "upper-pieces-no-bridges",
+   "text": "The other level 1 and 2 pieces of the brief, also those marked as crossing the floor (P20, P21, P1861, P38, P1464, P1635, P1454, P1628, P845, P842), are rack tops, door heads, wall ledges and beams at 27 to 37. Draw no bar and no hidden wall for them.",
+   "applies_to": {
+    "box": [
+     108,
+     188,
+     404,
+     324
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "blind-stubs",
+   "text": "Short stubs of floor lie outside the halls, north at v 208 to 213 and south at v 299 to 304 (u 189 to 195 and u 317 to 323), and at u 207 to 208, v 285 to 291 and u 304 to 305, v 221 to 227. The north and south ones stand behind wall panels (meshes 0:140 to 0:143) and all end in nothing. Seen from the hall the south-west one is a closed wall, and no door is listed for any of them. I take them for parts nobody reaches, and the hall wall as closed there; the game map shows no opening either.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-corridor-ends",
+   "text": "Behind the iron doors _0rc and _0rd the corridors turn and end open at the edge of the data, at (368, 192) and (336, 320), with no floor of any map of the zone going on at that height. No exit or passage is listed there. The game map draws only the door recesses. I could not tell whether these doors ever open.",
+   "applies_to": {
+    "box": [
+     336,
+     188,
+     368,
+     324
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pits-and-wells",
+   "text": "White squares in the picture are holes in the floor. At (113, 256) and (399, 256): a well with a wooden railing and a ladder down, which the game map does not mark. At (221, 226), (228, 223), (286, 287) and (290, 290): square hatches with open lids. The dark angled strips in the two chambers at (224, 224) and (288, 288) are channels sunk 2 yalms in the floor (22.0), which run out under the wall; people do not walk in them. Lines there are their edges, not walls.",
+   "applies_to": {
+    "box": [
+     108,
+     212,
+     404,
+     300
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stone-slab",
+   "text": "At (149, 256) and (363, 256) a low stone block, 1 yalm high, with a lid on it stands at the end of the chamber, with a standing lamp on each side. _ir6 is the lid of the east one: no trap door and no lift.",
+   "applies_to": {
+    "box": [
+     145,
+     250,
+     367,
+     262
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8adec92a84e7aeb3858fc7d2b379855867b1a289",
+    "frame.json": "ef6e4c3cce8d4ff09abcd8ab92323c76439d4fe4",
+    "walkable.geojson": "e93d7c33d88b53da8be7d4a8a7ce385501e24577"
+   },
+   "outputs": {
+    "trim.json": "047161e0c6ea6c133151516c41f786b9465d54dd"
+   }
+  }
+ ]
+}
