@@ -54,6 +54,32 @@
     "J-9": "disc of laid floor (floor-5) lies where the tiles are, no line round it; hall whole, mouth open; _mx5 'no line' is fine, the gate has no frame"
    },
    "summary": "Both open findings are fixed: the tiled middles of the two eastern halls are laid floor, and the four small rooms are crosses as in the data. All ways are still open and the walls join. No new findings."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-27T12:48Z",
+   "reviewed": {
+    "decor.svg": "3d7cf85fab72bce6f812fb1af4d71e1941238470",
+    "drawing.svg": "d1f59ccd4f5e4afe29b46a64f470ae03aa40c503",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "fe6bf6e52ace14accfc2a15c131c827573981f45"
+   },
+   "coverage": {
+    "G-6": "built walls straight with a cut corner, stair lines meet both; drops listed here lie behind the drawn wall",
+    "H-6": "as the west bend: cut corners, stair lines wall to wall; the drop at (1002, 803) lies behind the drawn wall",
+    "G-7": "passage to 177/1 open, laid floor and straight walls fade out; hall's edge a smooth round",
+    "H-7": "corridor straight, way into the west hall open, corners joined",
+    "I-7": "hall is a smooth round of laid floor, mouth open; the tiles need no shape of their own now",
+    "H-8": "hall's south-east mouth and the straight corridor open, corners joined",
+    "I-8": "door _mx8 is 18 px wide between wall-1 and wall-2, meant stubs that join the walls; both cells straight-edged crosses, open at _mx7 and _mx6",
+    "G-8": "hall's south-west mouth open, corridor straight with a cut corner, joined to the round",
+    "G-9": "corridor bend is a clean cut corner, open, no nooks",
+    "H-9": "both cells straight-edged crosses, open 12 px wide at _mx3 and _mx4; corridor straight",
+    "I-9": "junction with even cut corners, both corridors straight and open",
+    "J-9": "hall a smooth round, mouth open; door _mx5 is 18 px wide between wall-3 and wall-4, meant stubs that join the walls"
+   },
+   "summary": "F003 is fixed: the map is drawn as a building, with laid floor, straight walls and round halls, and it fits the game map well. All doors and the passage are open, and the stair lines meet the new walls. No new findings."
   }
  ],
  "findings": [
@@ -203,6 +229,13 @@
       "wall-3",
       "wall-4"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All floor is laid floor and all walls are built, the way past the passage too. Corridors are straight with cut corners, the halls smooth rounds, the cells straight-edged crosses. The two hall doors are 18 px wide with a short wall on each side, every door and the passage are open, and the stair lines meet the moved walls. The discs of F001 are gone, as this finding asks. 177/2 cannot be seen from here."
     }
    ],
    "role": "cartographer",
@@ -228,7 +261,7 @@
    "category": "wrong",
    "title": "177/5 is drawn as natural ground, the other six maps of the palace as built",
    "text": "Floor and walls here are natural (rm-f-floor_field, rm-s-wall). My earlier finding F001 asked for the opposite on 177/9 and was wrong: I had seen only the bare corridors of three maps then. All nine maps have the same worn stone, but it is a building. mg view shows bands of six-sided tiles and moulded pillars round the oval halls (177/7 at 896,896, yaw 90), tile bands and ornament on the walls (177/1 at 1024,416, yaw 90) and carved doors (177/3 at 1152,896, yaw 270). The corridors repeat one ribbed piece, and the game map draws them straight. So the ground is laid stone (W-01, W-02, F-01), and 177/1, 177/2, 177/3, 177/4, 177/7 and 177/8 are drawn so. Z-01 wants one hand. Right: all floor as rm-f-floor_built, the short way past the passage too, and all walls as rm-s-wall_built: long straight corridors with cut corners, the halls as smooth rounds without the half columns, the small rooms as straight-edged crosses, as on 177/2. The tiled middles then have the same colour as the floor round them and need no shape of their own. The two hall doors at (1152, 960) and (1216, 1152) are 18 px wide, with a short wall on each side, as at (832, 1152) on 177/2. Keep every opening and the passage open. If the walls of the stairs move, the stair lines have to meet them again.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
