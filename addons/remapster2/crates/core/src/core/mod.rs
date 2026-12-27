@@ -154,8 +154,10 @@ impl Core {
                 // With the pictures of its markers.
                 self.ask_for_art(true);
             }
-            Done::Art { widget, version, sheet, places, around } => {
-                self.sheets.drawn(widget, version, sheet, &places, around);
+            Done::Art { widget, version, sheet, places, left_out, around } => {
+                if !self.sheets.drawn(widget, version, sheet, &places, left_out, around) {
+                    self.ask_for_art(false);
+                }
             }
             Done::Tile { key, pixels } => {
                 self.received += 1;
@@ -406,7 +408,8 @@ impl Core {
         let (Some(layout), Some(files)) = (&self.layout, &self.files) else { return };
         // Those in the header are drawn before the full map opens, so always in its look.
         let theme = &self.themes[Widget::Fullmap];
-        self.names.want(subject, full, &self.index, layout.scale, theme, &files.words);
+        let tone = self.sheets.worn[Widget::Fullmap].drawn_in(self.tone);
+        self.names.want(subject, full, &self.index, layout.scale, theme, tone, &files.words);
     }
 
     /// What the tile thread should do, when that changed.

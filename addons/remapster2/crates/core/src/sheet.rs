@@ -7,7 +7,7 @@ use crate::{
     minimap::even,
     paint::{Paint, quad, shaded},
     state::{Cell, Layer, Time, Weather},
-    theme::{Theme, Tint},
+    theme::{Markers, Theme, Tint},
     view::View,
     widget::Widget,
     words::{Word, Words},
@@ -372,13 +372,21 @@ pub const EXITS: [&str; 2] = ["exit", "portal"];
 const WHOLE: f32 = 1.5;
 
 /// The picture of a marker. `size`: of one that can have any, on a screen 1080 high.
-pub fn marker(name: &str, size: f32, scale: f32) -> Art {
-    Art::Marker { name: name.into(), size: (size * scale).round().max(1.0) as u32, whole: scale >= WHOLE }
+pub fn marker(name: &str, size: f32, scale: f32, Markers { size: by, plate }: &Markers) -> Art {
+    Art::Marker {
+        name: name.into(),
+        size: (size * by.scale * scale).round().max(1.0) as u32,
+        whole: scale >= WHOLE,
+        scale: by.scale,
+        plate: (!plate.is_empty()).then(|| (plate.clone(), by.plate)),
+    }
 }
 
 /// The left upper corner of a marker's picture, in whole pixels from the marker's place. `anchor`: see `pack::Kind`.
+/// A plate goes beyond the picture on each side.
 pub fn corner(p: &OnSheet, anchor: [f32; 2]) -> [f32; 2] {
-    [p.w as f32 * anchor[0], p.h as f32 * anchor[1]].map(|v| -(v - 0.5).ceil())
+    let of = |side: u32, plate: f32, share: f32| -((side as f32 - 2.0 * plate) * share - 0.5).ceil() - plate;
+    [of(p.w, p.dx, anchor[0]), of(p.h, p.dy, anchor[1])]
 }
 
 impl Icon {
@@ -468,8 +476,8 @@ pub fn items(widget: Widget, theme: &Theme, words: &Words, scale: f32, marks: &[
         let style = theme.style(sizes.strong, if n == 0 { Tint::Arrow } else { Tint::Text });
         only(on_compass, text(all_words.get(*word).into(), size, &style))
     });
-    let exits = EXITS.map(|name| icon(name, px(theme.sizes.markers)));
-    let marks = marks.iter().map(|name| marker(name, theme.sizes.markers, scale));
+    let exits = EXITS.map(|name| icon(name, px(theme.sizes.markers * theme.markers.size.scale)));
+    let marks = marks.iter().map(|name| marker(name, theme.sizes.markers, scale, &theme.markers));
     icons
         .chain(numbered.chain(weathers).map(|art| only(on_minimap, art)))
         .chain(columns)
@@ -569,17 +577,28 @@ impl Pictures<'_> {
     }
 
     /// The picture of an exit or a marker by its number among them, on whole pixels, if it is whole where `holds` is true.
-    pub fn mark(&mut self, n: usize, at: [f32; 2], anchor: [f32; 2], holds: impl Fn([f32; 2], f32) -> bool) {
+    /// Its plate does not have to be: `mask` cuts that.
+    pub fn mark(
+        &mut self,
+        n: usize,
+        at: [f32; 2],
+        anchor: [f32; 2],
+        mask: Rect,
+        holds: impl Fn([f32; 2], f32) -> bool,
+    ) {
         let place = |n: usize| self.sheet.places.get(MARKS + n).copied().filter(|p| p.w > 0);
         // One whose picture is missing has that of an exit, as on the full map.
         let own = place(n).map(|p| (p, anchor, n < EXITS.len()));
         let Some((p, anchor, exit)) = own.or(place(0).map(|p| (p, [0.5; 2], true))) else { return };
         let (w, h, by) = (p.w as f32, p.h as f32, corner(&p, anchor));
         let to = Rect { x: at[0].round() + by[0], y: at[1].round() + by[1], w, h };
+        let whole = |r: Rect| r.corners().iter().all(|c| holds(*c, 0.0));
+        let bare = Rect { x: to.x + p.dx, y: to.y + p.dy, w: w - 2.0 * p.dx, h: h - 2.0 * p.dy };
         // An exit fills no corner of its picture.
-        let whole = if exit { holds(at, w / 2.0) } else { to.corners().iter().all(|c| holds(*c, 0.0)) };
-        if whole {
-            self.put(p, [0.0, 0.0, w, h], to.corners(), WHITE);
+        let shows = if exit { holds(at, bare.w / 2.0) } else { whole(bare) };
+        if shows {
+            let mask = (p.dx + p.dy > 0.0 && !whole(to)).then_some(mask);
+            self.masked(p, [0.0, 0.0, w, h], to.corners(), WHITE, mask);
         }
     }
 
@@ -838,6 +857,9 @@ mod tests {
         // The home point and a sign of the old addon, with its numbers. A share has four digits in the pack.
         assert_eq!(corner(&place(24, 43), [0.5, 0.7907]), [-12.0, -34.0]);
         assert_eq!(corner(&place(39, 39), [0.5; 2]), [-19.0, -19.0]);
+        // A plate goes beyond it, and the marker under it stays where it was.
+        let plated = OnSheet { dx: 5.0, dy: 3.0, ..place(34, 49) };
+        assert_eq!(corner(&plated, [0.5, 0.7907]), [-17.0, -37.0]);
         for size in 1..=96_u8 {
             for at in 0..=size {
                 let share = (f32::from(at) / f32::from(size) * 1e4).round() / 1e4;
@@ -848,22 +870,34 @@ mod tests {
         let sheet = |places: Vec<OnSheet>| Sheet { tex: Tex::Sheet(Widget::Minimap), size: [64.0; 2], places };
         let mut places = vec![place(0, 0); MARKS];
         places.extend([place(20, 20), place(20, 20), place(33, 43), place(0, 0)]);
+        places.push(OnSheet { dx: 10.0, dy: 10.0, ..place(40, 40) });
         let sheet = sheet(places);
         let mut list = DrawList::default();
         let clip = Rect { x: 0.0, y: 0.0, w: 200.0, h: 200.0 };
         let mut p = Pictures { list: &mut list, clip, sheet: &sheet };
         let in_view = |at: [f32; 2], half: f32| at.iter().all(|v| *v >= half && *v <= 100.0 - half);
-        p.mark(2, [50.4, 60.6], [12.0 / 33.0, 34.0 / 43.0], in_view);
+        let mask = Rect { x: 0.0, y: 0.0, w: 100.0, h: 100.0 };
+        p.mark(2, [50.4, 60.6], [12.0 / 33.0, 34.0 / 43.0], mask, in_view);
         let corners = |list: &DrawList| (list.vertices[0].x, list.vertices[0].y, list.vertices.len());
         assert_eq!(corners(&list), (38.0, 27.0, 6));
         let mut p = Pictures { list: &mut list, clip, sheet: &sheet };
         // Its number, on the right, would be cut.
-        p.mark(2, [80.0, 60.0], [12.0 / 33.0, 34.0 / 43.0], in_view);
+        p.mark(2, [80.0, 60.0], [12.0 / 33.0, 34.0 / 43.0], mask, in_view);
         assert_eq!(p.list.vertices.len(), 6);
         // One without a picture has that of an exit.
         p.list.vertices.clear();
-        p.mark(3, [50.0, 50.0], [0.5, 1.0], in_view);
+        p.mark(3, [50.0, 50.0], [0.5, 1.0], mask, in_view);
         assert_eq!(corners(&list), (40.0, 40.0, 6));
+        assert_eq!(list.batches.last().map(|b| b.mask), Some(None));
+
+        // A plate may reach beyond the view, where the mask cuts it, but the marker on it may not.
+        let mut p = Pictures { list: &mut list, clip, sheet: &sheet };
+        for (x, shows, cut) in [(50.0, true, None), (85.0, true, Some(mask)), (95.0, false, None)] {
+            p.list.clear();
+            p.mark(4, [x, 50.0], [0.5; 2], mask, in_view);
+            assert_eq!(p.list.vertices.len(), if shows { 6 } else { 0 }, "{x}");
+            assert_eq!(p.list.batches.last().and_then(|b| b.mask), cut, "{x}");
+        }
     }
 
     #[test]

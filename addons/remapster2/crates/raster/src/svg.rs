@@ -46,11 +46,17 @@ const POINTS: usize = 3000;
 /// What a point weighs, and painting over the whole picture once. So the pictures of a theme together can have 30,000 points.
 const POINT_WEIGHT: usize = 500;
 const PAINT_WEIGHT: usize = 25_000;
+/// Of a point of the outline of a line.
+const OUTLINE_WEIGHT: usize = 50;
 /// How far beside the picture a shape may be, by the size of the picture. The numbers that tiny-skia counts with run over far out,
 /// and it can end the program then instead of telling us.
 const BESIDE: f32 = 10.0;
 /// No number in it can be larger. Of a long and narrow arc usvg makes the more curves the longer it is, without an end.
 const NUMBER: f64 = 1e5;
+/// The points of the outlines of all its lines, for a picture with this side. Ours have up to 600.
+/// Many that lie over each other take the square of the time: 90,000 took 60 ms for one small picture.
+const OUTLINES: usize = 12_000;
+const LARGE: f32 = 512.0;
 /// The dashes of all its lines.
 const DASHES: f32 = 10_000.0;
 const FILTER: &str = "The map cannot draw blur and other filters. Use plain shapes instead of them.";
@@ -217,13 +223,19 @@ pub fn check(svg: &[u8], css: &str, fonts: &FontdbResolver, colours: &[&str]) ->
         Ok(tree) if dashes(&tree) > DASHES => {
             says(1, format!("The dashed lines of this picture have more than {DASHES} dashes. Make them longer."))
         }
+        Ok(tree) if outlines(&tree) > OUTLINES => says(
+            1,
+            "The lines of this picture have too many dashes, round ends or round corners together. Use fewer.".into(),
+        ),
         Ok(tree) if painted(tree.root(), &tree, LAYERS) > PAINTED => says(
             1,
             "This picture has too many large shapes over each other, or too many groups that are see-through. Use fewer.".into(),
         ),
         Ok(tree) => {
             let painted = painted(tree.root(), &tree, LAYERS) as usize;
-            Ok(weight + points(&tree) * POINT_WEIGHT + painted * PAINT_WEIGHT)
+            // Its text too, as other languages and comments are read each time and weigh nothing in `price`.
+            let lines = outlines(&tree) * OUTLINE_WEIGHT;
+            Ok(weight + text.len() + points(&tree) * POINT_WEIGHT + painted * PAINT_WEIGHT + lines)
         }
         Err(why) => draws(why),
     }
@@ -525,6 +537,30 @@ fn is_near(tree: &Tree) -> bool {
 fn points(tree: &Tree) -> usize {
     let clips = tree.clip_paths().iter().map(|clip| crate::font::points(clip.root())).sum::<usize>();
     crate::font::points(tree.root()) + clips + tree.masks().iter().map(|m| crate::font::points(m.root())).sum::<usize>()
+}
+
+/// The points of the outlines that are drawn for all lines. A dash with round ends has twenty, and each is as much work as one of a
+/// path. `dashes` comes first, as this makes them all.
+fn outlines(tree: &Tree) -> usize {
+    fn of(group: &Group, scale: f32) -> usize {
+        let one = |node: &Drawn| match node {
+            Drawn::Group(group) => of(group, scale),
+            Drawn::Text(text) => of(text.flattened(), scale),
+            Drawn::Path(path) => {
+                let Some(stroke) = path.stroke() else { return 0 };
+                let (stroke, place) = (stroke.to_tiny_skia(), path.abs_transform());
+                let scale = scale * f32::max(place.sx.hypot(place.ky), place.kx.hypot(place.sy));
+                let dashed = stroke.dash.as_ref().map(|dash| path.data().dash(dash, scale));
+                let line = dashed.as_ref().map_or(Some(path.data()), Option::as_ref);
+                line.and_then(|line| line.stroke(&stroke, scale)).map_or(0, |outline| outline.points().len())
+            }
+            Drawn::Image(_) => 0,
+        };
+        group.children().iter().map(one).sum()
+    }
+    let scale = LARGE / tree.size().width().max(tree.size().height());
+    let clips = tree.clip_paths().iter().map(|clip| of(clip.root(), scale)).sum::<usize>();
+    of(tree.root(), scale) + clips + tree.masks().iter().map(|mask| of(mask.root(), scale)).sum::<usize>()
 }
 
 /// How many dashes all lines have, or a few more.
@@ -953,5 +989,16 @@ mod tests {
         let mask = |body: &str| format!("<mask id='m'>{body}</mask><path mask='url(#m)' d='M0 0h9v9z'/>");
         assert!(checked(&mask(&line("0.1 0.09"))).unwrap_err().contains("10000 dashes"));
         assert!(checked(&line("1e-30")).unwrap_err().contains("10000 dashes"));
+        // Round ends and corners of wide lines, which are many more points than the path has.
+        let wide = "fill='none' stroke='#fff' stroke-width='30' stroke-linecap='round' stroke-linejoin='round'";
+        for path in [
+            "stroke-dasharray='.0066' d='M0 32H64'".to_string(),
+            format!("d='M0 0{}'", "L60 9 9 60".repeat(1400)),
+            format!("d='{}'", "M32 32h.01".repeat(1400)),
+        ] {
+            let why = checked(&format!("<path {wide} {path}/>")).unwrap_err();
+            assert!(why.contains("round ends"), "{path}: {why}");
+        }
+        assert!(checked(&format!("<circle {wide} stroke-dasharray='1 1' cx='32' cy='32' r='30'/>")).is_ok());
     }
 }

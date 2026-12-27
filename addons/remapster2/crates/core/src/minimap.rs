@@ -211,7 +211,6 @@ impl Layout {
         let [mask, frame] = self.drawn();
         let picture = &theme.border.picture;
         ArtRequest {
-            version: 0,
             widget: Widget::Minimap,
             files,
             css: theme.css(),
@@ -219,6 +218,7 @@ impl Layout {
             mask: document(mask.side, &self.outline(mask.around, 0.0, r##"fill="#fff""##)),
             frame: document(frame.side, &self.rim(theme)),
             over_frame: (!picture.is_empty()).then(|| (picture.clone(), (self.view.w + 2.0 * self.around) as u32)),
+            ..Default::default()
         }
     }
 

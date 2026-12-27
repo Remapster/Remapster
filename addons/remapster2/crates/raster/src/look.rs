@@ -38,6 +38,8 @@ pub static PLAIN: LazyLock<FontdbResolver> = LazyLock::new(|| compose(Widget::Fu
 const PACK: &str = "paper";
 /// What the pictures of one theme weigh together at most, as `svg::check` counts.
 const WEIGHT: usize = 16 << 20;
+/// The same for the one under the markers, which is drawn again for each of them, up to 90 times: 500 points, or 8 large shapes.
+const PLATE: usize = 256 << 10;
 
 /// The contents of a file. They are in memory once, however many themes have them.
 #[derive(Clone, Debug)]
@@ -144,9 +146,26 @@ fn map_file(tone: Tone) -> String {
     if tone == Tone::Normal { "map.toml".into() } else { format!("map-{}.toml", tone.name()) }
 }
 
-/// What is wrong with the name of a file such as map-dynamics.toml.
+/// The folder of the pictures that go over the others in the zones of a tone.
+fn icons_folder(tone: Tone) -> String {
+    if tone == Tone::Normal { "icons".into() } else { format!("icons-{}", tone.name()) }
+}
+
+/// The folder that a file is in.
+fn folder_of(key: &str) -> &str {
+    key.rsplit('/').nth(1).unwrap_or_default()
+}
+
+/// What is wrong with the name of a file such as map-dynamics.toml, or of its folder.
 fn strange_zones(key: &str) -> Option<String> {
     let name = key.rsplit('/').next().unwrap_or(key);
+    if matches!(kind(key), Some(Kind::Svg | Kind::Png)) {
+        let all: Vec<_> = Tone::ALL.iter().map(|(_, tone)| icons_folder(*tone)).collect();
+        let is_strange = !all.iter().any(|folder| folder == folder_of(key));
+        return is_strange.then(|| {
+            format!("The map knows no zones for this folder. Its name can be one of these: {}.", all.join(", "))
+        });
+    }
     let strange = kind(key) == Some(Kind::Map) && !Tone::ALL.iter().any(|(_, tone)| map_file(*tone) == name);
     let all: Vec<_> = Tone::ALL.iter().map(|(_, tone)| map_file(*tone)).collect();
     strange.then(|| format!("The map knows no zones for this file. Its name can be one of these: {}.", all.join(", ")))
@@ -191,7 +210,7 @@ pub fn replaces(key: &str) -> bool {
 }
 
 /// Pictures by their names, each from the nearest folder that has it: the SVG, and the PNG that a marker can have.
-#[derive(Default, PartialEq)]
+#[derive(Clone, Default, PartialEq)]
 pub struct Icons {
     svg: BTreeMap<String, (usize, Bytes)>,
     png: BTreeMap<String, (usize, Bytes)>,
@@ -201,34 +220,47 @@ pub struct Icons {
 
 impl Icons {
     pub fn get(&self, name: &str) -> Result<&[u8], String> {
-        self.found(name, self.svg.get(&name.to_ascii_lowercase()))
+        self.found(name, self.svg.get(&name.to_lowercase()))
     }
 
     /// The picture of a marker. Of two in one folder the SVG counts.
     pub fn marker(&self, name: &str) -> Result<&[u8], String> {
-        let key = name.to_ascii_lowercase();
+        let key = name.to_lowercase();
         let both = [self.svg.get(&key), self.png.get(&key)];
         self.found(name, both.into_iter().flatten().min_by_key(|(far, _)| *far))
     }
 
     /// The mistake is empty when somebody heard of the file's own one.
     fn found<'a>(&self, name: &str, found: Option<&'a (usize, Bytes)>) -> Result<&'a [u8], String> {
-        let known = || if self.wrong.contains(&name.to_ascii_lowercase()) { String::new() } else { "missing".into() };
+        let known = || if self.wrong.contains(&name.to_lowercase()) { String::new() } else { "missing".into() };
         found.map(|(_, bytes)| bytes.as_ref()).ok_or_else(known)
     }
 }
 
 /// What the pictures of a widget are drawn with.
 pub struct Look {
-    pub icons: Icons,
+    icons: Icons,
+    /// For the kinds of zones that have pictures of their own: all pictures as they are there.
+    tones: BTreeMap<Tone, Icons>,
     pub fonts: FontdbResolver,
     /// The files that the fonts are from.
     sources: Vec<Bytes>,
 }
 
+impl Look {
+    pub fn icons(&self, tone: Tone) -> &Icons {
+        self.tones.get(&tone).unwrap_or(&self.icons)
+    }
+
+    /// See `Worn::tones`.
+    pub fn tones(&self) -> [bool; Tone::ALL.len()] {
+        Tone::ALL.map(|(_, tone)| self.tones.contains_key(&tone))
+    }
+}
+
 impl PartialEq for Look {
     fn eq(&self, other: &Self) -> bool {
-        self.icons == other.icons && self.sources == other.sources
+        self.icons == other.icons && self.tones == other.tones && self.sources == other.sources
     }
 }
 
@@ -434,11 +466,28 @@ pub fn compose(widget: Widget, of: Option<Of>) -> Composed {
     for (n, all) in ours("icons").into_iter().enumerate().collect::<Vec<_>>().into_iter().rev() {
         for (key, bytes) in all {
             let to = if key.ends_with(".png") { &mut icons.png } else { &mut icons.svg };
-            to.insert(stem(key).to_ascii_lowercase(), (folders.len() + n, Bytes::Ours(bytes)));
+            to.insert(stem(key).to_ascii_lowercase(), (2 * folders.len() + n, Bytes::Ours(bytes)));
         }
     }
-    for (n, folder) in folders.iter().enumerate().rev() {
-        for (key, content) in inside(folder, &[Kind::Svg, Kind::Png]) {
+    let mut tones = BTreeMap::<Tone, Icons>::new();
+    let mut strange = BTreeSet::new();
+    // Those of a kind of zone go over all others, also over those of a nearer folder, as the colours of its maps do.
+    let nearest = |tone: Tone| if tone == Tone::Normal { folders.len() } else { 0 };
+    let places = Tone::ALL.iter().flat_map(|(_, tone)| (0..folders.len()).rev().map(|n| (*tone, n)));
+    for (tone, n) in places.filter(|(tone, _)| *tone == Tone::Normal || widget != Widget::Compass) {
+        for (key, content) in inside(&folders[n], &[Kind::Svg, Kind::Png]) {
+            if strange_zones(key).is_some() {
+                // Once for all of them.
+                if strange.insert(key.rsplit_once('/').map(|(folder, _)| folder)) {
+                    wrong.extend(content.mistake.clone().map(|mistake| (content.shown.clone(), mistake)));
+                }
+                continue;
+            }
+            if folder_of(key) != icons_folder(tone) {
+                continue;
+            }
+            let icons =
+                if tone == Tone::Normal { &mut icons } else { tones.entry(tone).or_insert_with(|| icons.clone()) };
             let name = stem(key).to_string();
             let mut mistake = content.mistake.clone();
             let mut bytes = content.good.clone();
@@ -446,6 +495,9 @@ pub fn compose(widget: Widget, of: Option<Of>) -> Composed {
             if weight > WEIGHT {
                 let says = "The pictures of this theme have too many shapes together. This one is left out.".into();
                 (mistake, bytes) = (Some(Mistake { line: 0, says }), None);
+            } else if content.weight > PLATE && theme.markers.plate.to_lowercase() == name {
+                let says = "This picture lies under every marker and has too many shapes for that. Draw a simpler one.";
+                (mistake, bytes) = (Some(Mistake { line: 1, says: says.into() }), None);
             }
             // The dots, which nobody may hide: the ring around a watched name belongs to a dot that shows.
             if name.starts_with("dot-")
@@ -458,7 +510,7 @@ pub fn compose(widget: Widget, of: Option<Of>) -> Composed {
             }
             if let Some(bytes) = bytes {
                 let to = if kind(key) == Some(Kind::Png) { &mut icons.png } else { &mut icons.svg };
-                to.insert(name.clone(), (n, bytes));
+                to.insert(name.clone(), (nearest(tone) + n, bytes));
             }
             if let Some(mistake) = mistake {
                 icons.wrong.insert(name);
@@ -466,7 +518,7 @@ pub fn compose(widget: Widget, of: Option<Of>) -> Composed {
             }
         }
     }
-    Composed { theme, looks, look: Look { icons, fonts, sources }, wrong, good }
+    Composed { theme, looks, look: Look { icons, tones, fonts, sources }, wrong, good }
 }
 
 /// The line of a value, or of its section, from 1.

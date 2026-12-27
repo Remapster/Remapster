@@ -214,6 +214,8 @@ fn good() -> Vec<(String, Vec<u8>)> {
         ("half/fullmap/map.toml".into(), b"[show]\ntrees = false\n[shading]\nstrength = 0.5\n".to_vec()),
         ("moon/minimap/map.toml".into(), b"[background]\npicture = \"a.jpg\"\n".to_vec()),
         ("moon/pictures/a.jpg".into(), include_bytes!("../../../tests/themes/looks/night/pictures/mist.jpg").to_vec()),
+        ("moon/icons-dynamis/armorshop.png".into(), ours("icons/armorshop.png")),
+        ("moon/icons-dynamis/arrow.svg".into(), ours("icons/arrow.svg")),
         ("moon/icons/shop.png".into(), ours("icons/armorshop.png")),
         ("moon/fonts/f.ttf".into(), ours("fonts/UncialAntiqua-Regular.ttf")),
         ("half/theme.toml".into(), b"base = \"moon\"\n".to_vec()),
@@ -290,10 +292,16 @@ impl Run {
                 .collect();
             let style = theme.style(500.0, rm_core::theme::Tint::Text);
             items.push(Art::Text { text: "A line (H-8)".into(), size: 34.0, style });
-            items.push(Art::Marker { name: "armorshop".into(), size: 40, whole: true });
+            items.push(Art::Marker {
+                name: "armorshop".into(),
+                size: 40,
+                whole: true,
+                scale: theme.markers.size.scale,
+                plate: Some(("arrow".into(), theme.markers.size.plate)),
+            });
             items.push(Art::Icon { name: "arrow".into(), size: 1300 }); // as large as a border on the largest screen
             let version = self.wanted.art[widget].version + 1;
-            Arc::new(ArtRequest { version, widget, css: theme.css(), items, ..Default::default() })
+            Arc::new(ArtRequest { version, widget, tone: Tone::Dynamis, css: theme.css(), items, ..Default::default() })
         };
         self.wanted.art = PerWidget::new(art);
         // A map in the looks of both.

@@ -4,6 +4,7 @@ use crate::{
     behaviour::Behaviour,
     compass::Strip,
     draw::Upload,
+    map_look::Tone,
     minimap::Layout,
     parts::Part,
     settings::{Choice, Settings},
@@ -109,6 +110,12 @@ impl Core {
         self.pins_of = PerWidget::new(|w| if same { Widget::Minimap } else { w });
     }
 
+    /// Whose pictures those of the pins are.
+    pub(super) fn pictures_of(&self, widget: Widget) -> (Widget, u32, Tone) {
+        let worn = &self.sheets.worn[widget];
+        (widget, worn.pictures, worn.drawn_in(self.tone))
+    }
+
     /// Whether the old paper of the maps goes on beside them.
     pub(super) fn papered(&self, widget: Widget) -> bool {
         self.behaviour.paper && self.sheets.worn[widget].looks[self.tone as usize].sheet.is_some()
@@ -122,6 +129,8 @@ impl Core {
             self.dress();
             // The edges of their numbers have the colour of the paper.
             self.pins.draw_again(false);
+            // A theme can have other pictures for these zones.
+            self.ask_for_art(false);
         }
         self.paper.ask(self.papered(widget).then_some(self.looks[widget]));
         self.looks[widget]
@@ -240,25 +249,27 @@ impl Core {
         let Some(layout) = Layout::new(&minimap, self.screen) else { return };
         let shows_compass = self.behaviour.compass;
         let all = Widget::ALL.map(|widget| {
-            let Worn { theme, pictures, .. } = &files.worn[widget];
-            match widget {
-                Widget::Minimap => layout.art(&minimap, words, &self.marks.pictures, *pictures),
+            let worn = &files.worn[widget];
+            let (theme, pictures, tone) = (&worn.theme, worn.pictures, worn.drawn_in(self.tone));
+            let art = match widget {
+                Widget::Minimap => layout.art(&minimap, words, &self.marks.pictures, pictures),
                 Widget::Fullmap => ArtRequest {
                     widget,
-                    files: *pictures,
+                    files: pictures,
                     css: theme.css(),
                     items: sheet::items(widget, theme, words, layout.scale, &self.marks.pictures),
                     ..Default::default()
                 },
                 Widget::Compass if shows_compass => ArtRequest {
                     widget,
-                    files: *pictures,
+                    files: pictures,
                     css: compass.css(),
                     items: sheet::items(widget, &compass, words, layout.scale, &[]),
                     ..Default::default()
                 },
                 Widget::Compass => ArtRequest { widget, ..Default::default() },
-            }
+            };
+            ArtRequest { tone, ..art }
         });
         self.sheets.ask(all, layout.drawn(), lost);
     }

@@ -170,7 +170,7 @@ impl Core {
         let layers = self.behaviour.layers.minimap;
         let of = self.pins_of[Widget::Minimap];
         let wanted = layers.has(Layer::Pins).then_some((id, false));
-        self.pins.want(wanted, (of, self.sheets.worn[of].pictures), theme, layout.scale);
+        self.pins.want(wanted, self.pictures_of(of), theme, layout.scale);
         let dot = theme.sizes.dots * layout.scale;
         let scene = Scene { view: &view, id, map, layers, target: now.target, height: now.at.height };
         let holds = |at| layout.holds(at, dot / 2.0);
@@ -187,7 +187,7 @@ impl Core {
         if let Some(data) = self.names.data_of(id) {
             self.marks.see(id, data, &self.index);
         }
-        self.marks.draw(&mut picture, &view, id, layers, |at, half| layout.holds(at, half));
+        self.marks.draw(&mut picture, &view, id, layers, mask, |at, half| layout.holds(at, half));
         let mouse = mouse.filter(|at| holds(*at) && !layout.items.iter().any(|item| item.area().has(*at)));
         let found = self.scan.draw_found(&mut picture, &sight, holds, mouse, None);
         self.dots.draw(&mut picture, &scene, false, holds);

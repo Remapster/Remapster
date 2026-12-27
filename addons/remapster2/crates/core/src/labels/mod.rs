@@ -15,7 +15,7 @@ mod tests;
 use crate::{
     draw::{Argb, Rect},
     state::{Action, Layer, Layers},
-    theme::NameSizes,
+    theme::{Markers, NameSizes},
     work::Art,
 };
 pub use place::PICTURES_MEET;
@@ -35,6 +35,7 @@ pub struct Labels {
     placed: usize,
     scale: f32,
     look: Sizes,
+    markers: Markers,
     /// SVG attributes for the text of a tooltip.
     tips: String,
     /// The colour of the lines from the names to their places.

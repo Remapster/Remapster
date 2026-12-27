@@ -3,6 +3,7 @@
 use crate::{
     draw::{DrawList, Pixels, Rect, Tex, Upload, WHITE},
     labels::Labels,
+    map_look::Tone,
     pack::{Index, MapData},
     sheet::{Pictures, Sheet, faint},
     state::Layers,
@@ -58,7 +59,18 @@ impl Names {
 
     /// What is wanted now. The names are drawn before the full map opens, so that they are there when it does; the labels are
     /// only drawn once their map was shown there, so `full` says whether it shows.
-    pub fn want(&mut self, subject: Subject, full: bool, index: &Index, scale: f32, theme: &Theme, words: &Words) {
+    /// `tone`: whose pictures the theme uses on this map.
+    #[expect(clippy::too_many_arguments)]
+    pub fn want(
+        &mut self,
+        subject: Subject,
+        full: bool,
+        index: &Index,
+        scale: f32,
+        theme: &Theme,
+        tone: Tone,
+        words: &Words,
+    ) {
         let id = subject.1.map(|map| MapId { zone: subject.0, map });
         let data = self.data.as_ref().filter(|(of, _)| full && Some(*of) == id);
         let same = self.subject == Some(subject) && (self.labelled || data.is_none());
@@ -91,6 +103,7 @@ impl Names {
         let name =
             index.names.get(&subject.0).cloned().unwrap_or_else(|| format!("{} {}", words.get(Word::Zone), subject.0));
         let map = text(id.and_then(|id| map_name(index, id, words.get(Word::Map))).unwrap_or_default(), sizes.map);
+        request.tone = tone;
         // First, as a sheet that is full leaves out the last ones.
         request.items.splice(0..0, [text(name, sizes.title), map]);
         self.asked = Arc::new(request);

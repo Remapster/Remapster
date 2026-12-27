@@ -11,7 +11,7 @@ use rm_core::{
     settings::{Choice, Moved, Settings},
     state::*,
     widget::{PerWidget, Widget},
-    work::{Done, Files, Pack, Wanted, Worn},
+    work::{Art, Done, Files, Pack, Wanted, Worn},
 };
 use std::sync::Arc;
 
@@ -494,6 +494,38 @@ fn one_sheet_becomes_two_and_one_again() {
         sheets.retain(|s| *s != [false; 2]);
         assert!(sheets.iter().all(|s| *s == [true; 2]) && sheets.len() == 1, "{n}: {sheets:?}");
     }
+}
+
+/// Nothing is missing then, and the old pictures stay until both are there.
+#[test]
+fn what_does_not_fit_on_one_sheet_for_both_gets_two() {
+    let mut d = Desk::new(PAPER);
+    let of = |d: &Desk, w| d.g.wanted.art[w].items.iter().filter(|art| **art != Art::None).count();
+    let [full, both] = [Widget::Fullmap, Widget::Minimap].map(|w| of(&d, w));
+    assert_eq!(full, 0);
+    d.g.worker.room = both - 1;
+    // The same in larger.
+    let larger = PAPER.replace("buttons = 30", "buttons = 34");
+    assert_ne!(larger, PAPER);
+    d.g.core.done(files(&larger));
+    let mut sheets = Vec::new();
+    for _ in 0..90 {
+        d.frame();
+        assert!(d.g.list.vertices.len() > 60, "a frame without the map");
+        sheets.push(Widget::MAPS.map(|w| d.g.renderer.came.contains(&Tex::Sheet(w))));
+    }
+    sheets.retain(|s| *s != [false; 2]);
+    assert_eq!(sheets, [[true; 2]]);
+    assert!(Widget::MAPS.iter().all(|w| (1..both).contains(&of(&d, *w)) && !d.g.wanted.art[*w].joined));
+    // It stays so, and is asked for only once.
+    let version = d.g.wanted.art[Widget::Minimap].version;
+    d.wait();
+    assert_eq!(d.g.wanted.art[Widget::Minimap].version, version);
+    // Others that fit are together again.
+    d.g.worker.room = 0;
+    d.g.core.done(files(PAPER));
+    d.wait();
+    assert_eq!([Widget::Fullmap, Widget::Minimap].map(|w| of(&d, w)), [0, both]);
 }
 
 /// Such as one that only moves something.

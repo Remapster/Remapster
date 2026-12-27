@@ -26,6 +26,8 @@ pub struct Sheets {
     around: [Option<Drawn>; 2],
     /// Whether the two that show the maps have one sheet, which is that of the minimap: as `asked` asks for it, and as it is now.
     joined: [bool; 2],
+    /// What did not fit on one sheet for both of them. While it is asked for, each has its own.
+    too_many: Option<ArtRequest>,
 }
 
 /// The pictures of a request that are finished but not uploaded yet, one for each frame, and the sheets of those who use them.
@@ -63,7 +65,14 @@ impl Sheets {
         }
         // Most players have one theme for both that show the maps, and then nothing is drawn or kept twice.
         let [minimap, full, _] = &mut all;
-        let joined = minimap.join(full);
+        let apart = self.too_many.is_some().then(|| (minimap.clone(), full.clone()));
+        let mut joined = minimap.join(full);
+        if joined
+            && let Some(apart) = apart
+            && self.too_many.as_ref().is_some_and(|all| minimap.same(all))
+        {
+            (*minimap, *full, joined) = (apart.0, apart.1, false);
+        }
         let flips = std::mem::replace(&mut self.joined[0], joined) != joined;
         if lost {
             self.joined[1] = joined;
@@ -89,17 +98,24 @@ impl Sheets {
         }
     }
 
-    /// The tile thread finished a request. An older one is for another screen size or another look, or for textures that are gone.
+    /// The tile thread finished a request. An older one is for another screen size or another look, or for textures that are gone. `left_out`:
+    /// so many pictures had no room. False: both maps had one sheet, and now each has to get its own, so `ask` comes next.
     pub fn drawn(
         &mut self,
         widget: Widget,
         version: u32,
         sheet: Pixels,
         places: &[OnSheet],
+        left_out: usize,
         around: Option<[Pixels; 2]>,
-    ) {
-        if version != self.asked[widget].version {
-            return;
+    ) -> bool {
+        let asked = &self.asked[widget];
+        if version != asked.version {
+            return true;
+        }
+        if left_out > 0 && asked.joined {
+            self.too_many = Some((**asked).clone());
+            return false;
         }
         let size = [sheet.w as f32, sheet.h as f32];
         let of = |w: Widget| (w, Sheet::new(Tex::Sheet(widget), size, places.to_vec(), &self.items[w]));
@@ -109,6 +125,7 @@ impl Sheets {
         let all = std::iter::once((Tex::Sheet(widget), sheet)).chain(around);
         let uploads = all.map(|(to, pixels)| Upload { to, pixels }).collect();
         self.coming[widget] = Coming { uploads, sheets };
+        true
     }
 
     /// Hands out one picture for each frame, those of `front` first. True when a widget wears another one of the `newest` themes since

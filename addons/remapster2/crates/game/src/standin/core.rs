@@ -345,6 +345,7 @@ impl Worker {
                 version: self.art,
                 sheet: picture(vec![], 64, |x, y| if x == 10 || y == 50 { 0xFF00_0000 } else { WHITE }),
                 places: vec![],
+                left_out: Default::default(),
                 around: Some([
                     picture(vec![], 256, |x, y| ((127.0 - far(x, y)).clamp(0.0, 1.0) * 255.0) as u32 * 0x0101_0101),
                     picture(vec![], 256, |x, y| if (122.0..127.0).contains(&far(x, y)) { 0xFF40_2A14 } else { 0 }),

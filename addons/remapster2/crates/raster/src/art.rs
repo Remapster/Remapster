@@ -16,12 +16,22 @@ const SIDE: u32 = 2048;
 /// The points of all letters of a line.
 const POINTS: usize = 40_000;
 
-/// Also the names of the pictures that there are none of.
-pub fn draw(request: &ArtRequest, Look { icons, fonts, .. }: &Look) -> (Done, Vec<String>) {
-    let (sheet, places, mut missing) = sheet(request, icons, fonts);
+/// What a sheet does not have though it was asked for.
+#[derive(Default)]
+pub struct Lacks {
+    /// The names of the pictures that there are none of.
+    pub missing: Vec<String>,
+    /// How many had no room on it.
+    pub left_out: usize,
+}
+
+pub fn draw(request: &ArtRequest, look: &Look) -> (Done, Lacks) {
+    let (icons, fonts) = (look.icons(request.tone), &look.fonts);
+    let (sheet, places, mut lacks) = sheet(request, icons, fonts);
+    let left_out = lacks.left_out;
     let (widget, version) = (request.widget, request.version);
     if request.mask.is_empty() {
-        return (Done::Art { widget, version, sheet, places, around: None }, missing);
+        return (Done::Art { widget, version, sheet, places, left_out, around: None }, lacks);
     }
     let whole = |text: &str| guarded(|| document(text, &request.css, fonts)).unwrap_or(empty(1, 1));
     let mut frame = whole(&request.frame);
@@ -29,20 +39,20 @@ pub fn draw(request: &ArtRequest, Look { icons, fonts, .. }: &Look) -> (Done, Ve
         let drawn = icons.get(name).and_then(|svg| guarded(|| icon(svg, *size, &request.css, fonts)));
         match drawn {
             Ok((_, picture)) => lay_over(&mut frame, &picture),
-            Err(_) => missing.push(format!("{name}.svg")),
+            Err(_) => lacks.missing.push(format!("{name}.svg")),
         }
     }
-    (Done::Art { widget, version, sheet, places, around: Some([whole(&request.mask), frame]) }, missing)
+    (Done::Art { widget, version, sheet, places, left_out, around: Some([whole(&request.mask), frame]) }, lacks)
 }
 
-pub fn labels(request: &ArtRequest, Look { icons, fonts, .. }: &Look) -> (Done, Vec<String>) {
-    let (sheet, places, missing) = sheet(request, icons, fonts);
-    (Done::Labels { version: request.version, sheet, places }, missing)
+pub fn labels(request: &ArtRequest, look: &Look) -> (Done, Lacks) {
+    let (sheet, places, lacks) = sheet(request, look.icons(request.tone), &look.fonts);
+    (Done::Labels { version: request.version, sheet, places }, lacks)
 }
 
-pub fn pins(request: &ArtRequest, Look { icons, fonts, .. }: &Look) -> (Done, Vec<String>) {
-    let (sheet, places, missing) = sheet(request, icons, fonts);
-    (Done::PinArt { version: request.version, sheet, places }, missing)
+pub fn pins(request: &ArtRequest, look: &Look) -> (Done, Lacks) {
+    let (sheet, places, lacks) = sheet(request, look.icons(request.tone), &look.fonts);
+    (Done::PinArt { version: request.version, sheet, places }, lacks)
 }
 
 fn pin(
@@ -76,9 +86,9 @@ fn lay_over(ground: &mut Pixels, picture: &Pixels) {
 
 /// What cannot be drawn is left empty, so that one bad icon does not take the others with it. So is what the largest sheet has
 /// no room for: the last ones of the request go without.
-fn sheet(request: &ArtRequest, icons: &Icons, fonts: &FontdbResolver) -> (Pixels, Vec<OnSheet>, Vec<String>) {
+fn sheet(request: &ArtRequest, icons: &Icons, fonts: &FontdbResolver) -> (Pixels, Vec<OnSheet>, Lacks) {
     let css = &request.css;
-    let (mut area, mut missing) = (0, Vec::new());
+    let (mut area, mut missing, mut left_out) = (0, Vec::new(), 0);
     // Many are the same: a word in a note and in the menu, or an icon that is there in two places.
     let mut first = HashMap::new();
     let same: Vec<usize> = request
@@ -89,7 +99,7 @@ fn sheet(request: &ArtRequest, icons: &Icons, fonts: &FontdbResolver) -> (Pixels
             let key = match item {
                 Art::None => return n,
                 Art::Icon { name, size } => (name, size.to_string(), ""),
-                Art::Marker { name, size, whole } => (name, format!("{size} {whole}"), ""),
+                Art::Marker { name, size, whole, scale, .. } => (name, format!("{size} {whole} {scale}"), ""),
                 Art::Text { text, size, style } => (text, format!("{size} text"), style.as_str()),
                 Art::Pin { symbol, css, number, size } => (symbol, format!("{size} pin {number}"), css.as_str()),
             };
@@ -98,7 +108,11 @@ fn sheet(request: &ArtRequest, icons: &Icons, fonts: &FontdbResolver) -> (Pixels
         .collect();
     let items = request.items.iter().enumerate().map(|(n, item)| {
         // Stops before the pictures, which are all in memory together, take more of it than the largest sheet.
-        if area > SIDE * SIDE || same[n] != n {
+        if same[n] != n {
+            return Default::default();
+        }
+        if area > SIDE * SIDE {
+            left_out += usize::from(*item != Art::None);
             return Default::default();
         }
         let drawn = match item {
@@ -110,17 +124,31 @@ fn sheet(request: &ArtRequest, icons: &Icons, fonts: &FontdbResolver) -> (Pixels
                     Err(e)
                 }
             },
-            Art::Marker { name, size, whole } => match icons.marker(name) {
-                Ok(png) if marker::is_png(png) => guarded(|| marker::draw(png, *whole)).map(|picture| {
-                    let (w, h) = (picture.w, picture.h);
-                    (OnSheet { w, h, ..Default::default() }, picture)
-                }),
-                Ok(svg) => guarded(|| icon(svg, *size, css, fonts)),
-                Err(e) => {
-                    missing.extend((!e.is_empty()).then(|| format!("{name}.png")));
-                    Err(e)
+            Art::Marker { name, size, whole, scale, plate } => {
+                let drawn = match icons.marker(name) {
+                    Ok(png) if marker::is_png(png) => guarded(|| marker::draw(png, *whole, *scale)).map(|picture| {
+                        let (w, h) = (picture.w, picture.h);
+                        (OnSheet { w, h, ..Default::default() }, picture)
+                    }),
+                    Ok(svg) => guarded(|| icon(svg, *size, css, fonts)),
+                    Err(e) => {
+                        missing.extend((!e.is_empty()).then(|| format!("{name}.png")));
+                        Err(e)
+                    }
+                };
+                // Without its plate it is there all the same.
+                let under = plate.as_ref().and_then(|(name, by)| {
+                    let svg = icons.get(name);
+                    let svg = svg.map_err(|e| missing.extend((!e.is_empty()).then(|| format!("{name}.svg"))));
+                    svg.ok().map(|svg| (svg, *by))
+                });
+                match (drawn, under) {
+                    (Ok(marker), Some((svg, by))) => {
+                        Ok(guarded(|| on_plate(&marker, svg, by, css, fonts)).unwrap_or(marker))
+                    }
+                    (drawn, _) => drawn,
                 }
-            },
+            }
             Art::Text { text, size, style } => guarded(|| line(text, *size, style, css, fonts)),
             Art::Pin { symbol, css: own, number, size } => {
                 let mut find = |name: String| {
@@ -139,9 +167,9 @@ fn sheet(request: &ArtRequest, icons: &Icons, fonts: &FontdbResolver) -> (Pixels
         (place, picture)
     });
     let (mut places, pictures): (Vec<_>, Vec<_>) = items.unzip();
-    let sheet = pack_sheet(&mut places, &pictures);
+    let sheet = pack_sheet(&mut places, &pictures, &mut left_out);
     (0..places.len()).for_each(|n| places[n] = places[same[n]]);
-    (sheet, places, missing)
+    (sheet, places, Lacks { missing, left_out })
 }
 
 fn empty(w: u32, h: u32) -> Pixels {
@@ -154,6 +182,31 @@ fn icon(svg: &[u8], size: u32, css: &str, fonts: &FontdbResolver) -> Result<(OnS
     let scale = [size as f32 / tree.size().width(), size as f32 / tree.size().height()];
     let pixels = svg::draw(&tree, scale, [0, 0], size, size, Vec::new());
     Ok((OnSheet { w: size, h: size, ..Default::default() }, pixels))
+}
+
+/// A marker in the middle of its plate, which is `by` times as large as the longer side of it.
+fn on_plate(
+    (_, picture): &(OnSheet, Pixels),
+    plate: &[u8],
+    by: f32,
+    css: &str,
+    fonts: &FontdbResolver,
+) -> Result<(OnSheet, Pixels), String> {
+    let side = picture.w.max(picture.h) as f32 * by;
+    // As much on each side, so that the marker stays on whole pixels.
+    let [left, top] = [picture.w, picture.h].map(|v| ((side - v as f32) / 2.0).round().max(0.0) as u32);
+    let (w, h) = (picture.w + 2 * left, picture.h + 2 * top);
+    check(w as f32, h as f32)?;
+    let tree = svg::parse(plate, css, fonts)?;
+    let scale = [w as f32 / tree.size().width(), h as f32 / tree.size().height()];
+    let mut whole = svg::draw(&tree, scale, [0, 0], w, h, Vec::new());
+    let mut middle = empty(w, h);
+    for (y, row) in picture.data.chunks_exact(picture.w as usize * 4).enumerate() {
+        let at = ((top as usize + y) * w as usize + left as usize) * 4;
+        middle.data[at..at + row.len()].copy_from_slice(row);
+    }
+    lay_over(&mut whole, &middle);
+    Ok((OnSheet { w, h, dx: left as f32, dy: top as f32, ..Default::default() }, whole))
 }
 
 fn document(text: &str, css: &str, fonts: &FontdbResolver) -> Result<Pixels, String> {
@@ -217,7 +270,8 @@ fn find_text(group: &Group) -> Option<&Text> {
 
 /// Puts the pictures side by side in rows, on the smallest sheet that holds them all. An empty pixel between them keeps
 /// filtering from mixing them.
-fn pack_sheet(places: &mut [OnSheet], pictures: &[Pixels]) -> Pixels {
+/// `left_out`: counts those that it has no room for.
+fn pack_sheet(places: &mut [OnSheet], pictures: &[Pixels], left_out: &mut usize) -> Pixels {
     let mut order: Vec<usize> = (0..places.len()).filter(|i| places[*i].w > 0).collect();
     order.sort_by_key(|i| std::cmp::Reverse(places[*i].h));
     let (mut w, mut h) = (64, 64);
@@ -233,7 +287,9 @@ fn pack_sheet(places: &mut [OnSheet], pictures: &[Pixels]) -> Pixels {
         // The largest sheet is full.
         let last = order.iter().copied().max().expect("nothing always fits");
         let keep = last - last / 16;
+        let before = order.len();
         order.retain(|i| *i < keep);
+        *left_out += before - order.len();
         places[keep..].fill(OnSheet::default());
     }
     let mut sheet = empty(w, h);

@@ -77,7 +77,7 @@ fn a_marker_stands_on_its_anchor_with_its_tooltip_above_its_middle() {
     let mut labels = Labels::new(HERE, &data, &index, 1.0, &Theme::ours(Widget::Fullmap), &Words::ours());
     let mut places = places(&labels.request(1, Widget::Fullmap, ""));
     let pin = labels.items[0].icon;
-    assert_eq!(labels.art[pin], sheet::marker("pin", 22.0, 1.0));
+    assert_eq!(labels.art[pin], sheet::marker("pin", 22.0, 1.0, &Theme::ours(Widget::Fullmap).markers));
     (places[pin].w, places[pin].h) = (33, 43);
     labels.drawn([1024.0; 2], places.clone());
     let item = &labels.items[0];

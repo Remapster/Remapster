@@ -154,7 +154,7 @@ pub fn read(minimap: &str, fullmap: &str) -> Files {
         let of = if text.contains("Uncial") { choice("chalk/chalk") } else { Choice::default() };
         let looks = Arc::new(looks(text));
         let theme = Arc::new(parts(text, w).1.on(&looks[0]));
-        Worn { of, theme, looks, pictures: 1 + u32::from(!of.is_ours()) }
+        Worn { of, theme, looks, pictures: 1 + u32::from(!of.is_ours()), tones: Default::default() }
     });
     let settings = parts(minimap, Widget::Minimap).0;
     let packs = ["paper/paper", "chalk/chalk"].map(|name| {
@@ -189,6 +189,8 @@ pub struct Worker {
     applied: Vec<(u32, Option<Pin>)>,
     /// The file of the paper is missing.
     pub no_paper: bool,
+    /// So many pictures have room on a sheet. 0: as many as there are.
+    pub room: usize,
     data: Option<MapId>,
     /// Tiles sent, by their number, that the core may not have received yet.
     sent: Vec<(u64, TileKey)>,
@@ -228,7 +230,7 @@ impl Worker {
         for widget in [front].into_iter().chain(Widget::ALL.into_iter().filter(|w| *w != front)) {
             if self.art[widget] != wanted.art[widget].version {
                 self.art[widget] = wanted.art[widget].version;
-                return Some(art(&wanted.art[widget]));
+                return Some(art(&wanted.art[widget], self.room));
             }
         }
         if self.pin_art != wanted.pin_art.version {
@@ -272,7 +274,8 @@ fn blank(w: u32, h: u32) -> Pixels {
     Pixels { w, h, data: vec![0; bytes as usize] }
 }
 
-fn art(request: &ArtRequest) -> Done {
+fn art(request: &ArtRequest, room: usize) -> Done {
+    let count = request.items.iter().filter(|art| **art != Art::None).count();
     let document = |svg: &str| {
         let side = svg.split("width=\"").nth(1).unwrap().split('"').next().unwrap().parse().unwrap();
         blank(side, side)
@@ -283,6 +286,7 @@ fn art(request: &ArtRequest) -> Done {
         version: request.version,
         sheet,
         places,
+        left_out: if room == 0 { 0 } else { count.saturating_sub(room) },
         around: (!request.mask.is_empty()).then(|| [&request.mask, &request.frame].map(|svg| document(svg))),
     }
 }

@@ -241,7 +241,7 @@ On the full map the cone is fainter now, ends after 60 yalms and has no lines al
 
 The home points, shops and all other markers are PNG files, such as `homepoint-1.png` and `itemshop.png`. `markers.toml` in the folder `data` of the addon says which marker has which picture. There are two ways to replace one:
 
-- **A PNG with the same name.** It has at most 96 by 96 pixels and 64 KB, and can be see-through. The map draws it pixel for pixel, with its own colours, and never larger than it is. A small picture always has its own size. One with a side of more than 48 pixels is a large one: it has exactly half its size on a screen less than 1620 high, and its own on a higher one, such as 4K.
+- **A PNG with the same name.** It has at most 96 by 96 pixels and 64 KB, and can be see-through. The map draws it pixel for pixel, with its own colours. A small picture always has its own size. One with a side of more than 48 pixels is a large one: it has exactly half its size on a screen less than 1620 high, and its own on a higher one, such as 4K.
 
   | you want at 1080 lines | draw | at 4K it has |
   |---|---|---|
@@ -251,6 +251,22 @@ The home points, shops and all other markers are PNG files, such as `homepoint-1
 - **An SVG with the same name**, such as `homepoint-1.svg`. It is drawn as large as `markers` below `[sizes]` in the minimap's `theme.toml` and `icons` below `[names]` in the full map's say.
 
 The same point of your picture stands on the place as of the one before: the foot of the crystal for a home point, the middle for a shop. All other pictures have to be SVG files.
+
+A `theme.toml` can change all markers together. Write `[markers]` on a line of its own, and below it what you want of these:
+
+- `scale = 1.4` makes all of them larger, the ways out too. It goes from 0.5 to 2. With another number than 1 a PNG is no longer drawn pixel for pixel and looks a little softer.
+- `plate = "coin"` puts your picture `coin.svg` from the folder `icons` under each of them, which helps on a dark or a busy map. The plain arrows of the ways out get none. It is drawn many times, so keep it simple: with more than about 500 points it is left out, and chat says so.
+- `plate-size = 1.3` is how large that is, by the longer side of the marker on it. It goes from 1 to 1.5.
+
+A name or another marker that has no room beside a large one only shows when the player zooms in, so look at a town on the full map before you share it. On the minimap a large marker goes away sooner near the edge, as it only shows whole, and zooming in does not help there.
+
+Paint a plate in colours of its own. One that takes a colour of the map, such as `fill-paper`, has the colour of the normal zones on the minimap, also where you give the map another one, such as in Dynamis.
+
+### Other pictures in some zones
+
+Pictures in a folder `icons-dynamis` go over those in `icons` while the map shows Dynamis. The other names are `icons-shadowreign`, `icons-abyssea`, `icons-escha` and `icons-woe`, for the same zones as `map-shadowreign.toml` and the others in section 2. Put only those into it that are to be different. It works for every picture of the two maps, in the folder of the pack or in `minimap` and `fullmap`, and not for the compass.
+
+A picture there goes before every other one with its name, also before one in `minimap/icons`.
 
 ### A border around the minimap
 
@@ -349,7 +365,7 @@ One package can have several packs. A second one does not have to repeat the fir
 
 It has the colours, the green disc, the full map and the compass of `moss`, around a square minimap. If you change a colour in `moss`, it changes here too. `base` is always the first line of the file, above everything in `[ ]`. The pack that it names has to be in the same package, and cannot have a `base` itself.
 
-If something is there several times, the nearest one counts: first the folder of the widget in your pack, then the pack itself, then the same two of its base, and then the theme of the addon. That is always the one inside the addon, also when you changed your `paper.zip`.
+If something is there several times, the nearest one counts: first the folder of the widget in your pack, then the pack itself, then the same two of its base, and then the theme of the addon. That is always the one inside the addon, also when you changed your `paper.zip`. Only the pictures for some zones, such as those in `icons-dynamis`, go before all of these.
 
 ## 7. Share it
 

@@ -426,6 +426,25 @@ fn a_sheet_that_is_full_leaves_out_the_last_ones() {
     assert!(used > 2048 * 2048 / 2, "{drawn} of 400 cover {used} pixels");
 }
 
+/// Chat says once that something is missing, but not while two maps have one sheet, as each of them gets its own then.
+#[test]
+fn chat_says_when_a_sheet_is_full() {
+    let pack = Pack::new("no-room", &[]);
+    let mut worker = pack.worker();
+    let items: Vec<_> = (0..400).map(|i| text(&format!("Southern San d'Oria {i}"), 90.0, "")).collect();
+    let mut draw = |version, joined| {
+        let request = Arc::new(ArtRequest { version, joined, items: items.clone(), ..Default::default() });
+        let art = PerWidget::new(|w| if w == Widget::Minimap { request.clone() } else { Default::default() });
+        let want = Wanted { art, ..Default::default() };
+        let mut all = std::iter::from_fn(|| step(&mut worker, &want));
+        let Some(Done::Art { places, left_out, .. }) = all.next() else { panic!("no art") };
+        assert_eq!(left_out, places.iter().filter(|p| p.w == 0).count());
+        assert!(left_out > 0);
+        all.filter(|done| matches!(done, Done::Say(line) if line.contains("too large together"))).count()
+    };
+    assert_eq!([draw(1, true), draw(2, false), draw(3, false)], [0, 1, 0]);
+}
+
 fn art(items: Vec<Art>, css: &str) -> (Pixels, Vec<OnSheet>, Pixels, Pixels) {
     let request = ArtRequest {
         version: 7,
@@ -443,8 +462,14 @@ fn art(items: Vec<Art>, css: &str) -> (Pixels, Vec<OnSheet>, Pixels, Pixels) {
         art: PerWidget::new(|w| if w == Widget::Minimap { request.clone() } else { Default::default() }),
         ..Default::default()
     };
-    let Some(Done::Art { widget: Widget::Minimap, version: 7, sheet, places, around: Some([mask, frame]) }) =
-        step(&mut worker, &want)
+    let Some(Done::Art {
+        widget: Widget::Minimap,
+        version: 7,
+        sheet,
+        places,
+        left_out: 0,
+        around: Some([mask, frame]),
+    }) = step(&mut worker, &want)
     else {
         panic!("no art")
     };
