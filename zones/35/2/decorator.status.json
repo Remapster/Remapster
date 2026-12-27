@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "a31eaf67c961ad43627cc478a1e979fa670d1597",
+    "edges.geojson": "2dfe16e905ea1333a67089ad8bcf5cea6d1f5805",
+    "features.geojson": "cce717f89007432c75611f272d1b4863476bb113",
+    "frame.json": "004549a51e89e4aa25335c90b4f4381a572b0e2c",
+    "trim.json": "8432aa1951ace517afb59cc017902c716964d5f2",
+    "walkable.geojson": "d72860aaa4d1ad9431526c12a6497480d4a1506f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "small-one-way-arrows",
+   "text": "Six one-way arrows (E-09) mark the 6 yalm drops from the galleries. They are 0.38 of the stencil's size, against L-06: only 16 to 19 px lie between the edge and the outer wall, so the full arrow would run through the walls.",
+   "applies_to": {
+    "box": [
+     800,
+     1056,
+     1248,
+     1312
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose. The game map prints no name but the title, exits.json lists no exit, and all zone lines in the brief stay inside this zone.",
+   "applies_to": {
+    "box": [
+     417,
+     482,
+     1631,
+     1631
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "machines",
+   "text": "The ring on three legs in the central shaft and in the ten hexagons of the towers comes from the texture and the 3D view. The game map does not draw it. Its position and legs follow the data.",
+   "applies_to": {
+    "box": [
+     417,
+     482,
+     1631,
+     1631
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramps-no-stairs",
+   "text": "All slopes are smooth ramps, with no lines across the climb in the texture, so no stairs are drawn (F-08).",
+   "applies_to": {
+    "box": [
+     800,
+     860,
+     1248,
+     1312
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "a31eaf67c961ad43627cc478a1e979fa670d1597",
+    "edges.geojson": "2dfe16e905ea1333a67089ad8bcf5cea6d1f5805",
+    "features.geojson": "cce717f89007432c75611f272d1b4863476bb113",
+    "frame.json": "004549a51e89e4aa25335c90b4f4381a572b0e2c",
+    "trim.json": "8432aa1951ace517afb59cc017902c716964d5f2",
+    "walkable.geojson": "d72860aaa4d1ad9431526c12a6497480d4a1506f"
+   },
+   "outputs": {
+    "decor.svg": "720bf9d7a62ed7675a3facf711a0edc6eeea8727",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
