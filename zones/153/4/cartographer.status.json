@@ -1,0 +1,157 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "db1713f90049e6f73edddcb594dd789982cfcf5b",
+    "features.geojson": "ad3207b5ae44e2f1fcce5c3a43e46e51356a0d20",
+    "frame.json": "d61cb8bc0f785b0360fd6f807457ea476e24a505",
+    "trim.json": "a3705af83a69bacbc73fe6edda19fce3037c2526",
+    "walkable.geojson": "0b3e773efb1d9c9bd66f5a04957076607ce19368"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "north-ledge",
+   "text": "The line right across the way at the north crossing is a real drop of about 4 yalm, down from the north-east side to the south-west side. It is meant, though the game map shows none. People go down only, so it needs a one-way arrow (E-09).",
+   "applies_to": {
+    "box": [
+     1004,
+     876,
+     1050,
+     914
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-ledge",
+   "text": "The same at the south crossing: a drop of about 4 yalm, down from the north-east side to the south-west side, one way only. It needs a one-way arrow (E-09).",
+   "applies_to": {
+    "box": [
+     1008,
+     1000,
+     1042,
+     1044
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "more-than-game-map",
+   "text": "The game map draws neither the tunnel to Dragon's Aery nor the eastern tunnel between the north crossing and the north chamber. The data has both, so they are drawn.",
+   "applies_to": {
+    "box": [
+     1004,
+     612,
+     1216,
+     924
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "aery-way",
+   "text": "The floor past the zone line at (1149,682) is the way past the exit, in context, up to where the data ends at x 1216. It is marked as not covered: it is the same cave as the tunnel before it, only its ceiling is cut away like everywhere on this map.",
+   "applies_to": {
+    "box": [
+     1124,
+     614,
+     1218,
+     684
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-way",
+   "text": "The way on to map 153/3 is drawn about 48 px past the cut at y 1344. Its bend was read off a view of the whole zone from above, so it is good to a few px only.",
+   "applies_to": {
+    "box": [
+     998,
+     1340,
+     1044,
+     1394
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-gully",
+   "text": "The narrow strip going north here is a steep blind gully, closed all round. The game map draws it too. It is no exit.",
+   "applies_to": {
+    "box": [
+     1196,
+     1104,
+     1218,
+     1148
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "db1713f90049e6f73edddcb594dd789982cfcf5b",
+    "features.geojson": "ad3207b5ae44e2f1fcce5c3a43e46e51356a0d20",
+    "frame.json": "d61cb8bc0f785b0360fd6f807457ea476e24a505",
+    "trim.json": "a3705af83a69bacbc73fe6edda19fce3037c2526",
+    "walkable.geojson": "0b3e773efb1d9c9bd66f5a04957076607ce19368"
+   },
+   "outputs": {
+    "drawing.svg": "26a15c54be7665f7d216b293e16980f167f48368"
+   }
+  }
+ ]
+}
