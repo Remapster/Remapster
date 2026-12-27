@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "223/101",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -66,6 +66,29 @@
     "decorator:no-sea": "followed"
    },
    "summary": "A clean, simple plan of the lower deck: walls straight and joined, every way open, stairs faint, furniture in its place, no water round the ship. One point for the editors: the open top of the deck stairs looks like a way onto the landing, which it is not. Nothing for a role to change."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T22:59Z",
+   "reviewed": {
+    "decor.svg": "3b39fe0024a8a1017c3f11e9cb575cdbe9398b2b",
+    "drawing.svg": "61c921f5f5fdd7c3f15b9e3932126fdb3c2f75ee",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "e333cd67f739e1ceb223a10246a4391b659650bd"
+   },
+   "coverage": {
+    "G-6": "unchanged: bridge's back wall, drop shadow and short stairs; clean",
+    "H-6": "unchanged: stairs to the bridge and the landing open, landing reached from three flights; clean",
+    "G-7": "unchanged: solid block, door frame and short stairs; clean",
+    "H-7": "wall-13 now closes the deck stairs' top towards the landing and joins wall-9 and wall-10; dashes stay below; only the drop's shadow on the landing is missing (low, compose)",
+    "I-6": "unchanged: drop line, shadow and short stairs; clean",
+    "I-7": "unchanged: solid block and door frame; clean",
+    "G-8": "unchanged: open corridor floor; clean",
+    "H-8": "unchanged: deck stairs open at the foot, y 1055, the only way in; clean",
+    "I-8": "unchanged: open corridor floor; clean"
+   },
+   "summary": "The deck stairs now end in a solid line over the landing, so the map no longer shows a way there; the real way through the side rooms reads at once. The rest is as before: clean, joined and open. One blemish is left for compose: the drop at that line has no shadow."
   }
  ],
  "findings": [
@@ -87,7 +110,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The open top of the deck stairs reads as a way onto the landing",
@@ -99,6 +122,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-13 closes the top of the stairs towards the landing, x 973 to 1075 at y 869. As the edge of a 5 yalm drop it is asked for by W-05 and F-07, so no exception to E-01 is needed."
     }
    ]
   },
@@ -128,6 +158,13 @@
      "changed": [
       "wall-13"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-13 joins wall-9 and wall-10 at both corners, wall-t15504 stays dashed below it, and the foot of the stairs at y 1055 is open."
     }
    ],
    "role": "cartographer",
@@ -148,7 +185,37 @@
    "category": "wrong",
    "title": "The stairs to the Main Deck look open to the landing under them",
    "text": "At y 869 the top of the deck stairs (floor-5, height 3.07) meets the landing (floor-3, height -2.06) with no line between them, both in the same tone. The map reads as one straight way from the bridge stairs over the landing onto the deck stairs. In the game the landing is about 5 yalms below the top step and ends at a wall at y 891 (wall-t15504); in 3D from 1024,790 looking south there is only that wall. People get from the landing to the deck stairs by the side stairs, the side rooms and the corridor, and climb from the south end at y 1055. On the Main Deck (223/0) the same stairs open north onto the deck at y 869, not onto a landing. Right: the upper flight has a solid edge where it lies over the landing (W-05, F-07), so a wall line from 973,869 to 1075,869 that joins wall-9 and wall-10. The dashed wall-t15504 stays as the landing's wall below. This line is the edge of the drop to the landing; it does not close the passage, which goes on at the Main Deck's level. Keep the south end at y 1055 open.",
-   "status": "open"
+   "status": "fixed"
+  },
+  {
+   "id": "F003",
+   "role": "compose",
+   "cell": "H-7/c2",
+   "box": [
+    973,
+    837,
+    1075,
+    869
+   ],
+   "ids": [
+    "wall-13"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The drop at wall-13 has no shadow on the landing",
+   "text": "wall-13 is the edge of a drop of about 5 yalm, from the top step (3.1) to the landing (-2.0), but the landing's floor north of it has no shadow, unlike the sides of the same stairs in the corridor. H-06 asks for a soft shadow at the foot of every drop. A likely cause: the height map shows the ceiling's edge over the landing there (about 2 to 3 yalm), not its floor. Right: the usual soft shadow north of the line, about 32 px deep.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }

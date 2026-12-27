@@ -1,12 +1,10 @@
-# Review r0 of 223/101, San d'Oria-Jeuno Airship
+# Review r0 of 223/101, second visit, San d'Oria-Jeuno Airship
 
-All 47 cells looked at. No finding for the surveyor, the cartographer or the decorator; one for the editors.
+Nine cells looked at round the one change. F001 and F002 are fixed: a solid line (wall-13) now ends the deck stairs over the landing. No role has anything left to do.
 
-- **Deck stairs, H-7.** The stairs to the Main Deck end open over the landing, about 5 yalm above it. The game has a solid wall there (seen in 3D), but the map shows it only as dashes under the stairs, so the landing and the corridor look joined. The rules lead to this drawing (E-01, F-07). An editor has to say whether this map may have a solid line there.
+- **New, low, for compose:** the drop at that line, about 5 yalm, has no shadow on the landing (H-06). The height map shows the ceiling's edge there instead of the floor, which may be why.
 
 What I am unsure of:
 
-- The run is for changes in `settings.json` and `title.json`. The files are not in this folder. The map has the title "Airship" with "Lower Deck" below it; I could not compare that, or the settings, with master.
-- The side walls of the stairs end at full width, not in a point. I took each pair as the two sides of an opening (W-10).
-- The bridge lies about 3 yalm below the corridor and has the same tone. `mg tone` gives one step for 15 yalm, so I took this as right (H-01); the line and the shadow show the drop.
-- The map has no names. There is no game map and the data names nothing, so I raised none.
+- With the line, nothing in the drawing says that the stairs go on to the Main Deck; only the treads hint at it. The style guide has no sign for it, so I raised none.
+- `settings.json` and `title.json`, the reason for this run, are not in this folder. The title reads "Airship" with "Lower Deck" below it; I could not compare it with master.
