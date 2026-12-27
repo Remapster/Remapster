@@ -98,6 +98,26 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The way past z4p6 now runs west from the landing, under the way past z4p0 with its sides hidden there, and out south to y 712, where it fades. The upper way's lines are whole. One difference from the finding: the crossing (floor-25, floor-26) is map floor with its own walls, not context, as compose joined the two ways into a crossroads when both were context. Only the two ends, floor-18 south and floor-19 west, are context. floor-19 goes on to x 698, 6 px past the data, to be 32 px long.",
+     "changed": [
+      "floor-18",
+      "floor-19",
+      "floor-25",
+      "floor-26",
+      "wall-9",
+      "wall-10",
+      "wall-tf2982",
+      "wall-11",
+      "wall-12",
+      "wall-13",
+      "wall-14"
+     ]
     }
    ]
   },
@@ -128,6 +148,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Heights set with mg tone: lowest -42.5, main -12.5, highest 77.5. The proposed -16 and -40 is refused by mg tone as too close, and with main -16 and lowest -46 only the floor at -24 got darker, not the tunnels at -21.5. Measured in the preview now: tunnels, round chambers and the chamber in F-8 228,204,151; walkways 241,218,164 as before. The canal bed is a little darker still, 221,191,136, by the shadow at its walls. One place stays nearly plain, 239,216,161: the short way past to 169/2 at (1088,1184), where the data has only 2 px of floor."
     }
    ]
   },
@@ -158,6 +185,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "floor-20 has data-covered=\"no\"; its sides are solid like those of the other ways.",
+     "changed": [
+      "floor-20"
+     ]
     }
    ]
   },

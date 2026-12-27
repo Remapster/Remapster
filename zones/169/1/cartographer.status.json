@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "4ec66500cd08aead6b23393919a8966fcaf1a447",
+    "features.geojson": "5260acd2b7ae45f2b4873ffac48e5a7257e05234",
+    "frame.json": "d8c4626955ad569dea513aad754adc8c2a950aa9",
+    "trim.json": "af25cd7e4f7a13f8cad5c26e809d87ba1c113c3b",
+    "walkable.geojson": "0670b60a276662d89fe2b379933e294c5b549bbf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -44,13 +61,13 @@
   },
   {
    "id": "exit-ways-cross",
-   "text": "The way past z4p6 really runs on west and south under the way past z4p0. Only its first 27 px are drawn, so that the two do not read as a crossroads; the fade would otherwise eat into the upper way.",
+   "text": "The way past z4p6 runs west from the landing, turns south under the way past z4p0 (floor -8, floor-26 on the upper level) and comes out at x 730 to 742, y 678 to 712, where it fades. Its sides under the upper way are hidden, the upper way's lines are whole. The two do not join. The exit arrow of z4p6 can start at about (736,712), its label with it. The crossing itself is map floor and not context, as compose joins two ways that touch in context into one crossroads.",
    "applies_to": {
     "box": [
-     700,
+     696,
      646,
      780,
-     706
+     714
     ]
    },
    "for": [
@@ -223,6 +240,24 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "tone-heights",
+   "text": "Heights set: lowest -42.5, main -12.5, highest 77.5. The scale must span 120 yalms, 30 on each side of the main floor, and a floor takes the next shade only a full step (7.5 yalms) under the main one. So the main floor is set over the walkways: floor at -20 and lower is one shade darker, and the walkways at -16 keep the plain colour. The way past to 169/2 at (1088,1184) stays nearly plain, as the data has only 2 px of its floor here.",
+   "applies_to": {
+    "box": [
+     650,
+     600,
+     1380,
+     1222
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -239,6 +274,21 @@
    },
    "outputs": {
     "drawing.svg": "5ceac6e1004d4eed5dda3a8bb1e64dc7879a2bc1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "4ec66500cd08aead6b23393919a8966fcaf1a447",
+    "features.geojson": "5260acd2b7ae45f2b4873ffac48e5a7257e05234",
+    "frame.json": "d8c4626955ad569dea513aad754adc8c2a950aa9",
+    "trim.json": "af25cd7e4f7a13f8cad5c26e809d87ba1c113c3b",
+    "walkable.geojson": "0670b60a276662d89fe2b379933e294c5b549bbf"
+   },
+   "outputs": {
+    "drawing.svg": "5b9a215708f4826946bcf4a21342f10b8715d125"
    }
   }
  ]
