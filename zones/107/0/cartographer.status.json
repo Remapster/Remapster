@@ -1,0 +1,232 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "a98477bee9b018d507ccdae085e8752d9ae49051",
+    "features.geojson": "c4bb8917be3eeccd59743d55307373b6eac4b24d",
+    "frame.json": "23a6ed0a9678643966d642490967749749236a13",
+    "trim.json": "30019ca8b44b76df644e29dfe1ed7f4407a345ee",
+    "walkable.geojson": "1e8c9b4d41c280e4e82aaa0ba4b6d35279192fa1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hill-ramps",
+   "text": "Vomp Hill has three terraces people can walk up to, one above the other, though the game map draws only an outline and an arc. The gaps in its ledges are the ramps: north-east and west onto the first terrace, north-east onto the second, south onto the top. The short line outside each gap is the ramp's outer edge. Keep the gaps free.",
+   "applies_to": {
+    "box": [
+     1060,
+     930,
+     1340,
+     1210
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-east-hill",
+   "text": "This hill can be walked up too, by the ramp at its south-east side. The game map shows arcs only.",
+   "applies_to": {
+    "box": [
+     1350,
+     1155,
+     1462,
+     1244
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "closed-hills",
+   "text": "Closed outlines with paper inside, no floor: the tops are out of reach. They are the hill north-east of the road bend and the knoll at H-8.",
+   "applies_to": {
+    "box": [
+     1350,
+     1028,
+     1430,
+     1112
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "fumarole-pits",
+   "text": "The brown shapes are pits (data-pit). The brief flags some of their bottoms as water, but the 3D pictures show dark ground, so no water belongs there unless the decorator sees some. The open shapes beside them are rocks. The game map draws both as small rocks or holes.",
+   "applies_to": {
+    "box": [
+     574,
+     960,
+     740,
+     1160
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "coast-from-game-map",
+   "text": "The coast is the edge of the bank in the height map. North of y 896 and south-west of about (1291, 1461) the data has no land, so the line there is taken by eye from the game map. The sea lies east and south of it. Both ends are open on purpose, as on the game map.",
+   "applies_to": {
+    "box": [
+     500,
+     860,
+     1660,
+     1660
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sea-rock",
+   "text": "The small closed outline in the sea is a rock the game map draws. It is no floor.",
+   "applies_to": {
+    "box": [
+     1535,
+     1126,
+     1558,
+     1148
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lighthouse",
+   "text": "Built outline of Morhen Lighthouse, open at its arch in the north-west, with the chamber as laid floor. The closed part in the south is where the data has no floor under the tower. A landmark drawn here should leave the arch open or replace the outline as the game map does. There are a few steps at the arch.",
+   "applies_to": {
+    "box": [
+     1582,
+     1252,
+     1622,
+     1290
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gate-markets",
+   "text": "The gate to Bastok Markets, a tunnel under the cliff with steps at its mouth, y 880 to 887. Plain floor is drawn there. The end of the tunnel past y 858 is made up to give the way its length.",
+   "applies_to": {
+    "box": [
+     1220,
+     842,
+     1250,
+     892
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gate-mines",
+   "text": "The gate to Bastok Mines, as the one to Bastok Markets, with steps at y 976 to 983. The end of the tunnel past y 954 is made up.",
+   "applies_to": {
+    "box": [
+     1476,
+     938,
+     1506,
+     988
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "left-out",
+   "text": "Left out on purpose: sheds, towers and barrels, tree trunks and other holes under about 20 square px, the second and third steps on the hills' slopes, the scenery hills behind the cliffs, and the straight ends of the terrain. The upper-level piece P1 at (538, 1139) to (564, 1146) is a shelf on the cliff face and crosses nothing, so it has no floor-L1.",
+   "applies_to": {
+    "box": [
+     440,
+     560,
+     1660,
+     1480
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "a98477bee9b018d507ccdae085e8752d9ae49051",
+    "features.geojson": "c4bb8917be3eeccd59743d55307373b6eac4b24d",
+    "frame.json": "23a6ed0a9678643966d642490967749749236a13",
+    "trim.json": "30019ca8b44b76df644e29dfe1ed7f4407a345ee",
+    "walkable.geojson": "1e8c9b4d41c280e4e82aaa0ba4b6d35279192fa1"
+   },
+   "outputs": {
+    "drawing.svg": "a426f65f74c7d67e3304245d426fc421fbf70540"
+   }
+  }
+ ]
+}
