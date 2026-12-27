@@ -18,3 +18,7 @@ No remarks and no findings were open.
 ## Unsure
 - Whether people can get round the rocks to the north-east strip.
 - Whether each ledge at the boulders is closed in the game; the heights suggest it.
+
+## Round r1
+
+- F001, F004: the ways past the two eastern passages (to 55/6 and 55/10) are marked as covered; their sides are dashed. Nothing else changed.
