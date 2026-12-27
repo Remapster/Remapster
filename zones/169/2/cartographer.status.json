@@ -1,0 +1,573 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f7f3c78e0d55a4b889fa01bda668cd069a549be1",
+    "features.geojson": "ef516e9ba9f4c36050df82ad6e74c3d78e4ea0f2",
+    "frame.json": "bbd4ff11b7cea00fb4e0e3ad12a0c4a7d5367608",
+    "trim.json": "ae28f9d3d72f597292f8c6054bdf3cb0f214781d",
+    "walkable.geojson": "b5a1aa4d001a2507edbdfd5ed16b376b25793ec0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "terraces",
+   "text": "Both big halls step down from the walkways to the channel in the middle. The low kerb walls (about 1 yalm) and the 1.2 yalm step between the two terraces of each bay have no line: the step has gaps people walk through, about 3 px wide, too narrow to show.",
+   "applies_to": {
+    "box": [
+     1219,
+     1053,
+     1277,
+     1123
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "terraces-west",
+   "text": "As in terraces, for the west hall.",
+   "applies_to": {
+    "box": [
+     797,
+     1219,
+     867,
+     1277
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "channel-one-way",
+   "text": "The channel in the big halls has a whole line on each side: at the gaps in its kerb the floor still drops 2.2 yalms, so people get down but not back up there.",
+   "applies_to": {
+    "box": [
+     1240,
+     1047,
+     1256,
+     1129
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "arches-east",
+   "text": "The bays and the channel are no islands: low arches lead under the walkways, drawn as short faint lines on walls-hidden. The corner floors are reached by the short stairs from the middle walkway.",
+   "applies_to": {
+    "box": [
+     1174,
+     1046,
+     1322,
+     1130
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "arches-west",
+   "text": "The bays and the channel are no islands: low arches lead under the walkways, drawn as short faint lines on walls-hidden. The corner floors are reached by the short stairs from the middle walkway.",
+   "applies_to": {
+    "box": [
+     790,
+     1174,
+     874,
+     1322
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pits-north-west",
+   "text": "The four sunken floors of this round hall lie 2 to 5 yalms under the walkways. The data finds no way to them, so they are closed. Two are a little cut by the broken corner with the roots, which is floor.",
+   "applies_to": {
+    "box": [
+     854,
+     982,
+     938,
+     1066
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pits-south-east",
+   "text": "The four sunken floors of this round hall lie 2 to 5 yalms under the walkways. The data finds no way to them, so they are closed. Two are a little cut by the broken corner with the roots, which is floor.",
+   "applies_to": {
+    "box": [
+     982,
+     1110,
+     1066,
+     1194
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sump-1",
+   "text": "The end of the channel, 2 yalms deeper than the rest, before a grating.",
+   "applies_to": {
+    "box": [
+     995,
+     859,
+     1001,
+     869
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sump-2",
+   "text": "The end of the channel, 2 yalms deeper than the rest, before a grating.",
+   "applies_to": {
+    "box": [
+     919,
+     1307,
+     925,
+     1317
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sump-3",
+   "text": "The end of the channel, 2 yalms deeper than the rest, before a grating.",
+   "applies_to": {
+    "box": [
+     1115,
+     918,
+     1125,
+     925
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sump-4",
+   "text": "The end of the channel, 2 yalms deeper than the rest, before a grating.",
+   "applies_to": {
+    "box": [
+     795,
+     1123,
+     805,
+     1129
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sump-5",
+   "text": "The end of the channel, 2 yalms deeper than the rest, before a grating.",
+   "applies_to": {
+    "box": [
+     1115,
+     1111,
+     1125,
+     1117
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "under-ramp",
+   "text": "The ramp lies over the lower corridor, wall on wall, so the corridor has no dashes of its own there. The corridor goes on under the ramp from (997, 1050) to the round room at (1056, 1056). Its west end wall at x 990 is left out: it would cross the way from the middle hall onto the ramp.",
+   "applies_to": {
+    "box": [
+     988,
+     1046,
+     1075,
+     1075
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "small-corner-under-ramp",
+   "text": "The corner of the lower round room south-west of the ramp is part of that room; the ramp covers the floor between them.",
+   "applies_to": {
+    "box": [
+     1037,
+     1062,
+     1050,
+     1075
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "unreached-tunnels",
+   "text": "The data finds no path here, so the lines are at half strength. The game map does not draw these tunnels, nor the other deep ones.",
+   "applies_to": {
+    "box": [
+     461,
+     1050,
+     776,
+     1267
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "unreached-basin",
+   "text": "As in unreached-tunnels.",
+   "applies_to": {
+    "box": [
+     888,
+     1229,
+     947,
+     1267
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "crossing-ways-on",
+   "text": "The ways on of two passages to map 1 cross here, one at -15.9 and one at -21.5. Both fade out where they meet.",
+   "applies_to": {
+    "box": [
+     730,
+     986,
+     768,
+     1024
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-halls",
+   "text": "Stairs seen in the east hall: on the walkways beside the channel and on the middle walkway, and the four short flights at (1200, 1081), (1200, 1095), (1296, 1081) and (1296, 1095), going away from the middle walkway down to the corner floors.",
+   "applies_to": {
+    "box": [
+     1174,
+     1046,
+     1322,
+     1130
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-west-hall",
+   "text": "The same stairs in the west hall; the short flights are at (825, 1200), (839, 1200), (825, 1296) and (839, 1296).",
+   "applies_to": {
+    "box": [
+     790,
+     1174,
+     874,
+     1322
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-canal-north",
+   "text": "Stairs from the walkway into the channel, down to the west. They are why the ledge is open at the foot.",
+   "applies_to": {
+    "box": [
+     934,
+     856,
+     955,
+     863
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-canal-south",
+   "text": "Stairs from the walkway into the channel, down to the east. They are why the ledge is open at the foot.",
+   "applies_to": {
+    "box": [
+     965,
+     1313,
+     986,
+     1320
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-canal-west",
+   "text": "Stairs from the walkway into the channel, down to the west. They are why the ledge is open at the foot.",
+   "applies_to": {
+    "box": [
+     806,
+     1051,
+     834,
+     1061
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-canal-middle",
+   "text": "Stairs from the walkway into the channel, down to the west. They are why the ledge is open at the foot.",
+   "applies_to": {
+    "box": [
+     1126,
+     1179,
+     1154,
+     1189
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-canal-east",
+   "text": "Stairs from the walkway into the channel, down to the south. They are why the ledge is open at the foot.",
+   "applies_to": {
+    "box": [
+     1179,
+     958,
+     1189,
+     986
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-round",
+   "text": "Two curved flights run round the middle platform, from the north-west walkway up. The short bent line is the platform edge above them. The same in the other round hall, turned by 180 degrees, round (1024, 1152).",
+   "applies_to": {
+    "box": [
+     881,
+     1009,
+     903,
+     1031
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "furnished-room",
+   "text": "People walk through this room, so it is floor with walls. The short line in it is the edge of a wooden loft, 2.9 yalms up, with its stairs at the south end; the east door is on the loft.",
+   "applies_to": {
+    "box": [
+     991,
+     979,
+     1006,
+     1005
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "warp-pads",
+   "text": "A warp pad stands in the middle of the round rooms at (1056, 928) and (1056, 1056); the second lies partly under the ramp. No line drawn.",
+   "applies_to": {
+    "box": [
+     1049,
+     918,
+     1063,
+     932
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "basins",
+   "text": "Each round basin at the end of a deep tunnel has a round fixture about 12 px wide in the middle, 2 yalms high: (864, 736), (1248, 1248), (1056, 1376), (928, 1248), (672, 1248), (480, 1120), (480, 1184). No line drawn.",
+   "applies_to": {
+    "box": [
+     845,
+     717,
+     883,
+     755
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f7f3c78e0d55a4b889fa01bda668cd069a549be1",
+    "features.geojson": "ef516e9ba9f4c36050df82ad6e74c3d78e4ea0f2",
+    "frame.json": "bbd4ff11b7cea00fb4e0e3ad12a0c4a7d5367608",
+    "trim.json": "ae28f9d3d72f597292f8c6054bdf3cb0f214781d",
+    "walkable.geojson": "b5a1aa4d001a2507edbdfd5ed16b376b25793ec0"
+   },
+   "outputs": {
+    "drawing.svg": "f9d8d869ce1f63619f06b394dcc15def0efc59fc"
+   }
+  }
+ ]
+}
