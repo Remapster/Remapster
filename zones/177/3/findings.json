@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "177/3",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -34,5 +34,43 @@
    "summary": "The map agrees with the game map and the walkable floor in every cell: all ways, the five doors and the passage to map 1 are open, and walls join. The pillars and the steps of the west ramp are in the data. No findings."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F007",
+   "loop": 2,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      2,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-7",
+   "box": [
+    972,
+    839,
+    1076,
+    1209
+   ],
+   "ids": [
+    "wall-7",
+    "wall-9",
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The small rooms of 177/3 are eight-sided, on 177/2, 177/5, 177/6 and 177/9 they are crosses",
+   "text": "The small rooms at (992, 854), (1056, 854), (992, 1190) and (1056, 1190) are drawn as eight-sided. In the data all small rooms of the zone have one shape, a cross with four short, blunt arms, and 177/2, 177/5, 177/6 and 177/9 draw that. The corners between the arms are about 8 px (2.5 yalms) deep and wide, so W-07 does not drop them. Z-01 wants one style for one kind of thing. Right: the straight-edged cross as at (1190, 992) on 177/2, after the traced walls, with the openings to the corridor as they are.",
+   "status": "open"
+  }
+ ]
 }
