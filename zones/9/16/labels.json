@@ -1,21 +1,20 @@
 {
   "labels": [
     {
-      "id": "lift",
-      "type": "door",
       "anchor": {
         "map": [
-          1015,
+          1024,
           1024
         ]
       },
+      "id": "lift",
       "label": {
-        "text": "Lift",
+        "align": "right",
         "offset": [
-          -65,
+          -74,
           0
         ],
-        "align": "right",
+        "text": "Elevator",
         "valign": "middle"
       },
       "leader": {
@@ -23,7 +22,8 @@
         "shape": "straight",
         "start": "none"
       },
-      "note": "brief: lift @094 at (1024, 1024), a way to map 9/0. The game map prints no name here; outside the hall because no box inside it is free of lines"
+      "note": "brief: lift @094 at (1024, 1024), a way to map 9/0; the word is the style guide's (E-10). The game map prints no name here; outside the hall because no box inside it is free of lines. No dot, so that the ring does not look like a target (F002)",
+      "type": "door"
     }
   ],
   "units": "px"
