@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "56",
- "next_id": 28,
+ "next_id": 30,
  "rounds": [
   {
    "loop": 1,
@@ -32,6 +32,25 @@
     "56/9": 2,
     "56/10": 2
    }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T15:15Z",
+   "reviewed": {
+    "56/1": "da2c6c4120954a86f61137eff669feef88ed7aa0",
+    "56/10": "25ba95a9254df18f0c53aa36f6a0387eb8390b52",
+    "56/2": "231b6f8910c0dc41a3c52d570c491603ac33fe6e",
+    "56/3": "a2dd6519d33277ad9596937e3a9c4ea76f84ef92",
+    "56/4": "c1be722cfa1a951a6e6a5361554940c23c99ae68",
+    "56/5": "8d5c5fc522af20144b1a9a036ba13f1ed8df7643",
+    "56/6": "67dcaf67a13b1b766cda073b2b86f9bc24903e6e",
+    "56/7": "a84c0351a07a95d9ac642222461704ee02c0718e",
+    "56/8": "df6532ecfefde376a0f309f81f1fef9e0a13e88e",
+    "56/9": "f1d16448763e65aaa5a2c79df98a8e3f395ba837"
+   },
+   "summary": "The ten maps now look drawn by one hand: basins, arrows, sides of passages, inner doors and bridges are alike, and every passage is still open and in line on both sides. All 27 findings are settled. Three decks without stairs on 56/3 and 56/6 have turned pale, while the other maps draw them in full; that is a blemish.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -58,7 +77,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The basins of both halls are marked as pits, but hold water",
@@ -70,6 +89,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "No outline has data-pit; the brown fill is gone and the lines are whole."
     }
    ]
   },
@@ -96,7 +122,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Water is missing in the basins of both halls",
@@ -108,6 +134,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All eight basins have the pond colour up to their line, like those of 56/4, 56/5 and 56/9."
     }
    ]
   },
@@ -130,7 +163,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The enclosed basins have the colour of rivers and sea, on other maps that of ponds",
@@ -142,6 +175,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "water-1 to water-4 have the pond colour; the ravine keeps that of water and still matches 56/7."
     }
    ]
   },
@@ -163,7 +203,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The enclosed basins have the colour of rivers and sea, on other maps that of ponds",
@@ -175,6 +215,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The basin and both pools have the pond colour; the lake keeps that of water, as on 56/10."
     }
    ]
   },
@@ -195,7 +242,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The enclosed basins have the colour of rivers and sea, on other maps that of ponds",
@@ -207,6 +254,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The west basin and the pools at both bridges have the pond colour; the sea and the lake shared with 56/8 keep theirs."
     }
    ]
   },
@@ -223,7 +277,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The one-way drops of the halls have no arrow",
@@ -235,6 +289,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both banks have an arrow across the ledge, head on the lower floor."
     }
    ]
   },
@@ -251,7 +312,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The one-way drops of the halls have no arrow",
@@ -263,6 +324,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both banks have an arrow across the ledge. The west head is tight between rock and wall, but reads well."
     }
    ]
   },
@@ -279,7 +347,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The one-way drops of the halls have no arrow",
@@ -291,6 +359,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All four banks have an arrow across the ledge, clear of the water."
     }
    ]
   },
@@ -307,7 +382,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The one-way drops of the halls have no arrow",
@@ -319,6 +394,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both banks have an arrow across the ledge, clear of the water."
     }
    ]
   },
@@ -335,7 +417,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The one-way drops of the halls have no arrow",
@@ -347,6 +429,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both banks have an arrow across the ledge, clear of the water."
     }
    ]
   },
@@ -363,7 +452,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The one-way drops of the halls have no arrow",
@@ -375,6 +464,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All four banks have an arrow. The heights give no easier way up at the south one, so its arrow is right too."
     }
    ]
   },
@@ -394,7 +490,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The north bank of the east hall has no arrow",
@@ -406,6 +502,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The north bank has its arrow, between the rock and the wall."
     }
    ]
   },
@@ -426,7 +529,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "accepted",
    "loop": 1,
    "raised": 0,
    "title": "Two banks of the west hall have no arrow",
@@ -438,6 +541,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "accepted",
+     "text": "The west bank has its arrow. The north-east one has none: there its head would meet the pools or another arrow, and the hall already shows three."
     }
    ]
   },
@@ -470,7 +580,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The basins have a pale edge here and a wall line on the other maps",
@@ -482,6 +592,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All fourteen rims are wall lines now, like those of the other maps."
     }
    ]
   },
@@ -504,7 +621,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Four passages have solid sides, on the other maps dashed ones",
@@ -516,6 +633,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All four ways past have dashed sides, as on 56/1, 56/3 and 56/5."
     }
    ]
   },
@@ -535,7 +659,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The north passage has solid sides, on 56/2 dashed ones",
@@ -547,6 +671,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The way past has dashed sides, as on 56/2."
     }
    ]
   },
@@ -568,7 +699,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "All three passages have solid sides, on 56/7 and 56/10 dashed ones",
@@ -580,6 +711,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All three ways past have dashed sides, as on 56/7 and 56/10."
     }
    ]
   },
@@ -596,7 +734,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Inner doors are drawn as wide as the tunnel",
@@ -608,6 +746,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All four doors have two short walls and an open way between them."
     }
    ]
   },
@@ -624,7 +769,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Inner doors are drawn as wide as the tunnel",
@@ -636,6 +781,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both doors have two short walls and an open way between them."
     }
    ]
   },
@@ -652,7 +804,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Inner doors are drawn as wide as the tunnel",
@@ -664,6 +816,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The door has its two short walls; the tunnel leaves little room, so they are small."
     }
    ]
   },
@@ -680,7 +839,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Inner doors are drawn as wide as the tunnel",
@@ -692,6 +851,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The door has its two short walls and an open way between them."
     }
    ]
   },
@@ -708,7 +874,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Inner doors are drawn as wide as the tunnel",
@@ -720,6 +886,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The door has its two short walls and an open way between them."
     }
    ]
   },
@@ -736,7 +909,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Inner doors are drawn as wide as the tunnel",
@@ -748,6 +921,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both doors have two short walls and an open way between them."
     }
    ]
   },
@@ -764,7 +944,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Inner doors are drawn as wide as the tunnel",
@@ -776,6 +956,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All three doors have two short walls and an open way between them."
     }
    ]
   },
@@ -799,7 +986,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Dashes lie on both rope bridges, on no other map",
@@ -811,6 +998,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The dashes are gone; both bridges show plain planks, as on the other maps."
     }
    ]
   },
@@ -830,7 +1024,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "accepted",
    "loop": 1,
    "raised": 0,
    "title": "The two rocks in the lake are only on 56/8",
@@ -842,6 +1036,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "accepted",
+     "text": "Both rocks stand where 56/8 has them, in nearly the same shape and size. Their lines are half as strong as on 56/8; in water nobody reaches from this side that is fine (S-02)."
     }
    ]
   },
@@ -862,7 +1063,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Two decks without stairs have pale lines, on other maps full ones",
@@ -871,6 +1072,76 @@
     {
      "loop": 1,
      "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both decks have full lines."
+    }
+   ]
+  },
+  {
+   "id": "F028",
+   "map": "56/3",
+   "role": "cartographer",
+   "cell": "I-10/a2",
+   "box": [
+    1093,
+    1238,
+    1113,
+    1268
+   ],
+   "ids": [
+    "ledge-t8a7b4"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "A deck without stairs has turned pale, on other maps it is full",
+   "text": "This deck line got data-unreached since the last review and is half as strong now. The same decks without stairs are drawn in full on 56/1, 56/7, 56/8 and 56/10, and 56/8 took the mark off in this round. F-03 is for a whole part of a map nobody reaches, not for a deck in a chamber people walk in. Take data-unreached off ledge-t8a7b4.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F029",
+   "map": "56/6",
+   "role": "cartographer",
+   "cell": "F-7/d1",
+   "box": [
+    806,
+    844,
+    827,
+    874
+   ],
+   "ids": [
+    "wall-76",
+    "wall-85"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Two decks without stairs have turned pale, on other maps they are full",
+   "text": "These two deck lines got data-unreached since the last review and are half as strong now. The same decks without stairs are drawn in full on 56/1, 56/7, 56/8 and 56/10, and 56/8 took the mark off in this round. F-03 is for a whole part of a map nobody reaches, not for a deck in a chamber people walk in. Take data-unreached off wall-76 and wall-85. Also in: H-10 (wall-85, at 966,1240 to 984,1266).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
