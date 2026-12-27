@@ -32,6 +32,35 @@
     "H-11": "south passage _1rl is open and fades out"
    },
    "summary": "The cave is complete and reads like the game map, with truer shapes: every tunnel, chamber and pillar is there, and all six passages are open. No faults found. Whether the four small pits should show as landmarks is left to the editors."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T15:35Z",
+   "reviewed": {
+    "decor.svg": "0c13379e360cf01f498fac59a57b042eeb5706d8",
+    "drawing.svg": "e34c9d6c65d5ca7e4d92aa3fd6c880398851d41c",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "0aa709e545c1086013da8787c24b729f3f8aad42"
+   },
+   "coverage": {
+    "H-6": "lava pool drawn in the ring chamber, closed line, the way round it open on both sides; the rest is unchanged",
+    "G-7": "unchanged, clean",
+    "H-7": "unchanged, clean; no wall across a way",
+    "I-6": "unchanged, the passage fades out open",
+    "I-7": "lava pool drawn in the ring chamber, closed line filled with ochre, the way round it open on both sides",
+    "J-7": "unchanged, the passage fades out open",
+    "F-8": "unchanged, clean",
+    "G-8": "unchanged, clean",
+    "F-9": "lava pool drawn in the ring chamber and filled like the others, the way round it and to the south passage open",
+    "G-9": "unchanged, clean",
+    "H-8": "unchanged, clean",
+    "I-8": "unchanged, clean",
+    "H-9": "lava pool drawn in the ring chamber, closed and filled; the way round it is open, narrow at the north-east; door _1rf is flagged as walled, but nothing crosses it",
+    "I-9": "unchanged, the passage fades out open",
+    "H-10": "unchanged, clean"
+   },
+   "summary": "The four lava pools are now drawn in their ring chambers, each a closed line on its rim with ochre lava inside and open floor all round. Nothing else on the map changed. No faults left that I can see."
   }
  ],
  "findings": [
@@ -65,6 +94,13 @@
       "wall-te2711",
       "wall-t488eb"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-tef2c8, wall-te2711, wall-t06f50 and wall-t488eb are closed lines that follow the rims in the texture, simplified; the floor is cut out inside, there is no pit or hole mark, and the way past each pool is open on both sides."
     }
    ],
    "role": "cartographer",
@@ -79,7 +115,7 @@
    "category": "missing",
    "title": "4 lava pools in the floor are not drawn",
    "text": "The map shows plain floor where the texture and the height map have a lava pool. These are the same lava pools as on the other maps of the zone: a hole in the cave floor with a flat lava surface about 3 yalms down. The zone needs one drawing for them (exits.html, 'Several maps of one zone'). The model is map 63/2 and the bend pools of 63/4: a closed wall line, the floor cut out inside it, and lava in ochre (rm-f-canopy). Draw each pool as one closed rm-s-wall along its rim, simple, and take the floor out inside; no data-pit and no data-hole. A way past each pool must stay open. Places: H-6 [1053, 729, 1072, 747]; I-7 [1178, 862, 1193, 881]; F-9 [729, 1112, 747, 1129]; H-9 [985, 1167, 1003, 1186]. The positions are read off the texture; take the exact rims from it.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F002",
@@ -110,6 +146,13 @@
       "lava-pit-3",
       "lava-pit-4"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "lava-pit-1 to lava-pit-4 fill the four pools with rm-f-canopy right up to their wall lines, and all four look alike. The west pool has no lava surface in the data, but its rim is the same and the finding names it."
     }
    ],
    "role": "decorator",
@@ -124,7 +167,7 @@
    "category": "missing",
    "title": "4 lava pools have no lava",
    "text": "Goes with the cartographer's finding on the same pools. These are the same lava pools as on the other maps of the zone: a hole in the cave floor with a flat lava surface about 3 yalms down. The zone needs one drawing for them (exits.html, 'Several maps of one zone'). The model is map 63/2 and the bend pools of 63/4: a closed wall line, the floor cut out inside it, and lava in ochre (rm-f-canopy). Fill each with rm-f-canopy on the water layer, up to its wall line, as lava-pit-1 to lava-pit-6 on 63/4; a rock in the middle of a ring stays free, as in lava-pit-4 on 63/2. Places: H-6 [1053, 729, 1072, 747]; I-7 [1178, 862, 1193, 881]; F-9 [729, 1112, 747, 1129]; H-9 [985, 1167, 1003, 1186].",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }

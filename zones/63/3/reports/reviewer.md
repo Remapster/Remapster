@@ -1,14 +1,12 @@
-# Review r0 of 63/3, Lebros Cavern
+# Review r0 of 63/3, Lebros Cavern, after the zone review
 
-No findings. All 16 cells were looked at beside the heights, the texture and the game map.
+F001 and F002 are fixed, and there are no new findings. Only the four lava pools changed; I compared each with its rim in the texture. All 15 cells were looked at again.
 
 What I am unsure of:
 
-- **The four pits** at (992, 1176), (1060, 736), (1188, 868) and (740, 1120) are plain floor. The walkable floor of the data runs over all four and the game map draws none, so this follows the style guide (W-12 is for pits nobody can walk on). Three of them show lava in the game; whether they should be landmarks is for the editors, and then on all maps of the zone alike.
-- **The south end** (H-10, H-11) lies about 10 yalms above the rest, and the map does not show it: one step of tone is 15 yalms. I raised nothing, as H-01 lets a map with little height keep nearly one colour.
+- **People may be able to stand over the pools.** The walkable floor of the data runs over all four, about 1 yalm under the ring by the surveyor's note, while the map now shows them as lava with a line round it. In my last review I left them as plain floor for that reason; the zone review wants them drawn like the pools on the other maps, and I followed it.
+- **The west pool** (F-9) has no lava surface in the data. It is filled so that all four look alike.
+- **The likeness to 63/2 and 63/4** I could not check: this folder has only this map. I judged by the words of F001 and F002.
+- **The south end** (H-10, H-11) lies about 10 yalms above the rest and the map does not show it, as one step of tone is 15 yalms. No finding, as before.
 
-What the checks list, and why it is no finding:
-
-- `doors` calls _1rf walled. Both walls run along the tunnel, about 17 px apart, and nothing crosses it.
-- `drops` lists 134 places without a line. I did not look at each one. The groups I looked at are the uneven tunnel floor (1.1 to 1.2 yalms), small rocks against the walls (3.2 to 3.5 yalms high, about 5 yalms wide), the frames of the doors and the rims of the pits. The game map draws none of them.
-- The 3D view at the climb in H-10 came out too close to the rock to judge. That it is a ramp rests on the texture and the height map, which show no steps.
+`doors` still calls _1rf walled; nothing crosses it. `drops` still lists 131 places without a line, three fewer than before. I did not go through them again: outside the pools nothing changed, and the groups I looked at last time were uneven floor, small rocks at the walls and door frames.
