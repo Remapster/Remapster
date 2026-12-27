@@ -104,6 +104,13 @@ def build(bundle, client, repo='.'):
     t0 = time.time()
     MADE.forget(bundle, 'refs')
     frame = bundle.frame()
+    if frame['record']['file_id'] is None:        # a frame of ours: the game map and the hand-drawn one show something else, or there are none
+        for p in (*(os.path.join(bundle.cache, f'gamemap.{x}') for x in ('webp', 'json')), bundle.path('ref', 'game.png'), bundle.path('ref', 'art.png')):
+            if os.path.exists(p):
+                os.remove(p)
+        MADE.record(bundle, 'refs', [])
+        bundle.log('refs', t0, game=None, art=False, shift=None)
+        return
     size = frame['grid']
     with open(client.path(frame['record']['file_id']), 'rb') as fh:
         game = decode_map_dat(fh.read())

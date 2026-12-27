@@ -1,4 +1,5 @@
 """The `frame` stage: map key -> client map record, bounds and parameters (SPEC.md sections 5 and 6.1)."""
+import dataclasses
 import json
 import os
 import re
@@ -29,14 +30,21 @@ def zone_doc(zone, repo='.'):
     return load_lenient(p)
 
 
+def records(client, zone, repo='.'):
+    """The client's map records of a zone. A map with a `frame` of ours in zone.json has that one, and no game map (`file_id`)."""
+    ours = {m['id']: m['frame'] for m in (zonefile.load(zone, repo) or {'maps': []})['maps'] if m.get('frame')}
+    return [dataclasses.replace(r, **{k: ours[r.map_id][k] for k in ('scale', 'off_x', 'off_y')}, file_id=None) if r.map_id in ours else r
+            for r in client.map_records().get(zone, [])]
+
+
 def find_record(client, zone, map_id, repo='.'):
-    """The client map record of the game's map `map_id`, or what the zone's patch says of a map of our own (geopatch.py)."""
-    records = client.map_records().get(zone, []) + list(geopatch.records(geopatch.load(zone, repo)).values())
-    for r in records:
+    """The map record of the game's map `map_id`, or what the zone's patch says of a map of our own (geopatch.py)."""
+    found = records(client, zone, repo) + list(geopatch.records(geopatch.load(zone, repo)).values())
+    for r in found:
         if r.map_id == map_id:
             return r
     raise ValueError(f'the game has no map {zone}/{map_id}: ' + (f'zone {zone} has ' + ', '.join(
-        f'{zone}/{r.map_id}' for r in records) if records else f'it has none of zone {zone}'))
+        f'{zone}/{r.map_id}' for r in found) if found else f'it has none of zone {zone}'))
 
 
 def world_bounds(scale, off_x, off_y, margin):
