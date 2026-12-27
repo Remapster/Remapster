@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "164",
- "next_id": 10,
+ "next_id": 11,
  "rounds": [
   {
    "loop": 1,
@@ -21,6 +21,19 @@
     "164/3": 2,
     "164/4": 2
    }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T13:43Z",
+   "reviewed": {
+    "164/1": "2b9cd58b86499a30cf2046180bb971cd53fcdb62",
+    "164/2": "b1c3ef71ae6b7d178740963c18ebbb82316add42",
+    "164/3": "2f7b407225785810239bee521ef4f5cc99d098c7",
+    "164/4": "f371241a0c66e4c44fa892436a7ab36b514d4ef9"
+   },
+   "summary": "All nine findings are fixed: the passages, gates, halls, ladders and shut tunnels are now drawn the same way on all four maps. One small difference is left, the shape of the platform on 164/2.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -42,7 +55,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The shut tunnel at the platform is drawn as an open passage",
@@ -54,6 +67,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The tunnel is floor of 164/2 and closed by its wall at about (1195, 1061) to (1190, 1067), as on 164/3 and 164/4. Nothing fades past it."
     }
    ]
   },
@@ -74,7 +94,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Two passages to 164/2 have dashed sides here and solid ones there",
@@ -86,6 +106,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both passages have solid, fading sides now, as 164/2 has. floor-9 is as wide as its corridor, and the door keeps its narrow opening."
     }
    ]
   },
@@ -105,7 +132,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The west passage to 164/2 has dashed sides here and solid ones there",
@@ -117,6 +144,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "floor-2 has solid sides, the same as the corridor on 164/2."
     }
    ]
   },
@@ -137,7 +171,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The gate to 164/2 is about half its width",
@@ -149,6 +183,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The jambs are gone; the opening is as wide as the corridor, as on 164/2."
     }
    ]
   },
@@ -165,7 +206,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The square halls have no pillars, as those on 164/2 have",
@@ -177,6 +218,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Each of the three halls has four pillars, the same squares as on 164/2."
     }
    ]
   },
@@ -193,7 +241,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The square hall has its furnace but not its four pillars",
@@ -205,6 +253,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The four pillars stand round the furnace, the same squares as on 164/2."
     }
    ]
   },
@@ -221,7 +276,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The platform has no ladder, as the one on 164/2 has",
@@ -233,6 +288,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The ladder is there. Compared with ladder-platform on 164/2: same colour, same 2 px line, two rails and two rungs; the rails are 4 px apart here and 5 there, and 11 px long against 10. They read as one kind of thing."
     }
    ]
   },
@@ -249,7 +311,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The platforms have no ladders, as the one on 164/2 has",
@@ -261,6 +323,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All five ladders are there. Compared with ladder-platform on 164/2: rm-s-decoration and rm-s-detail have the same colour and 2 px line, both have two rails and two rungs; the rails are 4 px apart here and 5 there, and 8.5 px long against 10. They read as one kind of thing, so nothing needs copying."
     }
    ]
   },
@@ -280,7 +349,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The rock behind the platform is laid floor here and natural on 164/4",
@@ -289,6 +358,45 @@
     {
      "loop": 1,
      "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "floor-6 is the planks alone, and the rock behind them and in the tunnel is natural, as on 164/4."
+    }
+   ]
+  },
+  {
+   "id": "F010",
+   "map": "164/2",
+   "role": "cartographer",
+   "cell": "I-8",
+   "box": [
+    1164,
+    1033,
+    1190,
+    1062
+   ],
+   "ids": [
+    "floor-15",
+    "ledge-tded4d"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The platform has no notch and too much laid floor, unlike those on 164/3 and 164/4",
+   "text": "It is the same wooden platform as on 164/3 (floor-6) and 164/4 (floor-9), which are drawn with the notch beside the ladder and with laid floor on the planks alone. Here ledge-tded4d runs straight from (1166, 1044) to (1172, 1057) across the notch, and floor-15 is laid up to the tunnel. The texture shows the notch at about (1169, 1049), and rock between the planks and the tunnel from about (1183, 1044) to (1171, 1057). Right: the ledge follows the notch, floor-15 is the planks alone, and the ground behind them is natural like the tunnel.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
