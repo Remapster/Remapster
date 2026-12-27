@@ -36,6 +36,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "fd6d4f6f3cb418d74105401dd9cc2330b91e0a3a",
+    "features.geojson": "50ba0ca431bb5792c7ac1043bb65bd4898d155f9",
+    "frame.json": "a886558d5a65c9a33b49f57c099b635717563185",
+    "trim.json": "343b945ae3598e1c7271c1663eafa4d6ac9d1a62",
+    "walkable.geojson": "bd50e9e2e2253ef978ac19ea1cf42a1e0c501423"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -78,7 +95,7 @@
   },
   {
    "id": "lava-pools",
-   "text": "The eight small shapes beside the four causeways are lava pools, about 6 yalms below the floor, as on the game map. Drawn as pits. The two rocks in each are left out, and so is the dark hollow behind each pool: only the lava leads there.",
+   "text": "The eight shapes beside the four causeways, wall-19 to wall-26, are lava pools. By F004 they carry no pit mark: the floor is cut out and the decorator fills them with the ochre lava. The two small rocks in each and the dark hollow behind each pool are left out.",
    "for": [
     "decorator",
     "reviewer"
@@ -89,7 +106,7 @@
   },
   {
    "id": "south-lava",
-   "text": "This lava pit is not on the game map. It is drawn because it is larger than the pools and the data marks it as not floor. It is a C round a rock floor of two lobes, which people reach from the south-west at 860,1250: that rock is floor. The narrow west arm of the lava ends at y 1243, about 7 px sooner than in the data, to keep the way in clear.",
+   "text": "wall-33 is a lava pool, not a pit: no mark, to be filled ochre like the others. It is a C round a rock floor of two lobes, which people reach from the south-west at 860,1250: that rock is floor and stays free of lava. The narrow west arm of the lava ends at y 1243, about 7 px sooner than in the data, to keep the way in clear.",
    "applies_to": {
     "box": [
      850,
@@ -100,16 +117,6 @@
    },
    "for": [
     "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "small-lava-left-out",
-   "text": "Small lava holes are left as plain floor, as on the game map: at 853,1203, 909,1236, 1293,1172, 1259,1174, 1256,1195, 1062,738 and 985,1054. In the picture the lava lies 2.5 to 3 yalms down, so svgq.py drops lists them. The surveyor reports floor in the data over them. To be checked if somebody knows the place.",
-   "for": [
     "reviewer"
    ],
    "units": "px",
@@ -137,6 +144,17 @@
   {
    "id": "passages",
    "text": "Two passages, both open: north to map 63/2 at 736,704 and east to map 63/7 at 1088,736. The game map closes both. The floor past them is set to not covered, so that both look alike: compose had dashed only the eastern one.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "small-lava",
+   "text": "Seven small lava pools, new by F002: wall-34 to wall-40, floor cut out, no mark, to be filled ochre. Three are rings with a rock in the middle that has no line of its own: about 8 px wide, at 852,1203 in wall-36, at 909,1236 in wall-37 and at 1293,1172 in wall-38. wall-39 and wall-40 stand on the chamber wall at the mouth of the western tunnel, because only 1 to 4 px of rock lie between; the way between them is about 8 px wide and open. Three cracks of lava about 2 px wide, at 885,1201, 911,1268 and 1294,1205, are left out.",
    "for": [
     "decorator",
     "reviewer"
@@ -175,6 +193,21 @@
    },
    "outputs": {
     "drawing.svg": "6bd7a1049b2835f7bcb67cffcac17902ef8a4390"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "fd6d4f6f3cb418d74105401dd9cc2330b91e0a3a",
+    "features.geojson": "50ba0ca431bb5792c7ac1043bb65bd4898d155f9",
+    "frame.json": "a886558d5a65c9a33b49f57c099b635717563185",
+    "trim.json": "343b945ae3598e1c7271c1663eafa4d6ac9d1a62",
+    "walkable.geojson": "bd50e9e2e2253ef978ac19ea1cf42a1e0c501423"
+   },
+   "outputs": {
+    "drawing.svg": "0f064ef86342c6144d0d7b4a861b09a0e53af980"
    }
   }
  ]
