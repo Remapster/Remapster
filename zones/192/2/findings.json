@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "192/2",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -145,6 +145,46 @@
      "text": "The subtitle still says Map #2 and Beetle's Burrow is nowhere on the map. It waits for the editors."
     }
    ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "D-10",
+   "box": [
+    474,
+    1242,
+    614,
+    1382
+   ],
+   "ids": [
+    "stairs.machine-n",
+    "stairs.machine-s",
+    "stairs.machine-nw",
+    "stairs.machine-ne",
+    "stairs.machine-sw",
+    "stairs.machine-se"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The six platforms lack the device that 192/1 draws on the same platforms",
+   "text": "In the 3D view the raised platforms in this hall are the same as the six on 192/1: a flight of steps between two posts, and a small round device in the middle of the top. 192/1 draws that device as a dot (device-nw and five more: circle, r 2, rm-f-ink_deco, on decorations); here the platforms are empty, so one kind of thing is drawn in two ways (Z-01). Right is the same dot on each of the six, in the middle of the platform top as the texture shows it, about (544, 1281), (544, 1343), (489, 1257), (599, 1257), (489, 1367) and (599, 1367). The steps and ledges stay. Also in: D-11, E-10, E-11.",
+   "status": "open"
   }
  ]
 }
