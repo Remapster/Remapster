@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "25eaad6441d0ec94a492ebf0328e229e252f8c78",
+      "drawing.svg": "1e07a1de32482d3f996418ce15e7343e799e08a2",
+      "labels.json": "df3bf0187b44df446a0861957dbb8ec1557d299e",
+      "map.svg": "58e596f83ef85301d4d8c89bef8a57cb1e06b3b2"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "F-8/c1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Outer corners of the sunken rooms are cut off instead of standing out"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "efff60d2c14cb14b3cf826b10bbeea5c0ee12720",
+      "frame.json": "ced812fbc923de8944e6a436eabdebf979517ab9",
+      "walkable.geojson": "6b252dd34fbc9074fb1c1960ec0b4e84a4b9258b"
+     },
+     "cartographer": {
+      "edges.geojson": "2175cac2de415311d59a2f096dc2c9a9a6b69039",
+      "features.geojson": "efff60d2c14cb14b3cf826b10bbeea5c0ee12720",
+      "frame.json": "ced812fbc923de8944e6a436eabdebf979517ab9",
+      "trim.json": "ce90a3cc68240a3b0efa78065df2d134dd9b25b6",
+      "walkable.geojson": "6b252dd34fbc9074fb1c1960ec0b4e84a4b9258b"
+     },
+     "decorator": {
+      "drawing.svg": "1e07a1de32482d3f996418ce15e7343e799e08a2",
+      "edges.geojson": "2175cac2de415311d59a2f096dc2c9a9a6b69039",
+      "features.geojson": "efff60d2c14cb14b3cf826b10bbeea5c0ee12720",
+      "frame.json": "ced812fbc923de8944e6a436eabdebf979517ab9",
+      "trim.json": "ce90a3cc68240a3b0efa78065df2d134dd9b25b6",
+      "walkable.geojson": "6b252dd34fbc9074fb1c1960ec0b4e84a4b9258b"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
