@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "164/4",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -123,6 +123,38 @@
      "text": "Looked at all five decks beside the texture: floor and line take in the side wing, the line ends on the hall wall at both ends, and it is open only towards the door. The ladder has no sign in the style guide, so leaving it out is right."
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F008",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "I-6",
+   "box": [
+    1160,
+    798,
+    1188,
+    822
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The platforms have no ladders, as the one on 164/2 has",
+   "text": "164/2 draws the ladder up to its platform (ladder-platform). mg view from (1160, 820), yaw 45, shows the same ladder at the notch of this platform, about (1178, 814). The map has four more of these platforms, at the gates _mki, _mkk, _mkl and _mkm; look for the ladder at the notch of each. Right: a ladder in the same style and size as on 164/2 wherever there is one.",
+   "status": "open"
   }
  ]
 }
