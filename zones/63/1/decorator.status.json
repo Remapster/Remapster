@@ -38,12 +38,30 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "4507f682a3bb16a45500903351e5066b1ebdbe0b",
+    "edges.geojson": "a388a3182461aac888396baf6c78f54b301b44ed",
+    "features.geojson": "950717a7cb7fc7142d7999a17e61963651470bc1",
+    "frame.json": "c845b53b228269584c9f0abe49162a58922ed754",
+    "trim.json": "7476b548d09109deb9be5da046c7f1f4bb96f714",
+    "walkable.geojson": "ebadcf4e4904224bf17be04a9b54f49c70903d87"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "lava-pools-drawn",
-   "text": "The game map draws no lava pools. The six small pools have only a thin edge from the decorator, because the data has level ground over them. The two round pools each have a small free-standing rock, a plain outline filled with paper. The rocks in the three big pools are hall floor, so nothing of mine lies on them. The pools have no colour, because lava stays ochre (M-04).",
+   "text": "All eleven lava pools are filled with rm-f-canopy up to the cartographer's lines; the game map draws none of them. The fills are on the drawing layer water only so that they lie under the wall lines: on decorations they cover half of each line. They are lava, not water. The rocks in the two round pools are plain outlines filled with paper; those in the three big ones are hall floor and have no lava on them.",
    "applies_to": {
     "box": [
      780,
@@ -128,6 +146,23 @@
    },
    "outputs": {
     "decor.svg": "511613ba6961306cab71b8d10b6e50839cff53bd",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "4507f682a3bb16a45500903351e5066b1ebdbe0b",
+    "edges.geojson": "a388a3182461aac888396baf6c78f54b301b44ed",
+    "features.geojson": "950717a7cb7fc7142d7999a17e61963651470bc1",
+    "frame.json": "c845b53b228269584c9f0abe49162a58922ed754",
+    "trim.json": "7476b548d09109deb9be5da046c7f1f4bb96f714",
+    "walkable.geojson": "ebadcf4e4904224bf17be04a9b54f49c70903d87"
+   },
+   "outputs": {
+    "decor.svg": "d27a17311d2ea3ce8708929dd86958f5d4540a0f",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
