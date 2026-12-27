@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "f2fb8d2ab7de499bd0b5538161b5c6361adc72df",
+    "edges.geojson": "13f018ac8d889278de1409322df2cca93373d8e5",
+    "features.geojson": "79509c9877f5d8a0154638cadf4200ca5a66250c",
+    "frame.json": "66d75c48cd0047abd0ad6085c66e273e33b8fcc9",
+    "trim.json": "3fb5094241220b08446c14461857672584404202",
+    "walkable.geojson": "d3148cbf04199041f8a363e1840ff3a71815ad24"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -38,13 +56,13 @@
   },
   {
    "id": "basin-colour",
-   "text": "The basin has the colour of lakes and rivers, not the greener one of ponds, because the game map fills it with that grey-green. The data flags it as water, but holds no water surface. Its far end follows the drawn walls; the game map rounds it.",
+   "text": "The basin has the colour of lakes and rivers, not the greener one of ponds, because the game map fills it with that grey-green. The data flags it as water, but holds no water surface. Its far end follows the drawn walls, blunt since F002.",
    "applies_to": {
     "box": [
      1111,
      1111,
-     1184,
-     1184
+     1175,
+     1175
     ]
    },
    "for": [
@@ -66,25 +84,6 @@
     ]
    },
    "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "wells-dark",
-   "text": "The open middles of the three spiral stairs come out dark, from data-hole. The game map leaves them plain. Floor of 157/8 lies below and a rim stands round each, so I find the dark fill right and ask for no change; it is the reviewer's to decide.",
-   "applies_to": {
-    "box": [
-     1198,
-     814,
-     1234,
-     850
-    ]
-   },
-   "for": [
-    "cartographer",
     "reviewer"
    ],
    "units": "px",
@@ -117,6 +116,23 @@
    },
    "outputs": {
     "decor.svg": "c8ce92dd9e810b3dca2f72411d9a5f6ec021acc1",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "f2fb8d2ab7de499bd0b5538161b5c6361adc72df",
+    "edges.geojson": "13f018ac8d889278de1409322df2cca93373d8e5",
+    "features.geojson": "79509c9877f5d8a0154638cadf4200ca5a66250c",
+    "frame.json": "66d75c48cd0047abd0ad6085c66e273e33b8fcc9",
+    "trim.json": "3fb5094241220b08446c14461857672584404202",
+    "walkable.geojson": "d3148cbf04199041f8a363e1840ff3a71815ad24"
+   },
+   "outputs": {
+    "decor.svg": "91577463faf886b972329249408ff437d1617507",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

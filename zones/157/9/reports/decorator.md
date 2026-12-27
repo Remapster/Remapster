@@ -19,5 +19,11 @@ There were no remarks and no findings.
 
 - Whether the basin should have the greener colour of ponds (S-03). I followed the game map.
 - The tower outline has nothing in the data to check it against. It is about 8 px off the middle of the hall, as on the game map.
-- The dark fill of the three wells is not on the game map. See wells-dark in the handoff.
 - Whether the map should say "Ninth Floor" anywhere, for example with the title.
+
+## Round r1
+
+No findings for me. The floorplan changed in two places:
+
+- F002: the far end of the basin is blunt now. The water follows the new outline.
+- F001: the middles of the three spiral stairs are plain floor inside a rim, no longer dark, as on the game map. The treads still end at the rim and stay as they were. My note on the dark fill is out of the handoff.
