@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "205/3",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -50,5 +50,38 @@
    "summary": "The map shows both big chambers, the small chamber, the east tunnel and all four passages where the data and the game map have them, with closed walls and open ways. Both brown patches of the game map are drawn as pits. No finding in this review."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F011",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    690,
+    694,
+    1230,
+    1360
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The ledges round the two chambers are missing, map 5 has them",
+   "text": "The chamber floor lies at -4 yalms and a shelf runs round it at about 0. Between them the ground drops by 3 to 4 yalms within 1 to 2 yalms, more than people can climb. Map 5 has the same kind of chamber and draws this ledge inside its wall (its ledge-1 to ledge-12); here the shelf and the chamber are one flat floor without a line (W-05, Z-01). You can see it at (972,760): 0.1 at x 963, -4.0 at x 975; and at (1204,890). Right: ledge lines at the drop as on map 5, where the shelf is wide enough to show, and open where a tunnel slopes down into the chamber. Also in: F-9, F-10, G-9, H-6, I-6, I-7.",
+   "status": "open"
+  }
+ ]
 }
