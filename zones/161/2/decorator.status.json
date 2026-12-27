@@ -1,0 +1,103 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "6c913355d5cb9ebd3de3099318d1d167e442f7e7",
+    "edges.geojson": "fa51ed77f7c1c434d119a0686290bbb685c0d272",
+    "features.geojson": "242b32e0e7265da7f52e2d8068a249d1cc990725",
+    "frame.json": "9680c7226f4a012ee9a4e901accc62dfdc3577bf",
+    "trim.json": "1f79fb56faea9b0838e38b4853e3d988feb03f4e",
+    "walkable.geojson": "c2e0dfb599a3cd984139f627dc241491b45516a1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "flights-are-stairs",
+   "text": "platform-ramps and middle-room-ramps are stairs, not ramps: mg view shows treads. The same goes for the raised middle of the west hall, the ways north and south, and the way to the Keep. They have tread lines now. The low walks of the west hall show no treads and stay plain. The openings in the ledges are right as drawn.",
+   "applies_to": {
+    "box": [
+     750,
+     749,
+     1142,
+     1235
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "castle-wall-east",
+   "text": "The game map draws the castle's outer wall in the east, off this map's floor. mg view of the whole zone shows it in the same place. It is decor, as a landmark in the group ways-past, from y 682 to 1306 as on the game map. It is left open at the three ways east, though the game map runs its line across them (E-01).",
+   "applies_to": {
+    "box": [
+     1156,
+     680,
+     1180,
+     1308
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "seam-east-ways",
+   "text": "In the preview a faint upright line shows at x 1151 across both side ways to the east, where floor-1 meets floor-14 and floor-15 (E-02 asks for no seam). It was there before any decor. A tiny pale strip also shows past the end of the north side way, near (1204, 977). I do not know whether the drawing or compose causes them.",
+   "applies_to": {
+    "box": [
+     1148,
+     964,
+     1208,
+     1020
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "6c913355d5cb9ebd3de3099318d1d167e442f7e7",
+    "edges.geojson": "fa51ed77f7c1c434d119a0686290bbb685c0d272",
+    "features.geojson": "242b32e0e7265da7f52e2d8068a249d1cc990725",
+    "frame.json": "9680c7226f4a012ee9a4e901accc62dfdc3577bf",
+    "trim.json": "1f79fb56faea9b0838e38b4853e3d988feb03f4e",
+    "walkable.geojson": "c2e0dfb599a3cd984139f627dc241491b45516a1"
+   },
+   "outputs": {
+    "decor.svg": "133d5bdf1d28bad7c04576d9bbc7b0f062d2cedb",
+    "labels.json": "dc088f01c88232880f88cbd137596db07b297818"
+   }
+  }
+ ]
+}
