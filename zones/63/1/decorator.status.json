@@ -1,0 +1,170 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "4d5907e9c7fcde6db282f97cf818a24aff16e5f4",
+    "edges.geojson": "a388a3182461aac888396baf6c78f54b301b44ed",
+    "features.geojson": "950717a7cb7fc7142d7999a17e61963651470bc1",
+    "frame.json": "c845b53b228269584c9f0abe49162a58922ed754",
+    "trim.json": "7476b548d09109deb9be5da046c7f1f4bb96f714",
+    "walkable.geojson": "ebadcf4e4904224bf17be04a9b54f49c70903d87"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "4110445cafbef50192e878439025af20bedb5b2e",
+    "edges.geojson": "a388a3182461aac888396baf6c78f54b301b44ed",
+    "features.geojson": "950717a7cb7fc7142d7999a17e61963651470bc1",
+    "frame.json": "c845b53b228269584c9f0abe49162a58922ed754",
+    "trim.json": "7476b548d09109deb9be5da046c7f1f4bb96f714",
+    "walkable.geojson": "ebadcf4e4904224bf17be04a9b54f49c70903d87"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "4507f682a3bb16a45500903351e5066b1ebdbe0b",
+    "edges.geojson": "a388a3182461aac888396baf6c78f54b301b44ed",
+    "features.geojson": "950717a7cb7fc7142d7999a17e61963651470bc1",
+    "frame.json": "c845b53b228269584c9f0abe49162a58922ed754",
+    "trim.json": "7476b548d09109deb9be5da046c7f1f4bb96f714",
+    "walkable.geojson": "ebadcf4e4904224bf17be04a9b54f49c70903d87"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lava-pools-drawn",
+   "text": "All eleven lava pools are filled with rm-f-canopy up to the cartographer's lines; the game map draws none of them. The fills are on the drawing layer water only so that they lie under the wall lines: on decorations they cover half of each line. They are lava, not water. The rocks in the two round pools are plain outlines filled with paper; those in the three big ones are hall floor and have no lava on them.",
+   "applies_to": {
+    "box": [
+     780,
+     970,
+     1145,
+     1385
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints only the title, no place is named in the brief, the map has no exits to other zones, and a passage gets no label (E-04).",
+   "applies_to": {
+    "box": [
+     700,
+     715,
+     1455,
+     1400
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-stairs",
+   "text": "No stairs are drawn. The climbs, in the south gorge and in the east tunnel near 1430,960, are slopes with no lines across them in the texture, so they are ramps (F-08).",
+   "applies_to": {
+    "box": [
+     870,
+     915,
+     1455,
+     1220
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "4d5907e9c7fcde6db282f97cf818a24aff16e5f4",
+    "edges.geojson": "a388a3182461aac888396baf6c78f54b301b44ed",
+    "features.geojson": "950717a7cb7fc7142d7999a17e61963651470bc1",
+    "frame.json": "c845b53b228269584c9f0abe49162a58922ed754",
+    "trim.json": "7476b548d09109deb9be5da046c7f1f4bb96f714",
+    "walkable.geojson": "ebadcf4e4904224bf17be04a9b54f49c70903d87"
+   },
+   "outputs": {
+    "decor.svg": "c09771fa9739d279520d9b0b640397e7ea7c007e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "4110445cafbef50192e878439025af20bedb5b2e",
+    "edges.geojson": "a388a3182461aac888396baf6c78f54b301b44ed",
+    "features.geojson": "950717a7cb7fc7142d7999a17e61963651470bc1",
+    "frame.json": "c845b53b228269584c9f0abe49162a58922ed754",
+    "trim.json": "7476b548d09109deb9be5da046c7f1f4bb96f714",
+    "walkable.geojson": "ebadcf4e4904224bf17be04a9b54f49c70903d87"
+   },
+   "outputs": {
+    "decor.svg": "511613ba6961306cab71b8d10b6e50839cff53bd",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "4507f682a3bb16a45500903351e5066b1ebdbe0b",
+    "edges.geojson": "a388a3182461aac888396baf6c78f54b301b44ed",
+    "features.geojson": "950717a7cb7fc7142d7999a17e61963651470bc1",
+    "frame.json": "c845b53b228269584c9f0abe49162a58922ed754",
+    "trim.json": "7476b548d09109deb9be5da046c7f1f4bb96f714",
+    "walkable.geojson": "ebadcf4e4904224bf17be04a9b54f49c70903d87"
+   },
+   "outputs": {
+    "decor.svg": "d27a17311d2ea3ce8708929dd86958f5d4540a0f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

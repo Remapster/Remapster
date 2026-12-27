@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "55c69d4a832c0593795331951a0a60e7b1027bc0",
+      "drawing.svg": "67967bec25522233e9e7f58d62f382570f443445",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "e07878c7264f61ba05da0b510ab2c392fc34ac78"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "I-8/d2",
+       "severity": "low",
+       "category": "design",
+       "title": "The tunnel that climbs 20 yalm has the tone of the low floor"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "0d36db4cc15acf52732437b0859841dce408e7ae",
+      "frame.json": "f25a6367e5f012ff131ae35121c6310a2fcc32b1",
+      "walkable.geojson": "1a284fcabc89446459f16342679607b6546734bc"
+     },
+     "cartographer": {
+      "edges.geojson": "03e91bde4892ff51432b2a4ed478aba1af6d2fc4",
+      "features.geojson": "0d36db4cc15acf52732437b0859841dce408e7ae",
+      "frame.json": "f25a6367e5f012ff131ae35121c6310a2fcc32b1",
+      "trim.json": "b559c65ef43d22ef46abad2000302693ada04211",
+      "walkable.geojson": "1a284fcabc89446459f16342679607b6546734bc"
+     },
+     "decorator": {
+      "drawing.svg": "67967bec25522233e9e7f58d62f382570f443445",
+      "edges.geojson": "03e91bde4892ff51432b2a4ed478aba1af6d2fc4",
+      "features.geojson": "0d36db4cc15acf52732437b0859841dce408e7ae",
+      "frame.json": "f25a6367e5f012ff131ae35121c6310a2fcc32b1",
+      "trim.json": "b559c65ef43d22ef46abad2000302693ada04211",
+      "walkable.geojson": "1a284fcabc89446459f16342679607b6546734bc"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

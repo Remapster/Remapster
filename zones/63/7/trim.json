@@ -1,0 +1,136 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cavern",
+   "why": "the tunnels, the chambers, and the ledges and two rock bridges of the gorge: everything people walk above the lava",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      208,
+      256,
+      336,
+      272
+     ],
+     "h": [
+      8.5,
+      9.6
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      272,
+      224,
+      288,
+      240
+     ],
+     "h": [
+      26.5,
+      27.6
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      240,
+      336,
+      256,
+      352
+     ],
+     "h": [
+      46.5,
+      47.6
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock ceiling over the tunnels, the chambers and the gorge"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      239,
+      259,
+      305,
+      273
+     ],
+     "h": [
+      50,
+      70
+     ],
+     "why": "tops of rock shelves on the gorge walls, 14 yalms and more over the ledges people walk, with sheer rock between: hilltops nobody can reach"
+    }
+   ]
+  },
+  {
+   "name": "lava",
+   "why": "the lava at the bottom of the gorge and of the pools in two chambers, which the ledges, bridges and chamber floors cover in the cavern trim",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      208,
+      256,
+      336,
+      272
+     ],
+     "h": [
+      8.5,
+      9.6
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      272,
+      224,
+      288,
+      240
+     ],
+     "h": [
+      26.5,
+      27.6
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      240,
+      336,
+      256,
+      352
+     ],
+     "h": [
+      46.5,
+      47.6
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": 11.0,
+     "why": "everything over the foot of the gorge walls: ledges, bridges, chamber floors and the higher tunnels, so that the edge of the lava shows"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:972",
+      "0:973"
+     ],
+     "why": "the lava of the two chamber pools, which lies higher (27 and 47 yalms)"
+    }
+   ]
+  }
+ ]
+}

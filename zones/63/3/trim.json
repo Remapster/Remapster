@@ -1,0 +1,14 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "cave", "why": "the tunnels and chambers people walk in, all on one storey",
+   "target": [{"source": "main"}],
+   "exclude": [
+     {"box": [239.5, 287.5, 256.5, 304.5], "h": [26.5, 27.5]},
+     {"box": [255.5, 175.5, 272.5, 192.5], "h": [26.5, 27.5]},
+     {"box": [287.5, 207.5, 304.5, 224.5], "h": [26.5, 27.5]}],
+   "ops": [{"op": "cut", "above": 3, "why": "the cave's ceiling over its floor"}]},
+  {"name": "lava", "why": "the three flat lava sheets (0:968, 0:969, 0:970) about 2 yalms under the ring chambers",
+   "target": [
+     {"box": [239.5, 287.5, 256.5, 304.5], "h": [26.5, 27.5]},
+     {"box": [255.5, 175.5, 272.5, 192.5], "h": [26.5, 27.5]},
+     {"box": [287.5, 207.5, 304.5, 224.5], "h": [26.5, 27.5]}],
+   "ops": [{"op": "cut", "h": 27.5, "why": "the chambers' floor, walls and ceiling over the lava sheets"}]}]}

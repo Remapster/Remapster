@@ -1,0 +1,84 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "caves",
+   "why": "the whole cavern on one sheet",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "notfloor",
+     "names": [
+      "mag_camid"
+     ],
+     "why": "lava sheets under the tunnels, pools and cleft: nobody walks on them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      176,
+      207.5,
+      250,
+      221.5
+     ],
+     "h": [
+      47,
+      72
+     ],
+     "why": "bumps high on the cleft's cliff walls, 10 yalm and more over the ledges: nobody reaches them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      272,
+      207.5,
+      336,
+      221.5
+     ],
+     "h": [
+      50,
+      72
+     ],
+     "why": "bumps high on the cleft's cliff walls, 10 yalm and more over the ledges: nobody reaches them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      250,
+      207.5,
+      272,
+      216
+     ],
+     "h": [
+      60.7,
+      72
+     ],
+     "why": "bumps high on the cleft's cliff walls, 10 yalm and more over the ledges: nobody reaches them (the path from the north tunnel lies below 60)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      250,
+      216,
+      272,
+      221.5
+     ],
+     "h": [
+      47,
+      72
+     ],
+     "why": "bumps high on the cleft's cliff walls, 10 yalm and more over the ledges: nobody reaches them"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "cave ceilings over the tunnels, chambers and the great cleft"
+    }
+   ]
+  }
+ ]
+}
