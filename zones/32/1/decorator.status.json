@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "322265612abf2cb8eb6040a91e4fc9f132119319",
+    "edges.geojson": "7c38ad5313f9324a99f7e5dd2e9499068cc139cc",
+    "features.geojson": "62f2f082d277a44c09b10844bedef8b2d660b0be",
+    "frame.json": "012a02bf24ad0b2f11f1a1035bf616901a140370",
+    "trim.json": "546fbe057080587804c511c20bb1c8ef867c1f94",
+    "walkable.geojson": "f4173a8470f4d4bec24979d55a1d2b8fe7285202"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "sea-south-end",
+   "text": "The water ends at y 1600, where the data ends, and compose fades it from about y 1536. The southern rock near (1127, 1586) therefore stands in pale water; the game map keeps more colour there. Running the water on to y 1628 was tried: it then paled along both cave walls, so it was taken back.",
+   "applies_to": {
+    "box": [
+     903,
+     1530,
+     1170,
+     1604
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gate-no-line",
+   "text": "The game map draws a line across the way at the gate, door _0w0. It is left out on purpose: the opening is the door (R-03).",
+   "applies_to": {
+    "box": [
+     984,
+     792,
+     1014,
+     808
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "dock-ramp",
+   "text": "The dock slopes down about 1.5 yalm between x 1090 and 1062. The lines across it in the texture are planks, the same on its level parts, so no stairs are drawn.",
+   "applies_to": {
+    "box": [
+     1060,
+     1016,
+     1092,
+     1032
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "322265612abf2cb8eb6040a91e4fc9f132119319",
+    "edges.geojson": "7c38ad5313f9324a99f7e5dd2e9499068cc139cc",
+    "features.geojson": "62f2f082d277a44c09b10844bedef8b2d660b0be",
+    "frame.json": "012a02bf24ad0b2f11f1a1035bf616901a140370",
+    "trim.json": "546fbe057080587804c511c20bb1c8ef867c1f94",
+    "walkable.geojson": "f4173a8470f4d4bec24979d55a1d2b8fe7285202"
+   },
+   "outputs": {
+    "decor.svg": "a8a1f9749eef32d4a2108cad8583878f454494d8",
+    "labels.json": "490dcfdf77050a5c8531565e559df2f227867618"
+   }
+  }
+ ]
+}

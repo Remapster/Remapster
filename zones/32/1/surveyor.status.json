@@ -1,0 +1,159 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (den 0.996; all floor 0.996); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "62f2f082d277a44c09b10844bedef8b2d660b0be",
+    "frame.json": "012a02bf24ad0b2f11f1a1035bf616901a140370",
+    "walkable.geojson": "f4173a8470f4d4bec24979d55a1d2b8fe7285202"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "floor-data-ends",
+   "text": "The walkable data stops in a straight line at y 240 (px 960), but the ground does not: the 3D shapes run on without a step, wall or gate as the quay along the east side to about y 368. The game map draws the quay to about y 320, and the wooden docks. The data does not say whether people can get there. Take the quay and docks from the texture and height maps, and draw no edge at y 240.",
+   "applies_to": {
+    "box": [
+     282,
+     238,
+     302,
+     370
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "docks",
+   "text": "The brown planks are wooden docks on posts, at -136 to -137.5 yalm, with the sea bed at -152 below. One leaves the quay at y 256, goes west and turns south to y 319, with a short arm west at y 296. A wide platform lies on the quay's edge at x 284 to 290, y 282 to 304. The game map draws both. They are not in the walkable data.",
+   "applies_to": {
+    "box": [
+     238,
+     254,
+     290,
+     320
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "water-no-surface",
+   "text": "The dark ground west of the quay is the sea bed. The game map fills it with water, open to the south at y 400, where the 3D shapes end too. The data has no water surface, so the wall lines give no true shore: take it from the cave wall, the quay's edge and the north bank. The second line about 2 map units west of the quay's edge is the foot of its underwater bank, not a wall.",
+   "applies_to": {
+    "box": [
+     224,
+     236,
+     292,
+     400
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sea-rocks",
+   "text": "Three rocks stand in the water, near (243, 345), (243, 382) and (281, 396); the game map draws all three. Their wall lines are broken: take the outlines from the texture map. The pinhole in the middle one is its tip, cut off by the trim.",
+   "applies_to": {
+    "box": [
+     230,
+     340,
+     288,
+     400
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gate",
+   "text": "A wooden gate in a stone arch stands across the way at y 200: door _0w0. The trim removes the arch's top. The wall line across the way there is the gate: leave the way open.",
+   "applies_to": {
+    "box": [
+     245,
+     197,
+     254,
+     203
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stray-line-quay",
+   "text": "The line straight across the quay at y 269 is no edge: the ground is an even slope there.",
+   "applies_to": {
+    "box": [
+     285,
+     266,
+     299,
+     271
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trim removes only what lies more than 4 yalms over the floor: the cave roof, the upper cave walls and the top of the gate arch. The game map draws none of these. Of what it does draw, only the very tip of one rock is cut (sea-rocks).",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "62f2f082d277a44c09b10844bedef8b2d660b0be",
+    "frame.json": "012a02bf24ad0b2f11f1a1035bf616901a140370",
+    "walkable.geojson": "f4173a8470f4d4bec24979d55a1d2b8fe7285202"
+   },
+   "outputs": {
+    "trim.json": "546fbe057080587804c511c20bb1c8ef867c1f94"
+   }
+  }
+ ]
+}
