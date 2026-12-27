@@ -4,7 +4,10 @@ use resvg::usvg::{
     Group, Node,
     fontdb::{Database, Source, Style},
 };
-use std::sync::Arc;
+use std::{
+    sync::Arc,
+    time::{Duration, Instant},
+};
 
 /// The faces of a collection.
 const FACES: usize = 8;
@@ -14,6 +17,9 @@ const NAMES: usize = 16 << 10;
 pub const POINTS: usize = 3000;
 /// How far a letter may reach, and the next one be away, by the size of the text.
 pub const WIDE: f32 = 4.0;
+/// For all letters of a file together. Ours need a hundredth of it. The library stops at a million steps for each letter, which are
+/// some milliseconds, and a file can have thousands of such letters.
+const PATIENCE: Duration = Duration::from_secs(3);
 
 /// What is wrong with the file of a font from anybody, in plain words, if anything is.
 pub fn mistake(data: &[u8]) -> Option<String> {
@@ -50,6 +56,7 @@ pub fn tamed(mut data: Vec<u8>) -> Vec<u8> {
 /// What is wrong with the letters of a tamed font.
 pub fn letters(data: &Arc<Vec<u8>>) -> Option<String> {
     const SIZE: f32 = 100.0;
+    let start = Instant::now();
     let mut fonts = Database::new();
     let faces = fonts.load_font_source(Source::Binary(data.clone()));
     if faces.is_empty() {
@@ -64,6 +71,9 @@ pub fn letters(data: &Arc<Vec<u8>>) -> Option<String> {
         let one = resvg::usvg::FontdbResolver::new(move || one);
         let style = if face.style == Style::Normal { "normal" } else { "italic" };
         for letter in ('!'..='~').chain('\u{a1}'..='\u{17e}') {
+            if start.elapsed() > PATIENCE {
+                return Some("The letters of this font take too long to draw. Use a plainer font.".into());
+            }
             let text = format!(
                 "<svg xmlns='http://www.w3.org/2000/svg' width='1' height='1'><text font-family='serif' font-size='{SIZE}' \
                  font-weight='{}' font-style='{style}'>&#{};</text></svg>",
@@ -198,6 +208,18 @@ mod tests {
         let at = table(&large, b"head") + 18;
         large[at..at + 2].copy_from_slice(&100_u16.to_be_bytes());
         assert!(letters(&Arc::new(large)).unwrap().contains("much larger"));
+    }
+
+    /// Eight faces whose letters go through parts inside of parts. All of them together took 17 s.
+    #[test]
+    fn a_font_that_takes_too_long_is_given_up() {
+        let packed = &include_bytes!("../../../tests/slow-letters.ttc.zst")[..];
+        let mut data = Vec::new();
+        std::io::Read::read_to_end(&mut ruzstd::decoding::StreamingDecoder::new(packed).unwrap(), &mut data).unwrap();
+        assert_eq!(mistake(&data), None);
+        let start = Instant::now();
+        assert!(letters(&Arc::new(tamed(data))).unwrap().contains("take too long"));
+        assert!(start.elapsed() < 2 * PATIENCE, "{:?}", start.elapsed());
     }
 
     #[test]

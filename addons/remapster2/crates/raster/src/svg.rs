@@ -15,6 +15,8 @@ const NODES: u32 = 50_000;
 const DEPTH: u32 = 16;
 const STYLE: usize = 64 << 10;
 const WEIGHT: usize = 16 << 20;
+/// What an element weighs without its attributes.
+const ELEMENT: usize = 256;
 /// The same for one picture of a theme, of which ours reach 5 KB, with what `price` adds.
 const PICTURE: usize = 1 << 20;
 /// Those that a picture can have of <mask> and <clipPath> together.
@@ -112,6 +114,10 @@ pub fn check(svg: &[u8], css: &str, fonts: &FontdbResolver, colours: &[&str]) ->
     // Rules look at those of any language.
     let mut names = document.descendants().flat_map(|n| n.attributes()).filter(|a| ["class", "id"].contains(&a.name()));
     if names.any(|a| a.value().len() > SELECTOR) {
+        return too_much();
+    }
+    // `matches` counts on no more elements around each other than usvg takes, and a rule goes through all of them.
+    if document.descendants().any(|n| n.is_element() && n.ancestors().nth(DEPTH as usize + 2).is_some()) {
         return too_much();
     }
     if document.descendants().filter(Node::is_element).count().saturating_mul(matches) > MATCHES {
@@ -565,9 +571,10 @@ pub fn parse(svg: &[u8], css: &str, fonts: &FontdbResolver) -> Result<Tree, Stri
     let xml = ParsingOptions { allow_dtd: false, nodes_limit: NODES, ..Default::default() };
     let document = Document::parse_with_options(text, xml).map_err(|e| e.to_string())?;
     weigh(&document)?;
+    let css = named(css, &document);
     let options = Options {
         font_family: "Crimson Pro".into(),
-        style_sheet: (!css.is_empty()).then(|| css.into()),
+        style_sheet: (!css.is_empty()).then_some(css),
         max_depth: DEPTH,
         ..Default::default()
     };
@@ -575,6 +582,17 @@ pub fn parse(svg: &[u8], css: &str, fonts: &FontdbResolver) -> Result<Tree, Stri
     let image_href =
         ImageHrefResolver { resolve_data: Box::new(|_, _, _, _| None), resolve_string: Box::new(|_, _, _| None) };
     Tree::from_xmltree(&document, &options, &Resolvers { image_href, font: fonts }).map_err(|e| e.to_string())
+}
+
+/// The rules of a theme, one a line, without those for classes that the picture does not have. usvg reads what it gets again for each
+/// picture, and a sheet has hundreds.
+fn named(css: &str, document: &Document) -> String {
+    let classes: Vec<_> = document.descendants().filter_map(|node| node.attribute("class")).collect();
+    let has = |rule: &&str| {
+        let name = rule.strip_prefix('.').and_then(|rule| rule.split_once('{'));
+        name.is_none_or(|(name, _)| classes.iter().any(|class| class.contains(name)))
+    };
+    css.split_inclusive('\n').filter(has).collect()
 }
 
 /// Whether there is enough to see in a picture as small as a dot: a twentieth of it, no more see-through than the colours of the
@@ -602,8 +620,8 @@ fn expand<'a>(document: &'a Document<'a>, mut each: impl FnMut(Node<'a, 'a>, boo
     let mut left = vec![(document.root_element(), false)];
     while let Some((node, inside)) = left.pop() {
         weight += own_weight(&node);
-        // Also ends a <use> that shows itself.
-        if weight > WEIGHT {
+        // Also ends a <use> that shows itself. Those that wait count too, or it could pile up gigabytes of them first.
+        if weight.saturating_add(left.len() * ELEMENT) > WEIGHT {
             return Err("too many shapes".into());
         }
         each(node, inside);
@@ -621,7 +639,7 @@ fn expand<'a>(document: &'a Document<'a>, mut each: impl FnMut(Node<'a, 'a>, boo
 }
 
 fn own_weight(node: &Node) -> usize {
-    256 + node.attributes().map(|a| a.value().len()).sum::<usize>()
+    ELEMENT + node.attributes().map(|a| a.value().len()).sum::<usize>()
 }
 
 /// Roughly the memory of the document in bytes.
@@ -681,6 +699,46 @@ mod tests {
         assert_eq!(refused(&format!("<g id='a'>{twice}</g>")), "too many shapes");
         for name in ["marker", "pattern", "filter"] {
             assert_eq!(refused(&format!("<{name} id='m'/>")), format!("a {name}"));
+        }
+    }
+
+    #[test]
+    fn a_picture_gets_the_rules_that_it_names_and_no_others() {
+        let css = Theme::ours(rm_core::widget::Widget::Fullmap).css();
+        let svg = |body: &str| format!("<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32'>{body}</svg>");
+        let rules = |svg: &str| named(&css, &Document::parse(svg).unwrap());
+        assert_eq!(rules(&svg("<path class='fill-gold'/>")).lines().count(), 1);
+        assert_eq!(rules(&svg("<path/>")), "");
+        let shape = |class: &str| format!("<path {class} stroke-width='4' d='M4 4H28V28H4z'/>");
+        let every = css.lines().filter_map(|rule| rule.strip_prefix('.')?.split_once('{')).map(|(name, _)| name);
+        let mut bodies: Vec<_> = every.map(|name| shape(&format!("class='{name}'"))).collect();
+        assert!(bodies.len() > 20);
+        bodies.extend(
+            [
+                "class='\n\t fill-ink   stroke-gold\n'",
+                "class = \"fill-ink\"",
+                "class='fill-ink-2 xfill-ink'",
+                "class='FILL-INK'",
+                // As a program may write the same letters.
+                "class='fill&#45;ink'",
+                "class='&#x66;ill-ink&#32;stroke-gold'",
+            ]
+            .map(shape),
+        );
+        bodies.extend([
+            format!("<g class='fill-gold'>{}</g>", shape("")),
+            format!("<style>.fill-ink{{fill:#f00}}</style>{}", shape("class='fill-ink'")),
+            format!("<style>[class^=fill]{{stroke:#0f0}}</style>{}", shape("class='fill-gold'")),
+            "<defs><path id='a' class='fill-gold' d='M4 4h9v9z'/></defs><use href='#a' class='stroke-ink'/>".into(),
+        ]);
+        // A rule that does not begin with its class is never left out.
+        let all: String = css.lines().map(|rule| format!(" {rule}\n")).collect();
+        for body in bodies {
+            let picture = |css: &str| {
+                let tree = parse(svg(&body).as_bytes(), css, &FontdbResolver::default()).unwrap();
+                draw(&tree, [1.0; 2], [0; 2], 32, 32, vec![]).data
+            };
+            assert!(picture(&css) == picture(&all), "{body}");
         }
     }
 
@@ -807,6 +865,9 @@ mod tests {
             (format!("<g stroke-dasharray='{}'>{}</g>", many("1 ", 9000), many(rect, 9)), "is too long"),
             (format!("<style>{}</style>{}", many("* * * * * * *{fill:red}", 9), many(rect, 9)), "too complicated"),
             (format!("<style>{}</style>{}", many("g g g g{fill:red}", 90), many(rect, 200)), "too complicated"),
+            // Each of the four can be any of the hundreds around it.
+            (format!("<style>x g g g{{fill:red}}</style>{}{}", many("<g>", 880), many("</g>", 880)), "too complicated"),
+            (format!("<g id='a'>{}<use href='#a'/></g>", many("<g/>", 3000)), "too many shapes"),
             (links, "too many shapes"),
             (shapes(1, &format!("filter='{}'", many("blur(9) ", 100_000))), "cannot draw blur"),
             (shapes(1, &format!("style='filter : {}'", many("blur(9) ", 100_000))), "cannot draw blur"),

@@ -953,9 +953,12 @@ impl Core {
             self.ask_for_art(true);
         }
         self.upload_art(&mut list.uploads);
-        self.names.upload(&mut list.uploads, self.behaviour.layers.full);
-        self.pins.upload(&mut list.uploads);
-        self.paper.upload(&mut list.uploads);
+        // The map itself comes first, however coarse. Each of these waits for a frame without another upload.
+        if !self.tiles.has_first() {
+            self.names.upload(&mut list.uploads, self.behaviour.layers.full);
+            self.pins.upload(&mut list.uploads);
+            self.paper.upload(&mut list.uploads);
+        }
 
         if !now.me.is_empty() {
             self.me = now.me;
@@ -1541,7 +1544,7 @@ impl Core {
             && told.paper == self.paper.request
             && told.data == data
             && told.map == map
-            && told.tiles == self.tiles.wanted
+            && told.tiles == self.tiles.asked()
             && told.received == self.received
             && told.me == self.me
             && told.keep.version == self.keep.version
@@ -1560,7 +1563,7 @@ impl Core {
             me: self.me,
             keep: self.keep.clone(),
             data,
-            tiles: self.tiles.wanted.clone(),
+            tiles: self.tiles.asked().to_vec(),
             received: self.received,
         };
         Some(self.told.clone())

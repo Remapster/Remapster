@@ -15,6 +15,8 @@ const KEPT: u8 = 2;
 const KEPT_TILES: usize = 1 + (1 << (2 * KEPT));
 /// Tiles uploaded in one frame.
 const UPLOADS: usize = 1;
+/// So many finished ones may wait for that before no more are asked for.
+const WAITING: usize = 4;
 
 /// What a view shows of a map.
 #[derive(Clone, Copy, Debug)]
@@ -68,8 +70,8 @@ pub struct Tiles {
     home: Vec<TileKey>,
     /// Finished, but not uploaded yet.
     waiting: Vec<(TileKey, Pixels)>,
-    /// Most important first.
-    pub wanted: Vec<TileKey>,
+    /// What is missing, most important first.
+    wanted: Vec<TileKey>,
 }
 
 impl Reach {
@@ -109,6 +111,17 @@ impl Tiles {
     /// The map whose tiles are wanted.
     pub fn map(&self) -> Option<MapId> {
         self.map
+    }
+
+    /// What the tile thread should draw. Nothing while enough waits for its upload: each is 1 MB of the game's memory, and at a low
+    /// frame rate they come faster than they go. Those that are on their way are still welcome.
+    pub fn asked(&self) -> &[TileKey] {
+        if self.waiting.len() < WAITING { &self.wanted } else { &[] }
+    }
+
+    /// Whether the tile with the whole map waits for its upload.
+    pub fn has_first(&self) -> bool {
+        self.waiting.iter().any(|(tile, _)| tile.level == 0)
     }
 
     /// No map: nothing is needed.
@@ -322,6 +335,43 @@ mod tests {
         t.look(l, &mut uploads);
         assert_eq!(uploads.len(), 1);
         assert!(uploads[0].to != first.to);
+    }
+
+    /// At 30 frames a second the tile thread can finish four in a frame, and only one of them goes up.
+    #[test]
+    fn finished_tiles_do_not_pile_up_and_none_is_drawn_twice() {
+        let mut t = Tiles::default();
+        let full = Reach::Box([1766.0, 932.0]);
+        t.resize(Reach::Round(260.0), full);
+        let (l, mut drawn, mut most) = (Look { reach: full, ..look([0.5, 0.5], 8000.0) }, vec![], 0);
+        for _ in 0..200 {
+            t.look(l, &mut Vec::new());
+            // What was asked for in the last frame still comes.
+            let asked: Vec<_> = t.asked().iter().take(4).copied().collect();
+            for tile in asked {
+                drawn.push(tile);
+                t.done(tile, Pixels::default());
+            }
+            most = most.max(t.waiting.len());
+        }
+        assert!(t.wanted.is_empty() && t.waiting.is_empty(), "{} are missing", t.wanted.len());
+        assert!(drawn.len() > 40 && most < WAITING + 4, "{} drawn, {most} waited", drawn.len());
+        drawn.sort_by_key(|t| (t.level, t.x, t.y));
+        let all = drawn.len();
+        drawn.dedup();
+        assert_eq!(drawn.len(), all);
+    }
+
+    #[test]
+    fn a_tile_on_its_way_is_taken_while_no_more_are_asked_for() {
+        let mut t = Tiles::default();
+        t.resize(Reach::Round(200.0), Reach::Box(SCREEN.map(|s| s / 2.0)));
+        t.look(look([0.5, 0.5], 4000.0), &mut Vec::new());
+        let all = t.asked().to_vec();
+        all[..WAITING].iter().for_each(|tile| t.done(*tile, Pixels::default()));
+        assert!(t.asked().is_empty());
+        t.done(all[WAITING], Pixels::default());
+        assert_eq!(t.waiting.len(), WAITING + 1);
     }
 
     #[test]
