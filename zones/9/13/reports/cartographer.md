@@ -1,14 +1,21 @@
-# 9/13 Pso'Xja, round 1
+# 9/13 Pso'Xja, regeneration of 2026-12-27, r0
 
-No notes and no findings to answer.
+No remarks and no findings to answer. The ticket asks to bring the drawing to the style guide of today; the last drawing was the starting point.
 
-- Drawn: two separate wings (`west-halls`, `east-halls`), one floor level, traced wall ids kept.
-- Door necks: missing side lines closed from the floor's edge. The two thin faces of each door wall became one line, so some lines moved about 2 px. Openings are the real door width, 10 px.
-- Added over the game's map: the edges of the two lift shafts and the four floor holes.
-- Left out on purpose: the feet of the lift cages (8 short traced arcs) and their kerb, under 1 yalm; the low step round each room; the half-round pillars in the two south corridors at y 976 and 1008; three hooks of door-post trace, merged into the neck walls.
-- The ways to other maps the brief lists at outer walls are not opened: the walls in the 3D views are solid at the hall walls (988,946; 1060,946), the room corners (783,841; 817,841; 1167,841; 1201,841; 1231,905; 1265,905) and the south rooms (903,1042; 1094,1056; 1143,1039). The others lie in open passages or round the lift cages.
+Changed:
+- Doorways (R-06): the square wall ends had closed each of the eight doorways to about 7 px, 2.2 yalms. The ends are pulled back 1 px each, so that 9 px show, 2.8 yalms, for frames about 3 yalms wide.
+- The style block in `drawing.svg` now has the values of today's `tokens.css`. The classes in use looked the same before.
+- Handoff: the lifts, holes, doors and ways are described by the new rules. The old notes asked for a drop symbol at the holes; they get none (W-11, E-09).
+
+Checked against the style guide and left as it was:
+- Walls and floor: laid stone throughout, so built walls and laid floor (W-01, F-01).
+- The four floor holes already had the hole mark and no floor; compose fills them up to the line (W-11). From above, the 3D view shows floor below each.
+- The lifts stay plain platforms (E-10), with no pit: the platform fills the shaft (W-12).
+- Exits: the map has none. The ways to other maps that the brief lists at outer walls are not opened. This run's 3D views show solid wall in the halls and in the rooms looked at.
+
+Left out on purpose, as before: the kerb and cage feet round the lifts, the low step round each room and hall, the half pillars in the two south corridors, and three stray hooks in the traced lines.
 
 Unsure:
-- Lift shafts are filled as floor (a platform comes there), floor holes are not.
-- Whether the narrow door frames or the game map's open passages read better at small size.
-- Lint names four loose ends at the south rooms' doors: they are door frames.
+- The data gives the lift platforms at -22.5 and -23.5, below this floor at -16. If a lift only passes this hall and never stops here, its ring should be a pit or hole instead of a platform. The data here does not say where it stops.
+- The halls keep the many-sided outline of the data; the game map draws them as smooth circles.
+- Lint names 6 loose ends and 2 gaps, all of them at doorways: they are door frames. The two gaps, at (890, 934) and (1158, 934), lie along a wall that is whole in the preview.
