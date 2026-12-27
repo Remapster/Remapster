@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "195/16",
- "next_id": 5,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -298,6 +298,46 @@
      "text": "Not changed: the jagged pale patches are still on the floor in K-8, K-7, L-7, L-6 and J-7."
     }
    ]
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "D-4",
+   "box": [
+    520,
+    474,
+    552,
+    486
+   ],
+   "ids": [
+    "floor-1",
+    "floor-4",
+    "floor-7",
+    "floor-10",
+    "floor-11",
+    "floor-12"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The sides of the six exits are dashed here and solid on the other maps",
+   "text": "Past all six exits to Batallia Downs the sides are dashed. Past the same kind of exit on 195/15 (1312, 1219) and 195/17 (1312, 1216) they are solid and fade out, and the game map draws the exits of all three maps alike, with open, solid sides. One kind of thing has one style in a zone (Z-01). Right: data-covered=\"no\" on the six floors named in ids, as floor-3 of 195/15 has it. Also in: C-9, F-9, G-7, N-6, J-8.",
+   "status": "open"
   }
  ]
 }
