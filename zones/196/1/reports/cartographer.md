@@ -1,6 +1,11 @@
-# Gusgen Mines, map 196/1, round r0
+# Gusgen Mines, map 196/1
 
-First drawing. There was no feedback and there were no findings.
+## Round r1
+- F003, fixed: both corner chambers keep their full width up to the corner.
+- F004, fixed: the shores of both pools are soft bows.
+- F005, fixed: the three covered ways to 196/15 are 12 px wide, as on that map.
+
+Nothing else changed. The rest of this report is from round r0, the first drawing.
 
 ## Drawn
 - All tunnels, from the traced lines, checked against the game map. Rock walls and earth floor are natural; the plank deck, terraces, platforms and bridge are built and straight.

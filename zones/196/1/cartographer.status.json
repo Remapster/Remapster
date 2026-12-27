@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "21ce27eb5d2ac96cc8f4eb49576ed47016cc122d",
+    "features.geojson": "854db3916d5a5305dd42b0b1d26d13c484aefdab",
+    "frame.json": "58acc236897100344111faf3846dd544dfaccf51",
+    "trim.json": "942bc7bd8c198fd4f8da2410ddbfc63d906050e4",
+    "walkable.geojson": "e15f71845e966f8ac058b28533f90652e90d52d3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -195,7 +212,7 @@
   },
   {
    "id": "pools",
-   "text": "The floor ends at the shore of a pool at each end of the long tunnel, and the wall closes round the pool. The pools need their water: until it is there the ends look like bare paper. The water shapes in the data run on into flooded tunnel past the wall; cut them at the wall, x 728 in the west and x 1320 in the east, as on the game map.",
+   "text": "The floor ends at the shore of a pool at each end of the long tunnel, and the wall closes round the pool. The pools need their water: until it is there the ends look like bare paper. The water shapes in the data run on into flooded tunnel past the wall; cut them at the wall, x 728 in the west and x 1320 in the east, as on the game map. The shores are soft bows since r1: west (743, 917), (748, 919), (751, 923), (752, 928), (751, 933), (748, 938), (743, 940); east the same mirrored, (1305, 917) by (1296, 928) to (1305, 940). Water and edge lines follow these points.",
    "applies_to": {
     "box": [
      728,
@@ -284,6 +301,21 @@
    },
    "outputs": {
     "drawing.svg": "c1e1b29b52a56646d3b9b9e723aebf7a8273999a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "21ce27eb5d2ac96cc8f4eb49576ed47016cc122d",
+    "features.geojson": "854db3916d5a5305dd42b0b1d26d13c484aefdab",
+    "frame.json": "58acc236897100344111faf3846dd544dfaccf51",
+    "trim.json": "942bc7bd8c198fd4f8da2410ddbfc63d906050e4",
+    "walkable.geojson": "e15f71845e966f8ac058b28533f90652e90d52d3"
+   },
+   "outputs": {
+    "drawing.svg": "9acce3e0d722c2e9c367b80d932efdca642b7e5e"
    }
   }
  ]
