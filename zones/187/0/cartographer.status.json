@@ -19,12 +19,28 @@
    "by": "coordinator",
    "at": "2026-12-25",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "43db01af884dc6327569695c2e29e30fa6ee8a5d",
+    "features.geojson": "530f40642bee6dd9f21545a1f894d4d51257b1fe",
+    "frame.json": "cd55e3fc41670ed38260095ba03ac2f2e5c72030",
+    "trim.json": "1b78e507f8181db500074f21f97e8c9e29e620a3",
+    "walkable.geojson": "f36cccfe9882ed134b21a8cfe66358281558cf34"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "west-road-closed",
-   "text": "The exit at C-7 is gone. The walkable floor stops at the mouth of the cloth tunnel, so wall-101 closes the road there. The road behind stays as floor nobody reaches, with paler lines. No barrier is visible in 3D: the place of the line comes from the walkable floor. No exit label here.",
    "applies_to": {
     "box": [
      268,
@@ -33,17 +49,17 @@
      852
     ]
    },
+   "text": "The exit at C-7 is gone. wall-101 closes the road at the mouth of the cloth tunnel, where the walkable floor stops. The road behind is taken out, floor and walls (E-11), though the pictures and the game map still show it. No barrier is visible in 3D. No name, arrow or decoration belongs west of the wall.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-25"
+   "at": "2026-12-27"
   },
   {
    "id": "south-road-closed",
-   "text": "The exit at K-14 is gone. The walkable floor stops at the mouth of the cloth tunnel, so wall-103 closes the road there. The road behind stays, with paler lines. No barrier is visible in 3D. No exit label here.",
    "applies_to": {
     "box": [
      1324,
@@ -52,17 +68,17 @@
      1880
     ]
    },
+   "text": "The exit at K-14 is gone. wall-103 closes the road at the mouth of the cloth tunnel, where the walkable floor stops. The road behind is taken out, floor and walls (E-11), though the pictures and the game map still show it. No barrier is visible in 3D. No name, arrow or decoration belongs south of the wall.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-25"
+   "at": "2026-12-27"
   },
   {
    "id": "gate-closed",
-   "text": "The exit at B-13 is gone. The walkable floor stops in the archway, so the wall runs across it (wall-tbc5ee). The stairway behind stays, with paler lines, and ends at x 192 as in the original. Steps lie behind the wall at about x 256 to 272, and in front of the terrace at about x 304 to 312.",
    "applies_to": {
     "box": [
      190,
@@ -71,17 +87,17 @@
      1680
     ]
    },
+   "text": "The exit at B-13 is gone. The wall runs across the archway at x 283 (wall-tbc5ee), and the stairway behind is taken out, floor and walls (E-11). The steps at about x 256 to 272 lie behind the wall and go too. The steps in front of the terrace, at about x 304 to 312, can be reached and stay.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-25"
+   "at": "2026-12-27"
   },
   {
    "id": "canal-passage-end",
-   "text": "The exit at H-4 is gone. The covered way now ends at a dashed line of its own class (wall-104). A shut stone door stands across its mouth at about 1035,398. The brief counts the floor behind it as walkable, so it is drawn as an ordinary covered way; whether the door opens in the event is not known.",
    "applies_to": {
     "box": [
      950,
@@ -90,24 +106,25 @@
      500
     ]
    },
+   "text": "The exit at H-4 is gone, and a shut stone door fills the mouth of its covered way. wall-105 closes the hillside at the door, and the covered way behind is taken out (E-11), with its group canal-passage. No stairs, name or arrow belong there. The data counts the floor behind the door as walkable, but as a piece that does not join the floor outside. If an editor knows that the door opens in the event, the covered way must come back.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-25"
+   "at": "2026-12-27"
   },
   {
    "id": "manors-unchanged",
-   "text": "Rows 1 to 6 of the brief's table change nothing in the drawing. The gone walls, floors, steps and room pieces belong to the manors, which the game map fills with gold (R-06), so no inside is drawn there.",
+   "text": "Rows 1 to 6 of the brief's table change nothing in the drawing. What is gone there is the inside of the manors and of the large house at K-6. The game map fills these with gold (R-06), so no inside was drawn. Nobody can enter them here: their names are for the decorator to judge by N-15.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-25"
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -124,6 +141,21 @@
    },
    "outputs": {
     "drawing.svg": "5961556b4eac4a5ffbb322dbdfbf1bf9094f6300"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "43db01af884dc6327569695c2e29e30fa6ee8a5d",
+    "features.geojson": "530f40642bee6dd9f21545a1f894d4d51257b1fe",
+    "frame.json": "cd55e3fc41670ed38260095ba03ac2f2e5c72030",
+    "trim.json": "1b78e507f8181db500074f21f97e8c9e29e620a3",
+    "walkable.geojson": "f36cccfe9882ed134b21a8cfe66358281558cf34"
+   },
+   "outputs": {
+    "drawing.svg": "792223721874ed810b1f47327015becf03ecf409"
    }
   }
  ]
