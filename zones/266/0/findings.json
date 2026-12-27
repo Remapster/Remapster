@@ -111,6 +111,64 @@
     "J-13": "narrow strip south on walked floor of the data, 20 to 29 yalms high without a break, so rightly drawn though the game map lacks it; walls whole"
    },
    "summary": "The map follows the game map closely and its ways, camps, river and exits read well. One wall shuts a way that people can walk, from the west ledge up to the terrace by the river, and one unreached terrace piece in the north-east is cut short. The tone of the flat north plateau shows straight wedges."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T10:48Z",
+   "reviewed": {
+    "decor.svg": "ac4aab364df891b42240f619e7a444779a22f2a3",
+    "drawing.svg": "986a6f26bdc17a12102de8110e76cd8d1aa26d4f",
+    "labels.json": "1eb464ba3dde267cf19b7e1168f10a1bd0c8419c",
+    "map.svg": "56ba854514bed2cf970ef7984ae6a12ae4c96f18"
+   },
+   "coverage": {
+    "K-4": "as before, river and strip fade out; clean",
+    "J-5": "terrace now runs on to the river, wall-16 ends on wall-10; clean",
+    "K-5": "wall-16 ends on the river's bank, floor up to it; clean",
+    "D-5": "bay whole; clean",
+    "D-6": "way's edge whole; clean",
+    "E-5": "terrace edge joins wall-37; clean",
+    "E-6": "wall-37 tapers out along the rock, the way down from the terrace is open; clean",
+    "F-5": "river and terrace edges join; clean",
+    "F-6": "terrace floor whole after the merge, shaft as a pit; clean",
+    "G-5": "terrace edge whole; clean",
+    "G-6": "shaft and terrace edge whole; clean",
+    "H-5": "terrace edge joins; clean",
+    "I-5": "mound joins the terrace; clean",
+    "H-6": "plateau light here, F003 still open; lines clean",
+    "I-6": "mountain; plateau light here, F003 still open",
+    "J-6": "river and pale terrace lines join; clean",
+    "K-6": "pale terrace lines whole; clean",
+    "L-5": "pale terrace edge whole; clean",
+    "L-6": "pale terrace edge whole; clean",
+    "D-7": "way down between tapering walls, ramp side stands at a rock face as ramp-sides says; clean",
+    "E-7": "slot below the ledge open, high rock closed; clean",
+    "F-7": "terrace south edges join the river; clean",
+    "G-7": "way up to the shaft and high rock; clean",
+    "H-7": "plateau goes from light to dark beside the terrace, F003 still open; lines clean",
+    "G-8": "wall-36 at the terrace corner and the bridge landing; clean",
+    "H-8": "bay's edge whole; plateau above it dark, F003 still open",
+    "I-7": "dark wedge on the flat plateau below the mountain, F003 still open",
+    "J-7": "river and east wall whole; clean",
+    "I-8": "river joins both cliff walls; floor beyond it dark, F003",
+    "J-8": "lines join; the wedge of F003 goes on over floor-22 here",
+    "K-8": "way past door _7e1 open; clean",
+    "L-8": "wall-17 joins the ledge; clean",
+    "K-9": "pit and tent; clean",
+    "L-9": "new hill floor fills up to its line, ramp end open; clean",
+    "M-8": "way whole; clean",
+    "N-8": "outer wall whole; clean",
+    "M-9": "hill has floor and the pale wall-101 joins the room's wall; ramp open; clean",
+    "N-9": "outer wall whole; clean",
+    "K-10": "ledge and ramp wall whole; clean",
+    "L-10": "ledges whole, hill joins in the north-east; clean",
+    "K-11": "ramp and way south open; clean",
+    "L-11": "dead end under the ledge whole; clean",
+    "M-10": "pale wall-101 meets the bend of wall-t50069; clean",
+    "M-11": "dead end closed; clean"
+   },
+   "summary": "The way from the west ledge up to the terrace by the river is open now, the terrace in the north-east runs on to the river, and the hill south of the ramp is drawn. Ways, camps, river and exits read well. Only the tone of the flat north plateau is still wrong, and that is for compose."
   }
  ],
  "findings": [
@@ -129,7 +187,7 @@
    ],
    "severity": "high",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "wall-37 shuts the way between the west ledge and the terrace by the river",
@@ -153,6 +211,13 @@
       "floor-10",
       "floor-20"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "No line crosses the way any more. wall-37 follows the rock and tapers out at (600,755), the floor goes through without a seam, and reach no longer lists the west terrace as an island."
     }
    ]
   },
@@ -172,7 +237,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The terrace of wall-16 is closed too early; its south-east part to the river is missing",
@@ -196,6 +261,13 @@
       "floor-9",
       "wall-tcd3ca"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The terrace runs on south-east to the river's bank as on the game map. wall-16 ends on wall-10 and on the bank, with no gap."
     }
    ]
   },
@@ -226,6 +298,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "compose has not changed this: the dark wedge below the mountain still has straight edges on level floor (floor-3). It also goes on over floor-22 east of the river, in I-8 and J-8."
     }
    ]
   },
@@ -244,7 +323,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The closed hill south of the ramp is not drawn",
@@ -267,6 +346,13 @@
       "floor-39",
       "wall-101"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The hill has floor and is closed in the south-east by the pale wall-101, which meets both walls."
     }
    ]
   }
