@@ -61,6 +61,39 @@
     "N-13": "empty is right: the game map's lines here are its compass, and the data has nothing"
    },
    "summary": "The map fits the data everywhere: walls are whole, every way is open, the three ledges and the gate are right, and it reads like the game map with the floor it leaves out. Only two blemishes are left: the hard-cut north end of the unreached chamber and one red arrow that crowds a wall."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T13:16Z",
+   "reviewed": {
+    "decor.svg": "44d54739e79504d33996be88cd1d3205585c104c",
+    "drawing.svg": "7bd299d4fa55d1a84e940ade4290f90bdc098cd6",
+    "labels.json": "e1e9aa9f09ac3f445ecfd118bc32e3a1cf20100d",
+    "map.svg": "517da3e85a5f5c33c2a85dbef3133984cbae3645"
+   },
+   "coverage": {
+    "C-3": "empty paper, unchanged; the cut end of F001 lies on its lower edge",
+    "C-4": "unchanged: chamber fits, its north end at y 448 is still cut off hard (F001)",
+    "F-10": "unchanged: the loop opens into the hall, sides whole",
+    "G-10": "unchanged: hall edge and stone-m2 fine",
+    "F-11": "unchanged: ledge and red arrow of the west tunnel fine",
+    "G-11": "tip of one-way-south now lies on clear floor between the wall and stone-s1",
+    "H-10": "unchanged: wall and stone-m1 fine",
+    "H-11": "unchanged: flat floor, stones at their marks and clear of the moved arrow",
+    "G-12": "red arrow crosses the ledge in the middle, clear of both walls now; ledge and tunnel sides whole",
+    "H-12": "unchanged: south wall fine",
+    "J-11": "unchanged: rounded corner of the bay fine",
+    "J-12": "unchanged: east wall of the bay whole",
+    "F-12": "unchanged: passage to 160/4 fades out",
+    "G-13": "unchanged: passage to 160/3 fades out",
+    "J-13": "unchanged: tunnel mouth open, both sides whole",
+    "K-12": "chamber edge and pillars unchanged; west side of the smaller lantern pillar is clean",
+    "K-13": "tunnel opens into the chamber, pillars unchanged",
+    "L-12": "lantern pillar is one plain circle now, clearly told from the rock pillars; the rest unchanged",
+    "L-13": "pillars and chamber edge unchanged"
+   },
+   "summary": "The map stays good: walls whole, every way open, ledges and gate right. The red arrow of the south tunnel now has room round its head, and the lantern pillar is one circle as on 160/1. Only the hard-cut north end of the unreached chamber is left, a blemish."
   }
  ],
  "findings": [
@@ -93,6 +126,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The end at y 448 is still one hard, straight edge; the cartographer has not run since. It stays a blemish only."
     }
    ]
   },
@@ -111,7 +151,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The head of one-way-south crowds the hall's west wall",
@@ -133,6 +173,13 @@
      "changed": [
       "one-way-south"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The wing now stands about 9 px from the hall's west wall and the light border no longer touches it; the tip keeps clear of stone-s1, and the tail stands in the tunnel."
     }
    ]
   },
@@ -163,6 +210,13 @@
       "lantern-tower",
       "lantern-tower-top"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The lantern pillar is now one circle of radius 7 with paper inside, at its old place; the inner circle is gone, as the finding asked."
     }
    ],
    "role": "decorator",
@@ -181,7 +235,7 @@
    "category": "design",
    "title": "The lantern pillar of the round chamber is drawn otherwise than on 160/1",
    "text": "The four round chambers of the zone (two on 160/1, one here, one on 160/8) have the same lantern pillar in the middle. It is drawn in three ways: one circle of radius 7 on 160/1 (lantern-pillar-north, lantern-pillar-south), two circles of 9 and 3.5 here, a circle of 6 with a dark dot on 160/8. One landmark has one drawing (Z-01). Draw it as on 160/1: lantern-tower with radius 7, without lantern-tower-top.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }

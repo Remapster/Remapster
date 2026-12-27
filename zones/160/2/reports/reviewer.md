@@ -1,6 +1,6 @@
-# Review r0 of 160/2, Den of Rancor
+# Review r0 of 160/2, Den of Rancor, after the zone review
 
-All 45 cells looked at. Two findings, both low: the hard-cut north end of the unreached chamber (cartographer) and the red arrow one-way-south, which stands too close to a wall (decorator).
+The 19 listed cells looked at again. F002 (red arrow) and F003 (lantern pillar) are fixed. F001, the hard-cut north end of the unreached chamber, stays open as low: the cartographer has not run since. Nothing new. That the pillar matches 160/1 I judge by the radius F003 names, as I see only this map.
 
 What the checks flag and why it is fine:
 
