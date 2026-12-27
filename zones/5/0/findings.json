@@ -65,6 +65,69 @@
     "G-12": "south edge of the field right; clean"
    },
    "summary": "The fields, ledges, holes and tunnels follow the data and the game map well, and the map reads as drawn by hand. The arrow of exit z05a stands at a dead-end tunnel while the exit's own way cannot be seen, two cliffs above tunnel mouths look like ramps, and the tunnel to the east field has a gap in its sides. One mountain range gave way to a name, and the tone on the falls of Thousandfall Ridge breaks off along a hard edge."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T15:21Z",
+   "reviewed": {
+    "decor.svg": "8fcaeb1607db069f106a8ef03057e8b14a21a1b0",
+    "drawing.svg": "54771d98428b8b2a836368221b4180311efb293e",
+    "labels.json": "3d2f532a500bfa96e0fb024266bc4a1661d9ce7d",
+    "map.svg": "c5279e657437ff7e0e24f613838f91b80013bcfd"
+   },
+   "coverage": {
+    "D-8": "the west field's floor is back, with ground colour and tone; it was missing in r0 and I had called the cell clean, wrongly",
+    "E-8": "floor back, shadows along the ledge right, cracks filled as pits, arrow clear; one arm of the falls keeps the hard tone edge (F007)",
+    "D-9": "floor back up to the field's edge, also missed in r0; clean",
+    "E-9": "floor back; the ramp between the ledges open, tunnel mouth at 688,1106 open",
+    "F-5": "unchanged, north edge of the field right",
+    "G-5": "unchanged, edge and mountains right",
+    "F-6": "ledge is now one line, same course; tone right",
+    "G-6": "the ledge closes the low way's end at 880,720, tunnel sides start behind it",
+    "H-5": "unchanged; field, tunnels and hole 14 right",
+    "I-5": "unchanged; holes and tunnels right",
+    "H-6": "unchanged; way to the northwest tunnel open, arrow of z056 past the edge",
+    "I-6": "unchanged; edge and hole 19 right",
+    "J-5": "field tip and the two crossing tunnels unchanged and right",
+    "K-5": "unchanged; mountains and tunnel bend right",
+    "J-6": "both sides of the tunnel now run through at y 716 and 724",
+    "K-6": "tunnel sides joined up to the neck of the east field; the rest as before",
+    "I-7": "unchanged; the end of z05c at 1190,944 still has no arrow (F003)",
+    "J-7": "unchanged; field edge right, name of z058 clear of it",
+    "F-7": "the ledge is one line now, same course; ramp still open",
+    "G-7": "ramp end open as it should be, name of z056 clear of the edge",
+    "F-8": "ridge edge and pale tunnels right; tone edge at the west arm (F007)",
+    "G-8": "hills and narrow way as before; the way past z05a now begins to show at the foot of the cell",
+    "H-7": "unchanged; letters of z056 keep about 4 px to the dashed side, only the estimated box touches",
+    "H-8": "unchanged; peak field, door 058 and both ways out right",
+    "I-8": "unchanged; junctions right, name of z054 clear",
+    "K-7": "field, hole 21 and the tunnel to z054 right; edge as before",
+    "L-7": "edge and mountains right",
+    "K-8": "edge, hole 22 and the mountain right",
+    "L-8": "the spike is gone, the edge follows the bank and the tunnel crosses under it cleanly",
+    "G-9": "the way past z05a has its sides up to y 1080, its arrow starts there, and the upper tunnel runs through without a gap",
+    "H-9": "name of z05a clear of the south way of the peak field; the way out and its tunnel right",
+    "K-9": "field edge, way out and the tunnel loop right",
+    "L-9": "unchanged; tunnel open at both mouths",
+    "F-9": "dot now in the middle of the ridge, clear of the pale sides; its crossings are the same unavoidable ones; hard tone edge still there (F007)",
+    "F-10": "ledge at the foot of the falls, tunnel mouth and field edge right",
+    "G-10": "arrow, cracks and inner ledge right; mountain clear of the field",
+    "J-9": "unchanged; loop, holes 23 and 24 and exit z052 right",
+    "J-10": "ledges as before in course, now one line round the low way; hills beside it gone, as asked",
+    "K-10": "field edge and the tunnel under it right",
+    "H-10": "mountains stand at the game map's place, clear of the tunnel and the south field",
+    "I-10": "end of the range clear of the field; the three hills are gone; field and way out right",
+    "H-11": "unchanged; tunnel mouth open",
+    "I-11": "unchanged; tunnel's east mouth open",
+    "J-11": "the ledge closes the low way's end at 1328,1360 and the spike in the south edge is gone",
+    "K-11": "round end of the field right, tunnel turns under its edge",
+    "F-11": "the spike at 833,1411 is gone; edge, ledge and crack 32 right",
+    "G-11": "ramp between the ledges open to the south; edge right",
+    "F-12": "way to Xarcabard and its arrow right",
+    "G-12": "unchanged; clean"
+   },
+   "summary": "The seven findings for the cartographer and the decorator are put right, and the west field has its floor again, which was missing in r0 and which that review did not see. What is left is for compose: the hard tone edge on the falls of Thousandfall Ridge and the missing arrow of exit z05c. Nothing new was found."
   }
  ],
  "findings": [
@@ -84,7 +147,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The ledge is open above two tunnel mouths, so a cliff looks like a ramp",
@@ -109,6 +172,13 @@
       "ledge-ta6d48",
       "ledge-ta6d48.1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "One ledge now closes both ends, by 880,720 and by 1328,1360, and the tunnel sides start behind it. The four ramps are still open."
     }
    ]
   },
@@ -130,7 +200,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The sides of the tunnel to the east field break off for 9 and 17 px",
@@ -153,6 +223,13 @@
       "wall-50",
       "wall-51"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both dashed sides run through from the bend to the neck of the east field, with no gap."
     }
    ]
   },
@@ -183,6 +260,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The open end at 1190,944 still has no arrow. It waits for compose."
     }
    ]
   },
@@ -203,7 +287,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Sharp spikes in three field edges",
@@ -231,6 +315,13 @@
       "wall-58",
       "wall-60"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All three edges follow the bank now, and the tunnel still crosses under wall-2 cleanly."
     }
    ]
   },
@@ -249,7 +340,7 @@
    ],
    "severity": "high",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The arrow of exit z05a stands at a dead end, not at the exit",
@@ -271,6 +362,13 @@
      "changed": [
       "exit.zone_line:z05a"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The arrow starts at 886,1081, at the open end of the way past z05a, and the name stands by its tip. The dead end has no arrow any more."
     }
    ]
   },
@@ -293,7 +391,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The way past exit z05a cannot be seen",
@@ -318,6 +416,13 @@
       "wall-121",
       "wall-122"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The way past z05a has dashed sides at x 876 and 884 up to y 1080, and the upper tunnel's sides have no gap."
     }
    ]
   },
@@ -349,6 +454,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The jagged edge is still there: in the west at about x 710 to 720, y 1043 to 1105, in the south from about 797,1200 to 871,1218. In the southwest corner, by 720,1122, it is softer than before. It waits for compose."
     }
    ]
   },
@@ -367,7 +479,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The leader's dot stands close beside the ridge's edge",
@@ -389,6 +501,13 @@
      "changed": [
       "relief.thousandfall-ridge"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The dot is at 832,1151, in the middle of the ridge and clear of the pale tunnel sides. The reason for not taking my point is good: it was too near the edge."
     }
    ]
   },
@@ -410,7 +529,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The mountains north of the south tunnel are left out for a name",
@@ -438,6 +557,13 @@
       "hill-centre-2",
       "hill-centre-3"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Two mountains stand at the game map's place, clear of the tunnel and both fields, and the hills are gone."
     }
    ]
   }

@@ -1,13 +1,14 @@
-# Review r0, map 5/0 (Uleguerand Range)
+# Review r1, map 5/0 (Uleguerand Range)
 
-Every drawn cell was looked at. Unsure of:
+All 49 cells were looked at again. Seven findings are fixed. F003 and F007 stay open, both for compose. Nothing new.
 
-- **Exit z05a.** That it belongs to the lowest tunnel storey comes from its height in the data (8.7 yalm; that tunnel is at 5.5, the upper one at 40). I did not see it in the game.
-- **Ridge tunnels.** The pale dashed network in three storeys is hard to follow, and the game map does not draw it. The style guide asks for parts nobody reaches to be drawn paler (F-03), so it is no finding. The editors may prefer to leave it out.
-- **Exit z05c without an arrow** is for compose: labels.json has one arrow per label. If the decorator can give it one after all, it is theirs.
-- **Tone on the falls** is for compose as well. The surface trim has heights there, so I do not know why they are missing for the tone.
-- **Ledge over a tunnel mouth.** E-08 wants mouths without a line across. I asked for the line because it is the edge of the field on top, as at the other places where a field edge crosses a tunnel, and because the game map closes both ends.
-- **Mountains.** The ranges in the middle stand up to about 100 px from the game map's places, to leave room for five exit names. I raised only the one that is missing.
-- **Leader of Thousandfall Ridge** crosses three lines, where N-11 allows one more than its own shape. The covered way runs round that whole side, so I did not raise it.
+**What r0 missed.** The floor of the whole west field (floor-5; D-8, E-8, D-9, E-9) was not there in r0: the field had only the bare paper colour. I called those cells clean. The cartographer found it, not the review. In r1 the floor is back with its colour, tone and shadows, and every open field has its floor.
 
-Left as they are: svgq reach's islands (tunnel dead ends and parts under fields), the doors on the falls (no line stands there), the name of z056 (its letters keep about 4 px, only its box touches).
+Unsure of:
+
+- **The big range in the middle.** The game map draws mountains at about (1040-1280, 1052-1197). The map has none there now: three exit names and the tunnels fill the place. L-01 asks for every landmark, and I did not raise it because I see no free place to move those names to. The editors may see it otherwise.
+- **Exit z05a.** That it belongs to the lowest tunnel storey comes from its height in the data. I did not see it in the game.
+- **Ridge tunnels.** The pale network in three storeys is hard to follow, and the game map does not draw it. F-03 asks for it, so it is no finding.
+- **Leader of Thousandfall Ridge.** It crosses three lines and two pale tunnel sides, more than N-11 allows. The covered way runs round that whole side, so it cannot be avoided from where the game map prints the name.
+
+Left as they are: a sliver of floor-5 under 2 square px at (708,1125), which cannot be seen; the islands svgq reach lists (tunnel dead ends and parts under fields); the doors on the falls; the name of z056, whose letters keep about 4 px.
