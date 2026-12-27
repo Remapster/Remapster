@@ -1,0 +1,245 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "tunnels",
+   "why": "all caves and tunnels: one floor, nothing walkable over it",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the cave roof and everything hanging under it: vaults, roots, vines"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      269,
+      165,
+      390,
+      235
+     ],
+     "h": [
+      -27.9,
+      5
+     ],
+     "why": "tree roots, column tops and folds of the cave wall over the halls and the tunnels between them; the floor there is at -35 to -28"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      252,
+      235,
+      293,
+      252
+     ],
+     "h": [
+      -30.4,
+      5
+     ],
+     "why": "folds of the cave wall and roots in the west-east tunnel; its floor is at -34 to -32"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      252,
+      252,
+      269,
+      264
+     ],
+     "h": [
+      -27.1,
+      5
+     ],
+     "why": "roots and wall folds over the small cave; its raised mossy shelf, up to -27, stays floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      240,
+      248,
+      246.9,
+      255
+     ],
+     "h": [
+      -12,
+      10
+     ],
+     "why": "wall folds over the sloping tunnel; floor at -22 to -15"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      246.9,
+      248,
+      252,
+      255
+     ],
+     "h": [
+      -17.5,
+      10
+     ],
+     "why": "wall folds over the sloping tunnel; floor at -28 to -20"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      250,
+      255,
+      254,
+      258
+     ],
+     "h": [
+      -25,
+      10
+     ],
+     "why": "wall fold over the sloping tunnel; floor at -31 to -29"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      240,
+      255,
+      250,
+      262
+     ],
+     "h": [
+      -4.6,
+      10
+     ],
+     "why": "wall folds over the sloping tunnel; floor at -14 to -5.7"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      222,
+      262,
+      252,
+      284
+     ],
+     "h": [
+      -3.6,
+      20
+     ],
+     "why": "wall folds and roots over the tunnels to the passage to 68/3; floor at -6 to -4"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      238,
+      284,
+      252,
+      292
+     ],
+     "h": [
+      -4.6,
+      20
+     ],
+     "why": "wall folds over the tunnel; floor at -9 to -6.5"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      226,
+      284,
+      238,
+      298
+     ],
+     "h": [
+      -8.3,
+      20
+     ],
+     "why": "wall folds over the tunnel; floor at -12 to -9"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      190,
+      298,
+      238,
+      356
+     ],
+     "h": [
+      -8.9,
+      20
+     ],
+     "why": "tree roots and wall folds over the round cave and the tunnels round it; floor at -12.5 to -10"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      176,
+      328,
+      190,
+      346
+     ],
+     "h": [
+      -7.5,
+      10
+     ],
+     "why": "wall folds over the small cave; floor at -12 to -9"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      160,
+      308,
+      190,
+      331
+     ],
+     "h": [
+      18.9,
+      40
+     ],
+     "why": "wall folds over the tunnel to the exit; floor at 14 to 18"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      160,
+      331,
+      171,
+      337
+     ],
+     "h": [
+      15.5,
+      40
+     ],
+     "why": "wall folds over the steep tunnel; floor at 6 to 14"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      160,
+      337,
+      167,
+      346
+     ],
+     "h": [
+      9,
+      40
+     ],
+     "why": "wall folds over the steep tunnel; floor at 0 to 7"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      167,
+      337,
+      176,
+      346
+     ],
+     "h": [
+      3.5,
+      40
+     ],
+     "why": "wall folds over the steep tunnel; floor at -11 to 0"
+    }
+   ]
+  }
+ ]
+}
