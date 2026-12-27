@@ -38,6 +38,43 @@
     "J-10": "landing's east half ends at the bowed parapet; the well is an open shaft with floor below, rightly a hole"
    },
    "summary": "The map is clean and reads like the game map: hall, two west chambers with their corridors, north-east stair and warp platform are all there and at their true place. The outline of the tower follows the game map, as the data has none. The south-east stair chamber, which the game map leaves out, is real floor and rightly drawn. No findings."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T12:14Z",
+   "reviewed": {
+    "decor.svg": "fc8418d411e2623da99e363154bcf6611a8949a9",
+    "drawing.svg": "9ce162f4345823a2b439c20d366bb187e6ef730c",
+    "labels.json": "ba83a85546534bbade4926cdea961693435a6e5d",
+    "map.svg": "221a60095b75aadf4859a3223e4a873556fd9ebd"
+   },
+   "coverage": {
+    "H-4": "outline of the tower is now at half opacity and still whole; the label above it keeps clear",
+    "F-6": "unchanged: north-west chamber's arc is closed and clean",
+    "G-6": "unchanged: north-east arc of the same chamber, clean",
+    "F-7": "unchanged: south-west arc of the same chamber, clean",
+    "G-7": "unchanged: corridor open at both ends, walls join the arcs",
+    "H-6": "unchanged: hall's north-west arcs meet in clean corners",
+    "I-6": "unchanged: north bay clean, stair's landing open",
+    "J-6": "unchanged: landing east of the well ends at the bowed parapet, well filled to its line",
+    "H-7": "unchanged: hall's stepped west edge is clean",
+    "I-7": "step lines are right, the ground is stepped; the loose end at 1158,832 is the end of the low wall beside the stair",
+    "J-7": "unchanged: way on past x 1216 is open and fades out",
+    "G-8": "unchanged: west bay clean",
+    "H-8": "unchanged: plain even floor",
+    "I-8": "unchanged: east bay clean",
+    "F-9": "north-west side wall of the platform's way up ends free in the floor, clear of the chamber wall",
+    "G-9": "unchanged corridor, open at both ends; the small ring no longer reaches in",
+    "H-9": "unchanged: south bay clean",
+    "I-9": "step lines are right, the ground is stepped here too; hall's arc clean",
+    "J-9": "unchanged: way on is open and fades out",
+    "F-10": "platform is now one round edge open to the north-east, on its true edge in the height map; the way up is open",
+    "G-10": "end of the south-east side wall reaches in, clear of all else; chamber's arc clean",
+    "I-10": "unchanged: landing closed all round",
+    "J-10": "unchanged: landing ends at the bowed parapet"
+   },
+   "summary": "The three findings of the zone review are settled: the outline of the tower is pale, the warp platform is open to its flight, and the step lines on both ways down stay, as the ground is stepped. The rest of the map is as it was, and clean."
   }
  ],
  "findings": [
@@ -64,6 +101,13 @@
      "by": "decorator",
      "reply": "refused",
      "text": "The ground is stepped, so F-08 asks for the lines. Along the arc round either well (radius 38 px) the height map goes 176.00, 175.76, 175.52, 175.29, 175.05, 174.70 and so on down to 171.97: flat treads with some 16 drops of about 0.24 yalm, every 5 to 6 degrees, at nearly the same angles at radius 28 and 48. This is not rounding: truly smooth floor in the same height map, such as the dish of the south-west chamber, passes through every value 0.12 yalm apart, while the stairs skip every second one. The risers also show in 3D: `mg view 158 3 --at 1172,870 --yaw 40 --pitch -20 --height 175.6 --filter detail --local-contrast 3`. The texture has one colour and hides them from above. That the game map draws no steps does not decide it, as F-08 goes by the ground. If the maps are to agree, 158/6 should be measured the same way; I cannot see it from here. If you still want them plain, it is only the two shapes to take out."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "The refusal holds. Measured along the arc round both wells at radius 28, 38 and 48 px, the ground lies in flat treads with some 16 drops of about 0.24 yalm, while smooth floor beside it goes in steps half as high; the risers also show in 3D with the detail filter. So these are stairs and F-08 asks for the lines. If 158/6 is stepped too, the lines are missing there, not wrong here."
     }
    ],
    "role": "decorator",
@@ -82,7 +126,7 @@
    "category": "wrong",
    "title": "Step lines on smooth ramps",
    "text": "Both ways down to 158/2 have step lines. Seen in 3D the ground is one smooth slope without a single step, and F-08 leaves such a ramp as plain floor. The game map draws no steps on it either. 158/6 leaves its turn of the ramp plain, so the maps also disagree. Right: take out these two shapes; the ledges and the fading ends show the way down. Also in: I-7, I-9.",
-   "status": "open"
+   "status": "accepted"
   },
   {
    "id": "F002",
@@ -110,6 +154,13 @@
      "changed": [
       "tower-outline"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "tower-outline has data-unreached and is drawn at half opacity, pale as on the game map."
     }
    ],
    "role": "decorator",
@@ -127,7 +178,7 @@
    "category": "design",
    "title": "The tower outline is stronger than on the other maps",
    "text": "The faint line round the tower is the same landmark on all six maps. 158/1, 158/2, 158/4 and 158/5 draw it at half opacity (data-unreached=\"1\"), as pale as the game map has it. Here it lacks that mark and stands out about twice as strong. Right: the same mark and look as on 158/2.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F003",
@@ -156,6 +207,13 @@
       "warp-platform",
       "warp-step"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The two closed rings are gone. The platform is one round edge, open to the north-east, with the two low side walls of the way up; laid over the height map it follows both. 158/1 itself is not in this sandbox, so the likeness is judged by the text of the finding."
     }
    ],
    "role": "decorator",
@@ -174,7 +232,7 @@
    "category": "design",
    "title": "The raised platform is drawn otherwise than on 158/1",
    "text": "The south-west chamber here and the north-west hall of 158/1 hold the same raised platform with a short slope between two low side walls; in 3D they look alike. 158/1 draws it as a round platform open towards the slope (its ledge-t2dda8), which is its true shape. Here it is two closed circles, so the way up looks shut. Right: one drawing on both (Z-01), the one of 158/1, turned so that it opens to the north-east, without step lines.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
