@@ -1,0 +1,200 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (cave 0.986; all floor 0.981); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "5841be5b19125e4c66ef24d53e93c8b355b313c0",
+    "frame.json": "f94c104aab1517d54b2ebae57296de9a275a90fd",
+    "walkable.geojson": "b856d355f8bf87864129ea3f727d19aa6738593e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "wooden-deck",
+   "text": "Room 581 is no room behind a door. It is a raised wooden deck, open to the chamber, at about 19.3 yalm, 4 over the chamber's floor at 15.3. A ramp climbs east to it, from x 266 to 268.8 and y 248 to 249.8. Its open edges are drops: ledges, not a room's outline. Its data also holds the carts, crates, barrels and the hanging lift around it.",
+   "applies_to": {
+    "box": [
+     260,
+     243,
+     271,
+     253
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sealed-under-deck",
+   "text": "The data has floor at 15.2 under the deck and the ramp, about 7.7 square map units. The deck stands on closed plank walls and I found no way in, so no trim shows it and it needs no lines. It counts as hidden in the cover, which passes all the same.",
+   "applies_to": {
+    "box": [
+     265.4,
+     243.3,
+     270.1,
+     249.8
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "natural-walls",
+   "text": "The traced wall lines all have the class of built walls, but the tunnels and both chambers are rock: natural walls. Built are only the deck with its ramp and the gates.",
+   "applies_to": {
+    "box": [
+     219,
+     239,
+     273,
+     302
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "missing-wall-line",
+   "text": "The wall lines leave out the south-east side of the north-east chamber, from about (264.8, 256.3) by (268.9, 254) to (270.3, 250). There is a rock wall there. No setting tried brought back more than a short piece: take it from the texture map.",
+   "applies_to": {
+    "box": [
+     264,
+     249,
+     271,
+     257
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "open-gates",
+   "text": "Two gates that the brief does not list as doors stand open in the model: at (256, 248), in the tunnel west of the chamber, and at (264, 256), between the chambers. Each frame is about 2 map units (5 yalm) wide, narrower than the tunnel. The dark bars across the way in the texture map are their arches, not walls.",
+   "applies_to": {
+    "box": [
+     255,
+     246,
+     266,
+     257
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cut-ends",
+   "text": "The straight ends at (248, 240) and (272, 264) are passages to 54/11, where the data is cut. The second one is at door _1i3. The game map closes both with a wall.",
+   "applies_to": {
+    "box": [
+     245,
+     239,
+     273,
+     267
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "floor-past-exit",
+   "text": "The zone line to Caedarva Mire is at (232, 289.5). The data's floor runs on past it, round a bend, to a dead end at (220, 296). The game map draws none of that: its tunnel fades out at about y 292. The trim keeps this floor visible; how much of the way past the exit to draw is for the cartographer.",
+   "applies_to": {
+    "box": [
+     219,
+     289,
+     236,
+     302
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "game-map-offset",
+   "text": "By eye the game map sits about 1 to 2 map units east and south of the data. It also leaves out the three rock pillars in the south-east chamber and the deck.",
+   "applies_to": {
+    "box": [
+     212,
+     232,
+     280,
+     308
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trim removes only what is more than 2 yalm over the floor: the cave roof, and the tops of posts, gates and rock overhangs. No shape the game map draws is removed.",
+   "applies_to": {
+    "box": [
+     212,
+     232,
+     280,
+     308
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "5841be5b19125e4c66ef24d53e93c8b355b313c0",
+    "frame.json": "f94c104aab1517d54b2ebae57296de9a275a90fd",
+    "walkable.geojson": "b856d355f8bf87864129ea3f727d19aa6738593e"
+   },
+   "outputs": {
+    "trim.json": "57cc6ace414daf7671de0743e4c96052920fa1aa"
+   }
+  }
+ ]
+}
