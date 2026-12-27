@@ -1,0 +1,174 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "25fc71607824706fefb5c54ad6ca48dfe26e6ab3",
+    "features.geojson": "dfbe626137ea8bea361f86d06b107143917f68ac",
+    "frame.json": "3a1eb38b72a7ed4d045406a73a4f17e51368abed",
+    "trim.json": "f8181a965a148406980261fad8592a2959ead2f3",
+    "walkable.geojson": "dfc3e626d45fb74d1fd373b63f7576a263d37b3e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "beyond-game-map",
+   "text": "Known difference from the game map: it stops at the broken edge (x 1385). Drawn on purpose from the data: the corridor east of it, the east hall, the corridor with four chambers, the walled garden, the bends of the way in and the cave to Den of Rancor.",
+   "applies_to": {
+    "box": [
+     640,
+     740,
+     1600,
+     1220
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "broken-edge",
+   "text": "The line across the corridor is a ledge, not a wall: the floor is 2 yalm higher to the east. Rubble up to about 1.5 yalm lies along both sides on the low side. In 3D the face is sheer. Whether people can climb the rubble is not settled, so whether a one-way arrow (east to west, E-09) belongs here is open.",
+   "applies_to": {
+    "box": [
+     1360,
+     880,
+     1396,
+     912
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "garden-pond",
+   "text": "The gap in the floor between the garden's walkway and the round wall is the pond, water at -2 yalm. It needs the decorator's water and its thin edge along the walkway; without them it looks like bare paper. svgq reports drops along the walkway: that is the pond's bed, meant. The two short ledges are the ends of the terraces, 1.5 to 2 yalm over the pond and walkway; they end in the open where the ground slopes together. The lighter strip is paving in the lawn. Large roots with flowers and water lilies stand here.",
+   "applies_to": {
+    "box": [
+     1107,
+     960,
+     1197,
+     1080
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs",
+   "text": "Flights seen, left as plain floor: the curved one from (845, 896) to (896, 947); (1075, 896) round the corner to (1024, 947); (1024, 1101) round the corner to (1075, 1152); (1430, 896) to (1454, 896); (1536, 1101) round the corner to (1559, 1152).",
+   "applies_to": {
+    "box": [
+     845,
+     883,
+     1559,
+     1165
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-ways",
+   "text": "The way in west of x 813 is in context, whole, with its bends, up to where the data ends. The cave runs on past its zone line at (1569, 1173); the data has walked floor there, so it is this map's floor to the last bend at (1420, 1158), and only the end is context. Drawn as context all the way, it got a pale strip along its north wall. Both are marked not covered: only their own ceiling is over them, and the game map draws the first bend of the way in with solid walls. The Yhoator Jungle arrow starts on top of the bends and may need moving.",
+   "applies_to": {
+    "box": [
+     640,
+     883,
+     1600,
+     1220
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "library-north-door",
+   "text": "Door _mfa in the library's north wall looks like plain wall from the corridor in 3D, so it may be a hidden or one-way door. It is drawn as an opening like the others (R-07). The game map does not show the corridor behind it.",
+   "applies_to": {
+    "box": [
+     1260,
+     1090,
+     1300,
+     1110
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "jambs",
+   "text": "The short wall pieces beside doors _4fx, _mf4 and _mfa are the jambs of 4 yalm doors in an 8 yalm corridor; lint calls them stubs. The small chambers and inner squares are floor with walls, as the game keeps none apart as a room. Pillars and corner nooks of about 1 yalm are left out.",
+   "applies_to": {
+    "box": [
+     1220,
+     780,
+     1310,
+     1180
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "25fc71607824706fefb5c54ad6ca48dfe26e6ab3",
+    "features.geojson": "dfbe626137ea8bea361f86d06b107143917f68ac",
+    "frame.json": "3a1eb38b72a7ed4d045406a73a4f17e51368abed",
+    "trim.json": "f8181a965a148406980261fad8592a2959ead2f3",
+    "walkable.geojson": "dfc3e626d45fb74d1fd373b63f7576a263d37b3e"
+   },
+   "outputs": {
+    "drawing.svg": "66ea00df849d33628ff1f23dea123ac19785da21"
+   }
+  }
+ ]
+}
