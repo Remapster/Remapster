@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "208/6",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -78,6 +78,41 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F009",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "F-8",
+   "box": [
+    676,
+    966,
+    734,
+    1118
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The big rocks in the caves are left out",
+   "text": "Map 1 draws the rocks in its caves from about 15 square yalms and 3 yalms tall as closed natural outlines; this map draws none of the same size (Z-01). Here: (717, 985), 17 square yalms, and the pair at (690, 1110) and (708, 1100) in the west cave, and (1084, 864), 16 square yalms, in the north cave. Smaller ones can stay out. Right: a closed rm-s-wall along each rock's foot, with the floor open inside and no hole mark.",
+   "status": "open"
   }
  ]
 }
