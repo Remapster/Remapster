@@ -1,6 +1,6 @@
-# Decorator, map 72/8, r0
+# Decorator, map 72/8, r1
 
-No findings and no feedback this round.
+F001, fixed: a red one-way arrow at the drop from the hall to the lower east part, south of the balcony. It sits 16 px west of its usual anchor, so that its tip stays off the outer arc. No feedback.
 
 - Water: none. The game map and the data show none.
 - Stairs: one flight in the corridor, x 950 to 970, across its whole width, five lines.
@@ -11,4 +11,4 @@ Left out: the lattices in the floor (ornament, walked over), the column bases, a
 
 Unsure of:
 - The platforms are walked on, but have the paper colour of L-01. If they should read as floor, take out the fill and keep the lines.
-- Whether people can drop from the hall to the lower east part. There is no arrow.
+- The arrow has little room at both ends, about 3 px to the walls. A smaller one would sit better, but the stencil keeps its own size.
