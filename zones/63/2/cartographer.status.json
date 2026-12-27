@@ -1,0 +1,174 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "03e91bde4892ff51432b2a4ed478aba1af6d2fc4",
+    "features.geojson": "0d36db4cc15acf52732437b0859841dce408e7ae",
+    "frame.json": "f25a6367e5f012ff131ae35121c6310a2fcc32b1",
+    "trim.json": "b559c65ef43d22ef46abad2000302693ada04211",
+    "walkable.geojson": "1a284fcabc89446459f16342679607b6546734bc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lava-hall-walls",
+   "text": "The two closed areas west and east of the winding walkway are lava, 13 yalm below the ways: no floor is drawn there. The game map draws them darker. The outer walls (wall-19 west, wall-20 east) were not traced; they follow the thin rock strips in the texture. The areas want the lava fill between the walls, without the four columns.",
+   "applies_to": {
+    "box": [
+     930,
+     984,
+     1056,
+     1128
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lava-columns-solid",
+   "text": "Four rock columns stand in the lava: wall-15, wall-16 (west), wall-17, wall-18 (east). Each is one solid rock drawn at its foot. The rings with lava inside them in the texture come from the cut. The game map leaves them out; they are drawn on purpose.",
+   "applies_to": {
+    "box": [
+     938,
+     998,
+     1041,
+     1090
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lava-pits-open",
+   "text": "The 13 closed outlines inside the chambers and at the tunnel mouths are pits with lava 2 to 4 yalm below: holes in the floor. They carry no pit mark, because a liquid lies in them, as with water (W-11, W-12); until the decorator fills them they show bare paper. The small rings inside three of them (wall-12, wall-13, wall-14) are rocks and stay unfilled. The game map leaves all of them out.",
+   "applies_to": {
+    "box": [
+     778,
+     832,
+     1183,
+     1344
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pits-on-the-wall",
+   "text": "Six small pits lie in the corners of the tunnel mouths. The strip of rock behind them is 1 to 3 px wide, so each pit shares its back edge with the wall. The tunnel stays open between each pair.",
+   "applies_to": {
+    "box": [
+     848,
+     848,
+     1136,
+     1139
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "one-storey",
+   "text": "The brief lists level 1 pieces over lava. All floor is one storey and is drawn as one piece on floor-L0, with no bridge and no hidden walls.",
+   "applies_to": {
+    "box": [
+     778,
+     717,
+     1216,
+     1344
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "dead-ends",
+   "text": "The tunnel ends at (842, 740) and (800, 1113) are closed: dead ends, as on the game map.",
+   "applies_to": {
+    "box": [
+     788,
+     1090,
+     812,
+     1116
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passages-uncovered",
+   "text": "The four passages are alike in 3D, a cave tunnel up to a rock door. compose dashed only the one at (1216, 1184), so all four are set to data-covered no and look the same.",
+   "applies_to": {
+    "box": [
+     1111,
+     794,
+     1254,
+     1193
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "03e91bde4892ff51432b2a4ed478aba1af6d2fc4",
+    "features.geojson": "0d36db4cc15acf52732437b0859841dce408e7ae",
+    "frame.json": "f25a6367e5f012ff131ae35121c6310a2fcc32b1",
+    "trim.json": "b559c65ef43d22ef46abad2000302693ada04211",
+    "walkable.geojson": "1a284fcabc89446459f16342679607b6546734bc"
+   },
+   "outputs": {
+    "drawing.svg": "67967bec25522233e9e7f58d62f382570f443445"
+   }
+  }
+ ]
+}
