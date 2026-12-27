@@ -1,22 +1,15 @@
-# Report, map 205/4, r0
+# Report, map 205/4, r1
 
-No remarks and no findings were open.
+## Findings
+- **F002, fixed.** The two hollows in the tunnel corners are pits (wall-6, wall-7), their floor is taken out, and the way round each stays open.
+- **F004, fixed.** The chamber walls moved out to the back of the shelf and sixteen ledges stand at the drop. In r0 the wall stood at the drop and the shelf was left out as rock. Ten shelves can be walked onto at 50 degrees, the limit of the walkable data; their ledges end free there. Six cannot, and their ledges are closed.
 
-## Drawn
-- One floor (natural ground) for the three chambers and the tunnels between them, natural walls all round.
-- Open at the two passages to 205/2, the passage to 205/16 and the exit to Yhoator Jungle, each with a short way past it.
-
-## Moved or left out on purpose
-- The chamber walls stand at the foot of the rock, up to about 20 px inside the traced lines. The shelf above the step of about 3.5 yalms is rock wall; the game map draws the wall at the foot too.
-- Traced lines keep their ids where they were moved. Gaps along the tunnels are closed with lines of my own.
-- The hollows in the floor have no line: the walkable floor runs over them and the game map draws none.
-- The small upper-level pieces P55 to P143 are slivers beside or over hollows, not bridges: not drawn.
-- The data's bend past the Yhoator Jungle exit is left out. Door _5p4 has no floor here.
+## Left as it was
+- The tunnels, the passages and the exit to Yhoator Jungle, but for the walls that meet the pits.
+- The hollows inside the chambers and the small ones in the tunnels: no line, as the walkable data runs over them and the game map draws none.
 
 ## Unsure of
-- What the hollows are in the game. Two of them lie where the game map has a brown patch, at about 895,1224 and 1408,1206; the decorator may want a landmark there.
-- The slope of the rock is gradual in some corners, so the wall there could stand a few px further out.
-- How the ways past the passages bend: their direction is taken from the game map, not measured on the next map.
-
-## Checks
-- lint and reach find nothing. doors names only _5p4. The drops left are the hollows and the rock outside the walls.
+- Whether the chamber hollows should be pits like the two in the corners. They are 2 to 3 yalms deep. This depends on how the other maps of the zone draw them.
+- Which shelves can be reached. At 45 degrees none of those measured could be; at 50 degrees ten can.
+- The match with map 5: its drawing is not in this folder.
+- How the ways past the passages bend: taken from the game map, not measured on the next map.

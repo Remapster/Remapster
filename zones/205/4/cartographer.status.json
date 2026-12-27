@@ -19,85 +19,26 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "c429637d0a22ebab2e5b2e1548a0d61361de0c3b",
+    "features.geojson": "d74bcbf128ec4bcfb42f8c33129d28529d2da417",
+    "frame.json": "600095343ee3e214aa23bfc469d6b6ba2515ee46",
+    "trim.json": "4bfce3ee836aef16e0fa3b3a5db613abd3c1a50a",
+    "walkable.geojson": "e5d74e2faf1ac43de61b2abf457de9769fb8e756"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
-  {
-   "id": "wall-foot",
-   "text": "The walls stand at the foot of the rock, not on the outer traced lines. Along the chambers a step of about 3.5 yalms goes up to a shelf 3 to 5 yalms wide; the shelf is rock wall, as the surveyor says, and the game map draws its wall at the foot too. So walkable.geojson and the traced lines reach up to about 20 px further out, and drops are reported outside the walls.",
-   "applies_to": {
-    "box": [
-     740,
-     767,
-     1450,
-     1260
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "hollows",
-   "text": "The dark hollows in the chambers (2 to 3 yalms deep) and the small ones in the tunnels have no line and no pit mark: the walkable floor runs over them and the game map draws none. drops lists their edges; they are left out on purpose.",
-   "applies_to": {
-    "box": [
-     765,
-     825,
-     1435,
-     1245
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "brown-patch-southwest",
-   "text": "The game map has a brown patch in this corner, about 890,1215 to 920,1265. The data has a hollow here, 882,1213 to 909,1233, about 3.5 yalms deep, with walkable floor over it. The floor is left plain: a landmark for the decorator to judge.",
-   "applies_to": {
-    "box": [
-     880,
-     1210,
-     920,
-     1265
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "brown-patch-east",
-   "text": "The game map has a second brown patch here, and the data the same kind of hollow, 1394,1199 to 1423,1219. The floor is left plain: a landmark for the decorator to judge, like the one in the southwest corner.",
-   "applies_to": {
-    "box": [
-     1392,
-     1186,
-     1434,
-     1222
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
   {
    "id": "jungle-way",
    "text": "Past the zone line to Yhoator Jungle the way is drawn 41 px straight south and fades, as on the game map. The bend and the piece going east to x 1472 lie past the exit and are left out on purpose.",
@@ -154,6 +95,202 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "wall-and-ledge",
+   "text": "Each chamber has two lines where its shelf is wide enough to show: the wall behind the shelf and a ledge (ledge-1 to ledge-16) at the drop of about 3.5 yalms. The game map draws one line only, near the drop. This replaces the earlier note wall-foot, which left the shelves out as rock.",
+   "applies_to": {
+    "box": [
+     765,
+     825,
+     1295,
+     1230
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ledge-ends",
+   "text": "Ten ledges end free on purpose: there the slope eases to 50 degrees or less, the limit of the walkable data, and people can get onto the shelf.",
+   "applies_to": {
+    "box": [
+     765,
+     825,
+     1295,
+     1230
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "corner-pits",
+   "text": "The two hollows in the tunnel corners are pits now, wall-6 and wall-7, with their floor taken out. The narrow strip of rock slope behind each is left out, so the pit's line is the cave wall there. The gold shapes hollow-southwest and hollow-east with their edges have to go (F003).",
+   "applies_to": {
+    "box": [
+     874,
+     1188,
+     1430,
+     1243
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "chamber-hollows",
+   "text": "The hollows inside the chambers (2 to 3 yalms deep) and the small ones in the tunnels stay without line and mark: the walkable data runs over them, the game map draws none and no finding asks for them. If the other maps draw those as pits too, they should be the same here.",
+   "applies_to": {
+    "box": [
+     765,
+     825,
+     1345,
+     1225
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shelf-west-chamber-west",
+   "meant": true,
+   "text": "A shelf nobody can walk up to: its slope is over 50 degrees all along. It is drawn with its ledge closed, as F004 asks, and is no mistake.",
+   "applies_to": {
+    "box": [
+     767,
+     857,
+     784,
+     933
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shelf-west-chamber-south",
+   "meant": true,
+   "text": "A shelf nobody can walk up to: its slope is over 50 degrees all along. It is drawn with its ledge closed, as F004 asks, and is no mistake.",
+   "applies_to": {
+    "box": [
+     799,
+     1069,
+     887,
+     1104
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shelf-middle-chamber-west",
+   "meant": true,
+   "text": "A shelf nobody can walk up to: its slope is over 50 degrees all along. It is drawn with its ledge closed, as F004 asks, and is no mistake.",
+   "applies_to": {
+    "box": [
+     1017,
+     1130,
+     1043,
+     1203
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shelf-middle-chamber-north",
+   "meant": true,
+   "text": "A shelf nobody can walk up to: its slope is over 50 degrees all along. It is drawn with its ledge closed, as F004 asks, and is no mistake.",
+   "applies_to": {
+    "box": [
+     1171,
+     1075,
+     1268,
+     1107
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shelf-east-chamber-south",
+   "meant": true,
+   "text": "A shelf nobody can walk up to: its slope is over 50 degrees all along. It is drawn with its ledge closed, as F004 asks, and is no mistake.",
+   "applies_to": {
+    "box": [
+     1189,
+     941,
+     1267,
+     975
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shelf-east-chamber-west",
+   "meant": true,
+   "text": "A shelf nobody can walk up to: its slope is over 50 degrees all along. It is drawn with its ledge closed, as F004 asks, and is no mistake.",
+   "applies_to": {
+    "box": [
+     1152,
+     867,
+     1169,
+     931
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -170,6 +307,21 @@
    },
    "outputs": {
     "drawing.svg": "ac3d18dc35335d2195890bfac05133b2bb5af7dc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "c429637d0a22ebab2e5b2e1548a0d61361de0c3b",
+    "features.geojson": "d74bcbf128ec4bcfb42f8c33129d28529d2da417",
+    "frame.json": "600095343ee3e214aa23bfc469d6b6ba2515ee46",
+    "trim.json": "4bfce3ee836aef16e0fa3b3a5db613abd3c1a50a",
+    "walkable.geojson": "e5d74e2faf1ac43de61b2abf457de9769fb8e756"
+   },
+   "outputs": {
+    "drawing.svg": "c13570cb12f6b3e0c52f553a9fad028fce15e85d"
    }
   }
  ]
