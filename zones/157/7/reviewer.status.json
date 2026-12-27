@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -68,7 +68,30 @@
    "at": "2026-12-27",
    "why": "zone review r0",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "6057da8a3060df4fad72328818b0b29d9d2f314d",
+      "drawing.svg": "887379599f55dcd63b7f44b6a3db6be2734d1be9",
+      "labels.json": "3cd45790dfc0b5b04fadf022a67bad7171e842bd",
+      "map.svg": "09347d6beeed544c319f21be6eab816be7fe7680"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F006",
+       "role": "compose",
+       "cell": "F-7/c1",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "ledge-5 closes the stairs where they go on up to 157/8"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -83,7 +106,35 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "7f7ed8c3564f700c529cde9751a26606350b182d",
+      "frame.json": "9dd96e21d550054d1906097cef4f938f5bf50c9d",
+      "walkable.geojson": "ef0546ffab505b4a88ecebc8f52e18f03260dd80"
+     },
+     "cartographer": {
+      "edges.geojson": "c0987475ae970112c147e7bb60b9d8cc71c2bd22",
+      "features.geojson": "7f7ed8c3564f700c529cde9751a26606350b182d",
+      "frame.json": "9dd96e21d550054d1906097cef4f938f5bf50c9d",
+      "trim.json": "7a4ff167b2e0a4a8d9eae06689f55fd5846422a2",
+      "walkable.geojson": "ef0546ffab505b4a88ecebc8f52e18f03260dd80"
+     },
+     "decorator": {
+      "drawing.svg": "887379599f55dcd63b7f44b6a3db6be2734d1be9",
+      "edges.geojson": "c0987475ae970112c147e7bb60b9d8cc71c2bd22",
+      "features.geojson": "7f7ed8c3564f700c529cde9751a26606350b182d",
+      "frame.json": "9dd96e21d550054d1906097cef4f938f5bf50c9d",
+      "trim.json": "7a4ff167b2e0a4a8d9eae06689f55fd5846422a2",
+      "walkable.geojson": "ef0546ffab505b4a88ecebc8f52e18f03260dd80"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -106,6 +157,16 @@
    "by": "zone-reviewer",
    "at": "2026-12-27",
    "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

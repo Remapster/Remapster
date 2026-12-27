@@ -1,11 +1,16 @@
-# Review r0, map 157/7
+# Review of map 157/7 after the zone review
 
-One finding, low, for compose: the two walls of the spiral stairs end square past the cut. None for a role.
+F001 to F005 are fixed. One new finding, medium, for compose, so it goes to the editors: ledge-5 closes the spiral stairs where they go on up to 157/8.
 
-Unsure, for the editors:
+For the editors to decide:
 
-- **Free pillars.** About 23 pillars, some 12 to 13 px across (about 12 square yalms), are not drawn. W-08 leaves out holes only under 9 square yalms, but the game map shows none of them, and M-03 lets the game map decide what is shown. I raised no finding.
-- **The way past the stairs' cut.** E-02 asks for it as far as the game map draws it, to about (828, 888). It is drawn about half as far. Drawn in full it would close the foot of the stairs, which people enter from the west under the upper flight, so I accept the short piece.
-- **"Seventh Floor".** The label stays: the title says only "Map #4", and the game map prints the name there.
+- **The head of the spiral stairs.** F002 asked for the ledge at y 832, and it is drawn. In the view of the whole zone the steps run on across that line to 157/8, so it closes a passage (E-01). Without it the stairs seem to run level into the hall, about 12 yalms below. Both readings mislead; the way out is for compose to draw a way past over lower floor and fade it. The choice holds for every map of the zone with such stairs.
 
-The checks: lint lists 10 loose ends. Eight are the open feet of the four ramps, which are right; two are the finding above. The drops I looked at are pillars and posts of the platforms, which get no line. Reach, doors, labels, leaders and decor-check are OK.
+Unsure:
+
+- **Match with the other maps.** 157/6 and 157/8 are not in the sandbox. That the centre block, the tower's outline and the ledge match theirs rests on what the zone review says.
+- **The platform steps.** The height rises evenly and the 3D view shows them only faintly. In r0 I took the ways up for ramps. I accept the lines, also for the match with the other maps.
+- **Free pillars.** Still not drawn, as on the game map, though each is over the 9 square yalms of W-08.
+- **"Seventh Floor".** The label stays: the title says only "Map #4".
+
+The checks: lint lists 8 loose ends, all at the open feet of the four platforms, which are right. The drops still listed are put down to pillars and posts, judged from the list and the pictures. Reach, doors, labels, leaders and decor-check are OK. Reach does not flag ledge-5.

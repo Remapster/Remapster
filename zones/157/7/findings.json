@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "157/7",
- "next_id": 6,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -41,6 +41,46 @@
     "J-10": "rounded corner and warp platform at their true place; clean"
    },
    "summary": "The hall, its bays, the four warp platforms, the centre block and the tower's outline stand where the data and the game map have them, and every way is open. Only one blemish is left: past the cut, the two walls of the spiral stairs end square instead of fading out."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T11:33Z",
+   "reviewed": {
+    "decor.svg": "6057da8a3060df4fad72328818b0b29d9d2f314d",
+    "drawing.svg": "887379599f55dcd63b7f44b6a3db6be2734d1be9",
+    "labels.json": "3cd45790dfc0b5b04fadf022a67bad7171e842bd",
+    "map.svg": "09347d6beeed544c319f21be6eab816be7fe7680"
+   },
+   "coverage": {
+    "F-6": "ring and treads unchanged and right; ledge-5 closes the head of the stairs, where the way goes on up to 157/8: raised",
+    "G-6": "ring and treads meet both circles; clean",
+    "F-7": "the arc over the flat floor is gone and the hall's wall meets the stairs' wall at (777, 847); ledge-5 raised with F-6",
+    "G-7": "foot of the stairs still open at x 832; wall joins the ring at (888, 840)",
+    "H-4": "tower-outline is whole and now centred on (1024, 1024), clear of the label above it",
+    "H-6": "three thin step lines lie between the sides of ledge-1, where the height rises from 95.6 to 97.9; the foot stays open",
+    "I-6": "bay wall unchanged; the lowest step of platform 2 meets the side of ledge-2",
+    "H-7": "corridor open at both ends, unchanged",
+    "I-7": "scalloped wall unchanged; clean",
+    "J-6": "three step lines across the way up to platform 2, from side to side and faint; clean",
+    "J-7": "bay wall unchanged, foot of the platform's steps open",
+    "I-8": "even hall floor, unchanged; free pillars left out as on the game map",
+    "J-8": "east bay unchanged; clean",
+    "F-8": "west bay unchanged; clean",
+    "G-8": "even hall floor, unchanged",
+    "F-9": "bay unchanged; the first step of platform 3 lies between its two sides",
+    "G-9": "even hall floor, unchanged",
+    "H-8": "the centre block has four smooth bowed sides with corners on the data's corner pillars; closed, floor cut to the same line",
+    "H-9": "even hall floor, unchanged",
+    "I-9": "even hall floor, unchanged",
+    "F-10": "three step lines up to platform 3, square to the climb and between its sides; clean",
+    "G-10": "south bay unchanged; the steps' foot is open",
+    "H-10": "middle south bay unchanged; clean",
+    "J-9": "bay unchanged; the first step of platform 4 lies between its two sides",
+    "I-10": "south bay unchanged, the steps' foot is open",
+    "J-10": "three step lines up to platform 4, faint and square to the climb; clean"
+   },
+   "summary": "The centre block, the tower's outline and the steps of the four platforms are put right, and the rest of the map is unchanged and clean. The new ledge at the head of the spiral stairs is what F002 asked for, but the stairs go on up there to 157/8, so it closes a passage. How to draw that is a question for the editors."
   }
  ],
  "findings": [
@@ -61,7 +101,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The stairs' walls end square past the cut",
@@ -73,6 +113,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The two square ends past the cut are gone with the arc: wall-tb4951 now ends at the head of the stairs and wall-t57898 on the hall's wall. That compose cannot fade a way past over lower floor is carried into the new finding on ledge-5."
     }
    ]
   },
@@ -105,6 +152,13 @@
       "wall-t57898",
       "floor-3"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Done as asked: ledge-5 runs from (775, 832) to (813, 832), wall-tb4951 ends at (813, 832), the arc over the flat floor is gone, the foot is open, and the hall's wall meets the stairs' wall at (777, 847). The cartographer is right that the stairs go on up across this line; that is a new finding for the editors, not a fault of this fix."
     }
    ],
    "role": "cartographer",
@@ -123,7 +177,7 @@
    "category": "wrong",
    "title": "The head of the northwest stairs has no ledge, and a wall crosses the flat floor beside it",
    "text": "The spiral stairs end in the west at y 832, at a height of about 107.5 yalms. The hall floor south of that line lies at about 95.7, and in 3D a sheer wall stands along it. The map draws no line there, so the head of the stairs seems to run level into the hall (W-05). Instead wall-t57898 goes on from (775,832) to (795,876), across floor of one height on both sides, where the traced walls and the 3D view show nothing past the tower's own wall at about (778,850). 157/8 draws the same kind of stairs in its northeast rightly: a ledge at the head, and open floor from there to the foot. Right: a ledge from (775,832) to (813,832), wall-tb4951 ending at (813,832), and no arc over the flat floor to (795,876). The foot of the stairs, at x 832 between y 851 and 889, stays open. The outer wall of the hall still has to meet the stairs' wall at about (777,847).",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F003",
@@ -152,6 +206,13 @@
       "wall-tb7395",
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Four bowed sides meet in corners at (974, 974), (1074, 974), (1074, 1074) and (974, 1074), on the corner pillars of the data, and the floor is cut to the same line. I could not compare it with 157/8 itself, which is not in the sandbox."
     }
    ],
    "role": "cartographer",
@@ -169,7 +230,7 @@
    "category": "design",
    "title": "The central pillar has another shape than on 157/6 and 157/8",
    "text": "The pillar is the same on all floors: four gently bowed sides that meet in corners at about (974,974). 157/6 and 157/8 draw it so. Here it has twelve straight sides (Z-01: one drawing for one landmark). Right: the outline of 157/8, wall-t01488.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F004",
@@ -197,6 +258,13 @@
      "changed": [
       "tower-outline"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The outline runs from 492 to 1556 both ways, so its middle is at (1024, 1024); shape whole, clear of the label."
     }
    ],
    "role": "decorator",
@@ -214,7 +282,7 @@
    "category": "correctness",
    "title": "The tower's outline lies off centre",
    "text": "Its centre is at about (1018,1019), while the tower's centre, by the pillar and the round chambers, is (1024,1024), where 157/4, 157/5 and 157/8 have the outline. It seems traced from the game map without the shift that lines the game map up with the data. The line jumps when a player changes maps (Z-01). Right: move it 6 px east and 5 px south.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F005",
@@ -253,6 +321,13 @@
       "platform-4-step-2",
       "platform-4-step-3"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Each of the four ways up has three faint lines between its two sides, on the stretch where the height rises from 95.6 to 97.9 yalms; the foot is open."
     }
    ],
    "role": "decorator",
@@ -267,7 +342,37 @@
    "category": "missing",
    "title": "The steps up to the four small platforms are missing",
    "text": "In 3D the short way up to the platform has steps, as on 157/4, 157/6 and 157/9, which draw three or so thin lines between its two sides. Here the four are plain floor (F-08, Z-01). Right: the same lines, class rm-s-stair, between the sides of ledge-1 to ledge-4. Also in: H-6, J-6, J-9.",
-   "status": "open"
+   "status": "fixed"
+  },
+  {
+   "id": "F006",
+   "role": "compose",
+   "cell": "F-7/c1",
+   "box": [
+    773,
+    826,
+    815,
+    850
+   ],
+   "ids": [
+    "ledge-5"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "ledge-5 closes the stairs where they go on up to 157/8",
+   "text": "ledge-5 stands across the full width of the spiral stairs at y 832, from (775, 832) to (813, 832). The brief has the passage to 157/8 at that line, at (798, 832), 9.2 yalms wide. In the 3D view of the whole zone the steps run on across it without a break and climb over the south-west quarter; only in the view of this map alone, cut there, is it an edge. A player reads the solid line as the end of the stairs (E-01, W-04). F002 asked for the line, because without it the head seems to run level into the hall, about 12 yalms below; that is a fair point too. The cartographer cannot meet both: a floor on context lies unseen under the hall floor, and compose adds no walls there and does not fade those drawn by hand (F001). Right: compose draws the way past a passage over a lower floor of the same map, with its walls going on and fading out (E-02, E-03); then ledge-5 can go. Until then the editors choose between the ledge and an open head, for all the maps of the zone with such stairs, as F002 says 157/8 has the same ledge (Z-01).",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
