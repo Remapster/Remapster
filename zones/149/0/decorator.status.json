@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "4b603bf0a0d0a7e49676f4c388c312aabd197133",
+    "edges.geojson": "eb2358a61ed4d2d776bca7808f413cf918be7b66",
+    "features.geojson": "503c017c013eddad3201511a11044910a1869956",
+    "frame.json": "66b3d0ec48c8704f91d55dca24447df13bc01da0",
+    "trim.json": "e195da9274400e48d9f3732143b2e7b9cfb5b355",
+    "walkable.geojson": "9f8480e533ac7868ec631e152eeaa74bcac25263"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -94,6 +112,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "arrow-anchor",
+   "text": "The arrow over the palisade has its anchor west of the line on purpose, so that its head ends on the crossing and not on the rock behind it. See the reply to F002.",
+   "applies_to": {
+    "box": [
+     705,
+     1104,
+     817,
+     1144
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -111,6 +147,23 @@
    },
    "outputs": {
     "decor.svg": "8f0ca9cf920fe0bd92076a68a6250df729385fa5",
+    "labels.json": "5bd1cd8ce1636b98340c2b9041618ca53db796ff"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "4b603bf0a0d0a7e49676f4c388c312aabd197133",
+    "edges.geojson": "eb2358a61ed4d2d776bca7808f413cf918be7b66",
+    "features.geojson": "503c017c013eddad3201511a11044910a1869956",
+    "frame.json": "66b3d0ec48c8704f91d55dca24447df13bc01da0",
+    "trim.json": "e195da9274400e48d9f3732143b2e7b9cfb5b355",
+    "walkable.geojson": "9f8480e533ac7868ec631e152eeaa74bcac25263"
+   },
+   "outputs": {
+    "decor.svg": "e19f3557e5a8d4a10c00544bb4331d4fd2f12f70",
     "labels.json": "5bd1cd8ce1636b98340c2b9041618ca53db796ff"
    }
   }

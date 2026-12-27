@@ -18,3 +18,9 @@ There were no remarks and no findings.
 - The Pechune and The Rofeule are set as names of water, because they are printed at the two upper ends of the river. The game map does not say that they are rivers.
 - The two wells in pond colour look different from the three gold ones, though they are the same kind of thing.
 - People can probably drop from the abbey hill to the terrace. I drew no red arrow: the edge goes all round the hill, no single spot is marked, and the arrow is as long as the hill is wide.
+
+# r1
+
+- F002: a red one-way arrow leads east along the plank and over the palisade. It is set west of the palisade's line, so that its head ends on the floor of the crossing. The stencil is large for this place: the back of its head touches the palisade and the walls beside it.
+- The cartographer's new huts and palisade touch nothing else of mine, so the rest is as it was.
+- The stone well in the south camp, at (907,1179), is not drawn: it is small, and the game map does not show it.
