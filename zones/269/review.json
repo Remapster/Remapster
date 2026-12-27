@@ -1,0 +1,128 @@
+{
+ "format": "remapster-findings/2",
+ "map": "269",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T09:45Z",
+   "reviewed": {
+    "269/1": "2f90456bfa424b7ca6996253143a63d68b80a150",
+    "269/2": "760d652d0884f32ca9024316ff89376bf2deb442"
+   },
+   "summary": "The two maps agree in walls, floor, natural ground and level of detail, no floor is on both, and none was seen missing. No walkable passage joins them. What does not fit is the lava: the same openings are dark pits on 269/1 and pale patches on 269/2.",
+   "taken": 1
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "269/2",
+   "role": "cartographer",
+   "cell": "J-6/a3",
+   "box": [
+    1228,
+    742,
+    1338,
+    980
+   ],
+   "ids": [
+    "floor-1",
+    "wall-tfdfd6",
+    "wall-t931ca",
+    "wall-t6195e"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The three lava openings are not drawn as pits, as they are on 269/1",
+   "text": "The game map fills the lava with the same red on both maps, and the texture has the same openings in the floor. 269/1 draws its nine as pits (closed wall line with data-pit=\"1\", dark brown fill). Here the three are pale patches over floor-1 that read as floor of another height, so a player coming from the other map does not know them again (Z-01). Nobody can walk on them: the walkable floor has a gap at each, and in 3D the south one is a red opening sunk in the floor. That is a pit (W-12). Right: one closed rm-s-wall with data-pit=\"1\" round each, and its floor taken out of floor-1. The north one (J-6) and the east one (J-6, J-7) keep their whole shape with the lobe behind the cave wall, as the game map draws it; wall-tfdfd6 and wall-t931ca already are the outline of the lobes and become part of the closed lines. The cave wall wall-t6195e still meets them on both sides. The south one is the small opening at (1247, 965) in J-8. Goes with the decorator's finding on lava.north, lava.east and lava.south.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "map": "269/2",
+   "role": "decorator",
+   "cell": "J-6/a3",
+   "box": [
+    1228,
+    742,
+    1338,
+    980
+   ],
+   "ids": [
+    "lava.north",
+    "lava.north.edge",
+    "lava.east",
+    "lava.east.edge",
+    "lava.south",
+    "lava.south.edge"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Lava is drawn by hand in the canopy colour, unlike the pits on 269/1",
+   "text": "These six shapes fill the lava with rm-f-canopy and edge it with rm-s-water_edge. 269/1 shows the same lava as dark pits with a wall line, which compose fills (W-12), so one kind of thing has two drawings in the zone (Z-01). Once the cartographer has drawn the three as pits, take out these six shapes and nothing else, so that no pale fill or thin edge lies over the pits. Also in: J-7, J-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "map": "269/1",
+   "role": "cartographer",
+   "cell": "H-7/c2",
+   "box": [
+    1022,
+    848,
+    1050,
+    882
+   ],
+   "ids": [
+    "wall-8",
+    "wall-t7b60f",
+    "wall-tce666",
+    "wall-t71b7e"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The four large lava pits lack the lobe behind the cave wall",
+   "text": "The game map draws each large lava as one shape that goes on through the cave wall, and the texture has its dark red lobe there. 269/2 shows these lobes, here the pits stop at the wall. Right: each outline takes in its lobe, from the texture, still one closed line with data-pit=\"1\": wall-8 to the west, to about x 996; wall-t7b60f to the north, to about y 840; wall-tce666 to the east, to about x 1428; wall-t71b7e to the south, to about y 1080. The five small round pits are right as they are. Also in: F-7, G-7, K-8, J-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "269/1",
+  "269/2"
+ ]
+}
