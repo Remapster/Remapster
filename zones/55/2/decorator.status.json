@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "3decd710dbab9018444b41020102741a24a91870",
+    "edges.geojson": "94cd266e15dd669a82a6124ecdbd5a2993734a18",
+    "features.geojson": "74593fc033f2895fea31a78d87b1d136e46227db",
+    "frame.json": "5fa48c45881387d73089b71d34f805edd42de0a2",
+    "trim.json": "c7613aa8b3c356e30f810bb9fb775c0f0ab73719",
+    "walkable.geojson": "5f1dd3694be420a0c199a65f610eac5dc47c7d58"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "wreck-deck-edge",
+   "text": "Low: the south-east deck of the wreck is about 3 yalm above the low deck. Its short north-west side, about (1118,1168) to (1113,1177), is a cabin wall and has no line; the steps are only south-west of the mast, about (1111,1179) to (1120,1190). A short ledge there would show that people cannot walk up on that half.",
+   "applies_to": {
+    "box": [
+     1108,
+     1164,
+     1124,
+     1192
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "plateau-arrows",
+   "text": "The red arrows on the two plateaus follow the cartographer's note that people can only drop from there. There is one per plateau, over the side with the most floor below. The stencil is 112 px long on a ring only 40 to 60 px wide, so it looks large; a smaller one is not allowed.",
+   "applies_to": {
+    "box": [
+     1036,
+     840,
+     1270,
+     1085
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sea-past-the-coast",
+   "text": "Where the coast of the game map ends in the north-east, west and south-east, the sea ends in a soft edge with no line. Behind it lies land of the other maps, which this game map leaves blank.",
+   "applies_to": {
+    "box": [
+     380,
+     0,
+     1300,
+     2048
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-gap-coast",
+   "text": "The faint coast from (1018,1196) to (972,1149) is the start of the coast the game map draws there, carried on to the true shore of the land beyond, so that the way north does not end in the sea.",
+   "applies_to": {
+    "box": [
+     968,
+     1145,
+     1020,
+     1198
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-names",
+   "text": "There are no labels on purpose: the game map prints only the title, the brief lists no exits, and nothing says which map a passage leads to.",
+   "applies_to": {
+    "box": [
+     640,
+     512,
+     1344,
+     1536
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "3decd710dbab9018444b41020102741a24a91870",
+    "edges.geojson": "94cd266e15dd669a82a6124ecdbd5a2993734a18",
+    "features.geojson": "74593fc033f2895fea31a78d87b1d136e46227db",
+    "frame.json": "5fa48c45881387d73089b71d34f805edd42de0a2",
+    "trim.json": "c7613aa8b3c356e30f810bb9fb775c0f0ab73719",
+    "walkable.geojson": "5f1dd3694be420a0c199a65f610eac5dc47c7d58"
+   },
+   "outputs": {
+    "decor.svg": "c338b37aca0dbd959dde02423301d83ed10889e3",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
