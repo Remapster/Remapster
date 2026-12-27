@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "44/2",
- "next_id": 7,
+ "next_id": 10,
  "rounds": [
   {
    "loop": 1,
@@ -393,6 +393,127 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F007",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "I-6",
+   "box": [
+    640,
+    720,
+    1370,
+    1402
+   ],
+   "ids": [
+    "wall-54",
+    "wall-55",
+    "wall-56",
+    "wall-57",
+    "wall-58",
+    "wall-59",
+    "wall-60",
+    "wall-69",
+    "wall-70"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "title": "The coast runs behind the cliffs, not along the shore as on 44/1",
+   "text": "44/1 and 44/2 are the same island: the game map is the same file, and mg view --of zone shows the same land at the same px. Yet the coast here lies about 10 to 20 px farther inland than on 44/1 and the game map, so the bay is too wide, the headland at 775-840, 1000-1050 is mostly gone and the two southern straits are boxes. The cause: the island trim has the grassy tops of the cliffs cut away, and the line follows the back of what is left. Right is the edge of the land as seen from above, as on the game map. Check with ./mg view 44 2 --at 1180,830 --yaw 0 --pitch -90 --height 90 --of zone. On 44/1 the coast has these points, and px are the same on both maps: north-west shore: M960,745 L980,751 L985,760 L981,779 L989,788 L984,799 L984,812 L980,817 L956,824 L952,831 L953,843 L948,849 L929,856 L917,853 L908,861 L893,856 L888,863 L889,875 L884,881 L861,888 L855,896 L862,904 L874,903 L881,908 L888,927 L888,940 L884,945 L865,952 L852,949 L844,957 L829,952 L824,959 L817,980 L811,985 L789,981 L782,988 L769,984 L760,988 L761,1002 L756,1009 L733,1016 L725,1035 L733,1044 L725,1067 L733,1076 L728,1087 L729,1098 L724,1105 L701,1112 L693,1131 L701,1140 L696,1151 L696,1164 L683,1173 L662,1177 L655,1172 L648,1154. south-west shore: M647,1207 L652,1199 L661,1195 L679,1191 L689,1196 L696,1215 L693,1228 L701,1236 L696,1252 L724,1263 L729,1270 L728,1283 L735,1288 L747,1291 L756,1283 L767,1288 L780,1288 L785,1292 L792,1315 L799,1320 L811,1323 L820,1315 L835,1320 L844,1316 L848,1309 L840,1304 L822,1305 L815,1300 L808,1281 L808,1273 L811,1269 L803,1260 L809,1248 L819,1247 L818,1234 L820,1222. island, north-west: M820,1082 L818,1070 L819,1056 L809,1056 L801,1048 L790,1049 L783,1044 L775,1015 L780,1007 L799,1000 L811,1003 L820,995 L835,1000 L840,993 L840,980 L853,971 L875,971 L884,963 L899,968 L904,957 L900,947 L917,939 L927,937 L929,946 L942,946 L954,948. island, north-east: M1094,948 L1106,946 L1119,946 L1121,937 L1130,936 L1137,943 L1144,964 L1163,971 L1172,963 L1183,968 L1198,964 L1205,971 L1228,968 L1237,981 L1241,999 L1236,1009 L1213,1016 L1207,1024 L1197,1024 L1200,1037 L1196,1050. east side, both shores: M1196,1190 L1201,1203 L1197,1209 L1197,1216 L1207,1216 L1215,1224 L1228,1224 L1233,1228 L1240,1252 L1247,1256 L1259,1255 L1265,1260 L1273,1287 L1268,1297 L1249,1303 L1238,1312 L1236,1319 L1248,1321 L1259,1323 L1268,1315 L1283,1320 L1288,1313 L1287,1301 L1292,1295 L1315,1288 L1320,1281 L1323,1269 L1315,1260 L1320,1245 L1313,1240 L1301,1241 L1295,1236 L1288,1217 L1291,1205 L1283,1196 L1288,1185 L1288,1172 L1301,1163 L1315,1160 L1320,1153 L1323,1141 L1315,1132 L1320,1121 L1319,1109 L1326,1101 L1319,1096 L1319,1091 L1331,1085 L1337,1098 L1347,1096 L1352,1090 L1347,1076 L1355,1067 L1352,1055 L1347,1048 L1333,1045 L1324,1053 L1302,1049 L1295,1044 L1288,1025 L1291,1013 L1283,1004 L1288,994 L1288,988 L1260,977 L1255,970 L1256,957 L1249,952 L1237,949 L1228,957 L1206,953 L1199,948 L1192,929 L1195,917 L1187,908 L1192,893 L1185,888 L1172,888 L1167,884 L1160,865 L1163,853 L1155,844 L1160,828 L1141,821 L1132,829 L1108,824 L1103,820 L1096,796 L1068,785 L1063,778 L1058,765 L1068,751 L1087,745. south-west strait: M986,1324 L961,1326 L960,1335 L948,1341 L939,1333 L916,1336 L911,1332 L909,1325 L903,1309 L896,1310 L885,1323 L893,1332 L885,1355 L893,1364 L888,1379 L903,1384 L916,1379 L931,1384 L936,1377 L936,1364 L940,1359 L958,1353 L961,1362 L986,1364. south-east strait: M1094,1324 L1119,1325 L1120,1335 L1132,1341 L1141,1333 L1154,1336 L1160,1341 L1167,1364 L1174,1369 L1183,1366 L1184,1350 L1190,1346 L1187,1356 L1195,1365 L1187,1384 L1172,1379 L1163,1387 L1144,1379 L1137,1356 L1130,1351 L1120,1353 L1119,1362 L1094,1364. The islets wall-69 and wall-70 touch the land there and are part of these lines on 44/1; keep the other islets as they are. Also in: F-6 to K-11.",
+   "status": "open"
+  },
+  {
+   "id": "F008",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "I-6",
+   "box": [
+    584,
+    646,
+    1370,
+    1402
+   ],
+   "ids": [
+    "water.sea",
+    "water.south-strait",
+    "coast.west-channel",
+    "coast.north-mouth"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "title": "The water lies over land, up to the wrong coast",
+   "text": "water.sea and water.south-strait are filled up to the coast of this drawing, which runs 10 to 20 px too far inland (see the cartographer's finding on the coast). On 44/1 and the game map that strip is land. Once the coast is moved, bring both water shapes to the new line, and let coast.north-mouth and coast.west-channel start at its new ends, about 960,745 and 1087,745 in the north and 648,1154 and 647,1207 in the west. How far the water fades out past the two mouths is good as it is.",
+   "status": "open"
+  },
+  {
+   "id": "F009",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "F-8",
+   "box": [
+    780,
+    940,
+    1250,
+    1370
+   ],
+   "ids": [
+    "palm.1",
+    "palm.3",
+    "palm.8",
+    "palm.10",
+    "palm.11",
+    "mountain.north"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "title": "Palms and the main mountain stand otherwise than on 44/1",
+   "text": "Both maps have the same game map, but the decorations differ. The game map has palms on the north-west headland (about 790-830, 985-1030), on the west spit (about 815, 1225-1290) and beside the southern straits (about 880, 1320 and 1185, 1330); 44/1 has palms near these places and this map has none. palm.8 and palm.11 stand across the shore line. The highest peak of mountain.north is at x 991; on the game map and on 44/1 it is at about 1012. Place them by the game map once the coast has moved, so that both maps show the same groups.",
+   "status": "open"
   }
  ]
 }
