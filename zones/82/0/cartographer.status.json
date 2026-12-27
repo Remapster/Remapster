@@ -36,72 +36,84 @@
    "by": "coordinator",
    "at": "2026-12-24",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-26",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "14cfbf11a8b832bdeb972bf01d2e7ab10ce31bb5",
+    "features.geojson": "cd407ddb6c4a157967a7b3dd432a3712bde30e97",
+    "frame.json": "429d1b833ead4cd5756bdc43b378b7ab97024de2",
+    "trim.json": "9dcf41fb40bb15721c2e23719022c6307e283b78",
+    "walkable.geojson": "b2f1231707954c635a1fe2becc15f9b206b02770"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "palisade-k7",
-   "text": "A palisade closes the way east (wall-58). The game data has no walkable floor past it, so that land stays drawn with lines at half opacity, though the game map shows it open.",
    "applies_to": {
     "box": [
-     1334,
+     1352,
      785,
      1548,
      972
     ]
    },
-   "meant": true,
+   "id": "palisade-k7",
+   "text": "The palisade wall-58 closes the way east, and the map ends there (E-11): the land behind it is gone from the drawing on purpose, floor, walls and rock (wall-35, wall-tfe06f), though the game map shows it. Decorator: whatever stands or is named in this box east of wall-58 goes too. Spore Hollow is unsure: see the surveyor's spore-hollow-name.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-24"
+   "at": "2026-12-26"
   },
   {
-   "id": "palisade-j9",
-   "text": "A palisade closes the way to the pond land (wall-59). No path reaches the floor behind it: lines at half opacity.",
    "applies_to": {
     "box": [
-     1216,
-     1102,
+     1217,
+     1104,
      1360,
      1232
     ]
    },
-   "meant": true,
+   "id": "palisade-j9",
+   "text": "The palisade wall-59 closes the way to the pond land, and the map ends there (E-11): floor and walls behind it (wall-33) are gone on purpose, and so is the hole for the pond at (1297, 1168). Decorator: the pond and all else in this box go too.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-24"
+   "at": "2026-12-26"
   },
   {
-   "id": "palisade-e11",
-   "text": "The west exit of the original is gone: a palisade (wall-60) shuts it. The floor behind (floor-2) stays because the game map draws it, as plain floor with its sides (wall-67, wall-68) at half opacity. It ends open at x 536. It needs no exit label or arrow.",
    "applies_to": {
     "box": [
-     530,
-     1340,
-     580,
+     434,
+     1326,
+     575,
      1394
     ]
    },
-   "meant": true,
+   "id": "palisade-e11",
+   "text": "The palisade wall-60 closes the west way, whose exit is gone, and the map ends there (E-11): floor-2, wall-67 and wall-68 behind it are gone on purpose. No exit label or arrow, and nothing else west of x 576.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-24"
+   "at": "2026-12-26"
   },
   {
-   "id": "gate-k6",
-   "text": "Stone gate, door _2a1: two blocks with the door's opening between them. The inside of a block is not reached on purpose.",
    "applies_to": {
     "box": [
      1390,
@@ -110,7 +122,9 @@
      715
     ]
    },
+   "id": "gate-k6",
    "meant": true,
+   "text": "Stone gate, door _2a1: two blocks with the door's opening between them. The inside of a block is not reached on purpose.",
    "for": [
     "decorator",
     "reviewer"
@@ -120,8 +134,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "gate-g6",
-   "text": "Stone gate, door _2a0: two blocks with the door's opening between them. The inside of a block is not reached on purpose.",
    "applies_to": {
     "box": [
      830,
@@ -130,7 +142,9 @@
      718
     ]
    },
+   "id": "gate-g6",
    "meant": true,
+   "text": "Stone gate, door _2a0: two blocks with the door's opening between them. The inside of a block is not reached on purpose.",
    "for": [
     "decorator",
     "reviewer"
@@ -140,8 +154,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "gate-l5",
-   "text": "Stone gate, door _2a2: two blocks with the door's opening between them. The inside of a block is not reached on purpose.",
    "applies_to": {
     "box": [
      1490,
@@ -150,7 +162,9 @@
      592
     ]
    },
+   "id": "gate-l5",
    "meant": true,
+   "text": "Stone gate, door _2a2: two blocks with the door's opening between them. The inside of a block is not reached on purpose.",
    "for": [
     "decorator",
     "reviewer"
@@ -160,8 +174,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "gate-h7",
-   "text": "Wooden gate between two hills, door _2a3: two blocks with the door's opening between them. The inside of a block is not reached on purpose.",
    "applies_to": {
     "box": [
      1064,
@@ -170,7 +182,9 @@
      912
     ]
    },
+   "id": "gate-h7",
    "meant": true,
+   "text": "Wooden gate between two hills, door _2a3: two blocks with the door's opening between them. The inside of a block is not reached on purpose.",
    "for": [
     "decorator",
     "reviewer"
@@ -180,8 +194,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "gate-l9",
-   "text": "Wooden gate, door _2a4: two blocks with the door's opening between them. The inside of a block is not reached on purpose.",
    "applies_to": {
     "box": [
      1418,
@@ -190,7 +202,9 @@
      1179
     ]
    },
+   "id": "gate-l9",
    "meant": true,
+   "text": "Wooden gate, door _2a4: two blocks with the door's opening between them. The inside of a block is not reached on purpose.",
    "for": [
     "decorator",
     "reviewer"
@@ -200,8 +214,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "gate-g11",
-   "text": "Wooden gate, door _2a5: two blocks with the door's opening between them. The inside of a block is not reached on purpose.",
    "applies_to": {
     "box": [
      882,
@@ -210,7 +222,9 @@
      1436
     ]
    },
+   "id": "gate-g11",
    "meant": true,
+   "text": "Wooden gate, door _2a5: two blocks with the door's opening between them. The inside of a block is not reached on purpose.",
    "for": [
     "decorator",
     "reviewer"
@@ -220,8 +234,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "gate-j12",
-   "text": "Wooden gate, door _2a6: two blocks with the door's opening between them. The inside of a block is not reached on purpose.",
    "applies_to": {
     "box": [
      1224,
@@ -230,7 +242,9 @@
      1487
     ]
    },
+   "id": "gate-j12",
    "meant": true,
+   "text": "Wooden gate, door _2a6: two blocks with the door's opening between them. The inside of a block is not reached on purpose.",
    "for": [
     "decorator",
     "reviewer"
@@ -240,8 +254,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "tower-i8",
-   "text": "The guard house of the original is gone. A round wooden orc tower on a stone base stands there (wall-2), closed: a landmark could make it clear.",
    "applies_to": {
     "box": [
      1094,
@@ -250,7 +262,9 @@
      1051
     ]
    },
+   "id": "tower-i8",
    "meant": true,
+   "text": "The guard house of the original is gone. A round wooden orc tower on a stone base stands there (wall-2), closed: a landmark could make it clear.",
    "for": [
     "decorator",
     "reviewer"
@@ -260,8 +274,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "palisades-free",
-   "text": "Palisades that bar part of a way: wall-61 (J-8), wall-62 (I-6), wall-63 and wall-64 (I-9), wall-65 (I-7), wall-66 (G-6). Loose ends of wall-61, wall-62, wall-63 and wall-66 are where people walk round.",
    "applies_to": {
     "box": [
      900,
@@ -270,6 +282,8 @@
      1230
     ]
    },
+   "id": "palisades-free",
+   "text": "Palisades that bar part of a way: wall-61 (J-8), wall-62 (I-6), wall-63 and wall-64 (I-9), wall-65 (I-7), wall-66 (G-6). Loose ends of wall-61, wall-62, wall-63 and wall-66 are where people walk round.",
    "for": [
     "decorator",
     "reviewer"
@@ -279,8 +293,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "caves-ended",
-   "text": "The caves at E-6 and J-8 led to another zone in the original. Here people can still walk in, but they end: one closed dashed outline each, no exit.",
    "applies_to": {
     "box": [
      617,
@@ -289,6 +301,8 @@
      768
     ]
    },
+   "id": "caves-ended",
+   "text": "The caves at E-6 and J-8 led to another zone in the original. Here people can still walk in, but they end: one closed dashed outline each, no exit.",
    "for": [
     "decorator",
     "reviewer"
@@ -298,8 +312,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "cave-j8",
-   "text": "As caves-ended: a cave that ends, no exit.",
    "applies_to": {
     "box": [
      1316,
@@ -308,6 +320,8 @@
      1030
     ]
    },
+   "id": "cave-j8",
+   "text": "As caves-ended: a cave that ends, no exit.",
    "for": [
     "decorator",
     "reviewer"
@@ -317,8 +331,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "platforms",
-   "text": "About 20 orc watch platforms of 10 by 9 px with a ramp (upper-level pieces in the brief), short fences and barricades under 15 px (also those in G-9 and J-10) are left out: too small, and the game map shows none. Platforms could be small landmarks. The largest group is in F-7 to I-10.",
    "applies_to": {
     "box": [
      640,
@@ -327,6 +339,8 @@
      1430
     ]
    },
+   "id": "platforms",
+   "text": "About 20 orc watch platforms of 10 by 9 px with a ramp (upper-level pieces in the brief), short fences and barricades under 15 px (also those in G-9 and J-10) are left out: too small, and the game map shows none. Platforms could be small landmarks. The largest group is in F-7 to I-10.",
    "for": [
     "decorator",
     "reviewer"
@@ -336,8 +350,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "places-as-they-were",
-   "text": "Places of the table that stay as they were: 6 and 8 only lost their crystal lines, so ledge-6, wall-22 and wall-23 are gone; 10 and 15 lost trees only. At place 4 the crystal line is gone and the rock spike now follows the traced line.",
    "applies_to": {
     "box": [
      1260,
@@ -346,12 +358,33 @@
      1324
     ]
    },
+   "id": "places-as-they-were",
+   "text": "Places of the table that stay as they were: 10 and 15 lost trees only. 6 and 8 lost only crystal lines, and lie in the land behind the palisades that is now left out. At place 4 the crystal line is gone and the rock spike follows the traced line.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-24"
+   "at": "2026-12-26"
+  },
+  {
+   "id": "lake-north-shore-stays",
+   "applies_to": {
+    "box": [
+     911,
+     545,
+     1150,
+     646
+    ]
+   },
+   "text": "The north shore of Lake Mechieume (wall-1) stays, with paler lines: nobody reaches it in the original either, and rocks close it, no gate, wall or palisade, so E-11 does not apply.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-26"
   }
  ],
  "pending": [
@@ -383,6 +416,21 @@
    },
    "outputs": {
     "drawing.svg": "ca37f3b7d096390c3311c81e5b11410948a646de"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-26",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "14cfbf11a8b832bdeb972bf01d2e7ab10ce31bb5",
+    "features.geojson": "cd407ddb6c4a157967a7b3dd432a3712bde30e97",
+    "frame.json": "429d1b833ead4cd5756bdc43b378b7ab97024de2",
+    "trim.json": "9dcf41fb40bb15721c2e23719022c6307e283b78",
+    "walkable.geojson": "b2f1231707954c635a1fe2becc15f9b206b02770"
+   },
+   "outputs": {
+    "drawing.svg": "59370061393fa8c2c5f8fd37016e3d25c1b0790a"
    }
   }
  ]

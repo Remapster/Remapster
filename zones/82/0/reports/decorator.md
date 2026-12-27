@@ -1,19 +1,13 @@
 # Decorator, map 82/0, round r0
 
-No remarks and no findings were open. The map is an alternate of 104/0, so only the listed places and the exits changed.
+For the regeneration ticket (#350): what lies behind the three palisades is left out (E-11, N-15). No remarks and no findings were open.
 
-- Removed: guard house, watchtower and the label Outpost (I-8), four crystals (L-7, J-9, J-10), the mushrooms of Spore Hollow (K-6), and 12 posts on the way to La Vaule [S] (G-12, not in the brief's table).
-- Added: an inner ring in the round orc tower at I-8.
-- Moved: one tree at I-7, 9 px south, so that the palisade there can be seen.
-- Exits: all six arrows start at the end of the drawn way, and the labels no longer overlap or cross grid lines.
+- K-7, behind wall-58: the end of the road, one tree, two hills and the name Spore Hollow are gone. The road now ends at the palisade.
+- J-9, behind wall-59: the pond and its edge are gone.
+- D-11, behind wall-60: there was nothing of the decor to take out.
+- There were no stairs behind the palisades, and no building names on this map.
+- All else stays as it was: the exits, the other names, the trees and the hills.
 
 Unsure of:
-- Whether the orc tower should have a name. No file here gives one; a campaign marker stands beside it.
-- The orc watch platforms are left out. Small landmarks would be possible, if the editors want them.
-- The posts at G-12: gone in the views, but not listed in the brief.
-
-## Round r1
-
-- F002, fixed: rock-3 is taken away; the way to East Ronfaure [S] shows open.
-- F005, fixed: the arrow to Vunkerl Inlet [S] in the south is shorter, and its label stands right below its head, clear of Vadout Brook.
-- The changes of the floorplan (ledge-4 gone, new palisade wall-66, the shut way at D-11) ask for nothing else in the decor.
+- Spore Hollow. This game map still prints the name, between the open valley of L-6 and the closed land. It is taken out because the mushrooms of the original stood on the closed land. If the editors read it as the name of the valley of L-6, it can come back there.
+- The hills round the closed land at J-9 stay, as they stand on the rock beside the open valleys.

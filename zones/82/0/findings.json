@@ -124,6 +124,45 @@
     "I-13": "the exit's name stands below and right of the arrow, well clear of Vadout Brook"
    },
    "summary": "All five findings of the last review are fixed: the East Ronfaure exit can be reached, the palisade at G-6 is drawn, and the shut way at D-11 and the southern exit to Vunkerl Inlet read clearly. Only one faint blemish for compose is left at D-11."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T00:43Z",
+   "reviewed": {
+    "decor.svg": "459c307d097011bbd0e429e3d61fd58ba1679af4",
+    "drawing.svg": "59370061393fa8c2c5f8fd37016e3d25c1b0790a",
+    "labels.json": "2917bd3279a13f9bdfb167f4dbebd15f236bc279",
+    "map.svg": "847366eab118b63f4cd4ccdd721cfa5d63b70af3"
+   },
+   "coverage": {
+    "S1": "The cave of the gone exit (floor-6, wall-24) is drawn as far as people walk, closed by its dashed outline; no floor, name or arrow past it.",
+    "S2": "Way to East Ronfaure [S] open from forest to exit, ledge-4 and rock-3 gone; stone gate wall-46/wall-47 with its door open. Place 44 is too small to draw.",
+    "S3": "Palisade wall-62 joins the rock in the south, free end towards the lake where people walk round.",
+    "S4": "Place 36 is a small object at the wall, nothing to draw; the wall is whole.",
+    "S5": "wall-58 follows the boards of the height map from rock to rock and joins both walls. Floor, walls, mushrooms, tree and road behind it are gone. The name Spore Hollow went with the closed land, which is where the mushrooms were: right by E-11.",
+    "S6": "Stone gate wall-44/wall-45, both blocks joined to the rock, door open.",
+    "S7": "New way to Vunkerl Inlet [S] open and dashed under the rock, arrow in line with it. The land south of wall-36 is gone with its crystals and hills, nothing left over.",
+    "S8": "Only bare paper where the closed land was; wall-36 is whole along the open valley.",
+    "S9": "Gate wall-48/wall-49 with its door open, the way to Batallia Downs [S] runs on and fades out.",
+    "S10": "Places 15, 28 and 37 are watch platforms of about 10 px and trees; too small to draw, people walk round them. The road is whole.",
+    "S11": "Palisade wall-66 stands free in the valley, open at both ends as the walkable floor is. Places 34 and 39 are too small to draw.",
+    "S12": "Wooden gate wall-50/wall-51 with its opening clear; the doors check names wall-51 only because the gate stands aslant. Places 31, 40 and 41 are too small to draw.",
+    "S13": "Orc tower in place of the guard house, without a name. wall-61 stands across the road with a free north end, as the walkable floor has it; wall-65 closes rock to river; wall-59 joins wall-34 and wall-32.",
+    "S14": "The cave of the gone exit (floor-9, wall-29) ends in its closed dashed outline, no arrow or name. The road ends at wall-58.",
+    "S15": "Places 18 and 21 are watch platforms and short fences, too small to draw; the road passes between them.",
+    "S16": "Palisades wall-63 and wall-64 reach the river, wall-64 also the rock; the free end of wall-63 is where people walk round. Places 35 and 45 are too small to draw.",
+    "S17": "Pond land and crystals behind wall-59 are gone; wall-32 is one whole edge. The hills stand on the rock between the valleys. Places 29 and 43 are too small to draw.",
+    "S18": "wall-59 follows the edge of the walkable floor with its bend and joins at both ends; no floor, pond or line is left behind it.",
+    "S19": "Gate wall-52/wall-53 with its door open; new way to Vunkerl Inlet [S] open and dashed, arrow in line with it.",
+    "S20": "wall-60 closes the way from rock to rock at the palisade of the height map; floor-2, wall-67 and wall-68 behind it are gone, no arrow or name. Place 32 is too small to draw.",
+    "S21": "Places 30 and 33 are watch platforms, too small to draw; the road is whole.",
+    "S22": "Way to La Vaule [S] open and fading, arrow in its middle. The posts of the original are gone, as the decorator's handoff says.",
+    "S23": "Gate wall-54/wall-55 with its door open, both blocks joined to the rock.",
+    "S24": "Gate wall-56/wall-57 with its door open; new way to Vunkerl Inlet [S] open and dashed. Places 38, 42 and 46 are too small to draw.",
+    "whole": "Beside its original the map differs only where the spots say. The land behind the three palisades is gone, every exit arrow is in line with its way and has its own name nearest the tip, and no road, water or way of this zone is missing."
+   },
+   "summary": "The map has what the ticket asks: the land behind the palisades at K-7, J-9 and D-11 is gone with its walls, pond, road and names, and each palisade closes its way from rock to rock. All six exits can be reached. No new fault was found."
   }
  ],
  "findings": [
@@ -381,7 +420,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The unreached floor behind wall-60 ends in a straight cut",
@@ -393,6 +432,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-2 behind wall-60 is gone, so its straight cut is gone too; the map ends at the palisade."
     }
    ]
   }
