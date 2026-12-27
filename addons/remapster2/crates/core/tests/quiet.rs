@@ -278,7 +278,7 @@ fn names_that_were_drawn_once_allocate_nothing() {
         &Words::ours(),
     );
     let place = OnSheet { w: 30, h: 12, advance: 30.0, ..Default::default() };
-    let places = vec![place; labels.request(1, Widget::Fullmap, "").items.len()];
+    let places = vec![place; labels.request(1, Widget::Fullmap, "", "").items.len()];
     labels.drawn([256.0; 2], places);
     let clip = Rect { x: 0.0, y: 0.0, w: 1000.0, h: 1000.0 };
     let (mut list, mut buttons) = (DrawList::default(), Vec::new());
@@ -289,7 +289,7 @@ fn names_that_were_drawn_once_allocate_nothing() {
         // Over the names and icons, so that tooltips come and go.
         let mouse = [f32::from(i) * 5.0, 288.0];
         labels.draw(&mut list, &view, clip, Some(mouse), &mut buttons);
-        labels.draw_tip(&mut list, &view, clip, mouse);
+        labels.draw_tip(&mut list, None, &view, clip, mouse);
         assert!(!list.vertices.is_empty() && !buttons.is_empty());
     };
     (0..200).for_each(&mut draw);

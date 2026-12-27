@@ -143,7 +143,7 @@ fn the_looks_are_as_they_were() {
                 // The small pack here has the old paper of one tone only.
                 let fine = |line: &str| {
                     line.starts_with("The paper \"default\" of the maps is flat")
-                        || name == "named-game-2" && line.starts_with("The paper \"of the game\" of the maps is flat")
+                        || name == "named-game-2" && line.starts_with("The windows of the game cannot be read")
                 };
                 assert!(done.status.success() && said.lines().all(|l| l.is_empty() || fine(l)), "{name}: {said}");
                 let kept = Path::new(HERE).join(format!("{name}.png"));

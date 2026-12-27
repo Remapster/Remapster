@@ -9,6 +9,7 @@ use crate::{
     read::{Colour, Mistake, Reader, Section, find, listed, number},
     widget::Widget,
 };
+use std::sync::LazyLock;
 use toml::de::DeValue;
 
 /// Ours: the file for all widgets, and then that of each.
@@ -339,6 +340,8 @@ pub struct Game {
     /// The line under what is chosen, and the text of what is under the mouse.
     pub chosen: Colour,
     pub over: Colour,
+    /// What lies on the maps looks as in our theme, whatever the windows look like.
+    pub paper_map: bool,
 }
 
 impl Game {
@@ -346,6 +349,7 @@ impl Game {
         s.number("window", 0.0..=8.0, &mut self.window);
         s.colour("chosen", 0, &mut self.chosen);
         s.colour("over", 0, &mut self.over);
+        s.flag("paper-map", &mut self.paper_map);
     }
 }
 
@@ -533,26 +537,51 @@ impl Theme {
         self
     }
 
+    /// The theme that has the colours and the font of what lies on the maps: dots, ways out, names of pins, the ruler. This one, or ours.
+    pub fn on_map(&self) -> &Self {
+        static OURS: LazyLock<Theme> = LazyLock::new(|| Theme::ours(Widget::Fullmap));
+        if self.game.paper_map { &OURS } else { self }
+    }
+
+    /// A colour of what lies on the maps.
+    pub fn map_colour(&self, tint: Tint) -> Colour {
+        let of_the_maps = OF_THE_MAPS.iter().any(|(of, _)| *of == tint);
+        if of_the_maps { self.colour(tint) } else { self.on_map().colour(tint) }
+    }
+
     /// Of the names of pins, whose rim is the paper: `ink`, or on dark maps, where nobody could read that, the colour of the map's own names.
     pub fn pin_names(&self) -> Colour {
-        let [ink, name, paper] = [Tint::Ink, Tint::Name, Tint::Paper].map(|tint| self.colour(tint));
+        let [ink, name, paper] = [Tint::Ink, Tint::Name, Tint::Paper].map(|tint| self.map_colour(tint));
         if name.contrast(paper) > ink.contrast(paper) { name } else { ink }
     }
 
     /// Whether the pins and their names look the same in another theme, if their pictures and fonts are the same.
     pub fn pins_as(&self, other: &Self) -> bool {
-        let sizes = |t: &Self| (t.sizes.pins, t.text.size.menu, t.text.size.weight, t.names.size.glow);
-        sizes(self) == sizes(other) && self.text.font == other.text.font && self.colours == other.colours
+        let sizes = |t: &Self| (t.sizes.pins, t.names.size.glow, t.game.paper_map);
+        let texts = |t: &Self| (t.on_map().text.size.menu, t.on_map().text.size.weight);
+        sizes(self) == sizes(other)
+            && texts(self) == texts(other)
+            && self.on_map().text.font == other.on_map().text.font
+            && self.colours == other.colours
     }
 
     /// One class to fill and one to draw lines with, for each colour.
     pub fn css(&self) -> String {
+        Self::css_of(|tint| self.colour(tint))
+    }
+
+    /// The same for the pictures that lie on the maps.
+    pub fn map_css(&self) -> String {
+        Self::css_of(|tint| self.map_colour(tint))
+    }
+
+    fn css_of(colour: impl Fn(Tint) -> Colour) -> String {
         let mut css = String::new();
         // White is for pictures that the core colours itself.
         // The colour of a pin is set for each picture, by `rules`.
-        let more = [("white", Colour([0xFF; 4])), ("pin", self.colour(Tint::PinRed))];
+        let more = [("white", Colour([0xFF; 4])), ("pin", colour(Tint::PinRed))];
         Tint::ALL
-            .map(|(name, tint)| (name, self.colour(tint)))
+            .map(|(name, tint)| (name, colour(tint)))
             .into_iter()
             .chain(more)
             .for_each(|(name, colour)| css.push_str(&rules(name, colour)));
@@ -576,6 +605,11 @@ impl Theme {
             more += &format!(r#" letter-spacing="{space}em""#);
         }
         format!(r#"class="fill-{colour}" font-family="{font}" font-weight="{}"{more}"#, weight.round())
+    }
+
+    /// The colour of a text that lies on a map, among others that do not.
+    pub fn map_fill(&self, tint: Tint) -> String {
+        format!(r#"fill="{}""#, self.map_colour(tint))
     }
 }
 
@@ -632,6 +666,30 @@ mod tests {
             assert_eq!(theme.pin_names(), Colour::new(name).unwrap());
             assert!(theme.pin_names().contrast(theme.colour(Tint::Paper)) > 7.0);
         }
+    }
+
+    /// With `paper-map` the windows keep what the theme says, and what lies on the maps has all of it from ours, also in Dynamis.
+    #[test]
+    fn a_theme_can_leave_the_maps_to_ours() {
+        let text = "[game]\npaper-map = true\n[colours]\nink = \"#010203\"\narrow = \"#040506\"\n[text]\nfont = \"Arial\"\nrim = 0.2\nmenu = 20\n";
+        let (ours, mut theme) = (Theme::ours(Widget::Fullmap), Theme::ours(Widget::Fullmap));
+        assert_eq!(theme.read(text, None).0, []);
+        let without = {
+            let mut without = theme.clone();
+            without.game.paper_map = false;
+            without
+        };
+        for look in MapLook::all_ours() {
+            let [ours, theme, without] = [&ours, &theme, &without].map(|t| t.clone().on(look));
+            assert_eq!(theme.map_css(), ours.css());
+            assert_eq!(theme.pin_names(), ours.pin_names());
+            assert!(theme.css() == without.css() && theme.css() != ours.css(), "the windows are the same with it");
+            assert_eq!(without.map_css(), without.css(), "and without it the maps are the theme's");
+        }
+        let written = |t: &Theme| t.on_map().written(400.0, "white");
+        assert_eq!(written(&theme), ours.written(400.0, "white"));
+        assert_ne!(written(&without), written(&theme));
+        assert!(!theme.pins_as(&without));
     }
 
     /// What only the compass has is not that of the maps.

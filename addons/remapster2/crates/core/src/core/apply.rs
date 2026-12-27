@@ -257,6 +257,7 @@ impl Core {
                     widget,
                     files: pictures,
                     css: theme.css(),
+                    map_css: theme.map_css(),
                     items: sheet::items(widget, theme, words, layout.scale, &self.marks.pictures),
                     ..Default::default()
                 },
@@ -264,6 +265,7 @@ impl Core {
                     widget,
                     files: pictures,
                     css: compass.css(),
+                    map_css: compass.map_css(),
                     items: sheet::items(widget, &compass, words, layout.scale, &[]),
                     ..Default::default()
                 },

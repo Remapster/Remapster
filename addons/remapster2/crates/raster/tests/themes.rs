@@ -215,7 +215,7 @@ impl Run {
 
     /// Draws a picture as a widget has it.
     fn icon(&mut self, widget: Widget, name: &str) -> Pixels {
-        self.drawn(widget, Art::Icon { name: name.into(), size: 32 })
+        self.drawn(widget, Art::Icon { name: name.into(), size: 32, on_map: false })
     }
 
     fn drawn(&mut self, widget: Widget, art: Art) -> Pixels {
@@ -413,7 +413,6 @@ const MIST: &[u8] = include_bytes!("../../../themes/midnight/midnight/pictures/m
 /// The name of what lies over the maps, and how large its file is.
 fn sheet(run: &Run, widget: Widget, tone: Tone) -> (String, usize) {
     match &run.looks(widget)[tone as usize].sheet {
-        Some(Sheet::Game(_)) => ("game".into(), 0),
         None => (String::new(), 0),
         Some(Sheet::Old(tone)) => (tone.name().into(), 0),
         Some(Sheet::Own(own)) => (own.name.clone(), own.data.len()),
@@ -734,7 +733,6 @@ fn the_theme_game_follows_the_windows_of_the_game() {
     run.says(&[]);
     let packs = run.now().packs.iter().filter(|pack| pack.package.as_str() == "game");
     assert_eq!(packs.map(|pack| pack.name.text()).collect::<Vec<_>>(), ["game"]);
-    let mut papers = BTreeSet::new();
     for (window, look) in [(0, 1), (3, 3), (1, 1), (2, 2), (4, 4), (5, 5), (6, 6), (7, 7), (8, 8), (9, 1)] {
         run.wanted.game_window = window;
         run.says(&[]);
@@ -746,12 +744,18 @@ fn the_theme_game_follows_the_windows_of_the_game() {
                 widget == MINI,
                 "{window}: what all have together"
             );
-            assert!(run.looks(widget).iter().all(|of| of.sheet == Some(Sheet::Game(look))), "{window}");
-            papers.extend(run.looks(widget).iter().map(|of| of.colour(MapTint::Paper).0));
+            assert!(run.looks(widget).iter().eq(MapLook::all_ours()), "{window}: the maps are those of our theme");
         }
-        assert_eq!(run.theme(Widget::Compass).game.window, 0.0);
+        assert_eq!(run.theme(Widget::Compass).game.window, 0.0, "the player chose another one for it");
     }
-    assert_eq!(papers.len(), 8 * Tone::ALL.len(), "each look and each kind of zone has its own paper");
+    // A theme for all is one for the compass too, and it goes with the windows as well.
+    run.choose_all(["game/game"; 3]);
+    for (window, look) in [(6, 6), (0, 1), (7, 7)] {
+        run.wanted.game_window = window;
+        run.says(&[]);
+        let theme = run.theme(Widget::Compass);
+        assert_eq!((theme.game.window, theme.text.font.as_str()), (look as f32, "Liberation Sans"), "{window}");
+    }
 }
 
 /// A font whose letters are all this much farther apart.

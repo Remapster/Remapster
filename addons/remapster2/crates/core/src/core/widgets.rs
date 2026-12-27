@@ -179,7 +179,7 @@ impl Core {
         }
         let sight =
             Sight { scene: &scene, dots: &self.dots, clock: self.clock, half: dot / 2.0, here: true, ends: false };
-        let (range, width) = (theme.colour(Tint::Scan).premultiplied(), RANGE_LINE * layout.scale);
+        let (range, width) = (theme.map_colour(Tint::Scan).premultiplied(), RANGE_LINE * layout.scale);
         let mut on_map = Pictures { list, clip, sheet };
         cone::draw(&mut on_map, theme, layout.scale, m, now, &scene, Some(mask));
         self.scan.draw_range(&mut on_map, &sight, range, width, Some(mask));

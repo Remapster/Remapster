@@ -75,7 +75,7 @@ fn a_marker_stands_on_its_anchor_with_its_tooltip_above_its_middle() {
     )
     .unwrap();
     let mut labels = Labels::new(HERE, &data, &index, 1.0, &Theme::ours(Widget::Fullmap), &Words::ours());
-    let mut places = places(&labels.request(1, Widget::Fullmap, ""));
+    let mut places = places(&labels.request(1, Widget::Fullmap, "", ""));
     let pin = labels.items[0].icon;
     assert_eq!(labels.art[pin], sheet::marker("pin", 22.0, 1.0, &Theme::ours(Widget::Fullmap).markers));
     (places[pin].w, places[pin].h) = (33, 43);
@@ -92,7 +92,7 @@ fn a_marker_stands_on_its_anchor_with_its_tooltip_above_its_middle() {
 
 fn labels(data: &MapData) -> Labels {
     let mut labels = Labels::new(HERE, data, &index(), 1.0, &Theme::ours(Widget::Fullmap), &Words::ours());
-    labels.drawn([1024.0; 2], places(&labels.request(1, Widget::Fullmap, "")));
+    labels.drawn([1024.0; 2], places(&labels.request(1, Widget::Fullmap, "", "")));
     labels
 }
 
@@ -111,7 +111,7 @@ fn shown(labels: &Labels, zoom: f32) -> Vec<usize> {
 fn draw(labels: &Labels, zoom: f32, mouse: Option<[f32; 2]>) -> (DrawList, Vec<Button>) {
     let (mut list, mut buttons) = (DrawList::default(), Vec::new());
     labels.draw(&mut list, &view(zoom), CLIP, mouse, &mut buttons);
-    mouse.into_iter().for_each(|m| labels.draw_tip(&mut list, &view(zoom), CLIP, m));
+    mouse.into_iter().for_each(|m| labels.draw_tip(&mut list, None, &view(zoom), CLIP, m));
     (list, buttons)
 }
 
@@ -272,7 +272,7 @@ fn a_name_that_could_not_be_drawn_leaves_its_place_to_others() {
     long.lines.push(pack::Line { text: "missing".into(), x: 256.0, y: 266.0, font_size: None });
     let data = MapData { labels: vec![long, name("b", 1, [256.0, 261.0])], ..Default::default() };
     let mut labels = Labels::new(HERE, &data, &index(), 1.0, &Theme::ours(Widget::Fullmap), &Words::ours());
-    let request = labels.request(1, Widget::Fullmap, "");
+    let request = labels.request(1, Widget::Fullmap, "", "");
     let mut places = places(&request);
     assert!(draw(&labels, 2.0, None).0.vertices.is_empty(), "no pictures yet");
     labels.drawn([1024.0; 2], places.clone());
@@ -329,7 +329,7 @@ fn the_exit_under_the_mouse_is_brighter_and_an_icon_says_where_it_leads() {
     assert!(lit.vertices.len() > list.vertices.len() + 6 * 9);
     assert!(lit.vertices.iter().all(|v| v.y >= CLIP.y));
     let tips = |a: &Art| matches!(a, Art::Text { text, .. } if text == "There");
-    assert!(labels.request(1, Widget::Fullmap, "").items.iter().any(tips));
+    assert!(labels.request(1, Widget::Fullmap, "", "").items.iter().any(tips));
 }
 
 #[test]
@@ -344,7 +344,7 @@ fn a_name_has_the_colour_that_the_map_gives_it() {
         let label = pack::Label { colour: colour.into(), ..name("a", 1, [0.0; 2]) };
         let map = MapData { labels: vec![label], ..Default::default() };
         let labels = Labels::new(HERE, &map, &index(), 1.0, &Theme::ours(Widget::Fullmap), &Words::ours());
-        let request = labels.request(1, Widget::Fullmap, "");
+        let request = labels.request(1, Widget::Fullmap, "", "");
         let start = format!("class=\"fill-{class}\"");
         assert!(
             matches!(&request.items[ICONS.len()], Art::Text { style, .. } if style.starts_with(&start)),
@@ -367,9 +367,35 @@ fn what_a_file_says_cannot_leave_its_attribute() {
         &Theme::ours(Widget::Fullmap),
         &Words::ours(),
     );
-    let request = labels.request(1, Widget::Fullmap, "");
+    let request = labels.request(1, Widget::Fullmap, "", "");
     let Some(Art::Text { style, .. }) = request.items.get(ICONS.len()) else { panic!("{request:?}") };
     // The colour is one of the look of the map, so neither the class nor the colour of the file is in it.
     assert!(style.starts_with("class=\"fill-name\"") && style.contains("font-weight=\"&quot;&amp;&lt;\""), "{style}");
     assert!(!style.contains('<'));
+}
+
+/// Like the windows of the game, the tip at an icon is one of those: its ground lies under the text, where the plate would be.
+#[test]
+fn a_tip_can_be_a_window_of_the_game() {
+    let mut index = index();
+    let home = r#"{"icon":"pin","layer":"travel","name":"Home","anchor":[0.5,0.5]}"#;
+    index.kinds.insert("home".into(), serde_json::from_str(home).unwrap());
+    let markers =
+        r#"{"format":2,"labels":[],"leaders":[],"exits":[],"markers":[{"kind":"home","x":256,"y":256}],"walls":[]}"#;
+    let data: MapData = serde_json::from_str(markers).unwrap();
+    let mut labels = Labels::new(HERE, &data, &index, 1.0, &Theme::ours(Widget::Fullmap), &Words::ours());
+    labels.drawn([1024.0; 2], places(&labels.request(1, Widget::Fullmap, "", "")));
+    let drawn = |game: Option<crate::theme::Game>| {
+        let tex = crate::draw::Tex::Sheet(Widget::Fullmap);
+        let places = vec![OnSheet { w: 40, h: 40, ..Default::default() }; sheet::MARKS];
+        let sheet = sheet::Sheet { tex, size: [1024.0; 2], places, game };
+        let mut list = DrawList::default();
+        labels.draw_tip(&mut list, Some(&sheet), &view(2.0), CLIP, CLIP.middle());
+        let of_window = list.batches.iter().filter(|b| b.tex == tex).map(|b| b.count).sum::<u32>();
+        (of_window, list.vertices.len() as u32 - of_window)
+    };
+    let (none, plate) = drawn(None);
+    assert!(none == 0 && plate > 6, "{plate}");
+    let (window, text) = drawn(Some(crate::theme::Game { window: 1.0, ..Default::default() }));
+    assert!(window > 0 && text == 6, "{window} {text}");
 }

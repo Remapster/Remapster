@@ -38,6 +38,8 @@ pub struct Labels {
     markers: Markers,
     /// SVG attributes for the text of a tooltip.
     tips: String,
+    /// The same with the colour of a text on a plate.
+    on_ink: String,
     /// The colour of the lines from the names to their places.
     leader: Argb,
     /// Of all names, instead of the fonts of the map.

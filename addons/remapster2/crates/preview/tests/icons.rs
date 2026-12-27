@@ -113,8 +113,11 @@ fn contact_sheets() {
         let cells = cells();
         let mut worker = Worker::new(Folders { maps: ".".into(), themes: "".into(), settings: "".into() });
         let px = |size: f32| (size * scale).round();
-        let items =
-            cells.iter().flatten().map(|(name, size, _)| Art::Icon { name: name.clone(), size: px(*size) as u32 });
+        let items = cells.iter().flatten().map(|(name, size, _)| Art::Icon {
+            name: name.clone(),
+            size: px(*size) as u32,
+            on_map: false,
+        });
         let labels =
             Arc::new(ArtRequest { version: 1, css: css.clone(), items: items.collect(), ..Default::default() });
         let wanted = Wanted { labels, ..Default::default() };

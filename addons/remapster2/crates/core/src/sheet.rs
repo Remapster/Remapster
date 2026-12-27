@@ -211,6 +211,11 @@ fn around(s: &Theme) -> f32 {
 }
 
 impl Icon {
+    /// On a map, and not on a window or at its edge.
+    fn is_on_map(self) -> bool {
+        self == Self::Arrow || (Self::Npc as usize..=Self::EdgeTracked as usize).contains(&(self as usize))
+    }
+
     /// The file, the size and who needs it.
     const ALL: [(Self, &str, Size, &[Widget]); 126] = [
         (Self::ZoomIn, "zoom-in", |s| s.sizes.buttons, M),
@@ -447,7 +452,7 @@ pub fn items(widget: Widget, theme: &Theme, words: &Words, scale: f32, marks: &[
     let [on_minimap, on_fullmap, on_compass] = Widget::ALL.map(|w| w == widget);
     let only = |needed: bool, art: Art| if needed { art } else { Art::None };
     let px = |size: f32| (even(size * scale) as u32).max(1);
-    let icon = |name: &str, size: u32| Art::Icon { name: name.into(), size };
+    let icon = |name: &str, size: u32, on_map: bool| Art::Icon { name: name.into(), size, on_map };
     let icons = Icon::ALL.iter().map(|(one, name, size, needs)| {
         let is_there = theme.game.window > 0.0 || (*one as usize) < Icon::GamePattern as usize;
         let side = match one {
@@ -457,12 +462,12 @@ pub fn items(widget: Widget, theme: &Theme, words: &Words, scale: f32, marks: &[
             Icon::GameFrame => px(size(theme) / 10.0) * 10,
             _ => px(size(theme)),
         };
-        only(needs.contains(&widget) && is_there, icon(name, side))
+        only(needs.contains(&widget) && is_there, icon(name, side, one.is_on_map()))
     });
     let sizes = &theme.text.size;
     let in_pill = px(sizes.position * theme.sizes.in_pill);
-    let numbered = DAYS.iter().chain(&MOONS).map(|name| icon(name, in_pill));
-    let weathers = WEATHERS.iter().map(|(name, _)| icon(name, px(theme.sizes.weather)));
+    let numbered = DAYS.iter().chain(&MOONS).map(|name| icon(name, in_pill, false));
+    let weathers = WEATHERS.iter().map(|(name, _)| icon(name, px(theme.sizes.weather), false));
 
     let (normal, strong) = (theme.style(sizes.weight, Tint::Text), theme.style(sizes.strong, Tint::OnInk));
     let text = |text: String, size: f32, style: &String| Art::Text {
@@ -475,10 +480,11 @@ pub fn items(widget: Widget, theme: &Theme, words: &Words, scale: f32, marks: &[
     let rows = (0..Cell::GRID).map(|n| position(format!("{})", Cell::number(n as u8))));
     // White, and coloured when they are drawn: their colour goes with the zone, and the sheet stays.
     let beside = theme.written(sizes.weight, "white");
-    let wide = format!(r#"{beside} transform="scale({} 1)""#, theme.ruler.wide);
+    let numbers = theme.on_map().written(sizes.weight, "white");
+    let wide = format!(r#"{numbers} transform="scale({} 1)""#, theme.ruler.wide);
     let heading = |t: String, style: &String| only(on_fullmap, text(t, theme.ruler.letters, style));
     let headings = (0..Cell::GRID as u8).map(|n| heading(Cell::letter(n).into(), &wide));
-    let headings = headings.chain((0..Cell::GRID as u8).map(|n| heading(Cell::number(n).to_string(), &beside)));
+    let headings = headings.chain((0..Cell::GRID as u8).map(|n| heading(Cell::number(n).to_string(), &numbers)));
     let clock = "0123456789:".chars().map(|c| position(c.into()));
     let digits = (0..10).map(|n| only(on_fullmap, text(n.to_string(), sizes.numbers, &beside)));
     let all_words = words;
@@ -499,7 +505,7 @@ pub fn items(widget: Widget, theme: &Theme, words: &Words, scale: f32, marks: &[
         let style = theme.style(sizes.strong, if n == 0 { Tint::Arrow } else { Tint::Text });
         only(on_compass, text(all_words.get(*word).into(), size, &style))
     });
-    let exits = EXITS.map(|name| icon(name, px(theme.sizes.markers * theme.markers.size.scale)));
+    let exits = EXITS.map(|name| icon(name, px(theme.sizes.markers * theme.markers.size.scale), true));
     let marks = marks.iter().map(|name| marker(name, theme.sizes.markers, scale, &theme.markers));
     icons
         .chain(numbered.chain(weathers).map(|art| only(on_minimap, art)))
@@ -1078,6 +1084,24 @@ mod tests {
                 assert_eq!(Icon::ALL[icon as usize].1, format!("layer-{}", layer.name()));
             }
         }
+    }
+
+    /// The arrow, the dots and the ways out, and of the texts the letters of the ruler. The compass has dots too, on its bar.
+    #[test]
+    fn what_lies_on_the_maps_can_have_the_look_of_ours() {
+        let mut theme = Theme::ours(Widget::Fullmap);
+        theme.read("[game]\npaper-map = true\n[text]\nrim = 0.2\n", None);
+        let all = items(Widget::Fullmap, &theme, &Words::ours(), 1.0, &[]);
+        let on_map =
+            |name: &str| all.iter().any(|art| matches!(art, Art::Icon { name: of, on_map: true, .. } if of == name));
+        for name in ["arrow", "dot-npc", "dot-monster"] {
+            assert!(on_map(name), "{name}");
+        }
+        for name in ["panel", "tip", "close", "disc", "layer-travel", "menu-row"] {
+            assert!(!on_map(name), "{name}");
+        }
+        let rim = |n: usize| matches!(&all[n], Art::Text { style, .. } if style.contains("stroke"));
+        assert!(!rim(heading(true, 0)) && rim(ENTRIES + Word::NoMap as usize));
     }
 
     /// The pieces of a window of the game are repeated. Whatever the place and the pictures are, there are never more than a screen

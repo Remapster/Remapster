@@ -504,7 +504,7 @@ fn art_is_drawn_with_the_theme_and_can_be_put_together() {
         text("<&>", 32.0, ""),
         text("H", 32.0, "transform=\"scale(2 1)\""),
         text("H", 5000.0, ""),
-        Art::Icon { name: "none".into(), size: 24 },
+        Art::Icon { name: "none".into(), size: 24, on_map: false },
     ];
     let (sheet, places, mask, frame) = art(items, "text{fill:#ff0000}.glow{stroke:#00f;stroke-width:6}");
     let [whole, open, h, space, g, uncial, glow, escaped, wide, huge, missing] = places[..] else { panic!() };

@@ -95,8 +95,6 @@ pub enum Sheet {
     Old(Tone),
     /// A picture of a theme.
     Own(Picture),
-    /// The pattern of one of the game's own windows, from 1 to 8.
-    Game(u8),
 }
 
 /// A JPEG from the folder `pictures` of a theme.
@@ -114,7 +112,6 @@ impl Sheet {
         match self {
             Self::Old(tone) => tone.name(),
             Self::Own(picture) => &picture.name,
-            Self::Game(_) => "of the game",
         }
     }
 }
@@ -167,7 +164,6 @@ impl MapLook {
         r.section("background", |s| {
             s.value("picture", &mut self.sheet, |value| match (value.as_bool(), value.as_str()) {
                 (Some(old), _) => Ok(old.then_some(Sheet::Old(Tone::Normal))),
-                _ if let Some(n @ 1..=8) = value.as_integer().and_then(|n| n.as_str().parse().ok()) => Ok(Some(Sheet::Game(n))),
                 (_, Some(name)) if name.len() <= 100 && [".jpg", ".jpeg"].iter().any(|end| name.to_lowercase().ends_with(end)) => {
                     Ok(Some(Sheet::Own(Picture { name: name.to_lowercase(), data: Arc::default() })))
                 }

@@ -130,6 +130,7 @@ impl Core {
         {
             self.map_drawn = true;
             window.grid(&mut picture, view, papered);
+            window.beside(&mut picture, view);
             window.shade(&mut picture);
             let here = player.filter(|(home, _)| home == id);
             let map = &self.index.zones[&id.zone].maps[&id.map];
@@ -140,7 +141,7 @@ impl Core {
             let (dots, here_too) = (&self.dots, here.is_some());
             let ends = self.behaviour.tracking_continuity;
             let sight = Sight { scene: &scene, dots, clock: self.clock, half: dot / 2.0, here: here_too, ends };
-            let (range, width) = (theme.colour(Tint::Scan).premultiplied(), RANGE_LINE * window.scale);
+            let (range, width) = (theme.map_colour(Tint::Scan).premultiplied(), RANGE_LINE * window.scale);
             if here_too {
                 cone::draw(&mut picture, theme, window.scale, &self.behaviour, now, &scene, None);
             }
@@ -157,8 +158,8 @@ impl Core {
             }
             if with_pins {
                 let on = Shown { view, id: *id, map };
-                self.pins.place_names(&self.names.labels, &picture, on, theme, window.scale);
-                self.pins.draw_names(picture.list, window.map, sheet, on, theme, window.scale);
+                self.pins.place_names(&self.names.labels, on, theme, window.scale);
+                self.pins.draw_names(picture.list, window.map, on, theme, window.scale);
                 self.pins.draw(picture.list, window.map, on, |at, _| window.near_map(at));
             }
             if here_too {
@@ -209,7 +210,7 @@ impl Core {
                         p.write(name, start, theme.colour(Tint::Text).premultiplied());
                     }
                 }
-                (None, None) => self.names.labels.draw_tip(list, view, window.map, mouse),
+                (None, None) => self.names.labels.draw_tip(list, Some(sheet), view, window.map, mouse),
             }
         }
         let (start, clip) = window.title();
