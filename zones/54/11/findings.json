@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "54/11",
- "next_id": 8,
+ "next_id": 12,
  "rounds": [
   {
    "loop": 1,
@@ -470,6 +470,171 @@
      "text": "The shore line now reaches both ways without a gap or a square end. wall-59 is a little paler for a few px at 1330,1153, which does not show at normal size."
     }
    ]
+  },
+  {
+   "id": "F008",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "J-10",
+   "box": [
+    1220,
+    1186,
+    1400,
+    1404
+   ],
+   "ids": [
+    "wall-t31c38",
+    "wall-t35ee4",
+    "wall-t0d665",
+    "wall-15"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "The south-east reef is drawn as if people could reach it",
+   "text": "The curved reef from (1310, 1216) round to (1263, 1319) has walls at full strength and an open way north. The way leads to map 54/10 at (548, 1408), where the same reef has pale lines, as a part nobody can reach. 54/10 is right: a rock of about 15 to 22 yalms at (1240-1270, 1285-1325) closes this reef off from the rest of 54/11 (height map and 3D view from 1295,1275), and on 54/10 the rock at (530, 1360) closes the other end. Give these four walls data-unreached=\"1\" (F-03); split one where it goes on along floor people reach. The rock's own lines wall-56 and wall-t3e83d stay. The floor and the way on stay.",
+   "status": "open"
+  },
+  {
+   "id": "F009",
+   "zone_finding": "F004",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-9",
+   "box": [
+    958,
+    1126,
+    1040,
+    1225
+   ],
+   "ids": [
+    "wreck-south.hatch-1",
+    "wreck-south.hatch-2",
+    "wreck-south.mast-1",
+    "wreck-south.mast-2",
+    "wreck-south.bowsprit",
+    "wreck-north.hatch-1",
+    "wreck-north.hatch-2",
+    "wreck-north.mast-1",
+    "wreck-north.mast-2",
+    "wreck-north.bowsprit",
+    "wreck-west.hatch-1",
+    "wreck-west.hatch-2",
+    "wreck-west.mast-1",
+    "wreck-west.mast-2",
+    "wreck-west.bowsprit"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "The wrecks have hatches, masts and bowsprits that those of the other maps lack",
+   "text": "The wrecks here carry two hatches, two mast dots and a bowsprit each. Those of 54/1 and 54/10 are the same kind of ship, with the same masts and bowsprits in the game, and show only hull, decks and stairs. One kind of thing has one style on all maps of a zone (Z-01). The game map draws every wreck as a plain outline, so the plain ones are right: take out the ids named here. Hull, deck edges and stairs stay. Also in: G-8, I-7.",
+   "status": "open"
+  },
+  {
+   "id": "F010",
+   "zone_finding": "F005",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-9",
+   "box": [
+    995,
+    1134,
+    1036,
+    1185
+   ],
+   "ids": [
+    "wall-38",
+    "wall-39",
+    "wall-33",
+    "wall-35",
+    "wall-29"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The raised bow decks of the wrecks have no edge",
+   "text": "wall-40 and wall-41 draw the edges of the raised stern deck, but the bow deck, as high (about 10 yalms), has none. 54/10 draws both ends (its ledge-1 to ledge-4). Add the bow's edges in the same way, open at the stairs and planks. Also in: G-8, I-7, the other two wrecks.",
+   "status": "open"
+  },
+  {
+   "id": "F011",
+   "zone_finding": "F006",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "F-8",
+   "box": [
+    726,
+    1040,
+    746,
+    1084
+   ],
+   "ids": [
+    "floor-21",
+    "floor-22",
+    "floor-23",
+    "floor-24",
+    "floor-25"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "Ways into the tunnels have solid sides here and dashed ones on the other map",
+   "text": "The passages to 54/8 at (736, 1081), (736, 960) and (832, 1056) and the one to 54/7 at (1146, 1376) have solid sides here and dashed sides on the other map. Rock lies over the way at (736, 1050), seen in 3D, so its sides are dashed (E-02): put data-covered=\"yes\" on floor-21. Look at the other four in the same way and mark those that run under rock.",
+   "status": "open"
   }
  ]
 }
