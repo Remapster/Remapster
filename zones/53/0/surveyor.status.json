@@ -1,0 +1,166 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (street 0.992, upper 1.000; all floor 0.992); marked not floor, in none of these shares: 15 m.u.² of reached floor: upper.ops[1] 4.9 (the curved top of the parapet over the west gate arch, an ornament); upper.ops[2] 5.2 (the curved top of the parapet over the north half's south gate arch, an ornament); upper.ops[3] 4.9 (the curved top of the parapet over the north half's west gate arch, an ornament); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "4ed7a6669e48c288e1e3fb578b3dd63abd3361ea",
+    "frame.json": "8964438b20f5bad3fd22114ce0af57d6eb0dc568",
+    "walkable.geojson": "c06f6eb17c2a5246e5186875c645cac34c691511"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ferry-not-floor",
+   "text": "Room 571 and the floor piece beside it (px 990,1293 to 1003,1333, doors _1h2, _1h3, _1hs) are the hold and the gangway of the ferry at its quay: ship's beams, crates, barrels, lanterns; the gangway has no mesh. By F-05 this is no floor, and the game map draws no ship. Draw no room outline and no floor there, although the brief lists both; the map ends at the pier's end (v 323), over water. The trims remove the hold.",
+   "applies_to": {
+    "box": [
+     232,
+     323,
+     252,
+     339
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "walkway-crossings",
+   "text": "The walkway round both halves lies at 6 yalms, the streets at 0. It crosses over the streets at eight places: six over gate arches (6.7), at (240,187), (219,208), (240,230), (240,250), (219,272) and (261,272), and two small bridges in the north half at (224,198) and (256,217) (6.4 to 6.5). The street trim is cut open there and shows the way below; the upper trim shows the crossings whole. The small closed boxes in the street's wall lines at the two bridges are the stumps of their arches, not walls.",
+   "applies_to": {
+    "box": [
+     216,
+     184,
+     264,
+     276
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "covered-middle-way",
+   "text": "Two ways join the halves. The west one (u 224 to 230) is at 6 yalms, from walkway to walkway. The middle one (u 237 to 243) is at 0, from gate to gate, and has a roof: the dark strip in the upper trim is that roof, not floor. Both are walked on.",
+   "applies_to": {
+    "box": [
+     223,
+     232,
+     244,
+     249
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shop-holes",
+   "text": "The white holes at (238,200), (243,214) and (248,288) are the closed buildings the game map fills with gold; the trims remove their roofs and there is no floor under them. The small tiled recesses at their sides are the shop fronts. The upper trim shows the roof of the south one.",
+   "applies_to": {
+    "box": [
+     233,
+     196,
+     254,
+     293
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "water-sheet-line",
+   "text": "The long straight line across the south square at v 272 (u 216 to 240), and on down at u 240, is the edge of the water sheet under the floor. Nothing stands there: leave it out.",
+   "applies_to": {
+    "box": [
+     215,
+     271,
+     242,
+     303
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "harbour-towers",
+   "text": "The two square towers at (206,309) and (272,309) are kept in both trims because the game map draws them. They stand away from the floor and get no wall lines from the preview.",
+   "applies_to": {
+    "box": [
+     201,
+     304,
+     278,
+     315
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "towers-removed",
+   "text": "The trims remove the gate arches at the three exits, which the game map draws as small bars across the ways, because floor people walk on lies under them. The four towers in the woods, at (180,206), (166,235), (305,230) and (304,260), are removed too; the game map does not draw them.",
+   "applies_to": {
+    "box": [
+     160,
+     175,
+     311,
+     266
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "4ed7a6669e48c288e1e3fb578b3dd63abd3361ea",
+    "frame.json": "8964438b20f5bad3fd22114ce0af57d6eb0dc568",
+    "walkable.geojson": "c06f6eb17c2a5246e5186875c645cac34c691511"
+   },
+   "outputs": {
+    "trim.json": "0553313bb735055596cc740c7b359b1220391810"
+   }
+  }
+ ]
+}
