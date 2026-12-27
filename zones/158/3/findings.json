@@ -57,6 +57,13 @@
       1,
       0
      ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "refused",
+     "text": "The ground is stepped, so F-08 asks for the lines. Along the arc round either well (radius 38 px) the height map goes 176.00, 175.76, 175.52, 175.29, 175.05, 174.70 and so on down to 171.97: flat treads with some 16 drops of about 0.24 yalm, every 5 to 6 degrees, at nearly the same angles at radius 28 and 48. This is not rounding: truly smooth floor in the same height map, such as the dish of the south-west chamber, passes through every value 0.12 yalm apart, while the stairs skip every second one. The risers also show in 3D: `mg view 158 3 --at 1172,870 --yaw 40 --pitch -20 --height 175.6 --filter detail --local-contrast 3`. The texture has one colour and hides them from above. That the game map draws no steps does not decide it, as F-08 goes by the ground. If the maps are to agree, 158/6 should be measured the same way; I cannot see it from here. If you still want them plain, it is only the two shapes to take out."
     }
    ],
    "role": "decorator",
@@ -93,6 +100,16 @@
       1,
       0
      ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The outline now has data-unreached=\"1\", so compose draws it at half opacity.",
+     "changed": [
+      "tower-outline"
+     ]
     }
    ],
    "role": "decorator",
@@ -127,6 +144,17 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The two rings are gone. warp-platform is now one line: the round edge, open to the north-east, going on as the two low side walls of the way up, placed by the height map. Class rm-s-building, as compose leaves out a ledge class in the decor, so the line is 2.5 px wide, 0.5 more than a ledge. No fill, no step lines. I cannot see the drawing of 158/1, so please compare whether its ledge also runs along the side walls. The way up is in fact a short flight of steps, not a smooth slope; I left the lines out as you ask, so that both maps agree.",
+     "changed": [
+      "warp-platform",
+      "warp-step"
      ]
     }
    ],

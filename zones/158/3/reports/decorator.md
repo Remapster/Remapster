@@ -1,17 +1,18 @@
-# Decorator's report, map 158/3, round r0
+# Decorator's report, map 158/3, round r1
 
-There were no remarks and no findings.
+## Findings
+- F001, step lines on the two ways down: refused. The height map shows flat treads with drops of about 0.24 yalm, some 16 per quarter turn, so these are stairs and F-08 asks for the lines.
+- F002, tower outline too strong: fixed, half opacity.
+- F003, raised platform: fixed. One round edge, open to the north-east, with the side walls of the way up.
 
-## Drawn
-- The tower's outer outline, traced from the game map, as a thin brown line.
-- The warp platform in the south-west chamber: a large and a small ring, as on the game map, in the paper colour.
-- Steps in both spiral stairs, fanned round the wells, down to where the data stops at x 1216.
-- The label "Twelfth Floor", where the game map prints it, without its two tildes.
-
-There is no water and there are no exits. The passages to the other map have no label (E-04).
+## On the map
+- The tower's outer outline, traced from the game map, as the data has no wall there.
+- The warp platform in the south-west chamber.
+- Steps in both spiral stairs, down to where the data stops at x 1216. 12 lines stand for about 16 steps.
+- The label "Twelfth Floor", where the game map prints it.
 
 ## Unsure
-- The data has no wall at the outer outline, so its shape rests on the game map alone. Its middle lies about 6 px north-west of the hall's.
-- "Twelfth Floor" stands under the title on the game map, like a subtitle. If mapgen's title already says it, the label can go.
-- The south-east chamber is not on the game map. I drew its steps as the cartographer asked; if the chamber goes, they go too.
-- The number of steps is even spacing, not a count.
+- The platform on 158/1 is not in this folder, so I could not compare the two drawings.
+- The way up to the platform has steps too. They are left out, as F003 asks.
+- The other maps of the zone may need step lines on the same stairs.
+- "Twelfth Floor" reads like a subtitle on the game map. If mapgen's title already says it, the label can go.
