@@ -391,6 +391,21 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Each added piece begins in the walls' ink, at 2.5 px against 3 px, and grows paler in three steps: full, 60 % and 40 %. The pieces no longer lie on the water layer, where the fade of the sea made them pale from the start. The northern ones are about 22 px long instead of about 46. The price is that the water at the very ends of the coast has about 55 to 80 % of its colour, and its full colour some 30 px farther in; shorter pieces would make it paler still (F003).",
+     "changed": [
+      "coast.north-mouth",
+      "coast.north-mouth.2",
+      "coast.north-mouth.3",
+      "coast.west-channel",
+      "coast.west-channel.2",
+      "coast.west-channel.3"
+     ]
     }
    ]
   },
@@ -471,6 +486,19 @@
       1,
       0
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "water.sea and water.south-strait are drawn anew from the points of the new coast lines, so the strip of land is free. The added coast starts at the new ends: 960,745 and 1087,745 in the north, 648,1154 and 647,1207 in the west. The water ends as far out past the mouths as before.",
+     "changed": [
+      "water.sea",
+      "water.south-strait",
+      "coast.north-mouth",
+      "coast.west-channel"
+     ]
     }
    ],
    "role": "decorator",
@@ -508,6 +536,36 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The palms are placed anew by the game map: groups on the north-west headland, the west spit and beside both southern straits; palm.8 and palm.11 stand clear on land. The highest peak of mountain.north is at about x 1012. There was no room left for a second mountain stencil beside it, so the lower ridge to its east is now two small peaks. I have no picture of 44/1 here: I went by the game map and the places in the finding.",
+     "changed": [
+      "palm.1",
+      "palm.2",
+      "palm.3",
+      "palm.4",
+      "palm.6",
+      "palm.7",
+      "palm.8",
+      "palm.9",
+      "palm.10",
+      "palm.11",
+      "palm.12",
+      "palm.13",
+      "palm.14",
+      "palm.15",
+      "palm.16",
+      "palm.17",
+      "palm.18",
+      "mountain.north",
+      "mountain.north-east",
+      "mountain.east",
+      "mountain.north-foot"
      ]
     }
    ],
