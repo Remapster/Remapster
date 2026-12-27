@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "55/1",
- "next_id": 5,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -270,6 +270,113 @@
      "text": "Both rocks have a closed outline at their place, with no floor inside, a short inner line like the other boulders, and room to walk round."
     }
    ]
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "K-10/a3",
+   "box": [
+    1350,
+    1260,
+    1396,
+    1318
+   ],
+   "ids": [
+    "floor-22"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "title": "The passage south to 55/2 is twice as wide as on 55/2",
+   "text": "Map 1 leaves the mouth about 28 px wide (x 1358 to 1386). 55/2 draws the same mouth as a gap of about 13 px between two rocks (its px 991 to 1003, y 1200), which is x 1375 to 1387 here. The rocks are in 55/2's height map and in the 3D view of the whole zone, seen from this side; the data of map 1 alone does not have them. Right: the way narrows to the gap between the rocks, x 1375 to 1387 at y 1264, and the strip past it (floor-22) goes on at that width.",
+   "status": "open"
+  },
+  {
+   "id": "F006",
+   "zone_finding": "F007",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "I-9/d2",
+   "box": [
+    1172,
+    1120,
+    1210,
+    1150
+   ],
+   "ids": [
+    "ledge-tf1f29",
+    "wall-38"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The wreck has extra lines along its stern deck",
+   "text": "The wreck is the same ship as on 55/4, 55/5, 55/7 and 55/9, which draw its hull, the stairs and one line across at the stern deck. Here ledge-tf1f29 and the long part of wall-38 also run along the sides, like a cabin. One drawing for one landmark: leave the line across, open at the stairs, and take out the lines named here that run along the sides.",
+   "status": "open"
+  },
+  {
+   "id": "F007",
+   "zone_finding": "F011",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-5/d3",
+   "box": [
+    1047,
+    602,
+    1126,
+    681
+   ],
+   "ids": [
+    "floor-20",
+    "floor-21"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "Tunnel passages solid here, dashed on the other map",
+   "text": "The strips north to 55/9 and east to 55/2 have solid sides; 55/9 and 55/2 draw the same two tunnels with dashed ones. All these tunnels have rock over them in the 3D view. Right: dashed sides on both maps (data-covered=\"yes\" on the strips named here).",
+   "status": "open"
   }
  ]
 }
