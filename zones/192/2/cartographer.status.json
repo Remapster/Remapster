@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "36be84d941c0a951710c0c4a070b1e3905d10288",
+    "features.geojson": "fddbc7a3d4cfe4fed1a606dc45c9a3854561fbe5",
+    "frame.json": "7a4caa35fbf5b4c5197f47e34dcdf6f6179b3910",
+    "trim.json": "0f95be9c1c8126cbc05d17d53daa32b28189f413",
+    "walkable.geojson": "a77d5db6743ed74396a38c97a296758c2e6f8253"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -80,7 +97,7 @@
   },
   {
    "id": "dwelling",
-   "text": "The cave behind the door _5ca is a furnished dwelling. The game lists no room there, so it is floor with rock walls, narrowed to the door. Its four small alcoves are left out, and the furniture has no lines. The drops reported inside it are furniture and hangings. The game map does not draw this cave.",
+   "text": "The cave behind the door _5ca is a furnished dwelling: a rock gallery about 4 yalms high runs round a sunken floor. The two ledges follow the inner edge of the gallery. They are open on purpose in the north-west, between (848,1045) and (842,1051), where a flight of stone steps leads up, and in the east, where the way in from the door runs at floor height. Over that way in the gallery goes on as a low rock arch, about 2 px wide on the height map, which is too narrow to draw. The game lists no room here, so it is floor with rock walls. Its four small alcoves are left out, and the furniture has no lines. The game map does not draw this cave.",
    "applies_to": {
     "box": [
      830,
@@ -168,6 +185,21 @@
    },
    "outputs": {
     "drawing.svg": "4e44664f809c4ddb5430f184d7002ecd059f3cfb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "36be84d941c0a951710c0c4a070b1e3905d10288",
+    "features.geojson": "fddbc7a3d4cfe4fed1a606dc45c9a3854561fbe5",
+    "frame.json": "7a4caa35fbf5b4c5197f47e34dcdf6f6179b3910",
+    "trim.json": "0f95be9c1c8126cbc05d17d53daa32b28189f413",
+    "walkable.geojson": "a77d5db6743ed74396a38c97a296758c2e6f8253"
+   },
+   "outputs": {
+    "drawing.svg": "2b1df5167ccf9826245c3287485d6c16ca04d9cc"
    }
   }
  ]

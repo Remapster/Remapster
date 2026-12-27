@@ -1,6 +1,12 @@
-# Report: 192/2, round r0
+# Report: 192/2, round r1
 
-First drawing. There was no feedback and there were no findings.
+## This round
+
+- F001, fixed: the gallery in the dwelling has its ledge, open at the steps and at the way in from the door. In r0 I took these drops for furniture, which was wrong.
+- The ledge goes on to the outer rock wall on both sides of the way in, a few px further than F001 asks.
+- Nothing else in the drawing changed.
+
+The rest describes the whole drawing, begun in r0.
 
 ## Drawn
 
@@ -22,7 +28,7 @@ First drawing. There was no feedback and there were no findings.
 
 - `reach` is fine. `lint` names four loose ends: the openings for the stairs at the two middle machines.
 - `doors` names three doors without a line: the ones without jambs.
-- `drops` still lists places without a line. The ones I looked at are furniture, the dome and rock beside a wall that is drawn.
+- `drops` still lists places without a line. The three tallest are bulges of the rock, 2 to 5 px deep, against walls that are drawn. The others are up to about 2 yalms: the machines, the dome and small rock at the cave walls.
 
 ## Unsure
 
