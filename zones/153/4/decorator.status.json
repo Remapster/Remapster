@@ -1,0 +1,82 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "26a15c54be7665f7d216b293e16980f167f48368",
+    "edges.geojson": "db1713f90049e6f73edddcb594dd789982cfcf5b",
+    "features.geojson": "ad3207b5ae44e2f1fcce5c3a43e46e51356a0d20",
+    "frame.json": "d61cb8bc0f785b0360fd6f807457ea476e24a505",
+    "trim.json": "a3705af83a69bacbc73fe6edda19fce3037c2526",
+    "walkable.geojson": "0b3e773efb1d9c9bd66f5a04957076607ce19368"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names-or-decor",
+   "text": "The game map of this map prints no name and draws no landmark or water, and the brief lists no water, so the only label is Dragon's Aery and the only decor is the two one-way arrows. The texture shows moss with no lines across the slopes: ramps, so no stairs (F-08).",
+   "applies_to": {
+    "box": [
+     848,
+     612,
+     1216,
+     1392
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "aery-arrow-east",
+   "text": "The zone line to Dragon's Aery is crossed going north, but the way past it bends east. The arrow starts at the end of the drawn way at (1216, 640) and points east (E-05).",
+   "applies_to": {
+    "box": [
+     1124,
+     614,
+     1580,
+     684
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "26a15c54be7665f7d216b293e16980f167f48368",
+    "edges.geojson": "db1713f90049e6f73edddcb594dd789982cfcf5b",
+    "features.geojson": "ad3207b5ae44e2f1fcce5c3a43e46e51356a0d20",
+    "frame.json": "d61cb8bc0f785b0360fd6f807457ea476e24a505",
+    "trim.json": "a3705af83a69bacbc73fe6edda19fce3037c2526",
+    "walkable.geojson": "0b3e773efb1d9c9bd66f5a04957076607ce19368"
+   },
+   "outputs": {
+    "decor.svg": "1bd93d8fcf5525804272150c2d87363c6044e2c4",
+    "labels.json": "6f2da22ee82f7873f04cad57d4c2ec63e52fc90e"
+   }
+  }
+ ]
+}
