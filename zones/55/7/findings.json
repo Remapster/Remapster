@@ -1,0 +1,74 @@
+{
+ "format": "remapster-findings/2",
+ "map": "55/7",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T14:40Z",
+   "reviewed": {
+    "decor.svg": "e9065259bfc0379a8cf8834e95dba5a5f60aff6e",
+    "drawing.svg": "f2552e38710d0c689d9641bcdf3407003648957c",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "0a558be4e7da855ba38140f8c97c764e48f0c5ae"
+   },
+   "coverage": {
+    "K-5": "The dead end of the north-east tunnel closes as in the data and on the game map; clean.",
+    "J-6": "Beach wall, west rock and the inlet's shore follow the heights and the game map; the two thin spikes of the data are rightly left out.",
+    "K-6": "Tunnel mouth open, its bend and both shores match the data; clean.",
+    "G-7": "North cave with its four pillars as in the data (each well over 9 square yalms); the way to 55/10 is open and fades out dashed. Clean.",
+    "F-8": "Beach between cliff and shore as in the heights and on the game map; clean.",
+    "G-8": "Tunnel mouth open to the beach, shore and east cliff on the data; clean.",
+    "H-7": "North pair of rocks at the data's place with the gap between them open; door _jj5 is flagged only because its box reaches into the rocks. Shore matches.",
+    "I-7": "Rock, short plank bridge to the islet and the cliff standing in the water between the two beaches all match data and game map; bridge open.",
+    "H-8": "Long beach, bridge and round islet right; the small sea rock is at the data's place, paler as unreached.",
+    "I-8": "Islet, single rock and the plank way south to 55/8 open and fading; clean. The other 55/8 point here is sea floor and rightly has no opening.",
+    "J-7": "East rock, both plank bridges and the islet match the data; the ways across are open. Clean.",
+    "K-7": "The beach runs on open to 55/8 and fades; the coast line to the south-west is as on the game map, its free end is meant and the sea fades beside it.",
+    "J-8": "Only the foot of the rock and open sea; clean.",
+    "E-9": "West caves with their pillars as in the data, the way to 55/6 open and fading; door _1jh is flagged only by its box. Clean.",
+    "F-9": "Tunnel, two pairs' rocks and the shore match the heights; gaps between rocks open.",
+    "E-10": "Beach end and coast line to the west as on the game map; its free end is meant.",
+    "F-10": "Tunnel mouth, beach, gangway with its rock, and the wreck are right; ledges at the rock and by the stairs end open on purpose. The stairs fill nearly the whole front of the fore deck, so no ledge is needed there. The stern platform lacks its line, see the finding.",
+    "G-9": "Shores, rocks and the two plank bridges match the data, all open; the gap by the south-west pair is open too.",
+    "H-9": "Middle pair with the gap between the rocks open; door _1jo is flagged only by its box. Shore matches.",
+    "G-10": "Bridge to the islet open, plank way to 55/8 fades out; the 55/8 points at -0.9 are sea floor and need no floor.",
+    "F-11": "Only the way past the wreck's stern, fading out over the sea; clean."
+   },
+   "summary": "The map is clear and true to the data: beaches, caves, rocks, plank bridges and the wreck are at their place, every way across is open, and all passages to the other maps run on and fade. It has no names because the game map prints none. One small ledge is missing on the wreck's stern."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "F-10/b4",
+   "box": [
+    742,
+    1319,
+    755,
+    1340
+   ],
+   "ids": [
+    "floor-9"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The raised stern platform of the wreck has no ledge",
+   "text": "The stern end of the aft deck stands at about 11.2 yalm, the deck before it at 9.7: a drop of 1.5 yalm, over the 1 yalm that needs a line (W-05). The height map shows it from about (744,1321) to (747,1324) and from (750,1329) to (752,1337); between them, about (748,1326), the heights run without a step and the texture shows stairs. Right would be two short straight built ledges, like ledge-3, from the hull to each side of that way up, with the middle left open.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

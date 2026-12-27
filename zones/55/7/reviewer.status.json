@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "e9065259bfc0379a8cf8834e95dba5a5f60aff6e",
+      "drawing.svg": "f2552e38710d0c689d9641bcdf3407003648957c",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "0a558be4e7da855ba38140f8c97c764e48f0c5ae"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "F-10/b4",
+       "severity": "low",
+       "category": "missing",
+       "title": "The raised stern platform of the wreck has no ledge"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "65250a3d1e2c9f8c234512bb583501d3d86fd6ed",
+      "frame.json": "d8bddcf36e8754f6c1df00ec5b04065446278779",
+      "walkable.geojson": "462cd2e7ee59304cc03a58f1b77fc6102538781c"
+     },
+     "cartographer": {
+      "edges.geojson": "c4de5ed728c1c7f41e6b48fb36e02612c8181810",
+      "features.geojson": "65250a3d1e2c9f8c234512bb583501d3d86fd6ed",
+      "frame.json": "d8bddcf36e8754f6c1df00ec5b04065446278779",
+      "trim.json": "7718128f71e5af4b553b26cbae31271b8a3c7cb7",
+      "walkable.geojson": "462cd2e7ee59304cc03a58f1b77fc6102538781c"
+     },
+     "decorator": {
+      "drawing.svg": "f2552e38710d0c689d9641bcdf3407003648957c",
+      "edges.geojson": "c4de5ed728c1c7f41e6b48fb36e02612c8181810",
+      "features.geojson": "65250a3d1e2c9f8c234512bb583501d3d86fd6ed",
+      "frame.json": "d8bddcf36e8754f6c1df00ec5b04065446278779",
+      "trim.json": "7718128f71e5af4b553b26cbae31271b8a3c7cb7",
+      "walkable.geojson": "462cd2e7ee59304cc03a58f1b77fc6102538781c"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
