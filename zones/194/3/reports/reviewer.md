@@ -1,6 +1,6 @@
-# Review r0, map 194/3
+# Review r0 after the zone review, map 194/3
 
-One low finding, for `compose`: the tower's name, Marguerite Tower, is missing under the title.
+Nothing is open. F002 and F003 are fixed. F001 is accepted: the tower's name stands by the drawing now, and the line under the title still says Map #3.
 
 Unsure of:
 
