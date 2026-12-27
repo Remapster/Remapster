@@ -1,0 +1,128 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "575484268d36fee8a686a564508c38432ca09cf7",
+    "edges.geojson": "a3b1da6fb7ecd1820d65f7fb4db46284f906a6b5",
+    "features.geojson": "49534210ab3c41455f7bae3d64326c8ddefb7601",
+    "frame.json": "73dc08163d71258a9026f467b202525e01793b97",
+    "trim.json": "9a4c6655d8602525735d637155f675c0ba6ba7b5",
+    "walkable.geojson": "a3a25bd85d8008ab0e26da4c023e15a119341ca9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rings-not-on-game-map",
+   "text": "The ring at each wing tip and in the south shaft is not on the game map. The 3D view shows one ring platform with three spindles in all eleven places, so all have one drawing. The true ring is about 6 px in radius with an opening of about 5; it is drawn as 7 and 3 so that the two lines stay apart.",
+   "applies_to": {
+    "box": [
+     882,
+     568,
+     898,
+     584
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ring-in-south-shaft",
+   "text": "The ring in the south shaft lies over the hole on purpose: it hangs there about 2 yalms above the floor. It is a landmark, not a fill or edge of the hole.",
+   "applies_to": {
+    "box": [
+     1016,
+     1080,
+     1032,
+     1096
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-shaft-bridge",
+   "text": "walkable.geojson has a strip of floor, about u 1021 to 1028, v 1093 to 1103, from the south rim of this shaft to the ring, and thin arms of floor from the ring. The 3D view shows only two rails there and open shaft between them. The drawing has no floor there, as on the game map. Please confirm that this is meant.",
+   "applies_to": {
+    "box": [
+     1018,
+     1080,
+     1030,
+     1105
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "small-room-corner-spurs",
+   "text": "At the four small rooms beside each wing-tip corridor, the slanted corner of the room runs a little past the corridor wall and shows as a small spur, as here at about (935, 570). The same in all five wings.",
+   "applies_to": {
+    "box": [
+     928,
+     560,
+     944,
+     592
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-names",
+   "text": "labels.json is empty on purpose: the game map prints only the title, and the brief lists no exits or names.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "575484268d36fee8a686a564508c38432ca09cf7",
+    "edges.geojson": "a3b1da6fb7ecd1820d65f7fb4db46284f906a6b5",
+    "features.geojson": "49534210ab3c41455f7bae3d64326c8ddefb7601",
+    "frame.json": "73dc08163d71258a9026f467b202525e01793b97",
+    "trim.json": "9a4c6655d8602525735d637155f675c0ba6ba7b5",
+    "walkable.geojson": "a3a25bd85d8008ab0e26da4c023e15a119341ca9"
+   },
+   "outputs": {
+    "decor.svg": "1c11693817b61e210dacaf596bbc548c5ff0f8e6",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
