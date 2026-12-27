@@ -1,15 +1,18 @@
-# Periqia, map 56/6, decorator, round r0
+# Periqia, map 56/6, decorator, round r1
 
-There were no remarks and no findings.
+## Findings of this round
 
-## Done
+- F003, fixed: the four enclosed pools (`water-1` to `water-4`) have the greener colour of ponds, as on the other maps of the zone. The ravine in the east (`water-5`) keeps the colour of rivers, as on 56/7.
+- F004, fixed: each of the four banks at the rope bridges has a red one-way arrow across its ledge (`drop-north-east`, `drop-north-west`, `drop-south-east`, `drop-south-west`).
+- The changes in the floorplan (the rock in the round cave, the paler lofts, the covered north passage) touch nothing of the decor.
 
-- Water: the pools of the cavern, in five shapes (`water-1` to `water-5`). They end at the shore the cartographer drew, go round the rocks and run on under the two rope bridges. The east one runs on past the map's edge towards 56/7 and fades there.
-- Stairs: the ten flights up to the lofts of the store chambers, three lines each, 4 px apart. Two lofts have no stair in the texture and get none.
+## From round r0
+
+- Water: five shapes that end at the cartographer's shore, go round the rocks and run on under the two rope bridges. The east one fades past the map's edge.
+- Stairs: the ten flights up to the lofts of the store chambers. Two lofts have no stair in the texture and get none.
 - Labels: none. The game map prints no name but the title, and the map has no exits.
-- Landmarks and decorations: none added. The game map draws only the rocks and the rope bridges, and those are in the floorplan.
 
 ## Unsure
 
-- Whether people can drop from the plateaus, the spiral chambers or the lofts to the floor below. The files do not say, so there are no one-way arrows.
-- The colour of the pools. They have the colour of lakes and rivers, not the greener one of ponds, because the east one is a long water that goes on into 56/7. If 56/7 shows it as a pond, both maps should have the same colour.
+- Each bank has a ledge on two sides and has one arrow, on the side with the most room.
+- The three spiral chambers have a drop too, from the high way to the low one. No finding asks for an arrow there, and it would hardly fit, so there is none.

@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "ce223f91e5003963c814a17e1f4ccd8c0d5d9121",
+    "edges.geojson": "eb611f286c9b034934ccfc3f5a57df64d7f14e15",
+    "features.geojson": "c3a454fec374e4ca3bcd2ad7616147b739af0974",
+    "frame.json": "f3df8fa2c4c17be5ac87825bafd0f0738fb9b927",
+    "trim.json": "52ebad1f11eed7a84d867c98a25b03c4121fbf8b",
+    "walkable.geojson": "068fb0dca8ce9e44982e879105faaa176b304d91"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -32,24 +50,6 @@
      770,
      1190,
      1345
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "pools-all-drawn",
-   "text": "All water in the cavern is drawn in the one colour rm-f-water, also where the game map tints a pool only faintly. The game map outlines every one, and water.webp has water in each, at -1 to 0 yalms. The drawing's walls are their shore, so they have no edge of their own.",
-   "applies_to": {
-    "box": [
-     874,
-     874,
-     1184,
-     1060
     ]
    },
    "for": [
@@ -78,8 +78,26 @@
    "at": "2026-12-27"
   },
   {
+   "id": "pools-all-drawn",
+   "text": "All pools of the cavern are drawn, also where the game map tints one only faintly: it outlines every one, and water.webp has water in each. The four enclosed ones are rm-f-pond, the ravine in the east is rm-f-water as on 56/7 (F003). The drawing's walls are their shore, so they have no edge of their own.",
+   "applies_to": {
+    "box": [
+     874,
+     874,
+     1184,
+     1060
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
    "id": "loft-stairs-drawn",
-   "text": "Ten loft stairs are drawn; the game map leaves them out. The chambers are floor with walls, not rooms, so F-08 lets stairs show. The east loft of the chamber at 800,858 and the west loft of the one at 992,1253 have none in the texture.",
+   "text": "Ten loft stairs are drawn; the game map leaves them out. The chambers are floor with walls, not rooms, so F-08 lets stairs show. The two lofts nobody can reach have none.",
    "applies_to": {
     "box": [
      708,
@@ -96,14 +114,14 @@
    "at": "2026-12-27"
   },
   {
-   "id": "no-drop-arrows",
-   "text": "No one-way arrows at the plateau edges, the spiral chambers or the lofts: the drawing has walls there, and nothing in this folder says that people can drop down.",
+   "id": "drop-arrows",
+   "text": "One arrow for each of the four banks that F004 names, though each bank has a ledge on two sides. The stencil is 96 px long, so each stands on the side where it keeps clear of water and of other lines. The spiral chambers and the lofts have none: F004 does not name them.",
    "applies_to": {
     "box": [
-     774,
-     774,
-     1160,
-     1260
+     845,
+     835,
+     1080,
+     1080
     ]
    },
    "for": [
@@ -129,6 +147,23 @@
    },
    "outputs": {
     "decor.svg": "7ea27898d3555ae5b1deedffd8870ed1ea5e387f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "ce223f91e5003963c814a17e1f4ccd8c0d5d9121",
+    "edges.geojson": "eb611f286c9b034934ccfc3f5a57df64d7f14e15",
+    "features.geojson": "c3a454fec374e4ca3bcd2ad7616147b739af0974",
+    "frame.json": "f3df8fa2c4c17be5ac87825bafd0f0738fb9b927",
+    "trim.json": "52ebad1f11eed7a84d867c98a25b03c4121fbf8b",
+    "walkable.geojson": "068fb0dca8ce9e44982e879105faaa176b304d91"
+   },
+   "outputs": {
+    "decor.svg": "fdfa12cb44c7305d5f2f38bca3e81549ff8d122b",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
