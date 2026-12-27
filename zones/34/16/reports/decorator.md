@@ -1,6 +1,9 @@
-# Decorator's report, map 34/16, round r0
+# Decorator's report, map 34/16, round r1
 
-There were no remarks and no findings.
+There were no remarks, and no findings for the decorator.
+
+## Round r1
+The drawing changed only at the hall below the south balcony, now drawn as a place nobody reaches (F001). The decor has nothing there, so it is unchanged.
 
 ## Drawn
 - Landmarks: the core of the machine in each of the five towers (a square), and the ring in each of the five hexagonal chambers (a circle). Both have the paper colour inside. The game map does not draw them; they are added from the texture and the height map.
