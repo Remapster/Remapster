@@ -31,6 +31,35 @@
     "J-9": "only the closed east tip of the south-east chamber: whole"
    },
    "summary": "The map matches the data and the game map: ring, four corner chambers, eight cells, middle chamber and the way north are all there, joined and open where people walk. The roles have nothing to fix. The one blemish is for compose: the way past the passage at the ramp's end does not fade out."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T12:47Z",
+   "reviewed": {
+    "decor.svg": "1f1a047fd097b577dd9a3fac2d3993c7e4c7d03e",
+    "drawing.svg": "b7f7d4979ee574eef9fda5c032c73b15f6df92d5",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "d74d1bf24e6e958b5f06d33aed80359779119ea8"
+   },
+   "coverage": {
+    "H-6": "west bend of the ramp: unchanged, walls whole, treads faint",
+    "I-6": "east bend of the ramp: walls go on into the way past without a gap and begin to fade at its end",
+    "H-7": "north corridor: both cells are straight-edged crosses along the data, open at their doors",
+    "I-7": "the way past fades out before the chamber; the chamber's wall is whole and closed there",
+    "J-7": "closed east tip of the north-east chamber: unchanged, whole",
+    "F-7": "closed west tip of the north-west chamber: unchanged, whole",
+    "G-7": "north-west chamber: unchanged, oval whole, east and south gates open",
+    "G-8": "west corridor: both cells are crosses now, walls join, open at their doors",
+    "F-9": "closed west tip of the south-west chamber: unchanged, whole",
+    "G-9": "south-west chamber: unchanged, oval whole, north and east gates open",
+    "H-8": "middle chamber: unchanged, closed all round but for its gate",
+    "H-9": "south corridor: both cells are crosses now, walls join, open at their doors",
+    "I-8": "east corridor: both cells are crosses now, walls join, open at their doors",
+    "I-9": "south-east chamber: unchanged, oval whole, north and west gates open",
+    "J-9": "closed east tip of the south-east chamber: unchanged, whole"
+   },
+   "summary": "All three findings are fixed: the eight small rooms are straight-edged crosses along the data, and the stairs to map 177/1 fade out with their walls before the north-east chamber. Nothing else changed, and nothing new was found."
   }
  ],
  "findings": [
@@ -51,7 +80,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The way past the passage does not fade out and has no sides",
@@ -63,6 +92,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-2 and both walls beside it now fade out together from about y 826 and are gone by about y 838; no hard edge and no square wall end is left. The cartographer's change for F003 did it."
     }
    ]
   },
@@ -100,6 +136,13 @@
       "wall-33",
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-26 to wall-33 are all straight-edged crosses that lie on the traced walls, floor-1 follows them, and every opening to the corridor is as it was. I cannot see 177/2 from here, so the match with it is judged by the data and the finding's words."
     }
    ],
    "role": "cartographer",
@@ -125,7 +168,7 @@
    "category": "design",
    "title": "The small rooms of 177/7 are eight-sided, on 177/2, 177/5, 177/6 and 177/9 they are crosses",
    "text": "The small rooms at (992, 936), (1056, 936), (992, 1190), (1056, 1190), (856, 992), (856, 1056), (1190, 992) and (1190, 1056) are drawn as eight-sided. In the data all small rooms of the zone have one shape, a cross with four short, blunt arms, and 177/2, 177/5, 177/6 and 177/9 draw that. The corners between the arms are about 8 px (2.5 yalms) deep and wide, so W-07 does not drop them. Z-01 wants one style for one kind of thing. Right: the straight-edged cross as at (1190, 992) on 177/2, after the traced walls, with the openings to the corridor as they are.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F003",
@@ -156,6 +199,13 @@
       "wall-1",
       "wall-2"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-2 begins at y 812 inside the stairs, the walls join there without a gap and fade out with the floor before the hall; wall-19 of the hall is untouched."
     }
    ],
    "role": "cartographer",
@@ -175,7 +225,7 @@
    "category": "design",
    "title": "The way to 177/1 ends square and does not fade out",
    "text": "Both walls of the stairs stop square at y 832, and a pale patch of floor without sides lies past them. On 177/2 to 177/6 and 177/9 the walls run on and fade out with the floor (E-02, E-03). The oval hall below leaves no room for 32 px. Right: as on 177/3, where the hall is as close: let floor-2 begin inside the stairs, about 20 px before the edge, so that its floor and both walls fade out together before the hall. Do not touch the hall's wall.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
