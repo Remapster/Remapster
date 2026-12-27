@@ -1,0 +1,213 @@
+"""The shapes of the map editor (editdecor.py, docs/mapgen/EDITOR.md): decor.svg as areas and items, and back."""
+import copy
+import difflib
+import glob
+import json
+import os
+import random
+import re
+import tempfile
+import unittest
+
+from tools.mapgen import compose, editdecor as E, editdoc, layout as LY, svgpatch
+from tools.mapgen.bundle import Bundle
+
+DRAWING = LY.prepared('', []).replace('</svg>', '''<g id="docks" data-name="Docks">
+<path id="floor-1" class="rm-f-floor_built" d="M100,100 L500,100 L500,500 L100,500 Z"/>
+</g>
+<g id="hill" data-name="The hill">
+<path id="floor-2" class="rm-f-floor_field" d="M1000,1000 L1500,1000 L1500,1500 L1000,1500 Z"/>
+<polyline id="wall-1" class="rm-s-wall" points="1600,1000 1600,1500"/>
+</g>
+</svg>''')
+DECOR = LY.prepared('.rm-f-water{fill:#8f8c62}\n', []).replace('</svg>', '''<g id="docks" data-name="Docks">
+<!-- the water first -->
+<path id="water.docks"  class="rm-f-water" data-layer="water" d="M10,20 L30,40 L10,40 Z"/>
+<g id="racks" data-layer="decorations">
+<path class="rm-s-decoration" d="m10,20 l30,0"/>
+<circle class="rm-f-paper rm-s-decoration" cx="12" cy="20" r="2"/>
+</g>
+<use id="tree-1" data-layer="decorations" href="#rm-tree" x="100" y="100" width="44" height="52" transform="translate(244 0) scale(-1 1)"/>
+</g>
+<g id="hill" data-name="The hill">
+</g>
+</svg>''')
+POND = {'id': 'pond.1', 'area': None, 'layer': 'water', 'tag': 'path', 'inside': None,
+        'attrs': {'class': 'rm-f-pond', 'd': 'M1450.123,1100 L1550,1100 L1500,1200 Z'}}
+
+
+class DecorTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.b = Bundle('900', repo=tmp.name)
+        os.makedirs(self.b.zone)
+        self.put('drawing.svg', DRAWING)
+        self.put('decor.svg', DECOR)
+
+    def put(self, name, text):
+        with open(os.path.join(self.b.zone, name), 'w', encoding='utf-8') as fh:
+            fh.write(text)
+
+    def data(self):
+        return {'decor.svg': editdoc.data_of(os.path.join(self.b.zone, 'decor.svg'))}
+
+    def state(self):
+        return json.loads(json.dumps(E.load(self.b, self.data())))
+
+    def save(self, change):
+        """[lines out and in] of a save after `change`(items, removed)."""
+        was, state = self.data(), self.state()
+        change(state['decor']['items'], state['decor']['removed'])
+        new = E.save(self.b, was, state).get('decor.svg', was['decor.svg']).decode()
+        self.put('decor.svg', new)
+        svgpatch.layout(new)
+        self.assertEqual(LY.read(os.path.join(self.b.zone, 'decor.svg'), 'decor').errors, [])
+        return [x for x in difflib.ndiff(was['decor.svg'].decode().split('\n'), new.split('\n')) if x[0] in '+-']
+
+    def drawn(self):
+        return {k: [e.get('id') for e in v] for k, v in compose.read_decor(os.path.join(self.b.zone, 'decor.svg')).items()}
+
+    def test_the_state(self):
+        d = self.state()['decor']
+        self.assertEqual(d['areas'], [{'id': 'docks', 'name': 'Docks'}, {'id': 'hill', 'name': 'The hill'}])
+        self.assertEqual(d['items'][0], {'id': 'water.docks', 'area': 'docks', 'layer': 'water', 'tag': 'path', 'inside': None,
+                                         'attrs': {'class': 'rm-f-water', 'd': 'M10,20 L30,40 L10,40 Z'}})
+        self.assertEqual((d['items'][1]['tag'], d['items'][1]['inside'].count('<'), d['removed']), ('g', 2, []))
+
+    def test_unchanged_is_the_same_bytes_on_every_map(self):
+        n = 0
+        for path in glob.glob('zones/*/*/decor.svg'):
+            b = Bundle('/'.join(path.replace(os.sep, '/').split('/')[1:3]))
+            data = {'decor.svg': editdoc.data_of(path)}
+            state = json.loads(json.dumps(E.load(b, data)))
+            self.assertEqual(E.save(b, data, state), {}, path)
+            self.assertEqual([(i['id'], E.check(i)) for i in state['decor']['items'] if E.check(i)], [], path)
+            n += 1
+        self.assertGreater(n, 0)
+
+    def test_one_change_is_one_line_on_real_maps(self):
+        rng = random.Random(5)
+        for path in rng.sample(sorted(glob.glob('zones/*/*/decor.svg')), 12):
+            b = Bundle('/'.join(path.replace(os.sep, '/').split('/')[1:3]))
+            data = {'decor.svg': editdoc.data_of(path)}
+            state = E.load(b, data)
+            one = rng.choice([i for i in state['decor']['items'] if i['tag'] != 'g'] or [None])
+            if not one:
+                continue
+            one['attrs']['data-unreached'] = '1' if one['attrs'].get('data-unreached') != '1' else '2'
+            old, new = data['decor.svg'].decode().split('\n'), E.save(b, data, state)['decor.svg'].decode().split('\n')
+            self.assertEqual(len(old), len(new), path)
+            self.assertEqual([one['id'] in y for x, y in zip(old, new) if x != y], [True], path)
+
+    def test_a_changed_item(self):
+        self.assertEqual(self.save(lambda items, _: items[2]['attrs'].update(x='140.5', transform='rotate(20 160 150)')), [
+            '- <use id="tree-1" data-layer="decorations" href="#rm-tree" x="100" y="100" width="44" height="52" transform="translate(244 0) scale(-1 1)"/>',
+            '+ <use id="tree-1" data-layer="decorations" data-by-hand="1" height="52" href="#rm-tree" width="44" x="140.5" y="100" transform="rotate(20,160,150)"/>'])
+        self.assertEqual(self.save(lambda *_: None), [])
+
+    def test_a_group_moves_as_a_whole_and_keeps_no_transform(self):
+        self.save(lambda items, _: items[1]['attrs'].update(transform='translate(5 -4)'))
+        got = self.state()['decor']['items'][1]
+        self.assertNotIn('transform', got['attrs'])
+        self.assertIn('d="M15,16 L45,16"', got['inside'])
+        self.assertIn('cx="17" cy="16"', got['inside'])
+
+    def test_every_shape_moves_in_its_own_numbers(self):
+        for tag, attrs in (('path', {'d': 'M1,2 H5 V6 l1,1 A3,4 0 0 1 9,8 q1,1 2,2 Z m1,1 l2,2 l-3,0 z'}), ('path', {'d': 'm1,2 l3,4 C1,2 3,4 5,6'}),
+                           ('rect', {'x': '1', 'y': '2', 'width': '3', 'height': '4'}), ('line', {'x1': '1', 'y1': '2', 'x2': '3', 'y2': '4'}),
+                           ('ellipse', {'cx': '9', 'cy': '9', 'rx': '2', 'ry': '3'}), ('polygon', {'points': '1,2 3,4 5,9'})):
+            from tools.mapgen import svgread as SR
+            e = E._element({'id': 'x', 'tag': tag, 'layer': 'water', 'attrs': attrs})
+            before = SR.element_rings(e)
+            E._shift(e, 10, -20)
+            for (a, _), (b, _) in zip(before, SR.element_rings(e), strict=True):
+                for p, q in zip(a, b, strict=True):
+                    self.assertAlmostEqual(p[0] + 10, q[0])
+                    self.assertAlmostEqual(p[1] - 20, q[1])
+
+    def test_a_new_item_goes_to_the_nearest_area(self):
+        self.assertEqual(self.save(lambda items, _: items.append(copy.deepcopy(POND))),
+                         ['+ <path id="pond.1" data-layer="water" class="rm-f-pond" data-by-hand="1" d="M1450.12,1100 L1550,1100 L1500,1200 Z"/>'])
+        self.assertEqual(self.state()['decor']['items'][-1]['area'], 'hill')
+        self.save(lambda items, _: items.insert(1, {**copy.deepcopy(POND), 'id': 'pond.2', 'area': 'docks'}))
+        self.assertEqual(self.drawn()['water'], ['water.docks', 'pond.2', 'pond.1'])
+
+    def test_the_order_moves_lines_and_changes_none(self):
+        got = self.save(lambda items, _: items.insert(1, items.pop(2)))
+        self.assertEqual(sorted(x[2:] for x in got if x[0] == '-'), sorted(x[2:] for x in got if x[0] == '+'))
+        self.assertEqual(self.drawn()['decorations'], ['tree-1', 'racks'])
+
+    def test_removed_stays_where_it_was_and_comes_back(self):
+        said = self.save(lambda items, gone: gone.append(items.pop(0)))
+        self.assertEqual(len(said), 2)
+        self.assertIn('data-by-hand="removed" display="none"', said[1])
+        self.assertEqual(self.drawn(), {'landmarks': [], 'decorations': ['racks', 'tree-1']})
+        self.assertEqual([i['id'] for i in self.state()['decor']['removed']], ['water.docks'])
+        self.assertNotIn('display', self.state()['decor']['removed'][0]['attrs'])
+        self.assertEqual(self.save(lambda *_: None), [])
+        self.save(lambda items, gone: items.insert(0, gone.pop()))
+        self.assertEqual(self.drawn()['water'], ['water.docks'])
+        self.assertNotIn('display', editdoc.data_of(os.path.join(self.b.zone, 'decor.svg')).decode())
+
+    def test_what_a_state_forgets_is_not_lost(self):
+        self.save(lambda items, _: items.clear())
+        self.assertEqual([i['id'] for i in self.state()['decor']['removed']], ['water.docks', 'racks', 'tree-1'])
+
+    def test_an_alternate_takes_what_is_written(self):
+        """In the fixed layout, where an alternate's file is, a save stays in it."""
+        self.put('decor.svg', svgpatch.layout(DECOR))
+        self.save(lambda items, gone: (items[1]['attrs'].update(transform='translate(1 1)'), items.append(copy.deepcopy(POND)), gone.append(items.pop(0))))
+        text = self.data()['decor.svg'].decode()
+        self.assertEqual(svgpatch.layout(text), text)
+
+    def test_a_map_without_decor_gets_one(self):
+        os.remove(os.path.join(self.b.zone, 'decor.svg'))
+        os.makedirs(os.path.join(self.b.repo, 'assets/style'))
+        with open('assets/style/tokens.css', encoding='utf-8') as fh, open(os.path.join(self.b.repo, 'assets/style/tokens.css'), 'w', encoding='utf-8') as to:
+            to.write(fh.read())
+        state = E.load(self.b, {'decor.svg': None})
+        self.assertEqual(([a['id'] for a in state['decor']['areas']], state['decor']['items']), (['docks', 'hill'], []))
+        self.assertEqual(E.save(self.b, {'decor.svg': None}, state), {})
+        state['decor']['items'].append(copy.deepcopy(POND))
+        self.put('decor.svg', E.save(self.b, {'decor.svg': None}, state)['decor.svg'].decode())
+        self.assertEqual(self.drawn()['water'], ['pond.1'])
+
+    def test_areas_as_inkscape_or_nobody_writes_them(self):
+        self.put('decor.svg', DECOR.replace('<g id="hill" data-name="The hill">\n</g>', '<g id="hill" data-name="The hill"/>'))
+        self.assertEqual(self.save(lambda *_: None), [])
+        self.save(lambda items, _: items.append(copy.deepcopy(POND)))
+        self.assertEqual(self.drawn()['water'], ['water.docks', 'pond.1'])
+        self.put('decor.svg', re.sub(r'<g id="hill".*?</g>\n', '', DECOR, flags=re.S))
+        self.save(lambda items, _: items.append(copy.deepcopy(POND)))
+        self.assertEqual(self.state()['decor']['areas'][-1], {'id': 'hill', 'name': 'The hill'})
+        self.save(lambda items, _: items.append({**items.pop(0), 'area': 'hill'}))
+        self.assertEqual(self.drawn()['water'], ['pond.1', 'water.docks'])
+
+    def test_what_compose_does_not_draw_is_refused(self):
+        use = {'tag': 'use', 'layer': 'decorations'}
+        size = {'x': '1', 'y': '1', 'width': '9', 'height': '9'}
+        for bad, said in (({'tag': 'image'}, 'no image'), ({'layer': 'walls'}, 'layer walls'), ({'attrs': {'class': 'rm-f-floor_built', 'd': 'M1,1 L2,2'}}, 'no class'),
+                          ({'attrs': {'style': 'fill:red', 'd': 'M1,1 L2,2'}}, 'may not have style'), ({'attrs': {'onclick': 'x()', 'd': 'M1,1 L2,2'}}, 'onclick'),
+                          ({'attrs': {'d': 'M1,1 Lx,2'}}, 'no number'), ({'attrs': {'d': ''}}, 'point'), ({'attrs': {'d': 'M1,1 L99999,2'}}, 'outside'),
+                          ({'attrs': {'class': 'rm-s-stair', 'd': 'M1,1 L2,2'}}, 'treads'), ({'attrs': {'class': 'rm-s-wood', 'd': 'M1,1 L2,2'}}, 'wood'),
+                          ({'tag': 'g', 'attrs': {}, 'inside': '<script>1</script>'}, 'script'), ({'tag': 'g', 'attrs': {}, 'inside': '<image/>'}, 'image'),
+                          ({'tag': 'g', 'attrs': {'transform': 'rotate(5)'}}, 'only be moved'), ({'tag': 'g', 'attrs': {}, 'inside': '<path'}, 'not complete'),
+                          ({**use, 'attrs': {'href': '#rm-door', **size}}, 'no stencil'), ({**use, 'attrs': {'href': 'http://a', **size}}, 'no stencil'),
+                          ({**use, 'attrs': {'href': '#rm-tree', **size, 'transform': 'skewX(3)'}}, 'turned'), ({'id': 'a b'}, 'signs'), ({'id': 'floor-1'}, 'already'),
+                          ({'id': 'water.docks'}, 'Two shapes')):
+            with self.subTest(said), self.assertRaisesRegex(editdoc.Wrong, said):
+                self.save(lambda items, _: items.append({**copy.deepcopy(POND), **bad}))
+
+    def test_what_the_page_offers_may_be_drawn(self):
+        for k in E.kinds():
+            self.assertEqual(E.check({**POND, 'layer': k['layer'], 'attrs': {**k['attrs'], 'class': k['class'], 'd': 'M1,1 L9,9 L1,9 Z'}}), [], k)
+        for s in E.stencils():
+            self.assertTrue(s['symbol'].startswith(f'<symbol id="rm-{s["id"]}"'))
+            self.assertNotIn('rm:', s['symbol'])
+            attrs = {'href': f'#rm-{s["id"]}', 'x': '1', 'y': '1', 'width': str(s['size'][0]), 'height': str(s['size'][1])}
+            self.assertEqual(E.check({**POND, 'tag': 'use', 'layer': 'decorations', 'attrs': attrs}), [])
+
+
+if __name__ == '__main__':
+    unittest.main()
