@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "44/2",
- "next_id": 6,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -46,6 +46,50 @@
     "I-11": "bay outline follows the texture, its top closed by hand as on the game map; clean"
    },
    "summary": "A clear map: the clearings, beaches, coast and isles sit where the data has them, all 17 joints are open, and walls meet. One thing misleads: the southern beach is cut in two by sea colour, though people wade across and the game map draws it as one beach. The rest are blemishes in the mountains, the open ends of the sea, the isles and the jetty."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T14:52Z",
+   "reviewed": {
+    "decor.svg": "a016fa7fdc3f85cdfac2da1be6e08512a4606cb0",
+    "drawing.svg": "b9aa0d0aeb4753e28690c08c07603bb031e34335",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "529f3a2ad3ea896baaf18233cb3e3ff3d6aac109"
+   },
+   "coverage": {
+    "G-6": "the coast now goes on past the north mouth as a pale fading line, coast.north-mouth; the water beside it is coloured",
+    "F-7": "unchanged coast in d4, clean",
+    "G-7": "isles wall-64 and wall-65 have lighter lines now, coast clean",
+    "H-6": "the sea is at full colour beside wall-54 and wall-58 now; isle wall-61 lighter",
+    "I-6": "coast.north-mouth takes over from wall-58 at 1092,744 and fades with the sea; the step from dark to pale line is looked at with F003",
+    "H-7": "the jetty's end is clear floor, the gate is gone; shore unchanged",
+    "I-7": "isles wall-62, 63, 66 and 67 have lighter lines, coast clean",
+    "J-7": "unchanged coast, clean",
+    "J-8": "isle wall-69 lighter now, coast unchanged and clean",
+    "K-8": "unchanged coast, clean",
+    "F-8": "isle wall-68 lighter now, coast unchanged",
+    "G-8": "joint floor-15 open; mountain.north now begins in d4, clear of the clearing's wall",
+    "F-9": "west beach unchanged; the sea is even here now",
+    "G-9": "joints open, walls meet; the left feet of both mountains stay clear of the walls",
+    "H-8": "north beach and its joints open; the northern mountains no longer cross",
+    "I-8": "joints floor-11 and floor-12 open; mountain.north-east stays clear of wall-43",
+    "H-9": "the two ranges stand side by side, mountain.north-foot by itself; mountain.south just clear of the inner clearing",
+    "I-9": "palm.9 clear of the mountains and of wall-tc49f9; east beach unchanged",
+    "E-9": "the channel is coloured up to both ends of the coast now; the coast jumps from dark to pale at 662,1152 and 662,1210, raised",
+    "E-10": "wall-55 unchanged with stronger water beside it; coast.west-channel fades out in c1",
+    "J-9": "isle wall-69 lighter, coast unchanged",
+    "K-9": "unchanged coast, clean",
+    "J-10": "unchanged bay and palms, clean",
+    "F-10": "unchanged coast of the west bay, clean",
+    "G-10": "isle wall-70 lighter; joint floor-6 open, clearing unchanged",
+    "G-11": "unchanged bay outline, clean",
+    "H-10": "the southern beach is one floor, wall-51 joins wall-59; joints open, no line across the way",
+    "I-10": "wall-52 joins wall-60 at 1094,1324; joints and palms unchanged",
+    "H-11": "beach floor goes on to its south end, outline as in the data",
+    "I-11": "bay ends at the shore wall-52, outline unchanged"
+   },
+   "summary": "All five findings are fixed: the southern beach is one floor, the mountains stand apart, the sea keeps its colour at the coast, the isles are lighter and the jetty ends in clear floor. The map is clear and follows the data. One new blemish is left, where the coast changes from dark to pale at the open ends of the sea."
   }
  ],
  "findings": [
@@ -67,7 +111,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The southern beach is cut in two by the strait",
@@ -93,6 +137,13 @@
       "wall-52",
       "wall-t0896f"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "One beach floor runs from north to south with no line across it; wall-51 and wall-52 close it to the bays and meet wall-59 and wall-60. The height map bears it out: about -0.4 yalm across the shallows, falling to -6.7 in the bays."
     }
    ]
   },
@@ -115,7 +166,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The mountains run through each other",
@@ -141,6 +192,13 @@
       "mountain.south",
       "palm.9"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The two northern mountains stand side by side with a gap, mountain.north-foot is by itself, mountain.south is just clear of the walls, and palm.9 is clear of the mountains."
     }
    ]
   },
@@ -159,7 +217,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The sea is palest right at the coast at both open ends",
@@ -183,6 +241,13 @@
       "coast.north-mouth",
       "coast.west-channel"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The sea is coloured up to the ends of wall-54, wall-55 and wall-58 and fades beyond them. How the added coast pieces join the walls is a new finding."
     }
    ]
   },
@@ -210,7 +275,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The ten isles have lines as strong as the walls",
@@ -241,6 +306,13 @@
       "wall-69",
       "wall-70"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All ten isles have lighter lines, their shapes are the same."
     }
    ]
   },
@@ -259,7 +331,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The gate fills the end of the jetty",
@@ -281,6 +353,44 @@
      "changed": [
       "jetty.gate"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The gate is gone and the end of the jetty shows floor."
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "role": "decorator",
+   "cell": "I-6/a2",
+   "box": [
+    640,
+    721,
+    1132,
+    1232
+   ],
+   "ids": [
+    "coast.north-mouth",
+    "coast.west-channel"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The coast jumps from dark to pale at the open ends",
+   "text": "At 960,744 and 1092,744 in the north and at 662,1152 and 662,1210 in the west, the dark coast stops blunt at full width and goes on at once as a much paler, brown line. It reads as two lines, not as one stroke that fades. Right: the added pieces begin as dark and as wide as the wall they go on from, and grow paler only from there; if the classes do not allow that, the shortest pieces that still keep the water coloured at the coast. The game map shows no such piece in the north, so there a shorter one is better in any case. Also in: G-6, E-9, E-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }

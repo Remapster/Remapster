@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -73,8 +73,58 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "a016fa7fdc3f85cdfac2da1be6e08512a4606cb0",
+      "drawing.svg": "b9aa0d0aeb4753e28690c08c07603bb031e34335",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "529f3a2ad3ea896baaf18233cb3e3ff3d6aac109"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F006",
+       "role": "decorator",
+       "cell": "I-6/a2",
+       "severity": "low",
+       "category": "design",
+       "title": "The coast jumps from dark to pale at the open ends"
+      }
+     ],
+     "remarks": {}
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "fcb31aa2cfd322c13dc302d899cf7d7558ca416a",
+      "frame.json": "5cd237a37124cb007d756fa3d93bf8e82baa1c78",
+      "walkable.geojson": "7700bc93153ef36503a115398ad871ad0ccce6e1"
+     },
+     "cartographer": {
+      "edges.geojson": "24aed864de6d07e22f7454275b1886e58037fe0f",
+      "features.geojson": "fcb31aa2cfd322c13dc302d899cf7d7558ca416a",
+      "frame.json": "5cd237a37124cb007d756fa3d93bf8e82baa1c78",
+      "trim.json": "10703dc0907bb3c4d8174eaddce40957553d3db6",
+      "walkable.geojson": "7700bc93153ef36503a115398ad871ad0ccce6e1"
+     },
+     "decorator": {
+      "drawing.svg": "b9aa0d0aeb4753e28690c08c07603bb031e34335",
+      "edges.geojson": "24aed864de6d07e22f7454275b1886e58037fe0f",
+      "features.geojson": "fcb31aa2cfd322c13dc302d899cf7d7558ca416a",
+      "frame.json": "5cd237a37124cb007d756fa3d93bf8e82baa1c78",
+      "trim.json": "10703dc0907bb3c4d8174eaddce40957553d3db6",
+      "walkable.geojson": "7700bc93153ef36503a115398ad871ad0ccce6e1"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -87,6 +137,16 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 r0: open for the roles: 1 medium, 4 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r1: no open medium+"
   }
  ]
 }
