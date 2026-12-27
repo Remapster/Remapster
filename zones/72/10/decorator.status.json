@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "bbb1e9fa3241623c94465944ae45a22a32aa1d2c",
+    "edges.geojson": "b6933cde500e9e009f0ed51246e96921b4013b35",
+    "features.geojson": "073371fadca567a92f2a4b43972bf626f8121d71",
+    "frame.json": "92e56f204eaa00b9c590e9ef2eaa418e14bed671",
+    "trim.json": "efc99c10cb0d5eb6cf060f72dc1736464dd66ea6",
+    "walkable.geojson": "47be0f9050527fb4f34f41fdc932843ec4afc42b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "small-one-way-arrow",
+   "text": "The red one-way arrow at the hall's ledge is half the stencil's own size, on purpose. At full size it is about 96 px long, and the hall is too small for it: tried at the west side, it ran over a teleporter and the south wall. E-09 asks for room around the head, L-06 for the stencil's own size; E-09 was put first.",
+   "applies_to": {
+    "box": [
+     1040,
+     1064,
+     1080,
+     1114
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "teleporter-landmarks",
+   "text": "The three teleporters are drawn as a square base with a disc, though the game map leaves them out. They are platforms people step onto, not pools, so they have no water colour. Their posts and the dark floor grilles are left out.",
+   "applies_to": {
+    "box": [
+     968,
+     1052,
+     1080,
+     1104
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-name-one-line",
+   "text": "The game map prints Caedarva Mire on two lines, on both sides of the grid line at y 704. Here it stands on one line below that grid line (N-05), about 70 px lower and centred over the arrow.",
+   "applies_to": {
+    "box": [
+     760,
+     740,
+     1030,
+     890
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "bbb1e9fa3241623c94465944ae45a22a32aa1d2c",
+    "edges.geojson": "b6933cde500e9e009f0ed51246e96921b4013b35",
+    "features.geojson": "073371fadca567a92f2a4b43972bf626f8121d71",
+    "frame.json": "92e56f204eaa00b9c590e9ef2eaa418e14bed671",
+    "trim.json": "efc99c10cb0d5eb6cf060f72dc1736464dd66ea6",
+    "walkable.geojson": "47be0f9050527fb4f34f41fdc932843ec4afc42b"
+   },
+   "outputs": {
+    "decor.svg": "3cc49ccc8df1eaa8127c87716ffa2827de5932b4",
+    "labels.json": "d601a9f01cfaa34cdaf9ff99fff06791a33bfcba"
+   }
+  }
+ ]
+}
