@@ -1,0 +1,132 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f4e7f3a6bba9f42f4ccb84cc62b1587efd37a231",
+    "features.geojson": "1026895a785acbb8a449c771e475877933e6b19d",
+    "frame.json": "8ac09ca07d68d95accff252ce5a8b7315bd4f5f3",
+    "trim.json": "d971efc05d01b50a18210980eca53945633a39c2",
+    "walkable.geojson": "17d01b76a35ce318cb29af3d23ecdc949f4b074c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pit-two-storeys",
+   "text": "The chamber has two storeys. The game map draws the pit as two dark patches beside the rock bridge. It is drawn here as lower floor people walk on (about -28.5, the chamber is at -20), with ledges round it, the bridge as a bar on floor-L1 and the pit's walls dashed under it. It has no data-hole on purpose: the pit's floor belongs to this map, and a hole's closed line would shut the mouths of the two caves.",
+   "applies_to": {
+    "box": [
+     1030,
+     926,
+     1152,
+     994
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "side-caves",
+   "text": "The two dashed shapes are small caves at the pit's level, closed at their far ends, under rock. The game map leaves them out. They are drawn as covered ways. Their mouths are open to the pit: the chamber's wall stands over them, so no wall is drawn across.",
+   "applies_to": {
+    "box": [
+     974,
+     922,
+     1202,
+     997
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pit-rocks",
+   "text": "Left out on purpose: two pillars that stand under the bridge, and small rock tips in the pit, each under 9 square yalms at the top. The flat floor at -23.9 in the walkable data is not drawn: nothing in the geometry shows it.",
+   "applies_to": {
+    "box": [
+     1030,
+     926,
+     1152,
+     994
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "door-5p4",
+   "text": "Door _5p4 at (640,1472), foot at -64.9, lies outside this map's floor and about 45 yalms below it. It has no opening here, and svgq doors goes on naming it.",
+   "applies_to": {
+    "feature": "_5p4"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tone-lowest",
+   "text": "The lowest point of the height tone is set to -50, the nearest that mapgen allows, so that the pit reads a little darker than the chamber, as on the game map.",
+   "applies_to": {
+    "box": [
+     1030,
+     926,
+     1152,
+     994
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f4e7f3a6bba9f42f4ccb84cc62b1587efd37a231",
+    "features.geojson": "1026895a785acbb8a449c771e475877933e6b19d",
+    "frame.json": "8ac09ca07d68d95accff252ce5a8b7315bd4f5f3",
+    "trim.json": "d971efc05d01b50a18210980eca53945633a39c2",
+    "walkable.geojson": "17d01b76a35ce318cb29af3d23ecdc949f4b074c"
+   },
+   "outputs": {
+    "drawing.svg": "6d907b78ada874399d654162964edbf799e05741"
+   }
+  }
+ ]
+}
