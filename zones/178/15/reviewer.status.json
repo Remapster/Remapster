@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -156,7 +156,38 @@
    "at": "2026-12-27",
    "why": "zone review r0",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "3699f6961aa0422283b066078d2ed9277ed91d7d",
+      "drawing.svg": "74d12b0010088a44c82c19eee4f49b5167832352",
+      "labels.json": "dcc6b2901dc24ebbffe49f49b613e4e914e36c19",
+      "map.svg": "0a5ad56e217dc24de093dbacd941045a5d33ba69"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "H-7/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The way to The Celestial Nexus stops with a seam instead of fading"
+      },
+      {
+       "id": "F008",
+       "role": "compose",
+       "cell": "H-7/d3",
+       "severity": "low",
+       "category": "design",
+       "title": "The shadow round the north platform is nearly gone at its south side"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -171,7 +202,35 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "edbced2c611d9ad2dc4a66e57f1ce7e9e1998a6c",
+      "frame.json": "a6f0eb3eb6bea0bbf43958931ef4223a09513f3c",
+      "walkable.geojson": "c429ce9f55df933d22991e8bc6f4a738c1b26226"
+     },
+     "cartographer": {
+      "edges.geojson": "069d7e6f1ac05ab5f739942b048d3f63a15124ab",
+      "features.geojson": "edbced2c611d9ad2dc4a66e57f1ce7e9e1998a6c",
+      "frame.json": "a6f0eb3eb6bea0bbf43958931ef4223a09513f3c",
+      "trim.json": "6761730a5c306019cd951bda735d2b29b4617fc8",
+      "walkable.geojson": "c429ce9f55df933d22991e8bc6f4a738c1b26226"
+     },
+     "decorator": {
+      "drawing.svg": "74d12b0010088a44c82c19eee4f49b5167832352",
+      "edges.geojson": "069d7e6f1ac05ab5f739942b048d3f63a15124ab",
+      "features.geojson": "edbced2c611d9ad2dc4a66e57f1ce7e9e1998a6c",
+      "frame.json": "a6f0eb3eb6bea0bbf43958931ef4223a09513f3c",
+      "trim.json": "6761730a5c306019cd951bda735d2b29b4617fc8",
+      "walkable.geojson": "c429ce9f55df933d22991e8bc6f4a738c1b26226"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -204,6 +263,16 @@
    "by": "zone-reviewer",
    "at": "2026-12-27",
    "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

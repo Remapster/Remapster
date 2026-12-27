@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "178/15",
- "next_id": 8,
+ "next_id": 9,
  "rounds": [
   {
    "loop": 1,
@@ -93,6 +93,36 @@
     "H-10": "East half of the south round room with its platform, unchanged; clean."
    },
    "summary": "The map is simple, closed and true to the data and the game map. The line on the 12 yalm drop in the spiral room is back, so the low way and the top of the ramp read as two heights again. Only the hard end of the way to The Celestial Nexus is left, a blemish for compose."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T08:52Z",
+   "reviewed": {
+    "decor.svg": "3699f6961aa0422283b066078d2ed9277ed91d7d",
+    "drawing.svg": "74d12b0010088a44c82c19eee4f49b5167832352",
+    "labels.json": "dcc6b2901dc24ebbffe49f49b613e4e914e36c19",
+    "map.svg": "0a5ad56e217dc24de093dbacd941045a5d33ba69"
+   },
+   "coverage": {
+    "G-7": "Low way's outer corner, unchanged; clean.",
+    "H-7": "The platform now shows as floor inside a ledge. Its shadow is strong at the north and west but nearly gone at the south: a low finding for compose. The arrow is right; the seam of the low way at x 1024 is as before (F002).",
+    "G-8": "West wall of the low way and the west hall's bay, unchanged; clean.",
+    "H-8": "The line on the 12 yalm drop stands and joins at both ends; unchanged and clean.",
+    "I-7": "The platform's ring opens to the ramp, the ramp's foot is open to the corridor, and the floor shows through. The ends of ledge-1 that lint names are the two sides of that opening, so they rightly keep their full width (W-10). Clean.",
+    "J-7": "The basin has the pond colour now, up to its closed outline; the corridor and the hall are unchanged and clean.",
+    "I-8": "West bay of the east hall only, unchanged; clean.",
+    "J-8": "Open floor of the east hall, unchanged; clean.",
+    "K-7": "Head of the basin in the pond colour, its outline closed; clean.",
+    "F-9": "Open floor of the west hall, unchanged; clean.",
+    "G-9": "West hall's south-east bay only, unchanged; clean.",
+    "F-10": "The basin has the pond colour now, up to its closed outline; the corridor leaves the hall open. Clean.",
+    "G-10": "The south platform's ramp opens west to the corridor, its foot open. The two ends of ledge-2 are the sides of that opening, so lint's loose ends are fine. Clean.",
+    "I-9": "West bay of the east hall only, unchanged; clean.",
+    "H-9": "South half of the spiral room, unchanged; clean.",
+    "H-10": "The south platform is a ring of floor with an even shadow round its foot, and nothing lies on it. Clean."
+   },
+   "summary": "The three findings of the zone review are fixed: the basins have the pond colour, and both warp platforms are floor inside an open ledge, true to the height map. The rest of the map is as approved in the last review. Two low blemishes are left, both for compose."
   }
  ],
  "findings": [
@@ -185,6 +215,13 @@
     {
      "loop": 1,
      "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The end of the low way is as before: a hard seam at x 1024 and both walls cut off square."
+    },
+    {
+     "loop": 2,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "The end of the low way is as before: a hard seam at x 1024 and both walls cut off square."
@@ -318,6 +355,13 @@
       "water-alcove-ne",
       "water-alcove-se"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All four basins show the greener pond colour, up to their closed outlines; their shapes are the same."
     }
    ],
    "role": "decorator",
@@ -338,7 +382,7 @@
    "category": "design",
    "title": "The basins have the river colour here and the pond colour on 178/2 and 178/5",
    "text": "The same water basins have two colours in this zone: maps 178/2 and 178/5 fill them with rm-f-pond, this map with rm-f-water. The data has the same model on all four maps (a sunken basin at the edge of a hall), and the game map gives them one colour. They are small closed basins, no sea, lake or river, so the greener pond colour is the right one (S-03, Z-01). Right: class rm-f-pond on the four shapes named here; their outlines stay. Also in: F-7, F-10, J-10.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F006",
@@ -369,6 +413,13 @@
       "platform-south",
       "platform-south-ramp"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The four landmark shapes are gone. Plain floor shows on both platforms and their ramps, and nothing lies on them."
     }
    ],
    "role": "decorator",
@@ -389,7 +440,7 @@
    "category": "wrong",
    "title": "The two warp platforms are closed shapes in the paper colour, on the other maps open floor",
    "text": "The warp platform is one model on all maps of this zone: a round platform about 2 yalms up, with a smooth ramp between two low side walls. The five maps draw it in five ways (Z-01). The one drawing that fits them all is the ledge alone: a ring open at the ramp, with the ramp's two sides, the ramp plain and open at its foot. Here each is a closed landmark filled with the paper colour, which reads as a thing people walk round, though they walk up the ramp and warp from it. Right: take out these four shapes, so that the floor shows; the cartographer has a finding for the ledge. Also in: H-10 (platform-south).",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F007",
@@ -418,6 +469,13 @@
       "ledge-1",
       "ledge-2"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-1 and ledge-2 run round the platforms and along both sides of the ramps, open at the ramp's foot, and lie on the rim in the height map. That they look the same as on 178/5 I cannot see from this folder."
     }
    ],
    "role": "cartographer",
@@ -432,7 +490,37 @@
    "category": "missing",
    "title": "The two warp platforms have no ledge, on the other maps they do",
    "text": "The warp platform is one model on all maps of this zone: a round platform about 2 yalms up, with a smooth ramp between two low side walls. The five maps draw it in five ways (Z-01). The one drawing that fits them all is the ledge alone: a ring open at the ramp, with the ramp's two sides, the ramp plain and open at its foot. Here no wall line stands on the drop, so there is no shadow at its foot either (W-05, H-06); only the decorator's landmark marks the place, and that is to go. Right: draw the ledge round each platform and along both sides of its ramp, as ledge-1 on 178/5, open at the ramp's foot: north platform round (1086, 896) with the ramp to the east, south platform round (962, 1280) with the ramp to the west. Also in: H-10.",
-   "status": "open"
+   "status": "fixed"
+  },
+  {
+   "id": "F008",
+   "role": "compose",
+   "cell": "H-7/d3",
+   "box": [
+    1070,
+    910,
+    1114,
+    946
+   ],
+   "ids": [
+    "ledge-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The shadow round the north platform is nearly gone at its south side",
+   "text": "The shadow at the foot of ledge-1 is clear at the north and west and nearly gone at the south, round (1086, 922). The height map shows the same drop of about 2 yalms on both sides, and the twin platform in the south round room (ledge-2) has an even shadow all round. H-06 asks for a shadow of the same strength along a drop of the same height. Right would be the shadow of ledge-2, mirrored. Also in: I-7.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
