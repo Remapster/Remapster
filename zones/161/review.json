@@ -20,6 +20,19 @@
     "161/2": 2,
     "161/16": 2
    }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T08:49Z",
+   "reviewed": {
+    "161/1": "e2bad9ec2cc28f75e42e3b704626a035d7c278c8",
+    "161/15": "88054d8d56ecc1d73460ee345fd6bcc86d0fad5a",
+    "161/16": "aa8e2d0ff8a4e68f0420db243fa4b6e122eca0dd",
+    "161/2": "e761d9457f858d78e2bb5223b9de9c68d149fd8d"
+   },
+   "summary": "All three findings are fixed and nothing new came up. The three ways between 161/1 and 161/2 are open on both maps, 161/16 now looks like the rest of the castle, and the outer wall is the same line on both maps. Whether the middle gate really opens is not proven by the data; that is for the editors.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -39,7 +52,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "wall-t26cf2 closes the middle passage that map 161/2 shows open",
@@ -51,6 +64,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "On 161/1 the wall is open from y 985 to 999 between two short pieces, and the way's floor runs on to the west and fades. It meets the middle way of 161/2, which has its sides at y 986 and 998 and the same short pieces at the same place. No data shows that the gate never opens."
     }
    ]
   },
@@ -81,7 +101,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The hall is drawn as a natural cave, the same stone on the other maps as built",
@@ -93,6 +113,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "161/16 has laid floor and straight built walls, at the same positions and with clean corners. It now matches 161/15 above it."
     }
    ]
   },
@@ -113,7 +140,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The castle's outer wall is drawn otherwise than on 161/1",
@@ -125,6 +152,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "On 161/2 the outer wall is 3 px wide and tapers to a point at both far ends, like wall-2 and wall-3 on 161/1. The short pieces between the ways have the same width."
     }
    ]
   }

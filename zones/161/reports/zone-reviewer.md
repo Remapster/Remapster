@@ -1,14 +1,13 @@
-# Zone review r0, zone 161
+# Zone review r1, zone 161
 
-Three findings: two medium (161/1 and 161/16, cartographer), one low (161/2, decorator).
+All three findings are fixed. There are no new ones.
 
-## What I am unsure of
+## For the editors to check
 
-- **The middle gate between 161/1 and 161/2.** The walkable floor runs through it and passages.json lists it, but bars stand there in 3D, and `doors.md` does not list it as a door. I took it for a gate that opens. If it never does, 161/1 is right and the middle way on 161/2 should be closed instead.
-- **161/16, built or natural.** The stone, the walls and the square shape are those of the other three maps, so I ask for built. The stone looks rough everywhere in this castle; if the editors want it natural, that would go for all four maps.
+- **Does the middle gate between 161/1 and 161/2 open?** Both maps now show the way open (161/1 at px 730, 992; 161/2 at px 1178, 992). For it: the walkable floor runs through, passages.json lists the passage, and the two listed doors of 161/1 have the same kind of bars. Against it: `doors.md` of 161/1 does not list this gate, and 161/2 has no list of doors at all. If it never opens, the way has to be closed on both maps.
+- **161/16, built or natural.** It is now drawn as built, like the other three maps. The stone looks rough everywhere in this castle; if you want it natural, that goes for all four maps.
 
 ## Looked at and left
 
-- The holes in the four towers of 161/2 lie over the rotundas of 161/15, and the hole in the middle of 161/15 over the middle of 161/16.
 - 161/16 has no walked way back up in the data. The four round pads there may be warps; signs for warps are not built yet.
-- The side rooms of 161/1 and 161/2 are not on the game map. They are walkable floor, so they stay.
+- At the open end of a way there is a very faint sliver of floor past the fade, on 161/1 near (674, 996) and on 161/2 near (1204, 977). It shows only when zoomed in.
