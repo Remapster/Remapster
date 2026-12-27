@@ -20,18 +20,36 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "79976464637d26dcb2f1eb8c12d3e8fb98f73f9d",
+    "edges.geojson": "f7a7588e17e49bb2736a7bbea797be79e23de879",
+    "features.geojson": "8f332ab40341dcc7f0cedc026fa474be02734386",
+    "frame.json": "df4dbc9b42e2919c0d91e5803ca68ea8e6a9b03b",
+    "trim.json": "b9be5faffd6574da01cdffbd2345c218c472ed88",
+    "walkable.geojson": "493702506107a73ec57271bf7ed60f4be278a998"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "east-tower-over-room",
-   "text": "The east watchtower is drawn as the game map draws it, like Ahmibi Watchtower. Its shape lies over the small octagon floor-15 at door _1g0 and hides it: the room is only 24 px wide.",
+   "id": "east-tower-north-of-room",
+   "text": "The east watchtower stands directly north of its room floor-15, not on its true place, so that the room and its west opening at door _1g0 show (F002). It rises over wall-7 on purpose, so its fill lies on that wall.",
    "applies_to": {
     "box": [
-     1244,
-     1115,
-     1284,
-     1156
+     1243,
+     1081,
+     1285,
+     1121
     ]
    },
    "meant": true,
@@ -113,6 +131,23 @@
    },
    "outputs": {
     "decor.svg": "4eec0957b507ac56f18e810bcce117a46b12e49d",
+    "labels.json": "d4c602cc09fab11acfc6187fcc8f935b21a5d406"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "79976464637d26dcb2f1eb8c12d3e8fb98f73f9d",
+    "edges.geojson": "f7a7588e17e49bb2736a7bbea797be79e23de879",
+    "features.geojson": "8f332ab40341dcc7f0cedc026fa474be02734386",
+    "frame.json": "df4dbc9b42e2919c0d91e5803ca68ea8e6a9b03b",
+    "trim.json": "b9be5faffd6574da01cdffbd2345c218c472ed88",
+    "walkable.geojson": "493702506107a73ec57271bf7ed60f4be278a998"
+   },
+   "outputs": {
+    "decor.svg": "62df3174de2f2e9736e0afdad0681c1c23de61b4",
     "labels.json": "d4c602cc09fab11acfc6187fcc8f935b21a5d406"
    }
   }
