@@ -70,6 +70,61 @@
     "F-12": "south end of the big cave closed, fits"
    },
    "summary": "The map is close to done: reef, caves, shores and the three wrecks sit on the data, every way is open and it reads as drawn by hand. Two things need work: the way past the exit to Caedarva Mire turns north while its arrow points west, and a rock column that the game map shows in the west is missing. The rest is small."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T13:02Z",
+   "reviewed": {
+    "decor.svg": "b0961cfb2a40b7db3f84afa9dce537c70269da7a",
+    "drawing.svg": "22471673bf778afe6ee3be1d70281daecee69fb3",
+    "labels.json": "ce25ac3f6cacbc5eb97f253744d8827b1d33ac17",
+    "map.svg": "3ae1bef323794c17b24f01e2d3076c62f2a953b4"
+   },
+   "coverage": {
+    "E-6": "arrow starts at x 720, right at the end of the way; name clear of it",
+    "F-6": "way past the exit goes straight west and fades, in line with the arrow",
+    "E-7": "column at 688,884 drawn as a closed rock at the pool's edge; way west of it open; pool line meets it",
+    "F-7": "pool shore and ledge-1 join as before, arrow unchanged",
+    "G-6": "both small columns at the fork are drawn, with room to walk round them",
+    "H-6": "unchanged and clean: shore, inlets, big rock",
+    "G-7": "unchanged and clean: cave, door _1i8, ledges 2, 3 and 13",
+    "H-7": "unchanged and clean: way to the reef open",
+    "I-6": "unchanged and clean: reef arms and the wreck's aft",
+    "J-6": "unchanged and clean: reef neck and arm",
+    "I-7": "hatches are now outlines on the deck and the floor crumb is gone; wreck open at all planks",
+    "J-7": "wreck's stern as before, hatch shows the deck inside",
+    "J-8": "water and shore clean",
+    "K-8": "coast clean",
+    "J-9": "shore runs without a break to both ways, which fade out inland; a few paler px on wall-59 at 1330,1153 are no fault worth a round",
+    "K-9": "coast clean, only the faded tip of the way reaches in",
+    "F-8": "ways to 54/8 open and fading, unchanged",
+    "G-8": "west wreck's hatches show the deck inside; planks open, ledges as before",
+    "F-9": "unchanged and clean: cave, ledge-12, shores",
+    "G-9": "unchanged and clean: pool shores",
+    "H-8": "unchanged and clean: ridge, lagoon, planks",
+    "I-8": "unchanged and clean: covered way open, reef way fits",
+    "H-9": "south wreck's hatches show the deck inside; its ways open",
+    "I-9": "unchanged and clean: shore and column",
+    "F-10": "unchanged and clean: reef and tunnel",
+    "E-11": "unchanged and clean: tunnels and big cave",
+    "F-11": "fourth column at 720,1385 drawn, ways round it open",
+    "G-10": "unchanged and clean: pool, island, rocks",
+    "H-10": "unchanged and clean: ledge-7, its arrow, door _1i4",
+    "G-11": "fourth column at 848,1449 drawn, ways round it open",
+    "I-10": "unchanged and clean: way past the arch leg open",
+    "J-10": "southeast way meets the reef and the shore without a seam",
+    "I-11": "unchanged and clean: cave, ledge-15, door _1i3",
+    "J-11": "clean, southeast reef closed in the south",
+    "G-5": "unchanged and clean: shrine chamber",
+    "H-5": "unchanged and clean: shrine tunnel, ledge-14",
+    "K-6": "coast unchanged and clean",
+    "K-7": "sea and coast point unchanged and clean",
+    "K-10": "southeast reef's east side closed and clean",
+    "E-12": "unchanged and clean: south end of the big cave",
+    "F-12": "unchanged and clean: south end of the big cave"
+   },
+   "summary": "All seven findings of the last review are put right, and nothing new turned up in the changed cells or beside them. The way out to Caedarva Mire now agrees with its arrow, the missing rock columns are there, and the shore runs through to both ways to map 54/10. The map is ready for the editors."
   }
  ],
  "findings": [
@@ -88,7 +143,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The way past the exit turns north, the arrow points west",
@@ -110,6 +165,13 @@
      "changed": [
       "floor-28"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The way runs straight west from the exit and fades at x 728, in line with the arrow."
     }
    ]
   },
@@ -128,7 +190,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The exit arrow starts far from the end of the way",
@@ -150,6 +212,13 @@
      "changed": [
       "exit.zone_line:z1ia"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The arrow starts at x 720, close to the end of the way, and the name moved with it."
     }
    ]
   },
@@ -165,7 +234,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The rock column at 688,884 is missing",
@@ -190,6 +259,13 @@
       "wall-t46bce",
       "wall-t46bce.1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-61 draws the column at 688,884 as a closed rock at the pool's edge, with no floor inside; the way west of it is open."
     }
    ]
   },
@@ -205,7 +281,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Small rock columns in three caves are not drawn",
@@ -231,6 +307,13 @@
       "wall-64",
       "floor-5"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All four columns are drawn, at 919,798, 931,790, 720,1385 and 848,1449, with room to walk round each."
     }
    ]
   },
@@ -254,7 +337,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The flat hatches on the wrecks look like obstacles",
@@ -281,6 +364,13 @@
       "wreck-south.hatch-1",
       "wreck-south.hatch-2"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All six hatches are outlines only, and the deck shows inside them."
     }
    ]
   },
@@ -300,7 +390,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "A crumb of floor lies on the water beside the plank",
@@ -322,6 +412,13 @@
      "changed": [
       "floor-5"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The crumb at 1177,885 is gone; only the plank crosses to the hull."
     }
    ]
   },
@@ -341,7 +438,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The shore line has gaps between the two ways to 54/10",
@@ -364,6 +461,13 @@
       "floor-26",
       "floor-27"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The shore line now reaches both ways without a gap or a square end. wall-59 is a little paler for a few px at 1330,1153, which does not show at normal size."
     }
    ]
   }
