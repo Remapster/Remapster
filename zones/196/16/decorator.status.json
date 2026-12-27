@@ -1,0 +1,128 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "96bb8d43c67c6bc1b85aa87aad99adc946fae8ad",
+    "edges.geojson": "86c0c18af959cc50ddddb27def5d8a7f7a183317",
+    "features.geojson": "97dd33041a9f9632b5f3440c1a773c7f5a1574db",
+    "frame.json": "acd6af5b39b194dceb9ed02023509bb71e129949",
+    "trim.json": "cc3dcc34cd45373f372231384dcfd83934222d6e",
+    "walkable.geojson": "1676a5844f6baf75874c57fc4e933b4cbf6ec904"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ponds-to-the-wall",
+   "text": "The three ponds run up to the chamber's north wall, about 5 px past the water of the data. The game map draws them so, and the strip behind the water is only the foot of the rock wall. The thin edge is drawn on the floor side only.",
+   "applies_to": {
+    "box": [
+     808,
+     798,
+     1176,
+     827
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-stairs",
+   "text": "The floor climbs at two bends, but the texture shows only the cart track there and no steps: both are ramps and stay plain floor.",
+   "applies_to": {
+    "box": [
+     793,
+     984,
+     842,
+     1022
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-stairs-east",
+   "text": "The same as no-stairs, for the climb south of the middle pond.",
+   "applies_to": {
+    "box": [
+     1015,
+     896,
+     1062,
+     935
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rubble-left-out",
+   "text": "The rubble heap in the eastern pond chamber is not drawn: the game map does not show it, and the walkable floor runs over it.",
+   "applies_to": {
+    "box": [
+     1135,
+     829,
+     1164,
+     857
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose. The game map prints only the title, the map has no exit to another zone, and the three passages in the south get no name.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "96bb8d43c67c6bc1b85aa87aad99adc946fae8ad",
+    "edges.geojson": "86c0c18af959cc50ddddb27def5d8a7f7a183317",
+    "features.geojson": "97dd33041a9f9632b5f3440c1a773c7f5a1574db",
+    "frame.json": "acd6af5b39b194dceb9ed02023509bb71e129949",
+    "trim.json": "cc3dcc34cd45373f372231384dcfd83934222d6e",
+    "walkable.geojson": "1676a5844f6baf75874c57fc4e933b4cbf6ec904"
+   },
+   "outputs": {
+    "decor.svg": "3484da20a32a374fe869803e3ea3c87cd37ef7ad",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
