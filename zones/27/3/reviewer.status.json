@@ -1,0 +1,72 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "f046f30659a09fd18b3b86a07c18a28229cb1ab0",
+      "drawing.svg": "88082b84f492c4dca4748bfbb3da9b7b100e0150",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "c4bc072395c63b8b05db9e257e09fadbd467ef71"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "G-7/c2",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The sunken channels read as solid wall"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "K-6/d2",
+       "severity": "low",
+       "category": "design",
+       "title": "Open wall ends of the two east corridors are cut square"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "L-8/c2",
+       "severity": "low",
+       "category": "wrong",
+       "title": "Faint darker patch on flat floor at the chamber doors"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 medium, sent back from the cartographer"
+  }
+ ]
+}
