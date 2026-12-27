@@ -12,3 +12,7 @@ No feedback and no findings were given.
 
 - The one-way arrow rests on measured heights: the ledge is 1.9 yalm high and no rubble within a step of its top touches it. Nobody tried it in the game.
 - The garden's roots are large and could be taken for trees. If editors want them, tree stencils would go there.
+
+# Round r1
+
+No findings for the decorator. The cartographer made the whole garden laid floor (F003). The walkway's edge did not move, so the pond and its edge still fit it. Decor and labels are unchanged; the preview was looked at again.
