@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "208/5",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -52,5 +52,42 @@
    "summary": "The map shows the whole cave: tunnel, corridors, halls and chambers have the shapes of the data and the composition of the game map. Both exits and all 12 doors are open, walls join, labels are clear. Nothing to change."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F017",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "I-5",
+   "box": [
+    1092,
+    622,
+    1140,
+    658
+   ],
+   "ids": [
+    "floor-4",
+    "floor-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The ways past the exits are dashed",
+   "text": "Past the exits the walls are drawn solid and fading on maps 1, 4, 6, 7 and 8, and dashed here, though the ways are of the same kind: roofed corridors and tunnels that run on, with nothing more over them than over the rest of the map. The game map draws the ways on in solid lines too, where it shows them. One zone has one style for this (Z-01, E-02). Right: data-covered=\"no\" on floor-4 and floor-2. Also in: D-8.",
+   "status": "open"
+  }
+ ]
 }
