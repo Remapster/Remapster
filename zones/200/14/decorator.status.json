@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "88d6db01ca8be83caf339621f17f3b253817d5cf",
+    "edges.geojson": "a3ec48820c697906691bf89873782b77acfa03f6",
+    "features.geojson": "8827d878bc941d76e262ccf576729f9c95d2a778",
+    "frame.json": "f14cd00bc767db1a84f9909b82c0e77bef27c9c1",
+    "trim.json": "0b4c87bc056fcfe581f9ca12f7c06adc7249bd82",
+    "walkable.geojson": "d42d13e4bc99d9443cf80dff22f2c7f5577b1c29"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "machine-landmark",
+   "text": "The machine in the middle of the chamber is drawn as a landmark, traced from its foot in the texture and height maps. The game map does not show it: it is added because it stands about 10 yalm high and people walk round it. It has the paper colour, as the game map gives it no gold.",
+   "applies_to": {
+    "box": [
+     1368,
+     1044,
+     1390,
+     1068
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-labels",
+   "text": "The map has no labels on purpose: the game map prints no name here, the brief lists no exit, and a passage to another map gets no name (E-04). The machine has no name in the sources.",
+   "applies_to": {
+    "box": [
+     1240,
+     1020,
+     1412,
+     1092
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "floor-recess",
+   "text": "The round recess in the chamber floor, about 0.4 yalm deep, has no line and no stairs: people walk over its edge and the game map leaves it out.",
+   "applies_to": {
+    "box": [
+     1356,
+     1036,
+     1396,
+     1076
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-arch-open",
+   "text": "The arch to map 200/3 is drawn open. In the 3D view brick fills it and the game map draws a line across it, but the brief measures floor running through. I drew nothing there. Whether it stays open is for the reviewer to decide.",
+   "applies_to": {
+    "box": [
+     1272,
+     1044,
+     1288,
+     1068
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "88d6db01ca8be83caf339621f17f3b253817d5cf",
+    "edges.geojson": "a3ec48820c697906691bf89873782b77acfa03f6",
+    "features.geojson": "8827d878bc941d76e262ccf576729f9c95d2a778",
+    "frame.json": "f14cd00bc767db1a84f9909b82c0e77bef27c9c1",
+    "trim.json": "0b4c87bc056fcfe581f9ca12f7c06adc7249bd82",
+    "walkable.geojson": "d42d13e4bc99d9443cf80dff22f2c7f5577b1c29"
+   },
+   "outputs": {
+    "decor.svg": "b94c3c7523832e02ccd2c4dc99a6b16ec321c496",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
