@@ -1,0 +1,97 @@
+{
+ "format": "remapster-findings/2",
+ "map": "178/3",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T08:30Z",
+   "reviewed": {
+    "decor.svg": "44052eca9476aff2a1944cde0edc0299048476f8",
+    "drawing.svg": "9db897d112bf393068f3f621aec0be431026808f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "83e02079f23fc86c0ec11eaee5c7a0530dd6fdfe"
+   },
+   "coverage": {
+    "E-5": "corridor corner at d4 joins the hall cleanly, floor and wall agree",
+    "F-5": "round hall closed, open to the corridor; warp platform with ledge and faint stair at its true place, foot of the stair open as it should be; shadow at the drop is H-06",
+    "J-5": "mirror of F-5: hall closed, platform ledge and stair right, corridor mouth open",
+    "K-5": "corridor corner at a4 joins cleanly, open to hall and south",
+    "E-6": "corridor side straight, the zigzag left out rightly (W-07, game map)",
+    "F-6": "gate _4ye open; its frame is about 1 yalm a side, too small to show; corridor walls whole",
+    "E-7": "corridor corner joins the hall, no gap",
+    "F-7": "hall right, both mouths open, _my3 is a standing stone and rightly absent; rim of the channel has its line, water inside it",
+    "G-6": "corridor straight, gate _4yf open, nothing missing",
+    "H-6": "corridor corner at a4 and b4 joins cleanly",
+    "G-7": "corridor's south wall whole; at a4 the far end of the north-west channel, whose straight sides miss the narrow middle",
+    "H-7": "centre hall whole, both mouths open; standing stones _my1 and _my2 rightly absent",
+    "I-6": "far end of the north-east channel at d4, closed as on the game map; its straight sides miss the narrow middle",
+    "J-6": "corridor's west wall whole; the channel's east side at a4 runs outside the blocks of the narrow middle",
+    "I-7": "corridor's north wall whole; channel side at d1 too far out, same fault as the other three",
+    "J-7": "hall right, mouths open, rim of the channel has its line; _my0 is a standing stone, rightly absent",
+    "K-6": "corridor's east wall straight and whole, gate _4yh open",
+    "K-7": "corridor corner at a1 and a2 joins cleanly",
+    "F-8": "far ends of both west channels, closed as on the game map; their straight sides miss the narrow middle",
+    "E-9": "corridor corner at d3 and d4 joins the hall cleanly",
+    "F-9": "hall right, both mouths open, channel rim lined; the channel's west side at d1 is part of the outline fault; _4yw is a standing stone, rightly absent",
+    "G-8": "ends of the two west channels; nothing between the halves, as on the game map",
+    "H-8": "corridor corners of both halves; the gap between the halves is meant and right, the game map has it too",
+    "G-9": "corridor's north wall whole; the channel's east side at a1 is part of the outline fault",
+    "H-9": "centre hall whole, both mouths open; standing stones _4yx and _4yy rightly absent",
+    "I-8": "both corridors' outer walls straight and whole, gate _4yg open, gap between the halves meant",
+    "J-8": "corridor corners at a1, b1 and a4, b4 join cleanly",
+    "I-9": "corridor's south wall whole, gate _4yc open; channel side at d4 is part of the outline fault",
+    "J-9": "hall right, both mouths open, channel rim lined; the channel's sides are part of the outline fault; _4yz is a standing stone, rightly absent",
+    "K-9": "corridor corner at a3 and a4 joins cleanly, rest is empty paper as it should be",
+    "E-10": "corridor's west wall straight and whole",
+    "F-10": "gate _4ya open, corridor walls whole; corridor corner at c1 and d1 joins cleanly",
+    "E-11": "corridor corner at d1 and d2 joins the hall cleanly",
+    "F-11": "hall closed, corridor mouth open; warp platform, ledge and faint stair right, the stair's foot open as meant",
+    "G-10": "corridor's south wall straight and whole, gate _4yb open",
+    "H-10": "corridor corner at a1 and b1 joins cleanly",
+    "I-10": "far end of the south-east channel, closed as on the game map; its outline is part of the channel fault",
+    "J-10": "corridor's west wall whole; channel's east side at a1 is part of the outline fault",
+    "J-11": "hall closed, corridor mouth open; warp platform, ledge and faint stair right, the stair's foot open as meant",
+    "K-10": "corridor's east wall straight and whole, gate _4yd open",
+    "K-11": "corridor corner at a1 and a2 joins cleanly"
+   },
+   "summary": "The map is clean and close to the game map: halls, corridors, warp platforms and stairs are at their true places, every wall joins, and nothing closes a way. One fault is left: the four side channels are drawn as plain wedges, where the game map and the data have a narrow middle between two wider ends."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "F-7/d4",
+   "box": [
+    790,
+    916,
+    857,
+    985
+   ],
+   "ids": [
+    "ledge-tb6adb",
+    "ledge-7",
+    "ledge-tea994",
+    "ledge-tccf19"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The four side channels lack their narrow middle",
+   "text": "The closed line of each side channel runs straight from the hall to the wide far end, so the channel reads as a wedge. The game map draws a narrow middle between two wider ends (M-01, M-03), and the height map and texture agree: on both sides of the middle stand blocks up to about 5 yalms over the bed, and the line now runs outside them, so water lies over the blocks. Right looks like this: bring both long sides in along the inner edge of the blocks, in a few plain points, and leave the rim in the hall and the far end as they are. For ledge-tb6adb, read from the height map: the north-east side about (816,925), (823,931), (823,942), (832,951), (853,953); the south-west side about (825,981), (823,962), (814,952), (802,951), (797,944). That leaves a middle about 13 px wide. The other three are mirrors of it: ledge-7 at (2048-x, 1792-y), ledge-tea994 at (x, 2048-y), ledge-tccf19 at (2048-x, y+256). The decorator's water then follows the new lines. Also in: G-7, F-8, G-8, I-6, J-6, I-7, J-7, F-9, G-9, I-9, J-9, I-10, J-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
