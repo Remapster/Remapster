@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "8ab868b1d3d974ce67ff2615c818eba5d9553d3f",
+    "features.geojson": "8f8541c549351b5f2858598b845f99d99d1b9111",
+    "frame.json": "810908ff42b0c2fd75d717fb1eeeda2a3f816365",
+    "trim.json": "9a90bb8e6c0bd66ae35d007cc0491e99c947ce1a",
+    "walkable.geojson": "5bc4342eaa56e5ccc6af77b133b9d183feebb17e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -98,7 +115,7 @@
   },
   {
    "id": "columns",
-   "text": "Stone columns stand in the big hall near (1412, 796), (1264, 857), (1283, 869) and (1362, 867), and six thin ones in the north-east cave. The game map draws none, so they have no line and the floor runs on under them. Drops reported at these spots are the columns.",
+   "text": "The four thick stone columns in the big hall, at (1412, 796), (1264, 857), (1283, 869) and (1361, 866), have a small closed wall each, though the game map draws none: players walk round them. They are solid, no holes or pits. The six thin ones in the north-east cave have no line and the floor runs on under them; drops reported there are these columns.",
    "applies_to": {
     "box": [
      1240,
@@ -132,6 +149,24 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "one-tone",
+   "text": "The floor has one tone from the hall at -34 to the exit tunnel at 16 yalm. Neither other tone points nor a divided floor change it: compose gives connected floor one tone. See the reply to F001, with the cuts where the shade should change.",
+   "applies_to": {
+    "box": [
+     640,
+     680,
+     1540,
+     1424
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -148,6 +183,21 @@
    },
    "outputs": {
     "drawing.svg": "08e362815411a920c5f3cb3124faa744d2e79f65"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "8ab868b1d3d974ce67ff2615c818eba5d9553d3f",
+    "features.geojson": "8f8541c549351b5f2858598b845f99d99d1b9111",
+    "frame.json": "810908ff42b0c2fd75d717fb1eeeda2a3f816365",
+    "trim.json": "9a90bb8e6c0bd66ae35d007cc0491e99c947ce1a",
+    "walkable.geojson": "5bc4342eaa56e5ccc6af77b133b9d183feebb17e"
+   },
+   "outputs": {
+    "drawing.svg": "73642d894f3aca50b0ac40738da125ecea1268ed"
    }
   }
  ]

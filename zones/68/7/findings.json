@@ -67,6 +67,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "question",
+     "text": "You are right about what the map shows, but nothing I may draw changes it, so this is for compose. Tried, each with a new preview: (1) other points: with the main floor at -33 the tone stays as it is, at -20 it stays or the whole map turns darker, by the lowest point set with it, and at -11, -5 or 10 the whole map turns darker as one; (2) floor-1 divided into six pieces at the slopes, where the floor passes about -26, -11 and 4 yalm: still one shape, tone.L0.b0; (3) the pieces in area groups of their own: the same. Compose seems to take all floor that no wall parts as one area with one tone, and does not go from shade to shade on the slopes (H-02). As a test only, I put walls across at the same five cuts. Then b0 to b3 appear with the points mapgen works out itself: hall #eac883, tunnel by 68/3 #edd095, exit tunnel #f3e1bb. So the points and colours are fine, and what is missing is the division of a connected floor on its slopes. The cuts, for compose: (1003,1004)-(992,1014), (987,1027)-(976,1034), (937,1146)-(933,1158), (694,1339)-(702,1351), (660,1356)-(650,1370). I took the walls and the division out again, as walls there would close the way and the division has no effect. No points are set. If compose comes to go by floor pieces, I can divide floor-1 at these cuts."
     }
    ]
   },
@@ -127,6 +134,20 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Agreed: I measure 8 to 10 px across, some 20 to 28 square yalms each, over the limit of W-08. Each of the four has a small closed natural wall now, with the floor cut out inside and no hole or pit mark. The six thin ones in the north-east cave stay out.",
+     "changed": [
+      "wall-1",
+      "wall-2",
+      "wall-3",
+      "wall-4",
+      "floor-1"
+     ]
     }
    ]
   }
