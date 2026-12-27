@@ -1,0 +1,143 @@
+{
+ "format": "remapster-findings/2",
+ "map": "55/8",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T14:50Z",
+   "reviewed": {
+    "decor.svg": "d2c14a810ff8eb007e8ceebd2f4ba281564bb70c",
+    "drawing.svg": "5aa5c18eecd62f367f31ba6dcbaf20a663543fe4",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "0a0539a3a3ec60cadb7e5d5580f8601a66f59c20"
+   },
+   "coverage": {
+    "I-5": "wreck, two gangplanks, both boulders and the barrier way between them drawn; the way fades out north-west; the wall-throughs at _1jr are the boulders on either side of the opening",
+    "J-5": "cave-side wall follows the ground, way round the boulder open, clean",
+    "I-6": "islet and plank bridge to the main shore join; ledge-34 is the free end of the mound's step; clean",
+    "J-6": "ledge-40 stands on the drop from the mound (15) to the shore (5), as on the game map; arrow starts on the mound; tunnel east open",
+    "G-6": "open sea only, edge of the wash soft, clean",
+    "H-6": "plank way runs out north and fades; coast and boulder follow the data; clean",
+    "G-7": "both boulders and the way between them drawn; gap south of the small boulder checked against the walkable floor",
+    "H-7": "tunnel, climb round the rock and upper tunnel all open; ledge-17 stands on the 18 to 10 drop",
+    "I-7": "ledges 13 and 14 close the mound against both shores as the heights have it; gangplank opens the hull; arrow crosses ledge-14 onto the shore",
+    "J-7": "shore fades out where the data ends, as the game map does; cave chamber closed and reached by the tunnel; arrow head on the shore",
+    "F-8": "wall-26 closes the south-west plank way at a4; north plank way and the bridge east are drawn, boulders in place",
+    "E-9": "the south-west plank way runs out and fades; its mouth in F-8 is walled, see the finding",
+    "F-9": "high mound and its shore drawn; the shore nobody reaches has paler lines, as it should",
+    "G-8": "bridge from the islet joins the shore; ledges 11 and 12 close the mound to both shores; tunnel open",
+    "G-9": "wreck and its two gangplanks open; ledge-53 stands on a real drop of 6 to 10 yalms, its free top end is where the ground levels out by the gangplank; arrow crosses it downwards",
+    "H-8": "second climb round its rock is open, ledge-16 on the drop; both shores follow the ground and end at the rock between them; arrow head on the south shore",
+    "I-8": "shore and coast follow the data and the game map, clean",
+    "H-9": "shore and wreck's side, clean",
+    "I-9": "stern of the south wreck with its stairs, rest is sea, clean",
+    "H-10": "mound, ledges 54 and 55 and gangplank right; darker strip across the shore where its context floor begins, and a gap in the coast line, both for compose",
+    "I-10": "only the wreck's side and sea, clean",
+    "F-10": "shore nobody reaches fades out, the coast goes on paler; short stretch of water edge without a line, see the compose finding",
+    "G-10": "tunnel, three pillars and the round chamber with its rock match the texture, all ways open",
+    "G-11": "way to 55/4 is open, dashed under the rock and fades out, clean"
+   },
+   "summary": "The map follows the game map closely: four wrecks, the two climbs in the caves, the mounds with their ledges and the shores are all there and read well. One way is shut that should be open: wall-26 closes the plank way in the south-west. The rest is two small blemishes for compose."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "F-8/a4",
+   "box": [
+    718,
+    1074,
+    734,
+    1088
+   ],
+   "ids": [
+    "wall-26",
+    "floor-84",
+    "floor-24"
+   ],
+   "severity": "high",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "wall-26 closes the plank way to the south-west",
+   "text": "The first piece of wall-26, from (726,1077) to (729,1084), runs across the mouth of the plank way floor-84, and a small wedge of water shows between the planks and the shore floor-24. The walkable floor is one piece there, from the shore over the planks, and the texture and heights show the planks lying on the rock at about 4 yalms. The brief has door _1ji and the way to 55/5 here. As drawn, a player reads the way as shut. Right: wall-26 starts at the end of wall-86, near (729,1085), with no line between there and the boulder wall-29, and the shore's floor meets the planks with no water between. Also in: F-9, E-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "H-10/a2",
+   "box": [
+    973,
+    1277,
+    998,
+    1281
+   ],
+   "ids": [
+    "floor-45",
+    "floor-113"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Darker strip across the shore where the context floor begins",
+   "text": "A strip about 1.6 px high, from y 1278.4 to 1280, runs from wall to wall over the shore, about 10 levels darker than the floor on both sides. It lies where floor-45 meets the context floor-113; the grid has no line there (the nearest are at 1216 and 1344). It looks like a faint line across the way. Right: the floor goes on without a seam, as E-02 asks.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "compose",
+   "cell": "H-10/b3",
+   "box": [
+    990,
+    1302,
+    1002,
+    1322
+   ],
+   "ids": [
+    "coast.south",
+    "coast.east",
+    "coast.south-west",
+    "coast.north-east"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The coast has no line for a short stretch where the shore's walls fade out",
+   "text": "The decorator's coast lines start at the end of the drawn shore, but in the finished map their first piece is missing: coast.south is drawn from (1000,1304) and shows only from about (992,1321); coast.east is drawn from (1240,935) and shows only from about (1272,954). In between, water meets land with no line, for about 15 to 40 px. S-04 wants a line along the whole coast. Right: the pale coast line takes over where the wall fades out. Also in: J-7 and J-8 (coast.east), F-10 (coast.south-west, near 780,1250), I-5 (coast.north-east, near 1164,610).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

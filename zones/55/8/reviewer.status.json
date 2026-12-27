@@ -1,0 +1,72 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "d2c14a810ff8eb007e8ceebd2f4ba281564bb70c",
+      "drawing.svg": "5aa5c18eecd62f367f31ba6dcbaf20a663543fe4",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "0a0539a3a3ec60cadb7e5d5580f8601a66f59c20"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "F-8/a4",
+       "severity": "high",
+       "category": "wrong",
+       "title": "wall-26 closes the plank way to the south-west"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "H-10/a2",
+       "severity": "low",
+       "category": "readability",
+       "title": "Darker strip across the shore where the context floor begins"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "H-10/b3",
+       "severity": "low",
+       "category": "missing",
+       "title": "The coast has no line for a short stretch where the shore's walls fade out"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 high, sent back from the cartographer"
+  }
+ ]
+}
