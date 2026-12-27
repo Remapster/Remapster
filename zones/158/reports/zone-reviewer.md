@@ -1,12 +1,14 @@
-# Zone review r0, zone 158
+# Zone review r1, zone 158
 
-16 findings: 11 medium, 5 low. The passages between 158/1, 158/2 and 158/3 were followed on the drawings, by heights and position; they agree.
+10 findings fixed, 6 withdrawn, 2 new: 1 medium (158/6), 1 low (158/3).
+
+**My mistake in r0.** I took the ramps for smooth and asked for their step lines to go. The roles showed that they have low steps of about 0.25 yalm. I looked again from eye height and measured 158/4, 158/5 and 158/6, and they are right. The lines stay, and 158/6 needs them too.
 
 ## What I am unsure of
 
-- **Laid or natural stone.** The ground is the same pale stone on all six maps, without joints. I chose laid, because the style guide names a tower as laid stone and the game map draws clean curves. If the editors see it as natural, 158/1 and 158/3 must change instead.
-- **Ramps.** They look smooth in 3D, and the heightmaps are too coarse to rule out very low steps. passages.json calls some of them stairs.
-- **The lift.** 158/1 names it "Elevator". A lower gate of it (_4e3) stands at 115 yalm over the shaft of 158/4, whose ramp ends at 113; the last turn above belongs to 158/1. So I did not ask for the name on 158/4. An editor who knows where the lift stops may want it there.
-- **Shafts.** 158/4 has a pit and the others holes: no walked floor shows under 158/4 in the data. On 158/1 the middle of the south-east ramp is unfilled inside a closed line; its floor joins the entrance at the same height, so I left it.
-- **Foot of 158/4.** The ramp starts at 48 yalm with no floor below it in the data, and nothing says how people go on to 158/5. These lie elsewhere in the zone, so it may be a warp.
-- **Corridors of 158/6.** Five end where the data ends, with no exit known, and the game map does not draw them or the hall. I raised nothing.
+- **Low steps.** Each riser is only about 0.25 yalm. The style guide says stairs are drawn and names no smallest height. If the editors want such low steps plain, it should be so on all six maps.
+- **Raised platform.** On 158/1 it has a soft shadow at its foot, on 158/3 none, as the one is a ledge and the other a landmark. I raised nothing.
+- **Laid or natural stone.** The stone has no joints. All six maps now show it as laid; the editors may see it otherwise.
+- **The lift.** It seems to stop just above the ramp of 158/4, on the last turn, which belongs to 158/1. Only 158/1 has the name "Elevator".
+- **Shafts.** 158/4 has the darker pit and the others holes, as no walked floor shows under 158/4 in the data. On 158/1 the middle of the south-east stairs is unfilled, as its floor joins the entrance.
+- **Ways on.** The data does not show how people get from the foot of 158/4 to 158/5, or where the five open corridors of 158/6 lead.

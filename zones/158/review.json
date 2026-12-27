@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "158",
- "next_id": 17,
+ "next_id": 19,
  "rounds": [
   {
    "loop": 1,
@@ -25,6 +25,21 @@
     "158/5": 2,
     "158/6": 2
    }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T12:19Z",
+   "reviewed": {
+    "158/1": "6522fa7b8a2d32861974442b6e6360e4919a41ff",
+    "158/2": "c4c29032a99224a06e31d12c5da52788e66b3762",
+    "158/3": "221a60095b75aadf4859a3223e4a873556fd9ebd",
+    "158/4": "ad2a429d375ced7eadd7754bf41b7bfe88503b49",
+    "158/5": "ebcab5383e5d999d12bd1a3cac8ca84111b4b471",
+    "158/6": "d561efba585e7b3ff6415948d45fda8b80eb71b3"
+   },
+   "summary": "The six maps now look like one hand: laid floor, built walls, one pale tower outline and a name on each of the three floors, and the passages still fit. The low steps of the ramps are real, so the findings against their lines are withdrawn. The turning stairs of 158/6 are now the ones that lack them.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -41,7 +56,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The name Tenth Floor is missing",
@@ -53,6 +68,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Tenth Floor stands under the title at about (1024, 413), in the same style and place as the floor names of 158/2 and 158/3."
     }
    ]
   },
@@ -94,7 +116,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The eleventh floor is drawn as a cave",
@@ -106,6 +128,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Laid floor and built walls with clean curves; beside 158/1 and 158/3 it now looks like the same tower. The holes are still filled."
     }
    ]
   },
@@ -127,7 +156,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The ramp is drawn as natural ground with uneven walls",
@@ -139,6 +168,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The ring is laid floor between two clean circles, like the ramps of the other maps, and the pit is still filled."
     }
    ]
   },
@@ -160,7 +196,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The ramp and its foot passage are drawn as natural ground with uneven walls",
@@ -172,6 +208,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Ring and passage are laid floor with a clean circle and straight sides, open to the east at the same place as on 158/6."
     }
    ]
   },
@@ -199,7 +242,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Hall, corridors and ramp are drawn as a cave",
@@ -211,6 +254,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Hall, corridors and ring are laid floor with built walls, in one style with 158/1 to 158/3; all ways are open."
     }
    ]
   },
@@ -231,7 +281,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The open shaft inside the ramp is drawn as floor",
@@ -243,6 +293,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The shaft is a filled hole up to its line, as on 158/6."
     }
    ]
   },
@@ -264,7 +321,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "withdrawn",
    "loop": 1,
    "raised": 0,
    "title": "Step lines on smooth ramps",
@@ -276,6 +333,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "withdrawn",
+     "text": "I was wrong: from eye height the way up to the platform shows clear risers and treads, and the ramps have the same build as those of the other maps. I judged from above and from too far off. F-08 asks for the lines, so they stay."
     }
    ]
   },
@@ -297,7 +361,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "withdrawn",
    "loop": 1,
    "raised": 0,
    "title": "Step lines on smooth ramps",
@@ -309,6 +373,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "withdrawn",
+     "text": "I was wrong: looking uphill from (795, 1205) the level treads and upright faces show. I judged from above and from too far off. The lines stay."
     }
    ]
   },
@@ -329,7 +400,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "withdrawn",
    "loop": 1,
    "raised": 0,
    "title": "Step lines on smooth ramps",
@@ -341,6 +412,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "withdrawn",
+     "text": "I was wrong: the reply measures level treads with drops of about 0.24 yalm, and I find the same pattern on the ramps of 158/4, 158/5 and 158/6. I judged from above and from too far off. The lines stay."
     }
    ]
   },
@@ -360,7 +438,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "withdrawn",
    "loop": 1,
    "raised": 0,
    "title": "Step lines on a smooth ramp",
@@ -372,6 +450,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "withdrawn",
+     "text": "I was wrong: from (1000, 985) low over the floor the steps show, and the heights stay level for 4 to 7 degrees and then rise by about 0.25 yalm. The lines stay. What is missing are those on 158/6, a new finding."
     }
    ]
   },
@@ -391,7 +476,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "withdrawn",
    "loop": 1,
    "raised": 0,
    "title": "Step lines on a smooth ramp",
@@ -403,6 +488,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "withdrawn",
+     "text": "I was wrong: from (1052, 1052) low over the floor the risers stand one behind the other. The lines stay. What is missing are those on 158/6, a new finding."
     }
    ]
   },
@@ -432,7 +524,7 @@
    ],
    "severity": "low",
    "category": "wrong",
-   "status": "open",
+   "status": "withdrawn",
    "loop": 1,
    "raised": 0,
    "title": "Step lines on the smooth slope of the corridor",
@@ -444,6 +536,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "withdrawn",
+     "text": "I was wrong: from (1080, 1024) looking east the risers run across the whole corridor. The lines stay."
     }
    ]
   },
@@ -464,7 +563,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The ramp is far lighter than the same ramp on the other maps",
@@ -476,6 +575,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The ring and passage have the same plain floor colour as the ramps of 158/4 and 158/6."
     }
    ]
   },
@@ -495,7 +601,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The tower outline is stronger than on the other maps",
@@ -507,6 +613,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The outline is as pale as on the other maps."
     }
    ]
   },
@@ -527,7 +640,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The tower outline is stronger than on the other maps",
@@ -539,6 +652,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both parts of the outline are as pale as on the other maps."
     }
    ]
   },
@@ -559,7 +679,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The raised platform is drawn otherwise than on 158/1",
@@ -568,6 +688,75 @@
     {
      "loop": 1,
      "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The platform is open to the north-east with two side walls, the same shape as on 158/1. Its steps, which I had wrongly asked to leave out, are a new finding."
+    }
+   ]
+  },
+  {
+   "id": "F017",
+   "map": "158/6",
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    973,
+    973,
+    1075,
+    1075
+   ],
+   "ids": [
+    "floor-2"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The turning stairs have no step lines",
+   "text": "The ring round the shaft is plain floor here, while 158/4 and 158/5 show the same stairs with step lines all round, so a player takes it for a flat gallery. My earlier findings called these ways smooth; that was wrong. The steps are real here too: ./mg view 158 6 --at 1052,1052 --yaw 235 --height 47.6 --pitch -8 --fov 60 --filter detail shows the risers one behind the other, and so does --at 1066,1040 --yaw 215 --height -17.3 from the foot. 42 px from the centre, the heights of turn3 and turn5 stay level for 4 to 7 degrees and then rise by about 0.25 yalm, at the same angles as on 158/4 and 158/5. Right (F-08): thin rm-s-stair lines across the ring on the layer stairs, from the shaft's line (radius 19 px) to the outer wall (radius 51 px), about 36 round the whole ring as on 158/5. The lines in the corridor stay.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F018",
+   "map": "158/3",
+   "role": "decorator",
+   "cell": "F-10",
+   "box": [
+    816,
+    1210,
+    838,
+    1232
+   ],
+   "ids": [
+    "warp-platform"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The short flight up to the platform has no step lines",
+   "text": "The same platform on 158/1 has four step lines between its two side walls (stair-warp-1 to -4); here the way up is plain. I had asked to leave them out, which was wrong: the flight has real steps, as the reply to F016 says too. Right (F-08, Z-01): four short rm-s-stair lines across the way between the two side walls, as on 158/1, turned to this way up.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
