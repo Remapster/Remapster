@@ -29,6 +29,24 @@
     "205/15": 2,
     "205/16": 2
    }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T11:41Z",
+   "reviewed": {
+    "205/1": "be65487a2f5016e5c5865c85532fb43b0b414261",
+    "205/15": "33baaef94292e2da8e9981b4bca799fdfe97acbc",
+    "205/16": "1258fd0b3f2c7805b064c1ae834ab64607150518",
+    "205/17": "c670d5370966b7d0f60969c16fda8996b6f1b6a2",
+    "205/18": "5f6f9055ea7c80eae09a709fe03aa21f5766fe6a",
+    "205/2": "7b7463ba5a63cd97d1f9effbff5b00ff5bdf0fca",
+    "205/3": "4eb96617909f156237caf2a4dbc2f0d300a7dc51",
+    "205/4": "cd37cff7cd92f4b38d0c4af64501fc4c1f2f1708",
+    "205/5": "c289d9f3ff679b7513fe904e5fb28da3457b9176"
+   },
+   "summary": "All 14 findings are fixed. Pits, the lava of the crater, the side caves of the twin holes and the ledges now look alike on every map that has them, and all 16 passages are open on both maps. Nothing new.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -55,7 +73,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The nine sunken pits are not drawn as pits, as on maps 3, 5 and 17",
@@ -67,6 +85,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All nine are closed outlines with the brown of a pit, the same as on maps 3, 5 and 17, and the way past each is open."
     }
    ]
   },
@@ -94,7 +119,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Tan patches stand in for the pits",
@@ -106,6 +131,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The tan patches are gone; only the pit fill shows."
     }
    ]
   },
@@ -122,7 +154,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The two pits in the tunnel corners are not drawn as pits",
@@ -134,6 +166,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both corner pits are closed and brown like those of the other maps, and the way round each corner is open."
     }
    ]
   },
@@ -156,7 +195,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Two pits are filled with gold like buildings",
@@ -168,6 +207,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The gold is gone; both places read as pits, as on the other maps."
     }
    ]
   },
@@ -188,7 +234,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Two pits have an outline but no fill",
@@ -200,6 +246,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both pits are filled brown up to their lines and match the pits of map 16."
     }
    ]
   },
@@ -219,7 +272,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The passage to map 16 is dashed, every other passage is solid",
@@ -231,6 +284,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The sides are solid now and fade out, as on map 16 and at every other passage."
     }
    ]
   },
@@ -250,7 +310,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The lava in the crater is drawn as a hole here, as gold on maps 2 and 18",
@@ -262,6 +322,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The hole is gone and the crater floor runs on round the lava."
     }
    ]
   },
@@ -278,7 +345,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The gold lava in the middle of the crater is missing",
@@ -290,6 +357,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The lava is one gold shape at the same place and of nearly the same size and shape as on maps 2 and 18. Its line is darker than on those two, which fits: only here can people walk up to it."
     }
    ]
   },
@@ -313,7 +387,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Five small pits are marked as holes",
@@ -325,6 +399,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All five have the darker fill of a pit; the two large holes stayed holes."
     }
    ]
   },
@@ -345,7 +426,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The side caves of the twin holes are drawn otherwise than on map 16",
@@ -357,6 +438,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The side caves have floor and solid walls, and the walls under the rock bridge are dashed: the same drawing as on map 16."
     }
    ]
   },
@@ -373,7 +461,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The ledges round the two chambers are missing, map 5 has them",
@@ -385,6 +473,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both chambers have ledges at the drop, in the same manner as map 5, and every tunnel mouth is open."
     }
    ]
   },
@@ -401,7 +496,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The ledges round the three chambers are missing, map 5 has them",
@@ -413,6 +508,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All three chambers have ledges at the drop with the shelf behind, in the same manner as maps 3 and 5, and the tunnels and passages are open."
     }
    ]
   },
@@ -432,7 +534,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "A crack in the floor that the other maps leave out",
@@ -444,6 +546,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The crack is gone; the tunnel looks like the one on map 1."
     }
    ]
   },
@@ -460,7 +569,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The pit in the north-east corner is not drawn",
@@ -472,6 +581,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The corner pit is drawn and filled like the one on map 1, with the way past it open."
     }
    ]
   }
