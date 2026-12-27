@@ -1,0 +1,95 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "b305e5f36fdb7cbd13760cdc3028668b77c245ce",
+    "edges.geojson": "488bc028fc17f4417f2e61b45ebf6fe2b40003e0",
+    "features.geojson": "cae7b18866d2f0674bf52fad7a9fdf602258623f",
+    "frame.json": "f8dafa79d88c37f681bf07dc88a50ef5253974e7",
+    "trim.json": "b0f6e5384fdb04121d44f118a0536d2788bcb539",
+    "walkable.geojson": "3531d4001692bb16c6d2ffaaf3992f802028ad83"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "slopes-no-stairs",
+   "text": "No stairs are drawn on the climbs at px (1040-1136,1055) and (1236-1284,995), though the texture shows bands of rock across them. The height rises evenly under the bands, with no treads: they are natural ramps with rock painted on. The game map draws nothing there either.",
+   "applies_to": {
+    "box": [
+     1040,
+     975,
+     1290,
+     1080
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-water-in-pits",
+   "text": "The data has a flat water surface in the four pits. The game map shows no water there, so none is drawn; compose fills the pits.",
+   "applies_to": {
+    "box": [
+     838,
+     1094,
+     1252,
+     1315
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "decor-empty",
+   "text": "decor.svg holds no shapes on purpose: the game map shows no water, landmark, building or decoration, and its only names are the two exits. The passage to map 212/2 has no label (E-04).",
+   "applies_to": {
+    "sub_area": "tunnel"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "b305e5f36fdb7cbd13760cdc3028668b77c245ce",
+    "edges.geojson": "488bc028fc17f4417f2e61b45ebf6fe2b40003e0",
+    "features.geojson": "cae7b18866d2f0674bf52fad7a9fdf602258623f",
+    "frame.json": "f8dafa79d88c37f681bf07dc88a50ef5253974e7",
+    "trim.json": "b0f6e5384fdb04121d44f118a0536d2788bcb539",
+    "walkable.geojson": "3531d4001692bb16c6d2ffaaf3992f802028ad83"
+   },
+   "outputs": {
+    "decor.svg": "b2212ed1aa9b2da6dbf5f5470b58a7f691f0d0ee",
+    "labels.json": "b98fcbba9b1a0a1c2abc73a010459b9468344a2b"
+   }
+  }
+ ]
+}
