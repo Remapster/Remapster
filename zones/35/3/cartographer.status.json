@@ -1,0 +1,275 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "a3b1da6fb7ecd1820d65f7fb4db46284f906a6b5",
+    "features.geojson": "49534210ab3c41455f7bae3d64326c8ddefb7601",
+    "frame.json": "73dc08163d71258a9026f467b202525e01793b97",
+    "trim.json": "9a4c6655d8602525735d637155f675c0ba6ba7b5",
+    "walkable.geojson": "a3a25bd85d8008ab0e26da4c023e15a119341ca9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "north-wing-alone",
+   "text": "This wing stands alone on the map, with no way drawn to the others: the data has none, and the game map shows it so. All five wings are one shape; the east and west ones are turned by 90 degrees.",
+   "applies_to": {
+    "box": [
+     864,
+     472,
+     1184,
+     680
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-wing-alone",
+   "text": "This wing stands alone on the map, with no way drawn to the others: the data has none, and the game map shows it so. All five wings are one shape; the east and west ones are turned by 90 degrees.",
+   "applies_to": {
+    "box": [
+     409,
+     800,
+     615,
+     1120
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-wing-alone",
+   "text": "This wing stands alone on the map, with no way drawn to the others: the data has none, and the game map shows it so. All five wings are one shape; the east and west ones are turned by 90 degrees.",
+   "applies_to": {
+    "box": [
+     1433,
+     800,
+     1639,
+     1120
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-west-wing-alone",
+   "text": "This wing stands alone on the map, with no way drawn to the others: the data has none, and the game map shows it so. All five wings are one shape; the east and west ones are turned by 90 degrees.",
+   "applies_to": {
+    "box": [
+     608,
+     1432,
+     928,
+     1640
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-east-wing-alone",
+   "text": "This wing stands alone on the map, with no way drawn to the others: the data has none, and the game map shows it so. All five wings are one shape; the east and west ones are turned by 90 degrees.",
+   "applies_to": {
+    "box": [
+     1120,
+     1432,
+     1440,
+     1640
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "middle-alone",
+   "text": "The middle building stands alone too. Its north corridor is not on the game map but is walkable floor in the data. It is open at v 800, where the data ends; no passage is listed there, so no floor is drawn past it.",
+   "applies_to": {
+    "box": [
+     984,
+     790,
+     1064,
+     1128
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "street-not-rooms",
+   "text": "The brief suggests one room outline for each building. They are drawn as floor with walls: the game map draws them so and people walk through all of it.",
+   "applies_to": {
+    "box": [
+     864,
+     472,
+     1184,
+     680
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shafts-are-holes",
+   "text": "The shaft in each of the five ring rooms and in the south room of the middle building is marked as a hole: the 3D view shows ring floors of other maps below. That a player can really drop in is not checked in the game; if not, it is a pit. The rim keeps the clover shape of the game map. The device hanging in the south shaft is not drawn as floor.",
+   "applies_to": {
+    "box": [
+     1003,
+     555,
+     1045,
+     597
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "balcony-foot-left-out",
+   "text": "The foot of the wall under each balcony is not drawn as a hidden line: it lies 3 px inside the rim, and its dashes ran into the rim line in the preview. Same at all ten balconies.",
+   "applies_to": {
+    "box": [
+     1008,
+     496,
+     1040,
+     522
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramp-sides",
+   "text": "Four short lines per building, two on each side of the ring, are the sides of the ramps from 0 up to 6 yalms. The chamber floor beside them stays at 0. They end in the open where the ramp is about 1 yalm high. The game map leaves them out. No steps on the ramps in the pictures.",
+   "applies_to": {
+    "box": [
+     962,
+     564,
+     994,
+     588
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "merged-walls",
+   "text": "Where two rooms stand back to back, their walls are 2 to 4 px apart in the data and drawn as one line, so walls lie up to about 3 px off the traced ones. Doorways are 8 px between line ends. The closed niches on the outer sides of the corner rooms are left out.",
+   "applies_to": {
+    "box": [
+     944,
+     496,
+     1104,
+     656
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wing-tip-device",
+   "text": "The hexagon at each wing tip is plain floor, as on the game map. In the 3D view a ring-shaped device hangs there over an opening. A landmark could stand for it.",
+   "applies_to": {
+    "box": [
+     872,
+     554,
+     906,
+     598
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "a3b1da6fb7ecd1820d65f7fb4db46284f906a6b5",
+    "features.geojson": "49534210ab3c41455f7bae3d64326c8ddefb7601",
+    "frame.json": "73dc08163d71258a9026f467b202525e01793b97",
+    "trim.json": "9a4c6655d8602525735d637155f675c0ba6ba7b5",
+    "walkable.geojson": "a3a25bd85d8008ab0e26da4c023e15a119341ca9"
+   },
+   "outputs": {
+    "drawing.svg": "575484268d36fee8a686a564508c38432ca09cf7"
+   }
+  }
+ ]
+}
