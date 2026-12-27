@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "5aba0932e0c3a8ef7023462863c82a385945cce2",
+    "features.geojson": "33028337c178fc11d781d86bc270bdf4a028b6d6",
+    "frame.json": "d1f9bd10fa6200919b02d8a337392ecb286b41cc",
+    "trim.json": "36364a8bce02d46e25f36fd4f608aa9b0e5d317e",
+    "walkable.geojson": "b7eb1a03b1d5f36fd7dfadbc082054355b25937f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -61,7 +78,7 @@
   },
   {
    "id": "niches",
-   "text": "The corridor walls run straight past the niches of the rock, about 1 yalm deep (W-07). The round halls are drawn as plain circles without their wall pillars, as on the game map, and the cells as round chambers. The free-standing pillars in the halls are under 9 square yalms and are left out (W-08).",
+   "text": "The corridor walls run straight past the niches of the rock, about 1 yalm deep (W-07). The round halls are drawn as plain circles without their wall pillars, as on the game map. The free-standing pillars in the halls are under 9 square yalms and are left out (W-08).",
    "applies_to": {
     "box": [
      868,
@@ -98,7 +115,7 @@
   },
   {
    "id": "cells",
-   "text": "The four small cells behind _mx3, _mx4, _mx6 and _mx7 are floor with walls, not rooms: the data keeps none apart (R-02). Each way in is 12 px wide, the true width of its door.",
+   "text": "The four small cells behind _mx3, _mx4, _mx6 and _mx7 are floor with walls, not rooms: the data keeps none apart (R-02). Each way in is 12 px wide, the true width of its door. They are crosses with four short arms, as in the data and on 177/6 and 177/9; the game map shows circles.",
    "applies_to": {
     "box": [
      968,
@@ -117,7 +134,7 @@
   },
   {
    "id": "grates",
-   "text": "A round disc with a honeycomb pattern, about 35 px in radius, lies in the floor of both eastern halls, centres (1152, 896) and (1280, 1152). It is level with the floor within half a yalm and the game map does not show it, so no line is drawn round it.",
+   "text": "The round discs of six-sided tiles in both eastern halls, centres (1152, 896) and (1280, 1152), radius 35 px, are laid floor (floor-4, floor-5), cut out of the natural floor. They lie level with it within half a yalm, so no line runs round them. The game map does not show them.",
    "applies_to": {
     "box": [
      1096,
@@ -149,6 +166,21 @@
    },
    "outputs": {
     "drawing.svg": "f5faa5848554e8d447744419ca7cb07f9ed4f21f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "5aba0932e0c3a8ef7023462863c82a385945cce2",
+    "features.geojson": "33028337c178fc11d781d86bc270bdf4a028b6d6",
+    "frame.json": "d1f9bd10fa6200919b02d8a337392ecb286b41cc",
+    "trim.json": "36364a8bce02d46e25f36fd4f608aa9b0e5d317e",
+    "walkable.geojson": "b7eb1a03b1d5f36fd7dfadbc082054355b25937f"
+   },
+   "outputs": {
+    "drawing.svg": "faaf77916dffea67923657ab72a2756b82e3d845"
    }
   }
  ]
