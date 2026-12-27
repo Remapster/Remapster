@@ -68,6 +68,31 @@
     "H-10": "East half of the south round room with its platform, unchanged; clean."
    },
    "summary": "The map is clean but for the spiral room. Opening the passage to 178/1, as F001 asked, made it worse: the low way now seems to run level onto the top of the ramp, 12 yalms higher. The line of r0 belongs back. The arrow to The Celestial Nexus is right now."
+  },
+  {
+   "loop": 1,
+   "round": 2,
+   "at": "2026-12-27T08:44Z",
+   "reviewed": {
+    "decor.svg": "416409c3aaadb1ac54e476d47646541254f087e4",
+    "drawing.svg": "3dcec922a2ab7e0d79943d684080531fbe2a8ccf",
+    "labels.json": "dcc6b2901dc24ebbffe49f49b613e4e914e36c19",
+    "map.svg": "871bb039934d4cdf1ac3909c35a6f98af059e643"
+   },
+   "coverage": {
+    "G-7": "Low way's outer corner, unchanged; clean.",
+    "H-7": "The arrow stands at the low way's open end and touches nothing. The seam at x 1024 is as before (F002).",
+    "G-8": "West wall of the low way and the west hall's bay, plain and joined; clean.",
+    "H-8": "The line on the 12 yalm drop is back, from the outer wall to the round ledge, and the low floor is whole up to it (F004). The low way opens into the room with no line across.",
+    "I-7": "East half of the north round room and its corridor, unchanged; clean.",
+    "I-8": "West bay of the east hall only, unchanged; clean.",
+    "I-9": "West bay of the east hall only, unchanged; clean.",
+    "H-9": "The round ledge runs smoothly round the middle again and ends at the ramp's foot, where its height runs out; that is lint's loose end, and it is fine. Clean.",
+    "G-9": "West hall's south-east bay only, unchanged; clean.",
+    "G-10": "Corridor and west half of the south round room, unchanged; clean.",
+    "H-10": "East half of the south round room with its platform, unchanged; clean."
+   },
+   "summary": "The map is simple, closed and true to the data and the game map. The line on the 12 yalm drop in the spiral room is back, so the low way and the top of the ramp read as two heights again. Only the hard end of the way to The Celestial Nexus is left, a blemish for compose."
   }
  ],
  "findings": [
@@ -156,6 +181,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "The end of the low way is as before: a hard seam at x 1024 and both walls cut off square."
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The end of the low way is as before: a hard seam at x 1024 and both walls cut off square."
     }
    ]
   },
@@ -223,7 +255,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The 12 yalm drop at the top of the ramp has no line",
@@ -247,6 +279,13 @@
       "floor-5",
       "floor-8"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-tec311 runs from the outer wall at (1024, 1031) down to the round ledge again and joins at both ends. floor-5 reaches it whole, and floor-8 is gone."
     }
    ]
   }

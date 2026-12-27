@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -97,8 +97,58 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 2,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "416409c3aaadb1ac54e476d47646541254f087e4",
+      "drawing.svg": "3dcec922a2ab7e0d79943d684080531fbe2a8ccf",
+      "labels.json": "dcc6b2901dc24ebbffe49f49b613e4e914e36c19",
+      "map.svg": "871bb039934d4cdf1ac3909c35a6f98af059e643"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "H-7/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The way to The Celestial Nexus stops with a seam instead of fading"
+      }
+     ],
+     "remarks": {}
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r2: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "edbced2c611d9ad2dc4a66e57f1ce7e9e1998a6c",
+      "frame.json": "a6f0eb3eb6bea0bbf43958931ef4223a09513f3c",
+      "walkable.geojson": "c429ce9f55df933d22991e8bc6f4a738c1b26226"
+     },
+     "cartographer": {
+      "edges.geojson": "069d7e6f1ac05ab5f739942b048d3f63a15124ab",
+      "features.geojson": "edbced2c611d9ad2dc4a66e57f1ce7e9e1998a6c",
+      "frame.json": "a6f0eb3eb6bea0bbf43958931ef4223a09513f3c",
+      "trim.json": "6761730a5c306019cd951bda735d2b29b4617fc8",
+      "walkable.geojson": "c429ce9f55df933d22991e8bc6f4a738c1b26226"
+     },
+     "decorator": {
+      "drawing.svg": "3dcec922a2ab7e0d79943d684080531fbe2a8ccf",
+      "edges.geojson": "069d7e6f1ac05ab5f739942b048d3f63a15124ab",
+      "features.geojson": "edbced2c611d9ad2dc4a66e57f1ce7e9e1998a6c",
+      "frame.json": "a6f0eb3eb6bea0bbf43958931ef4223a09513f3c",
+      "trim.json": "6761730a5c306019cd951bda735d2b29b4617fc8",
+      "walkable.geojson": "c429ce9f55df933d22991e8bc6f4a738c1b26226"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -116,6 +166,16 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 r1: open for the roles: 1 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r2: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r2: no open medium+"
   }
  ]
 }

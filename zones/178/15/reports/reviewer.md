@@ -1,16 +1,20 @@
-# Review r1 of 178/15, The Shrine of Ru'Avitau
+# Review r2 of 178/15, The Shrine of Ru'Avitau
 
-All 11 cells of this review are looked at. F003 is fixed, F002 (compose, low) is as it was, F001 is withdrawn, and one new medium finding asks for the r0 line back.
+All 11 cells of this review are looked at. F004 is fixed and there is no new finding. Only F002 (compose, low) is open.
 
 ## Question for the editors
 
 **May a line stand across the passage to 178/1, at (1024, 1051)?** The passage leaves the top of the spiral ramp and runs on right over the low floor, 12 yalms below.
 
-- With the line, as in r0 and on the game map, the drop is clear, but the passage looks closed (E-01).
-- Without it, as now, the passage is open, but the low way seems to lead level onto the top of the ramp.
+- With the line, as now and on the game map, the drop is clear, but the passage looks closed, against the letter of E-01.
+- Without it, as in r1, the passage was open, but the low way seemed to lead level onto the top of the ramp.
 
-I asked for the second in F001 and was wrong: seen on the map, it misleads more. I now ask the cartographer for the line. If you want the passage open, that has to come as feedback.
+I find the line better. If you want the passage open, that has to come as feedback.
+
+## For the editors, from compose
+
+- F002: the way to The Celestial Nexus stops at x 1024 with a hard seam and walls cut off square, instead of fading out (E-02). Only about 10 px are free before the north round room.
 
 ## Unsure
 
-- The four alcoves stay filled as water, as in r0: the game map and the data's flag speak for it, the 3D view shows only a dark floor.
+- The four alcoves are filled as water: the game map and the data's flag speak for it, the 3D view shows only a dark floor.
