@@ -1,8 +1,12 @@
 # Periqia, map 56/7
 
+## Round r2
+
+- **F003**, fixed: door `_jk7` at (754, 1248) has a short built wall from each side of the tunnel (`wall-45`, `wall-46`), with about 7 px clear between them. The tunnel's walls and floor beside it have their own width again.
+
 ## Round r1
 
-- **F001**, fixed: the edge beside the stairs of the south loft (`ledge-19`) ended 6 px from the wall, and compose closed that gap. It now ends 9 px away, and the way from the stairs onto the loft is open in the preview. Nothing else in the drawing changed.
+- **F001**, fixed: the edge beside the stairs of the south loft (`ledge-19`) ended 6 px from the wall, and compose closed that gap. It now ends 9 px away, and the way from the stairs onto the loft is open in the preview. Nothing else changed in that round.
 
 The rest of this report is about the first drawing, round r0, and still holds. There were no remarks.
 

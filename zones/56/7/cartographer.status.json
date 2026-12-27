@@ -36,6 +36,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "d645a6772c1bbfc8807120561761fa47a3b5ac10",
+    "features.geojson": "938566b71cab8abc0b538b19f555ffe4294694cb",
+    "frame.json": "6c409cdc98a8538a0f230d8d3cf362eea017366b",
+    "trim.json": "1e6de754a8edac7c5ffd5f45abc663b5e2d1048c",
+    "walkable.geojson": "5d3254a1532f9d90ee5e1b49c68d443891c9acc6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -146,7 +163,7 @@
   },
   {
    "id": "gates",
-   "text": "The ways at (1144, 928) and (753, 1248) narrow at their gates and are open. The game map has a wall at (1144, 928); the data has a gate that people walk through. Door _1kq at (1016, 1120) is a heap of rock that fills the whole tunnel; the tunnel is drawn open. The box of that door is wider than the tunnel, so svgq.py doors reports the tunnel's own walls there.",
+   "text": "The way at (1144, 928) narrows at its gate and is open. Door _jk7 at (754, 1248) is a doorway between two short built walls, which end at y 1243 and 1253 so that about 7 px stay clear on the finished map. The game map has a wall at (1144, 928); the data has a gate that people walk through. Door _1kq at (1016, 1120) is a heap of rock that fills the whole tunnel; the tunnel is drawn open. The box of that door is wider than the tunnel, so svgq.py doors reports the tunnel's own walls there.",
    "applies_to": {
     "box": [
      1008,
@@ -230,6 +247,21 @@
    },
    "outputs": {
     "drawing.svg": "a605d74f4d68949d49f422e7d23393411d1b231c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "d645a6772c1bbfc8807120561761fa47a3b5ac10",
+    "features.geojson": "938566b71cab8abc0b538b19f555ffe4294694cb",
+    "frame.json": "6c409cdc98a8538a0f230d8d3cf362eea017366b",
+    "trim.json": "1e6de754a8edac7c5ffd5f45abc663b5e2d1048c",
+    "walkable.geojson": "5d3254a1532f9d90ee5e1b49c68d443891c9acc6"
+   },
+   "outputs": {
+    "drawing.svg": "6fcf257ee0d5b03247b6971d3b5edd478f99121a"
    }
   }
  ]
