@@ -1,0 +1,78 @@
+{
+ "format": "remapster-findings/2",
+ "map": "205/1",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T11:16Z",
+   "reviewed": {
+    "decor.svg": "1b2b15e60aef1a64711504790805abd4a51e60b6",
+    "drawing.svg": "876cd5d974239532a19f829396ebcd97dbe44d7c",
+    "labels.json": "a85dc736bf16505b5326b45f5549a6cabddef1cc",
+    "map.svg": "905bc7c851a8f703e61c6b692d643be5f9ff0ee1"
+   },
+   "coverage": {
+    "E-6": "the passage to 205/2 is open and fades out past x 704, clean",
+    "F-6": "first chamber: walls join, both ways open; the narrow crack in its floor (about 3 yalm in the picture) has no line",
+    "G-6": "walls and junction clean; the pool's step on the tunnel side has no line, compared with I-6",
+    "H-6": "tunnel open from wall to wall at door _5p0, both walls join, clean",
+    "G-7": "ledge-1 closes the tunnel side of the pool and joins the wall at 914,913; its west end tapers near the rock, clean",
+    "H-7": "chamber outline true to the data; ledge-tecff4 stands north and east of the pool, open on the slope in the west as the handoff says",
+    "I-6": "ledge-t957ca meets the wall in the finished map although lint names a 6 px gap; its north end tapers beside the pool, tunnel open south",
+    "I-7": "tunnel follows the foot of the rock, the shelf in the south is rightly left out, ramp without stairs, clean",
+    "J-7": "both walls run on from I-7 and turn south, the shelf in the east is rightly left out, clean",
+    "E-8": "the passage to 205/2 is open and fades out past x 704, clean",
+    "F-8": "passage enters the west chamber at its corner, walls join, true width; the dark hollow in the floor is small and not on the game map",
+    "F-9": "west wall at the foot of the rock, so the south-west corner is smaller than on the game map; the corner floor people stand on is drawn",
+    "G-8": "north-east corner of the west chamber drawn at the foot of the rock, walls join, clean",
+    "H-8": "tunnel falls to -8 as a ramp, both walls whole, the shelf in the south rightly left out, clean",
+    "G-9": "chamber narrows into the tunnel as on the game map, both walls join, small hollows have no line, clean",
+    "H-9": "tunnel turns south with both walls whole, the shelf in the east rightly left out, clean",
+    "I-8": "tunnel turns south with both walls whole, the shelf in the east rightly left out, clean",
+    "J-8": "ledge-5 joins the wall in the north and tapers in the south, junction east and south open, clean",
+    "I-9": "ledge-6 joins the wall in the north and tapers in the south, junction east and south open, clean",
+    "J-9": "ledge-4 joins the wall in the north and tapers in the south, bend open, no way east to K-9, as the handoff says",
+    "K-8": "pool at the bend with ledge-3 on the tunnel side, joined in the west and tapering in the east, bend open, clean",
+    "K-9": "the way to Yhoator Jungle is open and fades out past the zone line, arrow starts at its end and points south, the tunnel behind is rightly left out",
+    "G-10": "tunnel piece nobody gets into, drawn with pale lines and closed at both ends as F-03 asks, the reason in the handoff holds",
+    "H-10": "ledge-2 stands on the tunnel side of the pool and joins the wall in the east, bend open, clean",
+    "I-10": "tunnel bends north with both walls whole, the shelf in the east rightly left out, exit name clear of all lines, clean"
+   },
+   "summary": "The map shows every tunnel, both chambers, both passages and the exit of the game map, with true shapes and joined walls, and every spot people reach is open. The nine lava pools are there. One blemish: the pool at G-6 lacks the ledge that the eight others have."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "G-6/c2",
+   "box": [
+    884,
+    748,
+    926,
+    768
+   ],
+   "ids": [
+    "lava-g6"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The pool at G-6 has no ledge on the tunnel side",
+   "text": "The step from the tunnel into this pool has no line. The other eight pools have a ledge there. The handoff lava-pools says the step is only about 1 yalm, but it is the same as at I-6, which has ledge-t957ca: the invisible plate people walk on lies at -1.45 in both (brief, Not floor), and the tunnel beside it at about -0.1 to -0.3, so the step is about 1.2 to 1.35 yalm. walkable.geojson also breaks along this rim, at x 891 to 907, y 763 to 766, and x 911 to 919, y 760 to 764. The drawn rock falls 2.1 to 2.8 yalm there. Right would be one natural ledge along the south rim, about 891,763 to 903,765 to 912,761 to 919,759, joined to wall-t8ecbd in the east if the rim reaches it and free in the west where it runs out (W-05). lava-g6 can stay as it is if it keeps clear of the new line.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
