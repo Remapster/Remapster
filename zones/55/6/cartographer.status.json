@@ -1,0 +1,213 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "44ec9ab3ad86c7d8e7c9b71904c3e4fd900051e2",
+    "features.geojson": "fd1b8d13acc3c693bcf40048323065fe2b9a6cf4",
+    "frame.json": "e2bd836ca14d6fcfd96137f35d268f474f13bf78",
+    "trim.json": "070560b1f3378bb2ccecfec650643b8851ab77b1",
+    "walkable.geojson": "23bed6f43cbfb39d2cfa23f28d6aad746e703e63"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rocks-are-land",
+   "text": "Six boulders are drawn as closed outlines with paper inside, not floor: they are land, not water and not holes. The data counts their tops as walkable, but from the side they are steep and the game map draws most of them as shapes. The one at the south joins the big rock in the middle of the south part.",
+   "applies_to": {
+    "box": [
+     808,
+     1022,
+     1236,
+     1150
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "scaffold-way",
+   "text": "The way between the two rocks at the broken scaffold is open on purpose: people walk under it. The scaffold itself is not drawn; it could be a small decoration.",
+   "applies_to": {
+    "box": [
+     1000,
+     1100,
+     1036,
+     1118
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "terrace",
+   "text": "The high cave at H-7 opens on a terrace about 16 yalms up, some 8 yalms and more above the beach on both sides. Its ledge is closed: nobody walks from the terrace to the beach.",
+   "applies_to": {
+    "box": [
+     898,
+     905,
+     960,
+     948
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-caves",
+   "text": "The caves west of the door at (704, 992) are drawn although the game map leaves them out: they are real floor that players reach. Whether they belong on this map is a question of the cut.",
+   "applies_to": {
+    "box": [
+     543,
+     900,
+     708,
+     1044
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shore-south",
+   "text": "The small beach at the south-west edge is floor of this map's data that is reached only from map 55/2. The coast line joins it to the shore north of it, as on the game map.",
+   "applies_to": {
+    "box": [
+     755,
+     1108,
+     820,
+     1186
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wreck",
+   "text": "The wreck is floor, open at the plank in the north and at the stern, where it leads to map 55/2. The inner lines are the sides of the raised stern deck. Stairs seen: two flights up to the bow deck near (996, 1352) and (1008, 1360), one up to the stern deck near (977, 1374). The cabin under the stern deck is left out: it lies behind a closed door, under floor that people walk on.",
+   "applies_to": {
+    "box": [
+     935,
+     1316,
+     1036,
+     1440
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "water-cuts",
+   "text": "The brief lists ways at a height of -0.9 yalm, such as (823, 1152), (896, 1207), (928, 1344), (1152, 1091) and (1204, 1088). They are the sea bed where the data was cut, not ways on foot, so the shore stays closed there. The way at (956, 1380) is driftwood beside the wreck.",
+   "applies_to": {
+    "box": [
+     810,
+     1060,
+     1216,
+     1400
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bridges",
+   "text": "Plank bridges, drawn as strips of laid floor: at (929, 1087), (1120, 1076), (1085, 1123), (1155, 1118) and (1014, 1325). Water lies on both sides, except the rock east of the one at (1120, 1076).",
+   "applies_to": {
+    "box": [
+     920,
+     1060,
+     1202,
+     1336
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "coast-east",
+   "text": "The line that runs east from the boulder is the coast of the next map, shown because the game map draws it. It ends in the open on purpose.",
+   "applies_to": {
+    "box": [
+     1228,
+     1036,
+     1286,
+     1066
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "44ec9ab3ad86c7d8e7c9b71904c3e4fd900051e2",
+    "features.geojson": "fd1b8d13acc3c693bcf40048323065fe2b9a6cf4",
+    "frame.json": "e2bd836ca14d6fcfd96137f35d268f474f13bf78",
+    "trim.json": "070560b1f3378bb2ccecfec650643b8851ab77b1",
+    "walkable.geojson": "23bed6f43cbfb39d2cfa23f28d6aad746e703e63"
+   },
+   "outputs": {
+    "drawing.svg": "8ce6c328ad7f89f5776d80425e5519a8331bf238"
+   }
+  }
+ ]
+}
