@@ -1,0 +1,75 @@
+{
+ "format": "remapster-findings/2",
+ "map": "56/7",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T14:57Z",
+   "reviewed": {
+    "decor.svg": "0b3823361981545a2b5c49b85cf00ea62ffb5f99",
+    "drawing.svg": "ec709e8da9f68525a87f55520f7b90849d38e085",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "81b6dc8a9122f667d9e8cfe822982b3a616184d9"
+   },
+   "coverage": {
+    "G-7": "the passage to 56/5 is open and fades out with dashed sides; clean",
+    "H-7": "chambers, tunnels and the five rock pillars follow the data; every way is open",
+    "H-8": "the long tunnel, its branch east and the bend at the south follow the data; clean",
+    "I-7": "ledge-19 closes the head of the stairs to the south loft; the gate at (1144, 928) is open, pillars and tunnels follow the data",
+    "J-7": "the double bend and the way east and south follow the data; clean",
+    "I-8": "both chambers follow the data; ledge-14 is a drop that runs out where the ramp begins, so its open end is right",
+    "J-8": "chamber, tunnel and the open passage to 56/10 follow the data; clean",
+    "K-7": "the hook at the east end follows the data and is open to the south; clean",
+    "K-8": "the passage to 56/8 runs on, dashed, and fades out; clean",
+    "F-9": "ravine, both banks and the way on to 56/6 follow the data and the game map; the rock mass stays bare; the bridge head is joined to its ledge",
+    "E-10": "only the west edge of the round chamber reaches in here; clean",
+    "F-10": "the south-west ledge, the bridge, both small pools and the south pool follow the heights; the gate at (753, 1248) is open",
+    "G-9": "east ledge, ravine bank and tunnels follow the data; pillars stand clear of the way",
+    "H-9": "the tunnel at door _1kq is open, the walls doors reports are its own two sides; ledge-13 ends open where the ramp begins, which is right",
+    "G-10": "south pool, rock pillar and tunnel mouth follow the data; ledge-16 ends open at its ramp, which is right",
+    "H-10": "chamber, tunnels and both pillars follow the data; clean",
+    "I-9": "the large cave, its pool and the rock pillar beside it follow the data; all four ways out are open",
+    "J-9": "ramp chamber and the blind end at the south follow the data; ledge-15 ends open at its ramp, which is right",
+    "I-10": "ramp chamber follows the data; ledge-17 ends open at its ramp, which is right",
+    "J-10": "three pillars and the open passage to 56/10 follow the data; clean",
+    "F-11": "the passage to 56/9 runs on, dashed, and fades out; clean",
+    "G-11": "the second passage to 56/9 runs on, dashed, and fades out; clean"
+   },
+   "summary": "The caves, tunnels, ravine and pools follow the data and read like the game map, and every passage is open. One fault sends the map back: ledge-19 closes the stairs off from the south loft of the store cave."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "I-7/a4",
+   "box": [
+    1108,
+    936,
+    1124,
+    956
+   ],
+   "ids": [
+    "ledge-19"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "ledge-19 closes the stairs off from the south loft",
+   "text": "On the finished map ledge-19 runs down x 1112 to the south wall at y 954, so the stairs at (1116, 944) lead into a closed strip and the south loft cannot be reached. In drawing.svg the line ends at (1112, 948), only 6 px short of wall-9, and compose closes gaps up to 6 px. The height map and the texture show the loft at 19 yalm running on behind the head of the stairs, from x 1093 to 1120 between y 948 and 954. Right: ledge-19 stays along the side of the stairs but ends more than 6 px from wall-9, so that the way from the stairs west onto the loft is open in map.svg. ledge-20, the outer side of the stairs, is right as it is.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
