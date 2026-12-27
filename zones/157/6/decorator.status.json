@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "54ffa0791d57d89f15eb77e4af47205443c2e423",
+    "edges.geojson": "0f8d5c9a4b51dc74f0499984dd5a904627c6873a",
+    "features.geojson": "e00f948db3817c63ef142e6a2ad608fe0b6e5a5f",
+    "frame.json": "001f66b587c980da133352d0818eaf626b5a4c75",
+    "trim.json": "4743664a485677af2d26a49235e06229dc12e97c",
+    "walkable.geojson": "c644d33db5f82471953eaacc6144d624026c5b7e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "tower-outline-drawn",
+   "text": "The faint scalloped outline of the tower is drawn from the game map, as a thin line at half opacity: nobody reaches it and the data has no geometry for it. It stands where the lined-up game map has it, so its centre is about (1013, 1016), some 11 px west and 8 px north of the hall's centre. That offset is the game map's own.",
+   "applies_to": {
+    "box": [
+     480,
+     483,
+     1546,
+     1549
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-flight-treads",
+   "text": "The south passage is stairs: the 3D view shows the steps and the height map falls in bowed bands. The game map's arch in the hall is the top tread, drawn as faint as the others. Lines are 5 px apart, so there are fewer than the real steps.",
+   "applies_to": {
+    "box": [
+     1000,
+     1154,
+     1048,
+     1217
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "floor-discs-left-out",
+   "text": "The honeycomb discs in the north, west and east rooms are not drawn: they are walkable floor and the game map does not show them.",
+   "applies_to": {
+    "box": [
+     988,
+     732,
+     1060,
+     804
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "54ffa0791d57d89f15eb77e4af47205443c2e423",
+    "edges.geojson": "0f8d5c9a4b51dc74f0499984dd5a904627c6873a",
+    "features.geojson": "e00f948db3817c63ef142e6a2ad608fe0b6e5a5f",
+    "frame.json": "001f66b587c980da133352d0818eaf626b5a4c75",
+    "trim.json": "4743664a485677af2d26a49235e06229dc12e97c",
+    "walkable.geojson": "c644d33db5f82471953eaacc6144d624026c5b7e"
+   },
+   "outputs": {
+    "decor.svg": "de64877fcd357462bac12f6d3aaee960d9b28f8b",
+    "labels.json": "f4ea4c37737a2ec31dea3b33db36be3df78ec58e"
+   }
+  }
+ ]
+}
