@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "178/15",
- "next_id": 5,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -288,6 +288,114 @@
      "text": "ledge-tec311 runs from the outer wall at (1024, 1031) down to the round ledge again and joins at both ends. floor-5 reaches it whole, and floor-8 is gone."
     }
    ]
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "J-7",
+   "box": [
+    1302,
+    872,
+    1368,
+    935
+   ],
+   "ids": [
+    "water-alcove-nw",
+    "water-alcove-sw",
+    "water-alcove-ne",
+    "water-alcove-se"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "The basins have the river colour here and the pond colour on 178/2 and 178/5",
+   "text": "The same water basins have two colours in this zone: maps 178/2 and 178/5 fill them with rm-f-pond, this map with rm-f-water. The data has the same model on all four maps (a sunken basin at the edge of a hall), and the game map gives them one colour. They are small closed basins, no sea, lake or river, so the greener pond colour is the right one (S-03, Z-01). Right: class rm-f-pond on the four shapes named here; their outlines stay. Also in: F-7, F-10, J-10.",
+   "status": "open"
+  },
+  {
+   "id": "F006",
+   "zone_finding": "F005",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "I-7",
+   "box": [
+    1068,
+    878,
+    1118,
+    914
+   ],
+   "ids": [
+    "platform-north",
+    "platform-north-ramp",
+    "platform-south",
+    "platform-south-ramp"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "The two warp platforms are closed shapes in the paper colour, on the other maps open floor",
+   "text": "The warp platform is one model on all maps of this zone: a round platform about 2 yalms up, with a smooth ramp between two low side walls. The five maps draw it in five ways (Z-01). The one drawing that fits them all is the ledge alone: a ring open at the ramp, with the ramp's two sides, the ramp plain and open at its foot. Here each is a closed landmark filled with the paper colour, which reads as a thing people walk round, though they walk up the ramp and warp from it. Right: take out these four shapes, so that the floor shows; the cartographer has a finding for the ledge. Also in: H-10 (platform-south).",
+   "status": "open"
+  },
+  {
+   "id": "F007",
+   "zone_finding": "F006",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "I-7",
+   "box": [
+    1068,
+    878,
+    1118,
+    914
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The two warp platforms have no ledge, on the other maps they do",
+   "text": "The warp platform is one model on all maps of this zone: a round platform about 2 yalms up, with a smooth ramp between two low side walls. The five maps draw it in five ways (Z-01). The one drawing that fits them all is the ledge alone: a ring open at the ramp, with the ramp's two sides, the ramp plain and open at its foot. Here no wall line stands on the drop, so there is no shadow at its foot either (W-05, H-06); only the decorator's landmark marks the place, and that is to go. Right: draw the ledge round each platform and along both sides of its ramp, as ledge-1 on 178/5, open at the ramp's foot: north platform round (1086, 896) with the ramp to the east, south platform round (962, 1280) with the ramp to the west. Also in: H-10.",
+   "status": "open"
   }
  ]
 }
