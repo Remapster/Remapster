@@ -1,0 +1,102 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "1a7e30174ec78b14ea144e0af5d6c8b723fba427",
+    "edges.geojson": "3dd5b5bfea9954a69b5a290f7d0a2cb423b74830",
+    "features.geojson": "9b70c31fbc280fe94407a836168f2b327016a270",
+    "frame.json": "155f233f26cb9d08f51387ec0f1d884ab3c2b7cf",
+    "trim.json": "dcb011fcedb15788ad5457cc4daa7b3858dfbce0",
+    "walkable.geojson": "060215e50c63e97c9e1083a991460cfe922ec77e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "tower-outline",
+   "meant": true,
+   "text": "The faint scalloped line round the floor is the outline the game map draws. This map's data has no geometry for it, so its shape and place are the game map's alone. It is centred at (1020, 1022), where the game map prints it, about 4 px off the middle of the hall. Half opacity, as nobody can reach it.",
+   "applies_to": {
+    "box": [
+     484,
+     486,
+     1556,
+     1558
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-treads",
+   "meant": true,
+   "text": "The stairs climb in real steps of about 5.6 degrees (height map and 3D view). One line every 7.5 degrees is 5 px apart in the middle of the flight, about 2.5 px at the inner rim and 7.5 px at the wall. North-east: from x 1161, y 832 by north and east to the drop at x 1216. South-west: from x 832 to the cut at y 1216. South-east: from the west at y 1216 by south and east to the drop at x 1216.",
+   "applies_to": {
+    "box": [
+     772,
+     772,
+     1276,
+     1276
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "floor-name",
+   "text": "Eleventh Floor is printed on the game map under the title, at (1024, 420). It is a label of type place there, without the tildes. If mapgen's title takes that spot or already names the floor, the label can go.",
+   "applies_to": {
+    "box": [
+     922,
+     400,
+     1126,
+     442
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "1a7e30174ec78b14ea144e0af5d6c8b723fba427",
+    "edges.geojson": "3dd5b5bfea9954a69b5a290f7d0a2cb423b74830",
+    "features.geojson": "9b70c31fbc280fe94407a836168f2b327016a270",
+    "frame.json": "155f233f26cb9d08f51387ec0f1d884ab3c2b7cf",
+    "trim.json": "dcb011fcedb15788ad5457cc4daa7b3858dfbce0",
+    "walkable.geojson": "060215e50c63e97c9e1083a991460cfe922ec77e"
+   },
+   "outputs": {
+    "decor.svg": "e09e1e70151592264f11b155cd9a2d496b8dc1fc",
+    "labels.json": "4f283270dba45d865f3a070a21899eae041675cb"
+   }
+  }
+ ]
+}
