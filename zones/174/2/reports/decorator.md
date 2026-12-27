@@ -9,4 +9,8 @@ There are no remarks and no findings.
 ## Unsure
 
 - F-08 says that lines across the climb mean stairs. I went by the heights instead. If the editors want these climbs marked, they are listed in `handoff.json`.
-- The seven large boulders on the sand are left out, as on the game map. Two of them take up most of the way to 174/15, near (884, 1160), and a player may miss them on the map.
+- The six large boulders that stand free on the sand are left out, as on the game map.
+
+## Round r1
+
+The floorplan changed at door _4u0 and at three shoulders of rock. Nothing of the decor or the label is near them, so both stay as they were. The seventh boulder, at (884, 1160), is now in the wall line, which settles what was unsure about it in r0.

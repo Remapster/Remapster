@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,6 +20,19 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "434ad052a27da5fe01788585ba5a011ccfe24a64",
+    "edges.geojson": "fa2284edcf6c94785c6ba823a133f8f929f7da3b",
+    "features.geojson": "c50cae2e7fe7fb711958d08f52be56ab90338802",
+    "frame.json": "30797f6735dbdebef3b888b2dba23553672ca55b",
+    "trim.json": "26f35e7acc77a5c842f547dfc563a469f89ed1a3",
+    "walkable.geojson": "3053e6ae4ea07330be211239c6384f7d0ebaccd0"
+   }
   }
  ],
  "handoff": [
@@ -35,7 +48,7 @@
   },
   {
    "id": "empty-decor",
-   "text": "decor.svg is empty on purpose. The game map shows no water, landmark, building or decoration, only the tunnel, and the data has no water here. The seven large boulders on the sand are not on the game map either and are left out.",
+   "text": "decor.svg is empty on purpose. The game map shows no water, landmark, building or decoration, only the tunnel, and the data has no water here. The six large boulders that stand free on the sand are not on the game map either and are left out. The seventh, at (884, 1160), is part of the wall line.",
    "for": [
     "reviewer"
    ],
