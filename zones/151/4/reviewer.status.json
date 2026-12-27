@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -190,7 +190,60 @@
    "at": "2026-12-27",
    "why": "regeneration ticket #426",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "5b0d8f2f3e269ca73fe683eee2af923a2db0c979",
+      "drawing.svg": "8ebb8380432a65adbb00cc81f296e7aad8d6a9cd",
+      "labels.json": "3be6c05cee00cb94c2db58e2e31eb581683dad11",
+      "map.svg": "24b8c67bcec7cbf510aa2ab762fba268dd1832f3"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F006",
+       "role": "decorator",
+       "cell": "H-6/b3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The two channels are drawn as water but are dry"
+      },
+      {
+       "id": "F007",
+       "role": "cartographer",
+       "cell": "H-6/b3",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The floor is cut out at the two dry channels"
+      },
+      {
+       "id": "F008",
+       "role": "compose",
+       "cell": "H-5/b1",
+       "severity": "low",
+       "category": "readability",
+       "title": "The one-way arrow's light border pales the walls and the ledge"
+      },
+      {
+       "id": "F009",
+       "role": "compose",
+       "cell": "H-6/d1",
+       "severity": "low",
+       "category": "design",
+       "title": "Two ledges that end in the open are cut off square"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "surveyor",
@@ -246,6 +299,11 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "loop 3 started: regeneration ticket #426; first the surveyor"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 3 r0: open for the roles: 2 medium, sent back from the cartographer"
   }
  ]
 }
