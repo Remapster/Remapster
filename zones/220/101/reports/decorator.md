@@ -17,3 +17,7 @@
 ## Round r1
 - The machine's space is now a pit in the floorplan. The shaft and pipes stay and read well on it; the shaft's top edge moved 3 px south, off the pit's wall line.
 - Nothing else changed. The uneven fade past the stair tops is F002, for compose.
+
+## Round r2
+- The northern way now ends at a wall (F003). No decor stands there, so nothing of mine changed.
+- The fade past the stair tops (F002) is still for compose.
