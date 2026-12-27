@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "925a8705d3116306d045d9c53cede9f7dce1e743",
+    "edges.geojson": "81ee4757b4da6ae804087357ce598a97098fd139",
+    "features.geojson": "432e5780beae10ad7daae7aba1a6b33ea4b5ce59",
+    "frame.json": "fedf4bc86fad6336fa1598a1f30613ea07cd5804",
+    "trim.json": "b39a0b56d9926a58c54a6d093b85f7b5c3a0a65d",
+    "walkable.geojson": "1802f5f1a41f803622c1f095da288a0c81023cb8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "tower-outline-added",
+   "text": "The pale outline of the whole tower is drawn from the game map alone, as an unreached line at half opacity: the data has no such wall. Its middle is where the game map has it, at about (1022, 1017), some 7 px north of the middle of the hall. It is meant to be faint and marks no floor.",
+   "applies_to": {
+    "box": [
+     488,
+     483,
+     1556,
+     1551
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-names",
+   "text": "labels.json is empty on purpose. The game map prints no name on this floor besides its title, the brief lists no exits, and passages to 184/2 get no label (E-04).",
+   "applies_to": {
+    "box": [
+     488,
+     483,
+     1556,
+     1551
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "warp-ramps-plain",
+   "text": "The ramps of the two warp platforms have no treads: they are smooth in the 3D view (F-08). The small circle the game map has at each ramp is left out, as the drawn rails stand in its place.",
+   "applies_to": {
+    "box": [
+     794,
+     794,
+     870,
+     1254
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stair-end",
+   "text": "The treads of the spiral stair stop at x 1216, where the data of this map ends at 28 yalms. The game map's line across the top, at y 1216, is not drawn as a wall: people walk over it.",
+   "applies_to": {
+    "box": [
+     1216,
+     1212,
+     1274,
+     1274
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "925a8705d3116306d045d9c53cede9f7dce1e743",
+    "edges.geojson": "81ee4757b4da6ae804087357ce598a97098fd139",
+    "features.geojson": "432e5780beae10ad7daae7aba1a6b33ea4b5ce59",
+    "frame.json": "fedf4bc86fad6336fa1598a1f30613ea07cd5804",
+    "trim.json": "b39a0b56d9926a58c54a6d093b85f7b5c3a0a65d",
+    "walkable.geojson": "1802f5f1a41f803622c1f095da288a0c81023cb8"
+   },
+   "outputs": {
+    "decor.svg": "7d7debc65afd0a6ea3ff20e8c88abef20a0f68cf",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
