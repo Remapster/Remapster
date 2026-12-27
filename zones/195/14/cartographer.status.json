@@ -1,0 +1,137 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "6b5a20ba1fbe21c9166c3670d9db7a88039654b5",
+    "features.geojson": "cfb25b8e1419fea25ae7934237d8e1b629653786",
+    "frame.json": "b636e584c6ee7c56347b7096d46b94e6aefa2175",
+    "trim.json": "0fb644b2d51c66c2747dcb782cebed5baed26b1b",
+    "walkable.geojson": "7cb171bcf8c8c5d2ee01cc1d2be74100c8bfe868"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "plain-circle",
+   "text": "The chamber is a plain circle, as on the game map, along the foot of the wall in the bays (30 px from the middle). The data has ten pillars between the bays that reach about 5 px further in. They are left out on purpose: at this scale they would be blots of ink. The traced lines here were open and rough, so the circle replaces them.",
+   "applies_to": {
+    "box": [
+     1344,
+     1600,
+     1408,
+     1664
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "machine-left-out",
+   "text": "The tall stone machine in the middle of the chamber has no wall line and no hole in the floor; its traced line wall-te019c is dropped on purpose. The game map does not draw it. The small door _nf4 (0.5 yalm) lies at the machine, in no wall, and needs no opening.",
+   "applies_to": {
+    "box": [
+     1364,
+     1620,
+     1384,
+     1644
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "narrow-openings",
+   "text": "The neck between chamber and antechamber and the door _5ft are narrower than the ways beside them on purpose: that is their width in the data. The game map draws the door as wide as the tunnel.",
+   "applies_to": {
+    "box": [
+     1402,
+     1618,
+     1436,
+     1646
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "antechamber-south",
+   "text": "The game map draws the south wall of the antechamber and tunnel up to 5 px further south than the data has it. The drawing follows the data.",
+   "applies_to": {
+    "box": [
+     1406,
+     1636,
+     1472,
+     1652
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "way-to-16",
+   "text": "The way past the passage to 195/16 is longer than the usual short piece because the game map draws it: the tunnel, the cave at its end and the start of the branch north. Its shape was read from a view of the zone from above, so it is good to about 2 px. The thin line the game map draws on from there to the west is left out.",
+   "applies_to": {
+    "box": [
+     1472,
+     1580,
+     1526,
+     1656
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "6b5a20ba1fbe21c9166c3670d9db7a88039654b5",
+    "features.geojson": "cfb25b8e1419fea25ae7934237d8e1b629653786",
+    "frame.json": "b636e584c6ee7c56347b7096d46b94e6aefa2175",
+    "trim.json": "0fb644b2d51c66c2747dcb782cebed5baed26b1b",
+    "walkable.geojson": "7cb171bcf8c8c5d2ee01cc1d2be74100c8bfe868"
+   },
+   "outputs": {
+    "drawing.svg": "42f0fed6098891c37979ab9c2e694b6ee607172d"
+   }
+  }
+ ]
+}
