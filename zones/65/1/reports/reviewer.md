@@ -1,11 +1,14 @@
-# Review r1 of map 65/1 (Mamook)
+# Review of map 65/1 (Mamook), after the zone review
 
-All 39 cells looked at. F001 to F007 are fixed. One new finding, low, for the cartographer: the sides of the two ways in G-6 are solid where the map's other tunnel ends are dashed.
+All 46 cells looked at. F008 and F009 are fixed, no new finding.
+
+- **F008 and F001** are two points, so F008 is not withdrawn: F001 was about closed tunnels, F008 about solid sides on the ways drawn after it. Both are fixed.
+- **F009**: I see only this map here, so I judged the doors by the finding's text and the data, not beside 65/2 and 65/3. The lint check calls the eight short lines stubs; they are meant.
 
 Unsure of, for the editors:
 
-- **G-6, north chamber.** The two tunnels are open because the data is cut there. Which map each leads to is not known: the brief's table of passages does not list them, only the marker `map_d` points to it.
+- **Doors at full view.** With the ink's own width the openings look about 3 px wide, half of the 6 px between the line ends. They still read as open.
+- **G-6, north chamber.** Which map each of the two tunnels leads to is not known: the brief's table of passages does not list them, only the marker `map_d` points to it.
 - **Creeks at F-8, I-8 and K-9.** Drawn as water after the data, plain on the game map. Not raised, as nobody has said which to follow.
 - **Prison cells.** Pairs of the small rings look like a letter or a figure at full view. No rule covers this.
 - **One-way arrows.** Their light border pales the walls and ledges beside them. The style guide asks for the border.
-- **Mounds at I-8 and K-9.** The step above their narrow shelf is left out, as two lines would run together. I agree with that.

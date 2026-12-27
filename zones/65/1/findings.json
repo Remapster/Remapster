@@ -124,6 +124,66 @@
     "L-10": "unchanged, clean"
    },
    "summary": "All seven findings of the last review are put right: the north chamber in G-6 is open, every cliff and terrace has its ledge, and the arrow in H-8 starts on the high side. One blemish is new: the two ways in G-6 run on with solid sides where the other tunnels have dashed ones."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T11:27Z",
+   "reviewed": {
+    "decor.svg": "8cf904cb3f4d81777671ecf4ea02dc3220bebcb8",
+    "drawing.svg": "55f45e211bc80af2fe1cb7529e4612155ddb5818",
+    "labels.json": "cdc64221da1cdbc2e32d1f24678fa9e367f3c0ad",
+    "map.svg": "d27494ba0f88f365d2ee417d0184bb8d55abbde4"
+   },
+   "coverage": {
+    "B-3": "only the dashes past the exit lie a little differently; clean",
+    "B-4": "walls as before, the way past the exit joins them; clean",
+    "C-4": "unchanged, clean",
+    "C-5": "unchanged, clean",
+    "F-6": "end of the way west is dashed and fades out; clean",
+    "G-6": "both ways run on with dashed sides, door _1t1 has its two short lines; clean",
+    "F-7": "unchanged, clean",
+    "G-7": "unchanged, clean",
+    "H-6": "unchanged, clean",
+    "I-6": "unchanged, clean",
+    "H-7": "unchanged, clean",
+    "I-7": "unchanged, clean",
+    "I-8": "unchanged, clean",
+    "J-7": "tunnel as before; clean",
+    "J-8": "unchanged, clean",
+    "K-7": "only the dashes past the exit lie a little differently; clean",
+    "K-8": "unchanged, clean",
+    "D-8": "unchanged, clean",
+    "E-8": "unchanged, clean",
+    "D-9": "door _1t3 has its two short lines, the way through is open; clean",
+    "E-9": "passage east open and dashed as before; clean",
+    "F-8": "unchanged, clean",
+    "F-9": "unchanged, clean",
+    "L-8": "unchanged, clean",
+    "L-9": "unchanged, clean",
+    "M-9": "only the dashes past the exit lie a little differently; clean",
+    "D-10": "only the dashes of the passage lie a little differently; clean",
+    "E-10": "only the dashes of the passage lie a little differently; clean",
+    "G-9": "unchanged, clean",
+    "F-10": "only the dashes past the exit lie a little differently; clean",
+    "G-10": "unchanged, clean",
+    "H-9": "unchanged, clean",
+    "I-9": "unchanged, clean",
+    "H-10": "unchanged, clean",
+    "I-10": "west half of door _1t4 at the south edge, joined to the wall; clean",
+    "J-9": "unchanged, clean",
+    "K-9": "unchanged, clean",
+    "J-10": "east half of door _1t4 at the south edge, joined to the wall; clean",
+    "K-10": "unchanged, clean",
+    "L-10": "only the dashes past the exit lie a little differently; clean",
+    "K-11": "unchanged, clean",
+    "L-11": "unchanged, clean",
+    "I-11": "arrow starts below door _1t4 on the high side and crosses only its own drop; clean",
+    "J-11": "arrow tip ends short of the small step below, tunnel mouth at its true width; clean",
+    "I-12": "west half of door _1t5 and the dashed way past it join the wall; clean",
+    "J-12": "east half of door _1t5 joined, both passages open; clean"
+   },
+   "summary": "Both open findings are put right: the ways past the north chamber in G-6 have dashed sides, and the four big doors show as two short lines with an opening as wide as the door. Nothing new was found; the map is done as far as this review can tell."
   }
  ],
  "findings": [
@@ -496,7 +556,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The two new ways run on with solid sides",
@@ -519,6 +579,13 @@
       "floor-32",
       "floor-33"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-32 and floor-33 have dashed sides now, as the other tunnel ends. Not a duplicate of F001: that one was about the tunnels being closed, which stays fixed; this one was only about how the sides of the new ways look"
     }
    ]
   },
@@ -559,6 +626,13 @@
       "floor-1",
       "floor-9"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "_1t1, _1t3, _1t4 and _1t5 each have two short built lines joined to the walls, with an opening of about 6 px between their ends; the ways through stay open"
     }
    ],
    "role": "cartographer",
@@ -573,7 +647,7 @@
    "category": "design",
    "title": "The four big doors do not show as on the other two maps",
    "text": "65/2 and 65/3 draw the narrow opening of each big door across the way: two short built lines from the sides, about 6 px apart, as at (736, 992) and (1280, 1088) on 65/3 and at (1184, 704) on 65/2. The doors on 65/1 are the same, 4.0 yalms wide, which is about 6 px, but their ways run through at 10 to 12 px with no such lines: `_1t1` at (896, 768), `_1t3` at (544, 1184), `_1t4` at (1216, 1344) and `_1t5` at (1216, 1472). A doorway has its true width (R-06, Dungeon), and one kind of thing has one style (Z-01). Right: the same two short `rm-s-wall_built` lines at each, with the opening as wide as the door. Also in: D-9, J-11, J-12.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
