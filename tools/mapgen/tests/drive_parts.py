@@ -315,8 +315,8 @@ class Parts(Drive):
             b.key('z', CTRL)
         b.key('0')
         n = js('itemsOf(tab.state).length')
-        q = js("(() => { const u = itemsOf(tab.state).filter(i => i.tag === 'use').map(i => formOf(i).box).filter(b => b[0] > 1240 && b[1] > 1340 && b[2] < 1480 && b[3] < 1560); return u.length; })()")
-        b.drag(self.at('[1240, 1340]'), self.at('[1480, 1560]'), hold=lambda: self.shot('frame'))
+        q = js("(() => { const u = itemsOf(tab.state).filter(i => i.tag === 'use').map(i => formOf(i).box).filter(b => b[0] > 1220 && b[1] > 1250 && b[2] < 1450 && b[3] < 1580); return u.length; })()")
+        b.drag(self.at('[1450, 1580]'), self.at('[1220, 1250]'), hold=lambda: self.shot('frame'))
         got = js('tab.sel.length')
         self.ok(f'a frame selects {got} whole ones', got >= q > 3)
         b.key('Delete')
@@ -443,7 +443,7 @@ class Parts(Drive):
         with open(os.path.join(self.repo, 'zones/104/0/decor.svg'), encoding='utf-8') as fh:
             text = fh.read()
         hand = re.findall(r'<[^>]*data-by-hand="1"[^>]*>', text)
-        self.ok(f'{len(hand)} by hand in the file', len(hand) == 5 and all(re.search(r' id="([^"]+)"', h)[1] in want for h in hand))
+        self.ok(f'{len(hand)} by hand in the file', len(hand) == 6 and all(re.search(r' id="([^"]+)"', h)[1] in want for h in hand))
         diff = subprocess.run(['git', '-C', self.repo, 'diff', '--numstat', '--', 'zones/104/0/decor.svg'], stdout=subprocess.PIPE, encoding='utf-8').stdout.split()
         self.ok(f'the other lines are as they were: {diff[:2]}', int(diff[1]) <= 3)
 

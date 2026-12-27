@@ -1151,7 +1151,8 @@ $('view').addEventListener('dblclick', ev => {
   const key = hitAt(toMap(inView(ev)));
   if (key?.startsWith('label:') && !handleAt(inView(ev))) typeText(tab, key.slice(6));
   if (key?.startsWith('remark:')) typeRemark(tab);
-  if (key?.startsWith('item:') && tab.nodes !== key.slice(5) && !formOf(item(tab, key.slice(5))).line) showNodes(tab, key.slice(5));
+  const i = key?.startsWith('item:') && oneItem(tab);    // what the first click selected: the second comes in whole px, and may lie beside a thin river
+  if (i && tab.nodes !== i.id && !formOf(i).line) showNodes(tab, i.id);
 });
 // A wheel zooms, two fingers on a touchpad move the map, a pinch (which comes as Ctrl+wheel) zooms.
 let wheel = { at: 0, pad: false };
