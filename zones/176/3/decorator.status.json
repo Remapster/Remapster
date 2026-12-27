@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "6f69e74f8ca040c0e68eb9784b09bfb3f9d4dd33",
+    "edges.geojson": "4e4f7961aa0bf4bf523924b73f5b2b7632569ba7",
+    "features.geojson": "552bb42ca004aaada575156bd48b8f9a47a4d20e",
+    "frame.json": "4eccf21a51cdb522324b1671938470a9d8a5b00f",
+    "trim.json": "3507ce9fa3ec81a2d8a6a998a6657bdfea7acc60",
+    "walkable.geojson": "eb4ffb436874c66faee18810d5ab4cec5cd77243"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "west-pool-water",
+   "text": "The deep pit and the low tunnel west of it are filled as a pond, because the game map draws them as one greenish shape. The water data also marks the lower ground east of the ledge; the game map shows plain ground there, so it stays floor.",
+   "applies_to": {
+    "box": [
+     456,
+     1130,
+     572,
+     1208
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "one-way-drops",
+   "text": "Both diagonal ledges have a one-way arrow, from the middle chamber down to the low tunnels. Measured: the floor runs open to the edge, then the rock falls from about -10.5 to -20 within some 6 to 8 yalm. That people really can drop down here is read from the shape and was not tested in the game. The game map shows neither ledge nor arrow. If the drops are not usable, take out drop.west and drop.east.",
+   "applies_to": {
+    "box": [
+     610,
+     1114,
+     872,
+     1192
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "deck-steps",
+   "text": "The way down to the deck is separate planks with gaps between them, across a climb of about 3 yalm, so it is drawn as stairs. The lines are as long as the planks; the strip north of them is rock.",
+   "applies_to": {
+    "box": [
+     510,
+     1258,
+     540,
+     1288
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints no name here, the brief gives none, and the map has no exit to another zone. The passage to map 176/1 gets no label (E-04).",
+   "applies_to": {
+    "box": [
+     340,
+     620,
+     1720,
+     1420
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "6f69e74f8ca040c0e68eb9784b09bfb3f9d4dd33",
+    "edges.geojson": "4e4f7961aa0bf4bf523924b73f5b2b7632569ba7",
+    "features.geojson": "552bb42ca004aaada575156bd48b8f9a47a4d20e",
+    "frame.json": "4eccf21a51cdb522324b1671938470a9d8a5b00f",
+    "trim.json": "3507ce9fa3ec81a2d8a6a998a6657bdfea7acc60",
+    "walkable.geojson": "eb4ffb436874c66faee18810d5ab4cec5cd77243"
+   },
+   "outputs": {
+    "decor.svg": "1051119a6bf4460c785be8af1ec3711d14b9e494",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
