@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "62/3",
- "next_id": 4,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -141,6 +141,81 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F004",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    998,
+    968,
+    1036,
+    1040
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The lava pools in the halls and end rooms are missing",
+   "text": "The texture shows lava pools in the floor that this map draws as plain floor; the height map has them lower than the floor round them. 62/1 and 62/2 draw the pools of the same halls and end rooms, 62/2 as brown pits (W-12, Z-01). Right: one closed line with data-pit=\"1\" for each, its floor taken out. Centre hall: about (1012, 979), the crescent (998 to 1034, 997 to 1038), (980, 1035), (980, 1099), and the pair (1012, 1078) and (1015, 1099) at the mouth of the east way, which stays open between them. West hall: (684, 1139) and (659, 1163). North hall: (1268, 723), the crescent round (1286, 760), and (1325, 756). End rooms: (705, 1275), (1151, 1023), (1276, 897), (1082, 1148), (1157, 769) and (1350, 578). The rock in the middle of a small pool can be left out, as on 62/2. The twin pools at (976, 1217) and (1008, 1215) and the two lakes south of the bridge hall, round (775, 1375) and (895, 1375), are lava as well and need the same pit lines, as the decorator is to take the gold off them. The lakes have rocks standing in them, such as those at (751, 1432) and (786, 1420), which 62/2 shows in its matching hall at (1380, 1210): draw the large ones as second closed parts. Also in: E-9, I-9, I-8, I-6, J-6, K-5, J-7, F-10, F-11, G-11, H-9.",
+   "status": "open"
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F005",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "F-11",
+   "box": [
+    708,
+    1200,
+    1021,
+    1469
+   ],
+   "ids": [
+    "lava.lake-west",
+    "lava.lake-east",
+    "lava.pool-west",
+    "lava.pool-east",
+    "lava.pool-west-edge",
+    "lava.pool-east-edge"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "Lava is drawn as gold, and is a brown pit in the matching hall of 62/2",
+   "text": "The two lakes and the twin pools have the gold of a building (rm-f-building). They are lava, as the texture shows, and M-04 keeps lava ochre. The hall of 62/2 at (1380, 1210) has the same shape, a winding way between two lakes of lava, and is drawn there with brown pits (W-12); a player who sees both maps takes them for different things (Z-01). Right: take these six shapes out of decor.svg. The cartographer has a finding of its own to draw them as pits, and compose fills them. Also in: G-11, H-9, H-10.",
+   "status": "open"
   }
  ]
 }
