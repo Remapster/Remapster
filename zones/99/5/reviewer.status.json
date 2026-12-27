@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -150,7 +150,46 @@
    "at": "2026-12-27",
    "why": "regeneration ticket #517",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "776a877d5d6ca46158118cc7ec343a92f96e36bf",
+      "drawing.svg": "9d6cea297e7e8e29b11c0b1bef6d3915843451a5",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "e57e61364f59b6a62f49b3731f2f8d1466755695"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "H-8/b4",
+       "severity": "low",
+       "category": "design",
+       "title": "The way on from the south stairway ends without a fade"
+      },
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "I-8/b2",
+       "severity": "low",
+       "category": "wrong",
+       "title": "A pale patch with straight edges at the start of the east bridge"
+      },
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "H-8/b4",
+       "severity": "low",
+       "category": "design",
+       "title": "The covered side of the west passage turns faint and solid where the south way crosses it"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -159,7 +198,35 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "a1eb35b981152a54e7946058e9b6758e0d120989",
+      "frame.json": "8acec564055e8075f0d3c77e1e02330e58614052",
+      "walkable.geojson": "8b288b9e5d13c918bb779f0ca0967361353d76af"
+     },
+     "cartographer": {
+      "edges.geojson": "027d763a25f9c6fcafee159800084a4ad2ee0eb5",
+      "features.geojson": "a1eb35b981152a54e7946058e9b6758e0d120989",
+      "frame.json": "8acec564055e8075f0d3c77e1e02330e58614052",
+      "trim.json": "8a23ad1998a8e5b7ba9ca4f1e34f97aaaacb15b2",
+      "walkable.geojson": "8b288b9e5d13c918bb779f0ca0967361353d76af"
+     },
+     "decorator": {
+      "drawing.svg": "9d6cea297e7e8e29b11c0b1bef6d3915843451a5",
+      "edges.geojson": "027d763a25f9c6fcafee159800084a4ad2ee0eb5",
+      "features.geojson": "a1eb35b981152a54e7946058e9b6758e0d120989",
+      "frame.json": "8acec564055e8075f0d3c77e1e02330e58614052",
+      "trim.json": "8a23ad1998a8e5b7ba9ca4f1e34f97aaaacb15b2",
+      "walkable.geojson": "8b288b9e5d13c918bb779f0ca0967361353d76af"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -197,6 +264,16 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "loop 3 started: regeneration ticket #517; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }
