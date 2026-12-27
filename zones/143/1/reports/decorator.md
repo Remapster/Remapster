@@ -15,3 +15,7 @@ Unsure:
 ## Round r1
 
 No findings for the decorator. The floorplan now closes four tunnels at heaps of rock (F001). The water, both labels and the leader still fit, and nothing of mine changed. No rock is drawn in the gaps: the game map shows none there. The handoffs still hold.
+
+## Round r2
+
+- F002, fixed: "Elevator" has type door, the same as on map 3. Its place and leader are kept. Nothing else changed.
