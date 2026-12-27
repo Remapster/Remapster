@@ -1,13 +1,19 @@
-# Review r1, map 63/6 (Lebros Cavern)
+# Review r0 after the zone review, map 63/6 (Lebros Cavern)
 
-The five cells of this review looked at. F001 is fixed: the pit in G-10 runs round the lava only, and the rock inside it is floor. No new finding, none open.
+All 26 cells looked at. F002 to F005 are fixed; no new finding, none open.
 
 ## What I am unsure of
 
-- **Small lava holes left as plain floor** (853,1203; 909,1236; 1293,1172; 1259,1174; 1256,1195; 1062,738; 985,1054). The picture shows lava there. The data has floor over it: at 8.9 to 9.0 yalms in four of them, level with the ground, and at 7.9 in the three rings with a rock in the middle, about 1.2 below the ground beside them, just over the climb of 1.0. The game map draws none of the seven. I raised no finding. Somebody who knows the place could say whether players walk over them.
+- **The seven small lava pools.** They are drawn now, as the zone review asked. The data has floor over them that counts as walkable, and the game map draws none, so players may be able to walk across. Somebody who knows the place could say.
+- **The same look on every map.** I see only this map, so I could not compare the pools with those of 63/2 and 63/4.
 - **The rock inside the ring in G-10.** That it can be walked on is read from the heights and the walkable floor, not seen in the game.
+
+## Left out, and fine
+
+- Three cracks of lava about 2 px wide, at 885,1201, 911,1268 and 1294,1205: too thin to draw.
+- The two small rocks in each pool beside a causeway: the game map has none either.
 
 ## Flagged by the tools and fine
 
 - `svgq.py doors`, door _1rp: its box is wider than the tunnel, whose own sides cross it. The way is open.
-- `svgq.py drops`: apart from the lava holes, what it lists beside walked floor are slopes, boulders at the foot of walls and the frames of the doors.
+- `svgq.py drops`: what it still lists beside walked floor are slopes, boulders at the foot of walls, the frames of the doors and the rocks in the three rings.
