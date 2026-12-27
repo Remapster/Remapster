@@ -1,4 +1,5 @@
-//! `themes/paper.zip` is made of the folder `themes/paper`, the same way each time. After a change in the folder:
+//! `themes/paper.zip` is made of the folder `themes/paper`, the same way each time, and so are our other packages. After a change in
+//! a folder:
 //!
 //!     KEEP=1 cargo test -p rm-raster --test paper
 use rm_raster::zip;
@@ -39,16 +40,25 @@ fn the_list_has_all_pictures() {
 }
 
 #[test]
-fn the_zip_is_what_the_folder_has() {
+fn each_zip_is_what_its_folder_has() {
     let themes = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../themes");
-    let mut files = Vec::new();
-    list(&themes.join("paper"), "", &mut files);
-    files.sort();
-    let made = zip::write(&files);
-    let path = themes.join("paper.zip");
-    if env::var_os("KEEP").is_some() {
-        fs::write(&path, &made).unwrap();
+    let folders = fs::read_dir(&themes).unwrap().flatten().map(|entry| entry.path()).filter(|path| path.is_dir());
+    let folders: Vec<_> = folders.collect();
+    assert_eq!(folders.len(), 4);
+    for folder in folders {
+        let mut files = Vec::new();
+        list(&folder, "", &mut files);
+        files.sort();
+        let made = zip::write(&files);
+        let path = folder.with_extension("zip");
+        if env::var_os("KEEP").is_some() {
+            fs::write(&path, &made).unwrap();
+        }
+        let same = fs::read(&path).is_ok_and(|there| there == made);
+        assert!(
+            same,
+            "{} is not what is in its folder. The head of tests/paper.rs says how to make it.",
+            path.display()
+        );
     }
-    let same = fs::read(&path).unwrap() == made;
-    assert!(same, "themes/paper.zip is not what is in themes/paper. The head of tests/paper.rs says how to make it.");
 }

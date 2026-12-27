@@ -114,7 +114,7 @@ fn read_png(file: &Path) -> Pixels {
 #[ignore = "needs a map pack"]
 fn what_the_paper_costs() {
     let pack = std::env::var("PACK").unwrap();
-    let stars = include_bytes!("../../../tests/themes/looks/night/pictures/stars.jpg");
+    let stars = include_bytes!("../../../themes/midnight/midnight/pictures/stars.jpg");
     let own = Picture { name: "stars.jpg".into(), data: Arc::new(stars.to_vec()) };
     let mut worker = Worker::new(Folders { maps: (&pack).into(), themes: "".into(), settings: "".into() });
     let index = loop {

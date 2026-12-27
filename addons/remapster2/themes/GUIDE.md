@@ -75,6 +75,18 @@ Copy from there what you want to change, and only that. A theme that has every f
 
 Changes in that folder do nothing in the game. There is also a `paper.zip` in your folder `themes`: the one that the game uses. You can change it, and the addon will not write over it. If you want the first one back, delete it and reload the addon. If you unpack it into a folder `paper` there, that folder counts and not the zip, and an update of the addon does not change it.
 
+## Three smaller ones: midnight, blueprint and dark-clean
+
+These come with the addon too. Choose one in the settings, or type `//rmap theme midnight`. They change the colours of the windows and of the maps, and the maps of Dynamis, the past, Abyssea, Escha and the Walk of Echoes have a colour of their own.
+
+Their files are in the folders `midnight`, `blueprint` and `dark-clean` beside this guide. They are good to begin with, as they have only what is different:
+
+- `midnight` has two pictures of the sky under its maps.
+- `blueprint` leaves out trees, rocks and mountains.
+- `dark-clean` puts a disc under each marker, and another one in Dynamis.
+
+What this guide says about `paper.zip` is true for `midnight.zip`, `blueprint.zip` and `dark-clean.zip` as well. To make your own out of one of them, copy its folder into your folder `themes`, give both folders and the `name` in `package.toml` a new name, and go on from there.
+
 ## The words in this guide
 
 - A **theme** is the look of one part of the addon: of the minimap, the full map or the compass.

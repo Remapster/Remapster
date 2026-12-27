@@ -13,7 +13,7 @@ A map addon for Windower 4 and Ashita v4. It draws the maps of [`zones/`](../../
 | `windower/` | The Windower addon that loads the DLL. |
 | `data/` | All words, and which marker has which picture. |
 | `themes/` | [`GUIDE.md`](themes/GUIDE.md), which says how to make a theme, and our own theme `paper`: the folder, and the zip that is made of it. |
-| `tests/themes/` | Theme packages for tests only. `moonlight` and `lantern` are good examples too, and `looks` has maps in other colours: `night`, `blueprint` and `plain`. |
+| `tests/themes/` | Theme packages for tests only. `moonlight` and `lantern` are good examples too. |
 | `install/` | What players read first: install, update, remove, what to send us. One text for each launcher. |
 | `tests/BY-HAND.md` | What only people can test: real Windows, a real gamepad, a weak graphics card. |
 | [`tools/addon/`](../../tools/addon/) | Builds the map pack and the packages for players. |
@@ -278,14 +278,15 @@ A **theme** is the look of one **widget**: of the minimap, or of the full map, w
 |---|---|
 | `themes/paper/` | our package `paper`, with a pack of the same name. It uses what every theme can use, and has everything that a theme can set written out |
 | `themes/paper.zip` | the same as a zip, which is inside the DLL. After a change in the folder: `KEEP=1 cargo test -p rm-raster --test paper` makes it anew. A test fails when it does not match |
-| `data/themes/` of a player | `GUIDE.md` and the folder `paper`, to read and to copy from |
+| `themes/midnight/`, `blueprint/`, `dark-clean/` | three more of ours, with other colours for windows and maps, each with its zip like `paper`. The clouds and stars of `midnight` come out of [`tools/addon/sky.py`](../../tools/addon/sky.py), from random numbers alone |
+| `data/themes/` of a player | `GUIDE.md` and the folders of our four packages, to read and to copy from |
 | `data/words.toml` | everything that is written besides the names on the maps |
 | the player's `themes/` | packages of others: `addons/remapster2/themes` on Windower, `config/remapster2/themes` on Ashita |
 | the player's settings | `<Character>.toml` has what that player changed, and only that; `default.toml` what goes for all characters; `my-words.toml` other words |
 
 - **Each value and each file** comes from the nearest place that has it: the widget's folder in the pack, the pack, the same two of its `base`, ours. `raster/src/look.rs` puts a theme together, and `core/src/theme.rs` reads the values.
 - **When a theme cannot be used** `paper` of the player's folder has its place, and when that cannot be used either, the zip inside the DLL. A theme fails when its package, its pack or a `theme.toml` cannot be read; a single wrong value costs only itself. The console of Windower says which file and why. Ashita has none for plugins, so there it is in its log, in the folder `logs`. "Ours" in the line above is always the zip inside the DLL, whatever the player made of theirs.
-- **`paper.zip` in the player's folder** is written at the start if there is no package `paper`, as a zip or a folder (`raster/src/ship.rs`). A newer version of the addon replaces it only if nobody changed it: `shipped-themes.toml` beside the settings has the hash of the one that was written last. Two games can start at once.
+- **`paper.zip` in the player's folder**, and the other three beside it (`SHIPPED` in `raster/src/look.rs`), are written at the start, each if there is no package with its name, as a zip or a folder (`raster/src/ship.rs`). A newer version of the addon replaces it only if nobody changed it: `shipped-themes.toml` beside the settings has the hash of the one that was written last, and `shipped-midnight.toml` and so on have those of the others. Two games can start at once.
 - **What a player did** wins over the theme. Where the minimap is and how large, and which buttons show, goes along to every theme; where a button is, is remembered for each one.
 - **Packages come from anybody**, so they are read with limits. `raster/src/zip.rs` refuses a whole zip for a single wrong thing in it, `raster/src/svg.rs` looks at each picture, and nothing leads out of a package. `raster/tests/fuzz.rs` tries thousands of broken ones, and says how to do that for an hour.
 - **With the same look for both widgets** their pictures are on one texture, as when there was only one look. With two different ones there are two. So there are when they do not fit on one: the tile thread counts what had no room (`left_out`), and the core asks again for one each (`core/src/sheets.rs`). What does not fit on its own one either is missing, and chat says so once.
@@ -293,7 +294,7 @@ A **theme** is the look of one **widget**: of the minimap, or of the full map, w
 - **A change shows** within a second or two. The tile thread looks at the times of the files once a second.
 - **With a mistake** in a file the last good version stays, and chat names the file, the line and what to write. When the map starts there is no last good version, so then everything that is right counts.
 - **The settings are written** a second after a change, to a new file that replaces the old one. A file that somebody else changed meanwhile wins. One that cannot be read is never written over, and one with mistakes is copied first.
-- **An update** replaces `data/`, and never touches the settings and the player's `themes/`, besides a `paper.zip` that nobody changed.
+- **An update** replaces `data/`, and never touches the settings and the player's `themes/`, besides those packages of ours in it that nobody changed.
 
 **The settings** have three tabs, for what counts for everything, for the minimap and for the compass, and below them what every tab has. A new option is one more line in `Now::rows` of `core/src/panel.rs`: the panel measures itself, and its rows get lower on a screen where the highest tab would not fit.
 

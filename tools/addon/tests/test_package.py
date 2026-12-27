@@ -9,7 +9,7 @@ import zlib
 
 import zstandard
 
-from tools.addon import leaks, licences, package
+from tools.addon import leaks, licences, package, sky
 from tools.addon.rules import Stop
 
 VERSION = '1.2.3+abcdef012'
@@ -23,6 +23,12 @@ def png(side=24, more=b'', end=b'', hidden=b'', behind=b''):
     parts = [(b'IHDR', struct.pack('>IIBBBBB', side, side, 8, 6, 0, 0, 0)), *([(b'tEXt', more)] if more else []),
              (b'IDAT', zlib.compress((b'\0' + bytes(4 * side)) * side + hidden) + behind), (b'IEND', b'')]
     return b'\x89PNG\r\n\x1a\n' + b''.join(struct.pack('>I', len(d)) + n + d + struct.pack('>I', zlib.crc32(n + d)) for n, d in parts) + end
+
+
+def jpg(more=b'', end=b''):
+    """The parts of a JPEG, without a picture in them."""
+    head = b'\xff\xe0\0\x10JFIF\0' + bytes(9)
+    return b'\xff\xd8' + head + more + b'\xff\xc0\0\x03x\xff\xda\0\x03xpixels\xff\0' + end + b'\xff\xd9'
 
 
 def dll(text=b'', debug=None):
@@ -83,6 +89,8 @@ class Package(unittest.TestCase):
             'data/themes/GUIDE.md': b'# Guide\n', 'data/markers.toml': b'a = 1\n', 'data/themes/paper/package.toml': b'b = 1\n', 'data/themes/paper/PICTURES.md': b'# All\n',
             'data/themes/paper/paper/theme.toml': b'c = 1\n', 'data/themes/paper/paper/compass/theme.toml': b'c = 1\n', 'data/themes/paper/paper/map.toml': b'd = 1\n', 'data/themes/paper/paper/map-dynamis.toml': b'd = 1\n', 'data/themes/paper/paper/icons/gear.svg': SVG, 'data/themes/paper/paper/icons/inn.png': png(),
             'data/themes/paper/paper/fonts/A[wght].ttf': b'\0\1\0\0font', 'data/themes/paper/paper/fonts/A-OFL.txt': b'OFL\n',
+            'data/themes/midnight/package.toml': b'b = 1\n', 'data/themes/midnight/midnight/map-woe.toml': b'd = 1\n', 'data/themes/dark-clean/dark-clean/icons-dynamis/coin.svg': SVG,
+            'data/themes/midnight/midnight/pictures/stars.jpg': jpg(),
         }
         self.known = {of_repository(path): leaks.git_hash(b) for path, b in self.data.items()} | {'README.md': '0'}
         self.maps = {'1-2.svg.zst': packed(SVG), '1-2.json.zst': packed(b'{"a":1}'), 'index.json.zst': packed(b'{}'), 'SHA256SUMS': b'0  x\n'}
@@ -165,6 +173,21 @@ class Package(unittest.TestCase):
                           ('than its pixels', png(hidden=b'x')), ('than its pixels', png(behind=b'x'))]:
             self.known[of_repository(name)] = leaks.git_hash(data)
             self.refused(why, self.files() | {'addons/remapster2/' + name: data})
+
+    def test_the_backgrounds_of_a_theme(self):
+        name = 'data/themes/midnight/midnight/pictures/stars.jpg'
+        self.refused('is not themes', self.files() | {'addons/remapster2/' + name: jpg(end=b'x')})
+        for other in ['midnight/midnight/pictures/map.jpg', 'blueprint/blueprint/pictures/stars.jpg', 'midnight/paper/pictures/stars.jpg']:
+            self.refused('is not known here', self.files() | {'addons/remapster2/data/themes/' + other: jpg()})
+        for why, data in [('is no JPEG', b'x'), ('is no JPEG', jpg() + b'more'), ('more in it than', jpg(more=b'\xff\xfe\0\x07by me')),
+                          ('more in it than', jpg(more=b'\xff\xe1\0\x08Exif\0\0')), ('more in it than', jpg(end=b'\xff\xd9x'))]:
+            self.known[of_repository(name)] = leaks.git_hash(data)
+            self.refused(why, self.files() | {'addons/remapster2/' + name: data})
+        # Ours are made of numbers alone, and pass.
+        for name, data in sky.make().items():
+            with open(os.path.join(leaks.REPO, sky.FOLDER, name), 'rb') as fh:
+                self.assertEqual(fh.read(), data, name)
+            leaks.check_jpg(data)
 
     def test_no_picture_inside_a_map(self):
         for inside, why in [('<image href="#a"/>', '<image>'), ('<use href="other.svg#a"/>', 'leads somewhere else'),

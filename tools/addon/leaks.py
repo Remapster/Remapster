@@ -37,13 +37,16 @@ KINDS = [
     (r'FOLDER/maps/(index|\d+-\d+)\.json\.zst', 'json'),
     (r'FOLDER/maps/\d+-\d+\.svg\.zst', 'svg'),
     (r'FOLDER/maps/paper-[a-z]+\.jpg\.zst', 'paper'),
-    (r'FOLDER/data/([a-z]+\.toml|GUIDE\.md|themes/GUIDE\.md|OURS/package\.toml|OURS/PICTURES\.md|OURS/paper/((minimap|fullmap|compass)/)?theme\.toml|OURS/paper/map(-[a-z]+)?\.toml|OURS/paper/fonts/[\w-]+\.txt)', 'committed'),
-    (r'FOLDER/data/OURS/paper/icons/[\w-]+\.svg', 'committed svg'),
-    (r'FOLDER/data/OURS/paper/icons/[\w-]+\.png', 'committed png'),
-    (r'FOLDER/data/OURS/paper/fonts/[\w\[\]-]+\.ttf', 'committed font'),
+    (r'FOLDER/data/([a-z]+\.toml|GUIDE\.md|themes/GUIDE\.md|themes/(paper|midnight|blueprint|dark-clean)/package\.toml|themes/paper/PICTURES\.md|PACK/((minimap|fullmap|compass)/)?theme\.toml|PACK/map(-[a-z]+)?\.toml|PACK/fonts/[\w-]+\.txt)', 'committed'),
+    (r'FOLDER/data/PACK/icons(-[a-z]+)?/[\w-]+\.svg', 'committed svg'),
+    (r'FOLDER/data/PACK/icons/[\w-]+\.png', 'committed png'),
+    (r'FOLDER/data/PACK/fonts/[\w\[\]-]+\.ttf', 'committed font'),
+    (r'FOLDER/data/themes/midnight/midnight/pictures/(stars|mist)\.jpg', 'committed jpg'),
 ]
-# The folder themes beside the DLL or the settings is that of the player, so no package ever has it. OURS is only there to be read.
-KINDS = [(re.compile(p.replace('FOLDER', f'(?:{WINDOWER}|{ASHITA})').replace('OURS', 'themes/paper')), kind) for p, kind in KINDS]
+# The folder themes beside the DLL or the settings is that of the player, so no package ever has it. Our own are only there to be read.
+THEMES = ['paper', 'midnight', 'blueprint', 'dark-clean']
+PACK = f"(?:{'|'.join(f'themes/{t}/{t}' for t in THEMES)})/"
+KINDS = [(re.compile(p.replace('FOLDER', f'(?:{WINDOWER}|{ASHITA})').replace('PACK/', PACK)), kind) for p, kind in KINDS]
 # What our own drawings are made of: none of these can hold a picture or lead to one.
 SHAPES = {'svg', 'g', 'defs', 'style', 'symbol', 'use', 'path', 'rect', 'circle', 'ellipse', 'line', 'polyline', 'polygon', 'clipPath',
           'mask', 'title', 'text', 'tspan', 'linearGradient', 'radialGradient', 'stop'}
@@ -153,6 +156,21 @@ def check_png(data):
         raise Stop('has more in it than its pixels, or less')
 
 
+def check_jpg(data):
+    """A background of a theme, which tools/addon/sky.py makes: with nothing in the file but the picture."""
+    if data[:2] != b'\xff\xd8' or data[-2:] != b'\xff\xd9':
+        raise Stop('is no JPEG')
+    at = 2
+    while data[at:at + 2] != b'\xff\xda':
+        marker, length = struct.unpack_from('>HH', data, at)
+        # The head of JFIF without a small picture in it, tables, and one frame.
+        if marker not in (0xFFDB, 0xFFC4, 0xFFC0) and (marker, length) != (0xFFE0, 16):
+            raise Stop('has more in it than a picture')
+        at += 2 + length
+    if re.search(rb'\xff[^\0]', data[at + 2:-2]):
+        raise Stop('has more in it than a picture')
+
+
 def check_dll(data, version):
     """The headers, too: what the linker writes about the build."""
     if data[:2] != b'MZ':
@@ -233,9 +251,11 @@ def check(path, version, known, find, sheets):
                     continue
                 if kind == 'committed png':
                     check_png(data)
+                elif kind == 'committed jpg':
+                    check_jpg(data)
                 elif any(data.startswith(p) for p in PICTURES):
                     raise Stop('is a picture')
-                if kind not in ('dll', 'committed png') and 'font' not in kind:
+                if kind not in ('dll', 'committed png', 'committed jpg') and 'font' not in kind:
                     data.decode('utf-8')
                 look('it', data, name.split('/')[-2:-1] != ['licences'])
                 if kind == 'json' or kind.endswith('svg'):

@@ -10,7 +10,14 @@ use rm_core::{
 };
 use rm_raster::{Folders, Worker, zip};
 use ruzstd::encoding::{CompressionLevel::Fastest, compress_to_vec};
-use std::{fs, io::Read, path::PathBuf, sync::Arc, time::Duration};
+use std::{
+    collections::BTreeSet,
+    fs,
+    io::Read,
+    path::{Path, PathBuf},
+    sync::Arc,
+    time::Duration,
+};
 
 /// A folder for the settings and one for the themes, to write in.
 struct Here(PathBuf);
@@ -102,6 +109,10 @@ fn about(name: &str, version: &str) -> String {
 }
 
 fn example(name: &str) -> Vec<(String, Vec<u8>)> {
+    files_in(&PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../tests/themes").join(name))
+}
+
+fn files_in(folder: &Path) -> Vec<(String, Vec<u8>)> {
     fn walk(folder: PathBuf, inside: &str, to: &mut Vec<(String, Vec<u8>)>) {
         for entry in fs::read_dir(folder).unwrap().flatten() {
             let name = format!("{inside}{}", entry.file_name().to_str().unwrap());
@@ -113,7 +124,7 @@ fn example(name: &str) -> Vec<(String, Vec<u8>)> {
         }
     }
     let mut all = Vec::new();
-    walk(PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../tests/themes").join(name), "", &mut all);
+    walk(folder.into(), "", &mut all);
     all.sort();
     all
 }
@@ -189,8 +200,13 @@ impl Run {
         Widget::MAPS.map(|w| self.now().worn[w].of.to_string())
     }
 
+    /// All that can be chosen, but for those that are always there beside `paper`.
     fn packs(&self) -> Vec<String> {
-        self.now().packs.iter().map(|p| format!("{}/{}", p.package.text(), p.name.text())).collect()
+        self.others().map(|p| format!("{}/{}", p.package.text(), p.name.text())).collect()
+    }
+
+    fn others(&self) -> impl Iterator<Item = &rm_core::work::Pack> {
+        self.now().packs.iter().filter(|p| !["midnight", "blueprint", "dark-clean"].contains(&p.package.as_str()))
     }
 
     /// Draws a picture as a widget has it.
@@ -387,8 +403,8 @@ fn chat_says_what_is_wrong_with_the_look_of_the_maps() {
     run.says(&["knows no zones for this file. Its name can be one of these: map.toml, map-shadowreign.toml"]);
 }
 
-const STARS: &[u8] = include_bytes!("../../../tests/themes/looks/night/pictures/stars.jpg");
-const MIST: &[u8] = include_bytes!("../../../tests/themes/looks/night/pictures/mist.jpg");
+const STARS: &[u8] = include_bytes!("../../../themes/midnight/midnight/pictures/stars.jpg");
+const MIST: &[u8] = include_bytes!("../../../themes/midnight/midnight/pictures/mist.jpg");
 
 /// The name of what lies over the maps, and how large its file is.
 fn sheet(run: &Run, widget: Widget, tone: Tone) -> (String, usize) {
@@ -626,7 +642,6 @@ fn a_zip_comes_with_a_word_on_what_is_hard_to_see() {
     );
     here.package("b", &[("moon/map.toml", "[colours]\nfloor = \"#808080\"\nground = \"#808080\"\npaper = \"#808080\"\nwall = \"#818181\"\nname = \"#828282\"\n"),
         ("moon/minimap/theme.toml", ""), ("moon/fullmap/theme.toml", ""), ("moon/theme.toml", "[colours]\nring = \"#808080\"\n")]);
-    here.example("looks");
     let mut run = here.start();
     run.says(&[]);
     run.wanted.zip = (1, Name::new("a"));
@@ -649,8 +664,60 @@ fn a_zip_comes_with_a_word_on_what_is_hard_to_see() {
     // Whoever wears it hears nothing.
     run.choose("a/moon", "b/moon");
     run.says(&[]);
-    run.wanted.zip = (3, Name::new("looks"));
-    run.says(&["themes/looks-1.0.zip is there now"]);
+}
+
+/// All that we ship is there after the first start, can be worn by each widget, and nothing on its maps is hard to see.
+#[test]
+fn our_packages_are_there_to_choose() {
+    let here = Here::new("shipped");
+    let ours = ["paper", "midnight", "blueprint", "dark-clean"];
+    let source = |name: &str| Path::new(env!("CARGO_MANIFEST_DIR")).join("../../themes").join(name);
+    let zip = |name: &str| fs::read(source(&format!("{name}.zip"))).unwrap();
+    let there = |name: &str| fs::read(here.0.join(format!("themes/{name}.zip"))).ok();
+    let mut run = here.start();
+    run.says(&[]);
+    for name in ours {
+        assert!(there(name) == Some(zip(name)), "{name}");
+        let of = format!("{name}/{name}");
+        run.choose_all([&of; 3]);
+        run.says(&[]);
+        let worn = Widget::ALL.map(|widget| run.files.as_ref().unwrap().worn[widget].of.to_string());
+        assert_eq!(worn, [&of; 3].map(String::from), "{name}");
+        let looks: BTreeSet<_> = run.looks(MINI).iter().map(|look| look.colour(MapTint::Paper).0).collect();
+        assert_eq!(looks.len(), Tone::ALL.len(), "{name}: each kind of zone has its own paper");
+    }
+    assert_eq!(run.console, [""; 0]);
+    // What the player changed stays, one that is gone comes back, and a package of theirs with the name is left alone.
+    here.write(
+        "midnight.zip",
+        zipped(&[("package.toml", &about("midnight", "2")), ("midnight/minimap/theme.toml", "")]),
+    );
+    here.remove("blueprint.zip");
+    here.remove("dark-clean.zip");
+    let all = ["minimap", "fullmap", "compass"].map(|widget| format!("dark-clean/{widget}/theme.toml"));
+    here.package("dark-clean", &all.each_ref().map(|file| (file.as_str(), "")));
+    here.start().says(&[]);
+    assert!(there("midnight").is_some_and(|mine| mine != zip("midnight")));
+    assert!(there("blueprint") == Some(zip("blueprint")) && there("dark-clean").is_none());
+
+    // As somebody has it who makes a zip of the folder that they copied from data/themes.
+    let here = Here::new("shipped-zip");
+    for (n, name) in ours[1..].iter().enumerate() {
+        for (file, data) in files_in(&source(name)) {
+            here.write(&format!("{name}/{file}"), data);
+        }
+        let mut run = here.start();
+        run.says(&[]);
+        run.wanted.zip = (n as u32 + 1, Name::new(name));
+        // The stars of midnight are red in Abyssea on purpose, and chat has a word on that.
+        let (_, said) = run.go();
+        assert!(said[0].ends_with("Nothing is wrong with it, and you can share it."), "{said:?}");
+        assert!(
+            said[1..].iter().all(|line| name == &"midnight" && line.contains("the colour of their paper")),
+            "{said:?}"
+        );
+        here.remove(&format!("{name}-1.0.zip"));
+    }
 }
 
 /// A font whose letters are all this much farther apart.
@@ -679,7 +746,7 @@ fn our_examples_work_zipped_and_not() {
     let look = |run: &mut Run| {
         assert_eq!(run.go().1, [""; 0]);
         assert_eq!(run.packs(), [OURS, "lantern/lantern", "moonlight/moonlight", "moonlight/moonlight-square"]);
-        let has: Vec<_> = run.now().packs.iter().map(|p| Widget::ALL.map(|w| p.has[w])).collect();
+        let has: Vec<_> = run.others().map(|p| Widget::ALL.map(|w| p.has[w])).collect();
         assert_eq!(has, [[true; 3], [true, false, false], [true; 3], [true; 3]]);
         let mut seen = Vec::new();
         for (minimap, fullmap) in [

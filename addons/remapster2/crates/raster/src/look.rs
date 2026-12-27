@@ -21,8 +21,15 @@ use std::{
     sync::{Arc, LazyLock},
 };
 
-/// The package `paper` as it is inside the program. The addon writes the same into the folder `themes`, for players to change.
-pub static ZIP: &[u8] = include_bytes!("../../../themes/paper.zip");
+/// The package `paper` as it is inside the program.
+static ZIP: &[u8] = include_bytes!("../../../themes/paper.zip");
+/// Our packages by their names. The addon writes them into the folder `themes`, for players to choose and to change.
+pub static SHIPPED: [(&str, &[u8]); 4] = [
+    ("paper", ZIP),
+    ("midnight", include_bytes!("../../../themes/midnight.zip")),
+    ("blueprint", include_bytes!("../../../themes/blueprint.zip")),
+    ("dark-clean", include_bytes!("../../../themes/dark-clean.zip")),
+];
 /// The files of its pack, by their names in small letters. Whatever a theme leaves out comes from here, and no file on the
 /// player's computer can break it.
 static OURS: LazyLock<BTreeMap<String, Vec<u8>>> = LazyLock::new(|| {
