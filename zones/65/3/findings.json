@@ -419,6 +419,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "Both streams show on the finished map, with a thin edge, along the banks in the texture and under the plank bridges. One point of the zone review is left: water.stream-west and water.stream-east still have the class rm-f-water, and 65/1 has rm-f-pond. Both beds are closed at each end, so they are standing water. Right: rm-f-pond as the fill of both; the shapes and the edge class stay."
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "Both streams now show, along the banks and under the walkways. One point is left, the colour: `water.stream-west` and `water.stream-east` still have `rm-f-water` and look grey-brown, while all water on 65/1 has `rm-f-pond` and is green. So the same streams have two colours in one zone (S-03, Z-01). Right: replace the class `rm-f-water` by `rm-f-pond` on these two shapes; the shapes and `rm-s-water_edge` stay.",
+     "zone": [
+      1,
+      2
+     ]
     }
    ],
    "role": "decorator",
