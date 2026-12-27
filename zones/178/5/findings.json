@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "178/5",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -84,6 +84,44 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F010",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "G-7",
+   "box": [
+    932,
+    812,
+    980,
+    852
+   ],
+   "ids": [
+    "warp.west.ramp-foot",
+    "warp.west.ramp-top",
+    "warp.east.ramp-foot",
+    "warp.east.ramp-top"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "Two lines close the ramp of each warp platform",
+   "text": "The warp platform is one model on all maps of this zone: a round platform about 2 yalms up, with a smooth ramp between two low side walls. The five maps draw it in five ways (Z-01). The one drawing that fits them all is the ledge alone: a ring open at the ramp, with the ramp's two sides, the ramp plain and open at its foot. This map draws a line across the foot and the top of the ramp, where people walk up. Right: leave out these four lines. Also in: I-7.",
+   "status": "open"
   }
  ]
 }
