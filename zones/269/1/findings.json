@@ -62,6 +62,51 @@
     "H-12": "arrow starts just past the road's end and points at its name; bend's outer wall clean"
    },
    "summary": "The map is clean and reads well: ways, walls, pits, pool and exits fit the data and the game map, and every spot can be reached. The only fault found is a missing shadow at one of the two ivy ledges, which is for compose."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T09:51Z",
+   "reviewed": {
+    "decor.svg": "416282719f95ea27e37db35a62c44ece6e7d9715",
+    "drawing.svg": "acbacfa697922100f58d4e4f4e7855248699615f",
+    "labels.json": "f0a8b57c3bf5d4890fe16c302bb709c05e4a48f4",
+    "map.svg": "3acc9d7e85cbfb82dcec3db9d6e1b5c87aba45e3"
+   },
+   "coverage": {
+    "G-6": "dead-end chamber as before, walls join",
+    "H-6": "small pit and ways unchanged, clean",
+    "G-7": "east side of wall-t7b60f meets the chamber wall, ways open",
+    "H-7": "wall-8 now takes in its west lobe to x 996, as texture and game map have it; both chamber walls end on it",
+    "I-6": "outer wall of the bend unchanged, clean",
+    "I-7": "way open at door _7h3, _7h2 is a 1 yalm box at the same point; pit unchanged",
+    "F-7": "wall-t7b60f takes in its north lobe to y 840, shape as in the texture; the wall ends on it",
+    "F-8": "outer bend unchanged, clean",
+    "G-8": "wall only redrawn a hair, way open at door _7h1; _7h0 is a 1 yalm box at the same point",
+    "J-7": "unchanged, all ways open, clean",
+    "I-8": "ways and chamber top as before, walls join",
+    "J-8": "west side of wall-t71b7e goes on south into its lobe, wall-6 ends on it",
+    "K-7": "pool shore and way unchanged, chamber top clean",
+    "L-7": "pool unchanged, closed and filled",
+    "K-8": "wall-tce666 takes in its east lobe to x 1428 and wall-t71b7e its south one to y 1080, as in the texture; all chamber walls end on them",
+    "H-8": "way unchanged in its course, walls join",
+    "G-9": "big cave and its way north open, clean",
+    "H-9": "way south-west open at both ends, clean",
+    "I-9": "F001: the low side of ledge-t3cd93 still has no shadow; ways open, walls join",
+    "J-9": "the ledge ends on the east wall, F001 shows here too",
+    "I-10": "low way to the exit unchanged, clean",
+    "J-10": "southeast cave unchanged, walls and rock clean",
+    "F-10": "way into the junction cave open, clean",
+    "G-10": "wall-tf64f8 keeps its course, east way open",
+    "F-11": "west way out of the junction cave open, clean",
+    "G-11": "way south open, walls join",
+    "H-10": "ledge-1 and its shadow still there, wall to wall, side way open",
+    "H-11": "bend of the way unchanged, clean",
+    "I-11": "way to Yahse Hunting Grounds dashed and open",
+    "G-12": "way to Yahse Hunting Grounds unchanged, dashed, open, fades",
+    "H-12": "arrow starts just past the road's end, clean"
+   },
+   "summary": "The four large pits now go on behind the chamber walls, as the game map and the texture have them, and the walls end on their outlines. Ways, exits and the rest are as good as before. Only F001 stays open, the missing shadow at the southeast ivy ledge, which is for compose."
   }
  ],
  "findings": [
@@ -92,6 +137,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The low north side of ledge-t3cd93 still has no shadow, while ledge-1 has one. No role can fix it: compose draws the shadow."
     }
    ]
   },
@@ -126,6 +178,13 @@
       "wall-tf64f8",
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All four outlines take in their lobe and fit the texture and the game map: wall-8 to x 996, wall-t7b60f to y 840, wall-tce666 to x 1428, wall-t71b7e to y 1080. Each is one closed line, filled up to it, and the chamber walls end on it."
     }
    ],
    "role": "cartographer",
@@ -146,7 +205,7 @@
    "category": "correctness",
    "title": "The four large lava pits lack the lobe behind the cave wall",
    "text": "The game map draws each large lava as one shape that goes on through the cave wall, and the texture has its dark red lobe there. 269/2 shows these lobes, here the pits stop at the wall. Right: each outline takes in its lobe, from the texture, still one closed line with data-pit=\"1\": wall-8 to the west, to about x 996; wall-t7b60f to the north, to about y 840; wall-tce666 to the east, to about x 1428; wall-t71b7e to the south, to about y 1080. The five small round pits are right as they are. Also in: F-7, G-7, K-8, J-8.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
