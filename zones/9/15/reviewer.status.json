@@ -116,6 +116,86 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "regeneration ticket #412",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "214885cd713de6b18cae94ba10d4f6a04e320eda",
+      "drawing.svg": "ce24f215793d594db5c32cc38f159ddb67d4208e",
+      "labels.json": "8518f865401f85eae02ffc17d1001163c0aee4fb",
+      "map.svg": "715152e86db774e38108a0601b117428297dd375"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "F-8/d1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The upper west corridor changes tone where it crosses the lower one"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "E-8/d1",
+       "severity": "low",
+       "category": "design",
+       "title": "The stair corridor's walls are cut off square at its open end"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "surveyor",
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "surveyor",
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "40017a61d92585c703b121c89b57c5404eeb410b",
+      "frame.json": "a99eed7a9896c55917b0e195a65da66a044ea596",
+      "walkable.geojson": "565df264e75f283eff479947075b9835fc500d7d"
+     },
+     "cartographer": {
+      "edges.geojson": "4e16011efafc3acaee8bef38ae1ca8879ffa22c1",
+      "features.geojson": "40017a61d92585c703b121c89b57c5404eeb410b",
+      "frame.json": "a99eed7a9896c55917b0e195a65da66a044ea596",
+      "trim.json": "f4c2003d18cf5dde5390f5667edb5d7a1b87554d",
+      "walkable.geojson": "565df264e75f283eff479947075b9835fc500d7d"
+     },
+     "decorator": {
+      "drawing.svg": "ce24f215793d594db5c32cc38f159ddb67d4208e",
+      "edges.geojson": "4e16011efafc3acaee8bef38ae1ca8879ffa22c1",
+      "features.geojson": "40017a61d92585c703b121c89b57c5404eeb410b",
+      "frame.json": "a99eed7a9896c55917b0e195a65da66a044ea596",
+      "trim.json": "f4c2003d18cf5dde5390f5667edb5d7a1b87554d",
+      "walkable.geojson": "565df264e75f283eff479947075b9835fc500d7d"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -143,6 +223,21 @@
    "by": "reviewer",
    "at": "2026-12-22",
    "what": "loop 1 completed: review 3: no open med+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 2 started: regeneration ticket #412; first the surveyor"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

@@ -55,12 +55,28 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "979df05a410e63f534352df07419fc0e40f3f441",
+    "edges.geojson": "24e04c562e26f46f07635babbd935c46bdb6155c",
+    "features.geojson": "8de300b851e8a1d33e1e1b8c15fc45c59f630d2e",
+    "frame.json": "bb09a253a5f5b2ca021da887060e71a07223b7da",
+    "trim.json": "22aaa056cec21ece9d4f9dd4efa2e6033100178e",
+    "walkable.geojson": "d71f97e3b8ad3296581415e3b914bff52a26cb41"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "north-rooms-only-drawn",
-   "text": "As note north-rooms-only asks, only the two north rooms and their corridors up to the warps are drawn. The round hall, the other wings, the south rooms and the glacier passage of the game's map are left out on purpose; so is the label Beaucedine Glacier.",
    "applies_to": {
     "box": [
      836,
@@ -69,6 +85,8 @@
      1376
     ]
    },
+   "id": "north-rooms-only-drawn",
+   "text": "As note north-rooms-only asks, only the two north rooms and their corridors up to the warps are drawn. The round hall, the other wings, the south rooms and the glacier passage of the game's map are left out on purpose; so is the label Beaucedine Glacier.",
    "for": [
     "decorator",
     "reviewer"
@@ -78,8 +96,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "corridor-ends-at-warps",
-   "text": "Three corridors fade out up to their warps: south to (992, 928), east to (1136, 864) and (1136, 928). The fading part is walkable floor inside the warps, drawn on the context layer, 27 px long because compose fades nothing shorter than the corridor's width of 26 px. Nothing is drawn past the warps, and no label or mark is wanted there.",
    "applies_to": {
     "box": [
      976,
@@ -88,6 +104,27 @@
      944
     ]
    },
+   "id": "corridor-ends-at-warps",
+   "text": "Three corridors fade out up to their warps: south to (992, 928), east to (1136, 864) and (1136, 928). The fading part is walkable floor inside the warps, drawn on the context layer, 27 px long because compose fades nothing shorter than the corridor's width of 26 px. Nothing is drawn past the warps, and no label or mark is wanted there. The guide asks for at least 32 px past a passage (E-02); note north-rooms-only ranks before it, so the fade stays inside the warps. The three pieces are marked data-covered=\"no\": compose had dashed their sides, but the same vaulted corridor runs on there and the game's map draws it open, so the sides are solid and fade.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "applies_to": {
+    "box": [
+     976,
+     848,
+     1090,
+     944
+    ]
+   },
+   "id": "doorways-measured",
+   "text": "As note narrow-doorways asks, the three doorways the data has are drawn at their measured 10 px: x 987 to 997 at y 890, and y 859 to 869 and y 923 to 933 at x 1082. The game's map draws them at full corridor width. The link between the two rooms at (1024, 864) is not narrowed in the data and stays 26 px wide.",
    "for": [
     "decorator",
     "reviewer"
@@ -97,14 +134,14 @@
    "at": "2026-12-22"
   },
   {
-   "id": "doorways-measured",
-   "text": "As note narrow-doorways asks, the three doorways the data has are drawn at their measured 10 px: x 987 to 997 at y 890, and y 859 to 869 and y 923 to 933 at x 1082. The game's map draws them at full corridor width. The link between the two rooms at (1024, 864) is not narrowed in the data and stays 26 px wide.",
+   "id": "no-holes-here",
+   "text": "Checked in 3D for W-11 and W-12: the floor of both rooms and the corridors is whole, with no hole, pit or stair. The dark spots in the floor texture are painted wear. The step of 0.25 yalm round the rooms has no line (W-05).",
    "applies_to": {
     "box": [
-     976,
-     848,
-     1090,
-     944
+     964,
+     836,
+     1138,
+     956
     ]
    },
    "for": [
@@ -113,7 +150,7 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -162,6 +199,22 @@
    },
    "outputs": {
     "drawing.svg": "6f1ba34ff62fd6c09cec0ddc9913a900aeb29a41"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "979df05a410e63f534352df07419fc0e40f3f441",
+    "edges.geojson": "24e04c562e26f46f07635babbd935c46bdb6155c",
+    "features.geojson": "8de300b851e8a1d33e1e1b8c15fc45c59f630d2e",
+    "frame.json": "bb09a253a5f5b2ca021da887060e71a07223b7da",
+    "trim.json": "22aaa056cec21ece9d4f9dd4efa2e6033100178e",
+    "walkable.geojson": "d71f97e3b8ad3296581415e3b914bff52a26cb41"
+   },
+   "outputs": {
+    "drawing.svg": "4c689462384d1c69244e26b5ff6c639792b57d2d"
    }
   }
  ]

@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "surveyor",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "surveyor",
@@ -17,11 +17,22 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (hall 0.998, shaft 1.000; all floor 0.998); marked not floor, in none of these shares: 515.9 m.u.² of reached floor: hall.ops[0] 484.7 (wall mouldings, lamp stands, ceiling slabs (14) and the beams and rim of the dome (16 to 20): the rooms and the hall have their only floor at 0); shaft.ops[0] 31.2 (the wall moulding at -12 and the rings of the lift's frame at -8, no floor); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "fcb3f68bb2fe6ac1500918921dc651d2447949f1",
+    "frame.json": "e96e59b13e7ac7344692b6c0efc3b479fb1f9fa7",
+    "walkable.geojson": "62ce44aa563547d952f35d0be7e2dd9bb869758c"
+   }
   }
  ],
  "handoff": [
   {
    "id": "hall-gap",
+   "text": "The round hall is an open well, seen in 3D again on 2026-12-27: ledges with parapets at the mouths of the wings at height 0, a bridge from the north (its deck about 4 map units wide, round the middle line) with curbs only 0.2 yalm high, and a ring round the lift. Between them one looks down on the shaft floor 16 yalms below. The walkable data also has a surface at -0.6 to -0.8 across the gap that is not drawn in the game; it is why the data counts the gap as reached. The bridge's curbs would not stop anyone from stepping onto it. Whether people can cross there in play is not known. The game map draws one plain disc. Ledges, bridge and ring are upper floor (F-07); treat the gap by the style guide's rules for holes and pits, with a wall line at the drops.",
    "applies_to": {
     "box": [
      241.5,
@@ -30,16 +41,17 @@
      270.5
     ]
    },
-   "text": "The round hall is a well. At height 0 stand ledges at the mouths of the wings, a bridge from the north (u 254 to 258) and a ring round the lift. Between them nothing is drawn, so the hall pictures show the shaft floor 16 yalms below. The walkable data still has floor at -0.6 to -0.8 all across this gap, on a surface that is not drawn. The game's map draws one plain disc. It is not known whether people can cross the gap in play.",
    "for": [
     "cartographer",
+    "decorator",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
    "id": "hall-rim",
+   "text": "The hall's rim is traced from the shaft wall at -16 (city_deepest_line_yalm 20). It fits the circle on the game map. It comes in pieces and also runs under the ledges and across the mouths of the wings: leave the wing mouths open where the floor goes through.",
    "applies_to": {
     "box": [
      241.5,
@@ -48,16 +60,16 @@
      270.5
     ]
    },
-   "text": "The hall's rim is traced from the shaft wall at -16 (city_deepest_line_yalm 20), as one near-closed circle that also runs under the ledges and across the mouths of the wings. It fits the circle on the game's map. Leave the wing mouths open where the floor goes through.",
    "for": [
     "cartographer",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
    "id": "lift-hole",
+   "text": "The white hole in the middle of both trims is the lift @090 to map 9/0. Its platform is not in the geometry, so no trim can show it. It is a lift, not a wall, hole or pit: a plain platform with the label \"Elevator\" (E-10). The last run named it \"Lift\" (F003), from before that rule.",
    "applies_to": {
     "box": [
      251,
@@ -66,16 +78,17 @@
      261
     ]
    },
-   "text": "The white hole in the middle of both layers is the lift @090 to map 9/0. The platform is not in the drawn geometry, so no trim can show it. It is a lift, not a wall or a pit.",
    "for": [
     "cartographer",
+    "decorator",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
    "id": "passage-walls",
+   "text": "The passage to Beaucedine Glacier is walled on both sides, but the tracer gives no lines for much of its length, and no setting tried brought them. Take them from the floor's edge. The half-round bites in the edge are pilasters.",
    "applies_to": {
     "box": [
      304,
@@ -84,15 +97,15 @@
      228
     ]
    },
-   "text": "The passage to Beaucedine climbs from 0 to 16. The tracer gives no wall lines for u 307 to 332 and 338 to 349, nor for most of the leg that turns north at u 349 to 355, and no setting tried brought them. Both sides are walled: take them from the floor's edge (v 221 and 227, then u 349 and 355). The floor's straight end at v 208 is the way out.",
    "for": [
     "cartographer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
    "id": "passage-turn",
+   "text": "The zone line z090 lies on the passage's straight part. Past it the data turns north and ends at the box's north side; the game map fades out straight to the east instead. The trim keeps the turn, since it is walkable floor. How much of the way past the exit is drawn follows E-02.",
    "applies_to": {
     "box": [
      340,
@@ -101,16 +114,17 @@
      228
     ]
    },
-   "text": "The data has the passage turning north at u 349 to 355; the game's map fades it out straight to the east instead. The trim keeps the turn, since it is walkable floor.",
    "for": [
     "cartographer",
+    "decorator",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
    "id": "shaft-layer",
+   "text": "The shaft trim is the round floor at -16 right under the hall. The game map does not draw it apart, and the floor goes on into map 9/0. It has its own trim because it is walkable floor under other floor.",
    "applies_to": {
     "box": [
      241.5,
@@ -119,22 +133,49 @@
      270.5
     ]
    },
-   "text": "The shaft layer is the round floor at -16 right under the hall. The game's map of this place does not draw it apart, and the floor goes on into map 9/0. It is a layer because it is walkable floor under other floor.",
    "for": [
     "cartographer",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
    "id": "nothing-removed",
-   "text": "The trim removes no shape that the game's map draws: only ceilings, the dome with its beams, and walls more than 3 yalms over the floor.",
+   "text": "The trims remove no shape that the game map draws: only ceilings, the dome with its beams, and walls more than 3 yalms over the floor.",
    "for": [
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passage-stairs",
+   "text": "The passage climbs from 0 to 16 by steps of about 0.25 yalm, not by a ramp (seen in 3D), so F-08 holds. In the box, going east: a flight from its west side to about 26 map units in (0 to 8 yalms), a landing of about 4, then a second flight up to the corner (8 to 12.25), which the zone line z090 crosses. The corner is flat; a third flight goes north from it (12.25 to 16), past the zone line. The steps run across the way.",
+   "applies_to": {
+    "box": [
+     306,
+     208,
+     356,
+     228
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wing-rooms",
+   "text": "The sixteen square chambers of the four wings are not kept apart by the game (the data lists no rooms on this map), and people walk through them to get on: floor with walls, not room outlines. Their doorways are narrower than the short corridors behind them; the brief's door list has the true widths.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
   }
  ],
  "pending": [

@@ -36,12 +36,49 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "6fa09f085df3125ab2857200b972168c2c2d75fa",
+    "features.geojson": "53905cea7e1b6c063ed5f165641ce0e0dc915c4e",
+    "frame.json": "0a93563f09c14d8a188f124b6a31d27d34c765d4",
+    "trim.json": "953be39d924d8fc406519aad73685b1ae6f2cb08",
+    "walkable.geojson": "01fe3042dead1e72b88ab1783a891537c386d865"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "6fa09f085df3125ab2857200b972168c2c2d75fa",
+    "features.geojson": "53905cea7e1b6c063ed5f165641ce0e0dc915c4e",
+    "frame.json": "0a93563f09c14d8a188f124b6a31d27d34c765d4",
+    "trim.json": "953be39d924d8fc406519aad73685b1ae6f2cb08",
+    "walkable.geojson": "01fe3042dead1e72b88ab1783a891537c386d865"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "lift-hall-shaft",
-   "text": "The game's map fills the round hall as one plain floor. Here only the landing, the bridge, the ring and the lift disc are floor; the rest of the circle is an open shaft, left without floor like the pits. Their edges are drops.",
    "applies_to": {
     "box": [
      964,
@@ -50,17 +87,17 @@
      1084
     ]
    },
+   "id": "lift-hall-shaft",
+   "text": "The open shaft round the lift is a pit (data-pit, W-12): one closed line round the hall, the landing, the bridge and the ring. compose fills it. The game map draws the hall as one plain floor. Landing, bridge, ring and platform are floor and stay light.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "lift-disc",
-   "text": "The disc inside the ring is the lift (its floor is not in the pictures). The line round it is the drop when the lift is away; it is open to the north at gate _i9g, where people board.",
    "applies_to": {
     "box": [
      1008,
@@ -69,17 +106,17 @@
      1040
     ]
    },
+   "id": "lift-disc",
+   "text": "The disc inside the ring is the lift; its floor is not in the pictures. The line round it is the drop when the lift is away; it is open to the north at gate _i9g, where people board. E-10 asks for the label Elevator; the last run had Lift (F003).",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "open-pits",
-   "text": "The outlined areas without floor beside the three galleries are pits open to the storey below, darker on the game's map. The outer line is the far wall, the inner line the parapet of the walkway. Marker map_j lies in the east pit; no floor is drawn under it.",
    "applies_to": {
     "box": [
      1095,
@@ -88,17 +125,17 @@
      1083
     ]
    },
+   "id": "open-pits",
+   "text": "The area beside the gallery is a hole (data-hole, W-11): walked floor of map 9/6 lies 16 yalms below, seen in 3D, and the walkable floor runs up to the outer edge of the low parapet. compose fills it. Marker map_j lies in it.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "open-pit-south",
-   "text": "Open pit, as open-pits.",
    "applies_to": {
     "box": [
      966,
@@ -107,17 +144,17 @@
      1146
     ]
    },
+   "id": "open-pit-south",
+   "text": "A hole (data-hole), as open-pits: tiled floor of 9/6 below.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "open-pit-west",
-   "text": "Open pit, as open-pits; people walk round it on the west side.",
    "applies_to": {
     "box": [
      853,
@@ -126,17 +163,17 @@
      1083
     ]
    },
+   "id": "open-pit-west",
+   "text": "A hole (data-hole), as open-pits; people walk round it on the west side.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "drop-hole",
-   "text": "The small square is a real hole where people drop to the storey below (marker drop_k). The game's map does not draw it. The floor fill runs on under it so that the marker stands on floor.",
    "applies_to": {
     "box": [
      985,
@@ -145,17 +182,17 @@
      1191
     ]
    },
+   "id": "drop-hole",
+   "text": "The small square is a hole (data-hole) where people drop to the storey below. Its floor is now taken out, as W-11 asks, so marker drop_k at (990, 1185) stands in the hole and not on floor. The game map does not draw it.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "stair-stand-west",
-   "text": "The lines are the sides of a stair and of a stand about 2 yalm high, with a tall device against the north wall. People go up from the south, where the lines are open. The game's map leaves it out.",
    "applies_to": {
     "box": [
      849,
@@ -164,17 +201,17 @@
      994
     ]
    },
+   "id": "stair-stand-west",
+   "text": "The lines are the sides of a stair and of a stand about 2 yalms high, with a tall device against the north wall. People go up from the south, x 858 to 870, y 980 to 991, where the lines are open. The flight may be drawn (R-02, F-08).",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "stair-stand-east",
-   "text": "As stair-stand-west: a stand with a low drum-shaped device against the east wall, the stair open to the west.",
    "applies_to": {
     "box": [
      1181,
@@ -183,59 +220,79 @@
      1007
     ]
    },
+   "id": "stair-stand-east",
+   "text": "This is now a room behind a door, so the stand and its stair have no lines (W-05: ledges are outside rooms) and no flight (F-08). The game map leaves them out too. svgq drops names four drops of up to 2.1 yalms here for that reason.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "corridor-cut",
-   "text": "The corridor goes on west into map 9/6 at the foot of a stair, so its end is open and fades.",
    "applies_to": {
     "box": [
-     866,
+     864,
      848,
-     900,
+     956,
      880
     ]
    },
+   "id": "corridor-cut",
+   "text": "The corridor goes on west into map 9/6, so its end is open and fades. From about x 896 to 952 it is one flight of stairs, plain floor in the drawing: treads run north to south, y 851 to 877.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "gallery-stair",
-   "text": "The stairs from map 9/6 climb along the north wall of the east pit and arrive on the gallery at (1133, 973). The parapet is open there, and the short piece of floor west of it, with a line on its south side, is the head of these stairs. The rest of the pit has no floor. The game's map does not show this way.",
    "applies_to": {
     "box": [
-     1105,
+     1093,
      964,
      1136,
-     983
+     1006
     ]
    },
+   "id": "gallery-stair",
+   "text": "The stairs from map 9/6 have two flights, both on floor-16 (floor-L0). The upper one comes down west from the gallery along the north wall: treads run north to south, x 1108 to 1133, y 966 to 980. The landing is the corner x 1095 to 1108, y 966 to 980: no treads. The lower one goes on down south along the west wall: treads run west to east, x 1095 to 1108, y 980 to 1003. Its foot at y 1003 is about 12 yalms down, by measure from the 3D views, on a platform of 9/6 that is not drawn here. Please draw the treads of both. The game map does not show this way.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "one-line-walls",
-   "text": "Walls about 1 yalm thick at the doors, and the parapets, are one line each, so some lines lie 1 to 3 px off the edge of the data's floor. The half pillars along the corridors are left out, as on the game's map.",
    "applies_to": {
     "box": [
      838,
      851,
+     1210,
+     1210
+    ]
+   },
+   "id": "one-line-walls",
+   "text": "Walls about 1 yalm thick at the doors, and the parapets, are one line each, so some lines lie 1 to 3 px off the edge of the data's floor. The half pillars along the corridors are left out, as on the game's map.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-22"
+  },
+  {
+   "id": "rooms",
+   "text": "North-east, east and south-east room are room outlines in interiors, each open at its one door. The south room, the north-west room and the hall behind _i9g are floor with walls: people walk through them, or they have no door. The game map draws the three rooms open to the galleries.",
+   "applies_to": {
+    "box": [
+     1030,
+     966,
      1210,
      1210
     ]
@@ -245,7 +302,44 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tool-reports",
+   "text": "reach names a way at (1068, 1095), height 16: a wall top over the south hole, not a way. doors names _i9y, a 0.2 yalm object on the north-west stand, no door.",
+   "applies_to": {
+    "box": [
+     850,
+     960,
+     1084,
+     1100
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stair-foot-open",
+   "applies_to": {
+    "box": [
+     1093,
+     998,
+     1110,
+     1008
+    ]
+   },
+   "text": "wall-te849f (data-hole) is left open on purpose from (1095, 1003) to (1108, 1003), the foot of the lower flight (F005): a closed outline would put a wall across the way. compose warns that the fill leaves a gap there; in the preview it does not, the fill ends straight along the stairs' floor. As a way in context, compose cut the hole's outline and the west wall open, so the floor is not in context. lint names the parapet's end at (1108, 1003) for the same reason: it is where the parapet of the flight ends.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -277,6 +371,51 @@
    },
    "outputs": {
     "drawing.svg": "6c6ce18f5df467fcc799efb309318c2caf4b47ed"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "6fa09f085df3125ab2857200b972168c2c2d75fa",
+    "features.geojson": "53905cea7e1b6c063ed5f165641ce0e0dc915c4e",
+    "frame.json": "0a93563f09c14d8a188f124b6a31d27d34c765d4",
+    "trim.json": "953be39d924d8fc406519aad73685b1ae6f2cb08",
+    "walkable.geojson": "01fe3042dead1e72b88ab1783a891537c386d865"
+   },
+   "outputs": {
+    "drawing.svg": "511715827bfa5250635517d5ebfd1ecefa2dbd40"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "6fa09f085df3125ab2857200b972168c2c2d75fa",
+    "features.geojson": "53905cea7e1b6c063ed5f165641ce0e0dc915c4e",
+    "frame.json": "0a93563f09c14d8a188f124b6a31d27d34c765d4",
+    "trim.json": "953be39d924d8fc406519aad73685b1ae6f2cb08",
+    "walkable.geojson": "01fe3042dead1e72b88ab1783a891537c386d865"
+   },
+   "outputs": {
+    "drawing.svg": "f4c8e91eb4aa99e492348fee6b402003d844b67e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "6fa09f085df3125ab2857200b972168c2c2d75fa",
+    "features.geojson": "53905cea7e1b6c063ed5f165641ce0e0dc915c4e",
+    "frame.json": "0a93563f09c14d8a188f124b6a31d27d34c765d4",
+    "trim.json": "953be39d924d8fc406519aad73685b1ae6f2cb08",
+    "walkable.geojson": "01fe3042dead1e72b88ab1783a891537c386d865"
+   },
+   "outputs": {
+    "drawing.svg": "1c26caa44f35979d2bd64c9b19564630e2a8bfdd"
    }
   }
  ]

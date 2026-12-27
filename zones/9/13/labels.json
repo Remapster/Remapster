@@ -1,42 +1,54 @@
 {
   "labels": [
     {
-      "id": "lift.west",
-      "type": "door",
       "anchor": {
         "map": [
           960,
           896
         ]
       },
+      "id": "lift.west",
       "label": {
-        "text": "Lift",
+        "align": "center",
         "offset": [
-          0,
-          -37
+          -74,
+          -86
         ],
-        "align": "center"
+        "text": "Elevator"
       },
-      "note": "brief: lift @096; the game map prints no name here"
+      "note": "brief: lift @096, the word from style guide E-10; the game map prints no name here. Moved out of the hall with a leader: between the platform and the hall's wall there is no room for it, even as type door. Set to the side so that the leader does not lie on the vertical grid line through the lift.",
+      "type": "door",
+      "leader": {
+        "points": [],
+        "shape": "straight",
+        "start": "dot",
+        "attach": "bottom"
+      }
     },
     {
-      "id": "lift.east",
-      "type": "door",
       "anchor": {
         "map": [
           1088,
           896
         ]
       },
+      "id": "lift.east",
       "label": {
-        "text": "Lift",
+        "align": "center",
         "offset": [
-          0,
-          -37
+          74,
+          -86
         ],
-        "align": "center"
+        "text": "Elevator"
       },
-      "note": "brief: lift @095; the game map prints no name here"
+      "note": "brief: lift @095, the word from style guide E-10; the game map prints no name here. Moved out of the hall with a leader: between the platform and the hall's wall there is no room for it, even as type door. Set to the side so that the leader does not lie on the vertical grid line through the lift.",
+      "type": "door",
+      "leader": {
+        "points": [],
+        "shape": "straight",
+        "start": "dot",
+        "attach": "bottom"
+      }
     }
   ],
   "units": "px"

@@ -38,15 +38,43 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "aa2df111d3d4e8274c8500e4608cc6f11c65d117",
+    "edges.geojson": "bb9e47ea13c49e2160dccc1a84e8a284767952bc",
+    "features.geojson": "5760ca09ab0b0c87f968d8341e70021e217a5554",
+    "frame.json": "e9f6e1419a331e1f21ad2867750696ca0b741f54",
+    "trim.json": "8ded7e2b7202254ecb134fbd92bac4fcfd6a993c",
+    "walkable.geojson": "a1bfd7adeb8741d55381c20af3d70c5a27b876f2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "exit-name-spelling",
-   "text": "The exit label reads Beaucedine Glacier, as the game's map prints it. brief.md and exits.json spell it Beaucidine: the zone's name in the data looks misspelled and should be put right at its source.",
    "applies_to": {
-    "feature": "exit.zone_line:z09a"
+    "box": [
+     1028,
+     928,
+     1100,
+     1010
+    ]
    },
+   "id": "east-room-openings",
+   "text": "The openings at (1056, 965) and (1082, 992) are still unproved. Seen in 3D from (1060, 990) in the East Room, plain brick fills the north and the east side without a gap, while the real door _i98 of the West Room shows as a carved door. The game's map draws both places closed. For passing speaks the floor data, which runs through, and the West Room's west opening at (966, 992): the cartographer finds the same brick there, yet the game's map opens it. Nothing in the decor depends on it.",
    "for": [
     "reviewer"
    ],
@@ -55,8 +83,26 @@
    "at": "2026-12-22"
   },
   {
-   "id": "floor-drops",
-   "text": "The red arrows at the two square holes mark one-way drops to the room about 16 yalms below (markers drop_p and drop_q). The game's map shows neither hole. The drop was not tried in the game.",
+   "id": "lift-platforms",
+   "text": "The platform circles (radius 9, from finding F002) and the two names are not on the game's map. The names now read Elevator, as E-10 asks. By F002, 9/4, 9/13 and 9/15 say Lift: Z-01 wants one name in the zone, so those maps need Elevator too when they are next made. The names have no leader: one would cross the round wall, the edge of the shaft and the ring (N-11).",
+   "applies_to": {
+    "box": [
+     790,
+     836,
+     1258,
+     956
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "floor-holes-no-arrow",
+   "text": "The two square holes in the side rooms have no red arrow on purpose (W-11, E-09); compose fills them. The game's map shows neither hole.",
    "applies_to": {
     "box": [
      902,
@@ -70,17 +116,17 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "east-room-openings",
-   "text": "The openings at (1056, 965) and (1082, 992) are still unproved. Seen in 3D from (1060, 990) in the East Room, plain brick fills the north and the east side without a gap, while the real door _i98 of the West Room shows as a carved door. The game's map draws both places closed. For passing speaks the floor data, which runs through, and the West Room's west opening at (966, 992): the cartographer finds the same brick there, yet the game's map opens it. Nothing in the decor depends on it.",
+   "id": "stairs-corridor-end",
+   "text": "The corridor's stairs climb on past the zone line at y 1360 in the data, to about y 1396. The treads stop at the zone line on purpose: past it is only the fading piece of the way (E-02).",
    "applies_to": {
     "box": [
-     1028,
-     928,
-     1100,
-     1010
+     1075,
+     1340,
+     1101,
+     1421
     ]
    },
    "for": [
@@ -88,25 +134,7 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "lift-platforms",
-   "text": "The platform circles (radius 9) and the two Lift names are not on the game's map: they are there for finding F002, to match 9/13 and 9/15. The names stand outside the round rooms because the space inside is too narrow.",
-   "applies_to": {
-    "box": [
-     850,
-     836,
-     1200,
-     956
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -142,6 +170,40 @@
    "outputs": {
     "decor.svg": "34a8db04eb90ca57655395fdb99bdec30f168b33",
     "labels.json": "f1ba6118850d9b968d2bb690061cb5c014b908e7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "0291d86a4c20bd9000c43ee5d9ca170726691922",
+    "edges.geojson": "9052db9e24de3666386a2b4c27f4c7d2a6091c47",
+    "features.geojson": "5760ca09ab0b0c87f968d8341e70021e217a5554",
+    "frame.json": "78e9c44f922e2c416d9488f41ea4551de3059dfd",
+    "trim.json": "388213b586506bbcca9034433f6f4fbe78fca58f",
+    "walkable.geojson": "a1bfd7adeb8741d55381c20af3d70c5a27b876f2"
+   },
+   "outputs": {
+    "decor.svg": "6269ac27cc5adb1ab289a54f902da8623e2a9e1c",
+    "labels.json": "f1ba6118850d9b968d2bb690061cb5c014b908e7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "aa2df111d3d4e8274c8500e4608cc6f11c65d117",
+    "edges.geojson": "bb9e47ea13c49e2160dccc1a84e8a284767952bc",
+    "features.geojson": "5760ca09ab0b0c87f968d8341e70021e217a5554",
+    "frame.json": "e9f6e1419a331e1f21ad2867750696ca0b741f54",
+    "trim.json": "8ded7e2b7202254ecb134fbd92bac4fcfd6a993c",
+    "walkable.geojson": "a1bfd7adeb8741d55381c20af3d70c5a27b876f2"
+   },
+   "outputs": {
+    "decor.svg": "59f954383e197a026d7cc4f9deec9da47f23b751",
+    "labels.json": "5c2b9917a3956e072ae66141203e47f6ed694b06"
    }
   }
  ]

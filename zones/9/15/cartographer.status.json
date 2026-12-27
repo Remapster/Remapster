@@ -53,12 +53,27 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "4e16011efafc3acaee8bef38ae1ca8879ffa22c1",
+    "features.geojson": "40017a61d92585c703b121c89b57c5404eeb410b",
+    "frame.json": "a99eed7a9896c55917b0e195a65da66a044ea596",
+    "trim.json": "f4c2003d18cf5dde5390f5667edb5d7a1b87554d",
+    "walkable.geojson": "565df264e75f283eff479947075b9835fc500d7d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "pit-floor",
-   "text": "The darker floor in the hall is a pit at -64, 16 yalms under the platforms at -48. No way down was found. The game's map draws the hall as one plain square; here the platform edges are drawn as drops, and the heights of the tone are set so that the pit reads darker. The piers and lift bases that stand in the pit are left out.",
    "applies_to": {
     "box": [
      902,
@@ -67,17 +82,17 @@
      1082
     ]
    },
+   "id": "pit-floor",
+   "text": "The three dark areas in the hall are one pit at -64, 16 yalms under the platforms at -48, marked data-pit (W-12). The surveyor found no way down to it. It is drawn in three closed parts, because the platforms and bridges reach from wall to wall. The hall's outer wall beside a pit is part of that pit's closed line. The game map draws the hall as one plain square. Piers and lift bases in the pit are left out.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "stair-heads",
-   "text": "The two side stairs climb south from the hall's platforms and lead to a walk along the whole south wall, over the pit; the line at y 1050 is its parapet. This map's data stops at y 1037, and the game's map does not show the walk: it is drawn past the data on purpose, as floor of the upper level, from the whole-zone view. Two passages leave it to the south for map 9/14, at (992, 1082) and (1057, 1081). The south wall is open there, and a short way beyond each fades out.",
    "applies_to": {
     "box": [
      902,
@@ -86,17 +101,17 @@
      1112
     ]
    },
+   "id": "stair-heads",
+   "text": "The two side stairs climb south from the hall's platforms and lead to a walk along the whole south wall, over the pit; the line at y 1050 is its parapet. This map's data stops at y 1037, and the game's map does not show the walk: it is drawn past the data on purpose, as floor of the upper level, from the whole-zone view. Two passages leave it to the south for map 9/14, at (992, 1082) and (1057, 1081). The south wall is open there, and a short way beyond each fades out. Kept as settled in F001. By F-04 and Z-02 the walk could instead be left to map 9/14, with only a short fading way past each stair: the reviewer may want to decide this again.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "stair-corridor",
-   "text": "The corridor that goes down from the hall's west door to -64 is not on the game's map. It ends open at (704, 960), where the data stops; nothing was found beyond, in this map or in the whole zone. It lies 6 px beside the upper west corridor: two corridors with a wall each, not a doubled line.",
    "applies_to": {
     "box": [
      691,
@@ -105,6 +120,8 @@
      1037
     ]
    },
+   "id": "stair-corridor",
+   "text": "The corridor that goes down from the hall's west door to -64 is not on the game's map. It ends open at (704, 960), where the data stops; nothing was found beyond, in this map or in the whole zone. It lies 6 px beside the upper west corridor: two corridors with a wall each, not a doubled line.",
    "for": [
     "decorator",
     "reviewer"
@@ -114,8 +131,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "west-crossing",
-   "text": "The upper west corridor (-16) crosses over the stair corridor (-50) without meeting it. The lower walls are dashed there. The upper floor is drawn 13 px past its data, to x 845, to clear the lower corridor. It fades out east of that, towards map 9/12, as the east one does west of x 1216.",
    "applies_to": {
     "box": [
      819,
@@ -124,17 +139,17 @@
      1005
     ]
    },
+   "id": "west-crossing",
+   "text": "The upper west corridor (-16) crosses over the stair corridor (-50) without meeting it. The lower walls are dashed there. The upper floor is drawn 13 px past its data, to x 845, to clear the lower corridor. The way past it now runs to x 896, about as far as the game map draws it, and fades out, towards map 9/12, as the east one does from x 1216 to 1154.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "narrow-doorways",
-   "text": "Three doorways, at x 1082, 1158 and 1274 near y 736, are about 3 yalms wide in the data. The game's map draws them as wide as the corridor; the narrow opening is meant.",
    "applies_to": {
     "box": [
      1078,
@@ -143,6 +158,8 @@
      749
     ]
    },
+   "id": "narrow-doorways",
+   "text": "Three doorways, at x 1082, 1158 and 1274 near y 736, are about 3 yalms wide in the data. The game's map draws them as wide as the corridor; the narrow opening is meant.",
    "for": [
     "decorator",
     "reviewer"
@@ -152,8 +169,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "lifts",
-   "text": "The two round platforms, centres (960, 896) and (1088, 896), are the lifts to maps 9/12 and 9/13. Nothing in the drawing says so: they need a landmark.",
    "applies_to": {
     "box": [
      940,
@@ -162,12 +177,124 @@
      916
     ]
    },
+   "id": "lifts",
+   "text": "The two round platforms, centres (960, 896) and (1088, 896), are the lifts to maps 9/12 and 9/13. They are plain platforms and need the label \"Elevator\" (E-10), no landmark.",
    "for": [
     "decorator"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-ledge-west",
+   "text": "The brief lists a way to map 9/13 at (906, 914). The view of the whole zone shows only a solid wall with a ledge there, over the pit: no opening, so none is drawn.",
+   "applies_to": {
+    "box": [
+     900,
+     908,
+     912,
+     920
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-ledge-east",
+   "text": "The brief lists a way to map 9/13 at (1145, 927). The view of the whole zone shows only a solid wall with a ledge there, over the pit: no opening, so none is drawn.",
+   "applies_to": {
+    "box": [
+     1139,
+     921,
+     1151,
+     933
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-hall",
+   "text": "Stairs, drawn as plain floor: a flight at each side of the middle platform, about x 967 to 982 and x 1066 to 1081, y 955 to 991, climbing outwards; the two side stairs, about y 1018 to 1037, climbing south; and on the walk along the south wall a flight from each side up to the middle, seen in the whole-zone view only.",
+   "applies_to": {
+    "box": [
+     902,
+     955,
+     1146,
+     1082
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-west",
+   "text": "Stairs, drawn as plain floor: long flights in the upper west corridor (climbing south from -48, then east to -16) and in the stair corridor (going down from about y 960 to -64). See the hall and pit trims for where they start and end.",
+   "applies_to": {
+    "box": [
+     691,
+     762,
+     845,
+     1037
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-east",
+   "text": "Stairs, drawn as plain floor: long flights in the east corridor, climbing south from -48 and then west to -16, the mirror of the west one.",
+   "applies_to": {
+    "box": [
+     1216,
+     762,
+     1325,
+     1005
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "corridor-tone",
+   "text": "The west and east corridors climb from -48 to about -16 but compose gives them the plain colour, while the short bridge piece at (832, 992) comes out a little lighter. Other tone heights did not change that. It is not in the drawing.",
+   "applies_to": {
+    "box": [
+     723,
+     723,
+     1325,
+     1005
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -214,6 +341,21 @@
    },
    "outputs": {
     "drawing.svg": "f3d575a6c7b39aef197a309cff4b50b24ac09c1a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "4e16011efafc3acaee8bef38ae1ca8879ffa22c1",
+    "features.geojson": "40017a61d92585c703b121c89b57c5404eeb410b",
+    "frame.json": "a99eed7a9896c55917b0e195a65da66a044ea596",
+    "trim.json": "f4c2003d18cf5dde5390f5667edb5d7a1b87554d",
+    "walkable.geojson": "565df264e75f283eff479947075b9835fc500d7d"
+   },
+   "outputs": {
+    "drawing.svg": "ce24f215793d594db5c32cc38f159ddb67d4208e"
    }
   }
  ]

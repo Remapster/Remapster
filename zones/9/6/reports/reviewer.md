@@ -1,8 +1,18 @@
-# Review 1 after the zone review, map 9/6
+# Review r0, map 9/6 (regeneration ticket #395)
 
-- F003, the lift shaft: fixed. My first two reviews passed the round floor, on the word of the surveyor's note lift-disc; that was wrong.
-- The sources still differ there. walkable.geojson has a floor at -16.8 over the whole shaft, 0.8 yalm under the balcony, but no picture or 3D view shows one. It may be the lift's own platform. The parapet has short gaps, two of them near (1045,1060) and (1059,1060). If the lift stops at this level, or people jump down there, an opening or a drop arrow would be needed; the data here does not say.
-- The surveyor's note lift-disc still asks for a full round floor. It should be changed, or a later run may draw the floor again.
-- F004, the drop arrow: right by the finding's words. Not compared with 9/5, 9/12 and 9/14, which are not in this folder.
-- The label Lift is not on the game's map. The word comes from the brief, and it explains the empty circle.
-- F002, the spelling Beaucidine in exits.json, is still there, for the owner of the data.
+The map has what the ticket asks for: walls, floors, exit, holes and pit, and labels follow the style guide of today. No finding is for the surveyor, the cartographer or the decorator.
+
+Raised, both for compose:
+
+- The label Elevator can hardly be read on the brown pit (contrast about 1.03 to 1). Two rules meet here: a door label has half strength (N-09), and a pit is filled brown (W-12). The editors may want to say how a label on a pit looks.
+- The shaft's wall is an arc in the drawing, but compose turns the part behind the balcony into straight pieces.
+
+F002 is fixed: the data now spells Beaucedine Glacier.
+
+The way to 9/7 at (960,864) in the brief is rightly drawn closed: in 3D an unbroken wall stands behind the door frame, seen from both sides.
+
+What I am unsure of:
+
+- **Holes or pits.** The four large openings are filled as holes, which says that people can drop in and walk on below. In 3D I see laid floor of rooms below all four. The walkable data of the other maps is not in this folder, and a low parapet stands round the openings, so I could not check that players get over it.
+- **The lift's platform.** The walkable data has floor at -16.8 in the south part of the shaft, but no picture shows any. It may be the lift standing at this level. W-12 and E-10 want a platform light; none is drawn, as its shape is not known. In 3D the shaft also has a laid floor far below, but W-12 names this shaft as a pit, so I kept to that.
+- The other maps of the zone are not in this folder, so I did not compare the looks of the lift and the holes with theirs.

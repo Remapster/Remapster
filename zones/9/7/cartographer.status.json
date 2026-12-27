@@ -19,12 +19,27 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "59be7d0f08814bd0a2be53d64bdae171df792041",
+    "features.geojson": "9681eb834955857b7d5875681ad12f7f3c4c547b",
+    "frame.json": "713566c3c59d9548c402ae2cfe01ee64a754c95f",
+    "trim.json": "c0c6ec0ace34a15becd257c112265bc70074b6fe",
+    "walkable.geojson": "f762791bb3dce55b7d2d6858545e98a66b2a5c1a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "corridor-fades",
-   "text": "The stair corridor climbs from -32 to -16 and goes on into map 9/6 at its east end. Its data stops at x 960, right beside the north rooms, so its last 30 px (x 930 to 960) are drawn as context, so that it fades out as on the game's map. The end is open on purpose. It does not join the room east of it, whose floor is 16 yalms lower.",
    "applies_to": {
     "box": [
      926,
@@ -33,17 +48,17 @@
      882
     ]
    },
+   "id": "corridor-fades",
+   "text": "The stair corridor climbs from -32 to -16 and goes on into map 9/6 at its east end. Its data stops at x 960, right beside the north rooms, so its last 32 px (x 928 to 960) are drawn as context and fade out, as on the game map. A longer way would run into the north-west room, whose floor is 16 yalms lower. The end is open on purpose. The floor is marked data-covered=\"no\": the game map draws the way openly, with solid sides.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "lift-shaft-ring",
-   "text": "The ring in the middle of the round hall is the edge of the open lift shaft (lift @093, to the other storeys). The game's map leaves it out. The floor runs on inside the ring, for the lift's platform. The ring is the edge of the hole, radius 14; the traced line, radius 17, lay under this floor. It needs a lift landmark or label to make sense.",
    "applies_to": {
     "box": [
      1006,
@@ -52,17 +67,17 @@
      1042
     ]
    },
+   "id": "lift-shaft-ring",
+   "text": "The ring in the middle of the round hall is the edge of the lift's platform (lift @093, to 9/0, 9/5 and 9/6). The platform, 8 yalms across, fills the shaft, so there is no open part round it: plain floor inside, no hole and no pit mark (E-10). It needs the label \"Elevator\". The game map leaves the ring out. Its radius is 14 px; the traced line, radius 17, lay under this floor.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "narrow-doors",
-   "text": "The game's map draws the ways between the rooms as wide as their alcoves. The real openings are about 10 px wide, at the four doors and also at the stair corridor's foot and both ends of the east corridor. They are drawn at their true width. The two wall faces at each, 2 to 3 px apart, are one line.",
    "applies_to": {
     "box": [
      836,
@@ -71,16 +86,16 @@
      1212
     ]
    },
+   "id": "narrow-doors",
+   "text": "The game map draws the ways between the rooms as wide as their alcoves. The real openings are about 10 px wide, at the four doors and also at the stair corridor's foot and both ends of the east corridor. They are drawn at their true width: the line ends stand 12 px apart, as the square ends of the lines take about 3 px of that. The two wall faces at each, 2 to 3 px apart, are one line.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "dais",
-   "text": "The shape at the north wall of the north-east room is a dais 2 yalms over the floor, on floor-L1. Its two sides are drops; the gap between them is the flight of steps up to it. The game's map leaves it out.",
    "applies_to": {
     "box": [
      1040,
@@ -89,17 +104,17 @@
      866
     ]
    },
+   "id": "dais",
+   "text": "The shape at the north wall of the north-east room is a dais 2 yalms over the floor, on floor-L1. Its two sides are drops; the gap between them is the flight of steps up to it. The game's map leaves it out. The steps lie wholly inside the chamber, so by F-08 they are not drawn.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "no-hall-crossbars",
-   "text": "Pieces P4 and P5 of level 1 in the brief are the round hall's own floor, at -32 like the rest: no second level is drawn there. The nearby ways to other maps in the brief are on wall tops or other storeys and get no opening.",
    "applies_to": {
     "box": [
      964,
@@ -108,12 +123,32 @@
      1084
     ]
    },
+   "id": "no-hall-crossbars",
+   "text": "Pieces P4 and P5 of level 1 in the brief are the round hall's own floor, at -32 like the rest: no second level is drawn there. The nearby ways to other maps in the brief are on wall tops or other storeys and get no opening.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-22"
+  },
+  {
+   "id": "corridor-stairs",
+   "text": "Two flights of real steps in the stair corridor, plain floor in the drawing. South flight: x 851 to 877, about y 904 to 964, climbing north from -32 to -24. East flight: y 851 to 877, about x 902 to 960, climbing east from -24 to -16; it runs on into the part that fades out from x 928. The bend between them is flat.",
+   "applies_to": {
+    "box": [
+     848,
+     848,
+     964,
+     968
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -130,6 +165,21 @@
    },
    "outputs": {
     "drawing.svg": "b947c9ff1efebc1f2f8b0213b3d1701a8a514708"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "59be7d0f08814bd0a2be53d64bdae171df792041",
+    "features.geojson": "9681eb834955857b7d5875681ad12f7f3c4c547b",
+    "frame.json": "713566c3c59d9548c402ae2cfe01ee64a754c95f",
+    "trim.json": "c0c6ec0ace34a15becd257c112265bc70074b6fe",
+    "walkable.geojson": "f762791bb3dce55b7d2d6858545e98a66b2a5c1a"
+   },
+   "outputs": {
+    "drawing.svg": "09e48db468e0041bf336246d0801d345aa9f9cb0"
    }
   }
  ]

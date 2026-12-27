@@ -19,12 +19,32 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "fcd405ccc98598d109d42d77955a7f8145e4b21d",
+    "features.geojson": "af5c67feb4fd9baf11fef81860f0edd409b7de0a",
+    "frame.json": "2b2445246bc83d0100850859a5249edd123af5f9",
+    "trim.json": "3e1d6b064193e832f3bb0b0e4122baa672350805",
+    "walkable.geojson": "70921e3efcfa3f79671455f7d4e87c276b67ce3c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "stacked-rooms",
-   "text": "Two rooms at 0 lie exactly over rooms at -16. The dashed square is the lower room, drawn 4 px inside its true walls on purpose: at true size it would vanish under the upper room's wall. Its gap is the door to the bent passage. The upper room's wall is solid there: the passage does not reach the upper room.",
    "applies_to": {
     "box": [
      900,
@@ -33,6 +53,8 @@
      1020
     ]
    },
+   "id": "stacked-rooms",
+   "text": "Two rooms at 0 lie exactly over rooms at -16. The dashed square is the lower room, drawn 4 px inside its true walls on purpose: at true size it would vanish under the upper room's wall. Its gap is the door to the bent passage. The upper room's wall is solid there: the passage does not reach the upper room.",
    "for": [
     "decorator",
     "reviewer"
@@ -42,8 +64,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "stacked-rooms-southeast",
-   "text": "The same as stacked-rooms: a lower room at -16, dashed 4 px inside, joined to the bent passage to its south.",
    "applies_to": {
     "box": [
      1092,
@@ -52,6 +72,8 @@
      1086
     ]
    },
+   "id": "stacked-rooms-southeast",
+   "text": "The same as stacked-rooms: a lower room at -16, dashed 4 px inside, joined to the bent passage to its south.",
    "for": [
     "decorator",
     "reviewer"
@@ -62,7 +84,7 @@
   },
   {
    "id": "floor-holes",
-   "text": "The small square in the middle of each of these two rooms, (924,988) to (932,996) and (1116,1052) to (1124,1060), is a hole in the floor, open to the room below. It is not a pillar.",
+   "text": "The small square in the middle of each of these two rooms, (924,988) to (932,996) and (1116,1052) to (1124,1060), is a hole in the floor, open to the room below (W-11), marked data-hole. compose fills it. It gets no red arrow any more: the arrows drop-west and drop-east of the last run (F002) go out.",
    "applies_to": {
     "box": [
      920,
@@ -77,11 +99,11 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
    "id": "shaft-storeys",
-   "text": "The game's map draws the round shaft as an empty circle. Here it has its storeys: the outer ring is two curved stairs that climb from -16 to 0, the darker ring inside is the shaft floor at -32, and the middle is a platform at -16 with a bridge to the south-east balcony. The four north and south balconies are at -16 and pass under the stairs, so the ring's outer line runs unbroken across them: it is the edge of the stair above, not a wall that shuts them. The dashed lines are walls and edges under the stairs and upper balconies.",
+   "text": "The game map draws the round shaft as an empty circle. Here the outer ring is two curved stairs that climb from -16 to 0, and the brown ring inside is the open shaft, a pit (W-12). The round platform at -16 stands in it, with a bridge to the south. The line across the south end of the bridge, at y 1068, is the edge of the stair above it, not a wall that shuts it. The four north and south balconies are at -16 and pass under the stairs, so the ring's outer line runs unbroken across them for the same reason. The dashed and faint lines are walls and edges under the stairs and upper balconies.",
    "applies_to": {
     "box": [
      964,
@@ -96,11 +118,9 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "shaft-balcony-edges",
-   "text": "The short lines across the stair ring are drops between a balcony at 0 and the stair below it. The south-west and north-east balconies are the tops of the stairs and are open on the stair's side. The north-west and south-east balconies at 0 only look out over the stairs: nobody steps from them to a stair.",
    "applies_to": {
     "box": [
      964,
@@ -109,6 +129,8 @@
      1068
     ]
    },
+   "id": "shaft-balcony-edges",
+   "text": "The short lines across the stair ring are drops between a balcony at 0 and the stair below it. The south-west and north-east balconies are the tops of the stairs and are open on the stair's side. The north-west and south-east balconies at 0 only look out over the stairs: nobody steps from them to a stair.",
    "for": [
     "decorator",
     "reviewer"
@@ -119,13 +141,13 @@
   },
   {
    "id": "lift",
-   "text": "The inner circle is the lift @091 down to map 9/0, open to the south at door _i9c. The two gaps lint names there are the platform's narrow rim beside the opening. It needs a landmark to be read as a lift.",
+   "text": "The round platform is the lift @091 down to map 9/0. The inner circle of the last run, the edge of the lift's opening, is left out: a lift is a plain platform (E-10). Its label is to read Elevator, not Lift, and the decorator's own circle there is no longer needed.",
    "applies_to": {
     "box": [
-     1008,
-     1008,
-     1040,
-     1040
+     1003,
+     1003,
+     1045,
+     1045
     ]
    },
    "for": [
@@ -134,7 +156,85 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shaft-pit",
+   "text": "The open ring is marked data-pit because W-12 names the open shaft round the lift in Pso'Xja. The data does have floor at its bottom, at -32, and calls it reached. That floor is left out on purpose. If an editor wants it as a hole, change data-pit to data-hole on wall-td5423.",
+   "applies_to": {
+    "box": [
+     979,
+     979,
+     1069,
+     1069
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-seen",
+   "text": "Stairs seen in the pictures, left as plain floor. The two curved stairs of the shaft ring. The entrance corridor, y 784 to 944. Each of the four corner corridors has two flights: x 904 to 954 (mirrored 1094 to 1144) on the arm to the north or south rooms, and y 902 to 952 (mirrored 1096 to 1146) on the arm to the side rooms.",
+   "applies_to": {
+    "box": [
+     838,
+     740,
+     1344,
+     1210
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stair-west",
+   "text": "This piece of stair goes on under the balconies at 0 to its north and south. reach sees an island because it does not follow the stair under them.",
+   "applies_to": {
+    "box": [
+     966,
+     1008,
+     981,
+     1040
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stair-east",
+   "text": "The same as stair-west, on the east side.",
+   "applies_to": {
+    "box": [
+     1067,
+     1008,
+     1082,
+     1040
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -151,6 +251,36 @@
    },
    "outputs": {
     "drawing.svg": "1e6f0101e5ec14689282941fac94744e6585ca07"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "fcd405ccc98598d109d42d77955a7f8145e4b21d",
+    "features.geojson": "af5c67feb4fd9baf11fef81860f0edd409b7de0a",
+    "frame.json": "2b2445246bc83d0100850859a5249edd123af5f9",
+    "trim.json": "3e1d6b064193e832f3bb0b0e4122baa672350805",
+    "walkable.geojson": "70921e3efcfa3f79671455f7d4e87c276b67ce3c"
+   },
+   "outputs": {
+    "drawing.svg": "c5e3e7cd341671a6bd618017741ca287491909d3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "fcd405ccc98598d109d42d77955a7f8145e4b21d",
+    "features.geojson": "af5c67feb4fd9baf11fef81860f0edd409b7de0a",
+    "frame.json": "2b2445246bc83d0100850859a5249edd123af5f9",
+    "trim.json": "3e1d6b064193e832f3bb0b0e4122baa672350805",
+    "walkable.geojson": "70921e3efcfa3f79671455f7d4e87c276b67ce3c"
+   },
+   "outputs": {
+    "drawing.svg": "c4e7e72cdd83d1817bcfd69c504ab9516e5795af"
    }
   }
  ]

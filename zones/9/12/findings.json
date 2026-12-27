@@ -52,6 +52,34 @@
     "J-8": "unchanged: faded stub of the east stairs, clean"
    },
    "summary": "The two lifts now have their platforms and names, and nothing else changed. The map is complete and every way and the exit can be reached. Two blemishes are left: the angular round walls of the lift rooms, and the Lift names standing a little too close to them."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-27T06:43Z",
+   "reviewed": {
+    "decor.svg": "59f954383e197a026d7cc4f9deec9da47f23b751",
+    "drawing.svg": "aa2df111d3d4e8274c8500e4608cc6f11c65d117",
+    "labels.json": "5c2b9917a3956e072ae66141203e47f6ed694b06",
+    "map.svg": "de79a8898e0ef88acdbbe99414f6ac2966fb3144"
+   },
+   "coverage": {
+    "G-7": "round wall smooth, pit filled brown up to its lines, walkway and ring light; Elevator clear of the wall by about 9 px",
+    "H-7": "both landings open to walkway and room; the 16 px gap in each ring is as wide as its walkway, so the narrow doors _i9m and _i9k are fine; lines join",
+    "I-7": "mirror of the west lift room, pit and ring right; Elevator clear of the wall, near enough to need no leader",
+    "F-8": "west stairs run on past the data's cut and fade out, open end",
+    "G-8": "west stairs faint, with their landing; side room closed but for its way east; hole filled up to its line, no arrow",
+    "H-8": "two square rooms and the great hall match floor data; all openings clear, walls meet; two east openings are not on the game map, kept as the floor runs through",
+    "I-8": "east stairs mirror the west ones and match the heights; side room and its hole right",
+    "J-8": "east stairs run on past the data's cut and fade out, open end",
+    "H-9": "corridor straight, corners closed, small pilasters rightly left out",
+    "I-9": "corridor's outer corner closed, walls straight",
+    "H-10": "stairs start where the floor begins to climb, faint, landing left plain",
+    "I-10": "same stairs, walls straight on both sides",
+    "H-11": "way fades out past the zone line; the turn east lies past the exit and is rightly left out",
+    "I-11": "exit open, arrow starts at the end of the way and touches no line or text; name below as the game map prints it"
+   },
+   "summary": "The map now has the looks the ticket asks for: brown pits round the two lifts, filled square holes with no arrow, straight built walls, faint stairs, open and fading ways, and an exit name with its arrow at the road's end. Every way and the exit can be reached, no drop lacks its line, and the names stand clear. Both open findings are fixed and nothing new is raised."
   }
  ],
  "findings": [
@@ -71,7 +99,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The round walls of the lift rooms look angular",
@@ -90,6 +118,32 @@
      "by": "reviewer",
      "status": "open",
      "text": "The cartographer has not run since: wall-1 and wall-2 are the same straight pieces and still show corners all the way round."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Both round walls are now true arcs of radius 57 px, meeting the landing at (1000, 937) and (1048, 937) and the walkway's foot at (952, 952) and (1096, 952). Each is now one closed line with the walkway and the ring, as the shaft is marked as a pit (W-12); this takes in the old lines wall-t286a6 and wall-t0311e. The piece of the circle under the landing is its own line, wall-3 and wall-4. The ring and the lift's edge are arcs too, to match. The landing's edge is as it was.",
+     "changed": [
+      "wall-1",
+      "wall-2",
+      "wall-3",
+      "wall-4",
+      "wall-t286a6",
+      "wall-t0311e",
+      "wall-t18d87",
+      "wall-t68ae8",
+      "floor-1",
+      "floor-2"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both big round walls are now smooth arcs at zoom 5 and closer, and they meet the landing and the walkway's foot without a gap. The ring is an arc too."
     }
    ]
   },
@@ -161,7 +215,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The Lift names press against the round walls",
@@ -173,6 +227,24 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Both names stand further out, about 9 px clear of wall-1 and wall-2, at the same height and type size. They now read Elevator, as E-10 asks; that word is longer, so the offsets are -117 and 117 in place of the -91 and 91 meant for Lift.",
+     "changed": [
+      "lift.west",
+      "lift.east"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both names stand about 9 px clear of the round walls, at the height of the lifts. They read Elevator, as E-10 asks, and it is still clear which lift each one names."
     }
    ]
   }

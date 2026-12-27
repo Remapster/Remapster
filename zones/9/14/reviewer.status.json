@@ -173,6 +173,78 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "regeneration ticket #409",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "c4a55dfa586886a9caa5788a3a1eac31b1687b1a",
+      "drawing.svg": "892cb5a68d429ccafab2e6d4ece1f5cb6ad805e4",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "0dcdcc7293720a7e5143dc6d85c99c0ebeb4cb33"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "G-8/c2",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The hall's west and east walls have a gap beside the stairs"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "surveyor",
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "surveyor",
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "77c94d9efb0e8aa0d6cba31f231671b69744ca42",
+      "frame.json": "c300f829469e26a1f937ff1603adece5215ba95a",
+      "walkable.geojson": "bd16a39ee4dcdfba56eb8509f63da688daafd1cb"
+     },
+     "cartographer": {
+      "edges.geojson": "fdd33824eb93c9533253cb1d1405741dd1190362",
+      "features.geojson": "77c94d9efb0e8aa0d6cba31f231671b69744ca42",
+      "frame.json": "c300f829469e26a1f937ff1603adece5215ba95a",
+      "trim.json": "8199b580208cdbbd76d28202303746815760d520",
+      "walkable.geojson": "bd16a39ee4dcdfba56eb8509f63da688daafd1cb"
+     },
+     "decorator": {
+      "drawing.svg": "892cb5a68d429ccafab2e6d4ece1f5cb6ad805e4",
+      "edges.geojson": "fdd33824eb93c9533253cb1d1405741dd1190362",
+      "features.geojson": "77c94d9efb0e8aa0d6cba31f231671b69744ca42",
+      "frame.json": "c300f829469e26a1f937ff1603adece5215ba95a",
+      "trim.json": "8199b580208cdbbd76d28202303746815760d520",
+      "walkable.geojson": "bd16a39ee4dcdfba56eb8509f63da688daafd1cb"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -210,6 +282,21 @@
    "by": "reviewer",
    "at": "2026-12-22",
    "what": "loop 2 completed: review 1: no open med+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 3 started: regeneration ticket #409; first the surveyor"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }

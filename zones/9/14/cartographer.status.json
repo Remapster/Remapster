@@ -36,12 +36,51 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "fdd33824eb93c9533253cb1d1405741dd1190362",
+    "features.geojson": "77c94d9efb0e8aa0d6cba31f231671b69744ca42",
+    "frame.json": "c300f829469e26a1f937ff1603adece5215ba95a",
+    "trim.json": "8199b580208cdbbd76d28202303746815760d520",
+    "walkable.geojson": "bd16a39ee4dcdfba56eb8509f63da688daafd1cb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
+   "applies_to": {
+    "box": [
+     902,
+     838,
+     1146,
+     1082
+    ]
+   },
    "id": "hall-open-middle",
-   "text": "The great hall keeps its full square of walls, as on the game's map, but only the two terraces have floor. The middle is left without floor on purpose: it is open down to the deck and pit of map 9/15. The game's map fills the whole square. The hall's west and east walls are drawn by hand, on the thin wall slices in the picture.",
+   "text": "The great hall keeps its full square of walls, as on the game map, but only the two terraces have floor. The middle is left without floor on purpose, and it has no hole or pit mark: it is the lower part of the same hall, the floor of map 9/15, and people walk down to it by the stairs. The game map fills the whole square. The hall's west and east walls are drawn by hand, on the thin wall slices in the picture.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
    "applies_to": {
     "box": [
      902,
@@ -50,36 +89,17 @@
      1082
     ]
    },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
    "id": "terrace-edges",
-   "text": "The two bent lines in the hall are the parapets of the terraces, with a drop behind them. The south one ends at (928, 1037) and (1120, 1037) on purpose: there stairs go down north to map 9/15, between the parapet and the hall's side walls. The short context pieces north of both landings are those stairs. The north terrace has no way down into the hall.",
-   "applies_to": {
-    "box": [
-     902,
-     838,
-     1146,
-     1082
-    ]
-   },
+   "text": "The two bent lines in the hall are the parapets of the terraces, with a drop behind them. The south one ends at (928, 1037) and (1120, 1037) on purpose: there stairs go down north to map 9/15, between the parapet and the hall's side walls. The context floor north of both landings is those stairs, marked as not covered: only the hall's own high ceiling is over them. The north terrace has no way down into the hall.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "way-9-13-hall-wall",
-   "text": "svgq reach reports no drawn floor at the way to 9/13 at (902, 928). That way is a door on map 9/13 at -16, far above this level; here the hall's west wall is solid, seen in 3D. No floor or opening belongs there.",
    "applies_to": {
     "box": [
      894,
@@ -88,7 +108,29 @@
      942
     ]
    },
+   "id": "way-9-13-hall-wall",
+   "text": "svgq reach reports no drawn floor at the way to 9/13 at (902, 928). That way is a door on map 9/13 at -16, far above this level; here the hall's west wall is solid, seen in 3D. No floor or opening belongs there.",
+   "meant": true,
    "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "applies_to": {
+    "box": [
+     812,
+     1138,
+     846,
+     1166
+    ]
+   },
+   "id": "warp-platform",
+   "text": "The shape in the southwest room is a raised platform, 2.5 yalm high, with steps on its east side. The line is open at the steps and its two short ends run along their sides, as far as the drop is over 1 yalm. The game's map leaves it out; it needs its landmark to make sense.",
+   "for": [
+    "decorator",
     "reviewer"
    ],
    "units": "px",
@@ -96,8 +138,46 @@
    "at": "2026-12-22"
   },
   {
-   "id": "floor-openings",
-   "text": "The eight small squares in the rooms are openings in the floor with a raised rim, where people drop to the map below. The game's map leaves them out. The floor is drawn on under them so that the drop markers lie on floor.",
+   "applies_to": {
+    "box": [
+     1184,
+     1138,
+     1236,
+     1166
+    ]
+   },
+   "id": "rubble",
+   "text": "A heap of fallen blocks lies across the southeast corridor. It has no wall lines on purpose, though svgq drops lists two drops there, and its small slabs of level 1 floor are left out: the game map draws the corridor through. It wants a landmark.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1264,
+     1139,
+     1314,
+     1165
+    ]
+   },
+   "id": "corridor-end",
+   "text": "The southeast corridor is open at its east end on purpose. The data stops at x 1280 with an open end and nothing beyond it in the zone. The context floor past it runs to x 1314 and has faded out by about x 1308; the game map's corridor fades out a little before that.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "floor-holes",
+   "text": "The eight small squares in the rooms are holes where people drop to the map below. Each is now marked as a hole and has its floor taken out (W-11), so compose fills it. The eight drop markers lie in the holes, not on floor, and that is right. By E-09 a hole has no red arrow: the arrows of the last map go. The game map leaves the holes out.",
    "applies_to": {
     "box": [
      774,
@@ -112,64 +192,43 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "warp-platform",
-   "text": "The shape in the southwest room is a raised platform, 2.5 yalm high, with steps on its east side. The line is open at the steps and its two short ends run along their sides, as far as the drop is over 1 yalm. The game's map leaves it out; it needs its landmark to make sense.",
+   "id": "hall-stairs",
+   "text": "Stairs to draw on plain floor. On the south terrace two flights go down from its middle, one west (about x 946 to 972) and one east (about x 1076 to 1102), each from the parapet to the south wall (y 1053 to 1082), treads running north to south. North of each corner landing a flight goes on down to map 9/15 in the context floor (x 902 to 928 and 1120 to 1146, y 1037 northward), treads running west to east.",
    "applies_to": {
     "box": [
-     812,
-     1138,
-     846,
-     1166
+     902,
+     1003,
+     1146,
+     1082
     ]
    },
    "for": [
-    "decorator",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-wall-fade",
+   "text": "In the preview the hall's west and east walls have a gap at about y 995 to 1012, just past the stairs' faded ends. The walls are unbroken in drawing.svg (wall-t61025, wall-t744f1): compose's fade mask reaches past the end of the way and also takes the wall that runs on there. It is for compose, not for the drawing.",
+   "applies_to": {
+    "box": [
+     894,
+     990,
+     1154,
+     1040
+    ]
+   },
+   "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "rubble",
-   "text": "A heap of fallen blocks lies across the southeast corridor. It has no wall lines, and its small slab of level 1 floor is left out: the game's map draws the corridor through. It wants a landmark.",
-   "applies_to": {
-    "box": [
-     1184,
-     1138,
-     1236,
-     1166
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "corridor-end",
-   "text": "The southeast corridor is open at its east end on purpose. The data stops at x 1280 with an open end and nothing beyond it in the zone; the game's map also draws it open, a little farther. The short context piece past it follows the game's map.",
-   "applies_to": {
-    "box": [
-     1264,
-     1139,
-     1296,
-     1165
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -201,6 +260,36 @@
    },
    "outputs": {
     "drawing.svg": "ac3f79393ad19a19ce91e108513f12f998dd2cf7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "fdd33824eb93c9533253cb1d1405741dd1190362",
+    "features.geojson": "77c94d9efb0e8aa0d6cba31f231671b69744ca42",
+    "frame.json": "c300f829469e26a1f937ff1603adece5215ba95a",
+    "trim.json": "8199b580208cdbbd76d28202303746815760d520",
+    "walkable.geojson": "bd16a39ee4dcdfba56eb8509f63da688daafd1cb"
+   },
+   "outputs": {
+    "drawing.svg": "d9eee3bc8d1a10c76b6a32b271a48318af1013d9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "fdd33824eb93c9533253cb1d1405741dd1190362",
+    "features.geojson": "77c94d9efb0e8aa0d6cba31f231671b69744ca42",
+    "frame.json": "c300f829469e26a1f937ff1603adece5215ba95a",
+    "trim.json": "8199b580208cdbbd76d28202303746815760d520",
+    "walkable.geojson": "bd16a39ee4dcdfba56eb8509f63da688daafd1cb"
+   },
+   "outputs": {
+    "drawing.svg": "892cb5a68d429ccafab2e6d4ece1f5cb6ad805e4"
    }
   }
  ]

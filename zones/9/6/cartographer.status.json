@@ -53,12 +53,32 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "06f8fd587c37b51543ba2ac121902effa63e1fe3",
+    "features.geojson": "2b9939bb6f06e474403c5646f9d4cb7c60ca4d7f",
+    "frame.json": "3f23bc2f61bcd6fe4724ec9e7dded5ef92b0db44",
+    "trim.json": "c3478141e11c5a8e1ac7ea2e3bb72ad6733e8c40",
+    "walkable.geojson": "445ca642e944d99d078b0ce2a77f586d4f5cf27b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "east-stairs-drawn",
-   "text": "The staircase of the east hall is drawn, though the game's map leaves it out: a floor-L1 piece (landing and upper flight) with its edges as walls, because it drops up to 12 yalm. The upper flight runs over the hall floor: people come in by the north door at (1120,965) and walk on south under the line at y 979. That line is the edge of the stairs overhead, no wall. The gap at (1130,1024) is the foot of the stairs. The top at (1132,972) leads to map 9/5. The landing and upper flight are one tone lighter than the hall.",
    "applies_to": {
     "box": [
      1092,
@@ -67,6 +87,8 @@
      1048
     ]
    },
+   "id": "east-stairs-drawn",
+   "text": "The staircase of the east hall is drawn, though the game's map leaves it out: a floor-L1 piece (landing and upper flight) with its edges as walls, because it drops up to 12 yalm. The upper flight runs over the hall floor: people come in by the north door at (1120,965) and walk on south under the line at y 979. That line is the edge of the stairs overhead, no wall. The gap at (1130,1024) is the foot of the stairs. The top at (1132,972) leads to map 9/5. The landing and upper flight are one tone lighter than the hall.",
    "for": [
     "decorator",
     "reviewer"
@@ -76,8 +98,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "open-pits",
-   "text": "The closed outlines without floor are open drops: north hall, west hall, the room at (1056,864) and the room at (864,1056). The outer line is the far wall, as on the game's map. Nobody walks there.",
    "applies_to": {
     "box": [
      836,
@@ -86,17 +106,17 @@
      1084
     ]
    },
+   "id": "open-pits",
+   "text": "The four open drops are marked as holes (W-11) and compose fills them: north hall, west hall, the room at (1056,864) and the room at (864,1056). In 3D each has a low parapet and, below, the laid floor of a room of another map of the zone. That people walk that floor is my reading of the picture; this folder has no walkable data of the other maps. If they do not, the mark is data-pit. The outer line is the far wall, as on the game map. Ways to other maps that the reach check names inside them are floor of those maps.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "floor-hole",
-   "text": "The small square is a real hole in the floor, where people drop down; no pillar.",
    "applies_to": {
     "box": [
      1050,
@@ -105,17 +125,17 @@
      1190
     ]
    },
+   "id": "floor-hole",
+   "text": "The small square is a real hole in the floor, where people drop down; no pillar. It is marked as a hole and gets no red arrow (W-11).",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "lift-circle",
-   "text": "The circle is the shaft of lift @093. At this level only a balcony stands in it, along the south wall, reached from the south room; its north edge is the parapet. The rest is open shaft and has no floor on purpose, though the game's map fills the circle and the reach check names ways to 9/0, 9/5 and 9/7 inside it: those are the lift and floor of the other maps. A landmark or label for the lift would help.",
    "applies_to": {
     "box": [
      964,
@@ -124,17 +144,18 @@
      1096
     ]
    },
+   "id": "lift-circle",
+   "text": "The circle is the shaft of lift @093, marked as a pit (W-12, which names this shaft), so compose fills it brown. At this level only a balcony stands in it, along the south wall, reached from the south room; its north edge is the parapet. The game map fills the whole circle. The ways to 9/0, 9/5 and 9/7 the reach check names inside it are the lift and floor of the other maps. No platform is drawn: no picture shows one at this level. The label \"Elevator\" (E-10) is the decorator's to place.",
+   "meant": true,
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "north-west-room-closed",
-   "text": "The brief lists a way to 9/7 at (960,864). In 3D the west wall of this room is unbroken on the room's side, and the game's map draws it closed too. So the wall is closed, and the strip of floor behind it is left out.",
    "applies_to": {
     "box": [
      956,
@@ -143,17 +164,18 @@
      880
     ]
    },
+   "id": "north-west-room-closed",
+   "text": "The brief lists a way to 9/7 at (960,864). Seen in 3D from both sides, an unbroken wall stands there: on the far side is a door frame with the wall behind it. The game map draws it closed too. So the wall is closed, and the strip of floor behind it is left out.",
+   "meant": true,
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "stepped-passage-end",
-   "text": "The passage at the north-west runs on into map 9/5: its end is open on purpose and fades.",
    "applies_to": {
     "box": [
      890,
@@ -162,6 +184,8 @@
      880
     ]
    },
+   "id": "stepped-passage-end",
+   "text": "The passage at the north-west runs on into map 9/5: its end is open on purpose and fades.",
    "for": [
     "decorator",
     "reviewer"
@@ -171,8 +195,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "glacier-bend",
-   "text": "Past the zone line the way to Beaucedine Glacier is drawn straight and fading, as on the game's map. In the data it turns south at x 1395.",
    "applies_to": {
     "box": [
      1356,
@@ -181,6 +203,8 @@
      1168
     ]
    },
+   "id": "glacier-bend",
+   "text": "Past the zone line the way to Beaucedine Glacier is drawn straight and fading, as on the game's map. In the data it turns south at x 1395.",
    "for": [
     "decorator",
     "reviewer"
@@ -190,8 +214,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "doorways-narrow",
-   "text": "Doorways are drawn 10 px wide, as in the data. The game's map draws the whole alcove open.",
    "applies_to": {
     "box": [
      836,
@@ -200,6 +222,8 @@
      1212
     ]
    },
+   "id": "doorways-narrow",
+   "text": "Doorways are drawn 10 px wide, as in the data. The game's map draws the whole alcove open.",
    "for": [
     "reviewer"
    ],
@@ -208,8 +232,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "tone-points",
-   "text": "The tone's main floor is set to -20, 4 yalm under the real one (-16), and the highest to 10. All floor on the lowest level keeps the plain colour, and only the staircase of the east hall gets a lighter tone.",
    "applies_to": {
     "box": [
      836,
@@ -218,13 +240,113 @@
      1212
     ]
    },
+   "id": "tone-points",
+   "text": "The tone's main floor is set to -20, 4 yalm under the real one (-16), and the highest to 10. All floor on the lowest level keeps the plain colour, and only the staircase of the east hall gets a lighter tone. Tried again on 2026-12-27 without these points: the staircase then has the same colour as the hall, which is what F001 was about.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-seen",
+   "applies_to": {
+    "box": [
+     851,
+     890,
+     1350,
+     1165
+    ]
+   },
+   "text": "Steps for the decorator (F-08): the staircase of the east hall, lower flight about (1113..1130, 1016..1032) climbing west, then the upper flight north along the west wall (1094..1108, 979..1002) and east (1108..1132, 965..979). The brief also calls two passages stepped: the north-west one, about (851..877, 900..950), climbing north, and the way to Beaucedine Glacier, about x 1229 to 1350, climbing east. The floor there is plain.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hole-north-hall",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     965,
+     919,
+     1082,
+     953
+    ]
+   },
+   "text": "One of the four large holes, see open-pits: no floor of this map here, on purpose.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hole-west-hall",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     919,
+     965,
+     953,
+     1083
+    ]
+   },
+   "text": "One of the four large holes, see open-pits: no floor of this map here, on purpose.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hole-north-room",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1030,
+     836,
+     1082,
+     874
+    ]
+   },
+   "text": "One of the four large holes, see open-pits: no floor of this map here, on purpose.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hole-west-room",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     838,
+     1030,
+     875,
+     1083
+    ]
+   },
+   "text": "One of the four large holes, see open-pits: no floor of this map here, on purpose.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -271,6 +393,36 @@
    },
    "outputs": {
     "drawing.svg": "2307dfe4dbed57b4cb96b022cd1ead1a8405213f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "06f8fd587c37b51543ba2ac121902effa63e1fe3",
+    "features.geojson": "2b9939bb6f06e474403c5646f9d4cb7c60ca4d7f",
+    "frame.json": "3f23bc2f61bcd6fe4724ec9e7dded5ef92b0db44",
+    "trim.json": "c3478141e11c5a8e1ac7ea2e3bb72ad6733e8c40",
+    "walkable.geojson": "445ca642e944d99d078b0ce2a77f586d4f5cf27b"
+   },
+   "outputs": {
+    "drawing.svg": "a92401fd5fb56c0352991c33111b06167ab0adf3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "06f8fd587c37b51543ba2ac121902effa63e1fe3",
+    "features.geojson": "2b9939bb6f06e474403c5646f9d4cb7c60ca4d7f",
+    "frame.json": "3f23bc2f61bcd6fe4724ec9e7dded5ef92b0db44",
+    "trim.json": "c3478141e11c5a8e1ac7ea2e3bb72ad6733e8c40",
+    "walkable.geojson": "445ca642e944d99d078b0ce2a77f586d4f5cf27b"
+   },
+   "outputs": {
+    "drawing.svg": "ee8750d33f577ecc7db046f69ab099d3bd3a18a3"
    }
   }
  ]

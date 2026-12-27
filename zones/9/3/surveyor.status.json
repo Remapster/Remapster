@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "surveyor",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "surveyor",
@@ -17,12 +17,20 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (tower 0.997; all floor 0.997); marked not floor, in none of these shares: 843.2 m.u.² of reached floor: tower.ops[0] 399.2 (unseen collision plate at -0.8 over the open shaft of the round hall; the shaft goes down to the map below); tower.ops[1] 422.7 (cornices, door lintels and wall and ceiling tops in the rooms and the round hall; their floor is at 0); tower.ops[2] 21.4 (cornice of the level part of the entrance corridor; its floor is at 0); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "d6db93c0225033f0e65b763910f9e5e7b47dc4ac",
+    "frame.json": "4184749806387c2c31f26a18395582c978ab0040",
+    "walkable.geojson": "ddbd54c625777833efd4546f6ae2c64dc72f9867"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "hall-shaft",
-   "text": "The middle of the round hall is an open shaft down to map 9/4. The data has an unseen plate there at -0.8 yalm, which walkable.floor-L0 shows as floor: it is marked notfloor. The real floor is a ledge at 0 along the north and east wall, from the northwest passage to the southeast one, and a separate ledge joining the two southwest passages. There is no ledge along the west wall (about y 253 to 259) or the south to southeast wall (about x 253 to 265). The game's map draws the hall as a plain full circle and does not show the shaft.",
    "applies_to": {
     "box": [
      241,
@@ -31,16 +39,17 @@
      271
     ]
    },
+   "id": "hall-shaft",
+   "text": "The middle of the round hall is an open shaft down to map 9/4. The data has an unseen plate there at -0.8 yalm, which walkable.floor-L0 shows as floor: it is marked notfloor. The real floor is a ledge at 0 along the north and east wall, from the northwest passage to the southeast one, and a separate ledge joining the two southwest passages. There is no ledge along the west wall (about y 253 to 259) or the south to southeast wall (about x 253 to 265). The game's map draws the hall as a plain full circle and does not show the shaft. Looked at again in 3D: nothing is drawn at -0.8, and the hall of 9/4 lies open far below. It is a hole, not a trap floor or lower floor.",
    "for": [
     "cartographer",
+    "decorator",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "lift-rooms",
-   "text": "Four square rooms look empty in the picture: they are the shafts of the lifts @097, @098, @099 and @09a. This map's data has no lift floor to show, only walls and a ceiling at about 19 to 20 yalm. They are rooms of this map and the game's map draws them. Their boxes: 209.6 257.6 222.4 270.4; 257.6 209.6 270.4 222.4; 289.6 257.6 302.4 270.4; 241.6 289.6 254.4 302.4. The wall preview gives them no lines: take the outline from the thin wall line in the picture.",
    "applies_to": {
     "box": [
      209,
@@ -49,16 +58,17 @@
      303
     ]
    },
+   "id": "lift-rooms",
+   "text": "Four square rooms look empty in the picture: they are the shafts of the lifts @097, @098, @099 and @09a. This map's data draws no platform, only walls and a ceiling at about 19 to 20 yalm. The brief gives each lift 16 yalm, which fills the room. They are rooms of this map and the game's map draws them. They are not holes: the style guide (exits.html) has a lift as a plain platform with the label \"Elevator\", so the squares and the name Lift from F001 are older than that rule. Their boxes: 209.6 257.6 222.4 270.4; 257.6 209.6 270.4 222.4; 289.6 257.6 302.4 270.4; 241.6 289.6 254.4 302.4. The wall preview gives them no lines: take the outline from the thin wall line in the picture.",
    "for": [
     "cartographer",
+    "decorator",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "pit-rooms",
-   "text": "Three rooms have a square pit with a low rim in the middle, open to the map below: centres (248, 232), (280, 248) and (264, 280). The four corners of these rooms have drawn floor at 0, though the walkable data leaves them out. The game's map does not draw the pits.",
    "applies_to": {
     "box": [
      241,
@@ -67,16 +77,17 @@
      287
     ]
    },
+   "id": "pit-rooms",
+   "text": "Three rooms have a square pit in the middle, open to map 9/4: centres (248, 232), (280, 248) and (264, 280). The opening is about 5.2 map units wide (245.4 to 250.6 in the first), inside a rim 0.5 yalm high that reaches about 0.5 map units further out. The floor round it is at 0, also in the four corners, though the walkable data leaves those out. The game's map does not draw the pits. The brief lists _i9u, _i9v and _i9w here as lids or trap doors of 16 by 16 yalm, as wide as the whole room; no lid is drawn in 3D, so the pits are taken as open holes.",
    "for": [
     "cartographer",
+    "decorator",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "corridor-walls",
-   "text": "The entrance corridor climbs from 0 at about y 274 to 16 yalm at its end. The wall preview has gaps along the climb (about y 275 to 300) and round the last leg (y 316 to 323), and no setting tried closed them. The corridor is walled on both sides: follow the edge of the floor in the picture.",
    "applies_to": {
     "box": [
      188,
@@ -85,15 +96,15 @@
      324
     ]
    },
+   "id": "corridor-walls",
+   "text": "The entrance corridor climbs from 0 at about y 275 to 16 yalm at its end. The wall preview has gaps along the climb (about y 275 to 300) and round the last leg (y 304 to 323), and no setting tried closed them. The corridor is walled on both sides without a break: follow the edge of the floor in the picture.",
    "for": [
     "cartographer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "corridor-end",
-   "text": "The zone line to Beaucidine Glacier is at (192, 308), but the floor goes on to a bend at y 316 to 323 and east to x 208. The game's map fades the corridor out at about y 313. The trim keeps the whole floor; how far to draw it is open.",
    "applies_to": {
     "box": [
      188,
@@ -102,12 +113,15 @@
      324
     ]
    },
+   "id": "corridor-end",
+   "text": "The zone line to Beaucedine Glacier is at (192, 308), but the floor goes on to a bend at y 316 to 323 and east to x 208. The game's map fades the corridor out at about y 313, straight south. The style guide (exits.html) draws the way past an exit as far as the game's map does, or at least 32 px (8 map units, y 316) where it draws none. So the bend east need not be drawn. The trim keeps the whole floor.",
    "for": [
     "cartographer",
+    "decorator",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
    "id": "removed-shapes",
@@ -117,6 +131,25 @@
    ],
    "by": "surveyor",
    "at": "2026-12-22"
+  },
+  {
+   "id": "corridor-stairs",
+   "text": "The corridor climbs by stairs, not by a ramp: from y 275 (0 yalm) to y 300 (8 yalm), a landing to y 304.5, then up again to y 317.5 (12.25 yalm), so the zone line lies on the second flight. A third flight past the bend, x 195.5 to 207, rises to 16. The steps run across the full width, x 189 to 195. The game's map does not draw them; the style guide (floor.html) has stairs drawn by the decorator over plain floor.",
+   "applies_to": {
+    "box": [
+     188,
+     274,
+     209,
+     324
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
   }
  ],
  "pending": [

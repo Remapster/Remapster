@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -51,6 +51,29 @@
     "trim.json": "8199b580208cdbbd76d28202303746815760d520",
     "walkable.geojson": "bd16a39ee4dcdfba56eb8509f63da688daafd1cb"
    }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "892cb5a68d429ccafab2e6d4ece1f5cb6ad805e4",
+    "edges.geojson": "fdd33824eb93c9533253cb1d1405741dd1190362",
+    "features.geojson": "77c94d9efb0e8aa0d6cba31f231671b69744ca42",
+    "frame.json": "c300f829469e26a1f937ff1603adece5215ba95a",
+    "trim.json": "8199b580208cdbbd76d28202303746815760d520",
+    "walkable.geojson": "bd16a39ee4dcdfba56eb8509f63da688daafd1cb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -91,8 +114,27 @@
    "at": "2026-12-22"
   },
   {
-   "id": "drop-marks",
-   "text": "The eight floor openings are filled dark, each with a small red one-way mark on its north side that points into it: people drop through them. The game's map leaves them out; they are added to help the player.",
+   "id": "hall-side-walls-gap",
+   "text": "In the preview the hall's west and east walls (x 902 and x 1146) are missing from about y 996 to 1011, just past the end of the context floor of the two flights going north (floor-11, floor-12). The walls in drawing.svg run through without a break, so the fade of the way past the passage seems to take them out. The hall's walls should go on there: only the flight, its treads and its inner side need to fade.",
+   "applies_to": {
+    "box": [
+     896,
+     990,
+     1152,
+     1026
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "floor-holes",
+   "text": "The eight floor holes have no red arrow any more, by E-09 and W-11, and compose fills them. This replaces what F001 asked for on the older drawing. The game's map leaves the holes out.",
    "applies_to": {
     "box": [
      774,
@@ -106,11 +148,29 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs",
+   "text": "Stairs that the game's map leaves out, seen in the texture, the height map and in 3D: two flights on the south terrace, one going north and down from each corner landing to map 9/15, and the steps on the east side of the platform in the southwest room. The two flights going north lie on the context floor, as far as it shows.",
+   "applies_to": {
+    "box": [
+     840,
+     1010,
+     1146,
+     1160
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
   },
   {
    "id": "platform-and-rubble",
-   "text": "The kerb of the raised platform in the southwest room, and the fallen blocks across the southeast corridor, are in the 3D view but not on the game's map. The blocks lie on floor that goes on past them; they do not mark a closed wall.",
+   "text": "The raised platform in the southwest room and the fallen blocks across the southeast corridor are in the 3D view but not on the game's map. The old brown line inside the platform is gone: in 3D its rim is flat paving, and the steps now explain the shape. The blocks lie on floor that goes on past them; they do not mark a closed wall.",
    "applies_to": {
     "box": [
      800,
@@ -124,7 +184,7 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -159,6 +219,40 @@
    },
    "outputs": {
     "decor.svg": "2f2970bf5a6ad70bfd4528a80e97ac88e417d3f9",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "d9eee3bc8d1a10c76b6a32b271a48318af1013d9",
+    "edges.geojson": "fdd33824eb93c9533253cb1d1405741dd1190362",
+    "features.geojson": "77c94d9efb0e8aa0d6cba31f231671b69744ca42",
+    "frame.json": "c300f829469e26a1f937ff1603adece5215ba95a",
+    "trim.json": "8199b580208cdbbd76d28202303746815760d520",
+    "walkable.geojson": "bd16a39ee4dcdfba56eb8509f63da688daafd1cb"
+   },
+   "outputs": {
+    "decor.svg": "559985b363b1bbba76951f228efb92014bf4a84c",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "892cb5a68d429ccafab2e6d4ece1f5cb6ad805e4",
+    "edges.geojson": "fdd33824eb93c9533253cb1d1405741dd1190362",
+    "features.geojson": "77c94d9efb0e8aa0d6cba31f231671b69744ca42",
+    "frame.json": "c300f829469e26a1f937ff1603adece5215ba95a",
+    "trim.json": "8199b580208cdbbd76d28202303746815760d520",
+    "walkable.geojson": "bd16a39ee4dcdfba56eb8509f63da688daafd1cb"
+   },
+   "outputs": {
+    "decor.svg": "c4a55dfa586886a9caa5788a3a1eac31b1687b1a",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

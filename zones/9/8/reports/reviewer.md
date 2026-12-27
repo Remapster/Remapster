@@ -1,7 +1,15 @@
-# Notes, review of 9/8 after note narrow-doorways
+# Report, review r0 of 9/8
 
-- **Loops and long rooms.** The three corridor loops and the long part of three rooms have no geometry in this map's data; a real wall closes each of those rooms there. They are drawn from the game's map. Views of the whole zone show other towers with the north-east and south-east loops and their long rooms. I did not see a copy of the north-west one. A player in this tower may meet a wall or a shut door where the map shows a way.
-- **Exit label.** In the review pictures the text shows wider than the label check measures (about 243 px against 205 px); it looks like another font than the Crimson Pro that map.svg asks for. It is clear of everything at both widths. In the game's map the name is about 268 px wide; 42 px is the style sheet's size for exits, so I raised nothing.
-- **Title and compass.** The ornaments layer of map.svg is empty. I raised it as low for compose, but it may be filled by a later step on purpose.
-- **Doorway width.** The seven narrow doorways measure about 9.4 px in the data. The wall lines end 10 px apart, but their thickness leaves about 7 px of clear floor. Every hall loses the same 2.5 px (25.4 measured, 22.9 clear), so this is how the map draws all widths, and I raised nothing. If the clear gap itself should be 10 px, each wall end must step back 1 to 2 px. I cannot see maps 9/11 and 9/16 from here to compare.
-- **Loops.** Each loop now has one narrow and one wide end. That follows the note: the wide ends have no measured geometry.
+No new findings. The two old ones (F001 spelling in the exit data, F002 title and compass) are fixed.
+
+The ticket asked for walls, floors, exits, holes and pits, and labels by today's style guide. All are there, except holes and pits: the surveyor found none in the data, and I saw none in the texture and height pictures I opened (the south rooms; for the staircase the texture only).
+
+## For the editors
+
+- **Far doorways of the three loops.** At (1082, 928), (928, 966) and (1120, 1082) the loops open at full width, as remark narrow-doorways says, because they had no measured geometry. The surveyor has now measured narrow doorways of about 10 px there in another copy of the tower. R-06 in the dungeon page would want them narrow. The remark ranks first, so I raised nothing. Should they change?
+- **Loops and long rooms.** This tower's own data has a wall where the map shows the three long rooms, and nothing behind the doors to the loops. They are drawn from the game map, and by the surveyor's measurements they match another copy of the tower. A player in this copy may meet a wall there.
+
+## Less sure
+
+- **Staircase tone.** It climbs about 10 yalms to the zone line and keeps almost the floor's tone. One step of tone is 15 yalms on this map, so I take that as meant (H-01).
+- **End of the staircase.** The data goes on round a corner to (960, 1408), past the zone line. The map fades out before it, as the game map does.

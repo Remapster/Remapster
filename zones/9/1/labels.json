@@ -9,8 +9,8 @@
       },
       "arrow": {
         "angle": 0.0,
-        "gap": 72,
-        "length": 84
+        "gap": 40,
+        "length": 116
       },
       "id": "exit.zone_line:z090",
       "label": {
@@ -26,35 +26,35 @@
       "link": {
         "zone": 111
       },
-      "note": "gamemap: printed at (1680, 896), with this spelling; exits.json has \"Beaucidine Glacier\"",
+      "note": "gamemap: printed at (1680, 896). The arrow starts where the drawn road ends (E-05) and is long enough that the name keeps its printed place.",
       "style": "label.exit",
       "type": "exit"
     },
     {
-      "id": "door.lift-090",
-      "type": "door",
       "anchor": {
         "map": [
           1024,
           1024
         ]
       },
+      "id": "door.lift-090",
       "label": {
-        "text": "Lift",
+        "align": "left",
         "offset": [
           98,
           95.2
         ],
-        "align": "left",
+        "text": "Elevator",
         "valign": "middle"
       },
-      "note": "brief: lift @090 to map 9/0 (Ways to the other maps); the game map prints no name. No room for it in the hall, upright or turned, so it stands outside with a leader. F003",
       "leader": {
+        "attach": "left",
         "points": [],
         "shape": "straight",
-        "attach": "left",
         "start": "dot"
-      }
+      },
+      "note": "brief: lift @090 to map 9/0, named \"Elevator\" by E-10 (F003 had \"Lift\"); the game map prints no name. It does not fit in the hall, so it stands outside with a leader.",
+      "type": "door"
     }
   ],
   "units": "px"

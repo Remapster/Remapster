@@ -1,110 +1,110 @@
 {
   "labels": [
     {
-      "id": "lift.north",
-      "type": "door",
       "anchor": {
         "map": [
           1056,
           864
         ]
       },
+      "id": "lift.north",
       "label": {
-        "text": "Lift",
+        "align": "left",
         "offset": [
           40,
           0
         ],
-        "align": "left"
+        "text": "Elevator"
       },
-      "note": "brief: lift @097, a way to map 9/3. The game map prints no name here; the label stands on the paper beside the lift room"
+      "note": "brief: lift @097, a way to map 9/3; the word Elevator and the upright lettering are those of E-10. The game map prints no name here; it stands on the paper beside the lift",
+      "type": "building"
     },
     {
-      "id": "lift.east",
-      "type": "door",
       "anchor": {
         "map": [
           1184,
           1056
         ]
       },
+      "id": "lift.east",
       "label": {
-        "text": "Lift",
+        "align": "left",
         "offset": [
           40,
           0
         ],
-        "align": "left"
+        "text": "Elevator"
       },
-      "note": "brief: lift @098, a way to map 9/3. The game map prints no name here; the label stands on the paper beside the lift room"
+      "note": "brief: lift @098, a way to map 9/3; the word Elevator and the upright lettering are those of E-10. The game map prints no name here; it stands on the paper beside the lift",
+      "type": "building"
     },
     {
-      "id": "lift.south",
-      "type": "door",
       "anchor": {
         "map": [
           992,
           1184
         ]
       },
+      "id": "lift.south",
       "label": {
-        "text": "Lift",
+        "align": "right",
         "offset": [
           -40,
           0
         ],
-        "align": "right"
+        "text": "Elevator"
       },
-      "note": "brief: lift @09a, a way to map 9/3. The game map prints no name here; the label stands on the paper beside the lift room"
+      "note": "brief: lift @09a, a way to map 9/3; the word Elevator and the upright lettering are those of E-10. The game map prints no name here; it stands on the paper beside the lift",
+      "type": "building"
     },
     {
-      "id": "lift.west",
-      "type": "door",
       "anchor": {
         "map": [
           864,
           1056
         ]
       },
+      "id": "lift.west",
       "label": {
-        "text": "Lift",
+        "align": "right",
         "offset": [
           -40,
           0
         ],
-        "align": "right"
+        "text": "Elevator"
       },
-      "note": "brief: lift @099, a way to map 9/3. The game map prints no name here; the label stands on the paper beside the lift room"
+      "note": "brief: lift @099, a way to map 9/3; the word Elevator and the upright lettering are those of E-10. The game map prints no name here; it stands on the paper beside the lift",
+      "type": "building"
     },
     {
-      "id": "lift.hall",
-      "type": "door",
       "anchor": {
         "map": [
           1024,
           1024
         ]
       },
+      "id": "lift.hall",
       "label": {
-        "text": "Lift",
+        "align": "right",
         "offset": [
-          -82,
-          -84
+          -92,
+          -89
         ],
-        "align": "right"
+        "text": "Elevator"
       },
       "leader": {
+        "attach": "right",
         "points": [
           [
-            -44,
-            -52
+            -39,
+            -50
           ]
         ],
         "shape": "straight",
-        "start": "dot",
-        "attach": "right"
+        "start": "dot"
       },
-      "note": "brief: lift @092, a way to map 9/0. The game map prints no name here; no room in the hall, so it stands on the paper north-west of it with a leader"
+      "note": "brief: lift @092, a way to map 9/0; the word Elevator and the upright lettering are those of E-10. The game map prints no name here; no room on the platform, so it stands on the paper north-west of the hall with a leader",
+      "type": "building"
     }
   ],
   "units": "px"

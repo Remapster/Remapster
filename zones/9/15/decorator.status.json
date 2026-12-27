@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -46,44 +46,98 @@
     "trim.json": "f4c2003d18cf5dde5390f5667edb5d7a1b87554d",
     "walkable.geojson": "565df264e75f283eff479947075b9835fc500d7d"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "ce24f215793d594db5c32cc38f159ddb67d4208e",
+    "edges.geojson": "4e16011efafc3acaee8bef38ae1ca8879ffa22c1",
+    "features.geojson": "40017a61d92585c703b121c89b57c5404eeb410b",
+    "frame.json": "a99eed7a9896c55917b0e195a65da66a044ea596",
+    "trim.json": "f4c2003d18cf5dde5390f5667edb5d7a1b87554d",
+    "walkable.geojson": "565df264e75f283eff479947075b9835fc500d7d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "lifts-labelled",
-   "text": "The game's map draws and names nothing on the two round platforms. The ring with a star and the label Lift are added on purpose: they are the lifts to maps 9/12 and 9/13, and the floor there has a carved round emblem.",
    "applies_to": {
     "box": [
-     850,
+     858,
      876,
-     1198,
-     916
+     1250,
+     976
     ]
    },
+   "text": "The two round platforms are the lifts to maps 9/12 and 9/13. They are plain, with the label \"Elevator\" each (E-10); the game map draws and names nothing there. The west label is turned on its side because only 57 px lie between the corridor and the hall, and a level one needs 88.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "stage-inlay",
-   "text": "The thin brown outline on the hall's middle platform is the edge of its dark patterned tiles, a decoration on level floor. It is no wall, ledge or stair. The game's map does not draw it.",
+   "id": "west-lift-leader",
    "applies_to": {
     "box": [
-     990,
-     875,
-     1058,
-     1007
+     890,
+     890,
+     966,
+     902
     ]
    },
+   "text": "The leader of the west label is drawn in decor.svg (lift.west.leader and lift.west.dot), not in labels.json. compose ends the leader of a turned label at the box the text would have if it were level, so it stopped short in the pit. It has the look of the east one and crosses only the hall's wall. The labels check therefore says that lift.west has no leader.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
+  },
+  {
+   "id": "walk-stairs",
+   "applies_to": {
+    "box": [
+     946,
+     1050,
+     1102,
+     1082
+    ]
+   },
+   "text": "The flights on the walk along the south wall lie past this map's data, as the walk does. Their place, x 949 to 971 and its mirror, is read from the whole-zone view, to a few px. If the walk is ever left to map 9/14, they go with it.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stair-under-crossing",
+   "applies_to": {
+    "box": [
+     819,
+     960,
+     845,
+     1012
+    ]
+   },
+   "text": "The flight in the stair corridor runs from y 965 to 1011. Its treads stop at the upper corridor, which covers the rest; the 6 px that show south of it have none, as one line alone reads as a stray.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -102,6 +156,23 @@
    "outputs": {
     "decor.svg": "36640f50c47511c911361e3f145ed67cf4f15a24",
     "labels.json": "5e892d6550e5e7942d2434077144745b4ab240c2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "ce24f215793d594db5c32cc38f159ddb67d4208e",
+    "edges.geojson": "4e16011efafc3acaee8bef38ae1ca8879ffa22c1",
+    "features.geojson": "40017a61d92585c703b121c89b57c5404eeb410b",
+    "frame.json": "a99eed7a9896c55917b0e195a65da66a044ea596",
+    "trim.json": "f4c2003d18cf5dde5390f5667edb5d7a1b87554d",
+    "walkable.geojson": "565df264e75f283eff479947075b9835fc500d7d"
+   },
+   "outputs": {
+    "decor.svg": "214885cd713de6b18cae94ba10d4f6a04e320eda",
+    "labels.json": "8518f865401f85eae02ffc17d1001163c0aee4fb"
    }
   }
  ]
