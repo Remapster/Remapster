@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -134,7 +134,48 @@
    "new_remarks": [
     "decorator:green-mud"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "fc68ce4416bea5005e6388871f53f88bb331ed83",
+      "drawing.svg": "e2210e321faf56604d9b4c6ed88b78e46c2633fa",
+      "labels.json": "ae3e85f258821e1fa1d2a3361102c10f7d2e589e",
+      "map.svg": "f4c2fb6a1a2847d0fdb8d8abceaa1781dc6a7ab4"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "E-6/b2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "A sliver of floor sticks out past the rim at the zone line"
+      },
+      {
+       "id": "F006",
+       "role": "compose",
+       "cell": "E-7/a2",
+       "severity": "low",
+       "category": "readability",
+       "title": "A faint seam crosses the sunken way at the zone line"
+      },
+      {
+       "id": "F007",
+       "role": "compose",
+       "cell": "E-7/a1",
+       "severity": "low",
+       "category": "design",
+       "title": "The green mud ends in a straight upright edge at the west exit"
+      }
+     ],
+     "remarks": {
+      "decorator:green-mud": "2083f04c379a"
+     }
+    }
+   ],
    "redo": [
     "decorator",
     "compose"
@@ -142,7 +183,40 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:green-mud"
+    ],
+    "remarks": {
+     "decorator:green-mud": "2083f04c379a"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "f22cd75385ed8fb16226dd0a53f25ab2ee77778b",
+      "frame.json": "89332fd5ab37ba20e5b26af318b2fbe4d87cecca",
+      "walkable.geojson": "e3b2ee191097d9e870a56ab771024f36b50e6b69"
+     },
+     "cartographer": {
+      "edges.geojson": "567b302e4fc687740ae2db22abdabacc0ec0c4db",
+      "features.geojson": "f22cd75385ed8fb16226dd0a53f25ab2ee77778b",
+      "frame.json": "89332fd5ab37ba20e5b26af318b2fbe4d87cecca",
+      "trim.json": "f7cdd519fa80dbf7765b349b3d8bc130e50cf939",
+      "walkable.geojson": "e3b2ee191097d9e870a56ab771024f36b50e6b69"
+     },
+     "decorator": {
+      "decorator.feedback.json": "f698de7d9900607f511f2fc8520166dcc5974a19",
+      "drawing.svg": "e2210e321faf56604d9b4c6ed88b78e46c2633fa",
+      "edges.geojson": "567b302e4fc687740ae2db22abdabacc0ec0c4db",
+      "features.geojson": "f22cd75385ed8fb16226dd0a53f25ab2ee77778b",
+      "frame.json": "89332fd5ab37ba20e5b26af318b2fbe4d87cecca",
+      "trim.json": "f7cdd519fa80dbf7765b349b3d8bc130e50cf939",
+      "walkable.geojson": "e3b2ee191097d9e870a56ab771024f36b50e6b69"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -170,6 +244,16 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "loop 2 started: feedback changed since the last loop; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

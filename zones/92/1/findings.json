@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "92/1",
- "next_id": 7,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -117,6 +117,67 @@
     "H-11": "rim unchanged, clean"
    },
    "summary": "The ways between the levels are open now: all eight footbridges and all four ramps, and reach lists no island. The covered way's end is clear of the bank and the rocks are gone. Only two small blemishes at the west exit are left."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T14:27Z",
+   "reviewed": {
+    "decor.svg": "fc68ce4416bea5005e6388871f53f88bb331ed83",
+    "drawing.svg": "e2210e321faf56604d9b4c6ed88b78e46c2633fa",
+    "labels.json": "ae3e85f258821e1fa1d2a3361102c10f7d2e589e",
+    "map.svg": "f4c2fb6a1a2847d0fdb8d8abceaa1781dc6a7ab4"
+   },
+   "coverage": {
+    "I-5": "only the rim's corner in the south-east, clean",
+    "J-5": "the rim's scallops run on without a gap; plain floor inside",
+    "I-6": "the rim closes, high ground plain, no mud on it",
+    "J-6": "mud fills the sunken court inside its banks, the island in it stays free; covered way beside it clear",
+    "K-5": "the rim turns the corner whole, nothing else",
+    "K-6": "covered way joins the mud's end with an open mouth, mud stops short of its slope; gate towers clear",
+    "E-6": "rim and high ground clean; sliver of F005 looked at close up",
+    "F-6": "huts and rim clean, mud stays inside the banks of the way",
+    "F-7": "mud fills the court and runs through gate _2k0, towers free of it",
+    "E-7": "mud ends in a straight upright edge at x 592 before the floor fades; seam of F006 looked at close up",
+    "G-6": "mud follows the banks of the north way, high ground free, rim closed",
+    "G-7": "mud fills both dead ends of the way up to their rounded banks, hut on the high ground clear",
+    "H-6": "mud runs between the two towers of gate _2kd, rim closed",
+    "H-7": "mud ends at the mouth of the covered way, which is open and fades on free ground",
+    "K-7": "mud leaves out the footbridge in d3 and the ramp in b4, both open; gate _2k2 clear",
+    "L-6": "only the rim, it runs on whole",
+    "L-7": "rim closed round the notch, high ground plain",
+    "I-7": "footbridge in d3-d4 free of mud and open at both ends, rim closed",
+    "J-7": "both ramps, c2 and a4, are free of mud and open; mud follows the banks elsewhere",
+    "I-8": "mud turns the corner inside its banks, high ground plain",
+    "J-8": "footbridge in b2 free of mud and open, the island below it has none",
+    "E-8": "only the rim, whole",
+    "E-9": "rim and one hut, clean",
+    "F-8": "mud runs from the covered way's mouth through gate _2ke, footbridge at b3 free of it and open",
+    "F-9": "mud fills the basin's north-west arm, the tall tower stands clear in it",
+    "G-8": "both rims run on whole, bare land between them",
+    "H-8": "rim corners join, high ground plain",
+    "G-9": "mud on both sides of the long footbridge, none on it; bridge open at both ends",
+    "H-9": "mud stays inside the basin's banks, hut and high ground clear",
+    "K-8": "footbridge in b2 free of mud and open; mud passes gate _2k3 and stops at the covered way's open mouth",
+    "L-8": "rim whole, bend of the covered way clear",
+    "K-9": "only the rim, whole",
+    "L-9": "the rim's corner joins, nothing else",
+    "I-9": "neck and north half of gate _2k1 join the rim, the door is open",
+    "J-9": "only the rim, whole",
+    "I-10": "south half of the gate joins the rim, clean",
+    "E-10": "ramp in c1-d1 and footbridge in d1-d2 free of mud and open; mud follows the west bank",
+    "F-10": "hut island free of mud, both its footbridges open and clear",
+    "E-11": "mud fills the south end inside its banks, hut and rim clean",
+    "F-11": "mud ends at the bank, two huts and the rim clean",
+    "G-10": "mud on both sides of the slanted footbridge, bridge and hut island free of it",
+    "G-11": "only the rim, whole",
+    "H-10": "mud ends at the basin's bank, hut and rim clean",
+    "H-11": "the rim's corner joins, clean"
+   },
+   "remarks": {
+    "decorator:green-mud": "followed"
+   },
+   "summary": "The sunken ways are green now, inside the banks and with the bridges, ramps, islands and high ground left free, so high and low ground read apart at once. All ways are still open. Three low blemishes are left, all at the west exit."
   }
  ],
  "findings": [
@@ -406,6 +467,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Still there at zoom 16: a strip 1 px wide and about 5 px long above the wall at x 608, y 766 to 771, and a thinner point below the wall at y 957 to 962; lint names the north one. The cartographer did not run since it was raised."
     }
    ]
   },
@@ -434,6 +502,43 @@
     {
      "loop": 1,
      "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Still there, fainter: the edge at about x 608 to 610 shows through the green and on the ground beside both banks. It is seen only close up."
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "role": "compose",
+   "cell": "E-7/a1",
+   "box": [
+    590,
+    858,
+    600,
+    874
+   ],
+   "ids": [
+    "mud.north-west-ways"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The green mud ends in a straight upright edge at the west exit",
+   "text": "mud.north-west-ways stops at x 592 with a hard upright edge, at full strength, while the floor and the banks beside it fade out over the next 8 px or so. The decorator's handoff green-mud-drawn says it ends there because compose does not fade it. E-02 asks for all of the way past an exit to fade at the open end, and the game map draws the green on to about x 576. Right: compose fades the mud together with the floor past the exit; the decorator can then draw it on to x 576. Also in: E-7/a2.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
