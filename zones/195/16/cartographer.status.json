@@ -1,0 +1,395 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "bd61bd458ec2b4ceee089f81a549ec2d1c404cb0",
+    "features.geojson": "a55e8b67affb376fc295c0a9c60b65166519c054",
+    "frame.json": "6501cf8f8d79af085567e9f874e3e7a905605121",
+    "trim.json": "b378ca969ac6db794519ae6c9b11562d065ba3fa",
+    "walkable.geojson": "9afc623f4ebf57217545d977d490d7c2905efcbc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-way-drop-1",
+   "text": "Ledge across the whole mouth of the tunnel: the tunnel lies 3 to 4 yalms over the cave (measured on the heights). People can drop into the cave, not climb back. The game map does not show it. A red arrow belongs here, crossing the edge at (811, 1172), pointing north-east.",
+   "applies_to": {
+    "box": [
+     790,
+     1158,
+     826,
+     1194
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "one-way-drop-2",
+   "text": "Ledge across the whole mouth of the tunnel: the tunnel lies 3 to 4 yalms over the cave (measured on the heights). People can drop into the cave, not climb back. The game map does not show it. A red arrow belongs here, crossing the edge at (1301, 852), pointing north-west.",
+   "applies_to": {
+    "box": [
+     1286,
+     838,
+     1320,
+     874
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "one-way-drop-3",
+   "text": "Ledge across the whole mouth of the tunnel: the tunnel lies 3 to 4 yalms over the cave (measured on the heights). People can drop into the cave, not climb back. The game map does not show it. A red arrow belongs here, crossing the edge at (1452, 917), pointing north-east.",
+   "applies_to": {
+    "box": [
+     1430,
+     902,
+     1464,
+     936
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "one-way-drop-4",
+   "text": "Ledge across the whole mouth of the tunnel: the tunnel lies 3 to 4 yalms over the cave (measured on the heights). People can drop into the cave, not climb back. The game map does not show it. A red arrow belongs here, crossing the edge at (1236, 1259), pointing south-west.",
+   "applies_to": {
+    "box": [
+     1222,
+     1240,
+     1258,
+     1273
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "one-way-drop-5",
+   "text": "Ledge across the whole mouth of the tunnel: the tunnel lies 3 to 4 yalms over the cave (measured on the heights). People can drop into the cave, not climb back. The game map does not show it. A red arrow belongs here, crossing the edge at (1429, 1492), pointing north-west.",
+   "applies_to": {
+    "box": [
+     1415,
+     1480,
+     1448,
+     1514
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "own-part-northwest",
+   "text": "The northwest part, exit z5f2, is a part of its own: no way on this map joins it to the rest, on the game map neither. No wall is missing an opening.",
+   "applies_to": {
+    "box": [
+     380,
+     470,
+     676,
+     870
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "own-part-west",
+   "text": "The west part, exit z5f0, is a part of its own: no way on this map joins it to the rest, on the game map neither. No wall is missing an opening.",
+   "applies_to": {
+    "box": [
+     140,
+     988,
+     364,
+     1194
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "own-part-southwest",
+   "text": "The southwest part, exit z5fa, is a part of its own: no way on this map joins it to the rest, on the game map neither. No wall is missing an opening.",
+   "applies_to": {
+    "box": [
+     726,
+     1046,
+     932,
+     1268
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-z5f8-behind-drops",
+   "text": "Exit z5f8 is joined to the rest only by drops that work one way (ledge-4 and ledge-5), so reach calls it shut. That is so in the heights.",
+   "applies_to": {
+    "box": [
+     1300,
+     1040,
+     1324,
+     1130
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-z5f4-behind-drop",
+   "text": "Exit z5f4 is joined to the rest only by a drop that works one way (ledge-2), so reach calls it shut. That is so in the heights.",
+   "applies_to": {
+    "box": [
+     940,
+     918,
+     964,
+     938
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cave-shelves",
+   "text": "Short curved lines inside seven round caves are the edge of a rock shelf 2.7 yalms high. The line ends in the open where the shelf slopes down. The other six are at (612,742), (602,804), (155,1062), (1319,1240), (1370,1000), (1639,936). The game map leaves them out.",
+   "applies_to": {
+    "box": [
+     1374,
+     1100,
+     1396,
+     1134
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-over-cave",
+   "text": "The corner of the exit corridor (28 yalms) lies over the bend of the cave (2 to 5 yalms). They do not join. The short faint line in the corridor is the cave wall under it.",
+   "applies_to": {
+    "box": [
+     1300,
+     1108,
+     1326,
+     1132
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "spiral-one-wall",
+   "text": "The curled way and the way to map 195/17 are two dead ends with thin rock between. The rock is only 1 to 6 px wide, so one wall line stands for it.",
+   "applies_to": {
+    "box": [
+     1474,
+     1470,
+     1540,
+     1534
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "doorways",
+   "text": "Chamber doorways are drawn 8 px wide: the wall opening measures 9.5 px and the stone frame in it leaves 6.5 px. The corridors are 12 px.",
+   "applies_to": {
+    "box": [
+     1608,
+     1224,
+     1784,
+     1400
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "chamber-recess",
+   "text": "A block about 2 yalms deep in one wall of the large chambers is left out and the wall ruled straight, as on the game map: at (497,608), (241,1120), (1137,864), (1615,864), (1696,1231), (1696,1393).",
+   "applies_to": {
+    "box": [
+     456,
+     584,
+     504,
+     632
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "way-past-exits",
+   "text": "The way past each exit is a straight piece of 32 px. In the data the corridor turns a corner there; the game map does not show that turn.",
+   "applies_to": {
+    "box": [
+     520,
+     470,
+     556,
+     490
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "platforms-and-coffins",
+   "text": "Not drawn, for the decorator to use or leave: low stepped platforms in the middle of the three chambers at y 1312 (x 1632, 1696, 1760), 1.5 yalms at their corners, and stone coffins in the other chambers.",
+   "applies_to": {
+    "box": [
+     1616,
+     1296,
+     1776,
+     1328
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lit-squares",
+   "text": "Small framed squares lie on the floor near some cave dead ends, such as (661,805), (167,1001), (919,1255), (1240,800), (1440,854), (1376,1513). I did not find out what they are. No line is drawn for them.",
+   "applies_to": {
+    "box": [
+     654,
+     798,
+     672,
+     816
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "bd61bd458ec2b4ceee089f81a549ec2d1c404cb0",
+    "features.geojson": "a55e8b67affb376fc295c0a9c60b65166519c054",
+    "frame.json": "6501cf8f8d79af085567e9f874e3e7a905605121",
+    "trim.json": "b378ca969ac6db794519ae6c9b11562d065ba3fa",
+    "walkable.geojson": "9afc623f4ebf57217545d977d490d7c2905efcbc"
+   },
+   "outputs": {
+    "drawing.svg": "57a855b9cc23fb15e1bca1e546e31ad19cea2176"
+   }
+  }
+ ]
+}
