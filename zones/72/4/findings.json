@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "72/4",
- "next_id": 5,
+ "next_id": 10,
  "rounds": [
   {
    "loop": 1,
@@ -152,6 +152,188 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-3/c3",
+   "box": [
+    830,
+    340,
+    1220,
+    430
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The name Silver Sea Remnants is missing",
+   "text": "The game map prints ~Silver Sea Remnants~ under the title, at about (1024, 384). This map has no such label, while 72/2, 72/3 and 72/5 have theirs (Arrapago Remnants, Bhaflau Remnants, Nyzul Isle) at the same place. Without it a player cannot tell which of the look-alike maps this is (Z-01, N-03). Right: the label \"Silver Sea Remnants\", type place, centred at (1024, 384), without the flourishes, as on 72/2.",
+   "status": "open"
+  },
+  {
+   "id": "F006",
+   "zone_finding": "F010",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-7/c3",
+   "box": [
+    961,
+    870,
+    1087,
+    958
+   ],
+   "ids": [
+    "ledge-ted8fb"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "No one-way arrow at the drop into the low court",
+   "text": "At the north side of the hall the floor drops about 4.5 yalms to the low court in front of the arches. Only a low kerb stands on the edge, and the court has no stairs or ramp back up, so by the data it works one way (E-09). 72/6, 72/9 and 72/10 have a red arrow at the very same drop; here there is none, so the same place reads as harmless (Z-01). Right: the stencil rm-one-way across the ledge beside the half-round balcony, pointing up, in its own size, with its tail on the hall and its head on the court, clear of the platforms.",
+   "status": "open"
+  },
+  {
+   "id": "F007",
+   "zone_finding": "F019",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-7/c4",
+   "box": [
+    970,
+    911,
+    1078,
+    962
+   ],
+   "ids": [
+    "teleporter-west",
+    "teleporter-east",
+    "teleporter-middle"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The platforms are drawn otherwise than on the other maps",
+   "text": "On most maps of the zone (72/1, 72/7, 72/8, 72/9, 72/10, 72/12) the same platform is a plain square with a paper fill and a thin brown rm-s-decoration outline (Z-01: one drawing for one kind of thing). Here the outline is the dark rm-s-building, as heavy as a wall. Right: rm-s-decoration.",
+   "status": "open"
+  },
+  {
+   "id": "F008",
+   "zone_finding": "F023",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-8/c2",
+   "box": [
+    995,
+    961,
+    1053,
+    1023
+   ],
+   "ids": [
+    "column-1",
+    "column-2",
+    "column-3",
+    "column-4",
+    "column-5",
+    "column-6",
+    "column-7",
+    "column-8",
+    "column-9",
+    "column-10",
+    "column-11",
+    "column-12"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "Dots in the column bases that the other maps do not have",
+   "text": "The four three-cornered bases carry three dark dots each. The same bases on 72/3 and 72/5 have the same three columns in the texture and are drawn empty (Z-01: one level of detail). Right: the bases columns-nw, columns-ne, columns-sw and columns-se as they are, without these twelve dots.",
+   "status": "open"
+  },
+  {
+   "id": "F009",
+   "zone_finding": "F030",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-7/c3",
+   "box": [
+    991,
+    917,
+    1057,
+    927
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The columns in the low court are missing",
+   "text": "Beside the balcony stand thick round columns that people walk round, about 11.7 square yalms each in the traced walls, so above the 9 that may be left out (W-08). 72/8, 72/10 and 72/11 draw them at the same drop; here they are missing (Z-01). Right: a small closed rm-s-wall_built outline, as wall-t854ff on 72/10, at (996, 922), (1052, 922).",
+   "status": "open"
   }
  ]
 }
