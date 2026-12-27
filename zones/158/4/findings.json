@@ -32,6 +32,21 @@
     "H-8": "36 stair lines fan evenly round the ring, meet both walls and stay clear of each other at the shaft; no line stands out at the seam; walls and shaft clean"
    },
    "summary": "The spiral now reads as a staircase round an open shaft, with thin, even lines from the shaft to the outer wall. The ring, the shaft and the faint outline of the tower are unchanged and right. Nothing is left to fix."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T12:16Z",
+   "reviewed": {
+    "decor.svg": "c09d43edf850abb1e8d69caaf0b737fb9faf8c96",
+    "drawing.svg": "645ac5258b9c756de83c1b6fe3e5fb673a2c8805",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "ad2a429d375ced7eadd7754bf41b7bfe88503b49"
+   },
+   "coverage": {
+    "H-8": "two clean circles, laid floor right up to both, shaft filled to its line; the 36 stair lines end on the new walls and stand for real steps"
+   },
+   "summary": "The spiral is now laid floor between two clean circles, as the game map draws it, with thin stair lines round the open shaft. The shaft and the faint outline of the tower are right. Nothing is left to fix on this map."
   }
  ],
  "findings": [
@@ -145,6 +160,13 @@
       "wall-t282ce",
       "wall-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-1 is laid floor, and wall-t282ce and wall-1 are built walls and clean circles round (1024, 1024), as on the game map. The outer one keeps the size of the data, wall-1 its pit mark, and no floor shows outside the line."
     }
    ],
    "role": "cartographer",
@@ -164,7 +186,7 @@
    "category": "wrong",
    "title": "The ramp is drawn as natural ground with uneven walls",
    "text": "The ramp has natural floor and a wobbly outline, almost a square with round corners; the game map draws two clean circles. All six maps show the same pale stone of one tower, on floor and walls (texturemap and 3D view), and 158/1 and 158/3 draw it as laid floor with built walls. W-02 names a tower as laid stone, and Z-01 asks for one hand. Right: the floors as rm-f-floor_built and the walls and ledges as rm-s-wall_built, with the clean curves the game map draws. wall-1 keeps its data-pit mark.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F003",
@@ -227,6 +249,13 @@
       "stair-35",
       "stair-36"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "The decorator's refusal is right: the ground has steps, so F-08 asks for the lines. The exact floor heights are flat treads 0.25 yalm apart, measured again in three places: in the north along y 985 (103.0, 103.25, 103.5, 103.75, 104.0), in the east along x 1063 (107.0 at y 1012, 107.25 at 1013 to 1015, 107.5 at 1016 to 1018, 107.75 at 1019 to 1021, 108.0 at 1022) and in the south along y 1063 (97.0, 97.25, 97.5). All four turns have them at the same places. The risers show in 3D without a filter too: ./mg view 158/4 0 --at 1000,985 --yaw 90 --pitch -5 --height 103.2 --fov 70. From farther off or from above the rock texture hides them. stair-1 to stair-36 stay. That 158/6 leaves its turn plain is a question for 158/6: check it for the same steps."
     }
    ],
    "role": "decorator",
@@ -244,7 +273,7 @@
    "category": "wrong",
    "title": "Step lines on a smooth ramp",
    "text": "The ring has step lines all round. Seen in 3D the ground is one smooth slope without a single step, and F-08 leaves such a ramp as plain floor. The game map draws no steps on it either. 158/6 leaves its turn of the ramp plain, so the maps also disagree. Right: take out the lines numbered stair-1 to stair-36.",
-   "status": "open"
+   "status": "accepted"
   }
  ]
 }
