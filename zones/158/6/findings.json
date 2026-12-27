@@ -84,6 +84,25 @@
     "L-9": "the pale tower outline and the square wall ends of the south-east corridor at the west edge"
    },
    "summary": "The map is now drawn as laid stone: a round ring, straight corridors and a hall with even curved bays, close to the data and much nearer to the game map's look. The tower's outline steps back as it should, and every spot can be reached. Only one blemish is left, for compose: the open ends of the corridor walls are cut off square."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-27T12:28Z",
+   "reviewed": {
+    "decor.svg": "77754d53469a27f072cf5190be6589bb40da42e4",
+    "drawing.svg": "dfeb6171e45f07f7335f4627a7aa32f16c932601",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "9ec8828ad9092911a7ea176b1e677de44739261d"
+   },
+   "coverage": {
+    "H-8": "36 faint step lines round the ring, even and clean from the shaft to the wall; the three at the corridor's mouth end on the ring's edge and leave the way open",
+    "I-8": "corridor and its 11 stair lines as before, with clear floor between them and the ring's lines",
+    "I-9": "paper only, but for the square wall ends of the south-west corridor at the east edge, see F005",
+    "L-8": "as before; the east corridor's walls still end square, see F005",
+    "M-8": "paper only, but for the square wall ends at the west edge, see F005"
+   },
+   "summary": "The ring round the shaft now has thin step lines all round, so it reads as turning stairs; they are even, faint and end on the walls. Nothing else changed. The only finding still open is a blemish for compose: the open ends of the corridor walls are cut off square."
   }
  ],
  "findings": [
@@ -365,6 +384,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "unchanged: the ten open wall ends still stop square at full width, for instance at (1600, 1010) and (1600, 1038)"
     }
    ]
   },
@@ -429,6 +455,13 @@
       "stair-46",
       "stair-47"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "36 thin stair lines run round the whole ring, from the shaft's line to the outer wall, at the strength of the corridor's. The steps are real: 42 px from the centre, turn3 and turn5 rise 64 times in a turn, by 0.16 to 0.33 yalm. The wider spacing at the wall comes from the lines fanning out and reads well"
     }
    ],
    "role": "decorator",
@@ -446,7 +479,7 @@
    "category": "missing",
    "title": "The turning stairs have no step lines",
    "text": "The ring round the shaft is plain floor here, while 158/4 and 158/5 show the same stairs with step lines all round, so a player takes it for a flat gallery. My earlier findings called these ways smooth; that was wrong. The steps are real here too: ./mg view 158 6 --at 1052,1052 --yaw 235 --height 47.6 --pitch -8 --fov 60 --filter detail shows the risers one behind the other, and so does --at 1066,1040 --yaw 215 --height -17.3 from the foot. 42 px from the centre, the heights of turn3 and turn5 stay level for 4 to 7 degrees and then rise by about 0.25 yalm, at the same angles as on 158/4 and 158/5. Right (F-08): thin rm-s-stair lines across the ring on the layer stairs, from the shaft's line (radius 19 px) to the outer wall (radius 51 px), about 36 round the whole ring as on 158/5. The lines in the corridor stay.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
