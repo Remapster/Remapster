@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "888efe77d0ee94b35d36ed52c1d5690673c0bc95",
+    "edges.geojson": "58b1dd3a150b0e3552b940cca289e3056150024b",
+    "features.geojson": "caf8363b3f9eed5085ac6f09a31fcaeb7b79150a",
+    "frame.json": "8e754dca4453e7936b1a39bfadd1e2c134520689",
+    "trim.json": "ecce246f8b36cb1bf6d8d003ab4f543b0fd0eef3",
+    "walkable.geojson": "98ca49da4f0792d4f37ed2d0167d45530ae6ab48"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "west-side-ways-no-decor",
+   "text": "The two low side ways beside the west gate are closed in this zone and end at the wall at x 732 (places 2 and 3, E-11). They have no stairs, name or arrow. The game map still draws lines there: a known difference.",
+   "applies_to": {
+    "box": [
+     672,
+     964,
+     736,
+     1020
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "small-things-not-drawn",
+   "text": "Places 4 to 17: the new cages, crates, banners, lamps and pillars are a few px wide, the game map shows none of them, and the ways beside them stay open. They are left out; the decor there is the original's.",
+   "applies_to": {
+    "box": [
+     780,
+     836,
+     1280,
+     1150
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-end-not-drawn",
+   "text": "Place 1: the tunnel floor runs on to x 1491 in the data, but the drawing ends it at x 1384 (E-02). The exit arrow starts just past that end, so arrow and name lie over the undrawn piece.",
+   "applies_to": {
+    "box": [
+     1384,
+     1036,
+     1720,
+     1082
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "888efe77d0ee94b35d36ed52c1d5690673c0bc95",
+    "edges.geojson": "58b1dd3a150b0e3552b940cca289e3056150024b",
+    "features.geojson": "caf8363b3f9eed5085ac6f09a31fcaeb7b79150a",
+    "frame.json": "8e754dca4453e7936b1a39bfadd1e2c134520689",
+    "trim.json": "ecce246f8b36cb1bf6d8d003ab4f543b0fd0eef3",
+    "walkable.geojson": "98ca49da4f0792d4f37ed2d0167d45530ae6ab48"
+   },
+   "outputs": {
+    "decor.svg": "ccb92ef56bda18cad7039ed3e71d2af7e77f5be4",
+    "labels.json": "49e1463acb591fa28c905e53fa3ea60a87534d6a"
+   }
+  }
+ ]
+}
