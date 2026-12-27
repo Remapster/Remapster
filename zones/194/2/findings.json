@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "194/2",
- "next_id": 2,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -57,6 +57,73 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-6",
+   "box": [
+    842,
+    652,
+    1270,
+    861
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The name Lilac Tower is missing",
+   "text": "The game map prints ~Lilac Tower~ under the title, and the finished map has it nowhere. The towers of this zone are told apart by these names, and 194/14 shows its own. It is the only name of a place on this game map. Map 194/14 has its name as a place label near the drawing (place.amaryllis-tower); do it the same way here: type place, between two horizontal grid lines, clear of every line. There is room above the middle chamber, between the two wings, round (1056, 740).",
+   "status": "open"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F009",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "G-5",
+   "box": [
+    859,
+    655,
+    869,
+    663
+   ],
+   "ids": [
+    "stairs-round"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "Two stair lines in the round chamber that the other maps do not have",
+   "text": "The round chamber with the dome is the same on 194/2, 194/3, 194/4 and 194/5: the four 3D views from its door are alike, dome, pedestals and low ring step. Only this map has two short stair lines north of the dome. The low step there runs round the whole chamber and is no flight that leads anywhere, and 194/3 and 194/4 leave it out (Z-01). Take out stairs-round.",
+   "status": "open"
   }
  ]
 }
