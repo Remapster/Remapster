@@ -34,6 +34,7 @@ from .imgio import atomic_write
 
 VERSION = 1                         # of the pictures: another number makes them all again
 FOLDER = 'build/edit/pics'
+STAMP = re.compile('[0-9a-f]{12}')
 KEEP = 3                            # stamps of a map: `whole` of the map before a compose is one
 SMALL, LARGE = 2048, 4096           # px of `below`: the one to begin with, and the sharp one
 OUTSIDE = '#1b1b1d'                 # what lies outside a torn edge: the page's own ground
@@ -126,7 +127,7 @@ def pics(bundle):
     here = folder(bundle, stamp)
     if not os.path.isdir(here):
         os.makedirs(here, exist_ok=True)
-        old = sorted((e for e in os.scandir(folder(bundle)) if e.is_dir() and e.name != stamp), key=lambda e: -e.stat().st_mtime)
+        old = sorted((e for e in os.scandir(folder(bundle)) if STAMP.fullmatch(e.name) and e.name != stamp), key=lambda e: -e.stat().st_mtime)
         for e in old[KEEP - 1:]:
             shutil.rmtree(e.path, ignore_errors=True)
     with open(_map(bundle), encoding='utf-8') as fh:
@@ -140,7 +141,7 @@ def pics(bundle):
 def path(bundle, stamp, name):
     """The file of a picture of `pics`, made now when it is not there. None for a name that is none, and for one of an older map
     that was not made in time."""
-    if name not in PICTURES or not re.fullmatch('[0-9a-f]{12}', stamp):
+    if name not in PICTURES or not STAMP.fullmatch(stamp):
         return None
     out = os.path.join(folder(bundle, stamp), name)
     if not os.path.exists(out) and stamp == stamp_of(bundle):
@@ -356,7 +357,7 @@ def _label(lab, frame, tokens, theme, name, composed, tint):
     text, arrow = part[o['id']], part.get(f'{o["id"]}.arrow')
     was = composed.get(o['id'])
     dark = was[1] if was and was[0] == _place(text) else _on_tint(tint(), lay)
-    share = (lab.get('look') or {}).get('glow', 1)
+    share = lay['own'].get('glow', 1)
     glow = tokens['halo']['strength'] * min(share, 1) if dark else min(tokens['shading']['label_glow']['opacity'] * share, 1)
     ends = [re.match(r'M(\S+?),(\S+)', e.get('d')).groups() for e in arrow] if arrow is not None else None       # its tail, its tip
     return {'text': _svg(text), 'leader': _svg(part.get(f'{o["id"]}.leader')), 'arrow': _svg(arrow),
