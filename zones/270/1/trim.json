@@ -1,0 +1,528 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "caves",
+   "why": "every tunnel and chamber of the caverns with its rock ceiling taken off; no floor lies over other floor",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      0,
+      0,
+      131,
+      512
+     ],
+     "why": "rock ceiling and hanging roots over the tunnels, west edge"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      131,
+      128,
+      157,
+      409
+     ],
+     "why": "rock ceiling and hanging roots over the tunnels, west, between the ways to Woh Gates and Dho Gates"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      131,
+      409,
+      134.5,
+      452
+     ],
+     "why": "rock ceiling and hanging roots over the tunnels, foot of the climb to Dho Gates"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      157,
+      0,
+      303,
+      512
+     ],
+     "why": "rock ceiling and hanging roots over the tunnels, middle"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      303,
+      0,
+      315,
+      220
+     ],
+     "why": "rock ceiling and hanging roots over the tunnels, middle, north of the way to Yorcia Weald"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      303,
+      240,
+      315,
+      512
+     ],
+     "why": "rock ceiling and hanging roots over the tunnels, middle, south of the way to Yorcia Weald"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      315,
+      0,
+      437,
+      512
+     ],
+     "why": "rock ceiling and hanging roots over the tunnels, east"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      437,
+      137,
+      512,
+      512
+     ],
+     "why": "rock ceiling and hanging roots over the tunnels, east edge, south of the way to Moh Gates"
+    },
+    {
+     "op": "cut",
+     "box": [
+      143,
+      108.9,
+      157,
+      128
+     ],
+     "h": -15,
+     "why": "ceiling of the way to Woh Gates: this floor lies at -20, on top of the climb, over the general cut"
+    },
+    {
+     "op": "cut",
+     "box": [
+      139,
+      104,
+      143,
+      114.5
+     ],
+     "h": -14,
+     "why": "ceiling of the way to Woh Gates: this floor lies at -20 to -17, over the general cut"
+    },
+    {
+     "op": "cut",
+     "box": [
+      131,
+      108,
+      139,
+      114.5
+     ],
+     "h": -11.5,
+     "why": "ceiling of the way to Woh Gates: this floor lies at -17 to -14, over the general cut"
+    },
+    {
+     "op": "cut",
+     "box": [
+      131,
+      104,
+      139,
+      108
+     ],
+     "h": -8,
+     "why": "ceiling of the way to Woh Gates: this floor lies at -13 to -10, over the general cut"
+    },
+    {
+     "op": "cut",
+     "box": [
+      131,
+      93.5,
+      137.5,
+      104
+     ],
+     "h": -4.5,
+     "why": "ceiling of the way to Woh Gates: this floor lies at -10 to -6, over the general cut"
+    },
+    {
+     "op": "cut",
+     "box": [
+      137.5,
+      93.5,
+      143,
+      104
+     ],
+     "h": 0.8,
+     "why": "ceiling of the way to Woh Gates: this floor lies at -6 to -1, over the general cut"
+    },
+    {
+     "op": "cut",
+     "box": [
+      143,
+      78,
+      157,
+      108.9
+     ],
+     "h": 4,
+     "why": "ceiling of the way to Woh Gates: this floor lies at 0, over the general cut"
+    },
+    {
+     "op": "cut",
+     "box": [
+      134.5,
+      409,
+      157,
+      425
+     ],
+     "h": -15,
+     "why": "ceiling of the way to Dho Gates: this floor lies at -20, on top of the climb, over the general cut"
+    },
+    {
+     "op": "cut",
+     "box": [
+      134.5,
+      425,
+      157,
+      431
+     ],
+     "h": -18,
+     "why": "ceiling of the way to Dho Gates: this floor lies at -20 to -25, over the general cut"
+    },
+    {
+     "op": "cut",
+     "box": [
+      134.5,
+      431,
+      157,
+      436
+     ],
+     "h": -22,
+     "why": "ceiling of the way to Dho Gates: this floor lies at -25 to -29, over the general cut"
+    },
+    {
+     "op": "cut",
+     "box": [
+      134.5,
+      436,
+      157,
+      441.5
+     ],
+     "h": -26,
+     "why": "ceiling of the way to Dho Gates: this floor lies at -30, over the general cut"
+    },
+    {
+     "op": "cut",
+     "box": [
+      147,
+      441.5,
+      157,
+      444.8
+     ],
+     "h": -29,
+     "why": "ceiling of the way to Dho Gates: this floor lies at -31 to -33, over the general cut"
+    },
+    {
+     "op": "cut",
+     "box": [
+      147,
+      444.8,
+      157,
+      452
+     ],
+     "h": -31.5,
+     "why": "ceiling of the way to Dho Gates: this floor lies at -33 to -37, over the general cut"
+    },
+    {
+     "op": "cut",
+     "box": [
+      134.5,
+      441.5,
+      147,
+      452
+     ],
+     "h": -35,
+     "why": "ceiling of the way to Dho Gates: this floor lies at -39, over the general cut"
+    },
+    {
+     "op": "cut",
+     "box": [
+      437,
+      131.5,
+      456,
+      137
+     ],
+     "h": -14.5,
+     "why": "ceiling of the way to Moh Gates: this floor lies at -20 to -17, over the general cut"
+    },
+    {
+     "op": "cut",
+     "box": [
+      437,
+      122,
+      444,
+      131.5
+     ],
+     "h": -11.5,
+     "why": "ceiling of the way to Moh Gates: this floor lies at -16 to -14, over the general cut"
+    },
+    {
+     "op": "cut",
+     "box": [
+      444,
+      122,
+      456,
+      131.5
+     ],
+     "h": -6.5,
+     "why": "ceiling of the way to Moh Gates: this floor lies at -12 to -9, over the general cut"
+    },
+    {
+     "op": "cut",
+     "box": [
+      303,
+      220,
+      307.5,
+      232
+     ],
+     "h": -5,
+     "why": "ceiling of the way to Yorcia Weald: this floor lies at -10 to -7, over the general cut"
+    },
+    {
+     "op": "cut",
+     "box": [
+      307.5,
+      220,
+      315,
+      228
+     ],
+     "h": -2,
+     "why": "ceiling of the way to Yorcia Weald: this floor lies at -7 to -4, over the general cut"
+    },
+    {
+     "op": "cut",
+     "box": [
+      307.5,
+      228,
+      315,
+      232
+     ],
+     "h": 2,
+     "why": "ceiling of the way to Yorcia Weald: this floor lies at -4 to 0, over the general cut"
+    },
+    {
+     "op": "cut",
+     "box": [
+      303,
+      232,
+      315,
+      240
+     ],
+     "h": 4,
+     "why": "ceiling of the way to Yorcia Weald: this floor lies at 0, over the general cut"
+    },
+    {
+     "op": "cut",
+     "box": [
+      246,
+      282,
+      262.5,
+      294
+     ],
+     "h": -13.5,
+     "why": "ceiling of the cave no path reaches, floor at -21, which the general cut leaves on"
+    },
+    {
+     "op": "cut",
+     "box": [
+      400,
+      428,
+      404.5,
+      438
+     ],
+     "h": -39.8,
+     "why": "ceiling of the way down to Sih Gates: this floor lies at -41 to -44, far under the general cut"
+    },
+    {
+     "op": "cut",
+     "box": [
+      404.5,
+      428,
+      425,
+      438
+     ],
+     "h": -43,
+     "why": "ceiling of the way down to Sih Gates: this floor lies at -44 to -48, far under the general cut"
+    },
+    {
+     "op": "cut",
+     "box": [
+      400,
+      438,
+      425,
+      442.5
+     ],
+     "h": -46,
+     "why": "ceiling of the way down to Sih Gates: this floor lies at -48 to -51, far under the general cut"
+    },
+    {
+     "op": "cut",
+     "box": [
+      400,
+      442.5,
+      411.5,
+      455
+     ],
+     "h": -51.5,
+     "why": "ceiling of the way down to Sih Gates: this floor lies at -51 to -57, far under the general cut"
+    },
+    {
+     "op": "cut",
+     "box": [
+      411.5,
+      442.5,
+      425,
+      455
+     ],
+     "h": -55,
+     "why": "ceiling of the way down to Sih Gates: this floor lies at -57 to -60, far under the general cut"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      244.0,
+      329.25,
+      249.0,
+      336.5
+     ],
+     "h": [
+      -14.7,
+      -13
+     ],
+     "why": "the outer side of the tunnel's ceiling, no bridge: the floor below is at -20 to -17 and nothing leads up here"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      308.0,
+      297.25,
+      313.0,
+      304.5
+     ],
+     "h": [
+      -14.7,
+      -13
+     ],
+     "why": "the outer side of the tunnel's ceiling, no bridge: the floor below is at -20 to -17 and nothing leads up here"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      340.0,
+      249.25,
+      345.0,
+      256.5
+     ],
+     "h": [
+      -14.7,
+      -13
+     ],
+     "why": "the outer side of the tunnel's ceiling, no bridge: the floor below is at -20 to -17 and nothing leads up here"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      309.0,
+      287.5,
+      314.0,
+      294.75
+     ],
+     "h": [
+      -14.7,
+      -13
+     ],
+     "why": "the outer side of the tunnel's ceiling, no bridge: the floor below is at -20 to -17 and nothing leads up here"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      198.5,
+      286.0,
+      205.75,
+      291.0
+     ],
+     "h": [
+      -14.7,
+      -13
+     ],
+     "why": "the outer side of the tunnel's ceiling, no bridge: the floor below is at -20 to -17 and nothing leads up here"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      390.5,
+      254.0,
+      397.75,
+      259.0
+     ],
+     "h": [
+      -14.7,
+      -13
+     ],
+     "why": "the outer side of the tunnel's ceiling, no bridge: the floor below is at -20 to -17 and nothing leads up here"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      262.5,
+      350.0,
+      269.75,
+      355.0
+     ],
+     "h": [
+      -14.7,
+      -13
+     ],
+     "why": "the outer side of the tunnel's ceiling, no bridge: the floor below is at -20 to -17 and nothing leads up here"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      208.25,
+      270.0,
+      215.5,
+      275.0
+     ],
+     "h": [
+      -14.7,
+      -13
+     ],
+     "why": "the outer side of the tunnel's ceiling, no bridge: the floor below is at -20 to -17 and nothing leads up here"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      288.25,
+      190.0,
+      295.5,
+      195.0
+     ],
+     "h": [
+      -14.7,
+      -13
+     ],
+     "why": "the outer side of the tunnel's ceiling, no bridge: the floor below is at -20 to -17 and nothing leads up here"
+    }
+   ]
+  }
+ ]
+}

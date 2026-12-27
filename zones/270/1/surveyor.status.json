@@ -1,0 +1,217 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (caves 0.990; all floor 0.982); marked not floor, in none of these shares: 56.7 m.u.² of reached floor: caves.ops[35] 6.3 (the outer side of the tunnel's ceiling, no bridge: the floor below is at -20 to -17 and nothing leads up here); caves.ops[36] 6.3 (the outer side of the tunnel's ceiling, no bridge: the floor below is at -20 to -17 and nothing leads up here); caves.ops[37] 6.3 (the outer side of the tunnel's ceiling, no bridge: the floor below is at -20 to -17 and nothing leads up here); caves.ops[38] 7.4 (the outer side of the tunnel's ceiling, no bridge: the floor below is at -20 to -17 and nothing leads up here); caves.ops[39] 6.3 (the outer side of the tunnel's ceiling, no bridge: the floor below is at -20 to -17 and nothing leads up here); caves.ops[40] 5.6 (the outer side of the tunnel's ceiling, no bridge: the floor below is at -20 to -17 and nothing leads up here); caves.ops[41] 6.3 (the outer side of the tunnel's ceiling, no bridge: the floor below is at -20 to -17 and nothing leads up here); caves.ops[42] 6.1 (the outer side of the tunnel's ceiling, no bridge: the floor below is at -20 to -17 and nothing leads up here); caves.ops[43] 6.1 (the outer side of the tunnel's ceiling, no bridge: the floor below is at -20 to -17 and nothing leads up here); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "7d75f5f87a2f718371cc8f27b3ec692f529442f6",
+    "frame.json": "809a226e9b8b5701e3de454f8058fb1742a31b2c",
+    "walkable.geojson": "e1c5a46b7420a4830dde81f6c34f5c769827e38b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-trim",
+   "text": "One trim, caves, shows the whole map. No walkable floor lies over other floor, so the map needs no bridge, no floor-L1 bar and no walls-hidden line. The upper-level pieces in brief.md are hanging roots and the outer side of the tunnel ceilings; the nine marked 'crosses the floor' (P4 to P11 and P14) are such ceilings, 5 to 6 yalms over the tunnel floor. Do not draw them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "climb-woh-gates",
+   "text": "A cliff across the tunnel: floor at -30 south of it, at -20 north of it. A root hangs down it and the data has a climbing marker there, so people climb it. The floor north of the cliff, up to the zone line at (135, 102), is part of the map although the data calls it unreached. Draw the ledge, and go on to the exit.",
+   "applies_to": {
+    "box": [
+     146,
+     120,
+     156,
+     136
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "climb-dho-gates",
+   "text": "A cliff across the tunnel with a climbing marker: floor at -30 west of x 135, at -20 east of it. The way goes on east and south, down to -30 at the zone line (151, 440). The floor between is part of the map although the data calls it unreached.",
+   "applies_to": {
+    "box": [
+     130,
+     410,
+     140,
+     422
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "climbs-middle",
+   "text": "Three more cliffs of 10 yalms across tunnels, each with a climbing marker: at (249, 247) -20 west and -10 east (the ledge runs along x 247); at (270, 295) -20 west and -10 east (the ledge runs along x 263); at (273, 304) -10 north and -20 south (the ledge runs along y 304).",
+   "applies_to": {
+    "box": [
+     245,
+     235,
+     285,
+     306
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cave-under-climb",
+   "text": "The dead end west of the cliff at x 263 has its floor at -21. The data finds no path to it, but the climbing marker at (270, 295) is by its cliff and the game map draws it. Draw it as normal floor, not with the paler lines of a place nobody reaches.",
+   "applies_to": {
+    "box": [
+     245,
+     282,
+     264,
+     294
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-lines-on-ways",
+   "text": "The traced wall lines stop where the data's reached floor stops. The ways to Woh Gates (north of y 128), Dho Gates (east of x 135), Moh Gates, Sih Gates and Yorcia Weald (east of the river), the dead end at (254, 288) and the river have no lines. The picture shows their floor and edges: take the walls from there.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "river",
+   "text": "An underground river crosses the tunnel from north-west to south-east. The data has no water surface: the picture shows its bare dark bed, at about -19, between banks at -10. It goes on into the rock at both ends. The game map draws it as one shape with the tunnel. The watercraft marker lies on it and the way to Yorcia Weald goes on from its east bank at (299, 224). Draw it as water with banks on both sides; the strands over it are roots, no bridge.",
+   "applies_to": {
+    "box": [
+     287,
+     212,
+     304,
+     236
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "root-nest",
+   "text": "The dead end holds a nest of woven roots on a flat grey-green slab at -10. The slab is floor, so the other colour is no water and no gap.",
+   "applies_to": {
+    "box": [
+     161,
+     282,
+     173,
+     294
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rieve-lines",
+   "text": "The line the game map draws across the tunnel at (279, 233) is at the place of a barrier in the data (_pis, _pit), a colonization rieve by its size, and not a drop: the floor is at -10 on both sides. Leave the way open.",
+   "applies_to": {
+    "box": [
+     275,
+     229,
+     284,
+     237
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ceiling-scraps",
+   "text": "At some bends a strip of ceiling, up to 2 map units wide, still lies along the wall and shows darker. The floor runs on under it to the wall. In the ways past the exits the edge also has small notches where two cuts meet, as at (143, 96), (400, 430) and (406, 442): draw the wall straight through.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "not-on-game-map",
+   "text": "The game map leaves out whole parts that the data has as reached floor: the chamber and loop at (165 to 200, 77 to 112), the cave in the far west (72 to 102, 242 to 272), the ring of four caves in the south-east (408 to 454, 384 to 430) and the chamber and loop in the south (215 to 249, 462 to 498). They are in the trim and are floor. The game map also sits off the data by some units, not by one shift: take only shapes from it.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed",
+   "text": "The trim removes rock ceiling, hanging roots and vines only. No shape the game map draws is removed.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "7d75f5f87a2f718371cc8f27b3ec692f529442f6",
+    "frame.json": "809a226e9b8b5701e3de454f8058fb1742a31b2c",
+    "walkable.geojson": "e1c5a46b7420a4830dde81f6c34f5c769827e38b"
+   },
+   "outputs": {
+    "trim.json": "2037fd2816ea44f2209ffeba81e16c21e544389a"
+   }
+  }
+ ]
+}
