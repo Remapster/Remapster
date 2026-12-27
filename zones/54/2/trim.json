@@ -1,0 +1,58 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "reef",
+   "why": "the reef path with its loop, and the caves in the rock; nothing walkable lies over other walkable floor",
+   "target": [
+    {
+     "source": "main"
+    },
+    {
+     "source": "sub"
+    }
+   ],
+   "ops": [
+    {
+     "op": "notfloor",
+     "box": [
+      170,
+      145,
+      325,
+      385
+     ],
+     "h": [
+      18,
+      85
+     ],
+     "why": "tops of the cliffs, of the two rock arches and of the rock stacks, 18 to 76 yalms up: hilltops nobody can reach; the paths and caves end at 16"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "cave ceilings, the two rock arches over the path and the overhanging cliffs with their trees"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "pai_fi_coi2",
+      "pai_a_iwa06"
+     ],
+     "h": [
+      11.5,
+      85
+     ],
+     "why": "steps of the five cliff buttresses that close the path ends, and flanks of the two rock arches: bare rock from 12 yalms up, over a path at 3 to 9"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:3096",
+      "0:3098"
+     ],
+     "why": "two free-standing rock stacks in the sea: whole rocks, not hollow rings; no path under them"
+    }
+   ]
+  }
+ ]
+}
