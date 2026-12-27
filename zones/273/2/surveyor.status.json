@@ -65,6 +65,152 @@
     ],
     "outputs": "581985bd1c8fbb79"
    }
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (tunnels 0.991, under-bridges 0.992; all floor 0.990); marked not floor, in none of these shares: 1281.8 m.u.² of reached floor: tunnels.ops[0] 411.3 (shelves in the cave wall and roots hanging on it, 4 yalm and more over the floor: the wall under them is steep, no way leads up); tunnels.ops[1] 89.5 (shelves in the cave wall and roots hanging on it, 4 yalm and more over the floor: the wall under them is steep, no way leads up); tunnels.ops[2] 55.7 (shelves in the cave wall and roots hanging on it, 4 yalm and more over the floor: the wall under them is steep, no way leads up); tunnels.ops[3] 34.6 (shelves in the cave wall and roots hanging on it, 4 yalm and more over the floor: the wall under them is steep, no way leads up); tunnels.ops[4] 39.3 (shelves in the cave wall and roots hanging on it, 4 yalm and more over the floor: the wall under them is steep, no way leads up); tunnels.ops[5] 54.8 (shelves in the cave wall and roots hanging on it, 4 yalm and more over the floor: the wall under them is steep, no way leads up); tunnels.ops[6] 120.9 (shelves in the cave wall and roots hanging on it, 4 yalm and more over the floor: the wall under them is steep, no way leads up); tunnels.ops[7] 91.7 (shelves in the cave wall and roots hanging on it, 4 yalm and more over the floor: the wall under them is steep, no way leads up); tunnels.ops[8] 168.4 (shelves in the cave wall and roots hanging on it, 4 yalm and more over the floor: the wall under them is steep, no way leads up); tunnels.ops[9] 35.4 (shelves in the cave wall and roots hanging on it, 4 yalm and more over the floor: the wall under them is steep, no way leads up); tunnels.ops[10] 180.3 (shelves in the cave wall and roots hanging on it, 4 yalm and more over the floor: the wall under them is steep, no way leads up); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "174a08f4a743486c420bb0d43cf1d039e209285a",
+    "frame.json": "6acd2c68b6a695bee2e5777ddcd80f685066905f",
+    "walkable.geojson": "096e3d7a3fffce05546db1c3fed94b8a30ebe0ce"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "state": "pending",
+ "handoff": [
+  {
+   "id": "reach-off",
+   "text": "The floor data of this map was built with reach off (frame.json): it holds every surface one could stand on, not what people can walk to. So levels 1 and 2 are nearly all roots and shelves on the cave walls, and nothing in the data proves that a surface is reached. The floor along the walls may lie a little high up the bank for the same reason.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "only-two-bridges",
+   "text": "Of the upper-level pieces in the brief only P14 and P15 are bridges. The others are roots and shelves on the walls, or banks along the upper bends of the crossings (P226, P227, P229), also where the brief says 'crosses the floor' (P103 to P112, P596 to P604 and the like). Draw no bars and no dashed walls for those.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "notfloor",
+   "text": "Surfaces 4 yalm and more over the floor of their cave are marked notfloor: shelves in the steep wall and roots on it. That takes 1282 of 7032 square map units out of the cover count; without it the trims show about 97%. Probed round the southern warp: the ground below stays in the count, only the high surfaces leave it.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bridges",
+   "text": "A natural rock bridge crosses each of the two chambers, at -33, over a way at -41: north to south at 223,256 and west to east at 279,248. Trim tunnels shows bridge and ledges, trim under-bridges the floor that runs through below.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cut-ends",
+   "text": "In under-bridges the four upper ways stop at a straight edge, near 226,247, 220,265, 270,245 and 288,251, and the wall lines close them there. That is the cut: no wall, no end of the way. Take those spots from tunnels.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "walls-split",
+   "text": "The wall lines of the two trims complete each other: a line both have is there once only (data-also). Use both sets together.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "crossings",
+   "text": "At 254,248, 223,280 and 271,280 the game map draws an open crossing. The data has two separate bends there that touch along a diagonal, 10 yalm apart in height (-30 beside -40; -40 beside -50 at 271,280), with rock between. The edge between them is a wall in the pictures, and the preview has no full line there.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bank-notches",
+   "text": "Small bites in the edge at 243,228, 243,260, 211,267, 267,308 and 291,204, and ragged edges at the ramps 288,216, 206,281 and 304,248, come from the cuts. Run the wall line straight past them.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "warps",
+   "text": "The two round dead ends hold a warp crystal each, at 271.6,199.4 and 255.6,295.3. They have no opening in the rock: keep their walls closed.",
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-end",
+   "text": "The narrow end at 316,267 is where floor and rock end in the data. The brief lists no exit, so I cannot say if it leads on.",
+   "applies_to": {
+    "box": [
+     309,
+     259,
+     319,
+     270
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed",
+   "text": "Only rock roof, the upper parts of the walls and the roots on them are removed. No shape the game map draws is missing from tunnels; under-bridges leaves out the two bridges, which tunnels shows.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "174a08f4a743486c420bb0d43cf1d039e209285a",
+    "frame.json": "6acd2c68b6a695bee2e5777ddcd80f685066905f",
+    "walkable.geojson": "096e3d7a3fffce05546db1c3fed94b8a30ebe0ce"
+   },
+   "outputs": {
+    "trim.json": "926ebd437efc5c18c5b63870ca8755c7b0c46136"
+   }
   }
  ]
 }
