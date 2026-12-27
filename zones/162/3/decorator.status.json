@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "a2763fd8d329d843b4152fafa7c452cb6b0cd5a0",
+    "edges.geojson": "a4509ae244f058515636b4bca52bf8e1dbe6176e",
+    "features.geojson": "95a1475c355b982b4dac11c8477002564f8352af",
+    "frame.json": "51ad18f0dd43e1a7de588c6d4653441821ccab33",
+    "trim.json": "0541bad03352651ff7ec2a48ff2eb13e0ae9c2fb",
+    "walkable.geojson": "2d271df3a988eab58cf153b37e3db4f3067bae6c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-drop-arrows",
+   "text": "The four ledges round the cross are drops of about 3.5 to 4 yalms, measured on all four quarters, and by E-09 they would each get a red arrow. I left the arrows out on purpose: the stencil is 112 px long and the aisles are 24 px wide. In a preview with two of them the tails stuck out of the hall, and the heads covered the ledges and each other at the crossing. The game map has no arrow here. The ledge lines and the darker aisle floor show the drop. If arrows are wanted, a smaller stencil is needed.",
+   "applies_to": {
+    "box": [
+     918,
+     982,
+     1066,
+     1130
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints no name but the title, the map has no exit to another zone, and passages to other maps of the zone get no label (E-04).",
+   "applies_to": {
+    "box": [
+     800,
+     854,
+     1194,
+     1258
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stones-pillars-left-out",
+   "text": "The five teleporter stones, the pillars and the rock heaps are not drawn: the game map shows none, and the teleporters are markers.",
+   "applies_to": {
+    "box": [
+     854,
+     854,
+     1194,
+     1258
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-stairs-treads",
+   "text": "Three flights with a flat landing at both corners. The treads in the data are only 1 to 2 px apart, so there are fewer lines than steps. The single lines the game map draws at the ends of the flights are part of the flights here. The top flight ends at x 832, where this map's data ends.",
+   "applies_to": {
+    "box": [
+     832,
+     922,
+     894,
+     998
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "a2763fd8d329d843b4152fafa7c452cb6b0cd5a0",
+    "edges.geojson": "a4509ae244f058515636b4bca52bf8e1dbe6176e",
+    "features.geojson": "95a1475c355b982b4dac11c8477002564f8352af",
+    "frame.json": "51ad18f0dd43e1a7de588c6d4653441821ccab33",
+    "trim.json": "0541bad03352651ff7ec2a48ff2eb13e0ae9c2fb",
+    "walkable.geojson": "2d271df3a988eab58cf153b37e3db4f3067bae6c"
+   },
+   "outputs": {
+    "decor.svg": "5118525fb5a144ff22abb37b9ce09a09a4e24b52",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
