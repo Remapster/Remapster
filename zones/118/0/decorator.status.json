@@ -25,30 +25,47 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "14b412c060c3e84b496ab1a64645cda613e34ddc",
+    "drawing.svg": "0a05971b5e57ca37c2efecd808648c2eba97787f",
+    "edges.geojson": "d2e967542d9885ed0c15b295eb0ed60ac2f43843",
+    "features.geojson": "f90456a6cf2a3981d2671f6fcedc23529b261f63",
+    "frame.json": "228e526fe32aace3078ef32f6d6ecab0fd54ec5a",
+    "trim.json": "febe111728c6d9b8240fda02ad5169e18a81d423",
+    "walkable.geojson": "53797b351ffecfb4eee645950f4b81c45e0279ee"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "exit-labels-by-leader",
-   "text": "Bibiki Bay and Labyrinth of Onzozo have a leader with a dot in their covered way instead of an exit arrow. For Bibiki Bay the leader comes from the sea into the beach mouth and crosses only the shore, no cliff (F007). The name stands on the sea because no land beside the way is wide enough for the exit type; the game map prints it at (440, 1243), where nothing leads to the way.",
    "applies_to": {
     "box": [
-     660,
+     410,
      1210,
-     860,
-     1340
+     830,
+     1430
     ]
    },
+   "id": "exit-labels-by-leader",
+   "text": "Bibiki Bay and Labyrinth of Onzozo stand at the places the editors gave in labels-bibiki-onzozo. Meant: the arrowhead of Bibiki Bay lies on the shore line at the mouth of the way (F007) and on its lower dashed side, its leader runs over the water, and the end of its name may lie on it. The dot of Labyrinth of Onzozo stands on the land in front of the way, not in it.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
   },
   {
-   "id": "names-on-the-sea",
-   "text": "Mighoya Dunes, Khoonta Dunes and Kibubu Lighthouse stand on the sea because the game map prints them there; the beaches are too small for them.",
    "applies_to": {
     "box": [
      870,
@@ -57,6 +74,8 @@
      1330
     ]
    },
+   "id": "names-on-the-sea",
+   "text": "Mighoya Dunes, Khoonta Dunes and Kibubu Lighthouse stand on the sea because the game map prints them there; the beaches are too small for them.",
    "for": [
     "reviewer"
    ],
@@ -65,26 +84,24 @@
    "at": "2026-12-23"
   },
   {
-   "id": "sea-west-and-north-end",
-   "text": "The sea ends without a line west of x 570 below y 1420 and at x 1314 above y 523: the game map fades it out there, and the data has no coast.",
    "applies_to": {
     "box": [
-     560,
+     0,
      1356,
      700,
      2048
     ]
    },
+   "id": "sea-west-and-north-end",
+   "text": "The sea has no coast in the data southwest of (632, 1360) and north of (1314, 523), so no line stands there. In the southwest it now goes on to the west edge of the map below a slanted end, instead of a straight upright one at x 570; compose fades it. In the north it goes up to the edge at x 1314, where the game map ends it.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
   },
   {
-   "id": "no-trees",
-   "text": "The game map draws no trees, so none are drawn (L-07), though the texture and the logging points show that there are some.",
    "applies_to": {
     "box": [
      600,
@@ -93,6 +110,8 @@
      1230
     ]
    },
+   "id": "no-trees",
+   "text": "The game map draws no trees, so none are drawn (L-07), though the texture and the logging points show that there are some.",
    "for": [
     "reviewer"
    ],
@@ -135,6 +154,24 @@
    "outputs": {
     "decor.svg": "47f3fe2228dd38517d9ab5a946fea3f07c9481be",
     "labels.json": "768e5262272211e38512228eb5fe4cc5de7b3733"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "14b412c060c3e84b496ab1a64645cda613e34ddc",
+    "drawing.svg": "0a05971b5e57ca37c2efecd808648c2eba97787f",
+    "edges.geojson": "d2e967542d9885ed0c15b295eb0ed60ac2f43843",
+    "features.geojson": "f90456a6cf2a3981d2671f6fcedc23529b261f63",
+    "frame.json": "228e526fe32aace3078ef32f6d6ecab0fd54ec5a",
+    "trim.json": "febe111728c6d9b8240fda02ad5169e18a81d423",
+    "walkable.geojson": "53797b351ffecfb4eee645950f4b81c45e0279ee"
+   },
+   "outputs": {
+    "decor.svg": "50b4b7f0b0de82815f0a9d4c18ad96acc340e86a",
+    "labels.json": "83f034b0aaae62a1c584eaa41a24087f26b87d46"
    }
   }
  ]

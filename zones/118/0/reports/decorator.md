@@ -1,18 +1,19 @@
 # Buburimu Peninsula, map 118/0, r0
 
-No feedback and no open findings for this round.
+Feedback:
+- labels-bibiki-onzozo: done, with the numbers as given. Bibiki Bay stands west of the bay with its long leader and an arrowhead at the mouth of the way. Labyrinth of Onzozo stands about 45 px further left, its dot on the land in front of the way.
 
-Drawn: the sea out to the edge of the map; the three roads of the game map, on the course the texture shows; the peaks in the mountain outlines and the one west of the hollow; the small rocks; Kibubu Lighthouse.
-Named: the five exits, Outpost, Mighoya Dunes, Khoonta Dunes, Kibubu Lighthouse, Gugru Blue.
+Findings:
+- F011: fixed by the move of Bibiki Bay. Khoonta Dunes stays where it was, as the remark asks.
 
-Kept from earlier runs:
-- F001: every peak stands clear of its neighbours and of the cliff lines.
-- F006: the lighthouse is a slim pointed rock in outline, no tower and no gold.
-- F007: the leader of Bibiki Bay ends in the mouth of the covered way.
+Ticket:
+- Gugru Blue stands at the place of water-names.json, on one line. It keeps its id gugru-blue.
+- The sea already went on under it to the south and east edges. In the southwest it ended in a straight upright side at x 570; it now goes on to the west edge too.
+
+Kept: F001, F006 and F007. Peaks, rocks, roads, lighthouse and all other labels are unchanged.
 
 Unsure:
-- Bibiki Bay stands on the sea, since no land beside its way is wide enough.
-- Labyrinth of Onzozo stands some 150 px from its way, with a leader across the headland.
-- The peaks are fewer than on the game map: more would touch each other or the cliff lines.
-- Trees are left out, as the game map has none. The texture and the logging points show some.
-- The west and north ends of the sea have no coast in the data and simply fade.
+- With the new end of the sea in the southwest, the name Bibiki Bay lies almost wholly on paper; the remark allows its end on the water.
+- The arrowhead of Bibiki Bay covers a little of the shore line and of the lower dashed side of the way. The remark wants it there.
+- The leader of Outpost crosses two cliff lines, one more than N-11 allows. It is as on the game map, and the remark leaves that label where it is.
+- North of (1314, 523) the sea still ends in a soft upright side, as on the game map.
