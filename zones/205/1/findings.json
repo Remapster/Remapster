@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "205/1",
- "next_id": 2,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -73,6 +73,91 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "I-8",
+   "box": [
+    860,
+    735,
+    1440,
+    1320
+   ],
+   "ids": [
+    "ledge-tecff4",
+    "ledge-t957ca",
+    "ledge-1",
+    "ledge-2",
+    "ledge-3",
+    "ledge-4",
+    "ledge-5",
+    "ledge-6"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "The nine sunken pits are not drawn as pits, as on maps 3, 5 and 17",
+   "text": "The nine hollows of the game map are steep-sided pits, about 3 to 4 yalms deep, with no way on at the bottom (height map: floor -0.1, bottom -3.7 at (1018,910); mg view shows the same pit as on maps 3 and 5). Maps 3, 5 and 17 draw them as pits (W-12), closed and brown. Here they have a ledge on part of the edge only, or none at (903,755), and the floor runs on under a tan patch. Right: one closed wall line with data-pit=\"1\" round each, where the ground drops, and its floor taken out. Keep the way past each one open. At: (903,755), (1175,763), (893,908), (1019,910), (1022,1293), (1265,1013), (1137,1143), (1295,1158), (1412,1010). Also in: G-6, I-6, G-7, H-7, H-10, J-8, I-9, J-9, K-8.",
+   "status": "open"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "I-8",
+   "box": [
+    860,
+    735,
+    1440,
+    1320
+   ],
+   "ids": [
+    "lava-g6",
+    "lava-i6",
+    "lava-g7",
+    "lava-h7",
+    "lava-h10",
+    "lava-j8",
+    "lava-i9",
+    "lava-j9",
+    "lava-k8"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "Tan patches stand in for the pits",
+   "text": "These nine patches are the decorator's fill for pits that maps 3, 5 and 17 show in the brown of a pit, and map 4 in gold: one kind of thing in three styles (Z-01). compose fills a pit by itself (W-12). Right: take these nine patches out once the cartographer has marked the pits, so that only the pit fill shows. Also in: G-6, I-6, G-7, H-7, H-10, J-8, I-9, J-9, K-8.",
+   "status": "open"
   }
  ]
 }
