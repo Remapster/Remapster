@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -38,6 +38,19 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "df093281c569c9a1248d789fe88c6242ee3a90fd",
+    "edges.geojson": "663beb0efab874a1ab262ac5be6693af78588879",
+    "features.geojson": "6790f2efa865d7505d6750b1413a74c22fa14136",
+    "frame.json": "3324657f91a1c418d061a1720f291fec2ee3516e",
+    "trim.json": "4d768e4589c051330e7e6dad1a9ce5e253a43f6a",
+    "walkable.geojson": "c05543e2f09e782d3e0c1b919a99e456c8a925e2"
+   }
   }
  ],
  "handoff": [

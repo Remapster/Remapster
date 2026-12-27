@@ -1,10 +1,6 @@
-# Mamook, map 65/2, round r1
+# Mamook, map 65/2, round r2
 
-No remarks. One finding:
-
-- F002, fixed: both one-way arrows moved a few px east along their ledges. Their tails now start on the upper floor.
-
-The new floorplan (door jambs, the short piece past the open tunnel) touches nothing of mine.
+No remarks and no open findings. In the new floorplan only the short piece west of (1152, 736) changed: its sides are now dashed. It touches nothing of mine, so the decor and the labels are as in r1.
 
 ## Drawn
 - Two red one-way arrows (E-09), at the ledge in the west (997, 922) and the one in the east (1124, 929). Both point south, from the upper to the lower floor.
