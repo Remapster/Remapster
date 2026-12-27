@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -68,7 +68,30 @@
    "at": "2026-12-27",
    "why": "regeneration ticket #418",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "50138e0f4131933851c9d3d032c088abdbe6cd91",
+      "drawing.svg": "c093e3cde26548f9b02fcd89e6a033df325c711c",
+      "labels.json": "a565476e284924027de3300cd481fcfacda1a03e",
+      "map.svg": "834a17cf94c6cb9e0869603394a43f49c5f15d5e"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "H-6/c2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The fill of the low rocks stops short of their outline on one side"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "ticket": true,
    "redo": [
     "surveyor",
@@ -81,7 +104,35 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "43df9ac40f8e59f8329f1c137f843a0cdda417ca",
+      "frame.json": "94ae0ee32401aa6a9d2a11a033f3345a5b316dd8",
+      "walkable.geojson": "9401a32d5adcb832470dcfc3298fa2f6b937ea57"
+     },
+     "cartographer": {
+      "edges.geojson": "4854172b790bf5405b2ac26114b67c2c02284df0",
+      "features.geojson": "43df9ac40f8e59f8329f1c137f843a0cdda417ca",
+      "frame.json": "94ae0ee32401aa6a9d2a11a033f3345a5b316dd8",
+      "trim.json": "09afcd0784b0015639e17111ce3ea3775d4925e1",
+      "walkable.geojson": "9401a32d5adcb832470dcfc3298fa2f6b937ea57"
+     },
+     "decorator": {
+      "drawing.svg": "c093e3cde26548f9b02fcd89e6a033df325c711c",
+      "edges.geojson": "4854172b790bf5405b2ac26114b67c2c02284df0",
+      "features.geojson": "43df9ac40f8e59f8329f1c137f843a0cdda417ca",
+      "frame.json": "94ae0ee32401aa6a9d2a11a033f3345a5b316dd8",
+      "trim.json": "09afcd0784b0015639e17111ce3ea3775d4925e1",
+      "walkable.geojson": "9401a32d5adcb832470dcfc3298fa2f6b937ea57"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -104,6 +155,16 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "loop 2 started: regeneration ticket #418; first the surveyor"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
