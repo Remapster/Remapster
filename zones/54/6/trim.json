@@ -1,0 +1,46 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "caves",
+   "why": "the whole map: one level of caves and tunnels, no floor over other floor",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:1040",
+      "0:5479",
+      "0:5480",
+      "0:5483"
+     ],
+     "h": [
+      21.5,
+      24.6
+     ],
+     "why": "tops of four boulders about 5 yalms high in the middle cave; nobody gets up there"
+    },
+    {
+     "op": "cut",
+     "above": 2.5,
+     "why": "cave roofs: about 3.7 yalms over the floor in the tunnels, 8 to 12 in the caves"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:1040",
+      "0:5479",
+      "0:5480",
+      "0:5483"
+     ],
+     "why": "the four boulders stand on the cave floor and people walk round them; cut open they would show as hollow rings"
+    }
+   ]
+  }
+ ]
+}
