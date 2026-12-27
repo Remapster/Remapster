@@ -30,6 +30,29 @@
     "J-8": "side pocket, crossing and east chamber follow the texture and the game map, no gaps"
    },
    "summary": "The map is clear and close to the game map: tunnels, hall, ring, mill and water are all there and at their true places. One tunnel in J-6 is drawn open where a heap of boulders closes it, in the data and on the game map. Besides that there are only two small seams in the floor's tone."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T08:02Z",
+   "reviewed": {
+    "decor.svg": "c8c1eef65674c67a9f4f317425bf4386d485a7f3",
+    "drawing.svg": "25da49ebd463e73ade746ef9613538c915391da6",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "790b073c4ad521af599aeaddec17837d9918e732"
+   },
+   "coverage": {
+    "I-6": "unchanged and clean; the tone patch of F003 only touches its south edge",
+    "J-6": "both arms close with a rounded end on the old walls, no gap and no floor between; the rest of the loop is unchanged",
+    "I-7": "unchanged; the two seams of F002 and F003 still show",
+    "J-7": "wall-26 runs exactly as wall-5 did; the narrow spot at d1 stays open, and the handoff's steps of about 1 yalm fit what I measured",
+    "H-6": "unchanged: hall, heap and both alcove ledges as before",
+    "H-7": "unchanged and clean, all ways open",
+    "H-8": "unchanged and clean",
+    "I-8": "unchanged: west chamber clean, the channel's two sides taper at y 970",
+    "J-8": "unchanged and clean"
+   },
+   "summary": "The tunnel in J-6 now ends on both sides of the heap of boulders, as on the game map, and nothing else on the map moved. What is left are two low seams in the floor's tone, both for compose. The map is ready from the roles' side."
   }
  ],
  "findings": [
@@ -50,7 +73,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The tunnel is open where a heap of boulders closes it",
@@ -77,6 +100,13 @@
       "wall-28",
       "floor-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-27 closes the north arm and wall-28 the south arm; both meet the side walls, and floor-1 has no floor between them"
     }
    ]
   },
@@ -108,6 +138,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "the tone still stops in a straight line at y 896, where the strip begins"
     }
    ]
   },
@@ -138,6 +175,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "the upright edge at x 1101 with its cut corner is still there, and so is the small corner on the east side"
     }
    ]
   }
