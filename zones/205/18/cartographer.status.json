@@ -19,15 +19,32 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "641a2c03b4bfbbdcc5b46731423f49f8afdcc0da",
+    "features.geojson": "d807ef9507e882de0427b5b03eb294f8a1850b32",
+    "frame.json": "bb40cc0b3ad1713fc7844ed8c031e5a62eb9120c",
+    "trim.json": "3bc9b54f0b5b46e0d05bac6ddf0d046ac40b70e0",
+    "walkable.geojson": "dc0a08f9bd32e90e873020285cd77c5f488b370c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "west-end-fades",
-   "text": "The west branch is drawn open to the data's end at x 704, further than the game map, which fades it out at about x 832. A short piece past x 704 is on context so that it fades. The brief lists no passage there. The exit to the Cloister of Flames is measured at (900, 735), inside the south-going tunnel; its default arrow points north through the wall. It probably reads better beside the open west end: please check.",
+   "id": "west-way-fades",
+   "text": "The way past the exit to the Cloister of Flames goes round the bend and fades out at about x 830 to 850, y 640, as on the game map (F001). The exit's line lies across the tunnel at (900, 735). The data's floor runs on west to x 704 and is left out on purpose, with its traced lines wall-t581f3 and wall-tf1fc1. The bend is ordinary floor, so that the home point at (887, 702) stands on full floor; only the last piece is context.",
    "applies_to": {
     "box": [
-     660,
+     700,
      600,
      940,
      760
@@ -35,7 +52,8 @@
    },
    "for": [
     "decorator",
-    "reviewer"
+    "reviewer",
+    "surveyor"
    ],
    "units": "px",
    "by": "cartographer",
@@ -102,7 +120,7 @@
    "text": "The rock lumps at the foot of the walls and the small dips in the floor have no line of their own: small bumps are left out (W-07) and the wall bends in a little at the larger ones. The notch at (886, 690) is a gap in the trim, not a hole.",
    "applies_to": {
     "box": [
-     704,
+     830,
      600,
      1088,
      960
@@ -130,6 +148,21 @@
    },
    "outputs": {
     "drawing.svg": "b0ec14e6c8c022f00245a81f26730f1ef430d446"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "641a2c03b4bfbbdcc5b46731423f49f8afdcc0da",
+    "features.geojson": "d807ef9507e882de0427b5b03eb294f8a1850b32",
+    "frame.json": "bb40cc0b3ad1713fc7844ed8c031e5a62eb9120c",
+    "trim.json": "3bc9b54f0b5b46e0d05bac6ddf0d046ac40b70e0",
+    "walkable.geojson": "dc0a08f9bd32e90e873020285cd77c5f488b370c"
+   },
+   "outputs": {
+    "drawing.svg": "c6f60d92d3adaf4852dc5a3b57ce7283ad7993d2"
    }
   }
  ]

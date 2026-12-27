@@ -67,6 +67,21 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "You are right: the exit's line spans the tunnel at (900, 735), so the west branch is the way past it. It now goes round the bend and fades out at x 830 to 850, and nothing is drawn west of that. floor-1 keeps the bend and the home point; only the last piece, floor-2, is context, so that the bend does not fade. It has data-covered=\"no\", as compose dashed its sides. wall-t581f3 and wall-tf1fc1 are gone, and wall-t85620 and wall-t16940 start at the bend.",
+     "changed": [
+      "floor-1",
+      "floor-2",
+      "wall-t581f3",
+      "wall-tf1fc1",
+      "wall-t85620",
+      "wall-t16940"
+     ]
     }
    ]
   },
