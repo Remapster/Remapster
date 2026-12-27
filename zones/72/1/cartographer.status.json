@@ -1,0 +1,175 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "27f1b212bed441a807553d7c2a79be80ed54ef79",
+    "features.geojson": "9685c54e2ef4424438b539f742e53cd676f25cc0",
+    "frame.json": "1045255278d2fb8ca684ab1e7ca97dd6d3a37d54",
+    "trim.json": "d03c8a8cb309efdb2d9d87ac7d7f6734075a7cbc",
+    "walkable.geojson": "e5300eb289fbd988fddf91955c85805a1b627eb3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "south-ledge",
+   "meant": true,
+   "text": "The line along y 1116 and round the bay is a real drop of 4.5 yalms from the main hall to the south terrace. The game map does not draw it. No stairs down were found, so the terrace is an island in the drawing; the data counts it as reached. A one-way arrow (E-09) may fit here if people drop down.",
+   "applies_to": {
+    "box": [
+     960,
+     1112,
+     1088,
+     1180
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "terrace-arcade",
+   "text": "The terrace ends in the arc of the arcade, as on the game map and where the walkable floor ends. The balcony outside it has no walkable floor and is left out; the piers and the free pillars on the terrace have no lines, being small.",
+   "applies_to": {
+    "box": [
+     932,
+     1116,
+     1120,
+     1204
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-stair-hall",
+   "text": "Behind the door at (1024,960) the drawing shows a stair hall the game map leaves out; the game map closes the way with a round end there. People can walk it. Stairs climb north from y 940 to y 916, 0 to 4 yalms, about x 1017 to 1031: please draw them. The north end is shut by a closed door, and no exit is listed.",
+   "applies_to": {
+    "box": [
+     1008,
+     892,
+     1040,
+     964
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "narrow-doorways",
+   "text": "The doorways have their true width, about 4 yalms, where the game map draws them as wide as the corridors (R-06). Only (928,1056) and (1024,960) have a door in the data; the openings at (832,957), (867,992), (896,1021), (1120,1056) and (1152,1021) are the same narrow frames without one. Corridors are drawn right up to the chamber walls, up to 5 px further than their floor, so that each doorway is one line and not two.",
+   "applies_to": {
+    "box": [
+     800,
+     895,
+     1185,
+     1070
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "closed-frames",
+   "text": "The small stubs of floor in the outer walls of the chambers are closed door frames or half pillars with no floor behind; the walls run straight across them.",
+   "applies_to": {
+    "box": [
+     800,
+     892,
+     1186,
+     1024
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-features",
+   "text": "No lines for the three round basins at (982,1098), (1066,1098) and (1024,1124), nor for the four round pillar bases at (1005,1037), (1042,1037), (1005,1074) and (1042,1074): floor runs on under them. The game map draws none; they are yours if they help.",
+   "applies_to": {
+    "box": [
+     963,
+     995,
+     1085,
+     1146
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-exits",
+   "meant": true,
+   "text": "The map has no exit in the data, so svgq reach calls the whole hall with its chambers an island. People arrive by teleporter.",
+   "applies_to": {
+    "box": [
+     800,
+     895,
+     1185,
+     1146
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "27f1b212bed441a807553d7c2a79be80ed54ef79",
+    "features.geojson": "9685c54e2ef4424438b539f742e53cd676f25cc0",
+    "frame.json": "1045255278d2fb8ca684ab1e7ca97dd6d3a37d54",
+    "trim.json": "d03c8a8cb309efdb2d9d87ac7d7f6734075a7cbc",
+    "walkable.geojson": "e5300eb289fbd988fddf91955c85805a1b627eb3"
+   },
+   "outputs": {
+    "drawing.svg": "7457dd7865b427a033026cdd311274ec02d291ac"
+   }
+  }
+ ]
+}
