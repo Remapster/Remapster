@@ -1,24 +1,19 @@
-# Decorator report, 257/0, r1
+# Decorator report, 257/0, r0
 
 This round:
-- F013: the lawns and the octagon garden are outlines without a fill; only the fountain's planter and the octagon's middle keep the paper colour.
-- F016: the library's and the auction house's names have leaders that end on their buildings. The library's house line is left out.
-- F015: the house line ends on the pavilion's wall.
-- The new castle gate shortens the esplanade, so Coronal Esplanade is moved west of it, in the door type.
+- labels-as-before: every label and leader stands at the position the remark gives. As it asks, Celennia Memorial Library is in two lines, Coronal Esplanade has the door type, and the residential arrow starts south of the gold building (gap 68, length 64).
+- F017: the fountain planter's east side lies on the lawn's line at x 978.
+- The house lines south of the library and beside the Mog House building are back. They had been left out only because two names stood there.
 
-No remarks. Two earlier findings are kept:
-- F001: the arrow to Rala Waterways starts on the quay and ends inside the covered way, clear of the street past it. The label has no leader.
-- F002: the square tower leaves the ramp's round bay open; its side is dashed over the mouth.
-
-Drawn: the sea with the coast carried on north and south, 14 basins and the pool by the square tower; in gold the two coalition halls, library, auction house, Mog House, item shop and ferry building; the aqueducts' towers and domes, the bridge's two small towers, the fountain, lawns and gardens, three flights of stairs, and the house lines of the game map.
-
-Names: all eight place and building names of the game map, and the three exits.
+Kept:
+- F001: the arrow to Rala Waterways lies in the covered way, x 712 to 736, and the leader's dot on the quay before it.
+- F002: the square tower leaves the ramp's round bay open.
 
 Unsure of:
-- Four labels lie on the sea; there is no land west of the town.
+- The leader of the Peacekeepers' Coalition passes over the corner of the block at (749,886), and that of the Café des Larmes crosses several house and street lines. Both have the course the remark gives.
+- The dot of the Eastern Auction House is 9 px from the building's east side, as the remark gives it.
 - The ferry building's gold shape: the game map's icon hides most of it.
 - The pool by the square tower: only the game map shows water there.
 - The basins have the pond colour; on the game map they look like the sea.
 - The sea's edge north of (1250,237) and south of (1150,1972): the models end there.
-- Residential Area is 91 px from its arrow, a little over the 80 of the style guide: the coast and the southern aqueduct leave no room nearer.
-- Left out: the house lines under the library's and the auction house's names, and the palms on the lawns, which are too small for the stencil.
+- The palms on the lawns are left out, as they are too small for the stencil.
