@@ -4,14 +4,14 @@ d=re.search(r'id="floor-1"[^>]* d="([^"]+)"',open('drawing.svg').read()).group(1
 P=Polygon([tuple(map(float,p.split(','))) for p in re.findall(r'[\d.]+,[\d.]+',d)])
 rays=[]
 # west leg up to y 800, bend round (932,800), middle, bend round (988,800), east leg
-for y in (828,822,816,810,804): rays.append(((932,y),(860,y)))
+for y in (828,822,817,811,806): rays.append(((932,y),(860,y)))
 def fan(cx,a0,a1,n):
     for i in range(n+1):
         a=math.radians(a0+(a1-a0)*i/n); rays.append(((cx,800),(cx+90*math.cos(a),800-90*math.sin(a))))
 fan(932,180,90,10)
 for x in (938,944,949,955,960,965,971,976,982): rays.append(((x,800),(x,730)))
 fan(988,90,0,10)
-for y in (804,810,816,822,828): rays.append(((988,y),(1060,y)))
+for y in (806,811,817,822,828): rays.append(((988,y),(1060,y)))
 out=[]
 for i,(a,b) in enumerate(rays,1):
     g=LineString([a,b]).intersection(P)

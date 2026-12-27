@@ -1,0 +1,5 @@
+import json
+json.dump([
+{"id":"shared-exit-names","for":["reviewer"],"text":"The game map prints one name, with two arrows, for the southwest exit z4xi and the south exit z4x0, and one for the southeast exit z4x4 and the south exit z4x2. Followed here: z4x0 and z4x2 keep their id, link and arrow, and their text is empty on purpose. The exits are over 160 px apart, so E-05 does not ask for sharing. If each exit must have its own name, it is a choice for the reviewer.","applies_to":{"box":[490,1460,1558,1660]}},
+{"id":"exit-arrows-past-halls","for":["reviewer"],"text":"Eight exits are doors over a hall or corridor (the exit-stairs-end entries). For z4x0, z4x2, z4xg and z4x6 the arrow starts past the hall below, on the exit's own axis. For z4xi and z4x4 it is raised 28 px, as the game map draws it, so that it does not run over the hall. For z4xe and z4x8 it starts 38 px past the end of the stairs, beyond the passage to the next map that now runs up beside them.","applies_to":{"box":[330,400,1718,1700]}}
+],open('out/handoff.json','w'),indent=1)

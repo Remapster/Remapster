@@ -1,33 +1,47 @@
-import math,json,re
-def arc(cx,cy,r,a,b,st=15):
-    n=max(1,round(abs(b-a)/st)); return [(round(cx+r*math.cos(math.radians(a+(b-a)*i/n))),round(cy+r*math.sin(math.radians(a+(b-a)*i/n)))) for i in range(n+1)]
-# a cell, its way in from the west: from the upper side of the door round to the lower
-C=[(-28,-6),(-18,-6),(-16,-9),(-10,-10),(-9,-17),(0,-19),(9,-17),(9,-10),(16,-9),(19,0),(16,9),(9,10),(9,17),(0,19),(-9,17),(-10,10),(-16,9),(-18,6),(-28,6)]
+import re
+# A: the round of a hall, radius 55 px, from the point before on to (x,y); clockwise on the map
+def d(p):
+    s='M%d,%d'%p[0]
+    for q in p[1:]: s+=(' L%d,%d'%q) if len(q)==2 else ' A55,55 0 0 %d %d,%d'%(q[2],q[0],q[1])
+    return s
+A=lambda x,y:(x,y,1)
+# a cell, in from the west: straight cross, the way in 12 px wide
+C=[(-24,-6),(-17,-6),(-17,-9),(-9,-9),(-9,-18),(9,-18),(9,-9),(18,-9)]
+C=C+[(x,-y) for x,y in C[::-1]]
 east=lambda cx,cy:[(cx+x,cy+y) for x,y in C]
 south=lambda cx,cy:[(cx-y,cy+x) for x,y in C]
-stair_out=[(883,832),(880,812),(877,792),(881,775),(893,762),(908,751),(925,749),(942,752),(960,755),(978,752),(1000,749),(1018,754),(1031,765),(1040,779),(1043,793),(1040,812),(1038,832)]
-stair_in=[(1010,832),(1009,812),(1006,797),(1001,787),(980,784),(960,781),(940,784),(919,786),(915,797),(911,812),(909,832)]
-main=[(1038,832),(1038,911),(1032,929),(1012,939),(1009,945),(1014,954)]+arc(960,960,55,0,27)+[(1001,987),(997,997),(1006,1009),(1024,1010),(1123,1010),(1133,1005),(1138,995),(1138,956),(1141,949),(1138,944)]
-main+=arc(1152,896,55,118,422)+[(1166,944),(1163,949),(1166,956),(1166,976),(1162,983)]+east(1190,992)+[(1162,1001),(1167,1010),(1167,1038),(1162,1047)]+east(1190,1056)
-main+=[(1162,1065),(1167,1074),(1167,1124),(1171,1133),(1181,1138),(1224,1138),(1229,1142),(1234,1138)]+arc(1280,1152,55,208,512)+[(1234,1166),(1229,1162),(1224,1166),(1076,1166),(1067,1161)]
-main+=south(1056,1190)+[(1045,1161),(1036,1167),(1012,1167),(1003,1161)]+south(992,1190)+[(981,1161),(972,1167),(926,1167),(905,1157),(889,1140),(881,1122),(881,1010),(887,993),(908,982),(912,976),(906,967)]
-main+=arc(960,960,55,180,299)+[(995,921),(1003,917),(1010,909),(1010,832)]
-isl=[(910,1008),(917,1003),(919,998),(924,997),(930,1000)]+arc(960,960,55,118,79)+[(977,1008),(982,1012),(990,1032),(998,1032),(1008,1038),(1123,1038),(1133,1043),(1138,1051),(1138,1122),(1133,1133),(1123,1138),(926,1138),(915,1133),(910,1123)]
-def ded(p):
-    o=[]
-    for q in p:
-        if not o or o[-1]!=q:o.append(q)
+so=[(882,832),(882,774),(904,752),(1016,752),(1038,774),(1038,832)]
+si=[(1010,832),(1010,798),(999,783),(921,783),(910,798),(910,832)]
+main=[(1038,832),(1038,920),(1012,941),A(1015,960),A(1000,998),(1012,1010),(1124,1010),(1138,996),(1138,949),
+ A(1097,896),A(1152,841),A(1207,896),A(1166,949)]+east(1190,992)+east(1190,1056)+[(1166,1124),(1180,1138),(1227,1138),
+ A(1280,1097),A(1335,1152),A(1280,1207),A(1227,1166)]+south(1056,1190)+south(992,1190)+[(918,1166),(882,1130),(882,1000),(908,979),
+ A(905,960),A(960,905),A(997,919),(1010,908),(1010,832)]
+isl=[(910,1012),(923,1001),(960,1015,0),(980,1011,0),(999,1038),(1124,1038),(1138,1052),(1138,1124),(1124,1138),(924,1138),(910,1124)]
+# compose makes eight straight pieces of each arc: arcs of 45 degrees at most stay round
+import math
+def fine(p):
+    o=[p[0]]
+    for q in p[1:]:
+        if len(q)==3:
+            cx,cy=min([(960,960),(1152,896),(1280,1152)],key=lambda c:abs(math.dist(c,q[:2])-55))
+            t0,t1=[math.degrees(math.atan2(y-cy,x-cx)) for x,y in (o[-1][:2],q[:2])]
+            t=(t1-t0)%360 if q[2] else -((t0-t1)%360)
+            n=math.ceil(abs(t)/46)
+            for k in range(1,n):
+                w=math.radians(t0+t*k/n);o.append((round(cx+55*math.cos(w)),round(cy+55*math.sin(w)),q[2]))
+        o.append(q)
     return o
-d=lambda p:'M'+' L'.join('%d,%d'%q for q in ded(p))
+main=fine(main);isl=fine(isl)
+W='rm-s-wall_built';F='rm-f-floor_built'
 P=lambda i,c,l,dd,x='':f'<path id="{i}" class="{c}" data-layer="{l}" {x}d="{dd}"/>\n'
-T=[(1152,896),(1280,1152)]
-W='rm-s-wall';F='rm-f-floor_field'
 g='<g id="stairway" data-name="Stairway">\n'
-g+=P('floor-1',F,'floor-L0',d(stair_out+stair_in)+' Z')
-g+=P('floor-2',F,'context','M883,832 L909,832 L909,868 L883,868 Z')
-g+=P('wall-t80a06',W,'walls',d(stair_out))+P('wall-tb6e3f',W,'walls',d(stair_in))+'</g>\n'
-g+='<g id="halls" data-name="Halls and cells">\n'
-g+=P('floor-3',F,'floor-L0',d(main)+' Z '+d(isl[::-1])+' Z '+' '.join(d(arc(x,y,35,360,0))+' Z' for x,y in T),'fill-rule="evenodd" ')
-for i,(x,y) in enumerate(T): g+=P('floor-%d'%(4+i),'rm-f-floor_built','floor-L0',d(arc(x,y,35,0,360))+' Z')
-g+=P('wall-t9dba5',W,'walls',d(main))+P('wall-tc102a',W,'walls',d(isl)+' Z')+'</g>\n'
-s=re.sub(r'<g id=.*</g>\n','',open('drawing.svg').read(),flags=re.S); open('out/drawing.svg','w').write(s.replace('</svg>',g+'</svg>'))
+g+=P('floor-1',F,'floor-L0',d(so+si)+' Z')+P('floor-2',F,'context','M882,832 L910,832 L910,868 L882,868 Z')
+g+=P('wall-t80a06',W,'walls',d(so))+P('wall-tb6e3f',W,'walls',d(si))+'</g>\n<g id="halls" data-name="Halls and cells">\n'
+g+=P('floor-3',F,'floor-L0',d(main)+' Z '+d(isl)+' Z','fill-rule="evenodd" ')
+g+=P('wall-t9dba5',W,'walls',d(main))
+g+=P('wall-tc102a',W,'walls',d(isl)+' Z')
+# the short walls beside the two hall gates, 18 px open
+for i,l in enumerate(['M1138,960 L1143,960','M1161,960 L1166,960','M1216,1138 L1216,1143','M1216,1161 L1216,1166']): g+=P('wall-%d'%(1+i),W,'walls',l)
+g+='</g>\n'
+s=re.sub(r'<g id=.*</g>\n','',open('drawing.svg').read(),flags=re.S)
+open('out/drawing.svg','w').write(s.replace('</svg>',g+'</svg>'))
