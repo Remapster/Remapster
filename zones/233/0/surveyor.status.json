@@ -1,0 +1,149 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (chateau 0.995, cellar 0.994; all floor 0.995); marked not floor, in none of these shares: 21.1 m.u.² of reached floor: chateau.ops[2] 21.1 (tops of the roof beams over the lane to the garden, 8 yalms up, nobody gets there); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "c2edff6b5a75f2a45c3e6474a810292683112244",
+    "frame.json": "674f22a63b74d139a97da8421c5c5896a689c267",
+    "walkable.geojson": "6b3d6b083658e7000b5b5ab59bae3ec1c0677742"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "cellar-under-audience",
+   "text": "The cellar (room 376, floor at -10.5) lies under the Audience Chamber (floor at 1.5) and the corridor west of it. Only the cellar trim shows it. The way down is the corridor from beside the Temple Knights' Quarters, round the bend and west, to a barred gate at about (278, 269). The chateau trim shows that corridor whole; the cellar trim repeats its last part so that both join. The double door at the cellar's west end is painted on the wall in the 3D view; the data has no floor behind it. The game map does not draw the cellar. In the chateau trim the wall lines of the corridor run on under the chamber's east wall as far as about x 278: the chamber's own wall there is at about x 280.",
+   "applies_to": {
+    "box": [
+     257,
+     265,
+     292,
+     273
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "northeast-room",
+   "text": "The game map draws a pale, square room here with a short way south to the corridor. The data has no floor and no objects there, so no trim can show it. In the 3D view the corridor ends at a closed double door at about (277, 233).",
+   "applies_to": {
+    "box": [
+     264,
+     213,
+     281,
+     233
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lane-beams",
+   "text": "Pieces P6 and P7 of the brief are the tops of roof beams 8 yalms over the lane to the garden, not walkways. They are marked as not floor and removed: draw no bars on floor-L1. The game map draws none.",
+   "applies_to": {
+    "box": [
+     199,
+     236,
+     212,
+     244
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-exit",
+   "text": "The game map shows the way to Northern San d'Oria leaving the Great Hall to the south, at about (272, 301). The brief's list of exits lacks it; it has only a zone marker, at about (273, 307). Leave the wall open there.",
+   "applies_to": {
+    "box": [
+     268,
+     298,
+     277,
+     309
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "room-shares",
+   "text": "Two rooms show a little under 95%. Room 372 (94.0%, Royal Knights' Quarters): a strip at the north wall under the ceiling's edge and the fireplace. Room 374 (94.6%, Prince Royal Trion's room): mostly the bed. The floor goes on under the furniture. Rooms 371, 372, 374 and 375 cover only parts of their halls in the data; the rest of each hall is main floor in the same trim, so take a hall's shape from the chateau picture.",
+   "applies_to": {
+    "box": [
+     233,
+     213,
+     257,
+     302
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-over-floor",
+   "text": "The cover's list, 'Floor no picture shows', has six patches. Four, 8.5 to 12.2 yalms high, are the ceilings or roofs over the two Knights' Quarters and the two princes' rooms. Two are the galleries along the west and east walls of the Great Hall, 5.6 yalms high: nobody reaches them, they lie over walkable floor and the game map does not mark them, so they are removed and have no trim.",
+   "applies_to": {
+    "box": [
+     233,
+     213,
+     305,
+     302
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "c2edff6b5a75f2a45c3e6474a810292683112244",
+    "frame.json": "674f22a63b74d139a97da8421c5c5896a689c267",
+    "walkable.geojson": "6b3d6b083658e7000b5b5ab59bae3ec1c0677742"
+   },
+   "outputs": {
+    "trim.json": "1cc9f4ac49328df2249d6f2f651a1cfd02ddf051"
+   }
+  }
+ ]
+}

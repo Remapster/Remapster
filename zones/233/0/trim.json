@@ -1,0 +1,104 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "chateau",
+   "why": "the halls, quarters, corridors and gardens of the chateau",
+   "target": [
+    {
+     "source": "main"
+    },
+    {
+     "source": "sa371"
+    },
+    {
+     "source": "sa372"
+    },
+    {
+     "source": "sa374"
+    },
+    {
+     "source": "sa375"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2.2,
+     "why": "ceilings and roofs over the halls and corridors"
+    },
+    {
+     "op": "drop",
+     "box": [
+      257,
+      265,
+      278.6,
+      272.5
+     ],
+     "h": [
+      -11,
+      -2
+     ],
+     "why": "the cellar (sa376) under the audience chamber: its vault showed as a false floor in the gap between the corridor and the chamber, at (261 to 264, 265 to 272)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      199,
+      236,
+      211,
+      244
+     ],
+     "h": [
+      8.9,
+      9.4
+     ],
+     "why": "tops of the roof beams over the lane to the garden, 8 yalms up, nobody gets there"
+    },
+    {
+     "op": "drop",
+     "box": [
+      199,
+      239,
+      212,
+      244
+     ],
+     "h": [
+      7,
+      40
+     ],
+     "why": "the roof beams over the lane to the garden"
+    }
+   ]
+  },
+  {
+   "name": "cellar",
+   "why": "the way to Bostaunieux Oubliette, under the audience chamber",
+   "target": [
+    {
+     "source": "sa376"
+    },
+    {
+     "source": "main",
+     "box": [
+      278,
+      264,
+      292,
+      273
+     ],
+     "h": [
+      -11,
+      -4
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the chateau and the cellar's ceiling over the way below"
+    }
+   ]
+  }
+ ]
+}
