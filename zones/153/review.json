@@ -19,6 +19,19 @@
     "153/2": 2,
     "153/3": 2
    }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T09:27Z",
+   "reviewed": {
+    "153/1": "7b7f798d0b91587f7f7e9ca88b4bf9f0f3970a2f",
+    "153/2": "435fd97f1903e7626a9dfb3995e46fcf658a6066",
+    "153/3": "4d9bf6d1b6d4262c911640722403219b270f2254",
+    "153/4": "40b659f20c8b0933c41119c7040759b49c4c731d"
+   },
+   "summary": "All five findings are fixed, and the four maps now look as if one hand drew them. The passages on the two changed maps are still open and line up with their neighbours. Nothing new.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -38,7 +51,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The great tree's trunk has no outline, though both trees on map 1 have one",
@@ -50,6 +63,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The trunk has one closed natural line, with paper and the tree symbol inside and a strip of floor all round. It lies on the foot of the trunk in the texture and reads like the two trees of 153/1."
     }
    ]
   },
@@ -66,7 +86,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The raised mounds at the walls have no ledge, though the same mounds on map 1 have one",
@@ -78,6 +98,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The four mounds have ledges that follow the steep edges in the height map, start at the wall and taper out, as on 153/1. The fifth one, in F-5, is right too."
     }
    ]
   },
@@ -100,7 +127,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The bank beside each mound is a closed strip here and a single wall on map 1",
@@ -112,6 +139,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "In G-4, F-7, G-7 and G-9 a single wall runs along the foot of the bank and no floor is left behind it, as on 153/1. F-5 is drawn the same way."
     }
    ]
   },
@@ -135,7 +169,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The pond's edge is thinner and more angular than on map 1",
@@ -147,6 +181,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The shore lines are soft curves at full width and the fill follows them. Next to 153/1 they look like one hand."
     }
    ]
   },
@@ -172,7 +213,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The pond edges are thinner and more angular than on map 1",
@@ -184,6 +225,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The edges of the stream, the west pond and its island are curved and at full width, and the fills follow. Next to 153/1 they look like one hand."
     }
    ]
   }
