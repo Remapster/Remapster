@@ -1,6 +1,11 @@
 # Rolanberry Fields [S], map 91/0: cartographer, r0
 
-Drawn anew from an empty canvas. There was no feedback and no open finding, so there is no `replies.json`.
+The drawing of the last run goes on, with two changes. There was no feedback.
+
+## Changed in this run
+
+- F009: the seven missing field walls are drawn. A search of the height map for thin raised lines like them found no other undrawn one.
+- The ticket about the sea: the coast stopped 15 px short of the south edge of the map and had a small hook at the west edge. Both ends now reach the edge, so the sea can follow the coast there. The names of the water and the sea itself are the decorator's.
 
 ## What is drawn
 
@@ -26,6 +31,7 @@ Drawn anew from an empty canvas. There was no feedback and no open finding, so t
 ## Unsure
 
 - Many ledges can be walked up in places, by the walkable floor. Where the gaps go is a judgement.
+- The last 15 px of the coast in the south carry its line on: the game map's own line fades out there.
 - The coast is read off the game map, which is only 512 px wide, so it may be a few px off.
 - The bridge to Sauromugue Champaign follows the data and leaves at a flatter angle than on the game map. It ends about where the data ends, short of the game map's.
 - `svgq.py doors` says "no line" for nine doors: each gate is an opening between two towers or wall ends, a little wider than its door.
