@@ -20,12 +20,30 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "af6b26fe47b065102ae6d771b6f283516e88804e",
+    "edges.geojson": "f6b9dceff11d04b82f73d1e391d854a8a7ae5e1d",
+    "features.geojson": "e1070e5b56d0e159ad12e58a98c07648cb651080",
+    "frame.json": "32ef1b5ef2cdd8c41dd60769d0e1cc6fa9f9881a",
+    "trim.json": "a184f4d7fe5a7c91e014efbcc409cd582b4b875c",
+    "walkable.geojson": "b24f50ada300dade16ef26849c49073cd87ced5c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "south-west-water-or-pit",
-   "text": "The game map's darker shape in the south-west chamber is not the tone of its rock: measured, it is greener (red minus green 25 against 31 on the rock) and has its own outline, as a pool would. The data flags water at -51.5 in the northern part of the same trench. The 3D view shows only dry pebble ground running down to a dark burrow, no water surface. The drawing has it as a pit, so I drew no water there. If it is to follow the game map as water, wall-120 must lose data-pit; I then add the pool.",
+   "id": "south-west-pool-dry-in-3d",
+   "text": "The south-west pool follows the game map's greener shape (F002). The 3D view shows no water surface there, and the data flags water only down to about y 1463; the burrow south of that is filled as part of the same shape, as on the game map.",
    "applies_to": {
     "box": [
      615,
@@ -35,7 +53,7 @@
     ]
    },
    "for": [
-    "cartographer"
+    "reviewer"
    ],
    "units": "px",
    "by": "decorator",
@@ -43,7 +61,7 @@
   },
   {
    "id": "wet-ground-not-drawn",
-   "text": "All water patches of the brief outside the south-west trench are left out on purpose: the game map shows no water there and the texture shows dark pebble ground without a surface.",
+   "text": "All water patches of the brief outside the south-west pool are left out on purpose: the game map shows no water there and the texture shows dark pebble ground without a surface.",
    "applies_to": {
     "box": [
      589,
@@ -111,6 +129,23 @@
    },
    "outputs": {
     "decor.svg": "f7f283fb383682e5f0fde025c7a44a4074df2f78",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "af6b26fe47b065102ae6d771b6f283516e88804e",
+    "edges.geojson": "f6b9dceff11d04b82f73d1e391d854a8a7ae5e1d",
+    "features.geojson": "e1070e5b56d0e159ad12e58a98c07648cb651080",
+    "frame.json": "32ef1b5ef2cdd8c41dd60769d0e1cc6fa9f9881a",
+    "trim.json": "a184f4d7fe5a7c91e014efbcc409cd582b4b875c",
+    "walkable.geojson": "b24f50ada300dade16ef26849c49073cd87ced5c"
+   },
+   "outputs": {
+    "decor.svg": "bac8712e2355eae10c76808d001846e70eda0498",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
