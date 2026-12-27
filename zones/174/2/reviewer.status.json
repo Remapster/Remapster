@@ -1,0 +1,64 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "201f24a53678bf2e5a5f9509fd8d58f4d7a71aae",
+      "drawing.svg": "a0ea3bdaf8e90f27220144e7442aaf4ae5a00af2",
+      "labels.json": "a2a450796ca2667e1117f2ea7824d79616f8796d",
+      "map.svg": "cbc47bda12fdf41632dcd90534d25c8b5235dde7"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "G-9/c3",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "The doorway of _4u0 is drawn as wide as the whole passage"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "I-5/b3",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "Three shoulders of rock at the wall are drawn as floor"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 2 medium, sent back from the cartographer"
+  }
+ ]
+}
