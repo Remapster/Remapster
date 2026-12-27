@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">
+<defs><style id="rm-tokens">
+.rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-room{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-water_edge{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.6}
+.rm-s-detail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-slope{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
+.rm-s-room_below{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:5 3}
+.rm-s-trail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.6;stroke-dasharray:5 3}
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+.rm-f-floor_field{fill:#eac883}
+</style></defs>
+<g id="passage-west" data-name="Passage West">
+<path id="floor-1" class="rm-f-floor_built" data-layer="context" d="M1280,1049 L1244,1049 L1244,1063 L1280,1063 Z"/>
+</g>
+<g id="corridor" data-name="Corridor">
+<path id="floor-2" class="rm-f-floor_field" data-layer="floor-L0" d="M1280,1049 L1290,1049 L1299,1050 L1305,1048 L1313,1050 L1322,1051 L1322,1061 L1313,1062 L1304,1060 L1296,1060 L1287,1062 L1280,1063 Z"/>
+<path id="wall-1" class="rm-s-wall" data-layer="walls" d="M1280,1049 L1290,1049 L1299,1050 L1305,1048 L1313,1050 L1322,1051"/>
+<path id="wall-2" class="rm-s-wall" data-layer="walls" d="M1280,1063 L1287,1062 L1296,1060 L1304,1060 L1313,1062 L1322,1061"/>
+<path id="wall-3" class="rm-s-wall_built" data-layer="walls" d="M1280,1049 L1280,1053"/>
+<path id="wall-4" class="rm-s-wall_built" data-layer="walls" d="M1280,1059 L1280,1063"/>
+</g>
+<g id="anteroom" data-name="Anteroom">
+<path id="floor-3" class="rm-f-floor_built" data-layer="floor-L0" d="M1322,1045 L1348,1045 L1346,1051 L1346,1061 L1348,1067 L1322,1067 Z"/>
+<path id="wall-t9115d" class="rm-s-wall_built" data-layer="walls" d="M1322,1051 L1322,1045 L1347,1045"/>
+<path id="wall-5" class="rm-s-wall_built" data-layer="walls" d="M1322,1061 L1322,1067 L1347,1067"/>
+</g>
+<g id="chamber" data-name="Chamber">
+<path id="floor-4" class="rm-f-floor_built" data-layer="floor-L0" d="M1346,1051 A30,30 0 1 1 1346,1061 Z"/>
+<path id="wall-t24125" class="rm-s-wall_built" data-layer="walls" d="M1346,1051 A30,30 0 1 1 1346,1061"/>
+</g>
+</svg>
