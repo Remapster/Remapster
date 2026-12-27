@@ -54,6 +54,29 @@
     "J-12": "Corridor's south-east corner square and joined"
    },
    "summary": "The map reads well: halls straight and joined, all five doorways open, tunnels true to the data, hole and covered tunnel drawn as the style guide asks, every exit open and named. One drop across the north tunnel has no line. Two small blemishes are for compose."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T12:50Z",
+   "reviewed": {
+    "decor.svg": "dba17e6fa85220f50c311ebeab3e74394b368d24",
+    "drawing.svg": "3709dbbafc94d6c494fa7191b24cd6b675391341",
+    "labels.json": "0f35bae7fa789b98eb3b3cee5652c717edcc3df8",
+    "map.svg": "c62a3981f96322719021db5a7606caa4f5e65543"
+   },
+   "coverage": {
+    "F-4": "ledge-1 crosses the tunnel wall to wall at the sill and joins both walls; red arrow goes from the high north to the low south and clears both walls",
+    "E-5": "Unchanged: bend whole, tunnel open",
+    "F-5": "Unchanged: junction open, well clear of the arrow's head",
+    "F-3": "Unchanged: way past the exit fades out open, arrow and name clear",
+    "G-4": "Unchanged: bend whole and on the data",
+    "G-5": "Unchanged: bend whole, no gap",
+    "H-4": "Unchanged: walls whole; the faint band at x 1066 is still there",
+    "D-7": "Unchanged: the last 2 px of the hall's walls, still cut off square",
+    "E-7": "Unchanged: dashed tunnel under the solid hall is right; the hall's wall ends are still square"
+   },
+   "summary": "The drop in the north tunnel now has its ledge and one red arrow, and both are right. The map is complete and reads well. Only two small blemishes for compose are left."
   }
  ],
  "findings": [
@@ -74,7 +97,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The rock sill across the north tunnel has no ledge",
@@ -98,6 +121,13 @@
       "wall-t38adc",
       "floor-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-1 runs along the top edge of the sill and joins wall-t38adc and wall-t22e02. The floor goes on on both sides, and the red arrow crosses from the high north to the low south, with its head on the lower ground, clear of both walls."
     }
    ]
   },
@@ -129,6 +159,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Both walls still end at x 576 with full width and a square end; compose has not changed them."
     }
    ]
   },
@@ -160,6 +197,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The faint band is still there at x 1066 from wall to wall, seen at zoom 16. The same floors meet at the exit lines in F-4 and D-4, where nothing changed."
     }
    ]
   }

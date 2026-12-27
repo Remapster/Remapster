@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -57,8 +57,66 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "dba17e6fa85220f50c311ebeab3e74394b368d24",
+      "drawing.svg": "3709dbbafc94d6c494fa7191b24cd6b675391341",
+      "labels.json": "0f35bae7fa789b98eb3b3cee5652c717edcc3df8",
+      "map.svg": "c62a3981f96322719021db5a7606caa4f5e65543"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "E-7/a2",
+       "severity": "low",
+       "category": "design",
+       "title": "The west hall's two walls end cut off square"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "H-4/d3",
+       "severity": "low",
+       "category": "design",
+       "title": "A faint band of darker tone lies across the tunnels at the exit lines"
+      }
+     ],
+     "remarks": {}
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "980d1b08c7efb14ce4e7d002347c5a76698e2407",
+      "frame.json": "48291d6f9c451a25c63a783e455e389cdc52a6ca",
+      "walkable.geojson": "08e458caa18c8507788683d2962c226fc2f36083"
+     },
+     "cartographer": {
+      "edges.geojson": "1796807164c4ffb1837851d3792f8c0a8b4398f8",
+      "features.geojson": "980d1b08c7efb14ce4e7d002347c5a76698e2407",
+      "frame.json": "48291d6f9c451a25c63a783e455e389cdc52a6ca",
+      "trim.json": "2ab54d12f8fe72cce88246c15cbfb39bf3ef391e",
+      "walkable.geojson": "08e458caa18c8507788683d2962c226fc2f36083"
+     },
+     "decorator": {
+      "drawing.svg": "3709dbbafc94d6c494fa7191b24cd6b675391341",
+      "edges.geojson": "1796807164c4ffb1837851d3792f8c0a8b4398f8",
+      "features.geojson": "980d1b08c7efb14ce4e7d002347c5a76698e2407",
+      "frame.json": "48291d6f9c451a25c63a783e455e389cdc52a6ca",
+      "trim.json": "2ab54d12f8fe72cce88246c15cbfb39bf3ef391e",
+      "walkable.geojson": "08e458caa18c8507788683d2962c226fc2f36083"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -71,6 +129,16 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 r0: open for the roles: 1 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r1: no open medium+"
   }
  ]
 }
