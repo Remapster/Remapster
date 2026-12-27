@@ -35,6 +35,27 @@
     "G-10": "end chamber closed, as in the data and on the game map"
    },
    "summary": "The map shows the whole cave as the data and the game map have it: every hall, tunnel and closed end chamber is there, the walls join and all ways are open. The three lava pools are in place in ochre. No findings."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T09:49Z",
+   "reviewed": {
+    "decor.svg": "c3ca7f901771965c2dc58c95cd26cf39b464e0b9",
+    "drawing.svg": "52e8ba99c9123a88bb140b165612893503b36e25",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "4fdca608b76a02b25e937dea4665e265f2c006ce"
+   },
+   "coverage": {
+    "I-6": "unchanged; end chamber, tunnel and hall wall join, way open",
+    "J-6": "north pit is closed and filled up to its line, with its lobe behind the cave wall; wall-t6195e meets it on both sides. East pit likewise. The drops listed at 1252,772 and 1243,771 are inside or at the rim of the north pit",
+    "I-7": "unchanged; tunnel, slope and rock pillar in order, ways open",
+    "J-7": "lower part of the east pit closed, cave wall joins it; hall and tunnel beside it open. The drops listed at 1308,826 and 1308,836 lie inside the east pit",
+    "I-8": "unchanged; ways open, the low banks in the cave floor need no line",
+    "J-8": "south pit is closed and filled up to its line, floor open on both sides of it",
+    "I-9": "unchanged; south wall of the bend in order"
+   },
+   "summary": "The three lava openings are now closed pits with the dark fill, whole in shape, and nothing lies over them. The cave wall joins the north and east ones, and the hall and the ways beside all three stay open. No new findings."
   }
  ],
  "findings": [
@@ -67,6 +88,13 @@
       "wall-t931ca",
       "wall-t900d2"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-tfdfd6, wall-t931ca and wall-t900d2 are closed lines with data-pit, filled dark up to the line, and floor-1 is cut out under them. The shapes match the red of the game map, lobes too, and wall-t6195e meets the north and east ones. The data does have floor in them, as the cartographer says, but in 3D the south one is an opening sunk in the cave floor with glowing red sides, so a pit is right."
     }
    ],
    "role": "cartographer",
@@ -87,7 +115,7 @@
    "category": "design",
    "title": "The three lava openings are not drawn as pits, as they are on 269/1",
    "text": "The game map fills the lava with the same red on both maps, and the texture has the same openings in the floor. 269/1 draws its nine as pits (closed wall line with data-pit=\"1\", dark brown fill). Here the three are pale patches over floor-1 that read as floor of another height, so a player coming from the other map does not know them again (Z-01). Nobody can walk on them: the walkable floor has a gap at each, and in 3D the south one is a red opening sunk in the floor. That is a pit (W-12). Right: one closed rm-s-wall with data-pit=\"1\" round each, and its floor taken out of floor-1. The north one (J-6) and the east one (J-6, J-7) keep their whole shape with the lobe behind the cave wall, as the game map draws it; wall-tfdfd6 and wall-t931ca already are the outline of the lobes and become part of the closed lines. The cave wall wall-t6195e still meets them on both sides. The south one is the small opening at (1247, 965) in J-8. Goes with the decorator's finding on lava.north, lava.east and lava.south.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F002",
@@ -120,6 +148,13 @@
       "lava.south",
       "lava.south.edge"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All six lava shapes are gone from decor.svg; no pale fill or thin edge lies over the three pits."
     }
    ],
    "role": "decorator",
@@ -142,7 +177,7 @@
    "category": "design",
    "title": "Lava is drawn by hand in the canopy colour, unlike the pits on 269/1",
    "text": "These six shapes fill the lava with rm-f-canopy and edge it with rm-s-water_edge. 269/1 shows the same lava as dark pits with a wall line, which compose fills (W-12), so one kind of thing has two drawings in the zone (Z-01). Once the cartographer has drawn the three as pits, take out these six shapes and nothing else, so that no pale fill or thin edge lies over the pits. Also in: J-7, J-8.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }

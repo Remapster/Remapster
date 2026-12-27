@@ -1,11 +1,10 @@
-# Review r0 of map 269/2, Moh Gates
+# Review r0 after the zone review, map 269/2, Moh Gates
 
-No findings. All 19 cells were compared with the height map, the texture and the game map.
+F001 and F002 are fixed: the three lava openings are pits now. No new findings.
 
 What I am unsure of:
 
-- Lava: whether people can walk on the three pools is not known. They are drawn in ochre with a thin edge, and have no label, as the game map names nothing. A player may not see at once that they are lava.
-- Markers for a zone passage lie at 672,1153 and 1120,768, in closed end chambers. The brief lists no exits, and neither the data nor the game map shows an opening, so I raise nothing. If they are real exits, the brief lacks them and the map needs their names.
-- `drops` lists 12 places with no line. The one of 3.8 yalm is the mouth of the north lava alcove. The others are 1.2 to 1.6 yalm high and at most 5 yalm long; I judged them from the height map as uneven cave floor, not in 3D.
-- Along the walls of the two lava alcoves a hair of the ground's colour shows between lava and wall, under 1 px wide. It is only visible at zoom 6, so it is no finding.
-- The floor falls about 20 yalm from west to east, but its tone hardly changes. That follows from the usual heights for a map with little height (H-01).
+- Whether people can walk on the lava. The walkable data has floor in all three pits at about -60.5 yalm, but its search for reached floor was off. In 3D the south one is an opening sunk in the floor with glowing red sides. If people do walk there, W-12 does not fit, on 269/1 either.
+- I do not have 269/1 here, so I judged the likeness of the pits by the text of F001 and by W-12, not by its drawing.
+- Markers for a zone passage lie at 672,1153 and 1120,768, in closed end chambers. The brief lists no exits, and neither the data nor the game map shows an opening. If they are real exits, the brief lacks them and the map needs their names.
+- `drops` still lists 12 places with no line. The tallest, 3.8 yalm, is at the north pit; the others are 1.2 to 1.6 yalm high and short, and I take them for uneven cave floor.
