@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "158/4",
- "next_id": 2,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -116,6 +116,78 @@
      "text": "36 thin stair lines run round the whole ring, each towards the centre and from wall-1 to wall-t282ce, evenly across the seam too. They are fewer than the 64 steps, as asked, and read as stairs, not as walls."
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    970,
+    970,
+    1080,
+    1080
+   ],
+   "ids": [
+    "floor-1",
+    "wall-t282ce",
+    "wall-1"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "The ramp is drawn as natural ground with uneven walls",
+   "text": "The ramp has natural floor and a wobbly outline, almost a square with round corners; the game map draws two clean circles. All six maps show the same pale stone of one tower, on floor and walls (texturemap and 3D view), and 158/1 and 158/3 draw it as laid floor with built walls. W-02 names a tower as laid stone, and Z-01 asks for one hand. Right: the floors as rm-f-floor_built and the walls and ledges as rm-s-wall_built, with the clean curves the game map draws. wall-1 keeps its data-pit mark.",
+   "status": "open"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F010",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    973,
+    973,
+    1076,
+    1074
+   ],
+   "ids": [
+    "stair-1"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "Step lines on a smooth ramp",
+   "text": "The ring has step lines all round. Seen in 3D the ground is one smooth slope without a single step, and F-08 leaves such a ramp as plain floor. The game map draws no steps on it either. 158/6 leaves its turn of the ramp plain, so the maps also disagree. Right: take out the lines numbered stair-1 to stair-36.",
+   "status": "open"
   }
  ]
 }
