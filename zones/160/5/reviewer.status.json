@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "aa0d2c8456312f783dbbcc11bb05d97af5343f49",
+      "drawing.svg": "e878ecc92585d463fb2c9e586c504f51f1b9f16d",
+      "labels.json": "218237a3e3a3cddca846a010401f83281e530d87",
+      "map.svg": "083eb0afd202069355adc5256bc7939718bb9966"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "H-8/d4",
+       "severity": "low",
+       "category": "readability",
+       "title": "The red arrow's light border pales the ledge it crosses"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "d5758527d6b5ead2bcb1424948e3b88a9f75236d",
+      "frame.json": "d0bc585a7cfa845aeab5be1bbd9610d53283b6ff",
+      "walkable.geojson": "78f7859b70bac2617b94633cf53f345caf2e37c6"
+     },
+     "cartographer": {
+      "edges.geojson": "e263ffaf32b19dc618909eb3aeb19cf2a714bd29",
+      "features.geojson": "d5758527d6b5ead2bcb1424948e3b88a9f75236d",
+      "frame.json": "d0bc585a7cfa845aeab5be1bbd9610d53283b6ff",
+      "trim.json": "936d535af07ea01bf75fcdb789adc5b50423818f",
+      "walkable.geojson": "78f7859b70bac2617b94633cf53f345caf2e37c6"
+     },
+     "decorator": {
+      "drawing.svg": "e878ecc92585d463fb2c9e586c504f51f1b9f16d",
+      "edges.geojson": "e263ffaf32b19dc618909eb3aeb19cf2a714bd29",
+      "features.geojson": "d5758527d6b5ead2bcb1424948e3b88a9f75236d",
+      "frame.json": "d0bc585a7cfa845aeab5be1bbd9610d53283b6ff",
+      "trim.json": "936d535af07ea01bf75fcdb789adc5b50423818f",
+      "walkable.geojson": "78f7859b70bac2617b94633cf53f345caf2e37c6"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
