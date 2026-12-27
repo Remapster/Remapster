@@ -1,0 +1,108 @@
+{
+ "format": "remapster-findings/2",
+ "map": "205/5",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T11:10Z",
+   "reviewed": {
+    "decor.svg": "b0f9f33b15d0b7f670996a59bfe4e754ad3e2a3c",
+    "drawing.svg": "212ce21e4dd3b6eb53f3e0a408753c105c7b8f05",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "0cca42a2c179e1a0e609561ed44c86e500bd0845"
+   },
+   "coverage": {
+    "E-6": "only the tip of the hall corner bowl; the high slope behind the wall is rightly left out",
+    "F-6": "north wall joins, follows the foot of the slope; clean",
+    "E-7": "west wall and shelf edge meet at both ends; high niche left out with a reason",
+    "F-7": "shelf ledges on the north, west and east sides stand on the slope; ledge-10 is a short loose hook that reads as a stray (raised); sunken cracks left out as on the game map",
+    "G-6": "north tunnel wall runs clean along the foot of the slope",
+    "H-6": "wall fine; door _5p1 is no doorway, the tunnel is as wide as in the data; flame-crack across the way looks like a barrier (raised)",
+    "G-7": "tunnel south wall and the hall east wall join at the ledge; clean",
+    "H-7": "south wall and bend follow the data; the crack ends short of both walls; small cracks left out as on the game map",
+    "I-6": "round corner of the tunnel follows the data; the sunken patch in it has no line, as people walk over it and the game map has none",
+    "I-7": "both walls of the way south and the bend east are clean and closed",
+    "J-7": "passage to 205/2 is open, runs on and fades; walls clean",
+    "I-8": "south wall and small bay follow the data; pit judged with H-8",
+    "J-8": "south side of the passage runs on and fades; clean",
+    "E-8": "west wall of the hall only; steep high niches left out",
+    "F-8": "pit of the game map in place and filled; shelf ledge tapers where the slope is walkable; two rock cones closed, paper inside; long crack left out as on the game map",
+    "E-9": "west wall only; clean",
+    "F-9": "west shelf ledge-4 and the south ledge-5 stand on the slope, ledge-5 joins the wall at both ends; clean",
+    "G-8": "north ledge-12 and east ledge-8 stand on the shelf edge and taper; hall wall closed; cracks left out as on the game map",
+    "H-8": "hall wall and east bend clean; pit wall-9 lies where the ground is sunken, with room to walk past it on the north side",
+    "G-9": "large pit in place, right shape; ledge-6 and ledge-7 join the wall; the narrow mouth of the way to 205/16 is as narrow in the data (about 4 to 5 yalm), and open",
+    "H-9": "north wall of the way to 205/16 is drawn and fades at the end; clean",
+    "E-10": "only the tip of the south-west corner bowl; high part left out",
+    "F-10": "south wall behind shelf ledge-5 closed; the closed-off shelf piece has no measured way up, as the handoff says",
+    "G-10": "only the foot of the south wall; clean",
+    "H-10": "south wall of the way to 205/16 runs on and fades; clean"
+   },
+   "summary": "The hall, the tunnels and both passages can be found and walked, and the walls, pits and shelf ledges follow the data. Two small things remain: a loose piece of ledge on the hall's east side and a brown crack across the north tunnel that looks like a barrier."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "F-7/d4",
+   "box": [
+    812,
+    920,
+    830,
+    943
+   ],
+   "ids": [
+    "ledge-10"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "ledge-10 is a short loose hook that reads as a stray stroke",
+   "text": "ledge-10 is about 25 px long, bends like a hook and touches nothing: gaps of about 15 px part it from ledge-9 to the north and ledge-11 to the south. At full view it looks like a leftover of a trace, not like the edge of the shelf. The gaps are right: at y 916 and y 946 the slope rises gently, about 3 yalm over 5 to 6. At y 930 only a short piece is steep (-3.2 to -1.4 yalm over 1.5), and the way up runs on both sides of it. Right looks like this: take out ledge-10 alone, so that one clear opening lies between ledge-9 and ledge-11. ledge-9 and ledge-11 stay as they are.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "H-6/b4",
+   "box": [
+    998,
+    808,
+    1012,
+    850
+   ],
+   "ids": [
+    "flame-crack"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "flame-crack looks like a barrier across the north tunnel",
+   "text": "The dark brown sliver runs across nearly the whole north tunnel, and at full view it reads as a wall or a gate in the only way between the hall and the east. The data has open floor there, the game map draws nothing, and the other cracks of the same kind are left out. If the door box _5p1 does shut the way at times, it is still an opening like any other and gets no sign (R-03, R-07). Right looks like this: take out flame-crack, so that the tunnel is plain floor. Also in: H-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
