@@ -36,6 +36,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "75ee5cd62e89fc6438dd4fa5bf486751628e61de",
+    "features.geojson": "65be104ed5066099c9e3101cc61fe1ec18fb6f45",
+    "frame.json": "38dd34bd7972c11349715e8c6fa3095208884275",
+    "trim.json": "dfae4257bbc007365551614997b16ba1335da567",
+    "walkable.geojson": "8129e9e950641b87881ded914874c4f3dd582af5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -60,7 +77,7 @@
   },
   {
    "id": "tunnel-ledges",
-   "text": "Four ledges the game map does not show: drops of about 1.1 to 2 yalm on the way down to the south cavern. They cross the way from wall to wall on purpose, because the steps do; this replaces the earlier note that each has a way round. Only beside the east wall at the foot of ledge-1, near (1072, 1084), and at the west end of ledge-3, near (1024, 1112), is the ground a steep slope and not a step. People get down over them; whether they can get back up is not known from the data. They are no stairs.",
+   "text": "Four ledges the game map does not show: drops of about 1.1 to 2 yalm on the way down to the south cavern. They cross the way from wall to wall on purpose, because the steps do. At the east end of ledge-1 and the west end of ledge-3 the last few px are steep ground and not a step, too narrow for a way. People get down over them; whether they can get back up is not known from the data. They are no stairs.",
    "applies_to": {
     "box": [
      1005,
@@ -79,7 +96,7 @@
   },
   {
    "id": "rock-door",
-   "text": "The tunnel narrows on purpose at door _4w9: rock jambs with an opening of about 5 yalm. The game map draws no door there.",
+   "text": "Door _4w9 is two short straight lines across the tunnel, wall-1 and wall-2, with an opening of 15 px, as on the other maps of the zone. The game map draws no door there.",
    "applies_to": {
     "box": [
      1132,
@@ -117,7 +134,7 @@
   },
   {
    "id": "wall-shafts",
-   "text": "The narrow holes high in the rock round the west ends of both caverns are left out and the wall runs across their mouths. The two low hollows at (1128, 695) and (999, 1352) are kept as nooks.",
+   "text": "The narrow holes high in the rock round the west ends of both caverns, and the two low roped-off hollows at (1128, 695) and (999, 1352), are left out on purpose: the wall runs across their mouths, as on 176/1 and 176/4. The data counts them as walkable floor.",
    "applies_to": {
     "box": [
      872,
@@ -183,6 +200,21 @@
    },
    "outputs": {
     "drawing.svg": "08e0c7a6e4fffc18dca92719fe9c4563edf4dea9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "75ee5cd62e89fc6438dd4fa5bf486751628e61de",
+    "features.geojson": "65be104ed5066099c9e3101cc61fe1ec18fb6f45",
+    "frame.json": "38dd34bd7972c11349715e8c6fa3095208884275",
+    "trim.json": "dfae4257bbc007365551614997b16ba1335da567",
+    "walkable.geojson": "8129e9e950641b87881ded914874c4f3dd582af5"
+   },
+   "outputs": {
+    "drawing.svg": "7f4d04f3c78e739aee6cbf47c0e78027338c3a70"
    }
   }
  ]

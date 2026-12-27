@@ -232,6 +232,19 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "ledge-1 now ends on wall-tefec8 at the shared point (1075, 1088). ledge-3 had a similar end, 3.5 px short of wall-t78e15 with a small hook in the preview, so I ended it on that wall too, at (1025, 1110).",
+     "changed": [
+      "ledge-1",
+      "ledge-3",
+      "wall-tefec8",
+      "floor-1"
+     ]
     }
    ]
   },
@@ -250,6 +263,18 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Both hollows are gone, floor and outline: the wall runs straight past them, from (1119, 704) to (1136, 705) and from (1008, 1342) to (990, 1342). The handoff wall-shafts names them as left out.",
+     "changed": [
+      "wall-ta77b8",
+      "wall-t74260",
+      "floor-1"
      ]
     }
    ],
@@ -286,6 +311,20 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Both walls run past the door, and two short straight lines at y 896 stand in the tunnel: wall-1 from (1135, 896) to (1145, 896) and wall-2 from (1170, 896) to (1160, 896). The opening is the same 15 px as before.",
+     "changed": [
+      "wall-1",
+      "wall-2",
+      "wall-tefec8",
+      "wall-t78e15",
+      "floor-1"
      ]
     }
    ],
