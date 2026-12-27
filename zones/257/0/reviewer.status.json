@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 2,
@@ -182,7 +182,48 @@
    "new_remarks": [
     "decorator:labels-as-before"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "2567b233119039a9595c90e714a5f9a8e6b8a7d7",
+      "drawing.svg": "1404407d68d28194e4ce2da9d43ee84ead0bb781",
+      "labels.json": "805803a66cbc1639e850a4d9ede0e284064460c7",
+      "map.svg": "726211571ace6e8f38e20614371c09d722cc0d72"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F007",
+       "role": "compose",
+       "cell": "J-7/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "Tones on the ramp and the aqueducts do not follow the height"
+      },
+      {
+       "id": "F012",
+       "role": "compose",
+       "cell": "I-7/b3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The drop shadow beside the ramp lies on the higher side"
+      },
+      {
+       "id": "F014",
+       "role": "compose",
+       "cell": "I-10/b4",
+       "severity": "low",
+       "category": "design",
+       "title": "Half-opacity walls make dark knots where they meet"
+      }
+     ],
+     "remarks": {
+      "decorator:labels-as-before": "1079b7b21c40"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -191,7 +232,40 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:labels-as-before"
+    ],
+    "remarks": {
+     "decorator:labels-as-before": "1079b7b21c40"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "b0a02516e262247d92b370e34d9c049a4eeba413",
+      "frame.json": "55ed163dc7adc3555805a9dff6c3da0e7328cbcb",
+      "walkable.geojson": "47bead8aefd3843b47d8feef6521e91d504ec4e9"
+     },
+     "cartographer": {
+      "edges.geojson": "ee0ac77bcc37d1cde3bc62170497ba2e8276a3e6",
+      "features.geojson": "b0a02516e262247d92b370e34d9c049a4eeba413",
+      "frame.json": "55ed163dc7adc3555805a9dff6c3da0e7328cbcb",
+      "trim.json": "d7931f53b3830f250eaac276752568e3ac692202",
+      "walkable.geojson": "47bead8aefd3843b47d8feef6521e91d504ec4e9"
+     },
+     "decorator": {
+      "decorator.feedback.json": "8a179229c84162c94f2bfe92f3dd76083b938d3b",
+      "drawing.svg": "1404407d68d28194e4ce2da9d43ee84ead0bb781",
+      "edges.geojson": "ee0ac77bcc37d1cde3bc62170497ba2e8276a3e6",
+      "features.geojson": "b0a02516e262247d92b370e34d9c049a4eeba413",
+      "frame.json": "55ed163dc7adc3555805a9dff6c3da0e7328cbcb",
+      "trim.json": "d7931f53b3830f250eaac276752568e3ac692202",
+      "walkable.geojson": "47bead8aefd3843b47d8feef6521e91d504ec4e9"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -219,6 +293,16 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "loop 3 started: regeneration ticket #362; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }
