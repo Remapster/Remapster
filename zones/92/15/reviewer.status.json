@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -59,7 +59,21 @@
    "at": "2026-12-27",
    "why": "zone review r0",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "bd333b31416c153a15e34e8eff7eb7f41858d279",
+      "drawing.svg": "5166ecb2c60b535fbe10ee28bf0b49b2d98386e7",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "07dd35fd52bcd246018100a0d5080c89da7e2f92"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {}
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -74,7 +88,35 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "33ed06a7f9c54acaa2ebf670950f924742a91454",
+      "frame.json": "ef057aeb8b94a29c19e3779c1345d0db2c57a15a",
+      "walkable.geojson": "a119b20d59e57a30bba8f9d5b0d409738fec62bb"
+     },
+     "cartographer": {
+      "edges.geojson": "9dd1f47b0c894ee31d3edb30187d19df3759c71d",
+      "features.geojson": "33ed06a7f9c54acaa2ebf670950f924742a91454",
+      "frame.json": "ef057aeb8b94a29c19e3779c1345d0db2c57a15a",
+      "trim.json": "1f37c06f2b136c20f4d2b97fa148d495e626e67e",
+      "walkable.geojson": "a119b20d59e57a30bba8f9d5b0d409738fec62bb"
+     },
+     "decorator": {
+      "drawing.svg": "5166ecb2c60b535fbe10ee28bf0b49b2d98386e7",
+      "edges.geojson": "9dd1f47b0c894ee31d3edb30187d19df3759c71d",
+      "features.geojson": "33ed06a7f9c54acaa2ebf670950f924742a91454",
+      "frame.json": "ef057aeb8b94a29c19e3779c1345d0db2c57a15a",
+      "trim.json": "1f37c06f2b136c20f4d2b97fa148d495e626e67e",
+      "walkable.geojson": "a119b20d59e57a30bba8f9d5b0d409738fec62bb"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -97,6 +139,16 @@
    "by": "zone-reviewer",
    "at": "2026-12-27",
    "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

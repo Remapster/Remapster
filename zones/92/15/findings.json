@@ -22,6 +22,22 @@
     "whole": "beside the original only the three listed ways differ, and the exit names and arrows are rightly gone. The game map and texture show no other way, water or building. Lint, doors and labels are clean; the 6 drops beside walked floor are 1.0 to 1.5 yalm and about 1 yalm long, at uneven ground and the listed vents and statues, no ledges"
    },
    "summary": "The map follows its original and changes it only where the game differs: the west tunnel ends at a barricade, and the two east ways run on to doors and passages to 92/0. No fault found. Whether players can get into the west part cannot be settled from this map's data; see the report."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T13:49Z",
+   "reviewed": {
+    "decor.svg": "bd333b31416c153a15e34e8eff7eb7f41858d279",
+    "drawing.svg": "5166ecb2c60b535fbe10ee28bf0b49b2d98386e7",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "07dd35fd52bcd246018100a0d5080c89da7e2f92"
+   },
+   "coverage": {
+    "H-7": "F001: the tunnel ends at the wall on the gate, closed on both corners, as E-01 and E-11 ask where an exit is gone. The stairs to 92/1 beside it stay open and fade out",
+    "I-7": "F001: nothing is drawn behind the gate, right for an alternate (E-11). The game map's short fading end there is left out on purpose"
+   },
+   "summary": "The drawing is unchanged since the last review, and the one open finding is accepted: on this alternate the west tunnel's exit is gone, and the wall at its gate follows E-01 and E-11. No new fault found. Whether the gate ever opens, and whether players can get into the west part, can only be settled in the game; see the report."
   }
  ],
  "findings": [
@@ -48,6 +64,13 @@
      "by": "cartographer",
      "reply": "refused",
      "text": "The wall stays, by the case your last sentence names. You are right that it is a gate with a keyhole; I had called it a barricade, and the handoff and report now say gate. But this map is an alternate, and the brief's table lists the exit here as gone (row 5, H-7). E-01 closes such a way on an alternate, and E-11 draws nothing behind it, no floor and no pale lines, so the fading piece to x 1120 has to stay out. R-07 is for a door that opens. This gate is not among the brief's 5 doors, nor in features.geojson, so I found no sign that the game opens it. The brief's warnings also split the floor at x 1088: one piece ends there and another begins. What the brief does not say in so many words is that the gate never opens. If somebody knows from the game that it does, the wall across should go and your open end is right. The game map does fade out here; the difference is meant and is in the handoff (west-barricade)."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "The refusal holds. The brief's table lists this exit as gone (row 5), so E-01 closes the way and E-11 draws nothing behind it, and E-11 names a gate as such a closing. I checked: the gate fills the tunnel from side to side in mg view, and it is neither among the brief's 5 doors nor in features.geojson, so R-07 has no door here to open. The game map does run on a little; that difference is meant. No data says outright that the gate never opens. If somebody knows from the game that it does, open this again: the piece of wall-2 across x 1088 then goes and a short fading floor follows."
     }
    ],
    "role": "cartographer",
@@ -67,7 +90,7 @@
    "category": "wrong",
    "title": "wall-2 closes the west tunnels' east end, where the tunnel goes on",
    "text": "wall-2 turns down at x=1088 and shuts the tunnel, so it reads as a dead end in rock. The game map draws it open there: its sides run on to about x=1100 and the floor fades out by about x=1115. In 3D (mg view 92 15 --at 1080,928 --yaw 90 --height -24 --of zone) a barred gate with a keyhole stands at x=1088, and the same tunnel goes on behind it, bends south near x=1180 and reaches a chamber at about (1181, 993). No map of the zone draws that part, and the game map does not either, so it need not be drawn. Right looks like the other open ends of this map (E-01, E-02, E-03): wall-2 ends at (1088, 922) without the piece across to (1088, 934), and a short piece of floor in context runs on from x=1088 to about x=1120, between y=922 and y=934, for compose to fade. A gate that opens by a key is an opening (R-07). If your brief says this gate is closed for good in this zone, as on an alternate (E-11), say so in your reply: then the wall is right.",
-   "status": "open"
+   "status": "accepted"
   }
  ]
 }
