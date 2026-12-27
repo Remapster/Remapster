@@ -1,0 +1,115 @@
+{
+ "format": "remapster-findings/2",
+ "map": "220/0",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T23:04Z",
+   "reviewed": {
+    "decor.svg": "491dff1079a06f370ee925ad6b31911b5732b90d",
+    "drawing.svg": "4948bec541d7c591fdefdb239eb45bf60626d6d8",
+    "labels.json": "c189f02008f4a21dbdb670a7e8e21042ef1182d0",
+    "map.svg": "bbb5d37fa901d369268f4429914aa0368e66d4cc"
+   },
+   "coverage": {
+    "G-2": "title scroll clear of the ship, bow rail clean",
+    "H-2": "bow rail closed and even, hull outside it left out",
+    "G-3": "bow rail clean, on the deck's edge",
+    "H-3": "tarpaulin in paper colour with its seams, deck round it",
+    "I-2": "title scroll clear of the ship, bow rail clean",
+    "I-3": "bow rail clean, mirrors the port side; tarpaulin's east edge closed",
+    "F-4": "rail bends out round the chimney, both clean",
+    "G-4": "chimney ring closed, bow deck plain",
+    "F-5": "rail straight, no gap beside the chimney",
+    "G-5": "fore hatch in thin lines, deck clean; the traced line here is flat deck, rightly left out",
+    "H-4": "tarpaulin's south edge closed, deck plain",
+    "I-4": "chimney ring round, way past it open",
+    "H-5": "fore hatch with its middle seam, clean",
+    "I-5": "fore hatch corner closed, deck plain",
+    "J-4": "rail bends out round the starboard chimney, mirrors F-4",
+    "J-5": "rail straight, chimney closed, deck plain",
+    "F-6": "rail straight; closed at the boarding door, which lies in the hull below",
+    "F-7": "rail straight, deck plain",
+    "G-6": "hatch 1 closed, thin lines",
+    "G-7": "hatches 2 and 3 closed, Main Deck keeps clear; door _64u is on the Lower Deck",
+    "H-6": "open deck, nothing in the way",
+    "I-6": "hatch 1 closed, true to the texture",
+    "H-7": "Main Deck clear of lines; door _643 is on the Lower Deck and needs no opening",
+    "I-7": "hatches 2 and 3 closed; doors _64x and _64y are on the Lower Deck",
+    "J-6": "rail straight and closed, deck plain",
+    "J-7": "rail straight and closed, deck plain",
+    "F-8": "rail draws in aft along the deck's edge, no gap",
+    "F-9": "rail meets the stairs' outer side, no gap",
+    "G-8": "hatches 3 and 4 closed; door _64v is on the Lower Deck",
+    "G-9": "port flight open to the deck; paper corner beside the wheelhouse is the closed side of the stairs",
+    "H-8": "open deck, nothing in the way",
+    "I-8": "hatches 3 and 4 closed, deck plain",
+    "H-9": "door _640 opens between the two dashed ends; the solid curve over it is the wheelhouse one storey up, so the door check's word is meant; Cabin names the way in",
+    "I-9": "starboard flight open to the deck; paper corner is the closed side of the stairs, as on port",
+    "J-8": "rail draws in aft, mirrors F-8",
+    "J-9": "rail meets the stairs' outer side, no gap",
+    "F-10": "rail straight beside the stairs, hull outside left out",
+    "F-11": "rail of the upper deck straight and closed",
+    "G-10": "port flight thin and faint, ends at the top step (y 1332) as in the texture; door _641 is on the Lower Deck; floor-1 crosses itself unseen under the wheelhouse",
+    "G-11": "cabin dashed under the upper deck, wheelhouse wall open at door _644",
+    "H-10": "helm on its plate as in the texture, room floor plain",
+    "H-11": "Wheelhouse crosses no line; stairwell rail open at its north end, where people go down",
+    "I-10": "starboard flight ends at the top step, mirrors G-10; door _642 is on the Lower Deck",
+    "I-11": "cabin dashed under the upper deck, wheelhouse wall open at door _645",
+    "J-10": "rail straight beside the stairs, hull outside left out",
+    "J-11": "rail of the upper deck straight, clear of the cabin's dashes",
+    "F-12": "stern rail on the upper deck's edge, hull outside left out",
+    "F-13": "plain paper, no water and no hull, as wished",
+    "G-12": "cabin and stairwell rail dashed under the solid upper deck, wheelhouse corner closed",
+    "G-13": "stern rail and the cabin's dashed wall run side by side as in the heights, both readable",
+    "H-12": "wheelhouse end wall closed; stairwell rail dashed below it, its flight left out under the deck by F-08",
+    "H-13": "Upper Deck clear of the dashes and the rail; the stairwell's south rail is closed as in the heights",
+    "I-12": "wheelhouse corner closed, stairwell and cabin dashed, mirrors G-12",
+    "I-13": "stern rail and cabin wall side by side, both readable",
+    "J-12": "stern rail on the upper deck's edge, mirrors F-12",
+    "J-13": "plain paper, no water and no hull, as wished",
+    "H-14": "plain paper south of the stern rail, which is closed; no water, as wished"
+   },
+   "remarks": {
+    "surveyor:wheelhouse-roof": "followed",
+    "cartographer:cabin-dashed": "followed",
+    "decorator:no-sea": "followed"
+   },
+   "summary": "The map is clean and reads well: rail, both flights of stairs, wheelhouse and the dashed cabin match the heights and the texture. All three remarks are followed. One blemish that nobody sees on the finished map is left: the floor outline floor-1 crosses itself under the wheelhouse."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "G-10/d1",
+   "box": [
+    923,
+    1152,
+    1025,
+    1332
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "floor-1 crosses itself under the wheelhouse",
+   "text": "The points of floor-1 on the port side of the wheelhouse are in the wrong order: after (1025,1152) come (923,1230), (935,1197), (957,1171), (986,1156) and then (923,1332), so the outline crosses itself. On the starboard side the points follow the wheelhouse in order. floor-3 covers the spot, so the finished map shows nothing of it. Right is (1025,1152), (986,1156), (957,1171), (935,1197), (923,1230), (923,1332), the mirror of the starboard side. Change only the order of these points. Also in: G-9, H-9, H-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [
+    "surveyor:wheelhouse-roof",
+    "cartographer:cabin-dashed",
+    "decorator:no-sea"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "491dff1079a06f370ee925ad6b31911b5732b90d",
+      "drawing.svg": "4948bec541d7c591fdefdb239eb45bf60626d6d8",
+      "labels.json": "c189f02008f4a21dbdb670a7e8e21042ef1182d0",
+      "map.svg": "bbb5d37fa901d369268f4429914aa0368e66d4cc"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "G-10/d1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "floor-1 crosses itself under the wheelhouse"
+      }
+     ],
+     "remarks": {
+      "cartographer:cabin-dashed": "f7fabcc91e02",
+      "decorator:no-sea": "eafa548d5a13",
+      "surveyor:wheelhouse-roof": "b0eee524f74a"
+     }
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [
+     "surveyor:wheelhouse-roof",
+     "cartographer:cabin-dashed",
+     "decorator:no-sea"
+    ],
+    "remarks": {
+     "surveyor:wheelhouse-roof": "b0eee524f74a",
+     "cartographer:cabin-dashed": "f7fabcc91e02",
+     "decorator:no-sea": "eafa548d5a13"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "1d7d244e6cf0ccccb03f35088eec7256a07bcf96",
+      "frame.json": "f10a2fb30cac30b02d0f31bfa96e6ea565a26375",
+      "surveyor.feedback.json": "fa7c9678babc5ffb43ffa4831f99a887d22f53ab",
+      "walkable.geojson": "9428561fa416d77bd54d400479b4b35ba203a193"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "c5609069d61fe54ad080c7ab924832eed2be1b34",
+      "edges.geojson": "d43839eac4a1920682fc715507d899d106ac307d",
+      "features.geojson": "1d7d244e6cf0ccccb03f35088eec7256a07bcf96",
+      "frame.json": "f10a2fb30cac30b02d0f31bfa96e6ea565a26375",
+      "trim.json": "d84f3a2f856eff6c5225e54d02c2fb580aa288ab",
+      "walkable.geojson": "9428561fa416d77bd54d400479b4b35ba203a193"
+     },
+     "decorator": {
+      "decorator.feedback.json": "19873474714fadafa4b2fb46a43b3c947ce47d37",
+      "drawing.svg": "4948bec541d7c591fdefdb239eb45bf60626d6d8",
+      "edges.geojson": "d43839eac4a1920682fc715507d899d106ac307d",
+      "features.geojson": "1d7d244e6cf0ccccb03f35088eec7256a07bcf96",
+      "frame.json": "f10a2fb30cac30b02d0f31bfa96e6ea565a26375",
+      "trim.json": "d84f3a2f856eff6c5225e54d02c2fb580aa288ab",
+      "walkable.geojson": "9428561fa416d77bd54d400479b4b35ba203a193"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
