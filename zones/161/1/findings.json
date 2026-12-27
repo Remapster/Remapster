@@ -35,6 +35,27 @@
     "J-10": "the east outer wall tapers at its free south end, as on the game map: clean"
    },
    "summary": "The map is faithful to the game map and the data: halls, ledges, stairs, rooms and the east gate are right, walls join, and the exit is clear. One fault misleads: the middle way at the west gate is drawn open, though a closed grille stands across it. The ways to the next map are the two aisles beside it."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T08:21Z",
+   "reviewed": {
+    "decor.svg": "cef820475f6bb9168ad64f6ebc18c77d6d866fcb",
+    "drawing.svg": "f863298c5a6a6cbc4d989f883b451103b6706a9a",
+    "labels.json": "b4c115aa9a14fca3db3d194b3c682761f4f465ff",
+    "map.svg": "1d48fe58cd24272f71651a4ea8eaf4fdcff8925c"
+   },
+   "coverage": {
+    "E-8": "only the two aisles run on west and fade out; the middle way and the pale sliver are gone: clean",
+    "F-8": "the raised middle ends at one wall at x 730 that joins both ledges; both aisles open: clean",
+    "F-7": "north hall and the bend of the outer wall, as before: clean",
+    "G-7": "north corridor and north room, as before: clean",
+    "G-8": "east ends of the aisles, the corridor crossing and the south room, as before: clean",
+    "F-9": "south hall with its stairs, as before: clean",
+    "G-9": "south corridor and the 6 px opening of _4h0, as before: clean"
+   },
+   "summary": "The middle way at the west gate now ends at a wall, and the two aisles beside it stay open to the next map. The rest is as it was and right: halls, ledges, stairs, rooms, east gate and exit."
   }
  ],
  "findings": [
@@ -56,7 +77,7 @@
    ],
    "severity": "high",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The middle way at the west gate is drawn open through a closed grille",
@@ -81,6 +102,13 @@
       "wall-1",
       "floor-11"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-t26cf2 closes the middle way at x 730 from ledge to ledge, floor-11 is gone, and the aisles with floor-10 and floor-12 are open"
     }
    ]
   }
