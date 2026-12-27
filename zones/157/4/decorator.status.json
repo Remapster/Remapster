@@ -1,0 +1,95 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "843a898059fbdf18c08153ec87cc11088a486ac8",
+    "edges.geojson": "c0331d77770b36fccafcf21c2b67c93e5004b1fc",
+    "features.geojson": "02489d3e5420041f7010a35d06aeb4be24d0a04b",
+    "frame.json": "f8985d6f9bb6d90148ac91f70b6345260ba50837",
+    "trim.json": "c501ce65b9b5397a19af8d42fd610cafe1a70495",
+    "walkable.geojson": "70e66d2bc4ca671171b5145edf409285f00127d7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "tower-outline",
+   "text": "The scalloped line round the floor is the outer wall of the tower, which only the game map draws. The data has no such shell, so its shape is traced from the game map, made even on all four sides and centred on (1024, 1024), 1 to 2 px off the print. It is at half opacity because nobody can reach it and the game map draws it faint, and it has no fill, as it surrounds the whole floor.",
+   "applies_to": {
+    "feature": "tower-outline"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stair-treads",
+   "text": "The winding stair has 36 fanned treads from its foot in the south clockwise to the line at y 832, about 5 px apart in the middle of the flight; they are closer at the ring and wider at the outer wall because they fan. There is none in the southeast: that is the low floor.",
+   "applies_to": {
+    "box": [
+     1160,
+     776,
+     1272,
+     888
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose. The game map prints only the title and the floor's name, which belong to the title banner, and the brief lists no exits, only passages to 157/5.",
+   "applies_to": {
+    "box": [
+     440,
+     440,
+     1620,
+     1620
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "843a898059fbdf18c08153ec87cc11088a486ac8",
+    "edges.geojson": "c0331d77770b36fccafcf21c2b67c93e5004b1fc",
+    "features.geojson": "02489d3e5420041f7010a35d06aeb4be24d0a04b",
+    "frame.json": "f8985d6f9bb6d90148ac91f70b6345260ba50837",
+    "trim.json": "c501ce65b9b5397a19af8d42fd610cafe1a70495",
+    "walkable.geojson": "70e66d2bc4ca671171b5145edf409285f00127d7"
+   },
+   "outputs": {
+    "decor.svg": "ba7d1782f0f0ee563b5cafafad56bfd2eda8f709",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
