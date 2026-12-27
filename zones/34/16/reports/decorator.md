@@ -1,6 +1,9 @@
-# Decorator's report, map 34/16, round r1
+# Decorator's report, map 34/16, round r2
 
 There were no remarks, and no findings for the decorator.
+
+## Round r2
+The drawing now has four pits round the platform in each tower (F002). compose fills them. The machine's square stands clear between them, so the decor is unchanged.
 
 ## Round r1
 The drawing changed only at the hall below the south balcony, now drawn as a place nobody reaches (F001). The decor has nothing there, so it is unchanged.
