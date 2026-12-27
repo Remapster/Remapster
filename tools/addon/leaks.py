@@ -37,15 +37,15 @@ KINDS = [
     (r'FOLDER/maps/(index|\d+-\d+)\.json\.zst', 'json'),
     (r'FOLDER/maps/\d+-\d+\.svg\.zst', 'svg'),
     (r'FOLDER/maps/paper-[a-z]+\.jpg\.zst', 'paper'),
-    (r'FOLDER/data/([a-z]+\.toml|GUIDE\.md|themes/GUIDE\.md|themes/(paper|midnight|blueprint|dark-clean)/package\.toml|themes/paper/PICTURES\.md|PACK/((minimap|fullmap|compass)/)?theme\.toml|PACK/map(-[a-z]+)?\.toml|PACK/fonts/[\w-]+\.txt)', 'committed'),
+    (r'FOLDER/data/([a-z]+\.toml|GUIDE\.md|themes/GUIDE\.md|themes/(paper|midnight|blueprint|dark-clean|game)/package\.toml|themes/paper/PICTURES\.md|PACK/((minimap|fullmap|compass)/)?theme\.toml|PACK/map(-[a-z]+)?\.toml|PACK/fonts/[\w-]+\.txt)', 'committed'),
     (r'FOLDER/data/PACK/icons(-[a-z]+)?/[\w-]+\.svg', 'committed svg'),
     (r'FOLDER/data/PACK/icons/[\w-]+\.png', 'committed png'),
     (r'FOLDER/data/PACK/fonts/[\w\[\]-]+\.ttf', 'committed font'),
     (r'FOLDER/data/themes/midnight/midnight/pictures/(stars|mist)\.jpg', 'committed jpg'),
 ]
 # The folder themes beside the DLL or the settings is that of the player, so no package ever has it. Our own are only there to be read.
-THEMES = ['paper', 'midnight', 'blueprint', 'dark-clean']
-PACK = f"(?:{'|'.join(f'themes/{t}/{t}' for t in THEMES)})/"
+THEMES = ['paper', 'midnight', 'blueprint', 'dark-clean', 'game']
+PACK = f"(?:{'|'.join(f'themes/{t}/{t}' for t in THEMES)}|themes/game/game-[2-8])/"
 KINDS = [(re.compile(p.replace('FOLDER', f'(?:{WINDOWER}|{ASHITA})').replace('PACK/', PACK)), kind) for p, kind in KINDS]
 # What our own drawings are made of: none of these can hold a picture or lead to one.
 SHAPES = {'svg', 'g', 'defs', 'style', 'symbol', 'use', 'path', 'rect', 'circle', 'ellipse', 'line', 'polyline', 'polygon', 'clipPath',

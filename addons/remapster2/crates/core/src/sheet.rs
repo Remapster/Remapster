@@ -6,8 +6,9 @@ use crate::{
     draw::{Argb, DrawList, Rect, Tex, WHITE},
     minimap::even,
     paint::{Paint, quad, shaded},
+    read::Colour,
     state::{Cell, Layer, Time, Weather},
-    theme::{Markers, Theme, Tint},
+    theme::{Game, Markers, Theme, Tint},
     view::View,
     widget::Widget,
     words::{Word, Words},
@@ -175,7 +176,17 @@ pub enum Icon {
     CompassTarget,
     CompassWatched,
     CompassTracked,
+    /// Of the game's own windows, from the player's files: the pattern, and the frame with the pieces of its edges in the middle.
+    /// Empty when the theme does not want them, or when they cannot be read.
+    GamePattern,
+    GameFrame,
+    /// In windows like those of the game: under each entry of a menu, stretched, and behind a title.
+    MenuBar,
+    TitleBar,
 }
+
+/// The names of the pictures of the game's own windows.
+pub const GAME: [&str; 2] = ["game/pattern", "game/frame"];
 
 /// On a screen 1080 high.
 type Size = fn(&Theme) -> f32;
@@ -201,7 +212,7 @@ fn around(s: &Theme) -> f32 {
 
 impl Icon {
     /// The file, the size and who needs it.
-    const ALL: [(Self, &str, Size, &[Widget]); 122] = [
+    const ALL: [(Self, &str, Size, &[Widget]); 126] = [
         (Self::ZoomIn, "zoom-in", |s| s.sizes.buttons, M),
         (Self::ZoomOut, "zoom-out", |s| s.sizes.buttons, M),
         (Self::Lock, "lock", |s| s.sizes.buttons, M),
@@ -324,6 +335,10 @@ impl Icon {
         (Self::CompassTarget, "target", around, C),
         (Self::CompassWatched, "watched", around, C),
         (Self::CompassTracked, "tracked", around, C),
+        (Self::GamePattern, GAME[0], |_| 128.0, ALL),
+        (Self::GameFrame, GAME[1], |_| 80.0, ALL),
+        (Self::MenuBar, "menu-bar", |s| s.menu.row_corners, MAPS),
+        (Self::TitleBar, "title-bar", |_| 64.0, F),
     ];
 }
 
@@ -434,7 +449,15 @@ pub fn items(widget: Widget, theme: &Theme, words: &Words, scale: f32, marks: &[
     let px = |size: f32| (even(size * scale) as u32).max(1);
     let icon = |name: &str, size: u32| Art::Icon { name: name.into(), size };
     let icons = Icon::ALL.iter().map(|(one, name, size, needs)| {
-        only(needs.contains(&widget), icon(name, if *one == Icon::Dot { 4 } else { px(size(theme)) }))
+        let is_there = theme.game.window > 0.0 || (*one as usize) < Icon::GamePattern as usize;
+        let side = match one {
+            Icon::Dot => 4,
+            // Its bands and the pieces of a frame begin at whole pixels.
+            Icon::GamePattern => px(size(theme) / BANDS) * BANDS as u32,
+            Icon::GameFrame => px(size(theme) / 10.0) * 10,
+            _ => px(size(theme)),
+        };
+        only(needs.contains(&widget) && is_there, icon(name, side))
     });
     let sizes = &theme.text.size;
     let in_pill = px(sizes.position * theme.sizes.in_pill);
@@ -498,15 +521,25 @@ pub struct Sheet {
     pub tex: Tex,
     pub size: [f32; 2],
     pub places: Vec<OnSheet>,
+    /// If the windows are like those of the game.
+    pub game: Option<Game>,
 }
 
 impl Sheet {
     /// `items`: what was asked for.
-    pub fn new(tex: Tex, size: [f32; 2], mut places: Vec<OnSheet>, items: &[Art]) -> Self {
+    pub fn new(tex: Tex, size: [f32; 2], mut places: Vec<OnSheet>, items: &[Art], game: &Game) -> Self {
         for (place, _) in places.iter_mut().zip(items).filter(|(_, art)| **art == Art::None) {
             place.dx = f32::NAN;
         }
-        Self { tex, size, places }
+        let mut sheet = Self { tex, size, places, game: None };
+        sheet.wear(game);
+        sheet
+    }
+
+    /// Of the theme that these pictures are for.
+    pub fn wear(&mut self, game: &Game) {
+        let frame = self.places.get(Icon::GameFrame as usize);
+        self.game = (game.window > 0.0 && frame.is_some_and(|p| p.w > 0 && !p.dx.is_nan())).then_some(*game);
     }
 
     /// Every test that draws finds out here whether `Icon::ALL` and `says` leave out something that is needed.
@@ -525,6 +558,15 @@ impl Sheet {
 /// A colour with less of it: 0 is nothing, 1 all of it.
 pub fn faint(color: Argb, share: f32) -> Argb {
     Argb::from_be_bytes(color.to_be_bytes().map(|c| (f32::from(c) * share.clamp(0.0, 1.0)).round() as u8))
+}
+
+/// The pattern of the game's windows gets its colour in so many bands.
+const BANDS: f32 = 16.0;
+
+/// One colour through another.
+fn times(a: Argb, b: Argb) -> Argb {
+    let (a, b) = (a.to_be_bytes(), b.to_be_bytes());
+    Argb::from_be_bytes([0, 1, 2, 3].map(|n| (u16::from(a[n]) * u16::from(b[n]) / 255) as u8))
 }
 
 /// Draws from a sheet, inside `clip`.
@@ -622,6 +664,92 @@ impl Pictures<'_> {
             let at = Rect { x: xs[i], y: ys[j], w: xs[i + 1] - xs[i], h: ys[j + 1] - ys[j] };
             if at.w > 0.0 && at.h > 0.0 && !(hollow && n == 4) {
                 self.put(p, [from[i], from[j], from[i + 1], from[j + 1]], at.corners(), color);
+            }
+        }
+    }
+
+    /// A window, or something that lies there like one: as the game's own if the theme wants that and it can be read, or else the
+    /// theme's picture.
+    pub fn window(&mut self, icon: Icon, to: Rect, color: Argb) {
+        let Some(game) = self.sheet.game else { return self.stretch(icon, to, false, color) };
+        let shines = matches!(icon, Icon::Compass | Icon::Pill | Icon::Tip);
+        self.game_ground(to, if shines { game.bar } else { game.ground }, color);
+        self.game_frame(to, color);
+    }
+
+    /// Under an entry of a menu, and the colour that it has. `bar`: in windows like those of the game, one lies under it all the time.
+    pub fn entry_ground(&mut self, at: Rect, bar: bool, over: bool) -> Argb {
+        let Some(game) = self.sheet.game else {
+            if over {
+                self.stretch(Icon::MenuRow, at, false, WHITE);
+            }
+            return WHITE;
+        };
+        let gap = (at.h / 14.0).round();
+        let at = Rect { y: at.y + gap, h: at.h - 2.0 * gap, ..at };
+        if over || bar {
+            self.stretch(if over { Icon::MenuRow } else { Icon::MenuBar }, at, false, WHITE);
+        }
+        if over { game.over.premultiplied() } else { WHITE }
+    }
+
+    /// Behind a title, in windows like those of the game.
+    pub fn title_ground(&mut self, to: Rect) {
+        if self.sheet.game.is_some() {
+            let p = self.sheet.place(Icon::TitleBar as usize);
+            self.put(p, [0.0, 0.0, p.w as f32, p.h as f32], to.corners(), WHITE);
+        }
+    }
+
+    /// What lies under the position, the clock and the day.
+    pub fn pill(&mut self, area: crate::input::Area, color: Argb) {
+        if self.sheet.game.is_some() {
+            self.window(Icon::Pill, area.rect(), color);
+        } else {
+            self.icon(Icon::Pill, area.middle, 0.0, color);
+        }
+    }
+
+    /// The pattern of the game's windows, again and again from the left upper corner, with a colour that changes from top to bottom.
+    fn game_ground(&mut self, to: Rect, [top, bottom]: [Colour; 2], color: Argb) {
+        let p = self.sheet.places[Icon::GamePattern as usize];
+        let high = p.h as f32 / BANDS;
+        let seen = to.and(self.clip);
+        for n in pieces([to.y, high], [seen.y, seen.h]) {
+            let band = Rect { y: to.y + n * high, h: high.min(to.h - n * high), ..to };
+            let down = ((n + 0.5) * high / to.h).min(1.0);
+            let of = |n: usize| (f32::from(top.0[n]) * (1.0 - down) + f32::from(bottom.0[n]) * down) as u8;
+            let tint = Colour([0, 1, 2, 3].map(of)).premultiplied();
+            self.repeat(p, [0.0, n % BANDS * high], [p.w as f32, high], band, times(tint, color));
+        }
+    }
+
+    /// The frame of the game's windows: its corners as they are, and the pieces of its edges again and again.
+    pub fn game_frame(&mut self, to: Rect, color: Argb) {
+        let p = self.sheet.places[Icon::GameFrame as usize];
+        let side = (p.w as f32 * 0.3).min((to.w / 2.0).floor()).min((to.h / 2.0).floor());
+        let (far, piece, start) = (p.w as f32 - side, p.w as f32 * 0.4, p.w as f32 * 0.3);
+        let (right, bottom) = (to.x + to.w - side, to.y + to.h - side);
+        for (x, u) in [(to.x, 0.0), (right, far)] {
+            for (y, v) in [(to.y, 0.0), (bottom, far)] {
+                self.put(p, [u, v, u + side, v + side], Rect { x, y, w: side, h: side }.corners(), color);
+            }
+            let edge = Rect { x, y: to.y + side, w: side, h: to.h - 2.0 * side };
+            self.repeat(p, [u, start], [side, piece], edge, color);
+        }
+        for (y, v) in [(to.y, 0.0), (bottom, far)] {
+            let edge = Rect { x: to.x + side, y, w: to.w - 2.0 * side, h: side };
+            self.repeat(p, [start, v], [piece, side], edge, color);
+        }
+    }
+
+    /// Fills `to` with a part of a picture as often as that needs, each time in its own size, and the last time only what fits.
+    fn repeat(&mut self, p: OnSheet, [u, v]: [f32; 2], [w, h]: [f32; 2], to: Rect, color: Argb) {
+        let seen = to.and(self.clip);
+        for row in pieces([to.y, h], [seen.y, seen.h]) {
+            for column in pieces([to.x, w], [seen.x, seen.w]) {
+                let at = Rect { x: to.x + column * w, y: to.y + row * h, w, h }.and(to);
+                self.put(p, [u, v, u + at.w, v + at.h], at.corners(), color);
             }
         }
     }
@@ -824,6 +952,15 @@ impl Pictures<'_> {
     }
 }
 
+/// Which pieces of this length, one after the other from `start`, are seen between `from` and as much farther as `long`. None if they
+/// would be smaller than a pixel or more than any screen needs, or if one of these is not a number. Otherwise they could take all the
+/// memory.
+fn pieces([start, length]: [f32; 2], [from, long]: [f32; 2]) -> impl Iterator<Item = f32> {
+    let first = ((from - start) / length).floor();
+    let count = ((from + long - start) / length).ceil() - first;
+    (0..if length >= 1.0 && count <= 1024.0 { count as u16 } else { 0 }).map(move |n| first + f32::from(n))
+}
+
 /// How many straight lines make a circle that looks round. Always even.
 fn sides(radius: f32) -> f32 {
     2.0 * (2.5 * radius.sqrt()).ceil().clamp(12.0, 150.0)
@@ -867,7 +1004,8 @@ mod tests {
             }
         }
 
-        let sheet = |places: Vec<OnSheet>| Sheet { tex: Tex::Sheet(Widget::Minimap), size: [64.0; 2], places };
+        let sheet =
+            |places: Vec<OnSheet>| Sheet { tex: Tex::Sheet(Widget::Minimap), size: [64.0; 2], places, game: None };
         let mut places = vec![place(0, 0); MARKS];
         places.extend([place(20, 20), place(20, 20), place(33, 43), place(0, 0)]);
         places.push(OnSheet { dx: 10.0, dy: 10.0, ..place(40, 40) });
@@ -938,6 +1076,27 @@ mod tests {
         for layer in Layer::ALL {
             for icon in Icon::of_layer(layer) {
                 assert_eq!(Icon::ALL[icon as usize].1, format!("layer-{}", layer.name()));
+            }
+        }
+    }
+
+    /// The pieces of a window of the game are repeated. Whatever the place and the pictures are, there are never more than a screen
+    /// can need: a loop without an end here would take all the memory, and the game with it.
+    #[test]
+    fn a_window_of_the_game_has_an_end() {
+        let odd =
+            [0.0, -1.0, 0.3, 100.0, 1e5, -1e5, 1e9, -1e9, 1e30, -1e30, f32::NAN, f32::INFINITY, f32::NEG_INFINITY];
+        let clip = Rect { x: 0.0, y: 0.0, w: 1920.0, h: 1080.0 };
+        let mut list = DrawList::default();
+        for side in [0, 1, 2, 17, 80, 2000] {
+            let places = vec![OnSheet { w: side, h: side, ..Default::default() }; MARKS];
+            let (tex, game) = (Tex::Sheet(Widget::Minimap), Some(Game { window: 1.0, ..Default::default() }));
+            let sheet = Sheet { tex, size: [4096.0; 2], places, game };
+            for n in 0..odd.len().pow(4) {
+                let [x, y, w, h] = [0, 1, 2, 3].map(|place| odd[n / odd.len().pow(place) % odd.len()]);
+                list.vertices.clear();
+                Pictures { list: &mut list, clip, sheet: &sheet }.window(Icon::Panel, Rect { x, y, w, h }, WHITE);
+                assert!(list.vertices.len() < 1_000_000, "{x} {y} {w} {h}, pictures of {side}");
             }
         }
     }

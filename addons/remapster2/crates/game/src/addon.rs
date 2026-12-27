@@ -253,7 +253,8 @@ pub fn state(snapshot: Snapshot) {
     l.look_for_hook();
     l.snapshots = l.snapshots.wrapping_add(1);
     if let Some(link) = &mut l.link {
-        link.shared.snapshot.put(&mut Snapshot { number: l.snapshots, ..snapshot });
+        let game_window = client::window_type();
+        link.shared.snapshot.put(&mut Snapshot { number: l.snapshots, game_window, ..snapshot });
         link.flush();
     }
 }

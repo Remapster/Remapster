@@ -1,7 +1,7 @@
 //! The panel of the settings: what a player can change with the mouse, without a file.
 use crate::{
     behaviour::{Behaviour, ConeFrom},
-    draw::{Rect, WHITE},
+    draw::{Argb, Rect, WHITE},
     input::{Area, Button, Hits},
     menu::place,
     parts::{Part, Shape},
@@ -288,7 +288,7 @@ impl Panel {
 
         hits.panel = Some(Area::of(all));
         hits.buttons.push(Button { does: Action::Nothing, area: Area::of(all) });
-        p.stretch(Icon::Menu, all, false, WHITE);
+        p.window(Icon::Menu, all, WHITE);
         let base = theme.text.size.menu * scale * 0.35;
         let widest = choice;
         let mut rows = Rows { p, hits, mouse, theme, all, y: all.y + pad, high, line, widest, pad, beside, icon, base };
@@ -305,21 +305,27 @@ impl Rows<'_, '_> {
         self.y + (self.high / 2.0).round()
     }
 
-    fn button(&mut self, at: Rect, does: Action) {
+    /// The colour of what is on it.
+    fn button(&mut self, at: Rect, does: Action, bar: bool) -> Argb {
         let area = Area::of(at);
-        if self.mouse.is_some_and(|m| area.has(m)) {
-            self.p.stretch(Icon::MenuRow, at, false, WHITE);
-        }
         self.hits.buttons.push(Button { does, area });
+        self.p.entry_ground(at, bar, self.mouse.is_some_and(|m| area.has(m)))
     }
 
     fn title(&mut self) {
         let (y, right) = (self.middle(), self.all.x + self.all.w - self.pad);
         let icon = |x: f32| (x + self.icon / 2.0).round();
+        self.p.title_ground(Rect {
+            x: self.all.x + 2.0,
+            w: self.all.w - 4.0,
+            y: self.all.y + 4.0,
+            h: self.y + self.high - self.all.y - 4.0,
+        });
         let [left, close] = [icon(self.all.x + self.pad), icon(right - self.icon)];
         self.button(
             Rect { x: right - self.icon, y: y - self.icon / 2.0, w: self.icon, h: self.icon },
             Action::Settings,
+            false,
         );
         self.p.icon(Icon::RowSettings, [left, y], 0.0, WHITE);
         self.p.icon(Icon::RowClose, [close, y], 0.0, WHITE);
@@ -331,13 +337,13 @@ impl Rows<'_, '_> {
         let w = ((self.all.w - 2.0 * self.pad) / TABS.len() as f32).floor();
         for (n, (word, tab)) in TABS.into_iter().enumerate() {
             let at = Rect { x: self.all.x + self.pad + n as f32 * w, y: self.y, w, h: self.high };
-            self.button(at, Action::Tab(tab));
+            let color = self.button(at, Action::Tab(tab), true);
             let look = if tab == open { 1.0 } else { self.theme.window.quiet.max(0.6) };
             let start = [(at.x + (w - self.p.entry_width(word)) / 2.0).round(), self.middle() + self.base];
-            self.p.entry(word, start, faint(WHITE, look));
+            self.p.entry(word, start, faint(color, look));
             if tab == open {
                 let h = (self.high / 12.0).round().max(2.0);
-                let gold = self.theme.colour(Tint::Gold).premultiplied();
+                let gold = self.p.sheet.game.map_or(self.theme.colour(Tint::Gold), |game| game.chosen).premultiplied();
                 self.p.fill(Rect { x: at.x + self.beside, y: at.y + at.h - h, w: w - 2.0 * self.beside, h }, gold);
             }
         }
@@ -386,9 +392,9 @@ impl Rows<'_, '_> {
 
     /// All of it is one button. `on`: it is a switch.
     fn row(&mut self, word: Word, icon: Option<Icon>, on: Option<bool>, does: Action, x: f32, w: f32) {
-        self.button(Rect { x, y: self.y, w, h: self.high }, does);
+        let color = self.button(Rect { x, y: self.y, w, h: self.high }, does, on.is_none());
         let (y, look) =
-            (self.middle(), faint(WHITE, if on == Some(false) { self.theme.window.quiet.max(0.6) } else { 1.0 }));
+            (self.middle(), faint(color, if on == Some(false) { self.theme.window.quiet.max(0.6) } else { 1.0 }));
         let mut text = x + self.beside;
         if let Some(icon) = icon {
             self.p.icon(icon, [(x + self.icon / 2.0).round(), y], 0.0, look);
@@ -408,8 +414,8 @@ impl Rows<'_, '_> {
         self.p.entry(word, [start, y + self.base], WHITE);
         let left = (start + self.widest + self.beside).round();
         for (x, icon, does) in [(left, Icon::Left, does[0]), (right - self.icon, Icon::Right, does[1])] {
-            self.button(Rect { x, y: self.y, w: self.icon, h: self.high }, does);
-            self.p.icon(icon, [(x + self.icon / 2.0).round(), y], 0.0, WHITE);
+            let color = self.button(Rect { x, y: self.y, w: self.icon, h: self.high }, does, false);
+            self.p.icon(icon, [(x + self.icon / 2.0).round(), y], 0.0, color);
         }
         let middle = (left + self.icon + right - self.icon) / 2.0;
         let mut digits = [0; 10];

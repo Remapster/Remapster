@@ -59,6 +59,8 @@ weight = 500            # 400 is normal, 700 is bold
 tips = 17               # what a button does
 menu = 17               # the menu of a right click, the settings and the edit mode
 second = 0.65           # how strong the quieter one of two texts is, such as the map beside the zone
+rim = 0                 # how wide the dark line around the letters is, by their size, up to 0.4; 0 is none
+space = 0               # how much farther apart they are than the font has them, by their size, up to 0.3
 
 # The pictures on the maps.
 [sizes]
@@ -95,3 +97,10 @@ quiet = 0.4             # how strong an entry is that does nothing now
 [window]
 tip = 16                # the size of tip.svg before it is stretched: it lies under the notes
 rule = 0.5              # how strong the thin lines between things are
+
+# Windows, menus, notes and the compass that look like the game's own windows. Their pattern and their frame come from the player's own
+# game, which is only read, and menu-bar.svg and title-bar.svg from this theme. If they cannot be read, the pictures of the theme stay.
+[game]
+window = 0              # one of the game's window types, from 1 to 8; 0 is none, and then the rest here does nothing
+chosen = "#e8283c"      # the line under what is chosen
+over = "#ffb44a"        # writing under the mouse

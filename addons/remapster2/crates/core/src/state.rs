@@ -60,6 +60,8 @@ pub struct Snapshot {
     pub weather: Option<Weather>,
     /// The game would open its own widescan here.
     pub can_scan: bool,
+    /// Which of the eight looks the game's own windows have, from 1. 0 while nobody knows.
+    pub game_window: u8,
 }
 
 /// The game's own time.

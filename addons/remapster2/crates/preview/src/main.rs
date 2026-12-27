@@ -15,13 +15,18 @@ use rm_core::{
 };
 use rm_preview::{Painter, write_png};
 use rm_raster::{Folders, Worker};
-use std::path::{Path, PathBuf};
+use std::{
+    path::{Path, PathBuf},
+    sync::OnceLock,
+};
 
 const USAGE: &str = "rm-preview PACK ZONE-MAP EAST NORTH HEADING ZOOM WIDTHxHEIGHT OUT.png [OPTIONS]
   PACK         folder of the map pack
   EAST NORTH   where the player stands, in yalms
   HEADING      where the player looks, in degrees: 0 north, 90 east
   ZOOM         clicks on zoom in; below 0 on zoom out
+  --game FOLDER    the folder of the game, for themes that look like its own windows
+  --game-window N  which of its eight looks the player has chosen there
   --themes FOLDER  the folder with theme packages
   --theme NAME     a theme of it for everything: package/pack, or the pack alone
   --minimap NAME   one only for the minimap
@@ -57,6 +62,8 @@ const USAGE: &str = "rm-preview PACK ZONE-MAP EAST NORTH HEADING ZOOM WIDTHxHEIG
   --type TEXT      and types a name there
   --layer NAME     switches a layer on or off, in both views";
 
+static GAME: OnceLock<PathBuf> = OnceLock::new();
+
 /// What the game would show behind the map.
 const BACKGROUND: [u8; 4] = [0x50, 0x64, 0x5A, 0xFF];
 
@@ -85,9 +92,12 @@ fn run() -> Result<(), String> {
     let (mut scan, mut track, mut moved) = (None, None, [0.0; 2]);
     let (mut camera, mut sees, mut menu_open) = (None, None, false);
     let (mut pins, mut has_pins, mut chooses, mut types) = (0, false, false, None::<String>);
+    let mut game_window = 0;
     let mut all = std::env::args().skip(1);
     while let Some(argument) = all.next() {
         match argument.as_str() {
+            "--game" => _ = GAME.set(all.next().ok_or(USAGE)?.into()),
+            "--game-window" => game_window = all.next().ok_or(USAGE)?.parse().map_err(|_| USAGE)?,
             "--themes" => themes = all.next().ok_or(USAGE)?.into(),
             "--player" => player = all.next().ok_or(USAGE)?.into(),
             "--theme" | "--minimap" | "--fullmap" | "--compass" => {
@@ -192,6 +202,8 @@ fn run() -> Result<(), String> {
     then.append(&mut last);
 
     let who: Vec<_> = (0..count).map(|i| someone(i, &now)).collect();
+    now.game_window = game_window;
+    rm_raster::skin::read_with(|n| std::fs::read(GAME.get()?.join(format!("ROM/0/{}.DAT", 13 + n))).ok());
     let mut worker = Worker::new(Folders { maps: pack.into(), themes, settings: player });
     let (mut list, mut painter, mut wanted) = (DrawList::default(), Painter::default(), Wanted::default());
     // Painting takes long, and only the last frame is looked at. The others give the painter their uploads.

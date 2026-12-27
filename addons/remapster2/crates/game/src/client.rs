@@ -67,6 +67,8 @@ struct Found {
     names: Option<Names>,
     /// See `hide_compass`.
     compass: Option<usize>,
+    /// The address of the global with the object that has the settings.
+    settings: Option<usize>,
 }
 static FOUND: OnceLock<Found> = OnceLock::new();
 
@@ -83,6 +85,7 @@ fn found() -> Option<&'static Found> {
             widescan: find_listed(&code).zip(find_mog_house(&code)),
             names: find_names(&code),
             compass: find_compass(&code),
+            settings: find_settings(&code),
         });
     }
     FOUND.get()
@@ -287,6 +290,37 @@ fn find_names(code: &[u8]) -> Option<Names> {
 /// Where the names are, if this version of the game has them where we know them.
 pub fn names() -> Option<Names> {
     FOUND.get()?.names
+}
+
+// ---- The look of the windows ----
+
+/// The functions that give a setting by its number: they load the object with all of them from a global, and give -1 without one.
+const SETTING: &str = "8B 0D ?? ?? ?? ?? 85 C9 74 ?? 8B 44 24 04 50 E8 ?? ?? ?? ?? C3 83 C8 FF C3";
+/// Gives the entry of a number: 44 bytes for each, in a list whose address is at 4 of the object.
+const ITS_ENTRY: &str = "8B 49 04 85 C9 74 10 8B 44 24 04 8D 14 80 8D 04 50 8D 04 81 C2 04 00 33 C0 C2 04 00";
+const ENTRY_SIZE: usize = 44;
+/// Config, Windows, Shared, Window Type: from 0 to 7.
+const WINDOW_TYPE: usize = 18;
+
+fn find_settings(code: &[u8]) -> Option<usize> {
+    let ([_], [first, others @ ..]) = (&find(code, ITS_ENTRY)[..], &find(code, SETTING)[..]) else { return None };
+    let global = number(code, first + 2)?;
+    others.iter().all(|at| number(code, at + 2) == Some(global)).then_some(global)
+}
+
+/// Which of its eight looks the game's windows have, from 1. 0 when that is not known. It is read and never called or changed, and
+/// counts only if the entry is as we know it: its number, and the smallest and the largest value.
+pub fn window_type() -> u8 {
+    let look = || {
+        let object = win::read(FOUND.get()?.settings?).filter(|p| *p != 0)?;
+        let entry = win::read(object.checked_add(4)?).filter(|p| *p != 0)?.checked_add(WINDOW_TYPE * ENTRY_SIZE)?;
+        let mut all = [0; ENTRY_SIZE];
+        win::read_into(entry, &mut all)?;
+        let [key, value, least, most] = [4, 8, 24, 28].map(|at| number(&all, at));
+        (key == Some(WINDOW_TYPE) && least == Some(0) && most == Some(7))
+            .then_some(value.filter(|n| *n <= 7)? as u8 + 1)
+    };
+    look().unwrap_or(0)
 }
 
 // ---- The characters ----

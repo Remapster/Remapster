@@ -652,6 +652,8 @@ static void(__stdcall* get_names)(char (*)[24]);
 static void(__stdcall* order)(UINT, UINT);
 static void(__stdcall* get_typed)(char*);
 static UINT(__stdcall* can_hide)();
+static UINT(__stdcall* window_type)();
+static int(__stdcall* game_file)(const char*, char*, UINT);
 static void load() {
     launcher->load();
     ask_panic = launcher->get<decltype(ask_panic)>("standin_panic");
@@ -670,6 +672,8 @@ static void load() {
     order = launcher->get<decltype(order)>("standin_order");
     get_typed = launcher->get<decltype(get_typed)>("standin_typed");
     can_hide = launcher->get<decltype(can_hide)>("standin_can_hide");
+    window_type = launcher->get<decltype(window_type)>("standin_window");
+    game_file = launcher->get<decltype(game_file)>("standin_game_file");
 }
 
 static void test_picture() {
@@ -1674,6 +1678,67 @@ static void test_event() {
     CHECK(map_comes(), "and comes back after it");
 }
 
+// The look of the game's windows: setting 18 of its list, with its number, the smallest and the largest value.
+static void test_window_type() {
+    typedef int Entry[11];
+    const auto list = in_game<Entry*>("settings");
+    void** const global = in_game<void**>("settings_global");
+    void** const object = (void**)*global;
+    int* const it = list[18];
+    auto known = [&] { *global = object, object[1] = list, it[1] = 18, it[2] = 3, it[6] = 0, it[7] = 7; };
+    auto now = [] { frame(), frame(); return window_type(); };
+    CHECK(now() == 0, "the game has no window type yet: the map knows none");
+    bool ok = true;
+    for (UINT n = 0; n < 8; ++n) known(), it[2] = n, ok &= now() == n + 1;
+    CHECK(ok, "each of the eight window types is known at once");
+    BYTE* edge = (BYTE*)VirtualAlloc(nullptr, 0x2000, MEM_RESERVE, PAGE_READWRITE);
+    VirtualAlloc(edge, 0x1000, MEM_COMMIT, PAGE_READWRITE);
+    struct { const char* what; void* list; void* object; int at, value; } const ways[] = {
+        {"a value beyond the last", list, object, 2, 8}, {"one below the first", list, object, 2, -1},
+        {"the largest number", list, object, 2, 0x7FFFFFFF}, {"another setting", list, object, 1, 17},
+        {"another smallest value", list, object, 6, 1}, {"another largest value", list, object, 7, 15},
+        {"no object", list, nullptr, 2, 3}, {"no list", nullptr, object, 2, 3},
+        {"an object that is nowhere", list, (void*)0x10, 2, 3}, {"one at the end of all memory", list, (void*)~3u, 2, 3},
+        {"a list that is nowhere", (void*)0x10, object, 2, 3}, {"one at the end of all memory", (void*)~3u, object, 2, 3},
+        {"a list that ends in the middle of the setting", edge + 0x1000 - 18 * 44 - 12, object, 2, 3},
+    };
+    for (auto& way : ways) {
+        known(), it[way.at] = way.value, object[1] = way.list, *global = way.object;
+        const UINT is = now();
+        known();
+        CHECK(is == 0 && now() == 4, "  %s: it is not known, and later it is again: %u", way.what, is);
+    }
+    VirtualFree(edge, 0, MEM_RELEASE);
+}
+
+// The files of the game are where it was loaded from, wherever the program itself is.
+static void test_game_file() {
+    static char got[5000], want[4000];
+    for (int i = 0; i < 4000; ++i) want[i] = char(i * 7);
+    char folder[MAX_PATH];
+    GetCurrentDirectoryA(MAX_PATH, folder);
+    CreateDirectoryA("ROM", nullptr), CreateDirectoryA("ROM\\0", nullptr), CreateDirectoryA("ROM\\0\\15.DAT", nullptr);
+    auto put = [&](DWORD size) {
+        HANDLE f = CreateFileA("ROM\\0\\14.DAT", GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS, 0, nullptr);
+        WriteFile(f, want, size, &size, nullptr), CloseHandle(f);
+    };
+    put(4000);
+    SetCurrentDirectoryA("windower"); // the game's own folder counts, and not this one
+    CHECK(game_file("ROM/0/14.DAT", got, 5000) == 4000 && !memcmp(got, want, 4000), "a file of the game is read");
+    CHECK(game_file("ROM/0/14.DAT", got, 4000) == 4000, "one that is just as long as it may be");
+    CHECK(game_file("ROM/0/14.DAT", got, 3999) == -1, "a longer one is not");
+    CHECK(game_file("ROM/0/16.DAT", got, 5000) == -1 && game_file("ROM/0/15.DAT", got, 5000) == -1, "nor one that is missing, nor a folder");
+    SetCurrentDirectoryA(folder);
+    HANDLE f = CreateFileA("ROM\\0\\14.DAT", GENERIC_READ, 0, nullptr, OPEN_EXISTING, 0, nullptr);
+    CHECK(game_file("ROM/0/14.DAT", got, 5000) == -1, "nor one that another program holds");
+    CloseHandle(f);
+    f = CreateFileA("ROM\\0\\14.DAT", GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING, 0, nullptr);
+    CHECK(game_file("ROM/0/14.DAT", got, 5000) == 4000, "but one that the game reads itself");
+    CloseHandle(f);
+    put(0);
+    CHECK(game_file("ROM/0/14.DAT", got, 5000) == 0, "an empty one has nothing in it");
+}
+
 // The game's own compass, as the game makes it, at any place of two pages of which each can have a protection of its own.
 static BYTE* pages = (BYTE*)VirtualAlloc(nullptr, 0x2000, MEM_RESERVE | MEM_COMMIT, PAGE_READWRITE);
 static void** const compass_object = in_game<void**>("compass_object");
@@ -1985,6 +2050,9 @@ static void test_unknown_game() {
     float s[21];
     snapshot(s);
     CHECK(s[10] == -1, "and no target");
+    const auto it = in_game<int(*)[11]>("settings")[18];
+    it[1] = 18, it[2] = 3, it[7] = 7, frame(), frame();
+    CHECK(window_type() == 0, "nor the type of the game's windows");
     int lines = 0;
     for (auto& line : launcher->chat) lines += line.find("no dots") != std::string::npos;
     CHECK(lines == 1, "chat says it once: %d", lines);
@@ -2058,6 +2126,8 @@ int main(int argc, char** argv) {
     test_target();
     test_event();
     test_hide_compass();
+    test_window_type();
+    test_game_file();
     test_a_full_town();
     test_packets();
     if (windower) test_binds(*(Windower*)launcher);

@@ -312,7 +312,7 @@ impl Board {
             && let Some((pixels, places)) = self.coming.take()
         {
             let size = [pixels.w as f32, pixels.h as f32];
-            self.ready = Some((Sheet::new(Tex::Pins, size, places, &[]), self.keys.clone()));
+            self.ready = Some((Sheet::new(Tex::Pins, size, places, &[], &Default::default()), self.keys.clone()));
             uploads.push(Upload { to: Tex::Pins, pixels });
         }
     }

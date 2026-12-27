@@ -24,11 +24,12 @@ use std::{
 /// The package `paper` as it is inside the program.
 static ZIP: &[u8] = include_bytes!("../../../themes/paper.zip");
 /// Our packages by their names. The addon writes them into the folder `themes`, for players to choose and to change.
-pub static SHIPPED: [(&str, &[u8]); 4] = [
+pub static SHIPPED: [(&str, &[u8]); 5] = [
     ("paper", ZIP),
     ("midnight", include_bytes!("../../../themes/midnight.zip")),
     ("blueprint", include_bytes!("../../../themes/blueprint.zip")),
     ("dark-clean", include_bytes!("../../../themes/dark-clean.zip")),
+    ("game", include_bytes!("../../../themes/game.zip")),
 ];
 /// The files of its pack, by their names in small letters. Whatever a theme leaves out comes from here, and no file on the
 /// player's computer can break it.
@@ -223,6 +224,8 @@ pub struct Icons {
     png: BTreeMap<String, (usize, Bytes)>,
     /// Those with a mistake, which was told or will be.
     wrong: BTreeSet<String>,
+    /// The game's own windows, if the theme wants them and they can be read.
+    pub game: Option<Arc<crate::skin::Skin>>,
 }
 
 impl Icons {
@@ -465,7 +468,7 @@ pub fn compose(widget: Widget, of: Option<Of>) -> Composed {
         wrong.extend(content.mistake.clone().map(|mistake| (content.shown.clone(), mistake)));
     }
     let looks = looks(widget, files, &folders, (&mut wrong, &mut good));
-    let theme = theme.on(&looks[0]);
+    let mut theme = theme.on(&looks[0]);
 
     let (css, fonts) = (theme.css(), svg::fonts(fonts));
     let (mut icons, mut weight) = (Icons::default(), 0);
@@ -475,6 +478,10 @@ pub fn compose(widget: Widget, of: Option<Of>) -> Composed {
             let to = if key.ends_with(".png") { &mut icons.png } else { &mut icons.svg };
             to.insert(stem(key).to_ascii_lowercase(), (2 * folders.len() + n, Bytes::Ours(bytes)));
         }
+    }
+    icons.game = crate::skin::of(theme.game.window as u8);
+    if let Some(game) = &icons.game {
+        (theme.game.ground, theme.game.bar) = (game.ground, game.bar);
     }
     let mut tones = BTreeMap::<Tone, Icons>::new();
     let mut strange = BTreeSet::new();

@@ -77,6 +77,8 @@ pub struct Theme {
     pub markers: Markers,
     pub cone: Cone,
     pub place: Arrangement,
+    /// Which of the game's own windows the windows here look like, from 1 to 8. 0: they have the pictures of the theme.
+    pub game: Game,
     /// In the order of `Part`. `None`: this theme does not have it.
     pub buttons: [Option<Spot>; Part::ALL.len()],
     pub entries: Entries,
@@ -158,6 +160,10 @@ numbers! {
         icons "icons" 8.0 40.0,
         /// How strong the second of two texts is.
         second "second" 0.0 1.0,
+        /// How wide the dark line around the letters is, by their size.
+        rim "rim" 0.0 0.4,
+        /// How much farther apart they are than the font has them, by their size.
+        space "space" 0.0 0.3,
     }
 }
 
@@ -322,6 +328,27 @@ numbers! {
     }
 }
 
+/// Windows like those of the game.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct Game {
+    pub window: f32,
+    /// What the game multiplies its pattern with, at the top of a window and at the bottom. No theme says that: it is in the game's file.
+    pub ground: [Colour; 2],
+    /// The same for what is always there and lets the game shine through, such as the compass.
+    pub bar: [Colour; 2],
+    /// The line under what is chosen, and the text of what is under the mouse.
+    pub chosen: Colour,
+    pub over: Colour,
+}
+
+impl Game {
+    fn read(&mut self, s: &mut Section) {
+        s.number("window", 0.0..=8.0, &mut self.window);
+        s.colour("chosen", 0, &mut self.chosen);
+        s.colour("over", 0, &mut self.over);
+    }
+}
+
 numbers! {
     /// What the camera sees, on a map.
     Cone {
@@ -471,6 +498,7 @@ impl Theme {
         });
         r.section("cone", |s| self.cone.read(s));
         r.section("place", |s| self.place.read(s));
+        r.section("game", |s| self.game.read(s));
         r.section("buttons", |s| {
             for ((name, _), button) in Part::ALL.into_iter().zip(&mut self.buttons) {
                 s.value(name, button, parts::spot_from);
@@ -539,7 +567,15 @@ impl Theme {
     /// The same in a colour by its name in `css`.
     pub fn written(&self, weight: f32, colour: &str) -> String {
         let font = crate::paint::escaped(&self.text.font);
-        format!(r#"class="fill-{colour}" font-family="{font}" font-weight="{}""#, weight.round())
+        let TextSizes { rim, space, .. } = self.text.size;
+        let mut more = String::new();
+        if rim > 0.0 {
+            more += &format!(r##" stroke="#000" stroke-width="{rim}em" paint-order="stroke""##);
+        }
+        if space > 0.0 {
+            more += &format!(r#" letter-spacing="{space}em""#);
+        }
+        format!(r#"class="fill-{colour}" font-family="{font}" font-weight="{}"{more}"#, weight.round())
     }
 }
 
@@ -612,7 +648,7 @@ mod tests {
 
     #[test]
     fn the_theme_we_ship_has_every_value_and_every_colour_of_its_pictures() {
-        let sections = "[colours]\n[text]\n[sizes]\n[border]\n[window]\n[ruler]\n[bar]\n[menu]\n[names]\n[markers]\n[cone]\n[place]\n[buttons]\n[entries]\n";
+        let sections = "[colours]\n[text]\n[sizes]\n[border]\n[window]\n[ruler]\n[bar]\n[menu]\n[names]\n[markers]\n[cone]\n[place]\n[buttons]\n[entries]\n[game]\n";
         let (none, all) = Theme::default().read(sections, None);
         assert!(none.is_empty() && all.len() > 140, "{none:?}, {}", all.len());
         for widget in Widget::ALL {

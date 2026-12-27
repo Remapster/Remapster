@@ -128,6 +128,7 @@ impl Files {
             self.look();
         }
         self.take(wanted);
+        self.themes.follow(wanted.game_window);
         if self.looked.is_none_or(|t| t.elapsed() >= self.every) {
             self.themes.look();
             let [shared, own, words] = self.look_again();

@@ -1,0 +1,16 @@
+# A square map, as only that can have the frame of a window.
+[place]
+shape = "square"
+
+[buttons]
+zoom-in = "top-left"
+zoom-out = "top-right"
+lock = "bottom-right"
+full = "bottom-left"
+
+[border]
+radius = 0
+lines = [
+    { colour = "ink", width = 3, strength = 1, inside = 0 },
+    { colour = "gold", width = 1.5, strength = 1, inside = 0 },
+]

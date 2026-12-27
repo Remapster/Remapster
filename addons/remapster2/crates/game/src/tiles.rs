@@ -51,6 +51,8 @@ static FILES: Mutex<()> = Mutex::new(());
 
 fn work(session: u32, folders: Folders, mut ends: Ends) {
     let _files = FILES.lock().unwrap_or_else(|e| e.into_inner());
+    #[cfg(not(feature = "standin"))]
+    rm_raster::skin::read_with(|n| win::game_file(&format!("ROM/0/{}.DAT", 13 + n), rm_raster::skin::LIMIT));
     let mut worker = Worker::new(folders); // here, as it reads files
     let (mut wanted, mut seen, mut short) = (Wanted::default(), 0, false);
     'session: while addon::is_live(session) {

@@ -122,7 +122,7 @@ impl Compass {
         let strength = if (strength - to).abs() < 0.004 { to } else { strength };
         self.strength = Some(strength);
 
-        p.stretch(Icon::Compass, strip.all, false, faint(WHITE, strength));
+        p.window(Icon::Compass, strip.all, faint(WHITE, strength));
         directions(p, theme, strip, a.camera, strength);
         let notch = [strip.all.middle()[0], (strip.all.y + p.size(Icon::CompassNotch) / 2.0).round()];
         p.icon(Icon::CompassNotch, notch, 0.0, faint(WHITE, strength));

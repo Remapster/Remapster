@@ -35,7 +35,7 @@ pub mod read;
 mod ruler;
 pub mod scan;
 pub mod settings;
-mod sheet;
+pub mod sheet;
 mod sheets;
 pub mod state;
 pub mod swap;

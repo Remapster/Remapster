@@ -118,7 +118,9 @@ impl Sheets {
             return false;
         }
         let size = [sheet.w as f32, sheet.h as f32];
-        let of = |w: Widget| (w, Sheet::new(Tex::Sheet(widget), size, places.to_vec(), &self.items[w]));
+        let of = |w: Widget| {
+            (w, Sheet::new(Tex::Sheet(widget), size, places.to_vec(), &self.items[w], &self.worn[w].theme.game))
+        };
         let sheets = Widget::ALL.into_iter().filter(|w| self.of(*w) == widget).map(of).collect();
         // The sheet comes last: until then the old one is used, whose pictures are elsewhere on it.
         let around = around.into_iter().flat_map(|a| [Tex::Mask, Tex::Frame].into_iter().zip(a));
@@ -157,6 +159,7 @@ impl Sheets {
             // Also when it needed no other pictures.
             if self.used[of] == self.asked[of].version && self.worn[widget] != newest[widget] {
                 self.worn[widget] = newest[widget].clone();
+                self.ready[widget].iter_mut().for_each(|sheet| sheet.wear(&newest[widget].theme.game));
                 changed = true;
             }
         }

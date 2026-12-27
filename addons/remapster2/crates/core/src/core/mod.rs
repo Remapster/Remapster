@@ -115,6 +115,8 @@ pub struct Core {
     pins: Board,
     /// Of the last snapshot: the game would open its own widescan here.
     can_scan: bool,
+    /// And how its own windows look.
+    game_window: u8,
 
     screen: [u32; 2],
     layout: Option<Layout>,
@@ -322,6 +324,9 @@ impl Core {
         self.target = now.target;
         self.dots.advance(passed, now);
         self.can_scan = now.can_scan;
+        if now.game_window > 0 {
+            self.game_window = now.game_window;
+        }
         self.scan.advance(self.clock, now.visible.then_some(now.zone));
         if now.visible {
             let index = &self.index;
@@ -433,6 +438,7 @@ impl Core {
             && told.tiles == self.tiles.asked()
             && told.received == self.received
             && told.me == self.me
+            && told.game_window == self.game_window
             && told.keep.version == self.keep.version
         {
             return None;
@@ -448,6 +454,7 @@ impl Core {
             paper: self.paper.asked,
             map,
             me: self.me,
+            game_window: self.game_window,
             keep: self.keep.clone(),
             data,
             tiles: self.tiles.asked().to_vec(),

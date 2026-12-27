@@ -31,6 +31,7 @@ mod paper;
 mod pins;
 mod readable;
 mod ship;
+pub mod skin;
 mod svg;
 mod themes;
 mod whole;

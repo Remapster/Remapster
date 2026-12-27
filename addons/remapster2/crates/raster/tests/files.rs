@@ -357,11 +357,11 @@ fn a_write_that_fails_leaves_nothing_behind() {
     for _ in 0..3 {
         run.go();
     }
-    // With shipped-themes.toml and three more, which say what the addon wrote into the folder themes.
-    assert_eq!(fs::read_dir(here.0.join("settings")).unwrap().count(), 5);
+    // With shipped-themes.toml and four more, which say what the addon wrote into the folder themes.
+    assert_eq!(fs::read_dir(here.0.join("settings")).unwrap().count(), 6);
     release();
     run.go();
-    assert_eq!(fs::read_dir(here.0.join("settings")).unwrap().count(), 6);
+    assert_eq!(fs::read_dir(here.0.join("settings")).unwrap().count(), 7);
     assert!(here.read("settings/Tester with mistakes.toml").unwrap().contains("sise"));
 }
 
@@ -504,7 +504,7 @@ fn settings_of_0_2_0_survive() {
     let mut again = here.start();
     assert_eq!(again.go().1, [""; 0]);
     check(&again);
-    assert_eq!(fs::read_dir(here.0.join("settings")).unwrap().count(), 7);
+    assert_eq!(fs::read_dir(here.0.join("settings")).unwrap().count(), 8);
 
     // One with a mistake as well stays as it is until the player changes something.
     here.write(OWN, "skin = \"moss\"\nopen = 7\n");

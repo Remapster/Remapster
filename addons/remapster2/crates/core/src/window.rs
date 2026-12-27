@@ -136,6 +136,14 @@ impl Window {
         })
     }
 
+    /// Behind the title, in windows like those of the game.
+    fn title_bar(&self) -> Rect {
+        let px = |size: f32| (size * self.scale).round();
+        let (all, band, line) = (self.all, px(self.sizes.band), px(5.0));
+        let top = if self.below { self.map.y + self.map.h + band } else { all.y } + line;
+        Rect { x: all.x + 2.0, y: top, w: all.w - 4.0, h: px(self.sizes.header + self.sizes.band) - band - line }
+    }
+
     pub fn reach(&self) -> Reach {
         Reach::Box([self.map.w / 2.0, self.map.h / 2.0])
     }
@@ -278,7 +286,7 @@ impl Window {
             Rect { x: all.x, y: map.y, w: map.x - all.x, h: map.h },
             Rect { x: right, y: map.y, w: all.x + all.w - right, h: map.h },
         ] {
-            Pictures { list, clip, sheet }.stretch(Icon::Panel, all, false, WHITE);
+            Pictures { list, clip, sheet }.window(Icon::Panel, all, WHITE);
         }
         let p = Pictures { list, clip: all, sheet };
         let mouse = content.mouse.filter(|_| !full.holding());
@@ -287,6 +295,7 @@ impl Window {
         let line = self.line();
         let band = (self.sizes.band * s).round();
         let y = if self.below { bottom + band - line } else { map.y - band };
+        c.p.title_ground(self.title_bar());
         c.p.fill(Rect { x: all.x + line, y, w: all.w - 2.0 * line, h: line }, self.gold);
         let thin = line.min((s).round().max(1.0));
         let quiet = faint(self.gold, self.sizes.rule);
@@ -316,7 +325,7 @@ impl Window {
             let half = [p.width(Word::NoMap) / 2.0 + 18.0 * s, 20.0 * s].map(f32::round);
             let at = [map.middle()[0].round(), y.round()];
             let area = Area { middle: at, half, round: false };
-            p.stretch(Icon::Tip, area.rect(), false, faint(WHITE, share));
+            p.window(Icon::Tip, area.rect(), faint(WHITE, share));
             p.word(Word::NoMap, at, self.note, faint(WHITE, share));
         };
         if content.map.is_none() {
@@ -385,11 +394,11 @@ impl Window {
     /// Back to the player, and the zoom.
     fn controls(&self, c: &mut Controls, full: &Full) {
         let (s, bar, y) = (self.scale, self.bar, self.track.y);
-        c.p.stretch(Icon::Disc, self.disc, false, WHITE);
+        c.p.window(Icon::Disc, self.disc, WHITE);
         let centre = full.can_centre().then_some(Action::Centre);
         c.tool(Icon::Centre, self.disc.middle().map(f32::round), centre, false, Word::Centre);
 
-        c.p.stretch(Icon::Bar, bar, false, WHITE);
+        c.p.window(Icon::Bar, bar, WHITE);
         c.hits.holds.push((Hold::Zoom, Area::of(bar)));
         let end = ((self.sizes.bar / 2.0 + 1.0) * s).round();
         for (icon, x, does) in
@@ -402,6 +411,9 @@ impl Window {
         let line = self.line();
         let at = Rect { x: self.track.x, y: y - (line / 2.0).round(), w: self.track.w, h: line };
         let knob = self.knob(full.zoom_share());
+        // That of the game is a broad one.
+        let half = (5.0 * s).round();
+        let at = if c.p.sheet.game.is_some() { Rect { y: y - half, h: 2.0 * half, ..at } } else { at };
         c.p.fill(at, faint(self.gold, 0.55));
         c.p.fill(Rect { w: knob[0] - at.x, ..at }, self.gold);
         c.p.icon(Icon::Knob, knob, 0.0, WHITE);
@@ -413,7 +425,7 @@ impl Window {
             return;
         }
         let (s, middle) = (self.scale, self.scan.middle().map(f32::round));
-        c.p.stretch(Icon::Disc, self.scan, false, WHITE);
+        c.p.window(Icon::Disc, self.scan, WHITE);
         let Ready::Rests(left) = content.scan else {
             let word = if content.scan == Ready::Yes { Word::Scan } else { Word::NoScan };
             let does = (content.scan == Ready::Yes).then_some(Action::Scan);
@@ -563,7 +575,9 @@ mod tests {
             }
             let ([x, y], clip) = w.title();
             assert!(clip.and(w.map).h == 0.0 && y > clip.y && y < clip.y + clip.h && x < 300.0);
-            let map = w.map;
+            let (map, bar) = (w.map, w.title_bar());
+            assert!(bar.and(w.all) == bar && bar.and(map).h == 0.0 && bar.h == usual.title_bar().h && bar.h > 40.0);
+            assert!((bar.y..bar.y + bar.h).contains(&w.header_middle()));
             assert_eq!([w.header_middle() > map.y, w.strip() > map.x], [below, right]);
             assert_eq!([w.bar.x > 900.0, w.bar.y > 500.0], controls.map(|c| c > 0));
         }
