@@ -1,0 +1,118 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "castle",
+   "why": "the whole map as the game map draws it: halls, corridors, and the rotundas with their balconies",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "notfloor",
+     "box": [
+      176,
+      176,
+      320,
+      320
+     ],
+     "h": [
+      8.5,
+      30
+     ],
+     "why": "tops of ceiling ribs, door lintels, the rotundas' upper rim (24) and an object above the corridor ceiling (20): the highest real floor is 8.05"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings of the halls, corridors and rotundas"
+    },
+    {
+     "op": "cut",
+     "h": 6,
+     "box": [
+      240,
+      240,
+      256,
+      256
+     ],
+     "why": "scrap of hall ceiling at 17 hanging over the open hole in the middle of the great hall, where no floor lies to cut from"
+    }
+   ]
+  },
+  {
+   "name": "rotundas",
+   "why": "the rotunda floors at -4, which run on under the balconies at 0, 4 and 8",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      217.5,
+      201.5,
+      230.5,
+      214.5
+     ],
+     "h": [
+      -4.3,
+      -3.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      265.5,
+      201.5,
+      278.5,
+      214.5
+     ],
+     "h": [
+      -4.3,
+      -3.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      217.5,
+      281.5,
+      230.5,
+      294.5
+     ],
+     "h": [
+      -4.3,
+      -3.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      265.5,
+      281.5,
+      278.5,
+      294.5
+     ],
+     "h": [
+      -4.3,
+      -3.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": -3.4,
+     "why": "the balconies at 0, 4 and 8 and everything else above the rotunda floors"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:120"
+     ],
+     "why": "middle piece of the great hall: its sides reach down into the hole below -4, and it is no part of the rotundas"
+    }
+   ]
+  }
+ ]
+}
