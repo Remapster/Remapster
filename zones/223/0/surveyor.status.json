@@ -1,0 +1,158 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (deck 0.997; all floor 0.997); marked not floor, in none of these shares: 2570.2 m.u.² of reached floor: deck.ops[2] 2570.2 (the cloth awning at the stern, a canopy top); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "dd5fa09cfe53b31c5af37c75cd97c7798031d64d",
+    "walkable.geojson": "a76cb2bedf6da55cfccf58825f00fcdcaf0f4ca6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stairs-down",
+   "text": "The dark opening in the middle of the deck is the stairway down to the Lower Deck (223/101): the steps belong to that map, so this map's picture shows a black hole. The low sides and the south end stand; people come in from the north. The data has a floor at 3.9 to 6.1 yalms over the opening, which no surface shows: do not draw it as a raised floor.",
+   "applies_to": {
+    "box": [
+     241,
+     215,
+     271,
+     257
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stern-walk",
+   "text": "The deck at 3.3 yalms runs all the way round behind the raised cabin, under a cloth awning the trim removes. The awning is the whole of what brief.md calls the upper-level piece P2: it is a canopy top, not a bridge. Draw no floor-L1 and no dashed walls for it.",
+   "applies_to": {
+    "box": [
+     200,
+     361,
+     312,
+     443
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cabin",
+   "text": "The raised cabin at the stern is an open platform at 6.5 to 7.2 yalms, up the broad stairs from the deck at 3.1. Its outer edge has a railing and is a drop to the deck. The blue ring inside it is the engine under the stern propeller, with its own railing; the black spot at its middle is where the mast was cut. The data counts the ring as floor, but it is machinery behind a railing.",
+   "applies_to": {
+    "box": [
+     218,
+     294,
+     294,
+     426
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bulwark-tops",
+   "text": "The data has thin strips of floor on top of the ship's side, on the carved bow and on the wooden ledge at the stern (7.4 to 8.6 yalms). They are the top of the hull, not walkways. The deck ends at the inner foot of the side; the outer edge is the ship's outline.",
+   "applies_to": {
+    "box": [
+     164,
+     48,
+     348,
+     453
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "side-platforms",
+   "text": "A small platform stands outside the hull on each side, about 4 yalms below the deck, and the data has no way to it. The four round pods on arms are the side engines. Neither is part of the deck.",
+   "applies_to": {
+    "box": [
+     152,
+     144,
+     360,
+     375
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bow-line",
+   "text": "The wall preview has a curved line across the open foredeck, from (220, 124) over (256, 100) to (291, 124). The picture shows plain planks there: no wall.",
+   "applies_to": {
+    "box": [
+     219,
+     98,
+     293,
+     126
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed",
+   "text": "There is no game map to compare with. The trim removes the two large and four small propellers, the bow mast's upper part, the cabin's roof and frieze, and the awning. All hang over floor, or are the blades of the side engines.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "dd5fa09cfe53b31c5af37c75cd97c7798031d64d",
+    "walkable.geojson": "a76cb2bedf6da55cfccf58825f00fcdcaf0f4ca6"
+   },
+   "outputs": {
+    "trim.json": "f7334fe1f5a4ee4dee7bf57f7df6cb4beb175c81"
+   }
+  }
+ ]
+}
