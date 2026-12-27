@@ -261,6 +261,17 @@ class Rebase(unittest.TestCase):
                          ([{'id': 'x', 't': 2}, {'id': 'y', 't': 3}, {'id': 'z', 't': 1}], 2, {'a': [1]}, []))
 
 
+    def test_the_lists_of_a_key_go_one_by_one_too_and_the_persons_order_stays(self):
+        base = {'decor': {'areas': [], 'items': [{'id': i, 't': 1} for i in 'abc'], 'removed': []}}
+        mine = {'decor': {'areas': [], 'items': [{'id': i, 't': 1} for i in 'cb'], 'removed': [{'id': 'a', 't': 1}]}}
+        now = {'decor': {'areas': [], 'items': [{'id': i, 't': 2 if i == 'b' else 1} for i in 'abcd'], 'removed': []}}
+        got, both = E.rebase(mine, base, now)
+        self.assertEqual((got, both), ({'decor': {'areas': [], 'items': [{'id': 'c', 't': 1}, {'id': 'b', 't': 2}, {'id': 'd', 't': 1}],
+                                                  'removed': [{'id': 'a', 't': 1}]}}, []))
+        now['decor']['items'][0]['t'] = 3
+        self.assertEqual(E.rebase(mine, base, now)[1], ['a'])
+
+
 class Drafts(Repo):
     def test_a_draft_is_kept_listed_and_put_away_and_the_last_ones_stay(self):
         state, base = self.state()

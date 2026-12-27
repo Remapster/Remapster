@@ -322,6 +322,12 @@ class Command(Served):
         self.assertEqual(len(shown), 1)
         self.assertFalse(os.path.exists(editdoc.folder(self.repo, 'server.json')))
 
+    def test_a_page_goes_on_after_the_editor_was_started_again(self):
+        first = edit.Editor(self.repo).token
+        self.assertEqual((edit.Editor(self.repo).token, len(first)), (first, 32))
+        edit.atomic_write(editdoc.folder(self.repo, 'token'), '')
+        self.assertNotEqual(edit.Editor(self.repo).token, first)
+
     def test_a_port_that_is_taken_is_said_when_it_was_asked_for(self):
         with self.assertRaisesRegex(SystemExit, 'cannot be used'):
             self.main('--port', str(self.server.server_address[1]))

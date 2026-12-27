@@ -278,14 +278,30 @@ def _ids(*lists):
                len({x['id'] for x in xs}) == len(xs) for xs in lists)
 
 
-def _merged(was, mine, new, same):
-    """([what counts], [ids that both changed]) of three {id: thing}: the files' in their order, then what the person added."""
+def _merged(was, mine, new, same, where=lambda x: None):
+    """([what counts], [ids that both changed]) of three {id: thing}: in the files' order and then what the person added, or in the
+    person's order when the person changed that. `where`: which list a thing is in, of several in one."""
     out, both = [], []
-    for i in dict.fromkeys([*new, *mine, *was]):
+    stay = {i for i in mine if i in was and where(mine[i]) == where(was[i])}
+    moved = [i for i in mine if i in stay] != [i for i in was if i in stay]
+    for i in dict.fromkeys([*mine, *new, *was] if moved else [*new, *mine, *was]):
         got, clash = _three(was.get(i), mine.get(i), new.get(i), same)
         both += [i] if clash else []
         out += [got] if got is not None else []
     return out, both
+
+
+def _merge(name, was, mine, new):
+    """As `_three`, of one key of the state, with the names of what both changed: things with ids one by one, also when a key has
+    several lists of them (`decor`), and anything else as a whole."""
+    three = was, mine, new
+    if any(three) and _ids(*(x or [] for x in three)):
+        return _merged(*({x['id']: x for x in xs or []} for xs in three), lambda a, b: a == b)
+    if any(three) and all(isinstance(x or {}, dict) and _ids(*(x or {}).values()) for x in three):
+        got = {k: _merge(k, *((x or {}).get(k) for x in three)) for k in dict.fromkeys(k for x in (new, mine) for k in x or {})}
+        return {k: v for k, (v, _) in got.items() if v is not None}, list(dict.fromkeys(i for _, both in got.values() for i in both))
+    got, clash = _three(*three, lambda a, b: a == b)
+    return got, [name] if clash else []
 
 
 def rebase(state, base, now):
@@ -294,19 +310,15 @@ def rebase(state, base, now):
     entry of another list whose entries have one. A key that `state` does not have was not changed."""
     out, mine = {}, {**base, **state}
     same = lambda a, b: (a and a[0]) == (b and b[0]) and _plain(a and a[1]) == _plain(b and b[1])
-    placed, both = _merged(_placed(base), _placed(mine), _placed(now), same)
+    placed, both = _merged(_placed(base), _placed(mine), _placed(now), same, lambda x: x[0])
     for k in dict.fromkeys([*now, *mine]):
-        three = [x.get(k) for x in (base, mine, now)]
         if k in ('labels', 'removed'):            # those of compose last, as `read` has them
             out[k] = sorted((e for where, e in placed if where == k), key=lambda e: FROM in e)
-        elif any(three) and _ids(*(x or [] for x in three)):
-            out[k], clash = _merged(*({x['id']: x for x in xs or []} for xs in three), lambda a, b: a == b)
-            both += clash
-        else:
-            got, clash = _three(*three, lambda a, b: a == b)
-            both += [k] if clash else []
-            if got is not None:
-                out[k] = got
+            continue
+        got, clash = _merge(k, *(x.get(k) for x in (base, mine, now)))
+        both += clash
+        if got is not None:
+            out[k] = got
     return copy.deepcopy(out), both
 
 

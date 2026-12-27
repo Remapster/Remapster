@@ -191,7 +191,7 @@ class Editor:
     """What the calls do, without HTTP: each takes what the URL has and the body, and gives the answer."""
 
     def __init__(self, repo='.', token=None):
-        self.repo, self.token = repo, token or secrets.token_urlsafe(24)
+        self.repo, self.token = repo, token or kept_token(repo)
         self.sign = sign(repo)
         self.jobs = Jobs(repo)
         with open(os.path.join(repo, 'assets/style/tokens.json'), encoding='utf-8') as fh:
@@ -326,6 +326,17 @@ PIC = re.compile(rf'/pic/{MAP}/([\w-]+)/([\w-]+\.(?:png|webp))')
 JOB = re.compile(r'job-\d+/(?:before|after)\.webp')
 
 
+def kept_token(repo):
+    """The checkout's token, the same at every start: a page that was open when the editor stopped goes on with the next one, and what
+    was not yet in its draft is not lost. Whoever can read the file can ask this server for the page too."""
+    path = editdoc.folder(repo, 'token')
+    got = (editdoc.data_of(path) or b'').decode('ascii', 'replace')
+    if not re.fullmatch(r'[\w-]{32}', got):
+        got = secrets.token_urlsafe(24)
+        atomic_write(path, got)
+    return got
+
+
 def sign(repo):
     """What tells the server of one checkout from that of another."""
     return hashlib.sha256(os.path.realpath(repo).encode()).hexdigest()[:16]
@@ -369,7 +380,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if self.headers.get('Host') not in hosts or origin is not None and origin not in {f'http://{h}' for h in hosts}:
             raise Refused(403, 'This server answers its own page only.')
         if given is not None and not hmac.compare_digest(given.encode('utf-8', 'replace'), self.server.editor.token.encode()):
-            raise Refused(403, 'The editor was started again since this page was opened. Reload the page: your drafts are kept.')
+            raise Refused(403, 'This page is not of this editor any more. Reload it: your drafts are kept.')
 
     def body(self):
         """The request's JSON, {} without one."""
