@@ -11,3 +11,7 @@ There was no feedback and no finding to answer.
 - Whether the crate stack is wanted at all, as the game map leaves it out.
 - Whether people can jump down from the decks. I found nothing that says so and drew no one-way arrows; one would be longer than the cave.
 - The six cells have no name in any file here, so they have no label.
+
+## Round r1
+
+The cartographer drew the backs and partitions of the six cells as faint covered lines (F001). Nothing of the decor touches that change, so `decor.svg` and `labels.json` stay as they were. The new preview was checked. No finding or remark was open for the decorator.
