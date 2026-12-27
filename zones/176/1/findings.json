@@ -98,6 +98,25 @@
     "O-14": "door _4w5 open at its true width, way to 176/2 fades out"
    },
    "summary": "The whole grotto is there, with every way open, all seven doors and both exits, and it reads as drawn by hand. One drop has no line: the edge of the raised stage in the north-west plank chamber. Compose also adds one stair line too many in each of the two climbing tunnels."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T09:27Z",
+   "reviewed": {
+    "decor.svg": "46d1190baa89c457e6702372541afe168afdce02",
+    "drawing.svg": "51a0213f13e2a36ea8b51b443fb5d5fbb8ac7899",
+    "labels.json": "a23fb3de939b5be8d3722c1de5516b8305bda298",
+    "map.svg": "eeabd6b9c97a2509720f56358c5ef54ea446bcf5"
+   },
+   "coverage": {
+    "C-5": "the stage has its ledge from wall to wall, open where the texture shows the rope ramp; the free end lint names is that opening",
+    "C-6": "unchanged, planks, rock and plank steps clean",
+    "D-6": "unchanged, both walls whole",
+    "H-8": "unchanged; the extra stair line of compose is still there (F002), the rest is clean",
+    "H-9": "unchanged, both arms of the fork open and clean"
+   },
+   "summary": "The stage in the plank chamber now has its ledge, open at the rope ramp, so every fault a role can fix is gone. Only the extra stair line that compose adds in the two climbing tunnels is left."
   }
  ],
  "findings": [
@@ -116,7 +135,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The raised stage at the north end of the plank chamber has no line along its edge",
@@ -139,6 +158,13 @@
       "ledge-41",
       "ledge-42"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-41 and ledge-42 stand on the 1.5 yalm step along y 652 and meet both walls; the opening from x 378 to 387 fits the rope ramp in the texture"
     }
    ]
   },
@@ -170,6 +196,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "the map still shows a fifth line between stairs.central-3 and stairs.central-4; it is for compose, so for the editors, and no role can fix it"
     }
    ]
   }

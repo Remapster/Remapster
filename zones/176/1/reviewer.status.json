@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -49,8 +49,58 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "46d1190baa89c457e6702372541afe168afdce02",
+      "drawing.svg": "51a0213f13e2a36ea8b51b443fb5d5fbb8ac7899",
+      "labels.json": "a23fb3de939b5be8d3722c1de5516b8305bda298",
+      "map.svg": "eeabd6b9c97a2509720f56358c5ef54ea446bcf5"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "H-8/b4",
+       "severity": "low",
+       "category": "wrong",
+       "title": "Compose adds a stair line where the rock has no step"
+      }
+     ],
+     "remarks": {}
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "ddf8c1afe2bb087c232b6abadab2a86ff4e8c21d",
+      "frame.json": "8bd6537930ae73f969cb0afb117d80b542e63049",
+      "walkable.geojson": "837a498923120809d0373bad514efbab4fa1d66a"
+     },
+     "cartographer": {
+      "edges.geojson": "5b91456df59e14817fdb96c8610098a4144b723a",
+      "features.geojson": "ddf8c1afe2bb087c232b6abadab2a86ff4e8c21d",
+      "frame.json": "8bd6537930ae73f969cb0afb117d80b542e63049",
+      "trim.json": "e2552aeb949b488c56827c2de50a7ecbfd662b51",
+      "walkable.geojson": "837a498923120809d0373bad514efbab4fa1d66a"
+     },
+     "decorator": {
+      "drawing.svg": "51a0213f13e2a36ea8b51b443fb5d5fbb8ac7899",
+      "edges.geojson": "5b91456df59e14817fdb96c8610098a4144b723a",
+      "features.geojson": "ddf8c1afe2bb087c232b6abadab2a86ff4e8c21d",
+      "frame.json": "8bd6537930ae73f969cb0afb117d80b542e63049",
+      "trim.json": "e2552aeb949b488c56827c2de50a7ecbfd662b51",
+      "walkable.geojson": "837a498923120809d0373bad514efbab4fa1d66a"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -63,6 +113,16 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 r0: open for the roles: 1 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r1: no open medium+"
   }
  ]
 }

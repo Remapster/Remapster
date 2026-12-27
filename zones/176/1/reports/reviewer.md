@@ -1,10 +1,11 @@
-# Review r0 of map 176/1, Sea Serpent Grotto
+# Review r1 of map 176/1, Sea Serpent Grotto
 
-All 82 cells are looked at. Two findings: one medium for the cartographer, one low for compose.
+The five cells of this review are looked at. F001 is fixed: the stage has its ledge, and the opening fits the rope ramp in the texture. F002 (low, for compose) is still open. Nothing new.
 
 ## Unsure
 
-- **Stage in the plank chamber (C-5).** The 1.5 yalm step is measured. How wide the rope ramp up to it is, I read from the 3D pictures, so the opening in the new line is an estimate.
+These points are from r0 and still hold.
+
 - **Ponds.** The three green hollows are ponds because the game map fills them green. The data's pictures show no water surface in them. I agree with the choice.
 - **Dark gravel.** The data flags water in several shallow dips and has no walked floor on them. The largest covers much of the south-east chamber, right before door _4w5, so people must cross it to get to 176/2. The game map shows plain ground, and the 3D view shows gravel about 1 yalm down at most. It may be shallow water in the game. I agree with plain floor; somebody who knows the place could confirm it.
 - **One-way arrows.** Nobody has checked in the game whether people can jump down the 10 yalm drop in M-10, or off the walkway in the south chamber. I raised no finding for the missing arrows.
