@@ -36,6 +36,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f7f3c78e0d55a4b889fa01bda668cd069a549be1",
+    "features.geojson": "ef516e9ba9f4c36050df82ad6e74c3d78e4ea0f2",
+    "frame.json": "bbd4ff11b7cea00fb4e0e3ad12a0c4a7d5367608",
+    "trim.json": "ae28f9d3d72f597292f8c6054bdf3cb0f214781d",
+    "walkable.geojson": "b5a1aa4d001a2507edbdfd5ed16b376b25793ec0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -137,8 +154,8 @@
    "at": "2026-12-27"
   },
   {
-   "id": "pits-north-west",
-   "text": "The four sunken floors of this round hall lie 2 to 5 yalms under the walkways and are marked as pits: the walkable data has no floor in them. Not sure: the kerb has two gaps, at (917, 1033) and (905, 1045), to the broken corner with the roots, and there the ground goes down less than 1 yalm. If players can walk through, these are no pits.",
+   "id": "sunken-north-west",
+   "text": "The four sunken floors of this round hall lie 2 to 5 yalms under the walkways and are floor. Two gaps in the kerb, at (917, 1034) and (906, 1045), lead down to them from the broken corner with the roots. The east and north floors join under one walkway, the south and west floors under another; the faint lines are the sides of these ways. A root lies across the gaps and the walkable data stops there, so it is not proven that players get past it. The low kerb across the middle of each floor, with gaps of its own, has no line.",
    "applies_to": {
     "box": [
      854,
@@ -157,8 +174,8 @@
    "at": "2026-12-27"
   },
   {
-   "id": "pits-south-east",
-   "text": "The four sunken floors of this round hall lie 2 to 5 yalms under the walkways and are marked as pits: the walkable data has no floor in them. Not sure: the kerb has two gaps, at (1003, 1143) and (1015, 1131), to the broken corner with the roots, and there the ground goes down less than 1 yalm. If players can walk through, these are no pits.",
+   "id": "sunken-south-east",
+   "text": "The four sunken floors of this round hall lie 2 to 5 yalms under the walkways and are floor. Two gaps in the kerb, at (1003, 1142) and (1014, 1131), lead down to them from the broken corner with the roots. The west and south floors join under one walkway, the north and east floors under another; the faint lines are the sides of these ways. A root lies across the gaps and the walkable data stops there, so it is not proven that players get past it. The low kerb across the middle of each floor, with gaps of its own, has no line.",
    "applies_to": {
     "box": [
      982,
@@ -570,25 +587,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "kerb-gaps",
-   "text": "Please check in the round halls whether the kerb gaps at (917, 1033), (905, 1045), (1003, 1143) and (1015, 1131) can be walked through. The height map shows a short slope there from -21.5 to -22.4, about 2 yalms wide, but the walkable floor ends at the gap; a root lies across it. Gaps as wide in the kerbs of the big halls are walkable.",
-   "applies_to": {
-    "box": [
-     904,
-     1030,
-     921,
-     1049
-    ]
-   },
-   "for": [
-    "surveyor",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
    "id": "exit-way",
    "text": "The way past the exit is drawn straight north, as on the game map. In the data it turns east at y 742. Its floor lies under the map floor from y 747 to 759 on purpose, so that compose gives it sides.",
    "applies_to": {
@@ -637,6 +635,21 @@
    },
    "outputs": {
     "drawing.svg": "47e88311576d8e659c9d8d805d6c67b18bf1cf24"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f7f3c78e0d55a4b889fa01bda668cd069a549be1",
+    "features.geojson": "ef516e9ba9f4c36050df82ad6e74c3d78e4ea0f2",
+    "frame.json": "bbd4ff11b7cea00fb4e0e3ad12a0c4a7d5367608",
+    "trim.json": "ae28f9d3d72f597292f8c6054bdf3cb0f214781d",
+    "walkable.geojson": "b5a1aa4d001a2507edbdfd5ed16b376b25793ec0"
+   },
+   "outputs": {
+    "drawing.svg": "f7da5972aaf6f82e8bf2199ecad3ef74f0a87463"
    }
   }
  ]
