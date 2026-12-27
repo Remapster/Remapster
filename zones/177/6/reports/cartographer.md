@@ -1,18 +1,20 @@
-# Ve'Lugannon Palace, map 177/6, round r0
+# Ve'Lugannon Palace, map 177/6, round r1
 
-There were no remarks or findings.
+## Finding F003: fixed
+- The map is now drawn as built: laid floor and straight walls, the way past the passage included.
+- Corridors are ruled with cut corners, the halls are round, the small rooms are straight-edged crosses.
+- The tiled middle of the south-west hall has no shape of its own any more.
+- The gate _mxq has a short wall on each side.
 
-## Drawn
-- Two wall lines: the outer wall, open only at the passage to 177/1, and the ring round the inner block. The traced lines `wall-tb7da6` and `wall-te8125` are simplified; the ramp is part of the first.
-- Walls and floor are natural, as the 3D views show rock. The one laid floor is the tiled disc in the south-west hall.
-- The way past the passage to 177/1, 40 px long, in `context`.
+## Corrected from r0
+- I wrote that the ramp in the south has no steps. It has: the heights rise in small steps and the 3D view shows them. The handoff now says so.
+- I wrote that nothing stands beside the gate. The height map shows the posts of its frame there.
 
 ## Moved or left out on purpose
-- The corridor scallops and the pillars in the hall walls, as on the game map.
-- The stray lines on the ramp, the gate's arcs, the rock shelves (level 1) and three pillars on the tiled disc.
-- Where corridors meet the middle hall, the wall follows the floor, not the traced lines that cut the corner.
+- The walls of the ramp moved by up to about 6 px. The stair lines have to meet them again (decorator).
+- Left out: the corridor scallops, the half columns, three pillars in the south-west hall, the shelves on the walls (level 1) and the stray traced lines on the ramp.
+- `svgq lint` calls the two short walls at the gate stubs. They are meant.
 
 ## Unsure
-- The tiled disc is in the laid colour (F-01), though the game map does not show it.
-- The small rooms are walls and floor. R-01 could also make them rooms, as each has one door.
-- `svgq doors` reports no line at the gate _mxq. None is meant: the corridor is wider than the gate there.
+- The other maps cannot be seen from this sandbox, so the likeness to 177/2 follows the finding's words.
+- The small rooms stay floor with walls (R-02), not rooms.
