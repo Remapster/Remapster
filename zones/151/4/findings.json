@@ -88,6 +88,27 @@
     "H-9": "two flights of steps confirmed in 3D, the passage east fades as on the game map"
    },
    "summary": "The map has the look of today's style guide: built and natural walls, laid and natural floor, fading passages, dashed lower ways, the red one-way arrow, no labels where the game map has none. The ways, rooms and levels are right. One thing is wrong: the two channels south of the middle platform are drawn as water, but they are dry and people walk through them. The rest is small and for compose."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-27T07:46Z",
+   "reviewed": {
+    "decor.svg": "17fdf0ad6c77e69bfc8739dd1bf3db8373b25000",
+    "drawing.svg": "1ca7c637465e5c1be5eeb1faf3df27f4db99aadc",
+    "labels.json": "3be6c05cee00cb94c2db58e2e31eb581683dad11",
+    "map.svg": "5c76d653230a88df7c5f2580d67e1be82650b622"
+   },
+   "coverage": {
+    "H-4": "unchanged; the passage to map 2 fades, the arrow's border still pales its walls (F008)",
+    "G-5": "unchanged; arena wall, long ramp and buttresses join",
+    "H-5": "unchanged; terrace over the dashed passage right, door _479 lies under it, ledge-4 still paled (F008)",
+    "G-6": "unchanged; west bridge and south wall right, ledge-tb7ff7 still ends square (F009)",
+    "H-6": "channels are ground now, no water, no patch or seam; the islands reach lists there are only the low channel sides, which people step over",
+    "G-7": "unchanged; north-west room clean, lever _m75 needs no opening",
+    "H-7": "unchanged; trap room over the dashed lower corridor clear, lever _m74 needs no opening"
+   },
+   "summary": "The two channels south of the middle platform are now dry ground with their thin side lines, and the fire bowls stand in them. The map has the look of today's style guide, and its ways, rooms and levels are right. Only two low findings for compose are left: the one-way arrow's border over the lines of the north corridor, and two ledges with square ends."
   }
  ],
  "findings": [
@@ -366,7 +387,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The two channels are drawn as water but are dry",
@@ -389,6 +410,13 @@
       "water.channel-west",
       "water.channel-east"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both water shapes are gone, and the six fire bowls stand on the ground"
     }
    ]
   },
@@ -411,7 +439,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The floor is cut out at the two dry channels",
@@ -433,6 +461,13 @@
      "changed": [
       "floor-3"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-3 runs on through both channels in one even tone, the four thin side lines are kept, and no hole or pit is marked"
     }
    ]
   },
@@ -466,6 +501,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "not the same point as F003: that one was about missing fading sides, which are there now. This one is about the arrow's light border, which still pales wall-9, wall-10 and ledge-4"
     }
    ]
   },
@@ -497,6 +539,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "ledge-tb7ff7 at (925,722) and ledge-t8f785 at (1059,722) still end square; compose has not changed them"
     }
    ]
   }
