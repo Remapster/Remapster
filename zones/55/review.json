@@ -1,0 +1,521 @@
+{
+ "format": "remapster-findings/2",
+ "map": "55",
+ "next_id": 16,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T15:01Z",
+   "reviewed": {
+    "55/1": "dc9f687d4d12cbe6aec11bf277a2a3b061f526a2",
+    "55/10": "191878af4588cd5e7fdc505cf9c127b2dcae6285",
+    "55/2": "eb3dc8c8c63d8a2a6c4266675274fbda6b8bd907",
+    "55/3": "766ceddce6ae7c822ab90b8e8c0aedb3ad36efee",
+    "55/4": "929f78cd0d79ba8de027a9066d507f18ac398054",
+    "55/5": "c6ac7bb595d397fea9fb6bc4a0cc68f72e85c60c",
+    "55/6": "a158748495001cb56b3f638f24eef6e6fe5b18e3",
+    "55/7": "0a558be4e7da855ba38140f8c97c764e48f0c5ae",
+    "55/8": "98ffd731bd282a2e6bf5058e651baa5ec4cea5be",
+    "55/9": "8eb4fd9a709f24ecf72d643bfbf289d44f461b61"
+   },
+   "summary": "The ten maps fit together well: every passage is at the same place on both maps and open, and coast, water and walls look like one hand. Two mouths are twice as wide on one map as on the other, two ways fade out towards a map that has none there, and the wrecks, all the same ship, are drawn in several ways. There are no labels on any map, as on the game maps.",
+   "taken": 1
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "55/1",
+   "role": "cartographer",
+   "cell": "K-10/a3",
+   "box": [
+    1350,
+    1260,
+    1396,
+    1318
+   ],
+   "ids": [
+    "floor-22"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The passage south to 55/2 is twice as wide as on 55/2",
+   "text": "Map 1 leaves the mouth about 28 px wide (x 1358 to 1386). 55/2 draws the same mouth as a gap of about 13 px between two rocks (its px 991 to 1003, y 1200), which is x 1375 to 1387 here. The rocks are in 55/2's height map and in the 3D view of the whole zone, seen from this side; the data of map 1 alone does not have them. Right: the way narrows to the gap between the rocks, x 1375 to 1387 at y 1264, and the strip past it (floor-22) goes on at that width.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "map": "55/7",
+   "role": "cartographer",
+   "cell": "K-7/c1",
+   "box": [
+    1385,
+    838,
+    1447,
+    882
+   ],
+   "ids": [
+    "floor-12"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The east passage to 55/8 is twice as wide as on 55/8",
+   "text": "Map 7 leaves the mouth about 32 px high (y 844 to 877). On 55/8 the same mouth is a gap of about 13 px between two rocks (its px y 609 to 622 at x 1212), which is y 865 to 878 at x 1404 here. The height map of 55/8 shows both rocks, and the 3D view of the whole zone shows rock in the mouth; the data of map 7 alone does not have it. Right: the way narrows to that gap, and the strip past it (floor-12) goes on at that width.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "map": "55/6",
+   "role": "cartographer",
+   "cell": "F-9/d3",
+   "box": [
+    772,
+    1133,
+    828,
+    1210
+   ],
+   "ids": [
+    "floor-7",
+    "floor-15",
+    "wall-41"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Floor runs open to 55/2 where 55/2 has a closed rock",
+   "text": "floor-7 and its strip floor-15 look like a passage south, with full dark walls that fade out. The same spot on 55/2 (its px 1028 to 1070, 619 to 653) is a closed rock, 10 to 15 yalms high in its height map. On this map wall-40 and wall-41 also shut the patch off from the floor to the north, so no way leads in or out. Right: no open strip here. Draw the rock as 55/2 does, closed, at x 772 to 814, y 1131 to 1165, with the coast going on from it.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "map": "55/8",
+   "role": "cartographer",
+   "cell": "H-10/b3",
+   "box": [
+    970,
+    1268,
+    1026,
+    1314
+   ],
+   "ids": [
+    "floor-113"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The low shore fades out as a passage to 55/4, which has none there",
+   "text": "floor-113 leads the low shore south and fades out like a passage. 55/4 shows no floor and no opening there. In the data of 55/4 the floor goes on only to its px y 787 (y 1299 here) and ends at the rock; the next shore on 55/4 begins 25 px farther south and is drawn as out of reach. A player looks on 55/4 for a way that is not there. Right: keep this last piece of floor on map 8 and close it with a wall at its real end, about y 1299, from x 972 to 1000, narrowing to the coast at about x 992, y 1304.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "map": "55/8",
+   "role": "cartographer",
+   "cell": "I-7/d1",
+   "box": [
+    1182,
+    810,
+    1214,
+    910
+   ],
+   "ids": [
+    "floor-61",
+    "floor-64",
+    "floor-67",
+    "floor-70"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The four wrecks have no ledge at the stern deck, unlike those of the other maps",
+   "text": "All wrecks of the zone are the same ship. Its stern deck lies about 3 yalms above the middle deck, and only the stern stairs lead up (compare the 3D views at 1200,825 here and at 1105,900 on 55/4). 55/4, 55/5, 55/7 and 55/9 draw that drop as a line across the ship that leaves the stairs open; map 8 draws none on any of its four, so the deck reads as flat. Right: on each wreck one built line across the ship at the stern stairs, open at the stairs, as wall-59 and wall-60 on 55/4. Also at: 1137,660; 873,1114; 1082,1220.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "map": "55/2",
+   "role": "cartographer",
+   "cell": "I-9/a3",
+   "box": [
+    1056,
+    1140,
+    1152,
+    1204
+   ],
+   "ids": [
+    "ledge-8",
+    "ledge-9",
+    "ledge-10"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The wreck has no ledge across at its stern stairs and is drawn unlike the others",
+   "text": "The wreck is the same ship as on the other maps. Here ledge-8, ledge-9 and ledge-10 run along its sides, as a second outline, and nothing crosses the ship at the stern stairs (about 1114,1184), where the stern deck lies about 3 yalms above the middle deck. 55/4, 55/5, 55/7 and 55/9 have one line across there, open at the stairs, and nothing along the sides. Right: the same drawing here, with both gangways left open.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "map": "55/1",
+   "role": "cartographer",
+   "cell": "I-9/d2",
+   "box": [
+    1172,
+    1120,
+    1210,
+    1150
+   ],
+   "ids": [
+    "ledge-tf1f29",
+    "wall-38"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The wreck has extra lines along its stern deck",
+   "text": "The wreck is the same ship as on 55/4, 55/5, 55/7 and 55/9, which draw its hull, the stairs and one line across at the stern deck. Here ledge-tf1f29 and the long part of wall-38 also run along the sides, like a cabin. One drawing for one landmark: leave the line across, open at the stairs, and take out the lines named here that run along the sides.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "map": "55/3",
+   "role": "cartographer",
+   "cell": "G-7/d3",
+   "box": [
+    930,
+    902,
+    975,
+    939
+   ],
+   "ids": [
+    "ledge-71",
+    "ledge-72",
+    "ledge-76",
+    "ledge-77"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Both wrecks have extra lines along the stern deck",
+   "text": "The wreck is the same ship as on 55/4, 55/5, 55/7 and 55/9, which draw its hull, the stairs and one line across at the stern deck. Here ledge-71 and ledge-72, and on the south wreck (at 988,1212) ledge-76 and ledge-77, also run along the sides, like a cabin. One drawing for one landmark: leave the line across, open at the stairs, and take out the lines named here that run along the sides.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F009",
+   "map": "55/6",
+   "role": "cartographer",
+   "cell": "H-11/a2",
+   "box": [
+    955,
+    1368,
+    996,
+    1412
+   ],
+   "ids": [
+    "ledge-6",
+    "ledge-7"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The wreck has extra lines along its stern deck",
+   "text": "The wreck is the same ship as on 55/4, 55/5, 55/7 and 55/9, which draw its hull, the stairs and one line across at the stern deck. Here ledge-6 and the long part of ledge-7 also run along the sides, like a cabin. One drawing for one landmark: leave the line across, open at the stairs, and take out the lines named here that run along the sides.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F010",
+   "map": "55/6",
+   "role": "decorator",
+   "cell": "H-11/b1",
+   "box": [
+    984,
+    1338,
+    1020,
+    1376
+   ],
+   "ids": [
+    "wreck.hatch-1",
+    "wreck.hatch-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Hatches on this wreck only",
+   "text": "wreck.hatch-1 and wreck.hatch-2 are drawn on this wreck, but on none of the same ships on the other maps, which have the same gratings in the texture. One drawing for one landmark: leave these two out.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F011",
+   "map": "55/1",
+   "role": "cartographer",
+   "cell": "H-5/d3",
+   "box": [
+    1047,
+    602,
+    1126,
+    681
+   ],
+   "ids": [
+    "floor-20",
+    "floor-21"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Tunnel passages solid here, dashed on the other map",
+   "text": "The strips north to 55/9 and east to 55/2 have solid sides; 55/9 and 55/2 draw the same two tunnels with dashed ones. All these tunnels have rock over them in the 3D view. Right: dashed sides on both maps (data-covered=\"yes\" on the strips named here).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F012",
+   "map": "55/2",
+   "role": "cartographer",
+   "cell": "H-4/b4",
+   "box": [
+    985,
+    540,
+    999,
+    578
+   ],
+   "ids": [
+    "floor-3"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Tunnel passages solid here, dashed on the other map",
+   "text": "The strip north to 55/6 has solid sides; 55/6 draws the same tunnel with dashed ones. All these tunnels have rock over them in the 3D view. Right: dashed sides on both maps (data-covered=\"yes\" on the strips named here).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F013",
+   "map": "55/4",
+   "role": "cartographer",
+   "cell": "H-6/a4",
+   "box": [
+    983,
+    795,
+    1000,
+    833
+   ],
+   "ids": [
+    "floor-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Tunnel passages solid here, dashed on the other map",
+   "text": "The strip north to 55/8 has solid sides; 55/8 draws the same tunnel with dashed ones. All these tunnels have rock over them in the 3D view. Right: dashed sides on both maps (data-covered=\"yes\" on the strips named here).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F014",
+   "map": "55/6",
+   "role": "cartographer",
+   "cell": "J-8/a1",
+   "box": [
+    1213,
+    983,
+    1250,
+    1000
+   ],
+   "ids": [
+    "floor-11",
+    "floor-12"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Tunnel passages solid here, dashed on the other map",
+   "text": "The strips east to 55/7 and west to 55/9 (at 559,991) have solid sides; 55/7 and 55/9 draw the same two tunnels with dashed ones. All these tunnels have rock over them in the 3D view. Right: dashed sides on both maps (data-covered=\"yes\" on the strips named here).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F015",
+   "map": "55/9",
+   "role": "cartographer",
+   "cell": "K-6/a2",
+   "box": [
+    1342,
+    727,
+    1380,
+    745
+   ],
+   "ids": [
+    "floor-22",
+    "floor-23"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Tunnel passages solid here, dashed on the other map",
+   "text": "The strips east to 55/10 and, at 1234,992, to 55/6 have solid sides; 55/10 and 55/6 draw the same two tunnels with dashed ones. All these tunnels have rock over them in the 3D view. Right: dashed sides on both maps (data-covered=\"yes\" on the strips named here).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "55/1",
+  "55/2",
+  "55/3",
+  "55/4",
+  "55/5",
+  "55/6",
+  "55/7",
+  "55/8",
+  "55/9",
+  "55/10"
+ ]
+}
