@@ -1,0 +1,239 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">
+<defs><style id="rm-tokens">
+.rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-step{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-stair{fill:none;stroke:#432206;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.25}
+.rm-s-building{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-room{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-water_edge{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.6}
+.rm-s-decoration{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-detail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-slope{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
+.rm-s-wood{fill:none;stroke:#7e522e;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.5}
+.rm-s-room_below{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:5 3}
+.rm-s-grid{fill:none;stroke:#d9d0bb;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-ruler{fill:none;stroke:#b0888a;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-leader{fill:none;stroke:#6e4523;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-trail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.6;stroke-dasharray:5 3}
+.rm-s-ripple{fill:none;stroke:#5f6a4c;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-highlight{fill:none;stroke:#edd08e;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.7}
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+.rm-f-floor_field{fill:#eac883}
+.rm-f-road{fill:#f5e1b1}
+.rm-f-ink{fill:#432206}
+.rm-f-ink_deco{fill:#7e522e}
+.rm-f-water{fill:#8f8c62;fill-opacity:0.5}
+.rm-f-water_line{fill:#5f6a4c}
+.rm-f-pond{fill:#879a52;fill-opacity:0.5}
+.rm-f-vegetation{fill:#8dae7a;fill-opacity:0.5}
+.rm-f-tree{fill:#805c2e;fill-opacity:0.85}
+.rm-f-palm{fill:#4e2208}
+.rm-f-canopy{fill:#d1ac64}
+.rm-f-rock{fill:#c9ad7c}
+.rm-f-building{fill:#e8c058}
+.rm-f-snow{fill:#f6ecd4}
+.rm-f-sand{fill:#e6c27c}
+.rm-f-lava{fill:#b5482a;fill-opacity:0.7}
+.rm-f-crystal{fill:#a9bcc4}
+.rm-f-grid{fill:#ae8259}
+.rm-f-grid_shade{fill:#d9d0bb}
+.rm-f-margin{fill:#541f07}
+.rm-f-ruler{fill:#b4a38f}
+.rm-f-ruler_line{fill:#b0888a}
+.rm-f-compass{fill:#895d2c}
+.rm-f-compass_light{fill:#c9a46a}
+.rm-f-label{fill:#6e4523}
+.rm-f-label_light{fill:#977a54}
+.rm-f-label_exit_field{fill:#9c4c36}
+.rm-f-label_residential{fill:#5d5477}
+.rm-f-one_way{fill:#9c2f2a}
+.rm-f-one_way_light{fill:#fff3cf}
+.rm-c-paper{stroke:#edd08e}
+.rm-c-floor_built{stroke:#f1daa4}
+.rm-c-floor_field{stroke:#eac883}
+.rm-c-road{stroke:#f5e1b1}
+.rm-c-ink{stroke:#432206}
+.rm-c-ink_deco{stroke:#7e522e}
+.rm-c-water{stroke:#8f8c62}
+.rm-c-water_line{stroke:#5f6a4c}
+.rm-c-pond{stroke:#879a52}
+.rm-c-vegetation{stroke:#8dae7a}
+.rm-c-tree{stroke:#805c2e}
+.rm-c-palm{stroke:#4e2208}
+.rm-c-canopy{stroke:#d1ac64}
+.rm-c-rock{stroke:#c9ad7c}
+.rm-c-building{stroke:#e8c058}
+.rm-c-snow{stroke:#f6ecd4}
+.rm-c-sand{stroke:#e6c27c}
+.rm-c-lava{stroke:#b5482a}
+.rm-c-crystal{stroke:#a9bcc4}
+.rm-c-grid{stroke:#ae8259}
+.rm-c-grid_shade{stroke:#d9d0bb}
+.rm-c-margin{stroke:#541f07}
+.rm-c-ruler{stroke:#b4a38f}
+.rm-c-ruler_line{stroke:#b0888a}
+.rm-c-compass{stroke:#895d2c}
+.rm-c-compass_light{stroke:#c9a46a}
+.rm-c-label{stroke:#6e4523}
+.rm-c-label_light{stroke:#977a54}
+.rm-c-label_exit_field{stroke:#9c4c36}
+.rm-c-label_residential{stroke:#5d5477}
+.rm-c-one_way{stroke:#9c2f2a}
+.rm-c-one_way_light{stroke:#fff3cf}
+</style></defs>
+<g id="south-way" data-name="South way">
+</g>
+<g id="middle-field" data-name="Middle field">
+</g>
+<g id="homepoint-cave" data-name="Homepoint cave">
+</g>
+<g id="north-cave" data-name="North cave">
+<use id="range.north.1" data-layer="decorations" href="#rm-mountain" x="885.2" y="480.8" width="129.6" height="86.4"/>
+<use id="range.north.2" data-layer="decorations" href="#rm-mountain" x="814" y="524" width="120" height="80" transform="translate(1748 0) scale(-1 1)"/>
+<use id="range.north.3" data-layer="decorations" href="#rm-mountain" x="955" y="522.1" width="126" height="84" transform="translate(2036 0) scale(-1 1)"/>
+<use id="range.north.4" data-layer="decorations" href="#rm-mountain" x="743" y="581.9" width="114" height="76"/>
+<use id="range.north.5" data-layer="decorations" href="#rm-mountain" x="857.2" y="589.8" width="129.6" height="86.4"/>
+<use id="range.north.6" data-layer="decorations" href="#rm-mountain" x="982" y="596" width="120" height="80" transform="translate(2084 0) scale(-1 1)"/>
+<use id="range.north-inner.1" data-layer="decorations" href="#rm-mountain" x="851" y="745.9" width="114" height="76"/>
+</g>
+<g id="north-field" data-name="North field">
+</g>
+<g id="middle-cave" data-name="Middle cave">
+</g>
+<g id="west-middle-cave" data-name="West middle cave">
+</g>
+<g id="northwest-field" data-name="Northwest field">
+<use id="range.nw-far.1" data-layer="decorations" href="#rm-mountain" x="495.2" y="690.8" width="129.6" height="86.4"/>
+<use id="range.nw-far.2" data-layer="decorations" href="#rm-hill" x="476.2" y="786.8" width="39.6" height="37.4"/>
+<use id="range.nw-far.3" data-layer="decorations" href="#rm-mountain" x="558" y="762" width="120" height="80" transform="translate(1236 0) scale(-1 1)"/>
+<use id="range.nw-near.1" data-layer="decorations" href="#rm-mountain" x="635" y="660" width="120" height="80" transform="translate(1390 0) scale(-1 1)"/>
+</g>
+<g id="northwest-cave" data-name="Northwest cave">
+</g>
+<g id="west-cave" data-name="West cave">
+</g>
+<g id="west-field" data-name="West field">
+<use id="range.west-inner.1" data-layer="decorations" href="#rm-hill" x="778.2" y="914.8" width="39.6" height="37.4"/>
+<use id="range.west-inner.2" data-layer="decorations" href="#rm-hill" x="810.9" y="924.6" width="34.2" height="32.3" transform="translate(1656 0) scale(-1 1)"/>
+<use id="range.west.1" data-layer="decorations" href="#rm-mountain" x="465.2" y="977.8" width="129.6" height="86.4"/>
+<use id="range.west.2" data-layer="decorations" href="#rm-mountain" x="587" y="996.1" width="126" height="84" transform="translate(1300 0) scale(-1 1)"/>
+<use id="range.west.3" data-layer="decorations" href="#rm-mountain" x="518" y="1066" width="120" height="80" transform="translate(1156 0) scale(-1 1)"/>
+<use id="range.west.4" data-layer="decorations" href="#rm-mountain" x="644" y="1072" width="120" height="80"/>
+<path id="west-gate" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M789,1025 L798,1025 L798,1047 L789,1047 Z"/>
+<path id="west-gate.panel" data-layer="landmarks" class="rm-s-building" d="M789,1036 L798,1036"/>
+<path id="column.1" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M826,1026 L830,1026 L830,1030 L826,1030 Z"/>
+<path id="column.2" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M826,1042 L830,1042 L830,1046 L826,1046 Z"/>
+<path id="column.3" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M860,1026 L864,1026 L864,1030 L860,1030 Z"/>
+<path id="column.4" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M860,1042 L864,1042 L864,1046 L860,1046 Z"/>
+</g>
+<g id="chasm-cave" data-name="Chasm cave">
+</g>
+<g id="south-way-cave" data-name="South way cave">
+</g>
+<g id="south-middle-field" data-name="South middle field">
+</g>
+<g id="middle-south-cave" data-name="Middle south cave">
+</g>
+<g id="southwest-north-cave" data-name="Southwest north cave">
+</g>
+<g id="west-end-field" data-name="West end field">
+<use id="range.southwest.1" data-layer="decorations" href="#rm-mountain" x="587" y="1263.1" width="126" height="84"/>
+<use id="range.southwest.2" data-layer="decorations" href="#rm-mountain" x="482" y="1330.1" width="126" height="84" transform="translate(1090 0) scale(-1 1)"/>
+<use id="range.southwest.3" data-layer="decorations" href="#rm-mountain" x="585" y="1366" width="120" height="80" transform="translate(1290 0) scale(-1 1)"/>
+</g>
+<g id="west-end-cave" data-name="West end cave">
+</g>
+<g id="southwest-passage" data-name="Southwest passage">
+</g>
+<g id="southwest-middle-cave" data-name="Southwest middle cave">
+</g>
+<g id="south-cave" data-name="South cave">
+</g>
+<g id="small-south-cave" data-name="Small south cave">
+</g>
+<g id="southeast-small-cave" data-name="Southeast small cave">
+</g>
+<g id="crystal-cave" data-name="Crystal cave">
+</g>
+<g id="woh-gates-field" data-name="Woh gates field">
+<use id="range.southeast.1" data-layer="decorations" href="#rm-mountain" x="1371.2" y="1087.8" width="129.6" height="86.4"/>
+<use id="range.southeast.2" data-layer="decorations" href="#rm-mountain" x="1312" y="1158" width="120" height="80" transform="translate(2744 0) scale(-1 1)"/>
+<use id="range.southeast.3" data-layer="decorations" href="#rm-mountain" x="1432" y="1158" width="120" height="80"/>
+<use id="range.southeast-near.1" data-layer="decorations" href="#rm-mountain" x="1460" y="1257" width="120" height="80"/>
+</g>
+<g id="woh-gates-way" data-name="Woh gates way">
+</g>
+<g id="east-field-cave" data-name="East field cave">
+</g>
+<g id="east-middle-cave" data-name="East middle cave">
+</g>
+<g id="inner-cave" data-name="Inner cave">
+</g>
+<g id="south-field-cave" data-name="South field cave">
+</g>
+<g id="crevasse" data-name="Crevasse">
+</g>
+<g id="crevasse-cave" data-name="Crevasse cave">
+</g>
+<g id="southwest-field" data-name="Southwest field">
+<use id="range.south-west.1" data-layer="decorations" href="#rm-mountain" x="757" y="1476.1" width="126" height="84"/>
+<use id="range.south-west.2" data-layer="decorations" href="#rm-mountain" x="848" y="1514" width="120" height="80" transform="translate(1816 0) scale(-1 1)"/>
+</g>
+<g id="southwest-middle-field" data-name="Southwest middle field">
+</g>
+<g id="crystal-west-field" data-name="Crystal west field">
+</g>
+<g id="arch-field" data-name="Arch field">
+</g>
+<g id="northwest-hollow" data-name="Northwest hollow">
+</g>
+<g id="inner-west-field" data-name="Inner west field">
+</g>
+<g id="homepoint-field" data-name="Homepoint field">
+<use id="range.ne-inner.1" data-layer="decorations" href="#rm-hill" x="1184.2" y="864.8" width="39.6" height="37.4"/>
+<use id="range.ne-inner.2" data-layer="decorations" href="#rm-hill" x="1214" y="876" width="36" height="34" transform="translate(2464 0) scale(-1 1)"/>
+</g>
+<g id="southeast-middle-field" data-name="Southeast middle field">
+</g>
+<g id="middle-west-field" data-name="Middle west field">
+</g>
+<g id="south-field" data-name="South field">
+<use id="range.south.1" data-layer="decorations" href="#rm-mountain" x="957" y="1456.1" width="126" height="84" transform="translate(2040 0) scale(-1 1)"/>
+<use id="range.south.2" data-layer="decorations" href="#rm-mountain" x="1035" y="1529.9" width="114" height="76"/>
+</g>
+<g id="southeast-field" data-name="Southeast field">
+</g>
+<g id="inner-field" data-name="Inner field">
+</g>
+<g id="south-chasm-field" data-name="South chasm field">
+</g>
+<g id="south-link-field" data-name="South link field">
+<use id="range.south-east.1" data-layer="decorations" href="#rm-mountain" x="1183" y="1468.1" width="126" height="84"/>
+<use id="range.south-east.2" data-layer="decorations" href="#rm-mountain" x="1265" y="1491.9" width="114" height="76" transform="translate(2644 0) scale(-1 1)"/>
+</g>
+<g id="east-field" data-name="East field">
+<use id="range.east.1" data-layer="decorations" href="#rm-mountain" x="1459.2" y="870.8" width="129.6" height="86.4"/>
+<use id="range.east.2" data-layer="decorations" href="#rm-mountain" x="1389" y="925.9" width="114" height="76" transform="translate(2892 0) scale(-1 1)"/>
+<use id="range.east.3" data-layer="decorations" href="#rm-mountain" x="1526" y="934" width="120" height="80" transform="translate(3172 0) scale(-1 1)"/>
+<use id="range.east.4" data-layer="decorations" href="#rm-mountain" x="1461" y="997.9" width="114" height="76"/>
+<use id="ice.1" data-layer="landmarks" href="#rm-crystal" x="1274" y="914" width="20" height="32"/>
+<use id="ice.2" data-layer="landmarks" href="#rm-crystal" x="1310.2" y="917.6" width="21.6" height="34.6" transform="translate(2642 0) scale(-1 1)"/>
+<use id="ice.3" data-layer="landmarks" href="#rm-crystal" x="1335.8" y="940.4" width="18.4" height="29.4"/>
+<use id="one-way.north" href="#rm-one-way" data-layer="decorations" x="1299.4" y="890.1" width="100.8" height="36" transform="rotate(-90 1341 909) translate(0 1818) scale(1 -1)"/>
+</g>
+<g id="southwest-north-field" data-name="Southwest north field">
+<use id="range.west-south.1" data-layer="decorations" href="#rm-mountain" x="827" y="1113.9" width="114" height="76" transform="translate(1768 0) scale(-1 1)"/>
+</g>
+<g id="north-middle-field" data-name="North middle field">
+</g>
+<g id="inner-east-field" data-name="Inner east field">
+</g>
+<g id="east-way" data-name="East way">
+<use id="range.ne.1" data-layer="decorations" href="#rm-mountain" x="1253.2" y="570.8" width="129.6" height="86.4"/>
+<use id="range.ne.2" data-layer="decorations" href="#rm-mountain" x="1202" y="650" width="120" height="80" transform="translate(2524 0) scale(-1 1)"/>
+<use id="range.ne.3" data-layer="decorations" href="#rm-mountain" x="1369" y="680.1" width="126" height="84"/>
+<use id="range.ne.4" data-layer="decorations" href="#rm-hill" x="1366.2" y="628.8" width="39.6" height="37.4" transform="translate(2772 0) scale(-1 1)"/>
+</g>
+</svg>

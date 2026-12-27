@@ -1,0 +1,13 @@
+import json
+c=["cartographer","reviewer"]
+def I(i,f,t,b): return {"id":i,"for":f,"text":t,"applies_to":{"box":b}}
+h=[
+I("hills-are-no-floor",c,"The data counts the cliffs and hilltops round the valley as walkable floor, on level 0 too. They are not: the valley floor ends at the foot of the cliffs, at about 2.5 yalms. The wall line of the valley trim follows that foot. Draw no floor outside it, except the two tunnels.",[192,224,320,288]),
+I("no-bridges",c,"The upper-level pieces P1 to P4 of the brief are no bridges or bars, though it says that P1 and P2 cross the floor. They are the hill over the inner ends of the two tunnels, and the trim marks them as no floor. Draw no floor-L1 there.",[192,244,204,252]),
+I("no-bridges-east",c,"As no-bridges: P2 and P3 are the hill over the inner end of the south-east tunnel.",[308,276,316,288]),
+I("tunnel-west",c+["decorator"],"A tunnel under the hill, from the valley's north-west corner to the exit to Cape Teriggan. The trim opens its roof. The game map shows it as a pale way with an arrow. The traced line closes its outer end at (149 to 154, 256): the wall is open there.",[149,244,204,267]),
+I("tunnel-south-east",c+["decorator"],"A second tunnel of the same shape, from the valley's south-east corner to a second exit to Cape Teriggan. The data says players reach it, but the game map does not draw it. The trim opens its roof. The traced line closes its outer end at (262 to 267, 304): the wall is open there.",[261,276,316,315]),
+I("two-short-caves",c,"Two short caves in the cliffs, dead ends 3 to 4 map units deep, with a dark back and a short ramp up to each. Their floor is at 3.5 to 4.3 yalms and the data says players reach it. North cave: this box. South cave: box 244, 279, 248, 283. The trim opens their roofs; the paper-coloured squares round them and round the tunnels' inner ends are the cut, not a shape of the land. The traced line in the caves is rough: follow the picture.",[248,229,252,233]),
+I("ledge-east-corridor",c+["decorator"],"A bank crosses the way to the eastern part from cliff to cliff. From the west it rises gently to 2.1 yalms, then at u 295 to 297 it falls about 3.5 yalms to the east as a steep rock face. The tracer gives it no line, because the data counts the face as floor. It needs a ledge line. The game map does not draw it. Whether players can climb back west is not known from the data: check before drawing a one-way arrow.",[291,252,298,262]),
+I("hill-removed-over-tunnels",["reviewer"],"The trim removes the hill over the tunnels' inner ends and over the two short caves, and the tunnel ceilings. The game map draws none of these as shapes of their own. The rest of the hills stays.",[192,224,320,288])]
+json.dump(h,open("out/handoff.json","w"),indent=1)

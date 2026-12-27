@@ -32,6 +32,8 @@ pub struct PinWindow {
     /// While the pin is dragged: the snapshot from before the press, whose mouse does not count, and how far the pin's place is from
     /// the mouse, in map units.
     pub held: Option<(u32, [f32; 2])>,
+    /// The game had no menu open since it opened. One that was there first can stay: it gets no key while a name is typed.
+    pub free: bool,
 }
 
 /// A line of text with a caret.
@@ -133,7 +135,7 @@ pub struct Around {
 
 impl PinWindow {
     pub fn new(pin: u32) -> Self {
-        Self { pin, at: None, field: None, held: None }
+        Self { pin, at: None, field: None, held: None, free: false }
     }
 
     /// Whether the mouse is on it.

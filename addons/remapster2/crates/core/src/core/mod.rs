@@ -369,8 +369,11 @@ impl Core {
         if !shows || game_menu || self.menu.as_ref().is_some_and(|m| m.map.is_some() != full) {
             self.menu = None;
         }
-        // The window of a pin is on the full map, and what the game asks for comes before it.
-        self.pins.window.take_if(|_| !full || now.menu_open);
+        // The window of a pin is on the full map, and what the game asks for comes before it. A menu that was open first does not.
+        self.pins.window.take_if(|window| {
+            window.free |= !now.menu_open;
+            !full || now.menu_open && window.free
+        });
         self.open.close_what_ended(shows, full, now.menu_open);
     }
 

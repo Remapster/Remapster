@@ -1,0 +1,158 @@
+finish: NOT OK, 3 of 4 checks to look at
+  lint: NOT OK, 4 stubs
+  reach: OK: all 8 exits reachable, floor at all 6 ways to other maps, no island, no wall cuts a data floor piece, no way closed by the ink of a wall
+  doors: NOT OK, 11 doors to look at: _jqb no line at G-5/b3; _jqa no line at G-5/b4; _jq9 no line at G-5/b4; _1qw no line at C-7/d1; _1qx no line at D-7/a1; _1qz no line at C-7/d2; _1qy no line at D-7/a2; _jq3 no line at E-11/c1; _jq2 no line at E-11/b1; _jq1 no line at E-11/b2; _jq0 no line at E-11/b2
+  drops: NOT OK, 411 beside walked floor with no drawn line, the tallest 63.3 yalm (195 more with a line just off, 0 elsewhere)
+
+== lint ==
+stub: wall-71: a wall 3.0 px long (under 3.2)  at 1568,614.5
+stub: wall-63: a wall 3.0 px long (under 3.2)  at 966.5,640
+stub: wall-53: a wall 3.0 px long (under 3.2)  at 1030.5,1152
+stub: wall-49: a wall 3.0 px long (under 3.2)  at 992,1382.5
+out/drawing.svg: 4 stubs
+
+== reach ==
+reach: OK: all 8 exits reachable, floor at all 6 ways to other maps, no island, no wall cuts a data floor piece, no way closed by the ink of a wall
+out/drawing.svg: reach from the exits (openings under 1.6 px count as shut)
+  way to 62/2: drawn  at 224,864 B-7/b2
+  way to 62/2: drawn  at 672,864 E-7/d2
+  way to 62/2: drawn  at 928,416 G-3/d4
+  way to 62/2: drawn  at 992,743 H-6/b2
+  way to 62/2: drawn  at 992,736 H-6/b2
+  way to 62/2: drawn  at 992,729 H-6/b1
+  exit z1q0 to zone 51: reachable  at 1187.3,1696 I-13/d3
+  exit z1q2 to zone 68: reachable  at 960,1795.2 H-14/a3
+  exit z1q4 to zone 52: reachable  at 1827.3,672 N-5/d3
+  exit z1q8 to zone 61: reachable  at 1244.8,863.9 J-7/a1
+  exit z1qa to zone 61: reachable  at 1088,894.3 H-7/d2
+  exit z1qc to zone 61: reachable  at 832,1148.8 G-9/a2
+  exit z1qe to zone 61: reachable  at 675.2,928 E-7/d4
+  exit z1qg to zone 61: reachable  at 448,1404.8 C-11/d2
+  ink: judged by ../preview/map.svg; 1 gap no wider than a line closed too (--json lists them)
+  not a split: ledge-24, the edge of an upper floor drawn over lower floor
+  not a split: ledge-40, the edge of an upper floor drawn over lower floor
+  not a split: ledge-41, the edge of an upper floor drawn over lower floor
+  not a split: ledge-26, the edge of an upper floor drawn over lower floor
+  not a split: ledge-t9ea64, the edge of an upper floor drawn over lower floor
+  8 exits, 0 not reachable; 0 islands; 0 walls cut a data floor piece (the rooms' floors only: the street's is not in this folder); 5 lines of another level split nothing
+
+== doors ==
+doors: NOT OK, 11 doors to look at: _jqb no line at G-5/b3; _jqa no line at G-5/b4; _jq9 no line at G-5/b4; _1qw no line at C-7/d1; _1qx no line at D-7/a1; _1qz no line at C-7/d2; _1qy no line at D-7/a2; _jq3 no line at E-11/c1; _jq2 no line at E-11/b1; _jq1 no line at E-11/b2; _jq0 no line at E-11/b2
+door _jqb at 895.6,662.3 G-5/b3: no line, opening 5.4 of 2.2 px; -
+door _jqa at 881.6,672.8 G-5/b4: no line, opening 5.4 of 2.2 px; -
+door _jq9 at 895.8,686.6 G-5/b4: no line, opening 5.4 of 2.2 px; -
+door _1qw at 447.5,854.1 C-7/d1: no line, opening 5.4 of 2.2 px; -
+door _1qx at 462,859.6 D-7/a1: no line, opening 5.4 of 2.2 px; -
+door _1qz at 441.6,874.4 C-7/d2: no line, opening 5.4 of 2.2 px; -
+door _1qy at 453.7,876.6 D-7/a2: no line, opening 5.4 of 2.2 px; -
+door _jq3 at 640.2,1360.3 E-11/c1: no line, opening 5.4 of 2.2 px; -
+door _jq2 at 631.3,1367.6 E-11/b1: no line, opening 5.4 of 2.2 px; -
+door _jq1 at 626.2,1380.5 E-11/b2: no line, opening 5.4 of 2.2 px; -
+door _jq0 at 637.4,1385.4 E-11/b2: no line, opening 5.4 of 2.2 px; -
+door _1q7 at 960,448 H-4/a1: open, opening 10.0 of 9.6 px; wall-61 (walls, along), wall-60 (walls, along)
+door _1qr at 1568,608 L-5/d2: open, opening 10.0 of 9.6 px; wall-70 (walls, along), wall-71 (walls, along)
+door _1q8 at 960,640 H-5/a3: open, opening 10.0 of 9.6 px; wall-63 (walls, along), wall-62 (walls, along)
+door _jq8 at 904.2,683.1 G-5/c4: open, opening 5.1 of 2.2 px; wall-tae0bd (walls, along)
+door _1q6 at 576,960 E-8/a1: open, opening 10.0 of 9.6 px; wall-59 (walls, along), wall-58 (walls, along)
+door _1q5 at 448,1024 D-8/a3: open, opening 10.0 of 9.6 px; wall-56 (walls, along), wall-57 (walls, along)
+door _1q4 at 608,1056 E-8/b4: open, opening 10.0 of 9.6 px; wall-54 (walls, along), wall-55 (walls, along)
+door _1qk at 608,1114.7 E-9/b1: open, opening 11.2 of 8.0 px; wall-68 (walls, across)
+door _1qj at 608,1120 E-9/b2: open, opening 8.0 of 9.0 px; wall-68 (walls, along), wall-69 (walls, along)
+door _1q3 at 1024,1152 H-9/c3: open, opening 10.0 of 9.6 px; wall-52 (walls, along), wall-53 (walls, along)
+door _1q2 at 864,1248 G-10/b2: open, opening 10.0 of 9.6 px; wall-50 (walls, along), wall-51 (walls, along)
+door _1qh at 608,1312 E-10/b4: open, opening 8.0 of 9.0 px; wall-66 (walls, along), wall-67 (walls, along)
+door _1qi at 608,1317.3 E-10/b4: open, opening 11.2 of 8.0 px; wall-67 (walls, across)
+door _1qf at 800,1376 F-11/d2: open, opening 8.0 of 9.0 px; wall-64 (walls, along), wall-65 (walls, along)
+door _1q1 at 992,1376 H-11/b2: open, opening 10.0 of 9.6 px; wall-48 (walls, along), wall-49 (walls, along)
+door _1qg at 800,1381.3 F-11/d2: open, opening 11.2 of 8.0 px; wall-65 (walls, across)
+door _1q0 at 768,1472 F-12/c1: open, opening 10.0 of 9.6 px; wall-46 (walls, along), wall-47 (walls, along)
+out/drawing.svg: 28 doors: 11 no line, 17 open
+
+== drops ==
+layers lava, lower, halls, box 0 0 2048 2048: 606 drops over 1 yalm, 1 yalm or longer, with no drawn line within 2 yalm in out/drawing.svg; beside walked floor 606, 195 of them with a line just off, the tallest other 63.3 yalm
+beside walked floor, tallest first:
+   63.3 yalm down (22.3 to -40.9), 16.6 long  (1145, 865) -> (1120, 873)  lava  traced here, not drawn: wall-t7b093 (its id is on a line elsewhere)
+   62.9 yalm down (21.9 to -40.9), 7.8 long  (1132, 855) -> (1120, 855)  lava  traced here, not drawn: wall-t7b093 (its id is on a line elsewhere)
+   61.2 yalm down (23.1 to -38.0), 1.9 long  (1127, 855) -> (1129, 855)  lower  traced here, not drawn: wall-tb6f5e (its id is on a line elsewhere)
+   60.3 yalm down (22.2 to -38.0), 1.2 long  (1135, 872) -> (1137, 872)  lower  traced here, not drawn: wall-tb6f5e (its id is on a line elsewhere)
+   59.7 yalm down (21.7 to -38.0), 1.9 long  (1120, 873) -> (1123, 873)  lower  traced here, not drawn: wall-tb6f5e (its id is on a line elsewhere)
+   59.7 yalm down (21.7 to -38.0), 1.2 long  (1121, 855) -> (1122, 855)  lower  traced here, not drawn: wall-tb6f5e (its id is on a line elsewhere)
+   44.0 yalm down (5.9 to -38.0), 1.9 long  (1122, 832) -> (1124, 832)  halls  traced here, not drawn: wall-ta8cb4
+   44.0 yalm down (5.9 to -38.0), 1.6 long  (1132, 832) -> (1134, 832)  halls  traced here, not drawn: wall-ta8cb4
+   44.0 yalm down (5.9 to -38.0), 1.2 long  (1127, 832) -> (1129, 832)  halls  traced here, not drawn: wall-ta8cb4
+   20.0 yalm down (-3.0 to -23.0), 12.5 long  (1632, 940) -> (1632, 960)  lower  traced here, not drawn: wall-t9c618
+   20.0 yalm down (-3.0 to -23.0), 12.2 long  (1632, 896) -> (1632, 915)  lower  traced here, not drawn: wall-t9c618
+   13.6 yalm down (23.5 to 9.9), 1.9 long  (1110, 767) -> (1110, 769)  lava
+   13.6 yalm down (23.1 to 9.5), 1.2 long  (1109, 767) -> (1109, 769)  lava
+   11.8 yalm down (-10.2 to -22.0), 9.4 long  (353, 855) -> (353, 870)  lower
+   11.8 yalm down (-0.1 to -11.9), 7.2 long  (953, 1338) -> (964, 1339)  lower
+   11.8 yalm down (-0.1 to -11.9), 6.0 long  (930, 1183) -> (931, 1192)  lower
+   11.6 yalm down (-8.5 to -20.1), 2.1 long  (706, 1059) -> (704, 1061)  lava
+   11.4 yalm down (-10.2 to -21.6), 11.9 long  (803, 1431) -> (804, 1450)  lower
+   11.4 yalm down (-10.5 to -22.0), 8.1 long  (799, 1436) -> (799, 1449)  lower
+   11.1 yalm down (-0.9 to -11.6), 12.6 long  (996, 1174) -> (989, 1193)  lower
+   11.1 yalm down (-0.1 to -11.6), 11.9 long  (887, 1217) -> (906, 1220)  lower
+   10.9 yalm down (-10.3 to -21.6), 1.7 long  (349, 857) -> (350, 859)  lower
+   10.7 yalm down (-0.7 to -11.6), 12.6 long  (932, 1257) -> (924, 1238)  lower
+   10.7 yalm down (-10.5 to -21.6), 12.0 long  (670, 1239) -> (674, 1258)  lower
+   10.7 yalm down (-10.9 to -21.6), 1.6 long  (353, 871) -> (353, 873)  lower
+   10.4 yalm down (-0.9 to -11.6), 13.9 long  (841, 1591) -> (822, 1605)  lower
+   10.4 yalm down (-10.9 to -21.6), 11.9 long  (669, 1112) -> (676, 1130)  lower
+   10.4 yalm down (-0.5 to -11.6), 8.1 long  (544, 1372) -> (543, 1385)  lower
+   10.4 yalm down (-0.5 to -11.6), 7.8 long  (545, 1373) -> (545, 1385)  lower
+   10.0 yalm down (-13.0 to -23.0), 13.1 long  (1483, 1024) -> (1504, 1024)  lower  traced here, not drawn: wall-t2296e
+   10.0 yalm down (-12.9 to -22.9), 12.5 long  (1440, 1024) -> (1460, 1024)  lava  traced here, not drawn: wall-t2296e
+   10.0 yalm down (-10.9 to -21.6), 12.5 long  (694, 1159) -> (714, 1156)  lower
+   10.0 yalm down (-10.9 to -21.6), 12.0 long  (458, 957) -> (439, 963)  lower
+   10.0 yalm down (-0.5 to -11.6), 10.0 long  (927, 1177) -> (927, 1193)  lower
+    9.3 yalm down (-10.9 to -21.6), 12.8 long  (733, 1366) -> (741, 1386)  lower
+    9.3 yalm down (-0.9 to -11.6), 11.6 long  (986, 1175) -> (986, 1193)  lower
+    9.1 yalm down (-1.2 to -11.6), 12.7 long  (886, 1660) -> (906, 1667)  lower
+    8.9 yalm down (27.8 to 18.8), 1.7 long  (1214, 877) -> (1213, 879)  halls  traced here, not drawn: wall-t91b90 (its id is on a line elsewhere)
+    8.6 yalm down (-1.2 to -11.6), 11.9 long  (970, 1339) -> (951, 1342)  lower
+    7.9 yalm down (-1.2 to -11.6), 12.9 long  (923, 1366) -> (932, 1386)  lower
+  and 371 more, 7.2 yalm down or less (--top 0: all)
+beside walked floor, but a drawn line runs just off it (often the same bank, drawn at its other edge), tallest first:
+   63.3 yalm down (22.3 to -40.9), 3.4 long  (1145, 859) -> (1146, 864)  lava  traced here, not drawn: wall-t7b093 (its id is on a line elsewhere)  a drawn line 13.3 yalm off
+   60.1 yalm down (22.0 to -38.0), 1.6 long  (1146, 862) -> (1146, 864)  lower  traced here, not drawn: wall-t7b093 (its id is on a line elsewhere)  a drawn line 13.7 yalm off
+   53.6 yalm down (15.6 to -38.0), 1.6 long  (1177, 991) -> (1178, 989)  halls  a drawn line 2 yalm off
+   50.8 yalm down (9.9 to -40.9), 14.4 long  (1161, 833) -> (1184, 833)  lava  traced here, not drawn: wall-ta8cb4  a drawn line 9 yalm off
+   49.7 yalm down (11.7 to -38.0), 25.3 long  (1168, 1148) -> (1177, 1187)  halls  a drawn line 3.3 yalm off
+   49.7 yalm down (11.7 to -38.0), 24.3 long  (1328, 644) -> (1319, 607)  halls  a drawn line 3.3 yalm off
+   49.7 yalm down (11.7 to -38.0), 24.1 long  (1328, 892) -> (1319, 929)  halls  a drawn line 4.3 yalm off
+   49.4 yalm down (15.2 to -38.0), 31.4 long  (1173, 914) -> (1168, 964)  halls  a drawn line 3 yalm off
+   49.4 yalm down (11.3 to -38.0), 15.4 long  (1351, 881) -> (1353, 905)  halls  a drawn line 2.4 yalm off
+   49.4 yalm down (11.3 to -38.0), 13.1 long  (1144, 954) -> (1145, 975)  halls  a drawn line 2.7 yalm off
+   49.4 yalm down (11.3 to -38.0), 9.1 long  (1144, 1145) -> (1143, 1159)  halls  a drawn line 2.8 yalm off
+   49.4 yalm down (11.3 to -38.0), 8.4 long  (1352, 634) -> (1352, 647)  halls  a drawn line 3.1 yalm off
+   49.4 yalm down (11.3 to -38.0), 8.2 long  (1164, 905) -> (1154, 912)  lower  a drawn line 3 yalm off
+   49.4 yalm down (11.3 to -38.0), 8.2 long  (1154, 1200) -> (1164, 1207)  halls  a drawn line 2.6 yalm off
+   49.4 yalm down (11.3 to -38.0), 7.0 long  (1332, 585) -> (1341, 590)  halls  a drawn line 2.4 yalm off
+   48.1 yalm down (10.1 to -38.0), 2.6 long  (1182, 976) -> (1183, 980)  halls  traced here, not drawn: wall-t3fd6b (its id is on a line elsewhere)  a drawn line 2.3 yalm off
+   47.6 yalm down (9.5 to -38.0), 6.6 long  (1371, 795) -> (1370, 805)  lower  a drawn line 3.5 yalm off
+   47.6 yalm down (9.5 to -38.0), 2.9 long  (1357, 866) -> (1359, 870)  halls  traced here, not drawn: wall-tcb600  a drawn line 3 yalm off
+   47.2 yalm down (9.2 to -38.0), 3.6 long  (1139, 985) -> (1141, 990)  halls  traced here, not drawn: wall-t47485  a drawn line 3.7 yalm off
+   47.2 yalm down (9.2 to -38.0), 2.1 long  (1137, 1125) -> (1139, 1127)  halls  traced here, not drawn: wall-t837aa  a drawn line 2.4 yalm off
+   46.8 yalm down (5.9 to -40.9), 21.9 long  (1120, 832) -> (1155, 832)  lava  traced here, not drawn: wall-ta8cb4  a drawn line 12.8 yalm off
+   46.8 yalm down (5.9 to -40.9), 14.4 long  (1161, 832) -> (1184, 832)  lava  traced here, not drawn: wall-ta8cb4  a drawn line 9.1 yalm off
+   46.1 yalm down (8.1 to -38.0), 1.3 long  (1148, 992) -> (1148, 993)  halls  traced here, not drawn: wall-t94c44  a drawn line 2.1 yalm off
+   45.4 yalm down (7.4 to -38.0), 7.4 long  (1348, 614) -> (1350, 625)  halls  a drawn line 2.5 yalm off
+   45.4 yalm down (7.4 to -38.0), 2.8 long  (1175, 1196) -> (1173, 1199)  halls  a drawn line 2.3 yalm off
+   45.2 yalm down (7.4 to -38.0), 8.5 long  (1348, 923) -> (1352, 910)  halls  a drawn line 3.4 yalm off
+   45.1 yalm down (7.4 to -38.0), 8.0 long  (1148, 1179) -> (1145, 1167)  halls  a drawn line 2.8 yalm off
+   45.1 yalm down (7.0 to -38.0), 4.2 long  (1148, 938) -> (1146, 944)  halls  a drawn line 2.2 yalm off
+   45.1 yalm down (7.0 to -38.0), 1.9 long  (1312, 815) -> (1313, 817)  lower  a drawn line 2.7 yalm off
+   44.0 yalm down (5.9 to -38.0), 21.9 long  (1120, 832) -> (1155, 832)  lower  traced here, not drawn: wall-ta8cb4  a drawn line 12.8 yalm off
+   44.0 yalm down (5.9 to -38.0), 1.6 long  (1152, 832) -> (1154, 832)  halls  traced here, not drawn: wall-ta8cb4  a drawn line 3.3 yalm off
+   44.0 yalm down (5.9 to -38.0), 1.2 long  (1142, 832) -> (1143, 832)  halls  traced here, not drawn: wall-ta8cb4  a drawn line 9.7 yalm off
+   33.6 yalm down (-4.4 to -38.0), 6.3 long  (1320, 859) -> (1320, 869)  lower  a drawn line 3.2 yalm off
+   30.8 yalm down (-7.3 to -38.0), 2.4 long  (1178, 1143) -> (1177, 1146)  lower  traced here, not drawn: wall-ta7d8e  a drawn line 2.6 yalm off
+   30.8 yalm down (-7.3 to -38.0), 1.6 long  (1318, 648) -> (1318, 646)  lower  traced here, not drawn: wall-tb3f7e  a drawn line 2.2 yalm off
+   29.7 yalm down (-8.4 to -38.0), 14.7 long  (1144, 952) -> (1145, 975)  lower  a drawn line 2.7 yalm off
+   29.7 yalm down (-8.4 to -38.0), 14.1 long  (1326, 635) -> (1323, 657)  lower  traced here, not drawn: wall-t1b996 (its id is on a line elsewhere)  a drawn line 3.3 yalm off
+   29.7 yalm down (-8.4 to -38.0), 12.2 long  (1172, 1138) -> (1170, 1157)  lower  traced here, not drawn: wall-tea643  a drawn line 3 yalm off
+   29.7 yalm down (-8.4 to -38.0), 11.9 long  (1143, 1147) -> (1144, 1166)  lower  a drawn line 2.9 yalm off
+   29.7 yalm down (-8.4 to -38.0), 11.2 long  (1326, 884) -> (1326, 901)  lower  traced here, not drawn: wall-t11f0c  a drawn line 4 yalm off
+  and 155 more, 29.7 yalm down or less (--top 0: all)
+  left out: 3493 yalm of drops that an earlier trim shows too
+  2360.5 yalm in all

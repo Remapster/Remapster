@@ -1,0 +1,192 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "ecb0f22dcc6c81c33b327e6a1e5c3db3b6944e75",
+    "features.geojson": "8f8cc6a9beeec5032eb6579cb97d979396135e4c",
+    "frame.json": "2ce6a14820ec88b6878c859c2cca43081dae4174",
+    "trim.json": "7c06ba157d7565527b2e03448edeb6722998097f",
+    "walkable.geojson": "5f6d43aafde028b63ff227474488624d6a808e7f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "ecb0f22dcc6c81c33b327e6a1e5c3db3b6944e75",
+    "features.geojson": "8f8cc6a9beeec5032eb6579cb97d979396135e4c",
+    "frame.json": "2ce6a14820ec88b6878c859c2cca43081dae4174",
+    "trim.json": "7c06ba157d7565527b2e03448edeb6722998097f",
+    "walkable.geojson": "5f6d43aafde028b63ff227474488624d6a808e7f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lava-as-pits",
+   "text": "The lava of the two canyons, the hall pools and the lava cavern is drawn as pits (data-pit, W-12): the ground drops to lava nobody walks on. The big closed shapes inside the cavern pits are rock pillars and stay paper. If the lava gets a drawing of its own, it goes inside these outlines.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "low-chamber",
+   "text": "The bottom of the low chamber looks out south of the corridor at +10. The way to it is the low tunnel from the canyon's south walkway, dashed under the corridors.",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1226,
+     1124,
+     1266,
+     1146
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "upper-west-ledge",
+   "text": "In the west canyon the upper ledges (16 to 20 yalm) lie exactly over the lower walkways (-4 to 2). The upper west ledge is a dead end that runs on to v 915; it is drawn only to v 855, the mouth of its cave, so that the lower cave at (704,880) opens on its walkway and reads as the way to the bridge at v 928. On the east side the upper ledge hides the dead end of the lower walkway north of v 850.",
+   "applies_to": {
+    "box": [
+     700,
+     784,
+     770,
+     935
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "high-tunnel-end",
+   "text": "The way past the exit to Mount Zhayolm runs in the data over the north edge of the hall. It is drawn about 5 px further north and only a short piece, so that the wall of the hall stays whole.",
+   "applies_to": {
+    "box": [
+     796,
+     840,
+     856,
+     874
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "beyond-the-game-map",
+   "text": "The lava cavern's outline and the hall south of it come from the data; the game map only hints at the first and leaves out the second.",
+   "applies_to": {
+    "box": [
+     1246,
+     1086,
+     1504,
+     1482
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pool-alcoves",
+   "text": "The dark lobes beside the pools of the halls are the bed of the lava behind the wall and are left out on purpose, as are the rock shelves high on the canyon walls.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "upper-way-apart",
+   "text": "The high tunnel with its bridge joins the two exits z1qi and z1qk to Mount Zhayolm only with each other. No walkway leads from it to the lower caves; that somebody can drop from its ledges to the walkways below is likely, but not checked. That the reach check finds it cut off is no mistake.",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     590,
+     780,
+     860,
+     880
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "ecb0f22dcc6c81c33b327e6a1e5c3db3b6944e75",
+    "features.geojson": "8f8cc6a9beeec5032eb6579cb97d979396135e4c",
+    "frame.json": "2ce6a14820ec88b6878c859c2cca43081dae4174",
+    "trim.json": "7c06ba157d7565527b2e03448edeb6722998097f",
+    "walkable.geojson": "5f6d43aafde028b63ff227474488624d6a808e7f"
+   },
+   "outputs": {
+    "drawing.svg": "90ba3eae7924e9872244485a200086392ddb0033"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "ecb0f22dcc6c81c33b327e6a1e5c3db3b6944e75",
+    "features.geojson": "8f8cc6a9beeec5032eb6579cb97d979396135e4c",
+    "frame.json": "2ce6a14820ec88b6878c859c2cca43081dae4174",
+    "trim.json": "7c06ba157d7565527b2e03448edeb6722998097f",
+    "walkable.geojson": "5f6d43aafde028b63ff227474488624d6a808e7f"
+   },
+   "outputs": {
+    "drawing.svg": "85e76ebef5925d1f07e04784a949e25b071ea7e7"
+   }
+  }
+ ]
+}

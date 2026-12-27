@@ -1,0 +1,258 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "8e2773a2b2088c1e54d0f710f90a5f9b3a307e32",
+    "features.geojson": "e18ef477b9795bba7121be3ce2728f30e5aea5c9",
+    "frame.json": "88685015ef6f6d4746ee216bc443c75bed39cba7",
+    "trim.json": "5c00876434983b0392d868b6cd24427520e4fa3b",
+    "walkable.geojson": "a46a2882f9129cc44fd7981b136b32eb02e9d847"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "8e2773a2b2088c1e54d0f710f90a5f9b3a307e32",
+    "features.geojson": "e18ef477b9795bba7121be3ce2728f30e5aea5c9",
+    "frame.json": "88685015ef6f6d4746ee216bc443c75bed39cba7",
+    "trim.json": "5c00876434983b0392d868b6cd24427520e4fa3b",
+    "walkable.geojson": "a46a2882f9129cc44fd7981b136b32eb02e9d847"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lava-is-pit",
+   "text": "All lava on this map is now a pit, a closed line with data-pit, as on 62/2: six parts of the two chasms, four in the great halls and 23 pools. compose fills them, so any gold or lava fill laid over them can go. The light shapes inside are rocks that stand in the lava; nobody walks on them.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "great-hall-rocks",
+   "text": "The rocks in the lava of the great halls are simplified. Thin rims just above the lava, and rock that slopes down from the walls, are left out.",
+   "applies_to": {
+    "box": [
+     952,
+     480,
+     1087,
+     610
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "chasm-east-storeys",
+   "text": "Two storeys: the bridge near y 672 is the lower walk (about -14), the one near y 736 the upper (about 6). The lower walk runs on straight under the western upper walk, to the lower tunnel at (1313,719). Its edges lie under those of the upper walk, so they are not dashed there.",
+   "applies_to": {
+    "box": [
+     1312,
+     640,
+     1364,
+     880
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "chasm-west-storeys",
+   "text": "Two storeys: the bridge near y 1056 is the upper walk (about 6), the one near y 1120 the lower (about -14). The eastern tunnel comes in at (1180,1073) under the upper walk: the line across its mouth is the edge of that walk, not a wall. People go on below it to the lower bridge.",
+   "applies_to": {
+    "box": [
+     1136,
+     980,
+     1186,
+     1140
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "narrow-upper-ledge",
+   "text": "The data has an upper strip 2 to 4 px wide across the mouths of the lower ways at (1350,670) and (1146,1118). It is left out, because two lines would shut the way below. Check it if the upper walks ought to look joined.",
+   "applies_to": {
+    "box": [
+     1140,
+     1108,
+     1152,
+     1130
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-crossing",
+   "text": "The upper tunnel (about 9) crosses over the lower (about -10). They do not meet. The small piece of floor south of the crossing is the lower tunnel showing again. The north wall of the lower tunnel is left out under the upper one (F003), as it would lie right beside the upper edge.",
+   "applies_to": {
+    "box": [
+     1270,
+     700,
+     1320,
+     732
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "loop-end",
+   "text": "The tunnel behind the gate at (1568,608) drops to -20 and ends in the dark below the main way at 0. The line between the two is a drop of 20 yalm. The game map leaves this tunnel out.",
+   "applies_to": {
+    "box": [
+     1586,
+     600,
+     1618,
+     728
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gates",
+   "text": "The short straight stubs across the tunnels are brick walls with a gate in the middle: 13 of them, each open as wide as its door.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cages",
+   "text": "The doors _1qw to _1qz, _jq0 to _jq3 and _jq8 to _jqb are the hatches of hanging cages in three end chambers. They are furniture; no line is drawn for them.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "alcoves-left-out",
+   "text": "Two dark patches at -13.5 north and south of the bridge chamber, traced as wall-t08c4e and wall-t910b5, lie behind closed rock. They are left out, as on the game map.",
+   "applies_to": {
+    "box": [
+     1324,
+     966,
+     1364,
+     1082
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-j7-short",
+   "text": "The way past the exit z1q8 is only 22 px long: the lower tunnel lies right beyond it.",
+   "applies_to": {
+    "box": [
+     1221,
+     850,
+     1247,
+     884
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "8e2773a2b2088c1e54d0f710f90a5f9b3a307e32",
+    "features.geojson": "e18ef477b9795bba7121be3ce2728f30e5aea5c9",
+    "frame.json": "88685015ef6f6d4746ee216bc443c75bed39cba7",
+    "trim.json": "5c00876434983b0392d868b6cd24427520e4fa3b",
+    "walkable.geojson": "a46a2882f9129cc44fd7981b136b32eb02e9d847"
+   },
+   "outputs": {
+    "drawing.svg": "30f9ea9cd1f80f0f0e4614b859fd787048efe031"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "8e2773a2b2088c1e54d0f710f90a5f9b3a307e32",
+    "features.geojson": "e18ef477b9795bba7121be3ce2728f30e5aea5c9",
+    "frame.json": "88685015ef6f6d4746ee216bc443c75bed39cba7",
+    "trim.json": "5c00876434983b0392d868b6cd24427520e4fa3b",
+    "walkable.geojson": "a46a2882f9129cc44fd7981b136b32eb02e9d847"
+   },
+   "outputs": {
+    "drawing.svg": "d798bb024c23ed8338b2e8319a1291647c47c697"
+   }
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "format": "remapster-findings/2",
+ "map": "267/0",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T10:48Z",
+   "reviewed": {
+    "decor.svg": "ea74daaef2c458fa815042903cc3b1ab37fd2aed",
+    "drawing.svg": "b3de8bf4baeb86b9459ad6b90a3ac2789be55996",
+    "labels.json": "c9871e4b1e471f1f06c062d9974372f197304940",
+    "map.svg": "9b86d67008a31c1d97157a3300e32613871c5230"
+   },
+   "coverage": {
+    "H-5": "the range stands as on the game map, its feet clear of the field below; the top of the north field starts here and is closed",
+    "F-6": "the field and its two cave mouths follow the data, both mouths open, the cave loop dashed",
+    "G-6": "the end chamber of the cave loop is closed, the mountain stands clear of it as on the game map",
+    "F-7": "the way and side field match texture and game map; the doors check flags _7f3, but it is a gate across the way at the junction, the walls it names are the way's two sides and the way is open between them",
+    "G-7": "the covered way comes down to the small field with both mouths open, its chamber in place; the two hills stand clear of floor",
+    "H-6": "north field and the covered way south from it follow the data, walls join; the lit scrap at the field's north-east in the texture is a far remnant and rightly left out",
+    "I-6": "the small cave chamber hangs on the field by an open mouth, as in the texture",
+    "H-7": "junction, side field and the cave mouth south are open and closed where the data has them",
+    "I-7": "the bend of the wide way matches the game map, the cave loop south is dashed and open at its mouth",
+    "J-6": "the narrow way to the east field is open all along, ranges clear of it",
+    "J-7": "wall-65 crosses the whole field, but in 3D it is an unbroken row of ice 1.3 to 2 yalms high on its north side and the game map has the line too, so it stays; the lines lint flags (wall-67) are ice faces that end in the open",
+    "K-7": "field edge on the ragged rock, not on the plate's square end; wall-65 meets it; the free ends of wall-66 and wall-68 are meant, their look is a low finding",
+    "F-8": "the gate closes the west end; the free wall ends lint flags (wall-t47df2, wall-t93fc7) stop at the gate's face, so no gap shows; both ways north and south are open",
+    "G-8": "the chasm is a pit from rock to rock as on the game map, the walls end on its rim; the four columns are clear of it, the three ways east are open",
+    "F-9": "the covered way and the west half of its chamber are dashed and joined, mountains clear",
+    "G-9": "chamber and the mouth to the south-west side field open; the mountain stands where the game map has it, off every dashed line",
+    "H-8": "the junction field matches the texture, every way out of it is open; door _7f2 stands across an open way",
+    "I-8": "the ring way round the rock is open all round, walls join; the traced scrap south of it is a far remnant and not drawn",
+    "H-9": "both cave mouths and the narrow neck from wall-21 to wall-31 are open, the cave chamber is there",
+    "I-9": "the branch south leaves the field through an open neck and goes on dashed with its chamber, as in the texture",
+    "J-8": "the hollow has its true outline and closes the way south as in 3D; the data flags water in it, but the game map has a filled shape and no water, so the pit stands; the square plate ends are not drawn",
+    "K-8": "the field's east side follows the rock inside the plate's straight end, corner joined",
+    "J-9": "the covered way and the way below it are open from the hollow down to the big field, door _7f1 is clear",
+    "F-10": "the ring round the rock and the way south match the game map, all open; the cave mouth is in place",
+    "G-10": "both cave mouths and the narrow way down to the south-west field are open, the chamber and its loop dashed",
+    "F-11": "the west cave ends open where the data's floor is cut; the covered way with its chamber leads out to the passage at z7f2; its short piece past the passage is a low finding",
+    "G-11": "the crevasse is darker and lined all round, its east arm runs on dashed under the field and out through the cave; no red arrow is right, there is no room for its head on the low floor; door _7f5 stands across the open mouth",
+    "H-10": "the three-armed cave and its chamber join the ways the texture shows, every mouth is open",
+    "I-10": "the way past door _7f0 is open, the blind cave chamber hangs on an open neck, the loop round the rock matches the game map",
+    "H-11": "the crevasse cave comes up into the field through an open neck; the ways south-east and the blind chamber match the data",
+    "I-11": "the west end of the south chasm meets the rock, the fields north and south of it are parted as the data has it; the side ways are open",
+    "J-10": "the way south and the cave mouth to the crystal cave are open, wall by the mouth joined",
+    "K-10": "the crystal cave has its true shape; the doors check finds no line at _7f4, which is right: its box stands free in the middle of the chamber floor, not in a wall, and the game map shows nothing there",
+    "J-11": "the east end of the south chasm meets the rock; the small field and its neck to the crystal cave are open; the blind chamber is closed",
+    "K-11": "the way out is open and fades past the zone line, the arrow starts at its end and points to Woh Gates, clear of all lines"
+   },
+   "summary": "The map is complete and reads like the game map with the caves added: every way, chamber and mouth of the data is there and open, the two chasms and the hollow are pits, the crevasse can be followed. Two blemishes are left: the tallest ice spires have no crystal, and the short passage in the south-west stops without fading. Whether people can cross the ice line in the east field is not proven and stands in the report."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "K-7/a4",
+   "box": [
+    1292,
+    912,
+    1376,
+    948
+   ],
+   "ids": [
+    "wall-66",
+    "wall-67",
+    "wall-68",
+    "ice.1",
+    "ice.2",
+    "ice.3"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The tallest ice spires have no crystal",
+   "text": "The three crystals stand at the smaller spires near (1284, 930), (1321, 935) and (1345, 955). The tallest one, with its top near (1359, 915) and about 19 yalms over the field in the height map, and those behind wall-68 and wall-67, show only as bare bent strokes. Beside the crystals these read as small hills or stray pen marks. Right: the same crystal stencil at the tallest spire, with its foot near (1360, 936), and at the spire of wall-68 if there is room, keeping clear of wall-65 and the east wall. If they get too crowded, move ice.3 there rather than add one. The lines wall-66, wall-67 and wall-68 mark real drops and stay. Also in: J-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "F-11/b4",
+   "box": [
+    750,
+    1444,
+    768,
+    1458
+   ],
+   "ids": [
+    "floor-36"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The way past the passage z7f2 stops short, with no sides and no fade",
+   "text": "floor-36 is only 14 px long, from x 765 to x 751, and has the paper colour, so nothing of it shows: the dashed sides of the covered way are cut off at full strength at x 766. At the exit z7f0 the sides go on along the floor and fade out. E-02 asks for a short piece of at least 32 px where the game map draws none, with its sides fading at the open end. Right: floor-36 goes on west in the line of the cave to about x 733, as wide as the way, and joins its floor without a seam, so that compose can draw and fade the sides.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "bc86600acf02d7d9e6d88f76ba25440afbda20da",
+      "drawing.svg": "8175c1bd7710bc4c2f333a0bb6192f185d2aa3bd",
+      "labels.json": "ee6ac75b0042263ef7549aff17e3fea82a28bce7",
+      "map.svg": "f7b180784b45ddde8c11d74f18b65a858871227d"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "data",
+       "cell": "I-8/d3",
+       "severity": "medium",
+       "category": "readability",
+       "title": "Can players climb back west over ledge-1?"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "03445a32af8f1f7917f7250e8d37a73e8fe00fef",
+      "frame.json": "54e4c573b461509fd8412bb9a1f3013b6080b2a3",
+      "walkable.geojson": "8a87445608b0557032290cd0a3d575c257cd1459"
+     },
+     "cartographer": {
+      "edges.geojson": "326029e1a2f2872ff56f5c23818858fee69e6086",
+      "features.geojson": "03445a32af8f1f7917f7250e8d37a73e8fe00fef",
+      "frame.json": "54e4c573b461509fd8412bb9a1f3013b6080b2a3",
+      "trim.json": "51a0c01a8d01c20425e351919552164203e15383",
+      "walkable.geojson": "8a87445608b0557032290cd0a3d575c257cd1459"
+     },
+     "decorator": {
+      "drawing.svg": "8175c1bd7710bc4c2f333a0bb6192f185d2aa3bd",
+      "edges.geojson": "326029e1a2f2872ff56f5c23818858fee69e6086",
+      "features.geojson": "03445a32af8f1f7917f7250e8d37a73e8fe00fef",
+      "frame.json": "54e4c573b461509fd8412bb9a1f3013b6080b2a3",
+      "trim.json": "51a0c01a8d01c20425e351919552164203e15383",
+      "walkable.geojson": "8a87445608b0557032290cd0a3d575c257cd1459"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
