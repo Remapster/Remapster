@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "208/8",
- "next_id": 1,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -40,5 +40,111 @@
    "summary": "The hall, its six chambers and the cave way follow the data and read well; every way is open, the exit and the passage to the next map are clear. No finding. The end of the cave way under the G-7 chamber is dashed at its true place, and the trap floor there is plain floor by R-07."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F004",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-7",
+   "box": [
+    862,
+    900,
+    942,
+    934
+   ],
+   "ids": [
+    "floor-6"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The sand pit has no line at its rim",
+   "text": "The G-7 chamber is a sand pit: from its neck in the south the floor drops from -1.4 to about -6 round (906, 886), 2 yalms of that within about 1 yalm at (906, 925). People cannot walk up that (W-05). Map 6 draws the rim of the same kind of pit (ledge-teab7c, ledge-3); here nothing shows the drop. Right: a natural ledge across the neck, about through (875, 917), (884, 924), (906, 925), (931, 911), joined to the walls on both sides. Look at the exact line in the height map, and leave it open only where the slope can be walked.",
+   "status": "open"
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F010",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-7",
+   "box": [
+    996,
+    880,
+    1176,
+    1150
+   ],
+   "ids": [
+    "floor-7",
+    "floor-8",
+    "floor-10",
+    "floor-4"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The big rocks in the caves are left out",
+   "text": "Map 1 draws the rocks in its caves and side chambers from about 15 square yalms and 3 yalms tall as closed natural outlines; this map draws none of the same size (Z-01). Here: (1012, 894), 20 square yalms, (1164, 887), 17, (1036, 1134), 29, and (677, 726), 15. Smaller ones can stay out. Right: a closed rm-s-wall along each rock's foot, with the floor open inside and no hole mark.",
+   "status": "open"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F011",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-7",
+   "box": [
+    1012,
+    870,
+    1048,
+    928
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The egg racks of the H-7 chamber are left out",
+   "text": "Map 1 draws the racks of white eggs in its chamber at (1282, 1536) as thin lines with small circles (egg-rack-1 and the others). The H-7 chamber here has the same four-egg racks and shows nothing (Z-01). Right: the same drawing: two upright racks at x 1032 and x 1043, from y 873 to 899, and two level ones, from (1017, 911) to (1043, 912) and from (1014, 923) to (1041, 925), four eggs each.",
+   "status": "open"
+  }
+ ]
 }
