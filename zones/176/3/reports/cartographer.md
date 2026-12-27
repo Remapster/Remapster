@@ -1,6 +1,11 @@
-# Report, 176/3, r0
+# Report, 176/3
 
-No remarks or findings were open.
+## Round r1
+
+- **F001, fixed:** the deck ledge runs on along the ramp to the wall. Its west end is now open from y 1320, where the rock rises to the deck.
+- **F002, partly:** both big boulders have a line along their steep foot, open at the gentle side where people can walk up.
+
+## The drawing
 
 - **Walls:** taken from the outline of the rock in the height map, simplified, instead of the traced lines, which had gaps, hooks and data edges at the deck chamber. So they carry new ids, not the traced ones. All natural.
 - **Added beyond the game map:** the way south to its dead end, door _4w7 and the deck chamber.
@@ -10,6 +15,7 @@ No remarks or findings were open.
 
 ## Unsure
 
+- How wide the way up to the deck at (435, 1325) is: by the heights about 3 yalm, by the walkable floor narrower.
 - Whether the west pool is water: the greenish shape on the game map says so, the data does not clearly.
 - Whether the dark patches flagged as water should show as pools. Drawn as floor, after the game map.
 - Whether people jump down the two 10 yalm drops (a red arrow, E-09).
