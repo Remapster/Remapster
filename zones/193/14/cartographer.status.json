@@ -36,6 +36,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "ee34f4ef050259f14dad4e5d854e70b0fbe05783",
+    "features.geojson": "9d3d25a0c35d97592c7b4918322ceeba932a4705",
+    "frame.json": "f3c30ee916df53edd2bfad9785f0e2afcd0977d1",
+    "trim.json": "cc9e950f3bee6d9db0e04c6bb47a3fa2e946eecc",
+    "walkable.geojson": "05c9d935b2e5200a34b6a3d31f0a992c3c22fa0d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -117,7 +134,7 @@
   },
   {
    "id": "way-to-193-15",
-   "text": "Past x = 704 all floor belongs to 193/15. It is drawn as far as the game map draws the tunnels: to the fork, whose east side is closed at x 745, with an arm north and east to x 802 and an arm south and east to x 806. The large cave beyond the north arm is left out. The south arm is a dead end in the zone, but compose fades it like an open end; a wall drawn round the end faded as well, so none is kept.",
+   "text": "Past x = 704 all floor belongs to 193/15. It is drawn as far as the game map draws the tunnels: to the fork, whose east side is closed at x 745, with an arm north and east to x 802 and an arm south and east to x 806. The large cave beyond the north arm is left out. The south arm is a dead end: wall-4 closes it in the drawing, but compose fades that wall away with the floor (F002, F003), so on the finished map it still looks open. The two loose ends lint names on wall-4 are meant: compose draws the walls that join it.",
    "applies_to": {
     "box": [
      704,
@@ -164,6 +181,21 @@
    },
    "outputs": {
     "drawing.svg": "08d24ef1cf47131b0cdf0da1d9d22d43d926dd88"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "ee34f4ef050259f14dad4e5d854e70b0fbe05783",
+    "features.geojson": "9d3d25a0c35d97592c7b4918322ceeba932a4705",
+    "frame.json": "f3c30ee916df53edd2bfad9785f0e2afcd0977d1",
+    "trim.json": "cc9e950f3bee6d9db0e04c6bb47a3fa2e946eecc",
+    "walkable.geojson": "05c9d935b2e5200a34b6a3d31f0a992c3c22fa0d"
+   },
+   "outputs": {
+    "drawing.svg": "00e858078b96214902a3353cf768345379d0df46"
    }
   }
  ]
