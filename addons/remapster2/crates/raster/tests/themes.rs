@@ -435,6 +435,28 @@ fn a_picture_lies_over_the_maps_or_nothing_or_the_old_paper() {
     assert!(said.iter().any(|line| line.contains("stars.jpg") && line.contains("paper = \"#")), "{said:?}");
 }
 
+/// The compass sees the file of all, but not the pictures of the two maps, and it has no use for them.
+#[test]
+fn a_picture_can_be_in_the_folders_of_the_two_maps() {
+    let here = Here::new("background-of-each");
+    let map = "[background]\npicture = \"stars.jpg\"\n";
+    here.package("a", &[("moon/theme.toml", ""), ("moon/compass/theme.toml", ""), ("moon/map.toml", map)]);
+    for (folder, file) in [("minimap", STARS), ("fullmap", MIST)] {
+        here.write(&format!("a/moon/{folder}/theme.toml"), "");
+        here.write(&format!("a/moon/{folder}/pictures/stars.jpg"), file);
+    }
+    here.write("a/moon/map-escha.toml", "[colours]\npaper = \"#ffffff\"\n");
+    let mut run = here.wearing("a/moon", "a/moon");
+    run.choose_all(["a/moon"; 3]);
+    run.says(&[]);
+    assert_eq!([MINI, FULL].map(|w| sheet(&run, w, Tone::Normal).1), [STARS.len(), MIST.len()]);
+    run.wanted.zip = (1, Name::new("a"));
+    let (_, said) = run.go();
+    assert!(said[0].contains("Nothing is wrong with it"), "{said:?}");
+    // One line for each picture, as they have different middle colours.
+    assert_eq!(said.iter().filter(|line| line.contains("The maps of \"moon\" give the picture stars.jpg")).count(), 2);
+}
+
 #[test]
 fn chat_says_what_is_wrong_with_a_background() {
     let here = Here::new("background-wrong");
@@ -1227,7 +1249,10 @@ fn the_guide_says_what_is_there() {
 
     run.wanted.zip = (1, Name::new("moss"));
     // The guide's paper is for a picture of bark, and here it is one of stars.
-    run.says(&["themes/moss-1.0.zip is there now", "The map gives the picture bark.jpg the colour of the paper"]);
+    run.says(&[
+        "themes/moss-1.0.zip is there now",
+        "The maps of \"moss\" give the picture bark.jpg the colour of their paper",
+    ]);
 }
 
 /// As Notepad and PowerShell write them.

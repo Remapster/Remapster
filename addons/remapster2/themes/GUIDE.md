@@ -191,9 +191,9 @@ Our maps lie on old paper with stains and creases. It is one picture, which make
 The picture covers a whole map and goes on beside it, where it is mirrored. It turns and zooms with the map.
 
 - `picture = false` is a plain colour, and `picture = true` the old paper again.
-- The map gives your picture the colour `paper`. To see it with its own colours, `paper` has to be its middle colour. `//rmap theme zip` in section 7 says which one that is.
-- It lies over floors and walls too, more faintly than you may expect: only what is lighter or darker than its middle colour shows. Take a calm one. With strong light and dark in it, the walls are hard to see.
-- `map-dynamis.toml` and the others can have their own `[background]`. Without one they have that of your `map.toml`.
+- The map gives your picture the colour `paper`. To see it with its own colours, `paper` has to be its middle colour. If yours is another one, chat says which it has to be when you make a zip, in section 7.
+- It lies over floors and walls too. There only what is lighter or darker than its middle colour shows. Take a calm one: with strong light and dark in it, the walls are hard to see.
+- `map-dynamis.toml` and the others can have their own `[background]`. Without one they have that of your `map.toml`. The old paper is the one of those zones, if you have a file for them.
 - The player can turn it off with "Background picture" in the settings.
 - A theme goes to others with every picture in it. Take one that you made yourself or may share, and nothing out of the game.
 
