@@ -20,12 +20,30 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "8f1f820bd3614e1ae3fe288ac9f1274c35b79e7d",
+    "edges.geojson": "67cfd3ebd070a513330be8a6f2aff6f1da917b0e",
+    "features.geojson": "f546f4c473c4102ed2f401a39902ccfba8c08172",
+    "frame.json": "9826fd02beab176d1c99d74a62ae4abdb7dd3734",
+    "trim.json": "dd2b6dc15e19c7c2748f2bc0bcc8ca237ded87a6",
+    "walkable.geojson": "4718957e065771d073789f2b03836aa27dd25ade"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "no-names",
-   "text": "The game map prints no name on this map but the zone's title, the brief lists no exit to another zone, and passages get no label (E-04). labels.json is empty on purpose. There is no water in the data or on the game map.",
+   "text": "The game map prints no name on this map but the zone's title, the brief lists no exit to another zone, and passages get no label (E-04). labels.json is empty on purpose. There is no water in the data or on the game map, and decor.svg has no shapes: the pits are in the floorplan.",
    "applies_to": {
     "box": [
      640,
@@ -42,30 +60,12 @@
    "at": "2026-12-27"
   },
   {
-   "id": "flame-crack-drawn",
-   "text": "The thin brown sliver across the north tunnel is the crack in the ground at door _5p1. The game map leaves it out. It is drawn because the game has a door box right along it, so the way may be shut there at times; that is a guess from the data. It stops short of both walls so that it does not read as a wall.",
-   "applies_to": {
-    "box": [
-     984,
-     800,
-     1024,
-     860
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
    "id": "cracks-left-out",
-   "text": "The other sunken cracks and small pits of the hall and tunnels are left out, as on the game map: people walk across them.",
+   "text": "The sunken cracks and small pits without a line in the hall and tunnels, the crack at door _5p1 too (F002, F003), are left out, as on the game map: people walk across them.",
    "applies_to": {
     "box": [
      744,
-     808,
+     800,
      1224,
      1192
     ]
@@ -111,6 +111,23 @@
    },
    "outputs": {
     "decor.svg": "b0f9f33b15d0b7f670996a59bfe4e754ad3e2a3c",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "8f1f820bd3614e1ae3fe288ac9f1274c35b79e7d",
+    "edges.geojson": "67cfd3ebd070a513330be8a6f2aff6f1da917b0e",
+    "features.geojson": "f546f4c473c4102ed2f401a39902ccfba8c08172",
+    "frame.json": "9826fd02beab176d1c99d74a62ae4abdb7dd3734",
+    "trim.json": "dd2b6dc15e19c7c2748f2bc0bcc8ca237ded87a6",
+    "walkable.geojson": "4718957e065771d073789f2b03836aa27dd25ade"
+   },
+   "outputs": {
+    "decor.svg": "cd8d2b6051677ddc4d40e7c371be1c76eeb7cb4c",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
