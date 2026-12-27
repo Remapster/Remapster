@@ -22,4 +22,14 @@ For the others
 Unsure
 - Hole or pit for the three areas beside the galleries: a low parapet, about 0.5 yalm, runs along them. The data lets people step over it; nobody has tried it in the game.
 - Whether the three rooms should be rooms: they have doors, but the game map draws them open to the galleries.
-- The strip of the gallery stairs needs its treads to read as a way down.
+
+# Round r1
+
+- F005, fixed: the stairs' floor on the east gallery turns south at the landing and shows the second flight down to its foot at y 1003. No line crosses it at the head or at the foot.
+- For that the outline of the east hole is open for 13 px at the foot. compose warns about it; the preview shows the fill whole. W-11 asks for a closed outline, so this is a departure on purpose. With a closed one the way would be shut at its foot.
+- The curve of the east gallery's balcony is drawn in two parts, as compose gives an open outline corners there. Its shape is the same within 1 px.
+- `lint` names the end of the flight's parapet at (1108, 1003): it ends there.
+
+Unsure
+- The foot at y 1003 is measured from the 3D views, not from the data of this map.
+- Both flights need their treads to read as a way down.

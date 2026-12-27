@@ -58,6 +58,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "6fa09f085df3125ab2857200b972168c2c2d75fa",
+    "features.geojson": "53905cea7e1b6c063ed5f165641ce0e0dc915c4e",
+    "frame.json": "0a93563f09c14d8a188f124b6a31d27d34c765d4",
+    "trim.json": "953be39d924d8fc406519aad73685b1ae6f2cb08",
+    "walkable.geojson": "01fe3042dead1e72b88ab1783a891537c386d865"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -238,11 +255,11 @@
      1093,
      964,
      1136,
-     983
+     1006
     ]
    },
    "id": "gallery-stair",
-   "text": "The stairs from map 9/6 climb east along the north wall of the pit, from a landing in its north-west corner, and arrive on the gallery at (1133, 973), open there. Their floor (floor-16) now fills the strip from x 1095 to 1133 on floor-L0, not in context: in context compose cut the hole's outline open. Please draw the treads, north to south, x 1108 to 1133, y 966 to 980: without them the strip looks like a blind alley. From the landing a second flight goes on down south inside the hole; it is left to 9/6. The game map does not show this way.",
+   "text": "The stairs from map 9/6 have two flights, both on floor-16 (floor-L0). The upper one comes down west from the gallery along the north wall: treads run north to south, x 1108 to 1133, y 966 to 980. The landing is the corner x 1095 to 1108, y 966 to 980: no treads. The lower one goes on down south along the west wall: treads run west to east, x 1095 to 1108, y 980 to 1003. Its foot at y 1003 is about 12 yalms down, by measure from the 3D views, on a platform of 9/6 that is not drawn here. Please draw the treads of both. The game map does not show this way.",
    "for": [
     "decorator",
     "reviewer"
@@ -299,6 +316,25 @@
     ]
    },
    "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stair-foot-open",
+   "applies_to": {
+    "box": [
+     1093,
+     998,
+     1110,
+     1008
+    ]
+   },
+   "text": "wall-te849f (data-hole) is left open on purpose from (1095, 1003) to (1108, 1003), the foot of the lower flight (F005): a closed outline would put a wall across the way. compose warns that the fill leaves a gap there; in the preview it does not, the fill ends straight along the stairs' floor. As a way in context, compose cut the hole's outline and the west wall open, so the floor is not in context. lint names the parapet's end at (1108, 1003) for the same reason: it is where the parapet of the flight ends.",
+   "for": [
+    "decorator",
     "reviewer"
    ],
    "units": "px",
@@ -365,6 +401,21 @@
    },
    "outputs": {
     "drawing.svg": "f4c8e91eb4aa99e492348fee6b402003d844b67e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "6fa09f085df3125ab2857200b972168c2c2d75fa",
+    "features.geojson": "53905cea7e1b6c063ed5f165641ce0e0dc915c4e",
+    "frame.json": "0a93563f09c14d8a188f124b6a31d27d34c765d4",
+    "trim.json": "953be39d924d8fc406519aad73685b1ae6f2cb08",
+    "walkable.geojson": "01fe3042dead1e72b88ab1783a891537c386d865"
+   },
+   "outputs": {
+    "drawing.svg": "1c26caa44f35979d2bd64c9b19564630e2a8bfdd"
    }
   }
  ]
