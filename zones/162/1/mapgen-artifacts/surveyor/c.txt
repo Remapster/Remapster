@@ -1,0 +1,37 @@
+trim: out/trim.json
+Floor no picture shows: none of 20 m.u.² or more
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+keep | 3776.7 | 9.1 | 0.9954 | 0.0013 | 0.0034 | 0.0000 | 13.6
+gallery | 10.9 | 0.0 | 1.0000 | 0.0000 | 0.0000 | 0.0000 | 0.5
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 3822.5 m.u.² (bare 9.1 left out), visible in a layer 0.9839, in no trim's target 0.0115; by bake {'main': 0.9839}; unreached floor visible in a trim 0.8959
+
+keep: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:16 kai01 0.4 [242.8, 197.2, 250.8, 207.4] floor [0.1, 16.0] surface [5.0, 21.0]
+  0:1320 tunagi 0.3 [258.9, 284.9, 258.9, 287.6] floor [0.1, 0.1] surface [5.0, 5.1]
+  0:16 kai01 0.2 [242.9, 197.3, 253.2, 199.8] floor [8.1, 8.1] surface [13.0, 13.3]
+  0:164 ko13 0.2 [256.8, 227.2, 260.6, 231.2] floor [6.0, 6.5] surface [10.0, 10.0]
+  0:166 ko03 0.2 [256.1, 232.7, 259.4, 239.9] floor [0.0, 6.3] surface [4.0, 10.0]
+  0:167 ko10 0.2 [264.4, 239.2, 268.6, 239.2] floor [6.0, 6.5] surface [10.0, 10.0]
+  0:178 ko07 0.2 [224.7, 288.6, 227.6, 295.6] floor [6.1, 6.5] surface [10.0, 10.0]
+  0:5 ou02 0.1 [234.8, 280.1, 234.9, 283.1] floor [0.1, 0.1] surface [4.5, 5.8]
+  0:17 kai01 0.1 [242.8, 330.4, 253.1, 330.6] floor [8.1, 8.1] surface [13.0, 13.3]
+  0:106 kai02 0.1 [310.4, 257.9, 313.6, 262.1] floor [-6.9, -4.2] surface [0.2, 2.2]
+  0:107 kai02 0.1 [310.4, 249.6, 318.1, 254.2] floor [-14.9, -8.9] surface [-7.8, -1.8]
+  0:145 ou04_b 0.1 [246.9, 247.6, 247.1, 247.8] floor [0.1, 0.1] surface [4.5, 6.2]
+  0:154 ko07 0.1 [227.3, 239.2, 231.7, 239.2] floor [6.0, 6.3] surface [10.0, 10.0]
+  0:158 ko13 0.1 [235.3, 223.2, 236.7, 223.2] floor [6.0, 6.3] surface [10.0, 10.0]
+  0:159 ko08 0.1 [243.2, 239.2, 244.7, 239.2] floor [6.0, 6.5] surface [10.0, 10.0]
+not floor (notfloor ops and exclude remarks; left out of every figure above): by | keys | reached floor taken out m.u.² | why
+  keep.ops[1] | box [242.0, 256.3, 254.0, 271.7] h [2.5, 45] | 3.0 | capitals and tie beams of the six pillars in the hall: ornament over the hall floor, nobody gets there
+  keep.ops[2] | box [266.0, 262.0, 310.0, 266.0] h [2.5, 10] | 12.2 | cross beams under the corridor's ceiling: ornament, nobody gets there
+passed (each layer and all floor at least 0.98): True
+cover run 3 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 3` brings it back); this text is in scratch/cover-history/003/cover.txt: read or grep it there rather than run cover again
+change since cover run 2 (now - then)
+trim | visible | hidden | empty | target m.u.²
+keep | +0.0000 | +0.0000 | +0.0000 | +0.0
+gallery | +0.0000 | +0.0000 | +0.0000 | +0.0
+all floor | +0.0000 | untargeted +0.0000
+no room changed by 0.5% or more
