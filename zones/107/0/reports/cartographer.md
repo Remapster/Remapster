@@ -1,6 +1,12 @@
-# Cartographer, 107/0 South Gustaberg, round r0
+# Cartographer, 107/0 South Gustaberg
 
-There were no remarks and no findings to answer.
+## Round r1
+
+- F002, fixed: the lighthouse chamber is open only at its arch. The west wall goes on to it.
+- F004, fixed: the ledge at Vomp Hill's north-east ramp ends in a softer bend that tapers. The ramp's gap is as wide as before.
+- `brief.md` changed only by listing my own handoff, so nothing else was redrawn.
+
+The rest of this report is from round r0, which had no remarks and no findings, and still holds.
 
 ## What I drew
 
