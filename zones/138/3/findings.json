@@ -22,6 +22,41 @@
     "whole": "Compared with the original, the game map and the texture: same halls, corridors, balconies, hole and passages, no exits, no names. lint, reach, doors, labels, leaders and decor-check are clean. The other drops listed, near (1035, 1015), (1035, 921), (1012, 962) and (922, 1050), are crate stacks too, seen in 3D; the one at (1215, 775) is place 4. Two upright faces without thickness stand in the central chambers, wall-t6f60b and wall-tdfac4 in walls.svg. The floor runs on through both, the game map and the original show neither, and they are not among the listed differences, so they are no finding; see the report."
    },
    "summary": "The map is the same as its approved original, 161/15, apart from the title and the [S] colours. The six listed differences are crates, jars and hanging cages, too small to draw or clear of the floor, so leaving them out is right. No finding."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T14:06Z",
+   "reviewed": {
+    "decor.svg": "792d3a180c2a40291faccbda2a46b845cac52fb2",
+    "drawing.svg": "1dc0330fe91151e44631847b3c4a09c67a11ff8a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "b426bddebe680b03eaf9d642b5335761eac9a4f3"
+   },
+   "coverage": {
+    "F-6": "The north-west hall and its corridor are unchanged and clean.",
+    "G-6": "drop-nw-nw starts in the corridor, crosses ledge-1 and ends on the rotunda floor: the right way round. Walls clean.",
+    "G-7": "drop-nw-sw and drop-nw-se cross ledge-2 and ledge-3 towards the rotunda floor; the three heads keep apart. Corridors clean.",
+    "H-6": "The north corridor, the stairs and the fading passage to 138/2 are unchanged and clean.",
+    "H-7": "drop-ne-sw crosses ledge-6 out of the corridor onto the rotunda floor. The sunken way, its ledges and the corridors are as before.",
+    "I-6": "drop-ne-ne crosses ledge-4 from the hall's corridor onto the rotunda floor; walls and hall clean.",
+    "J-6": "The north-east hall is unchanged and clean.",
+    "I-7": "drop-ne-se crosses ledge-5 onto the rotunda floor, clear of the other two heads. The east corridor is clean.",
+    "H-8": "The central hole, the sunken ways and their ledges are unchanged and as on the original. The listed drops here are crate stacks. wall-t6f60b stays undrawn, as on the original.",
+    "I-8": "Both east corridors join the central hall; unchanged and clean.",
+    "G-8": "The west corridors, the central chamber and its ledges are unchanged and clean.",
+    "G-9": "drop-sw-nw, drop-sw-sw and drop-sw-ne cross ledge-11, ledge-10 and ledge-12 onto the rotunda floor, heads apart. The level way out to the south-east rightly has none.",
+    "H-9": "drop-se-nw crosses ledge-9 onto the rotunda floor. The passage to 138/2 fades as before; walls clean.",
+    "F-9": "The south-west hall and its corridor are unchanged and clean.",
+    "F-10": "The hall is unchanged. The cages hang from its ceiling, so nothing is drawn.",
+    "G-10": "The south corridor turns the corner with clean walls; unchanged.",
+    "H-10": "The south corridor and the stairs up to the passage are unchanged and clean.",
+    "I-9": "drop-se-ne and drop-se-se cross ledge-8 and ledge-7 onto the rotunda floor, heads apart. Corridors clean.",
+    "J-9": "The north part of the south-east hall is unchanged and clean.",
+    "I-10": "The hall's south-west corner is unchanged and clean.",
+    "J-10": "The hall is unchanged. The crate stack in its middle is too small to draw."
+   },
+   "summary": "All twelve corridor mouths over the four rotundas now have a one-way arrow, each pointing down onto the rotunda floor. Nothing else changed, and the rest matches the approved original, 161/15. No finding is open."
   }
  ],
  "findings": [
@@ -62,6 +97,13 @@
       "drop-sw-nw",
       "drop-sw-ne"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Each of ledge-1 to ledge-12 has its arrow, tail in the corridor, head on the rotunda floor, three heads apart in each rotunda. The heights bear the direction out: mouths at about 8, 4 and 0 yalms over a floor at -4. The small size is right here: at its own size not one arrow fits in a rotunda 52 px wide, and these still read at zoom 2. The anchor set back about 6 px is fine too, as each arrow still crosses its edge."
     }
    ],
    "role": "decorator",
@@ -90,7 +132,7 @@
    "category": "missing",
    "title": "The one-way drops into the four rotundas have no red arrow",
    "text": "People drop from map 138/2 through its four round holes (floor at 24 yalms) into these rotundas. Twelve corridor mouths, three in each rotunda, stand over the rotunda floor: in the north-west one at about 8, 4 and 0 yalms, over a floor at about -4 (height map, castle trim). Someone can go from a mouth down to the rotunda floor, but not back up, so whether they land on a mouth or on the floor decides which halls they reach. The map shows only a closed outline round each mouth and does not say which way it works. E-09 asks for a red arrow across the edge of a drop that works one way only. Right: the stencil rm-one-way on the inner edge of each mouth (ledge-1 to ledge-12), tail in the corridor, head on the rotunda floor. The rotunda is about 52 px wide: if three arrows do not fit in one, say so and show what does. The holes on map 138/2 stay without an arrow (W-11). Also in: G-7, H-6, H-7, I-6, I-7, G-9, H-9, I-9.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
