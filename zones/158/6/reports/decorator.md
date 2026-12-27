@@ -15,3 +15,9 @@ There were no remarks and no findings.
 ## Round r1
 
 The cartographer drew the doorway of _4e1 at x 1216. Nothing of the decor touches it, so the decor and the labels are as before. In the handoff only the sentence about that door changed.
+
+## Round r2
+
+- **F003, refused**: the corridor has real low steps, in the height map (12 rises between x 1090 and 1132) and in 3D. The treads stay, fitted to the cartographer's new straight walls.
+- **F004, fixed**: the tower outline is at half opacity.
+- Unsure: whether the whole zone should leave such low steps out. The other maps are not in this folder, so the reviewer has to decide.

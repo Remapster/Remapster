@@ -187,6 +187,26 @@
       1,
       0
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "refused",
+     "text": "These are real steps, not a smooth slope. Along y 1024 the base heights stay flat for 3 to 4 px, then rise by 0.15 to 0.3 yalm, 12 times between x 1090 and 1132, from -19.0 to -16.1 yalm (measure.py profile 1084 1024 1140 1024 --n 57 --trim base). mg view 158 6 --at 1080,1024 --yaw 90 --pitch -15 shows the risers across the whole corridor, and so does --at 1112,1034 --yaw 0 --pitch -20 from the side. The cartographer's handoff corridor-steps says the same. So the flight keeps its lines under F-08. I only fitted them to the new straight walls, y 1010 to 1038. I cannot see 158/1 to 158/5, so this says nothing about their ramps. If the zone is to show such low steps as plain floor everywhere, that is a decision for the reviewer, and I will then take the lines out.",
+     "changed": [
+      "stair-1",
+      "stair-2",
+      "stair-3",
+      "stair-4",
+      "stair-5",
+      "stair-6",
+      "stair-7",
+      "stair-8",
+      "stair-9",
+      "stair-10",
+      "stair-11"
+     ]
     }
    ],
    "role": "decorator",
@@ -231,6 +251,17 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Both parts of the outline now have data-unreached=\"1\", so they stand at half opacity as the finding describes for 158/2. I cannot see 158/2 itself. The shape is as it was.",
+     "changed": [
+      "tower-outline",
+      "tower-outline-east"
      ]
     }
    ],
