@@ -1,4 +1,4 @@
-# Report, 177/8, round r0
+# Report, 177/8, round r1
 
 No remarks and no findings to answer.
 
@@ -9,4 +9,7 @@ No remarks and no findings to answer.
 
 Unsure of:
 - The game map leaves the ramp plain. The stair lines follow F-08.
-- The small thick spots at the wall joints are the cartographer's; see `wall-joints` in the handoff.
+
+## Round r1
+
+The floorplan changed: the cells, the middle chamber, four doorways and the end of the ramp. I checked the seven stair lines at the changed end of the ramp. They still run from wall to wall, and the last one, at y 827, lies before the way to 177/1 fades out. The decor and the labels are unchanged. The note on wall joints is gone from the handoff, as the cartographer has fixed them.

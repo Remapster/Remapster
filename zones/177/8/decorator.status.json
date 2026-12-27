@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,6 +20,19 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "2289d2333e0e9acd075c3fbac6324f8496d2d43a",
+    "edges.geojson": "6694165dbb8e6f8c2e656dbbbe424ef85deee2a1",
+    "features.geojson": "fac3641887c7706c237844e93876200d55308a89",
+    "frame.json": "e933a8aafe8c54c2eee84508b98e17ada70fb2fc",
+    "trim.json": "5e39f726c71fd210b136faab595b177327db5501",
+    "walkable.geojson": "fe25d8be1eba978505fda27a2c28d1d06fad0aa9"
+   }
   }
  ],
  "handoff": [
@@ -54,24 +67,6 @@
    },
    "for": [
     "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "wall-joints",
-   "text": "Small thick spots show in the preview where two wall paths meet in the middle of a straight wall: (978, 881), (1070, 881), (1024, 910), (882, 1024), (910, 1024), (1138, 1024), (1166, 1024), (978, 1137), (1070, 1137), (1024, 1166). Joining the paths at a corner instead would hide them. Low.",
-   "applies_to": {
-    "box": [
-     878,
-     877,
-     1170,
-     1170
-    ]
-   },
-   "for": [
-    "cartographer"
    ],
    "units": "px",
    "by": "decorator",
