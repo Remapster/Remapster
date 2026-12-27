@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -68,7 +68,38 @@
    "at": "2026-12-27",
    "why": "zone review r0",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "dcef8e97bdd18c305ad2c530e5033721d89cf2a4",
+      "drawing.svg": "5b897ae0e91c347825f413fd018149239f8fe96b",
+      "labels.json": "32f35531f373767505500e51b35913c590804ba2",
+      "map.svg": "edc4786ee8e50cf93943fe3e01430609afa7c565"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "data",
+       "cell": "H-6/a2",
+       "severity": "low",
+       "category": "missing",
+       "title": "Can people step off the three hall ledges? If so, a one-way arrow is missing"
+      },
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "H-6/a3",
+       "severity": "low",
+       "category": "missing",
+       "title": "The thick columns on the upper floor are not drawn, those in the courts are"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -83,7 +114,35 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "8562d92286db0306a0b888b310ef335605732ae9",
+      "frame.json": "bededd2af2f336677579729837fde9ba60869c60",
+      "walkable.geojson": "c8f667eb17efb2f90437bc112e404a25930be3d3"
+     },
+     "cartographer": {
+      "edges.geojson": "591c5494432f3e982788243af4e49ac413fe0cd5",
+      "features.geojson": "8562d92286db0306a0b888b310ef335605732ae9",
+      "frame.json": "bededd2af2f336677579729837fde9ba60869c60",
+      "trim.json": "55645813ab3ec71d87fc321e8c0fe9200548001e",
+      "walkable.geojson": "c8f667eb17efb2f90437bc112e404a25930be3d3"
+     },
+     "decorator": {
+      "drawing.svg": "5b897ae0e91c347825f413fd018149239f8fe96b",
+      "edges.geojson": "591c5494432f3e982788243af4e49ac413fe0cd5",
+      "features.geojson": "8562d92286db0306a0b888b310ef335605732ae9",
+      "frame.json": "bededd2af2f336677579729837fde9ba60869c60",
+      "trim.json": "55645813ab3ec71d87fc321e8c0fe9200548001e",
+      "walkable.geojson": "c8f667eb17efb2f90437bc112e404a25930be3d3"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -106,6 +165,16 @@
    "by": "zone-reviewer",
    "at": "2026-12-27",
    "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
