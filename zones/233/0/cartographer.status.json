@@ -1,0 +1,193 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "56a7f22427d59e727c8784fa8f47f95d79456f3e",
+    "features.geojson": "c2edff6b5a75f2a45c3e6474a810292683112244",
+    "frame.json": "674f22a63b74d139a97da8421c5c5896a689c267",
+    "trim.json": "1cc9f4ac49328df2249d6f2f651a1cfd02ddf051",
+    "walkable.geojson": "6b3d6b083658e7000b5b5ab59bae3ec1c0677742"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "cellar-dashed",
+   "meant": true,
+   "text": "Room 376, the cellar, lies about 12 yalms under the Audience Chamber and the west corridor. The floors above it are street, not rooms, and compose dashes a room outline only under another room, so its outline is on walls-hidden (wall-tdb1a8), where it is dashed. That the chamber's and the corridor's walls cross it is no mistake. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     1028,
+     1060,
+     1122,
+     1090
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "oubliette-way",
+   "text": "The way to Bostaunieux Oubliette fades out at x 1124, just short of the Audience Chamber's east wall, as on the game map; the real way goes on under the chamber to the gate at x 1112. The generated label and arrow lie over the Audience Chamber and Prince Pieuje's room: move them, for instance to the paper east or north-east of the way.",
+   "applies_to": {
+    "box": [
+     1120,
+     1060,
+     1242,
+     1128
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-way",
+   "text": "The main door to Northern San d'Oria is open at x 1082 to 1094, y 1203. The data ends there; the short way past it is ours. exits.json has no label for it, the game map has one: Northern San d'Oria, with an arrow to the south.",
+   "applies_to": {
+    "box": [
+     1078,
+     1200,
+     1098,
+     1240
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "merged-walls",
+   "text": "Two walls 3 to 4 px apart are drawn as one line half way between: x 1026, 1047, 1128 and 1150, and y 1125 north of the Knights' Quarters. Rooms and halls are 1 to 3 px off the traced lines there on purpose.",
+   "applies_to": {
+    "box": [
+     1022,
+     1098,
+     1220,
+     1206
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "quarters-gallery",
+   "text": "Both Knights' Quarters have an L-shaped gallery 3 yalms over the floor, which the game map draws. Rooms are left empty by the cartographer, so no ledge is drawn. The decorator could add its edge as a thin decoration line: 1002,1145 to 978,1145 to 978,1203 in the west room, 1174,1145 to 1198,1145 to 1198,1203 in the east room. The stairs up to it lie wholly inside the rooms (F-08: not drawn).",
+   "applies_to": {
+    "box": [
+     960,
+     1125,
+     1216,
+     1203
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-seen",
+   "text": "Stairs, as boxes in px. Central Garden: 958-974 x 946-956, 958-974 x 1015-1025, 911-921 x 978-994. Garden porch: 806-832 x 923-931. Bend to the garden: winding steps 806-832 x 969-998. West corridor: 1026-1047 x 1070-1088. Audience Chamber: 1078-1098 x 1050-1061. Great Hall: 1078-1098 x 1126-1138. Way to the Oubliette: 1188-1207 x 1104-1125, 1187-1205 x 1066-1085, 1149-1166 x 1066-1085, and winding steps at both corners of the bend.",
+   "applies_to": {
+    "box": [
+     800,
+     920,
+     1240,
+     1140
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lawns-and-beds",
+   "text": "The three lawns of the Central Garden and the flower beds of the garden are natural ground, the paths laid floor. Lawn and path are level, so only the drops of 1.5 yalms to the corridor have a line. The game map outlines the paths too: thin edges or a grass fill would show them. The fountain is at 966,986.",
+   "applies_to": {
+    "box": [
+     728,
+     881,
+     1048,
+     1048
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "northeast-room",
+   "text": "The game map has a pale square room north of the north-east corridor. The data has no floor there and the corridor ends at a closed double door at 1108,932, so nothing is drawn (F-04) and the wall is closed.",
+   "applies_to": {
+    "box": [
+     1050,
+     852,
+     1124,
+     936
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "56a7f22427d59e727c8784fa8f47f95d79456f3e",
+    "features.geojson": "c2edff6b5a75f2a45c3e6474a810292683112244",
+    "frame.json": "674f22a63b74d139a97da8421c5c5896a689c267",
+    "trim.json": "1cc9f4ac49328df2249d6f2f651a1cfd02ddf051",
+    "walkable.geojson": "6b3d6b083658e7000b5b5ab59bae3ec1c0677742"
+   },
+   "outputs": {
+    "drawing.svg": "1008d6a6df2a91cd6d98af56069e4a9ea41296f7"
+   }
+  }
+ ]
+}

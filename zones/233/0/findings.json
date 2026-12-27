@@ -1,0 +1,68 @@
+{
+ "format": "remapster-findings/2",
+ "map": "233/0",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T06:52Z",
+   "reviewed": {
+    "decor.svg": "4adc3d75e8352f564f4660e966105932051ff6b0",
+    "drawing.svg": "1008d6a6df2a91cd6d98af56069e4a9ea41296f7",
+    "labels.json": "409904a5d117b7622be5836451a2ab5bb4bed05d",
+    "map.svg": "449321164d589e61f9ca6731b7f06c5068d108db"
+   },
+   "coverage": {
+    "F-7": "garden, path edge, beds and porch steps match the texture; garden.basin is the flower urn on its stepped base, in the right place; the drops listed here are the urn, plants and bed edges",
+    "G-7": "Trion's room and the corridor corner sit on the data; Central Garden's leader crosses corridor wall and the garden's own ledge as on the game map, its dot well inside the lawn, fine",
+    "F-8": "bend and winding steps match the texture; walls join",
+    "G-8": "corridor to the garden and west lawns with their ledges match data and game map",
+    "H-7": "Trion's room, its door and the garden corridor on the data; the 9 px opening in the wall at x 1047 is the archway of the game, so lint's gap is right as drawn",
+    "I-7": "north-east corridor closed at y 935 as the data ends there; the game map's faint square room has no floor (F-04)",
+    "H-8": "garden, fountain, dais with its throne, chamber passage and dashed cellar agree with the data; the chamber's walls over the cellar are meant and right, it lies 12 yalms below",
+    "I-8": "door behind the dais open, chamber ledges and stairs right; the Oubliette arrow lies on the way as the chamber leaves no room west of it; its head is west of stair-40 and just inside the dashed sides, so it stays readable",
+    "G-9": "Pieuje's room matches the texture; label and leader of the Royal Knights clear",
+    "H-9": "west corridor stairs, quarters and Great Hall doors open at y 1160 to 1169 as the data has them; gallery edges as on the game map",
+    "J-8": "upper bend, its winding steps and walls match the texture; the exit's name is clear of the wall",
+    "I-9": "Great Hall, east corridor and Temple Knights' Quarters open at their doors; stair-39.half0 is a step the game does not have; the leader crossing the gallery edge is as on the game map",
+    "J-9": "lower bend and its three winding steps match the texture; Temple Knights' name and leader clear",
+    "H-10": "south exit open and fading out, arrow and Northern San d'Oria as on the game map",
+    "I-10": "Great Hall's name stands south of the hall; its leader crosses only the south wall and keeps clear of the exit"
+   },
+   "summary": "The map reads at once as the game map with true shapes: all rooms, doors, stairs, ledges, names and both exits are there and agree with the data. No way is closed and nothing reachable is missing. The one finding is a stair line too many in the bend of the way to Bostaunieux Oubliette, a blemish for compose."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "I-9/d1",
+   "box": [
+    1209,
+    1102,
+    1219,
+    1127
+   ],
+   "ids": [
+    "stair-39.half0"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "A slanted stair line where the floor is flat",
+   "text": "map.svg has a line stair-39.half0 from (1212, 1104) to (1216, 1125), between the straight flight (stair-35 to stair-39) and the winding steps (stair-50 to stair-52). It is in no output of the decorator: compose adds it half way between stair-39 and stair-52. The texture and the 3D view show a flat landing there, from x 1207 to the first winding step. Right is the landing empty, as decor.svg has it: two flights with a landing between them get no step in the gap.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

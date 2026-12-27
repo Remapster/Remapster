@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "4adc3d75e8352f564f4660e966105932051ff6b0",
+      "drawing.svg": "1008d6a6df2a91cd6d98af56069e4a9ea41296f7",
+      "labels.json": "409904a5d117b7622be5836451a2ab5bb4bed05d",
+      "map.svg": "449321164d589e61f9ca6731b7f06c5068d108db"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "I-9/d1",
+       "severity": "low",
+       "category": "wrong",
+       "title": "A slanted stair line where the floor is flat"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "c2edff6b5a75f2a45c3e6474a810292683112244",
+      "frame.json": "674f22a63b74d139a97da8421c5c5896a689c267",
+      "walkable.geojson": "6b3d6b083658e7000b5b5ab59bae3ec1c0677742"
+     },
+     "cartographer": {
+      "edges.geojson": "56a7f22427d59e727c8784fa8f47f95d79456f3e",
+      "features.geojson": "c2edff6b5a75f2a45c3e6474a810292683112244",
+      "frame.json": "674f22a63b74d139a97da8421c5c5896a689c267",
+      "trim.json": "1cc9f4ac49328df2249d6f2f651a1cfd02ddf051",
+      "walkable.geojson": "6b3d6b083658e7000b5b5ab59bae3ec1c0677742"
+     },
+     "decorator": {
+      "drawing.svg": "1008d6a6df2a91cd6d98af56069e4a9ea41296f7",
+      "edges.geojson": "56a7f22427d59e727c8784fa8f47f95d79456f3e",
+      "features.geojson": "c2edff6b5a75f2a45c3e6474a810292683112244",
+      "frame.json": "674f22a63b74d139a97da8421c5c5896a689c267",
+      "trim.json": "1cc9f4ac49328df2249d6f2f651a1cfd02ddf051",
+      "walkable.geojson": "6b3d6b083658e7000b5b5ab59bae3ec1c0677742"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
