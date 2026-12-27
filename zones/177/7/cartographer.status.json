@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "9304ff751f9926c490a32c1dc14f841cbb3ea506",
+    "features.geojson": "5c6a6288313c9a93a65221a1aa0a31accec629bd",
+    "frame.json": "6896ab212aa5bc7ff90011b8e2bb229e7463c580",
+    "trim.json": "a05985f539dd9d9240a018fc1ccc5750a1bb909e",
+    "walkable.geojson": "c56fc18fdf61727fcd8fe8787f2ae38a22deb01b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -54,7 +71,7 @@
   },
   {
    "id": "cells-are-floor",
-   "text": "The eight cells and the middle chamber stand behind doors, but the brief lists no room and the game map draws them like the corridors, so they are floor with walls, open at their doors (R-02). Their crossed plan is drawn as an octagon, near the round shape on the game map.",
+   "text": "The eight cells and the middle chamber stand behind doors, but the brief lists no room and the game map draws them like the corridors, so they are floor with walls, open at their doors (R-02). Each cell is a straight-edged cross, as on the other maps of the zone; the game map draws them round.",
    "for": [
     "decorator",
     "reviewer"
@@ -84,11 +101,11 @@
   },
   {
    "id": "passage-short",
-   "text": "The way past the passage to map 177/1 is only 11 px long, short of the usual 32 (E-02), as the north-east chamber lies there, 16 yalms lower. The two do not meet: the chamber's wall is closed on purpose.",
+   "text": "The way to map 177/1 (floor-2) begins inside the stairs, at y 812, 21 px before the edge of the data at y 833. It fades from about y 826 and is gone before y 840, as the north-east chamber lies just south of it, 16 yalms lower. The two do not meet: the chamber's wall is closed on purpose. The fading walls are marked as not covered, so they are solid: it is the same stairway as before.",
    "applies_to": {
     "box": [
      1130,
-     830,
+     808,
      1174,
      852
     ]
@@ -114,7 +131,7 @@
   },
   {
    "id": "left-out",
-   "text": "Left out on purpose: the pillars and the edges of the gate platforms in the corner chambers (no drop: the floor there has no mesh), the pointed wall pockets of the corridors, about 1.5 yalms deep, and the slivers of level 1 on the ramp, which are wall mouldings. The drops that svgq.py finish still lists are pillar feet under the chamber floor and wall mouldings at the ramp's inner bends.",
+   "text": "Left out on purpose: the pillars and the edges of the gate platforms in the corner chambers (no drop: the floor there has no mesh), the pointed wall pockets of the corridors, about 1.5 yalms deep, and the slivers of level 1 on the ramp, which are wall mouldings. The drops that svgq.py finish still lists are pillar feet under the chamber floor and wall mouldings at the ramp's inner bends and beside its last steps.",
    "for": [
     "reviewer"
    ],
@@ -137,6 +154,21 @@
    },
    "outputs": {
     "drawing.svg": "e1b03b30e6071a29f67e9f3990a14c6a518cee5d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "9304ff751f9926c490a32c1dc14f841cbb3ea506",
+    "features.geojson": "5c6a6288313c9a93a65221a1aa0a31accec629bd",
+    "frame.json": "6896ab212aa5bc7ff90011b8e2bb229e7463c580",
+    "trim.json": "a05985f539dd9d9240a018fc1ccc5750a1bb909e",
+    "walkable.geojson": "c56fc18fdf61727fcd8fe8787f2ae38a22deb01b"
+   },
+   "outputs": {
+    "drawing.svg": "b7f7d4979ee574eef9fda5c032c73b15f6df92d5"
    }
   }
  ]
