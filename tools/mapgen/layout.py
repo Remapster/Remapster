@@ -201,6 +201,7 @@ class Doc:
         self.errors, self.whole = [], [0, 0]
 
 
+BY_HAND, REMOVED = 'data-by-hand', 'removed'      # on a shape of decor.svg that a person changed ("1") or removed (docs/mapgen/EDITOR.md)
 TONE = 'data-tone-'                     # on drawing.svg's root: the tone points an agent set (tone.py)
 
 
@@ -271,7 +272,7 @@ def from_px(root, kind='drawing'):
             if k not in ('id', 'data-name'):
                 wrong('an area group has only an id and a data-name', f'{aid} ({k})')
         for el in g:
-            if local(el) in (None, 'desc', 'title'):
+            if local(el) in (None, 'desc', 'title') or el.get(BY_HAND) == REMOVED:
                 continue
             layer = (_drawing_layer if kind == 'drawing' else _decor_layer)(el, wrong)
             twin = copy.deepcopy(el)
