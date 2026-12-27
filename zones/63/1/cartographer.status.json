@@ -1,0 +1,251 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "a388a3182461aac888396baf6c78f54b301b44ed",
+    "features.geojson": "950717a7cb7fc7142d7999a17e61963651470bc1",
+    "frame.json": "c845b53b228269584c9f0abe49162a58922ed754",
+    "trim.json": "7476b548d09109deb9be5da046c7f1f4bb96f714",
+    "walkable.geojson": "ebadcf4e4904224bf17be04a9b54f49c70903d87"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "gorge-pits",
+   "text": "The two gorges are brown pits: lava lies 27 yalm under the ways and no floor is walked there on any map. The game map draws them as plain floor and leaves out the bridges and the drop. Lava stays ochre, so add no other colour.",
+   "applies_to": {
+    "box": [
+     704,
+     784,
+     1216,
+     1216
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gorge-ways",
+   "text": "The rock bridges at x 864 and 1056 and the ledges along the gorge walls are 3 to 4 yalm wide in the data and drawn up to about 2 px wider on purpose, so that floor shows between the two lines. Unreachable rock shelves in the walls are left out.",
+   "applies_to": {
+    "box": [
+     813,
+     783,
+     1112,
+     832
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gorge-ramp",
+   "text": "The slanting way through the south gorge is a ramp, from about 6 yalm at 880,1176 to about 25 yalm at 1000,1204. It has no steps: draw no stairs.",
+   "applies_to": {
+    "box": [
+     873,
+     1167,
+     1043,
+     1216
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lava-pools",
+   "text": "The five closed ledges in the great hall are the shores of lava pools, 1.1 to 2.5 yalm down to the ground the data has over the lava. They are no pits, because the data lets people stand there. The rocks standing in them are not drawn: in the two round ones a small rock in the middle, in the three big ones a two-lobed rock. The decorator may add them.",
+   "applies_to": {
+    "box": [
+     982,
+     982,
+     1142,
+     1110
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "small-pools",
+   "text": "Six smaller lava pools have no line from me, as the ground over them lies under 1 yalm lower than the floor: px 806,993; 1003,982; 1000,1003; 1109,1000; 1129,1003; 987,1374. Draw their edges if you show lava.",
+   "applies_to": {
+    "box": [
+     780,
+     970,
+     1140,
+     1385
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gates",
+   "text": "A rock gate stands across each of the four passages in the zone's geometry, so all four ways on are marked as covered and look alike. The game map closes and rounds these ends.",
+   "applies_to": {
+    "box": [
+     855,
+     983,
+     1408,
+     1385
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pool-1",
+   "text": "Lava pool: a drop on all sides, an island on purpose.",
+   "applies_to": {
+    "box": [
+     1029,
+     981,
+     1070,
+     1019
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pool-2",
+   "text": "Lava pool: a drop on all sides, an island on purpose.",
+   "applies_to": {
+    "box": [
+     1029,
+     1029,
+     1067,
+     1070
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pool-3",
+   "text": "Lava pool: a drop on all sides, an island on purpose.",
+   "applies_to": {
+    "box": [
+     981,
+     1042,
+     1019,
+     1084
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pool-4",
+   "text": "Lava pool: a drop on all sides, an island on purpose.",
+   "applies_to": {
+    "box": [
+     991,
+     1091,
+     1015,
+     1111
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pool-5",
+   "text": "Lava pool: a drop on all sides, an island on purpose.",
+   "applies_to": {
+    "box": [
+     1119,
+     1027,
+     1143,
+     1047
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "a388a3182461aac888396baf6c78f54b301b44ed",
+    "features.geojson": "950717a7cb7fc7142d7999a17e61963651470bc1",
+    "frame.json": "c845b53b228269584c9f0abe49162a58922ed754",
+    "trim.json": "7476b548d09109deb9be5da046c7f1f4bb96f714",
+    "walkable.geojson": "ebadcf4e4904224bf17be04a9b54f49c70903d87"
+   },
+   "outputs": {
+    "drawing.svg": "4d5907e9c7fcde6db282f97cf818a24aff16e5f4"
+   }
+  }
+ ]
+}
