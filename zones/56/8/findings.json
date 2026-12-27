@@ -1,0 +1,75 @@
+{
+ "format": "remapster-findings/2",
+ "map": "56/8",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T14:55Z",
+   "reviewed": {
+    "decor.svg": "3445f0e24ec8860d3b4b3b639aee33939f14471e",
+    "drawing.svg": "f04701f4c3125b57d69eac38c8f97377c065d1ea",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "5efbdd74f81709f6a5f71b48ca75b6664bd85945"
+   },
+   "coverage": {
+    "F-6": "The way to 56/4 at (736, 828) is open and fades past the cut; the walls doors names there are the tunnel's own sides, 11 px apart. Clean.",
+    "F-7": "Three storehouse decks with their stairs open at the foot, tunnels and three pillars as in the texture; no way closed.",
+    "G-7": "North rim of the gully and the tip of the pool follow the data; the way east at G-7/d3 is open.",
+    "H-7": "North round hall: ledge-tfa66f.1 joins the wall and rock wall-28 where the height map steps from about 9 to 16 yalms; the ramp round the east side is open. Tunnel at d3-d4 clean.",
+    "I-7": "Ring tunnel round the large pillar wall-37 and the bend at d3 follow the texture; both ways round are open.",
+    "J-7": "The tunnel's dead end at (1328, 928) is closed; the game map closes it too. Clean.",
+    "K-7": "Bend of the eastern tunnel follows texture and game map; open to the south.",
+    "E-8": "The way to 56/7 at (672, 1020) is open and runs on, dashed and fading; the walls doors names there are the tunnel's sides. Clean.",
+    "F-8": "Both junctions with their six pillars and all tunnels match the texture; every way is open.",
+    "F-9": "The way to 56/10 at (800, 1088) is open and fades past the cut. Clean.",
+    "G-8": "The banks, both rock abutments, ledges and the ground under the bridge agree with the two height maps; the reach island is joined by the strip under the bridge, as the handoff says. The crumbs of dashes on the bridge are a finding.",
+    "G-9": "Lake, its two rocks and the ways to 56/10 at (852, 1152) and (940, 1088) are right; the pale shore past the cut agrees with the 3D view and the game map. No floor at the three ways in the water is right.",
+    "H-8": "Junctions, pillars and tunnels match the texture. The gate _jk4 is open, and the neck at _1kp and _1ko is open between the tunnel's sides.",
+    "H-9": "The way to 56/10 at (992, 1091) is open and fades. Two storehouse decks: the north one has its stairs, the south one is paler because its stairs are broken.",
+    "I-8": "South round hall: ledge-t2f4a2.1 joins rock wall-42 to the wall at the step from about 16 to 9 yalms, and the ramp round the west side is open. Junction and tunnels clean.",
+    "J-8": "The ring of tunnels, the crossing at b4 and the three pillars match texture and game map; every way is open.",
+    "I-9": "Junction with three pillars and the storehouse cave match the texture. The north deck has its stairs, the south one is paler and closed because its stairs are broken.",
+    "J-9": "The tunnel's dead end at (1296, 1120) is closed, as on the game map. Clean.",
+    "K-8": "Junction and east hall with their five pillars match the texture; all ways are open.",
+    "L-8": "The dead end at (1488, 1056) is closed, as on the game map. Clean.",
+    "K-9": "The dead end at (1376, 1104) is closed, as on the game map. Clean."
+   },
+   "summary": "The caves, tunnels, gully and storehouses follow the data and the game map, every way and passage is open, and the water and drops are right. One fault is left: four loose dashes on the rope bridge, which the style guide rules out on a narrow bridge."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "G-8/c3",
+   "box": [
+    890,
+    1002,
+    903,
+    1046
+   ],
+   "ids": [
+    "wall-54",
+    "wall-t9ba0b.1"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Crumbs of dashes on the rope bridge",
+   "text": "wall-54 and wall-t9ba0b.1 (walls-hidden) show as four short, slanted dashes on the planks of the rope bridge. They are the banks of the stream below. F-07 leaves the bank of a river out under a narrow bridge, and its sheet shows such crumbs of dashes as wrong; this bridge is 9 px wide. compose should leave them out where water lies along the line, but does not here, though water.stream-east and water.stream-west reach both lines. Right is a plain bridge floor between wall-56 and wall-57. Take out these two lines only; the banks beside the bridge (wall-11, wall-12) and the water stay. The decorator's handoff dashes-on-the-bridge offers the same.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
