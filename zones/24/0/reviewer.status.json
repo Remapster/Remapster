@@ -1,0 +1,109 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "90238b854d039ce8867144a2f99194c641a6147a",
+      "drawing.svg": "f20b9dc41bc086395197222a52353534f6c42c1e",
+      "labels.json": "92e63cd928cd22c275943159cf7a103b3b4e638b",
+      "map.svg": "d9be9b4ef4fee652914b9ec7474015bcbe0fd64c"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "F-7/b4",
+       "severity": "medium",
+       "category": "readability",
+       "title": "tree-4 stands in the only ramp of its bank"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "0fd10b278b9426f1806747ae5bae954001538f90",
+      "drawing.svg": "f20b9dc41bc086395197222a52353534f6c42c1e",
+      "labels.json": "92e63cd928cd22c275943159cf7a103b3b4e638b",
+      "map.svg": "e1049ccdeeb3b73ae6837fab1e21909ec2445341"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "16f72f2d30262860b7eaca8e1a432d81099a785a",
+      "frame.json": "d4f7fa52129ce4c683e254144bbaa9f435604527",
+      "walkable.geojson": "df6651c16f459d3117494ab542a693e1ede3aed8"
+     },
+     "cartographer": {
+      "edges.geojson": "e5bba26a1bc5963725862dfeece1db7038c451a6",
+      "features.geojson": "16f72f2d30262860b7eaca8e1a432d81099a785a",
+      "frame.json": "d4f7fa52129ce4c683e254144bbaa9f435604527",
+      "trim.json": "91661ded7acc097f331065ac6442ef066900af64",
+      "walkable.geojson": "df6651c16f459d3117494ab542a693e1ede3aed8"
+     },
+     "decorator": {
+      "drawing.svg": "f20b9dc41bc086395197222a52353534f6c42c1e",
+      "edges.geojson": "e5bba26a1bc5963725862dfeece1db7038c451a6",
+      "features.geojson": "16f72f2d30262860b7eaca8e1a432d81099a785a",
+      "frame.json": "d4f7fa52129ce4c683e254144bbaa9f435604527",
+      "trim.json": "91661ded7acc097f331065ac6442ef066900af64",
+      "walkable.geojson": "df6651c16f459d3117494ab542a693e1ede3aed8"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 medium, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r1: no open medium+"
+  }
+ ]
+}

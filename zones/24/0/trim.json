@@ -1,0 +1,165 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "field",
+   "why": "the open land, all of it on one level",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_tab_w0*",
+      "_rat_w0*",
+      "_tab_sugi*"
+     ],
+     "why": "trees: their crowns hide the ground of the meadows and the tree-lined ways"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      357.5,
+      252.5,
+      366,
+      262
+     ],
+     "why": "rock over the tunnel south-east, from the meadow at K-8"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      322,
+      242.5,
+      336,
+      266
+     ],
+     "why": "rock over the tunnel between the middle and the north-east meadow"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      143,
+      265.5,
+      165,
+      284
+     ],
+     "why": "rock over the tunnel west, to the exit at (607, 1104) px"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      186,
+      292,
+      205,
+      310
+     ],
+     "why": "rock over the tunnel south-west, to the exit at (767, 1200) px"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      212,
+      176,
+      219.5,
+      183
+     ],
+     "why": "rock over the tunnel north, at the end of the way from G-6"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "koya_yane"
+     ],
+     "why": "roof of the open hut in G-6: its floor lies under it"
+    },
+    {
+     "op": "cut",
+     "h": 11.2,
+     "box": [
+      340.3,
+      201,
+      346.3,
+      205.8
+     ],
+     "why": "rock over the short tunnel west of the way in K-6"
+    },
+    {
+     "op": "cut",
+     "h": 11.2,
+     "box": [
+      335.9,
+      242.3,
+      338.3,
+      245.4
+     ],
+     "why": "rock over the east mouth of the tunnel in J-8; the hill over it counts as floor, so 'above' does not open it"
+    },
+    {
+     "op": "cut",
+     "h": 4.0,
+     "box": [
+      322.4,
+      263.5,
+      325.3,
+      266.3
+     ],
+     "why": "rock over the south mouth of the same tunnel, for the same reason"
+    },
+    {
+     "op": "cut",
+     "h": 4.0,
+     "box": [
+      357.8,
+      258.6,
+      360.2,
+      261.6
+     ],
+     "why": "rock over the mouth of the tunnel in K-8, for the same reason"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      186,
+      223.4,
+      190.2,
+      226
+     ],
+     "why": "roof of the lookout in F-7: its platform is walked on"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      244.6,
+      254.6,
+      248.8,
+      257.3
+     ],
+     "why": "roof of the lookout in H-8: its platform is walked on"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      261.9,
+      311.3,
+      265.6,
+      315
+     ],
+     "why": "roof of the lookout in H-10: its platform is walked on"
+    }
+   ]
+  }
+ ]
+}
