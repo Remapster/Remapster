@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "26782f5f92cdb60a184c0e234d6120876337ae84",
+    "features.geojson": "0269d168b372316988b486443c297e9a3f19f59d",
+    "frame.json": "6c434da3323f8317ac1bd83ae1a2b2b32ae13271",
+    "trim.json": "e30011861256b8d3ca7cd7f77835b91cfb2b21c4",
+    "walkable.geojson": "c402b3c9ae10f5b52359613fab3efd0c7d1655c0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -44,82 +61,6 @@
   {
    "id": "chambers-on-main-floor",
    "text": "The ring chambers P4, P5 and P6 are drawn in floor-L0 with the tunnels, in one piece. The data has them on level 1 only because of the lava sheets below; the tunnels run into them on one storey. So there is no floor-L1 and nothing in walls-hidden.",
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "pit-south",
-   "text": "A small pit in the middle of this ring chamber, with lava in it. By the surveyor's note an unseen floor lies over it, about 1 yalm under the ring, so people can stand there. It is plain floor here, without a line or a pit mark, as on the game map. Whether it should show as a landmark is open.",
-   "applies_to": {
-    "box": [
-     985,
-     1166,
-     1004,
-     1188
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "pit-north",
-   "text": "A small pit in the middle of this ring chamber, with lava in it. By the surveyor's note an unseen floor lies over it, about 1 yalm under the ring, so people can stand there. It is plain floor here, without a line or a pit mark, as on the game map. Whether it should show as a landmark is open.",
-   "applies_to": {
-    "box": [
-     1052,
-     726,
-     1073,
-     748
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "pit-east",
-   "text": "A small pit in the middle of this ring chamber, with lava in it. By the surveyor's note an unseen floor lies over it, about 1 yalm under the ring, so people can stand there. It is plain floor here, without a line or a pit mark, as on the game map. Whether it should show as a landmark is open.",
-   "applies_to": {
-    "box": [
-     1174,
-     860,
-     1196,
-     881
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "pit-west",
-   "text": "A small pit in the middle of this ring chamber, with nothing drawn in it in the data. By the surveyor's note an unseen floor lies over it, about 1 yalm under the ring, so people can stand there. It is plain floor here, without a line or a pit mark, as on the game map. Whether it should show as a landmark is open.",
-   "applies_to": {
-    "box": [
-     732,
-     1112,
-     752,
-     1132
-    ]
-   },
    "for": [
     "decorator",
     "reviewer"
@@ -175,6 +116,82 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "lava-pool-north",
+   "text": "A lava pool in the middle of this ring chamber: one closed wall line, wall-tef2c8, with the floor cut out inside. It has no hole or pit mark on purpose, as the zone draws all its lava pools alike (F001). It needs the ochre lava fill up to the line.",
+   "applies_to": {
+    "box": [
+     1052,
+     729,
+     1073,
+     747
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lava-pool-east",
+   "text": "A lava pool in the middle of this ring chamber: one closed wall line, wall-te2711, with the floor cut out inside. It has no hole or pit mark on purpose, as the zone draws all its lava pools alike (F001). It needs the ochre lava fill up to the line.",
+   "applies_to": {
+    "box": [
+     1177,
+     860,
+     1195,
+     881
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lava-pool-west",
+   "text": "A lava pool in the middle of this ring chamber: one closed wall line, wall-t06f50, with the floor cut out inside. It has no hole or pit mark on purpose, as the zone draws all its lava pools alike (F001). It needs the ochre lava fill up to the line. The data draws no lava surface in this one, but its rim is the same shape as the other three.",
+   "applies_to": {
+    "box": [
+     732,
+     1113,
+     753,
+     1131
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lava-pool-south",
+   "text": "A lava pool in the middle of this ring chamber: one closed wall line, wall-t488eb, with the floor cut out inside. It has no hole or pit mark on purpose, as the zone draws all its lava pools alike (F001). It needs the ochre lava fill up to the line.",
+   "applies_to": {
+    "box": [
+     985,
+     1167,
+     1003,
+     1188
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -191,6 +208,21 @@
    },
    "outputs": {
     "drawing.svg": "43d3f5527fb12c2b8583b6f713d6bc89c721e5ec"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "26782f5f92cdb60a184c0e234d6120876337ae84",
+    "features.geojson": "0269d168b372316988b486443c297e9a3f19f59d",
+    "frame.json": "6c434da3323f8317ac1bd83ae1a2b2b32ae13271",
+    "trim.json": "e30011861256b8d3ca7cd7f77835b91cfb2b21c4",
+    "walkable.geojson": "c402b3c9ae10f5b52359613fab3efd0c7d1655c0"
+   },
+   "outputs": {
+    "drawing.svg": "e34c9d6c65d5ca7e4d92aa3fd6c880398851d41c"
    }
   }
  ]
