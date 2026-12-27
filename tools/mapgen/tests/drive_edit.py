@@ -877,7 +877,7 @@ class Drive:
         self.ok('one step for all that was typed', js('tab.undo.length') == n + 1)
         b.key('z', CTRL)
         self.ok('and undone', self.label(i) == e)
-        self.button('Opacity in')
+        self.field('Opacity in %')
         b.key('a', CTRL)
         b.type('40')
         b.key('Enter')
