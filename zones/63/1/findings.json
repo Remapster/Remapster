@@ -67,6 +67,42 @@
     "I-10": "passage to map 3 open and fading; clean"
    },
    "summary": "The map matches the data and the game map, and both findings are mended. The ledges of the three big lava pools follow the lava, and the rocks in them are hall floor that people reach by open necks. Nothing is left open."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T15:35Z",
+   "reviewed": {
+    "decor.svg": "d27a17311d2ea3ce8708929dd86958f5d4540a0f",
+    "drawing.svg": "4507f682a3bb16a45500903351e5066b1ebdbe0b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "00652a2385b02ae53eefb1a1b08bd8c766edbb39"
+   },
+   "coverage": {
+    "I-6": "east end of the north gorge unchanged; clean",
+    "J-6": "only the tip of the gorge line; clean",
+    "G-7": "tunnel and wide bend unchanged; clean",
+    "H-7": "tunnel into the great hall open; clean",
+    "I-7": "dead-end tunnel unchanged; clean",
+    "J-7": "round chamber and tunnel, no fault from the redrawn wall line; clean",
+    "K-7": "round chamber and the tunnel east of it; clean",
+    "F-8": "west pool has its wall line and lava, the way round it stays open; door _1r1 flagged only for its side walls; clean",
+    "G-8": "both west tunnels open into the hall; door _1r2 flagged only for its side walls; clean",
+    "H-8": "three big and two small pools filled with lava up to their lines, rocks and necks stay floor; clean",
+    "I-8": "two small pools and the round one filled, clear of the hall wall, tunnel mouth open; clean",
+    "J-8": "hall's east end round the pillar; clean",
+    "K-8": "passage to map 3 open, sides solid and fading; clean",
+    "F-9": "west end of the south gorge unchanged; clean",
+    "G-9": "tunnel, bridge and ramp unchanged and open; clean",
+    "H-9": "round pool filled, its rock stays paper, ramp landing open; clean",
+    "I-9": "east end of the south gorge unchanged; clean",
+    "G-10": "passage to map 2 open, sides solid and fading; clean",
+    "H-10": "fork and wide bend; clean",
+    "I-10": "passage to map 3 open, sides solid and fading; clean",
+    "G-11": "passage to map 2 open, sides solid and fading; clean",
+    "H-11": "south pool has its wall line and lava, the way round it stays open; clean"
+   },
+   "summary": "The map matches the data and the game map, and the three findings of the zone review are mended. All eleven lava pools have one drawing, a closed wall line with ochre lava inside, and the four passages have solid sides that fade out. Nothing is left open."
   }
  ],
  "findings": [
@@ -215,6 +251,13 @@
       "pool.hall-4",
       "pool.south"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All eleven pools are filled with ochre lava right up to their lines, the lines are whole, and the two free-standing rocks are kept."
     }
    ],
    "role": "decorator",
@@ -242,7 +285,7 @@
    "category": "design",
    "title": "Lava pools are outlines with no lava in them",
    "text": "The pools read as rocks or marks on the floor: ledge-431, ledge-432, ledge-433, ledge-t39db3 and ledge-t4f631 are empty outlines, and pool.west, pool.hall-1 to pool.hall-4 and pool.south thin empty ones. These are the same lava pools as on the other maps of the zone: a hole in the cave floor with a flat lava surface about 3 yalms down. The zone needs one drawing for them (exits.html, 'Several maps of one zone'). The model is map 63/2 and the bend pools of 63/4: a closed wall line, the floor cut out inside it, and lava in ochre (rm-f-canopy). Fill each with rm-f-canopy up to its line. Inside ledge-t39db3 and ledge-t4f631 the rocks rock.pool-s and rock.pool-e stay as they are.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F004",
@@ -276,6 +319,13 @@
       "ledge-t56071",
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The six small pools have a closed wall line with the floor cut out inside, and the thin edges are gone. The four in the hall have a slightly thinner line, which W-01 asks for on closed outlines this small."
     }
    ],
    "role": "cartographer",
@@ -298,7 +348,7 @@
    "category": "design",
    "title": "Six small lava pools have a thin edge instead of a wall line",
    "text": "pool.west, pool.hall-1 to pool.hall-4 and pool.south are only the decorator's thin edge, while the five larger pools here and the same small ones on 63/2 and 63/4 have a wall line. The drop to the lava is about 3 yalms, so it needs a line (W-05). These are the same lava pools as on the other maps of the zone: a hole in the cave floor with a flat lava surface about 3 yalms down. The zone needs one drawing for them (exits.html, 'Several maps of one zone'). The model is map 63/2 and the bend pools of 63/4: a closed wall line, the floor cut out inside it, and lava in ochre (rm-f-canopy). The thin edges then go.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F005",
@@ -329,6 +379,13 @@
       "floor-4",
       "floor-5"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The sides of floor-2, floor-3, floor-4 and floor-5 are solid and fade out at the open end."
     }
    ],
    "role": "cartographer",
@@ -349,7 +406,7 @@
    "category": "design",
    "title": "Passage sides are dashed here and solid on the other map",
    "text": "The strips floor-2, floor-3, floor-4, floor-5 have dashed sides, while the other side of the same doors on 63/2 and 63/3 has solid ones. Every passage in the zone is the same tunnel through rock, and most are solid. They have data-covered=\"yes\"; set it to \"no\".",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
