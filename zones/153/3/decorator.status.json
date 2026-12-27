@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "615d1ffc2301a5f2469305911ab1cab7c3c60f34",
+    "edges.geojson": "78adb4f82d5b1a44f55446c2e8554e19a8b04753",
+    "features.geojson": "21cde82c2f6cfe40b58a6bf40675eb3900a1bba3",
+    "frame.json": "e62c9bd047f72d463afcb160d573b9805139d6c9",
+    "trim.json": "e324b1639806d29a47fe2afa41d1ce8951725c6b",
+    "walkable.geojson": "8b5d7138079acf8a1cd70ec5008fd28637b78ef9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "water-not-on-game-map",
+   "text": "The game map shows plain ground where the west pond and the stream with its pool lie. They are drawn on purpose: the data flags water there, and the 3D pictures show flat, dark water with banks. Both have the pond colour, as the water looks still.",
+   "applies_to": {
+    "box": [
+     506,
+     583,
+     1040,
+     1442
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shore-at-east-mouth",
+   "text": "The thin line across the mouth of the way east to map 2 is the pool's shore, where the rock slope starts, not a wall. The way is open. I found no data on whether people can wade the water.",
+   "applies_to": {
+    "box": [
+     1030,
+     615,
+     1044,
+     652
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-stairs-east",
+   "text": "The brief calls the passage to map 2 at (1088, 640) stairs. Its texture and 3D picture show a rough rock slope without lines across, so it stays plain floor (F-08). The climb in the north-east tunnels is a mossy ramp too.",
+   "applies_to": {
+    "box": [
+     1036,
+     620,
+     1130,
+     655
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "one-way-drops",
+   "text": "Red arrows at both banks, from the higher tunnels down, after the cartographer's west-ledge and east-ledge. They run along the tunnels, not square to the edge, as a square one would lie over walls.",
+   "applies_to": {
+    "box": [
+     850,
+     1262,
+     1202,
+     1430
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-waterfall",
+   "text": "No waterfall is drawn at the west end of the pond: the 3D picture shows only a dark rock face there.",
+   "applies_to": {
+    "box": [
+     468,
+     1288,
+     530,
+     1400
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "615d1ffc2301a5f2469305911ab1cab7c3c60f34",
+    "edges.geojson": "78adb4f82d5b1a44f55446c2e8554e19a8b04753",
+    "features.geojson": "21cde82c2f6cfe40b58a6bf40675eb3900a1bba3",
+    "frame.json": "e62c9bd047f72d463afcb160d573b9805139d6c9",
+    "trim.json": "e324b1639806d29a47fe2afa41d1ce8951725c6b",
+    "walkable.geojson": "8b5d7138079acf8a1cd70ec5008fd28637b78ef9"
+   },
+   "outputs": {
+    "decor.svg": "5e6d8d54ac588d7c135e265284bc59d0a6e5d0fd",
+    "labels.json": "d1c70c017c810fba4a383404f776bb409d6ec18a"
+   }
+  }
+ ]
+}
