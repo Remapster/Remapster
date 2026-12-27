@@ -1,9 +1,8 @@
-# Cartographer, map 177/1, round r1
+# Cartographer, map 177/1, round r2
 
-Two findings, both fixed. There are no remarks.
+One finding, fixed. There are no remarks.
 
-- F003: at D-12, L-12, F-4, J-4, C-8 and M-8 the stairways now end where the game map ends them. The corridors under them are open, with solid walls.
-- F001: the passages at D-4 and L-4 go on north and fade by themselves. The fading piece past the stairs beside them is gone.
+- F004: the stairways in F-4, J-4, C-8, M-8, G-13 and I-13 now have a wall line across their end, as the floor past it lies 24 yalms below. Only these six lines are new.
 
 ## What is drawn
 
@@ -23,5 +22,6 @@ Two findings, both fixed. There are no remarks.
 ## Unsure
 
 - The four lone round rooms: no way to them was found. They have pale lines. If the editors want the game map's picture, they can go.
-- The stairways that end open (D-3, L-3, C-8, M-8, G-13 and I-13) may look abrupt until the decorator's stairs and arrows are there. The two in the south still reach their real end over the hall, about 10 px further than on the game map.
+- Eight stairways are now closed at the top by a line (the drop, or the corridor's wall in D-12 and L-12). Only the exit's arrow tells a player that the way out is there, so each arrow should stand close to its stairs.
+- The two stairways in the south still reach their real end over the hall, about 10 px further than on the game map.
 - The height tones are faint: the scale mapgen allows is much wider than the 24 yalms here.

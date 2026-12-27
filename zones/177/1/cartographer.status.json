@@ -36,6 +36,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "e88cffa5117f0717b4a652ea19bad250e471209f",
+    "features.geojson": "4060c963293caea7ffe7734a679c4f1aa9de406c",
+    "frame.json": "5a32c78ee87662020bea9359b74e9e4b66684f6a",
+    "trim.json": "5729697006d05e434c0d5366c919527a47dc0122",
+    "walkable.geojson": "35adba1f6279b3f2789ccf906147d3acbbc4c69c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -382,7 +399,7 @@
   },
   {
    "id": "exit-stairs-end-north-left",
-   "text": "The stairway ends at the corridor's north wall, as on the game map. In the data it goes on over the corridor for about 16 px, up to the door, 24 yalms above; that piece is left out so that the corridor reads as open.",
+   "text": "The stairway ends at the corridor's north wall, as on the game map. In the data it goes on over the corridor for about 16 px, up to the door, 24 yalms above; that piece is left out so that the corridor reads as open. The line across the end is the drop (W-05), not a shut exit: the way out is the door at the top of the stairs, and the exit's arrow shows it.",
    "applies_to": {
     "box": [
      789,
@@ -402,7 +419,7 @@
   },
   {
    "id": "exit-stairs-end-north-left-mirrored",
-   "text": "The stairway ends at the corridor's north wall, as on the game map. In the data it goes on over the corridor for about 16 px, up to the door, 24 yalms above; that piece is left out so that the corridor reads as open.",
+   "text": "The stairway ends at the corridor's north wall, as on the game map. In the data it goes on over the corridor for about 16 px, up to the door, 24 yalms above; that piece is left out so that the corridor reads as open. The line across the end is the drop (W-05), not a shut exit: the way out is the door at the top of the stairs, and the exit's arrow shows it.",
    "applies_to": {
     "box": [
      1237,
@@ -422,7 +439,7 @@
   },
   {
    "id": "exit-stairs-end-west",
-   "text": "The stairway ends open just before the corridor, as on the game map. In the data it goes on for about 10 px more, up to the door, 24 yalms above the hall. The blunt ends of its two walls are meant. Nobody steps from here to the hall floor.",
+   "text": "The stairway ends just before the corridor, as on the game map. In the data it goes on for about 10 px more, up to the door, 24 yalms above the hall. The line across the end is the drop (W-05), not a shut exit: the way out is the door at the top of the stairs, and the exit's arrow shows it.",
    "applies_to": {
     "box": [
      388,
@@ -442,7 +459,7 @@
   },
   {
    "id": "exit-stairs-end-west-mirrored",
-   "text": "The stairway ends open just before the corridor, as on the game map. In the data it goes on for about 10 px more, up to the door, 24 yalms above the hall. The blunt ends of its two walls are meant. Nobody steps from here to the hall floor.",
+   "text": "The stairway ends just before the corridor, as on the game map. In the data it goes on for about 10 px more, up to the door, 24 yalms above the hall. The line across the end is the drop (W-05), not a shut exit: the way out is the door at the top of the stairs, and the exit's arrow shows it.",
    "applies_to": {
     "box": [
      1638,
@@ -462,7 +479,7 @@
   },
   {
    "id": "exit-stairs-end-southwest",
-   "text": "The stairway ends at the corridor's wall, as on the game map. In the data it goes on over the corridor for about 20 px, up to the door, 24 yalms above; that piece is left out so that the corridor reads as open.",
+   "text": "The stairway ends at the corridor's wall, as on the game map. In the data it goes on over the corridor for about 20 px, up to the door, 24 yalms above; that piece is left out so that the corridor reads as open. The line across the end is the drop (W-05), not a shut exit: the way out is the door at the top of the stairs, and the exit's arrow shows it.",
    "applies_to": {
     "box": [
      452,
@@ -482,7 +499,7 @@
   },
   {
    "id": "exit-stairs-end-southwest-mirrored",
-   "text": "The stairway ends at the corridor's wall, as on the game map. In the data it goes on over the corridor for about 20 px, up to the door, 24 yalms above; that piece is left out so that the corridor reads as open.",
+   "text": "The stairway ends at the corridor's wall, as on the game map. In the data it goes on over the corridor for about 20 px, up to the door, 24 yalms above; that piece is left out so that the corridor reads as open. The line across the end is the drop (W-05), not a shut exit: the way out is the door at the top of the stairs, and the exit's arrow shows it.",
    "applies_to": {
     "box": [
      1574,
@@ -502,7 +519,7 @@
   },
   {
    "id": "exit-stairs-end-south-left",
-   "text": "The stairway is drawn to its real end at the door, 24 yalms above the hall, and ends open there with no fading piece, which would lie over the hall. The blunt ends of its two walls are meant. Nobody steps from here to the hall floor.",
+   "text": "The stairway is drawn to its real end at the door, 24 yalms above the hall. The line across the end is the drop (W-05), not a shut exit: the way out is the door at the top of the stairs, and the exit's arrow shows it.",
    "applies_to": {
     "box": [
      853,
@@ -522,7 +539,7 @@
   },
   {
    "id": "exit-stairs-end-south-left-mirrored",
-   "text": "The stairway is drawn to its real end at the door, 24 yalms above the hall, and ends open there with no fading piece, which would lie over the hall. The blunt ends of its two walls are meant. Nobody steps from here to the hall floor.",
+   "text": "The stairway is drawn to its real end at the door, 24 yalms above the hall. The line across the end is the drop (W-05), not a shut exit: the way out is the door at the top of the stairs, and the exit's arrow shows it.",
    "applies_to": {
     "box": [
      1173,
@@ -570,6 +587,21 @@
    },
    "outputs": {
     "drawing.svg": "cdba308605017d95a1f3ad0a52749bce3c8ca80d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "e88cffa5117f0717b4a652ea19bad250e471209f",
+    "features.geojson": "4060c963293caea7ffe7734a679c4f1aa9de406c",
+    "frame.json": "5a32c78ee87662020bea9359b74e9e4b66684f6a",
+    "trim.json": "5729697006d05e434c0d5366c919527a47dc0122",
+    "walkable.geojson": "35adba1f6279b3f2789ccf906147d3acbbc4c69c"
+   },
+   "outputs": {
+    "drawing.svg": "9e6b292efa0ed1d5083e9f4e89378c25379a93c6"
    }
   }
  ]
