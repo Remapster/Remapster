@@ -73,6 +73,51 @@
     "L-13": "cave with its open way west to 195/14; the game map leaves that way out, the data has it"
    },
    "summary": "The map follows the data and the game map closely: all ways, chambers, caves, exits and both passages are there and open, and the walls join. Four of the five red arrows lie on the wall of their tunnel and should move a little. Two faults of compose, the arrows' light border over the walls and ragged pale patches on cave floor, go to the editors."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T09:06Z",
+   "reviewed": {
+    "decor.svg": "54c40fde64a9b38fe23d5ad65f2a0b6539869c16",
+    "drawing.svg": "57a855b9cc23fb15e1bca1e546e31ad19cea2176",
+    "labels.json": "6dea7b0ca16f13eb364fd1ed237a58da74b87959",
+    "map.svg": "1f28bf577d6f642dc5c7b83711898f40fee5f751"
+   },
+   "coverage": {
+    "D-4": "unchanged but for the label beside it; exit way fades, chamber and stairs fine",
+    "E-4": "clear space of about 18 px between arrow tip and name now",
+    "D-5": "chamber and the way into rock unchanged, clean",
+    "E-5": "cave way round the block unchanged, clean",
+    "I-6": "dead end north of the chamber unchanged, clean",
+    "J-6": "the head of one-way-2 comes within about 2 px of the north wall; the fixed size of the stencil leaves no better place in this cave",
+    "I-7": "chamber and fork unchanged, clean",
+    "J-7": "one-way-2 is clear of the tunnel wall and crosses ledge-2; its light border still pales the walls, ragged pale bits still there",
+    "L-6": "tunnel unchanged; ragged pale rim still there",
+    "M-6": "tunnel to the chamber door unchanged, clean",
+    "L-7": "head of one-way-3 ends just short of the east wall, free of it; pale rim of the cave still there",
+    "M-7": "chamber, shelf and corridor unchanged, clean",
+    "K-7": "one-way-3 leaves the tunnel clear of its walls and crosses ledge-3 nearer its middle; light border and pale patches still there",
+    "K-8": "unchanged; ragged pale patches on the even floor still there",
+    "L-8": "tunnel unchanged, clean",
+    "M-8": "tunnel unchanged, clean",
+    "I-8": "cave and label below it unchanged, clean",
+    "J-8": "exit way, arrow and label unchanged, clean",
+    "I-9": "cave way unchanged, clean",
+    "J-9": "corridor over the cave bend unchanged; faint line of the wall below as F-07 has it",
+    "I-10": "head of one-way-4 lies on the cave floor, just short of the west wall",
+    "J-10": "one-way-4 is clear of the tunnel walls and crosses ledge-4 nearer its middle; light border still pales lines",
+    "K-9": "shelf and loop unchanged, clean",
+    "K-10": "empty paper, unchanged",
+    "L-10": "end chamber and stairs unchanged, clean",
+    "J-11": "cave bulge and tunnel unchanged, clean",
+    "K-11": "head of one-way-5 lies on the cave floor, just short of the north wall",
+    "K-12": "one-way-5 is clear of the tunnel wall and crosses ledge-5 nearer its middle; its light border still pales the lines",
+    "L-12": "curled way and way to 195/17 unchanged, kept apart",
+    "K-13": "way to 195/14 fades, unchanged",
+    "L-13": "cave and its open way west unchanged, clean"
+   },
+   "summary": "The map follows the data and the game map closely, and all ways, exits and passages are open. The four red arrows are clear of the tunnel walls now, and the label of exit z5f2 has room. Two faults of compose are left for the editors: the arrows' light border over the walls and ragged pale patches on cave floor."
   }
  ],
  "findings": [
@@ -91,7 +136,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The arrow of exit z5f2 almost touches its label",
@@ -113,6 +158,13 @@
      "changed": [
       "exit.zone_line:z5f2"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "About 18 px are clear between the tip of the arrow and the B; the label crosses no grid line."
     }
    ]
   },
@@ -134,7 +186,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Four red arrows lie on the tunnel wall",
@@ -159,6 +211,13 @@
       "one-way-4",
       "one-way-5"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Measured again on drawing.svg: all five arrows keep at least 2.3 px from the middle of every wall line, and each crosses its ledge away from the joint with the wall. The heads of one-way-2 to one-way-5 end only 2 to 3 px short of the far cave wall; with the stencil's fixed size there is hardly a better place, so that is fine."
     }
    ]
   },
@@ -193,6 +252,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "compose has not changed this: the light border still pales walls and ledges at all five arrows. Now it also reaches the far cave wall at the heads of one-way-2 to one-way-5, in J-6, L-7, I-10 and K-11."
     }
    ]
   },
@@ -223,6 +289,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Not changed: the jagged pale patches are still on the floor in K-8, K-7, L-7, L-6 and J-7."
     }
    ]
   }
