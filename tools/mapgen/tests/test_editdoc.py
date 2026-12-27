@@ -10,7 +10,7 @@ import threading
 import unittest
 from unittest import mock
 
-from tools.mapgen import alternate, editdoc as E
+from tools.mapgen import alternate, editdoc as E, osys
 from tools.mapgen.bundle import Bundle
 from tools.mapgen.imgio import json_text
 
@@ -41,7 +41,7 @@ class Repo(unittest.TestCase):
 
     def setUp(self):
         self.repo = tempfile.mkdtemp()
-        self.addCleanup(shutil.rmtree, self.repo)
+        self.addCleanup(osys.rmtree, self.repo)
         shutil.copytree(os.path.join(REPO, 'assets/style'), os.path.join(self.repo, 'assets/style'))
         shutil.copytree(os.path.join(REPO, 'assets/stencils'), os.path.join(self.repo, 'assets/stencils'))
         os.makedirs(os.path.join(self.repo, 'zones', *MAP.split('/')))

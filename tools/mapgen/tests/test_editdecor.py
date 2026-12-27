@@ -46,7 +46,7 @@ class DecorTests(unittest.TestCase):
         self.put('decor.svg', DECOR)
 
     def put(self, name, text):
-        with open(os.path.join(self.b.zone, name), 'w', encoding='utf-8') as fh:
+        with open(os.path.join(self.b.zone, name), 'w', encoding='utf-8', newline='\n') as fh:
             fh.write(text)
 
     def data(self):
