@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "176/4",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -57,6 +57,27 @@
     "H-11": "hall outline follows the texture, mounds sit on the real rock tables, two pairs touch as in the game; clean"
    },
    "summary": "The caves, both passages, the door and the eight ledges with their arrows match the data, and the ways read well. One thing is wrong: the pool of the south-west chamber is drawn as a brown pit. One small blemish is for compose: a rock step too many in I-7."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T09:21Z",
+   "reviewed": {
+    "decor.svg": "bac8712e2355eae10c76808d001846e70eda0498",
+    "drawing.svg": "af6b26fe47b065102ae6d771b6f283516e88804e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "ce56cb72f6e3b57dbc35c37839f2033588617f53"
+   },
+   "coverage": {
+    "I-7": "unchanged: compose still adds a tread between step-1 and step-2 (F001), the rest is clean",
+    "D-10": "unchanged, clean",
+    "E-10": "unchanged: ledge-111 and its arrow are right; clean",
+    "E-11": "the pool lies green in its shore line, filled up to the line; the 2.8 yalm bank on the west side of the pebble ground has no ledge, raised as low",
+    "F-10": "unchanged, clean",
+    "F-11": "unchanged, walls join the room at the door; clean",
+    "E-12": "south end of the pool, green and closed by its line, as on the game map; clean"
+   },
+   "summary": "The pool of the south-west chamber is now water with its shore line, as on the game map. The ways, passages, ledges and the door are right. Only two small blemishes are left: a rock step too many in I-7 and a short bank without its line in E-11."
   }
  ],
  "findings": [
@@ -87,6 +108,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "compose still draws step-1.half0 between step-1 and step-2; nothing changed there"
     }
    ]
   },
@@ -105,7 +133,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The pool in the south-west chamber is drawn as a pit",
@@ -127,6 +155,43 @@
      "changed": [
       "wall-120"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-120 is no pit any more and keeps its line; south-west-pool fills it in the pond colour right up to the line, burrow included, and the floor north of it is kept"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "E-11/b3",
+   "box": [
+    628,
+    1412,
+    640,
+    1440
+   ],
+   "ids": [
+    "wall-120"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "A short bank beside the pool has no ledge",
+   "text": "West of the pool the rock floor at -48.3 drops to the pebble ground at -51.1: 2.8 yalm at y 1420 and at y 1428, 2.8 yalm in two steps at y 1434 (measure.py line 615 1420 655 1420). The 3D view shows it as an upright rock edge. It is over the 1 yalm of W-05 and has no line. It was there in the last review too, and I left it open then. Right would be one natural ledge from about (637,1414) south along x 636 to 634, ending on wall-120 at about (628,1439). North of y 1412 the ground slopes evenly from the rock to the pebbles, so the ledge ends there in the open and the way down stays free. wall-120 itself needs no change.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }

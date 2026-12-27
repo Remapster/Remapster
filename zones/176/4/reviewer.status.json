@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -49,8 +49,66 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "bac8712e2355eae10c76808d001846e70eda0498",
+      "drawing.svg": "af6b26fe47b065102ae6d771b6f283516e88804e",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "ce56cb72f6e3b57dbc35c37839f2033588617f53"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "I-7/c1",
+       "severity": "low",
+       "category": "wrong",
+       "title": "A fifth rock step that the cave does not have"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "E-11/b3",
+       "severity": "low",
+       "category": "missing",
+       "title": "A short bank beside the pool has no ledge"
+      }
+     ],
+     "remarks": {}
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "e1070e5b56d0e159ad12e58a98c07648cb651080",
+      "frame.json": "32ef1b5ef2cdd8c41dd60769d0e1cc6fa9f9881a",
+      "walkable.geojson": "b24f50ada300dade16ef26849c49073cd87ced5c"
+     },
+     "cartographer": {
+      "edges.geojson": "f6b9dceff11d04b82f73d1e391d854a8a7ae5e1d",
+      "features.geojson": "e1070e5b56d0e159ad12e58a98c07648cb651080",
+      "frame.json": "32ef1b5ef2cdd8c41dd60769d0e1cc6fa9f9881a",
+      "trim.json": "a184f4d7fe5a7c91e014efbcc409cd582b4b875c",
+      "walkable.geojson": "b24f50ada300dade16ef26849c49073cd87ced5c"
+     },
+     "decorator": {
+      "drawing.svg": "af6b26fe47b065102ae6d771b6f283516e88804e",
+      "edges.geojson": "f6b9dceff11d04b82f73d1e391d854a8a7ae5e1d",
+      "features.geojson": "e1070e5b56d0e159ad12e58a98c07648cb651080",
+      "frame.json": "32ef1b5ef2cdd8c41dd60769d0e1cc6fa9f9881a",
+      "trim.json": "a184f4d7fe5a7c91e014efbcc409cd582b4b875c",
+      "walkable.geojson": "b24f50ada300dade16ef26849c49073cd87ced5c"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -63,6 +121,16 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 r0: open for the roles: 1 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r1: no open medium+"
   }
  ]
 }
