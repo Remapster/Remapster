@@ -16,3 +16,9 @@ Unsure:
 
 - F003, fixed: the arrow in the middle of the west hall now drops from the east bank to the west, onto the open low ground.
 - The drawing changed (six standing rocks, shorter deck lines in the storehouse). The water, stairs and other arrows still fit and are unchanged.
+
+## r2
+
+- F005, partly: the west bank of the west hall has an arrow now; its ledge is a step of 6 to 9 yalms or more. The north-east bank has none: beside the west bank's or the east bank's arrow there is no room for one at full size.
+- The drawing changed (pool edges are wall lines now, short walls at two doors, dashed passages). Nothing of the decor had to change for it.
+- Unsure: whether the north-east bank matters more than the west bank. Only one of the two fits.

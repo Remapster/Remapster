@@ -38,6 +38,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "beb7e1c5cc3c9be0d67234cc7d5e065e12805a76",
+    "edges.geojson": "0f4c72e3357916d10345ce1a3955d0af066bf863",
+    "features.geojson": "fa507c567cb954a8d99400d5b49be633b0bd79c1",
+    "frame.json": "d515da87c5e2817a7ced19b02db141cd85a0498d",
+    "trim.json": "dc0d6e16e865e4ee5c7968f607d018411e213db5",
+    "walkable.geojson": "a198bbedb44faeb1cccd566f7ce431a4f6ea8206"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -53,10 +71,10 @@
   },
   {
    "id": "one-way-drops",
-   "text": "Four one-way arrows (E-09) show the drop from the high banks (about 15) to the low ground, which has no way back up at these edges. The game map has no arrows. Two lead to the two halves of the north-east hall, which are reached only by dropping. Two stand in the west hall.",
+   "text": "Five one-way arrows (E-09) show the drop from the high banks (about 15) to the low ground, which has no way back up at these edges. The game map has no arrows. Two lead to the two halves of the north-east hall, which are reached only by dropping. Three stand in the west hall: from its south, east and west banks.",
    "applies_to": {
     "box": [
-     840,
+     780,
      840,
      1280,
      1216
@@ -89,7 +107,25 @@
   },
   {
    "id": "pools-colour",
-   "text": "The closed cave pools have the greener pond colour (S-03). Their edges are the cartographer's lines, so the water has no edge of its own. The wrecks and planks in them are left out, as on the game map.",
+   "text": "The closed cave pools have the greener pond colour (S-03). Their edges are the cartographer's wall lines, so the water has no edge of its own. The wrecks and planks in them are left out, as on the game map.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-east-bank-no-arrow",
+   "text": "The north-east bank of the west hall is a one-way drop too, but has no arrow (F005). At its own size the stencil fits there only westward past the bridge head, where it lands on the same low ground as the west bank's arrow and the two run into each other. Southward its head meets the east bank's arrow or the pools (F003).",
+   "applies_to": {
+    "box": [
+     824,
+     1026,
+     890,
+     1084
+    ]
+   },
    "for": [
     "reviewer"
    ],
@@ -130,6 +166,23 @@
    },
    "outputs": {
     "decor.svg": "3879d9491038135aff1072a11d4adfe03f1d11a0",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "beb7e1c5cc3c9be0d67234cc7d5e065e12805a76",
+    "edges.geojson": "0f4c72e3357916d10345ce1a3955d0af066bf863",
+    "features.geojson": "fa507c567cb954a8d99400d5b49be633b0bd79c1",
+    "frame.json": "d515da87c5e2817a7ced19b02db141cd85a0498d",
+    "trim.json": "dc0d6e16e865e4ee5c7968f607d018411e213db5",
+    "walkable.geojson": "a198bbedb44faeb1cccd566f7ce431a4f6ea8206"
+   },
+   "outputs": {
+    "decor.svg": "e324f1a7fa994eb65cc26e4b59e0961495bcd156",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
