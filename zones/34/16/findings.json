@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "34/16",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -159,6 +159,45 @@
      "text": "floor-15 and the hall's own line, wall-114, are marked as not reached and show paler; the hall above, the round cells and the balcony's edge keep full lines, and the split lines meet without a gap"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-4",
+   "box": [
+    1005,
+    557,
+    1043,
+    595
+   ],
+   "ids": [
+    "floor-1",
+    "floor-2",
+    "floor-3",
+    "floor-4",
+    "floor-5"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The open corners of the shaft in the five tower centres are drawn as floor",
+   "text": "In the middle of each tower, map 34/15 draws the open shaft as a pit (its wall-10, wall-20, wall-30, wall-40, wall-50). Map 34/16 has the same shaft, with a raised square platform and four short bridges over it, but shows one plain floor. Between the bridges four corners stay open: the ground drops about 15 yalms there, with no line and no fill (W-05, W-12). How you can tell: mg view finds no walkable floor at all 40 spots tried in the corners, such as (1009,568), (1039,568), (1015,591) and (1033,591), and 34/16 --at 1004,570 --yaw 60 --pitch -45 looks down into the shaft. The smoothed walkable layer runs over the corners, so go by the texture and the height map. Each corner is an L of about 40 square yalms, round a pillar. In the north tower the north-west one lies within about x 1007 to 1020, y 559 to 572, outside the platform, whose edge runs through (1011,567), (1015,563) and (1020,563); the other three mirror it round (1024,576). Right: four closed rm-s-wall_built outlines with data-pit=\"1\" in each tower, their floor taken out, so that the platform, the four bridges and the way round stay floor. The outer edge should match the pit outline on 34/15, which has the same px here. The square in the middle stays. Also in: D-7, D-8, L-7, L-8, F-12, J-12 and the cells beside them, round the centres (512,960), (1536,960), (768,1536) and (1280,1536), and H-5.",
+   "status": "open"
   }
  ]
 }
