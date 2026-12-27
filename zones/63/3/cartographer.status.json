@@ -1,0 +1,197 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "26782f5f92cdb60a184c0e234d6120876337ae84",
+    "features.geojson": "0269d168b372316988b486443c297e9a3f19f59d",
+    "frame.json": "6c434da3323f8317ac1bd83ae1a2b2b32ae13271",
+    "trim.json": "e30011861256b8d3ca7cd7f77835b91cfb2b21c4",
+    "walkable.geojson": "c402b3c9ae10f5b52359613fab3efd0c7d1655c0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lava-squares-left-out",
+   "text": "The three orange squares in the pictures are lava sheets under the rock, about 2 yalms below the chambers. Their straight ends are no walls and nobody gets down to them, so no line and no floor is drawn for them. The game map has none either.",
+   "applies_to": {
+    "box": [
+     960,
+     704,
+     1216,
+     1216
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "chambers-on-main-floor",
+   "text": "The ring chambers P4, P5 and P6 are drawn in floor-L0 with the tunnels, in one piece. The data has them on level 1 only because of the lava sheets below; the tunnels run into them on one storey. So there is no floor-L1 and nothing in walls-hidden.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pit-south",
+   "text": "A small pit in the middle of this ring chamber, with lava in it. By the surveyor's note an unseen floor lies over it, about 1 yalm under the ring, so people can stand there. It is plain floor here, without a line or a pit mark, as on the game map. Whether it should show as a landmark is open.",
+   "applies_to": {
+    "box": [
+     985,
+     1166,
+     1004,
+     1188
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pit-north",
+   "text": "A small pit in the middle of this ring chamber, with lava in it. By the surveyor's note an unseen floor lies over it, about 1 yalm under the ring, so people can stand there. It is plain floor here, without a line or a pit mark, as on the game map. Whether it should show as a landmark is open.",
+   "applies_to": {
+    "box": [
+     1052,
+     726,
+     1073,
+     748
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pit-east",
+   "text": "A small pit in the middle of this ring chamber, with lava in it. By the surveyor's note an unseen floor lies over it, about 1 yalm under the ring, so people can stand there. It is plain floor here, without a line or a pit mark, as on the game map. Whether it should show as a landmark is open.",
+   "applies_to": {
+    "box": [
+     1174,
+     860,
+     1196,
+     881
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pit-west",
+   "text": "A small pit in the middle of this ring chamber, with nothing drawn in it in the data. By the surveyor's note an unseen floor lies over it, about 1 yalm under the ring, so people can stand there. It is plain floor here, without a line or a pit mark, as on the game map. Whether it should show as a landmark is open.",
+   "applies_to": {
+    "box": [
+     732,
+     1112,
+     752,
+     1132
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passages-open",
+   "text": "All six passages are open, with a short way past each. The game map closes them with a round end. They are marked data-covered no, all alike, as the next map's tunnels are caves like this one; compose alone dashed four of the six.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "dead-ends",
+   "text": "Two blind ends, closed on purpose: the hook at (929, 1127) and the alcove at (990, 1226). In 3D there is rock all round. The alcove lies 10 yalms above the ring chamber north of it, and no way joins the two.",
+   "applies_to": {
+    "box": [
+     912,
+     1120,
+     1016,
+     1260
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "door-1rf-open",
+   "text": "svgq.py doors reports a wall through door _1rf. In the preview the way is open there: the tunnel's walls run at x 983 and x 1001, one on each side, and nothing crosses between them.",
+   "applies_to": {
+    "box": [
+     976,
+     1140,
+     1008,
+     1164
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "26782f5f92cdb60a184c0e234d6120876337ae84",
+    "features.geojson": "0269d168b372316988b486443c297e9a3f19f59d",
+    "frame.json": "6c434da3323f8317ac1bd83ae1a2b2b32ae13271",
+    "trim.json": "e30011861256b8d3ca7cd7f77835b91cfb2b21c4",
+    "walkable.geojson": "c402b3c9ae10f5b52359613fab3efd0c7d1655c0"
+   },
+   "outputs": {
+    "drawing.svg": "43d3f5527fb12c2b8583b6f713d6bc89c721e5ec"
+   }
+  }
+ ]
+}
