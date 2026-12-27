@@ -36,6 +36,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "d9448788f930aec89679d2cc889f2895c2d0379c",
+    "features.geojson": "69bf8f73f69c4b79aa3861ef181d959f450f204e",
+    "frame.json": "794f35aaaea96b38ed8c67cd65ffef0538a3cbb4",
+    "trim.json": "5c6af3404d496f4bc962d9bfbfd857f3d1d437aa",
+    "walkable.geojson": "6a77dd5de436daf99067955c5568b12cb0861cf2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -78,7 +95,7 @@
   },
   {
    "id": "wreck-stairs",
-   "text": "The wrecks have one hull shape, so the south outline is the north one turned. On board: the two sides of the raised stern deck, with a low gallery outside each, and its front, closed but for one flight of stairs. That flight is at 967,922 on the north wreck and at 998,1197 on the south one, on the other side of the ship. Two flights lead up to the fore deck of the north wreck at about 990,897 and 992,908, and two on the south wreck at the turned places; I drew plain floor at all of them.",
+   "text": "The wrecks have one hull shape, so the south outline is the north one turned. On board there is one line, the front of the raised stern deck, from the hull to the flight of stairs. The sides of that deck, a drop of about 3 yalm to a gallery 3 to 5 px wide, have no line on purpose (F002: one drawing for this ship on all maps of the zone). The line crosses the mouth of the gallery on its closed side, so that no gap reads as a second way up (F001). The flight is at 967,922 on the north wreck and at 998,1197 on the south one, on the other side of the ship. Two flights lead up to the fore deck of the north wreck at about 990,897 and 992,908, and two on the south wreck at the turned places; I drew plain floor at all of them.",
    "applies_to": {
     "box": [
      928,
@@ -280,6 +297,21 @@
    },
    "outputs": {
     "drawing.svg": "1dd1f4a5ad7a3522a5d95d6f90cd026731c23134"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "d9448788f930aec89679d2cc889f2895c2d0379c",
+    "features.geojson": "69bf8f73f69c4b79aa3861ef181d959f450f204e",
+    "frame.json": "794f35aaaea96b38ed8c67cd65ffef0538a3cbb4",
+    "trim.json": "5c6af3404d496f4bc962d9bfbfd857f3d1d437aa",
+    "walkable.geojson": "6a77dd5de436daf99067955c5568b12cb0861cf2"
+   },
+   "outputs": {
+    "drawing.svg": "cdf9ba66907ead72fd23dbf47c727933d9fe5b65"
    }
   }
  ]

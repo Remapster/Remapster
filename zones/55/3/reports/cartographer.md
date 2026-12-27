@@ -1,6 +1,11 @@
-# Report, map 55/3, Ilrusi Atoll, rounds r0 and r1
+# Report, map 55/3, Ilrusi Atoll, rounds r0 to r2
 
 There are no remarks. Round r0 was the first drawing.
+
+## Round r2
+
+- F002, fixed: the lines along the sides of the stern deck are out on both wrecks, so that the ship looks as on the other maps of the zone. One line across stays, open at the stairs. I ran its closed end on to the hull, so that F001 stays settled.
+- The sides are a real drop of about 3 yalm to a narrow gallery. It has no line now, on purpose.
 
 ## Round r1
 
@@ -22,7 +27,7 @@ There are no remarks. Round r0 was the first drawing.
 - The arch is a way through; the game map shows one rock.
 - Six rock stumps, 4 to 5 yalm high, are drawn as small loops.
 - A ledge marks the steep side of each of the three mounds.
-- The wrecks show the sides and front of their raised stern deck.
+- The wrecks show the front of their raised stern deck.
 
 ## Left out
 
@@ -34,6 +39,7 @@ There are no remarks. Round r0 was the first drawing.
 ## Unsure
 
 - Whether the six stumps should stay, as the game map has none.
+- Whether the line across the stern decks matches that on 55/4, 55/5, 55/7 and 55/9, which I cannot see. It crosses the mouth of the gallery on one side.
 - Whether the stern deck needs the line of its last step.
 - The plank ways are only 5 to 6 px wide in the data. With 3 px lines little floor shows between them.
 - The checks still list many drops without a line. I went through the tallest: they are masts, rails, driftwood and shores drawn a little further in. I did not look at each of the low ones.
