@@ -61,6 +61,41 @@
     "H-10": "unchanged: the darker strip across the shore and the gap in the coast line are still there"
    },
    "summary": "The plank way in the south-west is open now, so every way on the map can be followed. The map matches the game map and the data well. Only two small blemishes are left, both for compose."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T15:18Z",
+   "reviewed": {
+    "decor.svg": "e93a03462e6032ca36cf53b0744e4709ef2caa49",
+    "drawing.svg": "ec65e42bd49e3e7723b17565a2551788beb83a4f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "5b93e5eab25a341a4d361c262165a2db5c82f52f"
+   },
+   "coverage": {
+    "I-5": "ledges 117 and 118 stand on the stern deck's drop, open at the stairs; the gangplank lands on the middle deck; coast.north-east still starts late",
+    "J-5": "unchanged, way round the boulder open, clean",
+    "I-6": "unchanged, islet and bridge join, clean",
+    "J-6": "unchanged, mound, ledge-40 and tunnel right",
+    "H-6": "unchanged, plank way north, coast and boulder clean",
+    "H-7": "unchanged, tunnel and the climb round the rock open",
+    "I-7": "ledges 119 and 120 cross the east wreck at the stern deck, open exactly at the stairs; mound and arrow as before",
+    "J-7": "unchanged, shore fades out where its data ends, as on the game map; coast.east still has its gap",
+    "H-8": "unchanged, second climb and both shores right, arrow head on the south shore",
+    "I-8": "unchanged, shore and coast clean",
+    "F-8": "unchanged, south-west plank way still open",
+    "G-8": "unchanged, bridge, ledges and tunnel right",
+    "F-9": "unchanged, high mound and its paler shore",
+    "G-9": "ledges 121 and 122 cross the west wreck at the stern deck, open at the stairs; the south gangplank lands on the middle deck, as it should",
+    "H-9": "shore unchanged; ledge-124 meets the hull and leaves the stern stairs open",
+    "I-9": "ledge-123 runs from the stairs to the hull on the stern deck's drop, clean",
+    "H-10": "the low shore ends at a wall along the rock, narrowing to the coast; the darker strip is gone and coast.south joins the wall",
+    "I-10": "end of ledge-123 meets the hull, rest is sea, clean",
+    "F-10": "unchanged, shore fades out; coast.south-west still starts a little late",
+    "G-10": "tunnel, pillars and round chamber as before; wall-48, drawn anew, still follows the rock",
+    "G-11": "unchanged, way to 55/4 open and dashed, fades out"
+   },
+   "summary": "Both findings of the zone review are fixed: the south-east shore ends at the rock with a wall, and each of the four wrecks has the line of its stern deck, open at the stairs. Every way can be followed. Only one small blemish is left, for compose: short gaps in the coast line at three places."
   }
  ],
  "findings": [
@@ -131,7 +166,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Darker strip across the shore where the context floor begins",
@@ -150,6 +185,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "The strip from y 1278.4 to 1280 is still there, from wall to wall. It is for compose, which has not changed it."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The context floor-113 is gone, and with it the darker strip: the shore's floor has no seam at y 1280 any more."
     }
    ]
   },
@@ -190,6 +232,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "The coast still has no line between the end of the shore's wall at (999,1303) and (992,1321), and the same holds near (780,1250). It is for compose, which has not changed it."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Fixed in H-10, where coast.south now joins wall-48. Still so at three places, seen close up: coast.east shows no line from about (1248,944) to (1272,954), coast.south-west from about (784,1240) to (777,1254), coast.north-east from about (1158,600) to (1168,611). It is for compose."
     }
    ]
   },
@@ -222,6 +271,13 @@
       "wall-48",
       "wall-49"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The shore no longer fades out as a way. wall-48 closes it along the rock at about y 1298 and narrows to the coast at (994,1305). The 3D view of the whole zone shows the ground ending at the rock there."
     }
    ],
    "role": "cartographer",
@@ -239,7 +295,7 @@
    "category": "wrong",
    "title": "The low shore fades out as a passage to 55/4, which has none there",
    "text": "floor-113 leads the low shore south and fades out like a passage. 55/4 shows no floor and no opening there. In the data of 55/4 the floor goes on only to its px y 787 (y 1299 here) and ends at the rock; the next shore on 55/4 begins 25 px farther south and is drawn as out of reach. A player looks on 55/4 for a way that is not there. Right: keep this last piece of floor on map 8 and close it with a wall at its real end, about y 1299, from x 972 to 1000, narrowing to the coast at about x 992, y 1304.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F005",
@@ -274,6 +330,13 @@
       "ledge-123",
       "ledge-124"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All four wrecks have a line across the ship where the heights step from about 7 to 10 yalms, from hull to hull, open at the stern stairs. The openings match the broken stairs in the texture on each of them."
     }
    ],
    "role": "cartographer",
@@ -294,7 +357,7 @@
    "category": "missing",
    "title": "The four wrecks have no ledge at the stern deck, unlike those of the other maps",
    "text": "All wrecks of the zone are the same ship. Its stern deck lies about 3 yalms above the middle deck, and only the stern stairs lead up (compare the 3D views at 1200,825 here and at 1105,900 on 55/4). 55/4, 55/5, 55/7 and 55/9 draw that drop as a line across the ship that leaves the stairs open; map 8 draws none on any of its four, so the deck reads as flat. Right: on each wreck one built line across the ship at the stern stairs, open at the stairs, as wall-59 and wall-60 on 55/4. Also at: 1137,660; 873,1114; 1082,1220.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
