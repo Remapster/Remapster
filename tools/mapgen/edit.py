@@ -197,6 +197,7 @@ class Editor:
         self.repo, self.token = repo, token or kept_token(repo)
         self.sign = sign(repo)
         self.jobs = Jobs(repo)
+        self.tabs = threading.Lock()             # one list of open maps at a time is written
         with open(os.path.join(repo, 'assets/style/tokens.json'), encoding='utf-8') as fh:
             self.themes = paper.themes(json.load(fh))
         self.assets = {os.path.basename(f): f for f in [*FONTS, *(f for t in self.themes for _, _, f in paper.files(t))]}
@@ -242,7 +243,8 @@ class Editor:
         got = body.get('open')
         if not isinstance(got, list) or not all(isinstance(k, str) for k in got):
             raise Refused(400, 'No list of maps came with that.')
-        atomic_write(editdoc.folder(self.repo, 'open.json'), json.dumps(got))
+        with self.tabs:
+            atomic_write(editdoc.folder(self.repo, 'open.json'), json.dumps(got))
         return {}
 
     def pics(self, bundle):

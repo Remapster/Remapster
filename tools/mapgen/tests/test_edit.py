@@ -145,6 +145,21 @@ class Calls(Served):
         self.assertIn('.rm-mt-', got['css'])
         self.assertIn('shadowreign', got['themes'])
 
+    def test_tabs_that_are_kept_at_the_same_time_do_not_meet_in_one_file(self):
+        faults = []
+        def keep():
+            try:
+                for _ in range(100):
+                    self.server.editor.put_open({'open': [MAP]})
+            except OSError as e:
+                faults.append(e)
+        threads = [threading.Thread(target=keep) for _ in range(4)]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join()
+        self.assertEqual((faults, self.server.editor.open()), ([], [MAP]))
+
     def test_the_start_has_the_stencils_and_the_kinds(self):
         got = self.call('GET', '/api/start')[1]
         self.assertIn({'id': 'pond', 'name': 'Pond or spring', 'layer': 'water', 'class': 'rm-f-pond', 'closed': True, 'attrs': {}}, got['kinds'])
