@@ -1,0 +1,78 @@
+{
+ "format": "remapster-findings/2",
+ "map": "63/5",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T15:19Z",
+   "reviewed": {
+    "decor.svg": "962520ec0ac6d69553cc3748435a00c87a61e73d",
+    "drawing.svg": "ff90ed97f9546d98299d0606c07f84b3a872ea0d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "285877f53bb80af3180ace792035e3fc36a6c4c4"
+   },
+   "coverage": {
+    "G-5": "the west arm ends round and closed, its walls run on into the chamber; clean",
+    "H-5": "chamber and the way south are open, walls join; clean",
+    "I-5": "the end cave has the shape of the texture and is open to the south; clean",
+    "F-6": "end cave, lava chamber and tunnel match the texture; the way through door _jr2 is open, doors flags only its box in the rock; the lava pool is left plain as on the game map",
+    "G-6": "the tunnel turns south and opens on the north ledge, no line across; clean",
+    "F-7": "west end of the cleft, one closed pit filled up to its line; clean",
+    "G-7": "west bridge open from ledge to tunnel, pit lines join the walls, ledges read as floor; clean",
+    "H-6": "north tunnel open at door _jr3 (flagged only for its box in the rock) and down to the cleft; clean",
+    "I-6": "north-east tunnel open at door _jr4, same reason for the flag, and down to the ledge; clean",
+    "H-7": "the sloping path leaves the north tunnel between the two pits as in the heights, no line across it; the fork south is open",
+    "I-7": "path, south ledge, east bridge and tunnel join up; door _jr8 is open, flagged only for its box in the rock",
+    "J-6": "bare paper, only the rim of the cleft touches its lower edge; clean",
+    "J-7": "east end of the cleft, one closed pit, the ledge tapers out against it; clean",
+    "K-7": "bare paper, only the tip of the pit's line touches its edge; clean",
+    "G-8": "passage to 63/4 open at its true width, runs on north and fades, no seam at the cut; clean",
+    "H-8": "both tunnels and the fork are open; doors _jr5 and _jr6 are flagged only for their boxes in the rock",
+    "G-9": "the bend follows the texture, both walls run on; clean",
+    "H-9": "the loop round the rock and the fork south are open, door _jra flagged only for its box in the rock; clean",
+    "I-8": "two lava chambers, both open on to their tunnels; door _jr7 is flagged only for its box in the rock; the pools stay plain as on the game map",
+    "I-9": "tunnel and end cave open and joined, the same end shape as the others; clean",
+    "G-10": "west tunnel open into the hall; door _jr9 is flagged only for its box in the rock; clean",
+    "H-10": "chamber, tunnel and hall open into each other; the lava pools stay plain as on the game map, the data has floor over them",
+    "G-11": "hall and the bend south as in the texture, walls join; clean",
+    "H-11": "the hall's pool stays plain; the passage to 63/9 is open, runs on east and fades, no seam; clean",
+    "I-11": "end cave closed and joined, the same end shape as the others; clean"
+   },
+   "summary": "The cavern is right and easy to follow: every tunnel, bridge and passage is open, the walls join, and the cleft reads as pits with the sloping path and two bridges between them. The one blemish is that the whole floor has a single tone, though the north tunnel lies about 20 yalm above the rest."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-6/b3",
+   "box": [
+    871,
+    599,
+    1064,
+    850
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "the high north tunnel has the same tone as the caves 20 yalm below",
+   "text": "The north tunnel and its chamber lie at about 60 yalm, the main floor at about 40, the path between the pits falls from one to the other. On the finished map all of it has the same colour (#eac883 at (992, 720) and at (1184, 672)), so nothing shows that the way climbs. H-01 wants higher floor lighter. `mg tone` shows why: the highest point is 100.21, far above any floor here, so 20 yalm hardly count. Right would be the north tunnel visibly lighter than the caves, with the path going from shade to shade (H-02). A highest point of about 70 (the least mg allows above the main floor) should do it; keep the main floor at 40.21. If the tone still does not change, say so in the reply. Also in: G-5, H-5, H-7, I-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
