@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "56/6",
- "next_id": 3,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -95,6 +95,111 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-8/a1",
+   "box": [
+    874,
+    872,
+    1050,
+    1048
+   ],
+   "ids": [
+    "water-1",
+    "water-2",
+    "water-3",
+    "water-4"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "The enclosed basins have the colour of rivers and sea, on other maps that of ponds",
+   "text": "The same basins under the same rope bridges are the greener rm-f-pond on 56/4, 56/5, 56/7 and 56/9, and rm-f-water here. Ponds have the greener colour (S-03), and one kind of thing has one style on all maps (Z-01). water-1 to water-4 are enclosed basins and the pools beside the two bridges. Make these four rm-f-pond. water-5 stays rm-f-water: it is the ravine that goes on as water.ravine on 56/7.",
+   "status": "open"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F008",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "G-8/d1",
+   "box": [
+    845,
+    910,
+    1070,
+    1070
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The one-way drops of the halls have no arrow",
+   "text": "On the upper bank at the bridge's end the floor is at about 15 yalms, and the hall's floor below the ledge at about 5 to 8. Nobody climbs back up there, so it is a one-way drop (E-09). 56/3 and 56/9 have the red arrow at the same ledges of the same kind of hall; this map has none. Four banks: 930,925 and 861,983 at the north bridge, 1059,984 and 990,1054 at the south one. Set the stencil rm-one-way across the ledge, tail on the bank, head on the lower floor, clear of water and lines.",
+   "status": "open"
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F016",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-6/b4",
+   "box": [
+    858,
+    798,
+    871,
+    832
+   ],
+   "ids": [
+    "floor-16"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The north passage has solid sides, on 56/2 dashed ones",
+   "text": "Each of these passages is a tunnel with a door and rock over it, and the map on the other side shows its sides dashed. Here they are solid, so one passage looks open on one map and covered on the other (E-02, Z-01). Put data-covered=\"yes\" on the floor of the way past: floor-16 (to 56/2).",
+   "status": "open"
   }
  ]
 }
