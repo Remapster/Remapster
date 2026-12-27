@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "68/2",
- "next_id": 3,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -112,6 +112,76 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F006",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "J-8",
+   "box": [
+    1196,
+    863,
+    1436,
+    1175
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The 10 large pillars are not drawn",
+   "text": "In the south-east hall (the first five) and the north-east hall (the other five) stand 10 round stone pillars, 8 to 10 px wide, from floor to roof (mg view shows them; the height map has a ring at each). They are the same pillars that 68/3, 68/5 and 68/7 draw as small closed outlines, so the halls look like two kinds of place (Z-01), and with about 20 square yalms or more each they are over the limit of W-08. Right: a closed rm-s-wall outline of about 8 to 10 px, with the floor taken out, as on 68/7, at (1202,1087), (1217,1127), (1287,1138), (1270,1152), (1213,1169), (1327,893), (1381,869), (1430,931), (1400,954), (1422,971). The thin posts of about 4 px stay out. Also in: I-8, I-9, J-7, J-9, K-7, K-8.",
+   "status": "open"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F009",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "J-9",
+   "box": [
+    1222,
+    1090,
+    1275,
+    1142
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The raised bank has no line, 68/4 draws the same one",
+   "text": "The halls of this zone have raised banks at their inner corners, with a steep edge of 1.5 to 2 yalms. 68/4 draws that edge as a ledge at (1050,1055); here the banks at the inner corners of the south-east hall, round (1250,1115), and of the north-east hall, round (1376,930) have none. By W-05 a drop of over 1 yalm that people cannot walk up has a line. Right: one plain line along the outer foot of the bank, as ledge-1 on 68/4. If the climb in the brief shows that people can walk up it, say so in the reply: then the line on 68/4 is the one to go.",
+   "status": "open"
   }
  ]
 }
