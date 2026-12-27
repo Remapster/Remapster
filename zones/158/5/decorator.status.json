@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "fe6ac245b5257513217a00f1b415843e1294b736",
+    "edges.geojson": "f51d8a1a69022bda8192e4fe1b0bcd1131cd3dd6",
+    "features.geojson": "bf2246921e9c1ff4ea7155d1198c74fa443919b2",
+    "frame.json": "818abea61693bcba0854b8b75d656a8d2274199c",
+    "trim.json": "ab902e64b3bbfc48f84c2b0ab1019704e9ae972a",
+    "walkable.geojson": "ed10353c08287bd5479ae5e5984811a62dc2aa6a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -98,7 +116,7 @@
   },
   {
    "id": "spiral-is-stairs",
-   "text": "The spiral has real steps: the heights of turn-5 rise in flat treads of about 6 degrees and 0.27 yalm, some 60 a turn. 40 lines are drawn, about 5.5 px apart in the middle of the ramp, closer at the shaft and wider at the wall because they fan out. In the east three lines end free at the mouth of the foot passage: they are the steps of the turns above, the foot itself is flat there.",
+   "text": "The spiral has real steps, against the cartographer's correction in one-ring and F003: level treads of about 6 degrees with risers of 0.2 to 0.3 yalm, some 60 a turn, seen in ./mg view 158 5 --at 1052,1052 --yaw 235 --height 47.6 --pitch -8 --fov 60 --filter detail. An even average climb does not rule them out. 40 lines are drawn, about 5.5 px apart in the middle of the ramp. In the east two lines end free at the mouth of the foot passage: they are steps of the turns above, the foot itself is flat there. Whether the ramp of 158/6 has steps too is not checked.",
    "applies_to": {
     "box": [
      968,
@@ -108,7 +126,8 @@
     ]
    },
    "for": [
-    "reviewer"
+    "reviewer",
+    "cartographer"
    ],
    "units": "px",
    "by": "decorator",
@@ -130,6 +149,23 @@
    },
    "outputs": {
     "decor.svg": "9fd7beb488d0d7c98b6bf7fd495a7ecf961e5dbc",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "fe6ac245b5257513217a00f1b415843e1294b736",
+    "edges.geojson": "f51d8a1a69022bda8192e4fe1b0bcd1131cd3dd6",
+    "features.geojson": "bf2246921e9c1ff4ea7155d1198c74fa443919b2",
+    "frame.json": "818abea61693bcba0854b8b75d656a8d2274199c",
+    "trim.json": "ab902e64b3bbfc48f84c2b0ab1019704e9ae972a",
+    "walkable.geojson": "ed10353c08287bd5479ae5e5984811a62dc2aa6a"
+   },
+   "outputs": {
+    "decor.svg": "8bc97442623d7bc0e76a0c6b77f82a608707040a",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
