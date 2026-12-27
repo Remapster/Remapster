@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "460aef2f21f8aacad8e5085ff070f2f5d96c0774",
+    "edges.geojson": "fd867b4702d6db13b17c8004cd76e662bea9a2fa",
+    "features.geojson": "35f6314a91cac7a3190b5c22b38c37dd28811983",
+    "frame.json": "ea919796ddaf3e31ac984e886008ad2a36af0443",
+    "trim.json": "144d376e5c5add52d052809522fdbbcea4eb6f6f",
+    "walkable.geojson": "7baff332f56853ce19c0ec5d7d46b403835edfae"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -61,13 +79,13 @@
   },
   {
    "id": "west-drop-arrow",
-   "text": "The one-way arrow points east, down the drop of 1.9 yalm. The fallen blocks at its foot do not reach up to the edge. The stencil is longer than the way below the drop, so its head ends just inside the square hall.",
+   "text": "The one-way arrow points east, down the drop of 1.9 yalm. The fallen blocks at its foot do not reach up to the edge. The stencil is longer than the way below the drop, so its head ends just inside the square hall. The head has 1 px of floor on each side, and its light border pales a little of both walls (F001).",
    "applies_to": {
     "box": [
      618,
-     1387,
+     1388,
      730,
-     1427
+     1428
     ]
    },
    "for": [
@@ -111,6 +129,23 @@
    },
    "outputs": {
     "decor.svg": "110afb14e2e07e9cb378eee20b962a0597e607c9",
+    "labels.json": "7a683762d62a3ded42eae8147e92c88f18053837"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "460aef2f21f8aacad8e5085ff070f2f5d96c0774",
+    "edges.geojson": "fd867b4702d6db13b17c8004cd76e662bea9a2fa",
+    "features.geojson": "35f6314a91cac7a3190b5c22b38c37dd28811983",
+    "frame.json": "ea919796ddaf3e31ac984e886008ad2a36af0443",
+    "trim.json": "144d376e5c5add52d052809522fdbbcea4eb6f6f",
+    "walkable.geojson": "7baff332f56853ce19c0ec5d7d46b403835edfae"
+   },
+   "outputs": {
+    "decor.svg": "25f58fe17ac805460228f946d69f3780df6347f9",
     "labels.json": "7a683762d62a3ded42eae8147e92c88f18053837"
    }
   }
