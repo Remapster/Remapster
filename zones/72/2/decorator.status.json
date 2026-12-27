@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "f4045c6fc3dd026aaeff57f577685017af0f325e",
+    "edges.geojson": "696a18545c469ddf985f4277098fe720cd48c957",
+    "features.geojson": "a84d880bcea2cd3fc10db7a99ed34b10c0191816",
+    "frame.json": "bb2e22cd12fcff01bd2d3e0479c4299e19cce2a2",
+    "trim.json": "459981fd362b4dfe62435341a4bee948223a1085",
+    "walkable.geojson": "b355b7a6842e4d9ccdf5ac625eb5a67511f5d3ff"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "north-ledge-no-arrow",
+   "text": "No red arrow at the ledge of the north end. The geometry shows a sheer drop of about 4.4 yalms with no railing, but nothing here says whether players can jump down or how they get back. The stencil, 112 px long, would also run over the north wall, as the lower floor is only about 60 px deep.",
+   "applies_to": {
+    "box": [
+     960,
+     868,
+     1088,
+     936
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-things-not-on-game-map",
+   "text": "The three basins, the four columns and the south stairs are not on the game map. They come from the texture, the heights and the 3D view, and are drawn to help players find their way: two of the basins stand at the teleporter markers. The small posts and steps of the basins and the flat floor ornaments are left out on purpose.",
+   "applies_to": {
+    "box": [
+     960,
+     908,
+     1088,
+     1152
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "arrapago-remnants-name",
+   "text": "The game map prints Arrapago Remnants as a second line under its title. It is a place label at that spot, as it names the whole map and no single hall. The preview shows no title: if the finished map's title carries this name or reaches down to y 384, take the label out.",
+   "applies_to": {
+    "box": [
+     840,
+     350,
+     1210,
+     420
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "f4045c6fc3dd026aaeff57f577685017af0f325e",
+    "edges.geojson": "696a18545c469ddf985f4277098fe720cd48c957",
+    "features.geojson": "a84d880bcea2cd3fc10db7a99ed34b10c0191816",
+    "frame.json": "bb2e22cd12fcff01bd2d3e0479c4299e19cce2a2",
+    "trim.json": "459981fd362b4dfe62435341a4bee948223a1085",
+    "walkable.geojson": "b355b7a6842e4d9ccdf5ac625eb5a67511f5d3ff"
+   },
+   "outputs": {
+    "decor.svg": "9ff6d89e4e5e803693eb33b590e8636cf0540ab9",
+    "labels.json": "b7a986c210776478ecf103576ccb557c566aa8b4"
+   }
+  }
+ ]
+}
