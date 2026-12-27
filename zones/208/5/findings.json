@@ -50,6 +50,30 @@
     "L-10": "hall corner closed, nothing missing"
    },
    "summary": "The map shows the whole cave: tunnel, corridors, halls and chambers have the shapes of the data and the composition of the game map. Both exits and all 12 doors are open, walls join, labels are clear. Nothing to change."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T13:01Z",
+   "reviewed": {
+    "decor.svg": "7035049703c1e01bcd803e5a20ebaa8d68cadfb5",
+    "drawing.svg": "5154479f3626e62cbe3d0d1f606e7e423c62a723",
+    "labels.json": "f333312f56e7e431970e32ed238c1ce6556e313a",
+    "map.svg": "eb3d81e03ea2ff87d51b7aac68ccce52b41d3c35"
+   },
+   "coverage": {
+    "I-5": "both walls run on solid past the exit and fade with the floor, no seam (F001)",
+    "J-5": "unchanged, corners clean",
+    "I-6": "unchanged, door _5sh open",
+    "J-6": "unchanged, door _5s9 open, plate in place",
+    "D-8": "both tunnel walls run on solid past the exit and fade with the ground, no seam (F001)",
+    "E-7": "the wall line shifted by a hair when compose redrew it; still on the rock, no gap",
+    "E-8": "wall line redrawn by a hair, bend and walls whole",
+    "F-7": "the tunnel's walls still meet the chamber on both sides, door _5si open",
+    "G-7": "unchanged, corridor straight",
+    "H-6": "unchanged, hall corner clean, plate in place"
+   },
+   "summary": "The walls past both exits now run on solid and fade out. Nothing else changed but a hair's shift in the tunnel's wall lines. The map is whole and clear, with nothing left to change."
   }
  ],
  "findings": [
@@ -80,6 +104,13 @@
       "floor-4",
       "floor-2"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "At both exits (I-5 and D-8) the walls go on solid past the exit and fade out with the floor, with no dashes and no seam."
     }
    ],
    "role": "cartographer",
@@ -98,7 +129,7 @@
    "category": "design",
    "title": "The ways past the exits are dashed",
    "text": "Past the exits the walls are drawn solid and fading on maps 1, 4, 6, 7 and 8, and dashed here, though the ways are of the same kind: roofed corridors and tunnels that run on, with nothing more over them than over the rest of the map. The game map draws the ways on in solid lines too, where it shows them. One zone has one style for this (Z-01, E-02). Right: data-covered=\"no\" on floor-4 and floor-2. Also in: D-8.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
