@@ -1,0 +1,344 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "all caves and tunnels, their rock ceilings cut away",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "rock ceilings over the caves and tunnels"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      176,
+      237,
+      207.5,
+      285
+     ],
+     "h": [
+      3.6,
+      15
+     ],
+     "why": "bulges of the rock walls, roots and pillar tops 3 yalm and more over the west tunnels"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      198,
+      229,
+      207.5,
+      237
+     ],
+     "h": [
+      4.5,
+      15
+     ],
+     "why": "bulges of the rock walls, roots and pillar tops 3 yalm and more over the bend at the north end of the west tunnels"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      210,
+      245,
+      233,
+      285
+     ],
+     "h": [
+      5,
+      15
+     ],
+     "why": "bulges of the rock walls, roots and pillar tops 3 yalm and more over the west chamber and the ways round it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      232.5,
+      261.4,
+      282.5,
+      302
+     ],
+     "h": [
+      5.5,
+      20
+     ],
+     "why": "bulges of the rock walls, roots and pillar tops 3 yalm and more over the great cave"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      209,
+      212,
+      219,
+      233
+     ],
+     "h": [
+      33.2,
+      45
+     ],
+     "why": "bulges of the rock walls, roots and pillar tops 3 yalm and more over the north-west way, upper part"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      212,
+      234,
+      217,
+      239
+     ],
+     "h": [
+      20,
+      26
+     ],
+     "why": "bulges of the rock walls, roots and pillar tops 3 yalm and more over the bend of the north-west way, west half"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      217.5,
+      233.5,
+      222,
+      239
+     ],
+     "h": [
+      22.9,
+      26
+     ],
+     "why": "bulges of the rock walls, roots and pillar tops 3 yalm and more over the bend of the north-west way, east half"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      245,
+      211,
+      281,
+      249.6
+     ],
+     "h": [
+      29.9,
+      46
+     ],
+     "why": "bulges of the rock walls, roots and pillar tops 3 yalm and more over the north caves and tunnels"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      281,
+      229,
+      319,
+      268
+     ],
+     "h": [
+      33.4,
+      45
+     ],
+     "why": "bulges of the rock walls, roots and pillar tops 3 yalm and more over the north-east chamber and the way to its exit"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      293,
+      262,
+      324,
+      317
+     ],
+     "h": [
+      29.9,
+      40
+     ],
+     "why": "bulges of the rock walls, roots and pillar tops 3 yalm and more over the south-east cave and its tunnels"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      324,
+      257,
+      335,
+      270
+     ],
+     "h": [
+      32.5,
+      40
+     ],
+     "why": "bulges of the rock walls, roots and pillar tops 3 yalm and more over the east cave, over its upper terrace"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      261,
+      249,
+      267,
+      254.5
+     ],
+     "h": [
+      38,
+      43
+     ],
+     "why": "bulges of the rock walls, roots and pillar tops 3 yalm and more over the upper end of the ramp from the north to the great cave"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      261,
+      256.5,
+      265,
+      261
+     ],
+     "h": [
+      17.5,
+      21
+     ],
+     "why": "bulges of the rock walls, roots and pillar tops 3 yalm and more over the lower end of the ramp from the north to the great cave"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      284,
+      277.5,
+      288,
+      282
+     ],
+     "h": [
+      17.5,
+      21
+     ],
+     "why": "bulges of the rock walls, roots and pillar tops 3 yalm and more over the lower end of the ramp from the great to the south-east cave"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      289.5,
+      277,
+      294.5,
+      282
+     ],
+     "h": [
+      38,
+      43
+     ],
+     "why": "bulges of the rock walls, roots and pillar tops 3 yalm and more over the upper end of the ramp from the great to the south-east cave"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      273,
+      308.5,
+      277.5,
+      313
+     ],
+     "h": [
+      17.9,
+      20
+     ],
+     "why": "bulges of the rock walls, roots and pillar tops 3 yalm and more over the south ramp, its bend"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      273.5,
+      313.8,
+      278.5,
+      318
+     ],
+     "h": [
+      20,
+      23
+     ],
+     "why": "bulges of the rock walls, roots and pillar tops 3 yalm and more over the south ramp, below its bend"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      279.5,
+      312.5,
+      284,
+      315
+     ],
+     "h": [
+      30,
+      33
+     ],
+     "why": "bulges of the rock walls, roots and pillar tops 3 yalm and more over the south ramp, its middle"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      289,
+      310.5,
+      292.9,
+      315.3
+     ],
+     "h": [
+      28.9,
+      32
+     ],
+     "why": "bulges of the rock walls, roots and pillar tops 3 yalm and more over the south ramp, its upper end"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      238.2,
+      267.1,
+      242.5,
+      270.6
+     ],
+     "h": [
+      -1.3,
+      1.3
+     ],
+     "why": "a fallen trunk lying on the floor of the great cave; the floor beside it shows"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      269.5,
+      289.4,
+      273.8,
+      292.9
+     ],
+     "h": [
+      -1.3,
+      1.3
+     ],
+     "why": "a fallen trunk lying on the floor of the great cave; the floor beside it shows"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      259.9,
+      275.9,
+      262,
+      284.1
+     ],
+     "h": [
+      -2.5,
+      -1.55
+     ],
+     "why": "ground buried under the stone platform round the pit; the platform's own top, 1 to 2 yalm higher, is the floor there and shows"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      264.4,
+      275.9,
+      268.1,
+      284.1
+     ],
+     "h": [
+      -2.5,
+      -1.55
+     ],
+     "why": "ground buried under the stone platform round the pit; the platform's own top, 1 to 2 yalm higher, is the floor there and shows"
+    }
+   ]
+  }
+ ]
+}
