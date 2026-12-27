@@ -20,12 +20,28 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "fff39bcacbf5afceaa50fb7c3b97995951bffcfa",
+    "edges.geojson": "aab9e58579085ee11b4f7b25177a8c4405841ca9",
+    "features.geojson": "954a5dd935793801a9c0c008dbe40cc268a24913",
+    "frame.json": "5b2592e202f7c4000e88d5ef2b885b0efed6b359",
+    "trim.json": "6a0c8e9c9cac12da335629081454a933776736d3",
+    "walkable.geojson": "9fa424ed85b59119a2c9226addc3c9aa7dcf0013"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "pond-green",
-   "text": "The pond is filled rm-f-pond because the game map fills it green. The brief's water table says plain ground there; the data flags most of it as water. The fill runs to the cave wall in the north, a few px past the flagged water, where the game map also closes it. Its south edge is the cartographer's wall-1, so I drew no second edge.",
    "applies_to": {
     "box": [
      860,
@@ -34,16 +50,16 @@
      896
     ]
    },
+   "id": "pond-green",
+   "text": "The pond is filled rm-f-pond because the game map fills it green. The brief's water table says plain ground there; the data flags most of it as water. The fill runs to the cave wall in the north, a few px past the flagged water, where the game map also closes it. In the south it runs a few px under the floor, past the cartographer's wall-1, so that no gap shows at the shore; wall-1 is its edge, so I drew no second one.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
   },
   {
-   "id": "tunnel-mouth-dry",
-   "text": "No water is drawn at the tunnel mouth, though the data flags some: the 3D view shows a mossy dip and the game map shows no water.",
    "applies_to": {
     "box": [
      1252,
@@ -52,6 +68,8 @@
      922
     ]
    },
+   "id": "tunnel-mouth-dry",
+   "text": "No water is drawn at the tunnel mouth, though the data flags some: the 3D view shows a mossy dip and the game map shows no water.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +78,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "no-place-names",
-   "text": "The game map prints no name in the cave, only the title. The two exit labels are therefore the only labels.",
    "applies_to": {
     "box": [
      700,
@@ -70,6 +86,8 @@
      1300
     ]
    },
+   "id": "no-place-names",
+   "text": "The game map prints no name in the cave, only the title. The two exit labels are therefore the only labels.",
    "for": [
     "reviewer"
    ],
@@ -94,6 +112,23 @@
    "outputs": {
     "decor.svg": "5e0ddd0cb2a02aa4efca48777992dd8da41e0311",
     "labels.json": "8a33c5417dfb89fb12c9a73661426f7cdb9cd91f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "fff39bcacbf5afceaa50fb7c3b97995951bffcfa",
+    "edges.geojson": "aab9e58579085ee11b4f7b25177a8c4405841ca9",
+    "features.geojson": "954a5dd935793801a9c0c008dbe40cc268a24913",
+    "frame.json": "5b2592e202f7c4000e88d5ef2b885b0efed6b359",
+    "trim.json": "6a0c8e9c9cac12da335629081454a933776736d3",
+    "walkable.geojson": "9fa424ed85b59119a2c9226addc3c9aa7dcf0013"
+   },
+   "outputs": {
+    "decor.svg": "ad55ed27bb4767602daeeb67c974a8cef9726856",
+    "labels.json": "cd77dab20f46236f541a110feb95aba5ffa0ea0e"
    }
   }
  ]
