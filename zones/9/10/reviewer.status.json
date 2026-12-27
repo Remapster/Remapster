@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "completed",
+ "state": "review",
  "loops": [
   {
    "loop": 1,
@@ -233,6 +233,22 @@
      }
     }
    }
+  },
+  {
+   "loop": 4,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "regeneration ticket #401",
+   "new_remarks": [],
+   "rounds": [],
+   "ticket": true,
+   "redo": [
+    "surveyor",
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": []
   }
  ],
  "history": [
@@ -280,6 +296,11 @@
    "by": "reviewer",
    "at": "2026-12-22",
    "what": "loop 3 completed: review 1: no open med+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 4 started: regeneration ticket #401; first the surveyor"
   }
  ]
 }
