@@ -1,7 +1,7 @@
 alternate 95/0 of 115/0, layout 1
-drawing.svg   from c885cbb409a974a397b9707d90b31c5855d0618b gives 68517ce489308324a1a091c9d8ce52d104d3cfc8
-decor.svg     from 4be03daa80fb208660958db6c368c4282bdcf8a4 gives 1008bbc38d1c80899e99dd006c66a48b7b110d11
-labels.json   from d54c978b4a60e2989be36d57729204229a988444
+drawing.svg   from 58db35278189cb4bd5b0f23367b6299a2c77cd77 gives 34f4f5e20ee948ad2593cb5964462507f1d5731d
+decor.svg     from 7f2d51af680bf5ac0126d5df28854255d7378234 gives 6504e0fb414dff228571bbf34bb3c31fabc70d5e
+labels.json   from b005a9f69050caedef754803c90f14f25a9b5c89
 --- 115/0/drawing.svg
 +++ 95/0/drawing.svg
 @@ -16,23 +16,8 @@ <style id="rm-tokens">
@@ -301,7 +301,7 @@ labels.json   from d54c978b4a60e2989be36d57729204229a988444
  "/>
  <path id="wall-16" data-layer="walls" class="rm-s-wall" d="
  M1228,1060
-@@ -2165,12 +2169,16 @@ <path id="ledge-t525b3" data-layer="walls" class="rm-s-wall" d="
+@@ -2171,12 +2175,16 @@ <path id="ledge-t525b3" data-layer="walls" class="rm-s-wall" d="
  L967,1138
  "/>
  </g>
@@ -323,7 +323,7 @@ labels.json   from d54c978b4a60e2989be36d57729204229a988444
  Z
  "/>
  </g>
-@@ -2223,79 +2231,7 @@ <path id="wall-47" data-layer="walls" class="rm-s-wall" data-unreached="1" d="
+@@ -2229,79 +2237,7 @@ <path id="wall-47" data-layer="walls" class="rm-s-wall" data-unreached="1" d="
  L1150,1252
  "/>
  </g>
@@ -404,7 +404,7 @@ labels.json   from d54c978b4a60e2989be36d57729204229a988444
  <path id="floor-6" data-layer="context" class="rm-f-floor_built" data-covered="yes" d="
  M1269,1117
  L1269,1126
-@@ -2308,22 +2244,24 @@ <path id="floor-6" data-layer="context" class="rm-f-floor_built" data-covered="y
+@@ -2314,22 +2250,24 @@ <path id="floor-6" data-layer="context" class="rm-f-floor_built" data-covered="y
  Z
  "/>
  </g>
@@ -445,7 +445,7 @@ labels.json   from d54c978b4a60e2989be36d57729204229a988444
  L834,1199
  L826,1199
  L826,1205
-@@ -2331,32 +2269,107 @@ <path id="floor-8" data-layer="context" class="rm-f-floor_field" data-covered="y
+@@ -2337,32 +2275,107 @@ <path id="floor-8" data-layer="context" class="rm-f-floor_field" data-covered="y
  L842,1208
  L851,1204
  L856,1204
@@ -575,7 +575,7 @@ labels.json   from d54c978b4a60e2989be36d57729204229a988444
  <path id="wall-48" data-layer="walls" class="rm-s-wall_built" d="
  M825,531
  L824,534
-@@ -2375,38 +2388,11 @@ <path id="wall-48" data-layer="walls" class="rm-s-wall_built" d="
+@@ -2381,38 +2394,11 @@ <path id="wall-48" data-layer="walls" class="rm-s-wall_built" d="
  L821,519
  L824,522
  L825,525
@@ -617,7 +617,7 @@ labels.json   from d54c978b4a60e2989be36d57729204229a988444
  <path id="wall-51" data-layer="walls" class="rm-s-wall_built" d="
  M755,1351
  L758,1352
-@@ -2425,66 +2411,26 @@ <path id="wall-51" data-layer="walls" class="rm-s-wall_built" d="
+@@ -2431,66 +2417,26 @@ <path id="wall-51" data-layer="walls" class="rm-s-wall_built" d="
  L743,1355
  L746,1352
  L749,1351
@@ -736,7 +736,7 @@ labels.json   from d54c978b4a60e2989be36d57729204229a988444
  </g>
  <g id="stone-circle" data-name="Pit and Stone Tables">
  <path id="stone.1" data-layer="landmarks" class="rm-f-paper rm-s-building" d="
-@@ -533,17 +544,13 @@ <path id="stone.3" data-layer="landmarks" class="rm-f-paper rm-s-building" d="
+@@ -533,18 +544,7 @@ <path id="stone.3" data-layer="landmarks" class="rm-f-paper rm-s-building" d="
  Z
  "/>
  </g>
@@ -751,17 +751,12 @@ labels.json   from d54c978b4a60e2989be36d57729204229a988444
 -<g id="exit-port-windurst" data-name="Exit to Port Windurst">
 -</g>
 -<g id="exit-balgas-dais" data-name="Exit to Balga's Dais">
+-<use id="one-way.balga-tunnel" data-layer="decorations" height="40" href="#rm-one-way" width="112" x="801" y="1183" transform="rotate(4,845,1204)"/>
 +<g id="exit-windurst-waters" data-name="Exit to Windurst Waters [S]">
-+</g>
-+<g id="west-cave" data-name="West Cave">
-+</g>
-+<g id="fort-way" data-name="Way to Fort Karugo-Narugo [S]">
-+</g>
-+<g id="exit-fort-karugo-narugo" data-name="Exit to Fort Karugo-Narugo [S]">
  </g>
  <g id="northwest-tower" data-name="Northwest Horutoto Tower">
  <path id="tower.northwest" data-layer="landmarks" class="rm-f-paper rm-s-building" d="
-@@ -605,31 +612,31 @@ <path id="tower.southwest-lines" data-layer="landmarks" class="rm-s-detail" d="
+@@ -606,31 +606,31 @@ <path id="tower.southwest-lines" data-layer="landmarks" class="rm-s-detail" d="
  </g>
  <g id="east-tower" data-name="East Horutoto Tower">
  <path id="tower.east" data-layer="landmarks" class="rm-f-paper rm-s-building" d="

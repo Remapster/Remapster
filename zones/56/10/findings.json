@@ -426,6 +426,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "All four banks have an arrow across the ledge, tail on the bank, head on the lower floor and clear of water and walls."
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-27T20:14Z",
+     "text": "In the game nobody can drop here: the client's own collision stops people at the edge (tried on 2026-12-27). So no arrow belongs here, and it is taken out. The ledge stays.",
+     "status": "withdrawn"
     }
    ],
    "role": "decorator",
@@ -440,7 +446,7 @@
    "category": "missing",
    "title": "The one-way drops of the halls have no arrow",
    "text": "On the upper bank at the bridge's end the floor is at about 15 yalms, and the hall's floor below the ledge at about 5 to 8. Nobody climbs back up there, so it is a one-way drop (E-09). 56/3 and 56/9 have the red arrow at the same ledges of the same kind of hall; this map has none. Four banks: 1045,985 and 1124,1052 at the north bridge, 928,1179 and 978,1243 at the south one. At 978,1243 the slope to the south-west is gentler: look whether people can walk back up there, and leave that arrow out if they can. Set the stencil rm-one-way across the ledge, tail on the bank, head on the lower floor, clear of water and lines.",
-   "status": "fixed"
+   "status": "withdrawn"
   },
   {
    "id": "F009",
@@ -629,7 +635,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The ledges turn pale beside the red arrows",
@@ -641,6 +647,12 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-27T20:14Z",
+     "text": "The red arrow is taken out, since the game lets nobody drop here (tried on 2026-12-27). With it goes its light border, and the ledge has its full colour.",
+     "status": "fixed"
     }
    ]
   }

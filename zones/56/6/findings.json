@@ -254,6 +254,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "Each of the four banks has one red arrow across its ledge, tail on the bank at about 15 yalms, head on the lower floor, clear of the pools."
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-27T20:14Z",
+     "text": "In the game nobody can drop here: the client's own collision stops people at the edge (tried on 2026-12-27). So no arrow belongs here, and it is taken out. The ledge stays.",
+     "status": "withdrawn"
     }
    ],
    "role": "decorator",
@@ -268,7 +274,7 @@
    "category": "missing",
    "title": "The one-way drops of the halls have no arrow",
    "text": "On the upper bank at the bridge's end the floor is at about 15 yalms, and the hall's floor below the ledge at about 5 to 8. Nobody climbs back up there, so it is a one-way drop (E-09). 56/3 and 56/9 have the red arrow at the same ledges of the same kind of hall; this map has none. Four banks: 930,925 and 861,983 at the north bridge, 1059,984 and 990,1054 at the south one. Set the stencil rm-one-way across the ledge, tail on the bank, head on the lower floor, clear of water and lines.",
-   "status": "fixed"
+   "status": "withdrawn"
   },
   {
    "id": "F005",
@@ -337,7 +343,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The tip of the north-east arrow is in the tunnel mouth",
@@ -349,6 +355,12 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-27T20:14Z",
+     "text": "The red arrow is taken out, since the game lets nobody drop here (tried on 2026-12-27). With it goes its light border, and the ledge has its full colour.",
+     "status": "fixed"
     }
    ]
   },
@@ -370,7 +382,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The arrows' light border fades the ledge lines",
@@ -382,6 +394,12 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-27T20:14Z",
+     "text": "The red arrow is taken out, since the game lets nobody drop here (tried on 2026-12-27). With it goes its light border, and the ledge has its full colour.",
+     "status": "fixed"
     }
    ]
   }
