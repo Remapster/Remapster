@@ -36,12 +36,29 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "0f4c72e3357916d10345ce1a3955d0af066bf863",
+    "features.geojson": "fa507c567cb954a8d99400d5b49be633b0bd79c1",
+    "frame.json": "d515da87c5e2817a7ced19b02db141cd85a0498d",
+    "trim.json": "dc0d6e16e865e4ee5c7968f607d018411e213db5",
+    "walkable.geojson": "a198bbedb44faeb1cccd566f7ce431a4f6ea8206"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "pools",
-   "text": "The pools are cut out of the floor and their rims are drawn already, as thin water edges at about half the height of the bank. Fill them with water up to these lines and add no second edge. The parts under the two rope bridges have no line, as the banks are left out under a narrow bridge.",
+   "text": "The pools are cut out of the floor and their rims are drawn already, as natural walls at about half the height of the bank, because the ground drops about 3 yalms there. Fill them with water up to these lines and add no second edge. The parts under the two rope bridges have no line, as the banks are left out under a narrow bridge.",
    "applies_to": {
     "box": [
      805,
@@ -248,6 +265,24 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "open-gate",
+   "text": "The open gate at (736, 1088) has a frame like those of the doors _jk8 and _jk9, but it is no door in the data. The tunnel runs through it without the two short walls.",
+   "applies_to": {
+    "box": [
+     726,
+     1080,
+     746,
+     1096
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -279,6 +314,21 @@
    },
    "outputs": {
     "drawing.svg": "1100bf743a1a61d0f0174daa504429b7f7adbd70"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "0f4c72e3357916d10345ce1a3955d0af066bf863",
+    "features.geojson": "fa507c567cb954a8d99400d5b49be633b0bd79c1",
+    "frame.json": "d515da87c5e2817a7ced19b02db141cd85a0498d",
+    "trim.json": "dc0d6e16e865e4ee5c7968f607d018411e213db5",
+    "walkable.geojson": "a198bbedb44faeb1cccd566f7ce431a4f6ea8206"
+   },
+   "outputs": {
+    "drawing.svg": "beb7e1c5cc3c9be0d67234cc7d5e065e12805a76"
    }
   }
  ]
