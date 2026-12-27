@@ -1,0 +1,104 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "7ba7848a74b0a0867eff3d79d6ab4f07c2bfa19e",
+    "features.geojson": "fa48ec50fec4babbb423ac1dda18d946ac544288",
+    "frame.json": "bcaf8cb7853949c14cd94405006f150ce248bedb",
+    "trim.json": "d00c86bd46c14da7d1bdae8bdf3a2ff8f6db2e0d",
+    "walkable.geojson": "d1fa37f12440e696ade80205ae50ea3e155e8789"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "corner-pits",
+   "text": "The 14 dark corners of the caves are pits (W-12, data-pit): a rim and a black shaft that slopes down under the cave wall. They are no water: draw none there, and give them no red arrow. The game map draws a small ring at each. Seen in 3D at 1016,776; six of them were checked against the whole zone and no floor was found below. Whether a player can climb into one is not known.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-spikes-cut",
+   "text": "The thin dark spikes round the caves are small holes high in the cave wall. The wall is drawn straight past them on purpose, so the barbs of the traced lines are gone, and the drops that svgq finish still lists there are meant.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rocks-on-floor",
+   "text": "The grey patches in the caves and tunnels are low rock mounds on the floor. They have no line; the game map draws none either.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passage-212-1",
+   "text": "The tunnel south goes on into map 212/1. The floor of this map ends at y 1312; the piece past it is in context and fades out, a little further than the game map draws it, so that the marker map_a at 1028,1349 lies on it.",
+   "applies_to": {
+    "box": [
+     1010,
+     1300,
+     1040,
+     1355
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "flat-tone",
+   "text": "The floor has almost one tone: the caves lie between -11 and 10 yalm, and one step of tone is 15 yalm. The heights of mg tone are left as mapgen works them out.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "7ba7848a74b0a0867eff3d79d6ab4f07c2bfa19e",
+    "features.geojson": "fa48ec50fec4babbb423ac1dda18d946ac544288",
+    "frame.json": "bcaf8cb7853949c14cd94405006f150ce248bedb",
+    "trim.json": "d00c86bd46c14da7d1bdae8bdf3a2ff8f6db2e0d",
+    "walkable.geojson": "d1fa37f12440e696ade80205ae50ea3e155e8789"
+   },
+   "outputs": {
+    "drawing.svg": "cd63657a27b84266e5b227939ea5bea73899608d"
+   }
+  }
+ ]
+}
