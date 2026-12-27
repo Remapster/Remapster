@@ -41,6 +41,32 @@
     "H-11": "south chamber with its lava pool, thin edge only as the ground over it is level; walls clean"
    },
    "summary": "The map matches the data and the game map: all tunnels, both gorges with their bridges and the ramp, and the four passages are there and open. One fault to mend: the ledges of the three big lava pools in the great hall run across the necks by which people walk onto the rocks in them."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T15:24Z",
+   "reviewed": {
+    "decor.svg": "511613ba6961306cab71b8d10b6e50839cff53bd",
+    "drawing.svg": "4110445cafbef50192e878439025af20bedb5b2e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "d0273653b29a55a0eaf21b6a971cd53aa056aec7"
+   },
+   "coverage": {
+    "G-7": "tunnel and wide bend unchanged; clean",
+    "H-7": "tunnel into the great hall unchanged and open; clean",
+    "I-7": "dead-end tunnel unchanged; clean",
+    "G-8": "both west tunnels open into the hall; door _1r2 flagged only for its side walls; clean",
+    "H-8": "the three ledges run round the C-shaped lava, all three necks and the strip beside ledge-432 are open, the paper rocks are gone; clean",
+    "I-8": "round pool, small pools and pillar unchanged; clean",
+    "G-9": "tunnel, bridge and ramp unchanged and open; clean",
+    "H-9": "the hall wall still joins after its small move, round pool and ramp landing unchanged; clean",
+    "I-9": "east end of the south gorge unchanged; clean",
+    "G-10": "passage to map 2 open and fading; clean",
+    "H-10": "fork and wide bend unchanged; clean",
+    "I-10": "passage to map 3 open and fading; clean"
+   },
+   "summary": "The map matches the data and the game map, and both findings are mended. The ledges of the three big lava pools follow the lava, and the rocks in them are hall floor that people reach by open necks. Nothing is left open."
   }
  ],
  "findings": [
@@ -61,7 +87,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The ledges of the three big pools cross the necks to their rocks",
@@ -86,6 +112,13 @@
       "ledge-433",
       "wall-t8c6a1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Each ledge now encloses only the C-shaped lava as in the texture; the necks near 1059,989, 1059,1059 and 990,1053 have no line across, and the strip between ledge-432 and the hall wall is open."
     }
    ]
   },
@@ -106,7 +139,7 @@
    ],
    "severity": "low",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The rocks in the three big pools are paper, though people walk on them",
@@ -130,6 +163,13 @@
       "rock.pool-se",
       "rock.pool-w"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The three paper shapes are gone, the rocks show as hall floor with one line at their edge; the two round pools keep their free-standing rock."
     }
    ]
   }
