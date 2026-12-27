@@ -1,0 +1,175 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "408a157aae12396ca12b579b2b83a1ba851cc6e4",
+    "features.geojson": "0b819bb9d3179aa6d9386d2d470e94736357ee21",
+    "frame.json": "90d2e278a9d796056db50f990d6e6646f283d9ca",
+    "trim.json": "d7de90bbfc9faf9c349f361f9584b9bd13ffa000",
+    "walkable.geojson": "8a1570f1f95e16d8e196388e0b79038244dbd3f8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hall-ledge",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     900,
+     958,
+     968,
+     1090
+    ]
+   },
+   "text": "The game map does not draw this line, the data has it: the west part of the hall lies 4.5 yalms below the east part and the round terrace. The data shows no stairs or ramp, so the low part has no way back and reach calls it an island. That is meant. A red arrow (E-09) may fit if it is a one-way drop; the data does not say how people get back up.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-doorway",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1112,
+     944,
+     1128,
+     976
+    ]
+   },
+   "text": "The exit to Caedarva Mire is a true narrow doorway, about 6 px clear, like the three others in the corridor (R-06). The game map draws it as wide as the corridor. reach calls the exit not reachable because it expects a 40 px mouth; the doorway is open.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "past-the-exit",
+   "applies_to": {
+    "box": [
+     1076,
+     926,
+     1120,
+     976
+    ]
+   },
+   "text": "Past the exit doorway the way runs on straight west and fades out, as on the game map. In the data it turns north at about u 1100 to a doorway at u 1088, v 928; that corner is left out on purpose.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-west-end",
+   "applies_to": {
+    "box": [
+     874,
+     930,
+     942,
+     1118
+    ]
+   },
+   "text": "The hall ends at the arcade, as on the game map. The gallery outside it, the rocks and the towers are only seen through the arches and are left out on purpose. The piers of the arcade are not drawn one by one.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-corridor",
+   "applies_to": {
+    "box": [
+     1076,
+     1012,
+     1101,
+     1036
+    ]
+   },
+   "text": "A flight of steps climbs east here, from 0 to 4 yalms, about u 1077 to 1099. It is plain floor in the drawing.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-basins",
+   "applies_to": {
+    "box": [
+     944,
+     1012,
+     996,
+     1078
+    ]
+   },
+   "text": "Two basins with blue water: one on the round terrace at 955, 1024, one at 981, 1066. The floor runs on under them. The big round columns and the dark floor patterns in the hall are left out; the patterns are flat and no pits.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-label",
+   "applies_to": {
+    "box": [
+     730,
+     940,
+     1030,
+     980
+    ]
+   },
+   "text": "In my preview the exit label starts on the hall and its arrow lies along the hall's north wall. The game map has both north of the hall and the corridor, the arrow at about u 1030 to 1120, v 921.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "408a157aae12396ca12b579b2b83a1ba851cc6e4",
+    "features.geojson": "0b819bb9d3179aa6d9386d2d470e94736357ee21",
+    "frame.json": "90d2e278a9d796056db50f990d6e6646f283d9ca",
+    "trim.json": "d7de90bbfc9faf9c349f361f9584b9bd13ffa000",
+    "walkable.geojson": "8a1570f1f95e16d8e196388e0b79038244dbd3f8"
+   },
+   "outputs": {
+    "drawing.svg": "614acda65ed0a8bfb897408cbbd22d0ed454e5ff"
+   }
+  }
+ ]
+}
