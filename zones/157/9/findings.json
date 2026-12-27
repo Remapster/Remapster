@@ -40,6 +40,40 @@
     "J-10": "southeast chamber closed and round, clean but for the well's dark fill"
    },
    "summary": "The hall, chambers, corridors and stairs follow the data and read like the game map; every way is open and the walls join. The open middles of the three stair chambers are filled as holes to drop through, though a rim keeps people out. The far end of the pool has two barbs the game map leaves out."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T11:23Z",
+   "reviewed": {
+    "decor.svg": "91577463faf886b972329249408ff437d1617507",
+    "drawing.svg": "f2fb8d2ab7de499bd0b5538161b5c6361adc72df",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "7c8a7217c539b6c4b14e3e78b0793825642182ad"
+   },
+   "coverage": {
+    "H-6": "unchanged, north chamber clean",
+    "H-7": "unchanged, corridor into the hall open",
+    "I-6": "treads end on the rim, the middle is plain floor now",
+    "I-7": "treads clean, no gap at the rim; hall corner unchanged",
+    "J-6": "ledge meets wall and rim, the middle is plain floor right up to its line",
+    "J-7": "chamber opens to the corridor, the middle is plain, clean",
+    "I-8": "unchanged, east scallop of the hall closed",
+    "J-8": "unchanged, east chamber open north and south",
+    "F-8": "unchanged, west chamber open east and south",
+    "G-8": "unchanged, short corridor into the hall",
+    "F-9": "the middle of the southwest stairs is plain floor, corridor open",
+    "G-9": "way from the hall open, the middle is plain, clean",
+    "H-8": "unchanged, solid square",
+    "H-9": "unchanged, south scallop of the hall",
+    "I-9": "pool ends blunt, water fills it to its walls, clear of the southeast chamber",
+    "F-10": "ledge and treads meet wall and rim, the middle is plain floor",
+    "G-10": "treads end on the rim, no gap, clean",
+    "J-9": "corridor opens into the southeast chamber, the middle is plain floor",
+    "I-10": "treads end on the rim, no gap, clean",
+    "J-10": "southeast chamber closed and round, the middle is plain floor"
+   },
+   "summary": "Both findings are fixed: the middles of the three spiral stairs are plain floor inside their rims, and the pool ends blunt. Every way is open, the walls join, and the map reads like the game map with true shapes. Nothing new to raise."
   }
  ],
  "findings": [
@@ -60,7 +94,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The middles of the three spiral stairs are marked as holes, but nobody can drop in",
@@ -86,6 +120,13 @@
       "floor-1",
       "floor-2"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The dark fill is gone at all three stairs; the rim lines stay whole and plain floor fills them right up to the line."
     }
    ]
   },
@@ -104,7 +145,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The far end of the pool ends in two sharp barbs",
@@ -126,6 +167,13 @@
      "changed": [
       "wall-6"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The two points are gone. The pool ends blunt, its water follows the new walls, and it stays clear of the southeast chamber."
     }
    ]
   }
