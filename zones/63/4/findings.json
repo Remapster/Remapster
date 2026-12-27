@@ -37,6 +37,41 @@
     "G-11": "bend to the passage fits data and game map, open at the cut; clean"
    },
    "summary": "The map matches the data and the game map: all tunnels, caves, the causeway and the seven passages are there and open. The lava lake and the six lava pits read clearly. One blemish: the ways past two of the seven passages have solid sides, the other five dashed ones."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T15:35Z",
+   "reviewed": {
+    "decor.svg": "cf48d6fb5b7693b3f75c2b12d3b7c0e4feeaf3a7",
+    "drawing.svg": "a59907e9bd51484603a93983bf725f388943f283",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "3f71ed2951a435187321f3155e2e67f35449f804"
+   },
+   "coverage": {
+    "F-6": "way past the passage at (832, 800) open, its sides now solid and fading like the others; clean",
+    "G-6": "north end cave closed, neck at _1rx open, side walls meet the way past without a gap; clean",
+    "H-6": "tunnel bend unchanged but for the hand-drawn waver of the line; clean",
+    "I-6": "end cave closed, outline fits; clean",
+    "F-7": "west end cave closed, outline fits; clean",
+    "G-7": "four-way junction open on all sides; clean",
+    "H-7": "round cave, lava pit filled up to its line, path runs round it; clean",
+    "I-7": "T-junction open, necks at _jr0 and _jr1 open though svgq doors flags them; clean",
+    "J-7": "way past the passage at (1248, 896) open, its sides now solid and fading like the others; clean",
+    "F-8": "way past the passage at (800, 1024) unchanged, solid and fading, now like the other six; clean",
+    "G-8": "pillar-west and the west part of pillar-east free in the lava, outlines follow the texture, causeway open; clean",
+    "H-8": "pillar-east fits the texture and keeps clear of the shore, neck at _1rz open; clean",
+    "I-8": "wide junction fits, walls run on into the passage south; clean",
+    "F-9": "west tunnel and loop fit; clean",
+    "G-9": "south end of pillar-west closed and clear of the walls, tunnel and lava pit fit; clean",
+    "H-9": "way past the passage at (1056, 1152) open, its sides now solid and fading like the others; clean",
+    "I-9": "way past the passage at (1120, 1088) open, its sides now solid and fading like the others; clean",
+    "F-10": "way past the passage at (736, 1280) solid and fading, both lava pits fit; clean",
+    "G-10": "neck at _1ry open though svgq doors flags it, cave and branch south fit; clean",
+    "F-11": "way past the passage at (832, 1376) open, its sides now solid and fading like the others; clean",
+    "G-11": "bend to the passage open at the cut, no gap to the way past; clean"
+   },
+   "summary": "All tunnels, caves, the causeway and the seven passages are there and open. All seven ways past now have solid, fading sides, and the two rock pillars stand free in the lava lake. Nothing new was found."
   }
  ],
  "findings": [
@@ -56,7 +91,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "accepted",
    "loop": 1,
    "raised": 0,
    "title": "The ways past two passages have solid sides, the other five dashed ones",
@@ -79,6 +114,13 @@
       "floor-2",
       "floor-5"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "All seven ways past look alike now, which was the fault. They are solid where this finding asked for dashes; F003 wants them solid to match the other maps of the zone, and one look across the zone counts for more (Z-01)."
     }
    ]
   },
@@ -111,6 +153,13 @@
       "pillar-west",
       "pillar-east"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both rocks are free in the lava, each with a closed outline that follows its foot in the texture map, clear of the shore and the causeway. The match with 63/2 cannot be seen from here."
     }
    ],
    "role": "decorator",
@@ -129,7 +178,7 @@
    "category": "missing",
    "title": "Two rock pillars in the lava hall are not drawn",
    "text": "The texture has a rock pillar in each half of the lava, near (897, 1080) and (966, 1038). In the same kind of hall on 63/2 the four rocks are drawn (wall-15 to wall-18 there), so the two halls look drawn by different hands. Leave the two rocks free in lava-west and lava-east, each with an outline.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F003",
@@ -161,6 +210,13 @@
       "floor-7",
       "floor-8"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-3, floor-4, floor-6, floor-7 and floor-8 have solid sides that fade out, as floor-2 and floor-5 do. The other maps cannot be seen from here."
     }
    ],
    "role": "cartographer",
@@ -182,7 +238,7 @@
    "category": "design",
    "title": "Passage sides are dashed here and solid on the other map",
    "text": "The strips floor-3, floor-4, floor-6, floor-7, floor-8 have dashed sides, while the other side of the same doors on 63/3, 63/5 and 63/9 has solid ones. Every passage in the zone is the same tunnel through rock, and most are solid. Set data-covered=\"no\" on them, as compose now decides by itself; floor-2 and floor-5 are already solid.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
