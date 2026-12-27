@@ -1,4 +1,6 @@
-# Decorator report, 120/0, r1
+# Decorator report, 120/0, r2
+
+r2: only the way between the rock in G-5 and the cliff changed. The three hills on the rock keep clear of its new edge, so nothing in the decor or the names changed.
 
 r1: the coast now ends at (1346, 1625), and the sea follows it. The hill on the rock in L-7 is a little smaller, so that it keeps clear of the new edge. The changed ledges touch nothing of the decor. No remarks and no findings for the decorator.
 
