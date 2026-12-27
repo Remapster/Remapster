@@ -1,4 +1,4 @@
-# Decorator, map 56/8 (Periqia), r0
+# Decorator, map 56/8 (Periqia), r1
 
 No remarks and no findings to answer.
 
@@ -11,5 +11,8 @@ No remarks and no findings to answer.
 Unsure of:
 
 - The lake's shore past the cut is paler than the banks beside it (handoff lake-shore-past-the-cut).
-- compose still shows short dashes on the rope bridge (handoff dashes-on-the-bridge).
 - Whether people can drop into the gully from its ledges; no arrows are drawn (handoff gully-drops).
+
+## r1
+
+The cartographer took out the two hidden bank lines under the rope bridge (F001). The stream still fits: its edges there lie under the bridge floor, which is now plain. Nothing in the decor or the labels changed; the handoff about the dashes is gone.
