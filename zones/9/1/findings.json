@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "9/1",
- "next_id": 4,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -46,6 +46,28 @@
     "H-9": "four rooms of the south wing, doors open; the leader passes clear of the north-east room; clean"
    },
    "summary": "The map is right and usable, and the lift now has its name. The drawing is as it was at the last review: the way from the passage through the four wings to the lift is open, and walls and exit label fit the data and the game's map. Two low blemishes stay open."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-27T06:40Z",
+   "reviewed": {
+    "decor.svg": "3e53909cb77a394c2025ed621cd6030f165d83e7",
+    "drawing.svg": "313cd67a28f28255a182804e4ea721b214954223",
+    "labels.json": "3d6712c5fa8b7c32a2d6fd5e2adb787baeca8555",
+    "map.svg": "b102acd3364d4023ecdd72b52d7bfd1cd081fc1f"
+   },
+   "coverage": {
+    "J-7": "passage walls straight and whole, first flight of stairs thin and faint across the way, the landing left plain",
+    "K-7": "open at the zone line, floor and walls fade out to the east; the second flight stops before the fade; arrow starts just past the road's end",
+    "H-7": "north wing: four rooms, all doors open at true width, walls join; two very faint shadow patches in the lower rooms (new finding for compose)",
+    "I-7": "passage corner clean, open to the east wing's north-west room below",
+    "H-8": "pit filled brown to its line, ledges, bridge and ring are light floor as in 3D; bridge opens on the north-east ledge; wall tips blunt. The Elevator leader is flagged for the lines it crosses and for running along ledge-t75f54: it cuts the ledge at its bend and does not follow it, there is no room for the name in the hall, and other ways out cross as much or run between close walls, so it is fine",
+    "I-8": "east wing: rooms, alcoves and doors as in the data, passage door open in the north wall",
+    "G-8": "west wing: rooms, alcoves and door gaps clean, both mouths to the hall open",
+    "H-9": "south wing: rooms, alcoves and door gaps clean, both mouths to the hall open"
+   },
+   "summary": "The map has what the ticket asks for: built walls that join, light laid floor, the open shaft filled as a pit with its bridge and ring kept as floor, stairs in the passage, an exit that fades out, and the lift named Elevator. The way from Beaucedine through the east, south, west and north wings to the bridge and the lift is open. Only one very faint tone patch is new."
   }
  ],
  "findings": [
@@ -67,7 +89,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Sharp wall tips and one line end poke out at the hall's ledges",
@@ -104,6 +126,13 @@
       "floor-10",
       "floor-11"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "At zoom 8 the three wall tips end flat and no spike runs onto the ledges; the end of ledge-t75f54 meets wall-t675ca and the rim in one point and nothing pokes out."
     }
    ]
   },
@@ -122,7 +151,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "exits.json spells the zone Beaucidine",
@@ -141,6 +170,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "exits.json and the brief still have Beaucidine; the label on the map is right."
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "exits.json and the brief now have Beaucedine Glacier, as the game map prints it."
     }
    ]
   },
@@ -195,6 +231,36 @@
    "title": "The lift has no name",
    "text": "Lift @090 in the round hall is the way down from this map, but only a thin circle marks it. The same kind of lift is named on 9/2, 9/7 and 9/16. Name each lift \"Lift\" as 9/4, 9/13 and 9/15 do (label type door, beside or by the lift, with a leader only if it stands far off).",
    "status": "fixed"
+  },
+  {
+   "id": "F004",
+   "role": "compose",
+   "cell": "H-7/a4",
+   "box": [
+    968,
+    935,
+    1079,
+    951
+   ],
+   "ids": [
+    "shading.gen.drops"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "Very faint shadow patches on flat floor in two rooms",
+   "text": "In the two lower rooms of the north wing a very faint darker patch lies in the outer bottom corner, at (968-983, 935-951) and (1064-1079, 935-951). It is about 2 of 255 darker per colour channel, so it only just shows at zoom 5. The floor there is flat at height 0 in the height map and has no drop beside it, so the tone should be even. It looks like the soft end of a drop's shadow that reaches through the wall; I did not trace which line it comes from. The other three wings do not have it.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
