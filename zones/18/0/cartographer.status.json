@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "58c9dfe7f892530e3a900c98a59f8e7d82f1441f",
+    "features.geojson": "304ff1c28e8bd23604caf90332fc881f9228ef77",
+    "frame.json": "1196e1d464c25615e97f68f96de3d2af74f012c1",
+    "trim.json": "d144fc954555e4371d151f276148620d05859fad",
+    "walkable.geojson": "7874f2df6ed8c741ab9642a39553bab0705699da"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -44,7 +61,7 @@
   },
   {
    "id": "parts-are-street",
-   "text": "brief.md warns of floor behind doors _0i0 and _0ic. Both parts are open ground that the game map draws like the rest, so they are floor with walls, not rooms. The three door necks at (576,1248), (1024,800) and (1408,544) are open, with no line at the posts.",
+   "text": "brief.md warns of floor behind doors _0i0 and _0ic. Both parts are open ground that the game map draws like the rest, so they are floor with walls, not rooms. The three door necks at (576,1248), (1024,800) and (1408,544) each have a short built wall on both sides and an opening as wide as the door, about 10 px.",
    "applies_to": {
     "box": [
      440,
@@ -134,6 +151,24 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "spire-gate",
+   "text": "The 3D view shows a gate like those of F001 at the exit to the Spire, about (1088,992). The brief lists no door there and it is an exit, so I left the way open at its full width. Say so if it should get the same two short walls.",
+   "applies_to": {
+    "box": [
+     1070,
+     980,
+     1106,
+     1004
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -150,6 +185,21 @@
    },
    "outputs": {
     "drawing.svg": "068ff4cd463f4f70b5d43b3c86bddb35603e8264"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "58c9dfe7f892530e3a900c98a59f8e7d82f1441f",
+    "features.geojson": "304ff1c28e8bd23604caf90332fc881f9228ef77",
+    "frame.json": "1196e1d464c25615e97f68f96de3d2af74f012c1",
+    "trim.json": "d144fc954555e4371d151f276148620d05859fad",
+    "walkable.geojson": "7874f2df6ed8c741ab9642a39553bab0705699da"
+   },
+   "outputs": {
+    "drawing.svg": "85c364ea2cda7e4eb5147955cf2e128a54e575b1"
    }
   }
  ]
