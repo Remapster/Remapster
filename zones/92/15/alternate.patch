@@ -1,4 +1,186 @@
 alternate 92/15 of 147/15, layout 1
-drawing.svg   from 7afaef054fdff07d3208524d307bfa52c4fd2664 gives 53b32bdd50ee9423a310be252544dbbfcf0069ff
+drawing.svg   from 7afaef054fdff07d3208524d307bfa52c4fd2664 gives 5166ecb2c60b535fbe10ee28bf0b49b2d98386e7
 decor.svg     from 84b8ec1cf603be0730633e473110be78c878411e gives bd333b31416c153a15e34e8eff7eb7f41858d279
 labels.json   from c76e6dc6b9ba5ec42ac32e1f3c6375b31c3177e8
+--- 147/15/drawing.svg
++++ 92/15/drawing.svg
+@@ -15,13 +15,6 @@ <style id="rm-tokens">
+ </style>
+ </defs>
+ <g id="west-tunnels" data-name="West tunnels">
+-<path id="floor-4" data-layer="context" class="rm-f-floor_field" data-covered="no" d="
+-M1036,934
+-L1036,922
+-L1120,922
+-L1120,934
+-Z
+-"/>
+ <path id="floor-5" data-layer="context" class="rm-f-floor_field" data-covered="no" d="
+ M772,975
+ L785,976
+@@ -41,7 +34,8 @@ <path id="floor-6" data-layer="context" class="rm-f-floor_field" data-covered="n
+ Z
+ "/>
+ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" d="
+-M1036,934
++M1088,934
++L1036,934
+ L1012,933
+ L1004,929
+ L990,925
+@@ -179,10 +173,12 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" d="
+ L1000,918
+ L1012,922
+ L1036,922
++L1088,922
+ Z
+ "/>
+ <path id="wall-1" data-layer="walls" class="rm-s-wall" d="
+-M1036,934
++M1088,934
++L1036,934
+ L1012,933
+ L1004,929
+ L990,925
+@@ -324,14 +320,18 @@ <path id="wall-2" data-layer="walls" class="rm-s-wall" d="
+ L1000,918
+ L1012,922
+ L1036,922
++L1088,922
++L1088,934
+ "/>
+ </g>
+ <g id="east-tunnels" data-name="East tunnels">
+-<path id="floor-7" data-layer="context" class="rm-f-floor_field" data-covered="no" d="
+-M1704,986
+-L1704,998
+-L1640,998
+-L1640,986
++<path id="floor-11" data-layer="context" class="rm-f-floor_field" data-covered="no" d="
++M1563,960
++L1561,956
++L1561,924
++L1573,924
++L1573,956
++L1571,960
+ Z
+ "/>
+ <path id="floor-8" data-layer="context" class="rm-f-floor_field" data-covered="no" d="
+@@ -416,6 +416,33 @@ <path id="floor-2" data-layer="floor-L0" class="rm-f-floor_field" d="
+ L1749,996
+ L1735,998
+ L1704,998
++L1628,998
++L1603,998
++L1602,996
++L1598,996
++L1597,998
++L1587,998
++L1582,1005
++L1575,1009
++L1564,1011
++L1554,1010
++L1550,1003
++L1549,990
++L1550,984
++L1554,978
++L1562,973
++L1562,964
++L1563,960
++L1571,960
++L1573,964
++L1574,975
++L1582,980
++L1588,986
++L1597,986
++L1598,988
++L1602,988
++L1603,986
++L1628,986
+ L1704,986
+ L1738,986
+ L1744,984
+@@ -574,6 +601,23 @@ <path id="wall-td3462" data-layer="walls" class="rm-s-wall" d="
+ L1749,996
+ L1735,998
+ L1704,998
++L1628,998
++L1603,998
++L1602,996
++L1598,996
++L1597,998
++L1587,998
++L1582,1005
++L1575,1009
++L1564,1011
++L1554,1010
++L1550,1003
++L1549,990
++L1550,984
++L1554,978
++L1562,973
++L1562,964
++L1563,960
+ "/>
+ <path id="wall-t71f83" data-layer="walls" class="rm-s-wall" d="
+ M1327,784
+@@ -659,14 +703,26 @@ <path id="wall-t71f83" data-layer="walls" class="rm-s-wall" d="
+ L1744,984
+ L1738,986
+ L1704,986
++L1628,986
++L1603,986
++L1602,988
++L1598,988
++L1597,986
++L1588,986
++L1582,980
++L1574,975
++L1573,964
++L1571,960
+ "/>
+ </g>
+ <g id="south-tunnel" data-name="South tunnel">
+-<path id="floor-9" data-layer="context" class="rm-f-floor_field" data-covered="no" d="
+-M1510,1021
+-L1499,1021
+-L1498,985
+-L1510,985
++<path id="floor-12" data-layer="context" class="rm-f-floor_field" data-covered="no" d="
++M1500,960
++L1498,956
++L1498,924
++L1510,924
++L1510,956
++L1508,960
+ Z
+ "/>
+ <path id="floor-10" data-layer="context" class="rm-f-floor_field" data-covered="no" d="
+@@ -688,6 +744,11 @@ <path id="floor-3" data-layer="floor-L0" class="rm-f-floor_field" d="
+ L1489,1062
+ L1508,1045
+ L1510,1021
++L1510,964
++L1508,960
++L1500,960
++L1498,964
++L1498,985
+ L1499,1021
+ L1499,1034
+ L1496,1040
+@@ -709,9 +770,14 @@ <path id="wall-3" data-layer="walls" class="rm-s-wall" d="
+ L1489,1062
+ L1508,1045
+ L1510,1021
++L1510,964
++L1508,960
+ "/>
+ <path id="wall-t4509a" data-layer="walls" class="rm-s-wall" d="
+-M1499,1021
++M1500,960
++L1498,964
++L1498,985
++L1499,1021
+ L1499,1034
+ L1496,1040
+ L1486,1050
