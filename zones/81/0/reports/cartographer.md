@@ -1,6 +1,7 @@
-# East Ronfaure [S], 81/0, r0
+# East Ronfaure [S], 81/0, r1
 
-There were no remarks and no findings.
+## Findings
+- F001: fixed. The basin's southern rock has its outline, and the northern one moved about 6 px north to where the rock stands. I had taken the southern rock for a low step.
 
 ## What I drew
 - The cliffs round the field from the traced lines, simplified, with the hill in the middle as one closed outline.
@@ -13,7 +14,7 @@ There were no remarks and no findings.
 - Behind the palisade the valley is drawn pale as far as the game map shows it, to about u = 804. The data goes on to u = 672.
 - The land south of the long wall is drawn pale: no path reaches it.
 - The foot of the cliffs is one line where the tracer had two, and cliff corners with traced zigzags are cut across.
-- Left out: wooden fences, ruin pieces under about 20 px, small steps on open ground, a low rock step in the basin at (1440, 1026).
+- Left out: wooden fences, ruin pieces under about 20 px, small steps on open ground.
 
 ## Unsure
 - Whether players can get past the palisade. The data counts the valley as reached.
