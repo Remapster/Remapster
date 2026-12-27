@@ -1,0 +1,128 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "1d9b9a49ce4845f9725d607ce50885fe8ad7bc8f",
+      "drawing.svg": "c4182c43598d1765bc17c1e546d17592beec6933",
+      "labels.json": "f9e162d762916f067e92738e684a83cac7f1800a",
+      "map.svg": "9cfdbfffd27119a610c657a891fa20666ca12639"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "F-3/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The coast changes strength in the middle of its line"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "F-5/b4",
+       "severity": "low",
+       "category": "design",
+       "title": "The arrow to Rala Waterways starts beside the way, not at its end"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "J-4/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "Wall lines that end in the open are cut off square"
+      },
+      {
+       "id": "F004",
+       "role": "decorator",
+       "cell": "D-7/a3",
+       "severity": "low",
+       "category": "design",
+       "title": "Two coalition names stand as one block"
+      },
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "G-6/c3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The shadow in the lane covers only the middle of the drop"
+      },
+      {
+       "id": "F006",
+       "role": "decorator",
+       "cell": "B-8/c4",
+       "severity": "low",
+       "category": "design",
+       "title": "The two city exit names stand on a grid line"
+      },
+      {
+       "id": "F007",
+       "role": "cartographer",
+       "cell": "I-9/c4",
+       "severity": "medium",
+       "category": "missing",
+       "title": "wall-48 closes a shop front people walk into"
+      },
+      {
+       "id": "F008",
+       "role": "compose",
+       "cell": "M-8/c4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Big Bridge fades out before the end of its floor"
+      },
+      {
+       "id": "F009",
+       "role": "decorator",
+       "cell": "J-11/c1",
+       "severity": "medium",
+       "category": "missing",
+       "title": "Two flights of stairs on the east street are not drawn"
+      },
+      {
+       "id": "F010",
+       "role": "decorator",
+       "cell": "J-10/d3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The Inventors' hall and the street wall make a thin wedge"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 2 medium, 5 low, sent back from the cartographer"
+  }
+ ]
+}
