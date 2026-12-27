@@ -1,0 +1,197 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "67cfd3ebd070a513330be8a6f2aff6f1da917b0e",
+    "features.geojson": "f546f4c473c4102ed2f401a39902ccfba8c08172",
+    "frame.json": "9826fd02beab176d1c99d74a62ae4abdb7dd3734",
+    "trim.json": "dd2b6dc15e19c7c2748f2bc0bcc8ca237ded87a6",
+    "walkable.geojson": "4718957e065771d073789f2b03836aa27dd25ade"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hall-shelf",
+   "text": "A shelf about 4 yalm over the hall floor runs along much of the hall's wall. The outer line is the high wall, the inner line the ledge at the shelf's front. The ledge has gaps on purpose where the slope measures walkable. The game map draws one line only. Between the ledges the wall bulges in and the shelf ends.",
+   "applies_to": {
+    "box": [
+     696,
+     824,
+     966,
+     1222
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shelf-south",
+   "meant": true,
+   "text": "This piece of the shelf has no measured way up; people may only be able to drop off it. It stays floor behind its ledge.",
+   "applies_to": {
+    "box": [
+     728,
+     1190,
+     810,
+     1222
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shelf-west",
+   "meant": true,
+   "text": "This piece of the shelf has no measured way up; people may only be able to drop off it. It stays floor behind its ledge.",
+   "applies_to": {
+    "box": [
+     700,
+     855,
+     728,
+     944
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pits",
+   "text": "The three brown pits are those the game map shows (about 797,987; 855,1100; 1088,966). The picture shows the ground 2 to 3 yalm lower there, but the walkable data runs across them, so in the game they probably block nobody. They are marked as pits for the look of the game map.",
+   "applies_to": {
+    "box": [
+     786,
+     953,
+     1106,
+     1126
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cracks",
+   "text": "Nine more sunken cracks and small pits in the hall, one pit at 1108,828 and six cracks in the tunnels have no line: people walk across them in the data and the game map leaves them out. The decorator may show some faintly.",
+   "applies_to": {
+    "box": [
+     744,
+     808,
+     1224,
+     1192
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "flame-crack",
+   "text": "The box of door _5p1 lies along a crack right across the north tunnel. It is no doorway in a wall: the tunnel's walls run past it and the way is open, so svgq doors reports a wall through its box. Door _5p4 lies far off this map and has nothing drawn.",
+   "applies_to": {
+    "box": [
+     984,
+     788,
+     1024,
+     871
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-cones",
+   "text": "The two closed outlines without a fill are rock cones that stand in the hall, about 10 and 4 yalm tall. The game map leaves them out.",
+   "applies_to": {
+    "box": [
+     782,
+     1038,
+     843,
+     1095
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "high-niches",
+   "text": "The niches and corner bowls at 5 to 6 yalm behind the wall are left out: the slopes up to them are too steep, and the game map has none. The walkable data still counts them.",
+   "applies_to": {
+    "box": [
+     680,
+     800,
+     984,
+     1242
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "67cfd3ebd070a513330be8a6f2aff6f1da917b0e",
+    "features.geojson": "f546f4c473c4102ed2f401a39902ccfba8c08172",
+    "frame.json": "9826fd02beab176d1c99d74a62ae4abdb7dd3734",
+    "trim.json": "dd2b6dc15e19c7c2748f2bc0bcc8ca237ded87a6",
+    "walkable.geojson": "4718957e065771d073789f2b03836aa27dd25ade"
+   },
+   "outputs": {
+    "drawing.svg": "212ce21e4dd3b6eb53f3e0a408753c105c7b8f05"
+   }
+  }
+ ]
+}
