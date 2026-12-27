@@ -94,6 +94,79 @@
     "E-12": "south hall outline simple and closed"
    },
    "summary": "The map is clear and true to the data: all halls, tunnels, doors and the two passages to 27/1 are open, walls join, and the floor the game map leaves out is there. The six hall ladders were checked, five of them in 3D by this review. One blemish is left: thin lines beside the bridges that stand for a low kerb."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T11:03Z",
+   "reviewed": {
+    "decor.svg": "831a1832517194c5d23854ce7f74a09e11db7e06",
+    "drawing.svg": "0759353b48047f89b42b2a58ab6505e3d80d939d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "fd88d6479140305c18ff50bf17c015a98ddf7e97"
+   },
+   "coverage": {
+    "J-2": "ledge-4 and ledge-6 to ledge-9 follow the edge of the sunken bed in the height map, open to the channel south",
+    "I-3": "channel lines run to the barred end and meet the wall",
+    "J-3": "channel lines open where the two channels meet, corners join",
+    "I-4": "upper tunnel unchanged and clean",
+    "J-4": "upper tunnel unchanged and clean",
+    "K-3": "channel lines ledge-5, ledge-8 and ledge-10 fit the height map; steps at 1408,445 lie at the channel's end and leave it open",
+    "L-3": "channel lines meet the barred end",
+    "K-4": "third step line lies just inside, tunnel into the hall open",
+    "L-4": "hall wall and pit unchanged and closed",
+    "E-5": "tunnel mouth into the north hall open, unchanged",
+    "E-6": "arch between wall-14 and wall-15 open, unchanged",
+    "F-6": "kerb lines gone, the two pit outlines alone mark the bridge, open at its north end",
+    "G-5": "upper tunnel unchanged and clean",
+    "G-6": "ladder-1 in the open doorway, unchanged",
+    "H-6": "tunnel turns east, unchanged",
+    "I-5": "upper room with its channel unchanged",
+    "J-5": "upper tunnel unchanged",
+    "I-6": "ladder-2 in the open doorway, unchanged",
+    "J-6": "arch and door _ir9 open; first line of the steps to the channel lies behind the door, way free",
+    "K-5": "channel lines run to the barred end; ladder-4 doorway unchanged",
+    "L-5": "channel lines run to the barred end; hall corner closed",
+    "K-6": "ledge-22 to ledge-24 fit the height map, open where channels meet; steps at 1350,768 leave the west end open",
+    "L-6": "ledge-24, ledge-25 and ledge-27 fit the height map, open where channels meet",
+    "M-5": "ledge-25 and ledge-27 follow the bed's true shape; the extra steps at 1689,649 are in the texture and the height map",
+    "M-6": "channel lines follow the bend, walkways clear on both sides",
+    "E-7": "arch between wall-16 and wall-17 open, unchanged",
+    "F-7": "kerb lines gone, bridge open at its south end",
+    "E-8": "gate room with stairs and ladder-8 unchanged",
+    "F-8": "plain tunnel, unchanged",
+    "G-7": "arch between wall-18 and wall-19 open, unchanged",
+    "H-7": "ledge-13, ledge-14 and ledge-17 follow the edge of the bed, open to the channel south",
+    "G-8": "ledge-2 follows the edge of the low part of the crossing, slanted corner too; it is thin and the step is only 0.9 yalm, so it does not read as a wall over the way; door _ir7 open",
+    "H-8": "ledge-11, ledge-12 and ledge-16 fit the height map, open where channels meet",
+    "I-7": "kerb lines gone, bridge open at its west end",
+    "J-7": "kerb lines gone, bridge open at its east end",
+    "I-8": "arch and door _ir8 open; first line of the steps to the channel well past the door",
+    "J-8": "arch between wall-52 and wall-53 open, unchanged",
+    "K-7": "ledge-23 and ledge-24 follow the bend, corners join",
+    "L-7": "channel lines open where the channels meet, corners join",
+    "K-8": "tunnel to the south-east hall unchanged, no channel there in the data",
+    "L-8": "ledge-26 and ledge-27 open to the east branch, corners join",
+    "M-8": "steps from 1602 to 1613 in the height map are where stairs-channel-east-2 has them; channel open to the room",
+    "N-8": "closed end of the stub, unchanged",
+    "E-9": "arch between wall-36 and wall-37 open, unchanged",
+    "F-9": "kerb lines gone, bridge open at its north end",
+    "E-10": "arch between wall-34 and wall-35 open, unchanged",
+    "F-10": "kerb lines gone, bridge open at its south end",
+    "G-9": "ledge-1 and ledge-3 follow the channel as it widens to the arch; slanted steps lie where the texture has them, way into the hall open",
+    "H-9": "ledge-12, ledge-15 and ledge-16 fit the height map, open to the east channel",
+    "G-10": "ladder-5 and the passage to 27/1 unchanged",
+    "H-10": "channel lines run to the barred end; passage fades out",
+    "I-9": "ledge-15, ledge-16 and ledge-18 fit the height map; steps at 1152,1091 lie at the channel's north end",
+    "J-9": "ledge-18 to ledge-21 follow the edge of the bed, open to the channel west",
+    "J-10": "passage to 27/1 open and fading out, unchanged",
+    "K-9": "tunnel mouth into the south-east hall open, unchanged",
+    "L-9": "channel lines run to the barred end; hall outline unchanged",
+    "K-10": "ladder-6 in the open doorway, unchanged",
+    "L-10": "hall outline unchanged",
+    "E-11": "tunnel mouth into the south hall open, unchanged"
+   },
+   "summary": "The three open findings are fixed: the kerb lines are gone, every sunken channel has its lines, and the steps into the channels are drawn where the data has them. Walls, ways, doors and passages are as they were. Nothing new was found."
   }
  ],
  "findings": [
@@ -114,7 +187,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Kerb ends beside the bridges are drawn as lines on open floor",
@@ -138,6 +211,13 @@
       "parapet-pit-hall-south",
       "parapet-pit-hall-east"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The three parapet paths are gone at all three bridges (F-6, F-7, F-9, F-10, I-7, J-7); the pit outlines alone mark the bridges, which stay open at both ends."
     }
    ]
   },
@@ -193,6 +273,13 @@
       "ledge-26",
       "ledge-27"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-1 to ledge-27 follow both sides of every channel and the edge of the four beds and of the low part of the crossing, checked against the height map in each cell. They are open where channels meet and where steps lead in, meet the wall at the barred ends, and the floor is whole."
     }
    ],
    "role": "cartographer",
@@ -213,7 +300,7 @@
    "category": "missing",
    "title": "The sunken channels have no lines, though 27/1 draws the same ones",
    "text": "The sewer tunnels have a sunken channel along their middle, with a walkway on each side. Its bed lies at -1.1 yalms and the walkways at about -0.1 to -0.2, the same as in the southern tunnels of 27/1. There each long side has a line (rm-s-water_edge on walls, ledge-2 to ledge-6); here the tunnels are plain floor, so a player who comes from 27/1 takes them for another kind of tunnel. W-08 asks for one line along each long side of a sunken channel, from end to end, and Z-01 for one style for one kind of thing. Right: the same lines in the same class as on 27/1, open where channels meet and where steps lead in, with the floor left whole. By the height map the channels are: floor-21, x 1018 to 1030 from the room at (1024, 896) down to y 1228, y 1018 to 1030 west to the crossing, y 1146 to 1158 east to the room at (1280, 1152), and x 1146 to 1158 up to about y 1093; floor-16, the low part of the crossing and x 890 to 902 south to the hall; floor-20, x 1274 to 1286, y 378 to 390 and x 1402 to 1414 down to about y 442; floor-22, y 762 to 774 from about x 1352, x 1402 to 1414, y 890 to 902, x 1530 to 1542, the way to the room at (1664, 640), and y 1018 to 1030 east to about x 1606. The rooms at (1280, 256), (1024, 896), (1280, 1152) and (1664, 640) and the crossing have a sunken bed of the same depth, whose edge is the same drop. Also in: G-8, H-7, H-8, I-9, J-9, J-2, J-3, K-3, K-6, K-7, L-6, L-7, L-8, M-5, M-6, M-8.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F003",
@@ -258,6 +345,13 @@
       "stairs-channel-room-2",
       "stairs-channel-room-3"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Three thin step lines lie at each of the five places, as wide as the channel, and slanted in the arch at G-9 as in the texture. The sixth flight, in the room at M-5, is right too: the texture and the height map show it."
     }
    ],
    "role": "decorator",
@@ -272,7 +366,7 @@
    "category": "missing",
    "title": "The steps into the channels are not drawn, though 27/1 has them",
    "text": "Where a channel begins, a few steps lead down into it. 27/1 draws them as stairs (stairs-channel-west, stairs-channel-east); here they are missing. The texture and the height map show them at about (1152, 1092), (886, 1160), (1408, 444), (1350, 768) and (1608, 1024). Right: three rm-s-stair lines across the climb, as wide as the channel, as on 27/1 (F-08), once the channel lines are there. Also in: G-9, K-3, K-6, M-8.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }

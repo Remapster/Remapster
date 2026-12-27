@@ -1,16 +1,17 @@
-# Review r0 of map 27/2, Phomiuna Aqueducts
+# Review r0 of map 27/2, Phomiuna Aqueducts, after the zone review
 
-All 78 cells looked at. One finding, low, for the decorator: the thin lines at the ends of the three bridges stand for a kerb of about half a yalm, which the style guide leaves without a line (W-05).
+All 59 cells looked at. F001, F002 and F003 are fixed. No new finding.
 
 ## Unsure
 
-- **Dry channel in the sewers.** Its sides are 1.0 to 1.2 yalm high, right at the limit for a ledge (W-05). I accept that it is left out: the game map shows plain ground, and at G-8 and G-9 people must step through the bed to go on. An editor may want its sides drawn.
-- **Tunnels at 6 yalm.** They have the same tone as the halls at 0, because the map's height range is small. Only the ladders show the climb. I raise nothing, as H-01 says such a map hardly changes colour.
-- **Three stubs with ladders at C-8, E-8 and M-8.** The ladders lead up, perhaps to another map. The brief lists no passage there, so they are drawn closed.
-- **Channel in the room at I-5.** It is filled as a pit, though only 2 yalm deep. It reads well, and the way round it is open.
+- **Same look as 27/1.** My folder has no drawing of 27/1, so I could judge the channel lines and steps only on this map. Whether they match that map is for the zone review.
+- **Narrow strips in the sewers.** With the channel lines, a tunnel 26 px wide now has four lines side by side. At full size the walkways read well; on the whole map they are fine but busy.
+- **Crossing at G-8.** ledge-2 runs across the floor between the west door and the way east. The step there is only 0.9 yalm and people walk over it. The line is thin, so I do not take it for a wall.
+- **Three stubs with ladders at C-8, E-8 and M-8.** As before: they may lead to another map, but the brief lists no passage there.
 
 ## Checks
 
-- Reach and doors are OK. The loose ends lint lists are the walls on both sides of the arches, and the six stubs are the jambs of the three doors.
-- The drops left without a line are the sides of the dry channel and of the short stairs, which have their own thin side lines.
-- The five hall ladders the decorator had not seen in 3D are there.
+- Reach is OK. The 17 islands it lists are the sewer walkways beside the channel lines and the strips round the beds; the handoffs explain them, and I agree.
+- Doors are OK, all three open.
+- Six drops have no wall line: the sides of the short stairs in the three gate rooms, which have the decorator's thin side lines.
+- Lint lists the walls beside the arches and the jambs of the doors, as before.
