@@ -12,10 +12,15 @@ First drawing. There were no remarks and no findings.
 - The ledges 16 yalm up in the north and south halls.
 - The lower ring under the north tower.
 - Tower arms that only the game map has.
-- Small door frames, wall columns and corner bumps.
+- Small door frames and wall columns.
 - The way to the exit is marked as not covered, because the game map shows it open.
 
 ## Unsure
 - Whether the north tower's shaft should be a hole and not a pit.
 - Whether the platform inside the middle shaft can be walked on in the game: only the walkable data shows it.
 - Whether the drop lines in the small rooms are too many beside the plain game map.
+
+## Round r1
+- F001, fixed: the eight outer corners of the four sunken rooms stand out again, with a slanted tip.
+- F004, fixed: the six shafts have wide, blunt corners. The outline comes from this map's floor data, as 35/2 cannot be seen from here; compare the two.
+- Nothing else in the drawing changed. In the brief only my own handoff was new.

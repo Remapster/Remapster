@@ -19,12 +19,29 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "2175cac2de415311d59a2f096dc2c9a9a6b69039",
+    "features.geojson": "efff60d2c14cb14b3cf826b10bbeea5c0ee12720",
+    "frame.json": "ced812fbc923de8944e6a436eabdebf979517ab9",
+    "trim.json": "ce90a3cc68240a3b0efa78065df2d134dd9b25b6",
+    "walkable.geojson": "6b252dd34fbc9074fb1c1960ec0b4e84a4b9258b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "modules-regular",
-   "text": "The map is built of repeated modules (towers, corner rooms, round junctions, halls). Each module is drawn once and placed on the measured grid, so walls lie up to about 3 px off the data where small frames, wall columns and corner bumps are left out. Neighbouring small rooms share one wall line with the corridor, as on the game map.",
+   "text": "The map is built of repeated modules (towers, corner rooms, round junctions, halls). Each module is drawn once and placed on the measured grid, so walls lie up to about 3 px off the data where small door frames and wall columns are left out. Neighbouring small rooms share one wall line with the corridor, as on the game map.",
    "applies_to": {
     "box": [
      410,
@@ -198,6 +215,21 @@
    },
    "outputs": {
     "drawing.svg": "1e07a1de32482d3f996418ce15e7343e799e08a2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "2175cac2de415311d59a2f096dc2c9a9a6b69039",
+    "features.geojson": "efff60d2c14cb14b3cf826b10bbeea5c0ee12720",
+    "frame.json": "ced812fbc923de8944e6a436eabdebf979517ab9",
+    "trim.json": "ce90a3cc68240a3b0efa78065df2d134dd9b25b6",
+    "walkable.geojson": "6b252dd34fbc9074fb1c1960ec0b4e84a4b9258b"
+   },
+   "outputs": {
+    "drawing.svg": "9971f6aa083baa3aeb11d5cc1961da7ac7fbfe69"
    }
   }
  ]
