@@ -36,6 +36,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "b7e56c59416fde0789fe9460567a482f175bf6d5",
+    "features.geojson": "1cd5838609c10599e2be0b222f732ab1810ccb31",
+    "frame.json": "fbb1e49820cb7a14bb2ff6b1774f8cde6122b6c7",
+    "trim.json": "6184640d357f5a250bf0f7592c9159e8ba436666",
+    "walkable.geojson": "87857c6c3c227bbcb49d1a320ab40d5041372b95"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -78,7 +95,7 @@
   },
   {
    "id": "wreck-decks-plain",
-   "text": "The decks have no ledges on purpose: the steps between mid and raised decks are stairs over almost the whole width, and the game map draws plain shapes. The dashed line in the middle wreck is the end of the hold under its deck.",
+   "text": "The raised decks have ledges along their long sides only. Toward the mid deck there is none on purpose: stairs take up almost the whole width there. The middle wreck has one raised deck, at its east end; its west end is broken off. The dashed line in it is the end of the hold under its deck.",
    "applies_to": {
     "box": [
      900,
@@ -137,7 +154,7 @@
   },
   {
    "id": "south-west-shore",
-   "text": "This shore joins the rest only by map 54/10. The game map does not draw it here. The rock ridge at (795,1365) stands between.",
+   "text": "Nobody can reach this shore, so its lines are pale, as on map 54/10, where it goes on. The rock ridge at (795,1365) stands between it and the rest of this map. The game map does not draw it here.",
    "applies_to": {
     "box": [
      765,
@@ -148,6 +165,7 @@
    },
    "meant": true,
    "for": [
+    "decorator",
     "reviewer"
    ],
    "units": "px",
@@ -280,6 +298,21 @@
    },
    "outputs": {
     "drawing.svg": "d6c2d54c69fde5ccb9941866f3b24594f54325b4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "b7e56c59416fde0789fe9460567a482f175bf6d5",
+    "features.geojson": "1cd5838609c10599e2be0b222f732ab1810ccb31",
+    "frame.json": "fbb1e49820cb7a14bb2ff6b1774f8cde6122b6c7",
+    "trim.json": "6184640d357f5a250bf0f7592c9159e8ba436666",
+    "walkable.geojson": "87857c6c3c227bbcb49d1a320ab40d5041372b95"
+   },
+   "outputs": {
+    "drawing.svg": "7638c688f086a96ae877c50163447b5c595c4c54"
    }
   }
  ]
