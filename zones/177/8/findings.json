@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "177/8",
- "next_id": 3,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -104,6 +104,127 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F010",
+   "loop": 2,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      2,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-7",
+   "box": [
+    838,
+    908,
+    1210,
+    1210
+   ],
+   "ids": [
+    "wall-4",
+    "wall-5",
+    "wall-7",
+    "wall-9",
+    "wall-10",
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The small rooms of 177/8 are eight-sided, on 177/2, 177/5, 177/6 and 177/9 they are crosses",
+   "text": "The small rooms at (992, 936), (1056, 936), (992, 1190), (1056, 1190), (856, 992), (856, 1056), (1190, 992) and (1190, 1056) are drawn as eight-sided. In the data all small rooms of the zone have one shape, a cross with four short, blunt arms, and 177/2, 177/5, 177/6 and 177/9 draw that. The corners between the arms are about 8 px (2.5 yalms) deep and wide, so W-07 does not drop them. Z-01 wants one style for one kind of thing. Right: the straight-edged cross as at (1190, 992) on 177/2, after the traced walls, with the openings to the corridor as they are.",
+   "status": "open"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F012",
+   "loop": 2,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      2,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-6",
+   "box": [
+    875,
+    810,
+    917,
+    848
+   ],
+   "ids": [
+    "floor-2",
+    "wall-1",
+    "wall-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The way to 177/1 ends square and does not fade out",
+   "text": "Both walls of the stairs stop square at y 832, and a pale patch of floor without sides lies past them. On 177/2 to 177/6 and 177/9 the walls run on and fade out with the floor (E-02, E-03). The oval hall below leaves no room for 32 px. Right: as on 177/3, where the hall is as close: let floor-2 begin inside the stairs, about 20 px before the edge, so that its floor and both walls fade out together before the hall. Do not touch the hall's wall.",
+   "status": "open"
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F013",
+   "loop": 2,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      2,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-7",
+   "box": [
+    948,
+    870,
+    1100,
+    1178
+   ],
+   "ids": [
+    "wall-1",
+    "wall-2",
+    "wall-3",
+    "wall-4",
+    "wall-6",
+    "wall-7",
+    "wall-8",
+    "wall-10",
+    "wall-11",
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "title": "Four doorways of the oval halls are as wide as the corridor",
+   "text": "At (960, 896), (1088, 896), (960, 1152) and (1088, 1152) the corridor runs into the oval hall at its full width, 29 px. The texturemap shows a doorway between posts there, about 12 px wide, and 177/7, which has the same four halls, draws it so. R-06: a doorway has its true width, also where the game map draws it as wide as the corridor. Right: a narrow neck at each of the four, as at (960, 896) on 177/7. The doorways to the north-south corridors on this map are already narrowed. Also in: I-7, H-9.",
+   "status": "open"
   }
  ]
 }
