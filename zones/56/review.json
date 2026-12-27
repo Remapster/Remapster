@@ -1,0 +1,882 @@
+{
+ "format": "remapster-findings/2",
+ "map": "56",
+ "next_id": 28,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T15:06Z",
+   "reviewed": {
+    "56/1": "da2c6c4120954a86f61137eff669feef88ed7aa0",
+    "56/10": "638d21cdaf73340d306a603058ef5f65f831c796",
+    "56/2": "379a32d0b3d6a0fa0a09fd7c9acec100cbce9d86",
+    "56/3": "103d5291c7694ac73935319def9640b4b6e5b645",
+    "56/4": "ccacfef37d83dfe979a69f288435d7344302b7d9",
+    "56/5": "0bc0549f562a38cf3fcb76a3791b0d072420fc6c",
+    "56/6": "c6a67e50eb4e32b5c980c8c89c6e77c8bb5457ec",
+    "56/7": "4b6cdef5232b3a8cdaed58ce5cc235e1216da7e8",
+    "56/8": "3cf8048b521d4d436b2ebe8dee7dcc6bfa0d329b",
+    "56/9": "33e188c119882be18f82ae7e80c023643fece033"
+   },
+   "summary": "The ten maps fit together: every passage is open on both sides and lies at the same place, and no floor is missing or drawn twice beyond the strips. What differs is the hand: the same halls with a rope bridge have brown pits on 56/3 and water on the others, in two colours, and only 56/3 and 56/9 have arrows at the one-way drops. Smaller differences are the sides of passages, inner doorways, the rims of the basins and dashes on the bridges of 56/10.",
+   "taken": 1
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "56/3",
+   "role": "cartographer",
+   "cell": "H-8/b2",
+   "box": [
+    806,
+    935,
+    1240,
+    1050
+   ],
+   "ids": [
+    "wall-tb2c06",
+    "wall-te8fec",
+    "wall-te6e8e",
+    "wall-t0cd82",
+    "wall-tf5b8f",
+    "wall-tbf768",
+    "wall-t204a0",
+    "wall-t38937"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The basins of both halls are marked as pits, but hold water",
+   "text": "These eight outlines have data-pit, so compose fills them brown as dry pits (W-12). In 3D the basin at 825,1024 has a water surface at its bottom, like the basins of 56/9, and 56/4 to 56/10 draw the same basins under the same rope bridges as water. W-11: with water in it, it is water. Take data-pit off these eight and keep their lines; the decorator adds the water.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "map": "56/3",
+   "role": "decorator",
+   "cell": "H-8/b2",
+   "box": [
+    806,
+    935,
+    1240,
+    1050
+   ],
+   "ids": [
+    "wall-tb2c06",
+    "wall-te8fec",
+    "wall-te6e8e",
+    "wall-t0cd82",
+    "wall-tf5b8f",
+    "wall-tbf768",
+    "wall-t204a0",
+    "wall-t38937"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Water is missing in the basins of both halls",
+   "text": "Goes with the finding for the cartographer on the same eight outlines. The four large basins and the four small pools beside the two rope bridges hold water. Draw it as rm-f-pond inside the outlines, as 56/4, 56/5 and 56/9 do (S-03).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "map": "56/6",
+   "role": "decorator",
+   "cell": "H-8/a1",
+   "box": [
+    874,
+    872,
+    1050,
+    1048
+   ],
+   "ids": [
+    "water-1",
+    "water-2",
+    "water-3",
+    "water-4"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The enclosed basins have the colour of rivers and sea, on other maps that of ponds",
+   "text": "The same basins under the same rope bridges are the greener rm-f-pond on 56/4, 56/5, 56/7 and 56/9, and rm-f-water here. Ponds have the greener colour (S-03), and one kind of thing has one style on all maps (Z-01). water-1 to water-4 are enclosed basins and the pools beside the two bridges. Make these four rm-f-pond. water-5 stays rm-f-water: it is the ravine that goes on as water.ravine on 56/7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "map": "56/8",
+   "role": "decorator",
+   "cell": "G-8/c2",
+   "box": [
+    872,
+    940,
+    922,
+    1048
+   ],
+   "ids": [
+    "water.pool",
+    "water.stream-east",
+    "water.stream-west"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The enclosed basins have the colour of rivers and sea, on other maps that of ponds",
+   "text": "The same basins under the same rope bridges are the greener rm-f-pond on 56/4, 56/5, 56/7 and 56/9, and rm-f-water here. Ponds have the greener colour (S-03), and one kind of thing has one style on all maps (Z-01). These three are the enclosed basin and the pools beside the bridge. Make them rm-f-pond. water.lake stays rm-f-water, as on 56/10, where the same lake is water.inlet-north.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "map": "56/10",
+   "role": "decorator",
+   "cell": "H-9/a2",
+   "box": [
+    873,
+    1002,
+    1110,
+    1240
+   ],
+   "ids": [
+    "water.pools",
+    "water.sea"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The enclosed basins have the colour of rivers and sea, on other maps that of ponds",
+   "text": "The same basins under the same rope bridges are the greener rm-f-pond on 56/4, 56/5, 56/7 and 56/9, and rm-f-water here. Ponds have the greener colour (S-03), and one kind of thing has one style on all maps (Z-01). water.pools, and three parts of water.sea that do not touch the sea: the basin at 873,1194 to 922,1238 and the pools beside the south bridge at 955,1193 to 980,1220 and 940,1214 to 965,1239. Make these rm-f-pond, the three parts as a path of their own. The sea and water.inlet-north stay rm-f-water.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "map": "56/4",
+   "role": "decorator",
+   "cell": "H-8/d2",
+   "box": [
+    1035,
+    955,
+    1130,
+    1070
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The one-way drops of the halls have no arrow",
+   "text": "On the upper bank at the bridge's end the floor is at about 15 yalms, and the hall's floor below the ledge at about 8. Nobody climbs back up there, so it is a one-way drop (E-09). 56/3 and 56/9 have the red arrow at the same ledges of the same kind of hall; this map has none. Two banks: north-east at 1113,970 and south-west at 1051,1047. Set the stencil rm-one-way across the ledge, tail on the bank, head on the lower floor, clear of water and lines.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "map": "56/5",
+   "role": "decorator",
+   "cell": "H-8/b2",
+   "box": [
+    970,
+    965,
+    1075,
+    1065
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The one-way drops of the halls have no arrow",
+   "text": "On the upper bank at the bridge's end the floor is at about 15 yalms, and the hall's floor below the ledge at about 8 to 11. Nobody climbs back up there, so it is a one-way drop (E-09). 56/3 and 56/9 have the red arrow at the same ledges of the same kind of hall; this map has none. Two banks: west at 985,981 and east at 1062,1042. Set the stencil rm-one-way across the ledge, tail on the bank, head on the lower floor, clear of water and lines.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "map": "56/6",
+   "role": "decorator",
+   "cell": "G-8/d1",
+   "box": [
+    845,
+    910,
+    1070,
+    1070
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The one-way drops of the halls have no arrow",
+   "text": "On the upper bank at the bridge's end the floor is at about 15 yalms, and the hall's floor below the ledge at about 5 to 8. Nobody climbs back up there, so it is a one-way drop (E-09). 56/3 and 56/9 have the red arrow at the same ledges of the same kind of hall; this map has none. Four banks: 930,925 and 861,983 at the north bridge, 1059,984 and 990,1054 at the south one. Set the stencil rm-one-way across the ledge, tail on the bank, head on the lower floor, clear of water and lines.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F009",
+   "map": "56/7",
+   "role": "decorator",
+   "cell": "F-9/d4",
+   "box": [
+    775,
+    1155,
+    870,
+    1262
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The one-way drops of the halls have no arrow",
+   "text": "On the upper bank at the bridge's end the floor is at about 15 yalms, and the hall's floor below the ledge at about 5 to 6. Nobody climbs back up there, so it is a one-way drop (E-09). 56/3 and 56/9 have the red arrow at the same ledges of the same kind of hall; this map has none. Two banks: north-east at 866,1178 and south-west at 789,1248. Set the stencil rm-one-way across the ledge, tail on the bank, head on the lower floor, clear of water and lines.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F010",
+   "map": "56/8",
+   "role": "decorator",
+   "cell": "G-8/b2",
+   "box": [
+    850,
+    975,
+    940,
+    1065
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The one-way drops of the halls have no arrow",
+   "text": "On the upper bank at the bridge's end the floor is at about 15 yalms, and the hall's floor below the ledge at about 5 to 7. Nobody climbs back up there, so it is a one-way drop (E-09). 56/3 and 56/9 have the red arrow at the same ledges of the same kind of hall; this map has none. Two banks: west at 865,988 and east at 926,1050. Set the stencil rm-one-way across the ledge, tail on the bank, head on the lower floor, clear of water and lines.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F011",
+   "map": "56/10",
+   "role": "decorator",
+   "cell": "H-9/c1",
+   "box": [
+    915,
+    960,
+    1140,
+    1258
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The one-way drops of the halls have no arrow",
+   "text": "On the upper bank at the bridge's end the floor is at about 15 yalms, and the hall's floor below the ledge at about 5 to 8. Nobody climbs back up there, so it is a one-way drop (E-09). 56/3 and 56/9 have the red arrow at the same ledges of the same kind of hall; this map has none. Four banks: 1045,985 and 1124,1052 at the north bridge, 928,1179 and 978,1243 at the south one. At 978,1243 the slope to the south-west is gentler: look whether people can walk back up there, and leave that arrow out if they can. Set the stencil rm-one-way across the ledge, tail on the bank, head on the lower floor, clear of water and lines.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F012",
+   "map": "56/3",
+   "role": "decorator",
+   "cell": "I-7/c4",
+   "box": [
+    1105,
+    915,
+    1205,
+    950
+   ],
+   "ids": [
+    "drop-east-south"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The north bank of the east hall has no arrow",
+   "text": "The other three banks at this map's bridges have a red arrow. The bank at 1188,932 is the same: floor at about 15 yalms, the hall's floor west of it at about 5. Add one rm-one-way across its ledge (E-09), clear of the bridge and the rock at 1150,935.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F013",
+   "map": "56/9",
+   "role": "decorator",
+   "cell": "G-8/a4",
+   "box": [
+    790,
+    1035,
+    890,
+    1130
+   ],
+   "ids": [
+    "drop.west-south-bank",
+    "drop.west-east-bank"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Two banks of the west hall have no arrow",
+   "text": "The south and east banks have a red arrow. The banks at the north bridge, north-east at 870,1054 and west at 805,1116, lie at about 15 yalms too, over floor at about 6. Add rm-one-way across their ledges (E-09). At 805,1116 the slope is gentler in places: look whether people can walk back up, and leave that arrow out if they can.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F014",
+   "map": "56/9",
+   "role": "cartographer",
+   "cell": "H-8/c3",
+   "box": [
+    811,
+    875,
+    1240,
+    1175
+   ],
+   "ids": [
+    "wall-42",
+    "wall-43",
+    "wall-44",
+    "wall-45",
+    "wall-46",
+    "wall-47",
+    "wall-48",
+    "wall-t78abc.1",
+    "wall-50",
+    "wall-51",
+    "wall-52",
+    "wall-53",
+    "wall-54",
+    "wall-t82dbf.1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The basins have a pale edge here and a wall line on the other maps",
+   "text": "These lines are rm-s-water_edge. 56/3 to 56/8 and 56/10 draw the rim of the same basins as rm-s-wall. The rim is a drop of about 3 yalms to the water at -1, which takes a ledge line (W-05), so the others are right. Make these fourteen rm-s-wall (Z-01).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F015",
+   "map": "56/2",
+   "role": "cartographer",
+   "cell": "J-8/a2",
+   "box": [
+    1114,
+    729,
+    1322,
+    1256
+   ],
+   "ids": [
+    "floor-2",
+    "floor-26",
+    "floor-27",
+    "floor-28"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Four passages have solid sides, on the other maps dashed ones",
+   "text": "Each of these passages is a tunnel with a door and rock over it, and the map on the other side shows its sides dashed. Here they are solid, so one passage looks open on one map and covered on the other (E-02, Z-01). Put data-covered=\"yes\" on the floor of the way past: floor-2 (to 56/1), floor-26 and floor-27 (to 56/3) and floor-28 (to 56/5). floor-30 (to 56/6) is dashed already.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F016",
+   "map": "56/6",
+   "role": "cartographer",
+   "cell": "G-6/b4",
+   "box": [
+    858,
+    798,
+    871,
+    832
+   ],
+   "ids": [
+    "floor-16"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The north passage has solid sides, on 56/2 dashed ones",
+   "text": "Each of these passages is a tunnel with a door and rock over it, and the map on the other side shows its sides dashed. Here they are solid, so one passage looks open on one map and covered on the other (E-02, Z-01). Put data-covered=\"yes\" on the floor of the way past: floor-16 (to 56/2).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F017",
+   "map": "56/9",
+   "role": "cartographer",
+   "cell": "I-7/a3",
+   "box": [
+    730,
+    853,
+    1446,
+    998
+   ],
+   "ids": [
+    "floor-2",
+    "floor-3",
+    "floor-4"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "All three passages have solid sides, on 56/7 and 56/10 dashed ones",
+   "text": "Each of these passages is a tunnel with a door and rock over it, and the map on the other side shows its sides dashed. Here they are solid, so one passage looks open on one map and covered on the other (E-02, Z-01). Put data-covered=\"yes\" on the floor of the way past: floor-2 and floor-3 (to 56/7) and floor-4 (to 56/10).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F018",
+   "map": "56/2",
+   "role": "cartographer",
+   "cell": "H-8/b4",
+   "box": [
+    884,
+    756,
+    1132,
+    1388
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Inner doors are drawn as wide as the tunnel",
+   "text": "By doors.md these doors are 5 yalms wide, 8 px, in a tunnel of about 14 px. A doorway in a dungeon has its true width (R-06). 56/6 draws it so, with a short built wall from each side (wall-35 to wall-38); here the tunnel runs through with no doorway. Draw the two short walls at: _1kx at 992,1088, _1kz at 1120,1088, _jk1 at 1120,768, _jk3 at 896,1376.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F019",
+   "map": "56/3",
+   "role": "cartographer",
+   "cell": "H-8/d2",
+   "box": [
+    916,
+    878,
+    1196,
+    1106
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Inner doors are drawn as wide as the tunnel",
+   "text": "By doors.md these doors are 5 yalms wide, 8 px, in a tunnel of about 14 px. A doorway in a dungeon has its true width (R-06). 56/6 draws it so, with a short built wall from each side (wall-35 to wall-38); here the tunnel runs through with no doorway. Draw the two short walls at: _1ky at 1184,890, _jk0 at 928,1094.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F020",
+   "map": "56/4",
+   "role": "cartographer",
+   "cell": "H-9/d1",
+   "box": [
+    1044,
+    1082,
+    1068,
+    1106
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Inner doors are drawn as wide as the tunnel",
+   "text": "By doors.md these doors are 5 yalms wide, 8 px, in a tunnel of about 14 px. A doorway in a dungeon has its true width (R-06). 56/6 draws it so, with a short built wall from each side (wall-35 to wall-38); here the tunnel runs through with no doorway. Draw the two short walls at: _jk2 at 1056,1094.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F021",
+   "map": "56/7",
+   "role": "cartographer",
+   "cell": "F-10/b2",
+   "box": [
+    742,
+    1236,
+    766,
+    1260
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Inner doors are drawn as wide as the tunnel",
+   "text": "By doors.md these doors are 5 yalms wide, 8 px, in a tunnel of about 14 px. A doorway in a dungeon has its true width (R-06). 56/6 draws it so, with a short built wall from each side (wall-35 to wall-38); here the tunnel runs through with no doorway. Draw the two short walls at: _jk7 at 754,1248.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F022",
+   "map": "56/8",
+   "role": "cartographer",
+   "cell": "H-8/a4",
+   "box": [
+    954,
+    1044,
+    978,
+    1068
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Inner doors are drawn as wide as the tunnel",
+   "text": "By doors.md these doors are 5 yalms wide, 8 px, in a tunnel of about 14 px. A doorway in a dungeon has its true width (R-06). 56/6 draws it so, with a short built wall from each side (wall-35 to wall-38); here the tunnel runs through with no doorway. Draw the two short walls at: _jk4 at 966,1056.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F023",
+   "map": "56/9",
+   "role": "cartographer",
+   "cell": "F-9/d3",
+   "box": [
+    750,
+    1108,
+    876,
+    1234
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Inner doors are drawn as wide as the tunnel",
+   "text": "By doors.md these doors are 5 yalms wide, 8 px, in a tunnel of about 14 px. A doorway in a dungeon has its true width (R-06). 56/6 draws it so, with a short built wall from each side (wall-35 to wall-38); here the tunnel runs through with no doorway. Draw the two short walls at: _jk8 at 762,1120, _jk9 at 864,1222.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F024",
+   "map": "56/10",
+   "role": "cartographer",
+   "cell": "H-9/a2",
+   "box": [
+    916,
+    980,
+    1030,
+    1298
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Inner doors are drawn as wide as the tunnel",
+   "text": "By doors.md these doors are 5 yalms wide, 8 px, in a tunnel of about 14 px. A doorway in a dungeon has its true width (R-06). 56/6 draws it so, with a short built wall from each side (wall-35 to wall-38); here the tunnel runs through with no doorway. Draw the two short walls at: _jka at 1018,992, _jkb at 928,1146, _jkc at 992,1286.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F025",
+   "map": "56/10",
+   "role": "cartographer",
+   "cell": "H-9/b1",
+   "box": [
+    938,
+    1003,
+    1093,
+    1222
+   ],
+   "ids": [
+    "wall-15",
+    "wall-20",
+    "wall-31",
+    "wall-32",
+    "wall-34"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Dashes lie on both rope bridges, on no other map",
+   "text": "The banks of the pools under the bridges are on walls-hidden and show as short dashes on the planks. 56/3 to 56/9 show plain planks. Under a narrow bridge the bank of water is left out (F-07). Take these five lines out.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F026",
+   "map": "56/10",
+   "role": "decorator",
+   "cell": "H-7/d3",
+   "box": [
+    1062,
+    890,
+    1092,
+    962
+   ],
+   "ids": [
+    "water.inlet-north"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The two rocks in the lake are only on 56/8",
+   "text": "The lake at the passage to 56/8 is on both maps. 56/8 draws two rocks in it, at its 891,1091 and 883,1140; that is 1083,899 and 1075,948 here, where there is only water. One landmark has one drawing (Z-01): draw both rocks here with the shapes of 56/8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F027",
+   "map": "56/8",
+   "role": "cartographer",
+   "cell": "I-9/b2",
+   "box": [
+    1036,
+    1128,
+    1205,
+    1147
+   ],
+   "ids": [
+    "wall-68",
+    "wall-69"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Two decks without stairs have pale lines, on other maps full ones",
+   "text": "data-unreached makes these two outlines half as strong. The same decks without stairs are drawn in full on 56/1 (right deck of the north hall at 1040,800), 56/7 and 56/10 (north deck of the store at 925,1420). F-03 is for a whole part of a map nobody reaches, not for a deck in a chamber people walk in. Take data-unreached off both.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "56/1",
+  "56/2",
+  "56/3",
+  "56/4",
+  "56/5",
+  "56/6",
+  "56/7",
+  "56/8",
+  "56/9",
+  "56/10"
+ ]
+}
