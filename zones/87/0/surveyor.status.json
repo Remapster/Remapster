@@ -1,0 +1,244 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (street 0.998; all floor 0.997); marked not floor, in none of these shares: 21.5 m.u.² of reached floor: street.ops[7] 10.7 (top of a closed lift cabin hanging from a crane, no floor); street.ops[8] 10.8 (top of a closed lift cabin hanging from a crane, no floor); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "b6a0ec85fba431eb069b358f5a9753644c961e3e",
+    "frame.json": "a9d1551725e350170614c7f8671a44c282649300",
+    "walkable.geojson": "00c62114341e280fab74f14b5aaed59bf9c1c006"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "kulatz-bridge",
+   "text": "Kulatz Bridge and West Gate have floor at height 9.5 to 10 that shows in the street trim, but the data has no walkable floor there: players do not reach it. The game map draws it, so it stays on the map (F-03: a part nobody reaches). The data also puts water at height 9.95 over this box; that is the bridge floor, not water. The river is at -8.",
+   "applies_to": {
+    "box": [
+     126,
+     286,
+     212,
+     366
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "kulatz-shops",
+   "text": "The three shops on the bridge are cut above their ground floor: only a thin outline is left, and inside it the river shows. They are buildings, gold on the game map, not open water. Their roofs and roof terraces (16 to 26) are removed, as they hang over the bridge.",
+   "applies_to": {
+    "box": [
+     156,
+     306,
+     204,
+     354
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-gate-towers",
+   "text": "The two round towers and the arch of the West Gate are removed over 3 yalms: they hide the end of the bridge. The game map draws the towers in gold; their feet are left as thin lines.",
+   "applies_to": {
+    "box": [
+     126,
+     341,
+     147,
+     362
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-gate-houses",
+   "text": "The roofs of the two gatehouses of the north gate are removed, as they hide the two small floors behind door _2f7. The game map draws the gatehouses in gold.",
+   "applies_to": {
+    "box": [
+     219,
+     115,
+     254,
+     131
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "street-chimneys",
+   "text": "Two big chimneys stand in the wall on the north side of Firewater Circle, at (174, 231) and (190, 231). They are cut, since their tops hang over the street; two arcs in the wall lines show their feet. The game map draws them as circles.",
+   "applies_to": {
+    "box": [
+     168,
+     225,
+     197,
+     236
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "auction-house",
+   "text": "The long oval west of Firewater Circle is the auction house, gold on the game map. It has no roof in the data and the river shows inside: it is a building, not water. Only the two small floors behind doors _2f3 and _2f4 are inside.",
+   "applies_to": {
+    "box": [
+     148,
+     232,
+     169,
+     286
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "firewater-dome",
+   "text": "The tower on the round basin in Firewater Circle is cut over 3 yalms; the basin itself shows. The game map draws it as a round green place.",
+   "applies_to": {
+    "box": [
+     194,
+     253,
+     219,
+     278
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gold-street-shops",
+   "text": "The five shops of Gold Street keep their roofs, as the game map fills them with gold and the data has no floor inside. The roof edge hides at most about 1 yalm of street. Awnings, tents and tree tops in the streets are removed; the rectangles in the wall lines are the tents' feet.",
+   "applies_to": {
+    "box": [
+     238,
+     248,
+     411,
+     322
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cranes",
+   "text": "Two wooden cranes with a closed lift cabin each (doors _2f5 and _2f6). The cabin floor (-0.6) shows. The cabin tops (3.85 to 4.85), pieces P5 and P6 in the brief, are marked notfloor: they are no walkways and no bars over the street.",
+   "applies_to": {
+    "box": [
+     272,
+     313,
+     292,
+     332
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "metalworks",
+   "text": "The Metalworks tower, the five round tanks, their outer wall, the chimneys, the round towers and the two trestles to the cliff are kept: the game map draws them and none hides walkable floor. The wall lines trace few of them: draw them from the picture. The straight line through the tower at u 167 is the edge of a water sheet, not a wall.",
+   "applies_to": {
+    "box": [
+     78,
+     140,
+     380,
+     277
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "water-sheet-edges",
+   "text": "Straight lines far from the streets, as at u 72 and u 200, are the edges of the data's water sheets, not a shore. The shore in the west is the foot of the cliff, cut at about street height, so it stands a little back from the water line.",
+   "applies_to": {
+    "box": [
+     66,
+     8,
+     360,
+     400
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "b6a0ec85fba431eb069b358f5a9753644c961e3e",
+    "frame.json": "a9d1551725e350170614c7f8671a44c282649300",
+    "walkable.geojson": "00c62114341e280fab74f14b5aaed59bf9c1c006"
+   },
+   "outputs": {
+    "trim.json": "c51540254fdd03181fed09215a2bd89103cfcc76"
+   }
+  }
+ ]
+}
