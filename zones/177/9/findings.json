@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "177/9",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -62,6 +62,63 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    838,
+    711,
+    1210,
+    1296
+   ],
+   "ids": [
+    "floor-1",
+    "floor-2",
+    "wall-1",
+    "wall-2",
+    "wall-3",
+    "wall-4",
+    "wall-5",
+    "wall-6",
+    "wall-7",
+    "wall-8",
+    "wall-9",
+    "wall-10",
+    "wall-11",
+    "wall-12",
+    "wall-13",
+    "wall-14",
+    "wall-15",
+    "wall-16",
+    "wall-17",
+    "wall-18",
+    "wall-19",
+    "wall-20",
+    "wall-21"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "177/9 is drawn as built, its ground is the same rock as on 177/5 and 177/6",
+   "text": "All floor here is rm-f-floor_built and every wall rm-s-wall_built, straight with sharp corners. 177/5 and 177/6 have rm-f-floor_field and rm-s-wall for the same kind of corridors, halls and stairs. The texturemap shows the same mottled grey stone on all three, and mg view (177/9 at 1040,1024 and 960,1280; 177/6 at 1152,960; 177/5 at 896,1088) shows bare, uneven rock walls and no tiles in the corridors and on the stairs. So W-01 and F-01 ask for natural here, and Z-01 for one hand. Right: the floor as rm-f-floor_field, the short way past the passage (floor-2) too, and the walls as rm-s-wall, following the traced lines as simply as 177/6 does, small rooms included. The one laid floor is the round tiled middle of the north-east hall, centre about (1152, 768), radius about 35 px: keep that as rm-f-floor_built, as floor-3 on 177/6. The hall's door at (1152, 832) can then narrow at the rock neck, as at the same door on 177/6 (896, 1088), in place of the two short straight pieces at the ends of wall-9 and wall-11. Keep every opening and the passage open. If the walls of the stairs move, the stair lines have to meet them again.",
+   "status": "open"
   }
  ]
 }
