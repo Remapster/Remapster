@@ -20,45 +20,27 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "12496e560ec0a2462d304293885b01a3dcf5cbe4",
+    "edges.geojson": "90472146d016fe823a2f5efc0f195c6666870c7a",
+    "features.geojson": "baabbdda322f49d1b024a32a147dde8e76ce7437",
+    "frame.json": "c237308c91d39f31174c38ea547d3ffe5f0b641c",
+    "trim.json": "7f7b8e90ca0b67ca7c7961a949b0f41c26963cd2",
+    "walkable.geojson": "646d93f6f2d8e468ebe4a67ad5d5caad5c092779"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
-  {
-   "id": "lava-fills",
-   "text": "The nine darker ochre patches of the game map are flat fills in rm-f-canopy, the ochre nearest to the game map's. The class rm-f-lava is red, and M-04 keeps lava ochre. People walk over all nine: they are floor, no holes. Each fill keeps about 2 px off the walls and ledges, so that it covers no line.",
-   "applies_to": {
-    "box": [
-     860,
-     735,
-     1445,
-     1318
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "pool-open-sides",
-   "text": "The pools at G-6 and H-7 have no line where there is no ledge: at G-6 on the tunnel side, at H-7 on the west and south-west, where people walk down a slope. The game map draws no line there either.",
-   "applies_to": {
-    "box": [
-     880,
-     738,
-     1040,
-     932
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
   {
    "id": "no-stairs",
    "text": "The tunnels that fall by about 8 yalm (I-7, J-7, H-8, I-8, H-9, H-10, I-10) are ramps: the texture shows no lines across the climb. No stairs are drawn.",
@@ -93,6 +75,23 @@
    },
    "outputs": {
     "decor.svg": "1b2b15e60aef1a64711504790805abd4a51e60b6",
+    "labels.json": "a85dc736bf16505b5326b45f5549a6cabddef1cc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "12496e560ec0a2462d304293885b01a3dcf5cbe4",
+    "edges.geojson": "90472146d016fe823a2f5efc0f195c6666870c7a",
+    "features.geojson": "baabbdda322f49d1b024a32a147dde8e76ce7437",
+    "frame.json": "c237308c91d39f31174c38ea547d3ffe5f0b641c",
+    "trim.json": "7f7b8e90ca0b67ca7c7961a949b0f41c26963cd2",
+    "walkable.geojson": "646d93f6f2d8e468ebe4a67ad5d5caad5c092779"
+   },
+   "outputs": {
+    "decor.svg": "93c8d447c0d5b03b98999faad2590afac6e154c5",
     "labels.json": "a85dc736bf16505b5326b45f5549a6cabddef1cc"
    }
   }
