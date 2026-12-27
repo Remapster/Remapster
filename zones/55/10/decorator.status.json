@@ -1,0 +1,130 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "30bbcbb68dda6ae73c49c85010ef81ed7871b4e0",
+    "edges.geojson": "64ee3ef40736b745c293aebce8eda4f27af365de",
+    "features.geojson": "aea36c28a61a717116b5abef0abd8271b3424b7d",
+    "frame.json": "d9326f7eac3560afc961fce4172a950266ee176b",
+    "trim.json": "0f40a7d3cf0ddb6aac8afe0fc9020053a37ecf6e",
+    "walkable.geojson": "12a14807fa433f164c0ab581f81d03b062a3736b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "text": "The game map prints no name except the title, the map has no exit to another zone, and nothing on a map says which map a passage leads to (E-04). So labels.json is empty on purpose.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ledge-arrow",
+   "text": "The one-way arrow crosses the west side of the upper ledge. The shore south and east of the ledge is too narrow for its head, which would lie on the water's edge or the outer wall.",
+   "applies_to": {
+    "box": [
+     970,
+     900,
+     1078,
+     944
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cave-step",
+   "text": "The step between the two floors of the north-east cave has no arrow: both floors are joined on foot on its east side, and there is no room for one.",
+   "applies_to": {
+    "box": [
+     1030,
+     860,
+     1066,
+     880
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lagoon-rocks",
+   "text": "The two bare rocks and the wreckage afloat in the lagoon are left out, as on the game map.",
+   "applies_to": {
+    "box": [
+     884,
+     944,
+     1172,
+     1168
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cave-boulder",
+   "meant": true,
+   "text": "The small closed shape in the north-east cave (ledge-t4065f) is a boulder about 2 to 4 yalm high; the 3D view shows it. The data counts its top as floor, but nobody needs to get up there. It is filled with paper so that it reads as rock.",
+   "applies_to": {
+    "box": [
+     1048,
+     861,
+     1065,
+     880
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "30bbcbb68dda6ae73c49c85010ef81ed7871b4e0",
+    "edges.geojson": "64ee3ef40736b745c293aebce8eda4f27af365de",
+    "features.geojson": "aea36c28a61a717116b5abef0abd8271b3424b7d",
+    "frame.json": "d9326f7eac3560afc961fce4172a950266ee176b",
+    "trim.json": "0f40a7d3cf0ddb6aac8afe0fc9020053a37ecf6e",
+    "walkable.geojson": "12a14807fa433f164c0ab581f81d03b062a3736b"
+   },
+   "outputs": {
+    "decor.svg": "ef221a48d0b5404a50aa1a14b3bcceead68921b8",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
