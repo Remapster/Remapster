@@ -1,0 +1,195 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "2f65b772f2c08671335ded76f2566dc17315de05",
+    "features.geojson": "7bdffb34fd206ab03642aa61020922ca7e19b883",
+    "frame.json": "3a6d1b7b79633d636e435838bccef23871b426d9",
+    "trim.json": "0aa0e482edcf0886771950398cba16888aab09d8",
+    "walkable.geojson": "b4618dce9a1e99c2596b9765e070f6a09e1439a4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "corner-hall-ledges",
+   "text": "In each corner hall the L-shaped ledge is the foot of a slope from 190 down to 180. The heights show a riser of about 3 yalm along its whole foot, so I take it that people drop down here and walk back up by the loop of corridors. The game map does not draw it. The other three corner halls mirror this box. No stairs seen there; a one-way arrow may fit if the reviewer agrees.",
+   "applies_to": {
+    "box": [
+     530,
+     274,
+     616,
+     360
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shaft-pit",
+   "text": "The open shaft is marked as a pit: this map has no floor in it. The four diamond platforms are floor, level with the ways, and most likely lifts to other maps of the zone (markers map_to_g to map_to_j). They are drawn open to the ways. The gates between way and platform are not drawn.",
+   "applies_to": {
+    "box": [
+     1046,
+     790,
+     1194,
+     938
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "broken-floors",
+   "text": "Six chambers have a small hole broken in the floor, drawn as a hole people drop through (markers drop_a to drop_f). The game map does not show them. The holes are drawn about 2 px wider than the open part, so that the fill shows. Places: (928,420), (1312,356), (672,1060), (1504,1060), (800,1252), (1440,1316).",
+   "applies_to": {
+    "box": [
+     920,
+     412,
+     936,
+     430
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-gate",
+   "text": "The brief lists no exit, but marker 'zone' lies just outside this gate. The wall is open there and a short way runs on past it. It has no exit label in exits.json. The niches at the same place in the north and south halls are closed.",
+   "applies_to": {
+    "box": [
+     1790,
+     850,
+     1840,
+     878
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-slopes",
+   "text": "The four large halls and four long halls slope down towards the middle of the map, about 10 yalm; people walk these slopes, and no steps were seen. The ledges beside each slope hold up side shelves at the upper height. The small squares in the large halls are solid pillars. The floor behind the slanting walls of the long halls is cut off and left out.",
+   "applies_to": {
+    "box": [
+     973,
+     442,
+     1075,
+     627
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-device",
+   "text": "The far west chamber has a small raised platform with steps on its east side, about 1.5 yalm high. Not drawn here; it may need a landmark.",
+   "applies_to": {
+    "box": [
+     329,
+     841,
+     375,
+     887
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-exits",
+   "meant": true,
+   "text": "All floor is one connected piece. The reach report calls it an island only because the brief lists no exit to start from.",
+   "applies_to": {
+    "box": [
+     320,
+     130,
+     1860,
+     1600
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "strips-left-out",
+   "text": "The pieces the brief lists as floor behind a door are edges of the floor slab behind the corridor walls, as the surveyor says. No rooms are drawn. All corridors have one width, 14 px between the wall lines.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "chamber-doors",
+   "text": "The doors report says 'no line' at many chamber doors: the slanting walls run straight on into the corridor, as traced and as on the game map, so no wall stands across at the door. Each doorway is as wide as its corridor, 14 px between the wall lines for a door of 12.3 px. The gate _pmg is wider than its way (14 of 19.7 px); the way keeps its width.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "2f65b772f2c08671335ded76f2566dc17315de05",
+    "features.geojson": "7bdffb34fd206ab03642aa61020922ca7e19b883",
+    "frame.json": "3a6d1b7b79633d636e435838bccef23871b426d9",
+    "trim.json": "0aa0e482edcf0886771950398cba16888aab09d8",
+    "walkable.geojson": "b4618dce9a1e99c2596b9765e070f6a09e1439a4"
+   },
+   "outputs": {
+    "drawing.svg": "836b8813c3b2bf4d91a16b7bdc8674c28bb522cc"
+   }
+  }
+ ]
+}
