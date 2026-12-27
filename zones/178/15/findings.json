@@ -123,6 +123,35 @@
     "H-10": "The south platform is a ring of floor with an even shadow round its foot, and nothing lies on it. Clean."
    },
    "summary": "The three findings of the zone review are fixed: the basins have the pond colour, and both warp platforms are floor inside an open ledge, true to the height map. The rest of the map is as approved in the last review. Two low blemishes are left, both for compose."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-27T09:25Z",
+   "reviewed": {
+    "decor.svg": "995a5f796b3dad64e636bc8b5ae27502ecb72e7d",
+    "drawing.svg": "74d12b0010088a44c82c19eee4f49b5167832352",
+    "labels.json": "dcc6b2901dc24ebbffe49f49b613e4e914e36c19",
+    "map.svg": "9d0cd154704b454efe78e1c1540fc7797e3947bf"
+   },
+   "coverage": {
+    "G-7": "Low way's outer corner, unchanged; clean.",
+    "H-7": "The seam of the low way at x 1024 (F002) and the weak shadow at the platform's south side (F008) are as before; the rest is clean.",
+    "G-8": "West wall of the low way and the west hall's bay, unchanged; clean.",
+    "H-8": "The spiral way has thin stair lines up to the line at its top, evenly turned between the ring and the outer wall; the low floor stays plain. Clean.",
+    "I-7": "Four thin stair lines cross the way up to the north platform, between the sides of ledge-1, and its foot stays open. Clean.",
+    "J-7": "Corridor, hall and basin unchanged; clean.",
+    "I-8": "West bay of the east hall only, unchanged; clean.",
+    "J-8": "Open floor of the east hall, unchanged; clean.",
+    "F-9": "Open floor of the west hall, unchanged; clean.",
+    "G-9": "West hall's south-east bay only, unchanged; clean.",
+    "F-10": "The basin and the mouth of the corridor are unchanged; clean.",
+    "G-10": "Four thin stair lines cross the way up to the south platform, between the sides of ledge-2, and its foot stays open. Clean.",
+    "H-9": "Thin stair lines turn evenly from the foot at the west round the south and east, from the ring to the outer wall. The line of the lowest step is a little stronger, as on the game map. Clean.",
+    "I-9": "West bay of the east hall only, unchanged; clean.",
+    "H-10": "East half of the south round room with its platform, unchanged; clean."
+   },
+   "summary": "The steps are drawn now: thin lines on the spiral stairway and on the ways up to both warp platforms, where the 3D view shows steps. They read as stairs, not as walls. Only two low blemishes for compose are left."
   }
  ],
  "findings": [
@@ -221,6 +250,13 @@
     },
     {
      "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The end of the low way is as before: a hard seam at x 1024 and both walls cut off square."
+    },
+    {
+     "loop": 3,
      "round": 0,
      "by": "reviewer",
      "status": "open",
@@ -519,6 +555,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The shadow round the north platform is as before: nearly gone at the south side, clear at the north and west."
     }
    ]
   },
@@ -555,6 +598,13 @@
       "stairs.platform-south-3",
       "stairs.platform-south-4"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Four stair lines, 4 px apart, cross each way up between the two sides of the ledge, and the foot stays open. The 3D view of the north platform shows the steps."
     }
    ],
    "role": "decorator",
@@ -573,7 +623,7 @@
    "category": "missing",
    "title": "The steps up to the warp platforms are not drawn, on 178/3 and 178/4 they are",
    "text": "The way up to each warp platform is a flight of steps between two side walls: low, close 3D views show treads and risers on this map as on 178/3 and 178/4. My findings of r0 called it a smooth ramp and asked for it plain on all maps; that was wrong. F-08 asks for stair lines, and one model has one drawing (Z-01). Right: four rm-s-stair lines across each flight, about 4 px apart, between the two sides of the ledge, as stairs.dais-na-1 to -4 on 178/4. The ledges stay, and no line closes the foot. Also in: G-10.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F010",
@@ -635,6 +685,13 @@
       "stairs.spiral-34",
       "stairs.spiral-35"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "35 stair lines turn with the way from ramp-foot at the west round to ledge-tec311, from the middle ring to the outer wall, about 5 px apart at the middle. The 3D view from (1062, 1095) shows the steps. Whether they match stairs-spiral on 178/1 I cannot see from this folder."
     }
    ],
    "role": "decorator",
@@ -652,7 +709,7 @@
    "category": "missing",
    "title": "The spiral way has steps, drawn on 178/1 and not here",
    "text": "The spiral is one stairway that goes down from 178/1 into this map. 178/1 draws stair lines on its part (stairs-spiral). Here the same steps go on, in 3D from (1062, 1095), yaw 10, with clear treads and risers, and the way is plain (F-08, Z-01). Right: rm-s-stair lines from the middle ring to the outer wall, turning with the way, from ramp-foot at the west round the south and east side up to ledge-tec311 at the north, 4 to 6 px apart at the middle of the way.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
