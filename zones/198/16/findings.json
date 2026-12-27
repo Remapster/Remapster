@@ -1,0 +1,137 @@
+{
+ "format": "remapster-findings/2",
+ "map": "198/16",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T09:45Z",
+   "reviewed": {
+    "decor.svg": "a7c2800bbd30948fb80883fc44fd61cb6a8b7771",
+    "drawing.svg": "32cef1bc6fcb1c82db28cfbb5043bb433d419be6",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "35c341c23ae25aba61fcecee06c819f3dbdb5fb8"
+   },
+   "coverage": {
+    "H-4": "cave head follows the data; two clefts at 1012,564 and 1036,564 not drawn",
+    "H-5": "cave and tunnel mouth follow data and game map, walls join",
+    "I-5": "tunnel bend and nook right, climbs about 20 yalms southwards",
+    "G-5": "west lobe of the cave right; two clefts at 948,628 and 948,652 not drawn",
+    "G-6": "passage to 198/15 open and fading",
+    "H-6": "passage to 198/15 at 1056,704 open and fading; dead-end tunnel head at 1040,806",
+    "E-7": "loop tunnel and round cave right, walls join",
+    "F-7": "tunnel and mouth of the big cave right; a cleft 9 yalms deep at 729,931 is not drawn, see the finding",
+    "E-8": "junction and tunnel south right",
+    "F-8": "passage to 198/15 ends open short of the bone cave; bone cave outline right, bones not drawn",
+    "G-7": "big cave right, walls join",
+    "H-7": "crossing with two dead ends right, as on the game map",
+    "G-8": "south lobe and tunnel mouth right",
+    "H-8": "passage to 198/15 at 1024,1056 open and fading",
+    "G-9": "tunnel and round niche right, walls join",
+    "H-9": "ledge at 1006 is a true drop of 6 yalms, one-way arrow points down it; its head and light border lie over the north wall",
+    "I-7": "round chamber and tunnels right",
+    "J-7": "passage to 198/15 at 1280,864 open and fading",
+    "I-8": "big east cave right, rock slabs outside left out, pillars not drawn as on the game map",
+    "J-8": "fork right; the same kind of cleft at 1305,995 is not drawn, see the finding",
+    "E-9": "passage to 198/15 at 640,1120 open and fading",
+    "J-9": "passage at 1216,1184 fades right; niche and tunnel to the den right",
+    "K-8": "cave right; edge cleft at 1420,1012 not drawn, see the finding",
+    "K-9": "den behind _5i0 right: opening about 6 px clear for a door of 3 px, which would close under the ink; the other six door ids sit on chests and crates; junction to the east right",
+    "I-9": "neck and tunnel south follow the data, stray slabs left out",
+    "I-10": "bend and round niche right",
+    "J-10": "west end of the shell cave right",
+    "K-10": "shell cave right, way to 198/14 open; shells left out as on the game map",
+    "L-9": "tunnel climbs to the passage at 1568,1152, open and fading",
+    "L-10": "passage to 198/14 at 1472,1312 open and fading, in the data but not on the game map"
+   },
+   "summary": "The map is true to the data and close to the game map: all caves, tunnels and the nine passages are there, walls join, and every spot can be reached. The one-way arrow at the drop in H-9 is too large for its tunnel. Eight deep clefts in the floor are not drawn, two of them in tunnels: how to show those is for the editors."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "H-9/c1",
+   "box": [
+    968,
+    1098,
+    1070,
+    1136
+   ],
+   "ids": [
+    "drop-arrow"
+   ],
+   "severity": "medium",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The one-way arrow is too large for its tunnel and fades the walls",
+   "text": "The drop is real: the ground falls from about -18 to -25.5 yalms at x 1007, over the whole width, so the ledge and an arrow pointing east are right (E-09). But the head is about 21 px wide in a tunnel of 16 to 20 px. One wing lies over the north wall (wall-t6f365.1), and the stencil's light border bleaches both walls and the ledge to about half strength from x 985 to 1060. E-09 wants room round the head, and L-06 says a halo takes away no line. No place on this edge avoids it: farther east the head meets the walls of the tunnel mouth at x 1064. Right would be a smaller arrow for narrow ways, or its light border under the wall lines, so that walls and ledge keep their full ink.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "data",
+   "cell": "F-7/a4",
+   "box": [
+    722,
+    922,
+    736,
+    940
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Two deep clefts in tunnels are not shown: the editors decide how",
+   "text": "At 729,931 and, with the same shape, at 1305,995 (box 1298 986 1312 1004) the tunnel floor has a cleft about 7 by 14 px. The height map falls from about -19 to -28 yalms there. Only a rim of about 1 to 3 px is left at each side, at floor height. W-05 and W-12 ask for a line and a pit fill. Drawn so, the pit would touch both walls and the tunnel would read as closed, which is why the cartographer left it out; the game map runs the tunnel straight on. The data does not settle whether players walk round it, fall in or can climb out. Someone who knows the place in the game should say, and choose between a small pit and nothing. Also in: J-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "H-4/b4",
+   "box": [
+    1004,
+    558,
+    1018,
+    572
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Six clefts at the edges of caves have no pit",
+   "text": "The cave floor has six clefts of about 12 by 5 px, 4 to 5 yalms deep (-20 to -24.6), at 1012,564 and 1036,564 (H-4), 948,628 and 948,652 (G-5), 1420,1012 (K-8) and 948,1164 (G-9). The texture shows them as black slits. W-05 asks for a line at a drop people cannot walk up, and W-12 for a filled pit; that the game map leaves them out is no reason under these rules. They stand clear of the ways, so nothing would be closed. Right would be one closed natural line round each, marked data-pit=\"1\", with the floor taken out, if you find their sides too steep to climb; if people can walk out of them, say so and leave them.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
