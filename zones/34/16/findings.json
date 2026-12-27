@@ -78,6 +78,34 @@
     "K-13": "south-east corner of that tower, joined"
    },
    "summary": "The map follows the data closely: all ways and the 27 doors are open, walls join, ramps have their ledges and the five towers match the game map. One thing to change: the hall below the south balcony, which no way leads to, is drawn like floor people can walk to."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T11:22Z",
+   "reviewed": {
+    "decor.svg": "544790b65c6e772979ed0c7319fc0e3c29bbd218",
+    "drawing.svg": "4b58373d173ee03633a92bfc2cf8c51c15e68ae4",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "4b97d1701e3abefa89fda5e48e3750c7fced9578"
+   },
+   "coverage": {
+    "H-10": "south hall's upper side and bay unchanged and right",
+    "I-10": "south-east hall unchanged; wall-115 joins its door as wall-110 did",
+    "H-11": "hall below the balcony now has paler lines, the hall above, round cells and balcony edge keep full ones; the split lines meet with no gap",
+    "I-11": "east round chamber of the lower hall paler, tower corner unchanged",
+    "F-10": "south-west hall and round corner unchanged and right",
+    "G-10": "wall-110 still joins the hall's east door, rest unchanged",
+    "F-11": "corridor to the south-west tower unchanged",
+    "G-11": "west round chamber of the lower hall paler, the round corner above it keeps full lines",
+    "J-10": "east end of the south-east hall and round corner unchanged and right",
+    "J-11": "corridor to the south-east tower unchanged",
+    "F-12": "south-west tower unchanged and right",
+    "G-12": "hexagonal chamber and its way unchanged and right",
+    "I-12": "west side of the south-east tower unchanged and right",
+    "J-12": "south-east tower unchanged and right"
+   },
+   "summary": "The hall below the south balcony now steps back with paler lines, and nothing else changed. All ways and the 27 doors are open, walls join, and no finding is left."
   }
  ],
  "findings": [
@@ -97,7 +125,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The hall below the south balcony looks reachable",
@@ -122,6 +150,13 @@
       "wall-114",
       "wall-115"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-15 and the hall's own line, wall-114, are marked as not reached and show paler; the hall above, the round cells and the balcony's edge keep full lines, and the split lines meet without a gap"
     }
    ]
   }
