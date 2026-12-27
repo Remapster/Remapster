@@ -1,0 +1,53 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "palace",
+   "why": "the whole map: halls, corridors, square wells and hexagonal rooms, all on one storey between -2 and 3 yalms",
+   "target": [
+    {
+     "source": "main",
+     "h": [
+      -3,
+      3.9
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2,
+     "why": "ceilings, vaults and the leaning upper parts of the walls, which hang over the floor's edge in every corridor and hall"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      100,
+      116,
+      412,
+      412
+     ],
+     "h": [
+      3.9,
+      110
+     ],
+     "why": "no floor: vault ribs and wall ledges at 4 to 8 yalms, stair ceilings, and the storey ledges high in the shaft of the hexagonal room at 354,384, copies of the same wall piece every 16 yalms"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      100,
+      116,
+      412,
+      412
+     ],
+     "h": [
+      -70,
+      -3
+     ],
+     "why": "no floor: wall ledges deep in the shafts under the hexagonal rooms and square wells, copies of the same wall piece every 16 yalms"
+    }
+   ]
+  }
+ ]
+}
