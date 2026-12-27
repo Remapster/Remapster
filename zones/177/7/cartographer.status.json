@@ -1,0 +1,143 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "9304ff751f9926c490a32c1dc14f841cbb3ea506",
+    "features.geojson": "5c6a6288313c9a93a65221a1aa0a31accec629bd",
+    "frame.json": "6896ab212aa5bc7ff90011b8e2bb229e7463c580",
+    "trim.json": "a05985f539dd9d9240a018fc1ccc5750a1bb909e",
+    "walkable.geojson": "c56fc18fdf61727fcd8fe8787f2ae38a22deb01b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "gates-narrow",
+   "text": "The gates between the corridors and the corner chambers are drawn about as narrow as they are, 3 yalms between their round posts (R-06). The game map draws them as wide as the corridor, and the walkable data runs on under the posts. The narrow necks are meant.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "middle-gate",
+   "text": "The two short jambs at 960,1024 are the gate _mxz, 5.8 yalms wide, at the mouth of the middle chamber.",
+   "applies_to": {
+    "box": [
+     950,
+     1005,
+     972,
+     1043
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cells-are-floor",
+   "text": "The eight cells and the middle chamber stand behind doors, but the brief lists no room and the game map draws them like the corridors, so they are floor with walls, open at their doors (R-02). Their crossed plan is drawn as an octagon, near the round shape on the game map.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramp-stairs",
+   "text": "The way north is one long flight of broad steps. It climbs from -16 yalms at about 1024,832 north, then east, then south to about 0 at 1152,833. The steps lie across the way and turn with it in both bends. Plain floor in the drawing.",
+   "applies_to": {
+    "box": [
+     1000,
+     740,
+     1180,
+     836
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passage-short",
+   "text": "The way past the passage to map 177/1 is only 11 px long, short of the usual 32 (E-02), as the north-east chamber lies there, 16 yalms lower. The two do not meet: the chamber's wall is closed on purpose.",
+   "applies_to": {
+    "box": [
+     1130,
+     830,
+     1174,
+     852
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "outer-gates-closed",
+   "text": "The gates of the corner chambers that face out of the ring end in a short niche with nothing behind. They are closed on purpose.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "left-out",
+   "text": "Left out on purpose: the pillars and the edges of the gate platforms in the corner chambers (no drop: the floor there has no mesh), the pointed wall pockets of the corridors, about 1.5 yalms deep, and the slivers of level 1 on the ramp, which are wall mouldings. The drops that svgq.py finish still lists are pillar feet under the chamber floor and wall mouldings at the ramp's inner bends.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "9304ff751f9926c490a32c1dc14f841cbb3ea506",
+    "features.geojson": "5c6a6288313c9a93a65221a1aa0a31accec629bd",
+    "frame.json": "6896ab212aa5bc7ff90011b8e2bb229e7463c580",
+    "trim.json": "a05985f539dd9d9240a018fc1ccc5750a1bb909e",
+    "walkable.geojson": "c56fc18fdf61727fcd8fe8787f2ae38a22deb01b"
+   },
+   "outputs": {
+    "drawing.svg": "e1b03b30e6071a29f67e9f3990a14c6a518cee5d"
+   }
+  }
+ ]
+}
