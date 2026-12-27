@@ -1,0 +1,175 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "e1eb43a88db678eca5e4647ca1e0e476bac7b980",
+    "features.geojson": "232115ee7d97c1fd6c55cdcb97da5aca464593b4",
+    "frame.json": "28a337bf74bd05789206328288bd289f547f528a",
+    "trim.json": "f816f07d77dabaa885c88aad6f45274497095a3b",
+    "walkable.geojson": "380570af46c64fc7b471738c3f2e2103c10b611b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hole-in-hall",
+   "text": "The hole in the hall reaches from the north wall to the south wall, as in the texture and in 3D, so the hall's east part is cut off from its west part. That is so in the data and is no mistake. People drop through it to the cave's south end, about 21 yalms down; there is no way back up. It is a hole, so it gets no red arrow (E-09).",
+   "applies_to": {
+    "box": [
+     1120,
+     978,
+     1348,
+     1044
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cave-under-hall",
+   "text": "The cave lies far below the hall and runs on under it to the hole. The hall's north wall stands above the cave, so it crosses the cave's way on the map on purpose. The dashed line east of the hole is the cave's east wall under the hall; on the west side it runs along the hole's rim and is left out.",
+   "applies_to": {
+    "box": [
+     1120,
+     940,
+     1188,
+     1044
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "open-ends",
+   "text": "The data ends at the hall's east end (x 1344) with no wall, and nothing lies beyond. The last 36 px of its floor are drawn as a way past, so that it fades out as on the game map. The cave's end at y 704 is the way past the exit to the Western Altepa Desert and fades in the same way.",
+   "applies_to": {
+    "box": [
+     1300,
+     976,
+     1690,
+     1048
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-label",
+   "text": "The zone line of the exit to the Western Altepa Desert lies inside the cave at (1546, 632); the way goes on east and then south to (1664, 704). The label starts on top of that way and needs another place.",
+   "applies_to": {
+    "box": [
+     1540,
+     600,
+     1700,
+     745
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cave-not-on-game-map",
+   "text": "The game map leaves out the cave and the hole. Both are walked floor in the data, so they are drawn.",
+   "applies_to": {
+    "box": [
+     1120,
+     600,
+     1690,
+     1044
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rocks",
+   "text": "The two closed outlines in the chamber are free-standing boulders, not holes. The boulders at the walls are bumps of the wall line. Small rubble in the square corridor is left out.",
+   "applies_to": {
+    "box": [
+     1130,
+     600,
+     1690,
+     960
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-plinths",
+   "text": "A row of low stone plinths and a step of under 1 yalm run along the middle of the hall; they have no line. There are no stairs on this map.",
+   "applies_to": {
+    "box": [
+     1000,
+     990,
+     1344,
+     1030
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "e1eb43a88db678eca5e4647ca1e0e476bac7b980",
+    "features.geojson": "232115ee7d97c1fd6c55cdcb97da5aca464593b4",
+    "frame.json": "28a337bf74bd05789206328288bd289f547f528a",
+    "trim.json": "f816f07d77dabaa885c88aad6f45274497095a3b",
+    "walkable.geojson": "380570af46c64fc7b471738c3f2e2103c10b611b"
+   },
+   "outputs": {
+    "drawing.svg": "70ecf0580b05acb84095c6edbefebe402fb5cc9a"
+   }
+  }
+ ]
+}
