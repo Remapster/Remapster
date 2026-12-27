@@ -1,0 +1,7 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "basement", "why": "the whole basement down to the foot of the spiral stairs",
+   "target": [{"source": "main", "level": 0}],
+   "ops": [{"op": "cut", "above": 0.7, "why": "ceilings and the walls that lean in over the floor"}]},
+  {"name": "stairs-top", "why": "the top turn of the spiral stairs, which lies over their foot",
+   "target": [{"source": "main", "level": 1, "box": [251, 244.5, 269.5, 258], "h": [-7.8, -2.6]}],
+   "ops": [{"op": "cut", "above": 0.7, "why": "ceiling over the top turn"}]}]}
