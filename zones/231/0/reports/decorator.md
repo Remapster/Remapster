@@ -1,29 +1,24 @@
-# Decorator, map 231/0, rounds r0 and r1
+# Decorator, map 231/0, regeneration run, round r0
 
-## Round r1
-- F020, fixed: a leader from the yard at the door to the name Carpenter's Landing, in place of the loose arrow.
-- F023, fixed: Parade Ground in the type of a place, across the middle of the square.
-- F024, fixed: the Cathedral's front on the game map's line, the landing visible, stone piers in the two nooks.
-- The drawing's new piece past the drawbridge touches nothing of mine; the arrow to the Chateau starts at its end.
+## The remark labels-after-sketch: done
+- All 15 labels stand at the positions, types, line breaks, leaders and arrows it gives. Ids and links are unchanged.
+- The other 6 labels stay where they were: Southern San d'Oria, Chateau d'Oraguille, Consulate of Windurst, Consulate of Jeuno, Moat, Ranperre Gate.
+- I looked at the dots it moves on the finished map: each stands inside its shape, clear of the lines round it. None had to be moved from the given position.
 
-## Drawn
-- Water: the moat on both sides of the drawbridge, the pool, the channels and the two small yards at the Blacksmiths' Guild, each up to its shore wall and into the corners.
-- Gold: the Cathedral as a cross of three blocks, and the four small buildings beside the guild landings.
-- The fountain with its green basin and terrace, flower beds, the kerbs between lawn and road, and the stairs.
-- All names of the game map. Rooms are left empty.
+## One change of my own
+- The two kerbs beside the road to the drawbridge run through again (y 960 to 1005). They paused only for Parade Ground, which has left that place; the game map draws them whole.
+- The rest of the decor is as it was on master.
+
+## Reported by the checks, and meant
+- Drawbridge on its grid line, Parade Ground over kerbs and stairs, Carpenters' Landing's leader over stairs and water (handoff labels-as-sketched).
+- Ranperre Gate: only the empty corner of its box crosses the wall (handoff ranperre-box).
+- The leaders of the two guilds cross the street wall and the room outline (handoff guild-leaders).
+- The dots of the two guilds and the inn stand 5 to 7 px off the reached floor of their rooms, in the middle of the drawn room.
 
 ## Kept from earlier findings
-- F003: the Royal Armoury leader enters from the west, through its outline only.
-- F006, F008: Watchtower stands left of its arrow, inside the frame; West Ronfaure stands above its road with a clear gap.
-- F009, F010, F013: Ranperre Gate is inside its square, Drawbridge has a gap to the bridge, Residential Area is inside the frame.
-
-## Moved from where the game map prints them
-- Laborman's Way stands east of the channel: walls and channels cross its printed place.
-- Parade Ground stands about 28 px above its printed place, in full size; two kerbs pause behind it.
-- Drawbridge stands on the paper beside the bridge head, off the water.
+- F003, F006, F008, F009, F010, F013: the labels stay clear of the walls and frame named there, now at the sketch's positions.
 
 ## Unsure of
 - Watchtower as an exit name: the data says West Ronfaure (handoff watchtower-name).
 - Chateau d'Oraguille has no exit in the brief (handoff chateau-label).
-- The leaders of the two guilds cross the street wall and the room outline (handoff guild-leaders).
-- A stone urn in the lawn at 1136,986 is not on the game map; it is left out.
+- Parade Ground is less easy to read over the kerbs than on clear floor; the remark asks for it so.

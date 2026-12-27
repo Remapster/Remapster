@@ -43,12 +43,29 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "4b9f81e1c25bdfaf95ff64f744f24c4a84b2d4f4",
+    "drawing.svg": "438044b06a69a95a0c726ab48fecec6d077c306a",
+    "edges.geojson": "f455778780c312d72249cc13ed48db0e7f457147",
+    "features.geojson": "0aa19344918a4669ac213839347005ba6a285b5c",
+    "frame.json": "0f0e75781372f851726cff1c8f2dcd88c4cc7ac8",
+    "trim.json": "723699aa383e54d7b6e0be5d947c6c2e0e783588",
+    "walkable.geojson": "af7aaba365d06db83ee3c129d58628bb3d0e2c8a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "chateau-label",
-   "text": "The game map prints Chateau d'Oraguille with an arrow at the drawbridge's north end, but the brief has no exit there. The label exit.chateau is mine, from the game map, without a link.",
    "applies_to": {
     "box": [
      1100,
@@ -57,6 +74,8 @@
      730
     ]
    },
+   "id": "chateau-label",
+   "text": "The game map prints Chateau d'Oraguille with an arrow at the drawbridge's north end, but the brief has no exit there. The label exit.chateau is mine, from the game map, without a link.",
    "for": [
     "reviewer"
    ],
@@ -65,8 +84,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "watchtower-name",
-   "text": "exit.zone_line:z6f8 leads to West Ronfaure in the data; the game map prints Watchtower there in red. The label has the game map's name, as the earlier fix F006 had it, and tells it apart from the other exit to West Ronfaure. The link is unchanged.",
    "applies_to": {
     "box": [
      60,
@@ -75,6 +92,8 @@
      905
     ]
    },
+   "id": "watchtower-name",
+   "text": "exit.zone_line:z6f8 leads to West Ronfaure in the data; the game map prints Watchtower there in red. The label has the game map's name, as the earlier fix F006 had it, and tells it apart from the other exit to West Ronfaure. The link is unchanged.",
    "for": [
     "reviewer"
    ],
@@ -83,8 +102,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "guild-leaders",
-   "text": "The outlines of rooms 350 and 351 stand inside the guild's street wall on every outer side, so a leader from outside crosses both the wall and the outline. Both leaders do so at a single spot.",
    "applies_to": {
     "box": [
      560,
@@ -93,6 +110,8 @@
      730
     ]
    },
+   "id": "guild-leaders",
+   "text": "The outlines of rooms 350 and 351 stand inside the guild's street wall on every outer side, so a leader from outside crosses both the wall and the outline. Both leaders do so at a single spot.",
    "for": [
     "reviewer"
    ],
@@ -101,8 +120,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "ranperre-box",
-   "text": "place.ranperre is reported as crossing the square's south-east wall. Only the empty lower right corner of its box does: the second line, Gate, is short, and the letters stand clear.",
    "applies_to": {
     "box": [
      425,
@@ -111,6 +128,8 @@
      1035
     ]
    },
+   "id": "ranperre-box",
+   "text": "place.ranperre is reported as crossing the square's south-east wall. Only the empty lower right corner of its box does: the second line, Gate, is short, and the letters stand clear.",
    "for": [
     "reviewer"
    ],
@@ -119,8 +138,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "porch-wall-end",
-   "text": "The front of the Cathedral moved back to the game map's line (F024). wall-10 ends at 1552,880, 7 px short of it: running it on to 1557,875 would meet the front. Until then the edge of cathedral.pier-west closes the gap. The piers' fills touch the walls on purpose, as they stand against them.",
    "applies_to": {
     "box": [
      1530,
@@ -129,6 +146,8 @@
      930
     ]
    },
+   "id": "porch-wall-end",
+   "text": "The front of the Cathedral moved back to the game map's line (F024). wall-10 ends at 1552,880, 7 px short of it: running it on to 1557,875 would meet the front. Until then the edge of cathedral.pier-west closes the gap. The piers' fills touch the walls on purpose, as they stand against them.",
    "for": [
     "cartographer",
     "reviewer"
@@ -138,14 +157,14 @@
    "at": "2026-12-23"
   },
   {
-   "id": "parade-kerbs",
-   "text": "The two kerbs beside the road to the drawbridge pause between y 960 and 1005 on purpose, to keep the label Parade Ground clear in its full size (F023).",
+   "id": "labels-as-sketched",
+   "text": "Meant, after feedback:labels-after-sketch: Drawbridge lies on grid line x 1216, Parade Ground lies over kerbs and stair lines, and the leader of Carpenters' Landing crosses the stairs and the water. The dots of rooms 350, 351 and 353 stand in the middle of the drawn room, a few px off the reached floor (behind a counter), as the same remark gives them.",
    "applies_to": {
     "box": [
-     1105,
-     955,
+     790,
+     320,
      1330,
-     1010
+     1200
     ]
    },
    "for": [
@@ -153,7 +172,7 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -207,6 +226,24 @@
    "outputs": {
     "decor.svg": "861943aec5b3fecee8df8a1097959d424f3a38be",
     "labels.json": "481d86c5f291db489b475a97992469e74fbd95d1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "4b9f81e1c25bdfaf95ff64f744f24c4a84b2d4f4",
+    "drawing.svg": "438044b06a69a95a0c726ab48fecec6d077c306a",
+    "edges.geojson": "f455778780c312d72249cc13ed48db0e7f457147",
+    "features.geojson": "0aa19344918a4669ac213839347005ba6a285b5c",
+    "frame.json": "0f0e75781372f851726cff1c8f2dcd88c4cc7ac8",
+    "trim.json": "723699aa383e54d7b6e0be5d947c6c2e0e783588",
+    "walkable.geojson": "af7aaba365d06db83ee3c129d58628bb3d0e2c8a"
+   },
+   "outputs": {
+    "decor.svg": "b53a052c8d62e12e82775f0c57a917652d137795",
+    "labels.json": "79ca2eb1b39427b57b1d3b4ad5db3401866b68be"
    }
   }
  ]
