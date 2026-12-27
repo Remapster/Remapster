@@ -1,0 +1,139 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "6ba9f1069c1042debdf776d756fb5ae89ab58c75",
+    "features.geojson": "1d7d244e6cf0ccccb03f35088eec7256a07bcf96",
+    "frame.json": "b9e8034eafc3a39d6937fb00d2ce2e7f9646c302",
+    "trim.json": "86ab80ecddda04b54fe700172f63eb0eb6ce211d",
+    "walkable.geojson": "ea0aa8b106f3ae5606a5f65c4cbd930bc0595f78"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "west-passage",
+   "text": "The northern way is open to the west, to the Main Deck. A closed sliding door stands across it in the pictures at x 852; the line there is the door, not a wall, so none is drawn.",
+   "applies_to": {
+    "box": [
+     820,
+     724,
+     860,
+     814
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs",
+   "text": "Two flights climb inwards from the aft cabins to the Main Deck, from height 2.1 to about 4: the west one eastwards from x 902 to 981, the east one westwards from x 1147 to 1069. Steps run north to south. They are plain floor here. Their inner ends are open passages; the paper between them is the Main Deck's.",
+   "applies_to": {
+    "box": [
+     902,
+     1560,
+     1147,
+     1630
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shop-counters",
+   "text": "The shop between the cabins has two counters about 1 yalm high, not drawn as walls. Shapes: west (951,1351) (970,1333) (974,1333) (974,1447) (970,1447) (951,1429); east (1099,1351) (1080,1333) (1076,1333) (1076,1447) (1080,1447) (1099,1429). Without them the shop reads as a way from cabin to cabin, which it is not: nobody gets past the counters.",
+   "applies_to": {
+    "box": [
+     948,
+     1333,
+     1102,
+     1447
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "crates",
+   "text": "The hold's floor runs on under the crates and the two barrel racks to the hull. Doors _64u, _64v, _64w, _64x and _64y are crates, so the hull has no openings there and svgq doors may name them. Doors _640, _644 and _645 belong to the Main Deck above.",
+   "applies_to": {
+    "box": [
+     830,
+     875,
+     1220,
+     1175
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "engine-space",
+   "meant": true,
+   "text": "Nobody reaches the engine space: ropes close it at y 1635, x 865 to 902 and x 1147 to 1184. Its lines are paler on purpose and no wall stands at the ropes. The two lines at x 974 and 1076 are drops of 1.9 yalm into the machine's pit. The hull's south edge is ruled straight over the notches where the data ends.",
+   "applies_to": {
+    "box": [
+     857,
+     1630,
+     1193,
+     1706
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "6ba9f1069c1042debdf776d756fb5ae89ab58c75",
+    "features.geojson": "1d7d244e6cf0ccccb03f35088eec7256a07bcf96",
+    "frame.json": "b9e8034eafc3a39d6937fb00d2ce2e7f9646c302",
+    "trim.json": "86ab80ecddda04b54fe700172f63eb0eb6ce211d",
+    "walkable.geojson": "ea0aa8b106f3ae5606a5f65c4cbd930bc0595f78"
+   },
+   "outputs": {
+    "drawing.svg": "0467d22a5314bfb151d688d41a30527cbb04475f"
+   }
+  }
+ ]
+}
