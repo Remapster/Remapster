@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "b20cf930aad741b20c8e7fdf14869bcf3ad87277",
+    "edges.geojson": "c4de5ed728c1c7f41e6b48fb36e02612c8181810",
+    "features.geojson": "65250a3d1e2c9f8c234512bb583501d3d86fd6ed",
+    "frame.json": "d8bddcf36e8754f6c1df00ec5b04065446278779",
+    "trim.json": "7718128f71e5af4b553b26cbae31271b8a3c7cb7",
+    "walkable.geojson": "462cd2e7ee59304cc03a58f1b77fc6102538781c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -35,12 +53,12 @@
   },
   {
    "id": "east-coast-line",
-   "text": "The coast line from the tip of the east beach to the south-west is the one the game map draws. The shore in the geometry of the whole zone runs the same way. Its free end is meant, and the sea ends beside it by fading out.",
+   "text": "The coast from the wall at (1383,879) south to (1381,907) and then south-west to (1359,926) is mine. The cartographer left it out of the floorplan; it is the outline of land away from the floor (S-04). It follows the shore in the geometry of the whole zone, a few px beside the game map's line. Its free end is meant, and the sea ends beside it by fading out. The land east of it, south of the mouth, belongs to 55/8.",
    "applies_to": {
     "box": [
-     1350,
-     886,
-     1398,
+     1354,
+     876,
+     1390,
      932
     ]
    },
@@ -85,6 +103,23 @@
    },
    "outputs": {
     "decor.svg": "e9065259bfc0379a8cf8834e95dba5a5f60aff6e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "b20cf930aad741b20c8e7fdf14869bcf3ad87277",
+    "edges.geojson": "c4de5ed728c1c7f41e6b48fb36e02612c8181810",
+    "features.geojson": "65250a3d1e2c9f8c234512bb583501d3d86fd6ed",
+    "frame.json": "d8bddcf36e8754f6c1df00ec5b04065446278779",
+    "trim.json": "7718128f71e5af4b553b26cbae31271b8a3c7cb7",
+    "walkable.geojson": "462cd2e7ee59304cc03a58f1b77fc6102538781c"
+   },
+   "outputs": {
+    "decor.svg": "0fba73b7b9d2f7c1e4895b86bad92094bea048de",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
