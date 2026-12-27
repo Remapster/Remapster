@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "8b726d17c77fea334f1ea42581c1ce36839b304d",
+    "features.geojson": "ad1d4f99935ddeac4886cb9009a39d59c20763df",
+    "frame.json": "32da6e7781a4b5343716ed542393dae0c1421183",
+    "trim.json": "d02b77181b3a00a96c5d82103e5d604a110c3a2c",
+    "walkable.geojson": "ed8fb2996680ec9a42f65d7fee5aa2da23bf5eaa"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -178,7 +195,7 @@
   },
   {
    "id": "basins",
-   "text": "The 12 long closed outlines at the chambers' edges are the game map's blue-grey dumbbells: basins 3 to 4 yalms deep behind a low rim, flagged as water. There is no floor in them; they are waiting for the decorator's water, one fill inside each outline. Not marked as pits. The narrow honeycomb grille past the far end is left out.",
+   "text": "The 12 closed outlines with a neck at the chambers' edges are the game map's blue-grey dumbbells: basins 3 to 4 yalms deep behind a low rim, flagged as water. There is no floor in them; they are waiting for the decorator's water, one fill inside each outline. Not marked as pits. The narrow honeycomb grille past the far end is left out. The outlines changed in r1 (F002): they now have a neck, so water drawn to the older, straight-sided outline has to be fitted to them again.",
    "applies_to": {
     "box": [
      424,
@@ -258,6 +275,21 @@
    },
    "outputs": {
     "drawing.svg": "b431b36364e7b4d71c7967a084d58243382cacd3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "8b726d17c77fea334f1ea42581c1ce36839b304d",
+    "features.geojson": "ad1d4f99935ddeac4886cb9009a39d59c20763df",
+    "frame.json": "32da6e7781a4b5343716ed542393dae0c1421183",
+    "trim.json": "d02b77181b3a00a96c5d82103e5d604a110c3a2c",
+    "walkable.geojson": "ed8fb2996680ec9a42f65d7fee5aa2da23bf5eaa"
+   },
+   "outputs": {
+    "drawing.svg": "c77402112238d84b87fde8472a6d2ce9848abf59"
    }
   }
  ]
