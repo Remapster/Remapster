@@ -1,0 +1,99 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "f6ea12769cd6ec31459c7dec76c0b40b07b20e76",
+      "drawing.svg": "f652bda8a43cafe705f75961c3c0671ac4c1dcfe",
+      "labels.json": "35377c123690715173bb39e088b696ab5f41b477",
+      "map.svg": "b262c20e671e07a420603df603af02b6dbcb8142"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "I-7/d1",
+       "severity": "low",
+       "category": "wrong",
+       "title": "The shadow of the spiral lies on its upper side"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "I-7/d1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The top tread stops short of the core"
+      },
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "H-10/c2",
+       "severity": "low",
+       "category": "missing",
+       "title": "The flight north begins too far up"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "3934297a92ab52b83e6ad8c7fe7fc51b73b8ecfa",
+      "frame.json": "34e264c594ac0eb329045043cf8b598878a55ef6",
+      "walkable.geojson": "2eeffe462ed0a0b6323aa7111bdfc30aced9850f"
+     },
+     "cartographer": {
+      "edges.geojson": "240a14cb265df1ad3536e61714225e49dedcdbc5",
+      "features.geojson": "3934297a92ab52b83e6ad8c7fe7fc51b73b8ecfa",
+      "frame.json": "34e264c594ac0eb329045043cf8b598878a55ef6",
+      "trim.json": "0bc21428194ef9b7772c0f7eff43090a96b160ba",
+      "walkable.geojson": "2eeffe462ed0a0b6323aa7111bdfc30aced9850f"
+     },
+     "decorator": {
+      "drawing.svg": "f652bda8a43cafe705f75961c3c0671ac4c1dcfe",
+      "edges.geojson": "240a14cb265df1ad3536e61714225e49dedcdbc5",
+      "features.geojson": "3934297a92ab52b83e6ad8c7fe7fc51b73b8ecfa",
+      "frame.json": "34e264c594ac0eb329045043cf8b598878a55ef6",
+      "trim.json": "0bc21428194ef9b7772c0f7eff43090a96b160ba",
+      "walkable.geojson": "2eeffe462ed0a0b6323aa7111bdfc30aced9850f"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 2 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

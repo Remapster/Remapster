@@ -1,0 +1,135 @@
+{
+ "format": "remapster-findings/2",
+ "map": "157/5",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T11:17Z",
+   "reviewed": {
+    "decor.svg": "f6ea12769cd6ec31459c7dec76c0b40b07b20e76",
+    "drawing.svg": "f652bda8a43cafe705f75961c3c0671ac4c1dcfe",
+    "labels.json": "35377c123690715173bb39e088b696ab5f41b477",
+    "map.svg": "b262c20e671e07a420603df603af02b6dbcb8142"
+   },
+   "coverage": {
+    "F-6": "chamber wall runs round without a break, half pillars rightly left out (W-07); clean",
+    "G-6": "round wall of the chamber joins into G-7; clean",
+    "F-7": "both sides of the west corridor join the chamber at its mouth, as on the game map; clean",
+    "G-7": "corridor east leaves the chamber open, wall-1 meets wall-5 and wall-2 meets wall-9; clean",
+    "H-6": "round chamber closed but for its way south; the hole is real, filled right up to its line (W-11); clean",
+    "H-7": "the way north opens on the corridor, corners as on the game map; clean",
+    "I-6": "outer wall whole; soft shadow on the upper floor west of the core of the spiral, the higher side",
+    "I-7": "corridor opens into the chamber; the same shadow runs on west and south of the core; the 1.6 yalm drop at (1162, 876) is the foot of the wall, no ledge missing",
+    "J-6": "curl of the stairs as on the game map; the free end of the core at (1235, 823) is right, the 3D view shows the steps going on round it; the join of wall-7, wall-11 and wall-12 at (1216, 777) holds, its tip stands out by less than 1 px",
+    "J-7": "outer kerb is a real drop and ends at the top step, as in the 3D view; wall-8 joins it; the top tread stops short of the core",
+    "F-8": "west corridor runs into the south-west chamber with both sides joined; clean",
+    "G-8": "arm closed and filled to its line, the chamber wall ends on it at both sides; the 3D view shows the bottom as wide as the drawn wedge under its arches, so the shape is right though the game map has a narrow neck",
+    "F-9": "south-west arm as the one in G-8, both chamber walls meet it; clean",
+    "G-9": "way south leaves the chamber open and runs straight; clean",
+    "I-8": "round wall whole and joined to the straight pieces; the 1.5 yalm drop listed at (1212, 962) is a small bump about 2 yalms long and under 1 wide, too small for a line (W-08); clean",
+    "J-8": "mirror of I-8; clean",
+    "I-9": "way south leaves the chamber open, corners as on the game map, first tread at y 1216 where the climb begins; clean",
+    "J-9": "south-east arm filled to its line, wall-8 and wall-16 meet it; clean",
+    "G-10": "bend open, both walls run along the foot of the wall base; treads turn with the bend from 64 to 72 yalms",
+    "H-9": "way to map 157/6 open, its walls fade out past the cut as on the game map; clean",
+    "H-10": "south corridor open under the lattice, both corners of the way north joined; the lowest treads of that flight are missing between y 1262 and 1276",
+    "I-10": "mirror of G-10, walls joined and treads turning with the bend; clean"
+   },
+   "summary": "A clear map that a player who knows the game map reads at once: all chambers, corridors and the three arms are there, every way is open, and the two stairways are easy to see. Three blemishes are left: a shadow on the wrong side of the spiral, the lowest treads of the north flight missing, and the top tread of the spiral a little short."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "I-7/d1",
+   "box": [
+    1165,
+    785,
+    1240,
+    890
+   ],
+   "ids": [
+    "wall-12"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The shadow of the spiral lies on its upper side",
+   "text": "West and south of the core of the spiral a soft shadow lies on the chamber floor, at 64 yalms. That is the higher side: the steps inside the curl go down to 60 yalms, and a drop has its shadow on the lower ground (H-06). Seen as it is, the chamber looks lower than the stairs. The map has no heights inside the curl, as those steps belong to map 157/4, so compose seems to take the wrong side. Right is no shadow on the chamber floor along wall-12, and one inside the curl if any. The cartographer could not avoid it without losing the round wall (handoff spiral-shadow). Also in: I-6, J-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "I-7/d1",
+   "box": [
+    1202,
+    846,
+    1216,
+    892
+   ],
+   "ids": [
+    "stair-spiral-1"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The top tread stops short of the core",
+   "text": "stair-spiral-1 begins at (1205, 851), about 3 px below the line of the core (wall-12), while the treads after it touch it. The game map joins the top step to the core. Start it on the line, at about (1204, 847), and leave its other end on the kerb at (1214, 890).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "decorator",
+   "cell": "H-10/c2",
+   "box": [
+    1000,
+    1260,
+    1048,
+    1278
+   ],
+   "ids": [
+    "stair-north-1"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The flight north begins too far up",
+   "text": "The lowest tread, stair-north-1, lies at y 1262, but the floor is already 73.1 yalms high there. The climb begins at about y 1276, at 72 yalms: the 3D view shows steps from there on, and the game map draws the foot of the flight as a line at about y 1275, between the two corners (1000, 1277) and (1048, 1277). Add about three treads below stair-north-1 at the same spacing, at about y 1267, 1272 and 1276, each from wall-14 to wall-15; they get wider toward the corners.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
