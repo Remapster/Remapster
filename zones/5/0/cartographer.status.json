@@ -1,0 +1,231 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "8de84b65b16c3060e8c622d3fe01e13768f442aa",
+    "features.geojson": "a993c4d60aed3f0e98981e6aa34439e6bddd2620",
+    "frame.json": "4f6507ebec2131e8f18a8619c11c4aa6ecbeb1fc",
+    "trim.json": "5a73e097891c7f79bd40418116351cbbc66b6f61",
+    "walkable.geojson": "fb10a0b4154b98761666564c9786b66efbfdb398"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "tunnels-under-fields",
+   "text": "The dashed pairs that run over the fields are ice tunnels 5 to 40 yalms under the snow. The field keeps its own colour there because it lies on top; their sides are on walls-hidden. Outside the fields they are covered ways with paper floor. A field edge that crosses such a tunnel is no wall in it: the tunnel runs under it.",
+   "applies_to": {
+    "box": [
+     960,
+     590,
+     1470,
+     1370
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "field-holes",
+   "text": "The eleven small filled rings in the north, east and southeast fields are holes: people drop through them into the tunnel below. They need no arrow.",
+   "applies_to": {
+    "box": [
+     1030,
+     640,
+     1470,
+     1210
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ice-cracks",
+   "text": "Eight narrow pits in the two low western fields are cracks in the ice, about 4 yalms deep, with no walkable floor in the data.",
+   "applies_to": {
+    "box": [
+     570,
+     1035,
+     900,
+     1365
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ridge-falls",
+   "text": "Thousandfall Ridge: the snow falls (x 687 to 752, and y 1168 to 1236) are floor on purpose, as on the game map, although the data has no walkable floor there. They are steep and lead down only. Only the cliff at the foot has a line, as on the game map. The hard change of tone halfway down comes from missing heights there, not from a step. A one-way arrow at each foot, to the west and to the south, would help.",
+   "applies_to": {
+    "box": [
+     684,
+     1040,
+     875,
+     1240
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ridge-tunnels",
+   "text": "The pale dashed ways inside the ridge are three storeys of tunnels that the data counts as unreached. Where two storeys cross, the lower one is broken off under the upper one. Doors _051 to _057 are openings in the falls above them, so no line is open there.",
+   "applies_to": {
+    "box": [
+     684,
+     1030,
+     920,
+     1240
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ridge-tunnels-reach",
+   "meant": true,
+   "text": "What svgq reach reports here is cut out by the dashed sides of tunnels and by the falls that lead down only. No walkway is shut.",
+   "applies_to": {
+    "box": [
+     684,
+     1030,
+     920,
+     1240
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "z052-tunnel",
+   "meant": true,
+   "text": "Exit z052 is reached through the tunnel under the southeast field; the field edge that crosses it lies above it.",
+   "applies_to": {
+    "box": [
+     1270,
+     1095,
+     1370,
+     1365
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exits-under-fields",
+   "text": "Exits z054 and z056 lie in tunnels under a field. The way past them is drawn only as dashed sides, with no floor in context, because that floor would cover the field.",
+   "applies_to": {
+    "box": [
+     1060,
+     690,
+     1370,
+     940
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pinnacle-link",
+   "text": "The tunnel from (1104,952) south to (1048,1104) is drawn as open, as the tunnels trim shows it. The data does not count it as reached.",
+   "applies_to": {
+    "box": [
+     1045,
+     935,
+     1195,
+     1112
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pinnacle-exits",
+   "text": "svgq reach calls z058 and z05c cut off from the others: from the upper fields people only slide down the falls of the ridge, and the way back up is not walkable. That is the game, not a shut wall.",
+   "applies_to": {
+    "box": [
+     1040,
+     890,
+     1200,
+     1112
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "8de84b65b16c3060e8c622d3fe01e13768f442aa",
+    "features.geojson": "a993c4d60aed3f0e98981e6aa34439e6bddd2620",
+    "frame.json": "4f6507ebec2131e8f18a8619c11c4aa6ecbeb1fc",
+    "trim.json": "5a73e097891c7f79bd40418116351cbbc66b6f61",
+    "walkable.geojson": "fb10a0b4154b98761666564c9786b66efbfdb398"
+   },
+   "outputs": {
+    "drawing.svg": "f50c115b388cf3bc4297cd2449c46283e94ad1d6"
+   }
+  }
+ ]
+}
