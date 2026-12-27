@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "62/1",
- "next_id": 6,
+ "next_id": 9,
  "rounds": [
   {
    "loop": 1,
@@ -239,6 +239,147 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F006",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "J-6",
+   "box": [
+    1314,
+    580,
+    1362,
+    960
+   ],
+   "ids": [
+    "ledge-t1b996",
+    "ledge-ted70b",
+    "ledge-25",
+    "ledge-t493ce",
+    "ledge-t00687",
+    "ledge-tbbed6",
+    "ledge-td0920",
+    "ledge-t9e573",
+    "ledge-27",
+    "ledge-28",
+    "ledge-29",
+    "ledge-30",
+    "ledge-36",
+    "ledge-37",
+    "ledge-tc9c6d",
+    "ledge-38",
+    "ledge-t516d5",
+    "ledge-39",
+    "ledge-t587ec",
+    "ledge-t2c4ba",
+    "ledge-t7e5ad",
+    "ledge-t2361f",
+    "ledge-t09814",
+    "ledge-t8dc6c",
+    "ledge-t2cb82",
+    "ledge-34",
+    "ledge-35",
+    "ledge-t31e65",
+    "ledge-t2bcd1",
+    "ledge-tada1e",
+    "ledge-32",
+    "ledge-33",
+    "ledge-tfc0b8",
+    "ledge-t19189",
+    "ledge-t99390"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "The lava has the tone of floor here, and is a brown pit on 62/2",
+   "text": "The two long chasms, round (1338, 770) and (1160, 1055), and the small pools in the halls and end rooms are filled with the floor's tone, so they read as lower ground people can walk on. The texture shows lava in all of them; under the bridges of the east chasm it lies at -41 yalm. 62/2 draws the same things (its chasm at (728, 960), its hall at (855, 920), its end rooms) as pits, closed lines with data-pit, filled brown (W-12). One kind of thing has one style in a zone (Z-01), and 62/2 is the one that fits W-12. Right: take the lava out of the floor and draw each listed pool, and each part of a chasm between its bridges, as one closed line with data-pit=\"1\". Bridges and walkways along the sides stay floor. Do the same for the lava beside the ways at (1018, 514), (1018, 578), (1530, 898), (1530, 962), (1342, 1008) and (1345, 1040), which lies under the decorator's gold now; rocks in it that the texture shows are second closed parts of the path, as on 62/2. Also in: I-8, I-9, H-4, L-7, J-8, D-8, H-6, L-5.",
+   "status": "open"
+  },
+  {
+   "id": "F007",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-4",
+   "box": [
+    952,
+    480,
+    1085,
+    606
+   ],
+   "ids": [
+    "lava-north-a",
+    "lava-north-b",
+    "lava-east-a",
+    "lava-east-b",
+    "lava-bridge-a",
+    "lava-bridge-b"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "Lava is drawn as gold buildings, and is a brown pit on 62/2",
+   "text": "These six shapes have the gold of a building (rm-f-building). They are lava, as the texture shows, and M-04 keeps lava ochre; gold means a building. 62/2 draws its lava, also where its game map fills it with gold (the pairs at (1120, 897) and (990, 1152) there), as brown pits (W-12), so the same thing has two colours in one zone (Z-01). Right: take these six shapes out of decor.svg. The cartographer has a finding of its own to draw the lava there as pits, and compose fills them. Also in: L-7, J-8.",
+   "status": "open"
+  },
+  {
+   "id": "F008",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "D-9",
+   "box": [
+    468,
+    1093,
+    488,
+    1113
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The cauldron of 62/2 is not drawn here",
+   "text": "At (478, 1103) the texture shows the same round cauldron, a dark disc in a stone ring, that 62/2 has at (1312, 1068) as the landmark `cauldron`. Here the spot is empty. One drawing for one landmark (Z-01): draw it as on 62/2, two circles with the paper colour inside, centred on (478, 1103).",
+   "status": "open"
   }
  ]
 }
