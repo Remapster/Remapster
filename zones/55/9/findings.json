@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "55/9",
- "next_id": 4,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -139,6 +139,42 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F015",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "K-6/a2",
+   "box": [
+    1342,
+    727,
+    1380,
+    745
+   ],
+   "ids": [
+    "floor-22",
+    "floor-23"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "Tunnel passages solid here, dashed on the other map",
+   "text": "The strips east to 55/10 and, at 1234,992, to 55/6 have solid sides; 55/10 and 55/6 draw the same two tunnels with dashed ones. All these tunnels have rock over them in the 3D view. Right: dashed sides on both maps (data-covered=\"yes\" on the strips named here).",
+   "status": "open"
   }
  ]
 }
