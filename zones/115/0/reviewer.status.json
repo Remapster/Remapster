@@ -1,0 +1,63 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "f8af6908bc6e0d7fb35adb668201cb86f8f8b7d6",
+      "drawing.svg": "c885cbb409a974a397b9707d90b31c5855d0618b",
+      "labels.json": "b51c09db2295a1aec24fa04176dd1555a6cf43c1",
+      "map.svg": "52e7e342bf08713471ca22237c59d102540e5b92"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "H-10/b4",
+       "severity": "low",
+       "category": "design",
+       "title": "The right foot of mountain.south crosses the plateau's edge"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "F-11/b4",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The arrow of the southwest Outer Horutoto Ruins starts out on the bay"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 medium, 1 low, sent back from the decorator"
+  }
+ ]
+}
