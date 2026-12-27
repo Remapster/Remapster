@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "cc75bbb01d6db165b442989e217fbd7b505c6151",
+    "edges.geojson": "36774c75763c58434310678a96fa90106e574d68",
+    "features.geojson": "beedc8b09538f2c31dd2bf1d4f3217783bf66ec3",
+    "frame.json": "4a8022655efb0d6afb0ffe1e43381add44d9daec",
+    "trim.json": "a9b04c3af66886cf2b860885f7f4486520fa5dd4",
+    "walkable.geojson": "da95791cdec5728e0a25e919bd9e5fcc3dab067e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -94,6 +112,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "island-rock-lines",
+   "text": "The rocks in the middle of the two round islands (wall-101, wall-102) have a short inner line like the boulders at the gates, so that they do not read as holes. The three pillars in the north cave are left plain: the texture map is empty inside them, so no top shows to draw.",
+   "applies_to": {
+    "box": [
+     920,
+     850,
+     1010,
+     1192
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -111,6 +147,23 @@
    },
    "outputs": {
     "decor.svg": "18d4ef955d37bcbe49dedf9d4ec3757a06a01b17",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "cc75bbb01d6db165b442989e217fbd7b505c6151",
+    "edges.geojson": "36774c75763c58434310678a96fa90106e574d68",
+    "features.geojson": "beedc8b09538f2c31dd2bf1d4f3217783bf66ec3",
+    "frame.json": "4a8022655efb0d6afb0ffe1e43381add44d9daec",
+    "trim.json": "a9b04c3af66886cf2b860885f7f4486520fa5dd4",
+    "walkable.geojson": "da95791cdec5728e0a25e919bd9e5fcc3dab067e"
+   },
+   "outputs": {
+    "decor.svg": "12a90fea4da2d6f3013d006b83353328d7652039",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

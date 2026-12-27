@@ -13,3 +13,12 @@ Unsure of:
 - The inner lines of the boulders are an addition. The game map draws plain rings; they can go without loss.
 - The wreck in the north bay would help a player find the way, but the game map leaves it out, so I did too.
 - Where the sea ends past the coast lines is a choice, not data.
+
+## r1
+
+No findings for me. The drawing changed at the ship and on the two round islands.
+
+- The three treads of the stern stairs moved to fit the new line beside them; one tread of the bow stairs is now parallel to the others.
+- The two rocks in the middle of the round islands have a short inner line, like the boulders.
+- No stairs and no boulders were added at the rock ramps or in the southeast passage, as the cartographer's notes ask.
+- Water, coast and the empty labels are as before.
