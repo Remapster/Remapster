@@ -149,6 +149,26 @@
       1,
       0
      ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "partly",
+     "text": "All five arm rooms have the machine: a ring open towards the arm and three short legs, at the points you gave, with the legs in the directions the texture shows. In the middle hall I added the three legs, but no separate ring. In the texture the ring there is about 6 px in radius, and the platform's end in wall-181 already runs round it at 7 px, so a ring would merge with that line; one drawn farther out would nearly fill the pit, which is only about 4 px wide there between the lines. I cannot see 35/2 from my sandbox. If its central-machine is drawn otherwise, send me its path and I will take it over.",
+     "changed": [
+      "north-tower-machine",
+      "north-tower-machine-legs",
+      "west-tower-machine",
+      "west-tower-machine-legs",
+      "east-tower-machine",
+      "east-tower-machine-legs",
+      "southwest-tower-machine",
+      "southwest-tower-machine-legs",
+      "southeast-tower-machine",
+      "southeast-tower-machine-legs",
+      "central-machine-legs"
+     ]
     }
    ],
    "role": "decorator",
@@ -180,6 +200,19 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Each of the four balconies has the red arrow across its front edge, up at the two northern ones and down at the two southern ones. In 3D the edge has no railing. The arrows are 45 % of the stencil's size: the hall in front is only 19 px deep, and at full size the head would lie outside its far wall. If 35/2 uses another size at the same balconies, tell me and I will match it.",
+     "changed": [
+      "drop-1",
+      "drop-2",
+      "drop-3",
+      "drop-4"
      ]
     }
    ],
