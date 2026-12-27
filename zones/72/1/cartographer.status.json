@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "27f1b212bed441a807553d7c2a79be80ed54ef79",
+    "features.geojson": "9685c54e2ef4424438b539f742e53cd676f25cc0",
+    "frame.json": "1045255278d2fb8ca684ab1e7ca97dd6d3a37d54",
+    "trim.json": "d03c8a8cb309efdb2d9d87ac7d7f6734075a7cbc",
+    "walkable.geojson": "e5300eb289fbd988fddf91955c85805a1b627eb3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -44,7 +61,7 @@
   },
   {
    "id": "terrace-arcade",
-   "text": "The terrace ends in the arc of the arcade, as on the game map and where the walkable floor ends. The balcony outside it has no walkable floor and is left out; the piers and the free pillars on the terrace have no lines, being small.",
+   "text": "The terrace ends in the arc of the arcade, as on the game map and where the walkable floor ends. The balcony outside it has no walkable floor and is left out; the piers have no lines.",
    "applies_to": {
     "box": [
      932,
@@ -153,6 +170,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "terrace-pillars",
+   "text": "The two free pillars on the south terrace, at (996,1126) and (1052,1126), are now closed wall outlines in the drawing (wall-t7c7a7, wall-t114b5), for F005. F001 asks the decorator for circles at the same two spots: please do not draw them a second time. The half pillars in the side walls at (972,1120) and (1080,1120) stay left out.",
+   "applies_to": {
+    "box": [
+     990,
+     1120,
+     1058,
+     1133
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -169,6 +205,21 @@
    },
    "outputs": {
     "drawing.svg": "7457dd7865b427a033026cdd311274ec02d291ac"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "27f1b212bed441a807553d7c2a79be80ed54ef79",
+    "features.geojson": "9685c54e2ef4424438b539f742e53cd676f25cc0",
+    "frame.json": "1045255278d2fb8ca684ab1e7ca97dd6d3a37d54",
+    "trim.json": "d03c8a8cb309efdb2d9d87ac7d7f6734075a7cbc",
+    "walkable.geojson": "e5300eb289fbd988fddf91955c85805a1b627eb3"
+   },
+   "outputs": {
+    "drawing.svg": "8b90ff9dc5466e26fc6d29d8ae9b7f6d96f86ae5"
    }
   }
  ]
