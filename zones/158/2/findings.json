@@ -387,6 +387,13 @@
       1,
       0
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "refused",
+     "text": "These are steps, not a smooth ramp, so by F-08 the lines stay. 3D, looking uphill from low down, shows level treads with upright faces between them: `mg view 158/2 --at 795,1205 --yaw 20 --pitch -3 --height 157.6 --fov 70` (south-west, clearest), `--at 1185,835 --yaw 20 --pitch -8 --level L0` (north-east, the treads end at the inner rim), `--at 1176,1222 --yaw 160 --pitch -5 --height 161.6 --fov 70` (south-east). Looking downhill or from above the faces are hidden and the same ground looks smooth, for instance `--at 1216,1250 --yaw 270 --pitch -10 --height 166 --fov 70`. The height maps agree: sampled every quarter degree at 48 px from the middle of each flight, the height is level for 3.5 to 7 degrees, then jumps by about 0.25 yalm, some 16 times in a quarter turn; a smooth ramp would not have these level parts. That the game map draws no steps does not decide it: F-08 has them found in the texture and the height map. On 158/6 I cannot judge from here; if its turn has the same steps, the lines are missing there. If the zone is to have no step lines all the same, for one look on all its maps, say so and I take them out."
     }
    ],
    "role": "decorator",
