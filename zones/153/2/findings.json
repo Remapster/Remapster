@@ -49,6 +49,51 @@
     "J-13": "arrow starts where the drawn tunnel ends and points along it, its label just below, clear of all lines; clean"
    },
    "summary": "The map is complete and easy to read: the cavern, the pond with its streams, the island's tree, the five passages and the exit are in place, and every wall joins. One question is left for the editors: whether people can climb the steep falls in the north, west and east passages. Nothing is asked of the roles."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T09:23Z",
+   "reviewed": {
+    "decor.svg": "762ae1c1b17c33b437cf7baa54d7bc3e071a30d3",
+    "drawing.svg": "e2b35da66700dca47af918697b1def1b69707cda",
+    "labels.json": "bee8c406538a5a94fdbbf76dc1f1ce1e46b6ea67",
+    "map.svg": "435fd97f1903e7626a9dfb3995e46fcf658a6066"
+   },
+   "coverage": {
+    "H-8": "the trunk has one closed outline with paper inside, the symbol stands in it and touches no line, a strip of floor stays all round; the island's shore is a soft curve",
+    "I-8": "both banks of the east stream curved and at full width, no gap to the floor; clean",
+    "H-9": "south stream leaves the pond between curved banks; clean",
+    "I-9": "southeast corner of the pond curved, the wall below unchanged; clean",
+    "H-5": "north passage fades out open, unchanged; clean",
+    "G-6": "north wall unchanged; clean",
+    "H-6": "the stream's banks are curved, end at the wall corners and leave the way open; the fall beyond is still F001",
+    "F-6": "northwest passage open, walls unchanged; clean",
+    "F-7": "west wall unchanged; clean",
+    "G-7": "northwest corner of the pond is a soft curve, fill and floor meet under the line; clean",
+    "I-6": "northeast wall unchanged; clean",
+    "H-7": "stream opens into the pond in soft curves, line at full width; clean",
+    "I-7": "northeast corner of the pond curved, no gap; wall unchanged; clean",
+    "E-8": "west passage fades out open, unchanged; clean",
+    "F-8": "west stream's banks curved, they end at the wall corners and the way stays open; its fall is part of F001",
+    "J-7": "wall of the northeast bay unchanged; clean",
+    "J-8": "east stream's banks curved, they end at the wall corners and the way stays open; its fall is part of F001",
+    "K-8": "east passage fades out open, unchanged; clean",
+    "G-8": "west stream meets the pond in soft curves; at b4 to c4 a sliver of paper about 1 px wide lies between floor-3 and the line, seen only at zoom 16, no finding",
+    "F-9": "west wall unchanged; clean",
+    "G-9": "southwest corner of the pond curved; clean",
+    "F-10": "southwest wall unchanged; clean",
+    "G-10": "mouth of the southwest passage open, unchanged; clean",
+    "J-9": "southeast wall of the bay unchanged; clean",
+    "I-10": "north and east bank of the basin curved, wall unchanged; clean",
+    "H-10": "both banks of the south stream curved, the west one ends on the wall; clean",
+    "G-11": "southwest passage fades out open, unchanged; clean",
+    "H-11": "basin wall unchanged, water up to it; clean",
+    "I-11": "the basin's east bank curved, the strip beside it still leads into the tunnel; clean",
+    "I-12": "southeast tunnel unchanged; clean",
+    "J-12": "tunnel open across the exit, unchanged; clean"
+   },
+   "summary": "The map is complete and easy to read. The great tree's trunk now has its outline and the pond's edge is curved and at full width; both changes left the walls and ways as they were. Only the question to the editors is open: whether people can climb the falls in the north, west and east passages."
   }
  ],
  "findings": [
@@ -81,6 +126,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Nothing has changed in the three passages, and no file here says whether people can climb the falls. It waits for an editor's answer."
     }
    ]
   },
@@ -111,6 +163,13 @@
       "wall-t6e6ae",
       "floor-4"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-t6e6ae is one closed natural line along the trunk's foot in the texture and height maps. Paper shows inside, the symbol stands in it and touches no line, and a strip of floor stays all round."
     }
    ],
    "role": "cartographer",
@@ -128,7 +187,7 @@
    "category": "missing",
    "title": "The great tree's trunk has no outline, though both trees on map 1 have one",
    "text": "The same giant tree stands on islands of 153/1 and here. On 153/1 its trunk is a closed natural outline with paper inside (wall-tbf8e8, wall-t989cc), and the tree symbol stands in it. Here the island floor-4 is open floor right under the symbol great-tree, as if people could walk through the middle. In 3D (mg view 153 2 --at 1024,1220 --yaw 0 --pitch -5 --height 34) a trunk stands there that fills most of the island. The traced lines have parts of its foot: wall-t6e6ae, wall-tb7771 and wall-t6b1d1 in walls.svg, together about x 994 to 1059, y 995 to 1058. Right is one closed rm-s-wall round the trunk along those lines, joined where they leave gaps, with the floor taken out inside and the strip of floor round it kept, as on 153/1 (Z-01). It is a trunk, so no hole or pit mark. The tree symbol stays.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F003",
@@ -161,6 +220,13 @@
       "shore.island",
       "water.pond"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All five shore lines are soft curves and show at their full width, and the pond's fill follows them. They end at the wall corners and leave the three passages open. Map 153/1 is not in this folder, so I judged by the finding's words and S-04, not side by side."
     }
    ],
    "role": "decorator",
@@ -182,7 +248,7 @@
    "category": "design",
    "title": "The pond's edge is thinner and more angular than on map 1",
    "text": "On 153/1 the pond edges (edge.west-pool, edge.south-pool) are soft curves and show at their full width. Here the edge is made of straight pieces with corners and shows clearly thinner, though the class is the same. The edges of 153/1 are on the layer decorations, these are on water; that may be why. Right is the edge as on 153/1: curved, and as wide (Z-01, S-04). The pond's fill should follow the same curve.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
