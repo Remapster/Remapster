@@ -1,0 +1,149 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "fd6d4f6f3cb418d74105401dd9cc2330b91e0a3a",
+    "features.geojson": "50ba0ca431bb5792c7ac1043bb65bd4898d155f9",
+    "frame.json": "a886558d5a65c9a33b49f57c099b635717563185",
+    "trim.json": "343b945ae3598e1c7271c1663eafa4d6ac9d1a62",
+    "walkable.geojson": "bd50e9e2e2253ef978ac19ea1cf42a1e0c501423"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "chasm-pits",
+   "text": "The three long chasms are drawn as pits: lava some 27 yalms below, no floor anywhere under them. The game map draws each as one plain long shape, without the ledges and the rock bridge; both are real floor and the only way over, so they are drawn. The bridges are about 8 px wide and the ledges 5 to 8 px, as in the data.",
+   "applies_to": {
+    "box": [
+     832,
+     768,
+     1216,
+     1152
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ledge-ends",
+   "text": "The ledges in the chasms run out to a point where the rock gets too narrow to walk. Beyond that the pit reaches the chasm wall, and one line stands for both. The flat tops above the ledges are crags nobody reaches: left out on purpose.",
+   "applies_to": {
+    "box": [
+     832,
+     768,
+     1216,
+     1152
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lava-pools",
+   "text": "The eight small shapes beside the four causeways are lava pools, about 6 yalms below the floor, as on the game map. Drawn as pits. The two rocks in each are left out, and so is the dark hollow behind each pool: only the lava leads there.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-lava",
+   "text": "This lava pit is not on the game map. It is drawn because it is larger than the pools and the data marks it as not floor. Its rock tongue is simplified to one bay.",
+   "applies_to": {
+    "box": [
+     850,
+     1220,
+     892,
+     1260
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "small-lava-left-out",
+   "text": "Small lava holes are left as plain floor, as on the game map: at 853,1203, 909,1236, 1293,1172, 1259,1174, 1256,1195, 1062,738 and 985,1054. In the picture the lava lies 2.5 to 3 yalms down, so svgq.py drops lists them. The surveyor reports floor in the data over them. To be checked if somebody knows the place.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "door-1rp",
+   "text": "svgq.py doors says a wall runs through door _1rp. The door's box is 24 px long and the tunnel there about 17 px wide, so the tunnel's own sides cross the box. The way is open at its true width.",
+   "applies_to": {
+    "box": [
+     886,
+     912,
+     906,
+     944
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passages",
+   "text": "Two passages, both open: north to map 63/2 at 736,704 and east to map 63/7 at 1088,736. The game map closes both. The floor past them is set to not covered, so that both look alike: compose had dashed only the eastern one.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "fd6d4f6f3cb418d74105401dd9cc2330b91e0a3a",
+    "features.geojson": "50ba0ca431bb5792c7ac1043bb65bd4898d155f9",
+    "frame.json": "a886558d5a65c9a33b49f57c099b635717563185",
+    "trim.json": "343b945ae3598e1c7271c1663eafa4d6ac9d1a62",
+    "walkable.geojson": "bd50e9e2e2253ef978ac19ea1cf42a1e0c501423"
+   },
+   "outputs": {
+    "drawing.svg": "84914ec631bc23465507ebf1683f85da4bf125a2"
+   }
+  }
+ ]
+}
