@@ -1,0 +1,97 @@
+{
+ "format": "remapster-findings/2",
+ "map": "162/1",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T10:37Z",
+   "reviewed": {
+    "decor.svg": "1b629729c21214c5723e277f21dccf7e8132b585",
+    "drawing.svg": "0ea30eb98b58479ec9afe9399250333ba5f532fb",
+    "labels.json": "a63d46fa10f1e5111c6a0c86bda789a75d228e72",
+    "map.svg": "439eb7fdfaff398644ce673909ba5a0fe6597ff6"
+   },
+   "coverage": {
+    "H-6": "stair loop: shape as data and game map, stair lines on both climbing legs, level piece at the far end plain",
+    "G-7": "rooms and the three doors match the texture and the game map",
+    "H-7": "rooms and doors match the data; the east stair leg looks open into the room below at 1003-1013,835: raised",
+    "G-8": "hall's west side and the west link are straight, closed and joined",
+    "H-8": "hall, three north links and corridor mouth open and in place; pillar feet left out as on the game map; the unlined gallery strip is only a slightly lighter tone, its reason is good",
+    "I-8": "corridor's two walls run straight and even, no break",
+    "J-8": "corners join, the way past fades, arrow and label at the true end; the three flights of steps have no stair lines: raised",
+    "G-9": "hall corner, west link and big room match the data, doors open",
+    "H-9": "links and rooms match the data and the game map, doors open, walls join",
+    "G-10": "both rooms and the door between them match the data",
+    "H-10": "rooms and doors match; the south loop has the same false opening at 1003-1013,1277: raised with the north one"
+   },
+   "summary": "The map matches the game map and the data: rooms, all 31 doors, hall, links, corridor and exit label are right. Two faults: the upper ends of both stair loops look open into the rooms below them, where there is no way, and the steps of the corridor to the Baileys are not drawn."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-7/b1",
+   "box": [
+    1001,
+    824,
+    1015,
+    838
+   ],
+   "ids": [
+    "wall-33",
+    "wall-34",
+    "floor-1",
+    "floor-7"
+   ],
+   "severity": "high",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The upper stair ends look open into the rooms below",
+   "text": "The east leg of the north loop ends 16 yalms up, over the room's wall, and there is no way from it into the room below (floor at 0). On the map its floor runs into the room's floor, and wall-33 across it is so faint that it reads as one more stair line. A player in that room would look for stairs here, as at the west leg, which really is open. The game map draws the room's wall solid and dark across this end, and lets the leg fade out before it. Right: a full wall line across, from (1003, 835) to (1013, 835), as the rest of the room's outline, in place of the faint wall-33. The leg should still read as a way that goes on to map 162/2: let its floor fade out short of that wall, as the game map does, for instance with its last piece in context, if that works there. The west leg stays open. Also in: H-10, the south loop, wall-34 from (1003, 1277) to (1013, 1277).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "J-8/b3",
+   "box": [
+    1217,
+    985,
+    1280,
+    1062
+   ],
+   "ids": [
+    "floor-3"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The corridor's three flights of steps are not drawn",
+   "text": "The handoff corridor-ramps says these slopes are smooth ramps. In 3D they have steps with clear edges across the way, like those of the stair loops, which have stair lines: see mg view at 1220,1056 yaw 90 pitch -30, at 1248,1052 yaw 0 pitch -20, and at 1277,991 yaw 270 pitch 10. By F-08 stairs are drawn. Right: stair lines across the way, as in stair-north-west, on three flights: going east from about x 1218 to 1241 (0 to -4 yalms), going north from about y 1050 to 999 (-4 to -12), and going east from about x 1255 to 1277 (-12 to -16). The two corners between them are level and stay plain.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
