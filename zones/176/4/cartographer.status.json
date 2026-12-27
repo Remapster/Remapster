@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f6b9dceff11d04b82f73d1e391d854a8a7ae5e1d",
+    "features.geojson": "e1070e5b56d0e159ad12e58a98c07648cb651080",
+    "frame.json": "32ef1b5ef2cdd8c41dd60769d0e1cc6fa9f9881a",
+    "trim.json": "a184f4d7fe5a7c91e014efbcc409cd582b4b875c",
+    "walkable.geojson": "b24f50ada300dade16ef26849c49073cd87ced5c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -83,8 +100,8 @@
    "at": "2026-12-27"
   },
   {
-   "id": "south-west-pit",
-   "text": "The trench in the south-west chamber lies about 5 yalm under the floor and runs into a dark burrow that ends blind. No walkable floor in it, so it is drawn as a pit, in the place where the game map has its darker shape. The narrow rock rim along its east side is left out.",
+   "id": "south-west-pool",
+   "text": "The closed line wall-120 in the south-west chamber is the shore of a pool, no longer a pit (F002). Its inside has no floor: the decorator fills that shape with water in the pond colour. The game map has its own greener shape here, and the data flags water in the trench down to about y 1463; the short burrow south of that is part of the same shape. The 3D view shows no water surface. The dark pebble ground north of the line stays floor. The bed lies about 5 yalm under the floor. The narrow rock rim along its east side is left out.",
    "applies_to": {
     "box": [
      615,
@@ -135,6 +152,21 @@
    },
    "outputs": {
     "drawing.svg": "afe96939bda2acfbc423642c9fb1fa82292d3962"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f6b9dceff11d04b82f73d1e391d854a8a7ae5e1d",
+    "features.geojson": "e1070e5b56d0e159ad12e58a98c07648cb651080",
+    "frame.json": "32ef1b5ef2cdd8c41dd60769d0e1cc6fa9f9881a",
+    "trim.json": "a184f4d7fe5a7c91e014efbcc409cd582b4b875c",
+    "walkable.geojson": "b24f50ada300dade16ef26849c49073cd87ced5c"
+   },
+   "outputs": {
+    "drawing.svg": "af6b26fe47b065102ae6d771b6f283516e88804e"
    }
   }
  ]
