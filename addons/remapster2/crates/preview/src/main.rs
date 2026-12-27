@@ -84,7 +84,7 @@ fn run() -> Result<(), String> {
     let (mut themes, mut player, mut time, mut weather) = (PathBuf::new(), PathBuf::new(), None, None);
     let (mut scan, mut track, mut moved) = (None, None, [0.0; 2]);
     let (mut camera, mut sees, mut menu_open) = (None, None, false);
-    let (mut pins, mut chooses, mut types) = (0, false, None::<String>);
+    let (mut pins, mut has_pins, mut chooses, mut types) = (0, false, false, None::<String>);
     let mut all = std::env::args().skip(1);
     while let Some(argument) = all.next() {
         match argument.as_str() {
@@ -210,9 +210,12 @@ fn run() -> Result<(), String> {
         quiet += 1;
         if let Some(done) = worker.step(&wanted, &mut Vec::new) {
             match done {
+                // Those of the file come again when it changes, also when another preview wrote it.
                 Done::Pins { .. } if pins > 0 => {
-                    let pins = (0..std::mem::take(&mut pins)).map(|n| pin(n, &now)).collect();
-                    core.done(Done::Pins { pins, applied: Vec::new(), good: true });
+                    if !std::mem::replace(&mut has_pins, true) {
+                        let pins = (0..pins).map(|n| pin(n, &now)).collect();
+                        core.done(Done::Pins { pins, applied: Vec::new(), good: true });
+                    }
                 }
                 Done::More => {}
                 // Nobody plays here who could be new.
