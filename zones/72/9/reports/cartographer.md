@@ -1,6 +1,6 @@
-# Alzadaal Undersea Ruins, map 72/9, round r0
+# Alzadaal Undersea Ruins, map 72/9, round r1
 
-There was no feedback and no finding to answer.
+F002 is fixed: the two free-standing columns in the south of the hall are drawn, on their traced lines, with no floor inside. Nothing else changed since r0.
 
 ## Drawn
 
@@ -14,12 +14,11 @@ There was no feedback and no finding to answer.
 
 - The terrace, its parapet, the arcade's pillars and the rocks south of the hall: scenery.
 - The bend of corridor behind the exit, up to a closed double door.
-- The two free-standing pillars in the south of the hall. I tried them, and they came out as heavy blobs.
 - The floor doors _20r and _20s: far off this map, with no floor near them.
 - The drops of 1.6 yalms the check still lists: feet of the pillars along the walls.
 
 ## Unsure
 
 - Whether people ever walk the bend behind the exit. If they do, it belongs on the map.
-- The two pillars measure about 11 square yalms each, a little over the limit in W-08, so they could be drawn.
+- Whether the red arrow at the ledge keeps clear of the west column. The decorator is told.
 - How people leave the south of the hall. The data shows no way up.

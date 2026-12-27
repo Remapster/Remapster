@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "36269f22d40c33c06cebd8acebf15594ae86f9ee",
+    "features.geojson": "2510b3646173187d167e146b1bf13304e519b145",
+    "frame.json": "bd826f03867669897bac05d934ffacf0d328cfe5",
+    "trim.json": "8b9790fc81b65b5fe004b6b313bd86730cab629d",
+    "walkable.geojson": "8d264b4e31e3394d22ead11f1b01364c0495e0a8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -141,9 +158,10 @@
      1104
     ]
    },
-   "text": "Three round pools on low square bases, centres (982, 1066), (1066, 1066) and (1024, 1092). Two free-standing round pillars, about 6 px across, at (996, 1094) and (1052, 1094): I left their outlines out, as they came out as heavy blobs and the game map has none. Yours to add in a light form if they help.",
+   "text": "Three round pools on low square bases, centres (982, 1066), (1066, 1066) and (1024, 1092). The two free-standing round columns at (996, 1094) and (1052, 1094) are now drawn as walls, wall-t73159 and wall-t38336 (F002): add none of your own there. The red arrow at the ledge runs close by the west column by the reviewer's box in F001, so check that it keeps clear of it.",
    "for": [
-    "decorator"
+    "decorator",
+    "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
@@ -164,6 +182,21 @@
    },
    "outputs": {
     "drawing.svg": "861ccc431d06aedc6789914cdf8a9be75ff05c4e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "36269f22d40c33c06cebd8acebf15594ae86f9ee",
+    "features.geojson": "2510b3646173187d167e146b1bf13304e519b145",
+    "frame.json": "bd826f03867669897bac05d934ffacf0d328cfe5",
+    "trim.json": "8b9790fc81b65b5fe004b6b313bd86730cab629d",
+    "walkable.geojson": "8d264b4e31e3394d22ead11f1b01364c0495e0a8"
+   },
+   "outputs": {
+    "drawing.svg": "716a77b1bb8eccdd113cc8e3c17121102556a7a3"
    }
   }
  ]
