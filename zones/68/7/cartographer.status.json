@@ -1,0 +1,154 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "8ab868b1d3d974ce67ff2615c818eba5d9553d3f",
+    "features.geojson": "8f8541c549351b5f2858598b845f99d99d1b9111",
+    "frame.json": "810908ff42b0c2fd75d717fb1eeeda2a3f816365",
+    "trim.json": "9a90bb8e6c0bd66ae35d007cc0491e99c947ce1a",
+    "walkable.geojson": "5bc4342eaa56e5ccc6af77b133b9d183feebb17e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "wajaom-end",
+   "text": "The map's floor ends at the zone line at x 713. Past it a short straight way runs on to x 748 and fades, as on the game map. The data has the tunnel bend north there up to y 1248; players change zone before the bend, so it is left out on purpose. It is set as not covered, so its sides are solid like the rest of the cave.",
+   "applies_to": {
+    "box": [
+     705,
+     1240,
+     760,
+     1295
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wajaom-label",
+   "text": "The exit label and arrow start out on top of the round cave and its tunnels. The game map has the arrow above the tunnel, near (725, 1240), with the name over it.",
+   "applies_to": {
+    "box": [
+     640,
+     1170,
+     960,
+     1300
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "round-cave",
+   "text": "Plain ground, not water: the data's water flag is wrong here. Draw no water.",
+   "applies_to": {
+    "box": [
+     798,
+     1212,
+     868,
+     1284
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "added-ways",
+   "text": "The game map leaves out the round cave in the north-east with its tunnel to 68/6, the tunnel west to 68/3 and the way north to 68/2, where it closes the cave. People walk all three, so they are drawn and open.",
+   "applies_to": {
+    "box": [
+     860,
+     680,
+     1580,
+     1100
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "columns",
+   "text": "Stone columns stand in the big hall near (1412, 796), (1264, 857), (1283, 869) and (1362, 867), and six thin ones in the north-east cave. The game map draws none, so they have no line and the floor runs on under them. Drops reported at these spots are the columns.",
+   "applies_to": {
+    "box": [
+     1240,
+     696,
+     1510,
+     890
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "slopes-no-ledge",
+   "text": "The two mounds in the big hall near (1312, 830) and (1378, 832) and the shelf on the east side of the small cave near (1064, 1030) are slopes with hardly a step over 1 yalm: no ledges.",
+   "applies_to": {
+    "box": [
+     1040,
+     800,
+     1410,
+     1050
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "8ab868b1d3d974ce67ff2615c818eba5d9553d3f",
+    "features.geojson": "8f8541c549351b5f2858598b845f99d99d1b9111",
+    "frame.json": "810908ff42b0c2fd75d717fb1eeeda2a3f816365",
+    "trim.json": "9a90bb8e6c0bd66ae35d007cc0491e99c947ce1a",
+    "walkable.geojson": "5bc4342eaa56e5ccc6af77b133b9d183feebb17e"
+   },
+   "outputs": {
+    "drawing.svg": "08e362815411a920c5f3cb3124faa744d2e79f65"
+   }
+  }
+ ]
+}
