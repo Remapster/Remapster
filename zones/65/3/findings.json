@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "65/3",
- "next_id": 11,
+ "next_id": 12,
  "rounds": [
   {
    "loop": 1,
@@ -352,6 +352,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "The streams are drawn along the banks in the texture, but floor-1 hides both, so the finished map shows none. The decorator's part is done; it stays open until the cartographer has cut them out, which is a new finding of this review."
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "The finished map still shows no stream, as floor-1 covers both; the cut is a new finding for the cartographer. One thing is left for the decorator: the streams here have `rm-f-water`, and those of 65/1 `rm-f-pond`, so once they show they would have another colour. Both beds are closed at each end, standing water like the pools beside them. Right: `rm-f-pond` for the fill here too; the shapes and the edge stay.",
+     "zone": [
+      1,
+      1
+     ]
     }
    ],
    "role": "decorator",
@@ -458,6 +469,17 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "All four are half circles 40 px wide with an outline and a ring, the round side to the court, and the terrace before each stays open. I cannot see 65/1 from here: whether the ring has the same size and place is for the zone review."
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "The huts now have the size and the ring, but they stand the other way round. My text did not say this clearly. On 65/1 the round side points away from the court, into the hill, and the side to the court is a shallow front that bulges about 7 px. Here the round side points into the court and a straight line with square corners stands out in the land. Right, for house-north, after `house.f8`: M877,912 L883,912 L888,916 L896,919 L906,916 L913,912 L916,912 C916,900 908,893 896,893 C885,893 877,900 877,912 Z. The other three are the same shape, turned: the round side south for house-south and house-east, west for house-west. The ring is thinner and paler on 65/1: `rm-s-decoration`, radius 6, in the middle of the half circle, at (896, 905) for house-north. Where the court's wall then no longer reaches a hut, tell the cartographer.",
+     "zone": [
+      1,
+      1
+     ]
     }
    ],
    "role": "decorator",
@@ -478,7 +500,7 @@
    "category": "design",
    "title": "The four big huts are drawn otherwise than the same huts on 65/1",
    "text": "The huts built into the hillside round the courts look the same in the texture of both maps, and in 3D (here at (895, 985)) show a round front with a door under a wide roof. 65/1 draws each as a half circle about 40 px wide, outlined with `rm-s-building`, with a small ring for the dome (`house.f8`, `house-dome.f8`). Here each is a flat paper lens about 25 px wide with no outline of its own and no ring, and does not read as a hut. Z-01: one drawing for one landmark. Right: the drawing of 65/1 at all four, turned to its own side of the court. Also in: G-8, H-8, I-9.",
-   "status": "fixed"
+   "status": "open"
   },
   {
    "id": "F009",
@@ -562,6 +584,41 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F011",
+   "zone_finding": "F008",
+   "loop": 1,
+   "raised": 1,
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      1
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-7/b4",
+   "box": [
+    770,
+    930,
+    1175,
+    1110
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "floor-1 lies over both streams, so none shows",
+   "text": "The decorator has drawn `water.stream-west` and `water.stream-east` along the banks (F004), but floor-1 is one whole piece over them and compose puts water under the floor. The finished map still shows plain floor in both courts. On 65/1 floor-1 has a hole for each stream, and there they show. Nobody walks in the beds: the walkable floor has a gap there. Right: cut the outlines of the two streams out of floor-1 (`fill-rule=\"evenodd\"`, as on 65/1). The walkways floor-2 and floor-3 stay whole over them. If this is already raised on the map itself, it is the same fault.",
+   "status": "open"
   }
  ]
 }
