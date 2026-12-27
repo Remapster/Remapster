@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "195/15",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -41,5 +41,41 @@
    "summary": "The map follows the data and the game map: all corridors, chambers and halls are there, every door is open and every way can be followed. The sunken halls, the one-way ledge in the east hall, the stairs and the exit read clearly. No findings."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-6",
+   "box": [
+    904,
+    776,
+    952,
+    804
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "high",
+   "category": "missing",
+   "title": "The holes that drop down to map 195/16 are not drawn",
+   "text": "In ten of the bone pits the walkable floor has a hole about 6 px wide, and each lies over walked floor of 195/16, some 27 to 31 yalms lower. Seen from 195/16 in 3D, shafts open in the ceiling at the four of these places looked at, and in the crypt under the middle chamber. The map shows plain floor, so a player falls to another map with no warning and does not see that this is a way there. By W-11 a hole people can drop through is drawn, however small. Centres in px: north hall (928, 781), (909, 800), (947, 800); west hall (736, 973), (755, 992), (736, 1011); south hall (928, 1165), (909, 1184), (928, 1184); middle chamber (928, 992). Right: one closed built wall line round each of these ten with data-hole=\"1\", and the floor taken out inside it; walkable.geojson has the ten outlines. Only these ten: the other pits, all those of the east hall among them, have walkable floor and stay as they are. No red arrow (E-09). Also in: F-8, G-8, G-9.",
+   "status": "open"
+  }
+ ]
 }
