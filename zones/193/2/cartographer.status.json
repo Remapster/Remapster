@@ -19,15 +19,32 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "6db5ccbeda7cc4ab29d435281de1814d45f18bfb",
+    "features.geojson": "ed6f891d53dccdfc58e324db72c9d3ffb08c34c3",
+    "frame.json": "dedc6c542f78314a9efcbc0b96cc2d0c04467baf",
+    "trim.json": "61fbe31dc4880527869c7a23bd4c665c76d4f1d6",
+    "walkable.geojson": "7bc25c8492849f0b56b65698e773eca1d26ae362"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "rock-pillars-drawn",
-   "text": "The two small closed outlines in the south hall are rock pillars from floor to ceiling, about 16 square yalms each, so over the 9 of W-08. The floor is open round them. They are no holes or pits and carry no mark. The game map does not draw them.",
+   "text": "The three small closed outlines in the south hall, wall-1, wall-2 and wall-3, are rock pillars, about 16 to 20 square yalms each, so over the 9 of W-08. The floor is open round them. They are no holes or pits and carry no mark. The game map does not draw them. walkable.geojson counts the inside of wall-3 as floor, but it is rock up to 44 yalm.",
    "applies_to": {
     "box": [
-     1068,
+     1038,
      1286,
      1104,
      1360
@@ -112,6 +129,21 @@
    },
    "outputs": {
     "drawing.svg": "e8a373cb3abb6a0d39ed15e513bbea1b4e6207da"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "6db5ccbeda7cc4ab29d435281de1814d45f18bfb",
+    "features.geojson": "ed6f891d53dccdfc58e324db72c9d3ffb08c34c3",
+    "frame.json": "dedc6c542f78314a9efcbc0b96cc2d0c04467baf",
+    "trim.json": "61fbe31dc4880527869c7a23bd4c665c76d4f1d6",
+    "walkable.geojson": "7bc25c8492849f0b56b65698e773eca1d26ae362"
+   },
+   "outputs": {
+    "drawing.svg": "1dc95a9b22ac3f04464f5f78d694890dde4768f7"
    }
   }
  ]
