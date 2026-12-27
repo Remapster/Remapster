@@ -1,0 +1,169 @@
+{
+ "format": "remapster-findings/2",
+ "map": "55/6",
+ "next_id": 5,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T14:45Z",
+   "reviewed": {
+    "decor.svg": "f81a71de7031198cea36a534c38ec828d683b3d0",
+    "drawing.svg": "8ce6c328ad7f89f5776d80425e5519a8331bf238",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "6425f8f2c754fa6592d45b567775d16aea596692"
+   },
+   "coverage": {
+    "F-6": "the way to 55/9 is open at its door and fades out",
+    "G-6": "T-shaped tunnel follows the data, dead end in the east closed",
+    "F-7": "cave wall and shore follow the data",
+    "G-7": "cave and pillars are right; the beach is pinched shut below the terrace at d4, as the cliff falls straight to the water there and the game map's lines touch too",
+    "H-6": "lagoon arm, beach and tunnel follow the data",
+    "I-6": "the way to 55/10 is open and fades out",
+    "H-7": "shores follow the data; the terrace's ledge is closed, as its handoff says",
+    "I-7": "beach wall and the bend of the tunnel follow the data",
+    "E-7": "two caves follow the data; ledge-4 ends where the slope becomes walkable",
+    "D-8": "the way to 55/9 is open and fades out",
+    "E-8": "dead end, cave and ledge-3 follow the data; its free end is where the slope can be walked",
+    "I-8": "cave, beach and shore follow the data; the plank bridge at b4 is open and joins the beach",
+    "J-8": "the way to 55/7 is open; boulder and pale coast to the east as on the game map",
+    "F-8": "caves with their pillars and the beach wall follow the data; the way south is open",
+    "G-8": "rocks, peninsula and boulders are right; the high rock on the islet at d4 is not drawn",
+    "F-9": "way to 55/2 fades out; the beach at d3 has a wall inside its shore; wall-2 pokes out at d1; reach's spot at d3 is sea bed",
+    "G-9": "west shore and the plank bridge join well; reach's spot at c4 is sea bed",
+    "H-8": "open lagoon, the boulder's north side is right",
+    "H-9": "way under the scaffold is open, walls follow the data",
+    "I-9": "three plank bridges are open, door _1jb is the east one; reach's spots at c1 and d1 are sea bed; the way east ends hard on the water",
+    "G-10": "shore and both rocks follow the data",
+    "H-10": "shore, inner rock and plank to the wreck are right; ledge-5 ends where the slope can be walked",
+    "G-11": "the way past the stern leads to land on 55/2 but ends hard on the water; reach's spot at d2 is driftwood",
+    "H-11": "decks, hatches and stairs are where the texture has them; ledge-7 stops at the mast's foot beside the stairs"
+   },
+   "summary": "The map follows the data and the game map closely: caves, lagoon, islets, plank bridges and the wreck are all there and can be followed. One high rock on the islet at G-8 is missing; the rest are blemishes at the south-west beach and at two open ends over water."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "G-8/d4",
+   "box": [
+    922,
+    1053,
+    937,
+    1067
+   ],
+   "ids": [
+    "wall-5",
+    "floor-1"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The high rock on the islet is not drawn",
+   "text": "On the islet north of the plank bridge at (929, 1087) stands a steep rock, about 10 by 11 px, from (924, 1055) to (935, 1066). Its top is at 8 to 9.6 yalm, the islet round it at 2.5 to 4.5, so it is a drop of about 5 yalm on every side that nobody walks up (W-05). mg view from (929, 1082) to the north shows it straight ahead of the bridge. The map shows flat floor there. The other boulders of this map are drawn as closed outlines with paper inside; this one should be too, as a natural line. wall-tbd4ba in walls.svg traces only its east side; the height map of the atoll trim shows the whole foot. The islet's floor stays open all round it.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "F-9/d3",
+   "box": [
+    808,
+    1150,
+    828,
+    1190
+   ],
+   "ids": [
+    "floor-15"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The beach that runs on to map 55/2 has a wall inside its shore",
+   "text": "Past the data's edge at y 1152 the east side of floor-15 runs almost straight down from (810, 1152) to (814, 1184), so compose draws a dark wall there. The shore, coast-south, bows out to (825, 1174). Between the two lies a strip of bare paper up to 11 px wide. mg view with --of zone shows open beach up to the water there, with no wall in it, and the game map has one line only, the coast. The east edge of floor-15 should follow the coast from (810, 1152) by (820, 1160) and (825, 1174), so that beach and shore share one line.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "F-9/d1",
+   "box": [
+    796,
+    1108,
+    804,
+    1117
+   ],
+   "ids": [
+    "wall-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "wall-2 pokes past the coast line",
+   "text": "The south end of wall-2 goes a few px past the line it joins and shows as a small knob on the land side at about (799, 1114). It should end on the coast line, with nothing past it (W-04).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "compose",
+   "cell": "G-11/d3",
+   "box": [
+    934,
+    1412,
+    960,
+    1440
+   ],
+   "ids": [
+    "floor-16",
+    "floor-14"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The ways past the wreck and the east bridge end in a hard edge on the water",
+   "text": "The floor past the stern fades to the paper colour, not to the water round it, so a pale square end stands on the water at (943, 1432). The way should fade out to nothing (E-02). Also in: I-9, at the end of the bridge near (1200, 1119).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

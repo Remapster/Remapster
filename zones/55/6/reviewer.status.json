@@ -1,0 +1,80 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "f81a71de7031198cea36a534c38ec828d683b3d0",
+      "drawing.svg": "8ce6c328ad7f89f5776d80425e5519a8331bf238",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "6425f8f2c754fa6592d45b567775d16aea596692"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "G-8/d4",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The high rock on the islet is not drawn"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "F-9/d3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The beach that runs on to map 55/2 has a wall inside its shore"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "F-9/d1",
+       "severity": "low",
+       "category": "design",
+       "title": "wall-2 pokes past the coast line"
+      },
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "G-11/d3",
+       "severity": "low",
+       "category": "design",
+       "title": "The ways past the wreck and the east bridge end in a hard edge on the water"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 medium, 2 low, sent back from the cartographer"
+  }
+ ]
+}
