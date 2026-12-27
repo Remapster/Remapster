@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "99/3",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -40,6 +40,24 @@
     "H-11": "The way past the south passage now runs 32 px, to x 992, with dashed sides in line with the walls, and fades out. No hard end and no line across."
    },
    "summary": "Both ways past the passages now run on for 32 px with dashed sides and fade out, so F001 is fixed. Nothing else changed that a player would see, and no new fault was found."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-27T08:46Z",
+   "reviewed": {
+    "decor.svg": "0472fc0ae692ab97419aa972aa110b1919827bae",
+    "drawing.svg": "28fbdf845d6eedc5cf1aaa8b62b38e385c760494",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "8fe55eb25c091ecdd16a386845df07b7daa3a140"
+   },
+   "coverage": {
+    "S1": "The way past the passage to 99/2 is open, 32 px long and fades out. Its sides are dashed, on the original solid: raised as new finding. The stairs beside it are thin and faint, and the steps are there in 3D.",
+    "S2": "Both rubble pillars stand where the height map and texture have them, closed and round, with paper colour inside, and leave room to walk round. Hall walls, pool and both openings are as on the original.",
+    "S3": "The way past the passage to 99/4 is open, 32 px long and fades out. Dashed sides as at S1, same finding. The stairs beside it match steps seen in 3D.",
+    "whole": "Same ways, hall, pool and stairs as the original; only the two pillars and the dashed ends differ. Game map and texture show no other way, wall, road, water or building. No exits, so no arrows or names to check."
+   },
+   "summary": "The map is its approved original with two rubble pillars added in the hall, at the right spots. The stairs taken over from the original are in the game here too. One blemish: the ways past both passages have dashed sides, where the original now has solid ones."
   }
  ],
  "findings": [
@@ -96,6 +114,37 @@
    "title": "The ways on past both passages are pale stubs without walls",
    "text": "The same fault as on 99/2: the floor in context is only 20 px long and shows as a pale patch with a hard end, without walls or fade. The other side of this passage, on 99/4 at (1024, 1184), has the walls going on, dashed and fading. Right: at least 32 px of way past each passage (E-02), and on the finished map its sides go on and fade out. Also in: F-9 (floor-2, to 99/2).",
    "status": "fixed"
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "F-9/d2",
+   "box": [
+    800,
+    1114,
+    832,
+    1126
+   ],
+   "ids": [
+    "floor-2",
+    "floor-5"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "Ways past both passages are dashed, on the original solid",
+   "text": "floor-2 and floor-5 have data-covered=\"yes\", so their sides are dashed. The original as it is now on master has the same two ways, equally long, with data-covered=\"no\" and solid sides that fade out. The game does not differ here: in 3D the same stone vault lies over the way before and after each passage, and the walls before it are drawn solid. The game map draws the sides solid as well. Right: data-covered=\"no\" on floor-2 and floor-5, their length as it is (F001 stays fixed). Also in: H-11 (floor-5, box 992,1370 to 1024,1382).",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
