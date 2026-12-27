@@ -3,7 +3,7 @@
  "trims": [
   {
    "name": "plateau",
-   "why": "the open ground of the plateau, its gorges and the Crag of Holla, without the trees",
+   "why": "the open ground of the plateau and its gorges, without the trees",
    "target": [
     {
      "source": "main"
@@ -24,99 +24,8 @@
   },
   {
    "name": "below",
-   "why": "the tunnels between the gorges, the cave mouths to Ordelle's Caves, a hollow in the rock and the ground under the edge of the Crag of Holla",
+   "why": "the hollow in the rock at I-7, under the top of the rock",
    "target": [
-    {
-     "source": "main",
-     "box": [
-      282,
-      178,
-      306.5,
-      198
-     ],
-     "h": [
-      -57,
-      -26.8
-     ]
-    },
-    {
-     "source": "main",
-     "box": [
-      306.5,
-      189,
-      318,
-      198
-     ],
-     "h": [
-      -57,
-      -45
-     ]
-    },
-    {
-     "source": "main",
-     "box": [
-      354,
-      162,
-      382,
-      187
-     ],
-     "h": [
-      -57,
-      -50
-     ]
-    },
-    {
-     "source": "main",
-     "box": [
-      258,
-      303,
-      270,
-      315
-     ],
-     "h": [
-      -41,
-      -30
-     ]
-    },
-    {
-     "source": "main",
-     "box": [
-      196,
-      221,
-      206,
-      231
-     ],
-     "h": [
-      -25,
-      -14
-     ]
-    },
-    {
-     "source": "main",
-     "box": [
-      242,
-      213,
-      252,
-      223
-     ],
-     "h": [
-      -33,
-      -23
-     ]
-    },
-    {
-     "source": "main",
-     "box": [
-      220,
-      346,
-      227,
-      351
-     ],
-     "h": [
-      -41,
-      -30
-     ]
-    },
     {
      "source": "main",
      "box": [
@@ -128,19 +37,6 @@
      "h": [
       -12,
       -8
-     ]
-    },
-    {
-     "source": "main",
-     "box": [
-      322,
-      242,
-      358,
-      278
-     ],
-     "h": [
-      -25,
-      -23
      ]
     }
    ],
@@ -155,8 +51,14 @@
     },
     {
      "op": "cut",
-     "above": 2.5,
-     "why": "ground, tunnel roofs, rock and the overhang of the Crag of Holla, over the floor below"
+     "h": -8,
+     "box": [
+      278,
+      207,
+      288,
+      217
+     ],
+     "why": "the rock over the hollow, whose floor lies at -12 to -8"
     }
    ]
   }
