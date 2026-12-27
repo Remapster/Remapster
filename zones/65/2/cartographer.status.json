@@ -1,0 +1,194 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "663beb0efab874a1ab262ac5be6693af78588879",
+    "features.geojson": "6790f2efa865d7505d6750b1413a74c22fa14136",
+    "frame.json": "3324657f91a1c418d061a1720f291fec2ee3516e",
+    "trim.json": "4d768e4589c051330e7e6dad1a9ce5e253a43f6a",
+    "walkable.geojson": "c05543e2f09e782d3e0c1b919a99e456c8a925e2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ledges-full",
+   "text": "ledge-1 (west) and ledge-2 (east) close the junction from wall to wall on purpose: the floor drops about 3.7 yalm there and people can only go down, from northwest to southeast at ledge-1 and from northeast to southwest at ledge-2. The game map leaves both junctions open. Each needs a red one-way arrow (E-09).",
+   "applies_to": {
+    "box": [
+     972,
+     908,
+     1136,
+     952
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ledge-north-chamber",
+   "text": "ledge-3 ends in the open on purpose: it is a drop of about 3 yalm by the south wall that runs out in a ramp along the north side of the chamber. People walk both ways round it, so it is no one-way drop. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     1186,
+     664,
+     1202,
+     688
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ledge-east-chamber",
+   "text": "ledge-4 ends in the open on purpose: a drop of about 3 yalm by the south wall, with a ramp round its north end. People walk both ways round it. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     1100,
+     1048,
+     1118,
+     1072
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ledge-south-chamber",
+   "text": "ledge-5 ends in the open on purpose: a drop of about 3 yalm by the north wall, with a ramp round its south end. People walk both ways round it. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     974,
+     1232,
+     990,
+     1256
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "open-mouth",
+   "text": "The tunnel is open at x = 1152 on purpose: the geometry ends there, also in the view of the whole zone, and no exit or passage is named. So no floor is drawn past it.",
+   "applies_to": {
+    "box": [
+     1146,
+     724,
+     1172,
+     748
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-exits",
+   "meant": true,
+   "text": "The data names no exit for this map, so svgq reach calls the whole floor an island. It is all one floor.",
+   "applies_to": {
+    "box": [
+     600,
+     646,
+     1270,
+     1362
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "beyond-the-game-map",
+   "text": "The hall with four dead ends and the round chamber west of the door at (832, 1312), and the chamber south of the door at (1184, 704), are walkable floor the game map leaves out.",
+   "applies_to": {
+    "box": [
+     600,
+     1240,
+     832,
+     1362
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "door-jambs",
+   "text": "The short square stubs in the tunnels are the jambs of the seven doors, about 6.4 px apart as measured. They stand out little because the tunnels are only about 12 px wide.",
+   "applies_to": {
+    "box": [
+     826,
+     1300,
+     902,
+     1324
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "663beb0efab874a1ab262ac5be6693af78588879",
+    "features.geojson": "6790f2efa865d7505d6750b1413a74c22fa14136",
+    "frame.json": "3324657f91a1c418d061a1720f291fec2ee3516e",
+    "trim.json": "4d768e4589c051330e7e6dad1a9ce5e253a43f6a",
+    "walkable.geojson": "c05543e2f09e782d3e0c1b919a99e456c8a925e2"
+   },
+   "outputs": {
+    "drawing.svg": "25a8bb51c3b2ba90e554f870993df5656ff46738"
+   }
+  }
+ ]
+}
