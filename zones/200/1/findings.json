@@ -1,0 +1,63 @@
+{
+ "format": "remapster-findings/2",
+ "map": "200/1",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T09:17Z",
+   "reviewed": {
+    "decor.svg": "a5631a304e0de1f98e74354d6b94d25ffaeface0",
+    "drawing.svg": "34a3066d73467bde2b111b10d0085d16243bc47f",
+    "labels.json": "75a08faa515f60facbd50bf0bbd037b3c8f45ae6",
+    "map.svg": "e2991a853f7dacc4beb1ade9e615b1630cdfd233"
+   },
+   "coverage": {
+    "G-6": "the entrance corridor and its west bend follow the data; it fades at the north end, and the arrow starts there under a clear label",
+    "G-7": "stairs lie where the heights change; the low way to 200/16 fades out short of the upper corridor, which is right as the two do not join",
+    "H-7": "low flight, junction and both middle flights right; ledge-1 stands at the broken edge; no one-way arrow, as the way back up is not settled",
+    "I-7": "the closed end at (1102, 864) and the bend match the texture",
+    "G-8": "cells and doorways right; holes wall-38 to wall-41 and wall-50 match the texture; the narrow way between wall-38, wall-39 and wall-40 stays visible, so the gap reach lists at (950, 997) is fine; the gap lint lists at wall-50 is a hole's edge",
+    "H-8": "tail of hole wall-52 lies about 1 px too far east, on a doorway's jamb; wall-51 fills its doorway in the texture too; the rest is right, also the narrow way at (1078, 997)",
+    "I-8": "bend, closed east end and holes wall-46 to wall-49 match the texture",
+    "G-9": "both closed ends, (884, 1120) and (928, 1166), are right; the loose end of wall-14 at (986, 1076), in H-8, is a doorway's side",
+    "H-9": "holes wall-54 to wall-57 match the texture with a way left between them; closed end at (1056, 1166) right",
+    "I-9": "hall and open gate _5k0 right, the way to 200/2 fades out; _5k5 and _5k6 are upper parts of that gate at height 6, so no line of their own is needed"
+   },
+   "summary": "The map is clear and true to the data: every corridor, cell, doorway, stair flight and hole is there, the exit and both passages are open, and the seven bricked-up corridors are closed. The only fault found is a blemish at one hole, wall-52."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-8/b4",
+   "box": [
+    992,
+    1069,
+    1000,
+    1079
+   ],
+   "ids": [
+    "wall-52"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The tail of hole wall-52 leans about 1 px too far east",
+   "text": "In the texture the narrow tail of this hole runs straight south, between about x 993.3 and x 996.8, and ends round at y 1077. As drawn, its east side slants out to (998, 1076), so its outline runs into the doorway's south side and the end of wall-15. Right would be a tail that keeps to x 997 or less down to its end, for example with the last corner at (996, 1077) in place of (998, 1076). The hole still lies across the front of the doorway, as in the data; the cell is also reached through the doorway at (1024, 1078).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
