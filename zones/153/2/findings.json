@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "153/2",
- "next_id": 2,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -83,6 +83,80 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    974,
+    975,
+    1076,
+    1074
+   ],
+   "ids": [
+    "floor-4"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The great tree's trunk has no outline, though both trees on map 1 have one",
+   "text": "The same giant tree stands on islands of 153/1 and here. On 153/1 its trunk is a closed natural outline with paper inside (wall-tbf8e8, wall-t989cc), and the tree symbol stands in it. Here the island floor-4 is open floor right under the symbol great-tree, as if people could walk through the middle. In 3D (mg view 153 2 --at 1024,1220 --yaw 0 --pitch -5 --height 34) a trunk stands there that fills most of the island. The traced lines have parts of its foot: wall-t6e6ae, wall-tb7771 and wall-t6b1d1 in walls.svg, together about x 994 to 1059, y 995 to 1058. Right is one closed rm-s-wall round the trunk along those lines, joined where they leave gaps, with the floor taken out inside and the strip of floor round it kept, as on 153/1 (Z-01). It is a trunk, so no hole or pit mark. The tree symbol stays.",
+   "status": "open"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F004",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    750,
+    750,
+    1299,
+    1411
+   ],
+   "ids": [
+    "shore.northwest",
+    "shore.southwest",
+    "shore.southeast",
+    "shore.northeast",
+    "shore.island"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The pond's edge is thinner and more angular than on map 1",
+   "text": "On 153/1 the pond edges (edge.west-pool, edge.south-pool) are soft curves and show at their full width. Here the edge is made of straight pieces with corners and shows clearly thinner, though the class is the same. The edges of 153/1 are on the layer decorations, these are on water; that may be why. Right is the edge as on 153/1: curved, and as wide (Z-01, S-04). The pond's fill should follow the same curve.",
+   "status": "open"
   }
  ]
 }
