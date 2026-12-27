@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "b02f8c50a3bcc1c73327c7f226e852e28c2af11e",
+    "features.geojson": "40a42c921cdc24db54f062866fb9649d9c7ba4a5",
+    "frame.json": "0bc2c61e204adafa150cfc7fbeb3b3cb86023a6c",
+    "trim.json": "f19a2018f275d8f44974767ec9d12c8cee327c41",
+    "walkable.geojson": "b09f498cf26b296cf2d42184bc974f99d35d150d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -160,7 +177,7 @@
   },
   {
    "id": "south-part-one-way",
-   "text": "The southern part with exits z0c6, z0c8 and z0ca is reached from the north only by the two drops at (1216,1153) and (912,1135); svgq reach reports these exits for that reason. The walkable floor agrees.",
+   "text": "The walkable floor is three parts, joined only by drops that work one way. From the middle part (exits z0c4 and z0cc) people drop north at (1216,959) and (883,1046) into the part with z0c0 and z0c2, and south or east at (1216,1153) and (912,1135) into the part with z0c6, z0c8 and z0ca. No way leads back on this map. So svgq reach reports exits as cut off, and that is right.",
    "applies_to": {
     "box": [
      380,
@@ -180,7 +197,7 @@
   },
   {
    "id": "deck-ledge",
-   "text": "The line at y 1046 is a step of 3 yalms, from the deck in the south (-12.7) down to the row in the north (-16).",
+   "text": "The line at y 1046 is a step of 3 yalms, from the deck in the south (-12.7) down to the row in the north (-16). It works one way, northwards.",
    "applies_to": {
     "box": [
      870,
@@ -189,6 +206,7 @@
      1054
     ]
    },
+   "meant": true,
    "for": [
     "decorator",
     "reviewer"
@@ -225,6 +243,86 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "one-way-north-walk",
+   "text": "The line at y 959 is a drop of 4 yalms, from -16 in the south to -20 in the north. It works one way, northwards, and answers the decorator's ledge-missing-north-walk.",
+   "applies_to": {
+    "box": [
+     1200,
+     948,
+     1232,
+     970
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-part-one-way",
+   "text": "Exits z0c0 and z0c2 lie in the northern of the three parts; see south-part-one-way.",
+   "applies_to": {
+    "box": [
+     540,
+     780,
+     660,
+     1050
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "middle-part-west",
+   "text": "Exit z0c4 lies in the middle one of the three parts; see south-part-one-way.",
+   "applies_to": {
+    "box": [
+     720,
+     1100,
+     800,
+     1140
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "middle-part-east",
+   "text": "Exit z0cc lies in the middle one of the three parts; see south-part-one-way.",
+   "applies_to": {
+    "box": [
+     1690,
+     1100,
+     1760,
+     1140
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -241,6 +339,21 @@
    },
    "outputs": {
     "drawing.svg": "e7bbd304ef302487dab85ae9efce9a0b15fb21ea"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "b02f8c50a3bcc1c73327c7f226e852e28c2af11e",
+    "features.geojson": "40a42c921cdc24db54f062866fb9649d9c7ba4a5",
+    "frame.json": "0bc2c61e204adafa150cfc7fbeb3b3cb86023a6c",
+    "trim.json": "f19a2018f275d8f44974767ec9d12c8cee327c41",
+    "walkable.geojson": "b09f498cf26b296cf2d42184bc974f99d35d150d"
+   },
+   "outputs": {
+    "drawing.svg": "4c2df04af250c6493ab769eec908e95379afcc22"
    }
   }
  ]
