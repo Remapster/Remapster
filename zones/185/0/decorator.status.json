@@ -20,12 +20,33 @@
    "by": "coordinator",
    "at": "2026-12-25",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "c23614bbf433152d3161899478c8fb3c362b1242",
+    "edges.geojson": "a64698b13da8405165b7b0e9fb3104036a853319",
+    "features.geojson": "ae5bd6f49c2148b3bc6f77d959d1fec082f3c57b",
+    "frame.json": "594de7ebfcd69aad1658008437f6e8915118fb86",
+    "trim.json": "459c4d573ea8cc4fee37d1283a372bf8afd8af94",
+    "walkable.geojson": "3f31700a8e199b025549788457b89fc8c2bff01f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "shop-names-gone",
-   "text": "Six labels of the original are left out with their leaders: Lion Springs Tavern, Helbort's Blades, Rosel's Armour Shop, Raimbroy's Grocery, Tanners' Guild and Taumila's Sundries. Their rooms are gone in this event and their doors are shut. The game map still shows the faint outlines of the rooms.",
    "applies_to": {
     "box": [
      172,
@@ -34,12 +55,14 @@
      1130
     ]
    },
+   "id": "shop-names-gone",
+   "text": "Six labels of the original are left out with their leaders (N-15): Lion Springs Tavern, Helbort's Blades, Rosel's Armour Shop, Raimbroy's Grocery, Tanners' Guild and Taumila's Sundries. Their rooms are gone in this event and their doors are shut. The game map still shows the faint outlines of the rooms.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-25"
+   "at": "2026-12-27"
   },
   {
    "id": "names-from-original",
@@ -52,8 +75,7 @@
    "at": "2026-12-25"
   },
   {
-   "id": "manor-name-stays",
-   "text": "Count Caffaule's Manor keeps its name although its interior is gone: it is a place label, and the forecourt, the porch and the steps to the shut door are still there.",
+   "id": "manor-name-gone",
    "applies_to": {
     "box": [
      100,
@@ -62,16 +84,33 @@
      860
     ]
    },
+   "text": "Count Caffaule's Manor has lost its name and leader (N-15): people enter it on the original, and its room is gone here. The forecourt, the porch and the steps to the shut door can still be walked and stay.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-25"
+   "at": "2026-12-27"
   },
   {
-   "id": "auction-stays",
-   "text": "South Auction House stays: the plinth, the steps and the counter windows are still there, now shuttered (seen in 3D). Its leader is the original's; it ends on the building, which has no floor, and crosses the lane beside it.",
+   "id": "stables-name-gone",
+   "applies_to": {
+    "box": [
+     1085,
+     1365,
+     1195,
+     1475
+    ]
+   },
+   "text": "Chocobo Stables has lost its name and leader (N-15). The original has a door and room 328 there; here the double door is shut (seen in 3D) and the data has no door and no room, only the dark inside as floor of its own, not joined to the street. The gold shape and the outline behind it stay, as the game map draws both.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
    "applies_to": {
     "box": [
      1010,
@@ -80,16 +119,16 @@
      1310
     ]
    },
+   "id": "auction-stays",
+   "text": "South Auction House keeps its name: it has no door and no room on the original either, so N-15 does not touch it. The plinth, the steps and the shuttered front are still there (seen in 3D). Its leader is the original's; it ends on the building, which has no floor, and crosses the lane beside it.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-25"
+   "at": "2026-12-27"
   },
   {
-   "id": "victory-label-as-original",
-   "text": "The label Victory Square lies on the stairs, 1.2 px from the wall ends. That is as in the original, and no place of the difference table touches it, so it was not moved.",
    "applies_to": {
     "box": [
      1055,
@@ -98,6 +137,8 @@
      1035
     ]
    },
+   "id": "victory-label-as-original",
+   "text": "The label Victory Square lies on the stairs, 1.2 px from the wall ends. That is as in the original, and no place of the difference table touches it, so it was not moved.",
    "for": [
     "reviewer"
    ],
@@ -114,6 +155,16 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-25"
+  },
+  {
+   "id": "nothing-behind-closings",
+   "text": "No stairs, decoration, name or arrow lies behind the four closings at Westgate, Eastgate, north of Victory Square and at the Residential Area (E-11). The tree at (1645, 590) stands on this side of the wall.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -132,6 +183,40 @@
    "outputs": {
     "decor.svg": "f46f58efda9845fe4421131a204ce61e58456faa",
     "labels.json": "48b6ce6c94b8231a5482f6546b96975f20c24ed9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "9db920ad85d09f9c7c7c910518d65be2ab85402b",
+    "edges.geojson": "a64698b13da8405165b7b0e9fb3104036a853319",
+    "features.geojson": "ae5bd6f49c2148b3bc6f77d959d1fec082f3c57b",
+    "frame.json": "594de7ebfcd69aad1658008437f6e8915118fb86",
+    "trim.json": "459c4d573ea8cc4fee37d1283a372bf8afd8af94",
+    "walkable.geojson": "3f31700a8e199b025549788457b89fc8c2bff01f"
+   },
+   "outputs": {
+    "decor.svg": "f46f58efda9845fe4421131a204ce61e58456faa",
+    "labels.json": "e7bae0818a1fe1fb4434237e3094fa927d1551ae"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "c23614bbf433152d3161899478c8fb3c362b1242",
+    "edges.geojson": "a64698b13da8405165b7b0e9fb3104036a853319",
+    "features.geojson": "ae5bd6f49c2148b3bc6f77d959d1fec082f3c57b",
+    "frame.json": "594de7ebfcd69aad1658008437f6e8915118fb86",
+    "trim.json": "459c4d573ea8cc4fee37d1283a372bf8afd8af94",
+    "walkable.geojson": "3f31700a8e199b025549788457b89fc8c2bff01f"
+   },
+   "outputs": {
+    "decor.svg": "f46f58efda9845fe4421131a204ce61e58456faa",
+    "labels.json": "e68aee3e2232b8a9ade5ce8dd586227852072443"
    }
   }
  ]

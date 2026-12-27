@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "surveyor",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "surveyor",
@@ -17,6 +17,16 @@
    "by": "coordinator",
    "at": "2026-12-25",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (street 0.999, walkways 0.994; all floor 0.998); marked not floor, in none of these shares: 142.8 m.u.² of reached floor: walkways.ops[1] 12.3 (the porch roof over the upper door of room 343: a roof, it hides the walkway under it); walkways.ops[2] 13 (the porch roof over the upper door of room 342: a roof, it hides the walkway under it); walkways.ops[3] 11.6 (the porch roof over the upper door of room 338: a roof, it hides the walkway under it); walkways.ops[4] 12.9 (the porch roof over the upper door of room 339: a roof, it hides the walkway under it); walkways.ops[5] 11.8 (the porch roof over the upper door of room 340: a roof, it hides the walkway under it); walkways.ops[6] 12.8 (the porch roof over the upper door of room 341: a roof, it hides the walkway under it); walkways.ops[7] 7.8 (the porch roof over the upper door of room 336: a roof, it hides the walkway under it); walkways.ops[8] 6 (the porch roof over the upper door of room 330: a roof, it hides the walkway under it); walkways.ops[9] 12.3 (the porch roof over the upper door of room 332: a roof, it hides the walkway under it); walkways.ops[10] 14.1 (the porch roof over the upper door of room 331: a roof, it hides the walkway under it); walkways.ops[11] 2 (the porch roof over the upper door of room 333: a roof, it hides the walkway under it); walkways.ops[12] 26.2 (the porch roof of the Tanners' Guild and the wall ledges over its walkway: no way leads up to them); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "ae5bd6f49c2148b3bc6f77d959d1fec082f3c57b",
+    "frame.json": "594de7ebfcd69aad1658008437f6e8915118fb86",
+    "walkable.geojson": "3f31700a8e199b025549788457b89fc8c2bff01f"
+   }
   }
  ],
  "pending": [
@@ -32,6 +42,122 @@
    "outputs": {
     "trim.json": "459c4d573ea8cc4fee37d1283a372bf8afd8af94"
    }
+  }
+ ],
+ "handoff": [
+  {
+   "id": "closed-westgate",
+   "text": "The way out of Westgate is closed. The data shows its floor behind the closing in both trims, because a trim cannot tell closed from open: leave it out (E-11). Walkable floor ends on the line from about px (799, 1247) to (813, 1261), in line with the plaza's south-west wall. The tunnel behind it, px (680, 1247) to (813, 1306), is unreached: no floor, no pale or dashed sides. This replaces the older note westgate-shut, which kept the tunnel.",
+   "applies_to": {
+    "box": [
+     169,
+     310,
+     204,
+     327
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "closed-eastgate",
+   "text": "The same as closed-westgate, mirrored. Walkable floor ends in line with the plaza's south-east wall, near px (1493, 1259). The tunnel behind it, px (1490, 1248) to (1624, 1306), is left out (E-11). This replaces the older note eastgate-shut.",
+   "applies_to": {
+    "box": [
+     372,
+     310,
+     407,
+     327
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "closed-north",
+   "text": "The way north out of Victory Square is closed. Walkable floor ends at px y 934, x 1139 to 1166. The passage behind it, up to px y 774, and the court and steps still further north in the pictures are left out (E-11). This replaces the older note north-gate-shut. The brief counts the passage as one unreached piece with the ground beside the gate, px (1076, 900) to (1228, 961). That ground lies in the open on the square's side of the closing, so E-11 does not take it out: leave it as it is drawn.",
+   "applies_to": {
+    "box": [
+     283,
+     190,
+     293,
+     235
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "closed-residential",
+   "text": "The street to the Residential Area is closed. Walkable floor ends in the opening, at its northernmost near px (1655, 550). The pictures show the street going on to px (1766, 397): nobody reaches it, so it is left out (E-11). Its upper ledge at px (1710, 400) to (1741, 563) is the floor the cover lists as shown in no picture: it lies behind the closing too, and needs no trim.",
+   "applies_to": {
+    "box": [
+     411,
+     98,
+     443,
+     146
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "houses-shut",
+   "text": "The rooms of the houses are gone from the data: there is no indoor floor except in the stable at H-11. No trim hides a room. What the game map draws behind the house fronts does not exist here (N-15 for the names).",
+   "applies_to": {
+    "box": [
+     43,
+     160,
+     432,
+     285
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "walkways-without-stairs",
+   "text": "Open question, not an instruction. Four raised walkways seem to have had their only way up through houses that are shut here. From above and in 3D I found no stair to: E-8 south, px (667, 1041) to (778, 1062); D-7, px (499, 847) to (521, 894); K-7 west, px (1434, 866) to (1456, 990); K-7 east, px (1474, 902) to (1498, 1012). mapgen counts the first three as reached and the last as unreached; I did not trace a path to any of them. They hang over the open street in plain view, so I do not read them as land behind a closing, and the trims still show them. Leave them as drawn unless the reviewer or the editors decide that E-11 covers them. The walkways at E-8 north (stairwell at px (652, 952) to (680, 1000)) and M-7 (stairs at px (1600, 844) to (1616, 884)) do have a way up.",
+   "applies_to": {
+    "box": [
+     124,
+     211,
+     375,
+     266
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
   }
  ]
 }
