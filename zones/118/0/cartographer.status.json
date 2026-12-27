@@ -19,12 +19,27 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "d2e967542d9885ed0c15b295eb0ed60ac2f43843",
+    "features.geojson": "f90456a6cf2a3981d2671f6fcedc23529b261f63",
+    "frame.json": "228e526fe32aace3078ef32f6d6ecab0fd54ec5a",
+    "trim.json": "febe111728c6d9b8240fda02ad5169e18a81d423",
+    "walkable.geojson": "53797b351ffecfb4eee645950f4b81c45e0279ee"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "shore-line",
-   "text": "The shore of the beaches is drawn at y 1230 and x 1391, where the pale sand ends in the texture, 9 to 12 px past the end of the walkable floor (y 1219, x 1379). The shallow strips of the water table (y 1219 to 1230, x 1379 to 1390) lie under this floor on purpose: they show as sand. The sea starts at this line.",
    "applies_to": {
     "box": [
      806,
@@ -33,6 +48,8 @@
      1232
     ]
    },
+   "id": "shore-line",
+   "text": "The shore of the beaches is drawn at y 1230 and x 1391, where the pale sand ends in the texture, 9 to 12 px past the end of the walkable floor (y 1219, x 1379). The shallow strips of the water table (y 1219 to 1230, x 1379 to 1390) lie under this floor on purpose: they show as sand. The sea starts at this line.",
    "for": [
     "decorator",
     "reviewer"
@@ -42,8 +59,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "sea-ways",
-   "text": "Three covered ways run under the headlands, dashed on both sides: from the west beach to Bibiki Bay (780 to 816, 1217 to 1225), between the two southern beaches (882 to 914, 1217 to 1225), and from the east beach to the Labyrinth of Onzozo (1378 to 1387, 780 to 816). The cliff lines are open at their mouths. The way to Bibiki Bay is entered from the beach at (814, 1221), not from the headland above.",
    "applies_to": {
     "box": [
      780,
@@ -52,6 +67,8 @@
      1230
     ]
    },
+   "id": "sea-ways",
+   "text": "Three covered ways run under the headlands, dashed on both sides: from the west beach to Bibiki Bay (780 to 816, 1217 to 1225), between the two southern beaches (882 to 914, 1217 to 1225), and from the east beach to the Labyrinth of Onzozo (1378 to 1387, 780 to 816). The cliff lines are open at their mouths. The way to Bibiki Bay is entered from the beach at (814, 1221), not from the headland above.",
    "for": [
     "decorator",
     "reviewer"
@@ -61,8 +78,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "onzozo-way",
-   "text": "The way to the Labyrinth of Onzozo: a covered way with dashed sides under the headland, mouth at (1383, 816) on the beach. The floor past the exit lies over the headland's own floor and hardly shows.",
    "applies_to": {
     "box": [
      1374,
@@ -71,6 +86,8 @@
      820
     ]
    },
+   "id": "onzozo-way",
+   "text": "The way to the Labyrinth of Onzozo: a covered way with dashed sides under the headland, mouth at (1383, 816) on the beach. The floor past the exit lies over the headland's own floor and hardly shows.",
    "for": [
     "decorator",
     "reviewer"
@@ -80,8 +97,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "bibiki-label",
-   "text": "The label and arrow of Bibiki Bay belong to the covered way's mouth at (816, 1221); by default the arrow starts far to the west.",
    "applies_to": {
     "box": [
      600,
@@ -90,6 +105,8 @@
      1250
     ]
    },
+   "id": "bibiki-label",
+   "text": "The label and arrow of Bibiki Bay belong to the covered way's mouth at (816, 1221); by default the arrow starts far to the west.",
    "for": [
     "decorator"
    ],
@@ -98,8 +115,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "shakrami-way",
-   "text": "The way to the Maze of Shakrami is a cave under mountains, drawn as a covered way from (765, 733) to the exit at (736, 708). The game map does not draw it.",
    "applies_to": {
     "box": [
      704,
@@ -108,13 +123,15 @@
      736
     ]
    },
+   "id": "shakrami-way",
+   "text": "The way to the Maze of Shakrami is a cave under mountains, drawn as a covered way from its mouth between (760, 731) and (769, 728) to the exit at (736, 708). The cliff lines end at the two corners of the mouth. The game map does not draw it.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
   },
   {
    "id": "outer-lands",
@@ -128,8 +145,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "mhaura-coast",
-   "text": "South of y 1429 the data has no land. The coast from (1120, 1429) round the tip at (1290, 1534) to (1286, 1426) is taken from the game map. The land inside stays paper, as there.",
    "applies_to": {
     "box": [
      1100,
@@ -138,6 +153,8 @@
      1540
     ]
    },
+   "id": "mhaura-coast",
+   "text": "South of y 1429 the data has no land. The coast from (1120, 1429) round the tip at (1290, 1534) to (1286, 1426) is taken from the game map. The land inside stays paper, as there.",
    "for": [
     "decorator",
     "reviewer"
@@ -147,8 +164,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "mountains",
-   "text": "The three large outlines inside the floor, at (965, 815), (865, 975) and (810, 800), are mountains: the game map fills them with peaks. The small closed outlines are rocks people walk round.",
    "applies_to": {
     "box": [
      740,
@@ -157,6 +172,8 @@
      1055
     ]
    },
+   "id": "mountains",
+   "text": "The three large outlines inside the floor, at (965, 815), (865, 975) and (810, 800), are mountains: the game map fills them with peaks. The small closed outlines are rocks people walk round.",
    "for": [
     "decorator"
    ],
@@ -165,8 +182,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "outpost",
-   "text": "The small square is the solid building of the outpost; nobody can enter it. Laid ground does not surround it.",
    "applies_to": {
     "box": [
      630,
@@ -175,6 +190,8 @@
      936
     ]
    },
+   "id": "outpost",
+   "text": "The small square is the solid building of the outpost; nobody can enter it. Laid ground does not surround it.",
    "for": [
     "decorator"
    ],
@@ -203,8 +220,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "hillocks",
-   "text": "Three thin arches at (1169, 865), (1184, 961) and (1328, 927) mark round hillocks about 8 yalm high that people walk over.",
    "applies_to": {
     "box": [
      1120,
@@ -213,6 +228,8 @@
      990
     ]
    },
+   "id": "hillocks",
+   "text": "Three thin arches at (1169, 865), (1184, 961) and (1328, 927) mark round hillocks about 8 yalm high that people walk over.",
    "for": [
     "decorator",
     "reviewer"
@@ -220,6 +237,17 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-23"
+  },
+  {
+   "id": "coast-ends",
+   "text": "The drawn coast ends where the game map's land ends: in the north at about (1286, 522), in the southwest at (609, 1356). Past these two points no line stands between the land and a sea that goes on to the edge of the map. In the north the data has the coast go on, near x 1295 from y 524 up to y 448, where the data ends; the game map leaves it out, and so does the drawing. In the southwest the data ends at x 608.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -236,6 +264,21 @@
    },
    "outputs": {
     "drawing.svg": "31b1275b87942e92a1462e3a535b5b39c8082e29"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "d2e967542d9885ed0c15b295eb0ed60ac2f43843",
+    "features.geojson": "f90456a6cf2a3981d2671f6fcedc23529b261f63",
+    "frame.json": "228e526fe32aace3078ef32f6d6ecab0fd54ec5a",
+    "trim.json": "febe111728c6d9b8240fda02ad5169e18a81d423",
+    "walkable.geojson": "53797b351ffecfb4eee645950f4b81c45e0279ee"
+   },
+   "outputs": {
+    "drawing.svg": "0a05971b5e57ca37c2efecd808648c2eba97787f"
    }
   }
  ]
