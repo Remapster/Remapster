@@ -330,7 +330,8 @@ fn fuzz(what: &str, changed: impl Fn(&mut Chance, &[(String, Vec<u8>)]) -> Vec<u
     let mut slowest = Duration::ZERO;
     let mut run = Run::new(&folder);
     let base = NOW.load(Relaxed);
-    while start.elapsed() < length {
+    // A slow computer has done only a few by then, and of those none may be good enough.
+    while start.elapsed() < length || worn == 0 && rounds < 200 {
         // Each round has a seed of its own, so that it can be done alone.
         let mut chance = Chance((seed << 32 | (rounds + 1)).wrapping_mul(0x9E37_79B9_7F4A_7C15) | 1);
         // A new session now and then, as at the start more counts than what is all right.
