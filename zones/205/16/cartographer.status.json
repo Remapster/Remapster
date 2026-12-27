@@ -1,0 +1,202 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "49a963aef8421280f02e25a6a1f63bd9496673dd",
+    "features.geojson": "590180095795979891e197f74b64ba5d0ecf381d",
+    "frame.json": "d92a0d153fed6a8250c903feeffb38f7e33d7496",
+    "trim.json": "da1b0eb509dccd5d433ed6e8583865bbac41c79d",
+    "walkable.geojson": "f847510deeddbeef5316a5b15ff59c71c7ac2d3a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "crater-floor",
+   "meant": true,
+   "text": "The crater floor lies 20 to 40 yalms under the ring ledge. People drop in from the ledge and cannot climb back, so the closed rim line is meant.",
+   "applies_to": {
+    "box": [
+     866,
+     870,
+     1184,
+     1182
+    ]
+   },
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "crater-centre",
+   "text": "The middle of the crater drops from about -67 to -79 and runs down to -87; its floor is walkable, so it is marked as a hole. The game map fills it gold-brown and its rock glows orange. I saw no separate lava surface in the pictures. The straight traced lines round it follow gaps in the walkable data and are left out.",
+   "applies_to": {
+    "box": [
+     976,
+     974,
+     1071,
+     1070
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "door-5p4",
+   "text": "Door _5p4 is a 1 by 1 yalm box in mid-air over the crater's centre, at -64.9. No wall stands there, so it has no opening.",
+   "applies_to": {
+    "box": [
+     1016,
+     1016,
+     1032,
+     1032
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-mouth-h7",
+   "meant": true,
+   "text": "The small terrace under the north rim is the mouth of the lower tunnel at -40 to map 205/18. It ends in a drop of about 10 yalms to the crater floor. The tunnel runs north under the ledge and the north way; its sides are dashed as far as the cut at y 832. The way over it at -20 is this map's own and goes on north. The game map draws only a small round shape here.",
+   "applies_to": {
+    "box": [
+     986,
+     872,
+     1050,
+     910
+    ]
+   },
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "spur-h7",
+   "text": "The narrow rock spur between the north way and the ledge is real (checked in 3D): people pass on its east side.",
+   "applies_to": {
+    "box": [
+     1004,
+     832,
+     1062,
+     858
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "side-cave-west",
+   "meant": true,
+   "text": "Low side cave at about -29, reached from the bottom of the west pit. The game map leaves it out. The line across its mouth is the chamber wall above and the pit's edge.",
+   "applies_to": {
+    "box": [
+     590,
+     1256,
+     653,
+     1316
+    ]
+   },
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "side-cave-east",
+   "meant": true,
+   "text": "Low side cave at about -29, reached from the bottom of the east pit. The game map leaves it out. The line across its mouth is the chamber wall above and the pit's edge.",
+   "applies_to": {
+    "box": [
+     755,
+     1244,
+     818,
+     1303
+    ]
+   },
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bridge-e10",
+   "text": "Rock bridge at about -20 between the two pits; the pit floor at -28 runs on under it, so the pit walls are dashed across it. The rock cones and the bridge's feet in the pits are left out.",
+   "applies_to": {
+    "box": [
+     686,
+     1252,
+     722,
+     1310
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ring-dips",
+   "text": "West and east, beside the small nooks, the ledge dips from -20 to about -25 and rises again. The walkable data has a narrow gap there; the height map shows a steep slope and no drop, and the game map draws the ring whole, so no line crosses it.",
+   "applies_to": {
+    "box": [
+     836,
+     1030,
+     884,
+     1076
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "49a963aef8421280f02e25a6a1f63bd9496673dd",
+    "features.geojson": "590180095795979891e197f74b64ba5d0ecf381d",
+    "frame.json": "d92a0d153fed6a8250c903feeffb38f7e33d7496",
+    "trim.json": "da1b0eb509dccd5d433ed6e8583865bbac41c79d",
+    "walkable.geojson": "f847510deeddbeef5316a5b15ff59c71c7ac2d3a"
+   },
+   "outputs": {
+    "drawing.svg": "5aa01c64b6a9cbcdcc560c52bf365c608cbce66c"
+   }
+  }
+ ]
+}
