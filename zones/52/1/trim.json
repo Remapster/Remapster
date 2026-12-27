@@ -1,0 +1,236 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "ground",
+   "why": "the open ways and the hills between them, without trees; the four caves lie under it and have their own trim",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      216,
+      223,
+      238,
+      233
+     ],
+     "h": [
+      0,
+      20
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      274,
+      223,
+      294,
+      233
+     ],
+     "h": [
+      0,
+      20
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      186,
+      249,
+      202,
+      257
+     ],
+     "h": [
+      0,
+      20
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      202,
+      186,
+      212.4,
+      193
+     ],
+     "h": [
+      0,
+      34
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      212.4,
+      186.9,
+      218.4,
+      193
+     ],
+     "h": [
+      0,
+      34
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      218.4,
+      186,
+      222,
+      193
+     ],
+     "h": [
+      0,
+      34
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 1.5,
+     "why": "tree crowns, bushes, thickets on the banks and the tops of the two watchtowers, over the open ground"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "goz_*"
+     ],
+     "why": "the ground itself with its banks, and the signal tower on the north coast, which the game map draws"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "en_g*"
+     ],
+     "why": "far scenery: the coarse hills round the zone, which cover its rim and the beach"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "kazan*",
+      "gs_*"
+     ],
+     "why": "the far volcano island in the west, not on the game map"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "goz_umi"
+     ],
+     "why": "the surface of the sea"
+    }
+   ]
+  },
+  {
+   "name": "caves",
+   "why": "the four caves under the hills, which lead to Aydeewa Subterrane (two), Halvung and Alzadaal Undersea Ruins",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      216,
+      223,
+      238,
+      233
+     ],
+     "h": [
+      0,
+      20
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      274,
+      223,
+      294,
+      233
+     ],
+     "h": [
+      0,
+      20
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      186,
+      249,
+      202,
+      257
+     ],
+     "h": [
+      0,
+      20
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      202,
+      186,
+      212.4,
+      193
+     ],
+     "h": [
+      0,
+      34
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      212.4,
+      186.9,
+      218.4,
+      193
+     ],
+     "h": [
+      0,
+      34
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      218.4,
+      186,
+      222,
+      193
+     ],
+     "h": [
+      0,
+      34
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the cave roofs"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "[!g]*",
+      "g[!o]*",
+      "go_*",
+      "goz_[!tj]*",
+      "goz_t[!n]*",
+      "goz_tnl_[!a]*",
+      "goz_j[!i]*",
+      "goz_ji_*",
+      "goz_jisp_[!a]*"
+     ],
+     "why": "all that is not a cave: the hills over them and the ground beside them, which the ground trim shows"
+    }
+   ]
+  }
+ ]
+}
