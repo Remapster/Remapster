@@ -1,0 +1,99 @@
+{
+ "format": "remapster-findings/2",
+ "map": "269/1",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T09:30Z",
+   "reviewed": {
+    "decor.svg": "416282719f95ea27e37db35a62c44ece6e7d9715",
+    "drawing.svg": "af7b5ce40fef33525b80a3fc50e39ad79ced24c7",
+    "labels.json": "f0a8b57c3bf5d4890fe16c302bb709c05e4a48f4",
+    "map.svg": "2f90456bfa424b7ca6996253143a63d68b80a150"
+   },
+   "coverage": {
+    "G-4": "the way's bend, both walls join, clean",
+    "H-4": "only the outer wall of the bend, clean",
+    "G-5": "way to Morimar runs on dashed and fades, open at the end; chamber wall clean",
+    "H-5": "chamber and its way south, walls join, clean",
+    "J-5": "small pit in the round end, floor all round it, clean",
+    "K-5": "dead-end cave closed, walls join, clean",
+    "G-6": "dead-end chamber fits the data; the game map's spikes are burrows high in the wall, rightly left out",
+    "F-7": "chamber and large pit fit the data, pit filled up to its line and to the wall",
+    "G-7": "pit's east side and the two ways out are open, walls join",
+    "H-6": "small pit with floor all round it, the ways into the chamber are open, clean",
+    "I-6": "only the outer wall of the bend, clean",
+    "H-7": "large pit reaches the west wall as in the data, way on past it on the east side",
+    "I-7": "way open at door _7h3; _7h2 is a 1 yalm box at the same point and needs no line; pit clean",
+    "J-6": "round caves, pit and rock fit the data; the wall between the two ways ends in a closed tip, both ways open",
+    "K-6": "way south open, pool chamber's west part clean",
+    "J-7": "wide way round the rock is open to all sides; the 1.5 yalm lumps at the walls are rock foot, no ledge",
+    "K-7": "shore closes the pool as on the game map; the cave below is the next chamber's top",
+    "L-6": "pool's north half, pond green up to its wall, as on the game map",
+    "L-7": "pool's south half, closed and filled up to its wall",
+    "F-8": "only the outer bend of the way, clean",
+    "G-8": "way open at door _7h1; _7h0 is a 1 yalm box at the same point and needs no line; the dip to -42 is a walked slope, no ledge",
+    "G-9": "way opens into the big cave, walls fit data and game map",
+    "H-8": "way from the pit chamber down to the south-east, walls join, clean",
+    "I-8": "ways and chamber top fit the data, clean",
+    "H-9": "way south-west open at both ends, clean",
+    "I-9": "three ways meet, all open; ledge at the ivy drop starts on the west wall",
+    "J-8": "south pit filled up to its line and the wall, chamber walls join",
+    "K-8": "east pit and chamber wall fit the data, floor passes between the two pits",
+    "J-9": "way's east wall; the ledge ends on it",
+    "D-10": "way's bend, walls join, clean",
+    "E-10": "way fits data and game map, clean",
+    "D-11": "way to Cirdas Caverns runs on dashed and fades; the arrow starts just past its end",
+    "E-11": "only the way's west wall, clean",
+    "F-10": "way into the junction cave open, clean",
+    "G-10": "big cave's foot and the east way fit the data",
+    "F-11": "junction cave's west way open, clean",
+    "G-11": "way south to the exit open, slope walked, no ledge needed",
+    "H-10": "ledge at the ivy drop goes from wall to wall, with its shadow on the low north side; side way east open",
+    "I-10": "low cave and the way to the exit fit the data, clean",
+    "H-11": "bend of the way fits the data, clean",
+    "I-11": "way to Yahse Hunting Grounds starts, dashed, open",
+    "J-10": "southeast cave with full lines is right, ivy leads there; rock and walls fit the data, the trim's two notches are left out as on the game map",
+    "K-10": "dead-end cave east, closed, clean",
+    "J-11": "way to Yahse fades out, arrow starts just past its end and points at the name",
+    "G-12": "way to Yahse Hunting Grounds bends as on the game map, dashed, open, fades",
+    "H-12": "arrow starts just past the road's end and points at its name; bend's outer wall clean"
+   },
+   "summary": "The map is clean and reads well: ways, walls, pits, pool and exits fit the data and the game map, and every spot can be reached. The only fault found is a missing shadow at one of the two ivy ledges, which is for compose."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "I-9/d3",
+   "box": [
+    1192,
+    1150,
+    1232,
+    1190
+   ],
+   "ids": [
+    "ledge-t3cd93"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "No shadow at the foot of the ledge at the southeast ivy drop",
+   "text": "ledge-t3cd93 stands on a drop of about 10 yalm (south side -30, north side -40), but the low ground north of it has no shadow (H-06). The other ivy drop, ledge-1 at (1020, 1312), has the same height and does have one. In map.svg the mask rm-drops holds a picture only for ledge-1. Right would be the same soft shadow along the north side of ledge-t3cd93. Also in: J-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
