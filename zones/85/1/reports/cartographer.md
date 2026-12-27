@@ -1,4 +1,10 @@
-# La Vaule [S], map 85/1, round r0
+# La Vaule [S], map 85/1, round r1
+
+## This round
+- F007, fixed: the hollow east of the abbey and the rock bank beside it have their ledges.
+- F008, fixed: three thin bank lines no longer poke out past the shore wall.
+
+## Round r0
 
 The drawing of 2026-12-23, brought to the style guide of today. There were no remarks. Walls and floors not named here are unchanged.
 

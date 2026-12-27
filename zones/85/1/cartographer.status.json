@@ -53,6 +53,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "5d954d4ff35f5dad2b29ef30e1d728d8a2bad05a",
+    "features.geojson": "e9ff96f8a6b19bba7967d9642e0e363b5d849d80",
+    "frame.json": "c5f1b228bab08b9e8cb846cdcfa5981e0bc36af1",
+    "trim.json": "c37fd6379522c994e94c0a8b4d9a5d41ce6db08b",
+    "walkable.geojson": "c90c772ff6bc76aec6c79319c5432c3950522e9b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -320,6 +337,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "abbey-hollow",
+   "text": "The hook-shaped ledge east of the abbey is the edge of a small hollow, about 3 to 5 yalms deep at its east end; one walks in from the west. The line that runs on from it is a rock bank of 1 to 2 yalms. It stops short of the river's wall on purpose: the ground behind it is open there.",
+   "applies_to": {
+    "box": [
+     1092,
+     1068,
+     1118,
+     1094
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -366,6 +402,21 @@
    },
    "outputs": {
     "drawing.svg": "bd22ec99e2ddceb3ff9198706fff413292a5a34b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "5d954d4ff35f5dad2b29ef30e1d728d8a2bad05a",
+    "features.geojson": "e9ff96f8a6b19bba7967d9642e0e363b5d849d80",
+    "frame.json": "c5f1b228bab08b9e8cb846cdcfa5981e0bc36af1",
+    "trim.json": "c37fd6379522c994e94c0a8b4d9a5d41ce6db08b",
+    "walkable.geojson": "c90c772ff6bc76aec6c79319c5432c3950522e9b"
+   },
+   "outputs": {
+    "drawing.svg": "a482c111dd2ef1fd26ae89d52a6b642d9d3f8e1d"
    }
   }
  ]
