@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "9ee2f7304cb95034ea24339502e746d6b46cc8a0",
+    "edges.geojson": "d9448788f930aec89679d2cc889f2895c2d0379c",
+    "features.geojson": "69bf8f73f69c4b79aa3861ef181d959f450f204e",
+    "frame.json": "794f35aaaea96b38ed8c67cd65ffef0538a3cbb4",
+    "trim.json": "5c6af3404d496f4bc962d9bfbfd857f3d1d437aa",
+    "walkable.geojson": "6a77dd5de436daf99067955c5568b12cb0861cf2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "north-stern-edge",
+   "text": "The stern deck of the north wreck has one flight of stairs, on its south side at 967,922. On the north side, between the end of ledge-71 at 966,904 and the short edge at 970,909, there is no flight: the deck ends in an upright front about 3 yalm high (10 down to 7), with crates before it. The drawing leaves that side open, so it reads as a way up. Please join the two lines there. The opening between 973,917 and 973,924 is the flight and stays.",
+   "applies_to": {
+    "box": [
+     962,
+     900,
+     975,
+     913
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-stern-edge",
+   "text": "The same on the south wreck, mirrored: its one flight is on the north side at 995,1200. Between the short edge at 1007,1204 and the end of ledge-77 at 1009,1210 the deck ends in an upright front about 3 yalm high with a shut door in it. Please join the two lines there. The opening between 997,1193 and 1002,1197 is the flight and stays.",
+   "applies_to": {
+    "box": [
+     1002,
+     1200,
+     1013,
+     1214
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints only the title, which mapgen adds, and the brief has no zone exits and no names.",
+   "applies_to": {
+    "box": [
+     64,
+     64,
+     1984,
+     1984
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rocks-not-water",
+   "text": "The sea is cut out inside the rock loops and the two shore rocks, so that they show paper and do not read as pools.",
+   "applies_to": {
+    "box": [
+     683,
+     911,
+     1366,
+     1172
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "9ee2f7304cb95034ea24339502e746d6b46cc8a0",
+    "edges.geojson": "d9448788f930aec89679d2cc889f2895c2d0379c",
+    "features.geojson": "69bf8f73f69c4b79aa3861ef181d959f450f204e",
+    "frame.json": "794f35aaaea96b38ed8c67cd65ffef0538a3cbb4",
+    "trim.json": "5c6af3404d496f4bc962d9bfbfd857f3d1d437aa",
+    "walkable.geojson": "6a77dd5de436daf99067955c5568b12cb0861cf2"
+   },
+   "outputs": {
+    "decor.svg": "685b2fefb3c06b4cc7445640381573d3416524cc",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
