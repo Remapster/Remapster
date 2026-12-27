@@ -1,13 +1,11 @@
-# Decorator, 208/8 Quicksand Caves, r0
+# Decorator, 208/8 Quicksand Caves, r1
 
-There were no remarks and no findings.
-
-- **Water, landmarks, stairs:** none. The game map shows none, only the hall and its six chambers. `decor.svg` is empty on purpose.
-- **Checked and left out:** the rows of lines at the west walls of the G-9 and H-9 chambers. In 3D they are sacks, not stairs. The jars, cocoons and boulders are furnishings the game map does not draw.
-- **Pit in the G-7 chamber:** a trap floor, so plain floor, without label or arrow (R-07).
-- **Names:** the game map prints none but the title. The one label is the exit to Western Altepa Desert. It lay across the E-5 chamber. It now stands on one line on the free paper south of the exit. Its arrow starts at the end of the drawn way and points south-east, where the tunnel runs on.
+- **F003, fixed:** the four egg racks of the H-7 chamber are drawn, thin lines with four small circles each.
+- **New, for the cartographer's pit rim:** a red one-way arrow at the neck of the G-7 chamber, pointing north into the bowl (E-09). People drop in and cannot walk back up.
+- **Unchanged:** the exit label. It keeps clear of every line. No water, landmarks or stairs, as the game map and the data show none.
 
 ## Unsure
 
-- Nothing on the map tells players that the pit drops them into the cave way below. The dashed end of the cave way under the G-7 chamber is the only hint. A label needs a remark from an editor, as the game map names nothing there.
-- The passage to 208/3 at the hall's east end has no label (E-04).
+- The look of the racks follows the finding's words. Map 1 is not in this folder to compare with.
+- The arrow crosses the dashed line of the cave way below. The style guide gives arrows to ledges but none to pits; the rim is drawn as a ledge, so it has one. Map 6 should do the same at its pit.
+- Nothing but the dashed line tells players that the trap floor drops them into the cave way. A label needs an editor's remark.
