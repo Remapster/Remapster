@@ -1,6 +1,6 @@
-# Review r0, map 178/3 (The Shrine of Ru'Avitau)
+# Review r1, map 178/3 (The Shrine of Ru'Avitau)
 
-All 41 cells looked at. One finding, medium, for the cartographer: the four side channels lack the narrow middle that the game map and the data show. The decorator's handoff `channel-waist` says the same, and I agree with it.
+All 37 cells looked at. F001 is fixed at all four side channels. No new finding, none open.
 
 ## Unsure
 

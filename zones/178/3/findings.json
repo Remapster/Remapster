@@ -57,6 +57,57 @@
     "K-11": "corridor corner at a1 and a2 joins cleanly"
    },
    "summary": "The map is clean and close to the game map: halls, corridors, warp platforms and stairs are at their true places, every wall joins, and nothing closes a way. One fault is left: the four side channels are drawn as plain wedges, where the game map and the data have a narrow middle between two wider ends."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T08:34Z",
+   "reviewed": {
+    "decor.svg": "29bc2ff67d03f99df2575ffba4f37c756c479169",
+    "drawing.svg": "10ba623fec8ffc095eb3e00914b7bdfef08521a5",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "b9ad8062af9600acf21517fff0231b237f00887a"
+   },
+   "coverage": {
+    "F-8": "far ends of both west channels now narrow correctly towards the middle, water inside the line",
+    "G-8": "ends of the two west channels closed as on the game map, no gap",
+    "F-9": "channel with its narrow middle, water up to the line, hall walls meet it; both mouths open; _4yw is a standing stone",
+    "G-9": "channel's end at a1 joins cleanly; corridor's north wall whole",
+    "F-6": "unchanged, gate _4ye open, corridor walls whole",
+    "G-6": "unchanged, corridor straight, gate _4yf open",
+    "F-7": "channel has its narrow middle at d4, water up to the line, hall walls meet it; mouths open; _my3 is a standing stone",
+    "G-7": "channel's far end at a4 joins cleanly; corridor's south wall whole",
+    "H-6": "unchanged, corridor corner joins cleanly",
+    "I-6": "far end of the north-east channel at d4 closed, water up to the line",
+    "H-7": "unchanged, centre hall whole, both mouths open; _my1 and _my2 are standing stones",
+    "I-7": "channel's new south side at d1 joins the far end; corridor's north wall whole",
+    "J-7": "channel has its narrow middle at a1, hall walls meet its line, rim right; mouths open; _my0 is a standing stone",
+    "K-7": "unchanged, corridor corner joins cleanly",
+    "J-8": "unchanged, corridor corners of both halves join cleanly",
+    "J-5": "unchanged, hall, platform and stair right, corridor mouth open",
+    "K-5": "unchanged, corridor corner joins cleanly",
+    "J-6": "channel's new east side at a4 narrows towards the middle, water inside; corridor's west wall whole",
+    "K-6": "unchanged, corridor's east wall whole, gate _4yh open",
+    "E-6": "unchanged, corridor's west wall straight and whole",
+    "E-7": "unchanged, corridor corner joins cleanly",
+    "H-8": "unchanged, corridor corners join; the gap between the halves is meant",
+    "I-8": "unchanged, corridor walls whole, gate _4yg open",
+    "H-9": "unchanged, centre hall whole, mouths open; _4yx and _4yy are standing stones",
+    "I-9": "channel's new north side at d4 joins the far end; corridor's south wall whole, gate _4yc open",
+    "J-9": "channel has its narrow middle at a4, hall walls meet its line, rim right; mouths open; _4yz is a standing stone",
+    "K-9": "unchanged, corridor corner joins cleanly",
+    "J-10": "channel's far end at a1 closed, water inside; corridor's west wall whole",
+    "K-10": "unchanged, corridor's east wall whole, gate _4yd open",
+    "E-9": "unchanged, corridor corner joins cleanly",
+    "E-10": "unchanged, corridor's west wall straight and whole",
+    "F-10": "unchanged, corridor walls whole, gate _4ya open",
+    "G-10": "unchanged, corridor's south wall whole, gate _4yb open",
+    "H-10": "unchanged, corridor corner joins cleanly",
+    "I-10": "far end of the south-east channel at d1 closed, water up to the line",
+    "J-11": "unchanged, hall, platform and stair right, corridor mouth open",
+    "K-11": "unchanged, corridor corner joins cleanly"
+   },
+   "summary": "The map is clean and close to the game map. The four side channels now have their narrow middle between two wider ends, the water follows the new lines, and nothing else changed. No finding is left open."
   }
  ],
  "findings": [
@@ -78,7 +129,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The four side channels lack their narrow middle",
@@ -103,6 +154,13 @@
       "ledge-tea994",
       "ledge-tccf19"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All four closed lines now follow the inner edge of the blocks, with a middle about 13 px wide, as on the game map and the height map; the water stops at the line, and the hall walls still meet it."
     }
    ]
   }
