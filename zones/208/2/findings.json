@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "208/2",
- "next_id": 3,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -125,6 +125,113 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "E-11",
+   "box": [
+    588,
+    1356,
+    690,
+    1446
+   ],
+   "ids": [
+    "floor-6",
+    "floor-7"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The sand pit has no line at its rim",
+   "text": "The floor drops about 4 yalms into the pit round (630, 1398), from 14.5 to 10.1. Its rim falls 2 to 3 yalms within about 1 yalm, which people cannot walk up (W-05). Map 6 draws this rim for the same pit (ledge-teab7c, ledge-3 round (650, 906)); here nothing shows that the ground drops. Right: a natural ledge along the rim, about through (604, 1424), (594, 1408), (592, 1398), (599, 1380), (611, 1365), (630, 1359), (654, 1356), joined to the cave's wall at its ends and open at the gentler part near (590, 1387), as map 6 is open on its east side. Look at the exact line in the height map. The pit round (1654, 1162) lacks its rim in the same way: about (1690, 1183), (1672, 1194), (1654, 1199), (1628, 1188), (1615, 1162), (1612, 1138), gentler near (1644, 1201). Also in: M-9.",
+   "status": "open"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F008",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "M-10",
+   "box": [
+    1560,
+    1196,
+    1640,
+    1258
+   ],
+   "ids": [
+    "floor-8"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The big rocks in the caves are left out",
+   "text": "Map 1 draws the rocks in its caves from about 15 square yalms and 3 yalms tall as closed natural outlines; this map draws none of the same size, so the caves look like two levels of detail (Z-01). Here: (1574, 1212), 25 square yalms, and (1626, 1235), 14, in the east cave, and (573, 1318), 15, in the cave at E-11. Judge the rocks in the north cave the same way; smaller ones can stay out. Right: a closed rm-s-wall along each rock's foot, with the floor open inside and no hole mark.",
+   "status": "open"
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F015",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "J-7",
+   "box": [
+    1262,
+    905,
+    1298,
+    980
+   ],
+   "ids": [
+    "floor-13",
+    "floor-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The ways past the exits are dashed",
+   "text": "Past the exits the walls are drawn solid and fading on maps 1, 4, 6, 7 and 8, and dashed here, though the ways are of the same kind: roofed corridors and tunnels that run on, with nothing more over them than over the rest of the map. The game map draws the ways on in solid lines too, where it shows them. One zone has one style for this (Z-01, E-02). Right: data-covered=\"no\" on floor-13 and floor-2. Also in: C-13.",
+   "status": "open"
   }
  ]
 }
