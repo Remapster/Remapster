@@ -1,4 +1,4 @@
-# Decorator, 55/4 Ilrusi Atoll, r0
+# Decorator, 55/4 Ilrusi Atoll, r1
 
 No remarks and no findings to answer.
 
@@ -11,5 +11,12 @@ No remarks and no findings to answer.
 ## Unsure
 - The sea's edge north of the two open coast ends (840,746) and (1084,747) is a guess. A straight edge to the north made a long strip of colour up to row 2, so the edge now spreads outward.
 - Whether players can drop from the high ground to the beaches at wall-27 to wall-30. No one-way arrows are drawn.
-- `svgq.py finish` finds no drawn floor at three ways the brief lists: (1050,1284) to 55/3, (1052,768) and (1078,768) to 55/8. The surveyor explains (1052,768). The other two are listed at about sea level (heights -0.0 and -0.9), so they look like no real ways; I did not check them further.
-- `svgq.py finish` also reports walls through six doors. I did not look into these; on the drawing the five plank gates are open between boulder and cliff.
+- `svgq.py finish` still reports the plank gates, each open between boulder and cliff on the drawing. I take these reports for wrong, but the doors are the cartographer's to judge.
+
+## Round r1
+No findings. The drawing changed at two places:
+- South ship: the bow is open to 55/3 and a gangplank leads off the map. The sea now runs on under it, so that it fades out into water and not into paper.
+- West tunnel: now a covered way inside the rock. Nothing of mine lies there.
+
+Correction to r0: I took the listed way to 55/3 at (1050,1284) for no real way. That was wrong: it is the gangplank at (1074,1285).
+Of the other two listed ways without floor, (1078,768) is only shore under water, seen in 3D, and (1052,768) is explained by the surveyor.
