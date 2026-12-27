@@ -42,6 +42,42 @@
     "J-12": "the far shore ends open and fades at the cut"
    },
    "summary": "The map agrees with the data and the game map in every cell: all ways, plank bridges, caves and passages are open where people walk, the shores and rocks stand where they should, and the two high ledges read as such. Only small blemishes are left: one missing piece of deck edge on the wreck, one arrow tight against the shore, one cave passage with solid sides instead of dashed ones, and two points for compose."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T15:14Z",
+   "reviewed": {
+    "decor.svg": "58fbd50d39b01498f419d83a81332817a81753bf",
+    "drawing.svg": "04c9de1222202e1315656fe95334cc38036a4b09",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "43405271c3efc3404b386ff4c47598033e0aae31"
+   },
+   "coverage": {
+    "H-4": "the way north now has dashed sides and fades out, clean",
+    "I-4": "sea's soft edge and the coast's tapered end as before, clean",
+    "H-5": "cave mouth joins the dashed strip without a gap or step, the rest as before, clean",
+    "I-5": "islet and planks unchanged, clean",
+    "E-5": "dashed way west as before, joins the cave walls, clean",
+    "F-5": "only the hand-drawn waver of wall-4 shifted a little; it still follows the data and both mouths are open, clean",
+    "F-6": "far shore and cliff unchanged, clean",
+    "G-5": "only the waver of wall-4 changed; both ways round rock wall-5 stay open, clean",
+    "G-6": "shore, cave wall and rocks unchanged, clean",
+    "H-6": "planks, rock and shore unchanged, clean",
+    "I-6": "open water only, clean",
+    "H-7": "unchanged; ledge-1 is still pale beside the red arrow (F004)",
+    "I-7": "ring, cave and mound unchanged, the north arrow's head has room, clean",
+    "J-7": "shore unchanged; floor-11 still ends square over the sea (F005)",
+    "I-8": "tunnel, cave and ledge-4 unchanged, clean",
+    "J-8": "the arrow stands farther north, its tip has room and the tail stays on the plateau; ledge-2 still pale beside it (F004), floor-10 still square at its end (F005)",
+    "H-8": "west shore and ring unchanged, clean",
+    "H-9": "the wreck's bow is one plain deck with its two flights of steps, no side lines left; way north to 55/1 unchanged, clean",
+    "I-9": "ledge-9 crosses the wreck from hull to hull and is open only at the steps, both gangways open, clean",
+    "J-9": "islet, rock and planks unchanged; floor-14 still ends square over the sea (F005)",
+    "H-10": "cave wall, tunnel bend and rocks unchanged, clean",
+    "I-10": "planks, islet and shore unchanged, clean"
+   },
+   "summary": "The map agrees with the data and the game map, and all ways are open. The wreck now has its one line across at the stern steps, the north tunnel its dashed sides and the east arrow its room. Only two low points for compose are left: the arrows' light border over the ledges, and three plank ways that end square over the sea."
   }
  ],
  "findings": [
@@ -61,7 +97,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "No line at the cabin wall of the wreck's south-east deck",
@@ -83,6 +119,13 @@
      "changed": [
       "ledge-9"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-9 now stands on the cabin wall and the mast's base down to (1112,1179), and the steps beside it stay open"
     }
    ]
   },
@@ -101,7 +144,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The north cave passage has solid sides though rock lies over it",
@@ -123,6 +166,13 @@
      "changed": [
       "floor-3"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the sides of floor-3 are dashed and fade like those of the west passage"
     }
    ]
   },
@@ -141,7 +191,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The tip of the east arrow is tight against the shore wall",
@@ -163,6 +213,13 @@
      "changed": [
       "drop.east-plateau"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the tip is at about (1238,1064), some 16 px from wall-21, and no longer points into the plank way; the tail still starts on the plateau"
     }
    ]
   },
@@ -196,6 +253,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "ledge-1 still fades to a pale tone on both sides of the north arrow's shaft; compose has not changed it"
     }
    ]
   },
@@ -228,6 +292,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "floor-11 and floor-10 still keep their tone to a hard square end on the water; compose has not changed it"
     }
    ]
   },
@@ -259,6 +330,13 @@
       "ledge-9",
       "ledge-10"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-8 and ledge-10 are gone, ledge-9 is the one line across at the stern steps, open from (1112,1179) to (1108,1187); both gangways are open. The other maps are not in my folder, so I judged it by the finding's description and the heights"
     }
    ],
    "role": "cartographer",
@@ -278,7 +356,7 @@
    "category": "correctness",
    "title": "The wreck has no ledge across at its stern stairs and is drawn unlike the others",
    "text": "The wreck is the same ship as on the other maps. Here ledge-8, ledge-9 and ledge-10 run along its sides, as a second outline, and nothing crosses the ship at the stern stairs (about 1114,1184), where the stern deck lies about 3 yalms above the middle deck. 55/4, 55/5, 55/7 and 55/9 have one line across there, open at the stairs, and nothing along the sides. Right: the same drawing here, with both gangways left open.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F007",
@@ -306,6 +384,13 @@
      "changed": [
       "floor-3"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-3 has data-covered yes and its sides are dashed on the map; 55/6 is not in my folder, so I judged this map's side only"
     }
    ],
    "role": "cartographer",
@@ -323,7 +408,7 @@
    "category": "design",
    "title": "Tunnel passages solid here, dashed on the other map",
    "text": "The strip north to 55/6 has solid sides; 55/6 draws the same tunnel with dashed ones. All these tunnels have rock over them in the 3D view. Right: dashed sides on both maps (data-covered=\"yes\" on the strips named here).",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
