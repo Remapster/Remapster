@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "178/4",
- "next_id": 1,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -48,5 +48,94 @@
    "summary": "The map is complete and clean: two separate networks of corridors, side chambers, round and oval halls, matching the data and the game map. Every doorway is open at its place, every wall joins, and nothing needs a role. No findings."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F009",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-7",
+   "box": [
+    1060,
+    876,
+    1110,
+    916
+   ],
+   "ids": [
+    "stairs.dais-na-1",
+    "stairs.dais-na-2",
+    "stairs.dais-na-3",
+    "stairs.dais-na-4",
+    "stairs.dais-nb-1",
+    "stairs.dais-nb-2",
+    "stairs.dais-nb-3",
+    "stairs.dais-nb-4",
+    "stairs.dais-sa-1",
+    "stairs.dais-sa-2",
+    "stairs.dais-sa-3",
+    "stairs.dais-sa-4",
+    "stairs.dais-sb-1",
+    "stairs.dais-sb-2",
+    "stairs.dais-sb-3",
+    "stairs.dais-sb-4"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "title": "Stair lines on the ramps of the warp platforms",
+   "text": "The warp platform is one model on all maps of this zone: a round platform about 2 yalms up, with a smooth ramp between two low side walls. The five maps draw it in five ways (Z-01). The one drawing that fits them all is the ledge alone: a ring open at the ramp, with the ramp's two sides, the ramp plain and open at its foot. This map draws stairs on the ramp. The texture and the height map show an even slope without steps, which is plain floor (F-08). Right: leave out these sixteen stair lines. Also in: G-8, H-10, I-9.",
+   "status": "open"
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F011",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "J-6",
+   "box": [
+    1218,
+    734,
+    1252,
+    766
+   ],
+   "ids": [
+    "stone.north-rock",
+    "stone.north",
+    "stone.south-rock",
+    "stone.south"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The standing stones are drawn on this map only",
+   "text": "The same standing stone with a sign on it is in the halls of 178/2, for instance at (1004, 981) and (1044, 940), and of 178/3, for instance at (748, 917), and neither map draws it. No game map of the zone shows one. One kind of thing is drawn one way in a zone (Z-01), and what is shown comes from the game map (M-03). Right: leave out the four shapes here. Also in: F-11.",
+   "status": "open"
+  }
+ ]
 }
