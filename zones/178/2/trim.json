@@ -1,0 +1,233 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the floor of every hall, chamber and corridor, without vaults",
+   "target": [
+    {
+     "source": "main",
+     "h": [
+      7,
+      20.4
+     ]
+    }
+   ],
+   "exclude": [
+    {
+     "box": [
+      185.0,
+      169.0,
+      189.6,
+      173.6
+     ],
+     "h": [
+      15.4,
+      16.0
+     ]
+    },
+    {
+     "box": [
+      322.4,
+      169.0,
+      327.0,
+      173.6
+     ],
+     "h": [
+      15.4,
+      16.0
+     ]
+    },
+    {
+     "box": [
+      185.0,
+      306.4,
+      189.6,
+      311.0
+     ],
+     "h": [
+      15.4,
+      16.0
+     ]
+    },
+    {
+     "box": [
+      322.4,
+      306.4,
+      327.0,
+      311.0
+     ],
+     "h": [
+      15.4,
+      16.0
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2,
+     "why": "vaults, and the walls of the corridors that lean in over the floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "h": [
+      20.4,
+      25.7
+     ],
+     "why": "tops of wall ribs, pillars and teleporter posts and slivers on the leaning walls, 4 to 10 yalms over the floor; nobody can climb there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "h": [
+      30.0,
+      36.0
+     ],
+     "why": "slivers on the walls just under the vault of the entrance halls"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:1037",
+      "0:1038",
+      "0:1062",
+      "0:1063"
+     ],
+     "why": "carvings on the north wall of the entrance halls, over 10 yalms up"
+    }
+   ]
+  },
+  {
+   "name": "ledges",
+   "why": "the ledge round the walls of the two entrance halls, 10 yalms over their floor, with the rest of the map beside it",
+   "target": [
+    {
+     "source": "main",
+     "h": [
+      7,
+      20.4
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      144,
+      326,
+      176,
+      385
+     ],
+     "h": [
+      25.7,
+      30.0
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      336,
+      326,
+      368,
+      385
+     ],
+     "h": [
+      25.7,
+      30.0
+     ]
+    }
+   ],
+   "exclude": [
+    {
+     "box": [
+      144,
+      320,
+      176,
+      384.5
+     ],
+     "h": [
+      15,
+      20.4
+     ]
+    },
+    {
+     "box": [
+      336,
+      320,
+      368,
+      384.5
+     ],
+     "h": [
+      15,
+      20.4
+     ]
+    },
+    {
+     "box": [
+      185.0,
+      169.0,
+      189.6,
+      173.6
+     ],
+     "h": [
+      15.4,
+      16.0
+     ]
+    },
+    {
+     "box": [
+      322.4,
+      169.0,
+      327.0,
+      173.6
+     ],
+     "h": [
+      15.4,
+      16.0
+     ]
+    },
+    {
+     "box": [
+      185.0,
+      306.4,
+      189.6,
+      311.0
+     ],
+     "h": [
+      15.4,
+      16.0
+     ]
+    },
+    {
+     "box": [
+      322.4,
+      306.4,
+      327.0,
+      311.0
+     ],
+     "h": [
+      15.4,
+      16.0
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2,
+     "why": "vaults over the ledges, and over the floor elsewhere"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,176 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (halls 0.996, ledges 0.996; all floor 0.992); marked not floor, in none of these shares: 665 m.u.² of reached floor: halls.ops[1] 561.2 (tops of wall ribs, pillars and teleporter posts and slivers on the leaning walls, 4 to 10 yalms over the floor; nobody can climb there); halls.ops[2] 71.7 (slivers on the walls just under the vault of the entrance halls); halls.ops[3] 39.2 (carvings on the north wall of the entrance halls, over 10 yalms up); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "ad1d4f99935ddeac4886cb9009a39d59c20763df",
+    "frame.json": "32da6e7781a4b5343716ed542393dae0c1421183",
+    "walkable.geojson": "ed8fb2996680ec9a42f65d7fee5aa2da23bf5eaa"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ledge-west",
+   "text": "A ledge runs along the west, south and east walls of the entrance hall, 25.8 to 29.9 yalms high, about 10 over the hall floor. The data counts it as reached, but I saw no stairs or ramp up to it, and the game map does not draw it. The trim ledges shows it; the hall floor under it is in the trim halls. If you draw it, it is upper floor that nobody reaches (F-03: paler lines), not a second hall.",
+   "applies_to": {
+    "box": [
+     144,
+     321,
+     176,
+     384
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ledge-east",
+   "text": "A ledge runs along the west, south and east walls of the entrance hall, 25.8 to 29.9 yalms high, about 10 over the hall floor. The data counts it as reached, but I saw no stairs or ramp up to it, and the game map does not draw it. The trim ledges shows it; the hall floor under it is in the trim halls. If you draw it, it is upper floor that nobody reaches (F-03: paler lines), not a second hall.",
+   "applies_to": {
+    "box": [
+     336,
+     321,
+     368,
+     384
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shut-gate-west",
+   "text": "This short side corridor lies behind a gate that is down in the data (the gate on the other side of the hall is raised, and its corridor goes on). The corridor ends in empty space at its far end, with no exit or passage in the data. The game map does not draw it. It stays in both trims as floor; the straight far edge is where the data stops, not a wall.",
+   "applies_to": {
+    "box": [
+     174,
+     348,
+     187,
+     361
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shut-gate-east",
+   "text": "This short side corridor lies behind a gate that is down in the data (the gate on the other side of the hall is raised, and its corridor goes on). The corridor ends in empty space at its far end, with no exit or passage in the data. The game map does not draw it. It stays in both trims as floor; the straight far edge is where the data stops, not a wall.",
+   "applies_to": {
+    "box": [
+     325,
+     348,
+     338,
+     361
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pits",
+   "text": "The 12 dark alcoves at the chambers' edges, blue-grey dumbbells on the game map, are sunken basins: their bottom is at 12 to 13 yalms, 3 to 4 under the chamber floor, behind a low rim. The far end has a honeycomb grille. The data flags the bottom as water. They are no way through and no walkable floor. All 12 show in the trims; one is at the box given.",
+   "applies_to": {
+    "box": [
+     103,
+     149,
+     123,
+     169
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "teleporters",
+   "text": "Eight raised round platforms with a rim and a short ramp, drawn on the game map as a small ring with a stub: centres near (144,192), (368,192), (144,256), (368,256), (187,171), (325,171), (187,309), (325,309). All stay in the trims. Their tops are about 2 yalms over the floor. The floor right under the last four is left out of the target, since nobody walks there.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trims remove only vaults, upper walls and the upper parts of pillars, and no shape the game map draws. The halls trim also cuts the ledges in the two entrance halls, which the ledges trim shows.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ledges-repeats-map",
+   "text": "The trim ledges shows the same floor as halls everywhere but in the two entrance halls. Use it only there. In the wall preview some lines of the south-west way (ground floor) are filed under ledges, since each line is kept once: they belong to the main floor.",
+   "applies_to": {
+    "box": [
+     105,
+     240,
+     176,
+     412
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "corridor-walls",
+   "text": "The corridor walls lean in over the floor in scallops. The floor's edge is the foot of the wall; the thin strips the cover still counts as hidden are under those bulges.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "ad1d4f99935ddeac4886cb9009a39d59c20763df",
+    "frame.json": "32da6e7781a4b5343716ed542393dae0c1421183",
+    "walkable.geojson": "ed8fb2996680ec9a42f65d7fee5aa2da23bf5eaa"
+   },
+   "outputs": {
+    "trim.json": "d02b77181b3a00a96c5d82103e5d604a110c3a2c"
+   }
+  }
+ ]
+}
