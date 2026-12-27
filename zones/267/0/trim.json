@@ -1,0 +1,67 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "drifts",
+   "why": "the snow field and its ways, all of the map",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "main",
+     "level": 1
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "cave ceilings, ice arches and snow overhangs over the ways"
+    }
+   ]
+  },
+  {
+   "name": "crevasse",
+   "why": "the crevasse in the south-west field and its way on under the field",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      215,
+      336,
+      239,
+      366
+     ],
+     "h": [
+      -66,
+      -52
+     ]
+    }
+   ],
+   "exclude": [],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the field and the crevasse walls over the low way"
+    },
+    {
+     "op": "drop",
+     "box": [
+      280,
+      160,
+      400,
+      400
+     ],
+     "h": [
+      -120,
+      40
+     ],
+     "why": "low ground far to the east, which the drifts trim shows"
+    }
+   ]
+  }
+ ]
+}

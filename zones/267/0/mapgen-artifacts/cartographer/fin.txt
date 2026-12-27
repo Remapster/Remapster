@@ -1,0 +1,168 @@
+finish: NOT OK, 3 of 4 checks to look at
+  lint: NOT OK, 9 loose ends
+  reach: OK: all 2 exits reachable, no island, no wall cuts a data floor piece, no way closed by the ink of a wall
+  doors: NOT OK, 2 doors to look at: _7f3 wall through at F-7/b2; _7f4 no line at K-10/a3
+  drops: NOT OK, 521 beside walked floor with no drawn line, the tallest 4.2 yalm (123 more with a line just off, 146 elsewhere)
+
+== lint ==
+loose end: wall-67: a free end at 1294,927, no other wall within 6 px and no exit, door or walkway join near it  at 1294,927
+loose end: wall-66: a free end at 1375,932, no other wall within 6 px and no exit, door or walkway join near it  at 1375,932
+loose end: wall-66: a free end at 1348,935, no other wall within 6 px and no exit, door or walkway join near it  at 1348,935
+loose end: wall-69: a free end at 1300,940, no other wall within 6 px and no exit, door or walkway join near it  at 1300,940
+loose end: wall-68: a free end at 1357,941, no other wall within 6 px and no exit, door or walkway join near it  at 1357,941
+loose end: wall-68: a free end at 1373,945, no other wall within 6 px and no exit, door or walkway join near it  at 1373,945
+loose end: wall-69: a free end at 1309,951, no other wall within 6 px and no exit, door or walkway join near it  at 1309,951
+loose end: wall-t47df2: a free end at 798,1031, no other wall within 6 px and no exit, door or walkway join near it  at 798,1031
+loose end: wall-t93fc7: a free end at 797,1041, no other wall within 6 px and no exit, door or walkway join near it  at 797,1041
+out/drawing.svg: 9 loose ends
+
+== reach ==
+reach: OK: all 2 exits reachable, no island, no wall cuts a data floor piece, no way closed by the ink of a wall
+out/drawing.svg: reach from the exits (openings under 0.8 px count as shut)
+  exit z7f0 to zone 273: reachable  at 1424.4,1470.4 K-11/c4
+  exit z7f2: reachable  at 765.6,1452.4 F-11/b4
+  ink: judged by ../preview/map.svg; 1 gap no wider than a line closed too (--json lists them)
+  not a split: wall-57, the edge of an upper floor drawn over lower floor
+  not a split: wall-56, the edge of an upper floor drawn over lower floor
+  2 exits, 0 not reachable; 0 islands; 0 walls cut a data floor piece (the rooms' floors only: the street's is not in this folder); 2 lines of another level split nothing
+
+== doors ==
+doors: NOT OK, 2 doors to look at: _7f3 wall through at F-7/b2; _7f4 no line at K-10/a3
+door _7f3 at 742.4,866.4 F-7/b2: wall through by wall-tf88bf, opening 14.4 of 12.8 px; wall-tf88bf (walls, across), wall-t57255 (walls, across)
+door _7f4 at 1369.2,1301.6 K-10/a3: no line, opening 8.4 of 6.8 px; -
+door _7f2 at 998.4,1077.6 H-8/b4: open, opening 12.8 of 12.8 px; wall-15 (walls, across), wall-tcecf2 (walls, along)
+door _7f1 at 1222.4,1173.6 J-9/a3: open, opening 14.4 of 12.8 px; wall-ta3ef0 (walls, across), wall-tee156 (walls, across)
+door _7f0 at 1113.6,1301.6 I-10/a3: open, opening 14.4 of 12.8 px; wall-t7ef26 (walls, across), wall-tdaa80 (walls, across)
+door _7f5 at 844.8,1412.6 G-11/a3: open, opening 8.0 of 6.4 px; wall-t9ffa6 (walls, across), wall-tbcfc8 (walls, across)
+out/drawing.svg: 6 doors: 1 no line, 4 open, 1 wall through
+
+== drops ==
+layers drifts, crevasse, box 0 0 2048 2048: 790 drops over 1 yalm, 1 yalm or longer, with no drawn line within 2 yalm in out/drawing.svg; beside walked floor 644, 123 of them with a line just off, the tallest other 4.2 yalm
+beside walked floor, tallest first:
+    4.2 yalm down (-12.5 to -16.9), 2.7 long  (1314, 926) -> (1316, 927)  drifts
+    4.2 yalm down (-16.3 to -20.9), 1.0 long  (1356, 935) -> (1356, 936)  drifts
+    4.0 yalm down (-17.1 to -21.4), 15.7 long  (1284, 925) -> (1279, 936)  drifts
+    3.8 yalm down (-12.5 to -16.3), 5.6 long  (1136, 876) -> (1132, 876)  drifts
+    3.8 yalm down (-12.5 to -16.3), 5.6 long  (944, 972) -> (940, 972)  drifts
+    3.8 yalm down (-32.4 to -36.6), 5.4 long  (1232, 1292) -> (1228, 1292)  drifts
+    3.8 yalm down (7.5 to 3.7), 5.1 long  (1040, 748) -> (1037, 749)  drifts
+    3.8 yalm down (7.5 to 3.7), 5.1 long  (752, 812) -> (749, 813)  drifts
+    3.4 yalm down (7.5 to 3.7), 5.2 long  (815, 873) -> (817, 876)  drifts
+    3.4 yalm down (-17.6 to -20.5), 4.5 long  (1312, 926) -> (1309, 928)  drifts
+    3.4 yalm down (-36.6 to -40.0), 4.0 long  (1209, 1209) -> (1206, 1211)  drifts  traced here, not drawn: wall-t25120 (its id is on a line elsewhere)
+    3.4 yalm down (-36.6 to -40.0), 4.0 long  (1057, 1266) -> (1059, 1269)  drifts  traced here, not drawn: wall-t2e83f (its id is on a line elsewhere)
+    3.4 yalm down (-36.6 to -40.0), 4.0 long  (889, 1305) -> (886, 1307)  drifts
+    3.4 yalm down (-36.6 to -40.0), 3.5 long  (1154, 1106) -> (1155, 1109)  drifts
+    3.4 yalm down (-36.6 to -40.0), 3.5 long  (1058, 1138) -> (1059, 1141)  drifts
+    3.4 yalm down (-36.6 to -40.0), 3.5 long  (802, 1234) -> (803, 1237)  drifts  traced here, not drawn: wall-t6f059 (its id is on a line elsewhere)
+    3.4 yalm down (-36.6 to -40.0), 3.5 long  (985, 1241) -> (982, 1242)  drifts  traced here, not drawn: wall-tee190 (its id is on a line elsewhere)
+    3.4 yalm down (-36.6 to -40.0), 3.5 long  (829, 1251) -> (830, 1254)  drifts  traced here, not drawn: wall-t5b1f9 (its id is on a line elsewhere)
+    3.4 yalm down (-36.6 to -40.0), 3.5 long  (778, 1278) -> (775, 1279)  drifts  traced here, not drawn: wall-td2f5d (its id is on a line elsewhere)
+    3.4 yalm down (-36.6 to -40.0), 3.5 long  (1258, 1278) -> (1255, 1279)  drifts  traced here, not drawn: wall-te1737 (its id is on a line elsewhere)
+    3.4 yalm down (-36.6 to -40.0), 3.5 long  (1085, 1283) -> (1086, 1286)  drifts  traced here, not drawn: wall-tbe182 (its id is on a line elsewhere)
+    3.4 yalm down (-36.6 to -40.0), 3.5 long  (761, 1305) -> (758, 1306)  drifts  traced here, not drawn: wall-t4a92e (its id is on a line elsewhere)
+    3.4 yalm down (-36.6 to -40.0), 3.5 long  (1186, 1362) -> (1187, 1365)  drifts  traced here, not drawn: wall-t5ca28 (its id is on a line elsewhere)
+    3.4 yalm down (-36.6 to -40.0), 3.5 long  (989, 1411) -> (990, 1414)  drifts
+    3.4 yalm down (-56.8 to -60.0), 3.5 long  (1341, 1411) -> (1342, 1414)  drifts  traced here, not drawn: wall-t2c724 (its id is on a line elsewhere)
+    3.4 yalm down (-36.6 to -40.0), 3.5 long  (893, 1443) -> (894, 1446)  drifts  traced here, not drawn: wall-td915d (its id is on a line elsewhere)
+    3.4 yalm down (-36.6 to -40.0), 3.1 long  (857, 1401) -> (855, 1402)  drifts  traced here, not drawn: wall-tf4914
+    3.4 yalm down (-55.7 to -59.1), 1.3 long  (906, 1403) -> (906, 1404)  drifts  traced here, not drawn: wall-t4e5d4
+    3.2 yalm down (-32.4 to -36.4), 5.4 long  (1008, 1224) -> (1009, 1228)  drifts
+    3.0 yalm down (-17.6 to -20.1), 7.0 long  (1314, 841) -> (1318, 843)  drifts
+    3.0 yalm down (-17.6 to -20.1), 6.6 long  (1363, 862) -> (1361, 866)  drifts
+    3.0 yalm down (-17.6 to -20.1), 6.6 long  (1295, 886) -> (1293, 890)  drifts
+    3.0 yalm down (7.1 to 3.7), 5.6 long  (1039, 780) -> (1040, 784)  drifts
+    3.0 yalm down (-12.9 to -16.3), 5.6 long  (1071, 908) -> (1072, 912)  drifts
+    3.0 yalm down (-12.9 to -16.3), 5.6 long  (1007, 1036) -> (1008, 1040)  drifts
+    3.0 yalm down (-9.9 to -12.9), 5.0 long  (1208, 808) -> (1205, 811)  drifts
+    3.0 yalm down (-9.9 to -12.9), 4.7 long  (1224, 808) -> (1227, 811)  drifts
+    3.0 yalm down (-18.4 to -21.4), 4.1 long  (1323, 933) -> (1321, 935)  drifts
+    3.0 yalm down (-32.4 to -34.5), 3.8 long  (949, 1344) -> (946, 1344)  drifts
+    3.0 yalm down (-32.6 to -35.4), 3.0 long  (792, 1269) -> (794, 1270)  drifts
+  and 481 more, 3 yalm down or less (--top 0: all)
+beside walked floor, but a drawn line runs just off it (often the same bank, drawn at its other edge), tallest first:
+   19.1 yalm down (-34.1 to -53.2), 1.2 long  (944, 1381) -> (945, 1382)  drifts  traced here, not drawn: wall-t645a1  a drawn line 2.1 yalm off
+   15.7 yalm down (-36.2 to -51.9), 6.7 long  (941, 1367) -> (945, 1364)  drifts  a drawn line 2.6 yalm off
+   15.3 yalm down (-40.5 to -56.0), 2.3 long  (871, 1366) -> (872, 1367)  drifts  a drawn line 2.4 yalm off
+   11.0 yalm down (-51.9 to -63.0), 4.7 long  (944, 1366) -> (942, 1369)  drifts  a drawn line 3.1 yalm off
+    9.8 yalm down (-53.6 to -63.4), 6.5 long  (942, 1376) -> (945, 1380)  drifts  a drawn line 2.5 yalm off
+    8.3 yalm down (-50.0 to -58.3), 3.2 long  (950, 1358) -> (950, 1360)  drifts  a drawn line 2.5 yalm off
+    7.2 yalm down (-44.3 to -51.9), 9.4 long  (970, 1352) -> (963, 1353)  drifts  a drawn line 2.3 yalm off
+    7.2 yalm down (-41.3 to -48.5), 9.0 long  (918, 1395) -> (912, 1399)  drifts  a drawn line 2.8 yalm off
+    7.2 yalm down (-14.2 to -21.4), 2.5 long  (1300, 926) -> (1299, 927)  drifts  a drawn line 2.7 yalm off
+    6.8 yalm down (-35.4 to -42.2), 1.0 long  (845, 1415) -> (845, 1416)  drifts  a drawn line 2.1 yalm off
+    5.5 yalm down (-52.8 to -58.7), 1.2 long  (899, 1415) -> (900, 1415)  drifts  a drawn line 2.1 yalm off
+    4.7 yalm down (-16.7 to -21.4), 14.1 long  (1349, 926) -> (1345, 936)  drifts  a drawn line 2.8 yalm off
+    3.8 yalm down (-43.0 to -46.6), 2.0 long  (909, 1379) -> (910, 1378)  drifts  a drawn line 2.2 yalm off
+    3.8 yalm down (-11.8 to -15.4), 1.2 long  (997, 1061) -> (997, 1061)  drifts  traced here, not drawn: wall-te9fd7  a drawn line 2.3 yalm off
+    3.6 yalm down (-12.3 to -15.9), 1.3 long  (1211, 979) -> (1211, 979)  drifts  a drawn line 2.4 yalm off
+    3.6 yalm down (-32.2 to -35.8), 1.3 long  (1211, 1235) -> (1211, 1235)  drifts  a drawn line 2.4 yalm off
+    3.6 yalm down (-32.2 to -35.8), 1.3 long  (1019, 1395) -> (1019, 1395)  drifts  traced here, not drawn: wall-t08aea (its id is on a line elsewhere)  a drawn line 2.4 yalm off
+    3.4 yalm down (-18.0 to -21.4), 1.9 long  (1381, 912) -> (1380, 913)  drifts  a drawn line 2.4 yalm off
+    3.4 yalm down (-12.5 to -16.3), 1.9 long  (1013, 1056) -> (1012, 1056)  drifts  a drawn line 2.3 yalm off
+    3.4 yalm down (-55.6 to -59.0), 1.9 long  (886, 1404) -> (886, 1405)  crevasse  a drawn line 2.3 yalm off
+    3.4 yalm down (-52.8 to -55.7), 1.6 long  (1353, 1431) -> (1354, 1431)  drifts  a drawn line 2.3 yalm off
+    3.0 yalm down (-33.7 to -36.2), 2.6 long  (1196, 1240) -> (1195, 1241)  drifts  a drawn line 2.4 yalm off
+    3.0 yalm down (-33.7 to -36.2), 2.6 long  (780, 1368) -> (779, 1369)  drifts  traced here, not drawn: wall-tf6c0c (its id is on a line elsewhere)  a drawn line 2.4 yalm off
+    3.0 yalm down (-33.7 to -36.2), 2.6 long  (1004, 1400) -> (1003, 1401)  drifts  traced here, not drawn: wall-tc1f3e (its id is on a line elsewhere)  a drawn line 2.4 yalm off
+    3.0 yalm down (-21.8 to -24.8), 2.4 long  (1270, 1034) -> (1272, 1033)  drifts  a drawn line 2.6 yalm off
+    3.0 yalm down (-32.8 to -36.2), 2.4 long  (919, 1326) -> (920, 1327)  drifts  a drawn line 2.7 yalm off
+    3.0 yalm down (-33.0 to -36.2), 2.4 long  (1064, 1353) -> (1065, 1354)  drifts  a drawn line 2.6 yalm off
+    3.0 yalm down (-32.0 to -35.0), 2.3 long  (790, 1271) -> (791, 1271)  drifts  a drawn line 2.5 yalm off
+    3.0 yalm down (-32.0 to -35.0), 2.3 long  (790, 1367) -> (791, 1367)  drifts  traced here, not drawn: wall-tf6c0c (its id is on a line elsewhere)  a drawn line 2.5 yalm off
+    3.0 yalm down (-32.0 to -35.0), 2.3 long  (1110, 1367) -> (1111, 1367)  drifts  a drawn line 2.5 yalm off
+    3.0 yalm down (-53.6 to -56.2), 2.3 long  (1347, 1416) -> (1349, 1417)  drifts  a drawn line 2.5 yalm off
+    3.0 yalm down (-12.0 to -15.0), 2.2 long  (1206, 983) -> (1207, 983)  drifts  a drawn line 2.3 yalm off
+    3.0 yalm down (-12.0 to -15.0), 2.2 long  (918, 1079) -> (919, 1079)  drifts  a drawn line 2.5 yalm off
+    3.0 yalm down (-33.7 to -36.2), 1.9 long  (780, 1272) -> (780, 1273)  drifts  a drawn line 2.3 yalm off
+    3.0 yalm down (-33.7 to -36.2), 1.9 long  (1100, 1368) -> (1100, 1369)  drifts  a drawn line 2.3 yalm off
+    3.0 yalm down (7.1 to 4.1), 1.6 long  (1033, 727) -> (1034, 727)  drifts  traced here, not drawn: wall-tee283 (its id is on a line elsewhere)  a drawn line 2.3 yalm off
+    3.0 yalm down (-12.9 to -15.9), 1.6 long  (1033, 887) -> (1034, 887)  drifts  traced here, not drawn: wall-tf0897 (its id is on a line elsewhere)  a drawn line 2.3 yalm off
+    3.0 yalm down (-12.9 to -15.9), 1.6 long  (937, 951) -> (938, 951)  drifts  traced here, not drawn: wall-t27cca (its id is on a line elsewhere)  a drawn line 2.3 yalm off
+    3.0 yalm down (-16.3 to -19.3), 1.6 long  (903, 1005) -> (904, 1005)  drifts  a drawn line 2.2 yalm off
+    3.0 yalm down (-12.9 to -15.9), 1.6 long  (969, 1015) -> (970, 1015)  drifts  a drawn line 2.3 yalm off
+  and 83 more, 3 yalm down or less (--top 0: all)
+elsewhere, tallest first:
+   18.2 yalm down (-41.3 to -59.6), 1.4 long  (1232, 1385) -> (1233, 1386)  drifts  a drawn line 2.3 yalm off
+   14.9 yalm down (-15.4 to -31.6), 3.2 long  (855, 1068) -> (853, 1069)  drifts  a drawn line 2.4 yalm off
+   11.2 yalm down (-33.3 to -44.5), 14.9 long  (1088, 700) -> (1076, 702)  drifts
+   10.2 yalm down (-11.2 to -21.4), 4.7 long  (1346, 1030) -> (1343, 1033)  drifts  a drawn line 4.1 yalm off
+    9.8 yalm down (-11.6 to -21.4), 5.0 long  (1377, 966) -> (1374, 969)  drifts  a drawn line 3.4 yalm off
+    9.8 yalm down (-21.4 to -31.1), 2.1 long  (846, 1003) -> (845, 1004)  drifts  a drawn line 2.3 yalm off
+    9.3 yalm down (-71.0 to -80.8), 7.1 long  (1431, 1480) -> (1428, 1485)  drifts
+    9.3 yalm down (-21.8 to -31.1), 2.5 long  (843, 1043) -> (843, 1045)  drifts
+    9.3 yalm down (-21.8 to -31.1), 1.9 long  (843, 1027) -> (843, 1029)  drifts  a drawn line 4 yalm off
+    9.3 yalm down (-21.8 to -31.1), 1.0 long  (842, 1043) -> (841, 1043)  drifts  a drawn line 2.4 yalm off
+    8.1 yalm down (-13.3 to -21.4), 6.0 long  (1363, 974) -> (1359, 974)  drifts  a drawn line 3.7 yalm off
+    8.1 yalm down (-13.3 to -21.4), 6.0 long  (1265, 1002) -> (1261, 1002)  drifts  a drawn line 3.7 yalm off
+    7.2 yalm down (-71.9 to -78.7), 3.4 long  (1424, 1482) -> (1426, 1483)  drifts
+    7.2 yalm down (-71.4 to -78.7), 1.9 long  (1423, 1480) -> (1424, 1481)  drifts
+    6.4 yalm down (-15.0 to -21.4), 5.5 long  (1336, 1029) -> (1337, 1033)  drifts
+    5.9 yalm down (-11.6 to -17.6), 1.2 long  (1070, 693) -> (1069, 694)  drifts
+    5.9 yalm down (-31.6 to -37.5), 1.2 long  (1082, 713) -> (1081, 714)  drifts
+    5.5 yalm down (-71.4 to -77.0), 7.4 long  (1427, 1478) -> (1429, 1472)  drifts
+    5.5 yalm down (-10.8 to -21.4), 7.0 long  (1251, 1006) -> (1248, 1010)  drifts
+    5.3 yalm down (-71.4 to -76.7), 7.8 long  (1422, 1474) -> (1422, 1480)  drifts
+    4.7 yalm down (-15.9 to -20.7), 2.1 long  (1076, 1078) -> (1075, 1079)  drifts
+    3.8 yalm down (-17.6 to -21.4), 12.7 long  (1326, 1028) -> (1317, 1032)  drifts
+    3.8 yalm down (-17.6 to -21.4), 3.3 long  (1354, 988) -> (1353, 990)  drifts  a drawn line 2.9 yalm off
+    3.8 yalm down (-13.3 to -17.1), 3.0 long  (1072, 691) -> (1070, 693)  drifts
+    3.8 yalm down (-17.6 to -21.4), 2.1 long  (1276, 911) -> (1277, 912)  drifts  a drawn line 2.6 yalm off
+    3.8 yalm down (-17.6 to -21.4), 2.1 long  (1389, 920) -> (1388, 921)  drifts  a drawn line 2.8 yalm off
+    3.8 yalm down (-17.6 to -21.4), 2.1 long  (1379, 968) -> (1380, 969)  drifts  a drawn line 2.6 yalm off
+    3.8 yalm down (-17.6 to -21.4), 2.1 long  (1244, 1007) -> (1245, 1008)  drifts  a drawn line 2.6 yalm off
+    3.8 yalm down (-17.6 to -21.4), 2.1 long  (1347, 1032) -> (1348, 1033)  drifts  a drawn line 2.7 yalm off
+    3.6 yalm down (-17.8 to -21.4), 12.7 long  (1384, 942) -> (1388, 951)  drifts
+    3.6 yalm down (-17.8 to -21.4), 12.7 long  (1352, 1006) -> (1356, 1015)  drifts
+    3.4 yalm down (-18.0 to -21.4), 7.1 long  (1387, 921) -> (1385, 926)  drifts
+    3.4 yalm down (-22.2 to -25.6), 4.5 long  (1284, 1040) -> (1286, 1037)  drifts  traced here, not drawn: wall-t9bcfc
+    3.4 yalm down (-33.7 to -37.1), 3.0 long  (1081, 714) -> (1079, 716)  drifts
+    3.2 yalm down (-18.0 to -21.4), 4.0 long  (1327, 1028) -> (1328, 1031)  drifts  traced here, not drawn: wall-t3ce6a (its id is on a line elsewhere)
+    3.0 yalm down (-18.0 to -21.4), 5.4 long  (1384, 941) -> (1388, 942)  drifts  traced here, not drawn: wall-tc7914 (its id is on a line elsewhere)
+    3.0 yalm down (-18.0 to -21.4), 5.4 long  (1352, 1005) -> (1356, 1006)  drifts  traced here, not drawn: wall-tcdbff (its id is on a line elsewhere)
+    3.0 yalm down (-11.2 to -14.2), 5.2 long  (1065, 691) -> (1066, 694)  drifts
+    3.0 yalm down (-31.1 to -34.1), 5.2 long  (1082, 710) -> (1079, 709)  drifts
+    3.0 yalm down (-26.5 to -29.4), 4.1 long  (1071, 700) -> (1074, 700)  drifts
+  and 106 more, 3 yalm down or less (--top 0: all)
+  left out: 44 yalm of drops that an earlier trim shows too
+  2314.1 yalm in all

@@ -1,0 +1,223 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (drifts 0.996, crevasse 1.000; all floor 0.999); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "3ef51f061dbe013992c57cc0899c37e6489428d6",
+    "frame.json": "e81528f638fbb8dfa34fc3326e13da7cf496d005",
+    "walkable.geojson": "9cb7e0013fe2a9fb4454a72f5fd9dae9e7e6bce0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "crevasse-under-field",
+   "text": "The crevasse in the south-west field (floor about -60, the field about -40) goes on east under the field, then up through a cave to the field again. Where the field lies over it, only the crevasse trim shows the low way: draw its walls there in walls-hidden. West of that it is open to the sky and both trims show it. The level 1 piece P1 of the brief is the field above this way, not a bridge.",
+   "applies_to": {
+    "box": [
+     229,
+     337,
+     239,
+     349
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "caves-not-on-game-map",
+   "text": "The dark grey ways and chambers in the pictures are caves people walk through between the snow fields. The game map leaves most of them out and stops at their mouths. The cut took their ceilings off, so that they show. They are covered ways or cave floor, not gaps.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-chasm",
+   "text": "The dark band from north to south is a chasm with laid floor at its bottom, about 10 yalms down. The data has no path to it. It parts the west field in two; the game map draws it as a dark band. Draw it with a drop on both sides, not as walkable floor on one level with the field.",
+   "applies_to": {
+    "box": [
+     209,
+     249,
+     215,
+     269
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "columns",
+   "text": "The small dashed squares at (206, 257), (206, 261), (215.4, 257) and (215.4, 261), and the two at the chasm's edge at x 210.6, are the feet of tall carved columns, which the cut took down to 3 yalms. They are landmarks, not holes in the floor.",
+   "applies_to": {
+    "box": [
+     205,
+     256,
+     217,
+     262
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-gate",
+   "text": "At the west end of the field a tall carved gate closes the way; the data has a zone marker there but no exit in the brief. The cut leaves only splinters of it in the picture, and keeping it whole gave floating pieces instead. The floor ends at the gate.",
+   "applies_to": {
+    "box": [
+     195,
+     256,
+     200,
+     262
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-chasm",
+   "text": "The band across the middle of this field looks like the snow beside it, but its floor is about 18 yalms lower and the data has no path to it. The game map draws it as a dark band with lines on both sides.",
+   "applies_to": {
+    "box": [
+     290,
+     344,
+     310,
+     350
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "arena-plate-edges",
+   "text": "Round the east field the ground plate runs on under the cliffs, and the cut leaves its straight, square ends standing outside the rock. The traced lines follow these square ends in places. The true wall is the ragged dark rock just inside them.",
+   "applies_to": {
+    "box": [
+     308,
+     226,
+     348,
+     260
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "arena-ice",
+   "text": "The blue shapes are ridges of ice with snow on their backs, standing on the slope. A few hide small bits of floor under their overhang (about 6 square map units); the floor goes on under them.",
+   "applies_to": {
+    "box": [
+     319,
+     226,
+     344,
+     239
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "arena-pit",
+   "text": "The black shape between the east field and the way south is a hollow about 6 yalms deep, with ice round it, and the data has no path to its bottom. The brief flags water in it at -22.5, about 2 yalms under the floor, so it is probably a pool. The game map shows no water but a filled shape, and no water surface shows in the pictures. Not certain: look at both.",
+   "applies_to": {
+    "box": [
+     315,
+     256,
+     324,
+     261
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "far-remnants",
+   "text": "Pieces of cliff and mountain left by the cut, away from all floor: north at (241 to 285, 150 to 183), and at (215, 226), (260, 209), (257, 281), (272, 270) and (280 to 297, 271 to 274). They carry a few stray lines. Not part of the map: leave them out.",
+   "applies_to": {
+    "box": [
+     212,
+     150,
+     298,
+     284
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trims remove the snow on top of the cliffs, the outer cliff walls and the glacier with its mountain in the north. No reached floor is lost: the reached floor is 99.9% visible. The game map shows this land as bare paper with mountains drawn on it.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "3ef51f061dbe013992c57cc0899c37e6489428d6",
+    "frame.json": "e81528f638fbb8dfa34fc3326e13da7cf496d005",
+    "walkable.geojson": "9cb7e0013fe2a9fb4454a72f5fd9dae9e7e6bce0"
+   },
+   "outputs": {
+    "trim.json": "e1dcd3708e72e37340fcb51b149d8d1222f1e03e"
+   }
+  }
+ ]
+}
