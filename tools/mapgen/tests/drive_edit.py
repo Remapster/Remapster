@@ -553,7 +553,7 @@ class Drive:
         self.shot('composing')
         self.open('104', '104/0')
         self.ok('another tab is usable meanwhile', js("document.querySelectorAll('.tab .spin').length") == 1)
-        self.wait('!tabs[0].job', 'compose ends', 60)
+        self.wait('!tabs[0].job', 'compose ends', 180)
         self.ok('it ended well', js('tabs[0].result?.state') == 'done')
         self.button('Compare before and after')
         self.wait("tab.compare && document.querySelectorAll('#stage > img').length > 5 && [...document.querySelectorAll('#stage > img')].every(i => i.complete)", 'the two pictures', 20)

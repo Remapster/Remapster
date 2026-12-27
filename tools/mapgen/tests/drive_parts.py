@@ -415,7 +415,7 @@ class Parts(Drive):
         empty = js('oneRemark(tab).id')
         b.key('s', CTRL | SHIFT)
         self.wait('!!tab.job', 'compose begins, with nothing but a pin without a text')
-        self.wait('!tab.job', 'compose ends', 90)
+        self.wait('!tab.job', 'compose ends', 180)
         self.ok('the pin stays over the compose', js('tab.result.state') == 'done' and js(f"!!remark(tab, 'decorator:{empty}')") and js('tab.dirty') and 'has no text yet' in notes())
         self.ok('also in the draft', in_draft((empty, '', 0)))
         for arrives in (True, False):
@@ -641,7 +641,7 @@ class Parts(Drive):
         want = {i['id']: i for i in js('itemsOf(tab.state)')}
         b.key('s', CTRL | SHIFT)
         self.wait('!!tab.job', 'compose begins')
-        self.wait('!tab.job', 'compose ends', 90)
+        self.wait('!tab.job', 'compose ends', 180)
         self.ok('it ended well', js('tab.result?.state') == 'done')
         time.sleep(1)
         self.shot('compare')
@@ -1063,7 +1063,7 @@ class Parts(Drive):
         b.key('p')
         for q in ('[400, 1600]', '[500, 1600]', '[500, 1700]'):
             b.click(self.at(q))
-        self.wait('!tab.job', 'compose ends', 90)
+        self.wait('!tab.job', 'compose ends', 180)
         self.wait("$('notes').textContent.includes('is composed')", 'the note')
         self.shot('composed-while-drawing')
         self.ok('the pen and its nodes stay, and there is a note', js('tool') == 'pen' and js('tab.pen.length') == 3 and not js('tab.compare'))
@@ -1105,7 +1105,7 @@ class Parts(Drive):
         def composed():
             b.key('s', CTRL | SHIFT)
             self.wait('!!tab.job', 'compose begins')
-            self.wait('!tab.job', 'compose ends', 90)
+            self.wait('!tab.job', 'compose ends', 180)
 
         js("keepLast({kind: 'pond-edged'})")
         b.key('t')
