@@ -36,6 +36,29 @@
     "H-10": "stern of the south wreck, outline joined and right; the fault at its front lies in H-9"
    },
    "summary": "A clear map that follows the data and the game map: every islet, plank way, rock and both wrecks are there, and every way is open. One fault goes back: on both wrecks the front of the raised stern deck is open at a spot where it is a drop."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T14:47Z",
+   "reviewed": {
+    "decor.svg": "685b2fefb3c06b4cc7445640381573d3416524cc",
+    "drawing.svg": "1dd1f4a5ad7a3522a5d95d6f90cd026731c23134",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "766ceddce6ae7c822ab90b8e8c0aedb3ad36efee"
+   },
+   "coverage": {
+    "G-7": "unchanged and right: islets, plank way, stern of the north wreck",
+    "H-7": "ledge-73 now meets ledge-71, the stern front is closed and the flight beside it open; the rest as before",
+    "G-8": "unchanged: shore at a1, the rest sea",
+    "H-8": "unchanged and right: islet, stump, plank way open",
+    "H-9": "ledge-78 now meets ledge-77, the south wreck's stern front is closed and its flight open; the rest as before",
+    "I-8": "unchanged and right: two islets with stumps, plank ways open",
+    "I-9": "unchanged and right: shore and big rock of the east islet",
+    "G-9": "unchanged and right: arch rock with its covered way, shores, plank way east",
+    "H-10": "unchanged and right: stern of the south wreck, outline joined"
+   },
+   "summary": "The map follows the data and the game map, and every way is open. The one fault of the last review is put right on both wrecks, and nothing new came up."
   }
  ],
  "findings": [
@@ -57,7 +80,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The stern deck's front is open where it is a drop, on both wrecks",
@@ -80,6 +103,13 @@
       "ledge-73",
       "ledge-78"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "North: ledge-73 starts at the end of ledge-71 at 966,904. South: ledge-78 runs on to the end of ledge-77 at 1009,1210. Both fronts are closed, and the flight beside each is still open."
     }
    ]
   }

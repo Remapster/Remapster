@@ -1,6 +1,8 @@
-# Review r0, map 55/3 (Ilrusi Atoll)
+# Review r1, map 55/3 (Ilrusi Atoll)
 
-One finding, medium, for the cartographer: the front of the stern deck on both wrecks is open where it is a drop of about 3 yalm. The rest of the 20 cells is clean.
+F001 is fixed: the front of the stern deck is closed on both wrecks, and its one flight of stairs stays open. There are no new findings and none is open. I looked at the 9 cells this review needed; the other 11 did not change since r0.
+
+The points below are from r0 and still hold.
 
 What I am unsure of:
 
