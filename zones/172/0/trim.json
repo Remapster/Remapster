@@ -1,0 +1,44 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "mine",
+   "why": "the whole mine: tunnels, chambers, canal walkways and the bridge, with the rock ceiling taken off",
+   "target": [
+    {
+     "source": "main"
+    },
+    {
+     "source": "sub"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2.5,
+     "why": "the rock ceilings and arches over all tunnels, chambers and the canal hall"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "koya01"
+     ],
+     "box": [
+      274,
+      287,
+      288.5,
+      290
+     ],
+     "h": [
+      -7.5,
+      -5
+     ],
+     "why": "roofs of the four plank sheds in the great chamber: the data counts one of them as floor, nobody walks there"
+    }
+   ],
+   "tracing": {
+    "waist_yalm": 0.6
+   }
+  }
+ ]
+}
