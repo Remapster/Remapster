@@ -1,0 +1,133 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "crypts",
+   "why": "all corridors, caves and burial chambers; no floor lies over other floor except in the small spiral, so one trim holds the map",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2,
+     "why": "ceilings, vaults and upper walls over the corridors and chambers"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      402,
+      306,
+      446,
+      350
+     ],
+     "h": [
+      3.9,
+      12
+     ],
+     "why": "door frame tops and ceiling tops, 4 to 12 yalms over the floor (at 0) of the five linked chambers around M-10: nobody stands there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      113.5,
+      145.5,
+      126.5,
+      158.5
+     ],
+     "h": [
+      3.9,
+      12
+     ],
+     "why": "door frame tops and ceiling tops, 4 to 12 yalms over the floor (at 0) of the chamber with coffins at D-5: nobody stands there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      95.5,
+      131,
+      112.5,
+      141
+     ],
+     "h": [
+      11.9,
+      20
+     ],
+     "why": "door frame tops and ceiling tops, 4 to 12 yalms over the floor (at 8) of the two side chambers at C-4: nobody stands there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      130,
+      131,
+      141,
+      141
+     ],
+     "h": [
+      -4.1,
+      4
+     ],
+     "why": "door frame tops and ceiling tops, 4 to 12 yalms over the floor (at -8) of the end chamber at D-4: nobody stands there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      273.5,
+      209.5,
+      286.5,
+      222.5
+     ],
+     "h": [
+      19.9,
+      28
+     ],
+     "why": "door frame tops and ceiling tops, 4 to 12 yalms over the floor (at 16) of the chamber at I-7: nobody stands there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      401.5,
+      209.5,
+      414.5,
+      222.5
+     ],
+     "h": [
+      27.9,
+      36
+     ],
+     "why": "door frame tops and ceiling tops, 4 to 12 yalms over the floor (at 24) of the chamber at M-7: nobody stands there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      49.5,
+      273.5,
+      62.5,
+      286.5
+     ],
+     "h": [
+      3.9,
+      12
+     ],
+     "why": "door frame tops and ceiling tops, 4 to 12 yalms over the floor (at 0) of the chamber at B-9: nobody stands there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      371,
+      322.5,
+      382,
+      333.5
+     ],
+     "h": [
+      11.9,
+      20
+     ],
+     "why": "door frame tops and ceiling tops, 4 to 12 yalms over the floor (at 8) of the end chamber at L-10: nobody stands there"
+    }
+   ]
+  }
+ ]
+}
