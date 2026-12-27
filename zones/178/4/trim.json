@@ -1,0 +1,172 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the main storey, height 0: oval and round halls, corridors and side chambers. It targets the floor at height 0 over the four basins too, which has no picture of its own",
+   "target": [
+    {
+     "source": "main",
+     "level": 0,
+     "h": [
+      -0.5,
+      3.0
+     ]
+    },
+    {
+     "source": "main",
+     "h": [
+      -0.3,
+      1.0
+     ],
+     "box": [
+      194,
+      174,
+      225,
+      210
+     ]
+    },
+    {
+     "source": "main",
+     "h": [
+      -0.3,
+      1.0
+     ],
+     "box": [
+      194,
+      270,
+      225,
+      306
+     ]
+    },
+    {
+     "source": "main",
+     "h": [
+      -0.3,
+      1.0
+     ],
+     "box": [
+      287,
+      238,
+      318,
+      274
+     ]
+    },
+    {
+     "source": "main",
+     "h": [
+      -0.3,
+      1.0
+     ],
+     "box": [
+      287,
+      334,
+      318,
+      370
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": 2.0,
+     "why": "ceilings, door lintels and the leaning wall ribs; the floor of this storey ends at 1.7, on the round platforms"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      190,
+      170,
+      322,
+      374
+     ],
+     "h": [
+      3.0,
+      13.0
+     ],
+     "why": "tops of the door frames and wall ribs, 3 to 11 yalms over the floor of the halls: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "be_room_waku02"
+     ],
+     "why": "the ribs that run round the four oval halls and through their basins: a frame, not a way"
+    }
+   ]
+  },
+  {
+   "name": "basins",
+   "why": "the basins 6 to 10 yalms under the floor of the four oval halls",
+   "target": [
+    {
+     "source": "main",
+     "h": [
+      -10.5,
+      -0.5
+     ],
+     "box": [
+      194,
+      174,
+      225,
+      210
+     ]
+    },
+    {
+     "source": "main",
+     "h": [
+      -10.5,
+      -0.5
+     ],
+     "box": [
+      194,
+      270,
+      225,
+      306
+     ]
+    },
+    {
+     "source": "main",
+     "h": [
+      -10.5,
+      -0.5
+     ],
+     "box": [
+      287,
+      238,
+      318,
+      274
+     ]
+    },
+    {
+     "source": "main",
+     "h": [
+      -10.5,
+      -0.5
+     ],
+     "box": [
+      287,
+      334,
+      318,
+      370
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": -3,
+     "why": "everything of the main storey and the undersides of its platforms; the basins lie under -5"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "be_room_waku02",
+      "be_room01"
+     ],
+     "why": "ribs that cross the basins, and the underside of the hall floor that leans in over their edge: both hide floor of the basins"
+    }
+   ]
+  }
+ ]
+}

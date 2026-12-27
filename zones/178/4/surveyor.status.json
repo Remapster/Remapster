@@ -1,0 +1,251 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (halls 1.000, basins 1.000; all floor 1.000); marked not floor, in none of these shares: 1096.8 m.u.² of reached floor: halls.ops[1] 899.1 (tops of the door frames and wall ribs, 3 to 11 yalms over the floor of the halls: nobody gets up there); halls.ops[2] 197.8 (the ribs that run round the four oval halls and through their basins: a frame, not a way); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "a32610766c953ed5208aaec4ea36bea9c09e069d",
+    "frame.json": "5d277f450c67d85683d3e75c57947ab0599ef368",
+    "walkable.geojson": "300c102407ef94cfa9932a50a06fc44fc9d72167"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "oval-floor-nw",
+   "text": "People cross this oval hall on a floor at height 0. The data has that floor, but no picture of it, so the texture and heights of the halls trim show the basin 6 to 10 yalms below instead. The main floor here is height 0, level with the corridors, and the game map draws it as one plain hall. The basin is in the basins trim, as floor under this hall. The two bars across the hall in the halls trim are ribs of the basin, not steps or walls.",
+   "applies_to": {
+    "box": [
+     194,
+     174,
+     221,
+     210
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "oval-outline-nw",
+   "text": "The wall lines of the halls trim miss most of this hall's outline, and cut across its floor at the doorways and beside the ribs: those pieces are no walls. Take the outline from the edge of the walkable floor of level 1 and from the rim in the texture of the halls trim. The line in the basins trim is the edge of the basin, not the wall of the hall.",
+   "applies_to": {
+    "box": [
+     194,
+     174,
+     221,
+     210
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "oval-floor-w",
+   "text": "People cross this oval hall on a floor at height 0. The data has that floor, but no picture of it, so the texture and heights of the halls trim show the basin 6 to 10 yalms below instead. The main floor here is height 0, level with the corridors, and the game map draws it as one plain hall. The basin is in the basins trim, as floor under this hall. The two bars across the hall in the halls trim are ribs of the basin, not steps or walls.",
+   "applies_to": {
+    "box": [
+     194,
+     270,
+     221,
+     306
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "oval-outline-w",
+   "text": "The wall lines of the halls trim miss most of this hall's outline, and cut across its floor at the doorways and beside the ribs: those pieces are no walls. Take the outline from the edge of the walkable floor of level 1 and from the rim in the texture of the halls trim. The line in the basins trim is the edge of the basin, not the wall of the hall.",
+   "applies_to": {
+    "box": [
+     194,
+     270,
+     221,
+     306
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "oval-floor-e",
+   "text": "People cross this oval hall on a floor at height 0. The data has that floor, but no picture of it, so the texture and heights of the halls trim show the basin 6 to 10 yalms below instead. The main floor here is height 0, level with the corridors, and the game map draws it as one plain hall. The basin is in the basins trim, as floor under this hall. The two bars across the hall in the halls trim are ribs of the basin, not steps or walls.",
+   "applies_to": {
+    "box": [
+     291,
+     238,
+     318,
+     274
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "oval-outline-e",
+   "text": "The wall lines of the halls trim miss most of this hall's outline, and cut across its floor at the doorways and beside the ribs: those pieces are no walls. Take the outline from the edge of the walkable floor of level 1 and from the rim in the texture of the halls trim. The line in the basins trim is the edge of the basin, not the wall of the hall.",
+   "applies_to": {
+    "box": [
+     291,
+     238,
+     318,
+     274
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "oval-floor-se",
+   "text": "People cross this oval hall on a floor at height 0. The data has that floor, but no picture of it, so the texture and heights of the halls trim show the basin 6 to 10 yalms below instead. The main floor here is height 0, level with the corridors, and the game map draws it as one plain hall. The basin is in the basins trim, as floor under this hall. The two bars across the hall in the halls trim are ribs of the basin, not steps or walls.",
+   "applies_to": {
+    "box": [
+     291,
+     334,
+     318,
+     370
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "oval-outline-se",
+   "text": "The wall lines of the halls trim miss most of this hall's outline, and cut across its floor at the doorways and beside the ribs: those pieces are no walls. Take the outline from the edge of the walkable floor of level 1 and from the rim in the texture of the halls trim. The line in the basins trim is the edge of the basin, not the wall of the hall.",
+   "applies_to": {
+    "box": [
+     291,
+     334,
+     318,
+     370
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "blind-doors",
+   "text": "Each oval hall has four door frames. Two lead to corridors. The other two are blind: a niche with a carved panel and no floor behind it. The blind ones are north and west in the two western halls, south and east in the two eastern ones.",
+   "applies_to": {
+    "box": [
+     194,
+     174,
+     318,
+     370
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-way-west",
+   "text": "The round hall and the oval hall nearly touch here, but there is no way between them: a solid wall on one side, a blind door on the other. walkable.floor-L0.png seems to join them; that is not real.",
+   "applies_to": {
+    "box": [
+     202,
+     266,
+     214,
+     274
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-way-east",
+   "text": "The oval hall and the round hall nearly touch here, but there is no way between them: a blind door on one side, a solid wall on the other. walkable.floor-L0.png seems to join them; that is not real.",
+   "applies_to": {
+    "box": [
+     298,
+     269,
+     310,
+     277
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-ledges",
+   "text": "The halls trim leaves out what the data calls floor 3 yalms and more up: the tops of door frames and wall ribs. Nobody gets up there. The many small pieces of level 1 in the brief (P168 to P1455 and the like, 4 to 8 yalms high) are these, and no bridges.",
+   "applies_to": {
+    "box": [
+     190,
+     170,
+     322,
+     374
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "a32610766c953ed5208aaec4ea36bea9c09e069d",
+    "frame.json": "5d277f450c67d85683d3e75c57947ab0599ef368",
+    "walkable.geojson": "300c102407ef94cfa9932a50a06fc44fc9d72167"
+   },
+   "outputs": {
+    "trim.json": "43ac1680bedd6761847f83f5348c8c4e98b3cb00"
+   }
+  }
+ ]
+}
