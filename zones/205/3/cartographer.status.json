@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "e2fb802e75b79854917bbac19b66805e1a4edbb0",
+    "features.geojson": "533969321ede58ecb18ccf54cedfcead9115789f",
+    "frame.json": "264a361709f96d3e461971f9a8c451fe1e13b660",
+    "trim.json": "5a7edce9269ba3df1c7088299b3ac189ad4c99ae",
+    "walkable.geojson": "a101617e1c25035d62499c990510d856432fe7b8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -31,25 +48,6 @@
      818,
      1134,
      872
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "one-wall-line",
-   "text": "Shelves of rock run along the foot of the walls in both big chambers. The wall is one line, as on the game map, at the outer side of the shelf, about where the rock rises over 1 to 2 yalm. The front of the shelf, 3 to 4 yalm high in places, has no line on purpose; the drops check lists it.",
-   "applies_to": {
-    "box": [
-     680,
-     680,
-     1240,
-     1366
     ]
    },
    "for": [
@@ -134,6 +132,65 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "shelf-ledges",
+   "text": "F001: the ledge lines inside the wall of both big chambers are the fronts of rock shelves, 2 to 4 yalm over the floor. Ends that stop in the open are meant: there the front turns into a slope that looks gentle enough to walk up in the height map. The rock at the inner corner near (826, 1236) and the slopes at the bulges of the walls have no ledge.",
+   "applies_to": {
+    "box": [
+     680,
+     680,
+     1240,
+     1366
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shelf-closed-ne",
+   "meant": true,
+   "text": "This shelf is steep along its whole front, so its ledge meets the wall at both ends. People can drop off it and not climb up. No mistake.",
+   "applies_to": {
+    "box": [
+     955,
+     730,
+     978,
+     812
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shelf-closed-sw",
+   "meant": true,
+   "text": "The same as shelf-closed-ne, in the south chamber.",
+   "applies_to": {
+    "box": [
+     699,
+     1114,
+     723,
+     1198
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -150,6 +207,21 @@
    },
    "outputs": {
     "drawing.svg": "ddf4630e505f3cd3b480a7e52f04e6dc0d79a9d7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "e2fb802e75b79854917bbac19b66805e1a4edbb0",
+    "features.geojson": "533969321ede58ecb18ccf54cedfcead9115789f",
+    "frame.json": "264a361709f96d3e461971f9a8c451fe1e13b660",
+    "trim.json": "5a7edce9269ba3df1c7088299b3ac189ad4c99ae",
+    "walkable.geojson": "a101617e1c25035d62499c990510d856432fe7b8"
+   },
+   "outputs": {
+    "drawing.svg": "498e01a83b136cd558dc03e9b3e1ee105b1a7174"
    }
   }
  ]
