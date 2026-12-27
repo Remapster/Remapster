@@ -36,12 +36,29 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "b8cf5823bff7f6ccb8f7c927aeb4c0d6c3c0cf73",
+    "features.geojson": "1c26098ec327fcfdc6075f9d40c0837d8f61a2e8",
+    "frame.json": "b1e4b512f19d25bf76390a620ced07486333da57",
+    "trim.json": "10ffc067221a28a78cb9f70734748d7e94f6e99c",
+    "walkable.geojson": "beaed89cde94947222778ecbdc98923638bd2e23"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "stairs-to-draw",
-   "text": "Three spiral stairs are left as plain floor. North-west and south-west: the flight starts at the east end of the curved ledge at 16 yalms and goes down clockwise (north) or anticlockwise (south) to 12 yalms at x=704. It goes on down round the west, on 184/1, and passes under the curved edge of the upper floor. South-east: the flight starts in the east of the ring, just north of the line at y=1219, at 16 yalms and climbs anticlockwise over north (20) and west (24) to 28 yalms at x=1216 in the south. It goes on over the south-east quarter to about 32 yalms at the south side of the same line, on 184/3. The treads show players which ring is a stair.",
+   "text": "Three spiral stairs are left as plain floor. North-west and south-west: the flight starts at the east end of the curved ledge at 16 yalms and goes down clockwise (north) or anticlockwise (south) to 12 yalms at x=704. It goes on down round the west, on 184/1, and passes under the curved edge of the upper floor. South-east: the flight starts in the east of the ring at y=1216, at 16 yalms, and climbs anticlockwise over north (20) and west (24) to 28 yalms at x=1216 in the south, where this map ends it. The south-east quarter of the ring (x 1216 to 1270, y 1219 to 1270) is plain main floor at 16 yalms: no stair lines there. The treads show players which ring is a stair.",
    "applies_to": {
     "box": [
      1162,
@@ -79,12 +96,12 @@
   },
   {
    "id": "stair-over-way",
-   "text": "The lines across the mouths of the west corridor (ledge-3) and the east corridor (ledge-4) are the edge of the stair, high over the corridors at 16 yalms. People walk under it from the south room to the east corridor. The game map draws the same lines. The room below is as wide as the stair, so there is no wall of its own to dash.",
+   "text": "The line across the mouth of the west corridor (ledge-3) is the edge of the stair, about 26 yalms high, over the corridor at 16. People walk under it from the south room to the south-east quarter of the ring and the east corridor. No dashes lie under the stair: the walls of the room below run under the stair's own edge, and between them the room is open.",
    "applies_to": {
     "box": [
      1176,
      1250,
-     1256,
+     1204,
      1272
     ]
    },
@@ -98,12 +115,12 @@
   },
   {
    "id": "stair-top",
-   "text": "The line at y=1219 in the east of the ring (ledge-5) parts the top of the stair, about 32 yalms, from its foot at 16. The top is the passage to 184/3. It is drawn as an upper level (floor-6) up to that line and does not fade, as floor of this map lies under it.",
+   "text": "The line at x=1216, y 1235 to 1270 (part of ledge-t43ae3), is the end of the upper flight, 12 yalms over the floor east of it. It closes no way: people walk through below it, and the flight goes on above, on 184/3, which draws the rest. Without the line the stair seems to come back to the floor it starts from (F001).",
    "applies_to": {
     "box": [
      1210,
-     1200,
-     1274,
+     1230,
+     1222,
      1272
     ]
    },
@@ -239,6 +256,21 @@
    },
    "outputs": {
     "drawing.svg": "39fa719370d8f4f51e16681d5f921b75d48bb576"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "b8cf5823bff7f6ccb8f7c927aeb4c0d6c3c0cf73",
+    "features.geojson": "1c26098ec327fcfdc6075f9d40c0837d8f61a2e8",
+    "frame.json": "b1e4b512f19d25bf76390a620ced07486333da57",
+    "trim.json": "10ffc067221a28a78cb9f70734748d7e94f6e99c",
+    "walkable.geojson": "beaed89cde94947222778ecbdc98923638bd2e23"
+   },
+   "outputs": {
+    "drawing.svg": "28206b96627359a953c09dab45b259e6acd72491"
    }
   }
  ]
