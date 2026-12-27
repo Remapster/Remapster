@@ -1,0 +1,67 @@
+{
+ "format": "remapster-findings/2",
+ "map": "177/9",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T11:41Z",
+   "reviewed": {
+    "decor.svg": "6bb24b3c17ad79d59e7b36dc8c24b73bdb70962d",
+    "drawing.svg": "562634ba16235cc3d53c1763a3b994bb2f4e5f36",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "5de9620fa895a06fc343fabd95d5bda15dec895b"
+   },
+   "coverage": {
+    "G-6": "north-west hall, west half: one smooth circle on the traced wall, half columns left out as on the game map; clean",
+    "H-6": "north-west hall, east half: circle closed, no name on the game map; clean",
+    "G-7": "hall opens into the west corridor, walls meet the circle on both sides; clean",
+    "H-7": "hall opens into the north corridor, both walls join the circle; clean",
+    "I-6": "north-east hall: closed circle, open south to the way; hexagonal slabs are walked floor and rightly left plain; clean; the three 1.1 yalm drops finish lists are the feet of the free columns, no ledge needed",
+    "I-7": "the two short walls at 1143,832 and 1161,832 that lint lists are the pillars of door _mx2, true width (R-06); both small rooms open at their doors _mx0 and _mx1",
+    "G-8": "both small rooms open at their doors _4xz and _4xy, crosses as in the data; the side way joins the corridor openly; clean",
+    "H-8": "middle corridor runs into the south-east hall, open; the slanted wall-20 follows the floor edge in the texture to about 1 yalm; clean",
+    "G-9": "west corridor ends in a wall, as on the game map; the passage to 177/1 below it is open and fades out",
+    "H-9": "way from the south-east hall to the stairs, both walls join the circle; clean",
+    "I-8": "east corridor into the south-east hall, both walls join the circle; clean",
+    "I-9": "south-east hall, closed circle on the traced wall, the free column in the middle rightly left out (W-08); clean",
+    "G-10": "stairs, west leg and bend: walls on the crease in the texture, treads thin and across the way, open to 177/1; no height tone on the climb, see the finding",
+    "H-10": "stairs, east leg and bend: walls join, treads fan round the corner; the drops finish lists here are outer faces of the vault, not floor; same tone as at the top, see the finding"
+   },
+   "summary": "The map shows the halls, corridors, small rooms and stairs of the game map in their true places. Every way is open, all five doors are open, and no name is missing, as the game map prints none. One blemish: the long climb in the south has the same floor tone from bottom to top."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "G-10/c2",
+   "box": [
+    881,
+    1216,
+    1039,
+    1294
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The long stairs have one tone from bottom to top",
+   "text": "The flight climbs 16 yalm, from -16 at the top of the east leg (1024, 1216) to 0 at the passage to 177/1 (896, 1216), but the finished floor has one colour, #f1daa4, all the way, the same as the halls. H-02 asks that a long climb goes from shade to shade along its length, higher being lighter (H-01). `mg tone` shows why: no height is set, and one step of tone is 15 yalm. Right would be the halls and corridors plain at -16 and the stairs getting lighter towards the west leg. Try a lower highest point with `./mg tone 177/9 --main -16 --highest <yalm>`; if its minimum range does not allow this, say so and leave it. The floor's shape and the treads are right. Also in: H-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
