@@ -1,6 +1,12 @@
-# Ghelsba Outpost, map 140/1, r0
+# Ghelsba Outpost, map 140/1, r1
 
-First drawing. No findings and no feedback to answer.
+## Changed in r1
+- F004: the ledge below the west camp runs on to the plateau's edge.
+- F003: the plateau's tongue at its south-east corner is drawn, on the upper level.
+- F001: the two rock spurs have a line all round, as on the game map. Their floor stays, because the data lets people climb there.
+- F002: the side of the path to the west plank bridge is a wall up to its corner.
+- Found by myself: in r0 the edge of the round hill ran across the ends of both hanging bridges and closed them. It is now open there.
+- Found by myself: the tunnels' dashed lines under the plateau, the round hill and the upper path are now in walls-hidden. They look nearly the same, and no longer count as walls across the floor above.
 
 ## Drawn
 - All ground of the game map: the camps in the north-west, west, south and south-east, the south woods, the low ground, the plateau, the round hill and the upper path. Outlines follow the traced lines, simplified, with their ids kept.
@@ -17,12 +23,12 @@ First drawing. No findings and no feedback to answer.
 - The straight edges of the river tiles are ends of the data and are not drawn.
 
 ## Checks
-- `svgq reach`: every exit can be reached; eight islands are meant, see the handoff.
-- `svgq lint`: six loose ends, all meant: four ledges that run out in the open and the river's west end.
-- `measure drops`: no undrawn drop beside walked floor over 3.1 yalm, apart from those with a line just off. I read only the tallest of the list. Those I looked at are mounds, tents and slopes.
+- `svgq reach`: every exit can be reached; five islands are meant, see the handoff. The way to Fort Ghelsba leads over the upper path, the hanging bridges and the plateau.
+- `svgq lint`: three loose ends, all meant: the ridge in the low ground and the river's west end.
+- `measure drops`: no undrawn drop beside walked floor over 3.1 yalm, apart from those with a line just off. I read only the tallest of the list.
 
 ## Unsure
 - Whether eleven blind caves are too many for the map. They are in the data, but lead nowhere.
 - Whether the narrow far bank of the river should show as floor: the data has walkable strips there, 3 to 6 yalms wide.
 - Whether the bank strips below the west camp should be floor. Nobody walks most of them.
-- The mounds at (740,936) and (808,1192) have a ledge that is open at one end; I did not check in 3D where people walk up.
+- Whether the line round the two spurs should be open on the side where people climb. It is closed, as on the game map.
