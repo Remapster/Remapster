@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "surveyor",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "surveyor",
@@ -17,12 +17,20 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (halls 1.000; all floor 0.999); marked not floor, in none of these shares: 450.6 m.u.² of reached floor: halls.ops[1] 450.6 (ledges of the wall mouldings (4 to 6 yalms), tops of the door columns (14) and the cornice of the dome (18 to 19.5): narrow strips high on the walls, no way up); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "f0fc4e2a0d35bd5bcf9e41c28b59f97df4463892",
+    "frame.json": "873cea28396b7b0277d6f59e2a6f3b5e8d276152",
+    "walkable.geojson": "2ae9f1c33f4133be24a6e04046a385f057b5a947"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "southwest-wing-missing",
-   "text": "The game's map draws a double room at about (241-255, 274-303) and a corridor from it west and then south to the Beaucedine Glacier arrow, ending near (224, 345). This map's geometry and walkable floor have nothing there, even untrimmed: the trim did not remove it. A wing of the same shape stands in the zone data at another place, beside the round hall at (160, 384), which is this map's position moved by (-96, +128): see `mg extract view 9/9 --layer none --of zone --box 100 330 212 500`. So the game's map probably joins two copies of the tower. The marker zone_6 at px (895, 1381) lies on this undrawn corridor. If the wing is to be drawn, its lines must come from the game's map or that copy.",
    "applies_to": {
     "box": [
      218,
@@ -31,17 +39,17 @@
      366
     ]
    },
+   "id": "southwest-wing-missing",
+   "text": "The game's map draws a double room at about (241-255, 274-303) and a corridor from it west and then south to the Beaucedine Glacier arrow, ending near (224, 345). This map's geometry and walkable floor have nothing there, even untrimmed: the trim did not remove it. A wing of the same shape stands in the zone data at another place, beside the round hall at (160, 384), which is this map's position moved by (-96, +128): see `mg extract view 9/9 --layer none --of zone --box 100 330 212 500`. So the game's map probably joins two copies of the tower. The marker zone_6 at px (895, 1381) lies on this undrawn corridor. If the wing is to be drawn, its lines must come from the game's map or that copy. By the style guide of today: F-04 draws no floor where the data has none, except the way past an exit or passage, and E-02 draws that way as far as the game map does. I read the wing as such a way past the open arch, so it may stay; the cartographer and the reviewer decide.",
    "for": [
     "cartographer",
     "reviewer",
     "decorator"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "open-arch-west",
-   "text": "The south room's west side is an open archway, v 293 to 299, where the geometry simply ends at u 256. It is no wall, though the traced line closes it. The game's map continues through it into the double room. The brief lists no exit here.",
    "applies_to": {
     "box": [
      255,
@@ -50,16 +58,16 @@
      300
     ]
    },
+   "id": "open-arch-west",
+   "text": "The south room's west side is an open archway, v 293 to 299, where the geometry simply ends at u 256. It is no wall, though the traced line closes it: leave it open (E-01, floor that ends at the data's edge). The game map continues through it into the double room. The brief lists no exit here.",
    "for": [
     "cartographer",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "half-columns",
-   "text": "The small round bites along the corridor walls are half columns set in the wall. The wall lines run straight past them, as the game's map does. The short dark ticks at the rim of the round hall are parts of its wall columns, not doors.",
    "applies_to": {
     "box": [
      209,
@@ -68,6 +76,8 @@
      303
     ]
    },
+   "id": "half-columns",
+   "text": "The small round bites along the corridor walls are half columns set in the wall. The wall lines run straight past them, as the game's map does. The short dark ticks at the rim of the round hall are parts of its wall columns, not doors.",
    "for": [
     "cartographer"
    ],
@@ -75,8 +85,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "hall-step",
-   "text": "The dark ring inside the round hall, about 10 map units in radius, is a step of about 0.3 yalm down to the middle of the floor. The square rooms have the same low step near their walls. All of it is walked over; none is a wall.",
    "applies_to": {
     "box": [
      242,
@@ -85,16 +93,16 @@
      270
     ]
    },
+   "id": "hall-step",
+   "text": "The ring inside the round hall, about 10 map units in radius, is a step of about 0.3 yalm down to the middle of the floor. The square and long rooms have the same low step near their walls. All of it is walked over: no wall, no ledge, no hole or pit, and too low for a tone of its own (H-04).",
    "for": [
     "cartographer",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "upper-pieces-no-floor",
-   "text": "The level 1 and 2 pieces of the brief (P1, P4, P6, P26, P43, P23, P63, P37 and the smaller ones) are narrow ledges of the wall mouldings, tops of columns and the cornice of the dome. They are marked notfloor: draw no bars or walkways for them, although the brief says some cross the street.",
    "applies_to": {
     "box": [
      209,
@@ -103,21 +111,42 @@
      303
     ]
    },
+   "id": "upper-pieces-no-floor",
+   "text": "Narrow ledges of the wall mouldings (4 to 6 yalms), tops of the door columns (14) and the cornice of the dome (18 to 19.5) are marked notfloor in the trim: draw no bars, walkways or ledges for them. The cover lists four of them as reached by the data; they are strips high on the walls.",
    "for": [
     "cartographer",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
    "id": "removed-shapes",
-   "text": "The trim removes only ceilings, the dome and the walls more than 3 yalms over the floor. No shape the game's map draws is removed by it.",
+   "text": "The trim removes only ceilings, the dome and the walls more than 3 yalms over the floor. No shape the game map draws is removed by it.",
    "for": [
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
+  },
+  {
+   "id": "one-flat-laid-floor",
+   "applies_to": {
+    "box": [
+     209,
+     209,
+     303,
+     303
+    ]
+   },
+   "text": "All walkable floor in the data is one level, -0.25 to 0.05 yalms, and laid stone between built walls. In the height picture there is no hole, pit, drop, stairway or water, so the ticket's holes and pits have nothing to apply to here. The data keeps no room apart: the square and long rooms are halls, floor with walls (R-02).",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
   }
  ],
  "pending": [

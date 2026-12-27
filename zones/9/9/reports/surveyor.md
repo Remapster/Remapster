@@ -1,19 +1,28 @@
 # Pso'Xja 9/9: trim
 
-## Layer
+## Trim
 
-One layer, `halls`. The place has one floor at about 0 yalms: a round hall, four arms, square rooms and three looping corridors. No floor lies over another.
+One trim, `halls`, unchanged from the last run. The place has one floor at about 0 yalms: a round hall, four arms, square and long rooms and three looping corridors. No floor lies over another.
 
 - `cut` 3 yalms over the floor: takes off ceilings and dome.
-- `notfloor`, 3.7 to 20 yalms: wall mouldings, column tops and the dome's cornice, which the data counts as levels 1 and 2 (and a little of level 0). They are thin strips high on the walls.
+- `notfloor`, 3.7 to 20 yalms: wall mouldings, column tops and the dome's cornice. They are thin strips high on the walls.
 
 Cover: passed, 100% of the target. The wall preview has 26 lines, with the default settings.
 
-## Notes and findings
+## The regeneration ticket
 
-None this round.
+I compared the trim with the style guide of today and changed nothing in it: it hides no walkable floor and removes no shape the game map draws. The walls, floors, exits and labels themselves are for the later roles. In `handoff.json` I added what the new rules mean here:
+
+- Holes and pits: the height picture shows none. The floor lies between -0.25 and 0.05 yalms; the ring in the round hall and the low steps in the rooms are about 0.3 yalm.
+- The floor is laid stone throughout, and the chambers are halls, not rooms (R-02).
+- The arch on the south room's west side stays open (E-01).
+
+## Remarks and findings
+
+None for the surveyor.
 
 ## Unsure
 
-- The game's map shows a south-west double room and the corridor to Beaucedine Glacier. This map's data has no geometry there; it ends in an open arch at (256, 296). A wing of the same shape stands beside the round hall at (160, 384), an offset of (-96, +128). That the game's map joins the two copies is my reading, from the matching shape. No trim can bring the wing in: someone must decide whether to add it to this map's data or draw it from the game's map.
-- That nobody can reach the ledges is judged from their height and narrowness and from a look at the round hall; I did not test each one.
+- The south-west double room and the corridor to Beaucedine Glacier are on the game map but not in this map's data. F-04 draws no floor without data, except the way past an exit or passage; E-02 draws that as far as the game map does. I read the wing as such a way, but a double room is more than the rule plainly means. The cartographer and the reviewer decide, or an editor.
+- A wing of the same shape stands beside the round hall at (160, 384), an offset of (-96, +128). That the game map joins the two copies is my reading, from the matching shape.
+- The data counts the high ledges as reached. That nobody gets up there is judged from their height and narrowness; I did not test each one.
