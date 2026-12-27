@@ -43,6 +43,44 @@
     "J-12": "ring closes on itself, inner wall joined at its corner"
    },
    "summary": "The map is complete and reads well: every way is open, walls join, the crossing tunnels and the three rock faces are clear, and door and passages have their true width. The parts the game map leaves out are drawn where the data has them. Only a blemish is left: the hard-cornered shore of the pool."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T09:43Z",
+   "reviewed": {
+    "decor.svg": "32fe13ff1e933e7304cab2db77f39a06061032e4",
+    "drawing.svg": "16dba9b647e59fbc459082d2b659d02982059064",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "9a8fe19f8d8fe88326c2186b4680d79d75c88554"
+   },
+   "coverage": {
+    "H-3": "ten mounds are single light circles with paper inside, the heavy outlines are gone, plain floor without holes round them; the overlapping pairs overlap in the texture too",
+    "G-4": "unchanged, clean end of the tunnel",
+    "H-4": "mound-11 and mound-12 clear of the chamber's wall, which is whole; neck open",
+    "F-5": "loop unchanged; the tip of drop-north ends just east of this cell, clear of both walls",
+    "G-5": "drop-north crosses ledge-1, tail on the high eastern floor, head on the low western way, clear of the walls; its light border pales the ledge a little beside it, the line still reads",
+    "F-6": "unchanged, tunnels touch with a wall between them",
+    "G-6": "unchanged, crossing reads right",
+    "H-5": "unchanged, door _4w6 open, hall's walls whole",
+    "H-6": "unchanged, bend of the lower way clean",
+    "F-7": "unchanged, both passages to 176/1 open and fading",
+    "G-7": "pool's shore is rounded now, water and edge follow the floor's cut without a gap, both ends on the wall",
+    "G-8": "unchanged, tunnel's walls whole",
+    "H-7": "unchanged but for the arrow just south of it, way open",
+    "H-8": "drop-middle crosses ledge-8 from the high southern floor to the low northern way, clear of all walls",
+    "I-8": "unchanged, closed end of the side tunnel",
+    "H-9": "unchanged, bend of the south hall whole",
+    "I-9": "unchanged, narrow neck open",
+    "I-10": "unchanged, hall and side tunnel's mouth open",
+    "J-10": "unchanged, side tunnel clean",
+    "H-11": "unchanged, tunnel to the passage whole",
+    "I-11": "drop-south crosses ledge-9 from the high hall to the low way, its head between the walls and clear of them",
+    "I-12": "unchanged, ring's lower bend open",
+    "J-11": "unchanged, ring's eastern side whole",
+    "J-12": "unchanged, ring's south-eastern bend whole"
+   },
+   "summary": "All four open findings are fixed: the pool's shore is rounded, the three drops have red arrows from high to low, and the mounds of the northern chamber are light circles. Every way is open, walls join, and nothing new is wrong."
   }
  ],
  "findings": [
@@ -61,7 +99,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The pool's shore is a hard-cornered polygon",
@@ -83,6 +121,13 @@
      "changed": [
       "floor-4"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the shore is rounded at its west side and both ends, and water.pool and its edge follow the same points"
     }
    ]
   },
@@ -114,6 +159,13 @@
       "drop-middle",
       "drop-south"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-1, ledge-8 and ledge-9 each have a red arrow, tail on the high floor and head on the low one by the height map; the slight turn keeps the heads clear of the walls and still reads as a drop"
     }
    ],
    "role": "decorator",
@@ -133,7 +185,7 @@
    "category": "missing",
    "title": "Three one-way drops have no red arrow, unlike those on maps 3, 4 and 5",
    "text": "On maps 3, 4 and 5 the drops across a way have a red arrow (E-09), for example drop.west on 176/3 and drop-nw on 176/4. Map 2 has three drops of the same kind, each about 10 yalms by the heightmap, with only the line. A player who comes from the other maps reads them as a wall or as a way open both ways. Each needs a rm-one-way across its line, tail on the high floor and head on the low floor: ledge-1 near (898, 636), from the south-east (-20) down to the north-west (-30); ledge-8 near (1022, 1026), from the south-west (-10) down to the north-east (-20); ledge-9 near (1150, 1404), from the north-east (-10) down to the south-west (-20). Also in: H-8, I-11.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F003",
@@ -169,6 +221,13 @@
       "wall-t93759",
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "all eight outlines are out, floor-1 runs on without holes and wall-t73c4f is whole"
     }
    ],
    "role": "cartographer",
@@ -193,7 +252,7 @@
    "category": "design",
    "title": "The mounds of the north chamber have wall outlines; map 4 draws the same mounds as circles",
    "text": "The chamber behind the door on map 2 and the hall behind the door on 176/4 (G-11, H-11) hold the same mossy mounds with jars and chests on top, as the texture and the 3D view show. Map 4 draws each as one light brown circle with paper inside; map 2 draws heavy wall outlines, some round two mounds at once. One thing has one drawing in a zone (Z-01). Map 4's way is the simpler one: take out these eight outlines and leave plain floor there; the decorator draws the circles (a finding of its own). Keep the chamber's outer wall, wall-t73c4f, whole.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F004",
@@ -244,6 +303,13 @@
       "jar-11",
       "jar-12"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "twelve circles in brown line and paper fill stand at the mounds' places and sizes, none on the chamber's wall"
     }
    ],
    "role": "decorator",
@@ -272,7 +338,7 @@
    "category": "design",
    "title": "Draw the mounds of the north chamber as on map 4",
    "text": "The twelve jar circles are 4 px wide and stand inside wall outlines, while 176/4 draws the same mounds as one circle each, mound-1 to mound-11: rm-f-paper with rm-s-decoration, radius 6 to 7. In place of each jar circle, draw one such circle at the mound's own size, at the same spot. The cartographer is asked to take out the wall outlines round them.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
