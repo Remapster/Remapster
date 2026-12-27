@@ -25,6 +25,8 @@ import tempfile
 import time
 import urllib.request
 
+from tools.mapgen.editdoc import data_of
+
 HERE = os.path.realpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 KEYS = {'Backspace': 8, 'PageUp': 33, 'PageDown': 34, 'Enter': 13, 'Escape': 27, 'Delete': 46, 'ArrowLeft': 37, 'ArrowUp': 38, 'ArrowRight': 39, 'ArrowDown': 40, ' ': 32}
 ALT, CTRL, SHIFT = 1, 2, 8
@@ -247,8 +249,7 @@ class Drive:
         self.b.click(self.wait(find, f'a button "{words}"'))
 
     def file(self, key, name):
-        with open(os.path.join(self.repo, 'zones', *key.split('/'), name), encoding='utf-8') as fh:
-            return json.load(fh)
+        return json.loads(data_of(os.path.join(self.repo, 'zones', *key.split('/'), name)))
 
     def saved(self, key, i):
         return next((e for e in self.file(key, 'labels.json')['labels'] if e['id'] == i), None)
