@@ -1,11 +1,9 @@
-# Review r0 of 177/9, Ve'Lugannon Palace, after the zone review
+# Review r0 of 177/9, Ve'Lugannon Palace, after the second zone review
 
-All 14 cells looked at again. F002 is fixed, F001 is accepted. One new low finding, for compose. Nothing is open for a role.
-
-In my first review I passed the floor and walls as built. That was wrong: the ground is rock, and the zone review found it (F002).
+All 14 cells looked at again. F004 is fixed, F003 stays open for compose, and there is no new finding. Nothing is open for a role. The finished map is byte for byte the one of the first review.
 
 What I am unsure of:
 
-- **Tone on the stairs.** That neither `mg tone` nor a separate floor piece changes it is what the cartographer reports; I did not repeat the tests. Whether compose should shade such a climb is for the editors.
-- **One hand with 177/5 and 177/6.** I have only this map here, so I could not compare how far the walls are simplified.
-- **Halls.** compose's uneven line makes the three halls a little less round than on the game map. They still read as round halls, so I raised nothing.
+- **Built or natural.** In 3D the corridors and stairs look like bare, uneven stone; the plain sign of laid stone on this map is the floor of six-sided tiles in the north-east hall. The case for built rests mostly on the other maps of the palace, which the zone reviewer saw and I cannot. The drawing has now gone from built to natural and back (F002, F004), so a word from the editors would settle it.
+- **Tone on the stairs (F003).** That no setting changes it is what the cartographer reports; I did not repeat the tests.
+- **Door _mx2.** The drawing leaves 18 px between the two short walls. Their square ends reach farther in on the finished map, so about 15 px stay clear. It reads as a doorway, so I raised nothing.

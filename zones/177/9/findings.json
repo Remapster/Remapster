@@ -58,6 +58,34 @@
     "H-10": "east leg and bend of the stairs: natural walls, joined to the corridor; the stair lines reach them; the drop finish lists here is the outer face of the vault; even tone, see the finding for compose"
    },
    "summary": "The map is now drawn as the rock it is: natural ground and walls, with only the tiled disc in the north-east hall as laid floor. Every way, the passage and all five doors are open, and the stair lines meet the moved walls. What is left is the even tone of the long stairs, which only compose can change."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-27T12:47Z",
+   "reviewed": {
+    "decor.svg": "6bb24b3c17ad79d59e7b36dc8c24b73bdb70962d",
+    "drawing.svg": "562634ba16235cc3d53c1763a3b994bb2f4e5f36",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "5de9620fa895a06fc343fabd95d5bda15dec895b"
+   },
+   "coverage": {
+    "G-6": "north-west hall, west half: built again, a smooth round on the traced wall without half columns; clean",
+    "H-6": "north-west hall, east half: smooth built round, closed; clean",
+    "G-7": "west corridor straight again, walls join the hall on both sides, open; clean",
+    "H-7": "north corridor straight, both walls join the hall, open; clean",
+    "I-6": "north-east hall: smooth built round; the tiled disc has the colour of the floor round it, no shape left over; the three 1.1 yalm drops finish lists are the feet of the free columns, no ledge needed",
+    "I-7": "the two short walls at 1143,832 and 1161,832 that lint lists are the pillars of door _mx2, meant (R-06); both small rooms straight crosses, open at _mx0 and _mx1",
+    "G-8": "both small rooms straight crosses, open at _4xz and _4xy; corridors straight with cut corners; clean",
+    "H-8": "middle corridor straight and open into the south-east hall; wall-20 lies about 1 yalm from the floor's edge in the texture; clean",
+    "G-9": "west corridor ends in a wall, as on the game map; the passage to 177/1 is open, in the floor's colour, and fades out; clean",
+    "H-9": "straight way from the south-east hall to the stairs, walls join the round; clean",
+    "I-8": "east corridor straight, joins the south-east hall on both sides; clean",
+    "I-9": "south-east hall closed by one smooth built round; clean",
+    "G-10": "west leg and bend of the stairs: straight walls with cut corners, the stair lines meet them, open to 177/1; the drops finish lists here are outer faces of the vault, not floor; even tone, see F003",
+    "H-10": "east leg and bend of the stairs: walls join the corridor, the stair lines meet them; the drops finish lists here are outer faces of the vault, not floor; even tone, see F003"
+   },
+   "summary": "The map is drawn as built again, and is the same as in the first review: straight corridors, smooth round halls and straight crosses for the small rooms. Every way, the passage and all five doors are open, and the stair lines meet the walls. What is left is the even tone of the long stairs, which goes to the editors."
   }
  ],
  "findings": [
@@ -229,6 +257,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The stairs still have one tone from -16 to 0 yalm. Nothing in compose has changed for it; the drawing needs no change."
     }
    ]
   },
@@ -281,6 +316,13 @@
       "wall-20",
       "wall-21"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All floor, the way past the passage too, and all 21 walls are built again; floor-3 is gone and leaves no mark. Corridors are straight with cut corners, halls smooth rounds, small rooms straight crosses. The hall door has a short wall on each side and 18 px between them. All five doors and the passage are open, and the stair lines meet the walls. The 3D view shows the six-sided tiles in the north-east hall. This replaces what F002 asked for. I could not compare with 177/2 from here."
     }
    ],
    "role": "cartographer",
@@ -321,7 +363,7 @@
    "category": "wrong",
    "title": "177/9 is drawn as natural ground, the other six maps of the palace as built",
    "text": "Floor and walls here are natural (rm-f-floor_field, rm-s-wall). My earlier finding F001 asked for the opposite on 177/9 and was wrong: I had seen only the bare corridors of three maps then. All nine maps have the same worn stone, but it is a building. mg view shows bands of six-sided tiles and moulded pillars round the oval halls (177/7 at 896,896, yaw 90), tile bands and ornament on the walls (177/1 at 1024,416, yaw 90) and carved doors (177/3 at 1152,896, yaw 270). The corridors repeat one ribbed piece, and the game map draws them straight. So the ground is laid stone (W-01, W-02, F-01), and 177/1, 177/2, 177/3, 177/4, 177/7 and 177/8 are drawn so. Z-01 wants one hand. Right: all floor as rm-f-floor_built, the short way past the passage too, and all walls as rm-s-wall_built: long straight corridors with cut corners, the halls as smooth rounds without the half columns, the small rooms as straight-edged crosses, as on 177/2. The tiled middles then have the same colour as the floor round them and need no shape of their own. The hall door at (1152, 832) is 18 px wide, with a short wall on each side, as at (832, 1152) on 177/2. Keep every opening and the passage open. If the walls of the stairs move, the stair lines have to meet them again.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
