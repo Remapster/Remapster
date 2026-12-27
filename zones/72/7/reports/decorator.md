@@ -1,17 +1,20 @@
-# Decorator, map 72/7, round r0
+# Decorator, map 72/7, round r1
 
-There were no remarks and no findings.
+## Findings
+- F001, fixed: the discs of the two platforms are plain rings, without the pond fill.
+- F002, fixed: a red one-way arrow crosses the ledge north of the balcony, from the hall to the low court. Its anchor is 16 px east of the ledge, so that the head keeps clear of the west wall.
 
-## Drawn
-- Two basins in the hall, at (955, 1024) and (982, 1066): a square step and round water. The game map does not show them; the data does.
-- The flight of steps in the corridor, x 1079 to 1099: five lines, 5 px apart, fewer than the real steps.
-- The exit label "Caedarva Mire", the only name the game map prints besides the title. It stands where the game map has it, on one line instead of two, so that it lies between two grid lines. Its arrow starts where the way past the exit ends.
+The drawing's two new columns in the low court touch nothing of the decor. Everything else is as in r0.
+
+## On the map
+- Two low platforms in the hall, at (955, 1024) and (982, 1066): a square step and a ring. The game map does not show them; the data does.
+- The flight of steps in the corridor, x 1079 to 1099: five lines, fewer than the real steps.
+- The exit label "Caedarva Mire" with its arrow, on one line instead of the game map's two, between two grid lines.
 
 ## Left out
-- The flat floor patterns, the tall round columns and the four short pillars at each basin: small, and not on the game map.
-- The view outside the arcade, and the two trap doors, which lie off this map.
+- The flat floor patterns and the short pillars at the platforms; the view outside the arcade; the two trap doors, which lie off this map.
 
 ## Unsure
-- Whether people can drop from the terrace to the low west part of the hall, and how they get back. There is no red arrow; at its size it would not fit there either.
-- Whether the basins should be there at all, as the game map leaves them out.
+- The data shows no way back up from the low court, but does not prove that people can drop over its kerb.
+- The red arrow is large for this hall, and its head fills much of the court's north end.
 - The exit's arrow lies along the grid line at y 960.
