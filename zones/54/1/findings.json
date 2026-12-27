@@ -57,6 +57,49 @@
     "I-11": "Tunnel to exit z1i0 as on the game map. Clean."
    },
    "summary": "The map follows the game map and the data well: all ways, both exits and all four doors are open, and shores, tunnels, wrecks and labels are clean. Wrong are mostly ledges: one is missing below the south wreck, so that a cliff looks like a way up, one closes a shelf people can walk onto, and three boulders stand open. The ways past both exits bend away from their arrows, and the sea has a hard edge at the west wreck."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T12:47Z",
+   "reviewed": {
+    "decor.svg": "8fdda1e98923390153c31edfe03a496edf2e1f25",
+    "drawing.svg": "d6c2d54c69fde5ccb9941866f3b24594f54325b4",
+    "labels.json": "bbf00daafc281834c52dcd71f521d0d9745b9444",
+    "map.svg": "e04aec83af7ee5c60c9dedd4aac4e6045494a6d7"
+   },
+   "coverage": {
+    "I-5": "As before: tunnel, chamber and rocks clean.",
+    "H-6": "As before: islet, wreck and ledge-48 clean.",
+    "I-6": "As before: tunnel and shore clean.",
+    "J-5": "As before: cave with six pillars, doorway open. Clean.",
+    "J-6": "The way past exit z1i2 now runs straight east and its arrow goes on in line. Clean.",
+    "E-6": "As before: shore and pillar clean.",
+    "F-6": "As before: arch feet and ridge clean.",
+    "F-7": "As before: shore and wall-29 clean.",
+    "E-7": "The deck fades softly into water, and ledge-56 draws the drop with the way up beside it open. Clean.",
+    "E-8": "coast.west goes on along the way without a gap. Clean.",
+    "F-8": "As before: pillars and west bank clean.",
+    "I-7": "Both rocks on islet-b are closed pale outlines with no floor. Clean.",
+    "J-7": "Dead-end tunnel and bay as before; the bent way past z1i2 is gone. Clean.",
+    "I-8": "Both boulders are closed and the ledges run to them; both doors stay open. Clean.",
+    "J-8": "As before: way past door _1ih fades. Clean.",
+    "G-8": "As before: plank ways open, shore clean.",
+    "H-8": "As before: rock block and corridor clean.",
+    "G-9": "As before: islet and pillars clean.",
+    "H-9": "The shelf is open between ledge-42 and ledge-55. The free ends of ledge-43 lie where the ground evens out. Clean.",
+    "I-9": "High ledges and the two ways to map 54/4 as before. Clean.",
+    "J-9": "As before: way past door _1ie fades. Clean.",
+    "I-10": "ledge-46 meets the shore line; its west end stays free where the ramp comes up. Clean.",
+    "J-10": "The boulder is closed, ledge-53 runs to it, door _1ie is open. Clean.",
+    "G-10": "As before: shore and rock clean, plank way open.",
+    "H-10": "South wreck open at both gangways, ledge-46 closed at the shore. Clean.",
+    "G-11": "As before: shore end and small bay clean.",
+    "H-11": "ledge-44 closes the corner below the cliff; the terrace joins the gangway east of it. Clean.",
+    "I-11": "As before: tunnel to exit z1i0 clean.",
+    "I-12": "The way past exit z1i0 runs straight south and its arrow goes on in line. Clean."
+   },
+   "summary": "All eight findings of the last review are fixed, and I found nothing new. The map follows the game map and the data, all ways, both exits and all four doors are open, and the ledges now show where people can climb and where they cannot."
   }
  ],
  "findings": [
@@ -76,7 +119,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The ways past both exits to Caedarva Mire bend away from their arrows",
@@ -99,6 +142,13 @@
       "floor-77",
       "floor-78"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both ways past the exits end straight, about 33 px on, and each arrow starts just past the end and goes on in the same line."
     }
    ]
   },
@@ -118,7 +168,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The sea ends in a straight hard edge where the west wreck fades out",
@@ -141,6 +191,13 @@
       "water.sea",
       "coast.west"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The sea runs on under the wreck, no straight edge is left, and the coast line has no gap."
     }
    ]
   },
@@ -159,7 +216,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The west part of the drop below the high terrace has no line",
@@ -181,6 +238,13 @@
      "changed": [
       "ledge-56"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-56 runs from the shore to (674, 946) on the drop; the way up east of it is open."
     }
    ]
   },
@@ -201,7 +265,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The boulder in the three gate chambers is drawn as a box with one side open",
@@ -229,6 +293,13 @@
       "wall-103",
       "floor-70"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All three boulders are closed outlines with no floor inside, the ledges end on them, and the way round each stays open."
     }
    ]
   },
@@ -248,7 +319,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The rock pillar on the east end of islet-b is drawn as floor",
@@ -273,6 +344,13 @@
       "wall-104",
       "wall-105"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-104 and wall-105 close both rocks, pale like the islet, no floor inside."
     }
    ]
   },
@@ -291,7 +369,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "ledge-42 closes a shelf that people can walk onto",
@@ -314,6 +392,13 @@
       "ledge-42",
       "ledge-55"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Two short ledges stand on the real drops, the gentle slope between y 1188 and 1198 is open, and reach no longer lists the shelf."
     }
    ]
   },
@@ -332,7 +417,7 @@
    ],
    "severity": "high",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "ledge-44 stops short, and the cliff below the south wreck looks like a way up",
@@ -354,6 +439,13 @@
      "changed": [
       "ledge-44"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-44 runs along the foot of the cliff to the shore line and ends on it; the way from the cave to the wreck stays open."
     }
    ]
   },
@@ -372,7 +464,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "ledge-46 ends just short of the shore line",
@@ -394,6 +486,13 @@
      "changed": [
       "ledge-46"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-46 ends on the shore line at (1102, 1304)."
     }
    ]
   }
