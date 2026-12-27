@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "ad42c31df7cd8becbe70e45a89bf09d85e018853",
+    "features.geojson": "6f11b36f913f587d6fd301f551748fcbb0917072",
+    "frame.json": "7b83ff781484f1bec07ded1a9240821e661f9c51",
+    "trim.json": "773d864409b5c4ccf950debc9b572d2bd5ca89ad",
+    "walkable.geojson": "b9329eb64d59f7a509d02eb7a34440da879a4340"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -155,25 +172,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "exit-caves",
-   "text": "The caves behind the two zone lines to Waughroon Shrine lie in context and fade, as they are past the exits. data-covered is set to no: the game map draws their walls solid.",
-   "applies_to": {
-    "box": [
-     1020,
-     1200,
-     1142,
-     1334
-    ]
-   },
-   "for": [
-    "reviewer",
-    "decorator"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
    "id": "mushroom-shelf",
    "text": "The shelf in the west of this cave has a line only where the step is over 1 yalm; in the middle, about y 1240 to 1249, it is about 1 yalm and taken as walkable.",
    "applies_to": {
@@ -208,6 +206,63 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "exit-east",
+   "text": "Past the exit z3z2 the cave to Waughroon Shrine is drawn whole, as on the game map. The way goes on east from it at y 1306 to 1317 and ends, faded, at (1110, 1312). An exit arrow there should start east of x 1110 (E-05). The data closes the cave at x 1078; the narrow way after it is from the game map only.",
+   "applies_to": {
+    "box": [
+     1020,
+     1294,
+     1112,
+     1333
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-south",
+   "text": "Past the exit z3z4 the way and its cave lie in context and fade at about y 1255: the game map draws no more of it. data-covered is set to no, as the game map draws solid walls.",
+   "applies_to": {
+    "box": [
+     1102,
+     1204,
+     1141,
+     1272
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-gallery",
+   "text": "The round cave past the passage at (1120, 829) belongs to map 143/2. Its shape is taken from the game map and agrees with the 3D view; this map has no height data there. It is on floor-L0 with its own walls because compose fades a ring in context to pieces; only the two side ways are context. The middle is no floor: rock falls away there to a deep space with machinery. It has no hole mark, as the game map shows it plain. The small upright bar the game map draws south of the middle is left out.",
+   "applies_to": {
+    "box": [
+     1058,
+     760,
+     1182,
+     830
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -224,6 +279,21 @@
    },
    "outputs": {
     "drawing.svg": "8b42b4ef5629874d9254286718169c8c884458e7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "ad42c31df7cd8becbe70e45a89bf09d85e018853",
+    "features.geojson": "6f11b36f913f587d6fd301f551748fcbb0917072",
+    "frame.json": "7b83ff781484f1bec07ded1a9240821e661f9c51",
+    "trim.json": "773d864409b5c4ccf950debc9b572d2bd5ca89ad",
+    "walkable.geojson": "b9329eb64d59f7a509d02eb7a34440da879a4340"
+   },
+   "outputs": {
+    "drawing.svg": "7b82f5c2d07761071631e1c00b57597fe097d3fb"
    }
   }
  ]
