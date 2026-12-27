@@ -20,20 +20,38 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "c6f60d92d3adaf4852dc5a3b57ce7283ad7993d2",
+    "edges.geojson": "641a2c03b4bfbbdcc5b46731423f49f8afdcc0da",
+    "features.geojson": "d807ef9507e882de0427b5b03eb294f8a1850b32",
+    "frame.json": "bb40cc0b3ad1713fc7844ed8c031e5a62eb9120c",
+    "trim.json": "3bc9b54f0b5b46e0d05bac6ddf0d046ac40b70e0",
+    "walkable.geojson": "dc0a08f9bd32e90e873020285cd77c5f488b370c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "exit-at-west-end",
+   "id": "exit-arrow-at-way-end",
    "applies_to": {
     "box": [
-     200,
+     500,
      600,
      940,
      760
     ]
    },
-   "text": "The label and arrow of Cloister of Flames stand at the open west end, not at the measured zone line (900, 735). That point lies inside the tunnel, and an arrow north from it would run through the wall. The west end is the only open way with no passage in the brief, and the whole zone's data has nothing past it. That people leave there is concluded from this, not measured.",
+   "text": "People leave for the Cloister of Flames at the zone line across the tunnel at (900, 735). Its arrow starts at the end of the drawn way past that line, about (824, 640), and points west, as F002 asks. This replaces the entry exit-at-west-end, which was wrong.",
    "for": [
     "reviewer"
    ],
@@ -71,6 +89,23 @@
    "outputs": {
     "decor.svg": "dbf949b8084801ca3a8f3790a2f218a64466d0de",
     "labels.json": "58b274d98ecb975043a1ce92a4f2013097cbc98f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "c6f60d92d3adaf4852dc5a3b57ce7283ad7993d2",
+    "edges.geojson": "641a2c03b4bfbbdcc5b46731423f49f8afdcc0da",
+    "features.geojson": "d807ef9507e882de0427b5b03eb294f8a1850b32",
+    "frame.json": "bb40cc0b3ad1713fc7844ed8c031e5a62eb9120c",
+    "trim.json": "3bc9b54f0b5b46e0d05bac6ddf0d046ac40b70e0",
+    "walkable.geojson": "dc0a08f9bd32e90e873020285cd77c5f488b370c"
+   },
+   "outputs": {
+    "decor.svg": "dbf949b8084801ca3a8f3790a2f218a64466d0de",
+    "labels.json": "9b1ef5c1e1d674e75654d0e896816b990879589a"
    }
   }
  ]
