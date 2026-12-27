@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "2c90e79916f9f8ea35a68fe61aeeafb81eff2e34",
+    "features.geojson": "be163bb44e8f4367a3d4797c162d49e035968076",
+    "frame.json": "5e0da1eba764e5a28653f00f3eb50587a46a7405",
+    "trim.json": "d23e16e83b929c1c98a1c0313f73c390aca62257",
+    "walkable.geojson": "d567250bbaefe174ae62e48e28776d742d245712"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -102,7 +119,7 @@
   },
   {
    "id": "storehouse-stairs",
-   "text": "Each of the three south chambers has two storehouse decks at about 19 yalm, over storerooms that open to the aisle. A stairway climbs to each deck from the aisle outward: treads run north to south in x 842-857 and x 872-886, y 1305-1311 in the west chamber; the middle one is the same 64 px east and 64 south, the east one 128 east and 64 south. The deck line stops short of the outer wall, where the stairs meet the deck. The game map draws none of this.",
+   "text": "Each of the three south chambers has two storehouse decks at about 19 yalm, over storerooms that open to the aisle. A stairway climbs to five of the six decks from the aisle outward: treads run north to south in x 842-857 and x 872-886, y 1305-1311 in the west chamber; the middle one is the same 64 px east and 64 south, the east one 128 east and 64 south. The sixth, the west deck of the east chamber, has no stairway: its edge is closed on purpose and it gets no treads. Where there are stairs, the deck line stops short of the outer wall. The game map draws none of this.",
    "applies_to": {
     "box": [
      838,
@@ -145,6 +162,21 @@
    },
    "outputs": {
     "drawing.svg": "115758046da23729be32610e03aab81f86664fbc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "2c90e79916f9f8ea35a68fe61aeeafb81eff2e34",
+    "features.geojson": "be163bb44e8f4367a3d4797c162d49e035968076",
+    "frame.json": "5e0da1eba764e5a28653f00f3eb50587a46a7405",
+    "trim.json": "d23e16e83b929c1c98a1c0313f73c390aca62257",
+    "walkable.geojson": "d567250bbaefe174ae62e48e28776d742d245712"
+   },
+   "outputs": {
+    "drawing.svg": "82b3b69adacef9dbc0c0d6bb380a6fabaae58d2b"
    }
   }
  ]

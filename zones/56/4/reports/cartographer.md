@@ -1,4 +1,15 @@
-# Periqia, map 56/4: cartographer, r0
+# Periqia, map 56/4: cartographer, r1
+
+## Round r1
+
+All four findings were right and are fixed.
+
+- F002: the west deck of the east chamber has no stairway; its edge is closed.
+- F001: the ledge in the east ramp chamber ends round the foot of the hump.
+- F003: the two pointed nooks of the cavern's rim are drawn again.
+- F004: the sides of the passage at (1088, 800) are dashed like the other three.
+
+## Round r0
 
 There were no remarks and no findings. The map was drawn from scratch.
 
@@ -15,7 +26,7 @@ There were no remarks and no findings. The map was drawn from scratch.
 - The four passages are open; the game map closes them.
 - Rock columns, the pillar, the ramp ledges and the storehouse decks are added.
 - Boulders are left out, as on the game map.
-- Two narrow thorns of the cavern's rim, near (1014, 966) and (1162, 1082), are cut off, and the posts of the gate at (1056, 1094) are smoothed away.
+- The posts of the gate at (1056, 1094) are smoothed away.
 
 ## Checks
 
