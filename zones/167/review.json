@@ -1,0 +1,86 @@
+{
+ "format": "remapster-findings/2",
+ "map": "167",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T10:20Z",
+   "reviewed": {
+    "167/15": "39f33ba6908ac0b86a8266640767173044dc2edd",
+    "167/16": "6b0b1eccfdfde7155e50072c47d344b7eec476e6",
+    "167/17": "8b825434f5b2f9253a5d5db496cba08b4e25e60c"
+   },
+   "summary": "The three maps fit together: the stairs between 167/16 and 167/17 lie at the same place and are open on both, and the trap doors lead to rooms that are drawn below. Names, floor and stairs agree. One thing is not of one hand: the cross walls with a narrow doorway are drawn on 167/15 and 167/17 and left out on 167/16.",
+   "taken": 1
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "167/16",
+   "role": "cartographer",
+   "cell": "H-7",
+   "box": [
+    960,
+    914,
+    1088,
+    942
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The cross walls with a doorway are left out, though 167/15 and 167/17 draw them",
+   "text": "Brick walls stand across the halls and corridors here, floor to ceiling, each with one narrow doorway beside the middle. Maps 167/17 (its group cross-walls) and 167/15 (wall-5, wall-6, wall-13, wall-14, wall-19, wall-20) draw the same kind of wall; this map draws none of them, so its ways look clear from side to side (Z-01, and R-06 on the dungeon page: a doorway has its true width). They show as thin white bars in the texturemap and as walls in mg view, e.g. --at 1123,832 --yaw 180. Right: two short built wall lines at each, from the side walls to the doorway, open between, as map 167/17 has them; where the shorter side is under about 2 px, the side wall is enough. The two wide halls (y 928 and y 992): x 840: open y 986-992; x 888: open y 992-998; x 968: open y 928-934; x 1000: open y 922-928; x 1032: open y 922-928; x 1080: open y 928-934. The narrow corridors: (1120, 840): open x 1115-1120; (1120, 888): open x 1120-1125; (800, 1032): open x 795-800; (800, 1080): open x 800-805; (648, 1120): open y 1115-1120; (696, 1120): open y 1120-1125. The sewer corridors, where the wall also spans the channel: (928, 1160): open x 928-933; (928, 1208): open x 923-928; (1312, 1032): open x 1307-1312; (1312, 1080): open x 1312-1317; (1120, 1224): open x 1115-1120; (1120, 1272): open x 1120-1125; (1032, 992): open y 992-997; (1080, 992): open y 987-992; (968, 1120): open y 1120-1125; (1016, 1120): open y 1115-1120; (840, 1248): open y 1248-1253; (888, 1248): open y 1243-1248; (1160, 1184): open y 1179-1184; (1208, 1184): open y 1184-1189. Measured from the texturemap, to about 1 px. Also in: E-9, F-8, G-10, G-8, G-9, H-8, H-9, I-10, I-7, I-9, J-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "map": "167/15",
+   "role": "cartographer",
+   "cell": "H-6",
+   "box": [
+    1008,
+    778,
+    1040,
+    790
+   ],
+   "ids": [
+    "wall-te9dbd",
+    "wall-td3508"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The gate wall before the stairs to Chateau d'Oraguille is not drawn",
+   "text": "At y 784 the same gate wall stands across the hall as at y 1007, where wall-19 and wall-20 draw it: the texturemap shows a white bar from each side, and mg view --at 1024,800 --yaw 0 shows the wall with an open gate. Right: two short built wall lines at y 784, from x 1011 to 1017 and from x 1037 to 1030, open between, as at y 1007.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "167/15",
+  "167/16",
+  "167/17"
+ ]
+}
