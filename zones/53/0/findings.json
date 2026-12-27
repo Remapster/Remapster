@@ -31,6 +31,35 @@
     "I-10": "east harbour tower and harbour edge stand as the game map draws them; the coast joins at its end"
    },
    "summary": "The town reads clearly: both halves, the walkway, the steps, the three exits, the gold buildings and the harbour stand where the data and the game map have them. Two places are wrong for a player: lines close both passages to the pier although only signs hang over them, and the parapets beside two flights of steps are missing. The rest is two blemishes."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T07:32Z",
+   "reviewed": {
+    "decor.svg": "387958bcc0b170ad7a20a848aecb0feebb48345f",
+    "drawing.svg": "54fdc5a088408cc10c8a326384d660066395a8f6",
+    "labels.json": "0accbe78cf45b2836c1e736a653b36d5d4c5f431",
+    "map.svg": "ee7514933e44055706e4349e8e6d5ed03e4425a2"
+   },
+   "coverage": {
+    "H-5": "unchanged; the slanted dash at the inner corner of the way is still there",
+    "G-6": "the parapet south of the steps now runs west to (922,787) and the top of the flight stays open",
+    "H-6": "the slanted awning is gone, a small plain box stands for the crates, clear of the walls; the way past it is open",
+    "F-7": "unchanged; west way past the exit is right, the slanted dash at its inner corner is still there",
+    "G-7": "unchanged and right: walkway, steps, west exit and cart",
+    "G-8": "unchanged and right: both ways between the halves and the steps are open",
+    "H-7": "the parapet north of the steps now runs east to (998,877); the way from the steps on to the block stays open",
+    "H-8": "unchanged and right: steps, east exit and cart",
+    "I-8": "unchanged; east way past the exit is right, the slanted dash at its inner corner is still there",
+    "G-9": "the west sign gate has only a short piece at its post; ramp, low quay, stall bay and crates as before and right",
+    "F-10": "unchanged and right: west harbour tower, harbour edge and coast",
+    "G-10": "unchanged and right: ends of the walkway and of the low quay, shore line",
+    "H-9": "both passages beside the south gold building are open now, with short pieces at the posts of the sign gates and at the ropes",
+    "H-10": "unchanged and right: pier and quay edge; door _1hs is the ferry's, which is left out, so its narrow opening is fine",
+    "I-10": "unchanged and right: east harbour tower, harbour edge and coast"
+   },
+   "summary": "The town reads clearly and agrees with the data and the game map. Both passages to the pier are open, the parapets beside the two flights stand, and a plain box of crates has taken the place of the slanted awning. Only a small blemish at the bends of the ways past the exits is left, which is for compose."
   }
  ],
  "findings": [
@@ -50,7 +79,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Two hanging signs are drawn as lines that close the way to the pier",
@@ -77,6 +106,13 @@
       "signgate.east.a",
       "signgate.east.b"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "rope.5 and rope.6 are gone; the four signgate pieces stand only at the posts, with 12 px open between them in the west and 16 px in the east"
     }
    ]
   },
@@ -96,7 +132,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The parapets beside the two flights on the raised blocks are missing",
@@ -119,6 +155,13 @@
       "wall-t30bee",
       "wall-t79d97"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-t30bee now reaches (922,787) and wall-t79d97 (998,877), where the parapets end in the data; the top of each flight is open"
     }
    ]
   },
@@ -137,7 +180,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The awning has a slanted edge that is only the cut of the street trim",
@@ -160,6 +203,13 @@
       "awning",
       "crates.north"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the awning is gone; crates.north is a plain box where the crates stand, and it touches no wall line"
     }
    ]
   },
@@ -192,6 +242,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "the turned dash is still at the inner corner of all three ways, in H-5, F-7 and I-8; compose has not changed it"
     }
    ]
   }
