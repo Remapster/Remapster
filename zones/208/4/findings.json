@@ -77,6 +77,44 @@
     "E-7": "Unchanged: dashed tunnel under the solid hall is right; the hall's wall ends are still square"
    },
    "summary": "The drop in the north tunnel now has its ledge and one red arrow, and both are right. The map is complete and reads well. Only two small blemishes for compose are left."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T13:02Z",
+   "reviewed": {
+    "decor.svg": "05e8c6423bb96f561103d3e020f08768e0b4485f",
+    "drawing.svg": "95c019c197c1b2357f3c0815ba9ca13cbde267e7",
+    "labels.json": "0f35bae7fa789b98eb3b3cee5652c717edcc3df8",
+    "map.svg": "40bebef7bb40fb9fa689f84a109195d4687f44a6"
+   },
+   "coverage": {
+    "H-4": "Unchanged: walls whole; the faint band at x 1066 is still there",
+    "E-6": "Unchanged: junction open, walls whole",
+    "F-6": "Unchanged: bend whole",
+    "E-7": "The hall's west end fades out and both walls run to a point; dashed tunnel below unchanged",
+    "F-7": "Hole has a natural, uneven line now, closed, filled up to it, and lies against both hall walls with no floor between",
+    "G-7": "Unchanged: doorway _5se open, corners joined",
+    "H-6": "Unchanged: corner square and joined",
+    "H-7": "disc-1 has its inner ring, centred; doorway _5s6 open",
+    "I-6": "Unchanged: north side straight and even",
+    "J-6": "Unchanged: corner square and joined",
+    "J-7": "Unchanged: opens into the short corridor, corners joined",
+    "E-8": "Unchanged: loop whole",
+    "F-8": "Unchanged: loop meets the hall wall under the hole, no gap",
+    "H-8": "Unchanged: corner square and joined",
+    "I-8": "Unchanged: opens to the corridor south, corners joined",
+    "J-8": "Unchanged: corner square and joined",
+    "K-7": "disc-2 has its inner ring, centred; doorway _5s4 open",
+    "K-8": "disc-3 has its inner ring, centred; doorway _5s3 open",
+    "L-8": "Unchanged: passage to map 7 fades out open",
+    "K-9": "Unchanged: corner square and joined",
+    "I-9": "disc-4 has its inner ring, centred; doorway _5s5 open",
+    "J-9": "Unchanged: hall straight, exit arrow clear of its wall",
+    "I-10": "Unchanged: both walls straight and whole",
+    "J-10": "Unchanged: way past the exit fades out open, arrow in line"
+   },
+   "summary": "The map is complete and reads well. The west hall now fades out at its open end, the hole has a natural line, and the four floor plates have their inner rings. One small blemish for compose is left: a faint band at the tunnels' exit lines."
   }
  ],
  "findings": [
@@ -147,7 +185,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The west hall's two walls end cut off square",
@@ -166,6 +204,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Both walls still end at x 576 with full width and a square end; compose has not changed them."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both walls of the west hall now narrow to a point and fade out at the open end, seen at zoom 12. The cartographer's floor-9 in context brought it about."
     }
    ]
   },
@@ -204,6 +249,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "The faint band is still there at x 1066 from wall to wall, seen at zoom 16. The same floors meet at the exit lines in F-4 and D-4, where nothing changed."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The faint band is still there at x 1066 from wall to wall, seen at zoom 16; nothing changed at this spot."
     }
    ]
   },
@@ -236,6 +288,13 @@
       "disc-3-inner",
       "disc-4-inner"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "disc-1 to disc-4 each have a second circle of radius 5 at the centre, seen in H-7, K-7, K-8 and I-9."
     }
    ],
    "role": "decorator",
@@ -256,7 +315,7 @@
    "category": "design",
    "title": "The floor plates have no inner ring",
    "text": "The round plates in front of the doors are the same thing on maps 3, 4, 5 and 7, with the same texture. Maps 3, 5 and 7 draw two rings, radius 12 and 5; map 4 draws only the outer one (Z-01). Right: a second circle of radius 5 at the centre of each of the four. Also in: K-7, K-8, I-9.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F005",
@@ -285,6 +344,13 @@
       "wall-t3d805",
       "floor-5"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-t3d805 is a natural line now, closed and filled up to it. It lies against both hall walls, with no strip of floor between them and nothing poking out past them."
     }
    ],
    "role": "cartographer",
@@ -303,7 +369,7 @@
    "category": "design",
    "title": "The broken hole has a built, straight edge",
    "text": "The hole in the west hall is broken out of the floor, with a ragged edge. Map 7 has the same hole in the same kind of hall and draws it with a natural line (wall-1, rm-s-wall). Here it is rm-s-wall_built, with hard corners (Z-01). Right: the same outline as rm-s-wall, still closed and with its hole mark.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F006",
@@ -334,6 +400,13 @@
       "wall-t0edea",
       "wall-t1189a"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Floor and walls fade out over the last 27 px. That is less than the 32 px asked for, but the fade is whole, and the cartographer's reason for it is good: the tunnel's wall is too near."
     }
    ],
    "role": "cartographer",
@@ -353,7 +426,7 @@
    "category": "design",
    "title": "The west end of the hall is cut off square",
    "text": "The hall ends here at the edge of the data, at x 576: floor and walls stop square. Map 7 has the same end in its hall at (1344, 1011) and lets it fade out, as the game maps of both do. Right: the last 32 px or so of the floor in context, as floor-7 on map 7 has it, so that compose fades floor and walls (E-01, Z-01).",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
