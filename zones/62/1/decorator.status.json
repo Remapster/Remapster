@@ -1,0 +1,135 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "30f9ea9cd1f80f0f0e4614b859fd787048efe031",
+    "edges.geojson": "8e2773a2b2088c1e54d0f710f90a5f9b3a307e32",
+    "features.geojson": "e18ef477b9795bba7121be3ce2728f30e5aea5c9",
+    "frame.json": "88685015ef6f6d4746ee216bc443c75bed39cba7",
+    "trim.json": "5c00876434983b0392d868b6cd24427520e4fa3b",
+    "walkable.geojson": "a46a2882f9129cc44fd7981b136b32eb02e9d847"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "d798bb024c23ed8338b2e8319a1291647c47c697",
+    "edges.geojson": "8e2773a2b2088c1e54d0f710f90a5f9b3a307e32",
+    "features.geojson": "e18ef477b9795bba7121be3ce2728f30e5aea5c9",
+    "frame.json": "88685015ef6f6d4746ee216bc443c75bed39cba7",
+    "trim.json": "5c00876434983b0392d868b6cd24427520e4fa3b",
+    "walkable.geojson": "a46a2882f9129cc44fd7981b136b32eb02e9d847"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-name-two-arrows",
+   "text": "The exits z1q8 and z1qa are 160 px apart and share the name Mount Zhayolm, as the game map has it. A label holds one arrow, that of z1qa; the arrow of z1q8 is the shape arrow-z1q8 in decor.svg. It stands beside its road, where the game map prints it, because the lower tunnel lies right at the road's end.",
+   "applies_to": {
+    "box": [
+     1050,
+     800,
+     1310,
+     910
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "aydeewa-not-on-game-map",
+   "text": "The game map prints no name or arrow at the southern exit. Aydeewa Subterrane comes from exits.json. Its arrow points east, as the drawn way bends there, while the zone line itself faces south.",
+   "applies_to": {
+    "box": [
+     950,
+     1760,
+     1330,
+     1860
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cauldron-at-wall",
+   "text": "The outer ring of the cauldron touches the wall south of it. Place and size are those of the texture.",
+   "applies_to": {
+    "box": [
+     468,
+     1093,
+     488,
+     1113
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "30f9ea9cd1f80f0f0e4614b859fd787048efe031",
+    "edges.geojson": "8e2773a2b2088c1e54d0f710f90a5f9b3a307e32",
+    "features.geojson": "e18ef477b9795bba7121be3ce2728f30e5aea5c9",
+    "frame.json": "88685015ef6f6d4746ee216bc443c75bed39cba7",
+    "trim.json": "5c00876434983b0392d868b6cd24427520e4fa3b",
+    "walkable.geojson": "a46a2882f9129cc44fd7981b136b32eb02e9d847"
+   },
+   "outputs": {
+    "decor.svg": "1576c773fdb6962a22157ec37f6e77c9ca17a740",
+    "labels.json": "a4a2d9e3c3020c18e1ecb51c58b1ec5dfe702d7d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "d798bb024c23ed8338b2e8319a1291647c47c697",
+    "edges.geojson": "8e2773a2b2088c1e54d0f710f90a5f9b3a307e32",
+    "features.geojson": "e18ef477b9795bba7121be3ce2728f30e5aea5c9",
+    "frame.json": "88685015ef6f6d4746ee216bc443c75bed39cba7",
+    "trim.json": "5c00876434983b0392d868b6cd24427520e4fa3b",
+    "walkable.geojson": "a46a2882f9129cc44fd7981b136b32eb02e9d847"
+   },
+   "outputs": {
+    "decor.svg": "d188df3d572398939b87bee4f864bd6207ccaf20",
+    "labels.json": "ca2f20c6c61064457145856ac38afbd395c31d62"
+   }
+  }
+ ]
+}

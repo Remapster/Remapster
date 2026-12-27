@@ -1,0 +1,189 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (halls 0.981; all floor 0.981); marked not floor, in none of these shares: 8471.4 m.u.² of reached floor: halls.ops[1] 8471.4 (flat lava sheets under the cave ground, running on under the rock past the walls; the game map paints the lava gold, not as a way); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "3b3206fd69259c1f9f080f63d94efc504b3c1a95",
+    "frame.json": "3b89576c754a1c9340c91966575ce82531eba8ef",
+    "walkable.geojson": "16ac6b2beb2f2021347cf9bd18a193cb4eedf94b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lava-sheets",
+   "text": "Everything flat orange in the pictures is lava (mesh mag_camid). It lies in square sheets that run on under the rock and past the cave walls, so orange outside a cave wall is nothing: only the lava inside the walls is real. It is marked as not floor.",
+   "applies_to": {
+    "box": [
+     152,
+     136,
+     344,
+     377
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sheet-seams",
+   "text": "The wall lines hold straight strokes along the edges of the square lava sheets, on multiples of 8 map units. Several cross a cave or tunnel from wall to wall, and one makes a corner at 168-184, 312-328. They are no walls: cut them, the ways are open there. With the sheets taken out as a test these strokes were gone, but the cover fell to 0.925, so the sheets stay.",
+   "applies_to": {
+    "box": [
+     152,
+     136,
+     344,
+     330
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lava-hall",
+   "text": "The big hall is a lava lake at -43 with one raised path across it, about -30 in the north to -20 in the south. The lake is not floor; the game map paints it gold on both sides of the path. The dark, broken rim is the hall's rock wall cut off low, and the traced lines leave out most of it: take the lake's outline from the picture and the game map.",
+   "applies_to": {
+    "box": [
+     175,
+     318,
+     241,
+     370
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-pillars",
+   "text": "The dark rings in the lava lake are rock pillars that go up to the roof, cut open by the trim, so they look hollow. They are solid rock, with no floor inside. The game map leaves them out. The small dark dots are rock stumps in the lava.",
+   "applies_to": {
+    "box": [
+     180,
+     320,
+     234,
+     364
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lava-pools",
+   "text": "The halls and the small round chambers have lava pools with rock stumps in them. The data has an unseen flat floor just over the lava, so the cover counts the pools as floor. Tried in the game on 2026-12-27: nobody can walk over them. The game map draws none of these pools. Their edges are real banks, about 1 to 2 yalm high.",
+   "applies_to": {
+    "box": [
+     160,
+     139,
+     340,
+     325
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "twin-pools",
+   "text": "Two lava pools with a narrow rock bridge at -30 between them; the game map draws both as small loops. The lava runs on under the bridge. The cover lists 69 map units of floor there that no picture shows: it is the unseen flat floor over the lava at -33.9, under the bridge, not a way. The dark arms at 234-241 and 255-262 are the roofs of two short lava channels, not floor.",
+   "applies_to": {
+    "box": [
+     234,
+     299,
+     262,
+     309
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-branch",
+   "text": "The game map stops at the door at 344, 144. Behind it the data has a round chamber with a lava pool and a tunnel south that ends blind at 336, 174. The trim shows both. The tunnel's end comes close to the tunnel at 336, 176, but they do not join.",
+   "applies_to": {
+    "box": [
+     330,
+     138,
+     345,
+     175
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-chamber",
+   "text": "The game map lets the south way fade out near 208, 383. The data goes on past the door at 208, 376 to a round chamber at -20, which the trim shows. A tall gold and white object stands at its south side; the cut takes most of it away, and it hides no way.",
+   "applies_to": {
+    "box": [
+     193,
+     374,
+     212,
+     399
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "3b3206fd69259c1f9f080f63d94efc504b3c1a95",
+    "frame.json": "3b89576c754a1c9340c91966575ce82531eba8ef",
+    "walkable.geojson": "16ac6b2beb2f2021347cf9bd18a193cb4eedf94b"
+   },
+   "outputs": {
+    "trim.json": "8be4252b352f945197cf33a85f782cfd7e153227"
+   }
+  }
+ ]
+}

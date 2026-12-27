@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "4fa840b880e5cfff0c8389811a74de59935c1d99",
+    "features.geojson": "18fba6cc9c56671ae3cff6f64c8b265ee4b7cc05",
+    "frame.json": "75ce729fb1bdb91446a4359086442c8c1916ff33",
+    "trim.json": "00bde1199ff47ad712df81868d1df22f98e559c4",
+    "walkable.geojson": "da49174405a0641c037e1a05c4c336e09a86ad7f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "north-way-end",
+   "text": "The way to Mount Zhayolm is drawn past the zone line only as far as the game map draws it, and fades at the start of the bend. In the data the floor runs on west to a dead end near px (870, 800); that part is left out on purpose. The last few px of the west side are turned a little to the north, off the data's edge, so that the end stays open.",
+   "applies_to": {
+    "box": [
+     868,
+     788,
+     940,
+     832
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-way-end",
+   "text": "The way to Bhaflau Thickets is drawn to about y 1176, a little past where the game map fades, so that it holds the marker zone_1. The data's dead end south of it, to y 1242, is left out on purpose. The way leaves to the south, while the arrow from the exit data points south-west; the game map's arrow points straight south from about px (864, 1170).",
+   "applies_to": {
+    "box": [
+     846,
+     1122,
+     882,
+     1244
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ways-not-covered",
+   "text": "Both ways past the zone lines have data-covered=\"no\": the whole map is a cave with its roof off, and the game map draws both ways openly. compose dashed the north one and not the south one in one of the previews.",
+   "applies_to": {
+    "box": [
+     846,
+     788,
+     940,
+     1180
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-gates",
+   "text": "The two stone gates across the way, near px (928, 896) and (896, 1120), have no wall: people walk through and the game map draws neither.",
+   "applies_to": {
+    "box": [
+     892,
+     892,
+     940,
+     1132
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "flat-tone",
+   "text": "The hall lies at -20 yalms and both ways climb to about +20, but the preview shows one even tone. compose gives this one area a single shade; setting the heights only made all of it darker, so none are set.",
+   "applies_to": {
+    "box": [
+     846,
+     788,
+     1052,
+     1180
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "4fa840b880e5cfff0c8389811a74de59935c1d99",
+    "features.geojson": "18fba6cc9c56671ae3cff6f64c8b265ee4b7cc05",
+    "frame.json": "75ce729fb1bdb91446a4359086442c8c1916ff33",
+    "trim.json": "00bde1199ff47ad712df81868d1df22f98e559c4",
+    "walkable.geojson": "da49174405a0641c037e1a05c4c336e09a86ad7f"
+   },
+   "outputs": {
+    "drawing.svg": "964cd5b7643655e2bafbf02c948b9cd12ef569d7"
+   }
+  }
+ ]
+}

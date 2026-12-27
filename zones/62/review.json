@@ -1,0 +1,349 @@
+{
+ "format": "remapster-findings/2",
+ "map": "62",
+ "next_id": 8,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T10:10Z",
+   "reviewed": {
+    "62/1": "561cb8b4dcd3d13da40fac72815284dd9f48130f",
+    "62/2": "ff3a4fc01f5596fc6355f8f590e19ba2088db8a3",
+    "62/3": "0430db126401202699fcc767019ddae1fe36fff8",
+    "62/4": "78585874df17b7c89f3f43522166d1afbe19474c"
+   },
+   "summary": "The six places where 62/1 and 62/2 meet line up and are open on both maps, and the exits have one spelling. The lava does not look drawn by one hand: a brown pit on 62/2, gold or the tone of floor on 62/1, and gold or not drawn at all on 62/3. 62/2 fits the style guide, so 62/1 and 62/3 are to follow it. 62/4 has no fault against the others.",
+   "taken": 1,
+   "sent": {
+    "62/1": 2,
+    "62/3": 2
+   }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T10:42Z",
+   "reviewed": {
+    "62/1": "1848a8f22bff86dabc359cad8700d41c064b3ed0",
+    "62/2": "ff3a4fc01f5596fc6355f8f590e19ba2088db8a3",
+    "62/3": "83d9c48c324864299b76fbec9dd394144e945fb0",
+    "62/4": "78585874df17b7c89f3f43522166d1afbe19474c"
+   },
+   "summary": "Lava now has one look on 62/1, 62/2 and 62/3, and all five findings are fixed. The passages between 62/1 and 62/2 are as they were, open on both. Two low points are left: the cauldron is drawn in two sizes, and the editors should check whether people can walk over the small lava pools.",
+   "taken": 2,
+   "end": "no open medium+"
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "62/1",
+   "role": "cartographer",
+   "cell": "J-6",
+   "box": [
+    1314,
+    580,
+    1362,
+    960
+   ],
+   "ids": [
+    "ledge-t1b996",
+    "ledge-ted70b",
+    "ledge-25",
+    "ledge-t493ce",
+    "ledge-t00687",
+    "ledge-tbbed6",
+    "ledge-td0920",
+    "ledge-t9e573",
+    "ledge-27",
+    "ledge-28",
+    "ledge-29",
+    "ledge-30",
+    "ledge-36",
+    "ledge-37",
+    "ledge-tc9c6d",
+    "ledge-38",
+    "ledge-t516d5",
+    "ledge-39",
+    "ledge-t587ec",
+    "ledge-t2c4ba",
+    "ledge-t7e5ad",
+    "ledge-t2361f",
+    "ledge-t09814",
+    "ledge-t8dc6c",
+    "ledge-t2cb82",
+    "ledge-34",
+    "ledge-35",
+    "ledge-t31e65",
+    "ledge-t2bcd1",
+    "ledge-tada1e",
+    "ledge-32",
+    "ledge-33",
+    "ledge-tfc0b8",
+    "ledge-t19189",
+    "ledge-t99390"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The lava has the tone of floor here, and is a brown pit on 62/2",
+   "text": "The two long chasms, round (1338, 770) and (1160, 1055), and the small pools in the halls and end rooms are filled with the floor's tone, so they read as lower ground people can walk on. The texture shows lava in all of them; under the bridges of the east chasm it lies at -41 yalm. 62/2 draws the same things (its chasm at (728, 960), its hall at (855, 920), its end rooms) as pits, closed lines with data-pit, filled brown (W-12). One kind of thing has one style in a zone (Z-01), and 62/2 is the one that fits W-12. Right: take the lava out of the floor and draw each listed pool, and each part of a chasm between its bridges, as one closed line with data-pit=\"1\". Bridges and walkways along the sides stay floor. Do the same for the lava beside the ways at (1018, 514), (1018, 578), (1530, 898), (1530, 962), (1342, 1008) and (1345, 1040), which lies under the decorator's gold now; rocks in it that the texture shows are second closed parts of the path, as on 62/2. Also in: I-8, I-9, H-4, L-7, J-8, D-8, H-6, L-5.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The chasms, the pools and the lava of the great halls are closed brown pits, like those on 62/2. Bridges and side walks are open floor. Whether people can walk over the small pools is a question for all three maps, in a finding of its own."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "map": "62/1",
+   "role": "decorator",
+   "cell": "H-4",
+   "box": [
+    952,
+    480,
+    1085,
+    606
+   ],
+   "ids": [
+    "lava-north-a",
+    "lava-north-b",
+    "lava-east-a",
+    "lava-east-b",
+    "lava-bridge-a",
+    "lava-bridge-b"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "Lava is drawn as gold buildings, and is a brown pit on 62/2",
+   "text": "These six shapes have the gold of a building (rm-f-building). They are lava, as the texture shows, and M-04 keeps lava ochre; gold means a building. 62/2 draws its lava, also where its game map fills it with gold (the pairs at (1120, 897) and (990, 1152) there), as brown pits (W-12), so the same thing has two colours in one zone (Z-01). Right: take these six shapes out of decor.svg. The cartographer has a finding of its own to draw the lava there as pits, and compose fills them. Also in: L-7, J-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The six gold shapes are gone; the brown pits show there, as on 62/2."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "map": "62/1",
+   "role": "decorator",
+   "cell": "D-9",
+   "box": [
+    468,
+    1093,
+    488,
+    1113
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The cauldron of 62/2 is not drawn here",
+   "text": "At (478, 1103) the texture shows the same round cauldron, a dark disc in a stone ring, that 62/2 has at (1312, 1068) as the landmark `cauldron`. Here the spot is empty. One drawing for one landmark (Z-01): draw it as on 62/2, two circles with the paper colour inside, centred on (478, 1103).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The cauldron stands at (478, 1103) in the size the texture shows. The one on 62/2 is the smaller, so that has a finding of its own."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "map": "62/3",
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    998,
+    968,
+    1036,
+    1040
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The lava pools in the halls and end rooms are missing",
+   "text": "The texture shows lava pools in the floor that this map draws as plain floor; the height map has them lower than the floor round them. 62/1 and 62/2 draw the pools of the same halls and end rooms, 62/2 as brown pits (W-12, Z-01). Right: one closed line with data-pit=\"1\" for each, its floor taken out. Centre hall: about (1012, 979), the crescent (998 to 1034, 997 to 1038), (980, 1035), (980, 1099), and the pair (1012, 1078) and (1015, 1099) at the mouth of the east way, which stays open between them. West hall: (684, 1139) and (659, 1163). North hall: (1268, 723), the crescent round (1286, 760), and (1325, 756). End rooms: (705, 1275), (1151, 1023), (1276, 897), (1082, 1148), (1157, 769) and (1350, 578). The rock in the middle of a small pool can be left out, as on 62/2. The twin pools at (976, 1217) and (1008, 1215) and the two lakes south of the bridge hall, round (775, 1375) and (895, 1375), are lava as well and need the same pit lines, as the decorator is to take the gold off them. The lakes have rocks standing in them, such as those at (751, 1432) and (786, 1420), which 62/2 shows in its matching hall at (1380, 1210): draw the large ones as second closed parts. Also in: E-9, I-9, I-8, I-6, J-6, K-5, J-7, F-10, F-11, G-11, H-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All named pools, the twin pools and both lakes are closed brown pits, the lakes with their large rocks. The way between the pair at the east way is open."
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "map": "62/3",
+   "role": "decorator",
+   "cell": "F-11",
+   "box": [
+    708,
+    1200,
+    1021,
+    1469
+   ],
+   "ids": [
+    "lava.lake-west",
+    "lava.lake-east",
+    "lava.pool-west",
+    "lava.pool-east",
+    "lava.pool-west-edge",
+    "lava.pool-east-edge"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "Lava is drawn as gold, and is a brown pit in the matching hall of 62/2",
+   "text": "The two lakes and the twin pools have the gold of a building (rm-f-building). They are lava, as the texture shows, and M-04 keeps lava ochre. The hall of 62/2 at (1380, 1210) has the same shape, a winding way between two lakes of lava, and is drawn there with brown pits (W-12); a player who sees both maps takes them for different things (Z-01). Right: take these six shapes out of decor.svg. The cartographer has a finding of its own to draw them as pits, and compose fills them. Also in: G-11, H-9, H-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The six gold shapes are gone; lakes and twin pools are brown, like the matching hall of 62/2."
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "map": "62/2",
+   "role": "decorator",
+   "cell": "J-8",
+   "box": [
+    1303,
+    1059,
+    1321,
+    1077
+   ],
+   "ids": [
+    "cauldron",
+    "cauldron.inner"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The cauldron is smaller than the same one on 62/1",
+   "text": "62/1 now has this cauldron at (478, 1103) as two open circles of radius 8 and 4 px, measured from the texture. Here it has radius 5.5 px and a filled dot of 1.5 px in the middle, though the stone ring and dark disc in the texture are the same size on both maps. One drawing for one landmark (Z-01): draw it here as on 62/1, two circles with the paper colour inside, radius 8 and 4 px.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "map": "62/3",
+   "role": "data",
+   "cell": "H-8",
+   "box": [
+    971,
+    971,
+    1034,
+    1110
+   ],
+   "ids": [
+    "wall-14",
+    "wall-15",
+    "wall-16",
+    "wall-17"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "accepted",
+   "loop": 1,
+   "raised": 1,
+   "title": "To check in the game: can people walk over the small lava pools?",
+   "text": "The pools are drawn as pits, which W-12 keeps for places nobody can walk on. The data has an unseen floor over the lava in them, about 1 to 2 yalm below the floor beside it: in the end room at (705, 1275) it lies at -31.1, the floor beside at -30.0 and the lava at -32.95. walkable.geojson counts it as floor. So people can perhaps step in and out, and then the pools are floor and should not be brown. The same holds for the small pools in the halls and end rooms of 62/1 and 62/2, and the three maps should stay alike whatever is decided. The long chasms and the lakes are not in doubt: at the spots measured there is only lava, 13 yalm or more below the ways.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "by": "remy",
+     "at": "2026-12-27T17:40Z",
+     "text": "Tried in the game on 2026-12-27: nobody can walk over the lava, neither the small pools (about 40, among them the end room at (705, 1275) from ten sides) nor the lakes, nor the pools of 62/1. The closed pits of 62/1, 62/2 and 62/3 are right and stay (W-12). Nothing in the drawing changes.",
+     "status": "accepted"
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "62/1",
+  "62/2",
+  "62/3",
+  "62/4"
+ ]
+}
