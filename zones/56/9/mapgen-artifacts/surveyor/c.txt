@@ -1,0 +1,48 @@
+trim: out/trim.json
+Floor no picture shows: none of 20 m.u.² or more
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+caves | 5588.8 | 12.0 | 0.9870 | 0.0128 | 0.0001 | 0.0000 | 410.2
+under-decks | 5628.7 | 12.0 | 0.9850 | 0.0149 | 0.0001 | 0.0000 | 421.8
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 5681.0 m.u.² (bare 12.0 left out), visible in a layer 0.9850, in no trim's target 0.0000; by bake {'main': 0.985}; unreached floor visible in a trim 0.6885
+
+caves: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:259 pai_fi_coo1 3.8 [242.6, 283.4, 250.2, 288.0] floor [0.3, 4.1] surface [2.6, 7.2]
+  0:965 pai_a_iwa02 3.0 [214.8, 290.1, 218.9, 293.5] floor [2.1, 8.8] surface [13.6, 14.6]
+  0:966 pai_a_iwa02 3.0 [229.1, 282.6, 234.1, 289.6] floor [2.1, 8.8] surface [13.6, 14.6]
+  0:977 pai_a_iwa02 3.0 [206.6, 262.0, 213.6, 267.0] floor [0.8, 10.8] surface [13.6, 14.6]
+  0:976 pai_a_iwa02 2.9 [202.6, 277.1, 205.9, 281.1] floor [2.1, 8.8] surface [13.6, 14.6]
+  0:3620 pai_b_iwa09 2.3 [280.8, 234.2, 283.4, 236.0] floor [15.3, 15.5] surface [17.6, 21.3]
+  0:1152 pai_b_iwa09 2.1 [314.6, 232.2, 316.6, 234.6] floor [15.6, 16.6] surface [18.1, 21.6]
+  0:3619 pai_b_iwa00 2.0 [277.2, 228.6, 278.9, 230.2] floor [15.3, 15.4] surface [17.5, 20.9]
+  0:1159 pai_b_iwa00 1.6 [218.8, 294.8, 220.3, 296.4] floor [14.6, 15.3] surface [17.2, 19.8]
+  0:1161 pai_b_iwa09 1.6 [219.1, 283.8, 220.6, 286.0] floor [1.9, 2.7] surface [4.5, 7.5]
+  0:1170 pai_b_iwa00 1.6 [232.1, 281.1, 233.6, 282.6] floor [15.1, 15.3] surface [17.9, 20.0]
+  0:1173 pai_b_iwa00 1.6 [233.8, 292.4, 235.2, 294.1] floor [4.1, 4.4] surface [6.2, 9.7]
+  0:1150 pai_b_iwa00 1.5 [295.9, 233.1, 297.4, 234.6] floor [14.8, 15.2] surface [17.6, 19.6]
+  0:1058 pai_b_iwa00 1.4 [310.4, 221.1, 311.9, 222.6] floor [3.4, 4.8] surface [5.9, 8.7]
+  0:966 pai_a_iwa02 1.3 [228.9, 282.6, 234.2, 290.4] floor [2.2, 7.5] surface [6.7, 14.4]
+
+under-decks: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:977 pai_a_iwa02 6.6 [206.4, 262.0, 213.6, 267.0] floor [0.8, 10.8] surface [13.6, 14.6]
+  0:966 pai_a_iwa02 5.5 [229.1, 282.6, 234.1, 289.6] floor [2.1, 8.8] surface [13.5, 14.6]
+  0:259 pai_fi_coo1 3.8 [242.6, 283.4, 250.2, 288.0] floor [0.3, 4.1] surface [2.6, 7.2]
+  0:965 pai_a_iwa02 3.6 [214.8, 288.2, 218.9, 293.5] floor [2.1, 8.8] surface [13.6, 14.6]
+  0:976 pai_a_iwa02 3.5 [202.6, 277.1, 207.8, 281.4] floor [2.1, 8.8] surface [13.5, 14.6]
+  0:966 pai_a_iwa02 2.7 [228.9, 282.6, 234.2, 290.4] floor [2.2, 7.5] surface [6.7, 14.4]
+  0:977 pai_a_iwa02 2.7 [205.6, 261.8, 213.3, 267.1] floor [0.6, 7.5] surface [6.1, 14.4]
+  0:3620 pai_b_iwa09 2.3 [280.8, 234.2, 283.4, 236.0] floor [15.3, 15.5] surface [17.6, 21.3]
+  0:1152 pai_b_iwa09 2.1 [314.6, 232.2, 316.6, 234.6] floor [15.6, 16.6] surface [18.1, 21.6]
+  0:3619 pai_b_iwa00 2.0 [277.2, 228.6, 278.9, 230.2] floor [15.3, 15.4] surface [17.5, 20.9]
+  0:1161 pai_b_iwa09 1.7 [219.1, 283.8, 220.6, 286.1] floor [1.9, 2.7] surface [4.5, 7.5]
+  0:1159 pai_b_iwa00 1.6 [218.8, 294.8, 220.3, 296.4] floor [14.6, 15.3] surface [17.2, 19.8]
+  0:1170 pai_b_iwa00 1.6 [232.1, 281.1, 233.6, 282.6] floor [15.1, 15.3] surface [17.9, 20.0]
+  0:1173 pai_b_iwa00 1.6 [233.8, 292.4, 235.2, 294.1] floor [4.1, 4.4] surface [6.2, 9.7]
+  0:1150 pai_b_iwa00 1.5 [295.9, 233.1, 297.4, 234.6] floor [14.8, 15.2] surface [17.6, 19.6]
+not floor (notfloor ops and exclude remarks; left out of every figure above): by | keys | reached floor taken out m.u.² | why
+  caves.ops[1] | box [172, 204, 358, 324] h [23.5, 40] | 16.7 | tops of rock columns (35 to 36) and ledges over the tunnel mouths (30 to 33), 15 yalms over any way: nobody gets there
+  caves.ops[2] | h [17, 23.5] names ["pai_a_iwa09"] | 16.3 | tops at 22 of three tall rocks standing on ground at 3 to 5: nobody gets up there
+passed (each layer and all floor at least 0.98): True
+cover run 8 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 8` brings it back); this text is in scratch/cover-history/008/cover.txt: read or grep it there rather than run cover again

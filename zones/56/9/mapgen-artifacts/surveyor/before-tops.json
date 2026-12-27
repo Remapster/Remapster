@@ -1,0 +1,84 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "caves",
+   "why": "the whole cave, with its bridges over the water",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the cave ceilings over halls and tunnels"
+    }
+   ]
+  },
+  {
+   "name": "under-decks",
+   "why": "the same cave without the storehouse decks and the two rope bridges, to show the floor under them",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "exclude": [],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the cave ceilings over halls and tunnels"
+    },
+    {
+     "op": "cut",
+     "h": 18.6,
+     "box": [
+      177,
+      257,
+      191,
+      267
+     ],
+     "why": "the two storage decks at 19.2 in the storehouse, over walkable floor at 15.4 to 16.9"
+    },
+    {
+     "op": "drop",
+     "box": [
+      206,
+      262,
+      210,
+      282
+     ],
+     "h": [
+      12.4,
+      19.3
+     ],
+     "names": [
+      "psi_h_hasi*"
+     ],
+     "why": "the north-south rope bridge at 13.1, over the cave floor"
+    },
+    {
+     "op": "drop",
+     "box": [
+      214,
+      286,
+      234,
+      290
+     ],
+     "h": [
+      12.4,
+      19.3
+     ],
+     "names": [
+      "psi_h_hasi*"
+     ],
+     "why": "the east-west rope bridge at 13.1, over the cave floor"
+    }
+   ]
+  }
+ ]
+}

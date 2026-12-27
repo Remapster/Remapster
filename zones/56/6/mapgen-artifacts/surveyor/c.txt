@@ -1,0 +1,52 @@
+trim: out/trim.json
+Floor no picture shows: none of 20 m.u.² or more
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+ground | 4932.3 | 10.9 | 0.9823 | 0.0176 | 0.0001 | 0.0000 | 415.0
+lofts | 4860.8 | 11.2 | 0.9830 | 0.0169 | 0.0001 | 0.0000 | 415.0
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 5220.9 m.u.² (bare 11.3 left out), visible in a layer 0.9828, in no trim's target 0.0000; by bake {'main': 0.9828}; unreached floor visible in a trim 0.6796
+
+ground: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:595 pai_a_iwa02 6.5 [245.9, 254.4, 250.9, 261.4] floor [0.5, 8.8] surface [13.6, 14.6]
+  0:605 pai_a_iwa02 6.2 [222.4, 229.9, 229.5, 234.9] floor [0.8, 10.8] surface [13.6, 14.6]
+  0:607 pai_a_iwa02 6.1 [261.0, 250.6, 266.1, 257.6] floor [0.5, 7.4] surface [13.5, 14.5]
+  0:1224 pai_a_iwa07 6.1 [230.8, 256.6, 234.8, 260.1] floor [2.9, 5.4] surface [6.1, 15.1]
+  0:606 pai_a_iwa02 2.8 [218.6, 245.1, 223.8, 249.2] floor [2.1, 7.4] surface [13.6, 14.6]
+  0:39 pai_fi_st1 2.7 [228.3, 258.6, 236.0, 262.2] floor [1.3, 2.1] surface [3.5, 4.3]
+  0:595 pai_a_iwa02 2.4 [245.9, 253.7, 251.0, 261.4] floor [0.9, 7.5] surface [6.7, 14.3]
+  0:605 pai_a_iwa02 2.4 [221.6, 229.8, 229.3, 235.1] floor [0.6, 7.5] surface [6.1, 14.3]
+  0:607 pai_a_iwa02 2.3 [260.9, 250.7, 265.9, 258.4] floor [0.9, 7.9] surface [6.7, 14.3]
+  0:1223 pai_a_iwa09 2.2 [284.6, 247.9, 287.1, 251.1] floor [2.6, 5.6] surface [7.1, 21.7]
+  0:3726 pai_b_iwa09 2.2 [212.1, 283.1, 214.4, 285.2] floor [9.7, 9.7] surface [12.0, 15.3]
+  0:1234 pai_b_iwa09 1.9 [219.3, 258.4, 221.8, 260.1] floor [2.4, 3.3] surface [5.0, 8.0]
+  0:31 pai_fi_coo1 1.7 [216.1, 220.2, 218.8, 223.9] floor [1.3, 2.1] surface [3.4, 4.7]
+  0:1253 pai_b_iwa09 1.6 [232.1, 225.8, 234.3, 227.7] floor [14.5, 15.8] surface [17.3, 20.2]
+  0:1227 pai_b_iwa09 1.4 [222.2, 214.7, 224.0, 216.3] floor [4.7, 6.7] surface [7.1, 10.2]
+
+lofts: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:595 pai_a_iwa02 6.5 [245.9, 254.4, 250.9, 261.4] floor [0.5, 8.8] surface [13.6, 14.6]
+  0:605 pai_a_iwa02 6.2 [222.4, 229.9, 229.5, 234.9] floor [0.8, 10.8] surface [13.6, 14.6]
+  0:607 pai_a_iwa02 6.1 [261.0, 250.6, 266.1, 257.6] floor [0.5, 7.4] surface [13.5, 14.5]
+  0:1224 pai_a_iwa07 6.1 [230.8, 256.6, 234.8, 260.1] floor [2.9, 5.4] surface [6.1, 15.1]
+  0:606 pai_a_iwa02 2.8 [218.6, 245.1, 223.8, 249.2] floor [2.1, 7.4] surface [13.6, 14.6]
+  0:39 pai_fi_st1 2.7 [228.3, 258.6, 236.0, 262.2] floor [1.3, 2.1] surface [3.5, 4.3]
+  0:595 pai_a_iwa02 2.4 [245.9, 253.7, 251.0, 261.4] floor [0.9, 7.5] surface [6.7, 14.3]
+  0:605 pai_a_iwa02 2.4 [221.6, 229.8, 229.3, 235.1] floor [0.6, 7.5] surface [6.1, 14.3]
+  0:607 pai_a_iwa02 2.3 [260.9, 250.7, 265.9, 258.4] floor [0.9, 7.9] surface [6.7, 14.3]
+  0:1223 pai_a_iwa09 2.2 [284.6, 247.9, 287.1, 251.1] floor [2.6, 5.6] surface [7.1, 21.7]
+  0:3726 pai_b_iwa09 2.2 [212.1, 283.1, 214.4, 285.2] floor [9.7, 9.7] surface [12.0, 15.3]
+  0:1234 pai_b_iwa09 1.9 [219.3, 258.4, 221.8, 260.1] floor [2.4, 3.3] surface [5.0, 8.0]
+  0:31 pai_fi_coo1 1.7 [216.1, 220.2, 218.8, 223.9] floor [1.3, 2.1] surface [3.4, 4.7]
+  0:1253 pai_b_iwa09 1.6 [232.1, 225.8, 234.3, 227.7] floor [14.5, 15.8] surface [17.3, 20.2]
+  0:1227 pai_b_iwa09 1.4 [222.2, 214.7, 224.0, 216.3] floor [4.7, 6.7] surface [7.1, 10.2]
+not floor (notfloor ops and exclude remarks; left out of every figure above): by | keys | reached floor taken out m.u.² | why
+  ground.ops[1] | box [271, 263, 287, 272] h [40, 80] | 18.0 | the top of the cliff at the cavern's south-east rim, 40 yalms and more over the floor: nobody can reach it
+  ground.ops[2] | box [233, 229, 236, 235] h [24, 36] | 1.3 | a ledge in the cavern's rock wall over the way, 9 yalms or more over the floor: nobody can reach it, and it hides the way below
+  ground.ops[3] | box [212.4, 245, 215.4, 251] h [24, 36] | 1.3 | a ledge in the cavern's rock wall over the way, 9 yalms or more over the floor: nobody can reach it, and it hides the way below
+  ground.ops[4] | box [261, 244.5, 267, 247.4] h [24, 36] | 1.3 | a ledge in the cavern's rock wall over the way, 9 yalms or more over the floor: nobody can reach it, and it hides the way below
+  ground.ops[5] | box [245.4, 264.6, 251, 267.6] h [24, 36] | 1.3 | a ledge in the cavern's rock wall over the way, 9 yalms or more over the floor: nobody can reach it, and it hides the way below
+  ground.ops[6] | box [282, 264.5, 286, 268.6] h [24, 36] | 1.2 | a ledge in the cavern's rock wall over the way, 9 yalms or more over the floor: nobody can reach it, and it hides the way below
+passed (each layer and all floor at least 0.98): True
+cover run 7 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 7` brings it back); this text is in scratch/cover-history/007/cover.txt: read or grep it there rather than run cover again

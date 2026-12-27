@@ -1,0 +1,133 @@
+finish: NOT OK, 3 of 4 checks to look at
+  lint: NOT OK, 1 stub
+  reach: OK: nothing but 4 places a handoff says are meant
+  doors: NOT OK, 4 doors to look at: _1km wall through at F-6/a4; _1kl wall through at E-8/c2; _jko no line at G-8/c3; _1kp wall through at H-8/a4
+  drops: NOT OK, 91 beside walked floor with no drawn line, the tallest 4.3 yalm (22 more with a line just off, 3 elsewhere)
+
+== lint ==
+stub: wall-71: a wall 3.0 px long (under 3.2)  at 966,1061.5
+drawing.svg: 1 stub
+
+== reach ==
+reach: OK: nothing but 4 places a handoff says are meant
+  meant: no drawn floor at the way to 56/10 at G-9/b3 (meant: gully-water)
+  meant: no drawn floor at the way to 56/10 at G-9/c2 (meant: gully-water)
+  meant: no drawn floor at the way to 56/10 at G-9/c1 (meant: gully-water)
+  meant: island 1420.5 yalm² at G-8/a4 (meant: under-the-bridge)
+drawing.svg: reach from the exits (openings under 1.6 px count as shut)
+  way to 56/4: drawn  at 731,832 F-7/a1
+  way to 56/4: drawn  at 737,828 F-6/b4
+  way to 56/4: drawn  at 741,832 F-7/b1
+  way to 56/7: drawn  at 667,1024 E-8/c3
+  way to 56/7: drawn  at 672,1020 E-8/d2
+  way to 56/7: drawn  at 677,1024 E-8/d3
+  way to 56/10: drawn  at 795,1088 F-9/c1
+  way to 56/10: drawn  at 801,1082 F-8/d4
+  way to 56/10: drawn  at 805,1088 F-9/d1
+  way to 56/10: drawn  at 852,1152 G-9/a3
+  way to 56/10: drawn  at 871,1152 G-9/b3
+  way to 56/10: NO drawn floor there  at 884,1152 G-9/b3
+  way to 56/10: NO drawn floor there  at 896,1132 G-9/c2
+  way to 56/10: NO drawn floor there  at 906,1088 G-9/c1
+  way to 56/10: drawn  at 921,1088 G-9/c1
+  way to 56/10: drawn  at 940,1088 G-9/d1
+  way to 56/10: drawn  at 992,1091 H-9/b1
+  island 1420.5 yalm² at G-8/a4, box 840 1000 892.5 1113.5, cells G-8 G-9; walls round it: ledge-3, ledge-9, ledge-t54298.1, wall-11, wall-52, wall-56, wall-9; ledge-3 shuts it (people can only drop into it there, 10.4 yalm, not get back); ledge-t54298.1 shuts it (people can only drop into it there, 10.6 yalm, not get back)
+  ink: judged by map.svg
+  not a split: wall-58, the edge of an upper floor drawn over lower floor
+  not a split: wall-59, the edge of an upper floor drawn over lower floor
+  not a split: wall-60, the edge of an upper floor drawn over lower floor
+  not a split: wall-61, the edge of an upper floor drawn over lower floor
+  not a split: wall-62, the edge of an upper floor drawn over lower floor
+  not a split: wall-63, the edge of an upper floor drawn over lower floor
+  not a split: wall-64, the edge of an upper floor drawn over lower floor
+  not a split: wall-65, the edge of an upper floor drawn over lower floor
+  not a split: wall-66, the edge of an upper floor drawn over lower floor
+  not a split: wall-67, the edge of an upper floor drawn over lower floor
+  not a split: wall-68, the edge of an upper floor drawn over lower floor
+  not a split: wall-69, the edge of an upper floor drawn over lower floor
+  0 exits, 0 not reachable; 1 islands; 0 walls cut a data floor piece (the rooms' floors only: the street's is not in this folder); 12 lines of another level split nothing
+
+== doors ==
+doors: NOT OK, 4 doors to look at: _1km wall through at F-6/a4; _1kl wall through at E-8/c2; _jko no line at G-8/c3; _1kp wall through at H-8/a4
+door _1km at 735.9,831.8 F-6/a4: wall through by wall-2, wall-7, opening 22.1 of 18.9 px; wall-7 (walls, across), wall-2 (walls, across)
+door _1kl at 671.9,1023.8 E-8/c2: wall through by wall-1, wall-2, opening 22.1 of 18.9 px; wall-2 (walls, across), wall-1 (walls, across)
+door _jko at 896,1024 G-8/c3: no line, opening 15.9 of 12.7 px; -
+door _1kp at 991.9,1087.8 H-8/a4: wall through by wall-14, wall-3, opening 22.1 of 18.9 px; wall-3 (walls, across), wall-14 (walls, across)
+door _1ko at 1024.2,991.9 H-8/c1: open, opening 22.1 of 18.9 px; wall-5 (walls, across), wall-3 (walls, across)
+door _jk4 at 966.4,1056 H-8/a4: open, opening 8.0 of 8.0 px; wall-70 (walls, along), wall-71 (walls, along)
+drawing.svg: 6 doors: 1 no line, 2 open, 3 wall through
+
+== drops ==
+layers under, street, box 0 0 2048 2048: 116 drops over 1 yalm, 1 yalm or longer, with no drawn line within 2 yalm in drawing.svg; beside walked floor 113, 22 of them with a line just off, the tallest other 4.3 yalm
+beside walked floor, tallest first:
+    4.3 yalm down (3.4 to -1.0), 6.0 long  (895, 957) -> (904, 958)  under
+    4.0 yalm down (18.1 to 13.9), 5.6 long  (891, 997) -> (900, 997)  street
+    3.9 yalm down (18.1 to 13.9), 6.6 long  (901, 1050) -> (891, 1051)  street
+    3.9 yalm down (3.0 to -1.0), 6.1 long  (899, 1084) -> (908, 1083)  under
+    3.7 yalm down (3.6 to -1.0), 4.4 long  (887, 1132) -> (890, 1138)  under
+    3.3 yalm down (17.5 to 11.7), 2.5 long  (880, 1134) -> (884, 1133)  under
+    2.7 yalm down (18.9 to 16.0), 3.4 long  (675, 1022) -> (672, 1027)  under
+    2.7 yalm down (18.9 to 16.1), 3.4 long  (995, 1086) -> (992, 1091)  under
+    2.7 yalm down (18.9 to 16.2), 3.3 long  (738, 830) -> (736, 835)  under
+    2.7 yalm down (18.8 to 16.0), 3.3 long  (1021, 992) -> (1026, 995)  under
+    2.5 yalm down (17.5 to 15.0), 4.3 long  (868, 985) -> (864, 989)  under
+    2.5 yalm down (17.9 to 15.4), 2.2 long  (719, 934) -> (722, 934)  under
+    2.5 yalm down (17.9 to 15.4), 2.2 long  (1039, 1126) -> (1042, 1126)  under
+    2.5 yalm down (17.9 to 15.4), 2.2 long  (1198, 1126) -> (1201, 1126)  under
+    2.3 yalm down (5.9 to 3.8), 6.5 long  (921, 1011) -> (918, 1002)  under  traced here, not drawn: wall-t53f50
+    2.3 yalm down (17.5 to 15.2), 2.5 long  (870, 987) -> (870, 990)  under
+    2.1 yalm down (1.1 to -1.0), 2.8 long  (893, 945) -> (891, 949)  under
+    2.1 yalm down (1.1 to -1.0), 2.3 long  (901, 955) -> (898, 956)  under
+    2.1 yalm down (11.0 to 9.0), 1.0 long  (866, 923) -> (867, 924)  under
+    2.0 yalm down (1.0 to -1.0), 2.8 long  (888, 1029) -> (887, 1033)  under
+    1.9 yalm down (20.6 to 18.9), 1.7 long  (881, 1145) -> (883, 1146)  under  traced here, not drawn: wall-t03b15
+    1.9 yalm down (17.1 to 15.2), 1.6 long  (869, 991) -> (867, 991)  under
+    1.7 yalm down (13.7 to 11.9), 4.0 long  (873, 997) -> (873, 1003)  under
+    1.7 yalm down (14.6 to 12.9), 1.0 long  (919, 1050) -> (919, 1051)  under
+    1.6 yalm down (18.5 to 16.7), 2.8 long  (865, 990) -> (869, 990)  street
+    1.6 yalm down (9.6 to 8.1), 2.6 long  (1290, 1120) -> (1291, 1124)  under
+    1.6 yalm down (8.7 to 7.0), 1.3 long  (875, 996) -> (876, 996)  under  traced here, not drawn: wall-t9ba0b
+    1.6 yalm down (8.7 to 7.0), 1.3 long  (917, 1052) -> (916, 1052)  under  traced here, not drawn: wall-t1b6ec
+    1.4 yalm down (21.2 to 19.5), 4.3 long  (885, 1137) -> (879, 1139)  under  traced here, not drawn: wall-t03b15
+    1.4 yalm down (0.5 to -1.0), 1.4 long  (907, 955) -> (906, 956)  under
+    1.4 yalm down (17.7 to 16.2), 1.2 long  (876, 1138) -> (878, 1138)  under  traced here, not drawn: wall-t03b15
+    1.3 yalm down (16.8 to 15.5), 2.6 long  (756, 850) -> (753, 851)  under
+    1.2 yalm down (10.6 to 9.4), 8.4 long  (847, 1028) -> (842, 1040)  under
+    1.2 yalm down (6.2 to 4.9), 6.3 long  (872, 937) -> (862, 938)  under
+    1.2 yalm down (1.7 to 0.5), 5.9 long  (906, 1056) -> (901, 1063)  under  traced here, not drawn: wall-t9203b
+    1.2 yalm down (1.7 to 0.5), 5.6 long  (891, 986) -> (886, 992)  under  traced here, not drawn: wall-t9ba0b
+    1.2 yalm down (18.1 to 16.8), 4.9 long  (863, 986) -> (870, 989)  street
+    1.2 yalm down (3.2 to 1.7), 4.5 long  (884, 994) -> (878, 997)  under  traced here, not drawn: wall-t9ba0b
+    1.2 yalm down (7.3 to 6.1), 4.4 long  (889, 924) -> (886, 930)  under
+    1.2 yalm down (5.9 to 4.6), 4.1 long  (872, 1021) -> (866, 1022)  under  traced here, not drawn: wall-t49e58
+  and 51 more, 1.2 yalm down or less (--top 0: all)
+beside walked floor, but a drawn line runs just off it (often the same bank, drawn at its other edge), tallest first:
+   21.7 yalm down (20.8 to -1.0), 1.6 long  (886, 1137) -> (887, 1139)  under  traced here, not drawn: wall-t03b15  a drawn line 5.1 yalm off
+   11.8 yalm down (27.0 to 15.2), 3.1 long  (1059, 1129) -> (1060, 1134)  street  a drawn line 3 yalm off
+   11.8 yalm down (27.0 to 15.2), 2.2 long  (1181, 1130) -> (1181, 1133)  street  a drawn line 2.3 yalm off
+    9.3 yalm down (13.3 to 4.0), 1.0 long  (912, 1045) -> (912, 1046)  street  a drawn line 2.3 yalm off
+    6.2 yalm down (18.4 to 11.7), 1.0 long  (878, 1146) -> (879, 1147)  under  traced here, not drawn: wall-t03b15  a drawn line 2.5 yalm off
+    6.2 yalm down (22.2 to 16.0), 1.0 long  (1150, 1116) -> (1151, 1117)  street  a drawn line 2.1 yalm off
+    4.3 yalm down (13.1 to 8.9), 4.4 long  (904, 1062) -> (898, 1063)  street  a drawn line 2.3 yalm off
+    4.2 yalm down (13.4 to 9.3), 2.5 long  (894, 985) -> (891, 986)  street  traced here, not drawn: wall-tb266e  a drawn line 2.3 yalm off
+    3.9 yalm down (3.1 to -0.9), 1.2 long  (871, 1152) -> (873, 1152)  under  a drawn line 2.6 yalm off
+    3.5 yalm down (23.1 to 19.3), 1.6 long  (721, 951) -> (723, 951)  street  a drawn line 2 yalm off
+    2.7 yalm down (18.3 to 15.6), 1.2 long  (1179, 1103) -> (1181, 1103)  under  a drawn line 2.2 yalm off
+    2.7 yalm down (18.3 to 15.6), 1.2 long  (1059, 1104) -> (1061, 1104)  under  a drawn line 2.2 yalm off
+    1.7 yalm down (7.9 to 6.3), 1.9 long  (922, 1074) -> (922, 1077)  under  a drawn line 2.2 yalm off
+    1.4 yalm down (1.3 to -0.1), 1.9 long  (895, 1017) -> (898, 1018)  under  traced here, not drawn: wall-t9ba0b  a drawn line 2.3 yalm off
+    1.3 yalm down (10.3 to 9.0), 3.5 long  (861, 926) -> (856, 927)  under  a drawn line 2.3 yalm off
+    1.2 yalm down (10.4 to 9.2), 7.6 long  (950, 1008) -> (945, 1018)  under  a drawn line 2.3 yalm off
+    1.2 yalm down (17.5 to 16.2), 1.6 long  (1197, 1106) -> (1199, 1107)  under  a drawn line 2 yalm off
+    1.2 yalm down (17.5 to 16.2), 1.3 long  (721, 877) -> (723, 878)  under  a drawn line 2.2 yalm off
+    1.0 yalm down (16.4 to 15.4), 1.6 long  (741, 945) -> (739, 946)  under  a drawn line 2 yalm off
+    1.0 yalm down (17.3 to 16.0), 1.3 long  (938, 1082) -> (936, 1082)  under  a drawn line 2.2 yalm off
+    1.0 yalm down (16.2 to 15.2), 1.2 long  (739, 909) -> (741, 909)  under  traced here, not drawn: wall-t5d0e7  a drawn line 2.2 yalm off
+    1.0 yalm down (16.2 to 15.2), 1.2 long  (1059, 1101) -> (1061, 1101)  under  traced here, not drawn: wall-t71e6b  a drawn line 2.2 yalm off
+elsewhere, tallest first:
+    2.9 yalm down (1.9 to -1.0), 1.7 long  (892, 1100) -> (891, 1102)  under
+    2.3 yalm down (1.3 to -1.0), 1.0 long  (909, 1019) -> (908, 1020)  under
+    1.2 yalm down (1.9 to 0.7), 2.5 long  (891, 1144) -> (890, 1148)  under
+  left out: 335 yalm of drops that an earlier trim shows too
+  303.5 yalm in all
