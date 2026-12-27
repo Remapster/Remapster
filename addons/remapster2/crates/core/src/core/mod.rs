@@ -1,0 +1,505 @@
+//! The addon as a whole: what comes in, one frame, and what goes out to the tile thread and the launcher.
+mod act;
+mod apply;
+mod fullmap;
+mod themes;
+mod tip;
+mod widgets;
+
+use crate::{
+    behaviour::{Behaviour, Turning},
+    board::Board,
+    compass::{Compass, Strip},
+    dots::{Dots, Scene},
+    draw::{DrawList, Rect, WHITE},
+    edit::Edit,
+    full::Full,
+    input::Hits,
+    layout::Layout,
+    marks::Marks,
+    menu::Menu,
+    names::{self, Names},
+    pack,
+    packets::Order,
+    paint::{Paint, quad},
+    panel::{self, Panel},
+    paper::Paper,
+    pin_window,
+    scan::{Heard, Ready, Scan, Sight},
+    settings::{Choice, Settings},
+    sheet::Pictures,
+    sheets::Sheets,
+    state::{Crowd, Name, Snapshot},
+    theme::Theme,
+    tiles::{Look, Reach, Tiles},
+    view::{View, Zoom},
+    widget::{PerWidget, Widget},
+    window::Window,
+    work::{Done, Files, Keep, MapId, Wanted},
+    zones::Floor,
+};
+use std::{collections::BTreeSet, sync::Arc};
+
+/// The width of the line around what a widescan reached, on a screen 1080 high.
+const RANGE_LINE: f32 = 2.5;
+
+#[derive(Default)]
+pub struct Core {
+    /// What the files say, but for the settings. `None`: they were not read yet, and nothing shows.
+    files: Option<Files>,
+    /// The theme that we ship.
+    ours: PerWidget<Theme>,
+    /// Whose pins each of the two that show the maps has.
+    pins_of: PerWidget<Widget>,
+    /// `Sheets::worn` with what the player changed, in the colours of the tone of the map that shows: what everything is drawn with.
+    themes: PerWidget<Theme>,
+    paper: Paper,
+    behaviour: Behaviour,
+    /// Of all characters.
+    shared: Settings,
+    /// What the player changed, and which character that is.
+    own: Settings,
+    own_of: Name,
+    /// The player's character. Until its settings are there nothing shows.
+    me: Name,
+    keep: Arc<Keep>,
+    /// What the themes are called, for the panel.
+    names_of_themes: PerWidget<String>,
+    /// Something for the player to read.
+    says: Option<String>,
+    /// How the player writes our command, which each launcher has in another way.
+    pub command: &'static str,
+    /// Nobody has played with the map before, and nothing was said yet.
+    greets: bool,
+    /// The pack's index was read, or cannot be.
+    indexed: bool,
+    /// The game's own compass is not one that can be hidden.
+    cannot_hide: bool,
+    /// Chat has said that the game's clock goes with it.
+    told_of_clock: bool,
+    /// The pack that somebody last chose for everything.
+    last: Option<Choice>,
+    /// A package that somebody wants as a zip, see `Wanted`.
+    zip: (u32, Name),
+
+    index: Arc<pack::Index>,
+    /// Maps that turned out not to be drawable.
+    broken: BTreeSet<MapId>,
+    floor: Floor,
+    /// The minimap's.
+    zoom: Zoom,
+    /// The kind of zone that it is for.
+    zoom_for: Option<usize>,
+    full: Full,
+    /// The menu of a right click on the full map, or that of the minimap's layers.
+    menu: Option<Menu>,
+    panel: Option<Panel>,
+    /// The game had no menu open since the panel opened.
+    panel_free: bool,
+    edit: Option<Edit>,
+    /// The last frame of the full map had tiles, and with them names and dots.
+    map_drawn: bool,
+    hidden: bool,
+    /// How strong the minimap is, and whether that is all of it.
+    strength: f32,
+    clock: f64,
+    /// Of the last snapshot.
+    menu_open: bool,
+    visible: bool,
+    number: u32,
+    target: Option<u16>,
+    dots: Dots,
+    marks: Marks,
+    scan: Scan,
+    pins: Board,
+    /// Of the last snapshot: the game would open its own widescan here.
+    can_scan: bool,
+
+    screen: [u32; 2],
+    layout: Option<Layout>,
+    window: Option<Window>,
+    strip: Option<Strip>,
+    compass: Compass,
+    sheets: Sheets,
+    names: Names,
+    tiles: Tiles,
+    /// The textures were lost since the last frame.
+    lost: bool,
+
+    /// Tiles taken in, also those that were dropped.
+    received: u64,
+    /// What `wanted` and `hits` gave out last.
+    told: Wanted,
+    told_hits: Hits,
+    hits: Hits,
+}
+
+impl Core {
+    /// It shows nothing before `Done::Files`.
+    pub fn new() -> Self {
+        Self { strength: 1.0, ours: PerWidget::new(Theme::ours), command: "rmap", ..Self::default() }
+    }
+
+    /// Takes what the tile thread finished.
+    pub fn done(&mut self, done: Done) {
+        match done {
+            Done::Files(files) => self.files(*files),
+            Done::More | Done::Say(_) | Done::Console(_) | Done::Log(_) => {}
+            Done::Paper { version, part, pixels } => self.paper.drawn(version, part, pixels),
+            Done::Index(index) => {
+                (self.index, self.indexed) = (index, true);
+                self.paper.forget();
+                self.broken.clear();
+                self.marks = Marks::new(&self.index);
+                // With the pictures of its markers.
+                self.ask_for_art(true);
+            }
+            Done::Art { widget, version, sheet, places, around } => {
+                self.sheets.drawn(widget, version, sheet, &places, around);
+            }
+            Done::Tile { key, pixels } => {
+                self.received += 1;
+                self.tiles.done(key, pixels);
+            }
+            Done::Labels { version, sheet, places } => self.names.drawn(version, sheet, places),
+            Done::PinArt { version, sheet, places } => self.pins.drawn(version, sheet, places),
+            Done::Pins { pins, applied, good } => self.pins.read(pins, &applied, good),
+            Done::Data(map, data) => self.names.data(map, data),
+            Done::NoMap(map) => {
+                self.broken.insert(map);
+            }
+        }
+    }
+
+    /// Everybody near the player, when there is a new list.
+    pub fn crowd(&mut self, crowd: &Crowd) {
+        let index = &self.index;
+        self.dots.take(crowd, |id| index.has(id));
+    }
+
+    /// A packet about a widescan or tracking.
+    pub fn hear(&mut self, heard: &Heard) {
+        let in_town = self.index.zones.get(&heard.zone).is_some_and(|zone| zone.kind == "city");
+        // Also in a zone without a map here: the compass shows who is tracked.
+        self.scan.hear(self.clock, heard, self.floor.id(), in_town);
+    }
+
+    /// Somebody scanned this many seconds ago, before this core was there.
+    pub fn scanned(&mut self, ago: f64) {
+        self.scan.rest(self.clock, ago);
+    }
+
+    /// Looks up the names of those whom a scan has found. `name`: what the game calls the one with this index.
+    pub fn name(&mut self, name: impl Fn(u16) -> Option<Name>) {
+        self.scan.name(name);
+    }
+
+    /// What has to go to the server, one by one.
+    pub fn order(&mut self) -> Option<Order> {
+        self.scan.next_order()
+    }
+
+    /// What the button for a widescan does. Without a map there is nothing that could show what it finds.
+    fn ready(&self) -> Ready {
+        self.scan.ready(self.clock, self.can_scan && self.home().is_some())
+    }
+
+    /// Tells a new player once how to go on, as there is nothing to see of all this.
+    fn greet(&mut self, zone: u16) {
+        if !self.greets || !self.indexed || !self.known() || self.says.is_some() {
+            return;
+        }
+        self.greets = false;
+        let command = self.command;
+        let opens = self.behaviour.open.map_or_else(|| format!("{command} full"), |key| key.shown());
+        // Without a pack there is another line in chat.
+        let none = self.index.format != 0 && self.index.zones.get(&zone).is_none_or(|zone| zone.maps.is_empty());
+        let start = if none { "This zone has no map yet. " } else { "" };
+        self.says = Some(format!(
+            "{start}{opens} opens the full map, and a right click on it a menu with pins and settings. {command} lists the commands."
+        ));
+    }
+
+    /// A line for the player, once.
+    pub fn says(&mut self) -> Option<String> {
+        self.says.take()
+    }
+
+    fn can_draw(&self, id: MapId) -> bool {
+        self.index.zones.get(&id.zone).is_some_and(|z| z.maps.contains_key(&id.map)) && !self.broken.contains(&id)
+    }
+
+    /// The player's map, when it can be drawn.
+    fn home(&self) -> Option<MapId> {
+        self.floor.id().filter(|id| self.can_draw(*id))
+    }
+
+    /// Where somebody arrives who goes to a zone: at the player, if they are there, or on its first map.
+    fn first_map(&self, zone: u16) -> Option<MapId> {
+        let maps = self.index.zones.get(&zone)?.maps.keys().map(|map| MapId { zone, map: *map });
+        self.home().filter(|home| home.zone == zone).or_else(|| maps.into_iter().find(|id| self.can_draw(*id)))
+    }
+
+    /// Whether the minimap or the compass is on.
+    fn any_stays(&self) -> bool {
+        self.behaviour.minimap || self.behaviour.compass
+    }
+
+    /// Whether the next frame does something with `Snapshot::camera`. Asked before `frame`.
+    pub fn needs_camera(&self) -> bool {
+        let b = &self.behaviour;
+        let on_minimap = b.minimap && (b.cone || b.turns == Turning::Camera);
+        !self.hidden && (b.compass || on_minimap || b.cone && self.full.visible(self.menu_open))
+    }
+
+    /// Whether the full map has a place now, as far as the last snapshot says.
+    fn can_show(&self) -> bool {
+        self.visible && !self.hidden && self.window.is_some()
+    }
+
+    /// Whether the full map is what shows now.
+    fn full_visible(&self) -> bool {
+        self.can_show() && self.full.visible(self.menu_open)
+    }
+
+    /// Whether the next frame's list belongs over everything the game draws, or under its menus. The renderer asks before `frame`,
+    /// with the snapshot that `frame` will get. The full map lies over all of it, but under a menu that is open.
+    pub fn on_top(&self, now: &Snapshot) -> bool {
+        let shows = now.visible && !self.hidden && self.known() && self.window.is_some();
+        if shows && self.full.visible(now.menu_open) {
+            return !now.menu_open;
+        }
+        let ours = self.panel.is_some() || self.edit.is_some() || self.menu.is_some();
+        self.behaviour.over || ours && !now.menu_open
+    }
+
+    /// Every texture is gone: asks for all of it again.
+    pub fn device_lost(&mut self) {
+        self.lost = true;
+    }
+
+    /// Fills the list for one frame. `seconds` is any clock that goes forward.
+    pub fn frame(&mut self, seconds: f64, screen: [u32; 2], now: &Snapshot, list: &mut DrawList) {
+        list.clear();
+        self.hits.clear();
+        // After a pause the zoom goes on from where it was.
+        let passed = (seconds - self.clock).clamp(0.0, 0.1);
+        let passed = if passed.is_nan() { 0.0 } else { passed as f32 };
+        self.clock = seconds;
+
+        if screen != self.screen {
+            self.screen = screen;
+            self.menu = None;
+            self.edit.iter_mut().for_each(Edit::drop);
+            self.panel.iter_mut().for_each(Panel::forget);
+            self.pins.window.iter_mut().for_each(pin_window::PinWindow::forget);
+            self.ask_for_art(true);
+        }
+        if std::mem::take(&mut self.lost) {
+            self.tiles.forget_places();
+            self.paper.lose();
+            self.ask_for_art(true);
+        }
+        self.upload_art(&mut list.uploads);
+        // The map itself comes first, however coarse. Each of these waits for a frame without another upload.
+        if !self.tiles.has_first() {
+            self.names.upload(&mut list.uploads, self.behaviour.layers.full);
+            self.pins.upload(&mut list.uploads);
+            self.paper.upload(&mut list.uploads);
+        }
+
+        if !now.me.is_empty() {
+            self.me = now.me;
+        }
+        let now = &Snapshot { visible: now.visible && self.known(), ..*now };
+        (self.visible, self.menu_open, self.number) = (now.visible, now.menu_open, now.number);
+        if now.visible {
+            self.full.wait(passed, now.menu_open);
+            self.greet(now.zone);
+        }
+        self.target = now.target;
+        self.dots.after(passed, now);
+        self.can_scan = now.can_scan;
+        self.scan.after(self.clock, now.visible.then_some(now.zone));
+        if now.visible {
+            let index = &self.index;
+            self.floor.see(self.clock, now.number, now.zone, now.map, |id| index.has(id));
+        }
+        self.close_what_ended(now);
+        self.hits.opens = self.behaviour.open;
+        // In a menu the key may be the game's. A fallen player has one open all the time, in which there is nothing to type.
+        let has_key = !now.menu_open || now.fallen || self.full_visible();
+        self.hits.toggles = !self.types() && self.can_show() && has_key;
+        if self.full_visible() {
+            self.full_map(passed, now, list);
+        } else {
+            self.full.hide();
+            if now.visible && !self.hidden {
+                if let Some(at) = now.mouse {
+                    self.drag(at, Some(now.number));
+                }
+                if self.behaviour.minimap {
+                    let from = list.vertices.len();
+                    self.minimap(passed, now, list);
+                    self.fade(passed, now, &mut list.vertices[from..]);
+                    self.say_button(now, list);
+                } else {
+                    self.tiles.stop();
+                }
+                let from = list.batches.len();
+                self.compass(passed, now, list);
+                // What opens over the widgets lies over the compass too, so then all of it is drawn at one place.
+                if self.panel.is_none() && self.edit.is_none() && self.menu.is_none() {
+                    list.over = from..list.batches.len();
+                }
+                self.over_widgets(now, list);
+            } else {
+                self.tiles.stop();
+            }
+        }
+        self.settings_panel(now, list);
+    }
+
+    /// The menu, the panel and the edit mode end with what they are for. So nothing keeps the mouse that nobody can see.
+    fn close_what_ended(&mut self, now: &Snapshot) {
+        let (shows, full) = (now.visible && !self.hidden, self.full_visible());
+        let game_menu = now.menu_open && !self.full.pinned();
+        if !shows || game_menu || self.menu.as_ref().is_some_and(|m| m.map.is_some() != full) {
+            self.menu = None;
+        }
+        // The window of a pin is on the full map, and what the game asks for comes before it.
+        self.pins.window.take_if(|_| !full || now.menu_open);
+        // The command for them is typed in a menu of the game, too.
+        if let Some(edit) = &mut self.edit {
+            edit.free |= !now.menu_open;
+            if !shows || full || now.menu_open && edit.free {
+                self.edit = None;
+            }
+        }
+        self.panel_free |= !now.menu_open;
+        if !shows || now.menu_open && self.panel_free {
+            self.panel = None;
+        }
+    }
+
+    fn front(&self) -> Widget {
+        if self.full_visible() { Widget::Fullmap } else { Widget::Minimap }
+    }
+
+    fn settings_panel(&mut self, now: &Snapshot, list: &mut DrawList) {
+        let shows = self.behaviour.minimap && !self.full_visible();
+        if self.panel.is_none() {
+            return;
+        }
+        let one = self.files.as_ref().is_some_and(|files| {
+            let [minimap, full, compass] = Widget::ALL.map(|w| files.worn[w].of);
+            // A pack without a compass leaves that as it is.
+            let has_none = || files.packs.iter().any(|p| p.choice() == minimap && !p.has[Widget::Compass]);
+            minimap == full && (compass == minimap || has_none())
+        });
+        let names = &self.names_of_themes;
+        let names = PerWidget::new(|w| names[w].as_str());
+        let minimap = &self.themes[Widget::Minimap];
+        let place = &self.themes[Widget::Compass].place;
+        let compass = [place.width, place.height];
+        let what = panel::Now { behaviour: &self.behaviour, minimap, compass, names, one, can_hide: !self.cannot_hide };
+        let sheet = &self.sheets.ready[Widget::Fullmap];
+        let (Some(panel), Some(layout), Some(sheet)) = (&mut self.panel, &self.layout, sheet) else { return };
+        let mut p = Pictures { list, clip: layout.screen, sheet };
+        let (screen, over) = ([layout.scale, layout.screen.w, layout.screen.h], shows.then_some(layout.view));
+        panel.draw(&mut p, &self.themes[Widget::Fullmap], &what, screen, over, now.mouse, &mut self.hits);
+        self.hits.closes = true;
+    }
+
+    fn want_names(&mut self, subject: names::Subject, full: bool) {
+        let (Some(layout), Some(files)) = (&self.layout, &self.files) else { return };
+        // Those in the header are drawn before the full map opens, so always in its look.
+        let theme = &self.themes[Widget::Fullmap];
+        self.names.want(subject, full, &self.index, layout.scale, theme, &files.words);
+    }
+
+    /// What the tile thread should do, when that changed.
+    pub fn wanted(&mut self) -> Option<Wanted> {
+        let (told, map) = (&self.told, self.tiles.map());
+        let data = self.names.missing().filter(|_| self.visible);
+        let front = self.sheets.of(self.front());
+        if told.art.iter().zip(self.sheets.asked.iter()).all(|((_, told), (_, art))| told.version == art.version)
+            && told.front == front
+            && told.zip.0 == self.zip.0
+            && told.labels.version == self.names.request.version
+            && told.pin_art.version == self.pins.request.version
+            && Arc::ptr_eq(&told.pins, self.pins.changes())
+            && told.paper == self.paper.request
+            && told.data == data
+            && told.map == map
+            && told.tiles == self.tiles.asked()
+            && told.received == self.received
+            && told.me == self.me
+            && told.keep.version == self.keep.version
+        {
+            return None;
+        }
+        self.told = Wanted {
+            art: self.sheets.asked.clone(),
+            front,
+            zip: self.zip,
+            labels: self.names.request.clone(),
+            pin_art: self.pins.request.clone(),
+            pins: self.pins.changes().clone(),
+            paper: self.paper.request,
+            map,
+            me: self.me,
+            keep: self.keep.clone(),
+            data,
+            tiles: self.tiles.asked().to_vec(),
+            received: self.received,
+        };
+        Some(self.told.clone())
+    }
+
+    /// Where the buttons are. True when that changed, and only then `to` is written. It keeps its memory, as exits move in every
+    /// frame of a pan.
+    pub fn hits(&mut self, to: &mut Hits) -> bool {
+        let changed = self.hits != self.told_hits;
+        if changed {
+            self.told_hits.clone_from(&self.hits);
+            to.clone_from(&self.hits);
+        }
+        changed
+    }
+}
+
+/// Tracking ends when the dot of the tracked one shows. From then on that has the ring of name watch, and nobody else.
+fn hand_over(scan: &mut Scan, dots: &mut Dots, scene: &Scene, clock: f64, holds: impl Fn([f32; 2]) -> bool) {
+    let sight = Sight { scene, dots, clock, half: 0.0, here: true, ends: true };
+    if let Some(one) = scan.met(&sight, holds) {
+        scan.arrive(clock);
+        dots.follow(one);
+    }
+}
+
+fn look(map: MapId, paper: bool, view: &View, reach: Reach) -> Look {
+    Look { map, at: view.at.map(|v| v / pack::UNITS), across: view.pixels_per_unit * pack::UNITS, reach, paper }
+}
+
+fn heading(now: &Snapshot) -> f32 {
+    if now.heading.is_finite() { now.heading % std::f32::consts::TAU } else { 0.0 }
+}
+
+/// Where the camera looks, or the player while nobody knows that.
+fn camera(now: &Snapshot) -> f32 {
+    now.camera.filter(|c| c.is_finite()).map_or(heading(now), |c| c % std::f32::consts::TAU)
+}
+
+/// Each cell of the map from its own tile or a coarser one. False when there was none yet.
+fn draw_tiles(list: &mut DrawList, clip: Rect, tiles: &Tiles, view: &View, mask: Option<Rect>) -> bool {
+    let (side, before) = (pack::UNITS / (1u32 << tiles.level) as f32, list.vertices.len());
+    for cell in &tiles.cells {
+        if let Some((tex, part)) = tiles.picture(*cell) {
+            let units = Rect { x: f32::from(cell.x) * side, y: f32::from(cell.y) * side, w: side, h: side };
+            let corners = units.corners().map(|c| view.place(c));
+            quad(list, clip, corners, Paint { tex, part, color: WHITE, mask });
+        }
+    }
+    list.vertices.len() > before
+}
