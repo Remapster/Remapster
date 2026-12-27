@@ -1,0 +1,10 @@
+{"format": "remapster-trim/2", "trims": [
+ {"name": "ruins", "why": "the whole map: halls, corridors and the stairs up to the entrance; no hall lies over another",
+  "target": [{"source": "main", "level": 0}, {"source": "main", "level": 1, "box": [228, 246, 300, 282], "h": [1.9, 2.8]}],
+  "ops": [
+   {"op": "cut", "above": 3, "why": "ceilings, vaults and the upper parts of the walls over every hall and corridor"},
+   {"op": "notfloor", "box": [228, 236.5, 300.5, 306.5], "h": [2.95, 13], "why": "wall mouldings, wall lamps and the orbs on the six magic devices, all 3 yalms or more over the floor at 0"},
+   {"op": "notfloor", "box": [259, 227, 272.2, 236.5], "h": [2.95, 7], "why": "the same wall mouldings in the chamber at the foot of the lower stairs (floor at 0)"},
+   {"op": "notfloor", "box": [286.3, 214, 300.5, 236.5], "h": [10.95, 15], "why": "the same wall mouldings and lamps between the two stairs (floor at 8)"},
+   {"op": "notfloor", "box": [262, 207.5, 273.9, 218], "h": [18.95, 23], "why": "the same wall mouldings in the entrance corridor (floor at 16)"},
+   {"op": "notfloor", "box": [274.5, 306.5, 285.5, 317.5], "h": [2.2, 18], "why": "the round chamber: the top of the stone dome in its middle, and the pipes and arms hanging over it"}]}]}
