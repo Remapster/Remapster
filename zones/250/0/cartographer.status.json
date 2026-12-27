@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "2cad5ac5c20d51ce1a3808a73acf0c58254e0b6e",
+    "features.geojson": "8b873cad4564650c1ee17d40b2e66476ad36315b",
+    "frame.json": "9e18c6235e345384f3bb365366137883197f2d8a",
+    "trim.json": "e496833c2fe61411fb04aeff70fa8a409f087218",
+    "walkable.geojson": "471743ad540f72d16733f06a7e15d206718f1ccc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -199,7 +216,7 @@
   },
   {
    "id": "closed-tunnel",
-   "text": "This tunnel leaves the auction by a stair and ends in the rock. Nobody reaches it and the game map leaves it out. It is drawn with paler lines (F-03).",
+   "text": "This tunnel leaves the auction by a stair and ends in the rock. Nobody reaches it and the game map leaves it out. A rope fence stands before the stair, so the rock line of the clearing runs across the mouth (wall-23) and the tunnel behind has paler lines (F-03).",
    "applies_to": {
     "box": [
      520,
@@ -208,6 +225,7 @@
      1058
     ]
    },
+   "meant": true,
    "for": [
     "decorator",
     "reviewer"
@@ -218,10 +236,10 @@
   },
   {
    "id": "gate-palisade",
-   "text": "The short built line is the east half of the Village Gate's palisade, as on the game map. The way through is open west of it.",
+   "text": "The two built lines are the Village Gate's palisade; the gateway between them, x 783 to 805, is open. The game map draws only the east one. The west one runs from the rock to the gate post, partly under the lookout.",
    "applies_to": {
     "box": [
-     800,
+     750,
      1148,
      836,
      1158
@@ -306,6 +324,21 @@
    },
    "outputs": {
     "drawing.svg": "eacdcf7c0d3cb49bd372032990a03ea3f4b86495"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "2cad5ac5c20d51ce1a3808a73acf0c58254e0b6e",
+    "features.geojson": "8b873cad4564650c1ee17d40b2e66476ad36315b",
+    "frame.json": "9e18c6235e345384f3bb365366137883197f2d8a",
+    "trim.json": "e496833c2fe61411fb04aeff70fa8a409f087218",
+    "walkable.geojson": "471743ad540f72d16733f06a7e15d206718f1ccc"
+   },
+   "outputs": {
+    "drawing.svg": "457342e73b56a011c5c59234e152e478906257f9"
    }
   }
  ]
