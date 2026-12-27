@@ -1,15 +1,14 @@
-# Review r0 of 167/16, Bostaunieux Oubliette
+# Review of 167/16, Bostaunieux Oubliette, after the zone review
 
-All 28 cells were looked at beside the heights, the texture and the game map. One low finding, nothing that sends the map back.
+27 cells were looked at again. F002 is fixed, F001 is accepted, and one low finding goes to compose. Nothing sends the map back.
 
-What the checks flag, and why it is fine:
-
-- lint, 12 loose ends (wall-10 to wall-21): the low walls on both sides of the chamber mouths. Both pairs in the oval chamber (J-7, K-7) were looked at in 3D: they are real walls that stand out into the chamber. The others have the same shape in the data.
-- doors, 25 with no line: all trap doors in the floor, which are plain floor (R-07).
-- drops, up to 2 yalm: narrow gutters in the two square rooms and the sunken floors of the north and south rooms. Lines there would close up; the game map has none.
+- My first review missed the 26 cross walls. They showed as thin white bars in the texture, and I did not follow them up. They are now drawn, and each was compared with the texture. One, at (1120, 840), was also looked at in 3D: a brick wall to the ceiling with a doorway.
+- lint flags 33 loose ends and 6 stubs: the ends of these cross walls at their doorways, their short sides in the wide halls, and the low walls at the chamber mouths. All are meant.
+- doors flags 25 trap doors: plain floor (R-07). drops flags the narrow gutters and the sunken floors of about 1 yalm, left out on purpose.
 
 Unsure:
 
-- Tone of the two stairways: whether the tone tool lets so small a part of the map stand out was not tried.
-- The smaller pit of each pair in the two wide halls (H-7, G-8) is nearly all line at normal size. It is true to the data, so it is no finding.
-- Water: the data flags it in the basins and pits. The oval chamber's east basin was looked at in 3D: a stone floor, with a level dark band low on its wall that could be a water mark or very clear water. The game map shows no water there, so none is asked for (S-01). For the others this review goes by the decorator's word and the game map.
+- Tone: that no setting of mg tone helps is the cartographer's report; I saw the single tone shape in map.svg but did not try the settings myself.
+- In the 12 px corridors a cross wall shows as a small tick on one side. It is true to the data, but at normal size it may not read as a wall with a doorway.
+- How maps 167/15 and 167/17 draw these walls I know only from the text of F002; my pictures show this map only.
+- Water in the basins: as in the first review, none is asked for, since the game map shows none.

@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "167/16",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -44,6 +44,47 @@
     "I-11": "south square room open to its corridor and closed elsewhere, as the game map; the floor sunken by 1 yalm left out with reason"
    },
    "summary": "The map is clean and complete: every corridor, chamber and square room of the game map is there at its true place, all ways are open, and the exit and the passage to the next map fade out as they should. The basins and pits read clearly as pits. One blemish: the two stairways climb and descend a long way, but the floor keeps one tone from bottom to top."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T10:36Z",
+   "reviewed": {
+    "decor.svg": "6994f60ecfeb7b194bf7b3c4292df5c016e98c9a",
+    "drawing.svg": "ec2ac8b5bd060f741155e7098aeba961750ee193",
+    "labels.json": "4301bd9ad88e0d88dc9cfb9235919c2fdb011d63",
+    "map.svg": "3d0876ebf6f6c9fd1cf7a6a70a82f4c0f78c89c0"
+   },
+   "coverage": {
+    "I-6": "north square room unchanged, closed and open to its corridor",
+    "H-7": "the four cross walls stand at the white bars of the texture, each with its doorway open on the right side; pits and footbridges still clear",
+    "I-7": "wall-34 and wall-35 leave the doorway at the west and the east side, as the texture has it; the corridor stays open",
+    "G-7": "unchanged, west end of the hall closed and the way south open",
+    "F-8": "wall-36 on the east side and wall-37 on the west side, as in the texture; a doorway stays beside each",
+    "G-8": "both cross walls at the texture's bars, doorways open, pits and footbridge clear between them",
+    "J-7": "unchanged: oval chamber, two pits, walkway and mouth open",
+    "K-7": "unchanged: both mouths of the short corridor open",
+    "J-8": "wall-42 on the east side and wall-43 on the west side, as in the texture, each with its doorway",
+    "H-8": "wall-46 from the north side and wall-47 from the south side match the texture; doorways open",
+    "I-8": "unchanged: corridors join, the east square room is open to its corridor only",
+    "H-9": "wall-48 from the north side and wall-49 from the south side match the texture; chamber mouth open",
+    "I-9": "wall-52 from the south side and wall-53 from the north side match the texture; the dead end stays closed",
+    "D-9": "entrance stairs unchanged and clear; floor tone still plain, see F001",
+    "E-9": "wall-38 from the south side and wall-39 from the north side match the texture; the corridor stays open",
+    "D-10": "stairs unchanged; floor tone still plain, see F001",
+    "E-10": "the way to West Ronfaure open and fading, arrow in place; its floor at 16 yalm still has the main floor's colour",
+    "F-9": "unchanged: crossing room with three pits, all four ways open",
+    "G-9": "wall-40 on the west side and wall-41 on the east side match the texture; stairs down unchanged and open at the cut",
+    "F-10": "unchanged: corridor corner joins, arrow head on bare paper",
+    "G-10": "wall-50 from the north side and wall-51 from the south side match the texture; junction open",
+    "J-9": "unchanged: junctions and bends open; the texture has no cross wall here",
+    "J-10": "unchanged: chamber, pit and mouth in order",
+    "H-10": "unchanged: both south mouths of the round chamber and the junction below open",
+    "I-10": "wall-44 on the east side and wall-45 on the west side match the texture; the corridor stays open",
+    "H-11": "unchanged: corridor bend joins",
+    "I-11": "unchanged: south square room open to its corridor"
+   },
+   "summary": "The map is complete and every way is open. The 26 cross walls that were missing now stand where the texture shows them, each with its narrow doorway. What is left is a blemish for the editors: compose gives the whole floor one tone, so the two stairways do not show in colour which one climbs and which one goes down."
   }
  ],
  "findings": [
@@ -63,7 +104,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "accepted",
    "loop": 1,
    "raised": 0,
    "title": "The floor's tone does not show the climb of the two stairways",
@@ -82,6 +123,13 @@
      "by": "cartographer",
      "reply": "refused",
      "text": "Not possible with mg tone. -8, 0 and 16 are under its minimum span (120 yalm in all, 30 on each side of the main floor); it used -40, 0 and 80. I also tried -90/0/30, -30/0/90, -30/0/91, -60/0/60 and, with another main floor, -90/4/34, -30/8/98 and -80/16/46. In each, compose laid one single tone shape over the whole floor of the map, so neither stairway changed colour. It seems to give the connected floor one tone; I cannot change that from the drawing. Left as you said, with only the main floor set to 0. The decorator's stairs can show where the flights are. If the climb is to show in tone, compose has to be looked at."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "The cartographer tried several heights with mg tone and compose kept one tone for the whole connected floor each time, so the drawing cannot change it. The stairs are drawn, so the flights can be found. The point goes on as a new finding for compose."
     }
    ]
   },
@@ -142,6 +190,13 @@
       "wall-52",
       "wall-53"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-22 to wall-53 stand at all 26 places of the list. Compared with the texturemap in every cell named: each line comes from the right side and leaves the doorway open on the other. In the narrow corridors the short side is about 1 px and the side wall stands for it, as the finding allows. reach finds every way open."
     }
    ],
    "role": "cartographer",
@@ -156,7 +211,37 @@
    "category": "missing",
    "title": "The cross walls with a doorway are left out, though 167/15 and 167/17 draw them",
    "text": "Brick walls stand across the halls and corridors here, floor to ceiling, each with one narrow doorway beside the middle. Maps 167/17 (its group cross-walls) and 167/15 (wall-5, wall-6, wall-13, wall-14, wall-19, wall-20) draw the same kind of wall; this map draws none of them, so its ways look clear from side to side (Z-01, and R-06 on the dungeon page: a doorway has its true width). They show as thin white bars in the texturemap and as walls in mg view, e.g. --at 1123,832 --yaw 180. Right: two short built wall lines at each, from the side walls to the doorway, open between, as map 167/17 has them; where the shorter side is under about 2 px, the side wall is enough. The two wide halls (y 928 and y 992): x 840: open y 986-992; x 888: open y 992-998; x 968: open y 928-934; x 1000: open y 922-928; x 1032: open y 922-928; x 1080: open y 928-934. The narrow corridors: (1120, 840): open x 1115-1120; (1120, 888): open x 1120-1125; (800, 1032): open x 795-800; (800, 1080): open x 800-805; (648, 1120): open y 1115-1120; (696, 1120): open y 1120-1125. The sewer corridors, where the wall also spans the channel: (928, 1160): open x 928-933; (928, 1208): open x 923-928; (1312, 1032): open x 1307-1312; (1312, 1080): open x 1312-1317; (1120, 1224): open x 1115-1120; (1120, 1272): open x 1120-1125; (1032, 992): open y 992-997; (1080, 992): open y 987-992; (968, 1120): open y 1120-1125; (1016, 1120): open y 1115-1120; (840, 1248): open y 1248-1253; (888, 1248): open y 1243-1248; (1160, 1184): open y 1179-1184; (1208, 1184): open y 1184-1189. Measured from the texturemap, to about 1 px. Also in: E-9, F-8, G-10, G-8, G-9, H-8, H-9, I-10, I-7, I-9, J-8.",
-   "status": "open"
+   "status": "fixed"
+  },
+  {
+   "id": "F003",
+   "role": "compose",
+   "cell": "E-10/a2",
+   "box": [
+    536,
+    1176,
+    676,
+    1256
+   ],
+   "ids": [
+    "tone.L0.b0"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "One tone over the whole floor, though two stairways climb 16 yalm and go down 8",
+   "text": "map.svg has a single tone shape, tone.L0.b0, over the whole connected floor. The way to West Ronfaure at 16 yalm and the foot of the stairs to the next map at -8, box (836, 1114) to (870, 1152), have the same colour as the main floor at 0. H-02 asks for a long climb that goes from shade to shade, H-01 for lighter high floor and darker low floor. The cartographer reports in F001 that no heights given to mg tone changed this. Right would be the high way a shade lighter and the foot of the stairs down a shade darker. Also in: D-9, D-10, G-9.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
