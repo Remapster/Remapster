@@ -1,6 +1,6 @@
 alternate 95/0 of 115/0, layout 1
 drawing.svg   from c885cbb409a974a397b9707d90b31c5855d0618b gives 68517ce489308324a1a091c9d8ce52d104d3cfc8
-decor.svg     from 4be03daa80fb208660958db6c368c4282bdcf8a4 gives a1bc6099bd944026d1c177805c51cd58b2d6463b
+decor.svg     from 4be03daa80fb208660958db6c368c4282bdcf8a4 gives 1008bbc38d1c80899e99dd006c66a48b7b110d11
 labels.json   from d54c978b4a60e2989be36d57729204229a988444
 --- 115/0/drawing.svg
 +++ 95/0/drawing.svg
@@ -701,3 +701,117 @@ labels.json   from d54c978b4a60e2989be36d57729204229a988444
  </g>
  <g id="coast" data-name="Coast">
  <path id="wall-57" data-layer="walls" class="rm-s-wall" d="
+--- 115/0/decor.svg
++++ 95/0/decor.svg
+@@ -88,12 +88,16 @@ <g id="open-fields" data-name="Open Fields">
+ <g id="open-fields" data-name="Open Fields">
+ </g>
+ <g id="west-valley" data-name="West Valley">
++<circle id="tower.yagudo-west" data-layer="landmarks" class="rm-f-paper rm-s-building" cx="738" cy="776" r="3.5"/>
++<circle id="tower.yagudo-southwest" data-layer="landmarks" class="rm-f-paper rm-s-building" cx="776" cy="856" r="3.5"/>
+ <use id="palm.w1" data-layer="decorations" height="52" href="#rm-palm" width="48" x="760" y="688"/>
+ <use id="palm.w2" data-layer="decorations" height="46.8" href="#rm-palm" width="43.2" x="718.4" y="723" transform="translate(1480,0) scale(-1,1)"/>
+ <use id="palm.w3" data-layer="decorations" height="54.6" href="#rm-palm" width="50.4" x="757.8" y="771.5" transform="translate(1566,0) scale(-1,1)"/>
+ <use id="hill.v1" data-layer="decorations" height="31.28" href="#rm-hill" width="33.12" x="807.44" y="694.56"/>
+ </g>
+ <g id="starfall-fields" data-name="Starfall Fields">
++<circle id="tower.yagudo-northeast" data-layer="landmarks" class="rm-f-paper rm-s-building" cx="1311" cy="478" r="3.5"/>
++<circle id="tower.yagudo-east" data-layer="landmarks" class="rm-f-paper rm-s-building" cx="1395" cy="927" r="3.5"/>
+ <path id="road" data-layer="decorations" class="rm-f-road" fill-rule="evenodd" d="
+ M994,776
+ L978,774
+@@ -504,7 +508,14 @@ <use id="hill.c3" data-layer="decorations" height="32.3" href="#rm-hill" width="
+ <use id="hill.c3" data-layer="decorations" height="32.3" href="#rm-hill" width="34.2" x="829.9" y="1298.6"/>
+ <use id="hill.c4" data-layer="decorations" height="32.3" href="#rm-hill" width="34.2" x="1086.9" y="1377.6" transform="translate(2208,0) scale(-1,1)"/>
+ </g>
+-<g id="outpost" data-name="Outpost">
++<g id="stone-tower" data-name="Stone Tower">
++<path id="tower.stone-top" data-layer="landmarks" class="rm-s-detail" d="
++M1022,806
++L1027,806
++L1027,811
++L1022,811
++Z
++"/>
+ </g>
+ <g id="stone-circle" data-name="Pit and Stone Tables">
+ <path id="stone.1" data-layer="landmarks" class="rm-f-paper rm-s-building" d="
+@@ -533,17 +544,13 @@ <path id="stone.3" data-layer="landmarks" class="rm-f-paper rm-s-building" d="
+ Z
+ "/>
+ </g>
+-<g id="exit-east-sarutabaruta-south" data-name="Exit to East Sarutabaruta (south)">
+-</g>
+-<g id="exit-east-sarutabaruta-north" data-name="Exit to East Sarutabaruta (north)">
+-</g>
+-<g id="exit-giddeus" data-name="Exit to Giddeus">
+-</g>
+-<g id="exit-windurst-waters" data-name="Exit to Windurst Waters">
+-</g>
+-<g id="exit-port-windurst" data-name="Exit to Port Windurst">
+-</g>
+-<g id="exit-balgas-dais" data-name="Exit to Balga's Dais">
++<g id="exit-windurst-waters" data-name="Exit to Windurst Waters [S]">
++</g>
++<g id="west-cave" data-name="West Cave">
++</g>
++<g id="fort-way" data-name="Way to Fort Karugo-Narugo [S]">
++</g>
++<g id="exit-fort-karugo-narugo" data-name="Exit to Fort Karugo-Narugo [S]">
+ </g>
+ <g id="northwest-tower" data-name="Northwest Horutoto Tower">
+ <path id="tower.northwest" data-layer="landmarks" class="rm-f-paper rm-s-building" d="
+@@ -605,31 +612,31 @@ <path id="tower.southwest-lines" data-layer="landmarks" class="rm-s-detail" d="
+ </g>
+ <g id="east-tower" data-name="East Horutoto Tower">
+ <path id="tower.east" data-layer="landmarks" class="rm-f-paper rm-s-building" d="
+-M1204,1011
+-L1209,1005
+-L1212,996
+-L1212,992
+-L1206,985
+-L1206,979
+-L1211,984
+-L1216,988
+-L1220,984
+-L1225,979
+-L1226,985
+-L1220,993
+-L1220,997
+-L1223,1005
+-L1228,1011
++M1204,1009
++L1209,1003
++L1212,994
++L1212,990
++L1206,983
++L1206,977
++L1211,982
++L1216,986
++L1220,982
++L1225,977
++L1226,983
++L1220,991
++L1220,995
++L1223,1003
++L1228,1009
+ Z
+ "/>
+ <path id="tower.east-lines" data-layer="landmarks" class="rm-s-detail" d="
+-M1212,993
+-L1216,996
+-L1220,993
+-M1214,1008
+-L1215,1002
+-M1219,1008
+-L1217,1002
++M1212,991
++L1216,994
++L1220,991
++M1214,1006
++L1215,1000
++M1219,1006
++L1217,1000
+ "/>
+ </g>
+ <g id="coast" data-name="Coast">

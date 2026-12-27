@@ -35,36 +35,6 @@
     {
       "anchor": {
         "map": [
-          1022,
-          801
-        ]
-      },
-      "id": "outpost",
-      "label": {
-        "align": "center",
-        "offset": [
-          31,
-          -300
-        ],
-        "text": "Outpost",
-        "valign": "middle"
-      },
-      "leader": {
-        "points": [
-          [
-            31,
-            -31
-          ]
-        ],
-        "shape": "straight",
-        "start": "dot"
-      },
-      "note": "gamemap: printed at (1053, 449); moved down off the grid line, the leader as the game map draws it",
-      "type": "building"
-    },
-    {
-      "anchor": {
-        "map": [
           1152,
           730
         ]
@@ -101,6 +71,66 @@
       },
       "note": "gamemap: printed at (1540, 1165); moved east to clear the exit Windurst Waters",
       "type": "place"
+    },
+    {
+      "anchor": {
+        "map": [
+          1280,
+          1094.44
+        ]
+      },
+      "arrow": {
+        "angle": 90.0,
+        "gap": 42,
+        "length": 68
+      },
+      "id": "exit.zone_line:z2n0",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          134
+        ],
+        "text": "Windurst\nWaters [S]",
+        "valign": "top",
+        "wrap": 320
+      },
+      "link": {
+        "zone": 94
+      },
+      "note": "exits: wrapped to stand clear of the walls in the west, between two grid lines; the arrow from the end of the drawn way",
+      "style": "label.exit",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          1119.16,
+          536.92
+        ]
+      },
+      "arrow": {
+        "angle": 270.0,
+        "gap": 39,
+        "length": 38
+      },
+      "id": "exit.zone_line:z2n2",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          -105
+        ],
+        "text": "Fort Karugo-Narugo [S]",
+        "valign": "bottom",
+        "wrap": 560
+      },
+      "link": {
+        "zone": 96
+      },
+      "note": "exits: one line between two grid lines, the arrow from the end of the drawn way",
+      "style": "label.exit",
+      "type": "exit"
     }
   ],
   "units": "px"
