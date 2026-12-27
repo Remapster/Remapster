@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "78dff9037ffc2ac5bcf2fc4a5ada07f1f31cde09",
+    "edges.geojson": "95f92f4bea9b719e040c5f3285411554b4bbb90b",
+    "features.geojson": "ae2d7f2b2a40ebb109d8a86ccae9cd7f239e230d",
+    "frame.json": "3dcc859a79bd86d31b17ca2654d2997e38b2194d",
+    "trim.json": "3420b5469942b18e622b33eb2179bd3ed8d572f5",
+    "walkable.geojson": "5ba1a8a29605b463f1cd5b56921883bbc08863ea"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -96,18 +114,36 @@
    "at": "2026-12-27"
   },
   {
-   "id": "plaza-steps-front",
-   "text": "The textures show a shop front with low steps on the north-east side of the lane, and the game map draws it, but the floorplan has a plain wall there. I drew its outline as a decoration.",
+   "id": "ceizak-name-two-rows",
+   "text": "Ceizak Battlegrounds keeps one line of text on each side of the grid line y 1088, which touches no letter. The land of the way is 140 px high, from y 1018 to 1158: 70 px of it lie in each row, and the two lines need 88. In one line the name is too long for the land beside the arrow. The game map prints it in the same two lines.",
    "applies_to": {
     "box": [
-     1128,
-     1158,
-     1172,
-     1202
+     64,
+     1018,
+     400,
+     1158
     ]
    },
    "for": [
-    "cartographer"
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rala-north-west-text-box",
+   "text": "The text box of the north-west Rala Waterways overlaps the coast at its top left corner only, where the short first line leaves it empty. The letters keep clear of the coast.",
+   "applies_to": {
+    "box": [
+     560,
+     735,
+     780,
+     832
+    ]
+   },
+   "for": [
+    "reviewer"
    ],
    "units": "px",
    "by": "decorator",
@@ -130,6 +166,23 @@
    "outputs": {
     "decor.svg": "1d9b9a49ce4845f9725d607ce50885fe8ad7bc8f",
     "labels.json": "f9e162d762916f067e92738e684a83cac7f1800a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "78dff9037ffc2ac5bcf2fc4a5ada07f1f31cde09",
+    "edges.geojson": "95f92f4bea9b719e040c5f3285411554b4bbb90b",
+    "features.geojson": "ae2d7f2b2a40ebb109d8a86ccae9cd7f239e230d",
+    "frame.json": "3dcc859a79bd86d31b17ca2654d2997e38b2194d",
+    "trim.json": "3420b5469942b18e622b33eb2179bd3ed8d572f5",
+    "walkable.geojson": "5ba1a8a29605b463f1cd5b56921883bbc08863ea"
+   },
+   "outputs": {
+    "decor.svg": "3f17bc4076f60882dcf8fffa498b5392bb0db981",
+    "labels.json": "75f1f5ff345138e2483872d02b786fd3ad4d44b8"
    }
   }
  ]

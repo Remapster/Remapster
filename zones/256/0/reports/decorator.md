@@ -1,6 +1,12 @@
-# Western Adoulin, decorator, r0
+# Western Adoulin, decorator, r1
 
-No remarks or findings were open.
+## This round
+
+- F009, F001, F002, F004, F010: fixed.
+- F006: partly. Eastern Adoulin moved into row 9. Ceizak Battlegrounds stays in two lines, one on each side of the grid line, because the land of the way is too narrow in either row.
+- F007 (cartographer): the shop front on the lane is now floor, so my outline there is gone and step lines stand along its open side.
+
+## The whole map
 
 - Sea on both sides of the city wall, with the coast north of the drawing's lines traced from the texture up to where the data ends (y 256). Beyond that the shape of the land is a guess, and compose fades it.
 - The land of the way to Ceizak Battlegrounds is outlined to the west edge.
@@ -15,3 +21,4 @@ Unsure:
 - The exit to Rala Waterways in the south has a leader in place of an arrow.
 - The leaders of Western Auction House and Inventors' Coalition cross more lines than N-11 allows, as on the game map.
 - Couriers', Pioneers' and Mummers' Coalition stand nearer their halls than the game map prints them, to keep off the city wall.
+- The north-west Rala Waterways stands below its arrow, not at the tip, as there is no room there.

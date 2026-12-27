@@ -4,7 +4,7 @@
       "anchor": {
         "map": [
           1532,
-          1088
+          1128
         ]
       },
       "arrow": {
@@ -17,7 +17,7 @@
         "align": "left",
         "offset": [
           270,
-          0
+          14
         ],
         "text": "Eastern Adoulin",
         "valign": "middle",
@@ -91,29 +91,30 @@
     {
       "anchor": {
         "map": [
-          730,
+          754,
           685
         ]
       },
       "arrow": {
-        "angle": 90,
-        "gap": 8,
-        "length": 44
+        "angle": 0,
+        "gap": 4,
+        "length": 30
       },
       "id": "exit.zone_line:z748",
       "label": {
-        "align": "center",
+        "align": "right",
         "offset": [
-          -98.5,
-          121
+          18,
+          97.5
         ],
         "text": "Rala Waterways",
-        "valign": "middle"
+        "valign": "middle",
+        "wrap": 240
       },
       "link": {
         "zone": 258
       },
-      "note": "exits.json: the exit label compose generates (rid:z748>z763); under the arrow; the game map does not print it",
+      "note": "exits.json: the exit label compose generates (rid:z748>z763); just below the arrow, set to the right so that both lines keep clear of the coast; the game map does not print it",
       "style": "label.exit.field",
       "type": "exit"
     },
@@ -247,8 +248,8 @@
       "label": {
         "text": "Couriers' Coalition",
         "offset": [
-          -147,
-          -75
+          -131,
+          -81
         ],
         "align": "right",
         "valign": "middle"
@@ -257,8 +258,8 @@
       "leader": {
         "points": [
           [
-            -75,
-            -75
+            -81,
+            -81
           ]
         ],
         "shape": "straight",
@@ -277,7 +278,7 @@
       "label": {
         "text": "Pioneers' Coalition",
         "offset": [
-          -60,
+          -61.5,
           -78
         ],
         "align": "center",

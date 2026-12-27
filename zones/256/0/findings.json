@@ -141,6 +141,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "data-unreached is off both lines, so the whole shore has one strength.",
+     "changed": [
+      "coast.north-west",
+      "coast.north-east"
+     ]
     }
    ]
   },
@@ -171,6 +182,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The arrow starts at 758,685 and points east; its tip keeps clear of the wall at x 801. There is no room for the name at the tip, so it stands just below the arrow, in two lines set to the right. Its text box overlaps the coast only at the empty top left corner (see the handoff).",
+     "changed": [
+      "exit.zone_line:z748"
+     ]
     }
    ]
   },
@@ -236,6 +257,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Couriers' Coalition went 16 px east and 6 px up, clear of the tower, and Pioneers' Coalition 1.5 px west. The two names are now shifted by about 18 px. Both leaders still end in their halls.",
+     "changed": [
+      "hall.couriers",
+      "hall.pioneers"
+     ]
     }
    ]
   },
@@ -297,6 +329,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "partly",
+     "text": "Eastern Adoulin now stands wholly in row 9, with its arrow moved down beside it. Ceizak Battlegrounds stays: the land of the way is 140 px high and the grid line halves it, so each row has 70 px of land and the two lines need 88. Wholly in one row, the name would cross the coast. In one line it is too long for the land beside the arrow. The grid line passes between the two lines and touches no letter, and the game map prints the name in the same two lines.",
+     "changed": [
+      "exit.zone_line:z744"
+     ]
     }
    ]
   },
@@ -399,6 +441,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Both flights are drawn, four lines each across the climb, from the kerb to wall-34, where the texture shows them.",
+     "changed": [
+      "stairs.east-diagonal-1",
+      "stairs.east-diagonal-2"
+     ]
     }
    ]
   },
@@ -429,6 +482,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The east corner of the gold shape is now at 1325,1269, on wall-36, so side and wall are one line.",
+     "changed": [
+      "hall.inventors"
+     ]
     }
    ]
   }
