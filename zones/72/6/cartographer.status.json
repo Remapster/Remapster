@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "474f39b9fa09bb1cf852020e8cc22f88f31685c5",
+    "features.geojson": "9b413812e5f2c7c4d0fe3b73f46805f95ce7204a",
+    "frame.json": "9fdb0634255cb3b8b0c018d567b9718abb53e295",
+    "trim.json": "2ebb90a210471c85318a16e02ec91ce3ba4d0d79",
+    "walkable.geojson": "b61292df5d860eb1e8a62e1d31737ea4a8b36a6e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -43,8 +60,8 @@
    "at": "2026-12-27"
   },
   {
-   "id": "columns-left-out",
-   "text": "The two round columns standing free in the west hall, at (953, 996) and (953, 1052), the piers of the west arches and the columns at the walls are left out on purpose: they are small and the game map draws none.",
+   "id": "west-hall-columns",
+   "text": "The two small closed outlines at (954, 996) and (954, 1052) are thick round columns that people walk round (F003). They are no holes: nothing drops there. The piers of the west arches and the columns standing half in the walls are left out on purpose.",
    "applies_to": {
     "box": [
      900,
@@ -81,8 +98,8 @@
    "at": "2026-12-27"
   },
   {
-   "id": "basins",
-   "text": "Two round basins with blue water stand on the plain floor, at (955, 1024) and (980, 980), each with four low posts. They are yours to draw. The dark gold squares in the hall are flat inlay.",
+   "id": "platforms",
+   "text": "Two low platforms, each with a turquoise disc and four low posts, stand at (955, 1024) and (980, 980). F001 says people step on them and that the disc is no water; my first handoff called them basins with water, which no longer holds. The floor runs on under them. The dark gold squares in the hall are flat inlay.",
    "applies_to": {
     "box": [
      944,
@@ -207,6 +224,21 @@
    },
    "outputs": {
     "drawing.svg": "eb5c00a8504bf4ad839adb9506c6c620eb1168d6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "474f39b9fa09bb1cf852020e8cc22f88f31685c5",
+    "features.geojson": "9b413812e5f2c7c4d0fe3b73f46805f95ce7204a",
+    "frame.json": "9fdb0634255cb3b8b0c018d567b9718abb53e295",
+    "trim.json": "2ebb90a210471c85318a16e02ec91ce3ba4d0d79",
+    "walkable.geojson": "b61292df5d860eb1e8a62e1d31737ea4a8b36a6e"
+   },
+   "outputs": {
+    "drawing.svg": "d39f96f8dccd7602919c62bfce266380809471ee"
    }
   }
  ]

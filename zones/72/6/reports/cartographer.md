@@ -1,6 +1,8 @@
-# Report, map 72/6, round r0
+# Report, map 72/6, round r1
 
-No remarks and no findings were open.
+**This round:** F003 is fixed: the two free-standing columns in the west hall are drawn, on their traced lines, and cut out of the floor. Nothing else in the drawing changed. The handoff no longer calls the two platforms basins with water (F001).
+
+There are no remarks.
 
 **Drawn:** the west hall, the entrance hall, the corridor and a short way past the exit to Bhaflau Thickets. All walls are built. The outline follows the game map, at the positions of the data.
 
@@ -10,7 +12,7 @@ No remarks and no findings were open.
 
 **Moved or left out on purpose**
 - The west wall is one smooth curve along the row of arches. The terrace, parapet and rocks outside it are only seen.
-- Two free-standing columns in the west hall, about 10 to 13 square yalms each, and the piers and bases at the walls. W-08 leaves out holes under 9 square yalms, so the two columns are a judgement call; the game map draws none.
+- The piers of the arches and the columns standing half in the walls.
 - The corner past the exit, which ends at a shut door.
 - The way past the exit has solid, fading sides, as on the game map (`data-covered="no"`); compose had dashed them.
 
@@ -22,4 +24,3 @@ No remarks and no findings were open.
 
 **Unsure**
 - How people get out of the west hall. No stairs or ramp were found.
-- Whether the two free-standing columns should show.
