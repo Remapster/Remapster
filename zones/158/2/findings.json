@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "158/2",
- "next_id": 5,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -281,6 +281,100 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    774,
+    774,
+    1274,
+    1274
+   ],
+   "ids": [
+    "floor-1",
+    "floor-2",
+    "floor-3",
+    "floor-4",
+    "wall-1",
+    "wall-2",
+    "wall-3",
+    "wall-4",
+    "wall-5",
+    "wall-6",
+    "wall-7",
+    "wall-8",
+    "wall-9",
+    "wall-10",
+    "wall-11",
+    "wall-12",
+    "wall-13",
+    "wall-14",
+    "wall-15",
+    "wall-16",
+    "ledge-1",
+    "ledge-2",
+    "ledge-3"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "The eleventh floor is drawn as a cave",
+   "text": "The floor is natural ground, darker at its edges, and the walls are uneven, so going up from 158/1 or down from 158/3 looks like entering a cave. All six maps show the same pale stone of one tower, on floor and walls (texturemap and 3D view), and 158/1 and 158/3 draw it as laid floor with built walls. W-02 names a tower as laid stone, and Z-01 asks for one hand. Right: the floors as rm-f-floor_built and the walls and ledges as rm-s-wall_built, with the clean curves the game map draws. The holes keep their data-hole mark. Also in: F-6, G-7, I-6, F-9, I-9.",
+   "status": "open"
+  },
+  {
+   "id": "F006",
+   "zone_finding": "F008",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "I-6",
+   "box": [
+    774,
+    776,
+    1274,
+    1274
+   ],
+   "ids": [
+    "stairs.ne-1",
+    "stairs.se-1",
+    "stairs.sw-1"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "Step lines on smooth ramps",
+   "text": "Three of the four round chambers have step lines. Seen in 3D the ground is one smooth slope without a single step, and F-08 leaves such a ramp as plain floor. The game map draws no steps on it either. 158/6 leaves its turn of the ramp plain, so the maps also disagree. Right: take out the lines numbered stairs.ne-1 to -36, stairs.se-1 to -36 and stairs.sw-1 to -12; the ledges between the turns stay. Also in: J-6, F-9, I-9, J-9.",
+   "status": "open"
   }
  ]
 }
