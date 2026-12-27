@@ -1,0 +1,134 @@
+{
+ "format": "remapster-findings/2",
+ "map": "68/1",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T10:40Z",
+   "reviewed": {
+    "decor.svg": "1e383f75be081831dca8f2cc512ce3ef8d69bb15",
+    "drawing.svg": "0cebd21648d653bd312de0d734c0a574a256372a",
+    "labels.json": "2ac3ffc55c488855f6085f4eb79963e9129713bc",
+    "map.svg": "bd4889e754249d36e4e200c898ac53159c7d4e88"
+   },
+   "coverage": {
+    "F-7": "the west exit is open and fades, the arrow starts in line with the way; the tunnel bend follows the data",
+    "G-7": "the climbing tunnel and its sharp bend follow the data, both walls whole",
+    "F-8": "the pond is green as on the game map with a line on its high south bank; tunnel junctions are open",
+    "G-8": "the west chamber is open at its three mouths; the pillars in it are small and rightly left out",
+    "H-7": "the north loop and its dead end follow the data, the block in the middle is closed as it should be",
+    "I-7": "the dead end closes round and the corner of the north cave is whole",
+    "H-8": "the ramp down to the great cave is open though the game map does not draw it; the floor data runs through it",
+    "I-8": "the north-east chamber is open to the north cave and the south-east cave; the stray spurs of the tracing are rightly left out",
+    "J-7": "the east exit is open and fades where the game map stops; the arrow starts in line with its end",
+    "J-8": "both tunnels and the small east cave follow the data; its low terrace is at the climb limit and needs no line",
+    "F-9": "the tunnel bend is whole and follows the data",
+    "G-9": "the three-way junction is open with its bulge to the south; the tip of the great cave's dead end is closed",
+    "I-9": "the ramp up to the south-east cave is open though the game map does not draw it; the floor data runs through it; the two tunnels south are open",
+    "J-9": "the east side of the south-east cave follows the data",
+    "I-10": "the south ramp, its sharp bend and the junction follow the data, no wall across",
+    "J-10": "the dead end is closed and has its true shape",
+    "H-9": "the stone platform with its water stands in the right place, its corner blocks are too heavy; the great cave's six big pillars are not drawn; its walls and dead end are right"
+   },
+   "summary": "The map is clean and true to the data: all ways, junctions and both exits are open, the walls join, the pond and both labels are right. Two ramps the game map leaves out are drawn, as the floor data has them. What is left is the height tone, which is the same for caves about 28 yalm apart, and two blemishes in the great cave."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "H-8/d3",
+   "box": [
+    984,
+    912,
+    1264,
+    1200
+   ],
+   "ids": [
+    "floor-1",
+    "tone.L0.b0"
+   ],
+   "severity": "medium",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Upper and lower caves have the same tone, though about 28 yalm apart",
+   "text": "The great cave and the west chamber lie at about -2 yalm, the north cave, the north-east chamber and the south-east cave at about 26. H-02 asks for one flat tone for each area and a ramp that goes from shade to shade. In map.svg all of the floor has one tone shape, tone.L0.b0, and the middle of each cave has the same colour (#eac883), so nothing shows that the ways at (1056, 1025) and (1150, 1120) climb. By `mg tone` one step is 15 yalm and the main floor 4.98, so the upper caves should be at least one step lighter than the great cave. The cartographer tried other heights and a floor piece of its own for the north-west way, without effect (handoff height-tone). Right would be: upper caves lighter, great cave and west tunnels plain or darker, the ramps in steps between them. Also in: H-7, I-8, I-9, J-9, G-7, I-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "H-9/d1",
+   "box": [
+    1038,
+    1102,
+    1074,
+    1138
+   ],
+   "ids": [
+    "block.nw",
+    "block.ne",
+    "block.se",
+    "block.sw"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The four corner blocks of the platform are too heavy",
+   "text": "Each block is 8 px wide with a 2.5 px dark line, so only about 5 px of paper stay inside, and at normal size the four read as the strongest thing in the cave, stronger than the platform and its basin. In the 3D view they are low plinths, 2 to 3 yalm over the ground, with rounded outer corners. Right would be the same four shapes in place, with a thinner, lighter line such as rm-s-decoration.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "H-9/c1",
+   "box": [
+    946,
+    1067,
+    1115,
+    1154
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The six big pillars of the great cave are not drawn",
+   "text": "The handoff great-cave-clutter calls all pillars small. Six are not: they are about 9 px (5 to 6 yalm) across, about 25 square yalms each, and in the 3D view they rise as thick stone columns that people walk round. They stand at about (952, 1090), (1021, 1083), (1079, 1073), (1109, 1117), (1087, 1147) and (1026, 1148). W-08 leaves out holes under 9 square yalms, and these are nearly three times that. Right would be one small closed outline round each of the six, with no floor inside. The thin broken pillars round the platform, the trunks and the hollows stay out. The game map draws none of the six and the floor data runs under them, so if you keep them out for that reason, say so in your reply. Also in: H-8, I-8, I-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
