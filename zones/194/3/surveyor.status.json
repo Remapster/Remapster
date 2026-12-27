@@ -1,0 +1,201 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (stairway 0.989, ruins 0.989; all floor 0.986); marked not floor, in none of these shares: 107.3 m.u.² of reached floor: ruins.ops[1] 55.1 (wall cornices and pilaster caps of the ring, chambers and corridors, 4 yalm and more up the wall: nobody gets there); ruins.ops[2] 5.7 (wall cornice of the entrance hall, 4 yalm over its floor); ruins.ops[3] 19 (masonry hanging from the vault of the round room); ruins.ops[4] 0.5 (top of the round stone on the magic device's platform); ruins.ops[5] 0.5 (top of the round stone on the magic device's platform); ruins.ops[6] 0.5 (top of the round stone on the magic device's platform); ruins.ops[7] 0.5 (top of the round stone on the magic device's platform); ruins.ops[8] 0.6 (top of the round stone on the magic device's platform); ruins.ops[9] 0.4 (top of the round stone on the magic device's platform); ruins.ops[10] 4.3 (sealed inside the solid platform of a magic device; the platform's top, 2.5 yalm up, is the floor here and shows); ruins.ops[11] 4.3 (sealed inside the solid platform of a magic device; the platform's top, 2.5 yalm up, is the floor here and shows); ruins.ops[12] 4.3 (sealed inside the solid platform of a magic device; the platform's top, 2.5 yalm up, is the floor here and shows); ruins.ops[13] 4.3 (sealed inside the solid platform of a magic device; the platform's top, 2.5 yalm up, is the floor here and shows); ruins.ops[14] 3.8 (sealed inside the solid platform of a magic device; the platform's top, 2.5 yalm up, is the floor here and shows); ruins.ops[15] 3.8 (sealed inside the solid platform of a magic device; the platform's top, 2.5 yalm up, is the floor here and shows); ruins.ops[16] 0.2 (sealed inside the stone dome of the round room); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "c2325cb52f8df055d77ea7bad3a5a79e429e1e4b",
+    "frame.json": "4c3cc130f4559fee0f211d6a67ef758b5dde9ddb",
+    "walkable.geojson": "b8c6e88da8b701021d5799d010bf3c14a195e3e9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stair-crossing",
+   "text": "The stairs from the entrance (stairway trim) lie over the ring's east side, the corridor east of it and the room at I-8. They come down from 32 yalm in the north, turn west over the room at about 22 yalm and reach the ring's west side at 0. They do not touch the east side or the room below: no opening there from the stairs. The game map draws both as one level.",
+   "applies_to": {
+    "box": [
+     273,
+     259,
+     298,
+     266
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stair-walls",
+   "text": "The stairway trim has wall lines only at the entrance hall and in fragments along the stairs: the slope defeats the tracer, and no tracing setting changed that. The walls are straight and unbroken on both sides: u 294.4 and 297.6 from the hall down to v 262, then v 262.4 and 265.6 west to the ring's west side (u 251). The outer corner of the turn is rounded.",
+   "applies_to": {
+    "box": [
+     251,
+     233,
+     298,
+     266
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "device-platforms",
+   "text": "Six magic devices, one in each corner of the ring and one in each of the north and south chambers. Each is a stone platform 2.5 yalm high with a flight of steps up its front and a small round stone on top. The brief lists P86 to P91 as bars that cross the floor: they are not, they are the tops of these stones. Do not draw bars from wall to wall. The platform tops are floor.",
+   "applies_to": {
+    "box": [
+     245,
+     228,
+     283,
+     300
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pillars",
+   "text": "Eight square pillars, 2.4 map units wide, stand in the middle of the ring's four sides and go up to the ceiling. The walkable floor has no hole there, but they are solid.",
+   "applies_to": {
+    "box": [
+     246,
+     246,
+     282,
+     282
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "round-room",
+   "text": "The round room has a hollow stone dome in its middle, about 3 yalm high, with six round stones about its foot, and four small holes in the floor around it. The masonry hanging from the vault above is cut away. P19 and P21 in the brief are the dome's top and that masonry, no upper floor.",
+   "applies_to": {
+    "box": [
+     307,
+     259,
+     317,
+     269
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "false-walls",
+   "text": "Doors _5e1, _5e2 and _5e3 are false walls, flush with the masonry of the ring: the way to the north chamber, to the south chamber and from the ring east to the room at I-8. In the trims the ways are open there.",
+   "applies_to": {
+    "box": [
+     262,
+     244,
+     284,
+     284
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "not-on-game-map",
+   "text": "The game map does not draw the north and south chambers, the round room or the wide cross hall at the top of the stairs. All four are floor in the data and show in the trims.",
+   "applies_to": {
+    "box": [
+     260,
+     228,
+     317,
+     300
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-on-stairs",
+   "text": "The zone line to East Sarutabaruta lies on the north stairs, at (296, 251.5), not at their top. The stairs and the cross hall north of it are past the line. The game map draws the stairs up to about v 232 and starts its arrow there. I cannot tell from the data whether players ever stand in the cross hall.",
+   "applies_to": {
+    "box": [
+     288,
+     230,
+     304,
+     256
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The ruins trim cuts the stairs where they lie over the ring's east side and the room at I-8, which the game map draws as one bar: the stairway trim shows them whole. No other shape of the game map is removed.",
+   "applies_to": {
+    "box": [
+     277,
+     259,
+     298,
+     266
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "c2325cb52f8df055d77ea7bad3a5a79e429e1e4b",
+    "frame.json": "4c3cc130f4559fee0f211d6a67ef758b5dde9ddb",
+    "walkable.geojson": "b8c6e88da8b701021d5799d010bf3c14a195e3e9"
+   },
+   "outputs": {
+    "trim.json": "255482436d977795e5866deced88edcee6bcd82d"
+   }
+  }
+ ]
+}
