@@ -1,0 +1,56 @@
+{
+ "format": "remapster-findings/2",
+ "map": "268",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T10:43Z",
+   "reviewed": {
+    "268/1": "76664ad393a87dffd710dd563c2bd705c6f0816c",
+    "268/2": "2b68685ed7805fd298cd39ec6a416cf9407572b1"
+   },
+   "summary": "The two maps look as if one hand drew them: the same walls, ground, grid, tone and title, and every way of both game maps is there. The data has no passage between them, and no floor is on both. The one fault is on 268/1: the two high cliffs in the southwest have no shadow at their foot and look like walls that close the way.",
+   "taken": 1
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "268/1",
+   "role": "compose",
+   "cell": "G-9/a3",
+   "box": [
+    832,
+    1130,
+    936,
+    1226
+   ],
+   "ids": [
+    "ledge-tc9130",
+    "ledge-1"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "No shadow at the foot of the two cliffs",
+   "text": "ledge-tc9130 (y 1156) and ledge-1 (y 1219) stand on drops of about 10 yalm: the height map has about 10 yalm north of each line and about 20 south of it, and the 3D view shows a cliff there. H-06 asks for a soft shadow on the lower ground along every drop, drawn by compose. The finished map has none: shading.gen.drops is empty. With the same ground colour on both sides, each line looks like a wall across a tunnel, and a player cannot tell that the way goes on at another height. Right would be the shadow on the north side of both lines, fading out over about 32 px. The lines themselves are right and stay. Also in: G-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "268/1",
+  "268/2"
+ ]
+}
