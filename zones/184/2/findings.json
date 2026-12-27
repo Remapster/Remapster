@@ -58,6 +58,55 @@
     "H-10": "round south room whole; the ring at 31.6 yalms is floor of the third floor and rightly left out, which settles the drops listed there"
    },
    "summary": "The halls, rooms and corridors are true to the data, join well and read like the game map, and every way is open. The three spiral stairs are what is left: the one up seems to come back to the floor it starts from, and the two down stop half way round the ring that the game map draws whole."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T07:18Z",
+   "reviewed": {
+    "decor.svg": "c1a559ceb5b7df35d98e48126b0461dcbce07900",
+    "drawing.svg": "39fa719370d8f4f51e16681d5f921b75d48bb576",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "67618590d1527a82a74c9ed7eaa78eafac85a258"
+   },
+   "coverage": {
+    "F-5": "tower outline and head of the hall, as before",
+    "F-6": "hall wall joins, as before",
+    "E-6": "ring of the stairs down now closes against the upper floor, joins clean",
+    "G-6": "alcove and corridor mouth open, unchanged",
+    "H-6": "the two corridors still pass each other with a wall band between, clean",
+    "G-7": "hall walls join, unchanged",
+    "H-7": "north alcove and corridor open, unchanged",
+    "I-6": "west alcove and corridor open, unchanged",
+    "J-6": "east alcove and corridor open, unchanged",
+    "I-7": "east wall of the short corridor is straight now, both mouths open",
+    "J-7": "corridor mouth open, unchanged",
+    "E-8": "round west room, unchanged",
+    "F-8": "corridor and hall wall, unchanged",
+    "E-9": "the south ring closes the same way as the north one, treads up to the curved edge",
+    "F-9": "ledge-2 and treads right, alcove open; the ledge ends free where the stair starts",
+    "G-8": "stepped wall of the hall joins, unchanged",
+    "H-8": "closed block of the hall, unchanged",
+    "G-9": "lobe of the hall and head of the south-west room, unchanged",
+    "H-9": "south alcove and corridor open, unchanged",
+    "I-8": "east alcove of the hall, unchanged",
+    "J-8": "round east room with its hole, unchanged",
+    "I-9": "stair wall, rim and treads even, clean",
+    "J-9": "treads stop short of the parting line, so the foot does not look double; rim right by the data's lip",
+    "K-8": "junction open, unchanged",
+    "K-9": "straight corridor, unchanged",
+    "G-10": "alcove of the south-west room, unchanged",
+    "H-10": "round south room, unchanged; the third floor's ring stays rightly out",
+    "I-10": "ledge-3 over the west corridor and the treads run on into J-10 without a break",
+    "J-10": "stair top now over the room, ledge-4 and ledge-5 join wall and rim, as on the game map; ledge-4 is no wall across the way, people walk under it",
+    "K-10": "bend of the corridor, unchanged",
+    "E-10": "outer wall of the south stairs goes on into E-9 without a break, clean",
+    "F-10": "stepped wall joins, unchanged",
+    "F-11": "foot of the south-west room and tower outline, unchanged",
+    "E-7": "outer wall, rim and treads go round to the curved edge, as on the game map",
+    "F-7": "treads run on past x=704 without a seam; ledge-1 ends free where the first step is level with the floor"
+   },
+   "summary": "All three spiral stairs now read as on the game map: the one up goes on over the room to the line that parts its top from its foot, and the two down go round to the edge of the upper floor. The rest of the map is as it was, true to the data and with every way open."
   }
  ],
  "findings": [
@@ -79,7 +128,7 @@
    ],
    "severity": "high",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The stair up seems to end on the floor it starts from",
@@ -104,6 +153,13 @@
       "ledge-4",
       "ledge-5"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The stair goes on over the south-east quarter with treads, ledge-4 crosses the east corridor as ledge-3 does the west one, and ledge-5 parts the top from the foot. The rim is closed; the game map leaves a gap in it by the foot, but the data has a lip of over 1 yalm there, so the line is right."
     }
    ]
   },
@@ -123,7 +179,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The ways down the two spiral stairs stop half way round",
@@ -150,6 +206,13 @@
       "wall-3",
       "wall-4"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both rings close: outer wall, rim and treads go on to the curved edge of the upper floor, as on the game map. Drawing them on floor-L0 is fine, as nothing is left open there to fade."
     }
    ]
   },
@@ -169,7 +232,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "A small kink in the east wall of the short corridor",
@@ -192,6 +255,13 @@
       "wall-t89c3b",
       "floor-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The wall runs straight from (1168,880) to (1168,911)."
     }
    ]
   }
