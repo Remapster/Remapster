@@ -1,0 +1,120 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "6a507609bf5d95a0852922f5fc08f7597ebbdef6",
+    "features.geojson": "2c1475e0f8fa40b9606e97bfa20bb345cd1325ff",
+    "frame.json": "723f44083a3e4e7bbdc38da08ba36d36588aacbb",
+    "trim.json": "32ad1179a6be546c8006ec8220d0cc18ea20e491",
+    "walkable.geojson": "fe2d40e8cbbc9648eb158a8bbfc4fc9f80f40386"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "four-parts",
+   "meant": true,
+   "text": "The hall is four parts that do not join on foot: each quarter with its ramp and one sunken way. The rock ribs of the X in the middle part the ways, and people change parts by the teleporters. The outer wall is closed all round; there is no exit.",
+   "applies_to": {
+    "box": [
+     916,
+     916,
+     1068,
+     1068
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramp-ends",
+   "text": "Eight ledges end in the open on purpose, two at each ramp: one ends at the foot of the ramp, the other at its top, where the landing is open to the quarter. The ramps are slopes without steps as far as the height map shows, so plain floor. The game map has faint lines across the top and foot of each ramp; they are left out.",
+   "applies_to": {
+    "box": [
+     916,
+     916,
+     1068,
+     1068
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pads",
+   "text": "The four teleporter pads have no line: they are about 1.2 yalm high at the steepest places, slope up elsewhere, and the game map draws none. Their middles in the height map are near (947,947), (1037,947), (947,1037) and (1037,1037); the brief's markers lie up to about 4 px off. They need a landmark or label, as they are the only way between the parts.",
+   "applies_to": {
+    "box": [
+     916,
+     916,
+     1068,
+     1068
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "note-scale",
+   "text": "Positions in the text of the surveyor's notes walls-by-hand, centre-ribs, teleporter-pads and cut-columns are partly four times too large (3672 stands for 918). Their boxes are right. The drawing follows the height map.",
+   "applies_to": {
+    "box": [
+     916,
+     916,
+     1068,
+     1068
+    ]
+   },
+   "for": [
+    "surveyor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "6a507609bf5d95a0852922f5fc08f7597ebbdef6",
+    "features.geojson": "2c1475e0f8fa40b9606e97bfa20bb345cd1325ff",
+    "frame.json": "723f44083a3e4e7bbdc38da08ba36d36588aacbb",
+    "trim.json": "32ad1179a6be546c8006ec8220d0cc18ea20e491",
+    "walkable.geojson": "fe2d40e8cbbc9648eb158a8bbfc4fc9f80f40386"
+   },
+   "outputs": {
+    "drawing.svg": "95af45e1f7efa7d73a3877050fde4c79555a0134"
+   }
+  }
+ ]
+}
