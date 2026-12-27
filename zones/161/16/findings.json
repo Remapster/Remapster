@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "161/16",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -22,5 +22,52 @@
    "summary": "One small rock hall, closed all round, with four raised quarters, the cross of sunken ways, four stairs and four teleporter pads. Walls, ledges, stairs and pads agree with the height map, the 3D view and the game map. No fault found."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8/a1",
+   "box": [
+    914,
+    914,
+    1070,
+    1070
+   ],
+   "ids": [
+    "floor-1",
+    "wall-1",
+    "wall-2",
+    "wall-3",
+    "ledge-1",
+    "ledge-2",
+    "ledge-3",
+    "ledge-4",
+    "ledge-5",
+    "ledge-6",
+    "ledge-7",
+    "ledge-8"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "The hall is drawn as a natural cave, the same stone on the other maps as built",
+   "text": "This map has natural ground with the darker edge and uneven walls (rm-f-floor_field, rm-s-wall). 161/1, 161/2 and 161/15 draw the same castle with laid floor and straight walls (rm-f-floor_built, rm-s-wall_built). The texture here is the same dark veined stone as on 161/15 right above, the hall is an exact square with straight, right-angled ledges, and in 3D it has the same walls with the gold pattern at the foot and the same pillars. The game map draws it with straight lines too. A player who drops through the hole of 161/15 seems to land in another kind of place. Lines and floor follow the ground (W-02, F-01), and the maps of a zone look as if one hand drew them. Right would be: floor-1 as laid floor and the listed walls and ledges as built ones, at the same positions. The outline of the hole on 161/15 (wall-47) is really ragged and stays as it is. Also in: G-7, H-7, G-8.",
+   "status": "open"
+  }
+ ]
 }
