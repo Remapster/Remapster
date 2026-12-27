@@ -19,21 +19,29 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "8e2773a2b2088c1e54d0f710f90a5f9b3a307e32",
+    "features.geojson": "e18ef477b9795bba7121be3ce2728f30e5aea5c9",
+    "frame.json": "88685015ef6f6d4746ee216bc443c75bed39cba7",
+    "trim.json": "5c00876434983b0392d868b6cd24427520e4fa3b",
+    "walkable.geojson": "a46a2882f9129cc44fd7981b136b32eb02e9d847"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "lava-pool-1",
-   "text": "Lava pool at D-8/c4, sunk 2 to 6 yalm below the floor round it, so its rim is a drop with a line. The lava itself is not drawn. The game map leaves these small pools out, except the two in the bridge chamber.",
-   "applies_to": {
-    "box": [
-     502,
-     1041,
-     540,
-     1085
-    ]
-   },
-   "meant": true,
+   "id": "lava-is-pit",
+   "text": "All lava on this map is now a pit, a closed line with data-pit, as on 62/2: six parts of the two chasms, four in the great halls and 23 pools. compose fills them, so any gold or lava fill laid over them can go. The light shapes inside are rocks that stand in the lava; nobody walks on them.",
    "for": [
     "decorator",
     "reviewer"
@@ -43,448 +51,8 @@
    "at": "2026-12-27"
   },
   {
-   "id": "lava-pool-2",
-   "text": "Lava pool at I-6/b3, sunk 2 to 6 yalm below the floor round it, so its rim is a drop with a line. The lava itself is not drawn. The game map leaves these small pools out, except the two in the bridge chamber.",
-   "applies_to": {
-    "box": [
-     1140,
-     773,
-     1181,
-     811
-    ]
-   },
-   "meant": true,
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "lava-pool-3",
-   "text": "Lava pool at K-8/a2, sunk 2 to 6 yalm below the floor round it, so its rim is a drop with a line. The lava itself is not drawn. The game map leaves these small pools out, except the two in the bridge chamber.",
-   "applies_to": {
-    "box": [
-     1327,
-     995,
-     1359,
-     1022
-    ]
-   },
-   "meant": true,
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "lava-pool-4",
-   "text": "Lava pool at J-8/d3, sunk 2 to 6 yalm below the floor round it, so its rim is a drop with a line. The lava itself is not drawn. The game map leaves these small pools out, except the two in the bridge chamber.",
-   "applies_to": {
-    "box": [
-     1330,
-     1027,
-     1362,
-     1054
-    ]
-   },
-   "meant": true,
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "lava-pool-5",
-   "text": "Lava pool at L-6/c1, sunk 2 to 6 yalm below the floor round it, so its rim is a drop with a line. The lava itself is not drawn. The game map leaves these small pools out, except the two in the bridge chamber.",
-   "applies_to": {
-    "box": [
-     1536,
-     707,
-     1559,
-     728
-    ]
-   },
-   "meant": true,
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "lava-pool-6",
-   "text": "Lava pool at D-9/c1, sunk 2 to 6 yalm below the floor round it, so its rim is a drop with a line. The lava itself is not drawn. The game map leaves these small pools out, except the two in the bridge chamber.",
-   "applies_to": {
-    "box": [
-     512,
-     1091,
-     535,
-     1112
-    ]
-   },
-   "meant": true,
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "lava-pool-7",
-   "text": "Lava pool at I-6/d4, sunk 2 to 6 yalm below the floor round it, so its rim is a drop with a line. The lava itself is not drawn. The game map leaves these small pools out, except the two in the bridge chamber.",
-   "applies_to": {
-    "box": [
-     1187,
-     800,
-     1208,
-     824
-    ]
-   },
-   "meant": true,
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "lava-pool-8",
-   "text": "Lava pool at H-13/b4, sunk 2 to 6 yalm below the floor round it, so its rim is a drop with a line. The lava itself is not drawn. The game map leaves these small pools out, except the two in the bridge chamber.",
-   "applies_to": {
-    "box": [
-     1013,
-     1693,
-     1032,
-     1713
-    ]
-   },
-   "meant": true,
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "lava-pool-9",
-   "text": "Lava pool at M-7/b3, sunk 2 to 6 yalm below the floor round it, so its rim is a drop with a line. The lava itself is not drawn. The game map leaves these small pools out, except the two in the bridge chamber.",
-   "applies_to": {
-    "box": [
-     1648,
-     917,
-     1668,
-     936
-    ]
-   },
-   "meant": true,
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "lava-pool-10",
-   "text": "Lava pool at E-8/b3, sunk 2 to 6 yalm below the floor round it, so its rim is a drop with a line. The lava itself is not drawn. The game map leaves these small pools out, except the two in the bridge chamber.",
-   "applies_to": {
-    "box": [
-     624,
-     1045,
-     644,
-     1064
-    ]
-   },
-   "meant": true,
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "lava-pool-11",
-   "text": "Lava pool at K-8/d3, sunk 2 to 6 yalm below the floor round it, so its rim is a drop with a line. The lava itself is not drawn. The game map leaves these small pools out, except the two in the bridge chamber.",
-   "applies_to": {
-    "box": [
-     1456,
-     1045,
-     1476,
-     1064
-    ]
-   },
-   "meant": true,
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "lava-pool-12",
-   "text": "Lava pool at H-6/b1, sunk 2 to 6 yalm below the floor round it, so its rim is a drop with a line. The lava itself is not drawn. The game map leaves these small pools out, except the two in the bridge chamber.",
-   "applies_to": {
-    "box": [
-     1008,
-     725,
-     1028,
-     744
-    ]
-   },
-   "meant": true,
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "lava-pool-13",
-   "text": "Lava pool at E-7/a4, sunk 2 to 6 yalm below the floor round it, so its rim is a drop with a line. The lava itself is not drawn. The game map leaves these small pools out, except the two in the bridge chamber.",
-   "applies_to": {
-    "box": [
-     565,
-     925,
-     584,
-     945
-    ]
-   },
-   "meant": true,
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "lava-pool-14",
-   "text": "Lava pool at I-12/a2, sunk 2 to 6 yalm below the floor round it, so its rim is a drop with a line. The lava itself is not drawn. The game map leaves these small pools out, except the two in the bridge chamber.",
-   "applies_to": {
-    "box": [
-     1077,
-     1501,
-     1096,
-     1521
-    ]
-   },
-   "meant": true,
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "lava-pool-15",
-   "text": "Lava pool at L-5/c2, sunk 2 to 6 yalm below the floor round it, so its rim is a drop with a line. The lava itself is not drawn. The game map leaves these small pools out, except the two in the bridge chamber.",
-   "applies_to": {
-    "box": [
-     1533,
-     601,
-     1553,
-     620
-    ]
-   },
-   "meant": true,
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "lava-pool-16",
-   "text": "Lava pool at F-10/c1, sunk 2 to 6 yalm below the floor round it, so its rim is a drop with a line. The lava itself is not drawn. The game map leaves these small pools out, except the two in the bridge chamber.",
-   "applies_to": {
-    "box": [
-     761,
-     1232,
-     780,
-     1252
-    ]
-   },
-   "meant": true,
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "lava-pool-17",
-   "text": "Lava pool at H-8/c2, sunk 2 to 6 yalm below the floor round it, so its rim is a drop with a line. The lava itself is not drawn. The game map leaves these small pools out, except the two in the bridge chamber.",
-   "applies_to": {
-    "box": [
-     1021,
-     985,
-     1041,
-     1004
-    ]
-   },
-   "meant": true,
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "lava-pool-18",
-   "text": "Lava pool at D-8/d3, sunk 2 to 6 yalm below the floor round it, so its rim is a drop with a line. The lava itself is not drawn. The game map leaves these small pools out, except the two in the bridge chamber.",
-   "applies_to": {
-    "box": [
-     562,
-     1037,
-     575,
-     1054
-    ]
-   },
-   "meant": true,
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "lava-pool-19",
-   "text": "Lava pool at L-5/b4, sunk 2 to 6 yalm below the floor round it, so its rim is a drop with a line. The lava itself is not drawn. The game map leaves these small pools out, except the two in the bridge chamber.",
-   "applies_to": {
-    "box": [
-     1516,
-     675,
-     1534,
-     687
-    ]
-   },
-   "meant": true,
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "lava-pool-20",
-   "text": "Lava pool at I-6/b2, sunk 2 to 6 yalm below the floor round it, so its rim is a drop with a line. The lava itself is not drawn. The game map leaves these small pools out, except the two in the bridge chamber.",
-   "applies_to": {
-    "box": [
-     1132,
-     739,
-     1150,
-     751
-    ]
-   },
-   "meant": true,
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "lava-pool-21",
-   "text": "Lava pool at L-5/c4, sunk 2 to 6 yalm below the floor round it, so its rim is a drop with a line. The lava itself is not drawn. The game map leaves these small pools out, except the two in the bridge chamber.",
-   "applies_to": {
-    "box": [
-     1539,
-     678,
-     1553,
-     690
-    ]
-   },
-   "meant": true,
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "lava-pool-22",
-   "text": "Lava pool at I-6/c2, sunk 2 to 6 yalm below the floor round it, so its rim is a drop with a line. The lava itself is not drawn. The game map leaves these small pools out, except the two in the bridge chamber.",
-   "applies_to": {
-    "box": [
-     1155,
-     742,
-     1169,
-     754
-    ]
-   },
-   "meant": true,
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "lava-pool-23",
-   "text": "Lava pool at D-8/d4, sunk 2 to 6 yalm below the floor round it, so its rim is a drop with a line. The lava itself is not drawn. The game map leaves these small pools out, except the two in the bridge chamber.",
-   "applies_to": {
-    "box": [
-     559,
-     1059,
-     571,
-     1073
-    ]
-   },
-   "meant": true,
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "great-hall-lava-north",
-   "text": "Lava on both sides of the walk that crosses the hall, gold on the game map. Rocks stand in the lava; they are left out on purpose, as on the game map.",
+   "id": "great-hall-rocks",
+   "text": "The rocks in the lava of the great halls are simplified. Thin rims just above the lava, and rock that slopes down from the walls, are left out.",
    "applies_to": {
     "box": [
      952,
@@ -496,62 +64,6 @@
    "for": [
     "decorator",
     "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "great-hall-lava-east",
-   "text": "Lava on both sides of the walk that crosses the hall, gold on the game map. Rocks stand in the lava; they are left out on purpose, as on the game map.",
-   "applies_to": {
-    "box": [
-     1464,
-     864,
-     1599,
-     994
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "chasm-lava",
-   "text": "The low ground in the two chasms is lava at -41, about 47 yalm below the upper walks. The game map shows it as plain floor.",
-   "applies_to": {
-    "box": [
-     1136,
-     896,
-     1184,
-     1214
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "chasm-lava-east",
-   "text": "As in the western chasm: the low ground is lava at -41.",
-   "applies_to": {
-    "box": [
-     1312,
-     578,
-     1364,
-     958
-    ]
-   },
-   "for": [
-    "decorator"
    ],
    "units": "px",
    "by": "cartographer",
@@ -615,7 +127,7 @@
   },
   {
    "id": "tunnel-crossing",
-   "text": "The upper tunnel (about 9) crosses over the lower (about -10). They do not meet. The small piece of floor south of the crossing is the lower tunnel showing again.",
+   "text": "The upper tunnel (about 9) crosses over the lower (about -10). They do not meet. The small piece of floor south of the crossing is the lower tunnel showing again. The north wall of the lower tunnel is left out under the upper one (F003), as it would lie right beside the upper edge.",
    "applies_to": {
     "box": [
      1270,
@@ -725,6 +237,21 @@
    },
    "outputs": {
     "drawing.svg": "30f9ea9cd1f80f0f0e4614b859fd787048efe031"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "8e2773a2b2088c1e54d0f710f90a5f9b3a307e32",
+    "features.geojson": "e18ef477b9795bba7121be3ce2728f30e5aea5c9",
+    "frame.json": "88685015ef6f6d4746ee216bc443c75bed39cba7",
+    "trim.json": "5c00876434983b0392d868b6cd24427520e4fa3b",
+    "walkable.geojson": "a46a2882f9129cc44fd7981b136b32eb02e9d847"
+   },
+   "outputs": {
+    "drawing.svg": "d798bb024c23ed8338b2e8319a1291647c47c697"
    }
   }
  ]
