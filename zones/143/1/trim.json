@@ -1,0 +1,22 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "mine",
+   "why": "the tunnels and halls of the mine, one storey of floor",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2,
+     "why": "the rock ceiling, the overhanging tunnel walls and the pit props over the floor; at 3 yalm the overhangs still hid 3% of it"
+    }
+   ]
+  }
+ ]
+}
