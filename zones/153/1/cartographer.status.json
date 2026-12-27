@@ -1,0 +1,234 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f5e37c49758d31ebbef52df72b7870108c641d25",
+    "features.geojson": "65abd54617778c89ea12fe632e1ac0f6c1b8e500",
+    "frame.json": "8eb788bbb356666b59f5411703bd8a180b3fb7b1",
+    "trim.json": "740da0de07c7acfe7f1c297855ae7028d3774681",
+    "walkable.geojson": "c5bb85582a64d4dd07f7a10974095e9e85cf9de7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hall-drop",
+   "text": "A real drop of about 2.5 yalm runs across the way between the middle hall and the south hall. The south-east side is the high one: people drop down to the north-west and cannot climb back here. It needs the red one-way arrow, pointing north-west.",
+   "applies_to": {
+    "box": [
+     866,
+     864,
+     898,
+     908
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "crossing-drop",
+   "text": "A real drop of about 2 to 4 yalm runs across the north crossing. The north-west side is the high one: people drop down to the south-east. It needs the red one-way arrow, pointing south-east.",
+   "applies_to": {
+    "box": [
+     1248,
+     870,
+     1302,
+     922
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "trees",
+   "text": "The closed outline on each island is the foot of a great tree, about 15 yalm wide, that people walk round. It is no hole or pit, so it has no mark. The floor is cut out inside it. A tree landmark there makes sense of it; the game map draws none.",
+   "applies_to": {
+    "box": [
+     486,
+     608,
+     540,
+     660
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tree-east",
+   "text": "The second great tree, as in the entry trees.",
+   "applies_to": {
+    "box": [
+     990,
+     1126,
+     1048,
+     1180
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "water-open",
+   "text": "The floor is left open where the dark stream and pool lie, for the water. The 3D view shows water there, though the game map does not. The pool lies right in front of the tunnel to map 153/2, so people wade through it. The pond edges are the decorator's.",
+   "applies_to": {
+    "box": [
+     455,
+     583,
+     690,
+     780
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "water-open-south",
+   "text": "The same for the stream and pool of the south hall, in front of the other tunnel to map 153/2.",
+   "applies_to": {
+    "box": [
+     879,
+     975,
+     1082,
+     1210
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "island-banks",
+   "text": "The line round each island is its steep bank. It is left open on purpose where the island joins the land: at the south-east on the west island, at the north-west on the south one.",
+   "applies_to": {
+    "box": [
+     472,
+     602,
+     552,
+     684
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "platform-ledges",
+   "text": "The curved lines with one free end, six in all, are the lips of low platforms, about 1.5 yalm high. Each runs out where the ground slopes down and people walk up, so the free ends are meant.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-banks",
+   "text": "Steep banks of rock beside the platforms, on the shore and in the east chamber are left out of the floor: the wall runs along their foot, though walkable.geojson has floor on them. They rise about 45 degrees behind a step over 1 yalm.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "roots",
+   "text": "Roots hang over several tunnel mouths, such as at 716,508, 770,562, 1140,1518 and 1521,1131. The height map shows them as steps, but the floor is level under them, so no line is drawn.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "burrow-end",
+   "text": "The burrow ends at a wall beside the east chamber; rock lies between. Its narrow south tail, about 10 px wide and raised some 4 yalm behind a step, is left out.",
+   "applies_to": {
+    "box": [
+     1318,
+     1262,
+     1350,
+     1324
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-ends",
+   "text": "The tunnels go on past both zone lines in the data. Only a short piece past each line is drawn, and it fades out before the tunnel bends.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f5e37c49758d31ebbef52df72b7870108c641d25",
+    "features.geojson": "65abd54617778c89ea12fe632e1ac0f6c1b8e500",
+    "frame.json": "8eb788bbb356666b59f5411703bd8a180b3fb7b1",
+    "trim.json": "740da0de07c7acfe7f1c297855ae7028d3774681",
+    "walkable.geojson": "c5bb85582a64d4dd07f7a10974095e9e85cf9de7"
+   },
+   "outputs": {
+    "drawing.svg": "7194e324333f3fd8d08b27e962f5af7a8de9f92f"
+   }
+  }
+ ]
+}
