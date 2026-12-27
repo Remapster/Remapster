@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f193dbd807c7d1d992dcab8f4511e88a7c8236a6",
+    "features.geojson": "7c1e807940b6d173e19579848a1cf461c9464c64",
+    "frame.json": "10281ead7a0824380fe5e83d420c5f6b96138c6d",
+    "trim.json": "120cc274c1191c44c17b301232c398d13c51e526",
+    "walkable.geojson": "de6a68082ca0502eff5d1d21c1c05651ec6fc00a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -138,7 +155,7 @@
   },
   {
    "id": "pillars",
-   "text": "The small closed outlines in the caverns are rock pillars of 18 to 28 square yalms, not holes. The game map leaves them out. One of 6 square yalms at (1192, 741) is under the limit and left out.",
+   "text": "The 15 small closed outlines in the caverns are rock pillars of 18 to 28 square yalms that reach the ceiling, not holes: each was looked at from the cavern floor. The game map leaves them out. The hole at (1192, 741) is not one of them, see shaft.",
    "applies_to": {
     "box": [
      740,
@@ -171,6 +188,45 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "shaft",
+   "text": "An open round shaft, about 5 px across, in the floor of the north-east cavern. People can drop through it to a tunnel with rail tracks about 20 yalms below, on map 196/16. The game map does not show it.",
+   "applies_to": {
+    "box": [
+     1188,
+     737,
+     1197,
+     746
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-slope",
+   "text": "Steep rock between the hall's west wall and the west deck, closed off by the deck's railing and ledge. Nobody walks there.",
+   "applies_to": {
+    "box": [
+     934,
+     904,
+     948,
+     929
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -187,6 +243,21 @@
    },
    "outputs": {
     "drawing.svg": "7fba6f1ffb1f2c492d3c3344d75a525252ed2c22"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f193dbd807c7d1d992dcab8f4511e88a7c8236a6",
+    "features.geojson": "7c1e807940b6d173e19579848a1cf461c9464c64",
+    "frame.json": "10281ead7a0824380fe5e83d420c5f6b96138c6d",
+    "trim.json": "120cc274c1191c44c17b301232c398d13c51e526",
+    "walkable.geojson": "de6a68082ca0502eff5d1d21c1c05651ec6fc00a"
+   },
+   "outputs": {
+    "drawing.svg": "e136d2fe94f114da0462332e660d9d0dd0844828"
    }
   }
  ]

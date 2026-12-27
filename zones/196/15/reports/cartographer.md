@@ -1,6 +1,9 @@
-# Gusgen Mines, map 196/15, round r0
+# Gusgen Mines, map 196/15, round r1
 
-There was no feedback and there were no findings.
+## This round
+- F001, fixed: the open shaft in the north-east cavern at (1192, 741) is drawn as a hole. In r0 it was left out as a small pillar, which was wrong. The other 15 outlines were looked at one by one and are solid pillars.
+- F002, fixed: the west deck has a ledge along its west side, where its railing stands.
+- brief.md changed only by handoffs of this role, which asked for nothing new.
 
 ## Drawn
 - Caverns and tunnels: natural walls along the edge of the walkable floor, simplified. They agree with the traced lines and the game map.
