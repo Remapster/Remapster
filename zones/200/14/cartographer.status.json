@@ -19,12 +19,29 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "a3ec48820c697906691bf89873782b77acfa03f6",
+    "features.geojson": "8827d878bc941d76e262ccf576729f9c95d2a778",
+    "frame.json": "f14cd00bc767db1a84f9909b82c0e77bef27c9c1",
+    "trim.json": "0b4c87bc056fcfe581f9ca12f7c06adc7249bd82",
+    "walkable.geojson": "d42d13e4bc99d9443cf80dff22f2c7f5577b1c29"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "west-arch",
-   "text": "The passage to map 200/3 is drawn open, as an arch about 6 px wide. The game map draws a line across it and the 3D view shows brick filling the arch, but the measured walkable floor runs through to 200/3. Probably a secret wall; nothing in the data confirms how it opens. If it should read as closed, join wall-3 and wall-4.",
+   "text": "The passage to map 200/3 is drawn open, as an arch 7 px clear between its two stubs. The stubs wall-3 and wall-4 are only 3 px long on purpose, and lint names them. The game map draws a line across it and the 3D view shows brick filling the arch, but the measured walkable floor runs through to 200/3. Probably a secret wall; nothing in the data confirms how it opens. If it should read as closed, join wall-3 and wall-4.",
    "applies_to": {
     "box": [
      1272,
@@ -131,6 +148,21 @@
    },
    "outputs": {
     "drawing.svg": "88d6db01ca8be83caf339621f17f3b253817d5cf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "a3ec48820c697906691bf89873782b77acfa03f6",
+    "features.geojson": "8827d878bc941d76e262ccf576729f9c95d2a778",
+    "frame.json": "f14cd00bc767db1a84f9909b82c0e77bef27c9c1",
+    "trim.json": "0b4c87bc056fcfe581f9ca12f7c06adc7249bd82",
+    "walkable.geojson": "d42d13e4bc99d9443cf80dff22f2c7f5577b1c29"
+   },
+   "outputs": {
+    "drawing.svg": "1cca6392ddfdb69285477642137aad12d9bc39cc"
    }
   }
  ]

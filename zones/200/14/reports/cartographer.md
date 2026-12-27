@@ -1,6 +1,6 @@
-# Report, map 200/14, round r0
+# Report, map 200/14, round r1
 
-There were no remarks and no findings.
+**F001, fixed:** the arch to 200/3 is now 7 px clear between the inked ends (it was about 3). Both stubs stay. The corridor walls start 1 px further out there, so that the stubs still show. There were no remarks.
 
 **Drawn:** the rock corridor (natural walls and ground), the anteroom and the round chamber (built), and a short way past the passage to 200/3.
 
@@ -16,4 +16,4 @@ There were no remarks and no findings.
 - Whether the machine should show, as the game map leaves it out.
 - The way into the chamber is drawn 10 px wide where about 8 px was measured, so that it stays open beside the thick lines.
 
-**Checks:** lint and reach are clean. `doors` names only _nke, at the machine. `drops` names the machine and two short spots at the foot of the anteroom's side walls, just inside the drawn wall.
+**Checks:** reach is clean. lint names the two short stubs of the arch, which are meant. `doors` names only _nke, at the machine. `drops` names the machine and two short spots at the foot of the anteroom's side walls, just inside the drawn wall.
