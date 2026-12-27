@@ -22,3 +22,11 @@ No findings for me. The drawing changed at the ship and on the two round islands
 - The two rocks in the middle of the round islands have a short inner line, like the boulders.
 - No stairs and no boulders were added at the rock ramps or in the southeast passage, as the cartographer's notes ask.
 - Water, coast and the empty labels are as before.
+
+## r2
+
+No findings for me. The drawing changed at the ship, the southeast passage and the two cave passages.
+
+- The sea and the coast line beside the southeast passage follow its new, narrower side.
+- The stairs on the ship stay: the stern flight fits the opening in the new line across the deck.
+- The rest is as before.
