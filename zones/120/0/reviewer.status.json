@@ -1,0 +1,88 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "07b225179bd0deedb0b1a68cd811e63d61c3c7f4",
+      "drawing.svg": "c391d3db9aaf2a54bd86b179e29c9e1945cb7162",
+      "labels.json": "a58fd01077fc35c1cda2aa714c649ff436bc2c8e",
+      "map.svg": "e6cd21db152a382c2c8fb78eb59a3a3b7ed7e938"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "L-7/b3",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "The way between the rock and the cliff looks closed"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "J-10/b1",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The ledge round the sunken hollow stops half way"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "J-6/b4",
+       "severity": "medium",
+       "category": "missing",
+       "title": "Six terrace ledges end before the drop does"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "J-13/d1",
+       "severity": "low",
+       "category": "missing",
+       "title": "The south coast ends about 110 px early"
+      },
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "E-7/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The beaches end in straight darker edges"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 3 medium, 1 low, sent back from the cartographer"
+  }
+ ]
+}
