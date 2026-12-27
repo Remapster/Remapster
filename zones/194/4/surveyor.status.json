@@ -1,0 +1,172 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (halls 0.984; all floor 0.982); marked not floor, in none of these shares: 122 m.u.² of reached floor: halls.ops[2] 92.1 (wall cornices, the top of the collision boxes and orbs on the six devices, and the ledge on one pillar: over 3 yalms up, no way leads there); halls.ops[3] 21.6 (the sides and top of the machine and its arms, and the cornice of the round chamber); halls.ops[4] 3.9 (wall cornices and lamps in the chamber at the turn of the stairs, whose floor is at 8); halls.ops[5] 4.4 (wall cornices of the entrance corridor, whose floor is at 16); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "a3e62d8ade5c26a0f78583f37b4aa8bad53d8b28",
+    "frame.json": "f0f0d5d31c2ac30c67c43071507724500ea20b9f",
+    "walkable.geojson": "83ad1469fc316813cdb0fc115b55cb0e78c3b084"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "past-the-exit",
+   "text": "The exit line to West Sarutabaruta crosses the stairs at v 251.5. The stairs north of it and the cross corridor at the top (v 230.5 to 233.7) are in the data, and the trim shows them. The game map draws only the straight way north, up to about v 230, and no cross corridor. The cross corridor is open at both ends (u 208 and u 224), where the data stops: no wall there.",
+   "applies_to": {
+    "box": [
+     208,
+     230.4,
+     224,
+     251.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-without-lines",
+   "text": "The preview has no wall lines on the middle of two flights: both sides of the entrance stairs, v 242 to 254.5, and both sides of the stairs going east, u 226 to 238.5. The walls are there: join the lines straight across. No cut height or tracing setting I tried brought them.",
+   "applies_to": {
+    "box": [
+     214.4,
+     242,
+     238.5,
+     265.6
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "chamber-wall-gap",
+   "text": "A short gap in the preview is solid wall: the north wall of the north-west chamber behind its device, u 246.5 to 249.5, v 244. The other gap, at u 332 to 333.5 on both sides of the way east of the last chamber, is where door _5eb stands: join the side walls there and leave the way itself open.",
+   "applies_to": {
+    "box": [
+     244,
+     243.5,
+     252,
+     252
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "six-devices",
+   "text": "Six magic devices stand in the four corner chambers of the grid and at the north and south end of the large hall: a solid raised platform about 2.5 yalms over the floor, with a flight of steps up to it and two glass orbs. The game map does not draw the four in the grid. The platform is floor; what the data has under it is inside solid stone. The preview catches only pieces of their sides: take their shape from the picture.",
+   "applies_to": {
+    "box": [
+     246.6,
+     245.1,
+     305.1,
+     282.8
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-pillars",
+   "text": "The four outlined shapes in the large hall are solid pillars up to the ceiling, cut off by the trim. The floor seen inside them is not walkable.",
+   "applies_to": {
+    "box": [
+     298,
+     255,
+     310.5,
+     273
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "machine",
+   "text": "In the middle of the round chamber stands a stone dome 7 yalms high, a machine nobody can enter. The trim keeps it. Removed: its upper half, which hangs from the ceiling with four arms over the floor. The game map draws neither. The four small black holes around the dome are sockets in the floor under those arms. The preview has only a small loop at its top, not its foot.",
+   "applies_to": {
+    "box": [
+     341.8,
+     260.7,
+     346.2,
+     267.3
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-part-not-on-game-map",
+   "text": "The game map ends at the east side of the grid. The large hall, the chamber behind it and the round chamber are not on it, but are walkable floor on the same level, reached through doors _5e6 (to the hall), _5e7 (to the chamber) and _5eb (to the round chamber).",
+   "applies_to": {
+    "box": [
+     284,
+     246,
+     349,
+     282
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "nothing-drawn-removed",
+   "text": "The trim removes no shape the game map draws: only ceilings, vaults, lintels, the tops of walls and pillars, and the hanging half of the machine.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "a3e62d8ade5c26a0f78583f37b4aa8bad53d8b28",
+    "frame.json": "f0f0d5d31c2ac30c67c43071507724500ea20b9f",
+    "walkable.geojson": "83ad1469fc316813cdb0fc115b55cb0e78c3b084"
+   },
+   "outputs": {
+    "trim.json": "569ae738b2f80f484a564e6c8b87f35a952afa5e"
+   }
+  }
+ ]
+}
