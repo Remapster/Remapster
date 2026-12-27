@@ -1,0 +1,67 @@
+{
+ "format": "remapster-findings/2",
+ "map": "162/3",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T10:31Z",
+   "reviewed": {
+    "decor.svg": "5118525fb5a144ff22abb37b9ce09a09a4e24b52",
+    "drawing.svg": "a2763fd8d329d843b4152fafa7c452cb6b0cd5a0",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "b834d771528ee2d20f28af3cb2c1bad6cf8572c5"
+   },
+   "coverage": {
+    "F-7": "stairs run on past the cut to 162/4, open and fading; clean",
+    "G-7": "upper flights and flat corner landing, walls join, open to the west",
+    "G-8": "lower flight meets the main hall in an open mouth; ledges 1 and 4 meet the west wall",
+    "H-7": "north-east hall closed, corridor open to the main hall; the strips in the data are rightly left out",
+    "I-7": "east half of the north-east hall, corners join; clean",
+    "H-8": "four ledges round the sunken cross, all joined; corridor mouths open; the drops listed are teleporter stones and need no line; no one-way arrow, see the finding",
+    "I-8": "east corridor open and fading to 162/2; it is lighter than the aisle because the shadow of the ledges fades out there (H-06), no fault",
+    "G-9": "south-west corridor open at both ends, hall walls join; the strips in the data are rightly left out",
+    "H-9": "south ends of ledges 3 and 4 meet the hall wall, south-east corridor open",
+    "G-10": "south half of the south-west hall, corners join; clean",
+    "I-9": "south-east hall closed, corridor open; the drops listed at (1149,1152) are a low rock heap and need no line"
+   },
+   "summary": "The map matches the data and the game map: four halls, the sunken cross, the corridors and the west stairs are all there, the walls join and both passages are open. The only point is the missing one-way arrow at the ledges of the cross, where the present stencil is too large to fit."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "H-8/b3",
+   "box": [
+    918,
+    982,
+    1066,
+    1130
+   ],
+   "ids": [
+    "ledge-1",
+    "ledge-2",
+    "ledge-3",
+    "ledge-4"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "No one-way arrow at the ledges of the cross: the stencil does not fit",
+   "text": "The four ledges are drops of about 4 yalms from the raised quarters (52) to the aisles (48), and E-09 asks for a red arrow at such a drop. The decorator left it out, and I agree for now: the stencil rm-one-way is 112 px long, its part past the edge is about 60 px, and the aisles are 24 px wide, so the head would lie across the opposite ledge. The ledge lines and the shadow show the drop, not that it is one way. For the editors: a smaller arrow for narrow places, or a word that such ledges go without one. Also in: G-8, G-9, H-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
