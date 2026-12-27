@@ -79,7 +79,7 @@ Every call needs the header `X-Edit-Token`. The server writes the token into the
 
 The page's Content-Security-Policy runs its own `<script>` alone: no `onclick=` in the HTML, no `eval`. Styles may be inline.
 
-**Which window**: `by` is a random id of the window, `n` rises with each request of it. The calls for a draft and `save` take both; without them nothing is compared. A draft with an older `n` than the last of that window changes nothing (when a page closes, requests overtake each other). `over` is the `rev` of the draft that the window loaded, from Doc or from a 409, and lets it go on from there.
+**Which window**: `by` is a random id of the window, `n` rises with each request of it. The calls for a draft and `save` take both; without them nothing is compared. A draft with an older `n` than the last of that window changes nothing (when a page closes, requests overtake each other), and a save or a DELETE leaves a draft of that window with a higher `n`. What a page could not hand over while it was closed is in the browser's localStorage, and it is sent with its own `by`, `n` and `over` when the editor opens again. `over` is the `rev` of the draft that the window loaded, from Doc or from a 409, and lets it go on from there; the calls for a draft and `save` take it. A save or a DELETE leaves the draft of another window alone, and a draft that another window's takes the place of goes to `drafts/old/`.
 
 **Map**: `{"map": "230/0", "zone": 230, "id": 0, "name": "Southern San d'Oria", "line": "Map #1 - First Floor" or null, "number": "230_1", "theme": "default", "alternate_of": "104/0" or null}`. Only maps with a `drawing.svg` (or `alternate.patch`) and a `map.svg`.
 

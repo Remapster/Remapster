@@ -292,7 +292,7 @@ class Editor:
             raise Refused(409, str(e), other=True, rev=e.rev) from None
 
     def drop_draft(self, key, body):
-        editdoc.put_away(self.bundle(key), *signed(body or {}))
+        editdoc.put_away(self.bundle(key), *signed(body or {}), (body or {}).get('over'))
         return {}
 
     def rebase(self, key, body):
@@ -308,7 +308,7 @@ class Editor:
         except editdoc.Behind as e:
             raise Refused(409, str(e), files=e.files) from None
         log.info('%s: saved %s', key, ', '.join(wrote) or 'nothing new')
-        editdoc.put_away(b, *signed(body))
+        editdoc.put_away(b, *signed(body), body.get('over'))
         return {'doc': self.doc(key), **(self.compose(key) if body.get('compose') else {'job': None})}
 
     def compose(self, key, _=None):

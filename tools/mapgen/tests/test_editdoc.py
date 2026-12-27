@@ -5,6 +5,7 @@ import glob
 import json
 import os
 import shutil
+import subprocess
 import tempfile
 import threading
 import unittest
@@ -151,6 +152,30 @@ class Save(Repo):
             E.save(self.b, {**state, 'title': {'size': 9}}, base)
         self.assertNotIn('Never', self.file('labels.json'))
 
+    def test_automatic_again_after_mg_title_took_the_place_by_hand(self):
+        shutil.copytree(os.path.join(REPO, 'assets/ornaments'), os.path.join(self.repo, 'assets/ornaments'))
+        for part, was in (('title', [900, 600]), ('compass', [500, 900])):
+            auto = E.PARTS[1 if part == 'title' else 2].module.work_out(self.b, self.repo)[0]['generated']
+            state, base = self.state()
+            E.save(self.b, {**state, part: {'at': was, 'size': .6}}, base)
+            self.write(f'{part}.json', json_text(E.PARTS[1 if part == 'title' else 2].module.work_out(self.b, self.repo)[0]))
+            self.assertEqual(json.loads(self.file(f'{part}.json'))['generated']['at'], was)
+            self.assertEqual(E.generated(self.b)[part], auto)
+            state, base = self.state()
+            E.save(self.b, {**state, part: {}}, base)
+            self.assertEqual({k: json.loads(self.file(f'{part}.json'))[k] for k in ('generated', 'by_hand')}, {'generated': auto, 'by_hand': {}})
+
+    def test_a_label_that_is_again_as_in_git_has_no_mark(self):
+        git = lambda *a: subprocess.run(['git', '-C', self.repo, '-c', 'user.name=t', '-c', 'user.email=t@t', *a], check=True, capture_output=True)
+        git('init', '-q'); git('add', 'zones'); git('commit', '-qm', 'x')
+        before, (state, base) = self.file('labels.json'), self.state()
+        moved = copy.deepcopy(state)
+        moved['labels'][0]['label']['offset'] = [1, 2]
+        E.save(self.b, moved, base)
+        self.assertIn('by_hand', self.file('labels.json'))
+        E.save(self.b, state, E.read(self.b))
+        self.assertEqual(self.file('labels.json'), before)
+
     def test_a_map_without_a_title_has_none_in_its_state(self):
         os.remove(os.path.join(self.b.zone, 'title.json'))
         state, base = self.state()
@@ -292,6 +317,16 @@ class Drafts(Repo):
         E.keep_draft(self.b, {'v': 'b'}, base, 'b', 2, over=e.exception.rev)
         self.assertRaises(E.Elsewhere, E.keep_draft, self.b, {'v': 'a'}, base, 'a', 2)
         self.assertEqual(E.draft(self.b)['state'], {'v': 'b'})
+
+    def test_a_save_leaves_another_windows_draft_and_one_that_is_replaced_is_kept(self):
+        base, old = E.read(self.b), os.path.join(self.repo, E.FOLDER, 'drafts/old/*.json')
+        E.keep_draft(self.b, {'v': 'a'}, base, 'a', 1)
+        E.put_away(self.b, 'b', 1)
+        self.assertEqual(E.draft(self.b)['state'], {'v': 'a'})
+        E.keep_draft(self.b, {'v': 'b'}, base, 'b', 2, over='a:1')
+        self.assertEqual([json.loads(text_of(p))['state'] for p in glob.glob(old)], [{'v': 'a'}])
+        E.put_away(self.b, 'c', 1, over='b:2')
+        self.assertIsNone(E.draft(self.b))
 
     def test_many_drafts_at_once_leave_a_whole_one_and_a_damaged_one_is_told(self):
         base = E.read(self.b)

@@ -20,6 +20,7 @@ import hashlib
 import json
 import os
 import re
+import subprocess
 import tempfile
 import threading
 import time
@@ -136,7 +137,7 @@ class Labels:
             return {}
         old = parsed('labels.json', data['labels.json']) if data['labels.json'] else {'labels': [], 'units': 'px'}
         was, was_gone = ({e['id']: e for e in old.get(k, []) if 'id' in e} for k in ('labels', 'removed'))
-        mine = [e for e in state.get('labels', []) if FROM not in e]
+        mine, git = [e for e in state.get('labels', []) if FROM not in e], None
         gone = [{k: v for k, v in e.items() if k != FROM} for e in state.get('removed', [])]
         _check(mine + gone)
         if data['labels.json'] is None and not mine + gone:
@@ -145,12 +146,22 @@ class Labels:
         for e in mine:
             before = was.get(e['id'])
             if before is None or e != before:
-                e = as_was(before or was_gone.get(e['id'], {}), {**e, MARK: True})
+                git = _in_git(bundle) if git is None else git
+                e = git[e['id']] if e == git.get(e['id']) else as_was(before or was_gone.get(e['id'], {}), {**e, MARK: True})
             labels.append(before if e == before else e)
         doc = {**old, 'labels': labels, 'removed': [as_was(was_gone.get(e['id']) or was.get(e['id'], {}), e) for e in gone]}
         if not gone:
             del doc['removed']
         return {'labels.json': rewrite(data['labels.json'], doc)}
+
+
+def _in_git(bundle):
+    """{id: label} of labels.json as it was committed: a label that is again as there was not changed by anybody."""
+    p = subprocess.run(['git', '-C', bundle.repo, 'show', f'HEAD:zones/{bundle.map}/labels.json'], capture_output=True, stdin=subprocess.DEVNULL)
+    try:
+        return {e['id']: e for e in json.loads(p.stdout)['labels']} if p.returncode == 0 else {}
+    except (ValueError, KeyError, TypeError):
+        return {}
 
 
 def _check(entries):
@@ -168,7 +179,7 @@ def _check(entries):
 class Ornament:
     """title.json or compass.json: `by_hand` is the key of the state."""
     def __init__(self, key, module):
-        self.key, self.read, self.keys, self.files = key, module.read, (key,), (module.FILE,)
+        self.key, self.module, self.read, self.keys, self.files = key, module, module.read, (key,), (module.FILE,)
 
     def load(self, bundle, data):
         data = data[self.files[0]]
@@ -183,7 +194,7 @@ class Ornament:
         if hand is None:
             return {}
         doc = parsed(name, data[name])
-        new = rewrite(data[name], {**doc, 'by_hand': as_was(doc.get('by_hand', {}), hand)})
+        new = rewrite(data[name], {**doc, 'generated': self.automatic(bundle, doc, hand), 'by_hand': as_was(doc.get('by_hand', {}), hand)})
         with tempfile.TemporaryDirectory() as tmp:     # compose's own reader says what is wrong with it, before it is there
             with open(os.path.join(tmp, name), 'wb') as fh:
                 fh.write(new)
@@ -192,6 +203,15 @@ class Ornament:
             except SystemExit as e:
                 raise Wrong(str(e).replace(tmp + os.sep, '')) from None
         return {name: new}
+
+
+    def automatic(self, bundle, doc, hand):
+        """`generated` of the file `doc` when `hand` is its by_hand. `mg title` writes the place and size by hand there too, so without
+        them they are worked out anew."""
+        was, got = doc.get('by_hand', {}), doc.get('generated', {})
+        if any(k in was and k not in hand and got.get(k) == was[k] for k in ('at', 'place', 'size')):
+            return self.module.work_out(bundle, bundle.repo, hand=hand)[0]['generated']
+        return got
 
 
 # Each has `files`, `keys`, load(bundle, {file: its bytes or None}) -> its keys, and save(bundle, the same, state) -> {file: new bytes}
@@ -215,13 +235,13 @@ def read(bundle):
 
 
 def generated(bundle):
-    """{title, compass}: what the tools worked out for them, where there is a file."""
+    """{title, compass}: what the tools work out for them without anything by hand, where there is a file."""
     out = {}
     for part in PARTS:
         if isinstance(part, Ornament):
             data = data_of(os.path.join(bundle.zone, part.files[0]))
             if data:
-                out[part.key] = parsed(part.files[0], data).get('generated', {})
+                out[part.key] = part.automatic(bundle, parsed(part.files[0], data), {})
     return out
 
 
@@ -385,6 +405,11 @@ def _late(bundle, by, n):
     return late
 
 
+def _others(there, by, over):
+    """Whether the draft `there` is another window's than `by`, and not the one (`over`, its `rev`) that `by` began from."""
+    return bool(by and there and there.get('by') not in (None, by) and rev(there) != over)
+
+
 def keep_draft(bundle, state, base, by=None, n=None, over=None):
     """Keep what a person changed. Returns the time. `by`: the window it comes from, `n`: its number there; an older one than the last
     changes nothing. `over`: the `rev` of the draft that the window began from. Elsewhere when another window's draft is there."""
@@ -392,26 +417,36 @@ def keep_draft(bundle, state, base, by=None, n=None, over=None):
         if _late(bundle, by, n):
             return stamp()
         there = draft(bundle)
-        if by and there and there.get('by') not in (None, by) and rev(there) != over:
+        if _others(there, by, over):
             raise Elsewhere(rev(there))
+        if by and there and there.get('by') not in (None, by):
+            _aside(bundle)                        # what another window had is not lost when this one goes on in its place
         at = stamp()
         atomic_write(_draft(bundle), json.dumps({'map': bundle.map, 'at': at, **({'by': by, 'n': n} if by else {}), 'state': state, 'base': base},
                                                 ensure_ascii=False))
         return at
 
 
-def put_away(bundle, by=None, n=None):
-    """Move the map's draft to drafts/old/, where the last OLD of each map are. `by`, `n`: as for `keep_draft`, so that a draft which the
-    window sent before, and which comes in after this, does not bring it back."""
+def put_away(bundle, by=None, n=None, over=None):
+    """Move the map's draft away, unless it is another window's. `by`, `n`, `over`: as for `keep_draft`, so that a draft which the window
+    sent before, and which comes in after this, does not bring it back; one that it sent after this stays."""
     with LOCK:
         _late(bundle, by, n)
-        if not os.path.exists(_draft(bundle)):
+        there = draft(bundle) if by else None
+        if _others(there, by, over) or there and there.get('by') == by and there.get('n', n) > n:
             return
-        old = folder(bundle.repo, 'drafts', 'old')
-        os.makedirs(old, exist_ok=True)
-        osys.replace(_draft(bundle), os.path.join(old, f'{flat(bundle.map)}.{time.time_ns()}.json'))
-        for p in sorted(glob.glob(os.path.join(glob.escape(old), f'{flat(bundle.map)}.*.json')))[:-OLD]:
-            osys.remove(p)
+        _aside(bundle)
+
+
+def _aside(bundle):
+    """Move the map's draft, if there is one, to drafts/old/, where the last OLD of each map are."""
+    if not os.path.exists(_draft(bundle)):
+        return
+    old = folder(bundle.repo, 'drafts', 'old')
+    os.makedirs(old, exist_ok=True)
+    osys.replace(_draft(bundle), os.path.join(old, f'{flat(bundle.map)}.{time.time_ns()}.json'))
+    for p in sorted(glob.glob(os.path.join(glob.escape(old), f'{flat(bundle.map)}.*.json')))[:-OLD]:
+        osys.remove(p)
 
 
 def drafts(repo='.'):
