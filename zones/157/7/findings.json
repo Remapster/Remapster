@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "157/7",
- "next_id": 2,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -75,6 +75,144 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F005",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "F-6",
+   "box": [
+    772,
+    826,
+    834,
+    892
+   ],
+   "ids": [
+    "wall-t57898",
+    "wall-tb4951"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "The head of the northwest stairs has no ledge, and a wall crosses the flat floor beside it",
+   "text": "The spiral stairs end in the west at y 832, at a height of about 107.5 yalms. The hall floor south of that line lies at about 95.7, and in 3D a sheer wall stands along it. The map draws no line there, so the head of the stairs seems to run level into the hall (W-05). Instead wall-t57898 goes on from (775,832) to (795,876), across floor of one height on both sides, where the traced walls and the 3D view show nothing past the tower's own wall at about (778,850). 157/8 draws the same kind of stairs in its northeast rightly: a ledge at the head, and open floor from there to the foot. Right: a ledge from (775,832) to (813,832), wall-tb4951 ending at (813,832), and no arc over the flat floor to (795,876). The foot of the stairs, at x 832 between y 851 and 889, stays open. The outer wall of the hall still has to meet the stairs' wall at about (777,847).",
+   "status": "open"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F008",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    963,
+    963,
+    1085,
+    1085
+   ],
+   "ids": [
+    "wall-tb7395"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The central pillar has another shape than on 157/6 and 157/8",
+   "text": "The pillar is the same on all floors: four gently bowed sides that meet in corners at about (974,974). 157/6 and 157/8 draw it so. Here it has twelve straight sides (Z-01: one drawing for one landmark). Right: the outline of 157/8, wall-t01488.",
+   "status": "open"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F013",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-4",
+   "box": [
+    480,
+    480,
+    1560,
+    1560
+   ],
+   "ids": [
+    "tower-outline"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "title": "The tower's outline lies off centre",
+   "text": "Its centre is at about (1018,1019), while the tower's centre, by the pillar and the round chambers, is (1024,1024), where 157/4, 157/5 and 157/8 have the outline. It seems traced from the game map without the shift that lines the game map up with the data. The line jumps when a player changes maps (Z-01). Right: move it 6 px east and 5 px south.",
+   "status": "open"
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F015",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "F-9",
+   "box": [
+    794,
+    1206,
+    844,
+    1240
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The steps up to the four small platforms are missing",
+   "text": "In 3D the short way up to the platform has steps, as on 157/4, 157/6 and 157/9, which draw three or so thin lines between its two sides. Here the four are plain floor (F-08, Z-01). Right: the same lines, class rm-s-stair, between the sides of ledge-1 to ledge-4. Also in: H-6, J-6, J-9.",
+   "status": "open"
   }
  ]
 }
