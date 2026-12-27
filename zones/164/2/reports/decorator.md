@@ -14,3 +14,7 @@ Unsure:
 - The game map draws several cells that the drawing leaves out, as the data has no floor there (handoff `cells-only-on-game-map`).
 - The pillars are not on the game map. They can go if the halls should stay plain.
 - The ladder mark is close to the smallest size that still reads.
+
+## Round r1
+
+The cartographer closed the short tunnel behind the cave platform (F001). It touches none of the decor or the label, so both stay as they were. The tunnel is level cave floor that leads nowhere, and gets no stairs, name or arrow. The preview was checked again: the ladder mark still meets the platform's edge.
