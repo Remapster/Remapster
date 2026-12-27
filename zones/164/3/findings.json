@@ -131,6 +131,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The crates' north-east side is moved south-west and set parallel to ledge-10, about 5 px from its middle line, which leaves some 2 px of clear floor. The south-west side moved by at most 1 px. The crates stay on the stage.",
+     "changed": [
+      "south-crates"
+     ]
     }
    ]
   },
@@ -242,6 +252,19 @@
       1,
       0
      ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Four 4 px squares in rm-f-ink_deco, centred on (1176, 850), (1192, 850), (1176, 866) and (1192, 866), as the texture shows them.",
+     "changed": [
+      "pillar-1",
+      "pillar-2",
+      "pillar-3",
+      "pillar-4"
+     ]
     }
    ],
    "role": "decorator",
@@ -273,6 +296,16 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "partly",
+     "text": "A ladder is drawn at the platform's south-east side, beside the notch. In the texture and in 3D it stands at about (1047, 880), not (1050, 878). Its style and size are my own choice: the drawing of 164/2 is not in my folder, so I could not compare the two. Please check it against ladder-platform there; if it differs, send me its path data and class.",
+     "changed": [
+      "ladder-platform"
      ]
     }
    ],

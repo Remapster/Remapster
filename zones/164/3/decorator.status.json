@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "4b266c481f922698c9d268c309af92dc7bd322da",
+    "edges.geojson": "e7622de66edfab2c4135499c94792d7068e43b9f",
+    "features.geojson": "aec4d2376258f1e85fd5c9d650ac232efc35f11a",
+    "frame.json": "4e0e3bc2c361ffa93ef7af096952dd5e35b5464e",
+    "trim.json": "b84b14168fe542205de789622e223216f1a98be2",
+    "walkable.geojson": "09d43316d754aad54eaa67f8c501d4ff6d8ba8ba"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -35,7 +53,7 @@
   },
   {
    "id": "added-landmarks",
-   "text": "The furnace in the upper hall and the crates on the south stage are in the data but not on the game map. The furnace is the one thing to find one's way by in the hall; the crates explain the short ledge beside them.",
+   "text": "The furnace and four pillars in the upper hall, the crates on the south stage and the ladder at the cave's platform are in the data but not on the game map. Furnace: the one thing to find one's way by in the hall. Crates: they explain the short ledge beside them. Pillars and ladder: asked for in F006 and F007, to match 164/2.",
    "applies_to": {
     "box": [
      968,
@@ -70,18 +88,12 @@
    "at": "2026-12-27"
   },
   {
-   "id": "west-passage-dashed",
-   "text": "In the preview the way past door _4kv at (672, 944) has dashed sides and the one past door _4k9 at (800, 944) solid ones. Both lead through a door to 164/2. If they are the same kind of way, data-covered on floor-2 or floor-3 makes them alike; I have not checked what lies over them.",
+   "id": "ladder-style",
+   "text": "ladder-platform is drawn without sight of the one on 164/2, which is not in this folder: two rails 3 px apart each way, 8 px out each way, two rungs, rm-s-decoration. The real ladder stands nearly upright, so its length on the map is a sign, not a measure. If 164/2 differs, its size and class are needed here.",
    "applies_to": {
-    "box": [
-     660,
-     924,
-     812,
-     962
-    ]
+    "feature": "ladder-platform"
    },
    "for": [
-    "cartographer",
     "reviewer"
    ],
    "units": "px",
@@ -104,6 +116,23 @@
    },
    "outputs": {
     "decor.svg": "dfb18712b38044727877d8c5768a57f60138167e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "4b266c481f922698c9d268c309af92dc7bd322da",
+    "edges.geojson": "e7622de66edfab2c4135499c94792d7068e43b9f",
+    "features.geojson": "aec4d2376258f1e85fd5c9d650ac232efc35f11a",
+    "frame.json": "4e0e3bc2c361ffa93ef7af096952dd5e35b5464e",
+    "trim.json": "b84b14168fe542205de789622e223216f1a98be2",
+    "walkable.geojson": "09d43316d754aad54eaa67f8c501d4ff6d8ba8ba"
+   },
+   "outputs": {
+    "decor.svg": "bea926e604cf9d87b132e1d547f58f27a83f3e91",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
