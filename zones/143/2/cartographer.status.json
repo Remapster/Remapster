@@ -1,0 +1,253 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f8b02b41f88a9ae2ea50ccb31242f6035210552c",
+    "features.geojson": "8acc4098d76568343b75dff30c0ca6f3787fc280",
+    "frame.json": "1d07d169daf4658fa95a226d225e78281a26542c",
+    "trim.json": "af9696240be8a3fdfbdbb8815089d0597d2fff9d",
+    "walkable.geojson": "89dc24c39870439792dad81b9d4fe38e6b5cc915"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "channel-open",
+   "text": "The channel through the mill chamber is left out of the floor on purpose, for the water: the crescent inside the ring of the gallery, the strip east of the gallery's tip, and the channel south between the two banks. The two lines that run on to y 970 are its sides where it goes into the rock, as on the game map; they end open.",
+   "applies_to": {
+    "box": [
+     1100,
+     836,
+     1146,
+     972
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-bank",
+   "meant": true,
+   "text": "The bank east of the channel has no floor link to the rest. The channel lies 2 to 4 yalm below it with steep sides; whether people wade across is not in the data. It is drawn at full strength, as on the game map, not as unreached.",
+   "applies_to": {
+    "box": [
+     1124,
+     880,
+     1147,
+     955
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "island-under-ring",
+   "meant": true,
+   "text": "The lower floor seen through the opening of the gallery is one floor with the west bank: it runs on under the gallery. Only its shore is dashed there. The chamber's own wall under the ring is left out: beside the ring's edges it made crumbs of dashes, and on the west side it cut the gallery's height tone in two.",
+   "applies_to": {
+    "box": [
+     1098,
+     838,
+     1141,
+     892
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "mill-spot",
+   "text": "The refining machine belongs here, about 1116 to 1124 by 861 to 881 px. The gallery's floor is drawn through under it, and its inner edge at y 867 runs behind it. The grating west of it (1108 to 1115 by 857 to 867, at 23.4 yalm) is not drawn as floor: nobody gets to it.",
+   "applies_to": {
+    "box": [
+     1108,
+     856,
+     1131,
+     881
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-steps",
+   "meant": true,
+   "text": "North alcove of the hall: a step of about 2 yalm, too high to walk up, so it has a ledge although the game map draws none.",
+   "applies_to": {
+    "box": [
+     1030,
+     726,
+     1070,
+     738
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-steps-south",
+   "meant": true,
+   "text": "South alcove of the hall: the same step of about 2 yalm, with a ledge the game map does not draw.",
+   "applies_to": {
+    "box": [
+     1046,
+     797,
+     1079,
+     810
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-heap-drawn",
+   "text": "The closed outline in the hall is a solid heap of rock, no hole and no pit. It follows the texture and is smaller than on the game map.",
+   "applies_to": {
+    "box": [
+     1033,
+     745,
+     1080,
+     786
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "narrow-spots-open",
+   "text": "The game map breaks the tunnel at both spots. In the data the floor runs on under a low rock lip, about 8 px wide, so both are drawn as open, narrow ways. Not proven that people get through.",
+   "applies_to": {
+    "box": [
+     1240,
+     768,
+     1256,
+     786
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "narrow-spots-open-east",
+   "text": "The second of the two spots, as narrow-spots-open.",
+   "applies_to": {
+    "box": [
+     1305,
+     832,
+     1322,
+     850
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passage-strips",
+   "text": "The game map draws a chamber behind the west and the east passage to map 1. That floor belongs to map 1, so only a short strip is drawn. The east strip bends south-east to stay clear of the climbing tunnel. The south one is the gated tunnel to map 3 in the rock over the channel, so its sides are dashed.",
+   "applies_to": {
+    "box": [
+     858,
+     792,
+     898,
+     808
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lift-not-drawn",
+   "meant": true,
+   "text": "No floor of this map lies at the lift and the game map draws nothing there: nothing is drawn, and no link belongs here.",
+   "applies_to": {
+    "box": [
+     1108,
+     1042,
+     1130,
+     1062
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f8b02b41f88a9ae2ea50ccb31242f6035210552c",
+    "features.geojson": "8acc4098d76568343b75dff30c0ca6f3787fc280",
+    "frame.json": "1d07d169daf4658fa95a226d225e78281a26542c",
+    "trim.json": "af9696240be8a3fdfbdbb8815089d0597d2fff9d",
+    "walkable.geojson": "89dc24c39870439792dad81b9d4fe38e6b5cc915"
+   },
+   "outputs": {
+    "drawing.svg": "2d1b3087887bb01627011f51e6291fea77ca0265"
+   }
+  }
+ ]
+}
