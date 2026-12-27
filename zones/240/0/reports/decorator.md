@@ -1,24 +1,21 @@
 # Port Windurst (240/0), decorator, r0
 
-## Remark
-- upper-river-bridge: followed. The bridge is as the cartographer drew it; the river runs on beneath it and no water lies over it.
+## Remarks
+- labels-as-before: followed. The 11 names have the places, types and leaders of the remark, to the px. The exits, Blacktea River and Shiva's Gate are untouched.
+- upper-river-bridge: followed. The bridge is as the cartographer drew it, with no water over it.
 
-## Drawn
-- Water: the bay and the Blacktea River, as one shape.
-- Gold, as on the game map: three warehouses, the Consulate of Bastok, the Orastery with its domes, the Air Travel Agency, the round stall and the four shop ships.
-- The lighthouse, the poles beside the two docks, and the two great roots at the Residential Area.
-- Stairs: the Residential Area, the consulate, the Air Travel Agency and the warehouse doors.
-- Every name of the game map, and the four exits with their arrows at the road ends.
+## Findings
+- F011: fixed. The guild's dot stands in the middle of its ship.
+- F012: fixed. Both roots have a round foot, and the trunk's sides run on past the back wall as two short lines.
+- F013: fixed. The consulate's inner square ends on the north-east wall.
 
 ## Kept from earlier findings
-- F001: the inner sides of the Orastery's outside stairs show.
-- F003: all four shops are lettered alike.
-- F004: no water inside the ringed jetties.
-- F007: the covered way to the half ring shows as two dashed lines on the gold.
-- F008: the leader of Hohbiba-Mubiba's keeps clear of the gangway.
+- F001, F004, F007: nothing changed there.
+- F003: all four shops are lettered alike, now in the building type.
+- F008: the leader of Hohbiba-Mubiba's leaves the ship at a slant, crosses the tip of the walkway beside it and keeps clear of the gangway.
 
 ## Unsure of
-- The shop names and Fishmonger Landing have the smallest, palest type, as no larger one fits off the water and between the lines.
-- The two dashed lines on the Orastery are not on the game map.
-- The coast south-west of (243,1728) is drawn by eye; the data ends there.
-- The small arch at the mouth of the way to the Residential Area is left out.
+- The walls under the two roots still have a cornered foot. The roots cover it; the handoff asks the cartographer to round it.
+- The leader of Hohbiba-Mubiba's crosses the whole east cape to reach its name, as the remark has it.
+- The suggested place for Blacktea River in water-names.json is not used, as the remark keeps the name where it is.
+- The two dashed lines on the Orastery and the coast south-west of (243,1728) are not on the game map, as before.

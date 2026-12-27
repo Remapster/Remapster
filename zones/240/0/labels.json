@@ -1,440 +1,479 @@
 {
- "units": "px",
- "labels": [
-  {
-   "anchor": {
-    "map": [
-     162.96,
-     576.08
-    ]
-   },
-   "arrow": {
-    "angle": 180.0,
-    "gap": 50,
-    "length": 44
-   },
-   "id": "exit.zone_line:z6o0",
-   "label": {
-    "align": "left",
-    "offset": [
-     -72,
-     -190
-    ],
-    "text": "West Sarutabaruta",
-    "valign": "middle",
-    "wrap": 320
-   },
-   "link": {
-    "zone": 115
-   },
-   "note": "exits.json: the exit label compose generates (rid:z6o0>z373)",
-   "style": "label.exit.field",
-   "type": "exit"
-  },
-  {
-   "anchor": {
-    "map": [
-     593.32,
-     525.48
-    ]
-   },
-   "arrow": {
-    "angle": 290.0,
-    "gap": 160,
-    "length": 56
-   },
-   "id": "exit.zone_line:z6o2",
-   "label": {
-    "align": "center",
-    "offset": [
-     72,
-     -278
-    ],
-    "text": "Windurst Waters",
-    "valign": "middle",
-    "wrap": 500
-   },
-   "link": {
-    "zone": 238
-   },
-   "note": "exits.json: the exit label compose generates (rid:z6o2>z6m3)",
-   "style": "label.exit.city",
-   "type": "exit"
-  },
-  {
-   "anchor": {
-    "map": [
-     1697.8,
-     640.24
-    ]
-   },
-   "arrow": {
-    "angle": 5.0,
-    "gap": 120,
-    "length": 70
-   },
-   "id": "exit.zone_line:z6o4",
-   "label": {
-    "align": "left",
-    "offset": [
-     44,
-     -126
-    ],
-    "text": "Windurst Woods",
-    "valign": "middle",
-    "wrap": 320
-   },
-   "link": {
-    "zone": 241
-   },
-   "note": "exits.json: the exit label compose generates (rid:z6o4>z6p3)",
-   "style": "label.exit.city",
-   "type": "exit"
-  },
-  {
-   "anchor": {
-    "map": [
-     1593,
-     369.6
-    ]
-   },
-   "arrow": {
-    "angle": 270.0,
-    "gap": 10,
-    "length": 58
-   },
-   "id": "exit.residential:zmre",
-   "label": {
-    "align": "center",
-    "offset": [
-     0,
-     -126
-    ],
-    "text": {
-     "key": "exit.residential"
+  "labels": [
+    {
+      "anchor": {
+        "map": [
+          162.96,
+          576.08
+        ]
+      },
+      "arrow": {
+        "angle": 180.0,
+        "gap": 50,
+        "length": 44
+      },
+      "id": "exit.zone_line:z6o0",
+      "label": {
+        "align": "left",
+        "offset": [
+          -72,
+          -190
+        ],
+        "text": "West Sarutabaruta",
+        "valign": "middle",
+        "wrap": 320
+      },
+      "link": {
+        "zone": 115
+      },
+      "note": "exits.json: the exit label compose generates (rid:z6o0>z373)",
+      "style": "label.exit.field",
+      "type": "exit"
     },
-    "valign": "middle",
-    "wrap": 320
-   },
-   "note": "exits.json: the exit label compose generates (rid:zmre)",
-   "style": "label.exit.residential",
-   "type": "exit"
-  },
-  {
-   "id": "place.shiva",
-   "type": "place",
-   "anchor": {
-    "map": [
-     230,
-     728
-    ]
-   },
-   "label": {
-    "text": "Shiva's Gate",
-    "offset": [
-     0,
-     0
-    ],
-    "align": "center",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (230, 728)"
-  },
-  {
-   "id": "place.fishmonger",
-   "type": "door",
-   "anchor": {
-    "map": [
-     582,
-     750
-    ]
-   },
-   "label": {
-    "text": "Fishmonger\nLanding",
-    "offset": [
-     0,
-     0
-    ],
-    "align": "center",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (570, 747); smaller type: it stands between the cliff, the consulate steps and the Orastery"
-  },
-  {
-   "id": "water.blacktea",
-   "type": "water_name",
-   "anchor": {
-    "map": [
-     1152,
-     490
-    ]
-   },
-   "label": {
-    "text": "Blacktea River",
-    "offset": [
-     0,
-     0
-    ],
-    "align": "center",
-    "valign": "middle",
-    "rotate": -90
-   },
-   "note": "gamemap: printed at (1155, 636); turned along the river"
-  },
-  {
-   "id": "building.consulate",
-   "type": "building",
-   "anchor": {
-    "map": [
-     690,
-     682
-    ]
-   },
-   "label": {
-    "text": "Consulate\nof Bastok",
-    "offset": [
-     148,
-     -300
-    ],
-    "align": "left",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (945, 393)",
-   "leader": {
-    "points": [],
-    "shape": "straight",
-    "start": "dot"
-   }
-  },
-  {
-   "id": "building.warehouse-1",
-   "type": "building",
-   "anchor": {
-    "map": [
-     866,
-     655
-    ]
-   },
-   "label": {
-    "text": "Warehouse 1",
-    "offset": [
-     39,
-     -179
-    ],
-    "align": "left",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (1129, 484); moved west, clear of the river",
-   "leader": {
-    "points": [],
-    "shape": "straight",
-    "start": "dot"
-   }
-  },
-  {
-   "id": "building.warehouse-2",
-   "type": "building",
-   "anchor": {
-    "map": [
-     920,
-     655
-    ]
-   },
-   "label": {
-    "text": "Warehouse 2",
-    "offset": [
-     -2,
-     -125
-    ],
-    "align": "left",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (1131, 548); moved west, clear of the river",
-   "leader": {
-    "points": [],
-    "shape": "straight",
-    "start": "dot"
-   }
-  },
-  {
-   "id": "building.orastery",
-   "type": "building",
-   "anchor": {
-    "map": [
-     619,
-     921
-    ]
-   },
-   "label": {
-    "text": "Orastery",
-    "offset": [
-     144,
-     131
-    ],
-    "align": "left",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (768, 1068)",
-   "leader": {
-    "points": [],
-    "shape": "straight",
-    "start": "dot"
-   }
-  },
-  {
-   "id": "building.air-travel",
-   "type": "building",
-   "anchor": {
-    "map": [
-     1645,
-     815
-    ]
-   },
-   "label": {
-    "text": "Air Travel Agency",
-    "offset": [
-     32,
-     -92
-    ],
-    "align": "left",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (1705, 1012); moved to the land, as it is printed on water",
-   "leader": {
-    "points": [],
-    "shape": "straight",
-    "start": "dot"
-   }
-  },
-  {
-   "id": "building.lighthouse",
-   "type": "building",
-   "anchor": {
-    "map": [
-     1464,
-     1881
-    ]
-   },
-   "label": {
-    "text": "Lighthouse",
-    "offset": [
-     271,
-     -47
-    ],
-    "align": "left",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (1605, 1787); moved to the land, as it is printed on water",
-   "leader": {
-    "points": [],
-    "shape": "straight",
-    "start": "dot"
-   }
-  },
-  {
-   "id": "shop.kususu",
-   "type": "door",
-   "anchor": {
-    "map": [
-     1024,
-     956
-    ]
-   },
-   "label": {
-    "text": "Kususu's\nHoodoos",
-    "offset": [
-     248,
-     -50
-    ],
-    "align": "left",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (1260, 918); the shops share one smaller type and stand on the capes, as names may not lie on water",
-   "leader": {
-    "points": [],
-    "shape": "straight",
-    "start": "dot"
-   }
-  },
-  {
-   "id": "shop.hohbiba",
-   "type": "door",
-   "anchor": {
-    "map": [
-     1020,
-     1085
-    ]
-   },
-   "label": {
-    "text": "Hohbiba-\nMubiba's\nWands of\nWonder",
-    "offset": [
-     252,
-     -57
-    ],
-    "align": "left",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (1358, 1163); the shops share one smaller type and stand on the capes, as names may not lie on water",
-   "leader": {
-    "points": [
-     [
-      55,
-      -32
-     ]
-    ],
-    "shape": "straight",
-    "start": "dot"
-   }
-  },
-  {
-   "id": "shop.guruna",
-   "type": "door",
-   "anchor": {
-    "map": [
-     1011,
-     1219
-    ]
-   },
-   "label": {
-    "text": "Guruna-\nMaguruna\nTailoring",
-    "offset": [
-     207,
-     -51
-    ],
-    "align": "left",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (1387, 1420); the shops share one smaller type and stand on the capes, as names may not lie on water",
-   "leader": {
-    "points": [],
-    "shape": "straight",
-    "start": "dot"
-   }
-  },
-  {
-   "id": "shop.guild",
-   "type": "door",
-   "anchor": {
-    "map": [
-     414,
-     960
-    ]
-   },
-   "label": {
-    "text": "Fishermen's\nGuild",
-    "offset": [
-     -144,
-     -88
-    ],
-    "align": "right",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (430, 1146); the shops share one smaller type and stand on the capes, as names may not lie on water",
-   "leader": {
-    "points": [],
-    "shape": "straight",
-    "start": "dot"
-   }
-  }
- ]
+    {
+      "anchor": {
+        "map": [
+          593.32,
+          525.48
+        ]
+      },
+      "arrow": {
+        "angle": 290.0,
+        "gap": 160,
+        "length": 56
+      },
+      "id": "exit.zone_line:z6o2",
+      "label": {
+        "align": "center",
+        "offset": [
+          72,
+          -278
+        ],
+        "text": "Windurst Waters",
+        "valign": "middle",
+        "wrap": 500
+      },
+      "link": {
+        "zone": 238
+      },
+      "note": "exits.json: the exit label compose generates (rid:z6o2>z6m3)",
+      "style": "label.exit.city",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          1697.8,
+          640.24
+        ]
+      },
+      "arrow": {
+        "angle": 5.0,
+        "gap": 120,
+        "length": 70
+      },
+      "id": "exit.zone_line:z6o4",
+      "label": {
+        "align": "left",
+        "offset": [
+          44,
+          -126
+        ],
+        "text": "Windurst Woods",
+        "valign": "middle",
+        "wrap": 320
+      },
+      "link": {
+        "zone": 241
+      },
+      "note": "exits.json: the exit label compose generates (rid:z6o4>z6p3)",
+      "style": "label.exit.city",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          1593,
+          369.6
+        ]
+      },
+      "arrow": {
+        "angle": 270.0,
+        "gap": 10,
+        "length": 58
+      },
+      "id": "exit.residential:zmre",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          -126
+        ],
+        "text": {
+          "key": "exit.residential"
+        },
+        "valign": "middle",
+        "wrap": 320
+      },
+      "note": "exits.json: the exit label compose generates (rid:zmre)",
+      "style": "label.exit.residential",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          230,
+          728
+        ]
+      },
+      "id": "place.shiva",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          0
+        ],
+        "text": "Shiva's Gate",
+        "valign": "middle"
+      },
+      "note": "gamemap: printed at (230, 728)",
+      "type": "place"
+    },
+    {
+      "anchor": {
+        "map": [
+          580,
+          753
+        ]
+      },
+      "id": "place.fishmonger",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          0
+        ],
+        "text": "Fishmonger\nLanding",
+        "valign": "middle"
+      },
+      "note": "gamemap: printed at (570, 747); placed as remark labels-as-before asks",
+      "type": "door"
+    },
+    {
+      "anchor": {
+        "map": [
+          1152,
+          490
+        ]
+      },
+      "id": "water.blacktea",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          0
+        ],
+        "rotate": -90,
+        "text": "Blacktea River",
+        "valign": "middle"
+      },
+      "note": "gamemap: printed at (1155, 636); turned along the river",
+      "type": "water_name"
+    },
+    {
+      "anchor": {
+        "map": [
+          690,
+          682
+        ]
+      },
+      "id": "building.consulate",
+      "label": {
+        "align": "left",
+        "offset": [
+          148,
+          -297
+        ],
+        "text": "Consulate\nof Bastok",
+        "valign": "middle"
+      },
+      "note": "gamemap: printed at (945, 393); placed as remark labels-as-before asks",
+      "type": "building",
+      "leader": {
+        "points": [
+          [
+            100,
+            -297
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      }
+    },
+    {
+      "anchor": {
+        "map": [
+          864,
+          650
+        ]
+      },
+      "id": "building.warehouse-1",
+      "label": {
+        "align": "left",
+        "offset": [
+          54,
+          -167
+        ],
+        "text": "Warehouse 1",
+        "valign": "middle"
+      },
+      "note": "gamemap: printed at (1129, 484); placed as remark labels-as-before asks",
+      "type": "building",
+      "leader": {
+        "points": [
+          [
+            33,
+            -167
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      }
+    },
+    {
+      "anchor": {
+        "map": [
+          921,
+          650
+        ]
+      },
+      "id": "building.warehouse-2",
+      "label": {
+        "align": "left",
+        "offset": [
+          -3,
+          -102
+        ],
+        "text": "Warehouse 2",
+        "valign": "middle"
+      },
+      "note": "gamemap: printed at (1131, 548); placed as remark labels-as-before asks",
+      "type": "building",
+      "leader": {
+        "points": [
+          [
+            -18,
+            -102
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      }
+    },
+    {
+      "anchor": {
+        "map": [
+          602,
+          866
+        ]
+      },
+      "id": "building.orastery",
+      "label": {
+        "align": "left",
+        "offset": [
+          10,
+          201
+        ],
+        "text": "Orastery",
+        "valign": "middle"
+      },
+      "note": "gamemap: printed at (768, 1068); placed as remark labels-as-before asks",
+      "type": "building",
+      "leader": {
+        "points": [
+          [
+            -34,
+            39
+          ],
+          [
+            -34,
+            201
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      }
+    },
+    {
+      "anchor": {
+        "map": [
+          1625,
+          855
+        ]
+      },
+      "id": "building.air-travel",
+      "label": {
+        "align": "left",
+        "offset": [
+          -40,
+          183
+        ],
+        "text": "Air Travel Agency",
+        "valign": "middle"
+      },
+      "note": "gamemap: printed at (1705, 1012); placed as remark labels-as-before asks",
+      "type": "building",
+      "leader": {
+        "points": [
+          [
+            -65,
+            183
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      }
+    },
+    {
+      "anchor": {
+        "map": [
+          1456,
+          1881
+        ]
+      },
+      "id": "building.lighthouse",
+      "label": {
+        "align": "center",
+        "offset": [
+          149,
+          -100
+        ],
+        "text": "Lighthouse",
+        "valign": "middle"
+      },
+      "note": "gamemap: printed at (1605, 1787); placed as remark labels-as-before asks",
+      "type": "building"
+    },
+    {
+      "anchor": {
+        "map": [
+          1037,
+          953
+        ]
+      },
+      "id": "shop.kususu",
+      "label": {
+        "align": "left",
+        "offset": [
+          57,
+          -48
+        ],
+        "text": "Kususu's\nHoodoos",
+        "valign": "middle"
+      },
+      "note": "gamemap: printed at (1260, 918); placed as remark labels-as-before asks",
+      "type": "building",
+      "leader": {
+        "points": [
+          [
+            23,
+            -48
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      }
+    },
+    {
+      "anchor": {
+        "map": [
+          1030,
+          1081
+        ]
+      },
+      "id": "shop.hohbiba",
+      "label": {
+        "align": "left",
+        "offset": [
+          378,
+          72
+        ],
+        "text": "Hohbiba-Mubiba's\nWands of Wonder",
+        "valign": "middle"
+      },
+      "note": "gamemap: printed at (1358, 1163); placed as remark labels-as-before asks",
+      "type": "building",
+      "leader": {
+        "points": [
+          [
+            80,
+            72
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      }
+    },
+    {
+      "anchor": {
+        "map": [
+          1005,
+          1223
+        ]
+      },
+      "id": "shop.guruna",
+      "label": {
+        "align": "left",
+        "offset": [
+          186,
+          185
+        ],
+        "text": "Guruna-Maguruna\nTailoring",
+        "valign": "middle"
+      },
+      "note": "gamemap: printed at (1387, 1420); placed as remark labels-as-before asks",
+      "type": "building",
+      "leader": {
+        "points": [
+          [
+            110,
+            185
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      }
+    },
+    {
+      "anchor": {
+        "map": [
+          416,
+          1005
+        ]
+      },
+      "id": "shop.guild",
+      "label": {
+        "align": "left",
+        "offset": [
+          58,
+          162
+        ],
+        "text": "Fishermen's\nGuild",
+        "valign": "middle"
+      },
+      "note": "gamemap: printed at (430, 1146); placed as remark labels-as-before asks",
+      "type": "building",
+      "leader": {
+        "points": [
+          [
+            40,
+            162
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      }
+    }
+  ],
+  "units": "px"
 }
