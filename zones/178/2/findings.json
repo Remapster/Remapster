@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "178/2",
- "next_id": 5,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -440,6 +440,80 @@
    "title": "The warp platforms have an inner ring that the other maps do not draw",
    "text": "The warp platform is one model on all maps of this zone: a round platform about 2 yalms up, with a smooth ramp between two low side walls. The five maps draw it in five ways (Z-01). The one drawing that fits them all is the ledge alone: a ring open at the ramp, with the ramp's two sides, the ramp plain and open at its foot. This map has a second, thin ring inside each platform. The game map draws none. Right: leave out these eight rings; the ledges stay as they are.",
    "status": "fixed"
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F012",
+   "loop": 2,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      2,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "E-6",
+   "box": [
+    564,
+    738,
+    588,
+    760
+   ],
+   "ids": [
+    "ledge-1",
+    "ledge-2",
+    "ledge-3",
+    "ledge-4",
+    "ledge-5",
+    "ledge-6",
+    "ledge-7",
+    "ledge-8"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The steps up to the warp platforms are not drawn, on 178/3 and 178/4 they are",
+   "text": "The way up to each warp platform is a flight of steps between two side walls: low, close 3D views show treads and risers on this map as on 178/3 and 178/4. My findings of r0 called it a smooth ramp and asked for it plain on all maps; that was wrong. F-08 asks for stair lines, and one model has one drawing (Z-01). Right: four rm-s-stair lines across each flight, about 4 px apart, between the two sides of the ledge, as stairs.dais-na-1 to -4 on 178/4. The ledges stay, and no line closes the foot. Also in: L-6, E-8, L-8, F-5, J-5, F-10, J-10.",
+   "status": "open"
+  },
+  {
+   "id": "F006",
+   "zone_finding": "F018",
+   "loop": 2,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      2,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "C-4",
+   "box": [
+    296,
+    448,
+    384,
+    536
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The steps from 178/1 stop at the passage, though they go on up here",
+   "text": "At both passages to 178/1 one flight of steps climbs from there into this map. 178/1 draws its half with stair lines, up to about 7 yalms. Here the floor goes on up from 8 to 16 yalms, with steps, round the bend to about x 384, and no stair lines show (F-08, Z-01). A 3D view from (345, 512), yaw 90, shows treads and risers. Right: rm-s-stair lines across the way from the passage at y 448 round the bend to about x 384, turned with the bend as stairs-west on 178/1 is, 4 to 6 px apart. Also in: M-4, from the passage at y 448 to about x 1664.",
+   "status": "open"
   }
  ]
 }
