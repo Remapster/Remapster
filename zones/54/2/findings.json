@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "54/2",
- "next_id": 6,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -135,6 +135,40 @@
     "decorator:assumed-coast": "followed"
    },
    "summary": "The two southern coast lines and the sea now fade out where the data ends, as the editor asked, and the measured coast is kept. The path, its loop and the inner caves are right and every way is open. Only the low finding on the piece past the exit to Talacca Cove is left."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2026-12-27T14:16Z",
+   "reviewed": {
+    "decor.svg": "f5aa297673c9127cb3f675d284693717510bb6ac",
+    "drawing.svg": "313b139647e7d4db9f3f40f4af8eeb04de7d8631",
+    "labels.json": "906ef67efe185df713e40f9679f8b4cd891f9414",
+    "map.svg": "050ea4ad30d59a95a130df0be057fb1a2bcde496"
+   },
+   "coverage": {
+    "D-5": "bare paper now: the assumed coast and its sea are gone, as F004 asked",
+    "G-5": "coast.north-west still joins the north tip and has not moved; buttress and stack clean",
+    "H-5": "unchanged: path and the open passage to 54/6 are right",
+    "G-6": "sea at full colour round the wreck timber, no change in shape; clean",
+    "H-6": "unchanged: islet, planks and path are right",
+    "G-7": "stack and stone loop unchanged, sea even; clean",
+    "H-7": "unchanged: path and cliff head are right",
+    "I-6": "unchanged: north-east arm closed at its rock, clean",
+    "J-6": "coast.north-east beside the reef has not moved and keeps its full strength",
+    "I-7": "buttress and pale east tip unchanged, joined to the coast",
+    "J-7": "sea and wreck timber, clean",
+    "D-8": "both tunnels of other maps lie on paper now; the cove keeps its line, but the sea in its north-east corner is thin",
+    "E-8": "coast.reef-west fades out as F005 asked; the sea's west edge at x 633 shows as a faint straight cut",
+    "E-9": "bare paper behind the reef, nothing to draw",
+    "F-8": "the sea thins toward the west over open water, softly; buttress and pale west tip unchanged and joined to coast.reef-west",
+    "G-8": "unchanged: west side of the loop, clean",
+    "F-9": "unchanged: pale west shore and buttresses are right",
+    "G-9": "unchanged: sea and wreck timber, clean",
+    "F-10": "unchanged: closed west end of the path, clean",
+    "G-11": "unchanged: exit open and named; the end of floor-3 still curls east (F001)"
+   },
+   "summary": "The assumed coast in the north and between the headland and the reef is gone, and what is left of it fades out near the data. The tunnels of the other maps no longer lie in the sea. The path is unchanged and every way is open. Three low blemishes are left: the end of the way past the exit, a faint straight cut in the sea, and thin water in the cove."
   }
  ],
  "findings": [
@@ -179,6 +213,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "floor-3 is unchanged: it still runs round the bend to (880, 1408) and fades out to the east, while the arrow starts at about (846, 1435) and points south-west. The cartographer has not run since."
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "floor-3 is unchanged: it still runs round the bend to (880, 1408) and fades out to the east, while the arrow points south-west. The cartographer has not run since."
     }
    ]
   },
@@ -322,6 +363,13 @@
       "coast.north-east",
       "water.sea"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "coast.north-west fades out by (742, 560) and coast.north-east by (1412, 598), and the sea fades with them. Past them there is only paper, also at the tunnels of 54/1 and 54/3. The coast beside the reef has not moved."
     }
    ],
    "role": "decorator",
@@ -341,7 +389,7 @@
    "category": "wrong",
    "title": "The northern coast is assumed too, yet runs at full strength to both edges of the map",
    "text": "The remark assumed-coast wants coast that no data shows to fade out where the data ends. That is done in the south, but not here. The texture and the 3D view of the whole zone show land and water only from about x 832 in the west to about x 1344 in the east; past that there is neither, up to both edges, and the game map has no coast there. The neighbouring maps do not show this coast either, and in part they speak against it: the tunnels of 54/1 at about (1860-1984, 480-590) and of 54/3 at about (410-500, 880-980) lie in this sea. On 54/1, 54/10 and 54/11 the coast ends soon after the data does. Right is the same as in the south of this map: let coast.north-west end a short way west of x 832 and coast.north-east a short way east of x 1344, both fading, and let water.sea fade out there with them. The coast beside the reef, at about (850-918, 560-608) and (1216-1306, 684-842), stays.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F005",
@@ -373,6 +421,13 @@
       "coast.reef-west",
       "water.sea"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The line between the headland and the reef is gone, and both tunnels lie on paper, held against the 3D view of the zone. That coast.headland ends at x 400, not east of x 440, is fine: the 3D view shows no water north of the headland there. Headland, cove and south point have not moved."
     }
    ],
    "role": "decorator",
@@ -391,7 +446,68 @@
    "category": "correctness",
    "title": "The coast between maps 54/3 and 54/2 leaves two tunnels of other maps in the sea",
    "text": "Between the headland of 54/3 and the reef nobody reaches, from about (440, 992) to (704, 1078), coast.south-west is assumed: the 3D view of the whole zone shows neither shore nor water there. The tunnel of 54/3 at about (410-500, 880-980) and that of 54/9 at about (530-620, 970-1040) come out north of the line, in the sea, though both run through rock. Let the line fade out east of the headland and again west of the reef, or run north of both tunnels, and let water.sea follow it. The headland, the cove and the south point, which follow 54/3, stay.",
-   "status": "open"
+   "status": "fixed"
+  },
+  {
+   "id": "F006",
+   "role": "decorator",
+   "cell": "E-8/b4",
+   "box": [
+    628,
+    1036,
+    644,
+    1080
+   ],
+   "ids": [
+    "water.sea"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "The sea ends in a faint straight cut at the west end of coast.reef-west",
+   "text": "From about (632, 1040) to (634, 1078) the edge of water.sea shows as a faint, straight, upright line: the water there still has some colour when it stops. Everywhere else the sea fades to nothing before its edge. S-05: no hard edge where the sea ends. Right: the water is gone before it reaches its edge here too, for example by carrying this edge of water.sea a little farther from the end of coast.reef-west. It must stay clear of the tunnel of 54/9 at about (530-620, 970-1040).",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "role": "decorator",
+   "cell": "D-8/a3",
+   "box": [
+    420,
+    1036,
+    468,
+    1090
+   ],
+   "ids": [
+    "water.sea",
+    "coast.headland"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "The sea is almost paper in the north-east corner of the cove",
+   "text": "In the cove of 54/3 the water loses most of its colour toward its corner at about (425-464, 1040-1080), right at the shore, while the rest of the cove is full. Before this change the corner was full too. S-05: the sea is strongest right at the land. The likely cause is the open edge of water.sea north of the headland: it starts at (400, 989), about 65 px from the corner, and its fade seems to reach across the headland. Right: full colour up to coast.south-west in the whole cove. Ending coast.headland and that edge of the sea farther west may do it: the 3D view shows water north of the headland only to about x 320. The cove's line stays.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
