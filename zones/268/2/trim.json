@@ -1,0 +1,291 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "caves",
+   "why": "all caves and tunnels of the map: no floor lies over other floor, so one trim shows them all",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "box": [
+      165,
+      170,
+      340,
+      217
+     ],
+     "h": 14,
+     "why": "roofs of the northern upper caves, floor about 10"
+    },
+    {
+     "op": "cut",
+     "box": [
+      165,
+      217,
+      221,
+      312
+     ],
+     "h": 14,
+     "why": "roofs of the western upper caves, floor about 10"
+    },
+    {
+     "op": "cut",
+     "box": [
+      267,
+      217,
+      340,
+      283
+     ],
+     "h": 14,
+     "why": "roofs of the eastern upper caves, floor about 10"
+    },
+    {
+     "op": "cut",
+     "box": [
+      296,
+      283,
+      340,
+      292
+     ],
+     "h": 14,
+     "why": "roof of the south-eastern upper cave, its southern end"
+    },
+    {
+     "op": "cut",
+     "box": [
+      232,
+      217,
+      243.5,
+      235
+     ],
+     "h": 14,
+     "why": "tunnel roof, foot of the climb to the high dead end"
+    },
+    {
+     "op": "cut",
+     "box": [
+      243.5,
+      217,
+      245,
+      235
+     ],
+     "h": 15.5,
+     "why": "tunnel roof, climb to the high dead end, floor 11 to 14"
+    },
+    {
+     "op": "cut",
+     "box": [
+      245,
+      217,
+      247,
+      235
+     ],
+     "h": 17.5,
+     "why": "tunnel roof, climb to the high dead end, floor 14 to 16"
+    },
+    {
+     "op": "cut",
+     "box": [
+      247,
+      217,
+      249,
+      235
+     ],
+     "h": 20.5,
+     "why": "tunnel roof, climb to the high dead end, floor 16 to 19"
+    },
+    {
+     "op": "cut",
+     "box": [
+      249,
+      217,
+      267,
+      235
+     ],
+     "h": 23,
+     "why": "roof of the high dead end, floor about 20"
+    },
+    {
+     "op": "cut",
+     "box": [
+      232,
+      235,
+      252,
+      246
+     ],
+     "h": -7,
+     "why": "roof of the low dead end, floor about -10"
+    },
+    {
+     "op": "cut",
+     "box": [
+      252,
+      235,
+      255,
+      246
+     ],
+     "h": -5,
+     "why": "tunnel roof, ramp to the low dead end, floor about -8.5"
+    },
+    {
+     "op": "cut",
+     "box": [
+      255,
+      235,
+      258,
+      246
+     ],
+     "h": -2.5,
+     "why": "tunnel roof, ramp to the low dead end, floor about -6"
+    },
+    {
+     "op": "cut",
+     "box": [
+      258,
+      235,
+      267,
+      246
+     ],
+     "h": -0.5,
+     "why": "tunnel roof, ramp to the low dead end, floor about -4"
+    },
+    {
+     "op": "cut",
+     "box": [
+      232,
+      246,
+      267,
+      249
+     ],
+     "h": 0.5,
+     "why": "tunnel roof, ramp to the low dead end, floor -3 to -1"
+    },
+    {
+     "op": "cut",
+     "box": [
+      221,
+      249,
+      223.5,
+      265
+     ],
+     "h": 10,
+     "why": "tunnel roof, western ramp, floor 6 to 8"
+    },
+    {
+     "op": "cut",
+     "box": [
+      223.5,
+      249,
+      225.5,
+      265
+     ],
+     "h": 7.5,
+     "why": "tunnel roof, western ramp, floor 3 to 5"
+    },
+    {
+     "op": "cut",
+     "box": [
+      225.5,
+      249,
+      230,
+      265
+     ],
+     "h": 5.5,
+     "why": "tunnel roof, western ramp, floor 0 to 3"
+    },
+    {
+     "op": "cut",
+     "box": [
+      230,
+      249,
+      267,
+      283
+     ],
+     "h": 3.5,
+     "why": "roofs of the large hall and the tunnels beside it, floor about 0"
+    },
+    {
+     "op": "cut",
+     "box": [
+      221,
+      265,
+      230,
+      283
+     ],
+     "h": 3.5,
+     "why": "tunnel roof beside the large hall, below the western ramp"
+    },
+    {
+     "op": "cut",
+     "box": [
+      221,
+      283,
+      283,
+      296
+     ],
+     "h": 3.5,
+     "why": "roofs of the large hall, floor about 0"
+    },
+    {
+     "op": "cut",
+     "box": [
+      283,
+      283,
+      286,
+      296
+     ],
+     "h": 5,
+     "why": "tunnel roof, eastern ramp, floor 0 to 3"
+    },
+    {
+     "op": "cut",
+     "box": [
+      286,
+      288,
+      296,
+      296
+     ],
+     "h": 7,
+     "why": "tunnel roof, eastern ramp, floor 3 to 5"
+    },
+    {
+     "op": "cut",
+     "box": [
+      286,
+      286,
+      296,
+      288
+     ],
+     "h": 9.5,
+     "why": "tunnel roof, eastern ramp, floor 5 to 7"
+    },
+    {
+     "op": "cut",
+     "box": [
+      286,
+      283,
+      296,
+      286
+     ],
+     "h": 11.5,
+     "why": "tunnel roof, eastern ramp, floor 7 to 10"
+    },
+    {
+     "op": "cut",
+     "box": [
+      221,
+      296,
+      340,
+      345
+     ],
+     "h": 3.5,
+     "why": "roofs of the hall's south and of the southern basin, floor 0 and about -6.5"
+    }
+   ]
+  }
+ ]
+}
