@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "7fba6f1ffb1f2c492d3c3344d75a525252ed2c22",
+    "edges.geojson": "f193dbd807c7d1d992dcab8f4511e88a7c8236a6",
+    "features.geojson": "7c1e807940b6d173e19579848a1cf461c9464c64",
+    "frame.json": "10281ead7a0824380fe5e83d420c5f6b96138c6d",
+    "trim.json": "120cc274c1191c44c17b301232c398d13c51e526",
+    "walkable.geojson": "de6a68082ca0502eff5d1d21c1c05651ec6fc00a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "shaft-missing",
+   "text": "The north-east cavern has an open round shaft at (1192, 741), about 5 px (3 yalm) across, between the rail track and the north wall. The drawing has plain floor there. The texture and the height map have a hole in the floor, walkable.geojson has a ring round it, and mg view --of zone from above looks down the shaft onto a floor far below, on another map. The marker drop_j stands near it, at (1185, 755). It is a hole people can fall into, not a rock pillar like the other white holes. Draw it as a pit (W-11, W-12); compose fills it. The game map does not show it. The decorator has drawn nothing there.",
+   "applies_to": {
+    "box": [
+     1186,
+     735,
+     1199,
+     748
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-names",
+   "text": "The game map prints no names on this map except the title, and the brief lists no exits to other zones, so labels.json is empty on purpose. Passages to other maps of the zone get no label (E-04).",
+   "applies_to": {
+    "box": [
+     640,
+     640,
+     1340,
+     1180
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pool-size",
+   "text": "The pool is filled from the floor's edge to the cave wall. In the data the water ends up to 5 px short of the wall, at a rock bank nobody walks on; stopping there would leave a thin strip of paper. The game map fills it to the wall too. Its fill there is a dull tan, and here it has the pond colour, as the texture and the data show water.",
+   "applies_to": {
+    "box": [
+     1228,
+     1104,
+     1260,
+     1136
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-edges-no-arrows",
+   "text": "No one-way arrows in the middle hall: the fronts of the north deck, the west deck and the east deck have plank railings, seen in mg view. The four mounds under the north deck are 5 yalms over the hall floor, with no stairs or way up; svgq reach lists them as islands.",
+   "applies_to": {
+    "box": [
+     928,
+     772,
+     1056,
+     930
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "7fba6f1ffb1f2c492d3c3344d75a525252ed2c22",
+    "edges.geojson": "f193dbd807c7d1d992dcab8f4511e88a7c8236a6",
+    "features.geojson": "7c1e807940b6d173e19579848a1cf461c9464c64",
+    "frame.json": "10281ead7a0824380fe5e83d420c5f6b96138c6d",
+    "trim.json": "120cc274c1191c44c17b301232c398d13c51e526",
+    "walkable.geojson": "de6a68082ca0502eff5d1d21c1c05651ec6fc00a"
+   },
+   "outputs": {
+    "decor.svg": "2d8d4ea8a86f4c05e3a9b65eea9509ae118a435e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
