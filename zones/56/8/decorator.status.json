@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "f04701f4c3125b57d69eac38c8f97377c065d1ea",
+    "edges.geojson": "4011ac22431613048730a61f787ae0b5fa6218e2",
+    "features.geojson": "b95057cee9a5e2050dd6452957e2b49a30ba6559",
+    "frame.json": "eb78593baa5761cacc1b9abe10149cef7a1e837f",
+    "trim.json": "324af325035ecd739282505a0d1fcca02646330c",
+    "walkable.geojson": "ee758be404c3d94a750777c510fdecd40d73f45e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "text": "The game map prints no name but the title, and the brief lists no exit, so labels.json is empty on purpose.",
+   "applies_to": {
+    "box": [
+     640,
+     790,
+     1500,
+     1190
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lake-shore-past-the-cut",
+   "text": "The lake is closed past the data's cut, from (925, 1108) round to (884, 1166), after the banks seen in the whole zone; the game map draws it so too. This stretch has the water edge class: compose left rm-s-decoration brown and angular here, on the decorations and on the water layer, and did not make it a wall. It is therefore paler than the shore beside it.",
+   "applies_to": {
+    "box": [
+     877,
+     1100,
+     932,
+     1176
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "dashes-on-the-bridge",
+   "text": "The stream's water lies up to the hidden banks under the bridge, but compose still shows the short dashes of wall-54 and wall-t9ba0b.1 on the bridge. The handoff under-the-bridge expected them to go. They are banks covered by the bridge; if they read badly, the two lines are the cartographer's to take out.",
+   "applies_to": {
+    "box": [
+     890,
+     1000,
+     903,
+     1046
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gully-drops",
+   "text": "No one-way arrows in the gully: reach says people could only drop over ledge-3 and ledge-t54298.1 (over 10 yalms), but nothing in the data here shows that the game lets them, and the game map marks nothing.",
+   "applies_to": {
+    "box": [
+     845,
+     960,
+     950,
+     1090
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "f04701f4c3125b57d69eac38c8f97377c065d1ea",
+    "edges.geojson": "4011ac22431613048730a61f787ae0b5fa6218e2",
+    "features.geojson": "b95057cee9a5e2050dd6452957e2b49a30ba6559",
+    "frame.json": "eb78593baa5761cacc1b9abe10149cef7a1e837f",
+    "trim.json": "324af325035ecd739282505a0d1fcca02646330c",
+    "walkable.geojson": "ee758be404c3d94a750777c510fdecd40d73f45e"
+   },
+   "outputs": {
+    "decor.svg": "3445f0e24ec8860d3b4b3b639aee33939f14471e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
