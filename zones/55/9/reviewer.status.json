@@ -1,0 +1,99 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "cee8a9500ebf5e8763361275ff755dae4133196c",
+      "drawing.svg": "75bb0568fe7b76bf11e82181634400c5850fb1e3",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "8eb4fd9a709f24ecf72d643bfbf289d44f461b61"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "J-8/a1",
+       "severity": "low",
+       "category": "design",
+       "title": "Two cave passages have solid sides, the other two dashed ones"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "E-11/d1",
+       "severity": "low",
+       "category": "design",
+       "title": "The south ledge's floor stops with a hard edge at the cut"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "J-5/b4",
+       "severity": "low",
+       "category": "design",
+       "title": "Dark dots where pale lines meet"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "28f51d95f664a10c3c1cb98fa1b55ac4605601ae",
+      "frame.json": "89847301d352381105d96504c9b7ba68a5220287",
+      "walkable.geojson": "5d2008d8e5519d3c524b6e247ae7d5462179cf91"
+     },
+     "cartographer": {
+      "edges.geojson": "bc78f12435965ba6637dbb8c50b18835dd4f4f2b",
+      "features.geojson": "28f51d95f664a10c3c1cb98fa1b55ac4605601ae",
+      "frame.json": "89847301d352381105d96504c9b7ba68a5220287",
+      "trim.json": "2c1494412ecfdbf28212e4af651c13374d9c89fc",
+      "walkable.geojson": "5d2008d8e5519d3c524b6e247ae7d5462179cf91"
+     },
+     "decorator": {
+      "drawing.svg": "75bb0568fe7b76bf11e82181634400c5850fb1e3",
+      "edges.geojson": "bc78f12435965ba6637dbb8c50b18835dd4f4f2b",
+      "features.geojson": "28f51d95f664a10c3c1cb98fa1b55ac4605601ae",
+      "frame.json": "89847301d352381105d96504c9b7ba68a5220287",
+      "trim.json": "2c1494412ecfdbf28212e4af651c13374d9c89fc",
+      "walkable.geojson": "5d2008d8e5519d3c524b6e247ae7d5462179cf91"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
