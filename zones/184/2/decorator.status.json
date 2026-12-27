@@ -38,12 +38,30 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "28206b96627359a953c09dab45b259e6acd72491",
+    "edges.geojson": "b8cf5823bff7f6ccb8f7c927aeb4c0d6c3c0cf73",
+    "features.geojson": "1c26098ec327fcfdc6075f9d40c0837d8f61a2e8",
+    "frame.json": "b1e4b512f19d25bf76390a620ced07486333da57",
+    "trim.json": "10ffc067221a28a78cb9f70734748d7e94f6e99c",
+    "walkable.geojson": "beaed89cde94947222778ecbdc98923638bd2e23"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "tower-outline",
-   "text": "The scalloped line round the whole map is the tower's outline from the game map. The data has no geometry for it, so it is traced from the game map, in the pale class rm-s-slope because the game map draws it thinner and paler than the walls. It is no wall and no ledge, and nobody gets there.",
+   "text": "The scalloped line round the whole map is the tower's outline from the game map. The data has no geometry for it, so it is traced from the game map. It has the class rm-s-decoration with data-unreached=\"1\", as on the zone's other maps (F005). It is no wall and no ledge, and nobody gets there.",
    "applies_to": {
     "box": [
      488,
@@ -60,12 +78,12 @@
    "at": "2026-12-27"
   },
   {
-   "id": "no-labels",
-   "text": "labels.json is empty on purpose. The game map prints no place names, only the title and the line 'Second Floor' under it, and the brief lists no exit to another zone. The passages to 184/1 and 184/3 get no name (E-04).",
+   "id": "one-label",
+   "text": "\"Second Floor\" is the only label on purpose. The game map prints no place names, and the brief lists no exit to another zone. The passages to 184/1 and 184/3 get no name (E-04).",
    "applies_to": {
     "box": [
      488,
-     484,
+     390,
      1560,
      1553
     ]
@@ -79,7 +97,7 @@
   },
   {
    "id": "stair-treads",
-   "text": "The treads are spaced for reading, 7.5 degrees apart, not one per step of the game. They close up to about 2.5 px at the inner rim because the flights are fanned. The 3D view shows real steps the whole way round, also on the parts that belong to 184/1 and 184/3. On the stairs down they stop just before the curved edge of the upper floor, under which the flight goes on. On the stair up none is drawn right beside the line at y=1219, so that it does not look double.",
+   "text": "The treads are spaced for reading, 7.5 degrees apart, not one per step of the game. They close up to about 2.5 px at the inner rim because the flights are fanned. On the stairs down they stop just before the curved edge of the upper floor, under which the flight goes on. On the stair up they run from y=1216 in the east to the line at x=1216 in the south; the south-east quarter is main floor and has none.",
    "applies_to": {
     "box": [
      640,
@@ -129,6 +147,23 @@
    "outputs": {
     "decor.svg": "c1a559ceb5b7df35d98e48126b0461dcbce07900",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "28206b96627359a953c09dab45b259e6acd72491",
+    "edges.geojson": "b8cf5823bff7f6ccb8f7c927aeb4c0d6c3c0cf73",
+    "features.geojson": "1c26098ec327fcfdc6075f9d40c0837d8f61a2e8",
+    "frame.json": "b1e4b512f19d25bf76390a620ced07486333da57",
+    "trim.json": "10ffc067221a28a78cb9f70734748d7e94f6e99c",
+    "walkable.geojson": "beaed89cde94947222778ecbdc98923638bd2e23"
+   },
+   "outputs": {
+    "decor.svg": "85457e45b2ad3053d1cf186f15cdec143fe87d95",
+    "labels.json": "69893d583c2e2aba22e09030f0fda3f8ad3a7c61"
    }
   }
  ]
