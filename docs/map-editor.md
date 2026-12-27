@@ -99,6 +99,10 @@ It says `Already up to date` or lists what came in.
 
 **2. Edit.** Choose a map, move things, and look at the keys under Help. The editor keeps your changes as a draft every few seconds, so a crash costs nothing. A draft is only on your computer.
 
+**Remarks** are notes to those who draw the map: a wall that is in the wrong place, a tree that should go. Press `R`, click on the map and write what should be done. The first time, the editor asks for your name. Below the text you choose whom it is for, and the four buttons draw a circle, an arrow, a rectangle or a freehand line. Remarks are never part of the picture, so **Save** is enough for them. `H` hides them.
+
+**Shapes** are the trees, towers, ponds, woods and all else that lies on the land. **Shapes** at the top, or `M`, goes there and back. Click one to move, turn, mirror or size it. A double click shows the nodes of a pond, a river or a wood. The tools at the left add a stencil or a new shape. What you remove is in the list **Removed** and can be brought back. Walls and floors cannot be changed here: write a remark. While you edit, shapes look plainer than on the finished map, and Save and compose shows them as they will be.
+
 **3. Save and compose.** This writes the files of the map and draws it anew, with a picture before and after. The first time for a large outdoor map can take a minute or two. Do this for every map you want to send. A map that was only saved still has its old picture.
 
 If other things on the map look a little different afterwards, such as the colour of a wall, the map was older than the current style. That is meant to happen.
@@ -111,7 +115,7 @@ git add zones
 git status
 ```
 
-`git status` lists in green what will be sent. For each map that is `map.svg`, `renders/map.webp` and what you changed, such as `labels.json`. All of it lies in `zones/`. A map you did not touch? See below, before you go on.
+`git status` lists in green what will be sent. For each map that is `map.svg`, `renders/map.webp` and what you changed, such as `labels.json`, `decor.svg` for shapes, `alternate.patch` for the shapes of an [S] map, or a file that ends in `.feedback.json` for remarks. A map with nothing but remarks has only that last one. All of it lies in `zones/`. A map you did not touch? See below, before you go on.
 
 ```
 git commit -m "Labels of Port Jeuno and Lower Jeuno moved by hand"

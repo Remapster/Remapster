@@ -1,6 +1,6 @@
 """python -m tools.mapgen.tests.drive_parts CHECKOUT [--shots DIR] [--reset]: drives the remarks and the shapes of the page of `mg edit`.
 
-Like drive_edit, whose browser and rules it has: a throwaway checkout, with the maps 230/0, 245/0, 82/0, 104/0 and 123/0. It places remarks, writes and
+Like drive_edit, whose browser and rules it has: a throwaway checkout, with the maps 230/0, 245/0, 82/0, 103/0, 104/0, 111/0 and 123/0. It places remarks, writes and
 draws, saves them and looks at the files; then it moves, turns, reshapes, adds and removes stencils and shapes, saves, composes, and looks
 at the file and at the new picture.
 """
@@ -33,12 +33,13 @@ class Parts(Drive):
         self.over_a_save()
         self.left()
         self.ok('no error in the page' + ''.join('\n' + e for e in b.errors), not b.errors)
-        self.shown()
+        self.older_shapes()
         self.shapes()
         self.nodes()
         self.new_shapes()
         self.compose()
         self.alternate()
+        self.left_shape()
         self.ok('no error in the page' + ''.join('\n' + e for e in b.errors), not b.errors)
 
     def pictures(self):
@@ -348,12 +349,8 @@ class Parts(Drive):
 
     # ---- shapes
 
-    def shown(self):
+    def older_shapes(self):
         b, js = self.b, self.js
-        self.ok('the shapes are out of sight', not js("$('mode').offsetWidth"))
-        js("localStorage.setItem('edit.shapes', 'yes')")
-        b.call('Page.reload')
-        self.wait("typeof tab !== 'undefined' && !!tab?.state && !!$('mode').offsetWidth", 'the page with the shapes', 20)
         self.open('103', '103/0')
         b.key('m')
         self.ready()
@@ -560,6 +557,31 @@ class Parts(Drive):
         self.ok('the page goes on showing the shapes', js('ownShapes(tab)'))
         b.key('m')
         self.ok('also under the labels, until it is composed', js('ownShapes(tab) && !shaping(tab)'))
+
+    def left_shape(self):
+        """The page is closed while a new stencil is being saved. The save gives it an area, and the page knows it again."""
+        b, js = self.b, self.js
+        self.open('104', '104/0')
+        if not js('shaping(tab)'):
+            b.key('m')
+        self.ready()
+        b.key('0')
+        n = js('itemsOf(tab.state).length')
+        b.key('t')
+        b.click(self.at('[600, 1650]'))
+        b.key('Escape')
+        i = js('oneItem(tab).id')
+        js("window.real = fetch; window.fetch = (u, o) => /api.save/.test(u) ? (real(u, o), new Promise(() => {})) : real(u, o)")
+        b.key('s', CTRL)
+        until(lambda: i in open(os.path.join(self.repo, 'zones/104/0/decor.svg'), encoding='utf-8').read(), 'the file has it')
+        b.key('ArrowRight', SHIFT)
+        b.call('Page.navigate', url='about:blank')
+        time.sleep(.3)
+        b.call('Page.navigate', url=self.server.url)
+        self.wait("typeof tab !== 'undefined' && tab?.map === '104/0' && !!tab.state", 'the page', 20)
+        self.ok('closed during the save of a new stencil: it is there once, and no question', js('itemsOf(tab.state).length') == n + 1 and js('tab.dirty') and not js("!!document.querySelector('dialog[open]')"))
+        b.key('s', CTRL)
+        self.wait('!tab.saving && !tab.dirty', 'saved')
 
     def git(self):
         return subprocess.run(['git', '-C', self.repo, 'status', '--porcelain', '--', 'zones'], stdout=subprocess.PIPE, encoding='utf-8').stdout.replace(' M ', '').replace('?? ', '').split('\n')[:-1]

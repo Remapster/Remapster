@@ -116,7 +116,7 @@ textarea.text { width: 100%; height: 48px; min-height: 48px; resize: vertical; }
 .sample { background: var(--paper); border-radius: 3px; height: 26px; width: 84px; flex: none; padding: 0 3px; }
 .list { position: fixed; background: #1d1f23; border: 1px solid #4a4f57; border-radius: 7px; padding: 4px; box-shadow: 0 8px 28px #000a; z-index: 10; max-height: 60vh; overflow: auto; display: grid; margin: 0; color: inherit; inset: auto; }
 dialog.list::backdrop { background: none; }
-#mode { margin-right: 10px; } #mode[hidden] { display: none; } #mode button { padding: 4px 13px; font-size: 13px; }
+#mode { margin-right: 10px; } #mode button { padding: 4px 13px; font-size: 13px; }
 #stage > svg.items { overflow: hidden; }
 .items .rm-s-wood { fill: #7e522e; fill-opacity: .13; }
 .stencils { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
@@ -435,7 +435,8 @@ function takeDoc(t, doc, state) {                        // a tab's files are as
 }
 // Whether two states are the same but for the marks that a save sets
 const plain = e => without(e, 'by_hand', '_from');
-const tidy = s => Object.fromEntries(Object.entries({ ...s, labels: (s.labels || []).map(plain), removed: (s.removed || []).map(plain), ...(s.remarks && { remarks: s.remarks.map(saidBy) }) }).filter(([, v]) => !Array.isArray(v) || v.length));
+const tidy = s => Object.fromEntries(Object.entries({ ...s, labels: (s.labels || []).map(plain), removed: (s.removed || []).map(plain), ...(s.remarks && { remarks: s.remarks.map(saidBy) }),
+  ...(s.decor && { decor: [s.decor.items, s.decor.removed || []].map(l => Object.fromEntries(l.map(i => [i.id, without(i, 'area')]))) }) }).filter(([, v]) => !Array.isArray(v) || v.length));
 const alike = (a, b) => same(tidy(a), tidy(b));
 const ownMarks = (labels, now) => { const by = new Map(now.map(e => [e.id, e])); return labels.map(e => by.has(e.id) && same(plain(e), plain(by.get(e.id))) ? by.get(e.id) : e); };
 async function load(t) {
@@ -1874,7 +1875,7 @@ const inItem = (i, p, tol) => {
 };
 const middleOf = b => [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2];
 KINDS.item = {
-  tip: (t, id) => 'Drag to move' + (formOf(item(t, id)).segs ? '. Double click shows the nodes' : ''), loose: true, frame: true,
+  tip(t, id) { const f = formOf(item(t, id)); return 'Drag to move' + (f.segs && !f.line && t.nodes !== id ? '. Double click shows the nodes' : ''); }, loose: true, frame: true,
   ids: t => itemsOf(t.state).map(i => i.id),
   has: (t, id) => shaping(t) && !!item(t, id),
   geom(t, id) {
@@ -2163,10 +2164,7 @@ function shapesPanel(t) {
   gone.length > 0 && section(`Removed (${gone.length})`, back),
   ...remarksPart(t), ...listParts()];
 }
-let SHAPES = false;                                      // stencils and shapes are not shown yet: localStorage has edit.shapes for those who test them
-try { SHAPES = localStorage.getItem('edit.shapes') === 'yes'; } catch (e) {}
 function shapeKey(k, ev) {                               // -> whether the key was for the shapes
-  if (!SHAPES) return false;
   if (k === 'm') { setMode(tab, shaping(tab) ? 'labels' : 'shapes'); return true; }
   if (!shaping(tab)) return false;
   const i = oneItem(tab);
@@ -2246,7 +2244,7 @@ const KEYS = [
   ['Remarks', [['R', 'New remark: click where it belongs'], ['C  A  B  F', 'Circle, arrow, rectangle or freehand drawing for the chosen remark'], ['H', 'Hide or show all remarks']]],
   ['Changes', [[`${CTRL}+C  X  V`, 'Copy, cut, paste, also into another map'], [`${CTRL}+D`, 'Another one of the same'], [`${CTRL}+Z`, 'Undo'], [`${CTRL}+Shift+Z, ${CTRL}+Y`, 'Redo'], [`${CTRL}+S`, 'Save'], [`${CTRL}+Shift+S`, 'Save and compose']]],
 ];
-const help = () => ask('All keys', [h('div', { cls: 'halves' }, KEYS.filter(([name]) => SHAPES || name !== 'Shapes').map(([name, rows]) => h('div', {}, h('p', { cls: 'muted', style: 'margin:10px 0 5px' }, name), h('div', { cls: 'keys' }, rows.flatMap(([k, v]) => [h('kbd', {}, k), h('span', {}, v)])))))], [['Close', null, 'main']], 'wide');
+const help = () => ask('All keys', [h('div', { cls: 'halves' }, KEYS.map(([name, rows]) => h('div', {}, h('p', { cls: 'muted', style: 'margin:10px 0 5px' }, name), h('div', { cls: 'keys' }, rows.flatMap(([k, v]) => [h('kbd', {}, k), h('span', {}, v)])))))], [['Close', null, 'main']], 'wide');
 const inField = e => !!e?.closest?.('input:not([type=range], [type=checkbox]), textarea, select');
 addEventListener('keydown', ev => {
   if (document.querySelector('dialog[open]')) return;
@@ -2587,7 +2585,7 @@ function paintStart() {
 
 // ---- the start --------------------------------------------------------------------------------------------------------------------
 $('plus').append(icon('plus')); $('plus').title = `Open a map (${CTRL}+O)`; $('plus').setAttribute('aria-label', 'Open a map'); $('plus').onclick = choose;
-$('do').append(h('div', { cls: 'seg', id: 'mode', hidden: !SHAPES, role: 'group', 'aria-label': 'What is edited' }, [['labels', 'Labels', 'Edit labels, banner and compass (M)'], ['shapes', 'Shapes', 'Edit stencils, water and other shapes (M)']].map(([mode, name, tip]) => h('button', { tip, onclick: () => setMode(tab, mode) }, name))),
+$('do').append(h('div', { cls: 'seg', id: 'mode', role: 'group', 'aria-label': 'What is edited' }, [['labels', 'Labels', 'Edit labels, banner and compass (M)'], ['shapes', 'Shapes', 'Edit stencils, water and other shapes (M)']].map(([mode, name, tip]) => h('button', { tip, onclick: () => setMode(tab, mode) }, name))),
   h('button', { cls: 'line', id: 'save', disabled: true, tip: `Write your changes to the files of the map (${CTRL}+S)`, onclick: () => save(tab) }, 'Save'),
   h('button', { cls: 'main', id: 'compose', disabled: true, tip: `Save, then make the finished picture of the map (${CTRL}+Shift+S)`, onclick: () => save(tab, true) }, 'Save and compose'));
 for (const [id, name, tip, act] of [['out', '-', 'Zoom out (-)', () => zoomTo(tab?.view.z / 1.25)], ['in', '+', 'Zoom in (+)', () => zoomTo(tab?.view.z * 1.25)], ['fit', 'Fit', 'The whole map (0)', () => fit()], ['full', '100 %', 'One px of the map is one of the screen (1)', () => zoomTo(1)]]) Object.assign($(id), { textContent: name, title: tip, onclick: () => { if (tab?.view) act(); } });
