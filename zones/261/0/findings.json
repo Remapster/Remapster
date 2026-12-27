@@ -91,6 +91,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Both mound trees are removed; the mounds are empty, as on the game map. The whole ring and both its walls show round wall-22 and wall-17, and svgq.py reach no longer lists the three spots.",
+     "changed": [
+      "mound-tree-west",
+      "mound-tree-south"
+     ]
     }
    ]
   },
@@ -121,6 +132,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The label has type sea, with SENROH and SEA on a line each, as water-names.json gives no line break. The middle moved from (1602, 1116) to (1618, 1152): 36 px down, as the grid line y 1088 would run through a word, and 16 px right, as the wide letters would touch the headland wall-25. svgq.py labels --full reports it OK.",
+     "changed": [
+      "water.senroh-sea"
+     ]
     }
    ]
   },

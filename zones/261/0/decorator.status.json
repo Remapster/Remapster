@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "92667656c9f76a94005753232bc56c5c343627de",
+    "edges.geojson": "5714b45884d5ae29dbdcd8fc98ec643b155fb8c6",
+    "features.geojson": "91457de10335b37eb60ea5644aac769ca88a3661",
+    "frame.json": "325fa86004fae2341c1e127a9e90d11ed6e8837c",
+    "trim.json": "716e0fad2d35b82dccffe61f5ad910f55dbdff0d",
+    "walkable.geojson": "e9b92bc0714bee522c47d0d7ab88d5addc359ea0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -61,13 +79,13 @@
   },
   {
    "id": "trees-and-gate-added",
-   "text": "Not on the game map, added from the 3D view and the notes of the earlier roles: the giant tree of the north clearing, a great tree on each of the two mounds, and the two towers of the gate on the road to Western Adoulin.",
+   "text": "Not on the game map, added from the 3D view and the notes of the earlier roles: the giant tree of the north clearing and the two towers of the gate on the road to Western Adoulin. The towers lie on the road's side walls on purpose; decor-check lists both.",
    "applies_to": {
     "box": [
-     716,
+     930,
      610,
      1420,
-     1336
+     900
     ]
    },
    "for": [
@@ -112,6 +130,23 @@
    "outputs": {
     "decor.svg": "87eb3d3233dae449d7fc17a11cee5ea08540ee30",
     "labels.json": "1759fe1f3ef55dd32b1798e754544a30929fd667"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "92667656c9f76a94005753232bc56c5c343627de",
+    "edges.geojson": "5714b45884d5ae29dbdcd8fc98ec643b155fb8c6",
+    "features.geojson": "91457de10335b37eb60ea5644aac769ca88a3661",
+    "frame.json": "325fa86004fae2341c1e127a9e90d11ed6e8837c",
+    "trim.json": "716e0fad2d35b82dccffe61f5ad910f55dbdff0d",
+    "walkable.geojson": "e9b92bc0714bee522c47d0d7ab88d5addc359ea0"
+   },
+   "outputs": {
+    "decor.svg": "2848b9ea3a6e29d0ad220e8ac54b2df60617ab08",
+    "labels.json": "5d37c2504e29bd25dad57df0c194c12bebdfc526"
    }
   }
  ]
