@@ -1,0 +1,216 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "4011ac22431613048730a61f787ae0b5fa6218e2",
+    "features.geojson": "b95057cee9a5e2050dd6452957e2b49a30ba6559",
+    "frame.json": "eb78593baa5761cacc1b9abe10149cef7a1e837f",
+    "trim.json": "324af325035ecd739282505a0d1fcca02646330c",
+    "walkable.geojson": "ee758be404c3d94a750777c510fdecd40d73f45e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "gully-water",
+   "meant": true,
+   "text": "The closed lines round (896, 960), (883, 1033) and (910, 1016), and the space south of (897, 1066), are water, 3 to 4 yalms under their banks. The floor is cut out there. Fill the water up to these lines and draw no second shore; the squares in the water data are not its shape. The game map fills all of them.",
+   "applies_to": {
+    "box": [
+     872,
+     936,
+     920,
+     1156
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lake-past-the-cut",
+   "meant": true,
+   "text": "The lake goes on past the data's cut at u 896 and v 1088. Seen in the whole zone its east shore runs about (918, 1088), (930, 1103), (924, 1121), (925, 1127), (918, 1135), (916, 1153), (902, 1162), (897, 1173), (884, 1166), (877, 1152). No floor is drawn at the ways to 56/10 at (884, 1152), (896, 1132) and (906, 1088) because they lie in the water.",
+   "applies_to": {
+    "box": [
+     876,
+     1080,
+     932,
+     1176
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lake-rocks",
+   "text": "The two closed outlines in the lake, at (891, 1091) and (884, 1140), are rocks standing in the water, 5 and 23 yalms high. They are no holes: keep the water off them.",
+   "applies_to": {
+    "box": [
+     870,
+     1084,
+     900,
+     1156
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "under-the-bridge",
+   "meant": true,
+   "text": "The bridge is the only floor of level 1 in the gully; the rock blocks at its ends are solid and drawn as floor of level 0. On the gully floor people walk from the west side to the east side under the bridge, on the strip of land at v 1020 to 1028 between the two pools. reach reports the west side as an island because the bridge's edges cross that strip. The short dashes on the bridge are the banks below; compose should drop them once the water lies there.",
+   "applies_to": {
+    "box": [
+     838,
+     998,
+     904,
+     1116
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "storehouse-stairs",
+   "text": "Five storehouse decks have a wooden stair, a strip 8 px wide between two lines. Stairs at box (736, 873, 744, 882), climbing south; (736, 909, 744, 919), climbing north; (736, 937, 744, 946), climbing south; (1056, 1101, 1064, 1111) and (1176, 1101, 1184, 1111), climbing north.",
+   "applies_to": {
+    "box": [
+     712,
+     868,
+     1208,
+     1148
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "broken-stairs",
+   "text": "The two southern storehouses at (1051, 1138) and (1190, 1138) have no stair left: the height stays 15.4 where it would be, and mg view shows broken steps lying on the ground. Their decks are closed all round and marked as unreached, so their lines are paler on purpose. The surveyor's note storehouses says each deck has its own stairs.",
+   "applies_to": {
+    "box": [
+     1036,
+     1128,
+     1206,
+     1147
+    ]
+   },
+   "for": [
+    "surveyor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "round-hall-rocks",
+   "text": "In each round hall a rock 3 to 4 yalms high stands beside the ramp, drawn as a closed outline without floor; the line from it to the wall is the drop between the upper and the lower half. The ramp climbs round the other side of the rock and is open. Both halls have the same rock shape, turned by half.",
+   "applies_to": {
+    "box": [
+     964,
+     924,
+     1212,
+     1060
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pillars",
+   "text": "The closed outlines in the tunnel junctions are rock pillars from floor to ceiling, 13 square yalms or more. The game map leaves them out; the small ones share one simple shape.",
+   "applies_to": {
+    "box": [
+     652,
+     824,
+     1490,
+     1148
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passage-necks",
+   "text": "doors reports a wall through _1kl, _1km and _1kp because the tunnel's side walls lie inside the door boxes. The way itself is open, 10 to 13 px wide. _jk4 is a gate frame across a tunnel and stays open.",
+   "applies_to": {
+    "box": [
+     652,
+     820,
+     1034,
+     1100
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "4011ac22431613048730a61f787ae0b5fa6218e2",
+    "features.geojson": "b95057cee9a5e2050dd6452957e2b49a30ba6559",
+    "frame.json": "eb78593baa5761cacc1b9abe10149cef7a1e837f",
+    "trim.json": "324af325035ecd739282505a0d1fcca02646330c",
+    "walkable.geojson": "ee758be404c3d94a750777c510fdecd40d73f45e"
+   },
+   "outputs": {
+    "drawing.svg": "f04701f4c3125b57d69eac38c8f97377c065d1ea"
+   }
+  }
+ ]
+}
