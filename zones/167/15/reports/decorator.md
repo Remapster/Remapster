@@ -13,3 +13,7 @@ The label, leader and decor checks found nothing. The preview was compared with 
 
 - Beds in the cells would show that they are cells, but at about 5 by 9 px they might only look like clutter. They can be added if the editors want them.
 - The trap door has no sign, by R-07. A player gets no hint of it from the map.
+
+## Round r1
+
+The floorplan gained the two gate piers at the exit, y 784 (F001, the cartographer's). They touch nothing of the decor: the stairs, the exit label and its arrow stay as they were. The checks are clean and the new preview was looked at. No finding or remark was for the decorator.
