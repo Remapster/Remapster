@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -33,6 +33,24 @@
     "trim.json": "1e6de754a8edac7c5ffd5f45abc663b5e2d1048c",
     "walkable.geojson": "5d3254a1532f9d90ee5e1b49c68d443891c9acc6"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "6fcf257ee0d5b03247b6971d3b5edd478f99121a",
+    "edges.geojson": "d645a6772c1bbfc8807120561761fa47a3b5ac10",
+    "features.geojson": "938566b71cab8abc0b538b19f555ffe4294694cb",
+    "frame.json": "6c409cdc98a8538a0f230d8d3cf362eea017366b",
+    "trim.json": "1e6de754a8edac7c5ffd5f45abc663b5e2d1048c",
+    "walkable.geojson": "5d3254a1532f9d90ee5e1b49c68d443891c9acc6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -74,8 +92,8 @@
    "at": "2026-12-27"
   },
   {
-   "id": "drops-without-arrow",
-   "text": "Both ledges of the west cave stand 7 to 10 yalm over the cave floor. svgq.py reach takes their edges as drops people can only go down; no source here confirms that the game lets them. They have no one-way arrow: the stencil is 112 px long, as long as most of the cave. Tried across the edge at (833, 1248), it covered the bridge head and ended in the tunnel mouth at (893, 1251), where it read as the way through that tunnel. The ledge lines show the drops.",
+   "id": "drop-arrows",
+   "text": "The two one-way arrows of the west cave (F002) are at nine tenths of the stencil's size, 101 by 36 px. At full size the heads would lie on the south wall and against the rock pillar at (846, 1264). They stay about 3 px clear of the walls, by the drawing's lines. The north side of each ledge drops too, but has no arrow: there is no room for one clear of the ravine, the small pools and the bridge.",
    "applies_to": {
     "box": [
      772,
@@ -180,6 +198,23 @@
    },
    "outputs": {
     "decor.svg": "0b3823361981545a2b5c49b85cf00ea62ffb5f99",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "6fcf257ee0d5b03247b6971d3b5edd478f99121a",
+    "edges.geojson": "d645a6772c1bbfc8807120561761fa47a3b5ac10",
+    "features.geojson": "938566b71cab8abc0b538b19f555ffe4294694cb",
+    "frame.json": "6c409cdc98a8538a0f230d8d3cf362eea017366b",
+    "trim.json": "1e6de754a8edac7c5ffd5f45abc663b5e2d1048c",
+    "walkable.geojson": "5d3254a1532f9d90ee5e1b49c68d443891c9acc6"
+   },
+   "outputs": {
+    "decor.svg": "2c00c5659ff463d84dd41cfc791290a54eb21238",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
