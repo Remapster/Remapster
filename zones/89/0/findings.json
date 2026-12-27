@@ -107,6 +107,57 @@
     "C-15": "south side of the way to North Gustaberg, fading out at the open end"
    },
    "summary": "The map agrees with the data and the game map: every way and exit is open, fields, streams, lake and mountains stand where they should, and all six names are clear. One hut under the north wall of the south field is missing, and the mouth of the cave in Witchfire Glen looks shut. The rest is small: pond edges, one hill against a wall, the first hut's porch and the bridge's deck."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T12:53Z",
+   "reviewed": {
+    "decor.svg": "9b6a99459e8a78a103bb9d5275f27a81b6178ab1",
+    "drawing.svg": "5a52ff16903080478c3dd0a4ff07724faaf4c134",
+    "labels.json": "2f78a272035a2ccb39e1e1395f95254cbb9b9ea3",
+    "map.svg": "c489ea46630d038bf6a9fc8e2bcdee7414054f5d"
+   },
+   "coverage": {
+    "F-5": "the cave's mouth is open now, about 5 px between the strokes; the ponds have a whole, even edge",
+    "G-5": "four ponds with whole edges, a strip of floor left between each two",
+    "F-6": "stream and way south as before, clean",
+    "G-6": "stream mouth unchanged, walls join",
+    "H-5": "unchanged: north road's edge and the mountain clear of each other",
+    "H-6": "unchanged: stream and thin shore line, banks joined",
+    "F-7": "unchanged: narrow way from the glen open all along",
+    "G-7": "unchanged: open field, edges whole",
+    "I-6": "unchanged: cave-2 open, land otherwise",
+    "H-7": "unchanged: mountains clear of the field",
+    "I-7": "hill-3 now stands clear of the wall; it overlaps mountain-18's slope, as hills of one range do",
+    "J-6": "unchanged: way south open, walls whole",
+    "J-7": "unchanged: both platforms open at their ramps, ways beside them open",
+    "I-8": "unchanged: guntower whole, dot in its middle, platform open",
+    "J-8": "unchanged: walled end of the field meets the lake's shore",
+    "H-8": "unchanged: way between the fields open",
+    "G-9": "unchanged: mountains on free land",
+    "E-9": "unchanged: way to Skyrend whole, mountains clear",
+    "F-9": "unchanged: way north-south open",
+    "E-10": "unchanged: cave-7 open",
+    "F-10": "wall-964, the west part of the old wall-2, still joins the stream's bank; nothing else changed",
+    "G-10": "the hut stands at its true place, closed, the cliff's wall joined on both sides",
+    "H-10": "unchanged: north bay right",
+    "G-11": "unchanged: open field and rock island",
+    "H-11": "unchanged: open field",
+    "E-11": "unchanged: mountains on free land",
+    "F-11": "unchanged: streams meet the field, banks joined",
+    "E-12": "the hut now has its porch as laid floor, open at the steps west and east; the house stays closed at door _2h3, as the data has no floor inside",
+    "F-12": "unchanged: cave-1 open, mountain clear",
+    "D-12": "unchanged: field's west edge",
+    "D-13": "unchanged: cave-3 open, way south open",
+    "E-13": "unchanged: way between the two rocks open",
+    "G-12": "unchanged: rock island closed, ways round it open",
+    "F-13": "the bridge reads as a bridge: laid deck, both edges its whole length, open at both ends",
+    "G-13": "unchanged: narrow way east open all along",
+    "E-14": "unchanged: field south of the island, edges whole",
+    "F-14": "south edge of the bridge meets both banks; stream runs out through the wall as before"
+   },
+   "summary": "All six findings of r0 are put right, and the changes broke nothing. The ways and exits are open, both huts, the porch and the bridge show at their true places, and the map reads as the game map does with more detail. Nothing new to raise."
   }
  ],
  "findings": [
@@ -128,7 +179,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The cave's mouth in Witchfire Glen looks shut",
@@ -154,6 +205,13 @@
       "floor-6",
       "floor-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the walls end at 727,668 and 734,664, about 5 px of floor show between the strokes, and the dashed sides start there"
     }
    ]
   },
@@ -172,7 +230,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The floor's angular holes cut into the edges of the ponds",
@@ -194,6 +252,13 @@
      "changed": [
       "floor-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "all nine ponds have a whole, even edge at zoom 8, and a strip of floor stays between neighbours; no spot where the line is covered stands out"
     }
    ]
   },
@@ -212,7 +277,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "hill-3's foot touches the field's wall",
@@ -234,6 +299,13 @@
      "changed": [
       "hill-3"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the foot ends at 1198,879, some 6 px off the stroke of the wall"
     }
    ]
   },
@@ -253,7 +325,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The hut under the north wall of the south field is not drawn",
@@ -278,6 +350,13 @@
       "wall-964",
       "floor-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "closed outline at 866 to 880 by 1270 to 1278, as the roof in the texture, joined to the cliff on both sides"
     }
    ]
   },
@@ -297,7 +376,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The hut's porch is not drawn",
@@ -323,6 +402,13 @@
       "wall-t7e819",
       "floor-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "laid floor runs round the house with a built edge, open at the steps west and east; the 2 to 3 px it is larger are needed to show the floor"
     }
    ]
   },
@@ -343,7 +429,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The wooden bridge has the floor of grass",
@@ -367,6 +453,13 @@
       "wall-902",
       "wall-915"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the deck is laid floor from 742 to 763 and both edges run its whole length"
     }
    ]
   }
