@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "completed",
+ "state": "review",
  "loops": [
   {
    "loop": 3,
@@ -128,6 +128,22 @@
      }
     }
    }
+  },
+  {
+   "loop": 5,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "regeneration ticket #411",
+   "new_remarks": [
+    "decorator:labels-west-side"
+   ],
+   "rounds": [],
+   "ticket": true,
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": []
   }
  ],
  "history": [
@@ -160,6 +176,11 @@
    "by": "reviewer",
    "at": "2026-12-23",
    "what": "loop 4 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 5 started: regeneration ticket #411; first the decorator"
   }
  ]
 }
