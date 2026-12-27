@@ -7,7 +7,7 @@ use rm_core::{
     theme::{Theme, Tint},
     widget::Widget,
 };
-use std::collections::BTreeMap;
+use std::{collections::BTreeMap, sync::Arc};
 
 /// The contrast that WCAG asks for with large letters and the shapes of a picture: 1 for the same colour, 21 for black on white.
 const ENOUGH: f32 = 3.0;
@@ -18,8 +18,9 @@ const LINES: usize = 5;
 #[derive(Default)]
 pub struct Notes {
     hard: BTreeMap<(String, &'static str, &'static str), (f32, Widget, Tone)>,
-    /// The middle colours of the pictures over the maps, and whether the paper of a look is another colour.
-    pictures: BTreeMap<String, (Colour, bool)>,
+    /// The pictures over the maps whose middle colour is not the paper, by their name and that colour, and the first
+    /// pack and zones that have them so. One that goes on from another pack is not named for the same picture.
+    pictures: BTreeMap<(String, String), (String, Tone)>,
 }
 
 /// From so many steps of 255 on, a colour is another one.
@@ -27,14 +28,23 @@ const OTHER: u8 = 16;
 
 impl Notes {
     pub fn look(&mut self, pack: &str, widget: Widget, theme: &Theme, looks: &[MapLook]) {
+        // Most often all tones have the same one, and unpacking it takes a while.
+        let mut middles: Vec<(Arc<Vec<u8>>, Colour)> = Vec::new();
         for ((_, tone), look) in Tone::ALL.into_iter().zip(looks) {
             if let Some(Sheet::Own(picture)) = &look.sheet {
-                let (known, paper) = (self.pictures.contains_key(&picture.name), look.colour(MapTint::Paper));
-                if !known && let Ok(middle) = paper::check(&picture.data) {
-                    self.pictures.insert(picture.name.clone(), (middle, false));
-                }
-                if let Some((middle, is_other)) = self.pictures.get_mut(&picture.name) {
-                    *is_other |= middle.0.iter().zip(paper.0).any(|(a, b)| a.abs_diff(b) >= OTHER);
+                let known =
+                    middles.iter().find(|(data, _)| Arc::ptr_eq(data, &picture.data)).map(|(_, middle)| *middle);
+                let middle = known.or_else(|| {
+                    let middle = paper::check(&picture.data).ok()?;
+                    middles.push((picture.data.clone(), middle));
+                    Some(middle)
+                });
+                let paper = look.colour(MapTint::Paper);
+                if let Some(middle) =
+                    middle.filter(|middle| middle.0.iter().zip(paper.0).any(|(a, b)| a.abs_diff(b) >= OTHER))
+                {
+                    let key = (picture.name.clone(), middle.to_string());
+                    self.pictures.entry(key).or_insert_with(|| (pack.into(), tone));
                 }
             }
             let grounds = [("floor", MapTint::Floor), ("ground", MapTint::Ground), ("paper", MapTint::Paper)];
@@ -83,9 +93,10 @@ impl Notes {
         if more > 0 {
             lines.push(format!("There are {more} more like these."));
         }
-        lines.extend(self.pictures.into_iter().filter(|(_, (_, is_other))| *is_other).map(|(name, (middle, _))| {
+        lines.extend(self.pictures.into_iter().map(|((name, middle), (pack, tone))| {
+            let file = if tone == Tone::Normal { "map.toml" } else { &format!("map-{}.toml", tone.name()) };
             format!(
-                "The map gives the picture {name} the colour of the paper. To see it as it is, write paper = \"{middle}\" into the same map.toml."
+                "The maps of \"{pack}\" give the picture {name} the colour of their paper. To see it as it is, write paper = \"{middle}\" into {file}."
             )
         }));
         lines

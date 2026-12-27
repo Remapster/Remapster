@@ -1,5 +1,5 @@
-//! The old paper of a tone, or the picture that a theme has in its place, which is laid over a finished tile. So it is part of the tile: it turns and zooms with the map, and the
-//! game's thread has nothing to do with it.
+//! The old paper of a tone, or the picture that a theme has in its place, which is laid over a finished tile. So it is part of the
+//! tile: it turns and zooms with the map, and the game's thread has nothing to do with it.
 use crate::{Folders, pack};
 use rm_core::{
     draw::Pixels,
@@ -19,6 +19,8 @@ const SMALL: usize = SIDE / 2;
 const DARKEST: u8 = 64;
 /// What 1 is, for how many times as light as the plain colour the paper is somewhere.
 const ONE: u32 = 1 << 12;
+/// A step of a colour, by `ONE` and times 256.
+const STEP: u32 = ONE << 8;
 /// Of the file of a picture.
 pub const LIMIT: usize = 2 << 20;
 
@@ -34,9 +36,33 @@ enum Way {
     /// The old papers: every colour gets as much lighter or darker as the paper is than its plain colour. Each number makes a colour of the
     /// picture, times 256, the share of the plain colour, by `ONE`.
     Old([u32; 4]),
-    /// The picture of a theme, which can have any colours. Where it is darker than its middle colour it is as above, and where it is
-    /// lighter every colour goes as far towards white as the picture does. So a map whose paper has the middle colour shows it as it is.
-    Own { middle: [u32; 4], darker: [u32; 4], lighter: [u32; 4] },
+    /// The picture of a theme, which can have any colours: every colour goes as many steps towards black or white as the picture does
+    /// from its middle colour, times what `weight` says. So a map whose paper has the middle colour shows it as it is. `middle` is
+    /// times 256, and the others are by `ONE`, for each strength that a colour of the tile can have.
+    Own { middle: [u32; 3], darker: Box<[[u32; 256]; 3]>, lighter: Box<[[u32; 256]; 3]> },
+}
+
+impl Way {
+    fn own([r, g, b]: [u8; 3]) -> Self {
+        let bgr = [b, g, r];
+        let table = |of: &dyn Fn(u8, u8) -> f32| {
+            Box::new(bgr.map(|middle| std::array::from_fn(|now| (of(now as u8, middle) * ONE as f32).round() as u32)))
+        };
+        let (darker, lighter) = (table(&weight), table(&|now, middle| weight(255 - now, 255 - middle)));
+        Self::Own { middle: bgr.map(|c| u32::from(c) << 8), darker, lighter }
+    }
+}
+
+/// How many steps darker a colour gets for each step that the picture is darker than its middle colour. None for black, one for the
+/// middle colour itself, and as a share of it between them. A dark picture has few steps that are large shares, so beyond its
+/// middle colour it is never more than two, or they would black out the floors.
+fn weight(now: u8, middle: u8) -> f32 {
+    let (now, middle) = (f32::from(now), f32::from(middle));
+    if now <= middle {
+        now / middle.max(1.0)
+    } else {
+        (now / middle.max(1.0)).min(1.0 + (now - middle) / (255.0 - middle))
+    }
 }
 
 /// Two neighbours of a pixel of the tile on the picture, and how much of the second there is, of 256.
@@ -60,11 +86,7 @@ impl Paper {
             }
             Sheet::Own(picture) => {
                 let rgb = decoded(&picture.data)?;
-                let [r, g, b] = middle(&rgb);
-                let middle = [b, g, r, 255].map(u32::from);
-                let darker = middle.map(|c| (ONE << 8) / c.max(1));
-                let lighter = middle.map(|c| (ONE << 8) / (255 - c).max(1));
-                Ok(Self::with(&rgb, Way::Own { middle: middle.map(|c| c << 8), darker, lighter }))
+                Ok(Self::with(&rgb, Way::own(middle(&rgb))))
             }
         }
     }
@@ -117,10 +139,10 @@ impl Paper {
                         Way::Own { middle, darker, lighter } => {
                             let seen = seen >> 8;
                             if seen <= middle[n] {
-                                (now * ((seen * darker[n]) >> 16) + ONE / 2) / ONE
+                                let less = (middle[n] - seen) * darker[n][now as usize];
+                                now.saturating_sub((less + STEP / 2) / STEP)
                             } else {
-                                let share = ((seen - middle[n]) * lighter[n]) >> 16;
-                                now + (most.saturating_sub(now) * share + ONE / 2) / ONE
+                                now + ((seen - middle[n]) * lighter[n][now as usize] + STEP / 2) / STEP
                             }
                         }
                     };
@@ -225,17 +247,27 @@ mod tests {
                 (0..3)
                     .all(|n| [r, g, b][n].abs_diff(((u16::from(sides[0][n]) + u16::from(sides[1][n])) / 2) as u8) <= 1)
             );
-            let middle = [b, g, r, 255].map(u32::from);
-            let way = Way::Own {
-                middle: middle.map(|c| c << 8),
-                darker: middle.map(|c| (ONE << 8) / c.max(1)),
-                lighter: middle.map(|c| (ONE << 8) / (255 - c).max(1)),
-            };
-            let picture = Paper::with(&rgb, way);
+            let picture = Paper::with(&rgb, Way::own([r, g, b]));
             for (part, side) in sides.into_iter().enumerate() {
                 let seen = picture.part([r, g, b], part as u8, Vec::new()).data;
                 let got = &seen[(100 * TILE as usize + 300) * 4..][..4];
                 assert!((0..3).all(|n| got[2 - n].abs_diff(side[n]) <= 2) && got[3] == 255, "{got:?} for {side:?}");
+            }
+        }
+    }
+
+    /// Nor does a white one.
+    #[test]
+    fn a_dark_picture_does_not_black_out_the_map() {
+        for (dark, light) in [([0, 0, 0], [8, 8, 8]), ([2, 4, 9], [12, 14, 19]), ([247, 247, 247], [255, 255, 255])] {
+            let rgb: Vec<u8> = (0..SIDE * SIDE).flat_map(|i| if i % SIDE >= SIDE / 8 { dark } else { light }).collect();
+            let picture = Paper::with(&rgb, Way::own(middle(&rgb)));
+            for floor in [[230, 200, 90], [95, 74, 92], [3, 200, 255], [0, 0, 0]] {
+                let seen = picture.part(floor, 0, Vec::new()).data;
+                for pixel in seen.as_chunks::<4>().0 {
+                    let most = (0..3).map(|n| pixel[2 - n].abs_diff(floor[n])).max().unwrap();
+                    assert!(most <= 21, "{floor:?} is {pixel:?} on {dark:?}");
+                }
             }
         }
     }
