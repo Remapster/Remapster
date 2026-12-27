@@ -1,0 +1,252 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "8d4cf866e1cfbe97a7616fa828e6ef208ef69d85",
+    "features.geojson": "d421d12655c8935d1230b939f668e468b1272d6e",
+    "frame.json": "2046b26108babade7d67a2d796f31fb0b5105403",
+    "trim.json": "1d8c59d086ed9bc1c5db89ff88dd5568251b608f",
+    "walkable.geojson": "c65c89a8be6745f74690d296e9d8aae1b6b2fc70"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "south-land",
+   "text": "The land south of the long ruined wall is drawn as on the game map, but no path reaches it, so its lines are pale (F-03). The door in the wall is closed.",
+   "applies_to": {
+    "box": [
+     846,
+     1424,
+     1072,
+     1520
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-enclosure",
+   "text": "The yard inside the south land is closed by its own stone walls, pale like the rest.",
+   "applies_to": {
+    "box": [
+     878,
+     1424,
+     978,
+     1488
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-valley",
+   "text": "A palisade closes this way at u = 876. The valley behind is drawn pale and fades out near u = 804, where the game map stops. The data goes further west; that is left out on purpose.",
+   "applies_to": {
+    "box": [
+     804,
+     1130,
+     876,
+     1206
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ruin-walls",
+   "text": "The free-standing stone walls are about 5 to 7 yalms high and block the way, so the longer ones are drawn though the game map has only two of them. Pieces under about 20 px are left out.",
+   "applies_to": {
+    "box": [
+     900,
+     1110,
+     1310,
+     1426
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "fort-tower",
+   "text": "The campaign fort's tower stands at (1044, 1076). I left plain floor for it: it needs a landmark. The wooden fences round it are left out.",
+   "applies_to": {
+    "box": [
+     1025,
+     1055,
+     1065,
+     1097
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cliff-structure",
+   "text": "A small stone structure stands against the cliff here; no line is drawn for it.",
+   "applies_to": {
+    "box": [
+     912,
+     1272,
+     932,
+     1288
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gatehouse",
+   "text": "The ramp climbs south into the gatehouse, passes through it and turns east into the covered way to the exit. The wall is open at both ends of the building.",
+   "applies_to": {
+    "box": [
+     1316,
+     1416,
+     1366,
+     1476
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "river-water",
+   "text": "The floor is cut out along the river, with its bank lines drawn: the water goes in there. It runs into the hill at (1044, 720) and comes out at (1136, 851). A short piece of river south of the cliffs at (1200, 1433) is left out: it lies outside the floor.",
+   "applies_to": {
+    "box": [
+     840,
+     626,
+     1208,
+     1392
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bridges",
+   "text": "Four small footbridges cross the river. They are drawn a little wider than they are, so that floor shows between the edges.",
+   "applies_to": {
+    "box": [
+     971,
+     652,
+     1144,
+     1173
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hills",
+   "text": "The game map fills the hill in the middle with several drawn hills. Only its true outline is drawn; the hills inside are for the decorator. The rocks at (1218, 800) and (1265, 815) are two more of them.",
+   "applies_to": {
+    "box": [
+     1040,
+     650,
+     1290,
+     852
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hidden-basin",
+   "text": "The game map shows neither this basin nor the tunnel to it, but players reach both.",
+   "applies_to": {
+    "box": [
+     1316,
+     870,
+     1522,
+     1076
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "8d4cf866e1cfbe97a7616fa828e6ef208ef69d85",
+    "features.geojson": "d421d12655c8935d1230b939f668e468b1272d6e",
+    "frame.json": "2046b26108babade7d67a2d796f31fb0b5105403",
+    "trim.json": "1d8c59d086ed9bc1c5db89ff88dd5568251b608f",
+    "walkable.geojson": "c65c89a8be6745f74690d296e9d8aae1b6b2fc70"
+   },
+   "outputs": {
+    "drawing.svg": "29025077c6342529f329ae600b6611cd76df2a70"
+   }
+  }
+ ]
+}
