@@ -1,0 +1,62 @@
+{
+ "format": "remapster-findings/2",
+ "map": "160/5",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T12:58Z",
+   "reviewed": {
+    "decor.svg": "aa0d2c8456312f783dbbcc11bb05d97af5343f49",
+    "drawing.svg": "e878ecc92585d463fb2c9e586c504f51f1b9f16d",
+    "labels.json": "218237a3e3a3cddca846a010401f83281e530d87",
+    "map.svg": "083eb0afd202069355adc5256bc7939718bb9966"
+   },
+   "coverage": {
+    "F-7": "west side of the tunnel, one clean natural wall, fades out past the exit",
+    "G-7": "exit open and fading, arrow starts just past the drawn end and its name is clear; upper side of the gate narrowing joins cleanly. The drops listed north of y 860 lie past the exit, rightly left out",
+    "G-8": "lower side of the gate narrowing, the way through gate _4gf is open; walls join",
+    "H-7": "only the upper wall of the tunnel in the south-west corner, clean",
+    "H-8": "chamber outline follows the data; six pillars stand where the height map has them, and the drops listed there are their sides. The ledge at the tunnel mouth is right (about 5 yalms, too steep to climb), but pale beside the red arrow",
+    "I-8": "only the bend of the tunnel's east wall in the south-west corner, joined and clean",
+    "H-9": "west wall of the south-east tunnel, clean; the arrow's tail lies on the tunnel floor; open at the passage to 160/4",
+    "I-9": "east wall of the south-east tunnel, clean, fades out past the passage"
+   },
+   "summary": "The map shows the tunnel, the gate, the chamber and the south-east tunnel as the data has them, and a player who knows the game map finds the way at once. Walls join, the exit and the passage are open, and the drop at the south-east tunnel has its ledge and red arrow. One blemish: the arrow's light border pales the ledge beside it."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "H-8/d4",
+   "box": [
+    1050,
+    1064,
+    1070,
+    1084
+   ],
+   "ids": [
+    "one-way-ledge",
+    "ledge-te72bf"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The red arrow's light border pales the ledge it crosses",
+   "text": "The light border of one-way-ledge lies over the lines and lightens them. The south-west third of ledge-te72bf, from about 1053,1080 to 1066,1073, turns grey-brown and looks like a gap beside the wall; the edge of pillar-4 and the top of wall-te72bf.2 are paler too. On the style guide's sheet for E-09 the edge stays dark right up to the arrow. Right would be: the border lightens the floor only, and the lines keep their full ink. Moving the arrow does not help much, as pillar-3, pillar-4 and the tunnel's walls leave it little room.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

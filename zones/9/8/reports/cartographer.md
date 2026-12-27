@@ -1,18 +1,31 @@
 # Map 9/8
 
-## Round 2
+## This run: to the style guide of today
 
-- `narrow-doorways`: done. Seven doorways now have walls beside a 10 px opening: north, west and east hall, the two south rooms, and the measured way to each loop. Each was measured across the opening. The south hall, the staircase corridor and the passages between paired rooms do not narrow in the data and stay as drawn, as do the far legs of the loops.
-- Wall ends stand on the measured edges, as all walls do, so the 3 px line takes about 3 px off the clear opening on the finished map.
-- No findings to answer.
+- **Walls**: all laid stone, so all stay straight `rm-s-wall_built` (W-01, W-02). The hub's four wall pieces are now drawn as smooth curves; before, the finished map showed them with visible corners. They stay within about 0.4 px of the old circle.
+- **Exit to Beaucedine Glacier**: the sides of the way past the zone line are solid and fade out, no longer dashed (E-02). compose took the tower's own ceiling for something lying over the way; the game's map draws the way open.
+- **Floors**: laid floor throughout, already right. No change.
+- **Holes and pits**: the data has none here, so nothing is marked.
+- **Labels and stairs** are the decorator's. Where the stairs are is in the handoff.
+- Nothing else is moved.
 
-## The drawing
+## Remarks
 
-- Hub, halls, square rooms, the long south room and the staircase follow the traced lines. The hub is a true circle of radius 58 px.
-- The three loops, and the longer half of three rooms, come from the game's map: the data has only their doorways. Other copies of the tower in the zone have loops and long rooms like these.
-- Left out on purpose: the walls that close those three rooms in the data, hall pillars, the 0.25 yalm steps, and the staircase past the zone line.
-- Two traced pieces inside the staircase (`wall-te9d4e`, `wall-t82102`) are merged into its long side walls; `wall-t3570a` (corner past the exit) and `wall-tcb648` (a pillar) are dropped.
+- `narrow-doorways`: still followed. The seven measured doorways are 10 px wide; the loops are as they were.
 
-Unsure:
-- Which copy of the tower has which loop was not checked arm by arm. The far legs of the loops are placed by symmetry and the game's map, good to about 2 px.
-- Whether the stair landing past the zone line should show.
+No findings to answer.
+
+## For the editors
+
+- The surveyor has now measured the loops in another copy of the tower. The far leg of each loop also has a doorway about 10 px wide there: at (1082,928), (928,966) and (1120,1082). The style guide (R-06) wants a doorway at its true width; `narrow-doorways` says to leave the loops as they are, because they had no measured geometry. I followed the remark. Should these three be narrow too?
+
+## Left out or moved on purpose
+
+- The walls that close three rooms in this map's data (y 890, x 890, x 1158): the game's map and the other copy of the tower have the long rooms.
+- Hall pillars, steps of 0.25 yalm, and the staircase past the zone line.
+- Traced pieces `wall-te9d4e` and `wall-t82102` are part of the long staircase walls; `wall-t3570a` (corner past the exit) and `wall-tcb648` (a pillar) are not drawn.
+
+## Unsure
+
+- The three far doorways, as above.
+- The 3 px wall line takes about 3 px off each doorway's clear opening on the finished map.

@@ -1,0 +1,27 @@
+trim: out/trim.json
+Floor no picture shows: none of 20 m.u.² or more
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+field | 25797.4 | 4.9 | 0.9998 | 0.0001 | 0.0001 | 0.0000 | 6844.2
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 25792.5 m.u.² (bare 4.9 left out), visible in a layer 0.9998, in no trim's target 0.0000; by bake {'main': 0.9998}; unreached floor visible in a trim 0.9908
+
+field: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:586 san_kabe_st3_m 1.5 [225.8, 155.8, 227.5, 158.5] floor [62.0, 75.1] surface [81.0, 81.0]
+  0:558 san_zone01_m 0.5 [194.4, 216.4, 194.8, 223.5] floor [52.0, 58.0] surface [65.0, 66.0]
+  0:559 san_zone03_m 0.5 [194.4, 224.4, 197.6, 226.9] floor [52.0, 56.1] surface [65.0, 65.0]
+  0:558 san_zone01_m 0.3 [193.8, 217.8, 194.3, 222.2] floor [52.2, 52.5] surface [66.0, 67.0]
+  0:394 yama_7_m 0.1 [331.4, 368.0, 333.2, 369.1] floor [18.1, 20.3] surface [20.8, 23.0]
+  0:566 san_kabe_co3_m 0.1 [176.9, 198.1, 178.7, 200.0] floor [60.0, 60.0] surface [82.4, 82.4]
+  0:571 san_suimon_m 0.1 [211.8, 199.9, 212.7, 200.8] floor [62.0, 62.0] surface [81.0, 81.0]
+  0:22 kabe_1_m 0.0 [225.0, 355.7, 226.6, 355.8] floor [1.7, 3.9] surface [4.1, 6.6]
+  0:134 kabe_4_m 0.0 [242.6, 361.0, 244.3, 364.3] floor [1.8, 3.8] surface [3.7, 6.1]
+  0:152 kabe_5_m 0.0 [214.6, 356.2, 214.6, 356.2] floor [3.9, 3.9] surface [6.5, 6.5]
+  0:155 kabe_zone_m 0.0 [242.6, 355.8, 244.2, 358.6] floor [1.6, 3.9] surface [3.7, 6.3]
+  0:157 kabe_4_m 0.0 [228.3, 363.8, 230.6, 367.0] floor [1.8, 4.1] surface [5.5, 6.7]
+  0:158 kabe_3_m 0.0 [235.7, 342.6, 235.7, 342.6] floor [1.7, 1.7] surface [5.4, 5.4]
+  0:159 kabe_zone_m 0.0 [234.6, 355.0, 238.6, 356.2] floor [1.6, 3.9] surface [3.7, 6.7]
+  0:163 kabe_4_m 0.0 [265.0, 355.7, 268.2, 358.6] floor [1.8, 4.1] surface [3.7, 6.7]
+passed (each layer and all floor at least 0.98): True
+cover run 4 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 4` brings it back); this text is in scratch/cover-history/004/cover.txt: read or grep it there rather than run cover again

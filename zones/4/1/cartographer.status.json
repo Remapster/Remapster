@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "cartographer",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "cartographer",
@@ -53,12 +53,22 @@
    "by": "coordinator",
    "at": "2026-12-24",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "e036f5682c0276eeb6b16ff6b24b775899996be2",
+    "features.geojson": "2cb8f7fe2ef36ba3b50b020d7079c5fa46c3a723",
+    "frame.json": "b7813d146530d690c19f22ab4ec2963e69b41465",
+    "trim.json": "d309a21cadbbe83919ce4d125671e245a22aeb48",
+    "walkable.geojson": "8997629a24b765fc80c3983a206122338806761d"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "ferry",
-   "text": "No floor is drawn for the deck south of the pier (data floor behind door _04s, ferry marker at 1069,924). By F-05 a ship at a quay is a landmark, with paper colour inside. It lies at about 1051,908 to 1081,939; the pier is left open toward it. The marker lies on the ship, not on floor.",
    "applies_to": {
     "box": [
      1048,
@@ -67,6 +77,8 @@
      942
     ]
    },
+   "id": "ferry",
+   "text": "No floor is drawn for the deck south of the pier (data floor behind door _04s, ferry marker at 1069,924). By F-05 a ship at a quay is a landmark, with paper colour inside. It lies at about 1051,908 to 1081,939; the pier is left open toward it. The marker lies on the ship, not on floor.",
    "for": [
     "decorator",
     "reviewer"
@@ -76,8 +88,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "pier-size",
-   "text": "The walkways of the pier are 3 px wide in the data. They are drawn 6 to 8 px wide, because built walls (F004) would close them otherwise. The square walkway and the walkway to it have their middle up to 4 px further south and west than in the data, and the outer edge of the square up to 6 px, clear of the shore line. The square is a ring; water shows through its middle (1034,896 to 1043,904), and in the small notch between the round platform and the walkway (1049 to 1060, 890 to 895). The mouth to the ferry is open from 1060 to 1068 at y 906, its middle where it was; the gangway of the ferry should meet it there.",
    "applies_to": {
     "box": [
      1026,
@@ -86,6 +96,8 @@
      912
     ]
    },
+   "id": "pier-size",
+   "text": "The walkways of the pier are 3 px wide in the data. They are drawn 6 to 8 px wide, because built walls (F004) would close them otherwise. The square walkway and the walkway to it have their middle up to 4 px further south and west than in the data, and the outer edge of the square up to 6 px, clear of the shore line. The square is a ring; water shows through its middle (1034,896 to 1043,904), and in the small notch between the round platform and the walkway (1049 to 1060, 890 to 895). The mouth to the ferry is open from 1060 to 1068 at y 906, its middle where it was; the gangway of the ferry should meet it there.",
    "for": [
     "decorator",
     "reviewer"
@@ -95,8 +107,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "coast-merged",
-   "text": "At the two lookouts beside the docks, and along the other high floor by the sea, the top of the cliff and the shore are 3 to 8 px apart. One line stands for both. Water goes right up to it.",
    "applies_to": {
     "box": [
      1010,
@@ -105,6 +115,8 @@
      890
     ]
    },
+   "id": "coast-merged",
+   "text": "At the two lookouts beside the docks, and along the other high floor by the sea, the top of the cliff and the shore are 3 to 8 px apart. One line stands for both. Water goes right up to it.",
    "for": [
     "decorator",
     "reviewer"
@@ -114,8 +126,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "headlands",
-   "text": "The headlands and the island have a coast line and, as on the game map, a line where the hills begin, but no floor: nobody reaches them (F-05). They stay bare paper. This is land, not water.",
    "applies_to": {
     "box": [
      900,
@@ -124,6 +134,8 @@
      1441
     ]
    },
+   "id": "headlands",
+   "text": "The headlands and the island have a coast line and, as on the game map, a line where the hills begin, but no floor: nobody reaches them (F-05). They stay bare paper. This is land, not water.",
    "for": [
     "decorator",
     "reviewer"
@@ -133,8 +145,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "coast-ends",
-   "text": "The coast ends in the open at 1296,930 and 1076,1440, and the hill line at 1270,896: the data ends there. The game map fades the sea out near these ends.",
    "applies_to": {
     "box": [
      1040,
@@ -143,17 +153,17 @@
      1441
     ]
    },
+   "id": "coast-ends",
+   "text": "The coast ends in the open at 1296,930 and 1076,1440, and the hill line at 1270,896: the data ends there, and so does the coast on the game map, where the sea fades out. The regeneration ticket wants the drawn sea to go on to the edge of the map. No shore is drawn past these two ends, because neither the data nor the game map has one. Where the sea's outline goes from there to the edge is the decorator's choice, and it is no shore: it needs no line. The land north of the first end and south-west of the second stays land.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-24"
+   "at": "2026-12-27"
   },
   {
-   "id": "blind-tunnels",
-   "text": "The north-west and south-west tunnels are covered ways (E-08). The data has floor to their ends but no exit there, so the ends are open and have no label. All three tunnels are drawn about 8 px wide; in the data they are 4 to 7 px.",
    "applies_to": {
     "box": [
      712,
@@ -162,6 +172,8 @@
      1312
     ]
    },
+   "id": "blind-tunnels",
+   "text": "The north-west and south-west tunnels are covered ways (E-08). The data has floor to their ends but no exit there, so the ends are open and have no label. All three tunnels are drawn about 8 px wide; in the data they are 4 to 7 px.",
    "for": [
     "decorator",
     "reviewer"
@@ -171,8 +183,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "south-tunnel",
-   "text": "The upper way (floor-L1) runs over a low tunnel. Its dashed sides start at the beach at 912,1335 and end blind in the west at about 885,1335; the data has a small round end up to 876,1328, which is left out because it would lie across the solid walls.",
    "applies_to": {
     "box": [
      872,
@@ -181,6 +191,8 @@
      1344
     ]
    },
+   "id": "south-tunnel",
+   "text": "The upper way (floor-L1) runs over a low tunnel. Its dashed sides start at the beach at 912,1335 and end blind in the west at about 885,1335; the data has a small round end up to 876,1328, which is left out because it would lie across the solid walls.",
    "for": [
     "decorator",
     "reviewer"
@@ -190,8 +202,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "beach-rock",
-   "text": "The rock between the beach and the sloping way (hole in the floor at 911 to 918, 1310 to 1333) is drawn as part of the one ledge between them, not as an outline of its own.",
    "applies_to": {
     "box": [
      906,
@@ -200,6 +210,8 @@
      1338
     ]
    },
+   "id": "beach-rock",
+   "text": "The rock between the beach and the sloping way (hole in the floor at 911 to 918, 1310 to 1333) is drawn as part of the one ledge between them, not as an outline of its own.",
    "for": [
     "decorator",
     "reviewer"
@@ -209,8 +221,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "terrace-ledge",
-   "text": "The two lines on the northern path, ledge-1 at the north wall and ledge-ta1ab9 south of it, are the edge of one terrace 2 to 7 yalms high. The game map does not draw it. People walk up and down between the two lines, at y 771 to 781, and round the west end at 882,815. Both have to stay open.",
    "applies_to": {
     "box": [
      878,
@@ -219,6 +229,8 @@
      820
     ]
    },
+   "id": "terrace-ledge",
+   "text": "The two lines on the northern path, ledge-1 at the north wall and ledge-ta1ab9 south of it, are the edge of one terrace 2 to 7 yalms high. The game map does not draw it. People walk up and down between the two lines, at y 771 to 781, and round the west end at 882,815. Both have to stay open.",
    "for": [
     "decorator",
     "reviewer"
@@ -228,8 +240,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "docks-slope",
-   "text": "The gap between the two ledges above the docks, at 1081 to 1097, 846, is the slope down to them. It has to stay open.",
    "applies_to": {
     "box": [
      1078,
@@ -238,6 +248,8 @@
      858
     ]
    },
+   "id": "docks-slope",
+   "text": "The gap between the two ledges above the docks, at 1081 to 1097, 846, is the slope down to them. It has to stay open.",
    "for": [
     "decorator",
     "reviewer"
@@ -247,8 +259,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "sea-stacks",
-   "text": "Rocks stand in the sea here in the data, up to 15 px wide. The game map shows none, so none is outlined. The decorator may add a few.",
    "applies_to": {
     "box": [
      930,
@@ -257,6 +267,8 @@
      1390
     ]
    },
+   "id": "sea-stacks",
+   "text": "Rocks stand in the sea here in the data, up to 15 px wide. The game map shows none, so none is outlined. The decorator may add a few.",
    "for": [
     "decorator",
     "reviewer"

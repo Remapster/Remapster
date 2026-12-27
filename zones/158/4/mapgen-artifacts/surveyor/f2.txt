@@ -1,0 +1,70 @@
+trim: out/trim.json
+Floor no picture shows: none of 20 m.u.² or more
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+turn1 | 475.2 | 2.8 | 0.9748 | 0.0251 | 0.0001 | 0.0000 | 197.2
+turn2 | 473.4 | 2.7 | 0.9748 | 0.0252 | 0.0001 | 0.0000 | 148.1
+turn3 | 475.2 | 2.8 | 0.9749 | 0.0251 | 0.0001 | 0.0000 | 99.0
+turn4 | 475.2 | 2.8 | 0.9749 | 0.0251 | 0.0001 | 0.0000 | 49.9
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 1889.3 m.u.² (bare 11.1 left out), visible in a layer 0.9741, in no trim's target 0.0008; by bake {'main': 0.9741}; unreached floor visible in a trim 0.9295
+
+turn1: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:173 zil_sco1 3.4 [243.5, 243.7, 251.1, 252.5] floor [53.0, 56.7] surface [56.3, 59.8]
+  0:174 zil_sco1 3.2 [243.7, 260.9, 253.1, 268.5] floor [48.7, 52.7] surface [52.7, 55.8]
+  0:175 zil_sco1 2.8 [259.5, 243.7, 268.3, 251.1] floor [57.0, 60.7] surface [60.3, 63.5]
+  0:176 zil_sco1 1.9 [265.3, 258.9, 268.5, 266.9] floor [60.7, 64.4] surface [63.6, 67.0]
+  0:173 zil_sco1 0.3 [243.7, 246.7, 245.3, 248.5] floor [55.6, 56.0] surface [59.9, 60.3]
+  0:174 zil_sco1 0.1 [246.7, 266.7, 248.1, 267.9] floor [51.8, 52.0] surface [55.9, 56.2]
+  0:175 zil_sco1 0.0 [264.1, 244.1, 264.1, 244.1] floor [59.8, 59.8] surface [63.9, 63.9]
+  0:176 zil_sco1 0.0 [267.9, 264.1, 267.9, 264.1] floor [63.8, 63.8] surface [67.9, 67.9]
+
+turn2: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:178 zil_sco1 3.4 [243.5, 243.7, 251.1, 252.5] floor [69.0, 72.7] surface [72.3, 75.8]
+  0:177 zil_sco1 3.2 [243.7, 260.9, 253.1, 268.5] floor [64.7, 68.7] surface [68.7, 71.8]
+  0:179 zil_sco1 2.8 [259.5, 243.7, 268.3, 251.1] floor [73.0, 76.7] surface [76.3, 79.5]
+  0:180 zil_sco1 1.9 [265.3, 258.9, 268.5, 266.9] floor [76.7, 80.4] surface [79.6, 83.0]
+  0:178 zil_sco1 0.3 [243.7, 246.7, 245.3, 248.5] floor [71.6, 72.0] surface [75.9, 76.3]
+  0:177 zil_sco1 0.1 [246.7, 266.7, 248.1, 267.9] floor [67.8, 68.0] surface [71.9, 72.2]
+  0:179 zil_sco1 0.0 [264.1, 244.1, 264.1, 244.1] floor [75.8, 75.8] surface [79.9, 79.9]
+  0:180 zil_sco1 0.0 [267.9, 264.1, 267.9, 264.1] floor [79.8, 79.8] surface [83.9, 83.9]
+
+turn3: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:182 zil_sco1 3.4 [243.5, 243.7, 251.1, 252.5] floor [85.0, 88.7] surface [88.3, 91.8]
+  0:181 zil_sco1 3.2 [243.7, 260.9, 253.1, 268.5] floor [80.7, 84.7] surface [84.7, 87.8]
+  0:183 zil_sco1 2.8 [259.5, 243.7, 268.3, 251.1] floor [89.0, 92.7] surface [92.3, 95.5]
+  0:184 zil_sco1 1.9 [265.3, 258.9, 268.5, 266.9] floor [92.7, 96.4] surface [95.6, 99.0]
+  0:182 zil_sco1 0.3 [243.7, 246.7, 245.3, 248.5] floor [87.6, 88.0] surface [91.9, 92.3]
+  0:181 zil_sco1 0.1 [246.7, 266.7, 248.1, 267.9] floor [83.8, 84.0] surface [87.9, 88.2]
+  0:183 zil_sco1 0.0 [264.1, 244.1, 264.1, 244.1] floor [91.8, 91.8] surface [95.9, 95.9]
+  0:184 zil_sco1 0.0 [267.9, 264.1, 267.9, 264.1] floor [95.8, 95.8] surface [99.9, 99.9]
+
+turn4: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:186 zil_sco1 3.4 [243.5, 243.7, 251.1, 252.5] floor [101.0, 104.7] surface [104.3, 107.8]
+  0:185 zil_sco1 3.2 [243.7, 260.9, 253.1, 268.5] floor [96.7, 100.7] surface [100.7, 103.8]
+  0:187 zil_sco1 2.8 [259.5, 243.7, 268.3, 251.1] floor [105.0, 108.7] surface [108.3, 111.5]
+  0:188 zil_sco1 1.9 [265.3, 258.9, 268.5, 266.9] floor [108.7, 112.4] surface [111.6, 115.0]
+  0:186 zil_sco1 0.3 [243.7, 246.7, 245.3, 248.5] floor [103.6, 104.0] surface [107.9, 108.3]
+  0:185 zil_sco1 0.1 [246.7, 266.7, 248.1, 267.9] floor [99.8, 100.0] surface [103.9, 104.2]
+  0:187 zil_sco1 0.0 [264.1, 244.1, 264.1, 244.1] floor [107.8, 107.8] surface [111.9, 111.9]
+  0:188 zil_sco1 0.0 [267.9, 264.1, 267.9, 264.1] floor [111.8, 111.8] surface [115.9, 115.9]
+not floor (notfloor ops and exclude remarks; left out of every figure above): by | keys | reached floor taken out m.u.² | why
+  turn1.ops[3] | box [240, 240, 243.4, 272] h [46, 120] | 50.4 | west side: behind the rock face of the tower wall: its shelves, and the ramp's slab where it runs on inside the rock; the face is higher than the 1 yalm people climb
+  turn1.ops[4] | box [240, 240, 272, 243.4] h [46, 120] | 50.4 | north side: behind the rock face of the tower wall: its shelves, and the ramp's slab where it runs on inside the rock; the face is higher than the 1 yalm people climb
+  turn1.ops[5] | box [268.6, 240, 272, 272] h [46, 120] | 50.4 | east side: behind the rock face of the tower wall: its shelves, and the ramp's slab where it runs on inside the rock; the face is higher than the 1 yalm people climb
+  turn1.ops[6] | box [240, 268.6, 272, 272] h [46, 120] | 50.6 | south side: behind the rock face of the tower wall: its shelves, and the ramp's slab where it runs on inside the rock; the face is higher than the 1 yalm people climb
+  turn1.ops[7] | box [240, 240, 244.8, 247.8] h [46, 120] | 1.8 | north-west side: behind the rock face of the tower wall: its shelves, and the ramp's slab where it runs on inside the rock; the face is higher than the 1 yalm people climb
+  turn1.ops[8] | box [240, 240, 246.3, 246.3] h [46, 120] | 3.4 | north-west side: behind the rock face of the tower wall: its shelves, and the ramp's slab where it runs on inside the rock; the face is higher than the 1 yalm people climb
+  turn1.ops[9] | box [240, 240, 247.8, 244.8] h [46, 120] | 4.0 | north-west side: behind the rock face of the tower wall: its shelves, and the ramp's slab where it runs on inside the rock; the face is higher than the 1 yalm people climb
+  turn1.ops[10] | box [267.2, 240, 272, 247.8] h [46, 120] | 4.0 | north-east side: behind the rock face of the tower wall: its shelves, and the ramp's slab where it runs on inside the rock; the face is higher than the 1 yalm people climb
+  turn1.ops[11] | box [265.7, 240, 272, 246.3] h [46, 120] | 3.4 | north-east side: behind the rock face of the tower wall: its shelves, and the ramp's slab where it runs on inside the rock; the face is higher than the 1 yalm people climb
+  turn1.ops[12] | box [264.2, 240, 272, 244.8] h [46, 120] | 1.8 | north-east side: behind the rock face of the tower wall: its shelves, and the ramp's slab where it runs on inside the rock; the face is higher than the 1 yalm people climb
+  turn1.ops[13] | box [267.2, 264.2, 272, 272] h [46, 120] | 1.8 | south-east side: behind the rock face of the tower wall: its shelves, and the ramp's slab where it runs on inside the rock; the face is higher than the 1 yalm people climb
+  turn1.ops[14] | box [265.7, 265.7, 272, 272] h [46, 120] | 3.4 | south-east side: behind the rock face of the tower wall: its shelves, and the ramp's slab where it runs on inside the rock; the face is higher than the 1 yalm people climb
+  turn1.ops[15] | box [264.2, 267.2, 272, 272] h [46, 120] | 4.0 | south-east side: behind the rock face of the tower wall: its shelves, and the ramp's slab where it runs on inside the rock; the face is higher than the 1 yalm people climb
+  turn1.ops[16] | box [240, 264.2, 244.8, 272] h [46, 120] | 4.0 | south-west side: behind the rock face of the tower wall: its shelves, and the ramp's slab where it runs on inside the rock; the face is higher than the 1 yalm people climb
+  turn1.ops[17] | box [240, 265.7, 246.3, 272] h [46, 120] | 3.4 | south-west side: behind the rock face of the tower wall: its shelves, and the ramp's slab where it runs on inside the rock; the face is higher than the 1 yalm people climb
+  turn1.ops[18] | box [240, 267.2, 247.8, 272] h [46, 120] | 1.8 | south-west side: behind the rock face of the tower wall: its shelves, and the ramp's slab where it runs on inside the rock; the face is higher than the 1 yalm people climb
+passed (each layer and all floor at least 0.98): False
+cover run 11 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 11` brings it back); this text is in scratch/cover-history/011/cover.txt: read or grep it there rather than run cover again

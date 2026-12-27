@@ -1,0 +1,28 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "field", "why": "the whole open field with its cliffs, the floors of the three towers and the tunnels at the exits",
+   "target": [{"source": "main"}],
+   "exclude": [
+    {"source": "main", "box": [187.1, 340, 188.9, 348], "h": [-14.5, -3.2]},
+    {"source": "main", "box": [196, 131.1, 204.3, 132.9], "h": [6.5, 16.8]},
+    {"source": "main", "box": [296, 255.1, 300.7, 256.9], "h": [-6, 3]},
+    {"source": "main", "box": [300.7, 255.1, 304.3, 256.9], "h": [-6, 5.1]}],
+   "ops": [
+    {"op": "drop", "names": ["_sal_w01_h", "_sal_w02_h", "sal_w06_h", "sal_w07_h", "_win_w04l"], "why": "trees and palms: their crowns hide the field and the tunnels to Windurst"},
+    {"op": "cut", "above": 3, "box": [185, 336, 191.5, 343.5], "why": "the roof of the south-west tower"},
+    {"op": "cut", "above": 3, "box": [200.5, 128.5, 208, 135.5], "why": "the roof of the north-west tower"},
+    {"op": "cut", "above": 3, "box": [296, 248, 312, 264], "why": "the roof of the east tower"},
+    {"op": "cut", "above": 3, "box": [206, 299, 214, 303], "why": "the rock over the tunnel to Balga's Dais"},
+    {"op": "cut", "above": 3, "box": [287.9, 325, 298, 329], "why": "the roof of the tunnel to Port Windurst"},
+    {"op": "cut", "above": 3, "box": [317, 271.9, 321, 282], "why": "the roof of the tunnel to Windurst Waters"}
+   ]},
+  {"name": "tower-stairs", "why": "the stairs from the floor of each of the three towers down to its Horutoto Ruins door; they run under the field",
+   "target": [
+    {"source": "main", "box": [187.1, 340, 188.9, 348], "h": [-14.5, -3.2]},
+    {"source": "main", "box": [196, 131.1, 204.3, 132.9], "h": [6.5, 16.8]},
+    {"source": "main", "box": [296, 255.1, 300.7, 256.9], "h": [-6, 3]},
+    {"source": "main", "box": [300.7, 255.1, 304.3, 256.9], "h": [-6, 5.1]}],
+   "ops": [
+    {"op": "drop", "names": ["heich_1_m", "heich_2_m", "heich_3_m", "heich_4_m", "heich_5_m", "heich_6_m", "daich_1_m", "daich_2_m", "daich_3_m", "daich_4_m", "daich_5_m", "miti_1_m", "miti_2_m", "miti_3_m", "miti_4_m", "miti_5_m", "miti_6_m", "gake_1_m", "gake_2_m", "gake_3_m", "gake_4_m", "gake_5_m", "iwa_1_m", "iwa_2_m", "iwa_4_m", "iwa_4b_m", "iwa_5_m", "iwa_5b_m", "iwa_p1", "iwa_p2", "iwa_p3", "sal_yama1_m", "sal_yama1b_m", "sal_yama1c_m", "sal_yama2_m", "sal_yama3_m", "sal_yama4_m", "sal_yama4c_m", "sal_yama4t_m", "sal_yama5_m", "sal_yama7_m", "sal_yama8_m", "sal_back1_m", "sal_back3_m", "sal_back4_m", "sal_back5_m", "sal_misaki1_m", "sal_misaki2_m", "sal_misaki3_m", "sal_misaki4_m"], "why": "the ground, rocks and cliffs over the stairs; the field trim shows them"},
+    {"op": "drop", "names": ["_sal_w01_h", "_sal_w02_h", "_sal_w05_h", "sal_w06_h", "sal_w07_h", "_win_w04l", "_wi_kikabe", "_wi_kikabe00", "_wi_kikabe01", "wi_h_gate01", "wi_h_gate03", "wi_k_gate00", "wi_k_ramp", "sar_sto_sita1_m", "sar_sto_sita2_m", "sar_sto_ue1_m", "sar_sto_ue2_m", "sar_sto_ue3_m", "sar_dohyo_m", "takibi_01", "sa_isu01_h", "sa_isu02_h", "sekihi_sw", "guard_house", "guard_fire", "guard_wall_c", "guard_wall_s", "guard_mihari", "guard_hako01", "guard_hako02"], "why": "the trees, gates, camps and outpost of the field; the field trim shows them"},
+    {"op": "cut", "above": 2, "why": "the towers over the stairs"}
+   ]}]}

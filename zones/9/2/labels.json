@@ -9,8 +9,8 @@
       },
       "arrow": {
         "angle": 270.0,
-        "gap": 46,
-        "length": 100
+        "gap": 38,
+        "length": 108
       },
       "id": "exit.zone_line:z092",
       "label": {
@@ -26,35 +26,40 @@
       "link": {
         "zone": 111
       },
-      "note": "gamemap: printed at (1490, 706), left edge 1356, spelled Beaucedine (exits.json has Beaucidine). Two lines there lie across the grid line at y 704, so it sits in the row above, beside the arrow as printed",
+      "note": "gamemap: printed at (1490, 706), left edge 1356. Two lines there lie across the grid line at y 704, so it sits in the row above, beside the arrow as printed",
       "style": "label.exit",
       "type": "exit"
     },
     {
-      "id": "shaft.lift",
-      "type": "door",
       "anchor": {
         "map": [
           1024,
           1024
         ]
       },
+      "id": "shaft.lift",
       "label": {
-        "text": "Lift",
-        "offset": [
-          103,
-          -97.4
-        ],
         "align": "center",
+        "offset": [
+          128,
+          -212.5
+        ],
+        "text": "Elevator",
         "valign": "middle"
       },
       "leader": {
-        "points": [],
+        "attach": "bottom",
+        "points": [
+          [
+            128,
+            -128
+          ]
+        ],
         "shape": "straight",
-        "start": "dot",
-        "attach": "bottom"
+        "start": "dot"
       },
-      "note": "brief: lift @091, down to map 9/0. Not on the game's map; added because it is the only way on from here. Placed in the empty square north-east of the shaft with a leader: no room in the shaft. Type door, as on the zone's other maps (F003)"
+      "note": "brief: lift @091, down to map 9/0, named Elevator as E-10 asks. Not on the game map. The word is 88 px wide and the gaps between the corridors 86, so it stands outside the north-east corner, with a leader",
+      "type": "door"
     }
   ],
   "units": "px"

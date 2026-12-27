@@ -1,0 +1,130 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e7320914f2ca44c5527fa2c617fc6bc00a3f2f4c",
+    "edges.geojson": "6ccff8f11d0a66079ee376d8ecdcc0741cca39b6",
+    "features.geojson": "7a43355ccd0abe73eba94c76dcacb3dda046aa9a",
+    "frame.json": "c70152c92f294cd4dbd857b30462587cee270cc3",
+    "trim.json": "2d6f444dec6f63305b1fdabc793ff1d3958585d1",
+    "walkable.geojson": "415be6dfed66dd5be4b5f8e683faba0ff266b6f8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "09bbf271683304ffbc5f5750ddcfa790cfeba5b1",
+    "edges.geojson": "6ccff8f11d0a66079ee376d8ecdcc0741cca39b6",
+    "features.geojson": "7a43355ccd0abe73eba94c76dcacb3dda046aa9a",
+    "frame.json": "c70152c92f294cd4dbd857b30462587cee270cc3",
+    "trim.json": "2d6f444dec6f63305b1fdabc793ff1d3958585d1",
+    "walkable.geojson": "415be6dfed66dd5be4b5f8e683faba0ff266b6f8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "name-and-title",
+   "text": "Silver Sea Remnants is now a label at (1024, 384), as F005 asks. F004 asks compose for the same name in the line under the title. Only one of the two is needed.",
+   "applies_to": {
+    "box": [
+     830,
+     340,
+     1220,
+     430
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "drop-arrow-place",
+   "text": "The one-way arrow at the low court leans to the left and its anchor lies about 6 px off the ledge on purpose: this is the place found where its full size crosses the ledge once and clears platforms, column bases, pillars and the outer wall. Whether the game lets people jump down there is not shown in the files.",
+   "applies_to": {
+    "feature": "drop-1"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-landmarks",
+   "text": "The three teleporter platforms and the four column bases are not on the game map. They come from the texture and height maps. The west and east markers lie about 4 px beside the middle of their platforms; the platforms stand where the data has them.",
+   "applies_to": {
+    "box": [
+     968,
+     912,
+     1080,
+     1024
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "e7320914f2ca44c5527fa2c617fc6bc00a3f2f4c",
+    "edges.geojson": "6ccff8f11d0a66079ee376d8ecdcc0741cca39b6",
+    "features.geojson": "7a43355ccd0abe73eba94c76dcacb3dda046aa9a",
+    "frame.json": "c70152c92f294cd4dbd857b30462587cee270cc3",
+    "trim.json": "2d6f444dec6f63305b1fdabc793ff1d3958585d1",
+    "walkable.geojson": "415be6dfed66dd5be4b5f8e683faba0ff266b6f8"
+   },
+   "outputs": {
+    "decor.svg": "269e39a17b42b3a42b8bf9a7cd4eb6eb786b2b67",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "09bbf271683304ffbc5f5750ddcfa790cfeba5b1",
+    "edges.geojson": "6ccff8f11d0a66079ee376d8ecdcc0741cca39b6",
+    "features.geojson": "7a43355ccd0abe73eba94c76dcacb3dda046aa9a",
+    "frame.json": "c70152c92f294cd4dbd857b30462587cee270cc3",
+    "trim.json": "2d6f444dec6f63305b1fdabc793ff1d3958585d1",
+    "walkable.geojson": "415be6dfed66dd5be4b5f8e683faba0ff266b6f8"
+   },
+   "outputs": {
+    "decor.svg": "8c786a110357d2a1a80e49deedb60d133904b245",
+    "labels.json": "16209617b17f11b379440bb0ef45b1b597806a96"
+   }
+  }
+ ]
+}

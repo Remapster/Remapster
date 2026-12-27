@@ -1,0 +1,217 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "ground",
+   "why": "the caves, the beach and the raised banks, with what runs on under the two rope bridges and under the store platforms",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "notfloor",
+     "names": [
+      "_ship_zan00",
+      "_ship_zan01",
+      "_ship_zan02",
+      "_ship_zan03"
+     ],
+     "why": "masts and yards of wrecked ships standing in the water: no deck, nobody gets there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      180,
+      210,
+      360,
+      380
+     ],
+     "h": [
+      25,
+      80
+     ],
+     "why": "cliff tops, cliff ledges and the tops of stone pillars, 30 to 76 yalms up; the highest real floor is at 19"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "cave roofs, trees and overhanging cliffs over the ways"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "psi_h_hasi00",
+      "psi_h_hasi01",
+      "psi_h_hasi02",
+      "psi_h_hasi03",
+      "psi_h_hasi03_1"
+     ],
+     "why": "the two rope bridges, over the beach; the bridges trim shows them"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:6904",
+      "0:6926",
+      "0:6988",
+      "0:6989",
+      "0:6892",
+      "0:6945",
+      "0:6946",
+      "0:6914",
+      "0:6915"
+     ],
+     "why": "the two store platforms of the south-west cave and what stands on them, over the cave's floor; the bridges trim shows them"
+    }
+   ],
+   "tracing": {
+    "waist_yalm": 2
+   }
+  },
+  {
+   "name": "bridges",
+   "why": "everything of the ground trim, with the two rope bridges, the store platforms and the rock shelf in the west lying over it",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      230,
+      302,
+      250,
+      306
+     ]
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      270,
+      246,
+      274,
+      266
+     ]
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      226,
+      353,
+      235,
+      367
+     ]
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      214,
+      307,
+      221,
+      314
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "cave roofs, trees and overhanging cliffs over the ways"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "psi_h_hasi00",
+      "psi_h_hasi01",
+      "psi_h_hasi02",
+      "psi_h_hasi03",
+      "psi_h_hasi03_1"
+     ],
+     "why": "the two rope bridges, whole"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      234,
+      302.5,
+      246,
+      305.5
+     ],
+     "h": [
+      -1,
+      10
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      270.5,
+      250,
+      273.5,
+      262
+     ],
+     "h": [
+      -1,
+      10
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      226,
+      353,
+      235,
+      367
+     ],
+     "h": [
+      7,
+      10
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      214,
+      305,
+      223,
+      314
+     ],
+     "h": [
+      1,
+      9
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      226,
+      353,
+      235,
+      367
+     ],
+     "h": [
+      13.6,
+      30
+     ]
+    }
+   ],
+   "tracing": {
+    "waist_yalm": 2
+   }
+  }
+ ]
+}

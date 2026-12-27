@@ -1,0 +1,273 @@
+{
+ "layers": [
+  {
+   "layer": "halls",
+   "target_u2": 2388.3,
+   "bare_u2": 6.2,
+   "visible_share": 0.9999,
+   "hidden_share": 0.0,
+   "empty_share": 0.0,
+   "outside_share": 0.0,
+   "unreached_floor_visible_u2": 204.5,
+   "hiders": [
+    {
+     "id": "0:1715",
+     "mesh": "ar_lrm_pol01_h",
+     "hidden_u2": 0.0,
+     "box": [
+      261.9,
+      258.1,
+      261.9,
+      258.1
+     ],
+     "floor_h": [
+      0.0,
+      0.0
+     ],
+     "surface_h": [
+      2.4,
+      2.4
+     ]
+    },
+    {
+     "id": "0:1723",
+     "mesh": "ar_lrm_pol01_h",
+     "hidden_u2": 0.0,
+     "box": [
+      250.0,
+      258.1,
+      250.0,
+      258.1
+     ],
+     "floor_h": [
+      0.0,
+      0.0
+     ],
+     "surface_h": [
+      2.4,
+      2.4
+     ]
+    },
+    {
+     "id": "0:1729",
+     "mesh": "ar_lrm_pol01_h",
+     "hidden_u2": 0.0,
+     "box": [
+      250.0,
+      270.0,
+      250.0,
+      270.0
+     ],
+     "floor_h": [
+      0.0,
+      0.0
+     ],
+     "surface_h": [
+      2.4,
+      2.4
+     ]
+    },
+    {
+     "id": "0:1734",
+     "mesh": "ar_lrm_pol01_h",
+     "hidden_u2": 0.0,
+     "box": [
+      261.9,
+      270.0,
+      261.9,
+      270.0
+     ],
+     "floor_h": [
+      0.0,
+      0.0
+     ],
+     "surface_h": [
+      2.4,
+      2.4
+     ]
+    },
+    {
+     "id": "0:4405",
+     "mesh": "ar_ts_pole01_h",
+     "hidden_u2": 0.0,
+     "box": [
+      268.4,
+      276.4,
+      268.4,
+      276.4
+     ],
+     "floor_h": [
+      1.0,
+      1.0
+     ],
+     "surface_h": [
+      3.3,
+      3.3
+     ]
+    },
+    {
+     "id": "0:4408",
+     "mesh": "ar_ts_pole01_h",
+     "hidden_u2": 0.0,
+     "box": [
+      268.4,
+      272.4,
+      268.4,
+      272.4
+     ],
+     "floor_h": [
+      0.7,
+      0.7
+     ],
+     "surface_h": [
+      3.3,
+      3.3
+     ]
+    },
+    {
+     "id": "0:4409",
+     "mesh": "ar_ts_pole01_h",
+     "hidden_u2": 0.0,
+     "box": [
+      247.6,
+      276.4,
+      247.6,
+      276.4
+     ],
+     "floor_h": [
+      0.7,
+      0.7
+     ],
+     "surface_h": [
+      3.3,
+      3.3
+     ]
+    },
+    {
+     "id": "0:4410",
+     "mesh": "ar_ts_pole01_h",
+     "hidden_u2": 0.0,
+     "box": [
+      243.6,
+      276.4,
+      243.6,
+      276.4
+     ],
+     "floor_h": [
+      1.0,
+      1.0
+     ],
+     "surface_h": [
+      3.3,
+      3.3
+     ]
+    },
+    {
+     "id": "0:4411",
+     "mesh": "ar_ts_pole01_h",
+     "hidden_u2": 0.0,
+     "box": [
+      243.6,
+      272.4,
+      243.6,
+      272.4
+     ],
+     "floor_h": [
+      0.7,
+      0.7
+     ],
+     "surface_h": [
+      3.3,
+      3.3
+     ]
+    },
+    {
+     "id": "0:4412",
+     "mesh": "ar_ts_pole01_h",
+     "hidden_u2": 0.0,
+     "box": [
+      247.6,
+      272.4,
+      247.6,
+      272.4
+     ],
+     "floor_h": [
+      0.7,
+      0.7
+     ],
+     "surface_h": [
+      3.3,
+      3.3
+     ]
+    }
+   ]
+  }
+ ],
+ "overall": {
+  "reached_u2": 2383.7,
+  "bare_u2": 6.2,
+  "visible_share": 0.9993,
+  "untargeted_share": 0.0007,
+  "by_source": {
+   "main": 0.9993
+  },
+  "unreached_floor_visible_share": 0.9847
+ },
+ "tol_yalm": 1.5,
+ "goal": 0.98,
+ "passed": true,
+ "rooms": [],
+ "notfloor": [
+  {
+   "by": "halls.ops[2]",
+   "why": "cornices, arch mouldings, wall tops and ceiling frames 8 to 18 yalms up; no stairs or door leads there",
+   "box": [
+    195,
+    215,
+    305,
+    300
+   ],
+   "h": [
+    7.5,
+    20
+   ],
+   "spans": 19609,
+   "reached_u2": 196.1
+  },
+  {
+   "by": "halls.ops[3]",
+   "why": "tops of the door frames",
+   "h": [
+    3.8,
+    4.4
+   ],
+   "names": [
+    "ar_dr_futi1"
+   ],
+   "spans": 268,
+   "reached_u2": 2.7
+  },
+  {
+   "by": "halls.ops[4]",
+   "why": "tops of the short pillars round the pools",
+   "h": [
+    3.0,
+    4.3
+   ],
+   "names": [
+    "ar_ts_pole01_h"
+   ],
+   "spans": 887,
+   "reached_u2": 8.9
+  }
+ ],
+ "notfloor_u2": 207.6,
+ "left_out": {
+  "patches": [],
+  "more": 0,
+  "more_u2": 0,
+  "other": 0,
+  "other_u2": 0,
+  "unreached": []
+ }
+}

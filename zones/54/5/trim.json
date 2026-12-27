@@ -1,0 +1,107 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "caves",
+   "why": "the caves and chambers, with the wooden platforms in the chambers seen from above",
+   "target": [
+    {
+     "source": "main"
+    },
+    {
+     "source": "sub"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "sa582",
+     "box": [
+      211,
+      275.5,
+      216.1,
+      278
+     ],
+     "h": [
+      15.9,
+      16.6
+     ]
+    },
+    {
+     "source": "sa582",
+     "box": [
+      247.9,
+      275.5,
+      253,
+      278
+     ],
+     "h": [
+      15.9,
+      16.6
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2.5,
+     "why": "cave ceilings over the floor"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:5593",
+      "0:5594",
+      "0:5595",
+      "0:5596",
+      "0:5597",
+      "0:5598",
+      "0:5599",
+      "0:5600",
+      "0:5621",
+      "0:5622"
+     ],
+     "why": "the decks at 19.3 yalm and the ramps of the five wooden platforms; the cut took three decks, since the floor data has no reached floor on them"
+    }
+   ]
+  },
+  {
+   "name": "cells",
+   "why": "the three cells under each of the two platforms, behind the doors _1iv to _1ix and _1iy to _ji0",
+   "target": [
+    {
+     "source": "sa582",
+     "box": [
+      211,
+      275.5,
+      216.1,
+      278
+     ],
+     "h": [
+      15.9,
+      16.6
+     ]
+    },
+    {
+     "source": "sa582",
+     "box": [
+      247.9,
+      275.5,
+      253,
+      278
+     ],
+     "h": [
+      15.9,
+      16.6
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": 17.7,
+     "why": "the platforms at 19.3 yalm and the cave ceilings over the cells, whose floor is at 16.2"
+    }
+   ]
+  }
+ ]
+}

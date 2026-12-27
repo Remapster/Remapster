@@ -1,0 +1,141 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "agent-out refused the attempt: extract cover fails (caves 0.000)",
+   "failed": {
+    "id": "surveyor-failure-1",
+    "stage": "surveyor",
+    "loop": 1,
+    "errors": [
+     "cover: trim caves shows 0.000 of its floor (goal 0.98)",
+     "cover: all trims show 0.000 of the floor (goal 0.98)"
+    ],
+    "outputs": "d2dadef1dc782961"
+   }
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (caves 0.995; all floor 0.995); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "570fbcd7cb6de059fa273734a28d56297bc9e28d",
+    "frame.json": "6ff238b34942d8e2e1d328d8fbf19541f462c7b9",
+    "walkable.geojson": "a0ec380fdc753dd07d40ba8a39d52b96c835daa9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "state": "pending",
+ "handoff": [
+  {
+   "id": "gaps-in-lines",
+   "text": "The traced wall lines run round nearly all caves. Short gaps remain along tunnel sides, among them the ramp near 258,247, the tunnel sides near 288,288 and 309,253, and the west side near 270,211. The rock wall goes on there; none is an opening.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-basin-water",
+   "text": "The game map tints the basin south of the large hall as water. The data has no water surface there, only a dark bed at about -6.5, some 6 yalms below the hall (0), with a green bank along the hall's edge. The floor data now counts the hall as reached and the bed as not reached. Draw it as water, as the game map does. The height map shows the bed, not a water level. The traced lines give the hall's edge but only parts of the basin's outer wall: take the rest from the texture map.",
+   "applies_to": {
+    "box": [
+     243,
+     302,
+     306,
+     340
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "dead-ends",
+   "text": "Two dead ends carry the zone_from_2 and zone_to markers of the brief: the low one (floor about -10) at 243,241 and the high one (floor about 20) at 260,227. They are probably where people arrive and leave, but this is read from the marker names, not confirmed. Their ends are closed in the data.",
+   "applies_to": {
+    "box": [
+     236,
+     216,
+     268,
+     250
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stepped-ramps",
+   "text": "The roofs over the ramps are cut in steps, as the tunnels have only about 6 yalms of headroom. Small notches or straight edges in the tunnel sides near 225,262, near 287,288, near 244,225 and near 255,245 come from the cuts, not from the rock: draw the tunnel sides smooth and at even width. The tiny holes at 248,199, 279,216 and 215,255 are rock corners higher than the cut, not openings.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "green-patches",
+   "text": "The dark green patches in the upper tunnels look like moss on the floor in the top view. The game map does not draw them. No wall and no hole.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "game-map-shapes",
+   "text": "The trim removes no shape that the game map draws, only cave roofs and what hangs from them. The game map is drawn a few map units off the data and by a varying amount, so compare shapes, not positions.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "small-raised-pieces",
+   "text": "Level 1 is 31 small pieces, 332 square yalms in all, mostly 1 to 4 yalms over the cave floor and none over 28 square yalms. From their size and place they look like tops of rocks and ledges at the walls, not a storey. They were not looked at one by one. The game map draws none of them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "570fbcd7cb6de059fa273734a28d56297bc9e28d",
+    "frame.json": "6ff238b34942d8e2e1d328d8fbf19541f462c7b9",
+    "walkable.geojson": "a0ec380fdc753dd07d40ba8a39d52b96c835daa9"
+   },
+   "outputs": {
+    "trim.json": "2e2678be97c85b8b5bcfb09556215046f7e795d6"
+   }
+  }
+ ]
+}

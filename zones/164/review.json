@@ -1,0 +1,414 @@
+{
+ "format": "remapster-findings/2",
+ "map": "164",
+ "next_id": 11,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T13:31Z",
+   "reviewed": {
+    "164/1": "6976f50e06b2ee23bee2f96b867c1e6717239371",
+    "164/2": "b06489cec126806b283c18a49cf4ea6f2da22317",
+    "164/3": "066cca8a4d33d11e4949432592644818dd7f10b2",
+    "164/4": "25d24b95a3bbdf20e819d36ffc75f273340e938d"
+   },
+   "summary": "The four maps fit together: all eight passages line up and are open on both sides, and names, stairs and line widths look like one hand. One tunnel on 164/2 is drawn as a passage that does not exist. The rest is small: the same pillars, ladders, gate and passage sides are drawn differently from map to map.",
+   "taken": 1,
+   "sent": {
+    "164/1": 2,
+    "164/2": 2,
+    "164/3": 2,
+    "164/4": 2
+   }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T13:43Z",
+   "reviewed": {
+    "164/1": "2b9cd58b86499a30cf2046180bb971cd53fcdb62",
+    "164/2": "b1c3ef71ae6b7d178740963c18ebbb82316add42",
+    "164/3": "2f7b407225785810239bee521ef4f5cc99d098c7",
+    "164/4": "f371241a0c66e4c44fa892436a7ab36b514d4ef9"
+   },
+   "summary": "All nine findings are fixed: the passages, gates, halls, ladders and shut tunnels are now drawn the same way on all four maps. One small difference is left, the shape of the platform on 164/2.",
+   "taken": 2,
+   "end": "no open medium+"
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "164/2",
+   "role": "cartographer",
+   "cell": "I-8",
+   "box": [
+    1164,
+    1032,
+    1214,
+    1086
+   ],
+   "ids": [
+    "floor-16",
+    "wall-tf2597",
+    "wall-tcf0f0"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The shut tunnel at the platform is drawn as an open passage",
+   "text": "Behind the platform a short tunnel runs south-east behind the gate _mkg (1183, 1055). floor-16 is on context, so its sides are dashed and fade out, as at a passage to another map. No exit, passage or game map has a way here: the data's floor ends at about (1192, 1064) in the dark. Maps 164/3 (gate _mkh) and 164/4 (gates _mki to _mkm) have the same gate and tunnel and draw it as a short stub closed by the wall. A player would look for a map behind this one. Right: the tunnel is floor of this map up to its true end, about (1195, 1061) to (1190, 1067), with natural walls on both sides that join across that end; nothing goes on or fades past it.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The tunnel is floor of 164/2 and closed by its wall at about (1195, 1061) to (1190, 1067), as on 164/3 and 164/4. Nothing fades past it."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "map": "164/1",
+   "role": "cartographer",
+   "cell": "I-9",
+   "box": [
+    1146,
+    1108,
+    1190,
+    1132
+   ],
+   "ids": [
+    "floor-10",
+    "floor-9"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "Two passages to 164/2 have dashed sides here and solid ones there",
+   "text": "floor-10 (east, to 164/2) and floor-9 (north-east, at 1248, 832 to 868) have dashed sides, while 164/2 draws the same two corridors with solid sides (its floor-9 and floor-3). They are ordinary corridors that go on behind a door, so solid fits. Right: data-covered=\"no\" on floor-9 and floor-10. floor-9 is also only 8 px wide where the corridor behind the door is 12 px (x 1242 to 1254, as 164/2 draws it). floor-8 stays dashed: it does run under the corridor above it. Also in: J-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both passages have solid, fading sides now, as 164/2 has. floor-9 is as wide as its corridor, and the door keeps its narrow opening."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "map": "164/3",
+   "role": "cartographer",
+   "cell": "E-7",
+   "box": [
+    662,
+    926,
+    682,
+    962
+   ],
+   "ids": [
+    "floor-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The west passage to 164/2 has dashed sides here and solid ones there",
+   "text": "floor-2 has dashed sides; 164/2 draws the same corridor (its floor-11, at 864, 1216) with solid ones, and floor-3 on this map, the next passage to 164/2, is solid too. Right: data-covered=\"no\" on floor-2.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "floor-2 has solid sides, the same as the corridor on 164/2."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "map": "164/3",
+   "role": "cartographer",
+   "cell": "F-7",
+   "box": [
+    790,
+    952,
+    810,
+    964
+   ],
+   "ids": [
+    "wall-te88dc",
+    "wall-t3484d"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The gate to 164/2 is about half its width",
+   "text": "This is the gate _4k9 of 164/2, 6.0 yalms wide, about 10 px. The two jambs here leave about 5 px open between their lines, as for a 3.5 yalm door, while 164/2 draws the same gate at its full width and the texture here shows floor about 10 px wide (x 795 to 805). Right: take the jambs back so that the opening is as wide as the gate.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The jambs are gone; the opening is as wide as the corridor, as on 164/2."
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "map": "164/1",
+   "role": "decorator",
+   "cell": "I-8",
+   "box": [
+    1164,
+    966,
+    1216,
+    1018
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The square halls have no pillars, as those on 164/2 have",
+   "text": "164/2 draws four pillars in each of its square halls (pillar-east-hall-1 to -4 and so on). The three halls here are the same room with the same four pillars in the texture and height map, and are empty. Right: the same 4 px squares, class rm-f-ink_deco. Here they are centred at about (1183, 984), (1199, 984), (1183, 1000), (1199, 1000); in G-9 at (920, 1183), (936, 1183), (920, 1199), (936, 1199); in H-9 at the matching places of the third hall, 128 px east of those. Also in: G-9, H-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Each of the three halls has four pillars, the same squares as on 164/2."
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "map": "164/3",
+   "role": "decorator",
+   "cell": "I-7",
+   "box": [
+    1158,
+    832,
+    1210,
+    884
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The square hall has its furnace but not its four pillars",
+   "text": "The same hall as on 164/2, where four pillars are drawn. The texture and height map show them here too, at about (1176, 850), (1192, 850), (1176, 866), (1192, 866), round the furnace in the middle. Right: the same 4 px squares as on 164/2, class rm-f-ink_deco.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The four pillars stand round the furnace, the same squares as on 164/2."
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "map": "164/3",
+   "role": "decorator",
+   "cell": "H-7",
+   "box": [
+    1034,
+    864,
+    1062,
+    886
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The platform has no ladder, as the one on 164/2 has",
+   "text": "164/2 draws the ladder up to its platform (ladder-platform). The platform here is the same wooden one, and mg view from (1035, 885), yaw 45, shows its ladder at the notch, about (1050, 878). Without it the platform reads as a place with no way up. Right: a ladder in the same style and size as on 164/2.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The ladder is there. Compared with ladder-platform on 164/2: same colour, same 2 px line, two rails and two rungs; the rails are 4 px apart here and 5 there, and 11 px long against 10. They read as one kind of thing."
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "map": "164/4",
+   "role": "decorator",
+   "cell": "I-6",
+   "box": [
+    1160,
+    798,
+    1188,
+    822
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The platforms have no ladders, as the one on 164/2 has",
+   "text": "164/2 draws the ladder up to its platform (ladder-platform). mg view from (1160, 820), yaw 45, shows the same ladder at the notch of this platform, about (1178, 814). The map has four more of these platforms, at the gates _mki, _mkk, _mkl and _mkm; look for the ladder at the notch of each. Right: a ladder in the same style and size as on 164/2 wherever there is one.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All five ladders are there. Compared with ladder-platform on 164/2: rm-s-decoration and rm-s-detail have the same colour and 2 px line, both have two rails and two rungs; the rails are 4 px apart here and 5 there, and 8.5 px long against 10. They read as one kind of thing, so nothing needs copying."
+    }
+   ]
+  },
+  {
+   "id": "F009",
+   "map": "164/3",
+   "role": "cartographer",
+   "cell": "H-7",
+   "box": [
+    1046,
+    850,
+    1070,
+    882
+   ],
+   "ids": [
+    "floor-6"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The rock behind the platform is laid floor here and natural on 164/4",
+   "text": "floor-6 gives the platform and the tunnel behind it one laid floor. In the texture only the planks are laid; the ground behind them and the tunnel are rock. 164/4 splits the same place that way (its floor-9 is the planks alone). Right: laid floor on the planks, natural floor behind them and in the tunnel.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "floor-6 is the planks alone, and the rock behind them and in the tunnel is natural, as on 164/4."
+    }
+   ]
+  },
+  {
+   "id": "F010",
+   "map": "164/2",
+   "role": "cartographer",
+   "cell": "I-8",
+   "box": [
+    1164,
+    1033,
+    1190,
+    1062
+   ],
+   "ids": [
+    "floor-15",
+    "ledge-tded4d"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The platform has no notch and too much laid floor, unlike those on 164/3 and 164/4",
+   "text": "It is the same wooden platform as on 164/3 (floor-6) and 164/4 (floor-9), which are drawn with the notch beside the ladder and with laid floor on the planks alone. Here ledge-tded4d runs straight from (1166, 1044) to (1172, 1057) across the notch, and floor-15 is laid up to the tunnel. The texture shows the notch at about (1169, 1049), and rock between the planks and the tunnel from about (1183, 1044) to (1171, 1057). Right: the ledge follows the notch, floor-15 is the planks alone, and the ground behind them is natural like the tunnel.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "164/1",
+  "164/2",
+  "164/3",
+  "164/4"
+ ]
+}

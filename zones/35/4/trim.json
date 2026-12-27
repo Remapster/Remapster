@@ -1,0 +1,94 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the five halls, each with its outer ring, raised middle and one arm: all one level",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "notfloor",
+     "box": [
+      187,
+      379,
+      197,
+      389
+     ],
+     "h": [
+      5.2,
+      30
+     ],
+     "why": "south-west hall: the ring 14 yalm up and the stack of devices hanging in the middle, ornaments nobody can reach"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      315,
+      379,
+      325,
+      389
+     ],
+     "h": [
+      5.2,
+      30
+     ],
+     "why": "south-east hall: the ring 14 yalm up and the stack of devices hanging in the middle, ornaments nobody can reach"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      251,
+      139,
+      261,
+      149
+     ],
+     "h": [
+      5.2,
+      30
+     ],
+     "why": "north hall: the ring 14 yalm up and the stack of devices hanging in the middle, ornaments nobody can reach"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      379,
+      235,
+      389,
+      245
+     ],
+     "h": [
+      5.2,
+      30
+     ],
+     "why": "east hall: the ring 14 yalm up and the stack of devices hanging in the middle, ornaments nobody can reach"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      123,
+      235,
+      133,
+      245
+     ],
+     "h": [
+      5.2,
+      30
+     ],
+     "why": "west hall: the ring 14 yalm up and the stack of devices hanging in the middle, ornaments nobody can reach"
+    },
+    {
+     "op": "cut",
+     "above": 2.0,
+     "why": "the towers and ceilings over the halls and arms, and the outer walls where they lean in over the floor's rim from 2 yalm up"
+    }
+   ],
+   "tracing": {
+    "waist_yalm": 0.3
+   }
+  }
+ ]
+}

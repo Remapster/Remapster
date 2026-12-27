@@ -1,0 +1,111 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "ca66b8c15596be7ca46f5c1833eaf80fedbb5b02",
+      "drawing.svg": "57b81d7a1dcd726830f05b82d421489abe1dacc1",
+      "labels.json": "65bf1bca146c2a2246fc1b5615e1f4bca9ce97a9",
+      "map.svg": "9afe92f0516e9cd73f533b3dc06ef6911e5e74da"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "L-13/a2",
+       "severity": "high",
+       "category": "wrong",
+       "title": "The way west at L-13 is drawn open, but rock closes it"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "ca66b8c15596be7ca46f5c1833eaf80fedbb5b02",
+      "drawing.svg": "1ae78a0ed8f327e5d4d502e56e052ddb23cbfeb4",
+      "labels.json": "65bf1bca146c2a2246fc1b5615e1f4bca9ce97a9",
+      "map.svg": "4fbf2b66f2e9d91d4ca1c55b86a4d57f7e330b46"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "44d2aec3bde74afe1111afdf0c0f0b71a032c6a5",
+      "frame.json": "770bc51d39e3e464d96f4c17210e663f34203850",
+      "walkable.geojson": "34783692b67c6fa829901c3d9b925f863e1b329f"
+     },
+     "cartographer": {
+      "edges.geojson": "12b774ce18a23c124012c72359079739650ac7c0",
+      "features.geojson": "44d2aec3bde74afe1111afdf0c0f0b71a032c6a5",
+      "frame.json": "770bc51d39e3e464d96f4c17210e663f34203850",
+      "trim.json": "b378ca969ac6db794519ae6c9b11562d065ba3fa",
+      "walkable.geojson": "34783692b67c6fa829901c3d9b925f863e1b329f"
+     },
+     "decorator": {
+      "drawing.svg": "1ae78a0ed8f327e5d4d502e56e052ddb23cbfeb4",
+      "edges.geojson": "12b774ce18a23c124012c72359079739650ac7c0",
+      "features.geojson": "44d2aec3bde74afe1111afdf0c0f0b71a032c6a5",
+      "frame.json": "770bc51d39e3e464d96f4c17210e663f34203850",
+      "trim.json": "b378ca969ac6db794519ae6c9b11562d065ba3fa",
+      "walkable.geojson": "34783692b67c6fa829901c3d9b925f863e1b329f"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 high, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r1: no open medium+"
+  }
+ ]
+}

@@ -1,0 +1,202 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (ground 0.988, bridges 0.990; all floor 0.983); marked not floor, in none of these shares: 112.2 m.u.² of reached floor: ground.ops[0] 79.1 (masts and yards of wrecked ships standing in the water: no deck, nobody gets there); ground.ops[1] 62.5 (cliff tops, cliff ledges and the tops of stone pillars, 30 to 76 yalms up; the highest real floor is at 19); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "52450911282e318abba9c0ba7f30f69b168c9f6e",
+    "frame.json": "48c86f7722c71a548e305dfd6a6721ce812bf3d6",
+    "walkable.geojson": "5a393a592daa4220a45cebfc6f2e2be447dcf61c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "bank-drops",
+   "text": "The wall lines miss the drops between the raised banks (about 14 yalms) and the beach (about 1 to 8 yalms). The data's floor runs on over the steep sides, so no tracing setting gives a line there; the game map draws these edges as walls. Take them from the height picture and the game map. The four banks, in map units: x 224-240 y 289-306; x 240-256 y 302-318; x 257-274 y 240-256; x 270-287 y 256-272. The banks lead from the cave mouths to the rope bridges.",
+   "applies_to": {
+    "box": [
+     224,
+     240,
+     287,
+     318
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rope-bridge-south",
+   "text": "A rope bridge at about 13 yalms joins two raised banks over the beach. The ground trim removes it to show the beach under it; the bridges trim shows it whole. The game map draws it. It is upper floor (P138) from bank to bank; the beach runs on under it.",
+   "applies_to": {
+    "box": [
+     234,
+     302,
+     246,
+     306
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rope-bridge-north",
+   "text": "The same as rope-bridge-south, running north to south (P139). The game map draws it.",
+   "applies_to": {
+    "box": [
+     270,
+     250,
+     274,
+     262
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "store-platforms",
+   "text": "Two wooden store platforms, 3 yalms over the cave floor, with barred stores below. The ground trim removes them and shows the cave floor; the bridges trim shows them (P14, P15). Stairs lead up to the south one at x 232-234 y 362-365; the north one has no stairs in the data. The game map draws neither.",
+   "applies_to": {
+    "box": [
+     226,
+     353,
+     235,
+     367
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-shelf",
+   "text": "A rock shelf at 10 to 13 yalms over the beach floor (P36). The ground trim cuts it, the bridges trim shows it. Whether people can get up there is not known. The brief marks it as crossing the floor, but it is rock and no bridge.",
+   "applies_to": {
+    "box": [
+     214,
+     305,
+     223,
+     314
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bank-overhangs",
+   "text": "At the bridge heads the raised banks hang over the beach by 1 to 2 map units. That strip of beach is hidden in both trims, since removing the rock would take the bank with it. The floor data has the true edge below.",
+   "applies_to": {
+    "box": [
+     229,
+     245,
+     278,
+     310
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wrecks",
+   "text": "The wooden scraps in the water are masts and yards of wrecked ships, cut by the trims, and are no floor. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     274,
+     287,
+     309,
+     333
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stone-pillar",
+   "text": "The ring in the water is a stone pillar about 35 yalms high, cut open by the trims. Its top is no floor, and it is solid.",
+   "applies_to": {
+    "box": [
+     279,
+     301,
+     286,
+     308
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "map-edges",
+   "text": "The straight edges at x 257-272 y 240, x 272 y 224-240 and x 272-287 y 224 are where the data is cut toward map 56/8, not walls. The two beaches also end straight, at x 352 in the east and y 368 in the south; the brief lists no passage there, and the game map lets both fade out.",
+   "applies_to": {
+    "box": [
+     257,
+     224,
+     352,
+     368
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "52450911282e318abba9c0ba7f30f69b168c9f6e",
+    "frame.json": "48c86f7722c71a548e305dfd6a6721ce812bf3d6",
+    "walkable.geojson": "5a393a592daa4220a45cebfc6f2e2be447dcf61c"
+   },
+   "outputs": {
+    "trim.json": "a2ff64cf89c10df710d235351e966043c77d3528"
+   }
+  }
+ ]
+}

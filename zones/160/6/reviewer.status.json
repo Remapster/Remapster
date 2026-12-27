@@ -1,0 +1,91 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "efd3023e9bff4b00f7b975533232d5a5dd53d1d0",
+      "drawing.svg": "2b6db4dec0c5b51f7ac59d10f10f217daa2db28d",
+      "labels.json": "674fd0811528823921a3f2c3e0c56006ccd55385",
+      "map.svg": "422b1d079d0892ee568e775caa7e2be13d780a9a"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "J-7/a4",
+       "severity": "low",
+       "category": "design",
+       "title": "The two sides of the way past the exit fade unevenly"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "I-7/d2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The exit arrow stands left of the middle of its way"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "d735801510d9503400319dd0136fedd315a445ed",
+      "frame.json": "32fb54387845f96be423d2c63c2ed9c8d0d5c201",
+      "walkable.geojson": "96b07b71095cf3121383e38e28183ec41f3fa678"
+     },
+     "cartographer": {
+      "edges.geojson": "813728fdf0e05a2f94972305d60e2b97c2d2920e",
+      "features.geojson": "d735801510d9503400319dd0136fedd315a445ed",
+      "frame.json": "32fb54387845f96be423d2c63c2ed9c8d0d5c201",
+      "trim.json": "406539ffd157d1a106e5b1e903090a56fea98290",
+      "walkable.geojson": "96b07b71095cf3121383e38e28183ec41f3fa678"
+     },
+     "decorator": {
+      "drawing.svg": "2b6db4dec0c5b51f7ac59d10f10f217daa2db28d",
+      "edges.geojson": "813728fdf0e05a2f94972305d60e2b97c2d2920e",
+      "features.geojson": "d735801510d9503400319dd0136fedd315a445ed",
+      "frame.json": "32fb54387845f96be423d2c63c2ed9c8d0d5c201",
+      "trim.json": "406539ffd157d1a106e5b1e903090a56fea98290",
+      "walkable.geojson": "96b07b71095cf3121383e38e28183ec41f3fa678"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 2 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

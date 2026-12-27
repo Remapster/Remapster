@@ -1,0 +1,171 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "348d5578a0189d83ed454cb9233fa157923a80f6",
+    "edges.geojson": "eb2358a61ed4d2d776bca7808f413cf918be7b66",
+    "features.geojson": "503c017c013eddad3201511a11044910a1869956",
+    "frame.json": "66b3d0ec48c8704f91d55dca24447df13bc01da0",
+    "trim.json": "e195da9274400e48d9f3732143b2e7b9cfb5b355",
+    "walkable.geojson": "9f8480e533ac7868ec631e152eeaa74bcac25263"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "4b603bf0a0d0a7e49676f4c388c312aabd197133",
+    "edges.geojson": "eb2358a61ed4d2d776bca7808f413cf918be7b66",
+    "features.geojson": "503c017c013eddad3201511a11044910a1869956",
+    "frame.json": "66b3d0ec48c8704f91d55dca24447df13bc01da0",
+    "trim.json": "e195da9274400e48d9f3732143b2e7b9cfb5b355",
+    "walkable.geojson": "9f8480e533ac7868ec631e152eeaa74bcac25263"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "gold-wells",
+   "text": "Three pools at the ends of ways are gold, because the game map fills them with gold (R-06, L-01). The two like them that the game map leaves out, in the north camp and at the south end of the river, are drawn as pond water, as the data has it.",
+   "applies_to": {
+    "box": [
+     1118,
+     718,
+     1142,
+     756
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cavern-labels",
+   "text": "The game map does not name the exits to Monastic Cavern. Three of them, z456, z454 and z45a, have no room for a 42 px name beside them, so the names stand outside the fort with leaders, without arrows. Those leaders and that of the abbey cross more lines than N-11 allows; the game map leads the abbey's the same way.",
+   "applies_to": {
+    "box": [
+     900,
+     590,
+     1600,
+     1590
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "river-ends",
+   "text": "The river stops at a thin line at its west and north ends: wooden barriers stand there in the game.",
+   "applies_to": {
+    "box": [
+     1010,
+     724,
+     1024,
+     750
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lift-label",
+   "text": "Elevator is the wording of E-10; the game map does not name the lift.",
+   "applies_to": {
+    "box": [
+     990,
+     1056,
+     1026,
+     1082
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "arrow-anchor",
+   "text": "The arrow over the palisade has its anchor west of the line on purpose, so that its head ends on the crossing and not on the rock behind it. See the reply to F002.",
+   "applies_to": {
+    "box": [
+     705,
+     1104,
+     817,
+     1144
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "348d5578a0189d83ed454cb9233fa157923a80f6",
+    "edges.geojson": "eb2358a61ed4d2d776bca7808f413cf918be7b66",
+    "features.geojson": "503c017c013eddad3201511a11044910a1869956",
+    "frame.json": "66b3d0ec48c8704f91d55dca24447df13bc01da0",
+    "trim.json": "e195da9274400e48d9f3732143b2e7b9cfb5b355",
+    "walkable.geojson": "9f8480e533ac7868ec631e152eeaa74bcac25263"
+   },
+   "outputs": {
+    "decor.svg": "8f0ca9cf920fe0bd92076a68a6250df729385fa5",
+    "labels.json": "5bd1cd8ce1636b98340c2b9041618ca53db796ff"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "4b603bf0a0d0a7e49676f4c388c312aabd197133",
+    "edges.geojson": "eb2358a61ed4d2d776bca7808f413cf918be7b66",
+    "features.geojson": "503c017c013eddad3201511a11044910a1869956",
+    "frame.json": "66b3d0ec48c8704f91d55dca24447df13bc01da0",
+    "trim.json": "e195da9274400e48d9f3732143b2e7b9cfb5b355",
+    "walkable.geojson": "9f8480e533ac7868ec631e152eeaa74bcac25263"
+   },
+   "outputs": {
+    "decor.svg": "e19f3557e5a8d4a10c00544bb4331d4fd2f12f70",
+    "labels.json": "5bd1cd8ce1636b98340c2b9041618ca53db796ff"
+   }
+  }
+ ]
+}

@@ -1,0 +1,211 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (caves 0.994; all floor 0.994); marked not floor, in none of these shares: 174.7 m.u.² of reached floor: caves.ops[1] 96.2 (west cavern: broken pillar tops (-21 to -17), hanging trunks and crowns, top of the ruin's wall, ledges of the cave wall; the ground is at -37 to -35 and nothing leads up); caves.ops[2] 1.8 (east alcove of the west cavern: a hanging trunk at -25 and ledges of the cave wall); caves.ops[3] 44.9 (east cavern: broken pillar tops (-21 to -17), hanging trunks and ledges of the cave wall; the ground is at -37 to -35 and nothing leads up); caves.ops[4] 1.9 (rock over the ramp up to map 68/2 in the north: the outside of the cave; the ramp itself ends at -21); caves.ops[5] 0.5 (rock over the mouth of the ramp, over its floor (-31 and lower)); caves.ops[6] 1.9 (rock over the ramp up to map 68/2 in the east: the outside of the cave; the ramp itself ends at -21); caves.ops[7] 0.2 (rock over the mouth of the ramp, over its floor (-31 and lower)); caves.ops[8] 1.9 (rock over the ramp up to map 68/2 in the west: the outside of the cave; the ramp itself ends at -21); caves.ops[9] 0.2 (rock over the mouth of the ramp, over its floor (-31 and lower)); caves.ops[10] 1.9 (rock over the ramp up to map 68/4 in the south: the outside of the cave; the ramp itself ends at -21); caves.ops[11] 1.1 (rock over the mouth of the ramp, over its floor (-31 and lower)); caves.ops[12] 1.9 (rock over the tunnel to map 68/3: its floor is at -37 to -35); caves.ops[13] 21.3 (rock and roots over the east tunnels, and a trunk in the cavern's alcove: the floor there is at -37 to -35); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "29bdd8483dd206df10512697114c0747241206dc",
+    "frame.json": "e4a4c5fdad609098094ba9bdcc8361720fb4dff5",
+    "walkable.geojson": "d4f9de4701bdf8bf1ee5c313895b431a68e58cff"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "passages-open",
+   "text": "The previewed wall line runs to a point past the south ramp to map 68/4 (px 1152,1152 to about 1152,1166), where the data ends. Leave the way open there, as at each passage in the brief.",
+   "applies_to": {
+    "box": [
+     285,
+     285,
+     291,
+     293
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "southwest-passage",
+   "text": "The passage to map 68/3 in the south-west corner of the west cavern (px 831,1120) is a cut in the data, seen in 3D with the whole zone. Leave it open, also where the traced wall closes the corner.",
+   "applies_to": {
+    "box": [
+     205,
+     276,
+     212,
+     282
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-dead-end",
+   "text": "The south end of the east tunnel (px 1280,1160) is a dead end behind roots in the data. The brief lists no passage there. Its wall closes.",
+   "applies_to": {
+    "box": [
+     317,
+     285,
+     323,
+     292
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-gap-ruin",
+   "text": "The previewed wall line has a gap behind the ruin, about px 761,1002 to 766,1020. The cave wall goes on there: it is no passage.",
+   "applies_to": {
+    "box": [
+     189,
+     249,
+     193,
+     256
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ruin",
+   "text": "A stone ruin stands against the west wall of the west cavern, on a low stone platform. The trim cuts its walls and roof about 3 yalm over the ground, so its picture shows a pale half circle and dark pieces of wall. Roots stand in its archway. The pale scraps west of the cave wall (u 184 to 192) are parts of the ruin inside the rock: no floor, draw nothing there.",
+   "applies_to": {
+    "box": [
+     184,
+     238,
+     200,
+     258
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pillars",
+   "text": "The thin pale rings are twelve stone pillars, cut about 3 yalm over the ground, no holes or ledges. Centres in map units, west cavern: 203.8,234.5; 210.9,239.6; 207,248; 213.8,253.7; 220.9,257.1; 216.2,270.2. East cavern: 281.8,259.2; 296,273.5; 283.9,275.8; 295.3,254.6; 293.6,264.2; 277.8,269.6. The preview gives them no wall line.",
+   "applies_to": {
+    "box": [
+     190,
+     230,
+     307,
+     282
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "dark-patches",
+   "text": "The dark winding patches on the cavern floors are hollows in the ground, no walls. The long pale shapes are fallen or arched trunks.",
+   "applies_to": {
+    "box": [
+     190,
+     230,
+     307,
+     282
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramps",
+   "text": "The ways north, east, west and south out of the caverns (px 832,896; 928,1056; 1056,1056; 1152,1152) climb from -37 to -22 yalm. The brief calls them stairs. The other tunnels are level.",
+   "applies_to": {
+    "box": [
+     205,
+     223,
+     291,
+     289
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "upper-pieces",
+   "text": "Most level 1 and 2 pieces in the brief are no floor: pillar tops, hanging trunks, ledges of the cave wall and rock over the tunnels. That includes the ones marked as crossing the floor. Draw no bridge from them. The low ones, under -31, are trunks and the foot of the cave wall.",
+   "applies_to": {
+    "box": [
+     183,
+     223,
+     325,
+     292
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "game-map-shapes",
+   "text": "The game map draws only the outlines of the two caverns and the east tunnel. The trim removes none of them.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "29bdd8483dd206df10512697114c0747241206dc",
+    "frame.json": "e4a4c5fdad609098094ba9bdcc8361720fb4dff5",
+    "walkable.geojson": "d4f9de4701bdf8bf1ee5c313895b431a68e58cff"
+   },
+   "outputs": {
+    "trim.json": "865378a7855bdee4b90b1b4962382143252264d7"
+   }
+  }
+ ]
+}

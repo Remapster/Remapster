@@ -1,0 +1,128 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (dungeon 1.000; all floor 0.999); marked not floor, in none of these shares: 124.3 m.u.² of reached floor: dungeon.ops[1] 124.3 (tops of door frames and of the masonry over the walls, 1.6 yalm and more over the corridor floor at 24.0: nobody can get there); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "19fd83f34647cfa26ce2f5f8f8685724c4541165",
+    "frame.json": "00196cf2a43b88b82977bb2d136e13c06fae56dd",
+    "walkable.geojson": "3f9d65ff6418683d317114ab4eb6e87e87504023"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stairway-walls",
+   "text": "The wall lines have gaps along the north stairway (about v 165 to 188) and along the stairs to the trap door room (about u 165 to 185). Both have solid built walls on each side there, straight on from the lines at their ends. No tracing setting gives these lines.",
+   "applies_to": {
+    "box": [
+     158,
+     160,
+     260,
+     244
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cell-walls",
+   "text": "The wall lines of the 19 cells are broken, mostly at the corner with the bed (the brown rectangle in the picture). Each cell is a closed square, open only at its doorway. A bed is furniture, not a drop or a wall.",
+   "applies_to": {
+    "box": [
+     188,
+     196,
+     300,
+     285
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-stairway",
+   "text": "The data's floor climbs by stairs from 24 to about 32 yalm and runs on north to v 160, past the exit to Chateau d'Oraguille at (256, 196). The game map lets the way fade out near v 192 and has its arrow above. The trim shows all of this floor; how far to draw it is for the exit rule in the style guide.",
+   "applies_to": {
+    "box": [
+     252,
+     160,
+     260,
+     198
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "trap-door",
+   "text": "The dark square in the west room is the trap door _4n2, level with the floor at 18 yalm. The walkable data has a small hole there. It is plain floor, with no wall lines round it. The game map draws nothing on it.",
+   "applies_to": {
+    "box": [
+     158,
+     236,
+     166,
+     244
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trim removes only ceilings and the tops of arches and door frames. The game map draws none of them, so no shape of the game map is lost.",
+   "applies_to": {
+    "box": [
+     156,
+     158,
+     322,
+     306
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "19fd83f34647cfa26ce2f5f8f8685724c4541165",
+    "frame.json": "00196cf2a43b88b82977bb2d136e13c06fae56dd",
+    "walkable.geojson": "3f9d65ff6418683d317114ab4eb6e87e87504023"
+   },
+   "outputs": {
+    "trim.json": "79190c932c312481b1869fd700b20f2e598e3524"
+   }
+  }
+ ]
+}

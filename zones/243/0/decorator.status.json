@@ -38,12 +38,28 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "74234a9b3ea2321f48ce07904a1097f0891ca005",
+    "edges.geojson": "49ccdd2410c6dfe3a49292ae38e2ef598d93f247",
+    "features.geojson": "69ba1c35794ff85e7f0478eb8373cab8c3594fcf",
+    "frame.json": "64aebc83409bb7aae59fd3e1d663a35dc740cf37",
+    "trim.json": "d846de08246da5f9bc81d7912f986cd4b14d6082",
+    "walkable.geojson": "7cd876013ea395c02106d2bd54c47021b1001983"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "leaders-over-rings",
-   "text": "The leaders cross both outer rings, and some the arc or a platform. The game map prints these names outside the rings with leaders over them, so N-03 stands against the one line of N-11.",
    "applies_to": {
     "box": [
      230,
@@ -52,6 +68,8 @@
      1700
     ]
    },
+   "id": "leaders-over-rings",
+   "text": "The leaders cross both outer rings, and some the arc or a platform. The game map prints these names outside the rings with leaders over them, so N-03 stands against the one line of N-11.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +78,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "upper-jeuno-grid",
-   "text": "The descenders of Upper Jeuno touch the grid line y 1472. Between the gate's south wall (y 1426) and that line are 46 px, and the name needs 50 with no wall crossed. It stands where the game map prints it.",
    "applies_to": {
     "box": [
      897,
@@ -70,6 +86,8 @@
      1481
     ]
    },
+   "id": "upper-jeuno-grid",
+   "text": "The descenders of Upper Jeuno touch the grid line y 1472. Between the gate's south wall (y 1426) and that line are 46 px, and the name needs 50 with no wall crossed. It stands where the game map prints it.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +96,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "obelisk-not-fountain",
-   "text": "What the brief calls the court fountain is a stone obelisk on a dry eight-sided plinth, as mg view shows. It is drawn so, with no water.",
    "applies_to": {
     "box": [
      1010,
@@ -88,6 +104,8 @@
      1179
     ]
    },
+   "id": "obelisk-not-fountain",
+   "text": "What the brief calls the court fountain is a stone obelisk on a dry eight-sided plinth, as mg view shows. It is drawn so, with no water.",
    "for": [
     "reviewer",
     "cartographer"
@@ -97,8 +115,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "gold-over-walls",
-   "text": "By R-06 the gold covers the auction house wall at x 774 with the inner ends of its two niches, the south wall of the lifts, and the closed south front of the palace has no door gap. This goes before the older F001.",
    "applies_to": {
     "box": [
      752,
@@ -107,6 +123,8 @@
      1098
     ]
    },
+   "id": "gold-over-walls",
+   "text": "By R-06 the gold covers the auction house wall at x 774 with the inner ends of its two niches, the south wall of the lifts, and the closed south front of the palace has no door gap. This goes before the older F001.",
    "for": [
     "reviewer"
    ],
@@ -115,8 +133,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "pillars-true-place",
-   "text": "Six small pillars stand at their place in the texture (M-03). The game map has five, some of them elsewhere. A seventh in the pit at (1085, 1071) is left out: the game map has none there and it would lie on the court's wall.",
    "applies_to": {
     "box": [
      831,
@@ -125,16 +141,16 @@
      1319
     ]
    },
+   "id": "pillars-true-place",
+   "text": "Six small pillars stand at their place in the texture (M-03). The game map has five, some of them elsewhere. A seventh, in the north-east pit of the Quadrangle at about (1085, 1071), is left out: the game map has none there, and the pit fill covers its place (W-12).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
   },
   {
-   "id": "short-corridor-stairs",
-   "text": "The short flights at y 703-715 and y 934-944 lie nearly whole under the hall and its south bar, and the one between the hall's benches is inside a building. None is drawn (F-08).",
    "applies_to": {
     "box": [
      1002,
@@ -143,6 +159,8 @@
      948
     ]
    },
+   "id": "short-corridor-stairs",
+   "text": "The short flights at y 703-715 and y 934-944 lie nearly whole under the hall and its south bar, and the one between the hall's benches is inside a building. None is drawn (F-08).",
    "for": [
     "reviewer"
    ],
@@ -151,8 +169,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "green-beds",
-   "text": "The planted beds have the vegetation colour, which the game map does not use for them, to show why nobody walks there (L-03, M-04).",
    "applies_to": {
     "box": [
      874,
@@ -161,12 +177,32 @@
      1309
     ]
    },
+   "id": "green-beds",
+   "text": "The planted beds have the vegetation colour, which the game map does not use for them, to show why nobody walks there (L-03, M-04).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-23"
+  },
+  {
+   "id": "pits-clear",
+   "text": "No decor or label lies on the seven pits (W-12). The bed at (950-973, 1066-1088) and the stairs to the lower court stand beside them. The pillars in the two hall pits are not drawn.",
+   "applies_to": {
+    "box": [
+     950,
+     826,
+     1101,
+     1238
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -202,6 +238,23 @@
    "outputs": {
     "decor.svg": "be9e50e65cf7458776c717a771ed1742f3a4e942",
     "labels.json": "a6be457c10a78ed961e07a08103ce037f1fe8f31"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "74234a9b3ea2321f48ce07904a1097f0891ca005",
+    "edges.geojson": "49ccdd2410c6dfe3a49292ae38e2ef598d93f247",
+    "features.geojson": "69ba1c35794ff85e7f0478eb8373cab8c3594fcf",
+    "frame.json": "64aebc83409bb7aae59fd3e1d663a35dc740cf37",
+    "trim.json": "d846de08246da5f9bc81d7912f986cd4b14d6082",
+    "walkable.geojson": "7cd876013ea395c02106d2bd54c47021b1001983"
+   },
+   "outputs": {
+    "decor.svg": "be9e50e65cf7458776c717a771ed1742f3a4e942",
+    "labels.json": "b73b96ce22a68a4a5793dd9026bf80b7295c8d93"
    }
   }
  ]

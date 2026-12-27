@@ -1,0 +1,776 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "turn-1",
+   "why": "turn 1 of 9 of the spiral ramp, counted from the foot, from north clockwise to north; each turn lies 16 yalm over the one before",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      256,
+      236,
+      276,
+      256
+     ],
+     "h": [
+      -20,
+      -10
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      256,
+      256,
+      276,
+      276
+     ],
+     "h": [
+      -20,
+      -6
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      236,
+      256,
+      256,
+      276
+     ],
+     "h": [
+      -20,
+      -2
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      236,
+      236,
+      256,
+      256
+     ],
+     "h": [
+      -20,
+      2
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 1.5,
+     "why": "the next turn of the ramp and all that lies over it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      250,
+      240,
+      263.5,
+      243.1
+     ],
+     "h": [
+      -15,
+      122
+     ],
+     "why": "north side: bulges of the rock wall that encloses the ramp, 2 to 7 yalm over it: a wall face nobody can climb to"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      264.8,
+      241,
+      271,
+      246.6
+     ],
+     "h": [
+      -9,
+      122
+     ],
+     "why": "north-east side: bulges of the rock wall that encloses the ramp, 2 to 7 yalm over it: a wall face nobody can climb to"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      268.7,
+      249,
+      271.5,
+      263
+     ],
+     "h": [
+      -9,
+      122
+     ],
+     "why": "east side: bulges of the rock wall that encloses the ramp, 2 to 7 yalm over it: a wall face nobody can climb to"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      265,
+      265.4,
+      271,
+      271
+     ],
+     "h": [
+      -13,
+      122
+     ],
+     "why": "south-east side: bulges of the rock wall that encloses the ramp, 2 to 7 yalm over it: a wall face nobody can climb to"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      248.5,
+      268.6,
+      262,
+      271
+     ],
+     "h": [
+      -15.2,
+      122
+     ],
+     "why": "south side: bulges of the rock wall that encloses the ramp, 2 to 7 yalm over it: a wall face nobody can climb to"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      241,
+      265.4,
+      247.2,
+      271
+     ],
+     "h": [
+      -14,
+      122
+     ],
+     "why": "south-west side: bulges of the rock wall that encloses the ramp, 2 to 7 yalm over it: a wall face nobody can climb to"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      240.5,
+      249,
+      243.4,
+      263
+     ],
+     "h": [
+      -12,
+      122
+     ],
+     "why": "west side: bulges of the rock wall that encloses the ramp, 2 to 7 yalm over it: a wall face nobody can climb to"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      241,
+      241,
+      247.2,
+      246.6
+     ],
+     "h": [
+      -10,
+      122
+     ],
+     "why": "north-west side: bulges of the rock wall that encloses the ramp, 2 to 7 yalm over it: a wall face nobody can climb to"
+    }
+   ],
+   "tracing": {
+    "waist_yalm": 0.4,
+    "shortest_line_yalm": 4,
+    "gap_yalm": 8,
+    "jump_yalm": 6
+   }
+  },
+  {
+   "name": "turn-2",
+   "why": "turn 2 of 9 of the spiral ramp, counted from the foot, from north clockwise to north; each turn lies 16 yalm over the one before",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      256,
+      236,
+      276,
+      256
+     ],
+     "h": [
+      -9,
+      6
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      256,
+      256,
+      276,
+      276
+     ],
+     "h": [
+      -5,
+      10
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      236,
+      256,
+      256,
+      276
+     ],
+     "h": [
+      -1,
+      14
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      236,
+      236,
+      256,
+      256
+     ],
+     "h": [
+      3,
+      18
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 1.5,
+     "why": "the next turn of the ramp and all that lies over it"
+    }
+   ],
+   "tracing": {
+    "waist_yalm": 0.4,
+    "shortest_line_yalm": 4,
+    "gap_yalm": 8,
+    "jump_yalm": 6
+   }
+  },
+  {
+   "name": "turn-3",
+   "why": "turn 3 of 9 of the spiral ramp, counted from the foot, from north clockwise to north; each turn lies 16 yalm over the one before",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      256,
+      236,
+      276,
+      256
+     ],
+     "h": [
+      7,
+      22
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      256,
+      256,
+      276,
+      276
+     ],
+     "h": [
+      11,
+      26
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      236,
+      256,
+      256,
+      276
+     ],
+     "h": [
+      15,
+      30
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      236,
+      236,
+      256,
+      256
+     ],
+     "h": [
+      19,
+      34
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 1.5,
+     "why": "the next turn of the ramp and all that lies over it"
+    }
+   ],
+   "tracing": {
+    "waist_yalm": 0.4,
+    "shortest_line_yalm": 4,
+    "gap_yalm": 8,
+    "jump_yalm": 6
+   }
+  },
+  {
+   "name": "turn-4",
+   "why": "turn 4 of 9 of the spiral ramp, counted from the foot, from north clockwise to north; each turn lies 16 yalm over the one before",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      256,
+      236,
+      276,
+      256
+     ],
+     "h": [
+      23,
+      38
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      256,
+      256,
+      276,
+      276
+     ],
+     "h": [
+      27,
+      42
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      236,
+      256,
+      256,
+      276
+     ],
+     "h": [
+      31,
+      46
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      236,
+      236,
+      256,
+      256
+     ],
+     "h": [
+      35,
+      50
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 1.5,
+     "why": "the next turn of the ramp and all that lies over it"
+    }
+   ],
+   "tracing": {
+    "waist_yalm": 0.4,
+    "shortest_line_yalm": 4,
+    "gap_yalm": 8,
+    "jump_yalm": 6
+   }
+  },
+  {
+   "name": "turn-5",
+   "why": "turn 5 of 9 of the spiral ramp, counted from the foot, from north clockwise to north; each turn lies 16 yalm over the one before",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      256,
+      236,
+      276,
+      256
+     ],
+     "h": [
+      39,
+      54
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      256,
+      256,
+      276,
+      276
+     ],
+     "h": [
+      43,
+      58
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      236,
+      256,
+      256,
+      276
+     ],
+     "h": [
+      47,
+      62
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      236,
+      236,
+      256,
+      256
+     ],
+     "h": [
+      51,
+      66
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 1.5,
+     "why": "the next turn of the ramp and all that lies over it"
+    }
+   ],
+   "tracing": {
+    "waist_yalm": 0.4,
+    "shortest_line_yalm": 4,
+    "gap_yalm": 8,
+    "jump_yalm": 6
+   }
+  },
+  {
+   "name": "turn-6",
+   "why": "turn 6 of 9 of the spiral ramp, counted from the foot, from north clockwise to north; each turn lies 16 yalm over the one before",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      256,
+      236,
+      276,
+      256
+     ],
+     "h": [
+      55,
+      70
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      256,
+      256,
+      276,
+      276
+     ],
+     "h": [
+      59,
+      74
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      236,
+      256,
+      256,
+      276
+     ],
+     "h": [
+      63,
+      78
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      236,
+      236,
+      256,
+      256
+     ],
+     "h": [
+      67,
+      82
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 1.5,
+     "why": "the next turn of the ramp and all that lies over it"
+    }
+   ],
+   "tracing": {
+    "waist_yalm": 0.4,
+    "shortest_line_yalm": 4,
+    "gap_yalm": 8,
+    "jump_yalm": 6
+   }
+  },
+  {
+   "name": "turn-7",
+   "why": "turn 7 of 9 of the spiral ramp, counted from the foot, from north clockwise to north; each turn lies 16 yalm over the one before",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      256,
+      236,
+      276,
+      256
+     ],
+     "h": [
+      71,
+      86
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      256,
+      256,
+      276,
+      276
+     ],
+     "h": [
+      75,
+      90
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      236,
+      256,
+      256,
+      276
+     ],
+     "h": [
+      79,
+      94
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      236,
+      236,
+      256,
+      256
+     ],
+     "h": [
+      83,
+      98
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 1.5,
+     "why": "the next turn of the ramp and all that lies over it"
+    }
+   ],
+   "tracing": {
+    "waist_yalm": 0.4,
+    "shortest_line_yalm": 4,
+    "gap_yalm": 8,
+    "jump_yalm": 6
+   }
+  },
+  {
+   "name": "turn-8",
+   "why": "turn 8 of 9 of the spiral ramp, counted from the foot, from north clockwise to north; each turn lies 16 yalm over the one before",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      256,
+      236,
+      276,
+      256
+     ],
+     "h": [
+      87,
+      102
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      256,
+      256,
+      276,
+      276
+     ],
+     "h": [
+      91,
+      106
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      236,
+      256,
+      256,
+      276
+     ],
+     "h": [
+      95,
+      110
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      236,
+      236,
+      256,
+      256
+     ],
+     "h": [
+      99,
+      114
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 1.5,
+     "why": "the next turn of the ramp and all that lies over it"
+    }
+   ],
+   "tracing": {
+    "waist_yalm": 0.4,
+    "shortest_line_yalm": 4,
+    "gap_yalm": 8,
+    "jump_yalm": 6
+   }
+  },
+  {
+   "name": "turn-9",
+   "why": "turn 9 of 9 of the spiral ramp, counted from the foot, from north clockwise to north; each turn lies 16 yalm over the one before",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      256,
+      236,
+      276,
+      256
+     ],
+     "h": [
+      103,
+      118
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      256,
+      256,
+      276,
+      276
+     ],
+     "h": [
+      107,
+      122
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      236,
+      256,
+      256,
+      276
+     ],
+     "h": [
+      111,
+      122
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      236,
+      236,
+      256,
+      256
+     ],
+     "h": [
+      115,
+      122
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 1.5,
+     "why": "the next turn of the ramp and all that lies over it"
+    }
+   ],
+   "tracing": {
+    "waist_yalm": 0.4,
+    "shortest_line_yalm": 4,
+    "gap_yalm": 8,
+    "jump_yalm": 6
+   }
+  },
+  {
+   "name": "top",
+   "why": "the flat floor with the lift, over the whole ramp",
+   "target": [
+    {
+     "source": "main",
+     "h": [
+      142,
+      150
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock wall that leans in over the edge of the floor"
+    }
+   ]
+  }
+ ]
+}

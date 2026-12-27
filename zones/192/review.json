@@ -1,0 +1,127 @@
+{
+ "format": "remapster-findings/2",
+ "map": "192",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T08:16Z",
+   "reviewed": {
+    "192/1": "e5a8e8579ecc95f5e2035143bef6858a0b66a65e",
+    "192/2": "a59c1eae2e2d579d7958ae8836ba3e653c3f724f",
+    "192/3": "5d86bf79d529911eda1f5600154e3958f5055673",
+    "192/4": "958bd0c5326a7f680074a23f7bb266482bc7106b"
+   },
+   "summary": "The four maps fit together: all five passages line up, are equally wide and are open on both sides, no walked floor is missing between the maps, and none is drawn on two. Walls, floors and stairs look like one hand. Two things differ from map to map: only 192/4 carries the name printed under the game map's title, and the platforms with a device are drawn in two ways on 192/1 and 192/2.",
+   "taken": 1,
+   "sent": {
+    "192/2": 2,
+    "192/4": 2
+   }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T08:22Z",
+   "reviewed": {
+    "192/1": "e5a8e8579ecc95f5e2035143bef6858a0b66a65e",
+    "192/2": "28e230043a6c6c6aedab36ec8bbef48008499554",
+    "192/3": "5d86bf79d529911eda1f5600154e3958f5055673",
+    "192/4": "ed9a89e91607f952ed212acdf994bcec3b7060d8"
+   },
+   "summary": "The four maps fit together. The label Rose Tower is gone from 192/4, and the six platforms on 192/2 have the same device dots as those on 192/1. Nothing else changed on the two maps, the five passages stand as they were, and there is nothing new to raise.",
+   "taken": 2,
+   "end": "no open medium+"
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "192/4",
+   "role": "decorator",
+   "cell": "I-7",
+   "box": [
+    1136,
+    876,
+    1296,
+    916
+   ],
+   "ids": [
+    "place.rose-tower"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "\"Rose Tower\" names one hall here, but it is the name of two whole maps",
+   "text": "The game map prints ~Rose Tower~ under the title, as the name of the whole map, and it prints the same name on 192/3. The label place.rose-tower stands beside the hall of 192/4 as if only that hall were the Rose Tower. A player who comes from 192/3, which is the same tower and has no such label, reads it as a new place. The other maps leave out the name under their title as well: ~Lily Tower~ on 192/1, ~Beetle's Burrow~ on 192/2. Right is the same on all four (Z-01), and the title is mapgen's (N-12): take the label place.rose-tower out of labels.json on 192/4. The exit label Toraimarai Canal stays as it is.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The label is off the map and the paper there is clean. No map of the zone now carries the name under the game map's title, so all four are alike. The exit label Toraimarai Canal is as it was."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "map": "192/2",
+   "role": "decorator",
+   "cell": "D-10",
+   "box": [
+    474,
+    1242,
+    614,
+    1382
+   ],
+   "ids": [
+    "stairs.machine-n",
+    "stairs.machine-s",
+    "stairs.machine-nw",
+    "stairs.machine-ne",
+    "stairs.machine-sw",
+    "stairs.machine-se"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The six platforms lack the device that 192/1 draws on the same platforms",
+   "text": "In the 3D view the raised platforms in this hall are the same as the six on 192/1: a flight of steps between two posts, and a small round device in the middle of the top. 192/1 draws that device as a dot (device-nw and five more: circle, r 2, rm-f-ink_deco, on decorations); here the platforms are empty, so one kind of thing is drawn in two ways (Z-01). Right is the same dot on each of the six, in the middle of the platform top as the texture shows it, about (544, 1281), (544, 1343), (489, 1257), (599, 1257), (489, 1367) and (599, 1367). The steps and ledges stay. Also in: D-11, E-10, E-11.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All six platforms have a dot of the same size and colour as on 192/1, on the round device of the texture. The two in the middle lie 1 px from the points I gave, which keeps them off the ledge."
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "192/1",
+  "192/2",
+  "192/3",
+  "192/4"
+ ]
+}

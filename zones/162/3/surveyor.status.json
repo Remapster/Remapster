@@ -1,0 +1,165 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (keep 0.999; all floor 0.997); marked not floor, in none of these shares: 119.1 m.u.² of reached floor: keep.ops[1] 99.6 (ledges on the walls, arch tops and a rock heap in the halls and corridors: the floor there is at 48 to 52); keep.ops[2] 9.9 (ledges on the walls and arch tops of the south-west hall: its floor is at 52); keep.ops[3] 2.5 (arch tops over the upper west stairs, which end at 68); keep.ops[4] 2.5 (arch tops and wall ledges over the middle west stairs, which are below 64.5); keep.ops[5] 3.2 (arch tops and wall ledges over the west landing at 56); keep.ops[6] 1.6 (arch tops and wall ledges over the lower west stairs, 52 to 56); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "95a1475c355b982b4dac11c8477002564f8352af",
+    "frame.json": "51ad18f0dd43e1a7de588c6d4653441821ccab33",
+    "walkable.geojson": "2d271df3a988eab58cf153b37e3db4f3067bae6c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-outline",
+   "text": "The wall lines have no outline for the four halls, the corridors between them or the west stairs: no tracing setting brought one. Draw these walls along the edge of the floor in the walkable data and the height map. The walls are upright there. The game map draws them all as straight lines.",
+   "applies_to": {
+    "box": [
+     208,
+     208,
+     304,
+     320
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "closed-stubs",
+   "text": "Nine short strips of floor stick out of the three small halls, at about (259,216), (280,211), (285,232), (296,275), (301,296), (280,301), (211,296), (237,312) and (216,317). They are no corridors and no passages: seen from inside, the hall wall runs unbroken across each, and outside there is bare floor with no walls or ceiling. The game map draws none. I advise to leave them out and close the wall. They are part of the hall floor objects, so the trim cannot drop them alone. The wall lines traced beside them are the edges of these strips, no walls.",
+   "applies_to": {
+    "box": [
+     208,
+     208,
+     304,
+     320
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ledges-not-bridges",
+   "text": "The upper-level pieces in brief.md, also those said to cross the floor (P28, P35, P450), are ledges high on the walls, arch tops and rock heaps. There is no bridge and no floor over other floor: nothing for floor-L1 or walls-hidden.",
+   "applies_to": {
+    "box": [
+     208,
+     208,
+     304,
+     320
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-cross",
+   "text": "The cross in the main hall is two sunken aisles at 48 yalms between four raised quarters at 52. The drop is 4 yalms and the game map draws its edge; the traced lines hold only bits of it. In the data the edge is slightly scalloped. The height picture shows it whole. The east corridor to map 162/2 goes on from the aisle at 48, the other three corridors and the west stairs start from the quarters. Probed at (245, 258), the side has no walkable floor between about 48.5 and 51.4, so it is a drop there; the rest of the edge is not probed.",
+   "applies_to": {
+    "box": [
+     229,
+     245,
+     267,
+     283
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "teleporter-stones",
+   "text": "The five star shapes in the main hall, one in each quarter and one where the aisles cross, are low stones about 1 yalm high at the teleporter markers. They are floor and stay in the trim. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     229,
+     245,
+     267,
+     283
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pillars",
+   "text": "The small rings in the halls are pillars, cut off by the trim, and rock heaps at the foot of the wall or of a pillar. The game map draws none.",
+   "applies_to": {
+    "box": [
+     208,
+     208,
+     304,
+     320
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "nothing-removed",
+   "text": "The trim removes nothing the game map draws: only ceilings, arches, the upper parts of walls and pillars.",
+   "applies_to": {
+    "box": [
+     208,
+     208,
+     304,
+     320
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "95a1475c355b982b4dac11c8477002564f8352af",
+    "frame.json": "51ad18f0dd43e1a7de588c6d4653441821ccab33",
+    "walkable.geojson": "2d271df3a988eab58cf153b37e3db4f3067bae6c"
+   },
+   "outputs": {
+    "trim.json": "0541bad03352651ff7ec2a48ff2eb13e0ae9c2fb"
+   }
+  }
+ ]
+}

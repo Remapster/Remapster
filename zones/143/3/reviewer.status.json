@@ -1,0 +1,241 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "57349959bd9d5e6175c99cefc50c2e6293b95f50",
+      "drawing.svg": "8b42b4ef5629874d9254286718169c8c884458e7",
+      "labels.json": "88096a4ea65fbbd152ec147b5b5519bc3aaf7214",
+      "map.svg": "b82fb354d98aea60b9e92987b3fedaea1d46c0c1"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "I-6/b3",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The round gallery past the north passage is missing"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "H-10/d4",
+       "severity": "low",
+       "category": "missing",
+       "title": "The cave past the east exit fades out before its far side"
+      },
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "I-8/b3",
+       "severity": "low",
+       "category": "readability",
+       "title": "The Elevator leader stops on the bank, short of its name"
+      },
+      {
+       "id": "F004",
+       "role": "decorator",
+       "cell": "H-8/c3",
+       "severity": "low",
+       "category": "readability",
+       "title": "The two tubs blur the canal platform"
+      },
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "E-8/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The canal's lines end blunt at the data's edge"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "85a1d57603a5b073e40514990bf2b21ce6378730",
+      "drawing.svg": "7b82f5c2d07761071631e1c00b57597fe097d3fb",
+      "labels.json": "ec57a5652c9901fe87b1e5d4de9202332091beed",
+      "map.svg": "0741936ff49bb3abf06ed5ccfd717e4216ebe8fb"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "E-8/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The canal's lines end blunt at the data's edge"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "6f11b36f913f587d6fd301f551748fcbb0917072",
+      "frame.json": "7b83ff781484f1bec07ded1a9240821e661f9c51",
+      "walkable.geojson": "b9329eb64d59f7a509d02eb7a34440da879a4340"
+     },
+     "cartographer": {
+      "edges.geojson": "ad42c31df7cd8becbe70e45a89bf09d85e018853",
+      "features.geojson": "6f11b36f913f587d6fd301f551748fcbb0917072",
+      "frame.json": "7b83ff781484f1bec07ded1a9240821e661f9c51",
+      "trim.json": "773d864409b5c4ccf950debc9b572d2bd5ca89ad",
+      "walkable.geojson": "b9329eb64d59f7a509d02eb7a34440da879a4340"
+     },
+     "decorator": {
+      "drawing.svg": "7b82f5c2d07761071631e1c00b57597fe097d3fb",
+      "edges.geojson": "ad42c31df7cd8becbe70e45a89bf09d85e018853",
+      "features.geojson": "6f11b36f913f587d6fd301f551748fcbb0917072",
+      "frame.json": "7b83ff781484f1bec07ded1a9240821e661f9c51",
+      "trim.json": "773d864409b5c4ccf950debc9b572d2bd5ca89ad",
+      "walkable.geojson": "b9329eb64d59f7a509d02eb7a34440da879a4340"
+     }
+    }
+   }
+  },
+  {
+   "loop": 2,
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "why": "zone review r0",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "68a9461addb5caf32de3fdd9602aeb2cd2f0ef0b",
+      "drawing.svg": "4835e157586efc04bc21e3ecab3a938ba64dacc3",
+      "labels.json": "ec57a5652c9901fe87b1e5d4de9202332091beed",
+      "map.svg": "f0a9c5f418035259d4505241c20d76a85e59d73a"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "E-8/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The canal's lines end blunt at the data's edge"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "reviews": 1,
+   "zone": [
+    1,
+    0
+   ],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "6f11b36f913f587d6fd301f551748fcbb0917072",
+      "frame.json": "7b83ff781484f1bec07ded1a9240821e661f9c51",
+      "walkable.geojson": "b9329eb64d59f7a509d02eb7a34440da879a4340"
+     },
+     "cartographer": {
+      "edges.geojson": "ad42c31df7cd8becbe70e45a89bf09d85e018853",
+      "features.geojson": "6f11b36f913f587d6fd301f551748fcbb0917072",
+      "frame.json": "7b83ff781484f1bec07ded1a9240821e661f9c51",
+      "trim.json": "773d864409b5c4ccf950debc9b572d2bd5ca89ad",
+      "walkable.geojson": "b9329eb64d59f7a509d02eb7a34440da879a4340"
+     },
+     "decorator": {
+      "drawing.svg": "4835e157586efc04bc21e3ecab3a938ba64dacc3",
+      "edges.geojson": "ad42c31df7cd8becbe70e45a89bf09d85e018853",
+      "features.geojson": "6f11b36f913f587d6fd301f551748fcbb0917072",
+      "frame.json": "7b83ff781484f1bec07ded1a9240821e661f9c51",
+      "trim.json": "773d864409b5c4ccf950debc9b572d2bd5ca89ad",
+      "walkable.geojson": "b9329eb64d59f7a509d02eb7a34440da879a4340"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 medium, 3 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
+  }
+ ]
+}

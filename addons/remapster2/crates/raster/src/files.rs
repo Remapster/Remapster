@@ -4,7 +4,7 @@
 //! Each file has its own last good contents. While the map runs, one with a mistake changes nothing; at the start there is nothing
 //! to go on with, so what is right in it counts. A mistake is told when two looks in a row find the same file, as a program may
 //! still be writing it at the first.
-use crate::{look::Look, themes::Themes};
+use crate::{look::Look, themes::Themes, whole};
 use rm_core::{
     read::Mistake,
     settings::{self, Settings},
@@ -15,8 +15,7 @@ use rm_core::{
 };
 use std::{
     collections::{BTreeMap, BTreeSet, VecDeque},
-    fs,
-    io::{self, Write},
+    fs, io,
     path::{Path, PathBuf},
     sync::Arc,
     time::{Duration, Instant, SystemTime},
@@ -77,6 +76,7 @@ pub struct Files {
     told_old: bool,
     /// Texts that cannot be written were told once.
     cannot_write: bool,
+    first_start: bool,
     out: VecDeque<Done>,
 }
 
@@ -104,6 +104,7 @@ impl Files {
             shares: false,
             told_old: false,
             cannot_write: false,
+            first_start: false,
             out: VecDeque::new(),
         }
     }
@@ -120,6 +121,9 @@ impl Files {
     /// What is new in the files or was changed by the player.
     pub fn step(&mut self, wanted: &Wanted) -> Option<Done> {
         if self.looked.is_none() {
+            // Before anything is written. Only the folder of the themes can be there, with one that somebody else made.
+            let files = fs::read_dir(&self.settings).into_iter().flatten().flatten();
+            self.first_start = !files.into_iter().any(|entry| entry.path().is_file());
             self.themes.make_folder();
             self.look();
         }
@@ -136,8 +140,9 @@ impl Files {
         }
         if wanted.zip.0 != self.zips {
             self.zips = wanted.zip.0;
-            let says = self.themes.zip(wanted.zip.1);
-            self.say(says);
+            for line in self.themes.zip(wanted.zip.1) {
+                self.say(line);
+            }
         }
         for line in std::mem::take(&mut self.themes.says) {
             self.say(line);
@@ -187,6 +192,7 @@ impl Files {
             shared: shared.then(|| self.shared.clone()),
             own: own.then(|| (self.me, self.own.clone())),
             read: self.read,
+            first_start: std::mem::take(&mut self.first_start),
         })));
     }
 
@@ -424,14 +430,14 @@ impl Files {
         };
         self.cannot_write = false; // whatever comes now is to be told
         let mut read = Settings::default();
-        let (mistakes, old) = read.read(&text);
-        if old && mistakes.is_empty() {
+        let mistakes = read.read(&text);
+        if mistakes.is_empty() && settings::old::names_a_look(&text) {
             self.move_old(path, &read);
         }
         if self.judge(path, &mistakes, before.is_none()) { read } else { before.unwrap_or_default() }
     }
 
-    /// A file of 0.2.0 that names a skin or a layout which we do not have: the player's own. It is written without them, after a copy.
+    /// A file of 0.2.0 (`settings::old`) that names a skin or a layout which we do not have: the player's own. It is written without them, after a copy.
     fn move_old(&mut self, path: &Path, settings: &Settings) {
         let copy = beside(path, " before themes");
         let kept = fs::copy(path, &copy).is_ok();
@@ -487,7 +493,7 @@ impl Files {
         // One that says the same may have comments in it that somebody wrote.
         let same = |old: &String| {
             let mut there = Settings::default();
-            there.read(old) == (vec![], false) && there == *settings
+            there.read(old).is_empty() && !settings::old::names_a_look(old) && there == *settings
         };
         if old.as_ref().is_some_and(same) || old.is_none() && *settings == Settings::default() {
             return true;
@@ -497,15 +503,10 @@ impl Files {
         let write = || -> io::Result<()> {
             let keep = || if wrong { fs::copy(path, &copy).map(|_| ()) } else { Ok(()) };
             let Some(text) = settings.write() else { return keep().and_then(|()| fs::remove_file(path)) };
-            fs::create_dir_all(&self.settings)?;
-            // Another file first, so that there is always a whole one, whatever happens to the game.
-            let new = path.with_extension("new");
-            let mut file = fs::File::create(&new)?;
-            file.write_all(text.as_bytes())?;
-            file.sync_all()?;
-            drop(file);
-            keep()?;
-            fs::rename(&new, path)
+            whole::write(path, text.as_bytes(), |new| {
+                keep()?;
+                whole::replace(new, path)
+            })
         };
         if let Err(e) = write() {
             if wrong {
@@ -552,7 +553,7 @@ impl Files {
 }
 
 /// As a line for chat, cut when a file has something endless in it.
-fn plain(mut line: String) -> String {
+pub fn plain(mut line: String) -> String {
     // Some have a meaning for the game's chat, and some turn the direction of the text. A line can have pieces of a file.
     line.retain(|c| {
         !c.is_control() && !matches!(c, '\u{200b}'..='\u{200f}' | '\u{2028}'..='\u{202e}' | '\u{2060}'..='\u{206f}')

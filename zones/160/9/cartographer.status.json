@@ -1,0 +1,153 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "9a8d123b776e71874a9403b97c3817ec768d9670",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "b25eb61366e1a1d8ab3a402f500d578fa6a1529e",
+    "trim.json": "227bd77586538c0c4c532f7e40a2274215aaa66e",
+    "walkable.geojson": "4320125f43cad9e4dcf54c2892df668f97ef93fc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pool-water",
+   "text": "The pool is left without floor: fill the whole closed shape with water, from the shore line (wall-2) to the rock line in the west and south (wall-1), the hollow in the west included. The game map draws the water into the hollow too. The narrow banks along the rock, which the data counts as floor, are left out on purpose.",
+   "applies_to": {
+    "box": [
+     552,
+     952,
+     692,
+     1056
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pool-bed-drops",
+   "text": "The drops reported inside the pool, and the traced lines wall-tebcfc and wall-tf7ca8, are its bed and banks. They have no line on purpose; the shore (wall-2, which replaces wall-t543ee) is drawn along the edge of the wet bed instead.",
+   "applies_to": {
+    "box": [
+     584,
+     966,
+     668,
+     1050
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-bulges",
+   "text": "The two rocks that bulge from the tunnel walls at (868, 852) and (1036, 964) are only a small bend in the wall line. The drop reported at (868, 856) is the first of them.",
+   "applies_to": {
+    "box": [
+     856,
+     844,
+     1044,
+     980
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passage-east",
+   "text": "The tunnel is open at (1280, 928), where the passage to map 160/7 begins. The floor beyond, up to y 886, follows the real tunnel and fades out.",
+   "applies_to": {
+    "box": [
+     1256,
+     884,
+     1306,
+     944
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramp-tone",
+   "text": "The east tunnel climbs about 30 yalm to the passage, but the preview gives the whole floor one tone. Setting the highest point to 16 and splitting the floor along the climb changed nothing, so both were taken back. H-02 asks for a ramp that goes shade by shade: this is for compose, not for the drawing.",
+   "applies_to": {
+    "box": [
+     1100,
+     928,
+     1300,
+     1138
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stone-lanterns",
+   "text": "A small stone lantern stands in the middle of each of two crossings, at (1024, 864) and (1024, 1120). The game map draws neither; the floor goes on under them. No stairs were seen on this map.",
+   "applies_to": {
+    "box": [
+     1016,
+     856,
+     1032,
+     1128
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "9a8d123b776e71874a9403b97c3817ec768d9670",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "b25eb61366e1a1d8ab3a402f500d578fa6a1529e",
+    "trim.json": "227bd77586538c0c4c532f7e40a2274215aaa66e",
+    "walkable.geojson": "4320125f43cad9e4dcf54c2892df668f97ef93fc"
+   },
+   "outputs": {
+    "drawing.svg": "3ae559b9a73db5e9a5b1be427f6009ceec3d8c43"
+   }
+  }
+ ]
+}

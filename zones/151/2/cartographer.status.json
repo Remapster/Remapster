@@ -36,12 +36,27 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "01da87dd08afbdabd0e67c326d12d85580c8edbb",
+    "features.geojson": "a9c1405fe969e41f5c3c9d8c5975cabc7a450061",
+    "frame.json": "f090fffad9ab5614c1a829689db13feb7e3e4a07",
+    "trim.json": "f03dc3cf9794bba67190672705834d7b4d88c017",
+    "walkable.geojson": "437c259ebceb49d8836f0c1abe5cc60b685ebecd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "ring-openings",
-   "text": "The two large holes inside the ring are open drops to the floor of a hall on another map of the zone: no floor on purpose. Their uneven edges are ledges, as on the game's map.",
    "applies_to": {
     "box": [
      920,
@@ -50,28 +65,28 @@
      1128
     ]
    },
+   "id": "ring-openings",
+   "text": "The two large openings inside the ring are holes (W-11): open drops of about 16 yalm to the floor of a hall on map 151/1. Both outlines are closed and marked data-hole, and compose fills them. They get no red arrow (E-09).",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
    "id": "open-ends",
-   "text": "Four corridors end open on purpose, where they go on in another map of the zone: (896, 864), (1280, 992), (832, 1120), (1152, 1184). The short floor past each is context: it only shows that the way goes on, and its direction is taken straight on. The north corridor is not one of them: a stone wall about 6 yalm high closes it at (992, 782).",
+   "text": "Four corridors end open on purpose, where they go on in another map of the zone: (896, 864), (1280, 992), (832, 1120), (1152, 1184). The 36 px of floor past each is context and fades out (E-02, E-03); each runs straight on, as seen in 3D. The two at (896, 864) and (1152, 1184) lead out into an open yard. The north corridor is not one of them: a stone wall about 6 yalm high closes it at (992, 782).",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "secret-wall",
-   "text": "The wall across the south hall at x 1085 is a stone wall that is itself the door _47n. The game's map leaves it out. It is drawn as two short pieces with an opening of 12 px, wider than the door's box of 6 px, so that the end behind it reads as reachable. In the game the stone fills the whole width until it opens. It stands about 1 yalm west of its true place (x 1086.7) to keep clear of the grid line at x 1088.",
    "applies_to": {
     "box": [
      1080,
@@ -80,17 +95,17 @@
      1264
     ]
    },
+   "id": "secret-wall",
+   "text": "The wall across the south hall at x 1085 holds the stone door _47n; the game map leaves the wall out. The door is a panel 4 yalm wide in the middle, so the opening is now as wide as that, about 7 px between the ink (it was wider before): R-06, R-07. No sign and no label. The wall stands about 1 yalm west of its true place (x 1086.7) to keep clear of the grid line at x 1088.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "idol-platform",
-   "text": "The small open ring in this room is the edge of a raised platform with a dark metal idol, open to the west where its ramp comes up. Its two free ends are meant. The game's map does not draw it; an idol landmark at (1124, 992) would explain it.",
    "applies_to": {
     "box": [
      1104,
@@ -99,6 +114,8 @@
      1008
     ]
    },
+   "id": "idol-platform",
+   "text": "The small open ring in this room is the edge of a raised platform with a dark metal idol, open to the west where its ramp comes up. Its two free ends are meant. The game's map does not draw it; an idol landmark at (1124, 992) would explain it.",
    "for": [
     "decorator",
     "reviewer"
@@ -108,8 +125,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "pillars",
-   "text": "The feet of four rock pillars on the ring, at about (916, 1032), (916, 1076), (1004, 1096) and (1032, 980), are left out, as on the game's map; the drops check lists them.",
    "applies_to": {
     "box": [
      904,
@@ -118,6 +133,8 @@
      1148
     ]
    },
+   "id": "pillars",
+   "text": "The feet of four rock pillars on the ring, at about (916, 1032), (916, 1076), (1004, 1096) and (1032, 980), are left out, as on the game's map; the drops check lists them.",
    "for": [
     "decorator",
     "reviewer"
@@ -138,8 +155,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "flat-tone",
-   "text": "The floor has one height tone although the passages run from about 8 to 55 yalm. All of it is one area between the drawn walls, and compose gives that area one band; neither mg tone nor cutting the floor into pieces changes it. It is for compose.",
    "applies_to": {
     "box": [
      721,
@@ -148,12 +163,43 @@
      1261
     ]
    },
+   "id": "flat-tone",
+   "text": "The floor has one height tone although the passages run from about 8 to 55 yalm. All of it is one area between the drawn walls, and compose gives that area one band; neither mg tone nor cutting the floor into pieces changes it. It is for compose.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-22"
+  },
+  {
+   "id": "ring-ground",
+   "applies_to": {
+    "box": [
+     904,
+     966,
+     1082,
+     1146
+    ]
+   },
+   "text": "The ring has the natural ground colour and uneven lines, the corridors and halls the laid one and straight lines (W-01, W-02, F-01). The colour changes at the mouth of each corridor, on purpose. The game's texture is the same earth in both, so the walls decided it, not the texture.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs",
+   "text": "Stairs seen as dark bands in the texture, left as plain floor. North corridor, x 1114 to 1126: y 778-790, 804-815, 842-854, 869-879. Its top part, y 730 to 742: x 1034-1046, 1060-1072. West corridor, y 1114 to 1126: x 784-795, 810-822. The positions are read off the picture, to about 2 px.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -185,6 +231,21 @@
    },
    "outputs": {
     "drawing.svg": "b9e4b15cd37ca07676fc731ae15e47a1521881dc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "01da87dd08afbdabd0e67c326d12d85580c8edbb",
+    "features.geojson": "a9c1405fe969e41f5c3c9d8c5975cabc7a450061",
+    "frame.json": "f090fffad9ab5614c1a829689db13feb7e3e4a07",
+    "trim.json": "f03dc3cf9794bba67190672705834d7b4d88c017",
+    "walkable.geojson": "437c259ebceb49d8836f0c1abe5cc60b685ebecd"
+   },
+   "outputs": {
+    "drawing.svg": "007461e1a3a7a3df98503215d9e4a972b27dc2ce"
    }
   }
  ]

@@ -19,12 +19,27 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "7a3feb4110e5bbadaa650321b1c8dec1fa91b2b6",
+    "features.geojson": "f5adee06cca52b915cf074393b39242aa8cd144e",
+    "frame.json": "c7dda72c8ca7281d23c75cb93755887719802ba5",
+    "trim.json": "53f6aaf423bf773ec6bdb92ab6cbfaf05123a61f",
+    "walkable.geojson": "e84c755de0615ef1480342fd2f27ad6333d93907"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "wavy-hall-wall",
-   "text": "The hall's wall follows the wavy stone band, as the game's map does. The floor data and the traced lines run on to a straight square behind it, up to 7 px away: that strip is behind the wall and is left out on purpose.",
    "applies_to": {
     "box": [
      970,
@@ -33,6 +48,8 @@
      1206
     ]
    },
+   "id": "wavy-hall-wall",
+   "text": "The hall's wall follows the wavy stone band, as the game's map does. The floor data and the traced lines run on to a straight square behind it, up to 7 px away: that strip is behind the wall and is left out on purpose.",
    "for": [
     "decorator",
     "reviewer"
@@ -42,8 +59,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "pool",
-   "text": "The floor has a round hole for the pool, centre (1024, 1152), radius 15 px, with wall-1 as its rim: fill it with water. The stone rim is wider in the picture (radius about 20 px); one ring at the water's edge follows the game's map.",
    "applies_to": {
     "box": [
      1007,
@@ -52,36 +67,36 @@
      1169
     ]
    },
+   "id": "pool",
+   "text": "The floor has a round opening for the pool, centre (1024, 1152), radius 15 px. It is water, not a hole or pit, so it has no mark. The earlier drawing had a wall line as its rim (wall-1); it is taken out, because the edge of a basin inside the floor is the decorator's (S-04). Decorator: fill the opening with water and draw its edge, a ring at radius 15 px, as the game map does. The stone rim is wider in the picture (radius about 20 px). Until that is done the pool is a bare disc in the preview.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "open-ends",
-   "text": "The passage is open on purpose at the west (832, 1120) and at the south (1024, 1376). The floor beyond is context, to x 812 and x 1004, as far as the game's map draws it; the data has no floor there. The brief lists no exit for either, so svgq reach calls the whole map an island: that is expected. In the preview compose draws no thin sides on these two context pieces, so the ends look cut off beside the game's map: that is not in the drawing.",
    "applies_to": {
     "box": [
-     810,
+     798,
      1112,
      1064,
      1384
     ]
    },
+   "id": "open-ends",
+   "text": "The passages are open on purpose at the west (832, 1120), to map 151/2, and at the south (1024, 1376), to map 151/4. The floor beyond is context, 32 px long, to x 800 and x 992; the data has no floor there. With the earlier 20 px compose drew no sides and no fade (F001); with 32 px it draws both, and what shows ends at about x 805 and x 997, a few px further than on the game map. The way markers map_g (811, 1118) and map_h (1003, 1375) lie in the fading part.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "hall-posts",
-   "text": "The four lamp stands round the pool and the two thin posts in the hall get no line. svgq finish lists the stands and the pool's outer rim as drops: they are not ledges.",
    "applies_to": {
     "box": [
      986,
@@ -90,13 +105,34 @@
      1192
     ]
    },
+   "id": "hall-posts",
+   "text": "The four lamp stands round the pool, the two thin posts in the hall and the five fire stands in the wide passages get no line. svgq finish lists the lamp stands and the pool's outer rim as drops: they are not ledges.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs",
+   "applies_to": {
+    "box": [
+     832,
+     1112,
+     1088,
+     1384
+    ]
+   },
+   "text": "Plain floor is left for four flights in the narrow passages, positions from the surveyor's note of the same name, in px: west, x 832 to 888 at y 1114 to 1126, up to the east; south, x 1088 to 1062 at y 1306 to 1318, up to the west; y 1318 to 1370 at x 1050 to 1062, up to the south; x 1049 to 1024 at y 1370 to 1382, up to the west. The two corners between the south flights are flat landings.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -113,6 +149,21 @@
    },
    "outputs": {
     "drawing.svg": "6cc3fa24e8c4030cb716ac0160ced582b837679f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "7a3feb4110e5bbadaa650321b1c8dec1fa91b2b6",
+    "features.geojson": "f5adee06cca52b915cf074393b39242aa8cd144e",
+    "frame.json": "c7dda72c8ca7281d23c75cb93755887719802ba5",
+    "trim.json": "53f6aaf423bf773ec6bdb92ab6cbfaf05123a61f",
+    "walkable.geojson": "e84c755de0615ef1480342fd2f27ad6333d93907"
+   },
+   "outputs": {
+    "drawing.svg": "7a6a033a692698d24aafd8a924ab35ebd43ac786"
    }
   }
  ]

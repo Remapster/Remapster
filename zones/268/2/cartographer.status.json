@@ -1,0 +1,120 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "b6fc7f43db89d4e19e87f9fdbc038d04545a67e8",
+    "features.geojson": "570fbcd7cb6de059fa273734a28d56297bc9e28d",
+    "frame.json": "6ff238b34942d8e2e1d328d8fbf19541f462c7b9",
+    "trim.json": "2e2678be97c85b8b5bcfb09556215046f7e795d6",
+    "walkable.geojson": "a0ec380fdc753dd07d40ba8a39d52b96c835daa9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-exits",
+   "meant": true,
+   "text": "The brief lists no exits or passages, so the whole cave is one closed floor and svgq reach calls it an island. The two dead ends with the zone_from_2 and zone_to markers are closed, as in the data and on the game map.",
+   "applies_to": {
+    "box": [
+     690,
+     710,
+     1305,
+     1235
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-basin",
+   "text": "Water, as on the game map: please fill the basin between the shore line (wall-1) and the outer walls in the group south-basin. It has no floor on purpose. The brief's table says plain ground here, but the game map tints it.",
+   "applies_to": {
+    "box": [
+     970,
+     1208,
+     1224,
+     1358
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shore-line",
+   "text": "The shore runs along the outer edge of the green bank, up to 13 px south of the traced line. The game map draws it there, and there the ground drops about 5 yalms to the bed. The bank (about -1 to -2) is drawn as floor, although walkable.geojson leaves it out and the brief counts it as water.",
+   "applies_to": {
+    "box": [
+     976,
+     1207,
+     1096,
+     1231
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stalagmites",
+   "text": "The level 1 pieces I looked at in 3D, in the large hall, are stalagmites and a rock column. All 31 are left out as walls and as upper floor: each is small and the game map draws none. The drops svgq still lists are mostly at these and at the foot of the rock walls.",
+   "applies_to": {
+    "box": [
+     690,
+     710,
+     1305,
+     1235
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "b6fc7f43db89d4e19e87f9fdbc038d04545a67e8",
+    "features.geojson": "570fbcd7cb6de059fa273734a28d56297bc9e28d",
+    "frame.json": "6ff238b34942d8e2e1d328d8fbf19541f462c7b9",
+    "trim.json": "2e2678be97c85b8b5bcfb09556215046f7e795d6",
+    "walkable.geojson": "a0ec380fdc753dd07d40ba8a39d52b96c835daa9"
+   },
+   "outputs": {
+    "drawing.svg": "e6c3bd627ac273425e22f1c2a8ec13534e54594f"
+   }
+  }
+ ]
+}

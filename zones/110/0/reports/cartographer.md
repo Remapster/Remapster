@@ -1,4 +1,14 @@
-# Rolanberry Fields (110/0), cartographer, rounds r0 and r1
+# Rolanberry Fields (110/0), cartographer
+
+## Run of 2026-12-27, round r0
+The ticket asks that the sea goes on to the edge of the map, under its names. No findings and no feedback were open for me.
+- **Coast ends**: the coast stopped 8 px short of the frame in the west and 34 px short in the south, so the sea had no clean end there. wall-9 and wall-12 now run to the edge of the canvas. The last piece in the south, from about (1314, 1910), is redrawn closer to the game map.
+- **Coast line**: wall-9 to wall-12 are natural walls now (`rm-s-wall`), not the thin water edge: S-04 says the coast looks like a natural wall. The ticket did not ask for this.
+- The sea itself and the names are the decorator's; the handoff says where the sea lies. I have not seen water-names.json: it is not in my folder.
+- Nothing else is changed. All 6 exits can be reached, and a flood of the floor still gives one piece.
+- **Unsure**: the game map fades the coast out just before the frame at both ends. The last 20 px or so in the west and 10 px in the south, and all that lies under the frame, are my continuation.
+
+The rest of this report is from the run of 2026-12-23.
 
 ## Round r1
 - **F001, fixed**: ledge-tf6445 ran from wall to wall and shut the way to Fountain of Partings and its exit. It now leaves a gap of about 16 px at the west wall, where the bank is grass.
@@ -21,7 +31,7 @@
 
 ## Checks
 - Flood of the floor over all drawn walls and ledges: one piece, with ways at least 14 px wide. `reach` misses such cuts on this map.
-- `lint` names 31 loose ends: ledge ends in the open, the sides of the wall openings and the two outer ends of the coast. All are meant.
+- `lint` names 31 loose ends: ledge ends in the open, the sides of the wall openings and the two outer ends of the coast, which now lie on the edge of the canvas. All are meant.
 - `drops` still lists thousands. I looked at the longer ones inside the drawn floor: they are ruined walls, low field walls, shells and the two huts. The tall ones I looked at lie in and behind the cliffs. I did not go through the whole list one by one.
 
 ## Unsure

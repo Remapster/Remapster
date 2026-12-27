@@ -1,0 +1,234 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (halls 0.999, low-ways 1.000; all floor 0.998); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "f104e985b2a5922061987fb1804c6faecf5828fa",
+    "frame.json": "f48a2a04fa4995bd4626150e1892176eeb95a836",
+    "walkable.geojson": "fe222e2f6f55608babbbff4a0ddec71c206588d6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-storey-crossings",
+   "text": "At two crossings an upper way (north to south, floor at 8 yalm) lies over a low way (west to east, floor at -8). The trim halls shows the upper way on top, low-ways shows the low way under it. Draw the upper way with solid edges; the low way runs on under it, its walls on walls-hidden there. brief.md does not list these as upper-level pieces, because much of this floor is unreached.",
+   "applies_to": {
+    "box": [
+     298,
+     165,
+     352,
+     346
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "low-ways-cut-edges",
+   "text": "The trim low-ways starts at x 298 because my cut starts there. The straight end at x 298 is no wall: the low ways go on west to x 284, as halls shows.",
+   "applies_to": {
+    "box": [
+     284,
+     165,
+     304,
+     346
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "unreached-north-east",
+   "text": "Nobody reaches the upper way north of about y 205 (a rubble slope blocks it), nor the low way east of the north crossing. The game map draws only their first part: the low way to about x 327, the upper way from y 208 up to about y 178. The parts beyond are in the data, up to the ends at (331, 152) and (344, 167). They are unreached floor: paler lines.",
+   "applies_to": {
+    "box": [
+     315,
+     147,
+     349,
+     206
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "unreached-south-east",
+   "text": "In the south it is the other way round: the upper way is reached down to the crossing at about (320, 338), and the low way is blocked by fallen slabs at (288, 332). Unreached: the low way from there east to (344, 345), and the upper way south of the crossing to (331, 363). The game map draws only a stub of each.",
+   "applies_to": {
+    "box": [
+     284,
+     329,
+     352,
+     364
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "inner-ways-not-on-game-map",
+   "text": "The game map leaves out the ways south of the two rock doors at (192, 215) and (256, 215), the store room at (198, 252) and the hall at (256, 285). They are reached floor and belong on the map.",
+   "applies_to": {
+    "box": [
+     182,
+     213,
+     269,
+     301
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-doors",
+   "text": "The trim halls drops two rock doors at (192, 215) and (256, 215), doors _0sv and _0st: a door is an opening. A short wall line may be left across the way at (256, 215); it is no wall.",
+   "applies_to": {
+    "box": [
+     188,
+     212,
+     260,
+     218
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pits-at-junctions",
+   "text": "The four dark squares at each of the junctions (288, 208) and (288, 304) are sunken pits with a floor at -2 that nobody walks on; the way crosses between them. The wall lines round them are real drops.",
+   "applies_to": {
+    "box": [
+     280,
+     200,
+     297,
+     312
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-furniture",
+   "text": "In the six halls in the north and south the four bars are long tables or benches and the piece at the far end is a table on a step. The floor goes on under them.",
+   "applies_to": {
+    "box": [
+     180,
+     148,
+     269,
+     364
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "store-room-shelves",
+   "text": "The brown bars in the room at (198, 252) are shelves about 3 yalm high, which people walk round. They are no walls of the room.",
+   "applies_to": {
+    "box": [
+     183,
+     241,
+     213,
+     263
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "fallen-slab",
+   "text": "The shape at (205, 207) is a fallen part of the ceiling lying in the way. The game map draws the way plain here. The way is narrowed, not closed.",
+   "applies_to": {
+    "box": [
+     200,
+     202,
+     210,
+     209
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-niches",
+   "text": "The small squares beside the two ways to the great hall, at x 311, 320 and 329, are shallow niches in the wall and no side ways. The game map draws a row of small shapes near them.",
+   "applies_to": {
+    "box": [
+     307,
+     234,
+     333,
+     278
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "f104e985b2a5922061987fb1804c6faecf5828fa",
+    "frame.json": "f48a2a04fa4995bd4626150e1892176eeb95a836",
+    "walkable.geojson": "fe222e2f6f55608babbbff4a0ddec71c206588d6"
+   },
+   "outputs": {
+    "trim.json": "cd995163fdd84a1049e3e4472b0f76a84499371e"
+   }
+  }
+ ]
+}

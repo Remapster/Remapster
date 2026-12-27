@@ -1,0 +1,73 @@
+{
+ "format": "remapster-findings/2",
+ "map": "200/2",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T09:15Z",
+   "reviewed": {
+    "decor.svg": "f89af11b115e18f0ce10989632dd5bd6d39e9023",
+    "drawing.svg": "55c0cdf6190bde2a88dede51b694c6049d3df9d7",
+    "labels.json": "7f7d94f380473fde6eca8e563bc5d044c12129ee",
+    "map.svg": "1c5b37fc41fd39148176a48d62fb35c3c61c245e"
+   },
+   "coverage": {
+    "I-5": "exit corridor open at the zone line, the way past is dashed and fades, stairs faint: clean",
+    "H-6": "gate hall and the corridor to the east join well; _5kn and _5ko have no line because they hang 6 yalm over the open gate _5ki: fine",
+    "I-6": "corridor junction, corner and both stairs clean, walls meet",
+    "G-6": "eight chambers, doorways at their true width, the hole fills the corridor as in the texture and the doorway at (864,821) leads round it: clean. lint's gap at (852,806) is the hole's edge beside the wall end of a doorway: fine",
+    "G-7": "north end, corridor and the upper chambers match data and game map: clean",
+    "H-7": "built corridor turns into cave with uneven walls, the rock spur stands as in the texture: clean",
+    "I-7": "dead end, broken stairs with their ledge, stairs and cave mouth match the texture; the small one-way arrow reads well enough",
+    "F-8": "the passage to 200/1 stays open and fades: clean",
+    "F-9": "dead ends closed, four holes filled up to their line; the way between them is narrow in the texture too: clean",
+    "H-8": "chamber doorways, the bend and the stairs match the texture: clean",
+    "I-8": "the two caverns have uneven walls and one even tone, the rings in the texture are no drop: clean",
+    "H-9": "cave arm, the four chambers and the gate hall match; _5kf and _5ke have no line because they hang 6 yalm over the open gate _5k9: fine",
+    "I-9": "rock spur, tunnel and both stairs match the texture: clean",
+    "G-8": "chambers and doorways match; the holes at (926,976) and (928,1005) really lie at the doorways' sills (seen in 3D). lint's loose end wall-53 is the side of a doorway: fine. Two wall ends beside the holes are not square, see the low finding",
+    "G-9": "dead ends, junction and four chambers match the texture: clean",
+    "G-10": "broken stairs with ledge and small one-way arrow, drop of 1.8 yalm to the north as measured; passage to 200/3 fades: clean",
+    "H-10": "gate _5k9 open, the way past is dashed and fades: clean"
+   },
+   "summary": "The map shows the citadel as the game map does, with true doorways, and adds the corridors to the exit that the game map leaves out. Every way, passage and gate is open, and the holes and broken stairs are where the data has them. Only one blemish was found, at two wall ends."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "G-8/c1",
+   "box": [
+    920,
+    970,
+    937,
+    1006
+   ],
+   "ids": [
+    "wall-52",
+    "wall-48",
+    "wall-66",
+    "wall-67"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Two wall ends beside holes are not square at their doorways",
+   "text": "In drawing.svg wall-52 ends straight at (922,972) and wall-48 at (934,1004), each at the side of a doorway. On the finished map the end of wall-52 is cut at a slant where the outline of the hole wall-66 touches it, and the end of wall-48 is round beside the hole wall-67. The other sides of these doorways are square. Right would be a square end at full width there too (W-10). It is about 1 px and shows only close up. Also in: G-8/d2.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

@@ -38,31 +38,28 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "2e0c146c350a7a5f1dc3359e7c1703f620197a43",
+    "edges.geojson": "1ef0cb339331453257e345b4d96eb49bd76dc85f",
+    "features.geojson": "d6db93c0225033f0e65b763910f9e5e7b47dc4ac",
+    "frame.json": "4184749806387c2c31f26a18395582c978ab0040",
+    "trim.json": "c108b9eff36661f6caca1c99c9d192604212e8b8",
+    "walkable.geojson": "ddbd54c625777833efd4546f6ae2c64dc72f9867"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "exit-spelling",
-   "text": "The exit label reads 'Beaucedine Glacier', as the game's own map prints it. exits.json and the brief spell it 'Beaucidine'; that generated name looks like a typo at its source.",
-   "applies_to": {
-    "box": [
-     656,
-     1360,
-     928,
-     1530
-    ]
-   },
-   "for": [
-    "reviewer",
-    "editor"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "hall-circle",
-   "text": "Known difference: the game's map draws the round hall as a full circle. The drawing shows the real ledges and the open shaft instead. No line is added across the passages, since it would read as a wall.",
    "applies_to": {
     "box": [
      954,
@@ -71,6 +68,8 @@
      1094
     ]
    },
+   "id": "hall-circle",
+   "text": "Known difference: the game's map draws the round hall as a full circle. The drawing shows the real ledges and the open shaft instead. No line is added across the passages, since it would read as a wall.",
    "for": [
     "reviewer"
    ],
@@ -79,8 +78,7 @@
    "at": "2026-12-22"
   },
   {
-   "id": "lift-sign",
-   "text": "The two squares, one in the other, and the name Lift mark the lifts @097, @098, @099 and @09a, as on 9/4. The game's map draws and names none of them. The three open pits keep only their own walls.",
+   "id": "lift-name",
    "applies_to": {
     "box": [
      838,
@@ -89,12 +87,32 @@
      1210
     ]
    },
+   "text": "The lifts @097, @098, @099 and @09a are plain floor with the label Elevator (E-10). The two squares and the name Lift of F001 are gone on purpose: they are older than that rule. By F001, maps 9/4, 9/13 and 9/15 said Lift; if they still do, they need the same change, so that the zone has one name (Z-01). The game map draws and names none of the lifts.",
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "corridor-stairs",
+   "applies_to": {
+    "box": [
+     752,
+     1096,
+     784,
+     1256
+    ]
+   },
+   "text": "Known difference: the game map draws no stairs in the entrance corridor. The height map and the 3D view show two flights with a landing between them, about y 1200 to 1218, so they are drawn (F-08). The upper flight goes on past the last line, which stops where the way fades out.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -130,6 +148,23 @@
    "outputs": {
     "decor.svg": "7fff43b338721ec674b0ea895a25338ff70ed7df",
     "labels.json": "9583ad631aa9083dd671b26e3a1c9e5f78cb13a1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "2e0c146c350a7a5f1dc3359e7c1703f620197a43",
+    "edges.geojson": "1ef0cb339331453257e345b4d96eb49bd76dc85f",
+    "features.geojson": "d6db93c0225033f0e65b763910f9e5e7b47dc4ac",
+    "frame.json": "4184749806387c2c31f26a18395582c978ab0040",
+    "trim.json": "c108b9eff36661f6caca1c99c9d192604212e8b8",
+    "walkable.geojson": "ddbd54c625777833efd4546f6ae2c64dc72f9867"
+   },
+   "outputs": {
+    "decor.svg": "d9e06cae8c7290f9bf299a34597d6091a9b1ead5",
+    "labels.json": "de537770419de701a511be553ddecf841021df03"
    }
   }
  ]

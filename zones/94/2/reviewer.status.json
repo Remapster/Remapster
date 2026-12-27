@@ -1,0 +1,208 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "reruns": 6,
+ "history": [
+  {
+   "by": "remy",
+   "at": "2026-12-27",
+   "what": "extra rounds per role or step and review loop set to 6"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 4 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 started: zone review r0; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: 2 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
+  }
+ ],
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "ac8dd8c10c367fce907723d79ffb74c6feb6f60a",
+      "drawing.svg": "bba250188240165c8579303ae04111d263804ed2",
+      "labels.json": "0030426644e598be1b6741c7afbf1d885bcb33fb",
+      "map.svg": "90d9a29ec5e6ecd6592375b1dbf0b2a69df3c6f0"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "H-8/c4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The openings of the two stone gates are narrower than the gates"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "I-7/a3",
+       "severity": "low",
+       "category": "design",
+       "title": "The islet nobody reaches has a line at full strength"
+      },
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "I-8/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "The edges of the vegetable beds double the wall beside them"
+      },
+      {
+       "id": "F004",
+       "role": "decorator",
+       "cell": "J-7/c4",
+       "severity": "low",
+       "category": "design",
+       "title": "The Rhinostery's leader runs close beside the edge of the vegetable bed"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "f06de25d6232e26cd364a7406bdb0c9dba51f1e9",
+      "frame.json": "b9ae9ebab790d518e27fc82c53363aa6011c4ca7",
+      "walkable.geojson": "790559d8985dd20cb0a92ba6f1711fee37c4d0f7"
+     },
+     "cartographer": {
+      "edges.geojson": "5178cafebe85965339fb5c0cea391c4be040b36c",
+      "features.geojson": "f06de25d6232e26cd364a7406bdb0c9dba51f1e9",
+      "frame.json": "b9ae9ebab790d518e27fc82c53363aa6011c4ca7",
+      "trim.json": "4f16b07668d93e53423bddfd0faa800bfbf722d3",
+      "walkable.geojson": "790559d8985dd20cb0a92ba6f1711fee37c4d0f7"
+     },
+     "decorator": {
+      "drawing.svg": "bba250188240165c8579303ae04111d263804ed2",
+      "edges.geojson": "5178cafebe85965339fb5c0cea391c4be040b36c",
+      "features.geojson": "f06de25d6232e26cd364a7406bdb0c9dba51f1e9",
+      "frame.json": "b9ae9ebab790d518e27fc82c53363aa6011c4ca7",
+      "trim.json": "4f16b07668d93e53423bddfd0faa800bfbf722d3",
+      "walkable.geojson": "790559d8985dd20cb0a92ba6f1711fee37c4d0f7"
+     }
+    }
+   }
+  },
+  {
+   "loop": 2,
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "why": "zone review r0",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "1a5b7aa160926832d209f874119c17461ba8c1b0",
+      "drawing.svg": "bba250188240165c8579303ae04111d263804ed2",
+      "labels.json": "76ad348ffa218c8f97c772158cbe8aed8b1f4928",
+      "map.svg": "c707413ec6cb2bcc0474e7bbb0a2e4b7ac194109"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "H-8/c4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The openings of the two stone gates are narrower than the gates"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "I-7/a3",
+       "severity": "low",
+       "category": "design",
+       "title": "The islet nobody reaches has a line at full strength"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "reviews": 1,
+   "zone": [
+    1,
+    0
+   ],
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "f06de25d6232e26cd364a7406bdb0c9dba51f1e9",
+      "frame.json": "b9ae9ebab790d518e27fc82c53363aa6011c4ca7",
+      "walkable.geojson": "790559d8985dd20cb0a92ba6f1711fee37c4d0f7"
+     },
+     "cartographer": {
+      "edges.geojson": "5178cafebe85965339fb5c0cea391c4be040b36c",
+      "features.geojson": "f06de25d6232e26cd364a7406bdb0c9dba51f1e9",
+      "frame.json": "b9ae9ebab790d518e27fc82c53363aa6011c4ca7",
+      "trim.json": "4f16b07668d93e53423bddfd0faa800bfbf722d3",
+      "walkable.geojson": "790559d8985dd20cb0a92ba6f1711fee37c4d0f7"
+     },
+     "decorator": {
+      "drawing.svg": "bba250188240165c8579303ae04111d263804ed2",
+      "edges.geojson": "5178cafebe85965339fb5c0cea391c4be040b36c",
+      "features.geojson": "f06de25d6232e26cd364a7406bdb0c9dba51f1e9",
+      "frame.json": "b9ae9ebab790d518e27fc82c53363aa6011c4ca7",
+      "trim.json": "4f16b07668d93e53423bddfd0faa800bfbf722d3",
+      "walkable.geojson": "790559d8985dd20cb0a92ba6f1711fee37c4d0f7"
+     }
+    }
+   }
+  }
+ ]
+}

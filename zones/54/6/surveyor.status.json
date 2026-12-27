@@ -1,0 +1,209 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (caves 0.987; all floor 0.986); marked not floor, in none of these shares: 6.3 m.u.² of reached floor: caves.ops[0] 6.3 (tops of four boulders about 5 yalms high in the middle cave; nobody gets up there); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "891d9be5b7a91f172677c5351b1381577e89949b",
+    "frame.json": "b5f18ed213ae53e33ee6b40150aefc951873100c",
+    "walkable.geojson": "488ff054c050956cbdd654a779b03d2ad452831b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "open-mouths",
+   "text": "The map is open at two passages: north to 54/10 and southwest to 54/2. The traced wall lines run straight across both mouths, because the data is cut there. That is no wall: leave both open. The game map draws a line across the north one too.",
+   "applies_to": {
+    "box": [
+     213,
+     206,
+     300,
+     290
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-off-map",
+   "text": "The exit z1i7 of the brief, at px (288, 1858), lies far from all floor of this map and the game map shows nothing there. No way of this map leads to it.",
+   "applies_to": {
+    "box": [
+     62,
+     454,
+     82,
+     474
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "dead-end-south",
+   "text": "This tunnel ends at solid rock, with crates and planks in front of it. It is closed on the game map too. The crates are no walls.",
+   "applies_to": {
+    "box": [
+     261,
+     270,
+     267,
+     277
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "dead-end-east",
+   "text": "This tunnel ends at the same rock piece as dead-end-south, with crates and planks. It is closed on the game map too.",
+   "applies_to": {
+    "box": [
+     239,
+     277,
+     245,
+     283
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "boulders",
+   "text": "Four boulders about 5 yalms high stand in the middle cave, at map units (259, 249), (253, 253), (263, 258) and (253, 263). The trim keeps them whole. People walk round them; their tops are not floor, so the level 1 pieces of the brief, P6 too, are no bridges. The wall lines leave them out. The game map does not draw them. The five smaller rocks beside them, up to about 3 yalms, are loose rocks as well.",
+   "applies_to": {
+    "box": [
+     246,
+     244,
+     268,
+     268
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramp-cave-northeast",
+   "text": "One floor on two heights: the west side lies at about 16 yalms, the north mouth at about 8, and a ramp goes round by the south and east. North of the rock at (278, 248) the two sides meet at a drop, where the traced line runs north to south: that is a ledge. The rock itself is solid and stands about 3 yalms over the upper floor; the data counts its top as floor. The game map draws neither.",
+   "applies_to": {
+    "box": [
+     272,
+     240,
+     287,
+     255
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramp-cave-southwest",
+   "text": "The same cave as ramp-cave-northeast, turned by half a circle: upper floor in the east, the ramp round by the north and west, the low mouth in the south, the rock at (218, 280) and the ledge south of it.",
+   "applies_to": {
+    "box": [
+     209,
+     273,
+     225,
+     289
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "missing-lines-north-cave",
+   "text": "The wall lines miss the west wall of this cave and the outline of its western pillar, at (277, 233). Both are full-height rock: take them from the edge of the floor. The two white holes are rock pillars, not gaps in the data.",
+   "applies_to": {
+    "box": [
+     273,
+     224,
+     287,
+     240
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "missing-lines-pillar",
+   "text": "The wall lines miss the small northern pillar at (233, 278). All three white holes in this cave are rock pillars.",
+   "applies_to": {
+    "box": [
+     224,
+     273,
+     241,
+     286
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "nothing-removed-from-game-map",
+   "text": "The trim removes only the cave roofs. No shape the game map draws is gone. The game map fits the data at a glance without a shift, to within a few map units.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "891d9be5b7a91f172677c5351b1381577e89949b",
+    "frame.json": "b5f18ed213ae53e33ee6b40150aefc951873100c",
+    "walkable.geojson": "488ff054c050956cbdd654a779b03d2ad452831b"
+   },
+   "outputs": {
+    "trim.json": "2bb5db23d086eb5864873434f55815b44e471031"
+   }
+  }
+ ]
+}

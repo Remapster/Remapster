@@ -1,0 +1,76 @@
+trim: out/trim.json
+Floor no picture shows: 16 places of 20 m.u.² or more, 21046.6 m.u.² in all. The cover may pass all the same: this is a report, it fails nothing
+5 that people walk on or that cross like a bridge (what the trim marks as not floor comes last). Is one a bridge, a way or a deck the game map draws? Keep it in a trim, or say in handoff.json why not:
+  at 1214,731 px (box [1043, 595, 1393, 889]): 2875.1 m.u.², height -3 to -0.4, under it nothing; the data says players reach it; marked as not floor; nothing is drawn there even untrimmed, so no trim can show it
+  at 1024,1144 px (box [867, 1072, 1181, 1206]): 1648.9 m.u.², height 28 to 29, under it nothing; the data says players reach it; marked as not floor
+  at 1236,592 px (box [1139, 520, 1340, 670]): 850.3 m.u.², height 53.6, under it nothing; the data says players reach it; marked as not floor; nothing is drawn there even untrimmed, so no trim can show it
+  at 1476,1067 px (box [1420, 970, 1520, 1173]): 849.7 m.u.², height 53.6, under it nothing; the data says players reach it; marked as not floor; nothing is drawn there even untrimmed, so no trim can show it
+  at 1410,867 px (box [1357, 834, 1462, 900]): 273.5 m.u.², height 14.9, under it nothing; the data says players reach it; marked as not floor; nothing is drawn there even untrimmed, so no trim can show it
+11 that nobody reaches, 14549.1 m.u.²: the trim marks them as not floor, or nothing is drawn there
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+gardens | 8887.0 | 24.0 | 0.9904 | 0.0095 | 0.0001 | 0.0000 | 1045.8
+undercourts | 3055.2 | 7.5 | 0.9936 | 0.0063 | 0.0000 | 0.0000 | 5481.0
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 9714.2 m.u.² (bare 24.3 left out), visible in a layer 0.9918, in no trim's target 0.0000; by bake {'main': 0.9905, 'sa524': 0.9935, 'sa525': 0.9995, 'sa526': 0.9977, 'sa527': 1.0, 'sa528': 1.0, 'sa529': 1.0, 'sa530': 1.0, 'sa531': 0.9989, 'sa532': 0.9973, 'sa533': 0.9988, 'sa534': 0.9966, 'sa535': 0.9971, 'sa536': 0.9994, 'sa537': 0.9997, 'sa538': 0.9999, 'sa539': 0.9996}; unreached floor visible in a trim 0.2528
+
+gardens: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:322 m_osid_fl_b_c 2.0 [278.8, 175.1, 282.4, 177.3] floor [25.0, 29.3] surface [40.0, 40.0]
+  0:315 m_osid_fl_b_c 1.7 [193.9, 200.8, 196.7, 204.0] floor [25.0, 25.0] surface [40.0, 40.0]
+  0:510 bri_gate_bf_h 1.6 [258.3, 322.3, 259.3, 325.5] floor [40.2, 41.6] surface [43.5, 48.7]
+  0:511 bri_gate_bf_h 1.6 [252.7, 322.3, 253.7, 325.5] floor [40.2, 41.6] surface [43.5, 48.7]
+  0:523 bri_wl_00_h 1.5 [248.9, 318.4, 252.2, 320.7] floor [40.0, 44.6] surface [48.9, 52.6]
+  0:525 bri_wl_00_h 1.5 [260.8, 295.4, 263.2, 297.0] floor [43.7, 46.1] surface [51.6, 56.2]
+  0:526 bri_wl_00_h 1.5 [248.8, 295.4, 251.2, 297.0] floor [43.7, 46.1] surface [51.7, 56.2]
+  0:520 bri_wl_00_h 1.4 [259.8, 318.4, 263.2, 320.7] floor [40.0, 44.6] surface [48.0, 52.6]
+  0:227 m_bri_gate_bf 1.2 [252.6, 322.5, 253.5, 325.6] floor [40.2, 40.2] surface [42.6, 48.5]
+  0:343 m_osid_fl_b_c 1.2 [315.2, 200.7, 318.2, 204.1] floor [25.0, 32.1] surface [40.0, 40.0]
+  0:226 m_bri_gate_bf 1.1 [258.5, 322.5, 259.3, 325.6] floor [40.2, 40.2] surface [42.6, 48.2]
+  0:336 m_osid_fl_b_c 1.1 [179.5, 250.1, 181.0, 253.6] floor [25.0, 30.7] surface [40.0, 40.0]
+  0:301 m_osid_fl_b_c 1.0 [191.0, 287.7, 193.8, 291.1] floor [25.0, 31.0] surface [40.0, 40.0]
+  0:308 m_osid_fl_b_c 1.0 [331.0, 250.1, 332.5, 253.6] floor [25.0, 34.3] surface [40.0, 40.0]
+  0:329 m_osid_fl_b_c 1.0 [318.2, 287.7, 321.0, 291.2] floor [25.0, 31.0] surface [40.0, 40.0]
+
+undercourts: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:289 m_osid_c_i01a 0.8 [205.7, 179.7, 210.4, 184.8] floor [8.0, 8.0] surface [10.0, 19.8]
+  0:288 m_osid_c_i01a 0.7 [303.5, 179.7, 306.1, 181.7] floor [8.0, 8.0] surface [10.0, 11.0]
+  0:279 m_osid_c_i02 0.5 [205.8, 186.4, 208.0, 188.1] floor [8.0, 9.5] surface [20.0, 20.0]
+  0:1211 com_in_road 0.5 [225.5, 165.0, 226.9, 166.8] floor [24.0, 26.0] surface [28.0, 29.4]
+  0:292 m_osid_c_i02 0.4 [212.3, 181.8, 214.6, 183.2] floor [8.0, 8.2] surface [20.0, 20.0]
+  0:296 m_osid_c_i02 0.4 [303.9, 186.4, 306.1, 189.3] floor [8.0, 8.2] surface [20.0, 20.0]
+  0:779 osid_c_i01_h 0.4 [328.1, 269.5, 330.6, 274.2] floor [8.0, 8.0] surface [20.0, 20.0]
+  0:1188 com_in_road 0.4 [325.8, 294.9, 327.7, 296.6] floor [24.0, 26.0] surface [27.1, 29.4]
+  0:1194 com_in_road 0.4 [340.5, 250.3, 341.7, 251.4] floor [24.0, 26.0] surface [28.1, 29.4]
+  0:1199 com_in_road 0.4 [323.8, 193.5, 325.7, 194.6] floor [24.0, 25.9] surface [27.8, 29.4]
+  0:1200 com_in_road 0.4 [322.4, 194.6, 323.7, 196.4] floor [24.0, 26.0] surface [27.9, 29.4]
+  0:1205 com_in_road 0.4 [285.0, 165.0, 286.5, 166.6] floor [24.0, 26.0] surface [28.0, 29.4]
+  0:1229 com_in_road 0.4 [182.8, 295.9, 184.2, 297.7] floor [24.0, 26.0] surface [28.1, 29.4]
+  0:778 osid_c_i01_h 0.3 [180.3, 270.3, 182.3, 274.6] floor [8.0, 8.0] surface [20.0, 20.0]
+  0:1198 com_in_arch 0.3 [322.2, 195.8, 322.8, 196.6] floor [21.0, 24.2] surface [27.9, 29.5]
+
+rooms (the reached floor of each): visible in some trim, lowest first; 0 under 95% (FLAG, report only: say why in handoff.json). Per trim: share of the room shown there. `extract rooms` has more.
+  sa524 0.993: gardens 0.993
+  sa532 0.997: gardens 0.997
+  sa534 0.997: gardens 0.996
+  sa535 0.997: gardens 0.997
+  sa526 0.998: gardens 0.994
+  sa525 0.999: gardens 0.999
+  sa531 0.999: gardens 0.999
+  sa533 0.999: gardens 0.999
+  sa536 0.999: gardens 0.998
+  sa537 1.000: gardens 0.998
+  sa538 1.000: gardens 0.998
+  sa539 1.000: gardens 0.998
+not floor (notfloor ops and exclude remarks; left out of every figure above): by | keys | reached floor taken out m.u.² | why
+  gardens.ops[0] | box [150, 140, 360, 360] h [-4, 0] | 2875.2 | invisible sheets at -3 yalm under the four side groups of islands: no texture, nothing is drawn there, the sky shows
+  gardens.ops[1] | box [136, 130, 381, 326] h [53, 54.2] | 1700.1 | invisible sheets at 53.6 yalm under the four outer islands, whose floor is at 68 to 70
+  gardens.ops[2] | box [249, 132, 263, 161] h [14, 15.5] | 0 (only floor nobody reaches) | invisible sheet at 14.9 yalm under a teleport tower's landing
+  gardens.ops[3] | box [145, 207, 174, 226] h [14, 15.5] | 0 (only floor nobody reaches) | invisible sheet at 14.9 yalm under a teleport tower's landing
+  gardens.ops[4] | box [338, 207, 367, 226] h [14, 15.5] | 273.5 | invisible sheet at 14.9 yalm under a teleport tower's landing
+  gardens.ops[5] | box [185, 316, 208, 344] h [14, 15.5] | 0 (only floor nobody reaches) | invisible sheet at 14.9 yalm under a teleport tower's landing
+  gardens.ops[6] | box [304, 316, 327, 344] h [14, 15.5] | 0 (only floor nobody reaches) | invisible sheet at 14.9 yalm under a teleport tower's landing
+  gardens.ops[7] | box [246, 359, 265, 378] h [44, 46.2] | 0 (only floor nobody reaches) | invisible sheet at 44.5 to 45.8 yalm under the landing of the Hall of the Gods
+  gardens.ops[8] | box [215, 267, 297, 303] h [27, 29.5] | 1649.0 | invisible sheet at 28 yalm under the island before the shrine and its bridge: nothing is drawn there, the sky shows
+passed (each layer and all floor at least 0.98): True
+cover run 7 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 7` brings it back); this text is in scratch/cover-history/007/cover.txt: read or grep it there rather than run cover again

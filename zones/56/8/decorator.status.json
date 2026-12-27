@@ -1,0 +1,130 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "f04701f4c3125b57d69eac38c8f97377c065d1ea",
+    "edges.geojson": "4011ac22431613048730a61f787ae0b5fa6218e2",
+    "features.geojson": "b95057cee9a5e2050dd6452957e2b49a30ba6559",
+    "frame.json": "eb78593baa5761cacc1b9abe10149cef7a1e837f",
+    "trim.json": "324af325035ecd739282505a0d1fcca02646330c",
+    "walkable.geojson": "ee758be404c3d94a750777c510fdecd40d73f45e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "51d53a65f304dc05abe0f39e96c1525fb8b3560e",
+    "edges.geojson": "4011ac22431613048730a61f787ae0b5fa6218e2",
+    "features.geojson": "b95057cee9a5e2050dd6452957e2b49a30ba6559",
+    "frame.json": "eb78593baa5761cacc1b9abe10149cef7a1e837f",
+    "trim.json": "324af325035ecd739282505a0d1fcca02646330c",
+    "walkable.geojson": "ee758be404c3d94a750777c510fdecd40d73f45e"
+   }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "efa34fbc560d533df8f68ec551f43121db085669",
+    "edges.geojson": "4011ac22431613048730a61f787ae0b5fa6218e2",
+    "features.geojson": "b95057cee9a5e2050dd6452957e2b49a30ba6559",
+    "frame.json": "eb78593baa5761cacc1b9abe10149cef7a1e837f",
+    "trim.json": "324af325035ecd739282505a0d1fcca02646330c",
+    "walkable.geojson": "ee758be404c3d94a750777c510fdecd40d73f45e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "text": "The game map prints no name but the title, and the brief lists no exit, so labels.json is empty on purpose.",
+   "applies_to": {
+    "box": [
+     640,
+     790,
+     1500,
+     1190
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lake-shore-past-the-cut",
+   "text": "The lake is closed past the data's cut, from (925, 1108) round to (884, 1166), after the banks seen in the whole zone; the game map draws it so too. This stretch has the water edge class: compose left rm-s-decoration brown and angular here, on the decorations and on the water layer, and did not make it a wall. It is therefore paler than the shore beside it.",
+   "applies_to": {
+    "box": [
+     877,
+     1100,
+     932,
+     1176
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "f04701f4c3125b57d69eac38c8f97377c065d1ea",
+    "edges.geojson": "4011ac22431613048730a61f787ae0b5fa6218e2",
+    "features.geojson": "b95057cee9a5e2050dd6452957e2b49a30ba6559",
+    "frame.json": "eb78593baa5761cacc1b9abe10149cef7a1e837f",
+    "trim.json": "324af325035ecd739282505a0d1fcca02646330c",
+    "walkable.geojson": "ee758be404c3d94a750777c510fdecd40d73f45e"
+   },
+   "outputs": {
+    "decor.svg": "3445f0e24ec8860d3b4b3b639aee33939f14471e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "efa34fbc560d533df8f68ec551f43121db085669",
+    "edges.geojson": "4011ac22431613048730a61f787ae0b5fa6218e2",
+    "features.geojson": "b95057cee9a5e2050dd6452957e2b49a30ba6559",
+    "frame.json": "eb78593baa5761cacc1b9abe10149cef7a1e837f",
+    "trim.json": "324af325035ecd739282505a0d1fcca02646330c",
+    "walkable.geojson": "ee758be404c3d94a750777c510fdecd40d73f45e"
+   },
+   "outputs": {
+    "decor.svg": "f6db41ceb0caf6cd3640702c0c28a37a0dd5ec4a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

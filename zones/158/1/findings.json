@@ -1,0 +1,347 @@
+{
+ "format": "remapster-findings/2",
+ "map": "158/1",
+ "next_id": 6,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T11:55Z",
+   "reviewed": {
+    "decor.svg": "c1915ee5ceac290c2038699440def9f7488e1c9c",
+    "drawing.svg": "33342de2a563043d0adba2bb9677124b374ca7b4",
+    "labels.json": "c9465ce4cca09e70836c3838c03719bc4539e019",
+    "map.svg": "d60ea8b608b85f2cd521772b2c9f090a3c661526"
+   },
+   "coverage": {
+    "F-6": "the round platform is a lopsided polygon (finding); its two free line ends flagged by lint stand on both sides of the steps and are fine; hall wall clean",
+    "G-6": "hall wall follows the data and game map, clean",
+    "F-7": "corridor mouth open, walls join, clean",
+    "G-7": "corridor mouth open to the hall, walls join, clean",
+    "H-6": "bend of the corridor clean, simple as on the game map",
+    "I-6": "corridor meets the round hall, mouth open, clean",
+    "H-7": "door _4e0 is an opening of its true width; junction walls all join",
+    "I-7": "hall and round room walls clean",
+    "J-6": "round hall wall simplified over the pillars, right by W-07",
+    "J-7": "corridor mouth open, walls join, clean",
+    "I-8": "great hall east bay follows the data, clean",
+    "J-8": "round side hall clean, door _4e5 open between its jambs",
+    "F-8": "round side hall clean, door _4e4 open between its jambs",
+    "G-8": "west bay of the great hall clean",
+    "F-9": "corridor joins the west spiral stairs, mouth open",
+    "G-9": "great hall clean; the free end at 832,1197 that lint lists is the open side of the low core, meant by handoff ramp-core",
+    "H-8": "lift ring and label clear; no line at _4e2 and _4e3 is right, they lie in the floor; the drops listed here belong to the ledge under the hall; the unbroken north-west wall agrees with the 3D view",
+    "H-9": "south bay of the great hall clean",
+    "I-9": "basin at the right place but without its neck and round end (finding, low); treads of the east stairs clean",
+    "F-10": "upper end of the west stairs is open at the cut of the data, right by E-01; dashed end wall of the lower floor right by F-07",
+    "G-10": "west stairs clean, treads even, core ring closed here",
+    "I-10": "west half of the east stairs clean, treads even",
+    "J-9": "the outer ring of the east stairs closes the corridor mouth (finding)",
+    "J-10": "dashed end wall of the lower floor right by F-07, treads even"
+   },
+   "summary": "The storey is complete and reads well: halls, corridors, the three doors, the lift and its label are in place, and the plain round walls look drawn. One way is shut to the eye: the corridor to the east spiral stairs ends at a solid wall. The round platform in the north-west hall and the water basin have lost the shapes the game map gives them."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T11:59Z",
+   "reviewed": {
+    "decor.svg": "8fcb57865b080abc78fc65c7a6e3fc0b43a61c94",
+    "drawing.svg": "593e408bc19ebd0972ef23f6321532d682407606",
+    "labels.json": "c9465ce4cca09e70836c3838c03719bc4539e019",
+    "map.svg": "60613fc69a85eaa46ca343e77debe8762b668741"
+   },
+   "coverage": {
+    "F-6": "round platform is now an even ring open at its steps, treads between the side walls; the free ends lint lists stand on both sides of the steps",
+    "G-6": "hall wall clean, east side wall of the steps straight",
+    "F-7": "corridor mouth open, steps side wall ends free on the hall floor as meant",
+    "G-7": "corridor mouth open, walls join, clean",
+    "H-6": "unchanged, corridor bend clean",
+    "H-7": "unchanged, door _4e0 open at its true width, junction walls join",
+    "F-8": "unchanged, side hall clean, door _4e4 open",
+    "G-8": "unchanged, west bay of the great hall clean",
+    "F-9": "unchanged, corridor joins the west stairs, mouth open",
+    "G-9": "unchanged, treads even; the free end at 832,1197 is the open side of the low core, meant by ramp-core",
+    "H-8": "unchanged, lift and label clear; no line at _4e2 and _4e3 is right, they lie in the floor; the drops belong to the ledge under the hall",
+    "I-8": "unchanged, east bay clean",
+    "H-9": "unchanged, south bay clean",
+    "I-9": "basin has its neck and wider end, water fills it to the line, clear of the east stairs",
+    "J-8": "unchanged, side hall clean, door _4e5 open",
+    "J-9": "corridor mouth to the east stairs is open, the ring ends on both corridor walls with no gap",
+    "F-10": "treads evenly spaced; the one next to the dashed end wall touches it, too faint to disturb; upper end open at the cut of the data (E-01)",
+    "G-10": "treads evenly spaced all round, clean",
+    "J-10": "treads evenly spaced, dashed end wall of the lower floor right by F-07",
+    "I-10": "west half of the east stairs clean, treads evenly spaced"
+   },
+   "summary": "All three findings of r0 are fixed: the corridor runs openly into the east spiral stairs, the round platform is an even ring with its steps, and the basin has its neck and wider end. Nothing new was found; the map is complete, readable and close to the game map."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T12:12Z",
+   "reviewed": {
+    "decor.svg": "8fcb57865b080abc78fc65c7a6e3fc0b43a61c94",
+    "drawing.svg": "593e408bc19ebd0972ef23f6321532d682407606",
+    "labels.json": "b779739208da4e4700b9bea7df24a4ef4b8efa92",
+    "map.svg": "6522fa7b8a2d32861974442b6e6360e4919a41ff"
+   },
+   "coverage": {
+    "H-3": "Tenth Floor stands where the game map prints it, in the type of a place, clear of the tower outline and between two horizontal grid lines",
+    "F-9": "corridor joins the west stairs openly, unchanged",
+    "G-9": "treads stand for real steps, seen in 3D and in the heights",
+    "F-10": "west stairs unchanged, treads right by F-08",
+    "G-10": "west stairs unchanged, treads right by F-08",
+    "H-9": "unchanged, south bay of the great hall clean, no step lines here",
+    "I-9": "basin and water unchanged; treads of the east stairs right by F-08",
+    "J-9": "corridor mouth open, treads right by F-08",
+    "I-10": "east stairs unchanged, treads right by F-08",
+    "J-10": "east stairs unchanged, treads right by F-08; dashed end wall right by F-07"
+   },
+   "summary": "The name Tenth Floor now stands where the game map prints it. The step lines on the two spirals and on the short flight to the platform are right: the ground there has real steps. Nothing else changed and nothing new was found."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "J-9/b4",
+   "box": [
+    1238,
+    1160,
+    1276,
+    1202
+   ],
+   "ids": [
+    "wall-t2a955"
+   ],
+   "severity": "high",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "wall-t2a955 closes the corridor mouth at the east spiral stairs",
+   "text": "The corridor from the east side hall ends at a solid wall line, the arc of wall-t2a955 from (1242,1165) to (1270,1197). With the ring closed all round, the stairs look like a separate round thing and the corridor like a dead end. In 3D, from (1276,1160) at eye height, the mouth is wide open and the level floor runs on to the foot of the stairs, just as in the west. The handoff east-mouth explains the line as the edge of the upper flight about 14 yalms above; a player cannot tell that from a full wall across the way they walk, and W-04 lets no wall cross such a way. Right: end wall-t2a955 at (1242,1165) and at (1270,1197), on the corridor's two walls, and leave the arc between them open, so that corridor and stairs join as at the west stairs in F-9. The rest of the ring, the dashed wall-20 and the inner ring wall-t6acdd stay. If the edge of the upper flight is to show at all, it must not read as a wall across the mouth.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The mouth is open: the arc between the corridor's two walls is gone, and corridor and ramp join as in the west. One difference from the finding: wall-t2a955 ends at (1256,1175), not (1242,1165). The corridor's inner wall ends there, and stopping at (1242,1165) left a false gap of about 17 px beside it, where the picture shows no floor. The edge of the upper flight is not drawn across the mouth.",
+     "changed": [
+      "wall-t2a955"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The arc across the mouth is gone and corridor and stairs join openly, as in the west. Ending the ring at (1256,1175) is better than the point I named: it meets the corridor's inner wall there with no gap."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "F-6/d4",
+   "box": [
+    794,
+    794,
+    840,
+    840
+   ],
+   "ids": [
+    "ledge-t2dda8"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The round platform in the north-west hall is a lopsided polygon",
+   "text": "ledge-t2dda8 draws the platform with seven uneven corners, its longest point to the west, and the line runs into the steps without a break in shape. The game map draws a clear ring with a small square on its south-east side, and the texture shows a round pattern centred at about (811,811); the height map has the raised floor round that same centre. It is the one landmark inside a hall, and even on the whole map it reads as a crooked blob. Right: an even arc round about (811,811), radius about 15 px by the height map, open to the south-east only as wide as the steps, with the two short straight side walls of the steps starting at the ends of the arc. The ends of the side walls and the treads can stay where they are.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The platform is now one even arc round (811,811), open to the south-east only as wide as the steps. The two side walls start at the ends of the arc and run straight and parallel. The radius is 16 px, not 15, as the rim in the height map lies at 15 to 17. The outer ends of the side walls moved by 1 px, to (838,828) and (828,838).",
+     "changed": [
+      "ledge-t2dda8"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The platform is an even ring round (811,811), open only at the steps, with straight side walls and the treads between them. A radius of 16 px fits the rim in the height map."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "I-9/c3",
+   "box": [
+    1110,
+    1108,
+    1184,
+    1184
+   ],
+   "ids": [
+    "wall-t97bd2",
+    "wall-3"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The basin south-east of the great hall has lost its neck",
+   "text": "The outline is one long block that only widens a little. The game map draws a narrow channel that opens into a wider, rounded end in the south-east. The data has the same form: in the texture the dark bottom is narrow between two pairs of pillar bases, at about (1147,1131) and (1156,1140) on one side and (1131,1146) and (1140,1155) on the other, and widens behind them. Right: bring the two long sides of wall-t97bd2 in to the inner faces of those bases, and step out to the present width behind them, in few points. Keep it clear of the east stairs' ring. The decorator's water-alcove then has to follow the new outline.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The long sides now run along the inner faces of the pillar bases and step out behind them to the width it had. The neck is about 15 px wide, narrower than on the game map, as in the data. It stays clear of the ramp's ring. wall-3, the sill to the hall, is unchanged. The handoff alcove-water tells the decorator to follow the new outline.",
+     "changed": [
+      "wall-t97bd2"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The basin has a narrow neck and a wider end behind the pillar bases, the water follows the new outline up to the line, and it keeps clear of the stairs."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The label \"Tenth Floor\", type place, stands where the game map prints it, at about (1024, 413), without the tildes. Its id is floor.tenth, after floor.eleventh on 158/2.",
+     "changed": [
+      "floor.tenth"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Tenth Floor stands at about (1024,413), where the game map prints it, as a place name without the tildes, clear of the tower outline and between two horizontal grid lines (N-05)."
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-3",
+   "box": [
+    850,
+    370,
+    1200,
+    450
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The name Tenth Floor is missing",
+   "text": "The game map prints \"~Tenth Floor~\" under its title, at about (1024, 413). Maps 158/2 and 158/3 carry their \"Eleventh Floor\" and \"Twelfth Floor\" from the same place; this map has only \"Elevator\". Right: a label \"Tenth Floor\" of type place there, without the tildes, as on 158/2 (its floor.eleventh).",
+   "status": "fixed"
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F007",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "refused",
+     "text": "The ground has steps, so F-08 asks for the lines. They are low (about 0.3 yalm) and of one texture, so from above or from high up they look like a slope; from eye height the risers and treads are plain. To see it: `mg view 158 1 --at 838,838 --yaw 315 --pitch -8 --height 144.6 --filter detail` shows the flight up to the platform as a straight staircase between its two side walls. `mg view 158 1 --at 866,1236 --yaw 215 --pitch -8 --height 150.6 --filter detail` shows the steps of the west spiral, and `--at 1180,1236 --yaw 145` with the same pitch and height those of the east one. The step edges also show against the outer wall in `mg view 158 1 --at 875,1235 --yaw 250 --pitch -15 --height 152`, without a filter. The height map alone does not decide it, as its values are 0.157 yalm apart. That the game map draws no steps is no sign of a ramp: it leaves both spirals out altogether. If the turn on 158/6 has the same steps, the lines are missing there; I have not looked at that map. If the reviewer or an editor still wants these turns plain for the look of the zone, I take out all the lines named stair-west, stair-east and stair-warp."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "The decorator's refusal is right: the ground has steps, so F-08 asks for the lines. In 3D from (838,838) at eye height, yaw 315, the way up to the platform is a plain staircase between its side walls; from (866,1236) and (1180,1236) low risers cross both spirals. The height map agrees on the west spiral: along a line from (852,1248) to (812,1252) it goes up in level treads about 1 yalm deep, by 0.16 to 0.32 yalm each. From above the steps vanish, as all of it has one texture. The game map leaves both spirals out, so it says nothing about steps. Whether 158/6 lacks lines it should have is a question for that map."
+    }
+   ],
+   "role": "decorator",
+   "cell": "F-9",
+   "box": [
+    775,
+    1159,
+    1273,
+    1273
+   ],
+   "ids": [
+    "stair-west-1",
+    "stair-east-1",
+    "stair-warp-1"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "Step lines on smooth ramps",
+   "text": "The two round ramps in the south have step lines all the way round. Seen in 3D the ground is one smooth slope without a single step, and F-08 leaves such a ramp as plain floor. The game map draws no steps on it either. 158/6 leaves its turn of the ramp plain, so the maps also disagree. Right: take out the lines numbered stair-west-1 to -36, stair-east-1 to -48 and, on the short slope up to the platform in the north-west hall, stair-warp-1 to -4. Also in: G-9, I-9, J-9, F-6.",
+   "status": "accepted"
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+import json
+d=json.load(open('out/trim.json'));o=d['trims'][0]['ops']
+o[3:]=[{"op":"drop","names":["ar_tou00","ar_tou02"],"why":"the domed towers seen through the arches: only a view, not on the game map"},
+ {"op":"drop","ids":["0:136","0:137"],"why":"the two rock faces outside beside that view: no floor, not on the game map"}]
+json.dump(d,open('out/trim.json','w'),indent=1)
+json.dump([
+ {"id":"scenery-north","for":["cartographer","reviewer"],"text":"North of the arches the data has domed towers and two rock faces, seen only as a view. The trim removes them; the game map draws none of them. The data counts one tower's domes as floor: draw nothing there.","applies_to":{"box":[222,160,290,211]}},
+ {"id":"upper-ledges","for":["cartographer","reviewer"],"text":"All level 1 and 2 pieces of 7.5 yalms and higher, the ones brief.md calls crossing pieces (P3, P4, P6 to P9, P11) included, are tops of cornices, mouldings and arches along the walls. Nothing leads up to them and none is a bridge: draw no floor-L1 bar and no walls-hidden for them.","applies_to":{"box":[198,216,283,306]}},
+ {"id":"north-drop","for":["cartographer","decorator","reviewer"],"text":"The north end of the great hall, under the arches, lies 4 to 4.5 yalms lower than the rest. The edge is a sheer drop along y 233 and round the platform of the northern basin (x 251 to 261, up to y 226). I found no stairs or ramp. The game map leaves this drop out; it needs a ledge.","applies_to":{"box":[240,217,273,234]}},
+ {"id":"outer-arc","for":["cartographer","reviewer"],"text":"Outside the arches the picture shows a paved strip and a parapet. The data has no walkable floor there and the game map ends at the arches: the wall runs along the arches (about y 218 at the middle), not along the outer arc, although the wall preview traces the outer arc too.","applies_to":{"box":[233,211,280,227]}},
+ {"id":"south-stairs","for":["cartographer","decorator","reviewer"],"text":"The game map ends the south corridor at y 272, at a door. The data goes on behind it: a corridor with stairs that climb 4 yalms southward to a closed door at y 288. It is walkable floor and shows in the trim.","applies_to":{"box":[252,271,260,289]}},
+ {"id":"basins","for":["cartographer","decorator"],"text":"Three square bases with a round, blue-green basin and four short posts stand in the north of the great hall, at (256, 231), (245, 237) and (267, 237). The brief's assault_seal marker is not one of them: it is at the south door.","applies_to":{"box":[241,227,272,241]}},
+ {"id":"doorways","for":["cartographer"],"text":"Between the halls the floor narrows to doorways about 1.5 map units wide. The corridor walls close in there; the game map draws these openings as wide as the corridors.","applies_to":{"box":[200,245,260,289]}}
+],open('out/handoff.json','w'),indent=1)

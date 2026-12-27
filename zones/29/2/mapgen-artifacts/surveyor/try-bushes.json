@@ -1,0 +1,258 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "islands",
+   "why": "the floating islands of the site, all in the open",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_tu_w01_h",
+      "_tu_w05b_h",
+      "_tu_w05c_h",
+      "_tu_w07_h",
+      "_tu_w08_h",
+      "_tu_w08b_h",
+      "_tu_w08c_h",
+      "_rat_w04_h",
+      "_rat_w05_h",
+      "_rat_w05l_h",
+      "_rat_w05p_h",
+      "_rat_w06_m"
+     ],
+     "why": "trees and bushes over the ground of the islands; the game map draws none"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      121.1,
+      185.1,
+      142.9,
+      206.9
+     ],
+     "h": [
+      -8.2,
+      -7.8
+     ],
+     "why": "a flat collision sheet at -8 yalm inside and around the island at 133,197: nothing is drawn on it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      145.1,
+      201.1,
+      182.9,
+      238.9
+     ],
+     "h": [
+      -8.2,
+      -7.8
+     ],
+     "why": "a flat collision sheet at -8 yalm inside and around the island at 165,220: nothing is drawn on it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      201.1,
+      201.1,
+      238.9,
+      230.9
+     ],
+     "h": [
+      -40.2,
+      -39.8
+     ],
+     "why": "a flat collision sheet at -40 yalm inside and around the island at 220,216: nothing is drawn on it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      263.5,
+      201.1,
+      288.5,
+      222.9
+     ],
+     "h": [
+      -60.2,
+      -59.8
+     ],
+     "why": "a flat collision sheet at -60 yalm inside and around the island at 276,212: nothing is drawn on it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      273.1,
+      223.5,
+      288.5,
+      238.9
+     ],
+     "h": [
+      -36.2,
+      -35.8
+     ],
+     "why": "a flat collision sheet at -36 yalm inside and around the island at 281,231: nothing is drawn on it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      313.1,
+      177.1,
+      334.9,
+      198.9
+     ],
+     "h": [
+      -96.2,
+      -95.8
+     ],
+     "why": "a flat collision sheet at -96 yalm inside and around the island at 324,188: nothing is drawn on it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      305.1,
+      207.5,
+      328.5,
+      230.9
+     ],
+     "h": [
+      -24.2,
+      -23.8
+     ],
+     "why": "a flat collision sheet at -24 yalm inside and around the island at 317,219: nothing is drawn on it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      345.1,
+      217.1,
+      360.5,
+      230.9
+     ],
+     "h": [
+      -56.2,
+      -55.8
+     ],
+     "why": "a flat collision sheet at -56 yalm inside and around the island at 353,224: nothing is drawn on it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      351.5,
+      193.1,
+      374.9,
+      216.5
+     ],
+     "h": [
+      -48.2,
+      -47.8
+     ],
+     "why": "a flat collision sheet at -48 yalm inside and around the island at 363,205: nothing is drawn on it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      391.5,
+      217.1,
+      422.9,
+      254.9
+     ],
+     "h": [
+      -28.2,
+      -27.8
+     ],
+     "why": "a flat collision sheet at -28 yalm inside and around the island at 407,236: nothing is drawn on it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      401.1,
+      273.1,
+      422.9,
+      296.5
+     ],
+     "h": [
+      15.8,
+      16.2
+     ],
+     "why": "a flat collision sheet at 16 yalm inside and around the island at 412,285: nothing is drawn on it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      113.1,
+      241.1,
+      134.9,
+      262.9
+     ],
+     "h": [
+      -8.2,
+      -7.8
+     ],
+     "why": "a flat collision sheet at -8 yalm inside and around the island at 124,252: nothing is drawn on it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      161.1,
+      239.5,
+      174.9,
+      264.5
+     ],
+     "h": [
+      11.8,
+      12.2
+     ],
+     "why": "a flat collision sheet at 12 yalm inside and around the island at 168,252: nothing is drawn on it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      193.1,
+      257.1,
+      206.9,
+      270.9
+     ],
+     "h": [
+      23.8,
+      24.2
+     ],
+     "why": "a flat collision sheet at 24 yalm inside and around the island at 200,264: nothing is drawn on it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      89.1,
+      281.1,
+      110.9,
+      302.9
+     ],
+     "h": [
+      23.8,
+      24.2
+     ],
+     "why": "a flat collision sheet at 24 yalm inside and around the island at 100,292: nothing is drawn on it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      101.9,
+      321.1,
+      118.9,
+      334.9
+     ],
+     "h": [
+      35.8,
+      36.2
+     ],
+     "why": "a flat collision sheet at 36 yalm inside and around the island at 110,328: nothing is drawn on it"
+    }
+   ]
+  }
+ ]
+}

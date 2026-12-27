@@ -1,0 +1,286 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "a4509ae244f058515636b4bca52bf8e1dbe6176e",
+    "features.geojson": "95a1475c355b982b4dac11c8477002564f8352af",
+    "frame.json": "51ad18f0dd43e1a7de588c6d4653441821ccab33",
+    "trim.json": "0541bad03352651ff7ec2a48ff2eb13e0ae9c2fb",
+    "walkable.geojson": "2d271df3a988eab58cf153b37e3db4f3067bae6c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "a4509ae244f058515636b4bca52bf8e1dbe6176e",
+    "features.geojson": "95a1475c355b982b4dac11c8477002564f8352af",
+    "frame.json": "51ad18f0dd43e1a7de588c6d4653441821ccab33",
+    "trim.json": "0541bad03352651ff7ec2a48ff2eb13e0ae9c2fb",
+    "walkable.geojson": "2d271df3a988eab58cf153b37e3db4f3067bae6c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "quarters-ne",
+   "text": "The raised north-east quarter and the hall behind it are an island on purpose: a drop of 4 yalms to the aisle at 48. People can only drop down here; the teleporter markers stand on the quarters, so that is most likely the way up (not verified).",
+   "applies_to": {
+    "box": [
+     1003,
+     853,
+     1131,
+     1045
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "quarters-sw",
+   "text": "As quarters-ne: the south-west quarter with its hall is an island on purpose.",
+   "applies_to": {
+    "box": [
+     853,
+     1067,
+     981,
+     1259
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "quarters-se",
+   "text": "As quarters-ne: the south-east quarter with its hall is an island on purpose.",
+   "applies_to": {
+    "box": [
+     1003,
+     1067,
+     1195,
+     1195
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cross-drop",
+   "text": "The four L-shaped ledges round the cross are drops of about 4 yalms, from the quarters (52) down to the aisles (48), one way. E-09 is for you to judge; the game map has no arrow here.",
+   "applies_to": {
+    "box": [
+     918,
+     982,
+     1066,
+     1130
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-stairs",
+   "text": "Three flights, drawn as plain floor. Measured in steps of about 0.3 yalm: x 870 to 894 at y 986-998 (52 at the east end up to 56), y 934 to 985 at x 858-870 (56 at the south end up to 64), x 832 to 858 at y 922-934 (64 at the east end up to 68, where the map's data ends). Flat landings at the two corners. The game map marks the ends of the flights with lines across.",
+   "applies_to": {
+    "box": [
+     832,
+     922,
+     894,
+     998
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sealed-ends-sw",
+   "text": "The three short corridor ends at the south-west hall are islands on purpose: floor nobody reaches, with paler side walls (F-03), behind the hall's unbroken wall. Their outer ends are open because the data stops there. They are no passages: no name and no arrow.",
+   "applies_to": {
+    "box": [
+     831,
+     1173,
+     961,
+     1281
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sealed-ends-se",
+   "text": "The three short corridor ends at the south-east hall are islands on purpose: floor nobody reaches, with paler side walls (F-03), behind the hall's unbroken wall. Their outer ends are open because the data stops there. They are no passages: no name and no arrow.",
+   "applies_to": {
+    "box": [
+     1109,
+     1087,
+     1217,
+     1217
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sealed-ends-ne",
+   "text": "The three short corridor ends at the north-east hall are islands on purpose: floor nobody reaches, with paler side walls (F-03), behind the hall's unbroken wall. Their outer ends are open because the data stops there. They are no passages: no name and no arrow.",
+   "applies_to": {
+    "box": [
+     1023,
+     831,
+     1153,
+     939
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pillars-stones",
+   "text": "Pillars, rock heaps and the five teleporter stones (1 to 1.6 yalms high) have no wall or ledge from me; the drops the check lists are these. The game map draws none. The stones are for the decorator to draw.",
+   "applies_to": {
+    "box": [
+     918,
+     854,
+     1194,
+     1258
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "straight-walls",
+   "text": "The ground is dark veined stone that could pass for rock. The walls and floor are drawn as built because their edges are dead straight in the data and on the game map.",
+   "applies_to": {
+    "box": [
+     832,
+     854,
+     1194,
+     1258
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-corridor-tone",
+   "text": "In the preview the east corridor turns lighter than the aisle it leaves, though both lie at 48. The drawing has no edge there; the tone comes from compose.",
+   "applies_to": {
+    "box": [
+     1066,
+     1050,
+     1120,
+     1062
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "a4509ae244f058515636b4bca52bf8e1dbe6176e",
+    "features.geojson": "95a1475c355b982b4dac11c8477002564f8352af",
+    "frame.json": "51ad18f0dd43e1a7de588c6d4653441821ccab33",
+    "trim.json": "0541bad03352651ff7ec2a48ff2eb13e0ae9c2fb",
+    "walkable.geojson": "2d271df3a988eab58cf153b37e3db4f3067bae6c"
+   },
+   "outputs": {
+    "drawing.svg": "a2763fd8d329d843b4152fafa7c452cb6b0cd5a0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "a4509ae244f058515636b4bca52bf8e1dbe6176e",
+    "features.geojson": "95a1475c355b982b4dac11c8477002564f8352af",
+    "frame.json": "51ad18f0dd43e1a7de588c6d4653441821ccab33",
+    "trim.json": "0541bad03352651ff7ec2a48ff2eb13e0ae9c2fb",
+    "walkable.geojson": "2d271df3a988eab58cf153b37e3db4f3067bae6c"
+   },
+   "outputs": {
+    "drawing.svg": "3d154a01bc24e17ea6e0314048917ffa7519497d"
+   }
+  }
+ ]
+}

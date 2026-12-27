@@ -1,0 +1,130 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "b7cdc8bac7cc41ef8462f10368670195185b0278",
+    "edges.geojson": "f90c81e969763c6c7a98fe35d31e0b48d4002588",
+    "features.geojson": "331c33ec7c787f08c5659032aa6fe3a6cbfebe12",
+    "frame.json": "5a9ef5bb5d9781f7c7a45be6d0b2f16bc57cc83b",
+    "trim.json": "149a5251fa18aea225e7b47a85d237906b6e654b",
+    "walkable.geojson": "c1b20bc9f03ee8d7782ba4fdae1b1db8f126d6ec"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e08b7931c1440166a5890d1f869998ea09d80b87",
+    "edges.geojson": "f90c81e969763c6c7a98fe35d31e0b48d4002588",
+    "features.geojson": "331c33ec7c787f08c5659032aa6fe3a6cbfebe12",
+    "frame.json": "5a9ef5bb5d9781f7c7a45be6d0b2f16bc57cc83b",
+    "trim.json": "149a5251fa18aea225e7b47a85d237906b6e654b",
+    "walkable.geojson": "c1b20bc9f03ee8d7782ba4fdae1b1db8f126d6ec"
+   }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e08b7931c1440166a5890d1f869998ea09d80b87",
+    "edges.geojson": "f90c81e969763c6c7a98fe35d31e0b48d4002588",
+    "features.geojson": "331c33ec7c787f08c5659032aa6fe3a6cbfebe12",
+    "frame.json": "5a9ef5bb5d9781f7c7a45be6d0b2f16bc57cc83b",
+    "trim.json": "149a5251fa18aea225e7b47a85d237906b6e654b",
+    "walkable.geojson": "c1b20bc9f03ee8d7782ba4fdae1b1db8f126d6ec"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pits-water-colour",
+   "text": "The four pits have the pond colour, as small standing pools inside the floor. The game map shows them as closed, slightly darker shapes without water; the data has water at -1 to 0 yalm in all four. The rim is the cartographer's wall line, so they have no thin edge of their own.",
+   "applies_to": {
+    "box": [
+     1000,
+     936,
+     1048,
+     1110
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-labels",
+   "text": "There are no labels: the game map prints only the title, the brief names no exit, and nothing in the data names a place here.",
+   "applies_to": {
+    "box": [
+     800,
+     800,
+     1250,
+     1250
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "b7cdc8bac7cc41ef8462f10368670195185b0278",
+    "edges.geojson": "f90c81e969763c6c7a98fe35d31e0b48d4002588",
+    "features.geojson": "331c33ec7c787f08c5659032aa6fe3a6cbfebe12",
+    "frame.json": "5a9ef5bb5d9781f7c7a45be6d0b2f16bc57cc83b",
+    "trim.json": "149a5251fa18aea225e7b47a85d237906b6e654b",
+    "walkable.geojson": "c1b20bc9f03ee8d7782ba4fdae1b1db8f126d6ec"
+   },
+   "outputs": {
+    "decor.svg": "4266f7976b956b730e05c623081cb463c3ae817f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "e08b7931c1440166a5890d1f869998ea09d80b87",
+    "edges.geojson": "f90c81e969763c6c7a98fe35d31e0b48d4002588",
+    "features.geojson": "331c33ec7c787f08c5659032aa6fe3a6cbfebe12",
+    "frame.json": "5a9ef5bb5d9781f7c7a45be6d0b2f16bc57cc83b",
+    "trim.json": "149a5251fa18aea225e7b47a85d237906b6e654b",
+    "walkable.geojson": "c1b20bc9f03ee8d7782ba4fdae1b1db8f126d6ec"
+   },
+   "outputs": {
+    "decor.svg": "da6a0a83df7fc72c3f2a75db8c4f97d1f3c9d3e9",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

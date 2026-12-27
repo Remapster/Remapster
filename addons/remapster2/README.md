@@ -6,26 +6,40 @@ A map addon for Windower 4 and Ashita v4. It draws the maps of [`zones/`](../../
 
 | folder | what it is |
 |---|---|
-| `crates/core` | What to draw and what a click does. No unsafe code, no Windows, no files, no threads. |
+| `crates/core` | What to draw and what a click does. No unsafe code, no Windows, no files, no threads. `src/core/` is the addon as a whole: what comes in, one frame, what goes out. Every other file beside it is one subject. |
 | `crates/raster` | Draws map tiles, icons and text from SVG with [resvg](https://github.com/linebender/resvg), and reads the map pack. No unsafe code. |
 | `crates/game` | The DLL: Direct3D 8, the hooks, both launchers, the threads. The only part with unsafe code. |
 | `crates/preview` | Paints what the core wants drawn to a PNG, without the game. `rm-preview` alone lists its options, such as `--full` for the full map. |
 | `windower/` | The Windower addon that loads the DLL. |
 | `data/` | All words, and which marker has which picture. |
 | `themes/` | [`GUIDE.md`](themes/GUIDE.md), which says how to make a theme, and our own theme `paper`: the folder, and the zip that is made of it. |
-| `tests/themes/` | Theme packages for tests only. `moonlight` and `lantern` are good examples too. |
+| `tests/themes/` | Theme packages for tests only. `moonlight` and `lantern` are good examples too, and `looks` has maps in other colours: `night`, `blueprint` and `plain`. |
 | `install/` | What players read first: install, update, remove, what to send us. One text for each launcher. |
 | `tests/BY-HAND.md` | What only people can test: real Windows, a real gamepad, a weak graphics card. |
 | [`tools/addon/`](../../tools/addon/) | Builds the map pack and the packages for players. |
+
+Where to look in `crates/core/src`:
+
+| file | subject |
+|---|---|
+| `core/` | `act.rs`: what somebody asks for. `apply.rs`: what new files and settings change. `widgets.rs`, `fullmap.rs`: one frame. `themes.rs`: choosing a theme. |
+| `minimap.rs`, `parts.rs` | Where the parts of the minimap are, and which there are. |
+| `full.rs`, `window.rs` | The full map: what it shows, and its window. |
+| `labels/` | The names on the maps: made, given a picture, given a place, drawn. |
+| `sheets.rs`, `names.rs`, `board.rs`, `paper.rs`, `tiles.rs` | The textures: `asked` of the tile thread, `coming` from it, `ready` in the game. |
+| `open.rs` | Which of the settings window and the edit mode is open. |
+| `settings.rs`, `settings/old.rs` | The settings, and what only files of 0.2.0 need. |
 
 ## Build and install
 
 ```sh
 tools/build.sh           # the DLL for both launchers, build/remapster2.dll
-tools/build.sh test      # the tests that need no Windows; pull requests run these
+tools/build.sh test      # the tests that need no Windows
 tools/build.sh standin   # runs the DLL as both launchers in a small stand-in game, under Wine
 tools/package.sh         # what players install: a zip for each launcher, in build/packages of the repository
 ```
+
+Pull requests run the tests, the lints of the DLL, and on Windows the tests of the core and of the files. Those that change `zones/`, `tools/` or `assets/` also build the whole map pack.
 
 To update, replace the DLL, the Lua file, `data/` and `maps/`. Leave the players' folder alone.
 
@@ -52,7 +66,11 @@ The script says at its top what each needs. The maps come from [`tools/addon/`](
 
 ## Errors
 
-After a panic, or an error that it cannot go on with, the map turns itself off. Chat has one line with the way to try again and the file to send: `error.log` in the players' folder. When the DLL cannot get into the game's drawing at all, chat says that a restart helps, and the error is in the file too. So are errors that cost only a few frames. Each entry has the time, the version, the launcher, the seconds since the start, the size of the picture, the number of the zone, the memory in use and the error, cut at its first quotation mark, as a name could follow. It never has names of characters or chat. It begins again at 64 KB (`game/src/report.rs`).
+After a panic, or an error that it cannot go on with, the map turns itself off. Chat has one line with the way to try again and the file to send: `error.log` in the players' folder. When the DLL cannot get into the game's drawing at all, chat says that a restart helps, and the error is in the file too. So are errors that cost only a few frames, and files of the map pack that are missing, damaged or of another version. Those look like a zone without a map, so chat says once that the zip has to be unpacked again.
+
+Another addon can put back the game's drawing function that it found at its own start, and ours is out until the game restarts. The launcher's side then still runs and `Present` no longer comes: after five seconds chat says it once (`look_for_hook` in `game/src/addon.rs`). It does not put itself back.
+
+Each entry has the time, the version, the launcher, the seconds since the start, the size of the picture, the number of the zone, the memory in use and the error, cut at its first quotation mark, as a name could follow. It never has names of characters or chat. It begins again at 64 KB (`game/src/report.rs`).
 
 ## Keys, commands and gamepad
 
@@ -63,7 +81,7 @@ After a panic, or an error that it cannot go on with, the map turns itself off. 
 | right click on the full map | opens a menu for what is under the mouse |
 | the gamepad's back button, only on Ashita | the same as Escape |
 
-The game does not get a key that did something here, nor any key while you type the name of a pin. While you type in chat, all keys are the game's, and so they are while the map cannot show: in a cutscene, between zones, under an open menu and after `hide`. `open` in the settings is the key that opens the map.
+The game does not get a key that did something here, nor any key while you type the name of a pin. While you type in chat, all keys are the game's, and so they are while the map cannot show: in a cutscene, between zones, under an open menu and after `hide`. A fallen player has such a menu open until the raise, and can use the key all the same. `open` in the settings is the key that opens the map.
 
 On Windower the addon binds these keys, as `//bind` does: Alt+M while the full map can open or close, Escape while it would close the menu or the map. If you have bound one of them yourself, your bind is replaced and is gone afterwards. Name another key as `open` in the settings to keep it.
 
@@ -71,12 +89,12 @@ On Windower the addon binds these keys, as `//bind` does: Alt+M while the full m
 |---|---|
 | `full` | opens and closes the full map |
 | `close` | closes the full map |
-| `pin` | keeps the full map open, or lets it go again; menus lie over a pinned map |
+| `pin` | keeps the full map open, or lets it go again; menus lie over a pinned map. Somebody who opens the map while a menu of the game stays open gets it pinned, as another one would not show |
 | `center`, `back` | shows where you are in the full map, or the map that it showed before |
 | `in`, `out` | zooms the map that you see |
 | `rotate`, `rotate camera` | what is up on the minimap: `north`, `you` for where you face, or `camera` for where the camera looks. Alone it goes to the next one |
 | `cone`, `cone you` | shows the view cone on both maps or not; `cone camera` and `cone you` say where it starts |
-| `paper` | the maps lie on old paper, or on a flat colour |
+| `paper` | a picture lies over the maps, which is old paper in our theme, or they have a flat colour |
 | `compass`, `minimap` | shows it or not |
 | `hidecompass` | hides the game's own compass with its clock and position, or gives it back |
 | `lock` | the minimap lets clicks through to the game, or keeps them |
@@ -90,7 +108,7 @@ On Windower the addon binds these keys, as `//bind` does: Alt+M while the full m
 | `theme` | which themes there are |
 | `theme moss`, `theme mine/moss` | uses this pack for each widget that it has a theme for; with the name of the package when several have a pack `moss` |
 | `theme minimap moss`, also `fullmap` or `compass` | the same for one widget |
-| `theme zip mine` | makes a zip of the package `mine` that lies in the folder `themes`, if nothing in it is wrong |
+| `theme zip mine` | makes a zip of the package `mine` that lies in the folder `themes`, if nothing in it is wrong, and says what is hard to see |
 | `share` | makes your changes the start for all characters, except whom you watch |
 | `reset`, `reset all` | undoes your changes; with `all` also those for all characters. The old file is kept beside the new one. Pins are never touched |
 | `version` | the version and commit of the map, and the launcher |
@@ -121,7 +139,7 @@ The letters and numbers of the map's cells stay at the edges of the full map whi
 
 The switches at the left of the full map belong to the full map; `layer` has those of both. `[layers]` in the settings says what shows at the start. `core/tests/dots.rs` holds the rules of the table.
 
-**The pictures of markers** are those of the old addon, one PNG for each kind, drawn pixel for pixel: `raster/src/marker.rs`. The shop signs (76 to 78 pixels) have half their size below 1620 lines and their own above, all others always their own. The half is made once, with the sheet. `data/markers.toml` says which kind has which picture and which pixel of it stands on the place, and the pack takes that over as a share of the picture's size. A marker whose picture is missing or damaged has that of an exit, and chat says so once.
+**The pictures of markers** are those of the old addon, one PNG for each kind, drawn pixel for pixel: `raster/src/marker.rs`. The shop signs (76 to 78 pixels) have half their size below 1620 lines and their own above, all others always their own. The half is made once, with the sheet. `data/markers.toml` says which kind has which picture and which pixel of it stands on the place, and the pack takes that over as a share of the picture's size. A marker whose picture is missing or damaged has that of an exit, and chat says so once. A theme can make all of them larger or smaller, put a plate under them (`[markers]`), and have other pictures in some zones, in folders such as `icons-dynamis`. Only a theme that has such a folder is drawn again when the zone changes.
 
 ## Turning and the view cone
 
@@ -137,7 +155,7 @@ The switches at the left of the full map belong to the full map; `layer` has tho
 | how long | 100 yalms, fading all the way. The game shows nobody farther away than 50. |
 | when it is away | While the camera is not known, or looks straight down. On the full map also when it shows another floor than yours. |
 
-Switch and start belong to the player, on the page "General" of the settings: `cone` and `cone-from` below `[maps]`. Its colours are `cone` and `cone-edge` in `[colours]`, its strength, length and edges `[cone]` in the theme of each of the two maps.
+Switch and start belong to the player, on the page "General" of the settings: `cone` and `cone-from` below `[maps]`. Its colours are `cone` and `cone-edge` in `map.toml`, with stronger ones for Dynamis. Its strength, length and edges are `[cone]` in the theme of each of the two maps.
 
 **The camera** is the view and the projection that the game gives Direct3D to draw the world with (`Device::camera` in `game/src/d3d8.rs`, `game/src/view.rs`). They are read once a frame, only while the compass, the view cone or the turning needs them, and that asks nothing of the game's own code. When they cannot be read, the last direction counts for the compass and the turning, and before there was one, where the character looks.
 
@@ -193,21 +211,26 @@ The game's own compass and menu do not show tracking that began here, as the gam
 
 A name watch ignores all of this: no ring, no sound, no other look for results of a scan.
 
-## Paper and colours of the zones
+## How the maps look
 
-Each zone has a tone, such as that of the [S] zones or of Dynamis ([SPEC 47](../../docs/mapgen/SPEC.md)). The colours of a map are in its file. The paper is in the pack, one picture for each tone, and the index says which zone has which tone and how it changes the colours.
+Each zone has a tone, such as that of the [S] zones or of Dynamis ([SPEC 47](../../docs/mapgen/SPEC.md)). The index of the pack says which, and a map is in the colours of its tone. `map.toml` of a theme has a **look** for the maps, and `map-dynamis.toml` and four more files one for each tone. `core/src/map_look.rs` reads them, and [`GUIDE.md`](themes/GUIDE.md) says what each colour is for.
 
-- **On the map** the tile thread lays the paper over each tile once (`raster/src/paper.rs`). So it turns and zooms with the map and costs the game's thread nothing. It lies over all that is drawn into the tile. Names, markers and dots lie on top of it and stay as clear as before.
+- **Another look** is a few style rules that are laid over a map before it is drawn. `mg compose-addon` gives each shape the name of its colour as a class, `fill-water` or `stroke-wall`, also when it is a mix of several, and `raster/src/map_look.rs` makes a rule for each name in the map whose colour is another one. So no map is made twice. Our own look needs no rule, and its tiles are the same ones as without all this.
+- **A theme with a `map.toml` and no file for a tone** looks the same in that tone. One without any has all of ours. Trees, rocks and mountains can go; nothing can hide a wall, water, stairs or an arrow, and none of these colours can be see-through.
+- **Each tile knows its look** by a number (`TileKey::look`). Two widgets with the same look have the same tiles. With different ones the tiles of the other look are drawn when its map comes up: the thread has one map and one paper in memory at a time, and the number of textures stays the same, so different looks cost time and no textures. A picture of a theme stays in memory as its file, 2 MB at most, until four other looks came after it.
+- **The old paper** is in the pack, one picture for each tone. The tile thread lays it over each tile once (`raster/src/paper.rs`), as shares of the look's `paper`: so its stains go along with every colour. It turns and zooms with the map and costs the game's thread nothing. It lies over all that is drawn into the tile. Names, markers and dots lie on top of it and stay as clear as before.
+- **A theme can have a picture in its place**, or none: `[background]` in `map.toml`, a JPEG of 1024 by 1024 pixels and 2 MB at most in its folder `pictures`. Its size is looked at before it is unpacked, and it is read when the theme is, so a broken one is heard of in chat and leaves a flat colour. Where it is lighter than its middle colour it brightens towards white, so that a dark picture with stars keeps them. The file stays in memory, unpacked only as the paper is.
 - **Beyond the map**, and until a tile is there, the same sheet is drawn from four tiles without a map, mirrored at each edge so that the edges fit (`core/src/paper.rs`). A zone without a map shows this sheet alone.
-- **The addon's own colours:** `paper`, `grid`, `ruler`, `on-ruler`, `bar-dark` and `bar-light` follow the tone of the zone, and so do the light rims around names. A theme that has another value for one of them keeps it in all zones. With another `paper` the ground beside the maps is flat. Header, panels, markers, exits and dots are the theme's everywhere.
+- **What lies beside the maps** has its colours in the same file: the names, the strips with letters, the light rims around names and the view cone. Header, panels, markers and dots are the theme's everywhere.
 - **Memory:** only the paper of the tone that shows, 5 MB on the tile thread and four textures of a tile's size, 4 MB together. They go to the graphics card one in a frame, as tiles do.
-- **Without it:** a pack without tones works as before. When a paper is missing or damaged, its maps lie on the flat colour, and `error.log` has one line about it.
+- **Without it:** when a paper is missing or damaged, its maps lie on the flat colour, and `error.log` has one line about it. A pack that is older than the DLL is not used at all, and chat says so.
+- **Hard to read** is for the author to judge. `rmap theme zip` has a line for walls, names and dots whose contrast is below 3 (`raster/src/readable.rs`), and makes the zip all the same.
 
-"Old paper" in the settings and `rmap paper` turn it off. The colours of the tone stay.
+"Background picture" in the settings and `rmap paper` turn both off. The colours stay.
 
 ## Pins
 
-Players put them on the maps: a symbol in one of four colours, a number from 1 to 9 and a name. "Add a pin" is in the menu of a right click on an empty spot of the full map, "Edit the pin" and "Delete the pin" in that of a pin. The window of a pin has no "Cancel": the pin changes with every choice. While it is open, the pin can be dragged. The minimap shows pins and cannot change them.
+Players put them on the maps: a symbol in one of four colours, a number from 1 to 9 and a name. "Add a pin" is in the menu of a right click on an empty spot of the full map, "Edit the pin" and "Delete the pin" in that of a pin. A new pin waits for its name at once, so that nothing of it lands in the game's chat. The window of a pin has no "Cancel": the pin changes with every choice. While it is open, the pin can be dragged. The minimap shows pins and cannot change them.
 
 | | |
 |---|---|
@@ -265,7 +288,7 @@ A **theme** is the look of one **widget**: of the minimap, or of the full map, w
 - **`paper.zip` in the player's folder** is written at the start if there is no package `paper`, as a zip or a folder (`raster/src/ship.rs`). A newer version of the addon replaces it only if nobody changed it: `shipped-themes.toml` beside the settings has the hash of the one that was written last. Two games can start at once.
 - **What a player did** wins over the theme. Where the minimap is and how large, and which buttons show, goes along to every theme; where a button is, is remembered for each one.
 - **Packages come from anybody**, so they are read with limits. `raster/src/zip.rs` refuses a whole zip for a single wrong thing in it, `raster/src/svg.rs` looks at each picture, and nothing leads out of a package. `raster/tests/fuzz.rs` tries thousands of broken ones, and says how to do that for an hour.
-- **With the same look for both widgets** their pictures are on one texture, as when there was only one look. With two different ones there are two.
+- **With the same look for both widgets** their pictures are on one texture, as when there was only one look. With two different ones there are two. So there are when they do not fit on one: the tile thread counts what had no room (`left_out`), and the core asks again for one each (`core/src/sheets.rs`). What does not fit on its own one either is missing, and chat says so once.
 - **A new widget** needs an entry in `core/src/widget.rs`, a folder with a `theme.toml` in our pack, the values and the pictures that only it has (`ONLY` in `core/src/theme.rs`, `Icon::ALL` in `core/src/sheet.rs`), its rows in the settings (`core/src/panel.rs`), and its drawing.
 - **A change shows** within a second or two. The tile thread looks at the times of the files once a second.
 - **With a mistake** in a file the last good version stays, and chat names the file, the line and what to write. When the map starts there is no last good version, so then everything that is right counts.
@@ -283,7 +306,7 @@ What still is in code, and why:
 | how fast things glide, zoom and fade, and when a dot is too old to show | They depend on how often the game tells us something. |
 | which dots show, and 6 yalms for "higher up" | Rules of fairness, not of looks. No file can change what a watched name does. |
 | where names go when they are close to each other, their leaders or walls | One set of rules for 68 maps; a wrong number hides names. |
-| the maps, with their colours and the names' own style | They are in the maps' SVG files. |
+| the shapes of the maps, and the fonts and sizes of the names on them | They are in the maps' files. |
 | a few distances in the header, the settings and the edit mode | They follow from the sizes of the text and icons, which the theme has. |
 | the file name of each icon | The theme has to find them somehow. |
 
@@ -307,7 +330,7 @@ The threads share nothing but the slots of `core/src/swap.rs`, whose locks are o
 // core, on the drawing thread
 Core::new() -> Core                                    // shows nothing before `Done::Files`
 core.done(Done)                                        // what the tile thread finished: the files, too
-core.says() -> Option<String>                          // for chat, after an action
+core.chat() -> Option<String>                          // for chat, after an action
 core.act(Action)
 core.hear(&Heard)                                       // a packet of a widescan or of tracking, with where the player was
 core.scanned(ago: f64)                                 // a scan before this core was there

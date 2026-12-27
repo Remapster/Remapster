@@ -1,0 +1,638 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "tunnels",
+   "why": "all tunnels and caves, the ones people reach and the closed ones the game map draws; roofs taken away",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      166,
+      158,
+      251.8,
+      250.3
+     ],
+     "why": "roofs of the tunnels people reach: north-west loop and the maze"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      157.3,
+      229,
+      166,
+      250.3
+     ],
+     "why": "roofs of the tunnels people reach: west side of the maze"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      146.3,
+      238,
+      157.3,
+      250.3
+     ],
+     "why": "roofs of the tunnels people reach: west side of the maze"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      140.7,
+      250.3,
+      221,
+      292
+     ],
+     "why": "roofs of the tunnels people reach: south half of the maze"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      251.8,
+      184.5,
+      254.5,
+      188
+     ],
+     "why": "roofs of the tunnels people reach: bend under the closed north shaft"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      249.5,
+      187,
+      284,
+      258
+     ],
+     "why": "roofs of the tunnels people reach: great cave to the middle hall"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      284,
+      210,
+      298.5,
+      258
+     ],
+     "why": "roofs of the tunnels people reach: middle hall, west part and the way south"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      297,
+      221.7,
+      310,
+      226
+     ],
+     "why": "roofs of the tunnels people reach: middle hall, neck"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      309.6,
+      158,
+      372,
+      232
+     ],
+     "why": "roofs of the tunnels people reach: way to Morimar Basalt Fields"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      221,
+      250,
+      313.5,
+      338
+     ],
+     "why": "roofs of the tunnels people reach: cave and ways south of the middle hall"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      240.5,
+      338,
+      345,
+      370
+     ],
+     "why": "roofs of the tunnels people reach: way to the pit"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      215,
+      366,
+      326.8,
+      440
+     ],
+     "why": "roofs of the tunnels people reach: south caves"
+    },
+    {
+     "op": "cut",
+     "h": 42.5,
+     "box": [
+      266,
+      112,
+      282,
+      121.5
+     ],
+     "why": "roof of a way nobody reaches that the game map draws: north arm to Kamihr Drifts"
+    },
+    {
+     "op": "cut",
+     "h": 36.3,
+     "box": [
+      282,
+      112,
+      292,
+      127.5
+     ],
+     "why": "roof of a way nobody reaches that the game map draws: north arm to Kamihr Drifts"
+    },
+    {
+     "op": "cut",
+     "h": 33,
+     "box": [
+      279,
+      127.5,
+      292,
+      130.5
+     ],
+     "why": "roof of a way nobody reaches that the game map draws: north arm to Kamihr Drifts"
+    },
+    {
+     "op": "cut",
+     "h": 28,
+     "box": [
+      282,
+      130.5,
+      292,
+      140
+     ],
+     "why": "roof of a way nobody reaches that the game map draws: north arm to Kamihr Drifts"
+    },
+    {
+     "op": "cut",
+     "h": 24,
+     "box": [
+      275.5,
+      130.5,
+      282,
+      140
+     ],
+     "why": "roof of a way nobody reaches that the game map draws: north arm to Kamihr Drifts"
+    },
+    {
+     "op": "cut",
+     "h": 18.8,
+     "box": [
+      265,
+      130.5,
+      275.5,
+      140
+     ],
+     "why": "roof of a way nobody reaches that the game map draws: north arm to Kamihr Drifts"
+    },
+    {
+     "op": "cut",
+     "h": 13.5,
+     "box": [
+      265,
+      140,
+      281,
+      155
+     ],
+     "why": "roof of a way nobody reaches that the game map draws: north arm to Kamihr Drifts"
+    },
+    {
+     "op": "cut",
+     "h": 8,
+     "box": [
+      281,
+      145,
+      292,
+      157.5
+     ],
+     "why": "roof of a way nobody reaches that the game map draws: north arm to Kamihr Drifts"
+    },
+    {
+     "op": "cut",
+     "h": 3.5,
+     "box": [
+      282.5,
+      157.5,
+      298.5,
+      171.2
+     ],
+     "why": "roof of a way nobody reaches that the game map draws: north arm to Kamihr Drifts"
+    },
+    {
+     "op": "cut",
+     "h": -1,
+     "box": [
+      298.5,
+      162,
+      310,
+      172
+     ],
+     "why": "roof of a way nobody reaches that the game map draws: north arm to Kamihr Drifts"
+    },
+    {
+     "op": "cut",
+     "h": -6.5,
+     "box": [
+      282.5,
+      171.2,
+      298.5,
+      218
+     ],
+     "why": "roof of a way nobody reaches that the game map draws: north arm to Kamihr Drifts"
+    },
+    {
+     "op": "cut",
+     "h": -6.5,
+     "box": [
+      298.5,
+      172,
+      310,
+      221.7
+     ],
+     "why": "roof of a way nobody reaches that the game map draws: north arm to Kamihr Drifts"
+    },
+    {
+     "op": "cut",
+     "h": -7.5,
+     "box": [
+      275.5,
+      162,
+      282.5,
+      172.5
+     ],
+     "why": "roof of a way nobody reaches that the game map draws: north cross way"
+    },
+    {
+     "op": "cut",
+     "h": -10,
+     "box": [
+      264,
+      162,
+      275.5,
+      169.5
+     ],
+     "why": "roof of a way nobody reaches that the game map draws: north cross way"
+    },
+    {
+     "op": "cut",
+     "h": -12.5,
+     "box": [
+      262,
+      169.5,
+      275.5,
+      173
+     ],
+     "why": "roof of a way nobody reaches that the game map draws: north cross way"
+    },
+    {
+     "op": "cut",
+     "h": -16.5,
+     "box": [
+      262,
+      173,
+      280,
+      190
+     ],
+     "why": "roof of a way nobody reaches that the game map draws: north cross way"
+    },
+    {
+     "op": "cut",
+     "h": -16.5,
+     "box": [
+      249,
+      140,
+      262,
+      188
+     ],
+     "why": "roof of a way nobody reaches that the game map draws: north shaft"
+    },
+    {
+     "op": "cut",
+     "h": -7,
+     "box": [
+      298,
+      226,
+      352,
+      274
+     ],
+     "why": "roof of a way nobody reaches that the game map draws: east arm to Yorcia Weald"
+    },
+    {
+     "op": "cut",
+     "h": -3,
+     "box": [
+      331,
+      274,
+      340,
+      284
+     ],
+     "why": "roof of a way nobody reaches that the game map draws: east arm to Yorcia Weald"
+    },
+    {
+     "op": "cut",
+     "h": 2.5,
+     "box": [
+      340,
+      274,
+      344.5,
+      287
+     ],
+     "why": "roof of a way nobody reaches that the game map draws: east arm to Yorcia Weald"
+    },
+    {
+     "op": "cut",
+     "h": 6.8,
+     "box": [
+      344.5,
+      275,
+      356,
+      284.5
+     ],
+     "why": "roof of a way nobody reaches that the game map draws: east arm to Yorcia Weald"
+    },
+    {
+     "op": "cut",
+     "h": 12,
+     "box": [
+      346,
+      284.5,
+      356,
+      288.5
+     ],
+     "why": "roof of a way nobody reaches that the game map draws: east arm to Yorcia Weald"
+    },
+    {
+     "op": "cut",
+     "h": 15.7,
+     "box": [
+      346,
+      288.5,
+      355,
+      300
+     ],
+     "why": "roof of a way nobody reaches that the game map draws: east arm to Yorcia Weald"
+    },
+    {
+     "op": "cut",
+     "h": 19,
+     "box": [
+      355,
+      288.5,
+      357,
+      300
+     ],
+     "why": "roof of a way nobody reaches that the game map draws: east arm to Yorcia Weald"
+    },
+    {
+     "op": "cut",
+     "h": 22.5,
+     "box": [
+      357,
+      290,
+      372,
+      306
+     ],
+     "why": "roof of a way nobody reaches that the game map draws: east arm to Yorcia Weald"
+    },
+    {
+     "op": "cut",
+     "h": -26.5,
+     "box": [
+      108,
+      226,
+      148,
+      264
+     ],
+     "why": "roof of a way nobody reaches that the game map draws: west chamber and its way"
+    },
+    {
+     "op": "cut",
+     "h": -32.5,
+     "box": [
+      140,
+      226,
+      149,
+      237.2
+     ],
+     "why": "roof of a way nobody reaches that the game map draws: west chamber and its way"
+    },
+    {
+     "op": "cut",
+     "h": -36.5,
+     "box": [
+      149,
+      226,
+      157.3,
+      237.2
+     ],
+     "why": "roof of a way nobody reaches that the game map draws: west chamber and its way"
+    },
+    {
+     "op": "cut",
+     "h": -36.5,
+     "box": [
+      154,
+      212,
+      166,
+      229
+     ],
+     "why": "roof of a way nobody reaches that the game map draws: west chamber and its way"
+    },
+    {
+     "op": "cut",
+     "h": -31.5,
+     "box": [
+      313.5,
+      288,
+      324,
+      300.5
+     ],
+     "why": "roof of a way nobody reaches that the game map draws: way to Cirdas Caverns"
+    },
+    {
+     "op": "cut",
+     "h": -35.5,
+     "box": [
+      313.5,
+      300.5,
+      324,
+      306.6
+     ],
+     "why": "roof of a way nobody reaches that the game map draws: way to Cirdas Caverns"
+    },
+    {
+     "op": "cut",
+     "h": -42.3,
+     "box": [
+      313.5,
+      306.6,
+      325,
+      316
+     ],
+     "why": "roof of a way nobody reaches that the game map draws: way to Cirdas Caverns"
+    },
+    {
+     "op": "cut",
+     "h": -46,
+     "box": [
+      325,
+      306,
+      340,
+      320
+     ],
+     "why": "roof of a way nobody reaches that the game map draws: way to Cirdas Caverns"
+    },
+    {
+     "op": "cut",
+     "h": -21.5,
+     "box": [
+      217,
+      318,
+      221,
+      333
+     ],
+     "why": "roof of a way nobody reaches that the game map draws: way to Marjami Ravine"
+    },
+    {
+     "op": "cut",
+     "h": -16.5,
+     "box": [
+      213,
+      320,
+      217,
+      334
+     ],
+     "why": "roof of a way nobody reaches that the game map draws: way to Marjami Ravine"
+    },
+    {
+     "op": "cut",
+     "h": -13.7,
+     "box": [
+      209,
+      322,
+      213,
+      333
+     ],
+     "why": "roof of a way nobody reaches that the game map draws: way to Marjami Ravine"
+    },
+    {
+     "op": "cut",
+     "h": -11.5,
+     "box": [
+      202,
+      326,
+      209,
+      333
+     ],
+     "why": "roof of a way nobody reaches that the game map draws: way to Marjami Ravine"
+    },
+    {
+     "op": "cut",
+     "h": -7.5,
+     "box": [
+      202,
+      333,
+      213,
+      344
+     ],
+     "why": "roof of a way nobody reaches that the game map draws: way to Marjami Ravine"
+    },
+    {
+     "op": "cut",
+     "h": -25.5,
+     "box": [
+      224,
+      336,
+      240.5,
+      352
+     ],
+     "why": "roof of a way nobody reaches that the game map draws: west end of the Marjami side cave"
+    },
+    {
+     "op": "cut",
+     "h": -24.5,
+     "box": [
+      326.8,
+      416,
+      342,
+      427
+     ],
+     "why": "roof of a way nobody reaches that the game map draws: south-east end"
+    },
+    {
+     "op": "cut",
+     "h": -22,
+     "box": [
+      329,
+      427,
+      342,
+      429
+     ],
+     "why": "roof of a way nobody reaches that the game map draws: south-east end"
+    },
+    {
+     "op": "cut",
+     "h": -17.3,
+     "box": [
+      329,
+      429,
+      346,
+      444
+     ],
+     "why": "roof of a way nobody reaches that the game map draws: south-east end"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      257.9,
+      229.3,
+      268.5,
+      234.8
+     ],
+     "h": [
+      -27.9,
+      -22
+     ],
+     "why": "roots and the outside of the rock wall at the north gate, no bridge"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      260,
+      293.2,
+      268.1,
+      298.6
+     ],
+     "h": [
+      -27.9,
+      -22
+     ],
+     "why": "roots and the outside of the rock wall at the south gate, no bridge"
+    }
+   ]
+  }
+ ]
+}

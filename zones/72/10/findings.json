@@ -1,0 +1,136 @@
+{
+ "format": "remapster-findings/2",
+ "map": "72/10",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T13:22Z",
+   "reviewed": {
+    "decor.svg": "3cc49ccc8df1eaa8127c87716ffa2827de5932b4",
+    "drawing.svg": "bbb1e9fa3241623c94465944ae45a22a32aa1d2c",
+    "labels.json": "d601a9f01cfaa34cdaf9ff99fff06791a33bfcba",
+    "map.svg": "6af036e4485207a3af7fead467167ab2d3006011"
+   },
+   "coverage": {
+    "G-7": "Exit doorway open at its true width, the way past it fades out just below the arrow; reach calls the exit shut only because the zone line's box is wider than the doorway. The name is clear of lines and grid lines.",
+    "H-7": "Corridor walls and the doorway at (992, 960) join and leave the way open; the stairs lie where the texture has them.",
+    "G-8": "South wall of the corridor and the doorway at (928, 960) are clean. The flagged drops in the corridor are the bases of its pillars.",
+    "H-8": "Door _202 is open 7 px for a door of 6.4 px, so the doors line is no fault. The two side teleporters are at their places. The flagged drops here are pillar bases too.",
+    "G-9": "Only paper: the balcony outside the arches has no walkable floor and the game map leaves it out.",
+    "H-9": "The ledge follows the 4.5 yalm drop from wall to wall, and the lower part is rightly reached by dropping only. Both pillars stand there in 3D and are over 9 square yalms. The one-way arrow is half size and close to the pillar and the east wall, but clear of both; the full size does not fit.",
+    "I-9": "Only paper, rightly: the balcony's east end is no walkable floor. The hall's south-east corner closes at the cell's edge."
+   },
+   "summary": "The map is clean and reads at once: the way from Caedarva Mire down the corridor and its stairs to the hall with the three teleporters. Walls, doorways, the ledge and the names agree with the data and the game map. No findings."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T13:37Z",
+   "reviewed": {
+    "decor.svg": "8e97d1048cc2f20c6e58ffba2677fc3cc30923f7",
+    "drawing.svg": "bbb1e9fa3241623c94465944ae45a22a32aa1d2c",
+    "labels.json": "d601a9f01cfaa34cdaf9ff99fff06791a33bfcba",
+    "map.svg": "02aa40b0f5387ee7491e6fea0d413946fd22fd2a"
+   },
+   "coverage": {
+    "G-7": "Unchanged: the exit doorway is open at its true width, the way past it fades out below the arrow. Reach calls the exit shut only because the zone line's box is wider than the doorway.",
+    "H-7": "Unchanged: corridor walls, stairs and the doorway at (992, 960) are clean.",
+    "G-8": "Unchanged: the corridor's south wall and the doorway at (928, 960) are clean.",
+    "H-8": "The larger arrow starts in the middle of the hall and passes between two teleporters without touching them. Door _202 is open; the flagged drops are pillar bases.",
+    "G-9": "Unchanged: only paper; the balcony outside has no walkable floor.",
+    "H-9": "The arrow's head lies on the lower floor, clear of the pillar and the walls by a little; its light border pales both, which is the new low finding. Ledge, pillars and south wall are as before and right.",
+    "I-9": "Unchanged: only paper; the arrow's empty box reaches in, but no ink or border does."
+   },
+   "summary": "The map is clean and reads at once. The one-way arrow in the hall now has the stencil's own size and crosses the ledge clear of every line. Only its light border is a blemish: it pales the wall and the pillar beside the head."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F016",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The arrow now has the stencil's own size, 112 by 40 px, and crosses the ledge at (1055, 1084) on the east side, turned 54 degrees. Its ink is clear of the platforms, the column and the walls, by about 1.5 px at the tightest. For that the ledge crosses the shaft 20 px past the stencil's anchor. The light border still pales the column and the wall beside the head a little. I could not compare it with 72/9, which is not in my sandbox.",
+     "changed": [
+      "one-way-hall"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The arrow is 112 by 40 px, the stencil's own size, and runs from the upper floor across the ledge to the lower one. Its ink touches no platform, pillar or wall. How it compares with 72/9 cannot be seen in this sandbox."
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-9/d1",
+   "box": [
+    1034,
+    1064,
+    1080,
+    1114
+   ],
+   "ids": [
+    "one-way-hall"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The one-way arrow is half as large as on the other maps",
+   "text": "one-way-hall is 56 by 20 px; on 72/6 and 72/9 the same arrow at the same drop has the stencil's own size, 112 by 40 px (L-06: a stencil stands in its own size; Z-01). Right: its own size, across the ledge as on 72/9, whose hall has the same shape, clear of the platforms and the column.",
+   "status": "fixed"
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "H-9/d1",
+   "box": [
+    1044,
+    1078,
+    1088,
+    1118
+   ],
+   "ids": [
+    "one-way-hall",
+    "wall-t95597",
+    "ledge-te43c2",
+    "wall-ta004d"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The light border of the one-way arrow pales the walls beside it",
+   "text": "The light border of one-way-hall lies over the ink. wall-t95597 beside the head, ledge-te43c2 on both sides of the shaft and the pillar wall-ta004d turn from dark brown to a washed-out grey brown, so the wall looks fainter there than everywhere else. Right: the border lightens only the floor and its tone, and the wall lines keep their full ink, as L-06 has it for the halo of a symbol (it takes away from every fill, but no line). Only the red arrow itself covers the ledge. The arrow's size and place are fine. Also in: H-8.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

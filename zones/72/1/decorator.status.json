@@ -1,0 +1,153 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "7457dd7865b427a033026cdd311274ec02d291ac",
+    "edges.geojson": "27f1b212bed441a807553d7c2a79be80ed54ef79",
+    "features.geojson": "9685c54e2ef4424438b539f742e53cd676f25cc0",
+    "frame.json": "1045255278d2fb8ca684ab1e7ca97dd6d3a37d54",
+    "trim.json": "d03c8a8cb309efdb2d9d87ac7d7f6734075a7cbc",
+    "walkable.geojson": "e5300eb289fbd988fddf91955c85805a1b627eb3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "8b90ff9dc5466e26fc6d29d8ae9b7f6d96f86ae5",
+    "edges.geojson": "27f1b212bed441a807553d7c2a79be80ed54ef79",
+    "features.geojson": "9685c54e2ef4424438b539f742e53cd676f25cc0",
+    "frame.json": "1045255278d2fb8ca684ab1e7ca97dd6d3a37d54",
+    "trim.json": "d03c8a8cb309efdb2d9d87ac7d7f6734075a7cbc",
+    "walkable.geojson": "e5300eb289fbd988fddf91955c85805a1b627eb3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "platforms-no-water",
+   "text": "The three basins are drawn as platforms, a square with a disc, without water colour: neither the game map nor the water data has water there. The game map draws neither them nor the four large pillars; they are added because people find their way by them, and the brief has its teleporters at the two in the corners.",
+   "applies_to": {
+    "box": [
+     968,
+     1028,
+     1084,
+     1138
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-stairs-drawn",
+   "text": "The stairs behind the door at (1024, 960) climb from 0 to 4 yalms between y 938 and 918. The game map leaves this hall out; the data has it as walkable floor.",
+   "applies_to": {
+    "box": [
+     1008,
+     892,
+     1040,
+     964
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "one-way-slanted",
+   "text": "The red arrow at the drop to the south terrace (F004) is turned 55 degrees and its anchor lies about 14 px before the edge, on purpose: at its fixed size this keeps the arrow itself off the platforms, the pillars, the balcony's edge and the arc.",
+   "applies_to": {
+    "box": [
+     1010,
+     1070,
+     1090,
+     1160
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "name-under-title",
+   "text": "Zhayolm Remnants is now a label at (1024, 384), for F003. If the title gets the same line for F002, the name would stand there twice: then take one away.",
+   "applies_to": {
+    "box": [
+     830,
+     340,
+     1220,
+     430
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "7457dd7865b427a033026cdd311274ec02d291ac",
+    "edges.geojson": "27f1b212bed441a807553d7c2a79be80ed54ef79",
+    "features.geojson": "9685c54e2ef4424438b539f742e53cd676f25cc0",
+    "frame.json": "1045255278d2fb8ca684ab1e7ca97dd6d3a37d54",
+    "trim.json": "d03c8a8cb309efdb2d9d87ac7d7f6734075a7cbc",
+    "walkable.geojson": "e5300eb289fbd988fddf91955c85805a1b627eb3"
+   },
+   "outputs": {
+    "decor.svg": "1f6abe02a5c14b9f958a58005631e39047c9a2d1",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "8b90ff9dc5466e26fc6d29d8ae9b7f6d96f86ae5",
+    "edges.geojson": "27f1b212bed441a807553d7c2a79be80ed54ef79",
+    "features.geojson": "9685c54e2ef4424438b539f742e53cd676f25cc0",
+    "frame.json": "1045255278d2fb8ca684ab1e7ca97dd6d3a37d54",
+    "trim.json": "d03c8a8cb309efdb2d9d87ac7d7f6734075a7cbc",
+    "walkable.geojson": "e5300eb289fbd988fddf91955c85805a1b627eb3"
+   },
+   "outputs": {
+    "decor.svg": "c68c1530b5a0fa702d214dbb1f32d157a357229f",
+    "labels.json": "a48151c86aeb3b5d2a3f590bc05cc30f61b5cd36"
+   }
+  }
+ ]
+}

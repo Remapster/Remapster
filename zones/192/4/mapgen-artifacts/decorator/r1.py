@@ -1,0 +1,11 @@
+import json,re
+def load(p): return json.load(open(p))
+def save(p,d): json.dump(d,open(p,'w'),indent=1)
+d=load('out/labels.json'); d['labels']=[l for l in d['labels'] if l['id']!='place.rose-tower']; save('out/labels.json',d)
+save('out/handoff.json',[h for h in load('out/handoff.json') if h['id']!='rose-tower-name'])
+save('out/replies.json',[{"id":"F001","reply":"fixed","text":"Took the label out of labels.json. The game map prints the name only under its title, for the whole map, so it is the title's. The exit label Toraimarai Canal is unchanged.","changed":["place.rose-tower"]}])
+s=open('out/report.md').read()
+s=s.replace('# Report, map 192/4, r0\n\nNo remarks and no findings to answer.','# Report, map 192/4, r1\n\nNo remarks. F001: the label Rose Tower is taken out, as it names the whole map and belongs to the title.')
+s=s.replace('; Rose Tower, beside the tower.','.')
+s=re.sub(r'- Rose Tower is the second line.*\n','',s)
+open('out/report.md','w').write(s)

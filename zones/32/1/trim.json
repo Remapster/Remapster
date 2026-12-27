@@ -1,0 +1,22 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "den",
+   "why": "the whole den: its one level of floor",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 4,
+     "why": "the cave roof and the gate arch over the floor; 4 and not 3, so that the sea rocks the game map draws keep their tops"
+    }
+   ]
+  }
+ ]
+}

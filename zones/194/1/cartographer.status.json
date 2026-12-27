@@ -1,0 +1,173 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "7e6b51ed5aecc658edc92676341920d0221d8a2f",
+    "features.geojson": "60e5f1842a0853f95ab3338d9ea52d2b5fe8f81a",
+    "frame.json": "0da28ccafb75f97b12ce1e8bddbee978cf702bbc",
+    "trim.json": "720178477f159deb2d412e91d70cc574a793a6a9",
+    "walkable.geojson": "e59903ff68ccc27f7b9adf0bff51835caee61fc1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "platform-steps",
+   "text": "Six stone platforms, 2.5 yalm over the hall floor, drawn as three-sided ledges. The open side is where a short flight of steps leads up: west for the west three, east for the east three. Each flight is about 4 px wide in the middle of the open side (v 762, 800, 838) and about 6 px long (u 1003 to 1009 and 1039 to 1045). The game map does not draw the platforms. They need the steps to make sense, and the loose ends lint names there are meant.",
+   "applies_to": {
+    "box": [
+     1002,
+     755,
+     1046,
+     845
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pillars",
+   "text": "The two closed squares are solid pillars from floor to ceiling, not holes or pits. Their small points are left out, and so is the half-yalm step round them. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     1017,
+     774,
+     1031,
+     826
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-south",
+   "text": "Stairway: the floor climbs from 0 yalm in the south (v 698) to 8 yalm in the north (v 648), over the full width of the way.",
+   "applies_to": {
+    "box": [
+     986,
+     648,
+     998,
+     698
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-east",
+   "text": "Stairway: the floor climbs from 8 yalm in the west (u 1030) to 16 yalm in the east (u 1080), over the full width. The zone line lies on it at u 1042; the way past it is context floor.",
+   "applies_to": {
+    "box": [
+     1030,
+     602,
+     1080,
+     614
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "crossing-way",
+   "text": "The data has a way running north and south at the east end of the entrance way (u 1114 to 1126, v 576 to 640). It is left out on purpose: it lies behind the zone line, and the game map draws only the straight way east.",
+   "applies_to": {
+    "box": [
+     1112,
+     574,
+     1128,
+     642
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "door-5e4",
+   "text": "The game map draws this hall closed. The opening is meant: door _5e4, 4.5 yalm wide, looks like the wall and leads to map 194/5. The corridor behind is wider, 7.5 yalm, so the way past starts wider than the door.",
+   "applies_to": {
+    "box": [
+     1130,
+     790,
+     1172,
+     810
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-corner",
+   "text": "The point in the west wall at (991, 744) is real and on the game map. The small pier across from it at (1002, 733) is left out, as on the game map.",
+   "applies_to": {
+    "box": [
+     984,
+     728,
+     1006,
+     752
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "7e6b51ed5aecc658edc92676341920d0221d8a2f",
+    "features.geojson": "60e5f1842a0853f95ab3338d9ea52d2b5fe8f81a",
+    "frame.json": "0da28ccafb75f97b12ce1e8bddbee978cf702bbc",
+    "trim.json": "720178477f159deb2d412e91d70cc574a793a6a9",
+    "walkable.geojson": "e59903ff68ccc27f7b9adf0bff51835caee61fc1"
+   },
+   "outputs": {
+    "drawing.svg": "30ee9fa4ccc871fbfeb728e1130b7bc4488bdf2e"
+   }
+  }
+ ]
+}

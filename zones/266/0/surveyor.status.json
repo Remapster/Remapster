@@ -1,0 +1,155 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (ravine 0.989, caves 1.000; all floor 0.989); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "87022497e27820eb0f9b2792b54e0c7f1222cdc3",
+    "frame.json": "15397d4d30545fafa6d11ba8687d266c4520496e",
+    "walkable.geojson": "7bc21693fab4430bc246d5849bf0a48a9e049f77"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "caves-under-ground",
+   "text": "The caves trim shows floor that runs under other floor. Two caves people walk through: one behind and under the river, a horseshoe from G-9 to H-9, and one from the camp in I-10 up to J-10. The game map draws neither, so they are covered ways: floor with two dashed sides, open at both mouths. Take only these caves and the hollows from the caves trim, everything else from ravine.",
+   "applies_to": {
+    "box": [
+     229,
+     270,
+     315,
+     326
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "climbing-hollows",
+   "text": "Ten small hollows, about 24 square map units each, lie under an overhanging ledge at the foot of the climbing places. In the caves trim each stands in a small emptied square; the edges of these squares are cuts, not walls. The floor above is in ravine.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "closed-cave-south",
+   "text": "A cave goes from the basin in G-11 (height -38) down to F-11 (height -59). The data says no path reaches it and the game map does not draw it. The caves trim shows it, cut in steps because it slopes: straight breaks in it are cuts. The marker zone_to_2 stands at its low end, so an event may lead there.",
+   "applies_to": {
+    "box": [
+     197,
+     345,
+     240,
+     372
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "closed-cave-north",
+   "text": "A cave from G-7 to a small chamber in H-6, height 0 to 6, that no path reaches and the game map does not draw. The caves trim shows it.",
+   "applies_to": {
+    "box": [
+     213,
+     197,
+     254,
+     228
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-over-floor",
+   "text": "A closed, steep rock, 30 yalms high, stands in G-7 (box 220 221 236 238), and a smaller one in G-9 (box 204 278 212 286). The data has reached floor inside both, 235 square map units, since it seems to miss the rocks. Both stay in the picture: draw them as rocks standing on the floor, not as floor.",
+   "applies_to": {
+    "box": [
+     204,
+     221,
+     237,
+     286
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hollow-rocks",
+   "text": "The floor the cover lists as unreached and shown nowhere is mostly ground inside closed rocks and under the mountain in I-7, which the game map draws. These stay whole.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-tunnels",
+   "text": "The ways to Woh Gates (B-5, B-6) and Dho Gates (M-5, N-5) are tunnels in the data. Their roofs are cut away in ravine, so they look like open paths there.",
+   "applies_to": {
+    "feature": "z7e0 and z7e2"
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "trees-removed",
+   "text": "All trees, palms, ferns and bushes are removed from ravine, also the one large tree by the river in H-11 (242 343). The game map draws none of them. Two palms beside the stone building in I-10 are left, since they hide little. The rest still stand in the untrimmed view and in the caves trim.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "87022497e27820eb0f9b2792b54e0c7f1222cdc3",
+    "frame.json": "15397d4d30545fafa6d11ba8687d266c4520496e",
+    "walkable.geojson": "7bc21693fab4430bc246d5849bf0a48a9e049f77"
+   },
+   "outputs": {
+    "trim.json": "98b45f6922fb9726ad03d2f443de2a94f41dd5b3"
+   }
+  }
+ ]
+}

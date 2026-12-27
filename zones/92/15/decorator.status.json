@@ -1,0 +1,170 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "review",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "5166ecb2c60b535fbe10ee28bf0b49b2d98386e7",
+    "edges.geojson": "9dd1f47b0c894ee31d3edb30187d19df3759c71d",
+    "features.geojson": "33ed06a7f9c54acaa2ebf670950f924742a91454",
+    "frame.json": "ef057aeb8b94a29c19e3779c1345d0db2c57a15a",
+    "trim.json": "1f37c06f2b136c20f4d2b97fa148d495e626e67e",
+    "walkable.geojson": "a119b20d59e57a30bba8f9d5b0d409738fec62bb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "5166ecb2c60b535fbe10ee28bf0b49b2d98386e7",
+    "edges.geojson": "9dd1f47b0c894ee31d3edb30187d19df3759c71d",
+    "features.geojson": "33ed06a7f9c54acaa2ebf670950f924742a91454",
+    "frame.json": "ef057aeb8b94a29c19e3779c1345d0db2c57a15a",
+    "trim.json": "1f37c06f2b136c20f4d2b97fa148d495e626e67e",
+    "walkable.geojson": "a119b20d59e57a30bba8f9d5b0d409738fec62bb"
+   }
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-decor-on-purpose",
+   "text": "decor.svg and labels.json are empty on purpose. The original has no decor and no labels but its exits, the game map prints no name and no landmark here, there is no water, and this map has no exit. The passages to 92/0 and 92/1 get no name or arrow.",
+   "applies_to": {
+    "box": [
+     700,
+     720,
+     1790,
+     1070
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "small-changes-decor",
+   "text": "Table rows 1 to 4 (gone ground, new lamps and small ornaments) change nothing in the decor. mg view shows the lamps and ornaments of row 2 in the M-6 chamber as thin posts, too small to draw; rows 1, 3 and 4 go by the cartographer's note.",
+   "applies_to": {
+    "box": [
+     714,
+     779,
+     1714,
+     884
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gate-no-symbol",
+   "text": "What I called a barricade in r0 is a gate with a keyhole, across the whole tunnel at x 1088. No symbol, name or arrow is added there. The decor stays empty either way: if F001 ends with the way open, only the floorplan changes.",
+   "applies_to": {
+    "box": [
+     1030,
+     916,
+     1096,
+     940
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "new-ways-no-stairs",
+   "text": "The tunnel down to door _2k6 is a slope without lines across it in the texture, so a ramp and plain floor (F-08). The chamber between doors _2k4 and _2k5 is level.",
+   "applies_to": {
+    "box": [
+     1494,
+     920,
+     1610,
+     1050
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "door-2k5-edge",
+   "meant": true,
+   "text": "svgq reach reports no drawn floor at (1561, 960), a way to 92/0. It is the 1.5 yalm strip at the west side of door _2k5; the drawn opening starts 2 px east of it, and the door itself is open and drawn. It looks harmless to me.",
+   "applies_to": {
+    "box": [
+     1556,
+     954,
+     1566,
+     966
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-tunnels-reach",
+   "text": "To check, not a known mistake: the brief's warnings list all of the west tunnels, (714, 842) to (1088, 1011), as floor no path reaches, and walkable.geojson has no piece there. The game map shows them and stairs to 92/1 join them at (779, 975) and (1035, 881), so they stay as drawn. Whether people can come down those stairs from 92/1 cannot be seen from this map's data.",
+   "applies_to": {
+    "box": [
+     714,
+     842,
+     1092,
+     1011
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "5166ecb2c60b535fbe10ee28bf0b49b2d98386e7",
+    "edges.geojson": "9dd1f47b0c894ee31d3edb30187d19df3759c71d",
+    "features.geojson": "33ed06a7f9c54acaa2ebf670950f924742a91454",
+    "frame.json": "ef057aeb8b94a29c19e3779c1345d0db2c57a15a",
+    "trim.json": "1f37c06f2b136c20f4d2b97fa148d495e626e67e",
+    "walkable.geojson": "a119b20d59e57a30bba8f9d5b0d409738fec62bb"
+   },
+   "outputs": {
+    "decor.svg": "bd333b31416c153a15e34e8eff7eb7f41858d279",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

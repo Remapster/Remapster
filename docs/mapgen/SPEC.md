@@ -1688,9 +1688,10 @@ Added 2026-12-24. Akaden wants the addon to draw the maps from their SVG on the 
 
 - **`<zone>-<id>.svg`**: the map with the shapes in place of the pictures, without its labels, leaders, metadata, and whatever nothing uses. The arrows of the exits stay, as they show a direction on the map, and so does all `.art`.
 - **`<zone>-<id>.json`**: what the addon draws itself, upright however the map is turned.
-  - `labels`: each with its lines and their places, `anchor`, `rotate`, `wide` (how much wider than its font it is drawn, for the names of seas), `opacity`, `style` (font, size, colour) and `on_tint`: whether paper goes round it (N-09) or a glow. That paper is not in the SVG.
+  - `labels`: each with its lines and their places, `anchor`, `rotate`, `wide` (how much wider than its font it is drawn, for the names of seas), `opacity`, `style` (font, size, colour), `colour` (the name of that colour, as below) and `on_tint`: whether paper goes round it (N-09) or a glow. That paper is not in the SVG.
   - `leaders`: the label it belongs to, its points from the place to the label, colour, width, opacity, and the mark at its start. A line the decorator drew by hand as a leader is an ordinary line and stays in the SVG.
   - `scale`, `off_x`, `off_y`: a position in the game falls on `u = scale * x - off_x`, `v = -scale * n - off_y`, in map units, of which the map has 512 (`size`). They come from the map's own metadata. Which height belongs to which map of a zone is not in `map.svg` but in `frame.json`.
+- **Names of colours** (2026-12-26). A theme of the addon can give the maps other colours. So each shape gets one more class for its fill and for its line, `fill-water` or `stroke-wall`, and one that is a mix gets all its parts: `fill-ground-ground_edge-40`. What a theme can leave out has `is-tree`, `is-rock` or `is-mountain`, also the paper round it. The look stays the same: these classes have no rules. `colour_names.py` has the names and how they come about, and the command says which colours have none.
 - **`format`** in the JSON and `data-format` on the SVG are one number (`addon.FORMAT`). It goes up when the addon has to read the files another way, so an older addon can refuse them.
 
 It stops with a message, and makes the other maps, when a map was composed before it had vector versions (compose it again), when a picture or a filter is left (one that somebody put into an `.art` layer, say), and when something points at an id that is not there.
@@ -1870,7 +1871,7 @@ The rule on ways whose exits are gone was new to the second reviews. Nearly ever
 
 The order of the pieces, their groups, and `labels.json` without the exits are merged too. An edit that is not in the patch yet goes in first; when a pull changed the patch too, mg stops as ever. The command prints the list and keeps it in the run folder. If a file of the map is open in Inkscape, load it again after the update: saving the old one takes the changes out, and mg cannot tell that from an edit. When a version has an id twice or a piece without one, it changes nothing and says so. Then decide the listed pieces, and `mg run 82` goes on with the decorator, compose and a review.
 
-`mg alternates --late --json` prints per alternate `map`, `original`, `from` and `to` (the blobs), `changed_by` (`commit`, `pr`, `title`), `pieces` (`file`, `id`, `what`: new, gone, changed or moved, `kind`, `cell`, `box`, `goes`, `beside`), `decide` (`file`, `id`, `why`) and `pictures`: the original before and after, and the alternate before and after, with the numbers of the pieces. One that cannot be merged has `cannot` instead.
+`mg alternates --late --json` prints per alternate `map`, `original`, `from` and `to` (the blobs), `changed_by` (`commit`, `pr`, `title`; no `pr` when it was a pull request of another repository), `pieces` (`file`, `id`, `what`: new, gone, changed or moved, `kind`, `cell`, `box`, `goes`, `beside`), `decide` (`file`, `id`, `why`) and `pictures`: the original before and after, and the alternate before and after, with the numbers of the pieces. One that cannot be merged has `cannot` instead.
 
 git's own three-way merge will not do: with a line for each point it was wrong without a word 16 times in 660 made-up cases. The merge by piece was never, nor in 64,000 random ones. The trim, the title and the feedback of an original are not brought over.
 
@@ -1949,6 +1950,12 @@ Which roles run for a ticket with no changed file:
 With changed files as well, the earlier of the two first steps counts.
 
 **Claims.** All of us use one GitHub account, so an assignee says nothing. A claim is a comment with `bot` and `editor` of `local.settings.json`; of two at the same moment the lower comment number holds, and the other one is taken back. A claim that lost stays void. `mg q release` gives a ticket back. What was claimed on this computer is in `<work root>/queue/<zone>-<id>.json`.
+
+**Only members count** (Akaden, 2026-12-27). In a public repository everybody can open issues and comment, and what a ticket says goes to agents with a shell. So:
+
+- The queue reads only the issues and comments of the repository's owner, members and collaborators (GitHub's `author_association`), and of the workflow, `github-actions[bot]`. A stranger's claim, release, reason or list of changes does nothing, and a stranger's issue is no ticket, whatever its label and markers.
+- Each ticket's conversation is locked when it is opened: GitHub then takes comments only from those who may write to the repository. A lock that fails is a warning, since strangers are left out anyway.
+- GitHub lets the workflow unlock an issue, but not comment on a locked one. So its comment unlocks the ticket, writes and locks it again. When another command locks it in between, it tries again, up to three times.
 
 **Muted tickets** (Akaden, 2026-12-26). `gh` runs as a person's account, and GitHub subscribes that account to each ticket it opens or comments on. With `"muteTickets": true` in `local.settings.json` (section 29; off without it, since each person decides for their own notifications) `mg q regen`, `claim`, `release` and `next` set the tickets they wrote on to "ignored" for that account, with GraphQL's `updateSubscription`. "Ignored" stays silent through later comments, "unsubscribed" does not.
 

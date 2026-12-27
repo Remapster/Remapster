@@ -1,0 +1,170 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (caves 0.989, under-bridges 0.995; all floor 0.992); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "ddf8c1afe2bb087c232b6abadab2a86ff4e8c21d",
+    "frame.json": "8bd6537930ae73f969cb0afb117d80b542e63049",
+    "walkable.geojson": "837a498923120809d0373bad514efbab4fa1d66a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "south-chamber",
+   "text": "Two storeys in one chamber. A raised rock walkway at about -3 yalm runs from the north tunnel to the south tunnel; the chamber floor on both sides is at about -11. The walkway crosses that floor on two rock bridges, about x 311-317 y 370-378 and x 322-330 y 402-412. The trim caves shows the bridges, under-bridges shows the floor running on below them. The preview has almost no line along the walkway and the bridges, whatever tracing setting was tried: draw both edges from the heights.",
+   "applies_to": {
+    "box": [
+     305,
+     362,
+     335,
+     418
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "under-bridges-holes",
+   "text": "In the trim under-bridges the two white holes, near 316,384 and 325,401, are the rock the walkway stands on, cut open. They are no floor and no pits. Outside the chamber use the trim caves only: under-bridges loses the higher tunnels there.",
+   "applies_to": {
+    "box": [
+     305,
+     362,
+     335,
+     418
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "green-pits",
+   "text": "The game map fills three hollows with green or dark green: 256-268, 222-240, and the two in the south chamber, 307-322, 380-405 and 319-332, 379-398. The brief lists water in or beside the first and the chamber's and says the game map shows none there; that looks wrong. My pictures show only their bare rock bottoms, at about -15.5 and -26, which players do not reach, and no water surface. Decide the water from the game map.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "dark-hollows",
+   "text": "The other dark patches (217-232, 158-176; 184-199, 192-211; 377-392, 350-368; 403-421, 324-343; 417-450, 424-457) are shallow dips of dark gravel, under 1 yalm deep where I measured them. The brief lists water on them, the game map shows plain ground.",
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wooden-deck",
+   "text": "The north-west chamber has a floor of planks with holes in it, at about -27 yalm, and bare rock beside it to the east about 1 yalm lower. The holes are broken planks, no pits. The game map leaves this chamber and the tunnel to it out; the data has it as reached floor.",
+   "applies_to": {
+    "box": [
+     86,
+     152,
+     112,
+     200
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "not-on-game-map",
+   "text": "The game map leaves out ways that are reached floor and show in the trim caves: the whole way north to Norg, from about 256,190 up to 144,8, with its short dead end at 196,135; the tunnel from 320,335 down to the raised walkway of the south chamber at 325,362; and the tunnel from that walkway south to map 176/5 at 320,440.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-ledge",
+   "text": "The two ways to map 176/2 lie at about -10 yalm, the ring of tunnels beside them at about -20. The dark rock face between is a drop of some 10 yalm.",
+   "applies_to": {
+    "box": [
+     402,
+     312,
+     432,
+     344
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "side-burrows",
+   "text": "Four or five narrow stubs leave the south-east chamber: near 450,430, 450,443, 422,458, 433,460 and 439,461. They are holes in the rock a few yalm long that lead nowhere. The data has scraps of floor in some of them; the game map draws none.",
+   "applies_to": {
+    "box": [
+     418,
+     425,
+     456,
+     465
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "nothing-removed",
+   "text": "The trims remove cave ceilings and overhanging rock, and in under-bridges the two rock bridges, which the trim caves keeps. No shape the game map draws is missing from both.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "ddf8c1afe2bb087c232b6abadab2a86ff4e8c21d",
+    "frame.json": "8bd6537930ae73f969cb0afb117d80b542e63049",
+    "walkable.geojson": "837a498923120809d0373bad514efbab4fa1d66a"
+   },
+   "outputs": {
+    "trim.json": "e2552aeb949b488c56827c2de50a7ecbfd662b51"
+   }
+  }
+ ]
+}

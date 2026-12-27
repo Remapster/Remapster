@@ -1,0 +1,135 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "8f9ef4202dc51394fac90d5d25b05474fa3f7f52",
+    "edges.geojson": "ffdb670da69379974ff3953cd21da01b4d939367",
+    "features.geojson": "08631e35e2920469ec8ede30924387071154b397",
+    "frame.json": "7ca50710d0bf680477aec07ffa1db9a394bcb61e",
+    "trim.json": "5203ee7411a2a741d8227cf12385950a4d48297e",
+    "walkable.geojson": "fe312cfd3b06e8533bf51019f6a39d8e44453b9e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "4cdfc3e0618b2f24d385e625a54f84821bba9449",
+    "edges.geojson": "ffdb670da69379974ff3953cd21da01b4d939367",
+    "features.geojson": "08631e35e2920469ec8ede30924387071154b397",
+    "frame.json": "7ca50710d0bf680477aec07ffa1db9a394bcb61e",
+    "trim.json": "5203ee7411a2a741d8227cf12385950a4d48297e",
+    "walkable.geojson": "fe312cfd3b06e8533bf51019f6a39d8e44453b9e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "door-plates",
+   "text": "The two small double rings in the big hall are real, slightly raised round stone plates, about 24 px wide, one in front of each of the doors _5s0 and _5s1. They show in the texture of trim caves and in 3D. The game map does not draw them. They are no signs for a door or trap (R-07). The other maps of the zone should draw such plates the same way (Z-01). To leave them out, remove plate-north, plate-south and their -inner rings.",
+   "applies_to": {
+    "box": [
+     640,
+     883,
+     768,
+     1293
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-stairs-checked",
+   "text": "No stairs are drawn on purpose: the climbs of the exit corridor, at (1088 to 1136, 1152) and (1152, 1168 to 1206), are smooth ramps in the texture and in 3D (F-08).",
+   "applies_to": {
+    "box": [
+     1037,
+     1139,
+     1296,
+     1296
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-names-one-line",
+   "text": "The game map prints Western Altepa Desert in two lines, left of the arrow's axis, on both sides of the grid line y 960. Here it is one line in the row of its second line, centred over the arrow, so that no grid line runs through it (N-05). The exit z5se of the lower tunnel, which the game map leaves out, has the same name in the same form; the two exits are too far from each other to share one.",
+   "applies_to": {
+    "box": [
+     1080,
+     490,
+     1700,
+     1120
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "8f9ef4202dc51394fac90d5d25b05474fa3f7f52",
+    "edges.geojson": "ffdb670da69379974ff3953cd21da01b4d939367",
+    "features.geojson": "08631e35e2920469ec8ede30924387071154b397",
+    "frame.json": "7ca50710d0bf680477aec07ffa1db9a394bcb61e",
+    "trim.json": "5203ee7411a2a741d8227cf12385950a4d48297e",
+    "walkable.geojson": "fe312cfd3b06e8533bf51019f6a39d8e44453b9e"
+   },
+   "outputs": {
+    "decor.svg": "6e68a77cf1c110382591b0f4e34a198b44dab507",
+    "labels.json": "990ca7cf0619fb224a65c6fb74161237eb40d6e7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "4cdfc3e0618b2f24d385e625a54f84821bba9449",
+    "edges.geojson": "ffdb670da69379974ff3953cd21da01b4d939367",
+    "features.geojson": "08631e35e2920469ec8ede30924387071154b397",
+    "frame.json": "7ca50710d0bf680477aec07ffa1db9a394bcb61e",
+    "trim.json": "5203ee7411a2a741d8227cf12385950a4d48297e",
+    "walkable.geojson": "fe312cfd3b06e8533bf51019f6a39d8e44453b9e"
+   },
+   "outputs": {
+    "decor.svg": "d079cb707fa70a00409ef73f24ceb35a6ff87414",
+    "labels.json": "990ca7cf0619fb224a65c6fb74161237eb40d6e7"
+   }
+  }
+ ]
+}

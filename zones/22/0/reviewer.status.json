@@ -1,0 +1,91 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "a55c80ac65e1b040ca63266591d85ecd7de67d86",
+      "drawing.svg": "a9dfe682ef5c93b3bb4a7ce14baecfd6c39edd35",
+      "labels.json": "e7eda7385ca66f653210fd14820a5ebce311ca31",
+      "map.svg": "67403873390b9d25210afd948d774f3729a35a98"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "H-7/d3",
+       "severity": "low",
+       "category": "design",
+       "title": "rocks are drawn in two ways on one map"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "D-6/d1",
+       "severity": "low",
+       "category": "design",
+       "title": "free ends of the short ruined walls are cut off square"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "047de9a2aa36b140d10e092c0dc2e334fb457645",
+      "frame.json": "0cc024b2ba281e3de23b1e8d57c6edbae23b415f",
+      "walkable.geojson": "4c39fabbef552377d89400507b42d45bef67fab7"
+     },
+     "cartographer": {
+      "edges.geojson": "e6ee4e03a24ed3f3a6be0c88be4ac491513c16a9",
+      "features.geojson": "047de9a2aa36b140d10e092c0dc2e334fb457645",
+      "frame.json": "0cc024b2ba281e3de23b1e8d57c6edbae23b415f",
+      "trim.json": "0a8522b14e97e51a1bb8002d92f94c0183a32dd3",
+      "walkable.geojson": "4c39fabbef552377d89400507b42d45bef67fab7"
+     },
+     "decorator": {
+      "drawing.svg": "a9dfe682ef5c93b3bb4a7ce14baecfd6c39edd35",
+      "edges.geojson": "e6ee4e03a24ed3f3a6be0c88be4ac491513c16a9",
+      "features.geojson": "047de9a2aa36b140d10e092c0dc2e334fb457645",
+      "frame.json": "0cc024b2ba281e3de23b1e8d57c6edbae23b415f",
+      "trim.json": "0a8522b14e97e51a1bb8002d92f94c0183a32dd3",
+      "walkable.geojson": "4c39fabbef552377d89400507b42d45bef67fab7"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

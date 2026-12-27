@@ -1,0 +1,102 @@
+finish: NOT OK, 2 of 4 checks to look at
+  lint: NOT OK, 1 loose end
+  reach: OK: all 0 exits reachable, floor at all 18 ways to other maps, no island, no wall cuts a data floor piece, no way closed by the ink of a wall
+  doors: OK: all 0 doors open
+  drops: NOT OK, 27 beside walked floor with no drawn line, the tallest 15.9 yalm (25 more with a line just off, 4 elsewhere)
+
+== lint ==
+loose end: ledge-1: a free end at 1197,832, no other wall within 26 px and no exit, door or walkway join near it  at 1197,832
+out/drawing.svg: 1 loose end
+
+== reach ==
+reach: OK: all 0 exits reachable, floor at all 18 ways to other maps, no island, no wall cuts a data floor piece, no way closed by the ink of a wall
+out/drawing.svg: reach from the exits (openings under 3.2 px count as shut)
+  way to 158/1: drawn  at 781,1223 F-10/c1
+  way to 158/1: drawn  at 794,1216 F-10/c1
+  way to 158/1: drawn  at 845,1203 G-9/a4
+  way to 158/1: drawn  at 1198,1211 I-9/d4
+  way to 158/1: drawn  at 1211,1198 I-9/d4
+  way to 158/1: drawn  at 1216,1181 J-9/a3
+  way to 158/1: drawn  at 1224,1267 J-10/a2
+  way to 158/1: drawn  at 1252,1179 J-9/b3
+  way to 158/1: drawn  at 1262,1196 J-9/b4
+  way to 158/1: drawn  at 1267,1209 J-9/b4
+  way to 158/3: drawn  at 985,1075 H-8/a4
+  way to 158/3: drawn  at 985,998 H-8/a2
+  way to 158/3: drawn  at 1062,1075 H-8/d4
+  way to 158/3: drawn  at 1062,998 H-8/d2
+  way to 158/3: drawn  at 1198,826 I-6/d4
+  way to 158/3: drawn  at 1212,813 I-6/d4
+  way to 158/3: drawn  at 1216,1178 J-9/a3
+  way to 158/3: drawn  at 1216,869 J-7/a2
+  ink: judged by ../preview/map.svg
+  not a split: ledge-1, the edge of an upper floor drawn over lower floor
+  0 exits, 0 not reachable; 0 islands; 0 walls cut a data floor piece (the rooms' floors only: the street's is not in this folder); 1 lines of another level split nothing
+
+== doors ==
+doors: OK: all 0 doors open
+out/drawing.svg: 0 doors
+
+== drops ==
+layers hall, upper, box 0 0 2048 2048: 56 drops over 1 yalm, 1 yalm or longer, with no drawn line within 2 yalm in out/drawing.svg; beside walked floor 52, 25 of them with a line just off, the tallest other 15.9 yalm
+beside walked floor, tallest first:
+   15.9 yalm down (175.4 to 159.4), 4.5 long  (980, 982) -> (992, 990)  upper  traced here, not drawn: wall-t69319
+   15.9 yalm down (175.4 to 159.4), 4.5 long  (1058, 992) -> (1066, 980)  upper  traced here, not drawn: wall-tf775b
+   15.9 yalm down (175.4 to 159.4), 4.5 long  (982, 1068) -> (990, 1056)  upper  traced here, not drawn: wall-t73741
+   15.9 yalm down (175.4 to 159.4), 4.5 long  (1058, 1056) -> (1066, 1068)  upper  traced here, not drawn: wall-tc88f5
+    3.5 yalm down (171.3 to 167.8), 4.5 long  (936, 910) -> (924, 916)  upper
+    2.7 yalm down (161.2 to 158.5), 3.8 long  (790, 1250) -> (798, 1258)  hall
+    1.7 yalm down (161.2 to 159.5), 1.4 long  (966, 1078) -> (962, 1080)  hall
+    1.7 yalm down (161.2 to 159.5), 1.4 long  (970, 1082) -> (968, 1086)  hall
+    1.5 yalm down (161.0 to 159.5), 1.6 long  (970, 968) -> (968, 970)  hall
+    1.5 yalm down (161.0 to 159.5), 1.6 long  (1078, 968) -> (1080, 970)  hall
+    1.5 yalm down (161.0 to 159.5), 1.6 long  (968, 1078) -> (970, 1080)  hall
+    1.5 yalm down (161.0 to 159.5), 1.6 long  (1080, 1078) -> (1078, 1080)  hall
+    1.4 yalm down (161.1 to 159.6), 1.3 long  (936, 1022) -> (936, 1026)  hall
+    1.3 yalm down (173.0 to 172.0), 6.7 long  (1104, 912) -> (1122, 922)  upper
+    1.3 yalm down (173.0 to 172.0), 6.7 long  (912, 1104) -> (922, 1122)  upper
+    1.3 yalm down (173.3 to 172.0), 5.6 long  (944, 912) -> (928, 920)  upper
+    1.3 yalm down (173.0 to 172.0), 5.3 long  (866, 870) -> (852, 878)  upper
+    1.3 yalm down (173.0 to 172.0), 5.3 long  (870, 1182) -> (878, 1196)  upper
+    1.3 yalm down (173.4 to 172.0), 3.8 long  (792, 1248) -> (800, 1256)  upper  traced here, not drawn: wall-t75505
+    1.3 yalm down (173.0 to 171.7), 3.0 long  (920, 930) -> (916, 936)  upper  traced here, not drawn: wall-t6b3a1
+    1.3 yalm down (173.0 to 171.7), 3.0 long  (1128, 930) -> (1132, 936)  upper  traced here, not drawn: wall-td76fd
+    1.3 yalm down (173.0 to 171.7), 3.0 long  (930, 1128) -> (936, 1132)  upper  traced here, not drawn: wall-td76fd
+    1.3 yalm down (161.0 to 159.5), 1.7 long  (944, 1026) -> (940, 1028)  hall
+    1.3 yalm down (160.8 to 159.5), 1.0 long  (1092, 1020) -> (1090, 1022)  hall
+    1.1 yalm down (160.6 to 159.5), 1.0 long  (1090, 1026) -> (1092, 1028)  hall
+    1.0 yalm down (166.6 to 165.4), 1.4 long  (782, 1230) -> (780, 1234)  upper
+    1.0 yalm down (166.6 to 165.4), 1.4 long  (818, 1266) -> (814, 1268)  upper
+beside walked floor, but a drawn line runs just off it (often the same bank, drawn at its other edge), tallest first:
+   15.1 yalm down (175.1 to 160.0), 7.5 long  (1168, 832) -> (1190, 832)  upper  traced here, not drawn: wall-ta134c  a drawn line 3.8 yalm off
+   14.3 yalm down (175.1 to 160.8), 7.2 long  (1170, 820) -> (1192, 822)  upper  a drawn line 3.8 yalm off
+    8.6 yalm down (168.5 to 160.0), 4.1 long  (1174, 884) -> (1186, 886)  upper  a drawn line 3 yalm off
+    8.2 yalm down (168.2 to 160.0), 4.1 long  (1116, 906) -> (1124, 916)  upper  a drawn line 3.1 yalm off
+    8.2 yalm down (168.2 to 160.0), 1.7 long  (1190, 876) -> (1194, 878)  upper  a drawn line 3 yalm off
+    8.1 yalm down (168.1 to 160.0), 1.4 long  (1182, 872) -> (1186, 874)  upper  a drawn line 2.6 yalm off
+    4.5 yalm down (164.1 to 159.6), 3.8 long  (1212, 806) -> (1222, 806)  hall  traced here, not drawn: wall-td76fd  a drawn line 2.1 yalm off
+    3.8 yalm down (165.0 to 161.2), 2.3 long  (1236, 1262) -> (1230, 1264)  hall  a drawn line 2.1 yalm off
+    3.5 yalm down (173.2 to 169.7), 2.8 long  (984, 896) -> (980, 904)  upper  traced here, not drawn: wall-t6b3a1  a drawn line 2.4 yalm off
+    3.5 yalm down (173.2 to 169.7), 2.8 long  (1064, 896) -> (1068, 904)  upper  traced here, not drawn: wall-t6b3a1  a drawn line 2.4 yalm off
+    3.5 yalm down (173.2 to 169.7), 2.8 long  (904, 980) -> (896, 984)  upper  traced here, not drawn: wall-t6b3a1  a drawn line 2.4 yalm off
+    3.5 yalm down (173.2 to 169.7), 2.8 long  (1144, 980) -> (1152, 984)  upper  traced here, not drawn: wall-td76fd  a drawn line 2.4 yalm off
+    3.5 yalm down (173.2 to 169.7), 2.8 long  (896, 1064) -> (904, 1068)  upper  traced here, not drawn: wall-t6b3a1  a drawn line 2.4 yalm off
+    3.5 yalm down (173.2 to 169.7), 2.8 long  (1152, 1064) -> (1144, 1068)  upper  traced here, not drawn: wall-td76fd  a drawn line 2.4 yalm off
+    3.5 yalm down (173.2 to 169.7), 2.8 long  (980, 1144) -> (984, 1152)  upper  traced here, not drawn: wall-td76fd  a drawn line 2.4 yalm off
+    3.5 yalm down (173.2 to 169.7), 2.8 long  (1068, 1144) -> (1064, 1152)  upper  traced here, not drawn: wall-td76fd  a drawn line 2.4 yalm off
+    1.5 yalm down (169.6 to 168.0), 1.3 long  (1266, 830) -> (1266, 834)  hall  a drawn line 2.3 yalm off
+    1.5 yalm down (169.6 to 168.0), 1.3 long  (1266, 1214) -> (1266, 1218)  hall  a drawn line 2.3 yalm off
+    1.4 yalm down (173.0 to 171.6), 2.1 long  (856, 1174) -> (862, 1176)  upper  traced here, not drawn: wall-t6b3a1  a drawn line 2.2 yalm off
+    1.3 yalm down (173.0 to 171.7), 1.9 long  (874, 856) -> (872, 860)  upper  traced here, not drawn: wall-t6b3a1  a drawn line 2.1 yalm off
+    1.2 yalm down (173.0 to 172.0), 4.5 long  (1106, 1136) -> (1092, 1138)  upper  a drawn line 2.2 yalm off
+    1.2 yalm down (173.0 to 172.0), 3.8 long  (1136, 1104) -> (1138, 1092)  upper  a drawn line 2.2 yalm off
+    1.2 yalm down (173.0 to 171.9), 1.3 long  (910, 950) -> (910, 952)  upper  a drawn line 2.1 yalm off
+    1.2 yalm down (173.0 to 171.9), 1.3 long  (1138, 950) -> (1138, 952)  upper  a drawn line 2.1 yalm off
+    1.2 yalm down (173.0 to 171.9), 1.2 long  (950, 1138) -> (952, 1138)  upper  a drawn line 2.1 yalm off
+elsewhere, tallest first:
+    1.1 yalm down (157.4 to 156.1), 5.1 long  (792, 1160) -> (780, 1168)  hall
+    1.1 yalm down (169.3 to 168.2), 5.1 long  (1256, 1160) -> (1268, 1168)  hall
+    1.1 yalm down (165.3 to 164.2), 5.1 long  (1272, 1256) -> (1264, 1268)  hall
+    1.1 yalm down (161.4 to 160.1), 5.1 long  (1164, 1264) -> (1176, 1272)  hall
+  left out: 29 yalm of drops that an earlier trim shows too
+  179.3 yalm in all

@@ -1,0 +1,233 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "e19bcd92ecb9bb6bf6e724a13ad0bcd71a59b0b3",
+      "drawing.svg": "08e362815411a920c5f3cb3124faa744d2e79f65",
+      "labels.json": "9c032229a9fd8e24d2ec8bbcbf9c2c8497529f3c",
+      "map.svg": "506428804c667eb3e1a31dcab097bf26bd5ff5c3"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "E-10/d3",
+       "severity": "medium",
+       "category": "design",
+       "title": "The floor has one tone from -34 to 16 yalm"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "F-10/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "The exit arrow points past its name"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "K-6/c3",
+       "severity": "low",
+       "category": "missing",
+       "title": "Four thick stone columns in the big hall are left out"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "e19bcd92ecb9bb6bf6e724a13ad0bcd71a59b0b3",
+      "drawing.svg": "73642d894f3aca50b0ac40738da125ecea1268ed",
+      "labels.json": "9f0ab16670fe36e9d0434ae61f9f3f726abd4796",
+      "map.svg": "07133d8c712c012fdee0f3fa0dafec21cff5a334"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "E-10/d3",
+       "severity": "medium",
+       "category": "design",
+       "title": "Connected floor gets one tone, though it climbs from -34 to 16 yalm"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "8f8541c549351b5f2858598b845f99d99d1b9111",
+      "frame.json": "810908ff42b0c2fd75d717fb1eeeda2a3f816365",
+      "walkable.geojson": "5bc4342eaa56e5ccc6af77b133b9d183feebb17e"
+     },
+     "cartographer": {
+      "edges.geojson": "8ab868b1d3d974ce67ff2615c818eba5d9553d3f",
+      "features.geojson": "8f8541c549351b5f2858598b845f99d99d1b9111",
+      "frame.json": "810908ff42b0c2fd75d717fb1eeeda2a3f816365",
+      "trim.json": "9a90bb8e6c0bd66ae35d007cc0491e99c947ce1a",
+      "walkable.geojson": "5bc4342eaa56e5ccc6af77b133b9d183feebb17e"
+     },
+     "decorator": {
+      "drawing.svg": "73642d894f3aca50b0ac40738da125ecea1268ed",
+      "edges.geojson": "8ab868b1d3d974ce67ff2615c818eba5d9553d3f",
+      "features.geojson": "8f8541c549351b5f2858598b845f99d99d1b9111",
+      "frame.json": "810908ff42b0c2fd75d717fb1eeeda2a3f816365",
+      "trim.json": "9a90bb8e6c0bd66ae35d007cc0491e99c947ce1a",
+      "walkable.geojson": "5bc4342eaa56e5ccc6af77b133b9d183feebb17e"
+     }
+    }
+   }
+  },
+  {
+   "loop": 2,
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "why": "zone review r0",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "3f655cf9e52a38e1a8c183891f5a9c418c191228",
+      "drawing.svg": "90fe2be3e5b4961d6322927ff9528d1ed6c11109",
+      "labels.json": "9f0ab16670fe36e9d0434ae61f9f3f726abd4796",
+      "map.svg": "26d732b51dac4d5935ae79dfa99d887ba57fe15a"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "E-10/d3",
+       "severity": "medium",
+       "category": "design",
+       "title": "Connected floor gets one tone, though it climbs from -34 to 16 yalm"
+      },
+      {
+       "id": "F008",
+       "role": "compose",
+       "cell": "K-6/d2",
+       "severity": "low",
+       "category": "readability",
+       "title": "The one-way arrow's light border pales the ledge and the walls beside it"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "reviews": 1,
+   "zone": [
+    1,
+    0
+   ],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "8f8541c549351b5f2858598b845f99d99d1b9111",
+      "frame.json": "810908ff42b0c2fd75d717fb1eeeda2a3f816365",
+      "walkable.geojson": "5bc4342eaa56e5ccc6af77b133b9d183feebb17e"
+     },
+     "cartographer": {
+      "edges.geojson": "8ab868b1d3d974ce67ff2615c818eba5d9553d3f",
+      "features.geojson": "8f8541c549351b5f2858598b845f99d99d1b9111",
+      "frame.json": "810908ff42b0c2fd75d717fb1eeeda2a3f816365",
+      "trim.json": "9a90bb8e6c0bd66ae35d007cc0491e99c947ce1a",
+      "walkable.geojson": "5bc4342eaa56e5ccc6af77b133b9d183feebb17e"
+     },
+     "decorator": {
+      "drawing.svg": "90fe2be3e5b4961d6322927ff9528d1ed6c11109",
+      "edges.geojson": "8ab868b1d3d974ce67ff2615c818eba5d9553d3f",
+      "features.geojson": "8f8541c549351b5f2858598b845f99d99d1b9111",
+      "frame.json": "810908ff42b0c2fd75d717fb1eeeda2a3f816365",
+      "trim.json": "9a90bb8e6c0bd66ae35d007cc0491e99c947ce1a",
+      "walkable.geojson": "5bc4342eaa56e5ccc6af77b133b9d183feebb17e"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 medium, 2 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
+  }
+ ]
+}

@@ -1,0 +1,366 @@
+{
+ "format": "remapster-findings/2",
+ "map": "159/2",
+ "next_id": 8,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T09:51Z",
+   "reviewed": {
+    "decor.svg": "5b6d7a0f1db6d3d2b5618d4c3418cf1e7cb90c9f",
+    "drawing.svg": "0472dacbf34236e85f0ae9f9d84b787b53dc065b",
+    "labels.json": "9ca4700e197917cea791755e04923dabc407da7b",
+    "map.svg": "9a03df6420d653a9ef4b8590ba151bbd774df068"
+   },
+   "coverage": {
+    "I-5": "north exit open, stairs and fade right, arrow starts at the end of the way as on the game map",
+    "H-6": "bend and its fanned stairs match the texture, walls join, clean",
+    "I-6": "crossing with its round niche as on the game map, walls join, clean",
+    "E-6": "cave and fanned stairs match the texture, natural and built walls join, way fades out before the arrow",
+    "E-7": "altar room, drop line and side steps right (the free ends of ledge-t617cc are at the steps); the arrow's border pales the lines, raised for compose",
+    "J-6": "drop line at x 1256 with its west-going arrow is right (2 yalms); line pales under the arrow",
+    "K-6": "bend and stairs match the texture, clean",
+    "J-7": "stairs and cave match the data; its open end is an exit to Den of Rancor and has no arrow",
+    "K-7": "stairs, bend and cave match the data; its arrow starts just past the faded end, fine; pale strip in the cave raised for compose",
+    "F-7": "corridor end and round crossing as in the data and on the game map, clean",
+    "G-7": "four cells with door gaps as wide as the doors, clean",
+    "F-8": "crossing with its east niche and the round south end right, clean",
+    "G-8": "pond and island are there; the outer wall runs about 2 yalms inside the real one at north and south",
+    "H-7": "crossing and corridor right, door _mfc open over the full width",
+    "I-7": "long hall and door right; a faint darker patch on its flat floor before the door, raised for compose",
+    "H-8": "square corridor with the locked chamber inside, true walls and door gap, clean",
+    "I-8": "south part of the hall and its door jambs right, clean",
+    "D-8": "only the west wall of the apse on its edge, straight and closed, clean",
+    "E-8": "round room, apse platform with its edge (free ends at the side steps) and both doors right, clean",
+    "E-9": "corridor corner as in the data; the game map leaves it out, clean",
+    "J-8": "corridor corner as in the data and on the game map, clean",
+    "J-9": "mouth of the corridor into the hall, open as in the data; hall corner right, clean",
+    "F-9": "drop line and east-going arrow right, stairs match the texture; the line pales under the arrow",
+    "G-9": "four cells with their door gaps right, clean",
+    "G-10": "kitchen, tables and door right; the gap to the north recess is a hidden door: 3D shows a loose panel of that width in the wall, so the opening is right (R-07)",
+    "H-9": "crossing with its east niche right, clean",
+    "I-9": "north-west corner of the hall and its table right, clean",
+    "H-10": "crossing with its south niche right, corridor runs on, clean",
+    "I-10": "gallery over the lower corridor as the data has it, stairs open at the foot; lower door _mf1 lies under the upper way and has no line, which is right (F-07)",
+    "E-10": "stairs, bend and cave match the data, end open; a paler strip along the inner cave wall",
+    "J-10": "east gallery, stairs and upper passage right; dashed line is the lower hall wall under the gallery (F-07)",
+    "K-10": "upper passage to the next map open and fading, clean",
+    "J-11": "passage mouth and hall corner as in the data, table right, clean",
+    "K-11": "passage open and fading, clean",
+    "I-11": "south-west corner of the hall and its table right, clean"
+   },
+   "summary": "The map is sound: every way, door, stair and drop matches the data, and it reads as the game map with the missing parts added. No fault needs a role to go back at once. What is left are one exit without an arrow, which the label format cannot give, and small blemishes in the shading and in the garden."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T10:02Z",
+   "reviewed": {
+    "decor.svg": "5b6d7a0f1db6d3d2b5618d4c3418cf1e7cb90c9f",
+    "drawing.svg": "0472dacbf34236e85f0ae9f9d84b787b53dc065b",
+    "labels.json": "2f7abfbc03ef54ce49a7468d678c191f5f3d4c0c",
+    "map.svg": "8d1b0fd755e0bfac35db979c6e0c7fc9edd594e1"
+   },
+   "coverage": {
+    "E-6": "unchanged; pale strip in the cave still there (F003), rest right",
+    "I-6": "unchanged, clean but for the arrow's pale border (F002)",
+    "J-6": "unchanged; the drop line still pales under the arrow (F002)",
+    "K-6": "unchanged, clean",
+    "E-7": "unchanged; walls and drop still pale under the arrow (F002)",
+    "I-7": "unchanged; the faint patch by the door is still there (F004)",
+    "J-7": "the cave now has its own arrow, from its open end and clear of the other cave; pale strip still there (F003)",
+    "K-7": "the arrow now turns east from the cave's end and keeps clear of the other; pale strip still there (F003)",
+    "G-8": "unchanged; wall and shore as before (F005)",
+    "I-8": "unchanged, clean",
+    "J-8": "the new name Den of Rancor stands clear of the corridor wall and of the grid lines",
+    "I-9": "unchanged, clean",
+    "J-9": "unchanged, clean",
+    "E-10": "unchanged; pale strip in the cave still there (F003)"
+   },
+   "summary": "Both eastern caves now have their arrow and name, clear of each other and of the walls, so every exit is marked. Nothing else changed. Only low blemishes are left: four for compose and one for the cartographer."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "J-7/d3",
+   "box": [
+    1295,
+    848,
+    1336,
+    912
+   ],
+   "ids": [
+    "floor-29",
+    "exit.zone_line:z4fc"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The western of the two eastern cave exits has no arrow",
+   "text": "The cave end at about (1328, 903) leads to Den of Rancor (exit z4fg), but nothing marks it: it fades out with no arrow, and a player takes it for an unfinished cave. The exit z4fc, 93 px away, has the arrow and the name. E-05 lets both share the label, and its sheet shows one arrow from each road to the one name. The decorator reports that a label holds only one arrow. Right would be a second arrow from the end of floor-29 towards the shared label exit.zone_line:z4fc.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The cave end at J-7 now has an arrow and a name, exit.zone_line:z4fg. That the name stands twice is a finding of its own, for compose."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "E-7/c1",
+   "box": [
+    622,
+    800,
+    658,
+    860
+   ],
+   "ids": [
+    "one-way-altar",
+    "one-way-north",
+    "one-way-south-west",
+    "ledge-tf9b12",
+    "ledge-t617cc",
+    "ledge-t4a581",
+    "ledge-1"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The light border of the one-way arrows washes out the drop lines",
+   "text": "The light border of the red arrows lies over the walls and ledges and pales them, so the drop line is weakest just where the arrow crosses it. In the altar room both side walls of the narrow way (x 633 and 647) and the drop at y 845 turn pale too. E-09 asks for a soft light border, but round a symbol no line should be taken away (L-06). Right: the border lightens the floor only, the lines keep their full colour. Also in: J-6, F-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Looked at E-7 and J-6 again: the ledges and the side walls are still pale under the arrows' light border."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "compose",
+   "cell": "E-10/b3",
+   "box": [
+    614,
+    1295,
+    652,
+    1322
+   ],
+   "ids": [
+    "floor-24",
+    "floor-3",
+    "floor-15",
+    "floor-29"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "A pale strip along the inner cave walls",
+   "text": "In the short pieces past the cave exits the ground is paler than the rest along the inner wall, about 6 px wide and with a visible start where the piece meets the cave's own floor. Natural ground should be darkest at its wall (F-01), and go on without a seam (E-02). The outer walls are right. Also in: E-6, J-7, K-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The pale strip along the inner cave wall is still there in E-6, J-7, K-7 and E-10."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "compose",
+   "cell": "I-7/c3",
+   "box": [
+    1158,
+    886,
+    1178,
+    928
+   ],
+   "ids": [
+    "wall-14"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "A faint dark patch on the flat floor of the long hall",
+   "text": "West of the door _mfb a soft oval shadow lies on the hall's floor, round about (1170, 907), beside the short door jamb wall-14. The floor is flat there on both sides (height map 0), so there is no drop to cast it, and no other door jamb has one. Right: an even tone (H-01, H-06).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The faint oval west of the door _mfb is still there, seen at zoom 10."
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "cartographer",
+   "cell": "G-8/b2",
+   "box": [
+    838,
+    970,
+    922,
+    1078
+   ],
+   "ids": [
+    "wall-t61e1f",
+    "floor-16"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Garden: outer wall and shore a little off",
+   "text": "Along the pond the outer wall wall-t61e1f runs up to 7 px (2 yalms) inside the real one: the texture has the water reach y 973 in the north and y 1075 in the south between x 870 and 921, with a straight slanted side to about (843, 1000), and only the floor east of x 921 is bounded at y 979 and 1069. The shore of the drawn floor also has a bump at (886, 996), which is a tree root over the water: the island's edge there is a smooth curve ending in a straight run at y 998. If the shore changes, the decorator's pond-garden and pond-garden-edge must follow.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The cartographer has not run since; wall-t61e1f and the shore are the same."
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The cave of the long hall has its own label Den of Rancor, with an arrow from the end of the cave. The format holds one arrow per label, so I took the second way the finding gives. The name of the eastern cave moved east and its arrow turned, so that the two keep apart. The same name now stands twice within 160 px, against E-05.",
+     "changed": [
+      "exit.zone_line:z4fg",
+      "exit.zone_line:z4fc"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Each cave has an arrow from its own open end to a name of its own. The arrows part, cross no wall and do not point at the other cave, so the two no longer read as one way. The second name is accepted here, as the finding itself allowed it."
+    }
+   ],
+   "role": "decorator",
+   "cell": "J-7",
+   "box": [
+    1262,
+    838,
+    1430,
+    960
+   ],
+   "ids": [
+    "exit.zone_line:z4fc"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The cave at J-7 leaves the zone with no arrow and seems to join the cave at K-7",
+   "text": "Two caves lead to Den of Rancor here: the one of the long hall (fades out near 1332,900) and the one of the north-eastern stairs (fades out near 1420,945). They share one label, which E-05 allows, but only the second has an arrow. The open end of the first points at the side of the second, about 25 px away, so a player reads one cave that joins the long hall to the north-eastern stairs. In the data they are two separate ways out (z4fg and z4fc in exits.json); every other exit on the zone's maps has its arrow. Right: an arrow from the end of each cave towards the one name, as the sheet of E-05 shows, clear of the walls and of the other cave. If a label can hold one arrow only, give the J-7 cave an exit label of its own, with its arrow.",
+   "status": "fixed"
+  },
+  {
+   "id": "F007",
+   "role": "compose",
+   "cell": "K-8/a2",
+   "box": [
+    1308,
+    985,
+    1780,
+    1077
+   ],
+   "ids": [
+    "exit.zone_line:z4fg",
+    "exit.zone_line:z4fc"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "Den of Rancor stands twice for two exits 93 px apart",
+   "text": "The two eastern caves each have a label Den of Rancor, side by side, while E-05 asks for one shared name for exits to the same zone within 160 px. The decorator had no other way, as a label holds one arrow only, and the map reads well as it is. Right: a label that can hold two arrows; then exit.zone_line:z4fg can go and exit.zone_line:z4fc gets an arrow from each cave. Until then the two names are the better choice: do not take one away.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

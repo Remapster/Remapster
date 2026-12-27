@@ -1,0 +1,7 @@
+import json
+p='out/review-delta.json';d=json.load(open(p))
+d['summary']="The map follows the data and the game map closely: every way, both passages and the three bridges are open, and chasms and pools read well. One fault: the lava pit in the south-west chamber is drawn over a piece of rock floor inside its ring. Nothing else needs a change."
+d['new']=[{"role":"cartographer","cell":"G-10/b1","box":[850,1220,892,1260],"ids":["wall-33","floor-1"],"severity":"medium","category":"correctness",
+"title":"The pit wall-33 covers the rock floor inside its ring of lava",
+"text":"In the texture and height maps this lava is a ring open to the south-west, not a full pool. Inside it lies a rock floor of two joined lobes, about x 855 to 870, y 1232 to 1250 and x 868 to 883, y 1242 to 1254, at 8 to 9 yalms, the height of the chamber floor beside it (9.1 to 9.8); the lava lies at 6. It joins the chamber floor without a step at the gap round 860,1250 (8.7, 9.1, 9.8 yalms going south at x 860). The pit fill covers about 120 square yalms of that rock, two fifths of the pit, so the map says nobody can walk there; the small bay at 868,1242 shows little of it. Right: keep the pit, but lead its one closed line round the lava only, as a C: outer rim about as now on the north and east, and the inner side round both lobes, open at 860,1250, with the rock as floor in floor-1. The west arm of the lava is only 3 to 6 px wide; it may be simplified or end sooner, as long as the rock stays floor and its way in stays open."}]
+json.dump(d,open(p,'w'),indent=1)

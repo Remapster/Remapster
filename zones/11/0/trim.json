@@ -1,0 +1,159 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "tunnels",
+   "why": "every tunnel, cave walkway and platform of the mine, the rock over them cut away; in the timber hall at K-10 its lower floor",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      155,
+      0,
+      512,
+      512
+     ],
+     "why": "the rock and timber roofs over the tunnels and caves"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      0,
+      115.5,
+      155,
+      400
+     ],
+     "why": "the same roofs in the west; the ways past exits z0b0 and z0b4 have their own cuts below, since no walkable floor there sets a height"
+    },
+    {
+     "op": "cut",
+     "h": 2,
+     "box": [
+      110,
+      400,
+      151.5,
+      420
+     ],
+     "why": "the tunnel roof over the way past exit z0b0 to North Gustaberg, whose floor is at -6 to 0"
+    },
+    {
+     "op": "cut",
+     "h": -1,
+     "box": [
+      151.5,
+      400,
+      155,
+      420
+     ],
+     "why": "the same tunnel roof where the way comes down to the exit, its floor at -6 to -2"
+    },
+    {
+     "op": "cut",
+     "h": 19,
+     "box": [
+      130,
+      90,
+      155,
+      115.5
+     ],
+     "why": "the tunnel roof over the way past exit z0b4 to Gusgen Mines, whose floor is at 16"
+    }
+   ]
+  },
+  {
+   "name": "hall-upper",
+   "why": "the upper walks of the timber hall at K-10, which lie over its lower floor; only the hall is shown",
+   "target": [
+    {
+     "source": "main",
+     "level": 1
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      350,
+      317,
+      369,
+      339
+     ],
+     "h": [
+      -12.5,
+      -3
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock over the hall's upper walks"
+    },
+    {
+     "op": "drop",
+     "box": [
+      0,
+      0,
+      340,
+      512
+     ],
+     "h": [
+      -100,
+      100
+     ],
+     "why": "the rest of the mine west of the hall: the tunnels trim shows it"
+    },
+    {
+     "op": "drop",
+     "box": [
+      340,
+      0,
+      512,
+      304
+     ],
+     "h": [
+      -100,
+      100
+     ],
+     "why": "the tunnel north of the hall: the tunnels trim shows it"
+    },
+    {
+     "op": "drop",
+     "box": [
+      340,
+      352,
+      512,
+      512
+     ],
+     "h": [
+      -100,
+      100
+     ],
+     "why": "the tunnels south of the hall: the tunnels trim shows them"
+    },
+    {
+     "op": "drop",
+     "box": [
+      384,
+      304,
+      512,
+      352
+     ],
+     "h": [
+      -100,
+      100
+     ],
+     "why": "the tunnel east of the hall: the tunnels trim shows it"
+    }
+   ]
+  }
+ ]
+}

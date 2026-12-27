@@ -1,0 +1,243 @@
+{
+ "format": "remapster-findings/2",
+ "map": "208/8",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T12:40Z",
+   "reviewed": {
+    "decor.svg": "01c11cbe6238a7bf9b12c17ea423a36ff3450b5d",
+    "drawing.svg": "fa7b0263645847e99e2fd9bb5339fb8009795a2a",
+    "labels.json": "56a111be6a89a8b9d9fd92f07a66857833d360bc",
+    "map.svg": "c9dc1bb5230423d55a6570ccc3fd996cdc1ff280"
+   },
+   "coverage": {
+    "D-4": "cave way bends as in the data, both walls whole",
+    "E-4": "way and corner follow the data; the boulder at the wall is rightly left out",
+    "D-5": "way runs through, walls join, rock mound left out as floor",
+    "E-5": "way opens into the chamber with no line across; walls follow the data",
+    "C-5": "corner and tunnel follow the data, no gap",
+    "C-6": "way open at the exit line, walls go on past it",
+    "D-6": "short way past the exit fades out; arrow starts at its end and points where the tunnel runs on, name clear on paper",
+    "F-5": "chamber wall joins; glowing rocks at the wall rightly left out",
+    "E-6": "chamber's south-west side follows the data, boulder left out",
+    "F-6": "way leaves the chamber open and at true width",
+    "F-7": "way at true width; darker floor at its east end is the shadow of the higher chamber (H-06)",
+    "G-7": "chamber closed against the cave way on purpose; way below dashed; trap floor plain (R-07)",
+    "F-8": "hall's west end closed by earth, natural wall joins the built ones",
+    "G-8": "hall straight, side ways open at true width, corners join",
+    "H-7": "chamber follows the data, boulder left out",
+    "I-7": "chamber follows the data, rocks and poles left out",
+    "H-8": "hall clean, both side ways open",
+    "I-8": "hall narrows to the east way, corners square and joined",
+    "G-9": "chamber closed all round, boulder and poles left out; the lines in the texture are sacks",
+    "H-9": "chamber follows the data, poles and boulder left out",
+    "I-9": "chamber follows the data, rocks left out, walls whole",
+    "J-8": "way to the next map open and fading out"
+   },
+   "summary": "The hall, its six chambers and the cave way follow the data and read well; every way is open, the exit and the passage to the next map are clear. No finding. The end of the cave way under the G-7 chamber is dashed at its true place, and the trap floor there is plain floor by R-07."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T13:04Z",
+   "reviewed": {
+    "decor.svg": "d1a42a0168aec523b3bb423e991aa0c716c89f98",
+    "drawing.svg": "3aa4ac907e8b71d72c7c801f71a18d5dcfc0265b",
+    "labels.json": "56a111be6a89a8b9d9fd92f07a66857833d360bc",
+    "map.svg": "3b0b65777697c7c4c4c8225721dc0c5e7a3aac86"
+   },
+   "coverage": {
+    "D-5": "unchanged, way whole",
+    "D-6": "exit way and arrow unchanged and clear",
+    "E-5": "unchanged, way opens into the chamber",
+    "E-6": "big rock now a closed outline with no floor in it, way round it wide",
+    "F-5": "unchanged, wall whole",
+    "F-6": "unchanged, way leaves the chamber open",
+    "F-7": "unchanged; shadow at the chamber's foot is meant",
+    "G-7": "rim line sits on the top of the bowl's slope and meets the chamber wall at both ends; the bowl cut off is meant; arrow runs from the neck down into it",
+    "F-8": "unchanged, earth closes the west end",
+    "G-8": "arrow's tail stands free in the neck, hall unchanged",
+    "H-7": "four egg racks and the big rock stand where the texture has them, room to walk round",
+    "I-7": "big rock outlined at its place, no floor in it",
+    "H-8": "unchanged, hall clean",
+    "I-8": "unchanged, corners join",
+    "G-9": "unchanged; the round boulder is low and stays out",
+    "H-9": "big rock outlined at its place, no floor in it",
+    "I-9": "unchanged, walls whole",
+    "J-8": "unchanged, way to the next map open and fading out"
+   },
+   "summary": "The bowl of the G-7 chamber now has its rim line and an arrow into it, four big rocks are outlined and the H-7 chamber has its egg racks. All three open findings are fixed and nothing new was found. The rest of the map is as it was: every way open, exit and passage clear."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F004",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The rim is drawn as a natural ledge across the neck, through (876,922), (883,927), (906,927), (930,915), at the top of the slope. It goes on past the places you named, to the chamber's wall in the north-west (885,845) and in the east (951,890): measured round the bowl, the sides reach more than 50 degrees along all of it. The gentlest place is the west side, near (865,897), at 50 to 51 degrees; no opening is left there, as it is no easier way out.",
+     "changed": [
+      "ledge-tcf4b7"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-tcf4b7 crosses the neck and runs round the bowl to the chamber wall at both ends. Height profiles across it in the south, west, north-west and east show the drop from about -1 to -5 starting at the line or within about a yalm of it, so it stands at the top of the slope. No gap is left, and that is right: no side is an easy way out."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-7",
+   "box": [
+    862,
+    900,
+    942,
+    934
+   ],
+   "ids": [
+    "floor-6"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The sand pit has no line at its rim",
+   "text": "The G-7 chamber is a sand pit: from its neck in the south the floor drops from -1.4 to about -6 round (906, 886), 2 yalms of that within about 1 yalm at (906, 925). People cannot walk up that (W-05). Map 6 draws the rim of the same kind of pit (ledge-teab7c, ledge-3); here nothing shows the drop. Right: a natural ledge across the neck, about through (875, 917), (884, 924), (906, 925), (931, 911), joined to the walls on both sides. Look at the exact line in the height map, and leave it open only where the slope can be walked.",
+   "status": "fixed"
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F010",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The four rocks have a closed natural outline along the foot, with no floor inside and no hole mark. The round boulder in the G-9 chamber (915,1178) is about as wide, but only about 2 yalms high, so it stays out with the smaller ones.",
+     "changed": [
+      "wall-taf7c8",
+      "wall-t04657",
+      "wall-t81b96",
+      "wall-t16bde",
+      "floor-7",
+      "floor-8",
+      "floor-10",
+      "floor-4"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-taf7c8, wall-t04657, wall-t81b96 and wall-t16bde are closed outlines that fit the rocks in the texture, with no floor in them and no hole fill. Leaving out the round boulder in the G-9 chamber is fine: it is only about 2 yalms high."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-7",
+   "box": [
+    996,
+    880,
+    1176,
+    1150
+   ],
+   "ids": [
+    "floor-7",
+    "floor-8",
+    "floor-10",
+    "floor-4"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The big rocks in the caves are left out",
+   "text": "Map 1 draws the rocks in its caves and side chambers from about 15 square yalms and 3 yalms tall as closed natural outlines; this map draws none of the same size (Z-01). Here: (1012, 894), 20 square yalms, (1164, 887), 17, (1036, 1134), 29, and (677, 726), 15. Smaller ones can stay out. Right: a closed rm-s-wall along each rock's foot, with the floor open inside and no hole mark.",
+   "status": "fixed"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F011",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The four racks are drawn as thin lines with four small circles each, two upright and two level, at the places of the texture. Map 1 is not in this folder, so the look follows your description: please compare the size of the circles (2 px radius) and the line (rm-s-decoration) with egg-rack-1 there.",
+     "changed": [
+      "egg-rack-1",
+      "egg-rack-2",
+      "egg-rack-3",
+      "egg-rack-4"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The four racks lie where the texture has them, two upright and two level, four eggs each, clear of the rock and the walls. The likeness to map 1 cannot be checked from this folder."
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-7",
+   "box": [
+    1012,
+    870,
+    1048,
+    928
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The egg racks of the H-7 chamber are left out",
+   "text": "Map 1 draws the racks of white eggs in its chamber at (1282, 1536) as thin lines with small circles (egg-rack-1 and the others). The H-7 chamber here has the same four-egg racks and shows nothing (Z-01). Right: the same drawing: two upright racks at x 1032 and x 1043, from y 873 to 899, and two level ones, from (1017, 911) to (1043, 912) and from (1014, 923) to (1041, 925), four eggs each.",
+   "status": "fixed"
+  }
+ ]
+}

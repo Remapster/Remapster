@@ -17,12 +17,25 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (tunnel 0.996, bridge 0.996; all floor 0.995); marked not floor, in none of these shares: 46.1 m.u.² of reached floor: tunnel.ops[1] 39.3 (five burrow holes high in the wall of the shell cave, 4 to 10 yalms over its floor: nobody can climb into them); tunnel.ops[2] 6.8 (ledge and rock over the mouth of the stream tunnel in the north wall, cut off from the hall floor); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "4299e5eb6fb67c39543e6539b99e9a2030d8984a",
+    "frame.json": "4e59935fadc007d87749760cf3ea58e92cc98914",
+    "walkable.geojson": "1ecaef1f58a4fcf2b30e0287b6b2ad417d6e20c0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "galleries",
-   "text": "Two raised galleries run along the main hall, north (v about 255 to 264) and south (v about 280 to 291). Their floor is at about 5.5 yalms, the hall's at about 0. The edge between is a rock drop, not a full wall, and it is one of the inner lines the game's map draws here. The small white holes along it are rock columns cut through by the trim, not pits.",
    "applies_to": {
     "box": [
      224,
@@ -31,6 +44,8 @@
      292
     ]
    },
+   "id": "galleries",
+   "text": "Two raised galleries run along the main hall, north (v about 255 to 264) and south (v about 280 to 291). Their floor is at about 5.5 yalms, the hall's at about 0. The edge between is a rock drop, not a full wall, and it is one of the inner lines the game's map draws here. The small white holes along it are rock columns cut through by the trim, not pits.",
    "for": [
     "cartographer",
     "decorator",
@@ -40,8 +55,25 @@
    "at": "2026-12-22"
   },
   {
-   "id": "shell-cave",
-   "text": "Round cave with a giant shell at (277, 315). The data's door _4t2 is that shell: there is no doorway to open in a wall. The dark patches along the east wall are pools of water at 4.5 yalms; the cave's wall runs behind them, and the preview's wall lines are incomplete there. The dark spoke at (287, 326) is what is left of a burrow hole high in the wall: do not draw it.",
+   "id": "rock-bridge-trims",
+   "applies_to": {
+    "box": [
+     266,
+     262,
+     278,
+     283
+    ]
+   },
+   "text": "A rock bridge at about 4.7 yalms crosses the main hall from the north gallery to the south one, with the hall floor at about -1.4 under it. The trim bridge shows it, the trim tunnel shows the floor below; everywhere else the two show the same. In the texture its colour is that of the hall, so it is easy to miss: the height map and the preview's wall lines of the trim bridge show its two edges. The drawing has it already (floor-L1), and nothing there has to change for the new trim.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
    "applies_to": {
     "box": [
      256,
@@ -50,6 +82,8 @@
      341
     ]
    },
+   "id": "shell-cave",
+   "text": "Round cave with a giant shell at (277, 315). The data's door _4t2 is that shell: there is no doorway to open in a wall. The dark patches along the east wall are pools of water at 4.5 yalms; the cave's wall runs behind them, and the preview's wall lines are incomplete there. The dark spoke at (287, 326) is what is left of a burrow hole high in the wall: do not draw it.",
    "for": [
     "cartographer",
     "decorator",
@@ -59,8 +93,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "stream",
-   "text": "A stream runs north to south under the hall, 5 to 11 yalms below its floor. It shows in two openings in the floor, with a land bridge between them at v about 238 to 242, which is the way east. The game's map draws both openings. The dark boxes at (429, 220) and (433, 255) are the stream's tunnel mouths, no floor.",
    "applies_to": {
     "box": [
      422,
@@ -69,17 +101,17 @@
      257
     ]
    },
+   "id": "stream",
+   "text": "Two dry holes in the hall floor, north (u 424 to 434, v 227 to 238) and south (u 429 to 436, v 242 to 251), with a land bridge between them at v 238 to 242, which is the way east. Their bottom is 6 to 11 yalms below the floor. The data flags it as water, but in the dark filter it is bare rock (finding F005), so they are holes, not water. Each reaches the cave wall: the north one opens under the north wall, the south one ends at the foot of the south wall. The game's map draws both. The dark boxes at (429, 221) and (433, 255) are the tunnel under the hall going on: no floor, and not part of the holes. The preview's wall lines run on into those boxes and leave the holes' outlines open: do not take them over as they are.",
    "for": [
     "cartographer",
     "decorator",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "pools",
-   "text": "The dark soft patches at (231, 319), (242, 313), (249, 319) and (330, 279) are small pools of water. The game's map does not draw them.",
    "applies_to": {
     "box": [
      226,
@@ -88,6 +120,8 @@
      323
     ]
    },
+   "id": "pools",
+   "text": "The dark soft patches at (231, 319), (242, 313), (249, 319) and (330, 279) are small pools of water. The game's map does not draw them.",
    "for": [
     "cartographer",
     "decorator"
@@ -96,8 +130,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "map-edges",
-   "text": "Floor that goes on into another map of the zone is cut straight: the hall at u 448, side tunnels at the top at (240, 240), (304, 240), (368, 208) and (400, 208), and one at the bottom at (336, 304). Leave these ends open; they are no walls.",
    "applies_to": {
     "box": [
      230,
@@ -106,6 +138,8 @@
      306
     ]
    },
+   "id": "map-edges",
+   "text": "Floor that goes on into another map of the zone is cut straight: the hall at u 448, side tunnels at the top at (240, 240), (304, 240), (368, 208) and (400, 208), and one at the bottom at (336, 304). Leave these ends open; they are no walls.",
    "for": [
     "cartographer",
     "reviewer"
@@ -114,8 +148,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "west-loop",
-   "text": "The zone line to Eastern Altepa Desert is at (80, 269). The tunnel goes on past it, round to a closed end at (56, 290). The game's map stops at the zone line with an arrow, so the part beyond is probably never walked. It is in the walkable data and kept in the trim.",
    "applies_to": {
     "box": [
      43,
@@ -124,6 +156,8 @@
      293
     ]
    },
+   "id": "west-loop",
+   "text": "The zone line to Eastern Altepa Desert is at (80, 269). The tunnel goes on past it, round to a closed end at (56, 290). The game's map stops at the zone line with an arrow, so the part beyond is probably never walked. It is in the walkable data and kept in the trim.",
    "for": [
     "cartographer",
     "reviewer"
@@ -133,12 +167,12 @@
   },
   {
    "id": "removed-shapes",
-   "text": "The trim removes only the cave roof and what hangs from it. No shape the game's map draws was seen to be lost.",
+   "text": "The trims remove only the cave roof and what hangs from it. The trim tunnel also lacks the rock bridge over the main hall, which the game's map draws: the trim bridge shows it.",
    "for": [
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -153,6 +187,19 @@
    },
    "outputs": {
     "trim.json": "1452e6b3bd88848f09e0cbb9073b92b707e8c45f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "4299e5eb6fb67c39543e6539b99e9a2030d8984a",
+    "frame.json": "4e59935fadc007d87749760cf3ea58e92cc98914",
+    "walkable.geojson": "1ecaef1f58a4fcf2b30e0287b6b2ad417d6e20c0"
+   },
+   "outputs": {
+    "trim.json": "e8c68839d23c8c40292f4d4ec1ada53f5d5f055a"
    }
   }
  ]

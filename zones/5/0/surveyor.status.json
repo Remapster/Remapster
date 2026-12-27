@@ -1,0 +1,187 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (surface 0.991, tunnels 0.997, ridge-middle 0.999, ridge-upper 0.999; all floor 0.992); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "a993c4d60aed3f0e98981e6aa34439e6bddd2620",
+    "frame.json": "4f6507ebec2131e8f18a8619c11c4aa6ecbeb1fc",
+    "walkable.geojson": "fb10a0b4154b98761666564c9786b66efbfdb398"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "tunnels-under-fields",
+   "text": "The zone has open snow fields (trim surface) and ice tunnels (trim tunnels), about 30 yalm under the fields or through the rock between them. The game map draws only the tunnels' mouths. walkable level 1 is misleading here: its strips are the snow field above a tunnel, not bridges, so do not draw P7, P10, P13 as raised ways. The tunnels are the lower floor.",
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ridge-tunnels",
+   "text": "Inside Thousandfall Ridge lies a closed tunnel network in three storeys that cross over each other: the lowest is in the trim tunnels, then ridge-middle and ridge-upper. The data counts it as floor nobody reaches; the brief's boxes _051 to _057 stand at its mouths in the falls, so I think people slide into it. Whether to draw it, and with paler lines or not, is open. No share counts it: I checked it by eye. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     172,
+     256,
+     232,
+     310
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ridge-falls",
+   "text": "The steep snow falls below the ridge (F-9 to F-10, and west toward E-9) are no walkable floor in the data, so the walkable floor has a gap there. The game map draws the land through without a break. People can only go down. The straight lines at the ridge's west and south edge in the preview, x 188 and y 292, are where the walkable floor ends at the top of the falls.",
+   "applies_to": {
+    "box": [
+     170,
+     258,
+     220,
+     310
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "holes-in-fields",
+   "text": "Small black specks on the snow in the surface trim are holes with a shaft down to a tunnel below, not rocks. At, in map units: (260,163.5) (276,163.5) (292,163.5) (308,163.5) (276,171.5) (300,179.5) (356,204) (348,220) (364,244) (332,284) (332,300).",
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ridge-shafts",
+   "text": "The black ovals in ridge-upper at (188,275) and (205,292) are shafts seen from above, not floor. In every tunnel trim a black end piece is the tunnel's own roof left where it closes or climbs out.",
+   "applies_to": {
+    "box": [
+     186,
+     273,
+     207,
+     294
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bearclaw-link",
+   "text": "A tunnel goes from the Bearclaw Pinnacle tunnels at (276,238) south to (276,260) and on to (262,276), with a branch east to exit z05c at (292,240) and a dead end at (284,259). The data does not count it as reached; the trim tunnels shows it open.",
+   "applies_to": {
+    "box": [
+     262,
+     235,
+     298,
+     278
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-tunnel-crossing",
+   "text": "At (331,172) one tunnel crosses over another: the picture shows the upper one, and about 4 square map units of the lower are hidden under it.",
+   "applies_to": {
+    "box": [
+     329,
+     169,
+     335,
+     175
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-trees",
+   "text": "The trim surface removes the conifers of the lowest field (J-10, K-11 and beside it): their crowns hide the floor. The game map draws no trees there.",
+   "applies_to": {
+    "box": [
+     272,
+     314,
+     360,
+     366
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "xarcabard-exit",
+   "text": "The last piece of the way out to Xarcabard is a tunnel. It is in the trim tunnels, not in surface.",
+   "applies_to": {
+    "box": [
+     193,
+     376,
+     199,
+     387
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "mountain-lines",
+   "text": "Most lines of the surface preview outside the fields are backdrop crags. The field edges are low snow banks, traced only in pieces: take them from the walkable floor. A lower waist or longer reach did not help. The black tunnel pieces in the voids of the surface picture are roofs of tunnels, which the trim tunnels shows.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "a993c4d60aed3f0e98981e6aa34439e6bddd2620",
+    "frame.json": "4f6507ebec2131e8f18a8619c11c4aa6ecbeb1fc",
+    "walkable.geojson": "fb10a0b4154b98761666564c9786b66efbfdb398"
+   },
+   "outputs": {
+    "trim.json": "5a73e097891c7f79bd40418116351cbbc66b6f61"
+   }
+  }
+ ]
+}

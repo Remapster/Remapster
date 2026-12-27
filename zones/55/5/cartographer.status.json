@@ -1,0 +1,242 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "560d7c07ed7692ce5b5ee6d7b294e99014f5af6e",
+    "features.geojson": "b88a3668e903c7d906d958208636d936b845d173",
+    "frame.json": "d2a4b35c3fb7e34c2d61965862674b413ecf38c2",
+    "trim.json": "d1cfbac349f75ed8bcb35311ec78bb7e479aed34",
+    "walkable.geojson": "88d9009e208ba48e3cfccb4d4afd9fe61acd9718"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "aa1fbb04baa4260de15430f0d48491e3f48d43fe",
+    "features.geojson": "b88a3668e903c7d906d958208636d936b845d173",
+    "frame.json": "6b7eaf4aeb2619f8b9882519d15c81ec0910aa4c",
+    "trim.json": "e2c71d2e7efc62675066ddc4126422335f28ef92",
+    "walkable.geojson": "2055b9b2fa7c4c5d1afc0218b18a74fb867f138e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "bridges-out",
+   "text": "Four broken bridges lead off this map to neighbouring maps: west to 55/2, north over the boulder to the ship of 55/7, from the north-east islet to 55/8, from the north-west islet to 55/6. The data has each bridge, so they are drawn as passages that fade out. The game map draws none of them and shows a closed shore there.",
+   "applies_to": {
+    "box": [
+     785,
+     780,
+     1320,
+     1175
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sea-cuts-west",
+   "meant": true,
+   "text": "The data's cut runs through open water here. No way leads over it, so there is no floor.",
+   "applies_to": {
+    "box": [
+     826,
+     1203,
+     838,
+     1215
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sea-cuts-north",
+   "meant": true,
+   "text": "The data's cut runs through open water north of the north-west islet. No way leads over it, so there is no floor.",
+   "applies_to": {
+    "box": [
+     954,
+     762,
+     1020,
+     777
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "water",
+   "text": "All land here is surrounded by sea, up to the coast line. The closed shape at (1090,1170) is an inlet with water in it, no pit and no rock. The rock outlines inside the land and the stacks on the coast are rock: no water in them.",
+   "applies_to": {
+    "box": [
+     1068,
+     1149,
+     1111,
+     1192
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-stacks",
+   "text": "Closed shapes without floor are solid rock, as on the game map: stacks at (1088,950), (1019,1208), (1088,1228), pillars at (1102,1120) and (1096,1195). The two small ones at (989,796) and (1054,987) are pointed rocks on the islets, which the game map leaves out; they stand 5 to 7 yalms over the ground.",
+   "applies_to": {
+    "box": [
+     980,
+     780,
+     1115,
+     1245
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnels",
+   "text": "Two covered ways through the rock, at (1049,897) and (956,1057). The game map draws unbroken rock; the 3D view shows daylight through both.",
+   "applies_to": {
+    "box": [
+     940,
+     884,
+     1058,
+     1070
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "upper-cave",
+   "text": "The cave floor lies at 8 to 16 yalms. People can walk up into it from the south at (930,1160). Its west side, over the shore, is a drop of about 8 yalms, drawn as a ledge. The small rock at (921,1120) and the line south of it are a drop of 2 to 4 yalms inside the cave.",
+   "applies_to": {
+    "box": [
+     844,
+     1090,
+     956,
+     1172
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ship-stairs",
+   "text": "Ship: two flights side by side from the middle deck up to the west deck, about (1200,1050), climbing west over the full width. One flight up to the east deck, about (1224,1047), climbing east, in the opening between ledge-101 and ledge-102. Mast stumps at about (1195,1053) and (1222,1040). Outside the rails of the east deck a strip about 3 to 4 px wide lies at the height of the middle deck on each side; it is too narrow to draw, so both ledges run on to the ship's side.",
+   "applies_to": {
+    "sub_area": "ship"
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "debris-gates",
+   "text": "Doors _jj1 (1017,1190) and _jj2 (1087,932) are heaps of planks between a boulder at the rock wall and a stack. Each way is about 8 px wide and drawn open, with no line across. The data does not say when they open.",
+   "applies_to": {
+    "box": [
+     1008,
+     918,
+     1098,
+     1200
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "560d7c07ed7692ce5b5ee6d7b294e99014f5af6e",
+    "features.geojson": "b88a3668e903c7d906d958208636d936b845d173",
+    "frame.json": "d2a4b35c3fb7e34c2d61965862674b413ecf38c2",
+    "trim.json": "d1cfbac349f75ed8bcb35311ec78bb7e479aed34",
+    "walkable.geojson": "88d9009e208ba48e3cfccb4d4afd9fe61acd9718"
+   },
+   "outputs": {
+    "drawing.svg": "0ced8cae89adea74d7bc79b371f9f6f769d8ff1d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "aa1fbb04baa4260de15430f0d48491e3f48d43fe",
+    "features.geojson": "b88a3668e903c7d906d958208636d936b845d173",
+    "frame.json": "6b7eaf4aeb2619f8b9882519d15c81ec0910aa4c",
+    "trim.json": "e2c71d2e7efc62675066ddc4126422335f28ef92",
+    "walkable.geojson": "2055b9b2fa7c4c5d1afc0218b18a74fb867f138e"
+   },
+   "outputs": {
+    "drawing.svg": "70a9c0d1cce2cfd0f5da0204ca078e19a330dcbb"
+   }
+  }
+ ]
+}

@@ -1,0 +1,205 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "c1915ee5ceac290c2038699440def9f7488e1c9c",
+      "drawing.svg": "33342de2a563043d0adba2bb9677124b374ca7b4",
+      "labels.json": "c9465ce4cca09e70836c3838c03719bc4539e019",
+      "map.svg": "d60ea8b608b85f2cd521772b2c9f090a3c661526"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "J-9/b4",
+       "severity": "high",
+       "category": "wrong",
+       "title": "wall-t2a955 closes the corridor mouth at the east spiral stairs"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "F-6/d4",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "The round platform in the north-west hall is a lopsided polygon"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "I-9/c3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The basin south-east of the great hall has lost its neck"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "8fcb57865b080abc78fc65c7a6e3fc0b43a61c94",
+      "drawing.svg": "593e408bc19ebd0972ef23f6321532d682407606",
+      "labels.json": "c9465ce4cca09e70836c3838c03719bc4539e019",
+      "map.svg": "60613fc69a85eaa46ca343e77debe8762b668741"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "d1294fe1f0991396577e10c4b2e4d4690591e753",
+      "frame.json": "70ea34a4fc78d1b3234346141e096965827540e9",
+      "walkable.geojson": "e87c62d571cebe1073b93ec02a0e972bcfc34ca0"
+     },
+     "cartographer": {
+      "edges.geojson": "6766903d13030efe35e43312cfcad2510936f5f1",
+      "features.geojson": "d1294fe1f0991396577e10c4b2e4d4690591e753",
+      "frame.json": "70ea34a4fc78d1b3234346141e096965827540e9",
+      "trim.json": "96dd74d160c5831baa59394be15fb5e9ee593be8",
+      "walkable.geojson": "e87c62d571cebe1073b93ec02a0e972bcfc34ca0"
+     },
+     "decorator": {
+      "drawing.svg": "593e408bc19ebd0972ef23f6321532d682407606",
+      "edges.geojson": "6766903d13030efe35e43312cfcad2510936f5f1",
+      "features.geojson": "d1294fe1f0991396577e10c4b2e4d4690591e753",
+      "frame.json": "70ea34a4fc78d1b3234346141e096965827540e9",
+      "trim.json": "96dd74d160c5831baa59394be15fb5e9ee593be8",
+      "walkable.geojson": "e87c62d571cebe1073b93ec02a0e972bcfc34ca0"
+     }
+    }
+   }
+  },
+  {
+   "loop": 2,
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "why": "zone review r0",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "8fcb57865b080abc78fc65c7a6e3fc0b43a61c94",
+      "drawing.svg": "593e408bc19ebd0972ef23f6321532d682407606",
+      "labels.json": "b779739208da4e4700b9bea7df24a4ef4b8efa92",
+      "map.svg": "6522fa7b8a2d32861974442b6e6360e4919a41ff"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {}
+    }
+   ],
+   "reviews": 1,
+   "zone": [
+    1,
+    0
+   ],
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "d1294fe1f0991396577e10c4b2e4d4690591e753",
+      "frame.json": "70ea34a4fc78d1b3234346141e096965827540e9",
+      "walkable.geojson": "e87c62d571cebe1073b93ec02a0e972bcfc34ca0"
+     },
+     "cartographer": {
+      "edges.geojson": "6766903d13030efe35e43312cfcad2510936f5f1",
+      "features.geojson": "d1294fe1f0991396577e10c4b2e4d4690591e753",
+      "frame.json": "70ea34a4fc78d1b3234346141e096965827540e9",
+      "trim.json": "96dd74d160c5831baa59394be15fb5e9ee593be8",
+      "walkable.geojson": "e87c62d571cebe1073b93ec02a0e972bcfc34ca0"
+     },
+     "decorator": {
+      "drawing.svg": "593e408bc19ebd0972ef23f6321532d682407606",
+      "edges.geojson": "6766903d13030efe35e43312cfcad2510936f5f1",
+      "features.geojson": "d1294fe1f0991396577e10c4b2e4d4690591e753",
+      "frame.json": "70ea34a4fc78d1b3234346141e096965827540e9",
+      "trim.json": "96dd74d160c5831baa59394be15fb5e9ee593be8",
+      "walkable.geojson": "e87c62d571cebe1073b93ec02a0e972bcfc34ca0"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 high, 1 medium, 1 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 started: zone review r0; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
+  }
+ ]
+}

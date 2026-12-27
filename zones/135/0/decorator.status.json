@@ -20,12 +20,28 @@
    "by": "coordinator",
    "at": "2026-12-25",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "057321b332f6988b6a0fe9f61490567e7c0f8f45",
+    "edges.geojson": "5638ffde0c6bc93817467863f68feeb962c944d0",
+    "features.geojson": "92238541b743dbfa6d473390de9ce497488f67fe",
+    "frame.json": "3f1c9568b87e95f52e27660f4c16d3e44265ea62",
+    "trim.json": "78ea009df2041f8d9d29737a59a070e501fbc2ee",
+    "walkable.geojson": "1dcf9c815c88b938e9bf57959105cec212a839a5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "road-rocks",
-   "text": "Table 1 and 4: a rock stencil stands in the gap where new rocks block the road. It covers the tip of the wall on the west and the closed end of the paler road on the east on purpose, so that the gap reads as a blocked road (L-03). The game map does not show the rocks: it still draws the road open there.",
    "applies_to": {
     "box": [
      1318,
@@ -34,16 +50,16 @@
      1178
     ]
    },
+   "id": "road-rocks",
+   "text": "Table 1 and 5: the rock stencil of the last run is taken out. It filled the gap between the snowfield and the paler road behind it. That road is gone now and the wall is closed at x 1325, so the stencil stood wholly behind the closing and hid the wall's end (E-11). The new rocks of the data are shown by the closed wall alone. The game map does not draw them.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-25"
+   "at": "2026-12-27"
   },
   {
-   "id": "gone-exits-no-decor",
-   "text": "Table 2 and 3: the castle gate and the tunnel to Uleguerand get no decor, exit label or arrow. The exits are gone, and the cartographer's walls already show both ways closed.",
    "applies_to": {
     "box": [
      466,
@@ -52,22 +68,24 @@
      967
     ]
    },
+   "id": "gone-exits-no-decor",
+   "text": "Table 2, 3 and 4: the castle gate and the tunnel to Uleguerand get no decor, exit label or arrow. The exits are gone, and the cartographer's walls already show both ways closed.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-25"
+   "at": "2026-12-27"
   },
   {
    "id": "no-names-no-water",
-   "text": "labels.json is empty on purpose: the game map prints no name but the title, the zone has no exits, and the original has no other labels. The brief lists no water. The trees, ruins and castle towers of the texture map are not on the game map, the original does not draw them, and the table lists no change to them, so they stay out.",
+   "text": "decor.svg has no shapes and labels.json is empty on purpose: the game map prints no name but the title, the zone has no exits, and the original has no other labels. The brief lists no water. The trees, ruins and castle towers of the texture map are not on the game map, the original does not draw them, and the table lists no change to them, so they stay out.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-25"
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -85,6 +103,23 @@
    },
    "outputs": {
     "decor.svg": "6a8cd9285793a137615f2189cc0ec5282022cbc6",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "057321b332f6988b6a0fe9f61490567e7c0f8f45",
+    "edges.geojson": "5638ffde0c6bc93817467863f68feeb962c944d0",
+    "features.geojson": "92238541b743dbfa6d473390de9ce497488f67fe",
+    "frame.json": "3f1c9568b87e95f52e27660f4c16d3e44265ea62",
+    "trim.json": "78ea009df2041f8d9d29737a59a070e501fbc2ee",
+    "walkable.geojson": "1dcf9c815c88b938e9bf57959105cec212a839a5"
+   },
+   "outputs": {
+    "decor.svg": "4ce350886cb135a662bcd342cbfea451e5b340f7",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

@@ -1,0 +1,97 @@
+{
+ "format": "remapster-findings/2",
+ "map": "54/3",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T12:19Z",
+   "reviewed": {
+    "decor.svg": "410ebf7228e5e16cbce9db0af6d704cda9793f2c",
+    "drawing.svg": "b4a3ac79e4dace067fb5886b4f59e1c0e1c644bf",
+    "labels.json": "ed9f4af0b7d655cb2a4432197f122f9e2bc8510d",
+    "map.svg": "526de1468220d9cd4823b2f518bc8f5d6bead1b0"
+   },
+   "coverage": {
+    "G-6": "the bend of the north tunnel at its south-east corner follows the data; nothing else here but faint sea",
+    "H-6": "tunnel walls sit on the data, the way past the zone line is open, dashed and fades, the arrow starts above its end",
+    "G-7": "shore and tunnel mouth right; the headland nobody reaches is paler and open at the data edge as handed off, so its loose ends are fine; a faint straight edge of the water north of it, raised",
+    "H-7": "shore, cliff wall and tunnel follow the data and the game map, no gap; the small notch in d3 is in the data",
+    "I-7": "empty land; only the faded end of the passage to 54/9 touches its corner",
+    "H-8": "shore, jetty and cliff wall right, jetty open to the shore; gate _1i2 open at its width; _1i0 flagged narrow stands on the ship left out, so the closed jetty end is right",
+    "I-8": "only the start of the south tunnel and the fading passage, both fine",
+    "G-8": "open bay with full water at the shore; ship, rocks and debris left out as handed off",
+    "G-9": "shore and cliff end follow the data, the south headland paler as handed off; its line and the water beside it grow faint towards H-9, raised there",
+    "H-9": "shore wall, tunnel and west pillar on the data; the coast of the south headland fades to nothing in a3 with the water, raised",
+    "I-9": "wide part of the south tunnel and its two pillars as in the data, walls joined, way open on both sides",
+    "H-10": "tunnel follows the data, open past the zone line, dashes fade; arrow starts below its end",
+    "I-10": "only the outer bend of the tunnel, on the data"
+   },
+   "summary": "The map matches the game map and the data: both tunnels, the shore, the jetty and the passage to 54/9 are right, open and easy to read, and both exits are named. Only two low blemishes are left, in the way the sea fades at the two headlands nobody can reach."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "H-9/a3",
+   "box": [
+    954,
+    1160,
+    994,
+    1178
+   ],
+   "ids": [
+    "wall-4",
+    "water.bay"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The coast of the south headland fades out with the water",
+   "text": "Along the south side of the south-west headland, from about x 956 to x 992, the sea is gone right at the land and the coast line wall-4 fades with it, until the floor ends with hardly any line. The data has water there up to x 992. wall-4 carries the mask rm-water-fade on top of its half opacity, and the fade starts at the straight end of water.bay at x 992. Right: the coast has its line to its end, at half opacity (S-04, F-03), and the water is strongest at the land and fades away from it (S-05). The decorator's handoff sea-edge explains the paler water as meant, but not the lost line. Also in: G-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "G-7/b1",
+   "box": [
+    868,
+    836,
+    890,
+    866
+   ],
+   "ids": [
+    "water.bay"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The water north of the north-west headland ends in a straight edge",
+   "text": "Just north of the north-west headland, from about y 845 to y 864, the faint water stops at a straight upright edge at x 886 with bare paper beside it, seen when zoomed in. It is the side of water.bay where the data has no coast; the fade has not reached zero there. Right: the water fades out softly before that edge, with no hard edge where it ends (S-05).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

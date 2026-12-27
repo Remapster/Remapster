@@ -38,12 +38,28 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "526f6e296720019e569cbcc1e7c158e6a4d82402",
+    "edges.geojson": "ac88c0c3ad9b943c046c2ad52cfb38f758c68aff",
+    "features.geojson": "fd871f0a85adbf712e8da33d5006a4310eda80fc",
+    "frame.json": "f3104400aee24ed3fd78ff82266f383f03200452",
+    "trim.json": "fb841f57a40f6b4d4e56466a481b5d13192d75e0",
+    "walkable.geojson": "79a63e6e4b3d9381f4c1a56d771dd7071484b9bf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "pools-beyond-game-map",
-   "text": "The game's map draws one pool only, on the north side of the north-east chamber. The other twelve are in the texture map and the water data and are drawn on purpose, filled up to the floorplan's shore lines.",
    "applies_to": {
     "box": [
      660,
@@ -52,6 +68,8 @@
      1130
     ]
    },
+   "id": "pools-beyond-game-map",
+   "text": "The game's map draws one pool only, on the north side of the north-east chamber. The other twelve are in the texture map and the water data and are drawn on purpose, filled up to the floorplan's shore lines.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +78,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "pits-dark-fill",
-   "text": "The four dark shapes near x 1280 are deep pits, not water and not rocks. The game's map draws them as grey shapes; the solid dark fill is on purpose. Each fill reaches the middle of its ledge and wall lines and has an outline in the wall's colour, so no floor shows between them. decor-check reports these fills as lying on the wall: that is on purpose (F002).",
    "applies_to": {
     "box": [
      1252,
@@ -70,16 +86,16 @@
      1064
     ]
    },
+   "id": "pits-filled-by-compose",
+   "text": "The four dark shapes near x 1280 are deep pits, not water and not rocks. My own fills and edges there (pit-1 to pit-4) are out, as ticket #350 asks; there were no red arrows. What shows now is ledge-1 to ledge-4 of the floorplan and the fill compose lays in them (W-12). The floorplan has data-pit=\"1\" where the ticket asks for data-hole=\"1\"; the cartographer says why in its handoff \"pits\". I did not check that choice: please decide it. My decor is the same either way.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "no-labels",
-   "text": "labels.json is empty on purpose: the game's map prints no name but the title, and the brief lists no exits or named places. The four open ends lead to other maps of the same zone, and no file here says which.",
    "applies_to": {
     "box": [
      640,
@@ -88,6 +104,8 @@
      1260
     ]
    },
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game's map prints no name but the title, and the brief lists no exits or named places. The four open ends lead to other maps of the same zone, and no file here says which.",
    "for": [
     "reviewer"
    ],
@@ -128,6 +146,23 @@
    },
    "outputs": {
     "decor.svg": "4b26c10e941a9fb411403a2aa32ab0479eaa9e76",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "526f6e296720019e569cbcc1e7c158e6a4d82402",
+    "edges.geojson": "ac88c0c3ad9b943c046c2ad52cfb38f758c68aff",
+    "features.geojson": "fd871f0a85adbf712e8da33d5006a4310eda80fc",
+    "frame.json": "f3104400aee24ed3fd78ff82266f383f03200452",
+    "trim.json": "fb841f57a40f6b4d4e56466a481b5d13192d75e0",
+    "walkable.geojson": "79a63e6e4b3d9381f4c1a56d771dd7071484b9bf"
+   },
+   "outputs": {
+    "decor.svg": "af43889a95af9e742d2d504f9e8a060ae7d59e93",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

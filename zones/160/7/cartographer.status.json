@@ -1,0 +1,155 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "b4e20fc10793dd6c8e5a67383d57b21677264b61",
+    "features.geojson": "d3b467ea2c649a1a62024918080449275412233b",
+    "frame.json": "544f0ba07135839a65efb3ab0de67a298f197c84",
+    "trim.json": "4f8352b41b0342d05de97da4720bba671fe587dc",
+    "walkable.geojson": "b8107ae6dd130428db8494ca5bed9b978efd5a74"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "south-ledge",
+   "text": "The line across the mouth of the south way is a ledge on purpose, not a wall. The way from 160/9 comes in about 5 to 7 yalms above the round cave: people drop down there and cannot walk back up, so it wants the one-way arrow (E-09), pointing north-east into the cave. The game map does not draw this way.",
+   "applies_to": {
+    "box": [
+     1068,
+     1180,
+     1126,
+     1282
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "two-holes",
+   "text": "Two holes in the tunnel floor, not on the game map. Seen in 3D, floor of map 160/9 lies below both, so they are marked as holes and not as pits. Each is drawn up to the wall behind it; the narrow rims of rock there are left out. Floor runs on between them.",
+   "applies_to": {
+    "box": [
+     974,
+     1045,
+     1008,
+     1107
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ways-past-exits",
+   "text": "The data goes on far past both zone lines; only a short piece is drawn. The Temple of Uggalepih tunnel would cross over the caves further on, and that part is left out on purpose. Its sides are set as not covered, as only the same tunnel lies over it.",
+   "applies_to": {
+    "box": [
+     1310,
+     1105,
+     1364,
+     1154
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "temple-label",
+   "text": "At its starting place the label Temple of Uggalepih and its arrow lie over the wide east cave and the passage to 160/8. They want another place, such as east of the exit.",
+   "applies_to": {
+    "box": [
+     1240,
+     870,
+     1470,
+     1070
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passage-stairs",
+   "text": "The brief calls the passage to 160/8 stairs. The pictures show a sloping cave floor without steps, so it is plain floor.",
+   "applies_to": {
+    "box": [
+     1228,
+     1056,
+     1340,
+     1108
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "low-banks",
+   "text": "The drops report names short banks of 1.0 to 1.4 yalms in the wide east cave. They are bits of the uneven rock floor along the walls, 1 to 2 yalms long, and have no line on purpose.",
+   "applies_to": {
+    "box": [
+     1245,
+     920,
+     1370,
+     1000
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "b4e20fc10793dd6c8e5a67383d57b21677264b61",
+    "features.geojson": "d3b467ea2c649a1a62024918080449275412233b",
+    "frame.json": "544f0ba07135839a65efb3ab0de67a298f197c84",
+    "trim.json": "4f8352b41b0342d05de97da4720bba671fe587dc",
+    "walkable.geojson": "b8107ae6dd130428db8494ca5bed9b978efd5a74"
+   },
+   "outputs": {
+    "drawing.svg": "a9d2376845caebfa558e576c1f44ce6cb3f745cd"
+   }
+  }
+ ]
+}

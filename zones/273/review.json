@@ -1,0 +1,64 @@
+{
+ "format": "remapster-findings/2",
+ "map": "273",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T15:19Z",
+   "reviewed": {
+    "273/1": "93fcd9bff3e2408e69e35a63804ec574cbe1aeee",
+    "273/2": "c54586a6302102b2fbbf09c12d9dc94d903a936c"
+   },
+   "summary": "The two maps fit together: walls, floor, bridges, red arrows and title are in one hand, and no floor is drawn on both. Their floors do not touch anywhere and the data names no passage between them, so none could be followed. One difference is left: map 1 has no shadow at the foot of several drops, where map 2 has one at every drop measured.",
+   "taken": 1,
+   "end": "no open medium+"
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "273/1",
+   "role": "compose",
+   "cell": "I-7",
+   "box": [
+    1188,
+    868,
+    1242,
+    924
+   ],
+   "ids": [
+    "ledge-9",
+    "ledge-10",
+    "ledge-11",
+    "ledge-12",
+    "ledge-7",
+    "ledge-tf3b4e",
+    "ledge-1",
+    "ledge-3",
+    "ledge-8"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "No shadow at the foot of the drops with a floor missing in walkable.geojson",
+   "text": "The way at the bridge lies at about -12 yalm and the floor below it at about -20, but the lower floor has no shadow along ledge-9 to ledge-12. H-06 asks for one at every drop. Map 273/2 has it at both of its bridges, wall-16/17 and wall-20/21, which are about as high, so the same thing looks different on the two maps. The drop shadow in map.svg covers only x 583 to 755, y 880 to 1108. In walkable.geojson the floor on at least one side of each of these drops is missing (upper at the bridge, ledge-3, ledge-7 and ledge-8, lower at ledge-1, both at ledge-tf3b4e), which is probably why no drop is found there. Right would be the same soft shadow on the lower floor as at the bridges of 273/2. The lines themselves are right and stay. Also in: H-6 (ledge-7), I-5 (ledge-tf3b4e), E-7 (ledge-1), D-8 (ledge-3), G-11 (ledge-8).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "273/1",
+  "273/2"
+ ]
+}

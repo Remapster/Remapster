@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "surveyor",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "surveyor",
@@ -17,20 +17,30 @@
    "by": "coordinator",
    "at": "2026-12-24",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (field 1.000, rampart 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "702c70f99291288af96483dd21c339386c687575",
+    "frame.json": "6952380b785c314c3c518cca00f9a0e8d113cc58",
+    "walkable.geojson": "8d5daa81ad700b1bb3ee6202f7d6e3009a409066"
+   }
   }
  ],
  "handoff": [
   {
+   "applies_to": {
+    "box": [
+     304,
+     164,
+     333,
+     188
+    ]
+   },
    "id": "two-trims",
    "text": "The field trim shows all the ground; everything built is cut 3 yalms over it, so fort walls show as thin outlines there. The rampart trim shows the same land with the walls whole, for the walk on the fort wall (piece P1, level 1) and its two stairs. Of the rampart trim only the lines inside this box matter; its lines elsewhere are strays or repeat the field.",
-   "applies_to": {
-    "box": [
-     304,
-     164,
-     333,
-     188
-    ]
-   },
    "for": [
     "cartographer",
     "reviewer"
@@ -39,16 +49,16 @@
    "at": "2026-12-24"
   },
   {
+   "applies_to": {
+    "box": [
+     304,
+     164,
+     333,
+     188
+    ]
+   },
    "id": "fort-wall-inside",
    "text": "The two separate pieces of level 0 inside the fort wall (the brief: floor behind door _2j1) look like the terrain running on under a hollow wall, with no room built there: from above there is only grass between the wall's faces. Door _2j1 at (1271, 707) px is the gate between the two towers, a way through under the walk. I would draw the wall and the open gate, and no room.",
-   "applies_to": {
-    "box": [
-     304,
-     164,
-     333,
-     188
-    ]
-   },
    "for": [
     "cartographer",
     "reviewer"
@@ -57,8 +67,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "gate-tower-tops",
-   "text": "The tops of the two gate towers are cut in the rampart trim, since the walk runs through them. Without the cut they hid about 16% of it.",
    "applies_to": {
     "box": [
      313,
@@ -67,6 +75,8 @@
      180
     ]
    },
+   "id": "gate-tower-tops",
+   "text": "The tops of the two gate towers are cut in the rampart trim, since the walk runs through them. Without the cut they hid about 16% of it.",
    "for": [
     "cartographer",
     "reviewer"
@@ -75,8 +85,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "covered-exit-vunkerl",
-   "text": "The way to Vunkerl Inlet [S] runs under rock. The field trim takes that rock off, so the white round the dark way is a removed cliff and not a gap in the land.",
    "applies_to": {
     "box": [
      192,
@@ -85,6 +93,8 @@
      200
     ]
    },
+   "id": "covered-exit-vunkerl",
+   "text": "The way to Vunkerl Inlet [S] runs under rock. The field trim takes that rock off, so the white round the dark way is a removed cliff and not a gap in the land.",
    "for": [
     "cartographer",
     "reviewer"
@@ -93,8 +103,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "covered-exit-nest-west",
-   "text": "The west way to Crawlers' Nest [S] runs under rock, removed in the field trim as at the Vunkerl exit.",
    "applies_to": {
     "box": [
      120,
@@ -103,6 +111,8 @@
      368
     ]
    },
+   "id": "covered-exit-nest-west",
+   "text": "The west way to Crawlers' Nest [S] runs under rock, removed in the field trim as at the Vunkerl exit.",
    "for": [
     "cartographer",
     "reviewer"
@@ -111,8 +121,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "covered-exit-nest-south",
-   "text": "The south way to Crawlers' Nest [S] runs under rock, removed in the field trim as at the Vunkerl exit.",
    "applies_to": {
     "box": [
      200,
@@ -121,6 +129,8 @@
      424
     ]
    },
+   "id": "covered-exit-nest-south",
+   "text": "The south way to Crawlers' Nest [S] runs under rock, removed in the field trim as at the Vunkerl exit.",
    "for": [
     "cartographer",
     "reviewer"
@@ -150,19 +160,25 @@
    "at": "2026-12-24"
   },
   {
-   "id": "ponds-no-water",
-   "text": "The data has no water surface for the four dark ponds at map units (148, 301), (136, 347), (172, 302) and (331, 315). Their beds lie lower than the ground, and the game map draws all four, so they are water.",
+   "applies_to": {
+    "box": [
+     128,
+     288,
+     338,
+     360
+    ]
+   },
+   "id": "ponds-are-water",
+   "text": "All four dark ponds are water: the data marks them so (the table Water in the brief) and the game map draws all four. For the two small round ones the brief says 'no water: a filled shape'; that is wrong, they are ponds too. This replaces the earlier remark ponds-no-water, which said that the data has no water there.",
    "for": [
     "cartographer",
     "decorator",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-24"
+   "at": "2026-12-27"
   },
   {
-   "id": "pale-ridges",
-   "text": "The long pale shapes in the east (mesh cry_line02_h and cry_line03_h), such as the one in this box, are raised ridges and not gaps in the picture. The game map does not draw them.",
    "applies_to": {
     "box": [
      337,
@@ -171,6 +187,8 @@
      221
     ]
    },
+   "id": "pale-ridges",
+   "text": "The long pale shapes in the east (mesh cry_line02_h and cry_line03_h), such as the one in this box, are raised ridges and not gaps in the picture. The game map does not draw them.",
    "for": [
     "cartographer",
     "reviewer"
@@ -179,8 +197,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "market-bridge",
-   "text": "The game map draws Market Bridge going north from about (355, 128). The data has no bridge there: the land ends at the edge of the data and there is no exit. No trim removed it. The two other bridges are in the data and stay.",
    "applies_to": {
     "box": [
      336,
@@ -189,6 +205,8 @@
      136
     ]
    },
+   "id": "market-bridge",
+   "text": "The game map draws Market Bridge going north from about (355, 128). The data has no bridge there: the land ends at the edge of the data and there is no exit. No trim removed it. The two other bridges are in the data and stay.",
    "for": [
     "cartographer",
     "decorator",
@@ -205,6 +223,17 @@
    ],
    "by": "surveyor",
    "at": "2026-12-24"
+  },
+  {
+   "id": "sea-not-in-data",
+   "text": "The data has no sea, so neither trim shows any: the pictures are empty outside the land. That emptiness, and the stepped edge of the land, is where the data ends and is no shore. The coast and the sea, north and east of the land, can only come from the game map. No trim removed any of it.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
   }
  ],
  "pending": [

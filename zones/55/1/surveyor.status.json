@@ -1,0 +1,182 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (atoll 0.981; all floor 0.981); marked not floor, in none of these shares: 646.2 m.u.² of reached floor: atoll.ops[3] 197 (tops of the boulders: hilltops nobody can reach); atoll.ops[4] 40.6 (ground that runs on inside solid rock, nobody walks there: west gate, inland rock); atoll.ops[5] 11.1 (ground that runs on inside solid rock, nobody walks there: west gate, seaward rock); atoll.ops[6] 46.4 (ground that runs on inside solid rock, nobody walks there: east gate); atoll.ops[7] 82.3 (ground that runs on inside solid rock, nobody walks there: middle gate); atoll.ops[8] 58.2 (ground that runs on inside solid rock, nobody walks there: south gate, south rock); atoll.ops[9] 15.7 (ground that runs on inside solid rock, nobody walks there: south gate, north rock); atoll.ops[10] 20.6 (ground that runs on inside solid rock, nobody walks there: rock beside the middle gate); atoll.ops[11] 37 (ground that runs on inside solid rock, nobody walks there: rock ramp up to the bow of the ship); atoll.ops[12] 37.7 (ground that runs on inside solid rock, nobody walks there: rock ramp up to the stern of the ship); atoll.ops[13] 43.4 (stepped tops of the cliff rocks at the west end of the south beach: hilltops); atoll.ops[14] 57.6 (the broken ship in the water: one flat plate of collision at 8 yalms, wider than its deck, 7 yalms over the beach and with no way up; the game map does not draw it); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "beedc8b09538f2c31dd2bf1d4f3217783bf66ec3",
+    "frame.json": "4a8022655efb0d6afb0ffe1e43381add44d9daec",
+    "walkable.geojson": "da95791cdec5728e0a25e919bd9e5fcc3dab067e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "middle-rocks-closed",
+   "text": "Two big boulders with a third rock wedged between them run from the cliff to the water. There is no way through: the west and the east beach are separate here, as on the game map. The ground under them is inside solid rock and is marked as not floor. The wall preview has only pieces of this wall.",
+   "applies_to": {
+    "box": [
+     236,
+     270,
+     247,
+     289
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gate-rocks",
+   "text": "Three gates: two solid boulders each, with a frame of planks (doors _1jx, _1jy, _1jz) between them. The way is the gap between the boulders, partly hidden by planks and by the foot of the rocks. The boulders stay in the picture whole; the game map draws them as round shapes. Their tops and the ground inside them are not floor. The preview outlines them only in part. Two of the gates are in this box and near [272,236,291,252]; the third is at [243,316,255,335].",
+   "applies_to": {
+    "box": [
+     209,
+     254,
+     226,
+     271
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ship-is-floor",
+   "text": "This ship is the way between the beaches: a rock ramp and planks at each end, and its deck is floor. The game map draws it as a walkway. Masts and sails are cut. Lines on the deck are steps, rails and hatches. A small part of the main deck runs under the raised stern deck and does not show.",
+   "applies_to": {
+    "box": [
+     292,
+     256,
+     307,
+     301
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wreck-not-floor",
+   "text": "The broken ship is not on the game map. The data has one flat plate over it at 8 yalms, wider than the deck, and I found no way up from the beach at about 1 yalm, so it is marked as not floor. It still shows in the picture, with a hole where its raised deck is cut. Its traced lines are no walls.",
+   "applies_to": {
+    "box": [
+     263,
+     209,
+     284,
+     226
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-end-rocks",
+   "text": "Stepped cliff rocks close the south beach at its west end. Their tops are marked as not floor; the low strips at their foot are still floor in the data. The game map ends the beach here with a coast line. The diagonal lines of the preview are edges between the steps.",
+   "applies_to": {
+    "box": [
+     192,
+     303,
+     210,
+     321
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rocks-kept",
+   "text": "Single rocks and rock pillars left whole, no floor on top: here, and near [299,255,307,264], [277,273,282,277], [278,287,285,294] and [266,199,277,209].",
+   "applies_to": {
+    "box": [
+     248,
+     273,
+     258,
+     283
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cut-shapes",
+   "text": "Removed: cave ceilings, the cliffs more than 3 yalms over the floor, and masts and sails. The game map draws none of them as shapes of their own; the foot of the cliffs stays as the edge of the floor.",
+   "applies_to": {
+    "box": [
+     175,
+     150,
+     370,
+     350
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cave-ends-open",
+   "text": "The cave ends in straight edges at the north and the east where the data was cut: passages to 55/9 and 55/2, not walls. The preview closes both. The beach edge at [226,176,238,182] is a cut to 55/9 as well.",
+   "applies_to": {
+    "box": [
+     258,
+     159,
+     273,
+     177
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "beedc8b09538f2c31dd2bf1d4f3217783bf66ec3",
+    "frame.json": "4a8022655efb0d6afb0ffe1e43381add44d9daec",
+    "walkable.geojson": "da95791cdec5728e0a25e919bd9e5fcc3dab067e"
+   },
+   "outputs": {
+    "trim.json": "a9b04c3af66886cf2b860885f7f4486520fa5dd4"
+   }
+  }
+ ]
+}

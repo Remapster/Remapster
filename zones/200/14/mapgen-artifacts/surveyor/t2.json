@@ -1,0 +1,7 @@
+{"format": "remapster-trim/2", "trims": [
+ {"name": "chamber", "why": "the round chamber, the anteroom and the corridor to it: the whole map, on one level",
+  "target": [{"source": "main"}],
+  "ops": [
+   {"op": "cut", "h": 2, "why": "the ceilings and vaults, and the wall sill 3.5 to 6 yalm up; all walked floor lies between -0.4 and 1.2 yalm"},
+   {"op": "notfloor", "box": [329, 256, 352, 272], "h": [3.3, 14], "why": "the sill along the walls of chamber and anteroom and the faces of the machine up there: over 3 yalm above the floor, no stair or ramp leads up"},
+   {"op": "notfloor", "ids": ["0:230"], "why": "the machine in the middle of the chamber: its sloping body and the edge of its opening are no floor"}]}]}

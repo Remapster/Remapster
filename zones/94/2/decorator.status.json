@@ -1,0 +1,211 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "bba250188240165c8579303ae04111d263804ed2",
+    "edges.geojson": "5178cafebe85965339fb5c0cea391c4be040b36c",
+    "features.geojson": "f06de25d6232e26cd364a7406bdb0c9dba51f1e9",
+    "frame.json": "b9ae9ebab790d518e27fc82c53363aa6011c4ca7",
+    "trim.json": "4f16b07668d93e53423bddfd0faa800bfbf722d3",
+    "walkable.geojson": "790559d8985dd20cb0a92ba6f1711fee37c4d0f7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "bba250188240165c8579303ae04111d263804ed2",
+    "edges.geojson": "5178cafebe85965339fb5c0cea391c4be040b36c",
+    "features.geojson": "f06de25d6232e26cd364a7406bdb0c9dba51f1e9",
+    "frame.json": "b9ae9ebab790d518e27fc82c53363aa6011c4ca7",
+    "trim.json": "4f16b07668d93e53423bddfd0faa800bfbf722d3",
+    "walkable.geojson": "790559d8985dd20cb0a92ba6f1711fee37c4d0f7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "broken-bridge",
+   "text": "The game map draws the east arm of the forked bridge whole. In this zone it is broken, so the gap stays open and shows the pond.",
+   "applies_to": {
+    "box": [
+     1108,
+     808,
+     1156,
+     862
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shop-walkways",
+   "text": "The game map draws walkways from the middle and east shops to the street and one between the west and middle shops. The data has none; only the west shop has one. The middle shop is a burnt ruin in the data; it is gold because the game map fills it.",
+   "applies_to": {
+    "box": [
+     844,
+     894,
+     1026,
+     992
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "river-name",
+   "text": "Blacktea River stands where water-names.json gives it, 11 px higher to clear the grid line y=960. The river's true end is at (1600,756), so the name stands about 145 px below it, not beside the water as on the game map.",
+   "applies_to": {
+    "box": [
+     1612,
+     898,
+     1710,
+     958
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stone-bridge-ramp",
+   "text": "The stone bridge to the Rhinostery climbs 3 yalm without treads: a ramp, so no stairs are drawn.",
+   "applies_to": {
+    "box": [
+     1152,
+     1043,
+     1190,
+     1069
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "grove-name",
+   "text": "Gingerberry Grove is printed across the road and the houses that have no geometry here. It stands west of the road's open end instead, clear of the walls.",
+   "applies_to": {
+    "box": [
+     338,
+     1011,
+     510,
+     1088
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-arrow",
+   "text": "The game map prints an arrow north at (1079,654), towards map 94/1. The brief lists it as a marker and no exit, so there is no label or arrow in labels.json.",
+   "applies_to": {
+    "box": [
+     1057,
+     560,
+     1100,
+     760
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gate-towers",
+   "text": "The four gate towers are solid and lie over the ends of the street walls on purpose; svgq.py decor-check lists them for that. The gate walls may be drawn back at the opening without touching them.",
+   "applies_to": {
+    "box": [
+     808,
+     976,
+     1070,
+     1101
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "bba250188240165c8579303ae04111d263804ed2",
+    "edges.geojson": "5178cafebe85965339fb5c0cea391c4be040b36c",
+    "features.geojson": "f06de25d6232e26cd364a7406bdb0c9dba51f1e9",
+    "frame.json": "b9ae9ebab790d518e27fc82c53363aa6011c4ca7",
+    "trim.json": "4f16b07668d93e53423bddfd0faa800bfbf722d3",
+    "walkable.geojson": "790559d8985dd20cb0a92ba6f1711fee37c4d0f7"
+   },
+   "outputs": {
+    "decor.svg": "ac8dd8c10c367fce907723d79ffb74c6feb6f60a",
+    "labels.json": "0030426644e598be1b6741c7afbf1d885bcb33fb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "bba250188240165c8579303ae04111d263804ed2",
+    "edges.geojson": "5178cafebe85965339fb5c0cea391c4be040b36c",
+    "features.geojson": "f06de25d6232e26cd364a7406bdb0c9dba51f1e9",
+    "frame.json": "b9ae9ebab790d518e27fc82c53363aa6011c4ca7",
+    "trim.json": "4f16b07668d93e53423bddfd0faa800bfbf722d3",
+    "walkable.geojson": "790559d8985dd20cb0a92ba6f1711fee37c4d0f7"
+   },
+   "outputs": {
+    "decor.svg": "1a5b7aa160926832d209f874119c17461ba8c1b0",
+    "labels.json": "76ad348ffa218c8f97c772158cbe8aed8b1f4928"
+   }
+  }
+ ]
+}

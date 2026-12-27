@@ -1,0 +1,92 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "7afaef054fdff07d3208524d307bfa52c4fd2664",
+    "edges.geojson": "b1dcce3c668ea78ac33bbd6a8dc9405412ef180e",
+    "features.geojson": "49499b43a2273e336f2735d612e2e18ba43b1234",
+    "frame.json": "a4ea023c2b7a182b322bc88789034e1889aaf7be",
+    "trim.json": "1f37c06f2b136c20f4d2b97fa148d495e626e67e",
+    "walkable.geojson": "dddedb0eaca7e134f36bf866b7f12e676d095902"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-decor",
+   "text": "decor.svg has no shapes on purpose. The game map draws only tunnels and chambers here: no water, landmark, wood or gold building. The slopes, the four passages to 147/1 included, show no steps in the texture or in the 3D view, so they are ramps without stair lines (F-08). The statues are the afflictor and mute markers, which are not part of the drawing (N-02). The two steam vents at (1756, 856) and (1768, 872) are not on the game map and are left out.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "burnt-hole-left-out",
+   "text": "The black burnt hole of the game map is a picture on the paper, with no shape in the data. It is not drawn; one exit label stands in its place.",
+   "applies_to": {
+    "box": [
+     1472,
+     820,
+     1648,
+     1028
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "two-dome-labels",
+   "text": "The exits z432 and z434 each keep a Qulun Dome label. They are about 201 px apart, over the 160 px within which E-05 asks for one shared label, though the drawn ends of their ways are only about 136 px apart.",
+   "applies_to": {
+    "box": [
+     1450,
+     830,
+     1750,
+     1070
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "7afaef054fdff07d3208524d307bfa52c4fd2664",
+    "edges.geojson": "b1dcce3c668ea78ac33bbd6a8dc9405412ef180e",
+    "features.geojson": "49499b43a2273e336f2735d612e2e18ba43b1234",
+    "frame.json": "a4ea023c2b7a182b322bc88789034e1889aaf7be",
+    "trim.json": "1f37c06f2b136c20f4d2b97fa148d495e626e67e",
+    "walkable.geojson": "dddedb0eaca7e134f36bf866b7f12e676d095902"
+   },
+   "outputs": {
+    "decor.svg": "84b8ec1cf603be0730633e473110be78c878411e",
+    "labels.json": "c76e6dc6b9ba5ec42ac32e1f3c6375b31c3177e8"
+   }
+  }
+ ]
+}

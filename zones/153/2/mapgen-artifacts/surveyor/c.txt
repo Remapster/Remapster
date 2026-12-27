@@ -1,0 +1,38 @@
+trim: out/trim.json
+Floor no picture shows: 4 places of 20 m.u.² or more, 234.7 m.u.² in all. The cover may pass all the same: this is a report, it fails nothing
+4 that people walk on or that cross like a bridge (what the trim marks as not floor comes last). Is one a bridge, a way or a deck the game map draws? Keep it in a trim, or say in handoff.json why not:
+  at 1021,945 px (box [1004, 918, 1072, 996]): 71.8 m.u.², height 33.4 to 38.7, under it water at 18; the data says players reach it; marked as not floor
+  at 981,1048 px (box [928, 1018, 1020, 1070]): 71.3 m.u.², height 33.6 to 39, under it other floor at 21.7; the data says players reach it; marked as not floor
+  at 1066,1424 px (box [1041, 1397, 1088, 1444]): 68.7 m.u.², height 42.1 to 48.9, under it nothing; the data says players reach it; marked as not floor
+  at 1048,1044 px (box [1032, 1029, 1063, 1057]): 22.9 m.u.², height 37.7 to 43.2, under it other floor at 21.7; the data says players reach it; marked as not floor
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+cavern | 11538.0 | 31.2 | 0.9947 | 0.0053 | 0.0001 | 0.0000 | 5756.7
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 11506.8 m.u.² (bare 31.2 left out), visible in a layer 0.9947, in no trim's target 0.0000; by bake {'main': 0.9947}; unreached floor visible in a trim 0.9875
+
+cavern: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:51 by_tua_sco1 9.8 [283.1, 368.5, 303.3, 390.5] floor [16.7, 21.0] surface [19.7, 23.9]
+  0:52 by_tua_sco1 9.2 [306.1, 379.1, 326.5, 399.3] floor [13.7, 18.0] surface [16.7, 20.4]
+  0:131 by_rob_st1 6.4 [185.7, 211.5, 190.7, 236.9] floor [22.2, 28.2] surface [24.6, 30.6]
+  0:130 by_rob_st1 6.3 [185.9, 275.1, 190.7, 300.5] floor [22.2, 28.2] surface [24.7, 30.6]
+  0:128 by_rob_st1 6.2 [211.5, 185.7, 232.3, 189.1] floor [22.2, 28.2] surface [24.6, 30.6]
+  0:26 mi_robtua_coi1 3.8 [305.7, 401.9, 325.1, 422.7] floor [13.5, 23.6] surface [16.6, 26.3]
+  0:11 by_rob_st3 3.6 [289.5, 307.3, 294.1, 332.1] floor [22.2, 28.2] surface [24.7, 30.5]
+  0:115 by_robtua_coi2 3.5 [177.3, 186.9, 198.7, 201.1] floor [19.5, 25.0] surface [22.5, 28.1]
+  0:166 by_ki2_000 3.2 [249.3, 248.9, 263.7, 262.3] floor [21.4, 21.9] surface [23.8, 24.6]
+  0:124 by_robtua_st1 2.6 [209.7, 320.1, 227.9, 334.7] floor [19.5, 23.2] surface [22.2, 26.1]
+  0:20 by_robtua_coi3 1.3 [284.9, 357.3, 293.1, 365.3] floor [20.2, 22.2] surface [23.0, 24.5]
+  0:101 by_rob_coi2 0.8 [190.5, 308.3, 203.7, 320.5] floor [20.7, 26.4] surface [23.1, 28.8]
+  0:104 by_rob_coi2 0.8 [274.9, 191.5, 289.5, 203.7] floor [20.6, 24.7] surface [23.1, 27.5]
+  0:94 by_rob_coi2 0.7 [306.9, 276.3, 321.5, 288.5] floor [20.7, 24.7] surface [23.1, 27.5]
+  0:95 by_rob_coi2 0.7 [308.3, 222.5, 320.5, 235.7] floor [20.7, 24.7] surface [23.1, 28.0]
+not floor (notfloor ops and exclude remarks; left out of every figure above): by | keys | reached floor taken out m.u.² | why
+  cavern.ops[1] | box [230, 228, 278, 272] h [30, 50] | 185.2 | boughs of the great tree, 12 yalms and more over its island
+  cavern.ops[2] | box [253, 336, 276, 364] h [25.5, 50] | 77.1 | the top of the rock fall south of the pond and a rock ledge beside it, too high to reach
+  cavern.ops[3] | h [28.5, 31] names ["by_rob_coi2"] | 11.2 | rock ledges on the cavern wall, 9 yalms over the ground
+  cavern.ops[4] | h [26, 31] names ["by_robtua_st3", "by_robtua_st1"] | 18.2 | rock ledges over the mouths of the four tunnels, 6 yalms and more over the ground
+  cavern.ops[5] | h [28, 34] names ["mi_robtua_coi1"] | 4.6 | a rock ledge on the wall of the end chamber, 15 yalms over its floor
+passed (each layer and all floor at least 0.98): True
+cover run 4 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 4` brings it back); this text is in scratch/cover-history/004/cover.txt: read or grep it there rather than run cover again

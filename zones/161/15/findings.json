@@ -1,0 +1,130 @@
+{
+ "format": "remapster-findings/2",
+ "map": "161/15",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T08:10Z",
+   "reviewed": {
+    "decor.svg": "a18dd5f5fcf74dc71f46de3b63cb071b82dd5392",
+    "drawing.svg": "091615497468e908d9b7308af9494bac97cd4090",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "88054d8d56ecc1d73460ee345fd6bcc86d0fad5a"
+   },
+   "coverage": {
+    "F-6": "north-west hall square and closed, its way leaves at the south-east corner as on the game map",
+    "G-6": "way at 8 ends as a balcony, way at -4 opens onto the rotunda floor; walls join",
+    "G-7": "balconies at 4 and 0 lie over the rotunda floor, hidden wall faint below; way at 4 reaches the north-west quarter",
+    "H-6": "way at -4 and the passage to 161/2 with its stairs, fading about where the game map ends it",
+    "H-7": "way at 0 enters the sunken cross, way at 4 the north-east quarter, both open; shadow only in the cross",
+    "I-6": "way from the north-east hall at 8 ends as a balcony over the rotunda; walls join",
+    "J-6": "north-east hall closed and square, as on the game map",
+    "I-7": "balcony at 0 and its way south, both walls whole and parallel",
+    "H-8": "sunken cross with ledges down from the four quarters and the filled hole at the crossing; all four arms open to their ways",
+    "I-8": "way at 0 into the east arm and way at 4 into the south-east quarter, both open",
+    "G-8": "way at 0 into the west arm; south-west quarter opens south to its way at 4",
+    "G-9": "south-west rotunda: three balconies, way at -4 open to the south-east; joins whole",
+    "H-9": "south passage fades about where the game map ends it; way at 0 ends as a balcony. The drop listed at (1068, 1168) is the wall top beside the open way at -4, and wall-38 stands there: fine",
+    "F-9": "north part of the south-west hall, way at 8 leaves at its north-east corner",
+    "F-10": "south-west hall closed and square",
+    "G-10": "corner of the way at -4, both walls turn together",
+    "H-10": "south passage to 161/2 open at the way at -4, stairs faint across it, outer wall whole",
+    "I-9": "way at 4 and way at 8 end as balconies of the south-east rotunda; hall joins its way",
+    "J-9": "north part of the south-east hall, closed",
+    "I-10": "south-west corner of the south-east hall, closed",
+    "J-10": "south-east corner of the hall, closed"
+   },
+   "summary": "The map matches the data and the game map: four halls, four rotundas, the great hall with its sunken cross, and every way open where it should be. No fault for the surveyor, cartographer or decorator. Two points go to the editors: the balconies cast no shadow on the rotunda floors, and no red arrow fits the one-way drops."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "G-6/c4",
+   "box": [
+    868,
+    804,
+    924,
+    860
+   ],
+   "ids": [
+    "ledge-1",
+    "ledge-2",
+    "ledge-3",
+    "ledge-4",
+    "ledge-5",
+    "ledge-6",
+    "ledge-7",
+    "ledge-8",
+    "ledge-9",
+    "ledge-10",
+    "ledge-11",
+    "ledge-12"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The balconies cast no shadow on the rotunda floor",
+   "text": "H-06 wants a soft shadow at the foot of every drop. The ledges of the great hall, 4 yalm high, have one; the balcony ledges, 4 to 12 yalm above the rotunda floor at -4, have none. Balcony and floor below have exactly the same colour, #f1daa4, so nothing shows which lies higher. Right would be a shadow on the rotunda floor along each balcony's ledge, as in the sunken cross. The balconies are on floor-L1 and the hall's quarters on floor-L0, which may be why; not checked. Also in: G-7, H-6, H-7, I-6, I-7, G-9, H-9, I-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "G-7/c1",
+   "box": [
+    868,
+    804,
+    1116,
+    1180
+   ],
+   "ids": [
+    "ledge-1",
+    "ledge-2",
+    "ledge-3",
+    "ledge-4",
+    "ledge-5",
+    "ledge-6",
+    "ledge-7",
+    "ledge-8",
+    "ledge-9",
+    "ledge-10",
+    "ledge-11",
+    "ledge-12",
+    "ledge-13",
+    "ledge-14",
+    "ledge-15",
+    "ledge-16"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "One-way drops have no red arrow, as the stencil is too large",
+   "text": "E-09 asks for a red arrow where a drop works one way. The 12 balconies (0, 4 and 8 down to -4) and the ledges of the great hall (4 down to 0) are too high to climb back, and the 3D view shows no railing at the north-west balcony at 8. The decorator left the arrows out: rm-one-way is 112 px long, a rotunda 52 px wide and an arm of the cross 24 px, and L-06 keeps stencils in their own size. That reason is good, so nothing is asked of the decorator. For the editors: is there to be a smaller arrow for narrow places, or do such drops go without? Whether the game lets people drop there was not checked. Also in: G-6, H-6, H-7, I-6, I-7, G-8, H-8, G-9, H-9, I-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

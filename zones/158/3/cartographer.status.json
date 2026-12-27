@@ -1,0 +1,158 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "cfc76bbfdc8b3cb0de6020b4e44ae4d57b95e2ad",
+    "features.geojson": "ff4aa18d997a7d701174330823fe13a3dce25e20",
+    "frame.json": "c9b0079eba8e595a11d2c1659b52187d61bd3f30",
+    "trim.json": "2c9416824c09fba434775d1e95a3c3739cd0f16a",
+    "walkable.geojson": "72bbed7be81e25cefaa4a96b4171e44b655da420"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hall-centre",
+   "text": "The middle of the hall is plain floor on purpose. The blank square, the four small squares and the four passages to 158/2 listed there at 175.4 yalm are only how the data was divided, not ways out and not pillars.",
+   "applies_to": {
+    "box": [
+     960,
+     960,
+     1088,
+     1088
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pilasters-left-out",
+   "text": "The pilasters along the walls are left out and the walls drawn as plain arcs, as on the game map (W-07). The arcs run on the outer edge of the walkable floor, about 3 px outside the traced line.",
+   "applies_to": {
+    "box": [
+     772,
+     740,
+     1276,
+     1276
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-east-stair",
+   "text": "The stair starts at the landing on y 832 (x 1158 to 1197, 176 yalm) and goes down round the south-west of the well to 172 yalm at x 1216, where it goes on in 158/2: please draw the steps there. The game map has a line across the stair's top at y 832; it is the first step, not a wall, so no wall is drawn. The quarter east of x 1216 is the way on, under the parapet at y 832.",
+   "applies_to": {
+    "box": [
+     1156,
+     772,
+     1276,
+     892
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-east-stair",
+   "text": "This chamber is not on the game map but is real floor: a landing at 176 yalm and a stair going down from y 1216 round the north-west of the well to 172 yalm at x 1216, then on in 158/2. No way from the hall reaches it on this map. Please draw the steps in its north-west quarter.",
+   "applies_to": {
+    "box": [
+     1156,
+     1156,
+     1276,
+     1276
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stair-wells",
+   "text": "The round wells in both stairs are open shafts with walked floor of 158/2 at the bottom, so they are marked as holes (W-11). A parapet about 1.5 yalm high stands round each, so people may not be able to drop in.",
+   "applies_to": {
+    "box": [
+     1196,
+     812,
+     1236,
+     1236
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "warp-platform",
+   "text": "The round platform (centre 811,1237, radius about 15 px, top 2.4 yalm over the floor, with a ramp to the north-east) has no ledge from the cartographer: floor runs on under it. It is a landmark; the game map draws a large ring and a small one north-east of it.",
+   "applies_to": {
+    "box": [
+     784,
+     1208,
+     840,
+     1264
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "cfc76bbfdc8b3cb0de6020b4e44ae4d57b95e2ad",
+    "features.geojson": "ff4aa18d997a7d701174330823fe13a3dce25e20",
+    "frame.json": "c9b0079eba8e595a11d2c1659b52187d61bd3f30",
+    "trim.json": "2c9416824c09fba434775d1e95a3c3739cd0f16a",
+    "walkable.geojson": "72bbed7be81e25cefaa4a96b4171e44b655da420"
+   },
+   "outputs": {
+    "drawing.svg": "9ce162f4345823a2b439c20d366bb187e6ef730c"
+   }
+  }
+ ]
+}

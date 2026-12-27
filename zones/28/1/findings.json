@@ -1,0 +1,85 @@
+{
+ "format": "remapster-findings/2",
+ "map": "28/1",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T09:05Z",
+   "reviewed": {
+    "decor.svg": "ee03a5bff93dc99ea693c1d1c457a4dc0ee4b3b2",
+    "drawing.svg": "1507c1b3e4b956ce33b76b0d00b676f6a73e7e3c",
+    "labels.json": "fe4cf311ff2f8364fc311bea9260a22516060e3e",
+    "map.svg": "9551ced6e9fedce12f57870fedc17c4ab8115a8a"
+   },
+   "coverage": {
+    "G-5": "corridor behind the north rubble: pale walls, turns the corner as in the data; wall-te5c3e and wall-tefb94 end square at x 928",
+    "G-6": "corridor straight, rubble marks at the blocked spot, walls pale from there on; three stones fill most of the width; the drops listed here are the rubble itself, no ledge",
+    "D-6": "arrow and Misareaux Coast at the west end of the way, clear of lines, as on the game map",
+    "E-6": "way past the exit goes on without a seam, turns west and fades; open",
+    "E-7": "both flights with an empty corner landing, walls join, way open",
+    "I-6": "corridor behind the northeast rubble: pale walls, as in the data; wall-t4605f and wall-t6692f end square at x 1184",
+    "H-7": "both flights round the corner, landing empty, walls join",
+    "I-7": "rubble marks where the way is blocked, walls pale behind them, corridor to the hall open; the drops listed here are the rubble itself, no ledge",
+    "F-7": "corridor and the way south branch cleanly, all corners join",
+    "G-7": "way north to the rubble opens cleanly, walls straight",
+    "F-8": "branch east open, corners join",
+    "G-8": "both flights round the corner, landing empty, walls join",
+    "J-7": "passage north to the next map runs on and fades; open",
+    "J-8": "hall outline closed but for its doorways, partitions leave a way round every end; door gap to the hall south open",
+    "H-8": "hall closed but for its doorways, partitions join, three doors open, ends leave a way round; the gaps lint names here are doorways of 16 px, not faults",
+    "I-8": "hall closed but for its doorways, wall-ta4459 meets the south wall, doors open",
+    "H-9": "west doorway at y 1144 to 1160 open to the corridor, partitions join, doors open",
+    "I-9": "partitions join, doors open, south doorway open",
+    "F-9": "chamber, side chamber and pit as in the data; north door 16 px open; wall across the closed south door is right, pale stub behind ends square at y 1216; reach island there is meant",
+    "G-9": "corridor turns east to the hall, corners join; end of the side chamber closed",
+    "F-10": "only the end of the pale stub touches this cell, rest bare paper",
+    "J-9": "hall closed but for its doorways, partitions leave a way round every end, doors open",
+    "J-10": "passage south to the next map runs on and fades; open",
+    "I-10": "rubble marks where the way is blocked, walls pale behind them, corridor to the hall open; the drops listed here are the rubble itself, no ledge",
+    "I-11": "corridor behind the southeast rubble turns west as in the data; wall-ta1f1e and wall-te7e1d end square at x 1120"
+   },
+   "summary": "The map is clear and true to the data: the way in from Misareaux Coast, three stairs, six maze halls and both passages can be followed at once, and every door is open. Name, arrow and corridors match the game map. Only a blemish is left, square ends on the pale walls."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "G-5/c4",
+   "box": [
+    912,
+    652,
+    936,
+    692
+   ],
+   "ids": [
+    "wall-te5c3e",
+    "wall-tefb94",
+    "wall-t4605f",
+    "wall-t6692f",
+    "wall-ta1f1e",
+    "wall-te7e1d",
+    "wall-1",
+    "wall-td20f9"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The pale walls end square at the edge of the data",
+   "text": "W-10: a wall line that ends in the open tapers to a point. The pale walls (data-unreached) of the corridors behind the rubble and of the stub south of the chamber end cut off square where the data stops, here at x 928. Right: the same taper over the last 28 px as on other open ends. Also in: I-6 (x 1184), I-11 (x 1120), F-9 (y 1216).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

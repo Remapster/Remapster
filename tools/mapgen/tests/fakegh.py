@@ -6,6 +6,7 @@ from types import SimpleNamespace
 from urllib.parse import parse_qs, urlsplit
 
 WHEN = '2026-12-24T10:00:00Z'
+OWNER, WORKFLOW, STRANGER = ('OWNER', 'AkadenTK'), ('NONE', 'github-actions[bot]'), ('NONE', 'somebody')      # (author_association, name)
 
 
 class FakeGh:
@@ -14,20 +15,25 @@ class FakeGh:
         self.issues, self.said, self.labels, self.pulls, self.calls, self.fail = {}, {}, {}, {}, [], []
         self.muted, self.no_mute = [], None           # [the tickets of each request]; what gh says, or raises, when muting fails
         self.before, self.n, self.lock = lambda method, path: None, 100, threading.RLock()
+        self.me = OWNER                               # whose account `gh` runs as
 
     def new(self):
         with self.lock:
             self.n += 1
             return self.n
 
-    def issue(self, body, title='t', state='open', labels=('mapgen-queue',)):
+    def issue(self, body, title='t', state='open', labels=('mapgen-queue',), by=OWNER):
         i = self.new()
-        self.issues[i] = {'number': i, 'node_id': f'I_{i}', 'title': title, 'body': body, 'state': state, 'labels': list(labels), 'created_at': WHEN}
+        self.issues[i] = {'number': i, 'node_id': f'I_{i}', 'title': title, 'body': body, 'state': state, 'labels': list(labels), 'created_at': WHEN,
+                          'locked': False, **self.author(by)}
         self.said[i] = []
         return i
 
-    def comment(self, issue, body):
-        x = {'id': self.new(), 'body': body, 'created_at': WHEN}
+    def author(self, by):
+        return {'author_association': by[0], 'user': {'login': by[1]}}
+
+    def comment(self, issue, body, by=OWNER):
+        x = {'id': self.new(), 'body': body, 'created_at': WHEN, **self.author(by)}
         self.said[issue].append(x)
         return x
 
@@ -73,11 +79,16 @@ class FakeGh:
             return 200, page([{**x, 'comments': len(self.said[i])} for i, x in sorted(self.issues.items(), reverse=True)
                               if x['state'] == q['state'] and q['labels'] in x['labels']])
         if (method, at.path) == ('POST', 'issues'):
-            return 201, self.issues[self.issue(body['body'], body['title'], labels=body['labels'])]
+            return 201, self.issues[self.issue(body['body'], body['title'], labels=body['labels'], by=self.me)]
         if m := re.fullmatch(r'issues/(\d+)', at.path):
             return (200, self.issues[int(m[1])]) if int(m[1]) in self.issues else (404, 'Not Found')
         if m := re.fullmatch(r'issues/(\d+)/comments', at.path):
-            return (200, page(self.said[int(m[1])])) if method == 'GET' else (201, self.comment(int(m[1]), body['body']))
+            if method == 'POST' and self.issues[int(m[1])]['locked'] and self.me != OWNER:
+                return 403, 'Unable to create comment because issue is locked.'
+            return (200, page(self.said[int(m[1])])) if method == 'GET' else (201, self.comment(int(m[1]), body['body'], self.me))
+        if m := re.fullmatch(r'issues/(\d+)/lock', at.path):
+            self.issues[int(m[1])]['locked'] = {'PUT': True, 'DELETE': False}[method]
+            return 204, None
         if m := re.fullmatch(r'issues/comments/(\d+)', at.path):
             for xs in self.said.values():
                 xs[:] = [x for x in xs if x['id'] != int(m[1])]

@@ -1,0 +1,379 @@
+{
+ "format": "remapster-findings/2",
+ "map": "196",
+ "next_id": 9,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T06:58Z",
+   "reviewed": {
+    "196/1": "ca876e32906cfa52e6946692bf6098764a975736",
+    "196/14": "6f736f3196756567106b8e2a0439e2dd7ef6bb35",
+    "196/15": "5f35e1c031e744a926aecd0cbe425a079391e698",
+    "196/16": "e52ca0d9c4941780dabd532cec81cd84be62988e",
+    "196/17": "e7bbb46ac68635a65918392399b66b699411955d"
+   },
+   "summary": "The five maps fit together: all ten passages in passages.json lie where the other map has them and are open on both sides, and the two holes people drop through (196/15 to 196/16, 196/16 to 196/17) lie above floor of the map below. What does not look like one hand is the caverns' terraces, drawn on 196/17 and not on 196/15, and small differences between the twin halls of 196/1 and 196/15.",
+   "taken": 1,
+   "sent": {
+    "196/1": 2,
+    "196/15": 2
+   }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T07:10Z",
+   "reviewed": {
+    "196/1": "34e4ef566e0e74f2f52c7bbda87f209b8176b0af",
+    "196/14": "6f736f3196756567106b8e2a0439e2dd7ef6bb35",
+    "196/15": "62668516a38b2ae1d305f854a42cad48d12d124b",
+    "196/16": "e52ca0d9c4941780dabd532cec81cd84be62988e",
+    "196/17": "e7bbb46ac68635a65918392399b66b699411955d"
+   },
+   "summary": "The seven findings on 196/1 and 196/15 are fixed: the twin halls, the terraces, the pools and the passages now look as if one hand drew them, and every passage is still open and in place on both maps. Only the colour of the tunnel on 196/14 is left, a low one for compose.",
+   "taken": 2,
+   "end": "no open medium+"
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "196/15",
+   "role": "cartographer",
+   "cell": "I-6",
+   "box": [
+    1160,
+    724,
+    1232,
+    742
+   ],
+   "ids": [
+    "wall-t1b763"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The rock terraces in the caverns have no ledge; map 196/17 draws them",
+   "text": "The big caverns of 196/15 and 196/17 have the same terrace along their walls: a step of about 2 yalms, more than people can walk up (W-05). 196/17 draws it at its three wide bays (ledge-t7dee0, ledge-401, ledge-tf0f3f); 196/15 draws none, so one kind of place looks different on the two maps (Z-01). Height map here, at x 1180: 43.6 yalm at y 736, 41.5 at y 737. Right: a natural ledge along the step at the wide bays, as on 196/17, ending on the wall at one side. The other wide bays of this map, each a stretch of the step: north-east cavern, south side (1186-1227, 860-866); north-west cavern, north side (770-797, 667-674) and south side (802-830, 796-802); west cavern, north side (770-797, 923-930), south side (770-797, 1116-1122) and west side (731-738, 938-989 and 1058-1099); east cavern, east side (1244-1250, 948-989). Leave out the narrow strip close to the wall elsewhere, as 196/17 does.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Eleven natural ledges now stand at the wide bays, each from the wall and open at the other end. They have the form of the three on 196/17, and the narrow strips are left out on both maps."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "map": "196/15",
+   "role": "cartographer",
+   "cell": "H-6",
+   "box": [
+    933,
+    772,
+    1052,
+    790
+   ],
+   "ids": [
+    "wall-t66e2a",
+    "wall-t3cf90",
+    "wall-ta4af5",
+    "wall-t4d350",
+    "wall-t1b763"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The plank platforms of the middle hall have wavy walls; 196/1 draws the same hall straight",
+   "text": "The halls of 196/1 and 196/15 are the same building twice. On 196/1 the walls beside the planks are built and straight (wall-1, wall-2, wall-3, wall-tbeebd); here they run on as natural lines: the north wall from (933,788) to (1051,788), and in the south the pieces between the three tunnels at y 928 and the corner from (1039,908) to (1030,928). W-01: beside planks a wall is built and straight, and the game map draws the north wall straight too. Right: only these pieces of the lines as rm-s-wall_built, with the shape 196/1 has. The walls beside the hall's low ground stay natural.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The north wall, the two pieces at y 928 and the south-east corner are built and straight, as on 196/1; the walls beside the low ground are still natural."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "map": "196/15",
+   "role": "cartographer",
+   "cell": "H-6",
+   "box": [
+    948,
+    782,
+    1036,
+    810
+   ],
+   "ids": [
+    "wall-93",
+    "wall-94",
+    "wall-95",
+    "wall-96",
+    "wall-97",
+    "wall-98"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The three covered ways under the north platform have no floor of their own",
+   "text": "196/1 has the same three tunnels under the same platform, with the land's colour between the dashes (floor-10, floor-11, floor-12 there). Here only the dashed sides are drawn, and the platform's light floor shows between them. E-08 asks for the colour of the land. Right: one floor for each covered way between its two dashed lines, as on 196/1.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The land's colour shows between the dashes of all three covered ways, as on 196/1."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "map": "196/15",
+   "role": "cartographer",
+   "cell": "H-9",
+   "box": [
+    946,
+    1120,
+    1038,
+    1136
+   ],
+   "ids": [
+    "wall-ta4af5",
+    "wall-t4d350",
+    "wall-16",
+    "floor-13",
+    "floor-14",
+    "floor-15"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The doorways at the three south passages to 196/1 are missing",
+   "text": "Doors _5g2, _5g1 and _5g0 stand at (953,1128), (992,1128) and (1030,1128), 4 yalms or about 6 px wide. The tunnels go through them here at their full 12 px. 196/16 draws the same kind of door, at its three passages to this map, as a neck of 6 px (y 1258 there). A doorway has its true width (R-06, dungeon). Right: each pair of walls comes in to the door's width at y 1128 and the way past widens again, as on 196/16.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All three tunnels come in to 6 px at y 1128 and widen again, the same neck as on 196/16."
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "map": "196/15",
+   "role": "cartographer",
+   "cell": "F-6",
+   "box": [
+    700,
+    726,
+    726,
+    746
+   ],
+   "ids": [
+    "floor-11",
+    "wall-tfa2c7"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The passage to 196/17 does not fade out",
+   "text": "At (704,736) the way past ends in a plain edge at x 722, and its walls keep their strength up to x 720. All other passages of the zone fade out, and so does the other side of this one on 196/17 (E-02, E-03). The two walls belong to wall-tfa2c7, which runs on to x 720 instead of ending at the passage. Right: end both walls at x 704 and leave only the floor in context, so that compose adds the walls and fades them. The way past is short because the cavern's wall stands at x 727; the game map fades it at about x 712. That length is fine.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Floor and walls fade out before the cavern's wall. The passage is still open and lies where 196/17 has it."
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "map": "196/1",
+   "role": "cartographer",
+   "cell": "H-6",
+   "box": [
+    948,
+    776,
+    1036,
+    810
+   ],
+   "ids": [
+    "floor-10",
+    "floor-11",
+    "floor-12",
+    "wall-10",
+    "wall-11",
+    "wall-12",
+    "wall-13",
+    "wall-14",
+    "wall-15"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The three covered ways to 196/15 are narrower than the tunnels they lead into",
+   "text": "They are 8 px wide here (950-958, 988-996, 1026-1034). On 196/15 the same tunnels are 12 px wide north of the doors (948-960, 986-998, 1024-1036), as in the data, and its own covered ways to 196/16 under the same platform have those 12 px too. Right: the same three widths here, with the floor and both dashed sides moved together. Only the doorway itself at y 809 is narrower, about 6 px.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The three covered ways are 12 px wide, at x 948-960, 986-998 and 1024-1036, the same as on 196/15."
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "map": "196/1",
+   "role": "decorator",
+   "cell": "J-7",
+   "box": [
+    1294,
+    914,
+    1322,
+    942
+   ],
+   "ids": [
+    "water.east-pool",
+    "water.east-pool-edge",
+    "water.west-pool",
+    "water.west-pool-edge"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The two pools end in a hard corner; the same pool on 196/15 has a curved shore",
+   "text": "The tunnel with a pool at its end is on 196/1 twice and on 196/15 once (water.pool, at (1245,1120)). On 196/15 the shore is one bowed line from wall to wall. Here it starts with a level piece and a square corner, at (1296,918) and (752,919), and goes on in straight pieces, which looks cut out. One drawing for one landmark (Z-01). Right: one bowed shore from wall to wall, as on 196/15, with the water filled up to it. Also in: F-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both pools have one bowed shore from wall to wall with the water up to it, as on 196/15."
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "map": "196/14",
+   "role": "compose",
+   "cell": "J-6",
+   "box": [
+    1250,
+    730,
+    1322,
+    812
+   ],
+   "ids": [
+    "floor-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The rock tunnel to 196/15 has the colour of laid floor",
+   "text": "floor-2 is drawn as natural ground (rm-f-floor_field), but on the finished map it is as light as the chamber's laid floor. 196/15 shows the same tunnel in the darker natural colour (F-01, Z-01). compose seems to carry the chamber's floor on into the way past, so that there is no seam (E-02). Where the ground itself changes at the door, the way past should keep its own colour.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "196/14 has not changed: the tunnel still has the colour of laid floor there and of natural ground on 196/15. It is for compose, so the editors decide."
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "196/1",
+  "196/14",
+  "196/15",
+  "196/16",
+  "196/17"
+ ]
+}

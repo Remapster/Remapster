@@ -1,0 +1,102 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (cave 0.987, lava 1.000; all floor 0.989); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "0269d168b372316988b486443c297e9a3f19f59d",
+    "frame.json": "6c434da3323f8317ac1bd83ae1a2b2b32ae13271",
+    "walkable.geojson": "c402b3c9ae10f5b52359613fab3efd0c7d1655c0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lava-sheets-no-walls",
+   "text": "The three orange squares (64 x 64 px each) at px (1024-1088, 704-768), (1152-1216, 832-896) and (960-1024, 1152-1216) are flat lava sheets at h 27, meshes 0:968, 0:969, 0:970. They run on under and beyond the rock, about 2 yalms below the chamber floors, and end at a straight edge that is no wall. The data counts them as reached floor of level 0, so the trim 'lava' shows them. I found no way down to them: the pit above each is closed by an unseen floor at h 29. The game map draws no squares. My advice: draw the chamber outlines from the trim 'cave' and no square, and take no wall line from the trim 'lava'. Whether these sheets are floor is not settled by the style guide.",
+   "applies_to": {
+    "feature": "lava sheets 0:968, 0:969, 0:970"
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "chambers-are-main-floor",
+   "text": "The pieces P4, P5 and P6 of level 1 are the ring chambers over the lava sheets, at h 29.5 to 32.5. They are level 1 only because of the sheets under them: the tunnels run into them on one storey. They are not bridges, and need no walls-hidden for the squares below.",
+   "applies_to": {
+    "feature": "P4, P5, P6"
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lava-pits",
+   "text": "Four chambers have a pit of about 4 m.u. in the middle: at map units (248, 294), (265, 184), (297, 217) and (185, 280). The first three show lava at h 27; under the fourth nothing is drawn in the data, so it is white in the picture. In all four the data has unseen floor at h 29 over the pit, about 1 yalm under the ring, so people can stand there. The hole in the picture is no gap in the floor. The game map draws no pits.",
+   "applies_to": {
+    "feature": "pits in the four ring chambers"
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ends-at-passages",
+   "text": "The straight ends at px (768, 992), (1088, 736), (1216, 864), (1184, 1088), (736, 1152) and (992, 1344) are passages (see brief.md): the data stops there. The preview has wall lines across some of them, such as the south end; the way is open. The game map closes them all with a round end.",
+   "applies_to": {
+    "feature": "the six passages"
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "nothing-drawn-removed",
+   "text": "The trim 'cave' removes only the ceiling and the rock more than 3 yalms over the floor. Nothing the game map draws is removed.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "0269d168b372316988b486443c297e9a3f19f59d",
+    "frame.json": "6c434da3323f8317ac1bd83ae1a2b2b32ae13271",
+    "walkable.geojson": "c402b3c9ae10f5b52359613fab3efd0c7d1655c0"
+   },
+   "outputs": {
+    "trim.json": "e30011861256b8d3ca7cd7f77835b91cfb2b21c4"
+   }
+  }
+ ]
+}

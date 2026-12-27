@@ -1,0 +1,271 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "bbec993b97a7e64376f30414edbaee81bfd5396d",
+      "drawing.svg": "b383977c3c3d3de9aed41c9cc16248780c385b55",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "03c0041178d147ce9cbd92c64f17eeeed858ebe0"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "J-4/a3",
+       "severity": "medium",
+       "category": "readability",
+       "title": "the lines of the two northern horns fade away while their floor stays"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "F-10/d2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "two doorways are as wide as their tunnel"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "F-7/a1",
+       "severity": "medium",
+       "category": "missing",
+       "title": "three high landings by the wrecks have no ledge on their steep side"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "I-8/d4",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "ledge-10 runs through the steps of the eastern wreck"
+      },
+      {
+       "id": "F005",
+       "role": "decorator",
+       "cell": "J-9/a1",
+       "severity": "medium",
+       "category": "missing",
+       "title": "no water between the eastern wreck and the shore"
+      },
+      {
+       "id": "F006",
+       "role": "decorator",
+       "cell": "J-8/c4",
+       "severity": "low",
+       "category": "wrong",
+       "title": "coast.east crosses the way to the next map"
+      },
+      {
+       "id": "F007",
+       "role": "compose",
+       "cell": "G-10/b2",
+       "severity": "low",
+       "category": "readability",
+       "title": "the light border of the red arrows wipes out the ledges they cross"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "713f0f427821fed3b1b1d1cf8306d264cd36db77",
+      "drawing.svg": "2ea92d41ea2cbaae0537d2ece101107d591a3e22",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "79e134a3882b13059b07bf4ba84545868feb04ee"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "J-4/a3",
+       "severity": "medium",
+       "category": "readability",
+       "title": "the lines of the two northern horns fade away while their floor stays"
+      },
+      {
+       "id": "F007",
+       "role": "compose",
+       "cell": "G-10/b2",
+       "severity": "low",
+       "category": "readability",
+       "title": "the light border of the red arrows wipes out the ledges they cross"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "e503a81d62047dd6fefedd35538d6dc839d96a23",
+      "frame.json": "40d312929fe1f79edeb80b0f3524eafb53f90f09",
+      "walkable.geojson": "3193412bc4b1391f97502553b4c9294a8bccd94e"
+     },
+     "cartographer": {
+      "edges.geojson": "7ea0a8c96e397d4ceae50676be4e4e9db9aa2694",
+      "features.geojson": "e503a81d62047dd6fefedd35538d6dc839d96a23",
+      "frame.json": "40d312929fe1f79edeb80b0f3524eafb53f90f09",
+      "trim.json": "a8c043188f448ac15cd3345a17759868d1d67c66",
+      "walkable.geojson": "3193412bc4b1391f97502553b4c9294a8bccd94e"
+     },
+     "decorator": {
+      "drawing.svg": "2ea92d41ea2cbaae0537d2ece101107d591a3e22",
+      "edges.geojson": "7ea0a8c96e397d4ceae50676be4e4e9db9aa2694",
+      "features.geojson": "e503a81d62047dd6fefedd35538d6dc839d96a23",
+      "frame.json": "40d312929fe1f79edeb80b0f3524eafb53f90f09",
+      "trim.json": "a8c043188f448ac15cd3345a17759868d1d67c66",
+      "walkable.geojson": "3193412bc4b1391f97502553b4c9294a8bccd94e"
+     }
+    }
+   }
+  },
+  {
+   "loop": 2,
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "why": "zone review r0",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "12d75260e86604e7407ea75bc8c80096e02788c3",
+      "drawing.svg": "2ea92d41ea2cbaae0537d2ece101107d591a3e22",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "42fd56a45ea634bd022ee756492aaf9b6d7ad8ca"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "J-4/a3",
+       "severity": "medium",
+       "category": "readability",
+       "title": "the lines of the two northern horns fade away while their floor stays"
+      },
+      {
+       "id": "F007",
+       "role": "compose",
+       "cell": "G-10/b2",
+       "severity": "low",
+       "category": "readability",
+       "title": "the light border of the red arrows wipes out the ledges they cross"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "reviews": 1,
+   "zone": [
+    1,
+    0
+   ],
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "e503a81d62047dd6fefedd35538d6dc839d96a23",
+      "frame.json": "40d312929fe1f79edeb80b0f3524eafb53f90f09",
+      "walkable.geojson": "3193412bc4b1391f97502553b4c9294a8bccd94e"
+     },
+     "cartographer": {
+      "edges.geojson": "7ea0a8c96e397d4ceae50676be4e4e9db9aa2694",
+      "features.geojson": "e503a81d62047dd6fefedd35538d6dc839d96a23",
+      "frame.json": "40d312929fe1f79edeb80b0f3524eafb53f90f09",
+      "trim.json": "a8c043188f448ac15cd3345a17759868d1d67c66",
+      "walkable.geojson": "3193412bc4b1391f97502553b4c9294a8bccd94e"
+     },
+     "decorator": {
+      "drawing.svg": "2ea92d41ea2cbaae0537d2ece101107d591a3e22",
+      "edges.geojson": "7ea0a8c96e397d4ceae50676be4e4e9db9aa2694",
+      "features.geojson": "e503a81d62047dd6fefedd35538d6dc839d96a23",
+      "frame.json": "40d312929fe1f79edeb80b0f3524eafb53f90f09",
+      "trim.json": "a8c043188f448ac15cd3345a17759868d1d67c66",
+      "walkable.geojson": "3193412bc4b1391f97502553b4c9294a8bccd94e"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 3 medium, 2 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 started: zone review r0; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
+  }
+ ]
+}

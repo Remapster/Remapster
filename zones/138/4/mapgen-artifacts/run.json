@@ -1,0 +1,32 @@
+{
+ "format": "remapster-run-record/1",
+ "map": "138/4",
+ "run": "2026-12-27T07:42:03",
+ "ended": "2026-12-27T07:50:37",
+ "outcome": "ended",
+ "end": "r0: no open medium+",
+ "mapgen": "0ad1d616",
+ "launcher": "claude-p",
+ "sessions": [
+  {"role": "reviewer", "round": 0, "part": 1, "why": "review", "new_session": true, "model": "claude-opus-5-6", "start": "2026-12-27T07:49:19", "s": 56.6, "api_s": 31.4, "turns": 17, "tokens": {"input": 16, "cache_write": 65418, "cache_read": 223438, "output": 3125, "thinking": 303}, "cost_usd": 0.6306, "refused": false, "crashed": []}
+ ],
+ "steps": [
+  {"step": "setup", "start": "2026-12-27T07:46:13", "s": 158.5, "ok": true, "parts": {"brief": 49.3, "floor": 12.0, "geometry": 8.8, "texture": 87.4}},
+  {"step": "commit", "start": "2026-12-27T07:48:52", "s": 0.3},
+  {"step": "compose", "start": "2026-12-27T07:48:53", "s": 8.0, "ok": true},
+  {"step": "commit", "start": "2026-12-27T07:49:01", "s": 0.2},
+  {"step": "agent-in", "role": "reviewer", "start": "2026-12-27T07:49:02", "s": 6.0},
+  {"step": "lock wait", "role": "reviewer", "start": "2026-12-27T07:49:08", "s": 4.2},
+  {"step": "cells", "role": "reviewer", "start": "2026-12-27T07:49:12", "s": 6.4},
+  {"step": "agent-out", "role": "reviewer", "start": "2026-12-27T07:50:17", "s": 0.1},
+  {"step": "commit", "start": "2026-12-27T07:50:17", "s": 0.4},
+  {"step": "picture", "start": "2026-12-27T07:50:17", "s": 19.8, "ok": true},
+  {"step": "debrief", "start": "2026-12-27T08:16:08", "s": 293.0, "ok": true, "cost_usd": 0.039512, "sessions": 1, "from_reports": 0, "part": 1}
+ ],
+ "rounds": [
+  {"loop": 1, "round": 0, "open": {"critical": 0, "high": 0, "low": 0, "medium": 0}, "sent_back_to": null, "sends": 1, "cells_needed": 1, "cells_opened": 1}
+ ],
+ "files": {
+  "reviewer": {"run": "2026-12-27T07:42:03", "files": {}, "left_out": {}, "left_out_n": 0}
+ }
+}

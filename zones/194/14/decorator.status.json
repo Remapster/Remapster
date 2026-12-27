@@ -1,0 +1,82 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "111d3fd09f178d736aa8d759bc227cb4974c36c2",
+    "edges.geojson": "c0edc3315e9357588d76ae8a36fa08e588a44206",
+    "features.geojson": "f6b11fb646ebe7282b906e907cdf36eedde897c2",
+    "frame.json": "a463d70fb98ca826044e517006e494c485fb4d09",
+    "trim.json": "7acc2cba4341fb9986ef8736bda9011714987c1e",
+    "walkable.geojson": "aedb333520ad6a2121e4f7c84f9686f891e7a3cd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "machine-drawn",
+   "text": "The game map does not draw the machine in the middle of the chamber. It is added on purpose as a landmark: a solid thing about 10 yalm tall that people walk round. The outline follows its foot, simplified. It has the paper colour because the game map shows no gold there.",
+   "applies_to": {
+    "box": [
+     596,
+     788,
+     618,
+     812
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tower-name-place",
+   "text": "The game map prints ~Amaryllis Tower~ under its title, not at the chamber. The label stands at the chamber instead. The preview shows no title, so whether the title mapgen adds has this name as well is not known here; if it does, the label can go.",
+   "applies_to": {
+    "box": [
+     490,
+     718,
+     726,
+     762
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "111d3fd09f178d736aa8d759bc227cb4974c36c2",
+    "edges.geojson": "c0edc3315e9357588d76ae8a36fa08e588a44206",
+    "features.geojson": "f6b11fb646ebe7282b906e907cdf36eedde897c2",
+    "frame.json": "a463d70fb98ca826044e517006e494c485fb4d09",
+    "trim.json": "7acc2cba4341fb9986ef8736bda9011714987c1e",
+    "walkable.geojson": "aedb333520ad6a2121e4f7c84f9686f891e7a3cd"
+   },
+   "outputs": {
+    "decor.svg": "92b490b1de5a37cddcb6f1fee0646c76ff8d886a",
+    "labels.json": "159ee9da2c01670038f9af19221783293bc86c72"
+   }
+  }
+ ]
+}

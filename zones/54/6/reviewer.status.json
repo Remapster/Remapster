@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "21fab0fc89c530dd179573190b015ee8c7cac158",
+      "drawing.svg": "dd6d919f4a22fbec909cd3a0a50b314ea926fcd5",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "d14667085a625a7662f41a9705930170e915cdf6"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "G-9/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "A faint darker band crosses the floor at the passage to 54/2"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "891d9be5b7a91f172677c5351b1381577e89949b",
+      "frame.json": "b5f18ed213ae53e33ee6b40150aefc951873100c",
+      "walkable.geojson": "488ff054c050956cbdd654a779b03d2ad452831b"
+     },
+     "cartographer": {
+      "edges.geojson": "1643ebb446e11b634504fbb8c4a5666c044acc3c",
+      "features.geojson": "891d9be5b7a91f172677c5351b1381577e89949b",
+      "frame.json": "b5f18ed213ae53e33ee6b40150aefc951873100c",
+      "trim.json": "2bb5db23d086eb5864873434f55815b44e471031",
+      "walkable.geojson": "488ff054c050956cbdd654a779b03d2ad452831b"
+     },
+     "decorator": {
+      "drawing.svg": "dd6d919f4a22fbec909cd3a0a50b314ea926fcd5",
+      "edges.geojson": "1643ebb446e11b634504fbb8c4a5666c044acc3c",
+      "features.geojson": "891d9be5b7a91f172677c5351b1381577e89949b",
+      "frame.json": "b5f18ed213ae53e33ee6b40150aefc951873100c",
+      "trim.json": "2bb5db23d086eb5864873434f55815b44e471031",
+      "walkable.geojson": "488ff054c050956cbdd654a779b03d2ad452831b"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

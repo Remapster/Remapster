@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "ab6377c01a99d86d092d23ac669bfe6d3062caaf",
+    "edges.geojson": "813a30a89e32ccabcc89d5510efd670c0a0a110a",
+    "features.geojson": "950c456677595ac9c2eca3aa70824f39c38fd126",
+    "frame.json": "5eecbd024a94fcbdf5da7b91bb793b57e91d5050",
+    "trim.json": "29b38b89d3536f40e376f5af1f490d422715b213",
+    "walkable.geojson": "d74e67c1ce78c699c4888fdb9eb38e985dd69c19"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "dry-channel",
+   "text": "No water is drawn in the southern tunnels or in the gutter of the small hall, though the data flags both as water. The 3D view shows bare stone beds, and the game map shows no water. The floorplan is right as it is.",
+   "applies_to": {
+    "box": [
+     812,
+     868,
+     1216,
+     1312
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rope-ladder-sign",
+   "text": "The small ladder in the round hall's north-west doorway is a rope ladder seen in the 3D view, from the hall floor up to the tunnel 6 yalm higher. It is drawn flat on the hall's side of the ledge. It has no one-way arrow, as nothing in the data says the way works in one direction only.",
+   "applies_to": {
+    "box": [
+     764,
+     762,
+     792,
+     792
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-name-lower",
+   "text": "Tavnazian Safehold stands some 50 px lower than the game map prints it: the grid line y=1600 runs between its two lines there (N-05).",
+   "applies_to": {
+    "box": [
+     1180,
+     1600,
+     1380,
+     1700
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "ab6377c01a99d86d092d23ac669bfe6d3062caaf",
+    "edges.geojson": "813a30a89e32ccabcc89d5510efd670c0a0a110a",
+    "features.geojson": "950c456677595ac9c2eca3aa70824f39c38fd126",
+    "frame.json": "5eecbd024a94fcbdf5da7b91bb793b57e91d5050",
+    "trim.json": "29b38b89d3536f40e376f5af1f490d422715b213",
+    "walkable.geojson": "d74e67c1ce78c699c4888fdb9eb38e985dd69c19"
+   },
+   "outputs": {
+    "decor.svg": "ae76da3af1b5bc06f3065ba81f49d7ac76bbed2b",
+    "labels.json": "1d62ed46aba1db56b93b0e754c1dc582b506ce76"
+   }
+  }
+ ]
+}

@@ -1,0 +1,164 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (land 0.999; all floor 0.999); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "c4bb8917be3eeccd59743d55307373b6eac4b24d",
+    "frame.json": "23a6ed0a9678643966d642490967749749236a13",
+    "walkable.geojson": "1e8c9b4d41c280e4e82aaa0ba4b6d35279192fa1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lighthouse-cut",
+   "text": "Morhen Lighthouse, a landmark the game map draws, is cut 4 yalms over its floor: it stands on a chamber people can walk into through the arch at its north-west end (floor 0.8 to 2.8 yalm). The white hole in the chamber's southern part is where the pictures have no floor under the tower: do not draw floor there. The terrace and the tower above are out of reach. The lighthouse itself still belongs on the map as a landmark.",
+   "applies_to": {
+    "box": [
+     395.5,
+     313,
+     405.5,
+     322.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "markets-tunnel",
+   "text": "The gate to Bastok Markets, with the rock over it, is cut open. The dark band is a tunnel under the cliff, a covered way with steps at its mouth; the white round it is cut rock, not a gap in the land. The straight edges of the white box are from the cut and are no walls.",
+   "applies_to": {
+    "box": [
+     306,
+     214.5,
+     310.5,
+     222.7
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "mines-tunnel",
+   "text": "The gate to Bastok Mines, cut open in the same way: a tunnel under the cliff, with steps at its mouth. The straight edges of the white box are no walls.",
+   "applies_to": {
+    "box": [
+     370,
+     238.5,
+     374.5,
+     246.7
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "coast-lines",
+   "text": "The wall lines along the east and south-east coast are broken and some are missing: the floor rises over a rocky bank before it falls to the sea. Other tracing settings did not close them. Take the edge from the heightmap, where the bank drops into the dark strip. The data has no sea surface.",
+   "applies_to": {
+    "box": [
+     345,
+     224,
+     416,
+     336
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "scenery-hills",
+   "text": "The tilted strips and mossy rock piles behind the cliffs, north at (270 to 313, 187 to 207) and south at (249 to 293, 314 to 347), are backdrop nobody reaches. The straight, stepped lines there and along the ends of the terrain are edges of the data, not walls. The floor the cover lists there is hilltop.",
+   "applies_to": {
+    "box": [
+     249,
+     187,
+     366,
+     347
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "fumarole-pits",
+   "text": "The dark spots in The Fumaroles are pits in the ground, most with a rock beside them. The brief lists water at the bottom of five; the 3D pictures show dark pits and no clear water surface. The game map draws them as small rocks or holes.",
+   "applies_to": {
+    "box": [
+     144,
+     240,
+     184,
+     290
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sheds",
+   "text": "The small dark bars near the Bastok gates and round Vomp Hill are wooden sheds, small towers and barrels on open ground. The floor runs on under the shed roofs, which stay in the picture: each hides under 1 square map unit.",
+   "applies_to": {
+    "box": [
+     278,
+     220,
+     380,
+     316
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "c4bb8917be3eeccd59743d55307373b6eac4b24d",
+    "frame.json": "23a6ed0a9678643966d642490967749749236a13",
+    "walkable.geojson": "1e8c9b4d41c280e4e82aaa0ba4b6d35279192fa1"
+   },
+   "outputs": {
+    "trim.json": "30019ca8b44b76df644e29dfe1ed7f4407a345ee"
+   }
+  }
+ ]
+}

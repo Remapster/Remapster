@@ -1,0 +1,189 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "c08b548956943a109cd5ce8890b5b2d525975b50",
+    "edges.geojson": "658569b79b8208d815007bcf0d615b8e77a7f057",
+    "features.geojson": "9fa5d3fc4d3fa94b7b3d9307137e5de56c9200f5",
+    "frame.json": "7cbdfaeb03ccd20292be18fe08979353cc9f78f5",
+    "trim.json": "b1e03c631aba6c367e7ea8b41370b8f7f5157404",
+    "walkable.geojson": "aef9b78122f3c9c9bf267f175659193fcd91a140"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "a9baea913581adbad068f4c0426d8682bbc424f0",
+    "edges.geojson": "658569b79b8208d815007bcf0d615b8e77a7f057",
+    "features.geojson": "9fa5d3fc4d3fa94b7b3d9307137e5de56c9200f5",
+    "frame.json": "7cbdfaeb03ccd20292be18fe08979353cc9f78f5",
+    "trim.json": "b1e03c631aba6c367e7ea8b41370b8f7f5157404",
+    "walkable.geojson": "aef9b78122f3c9c9bf267f175659193fcd91a140"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "oasis-leader",
+   "text": "The Oasis of Hubol has a leader although pond names usually have none (N-08): its given position lies 270 px from the pond, and the game map draws a leader too.",
+   "applies_to": {
+    "box": [
+     265,
+     1000,
+     640,
+     1200
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "plateau-drop-arrow",
+   "text": "The one-way arrow stands for the drop from the high plateau to Scorchvale that the cartographer reports (high-plateau). It rests on the heights only: not on the game map, and not tried in the game.",
+   "applies_to": {
+    "box": [
+     496,
+     1401,
+     608,
+     1441
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "oasis-palms",
+   "text": "The two palms at the oasis are not on the game map. The texture shows palms round this pond, and they say why it is an oasis.",
+   "applies_to": {
+    "box": [
+     557,
+     1178,
+     652,
+     1229
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "quicksand-names-far",
+   "text": "The names of exits z3hm, z3he with z3hs, and z3hu stand on the paper outside the cliffs with leaders and no arrows: a name 300 px wide has no clear room on the sand between the ruins, the rock and the cliffs.",
+   "applies_to": {
+    "box": [
+     325,
+     470,
+     1080,
+     945
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shared-name-blank-labels",
+   "text": "A label holds one arrow or leader. The second one of a shared name is therefore a label with an empty text: exit.zone_line:z3hq (arrow, name of z3ho) and exit.zone_line:z3hs (leader, name of z3he). The label checks list the empty boxes as crossing lines or names; nothing is printed there.",
+   "applies_to": {
+    "box": [
+     350,
+     528,
+     905,
+     1370
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "z3hk-name-box",
+   "text": "The check says the name at z3hk crosses wall-136. Only the empty corner of its box does; the letters stand clear of the cliff. It cannot go farther right without touching the arrow of z3h0.",
+   "applies_to": {
+    "box": [
+     1240,
+     998,
+     1436,
+     1088
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "c08b548956943a109cd5ce8890b5b2d525975b50",
+    "edges.geojson": "658569b79b8208d815007bcf0d615b8e77a7f057",
+    "features.geojson": "9fa5d3fc4d3fa94b7b3d9307137e5de56c9200f5",
+    "frame.json": "7cbdfaeb03ccd20292be18fe08979353cc9f78f5",
+    "trim.json": "b1e03c631aba6c367e7ea8b41370b8f7f5157404",
+    "walkable.geojson": "aef9b78122f3c9c9bf267f175659193fcd91a140"
+   },
+   "outputs": {
+    "decor.svg": "e50b9e25e15df3a6d7f2160263d32ba710797fc9",
+    "labels.json": "598151230490c0966c273e9d7d23799f84b1d30b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "a9baea913581adbad068f4c0426d8682bbc424f0",
+    "edges.geojson": "658569b79b8208d815007bcf0d615b8e77a7f057",
+    "features.geojson": "9fa5d3fc4d3fa94b7b3d9307137e5de56c9200f5",
+    "frame.json": "7cbdfaeb03ccd20292be18fe08979353cc9f78f5",
+    "trim.json": "b1e03c631aba6c367e7ea8b41370b8f7f5157404",
+    "walkable.geojson": "aef9b78122f3c9c9bf267f175659193fcd91a140"
+   },
+   "outputs": {
+    "decor.svg": "2d20295a8ae9899ee4edd1302d9cacae46a24b7e",
+    "labels.json": "ade7c4fd26429a5298eab1e56c3dee9057d58d6d"
+   }
+  }
+ ]
+}

@@ -1,0 +1,156 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "f89c4d3c34c96b8fa4d8167970d9bccffe49eb87",
+    "edges.geojson": "dec73961c241dcd9778e66d38e5516c48543b8a4",
+    "features.geojson": "eb749cc91214c2c4b085635fc219905c0a31dac6",
+    "frame.json": "893175703b1992c6723e91c826934cb22a0d7b3c",
+    "trim.json": "20040f555a45cbbe293d1fba15deb96de2b70357",
+    "walkable.geojson": "6dfb14967b139b2fe7551e4cb23e87264aa8d0e6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-stables-name",
+   "text": "The game map prints Chocobo Stables and draws them in gold in the south court. This era's data has no such building (cartographer: no-stables), so neither shape nor name is drawn.",
+   "applies_to": {
+    "box": [
+     1050,
+     1350,
+     1255,
+     1500
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "house-outlines-drawn",
+   "text": "The pale houses the game map draws behind the street walls are drawn as outlines, traced from the game map, as they are no floor. The shop leaders end in them. They are lines that end on the street wall, with the paper of the land inside.",
+   "applies_to": {
+    "box": [
+     160,
+     650,
+     1735,
+     1135
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tents-for-stalls",
+   "text": "The game map draws six gold stalls. This era has four tents instead; they are drawn in gold in their own shape and place.",
+   "applies_to": {
+    "box": [
+     900,
+     1058,
+     1408,
+     1110
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "leaders-over-the-street",
+   "text": "Raimbroy's Grocery and the South Auction House lie on land with street all round, so each leader has to cross both edges of a street. The leader of Raimbroy's Grocery goes round by the north; on the game map it crosses many more lines.",
+   "applies_to": {
+    "box": [
+     560,
+     540,
+     1160,
+     1400
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "fountain-water",
+   "text": "The data has water in the basin of the fountain, and the floor is not cut out there. The basin is therefore coloured on the landmarks layer, over the floor. The 3D view shows no clear water surface.",
+   "applies_to": {
+    "box": [
+     1518,
+     788,
+     1554,
+     824
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "court-names-small",
+   "text": "Westgate and Eastgate are one type smaller and turned along their courts, on the lawn: in full size, or level, they cross a wall or a grid line.",
+   "applies_to": {
+    "box": [
+     736,
+     1097,
+     1568,
+     1326
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "f89c4d3c34c96b8fa4d8167970d9bccffe49eb87",
+    "edges.geojson": "dec73961c241dcd9778e66d38e5516c48543b8a4",
+    "features.geojson": "eb749cc91214c2c4b085635fc219905c0a31dac6",
+    "frame.json": "893175703b1992c6723e91c826934cb22a0d7b3c",
+    "trim.json": "20040f555a45cbbe293d1fba15deb96de2b70357",
+    "walkable.geojson": "6dfb14967b139b2fe7551e4cb23e87264aa8d0e6"
+   },
+   "outputs": {
+    "decor.svg": "9f7cc69ab666e435b8870e65acfc07610910cb34",
+    "labels.json": "812c6190fe88b95a113a438dd01f4e208ab61bbc"
+   }
+  }
+ ]
+}

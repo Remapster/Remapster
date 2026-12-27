@@ -1,0 +1,8 @@
+import json
+h=[e for e in json.load(open('out/handoff.json')) if e['id']!='one-wall-line']
+R=["decorator","reviewer"]
+h+=[{"id":"shelf-ledges","for":R,"text":"F001: the ledge lines inside the wall of both big chambers are the fronts of rock shelves, 2 to 4 yalm over the floor. Ends that stop in the open are meant: there the front turns into a slope that looks gentle enough to walk up in the height map. The rock at the inner corner near (826, 1236) and the slopes at the bulges of the walls have no ledge.","applies_to":{"box":[680,680,1240,1366]}},
+{"id":"shelf-closed-ne","for":R,"meant":True,"text":"This shelf is steep along its whole front, so its ledge meets the wall at both ends. People can drop off it and not climb up. No mistake.","applies_to":{"box":[955,730,978,812]}},
+{"id":"shelf-closed-sw","for":R,"meant":True,"text":"The same as shelf-closed-ne, in the south chamber.","applies_to":{"box":[699,1114,723,1198]}}]
+json.dump(h,open('out/handoff.json','w'),indent=1)
+json.dump([{"id":"F001","reply":"fixed","text":"You are right, the shelf fronts are drops and needed a line. I drew 16 ledges at the drop in both big chambers. I measured the slope along each front about every 5 px: the ledge stands where it is too steep to walk, and is open where it eases into a slope, as beside the tunnels. Two shelves, at (965, 770) and (710, 1155), are steep all along, so their ledges are closed. Left without a line: a short, narrow piece at the inner corner near (826, 1236), 5 to 7 px from the wall. I placed the ledges by this map's heights and have not seen the drawing of map 5, so please compare the two.","changed":[f"ledge-{i}" for i in range(1,17)]}],open('out/replies.json','w'),indent=1)

@@ -1,0 +1,35 @@
+import json
+def f(m,role,cell,box,ids,sev,cat,title,text): return dict(map=f"160/{m}",role=role,cell=cell,box=box,ids=ids,severity=sev,category=cat,title=title,text=text)
+n=[
+f(3,"decorator","F-9",[782,1130,826,1172],["wall-3"],"medium","missing","The stone ruin of the low hall is not drawn as on 160/1 and 160/2",
+"The low hall has the same ruin as the halls of 160/1 (I-9) and 160/2 (G-11, ids stone-m1 to stone-m5): a big square block with a round pillar on it and four smaller stones round it. Here only one uneven rock is drawn (wall-3), so one landmark is shown in two ways (Z-01), and two of its stones are missing. The heights show the five parts, at the same distances from each other as on 160/2. Right is the drawing of 160/2, stone-m1 to stone-m5 with stone-m4-top, moved by -146, -191: round stones at about (819, 1137) and (795, 1166), small squares at about (787, 1151) and (819, 1157), the big square with its circle at about (807, 1161). The cartographer takes wall-3 out."),
+f(3,"cartographer","F-9",[790,1152,825,1172],["wall-3"],"medium","wrong","wall-3 draws a stone ruin as one natural rock",
+"wall-3 is no rock. It runs round three separate stones of a ruin (big square block, small square to its east, round stone to its west). On 160/1 and 160/2 the same ruin stands on plain floor and the decorator draws its stones. Take out wall-3 and close the hole it leaves in floor-1, so that the floor runs on under the stones. The decorator has a finding to draw them."),
+f(2,"decorator","L-12",[1464,1587,1486,1609],["lantern-tower","lantern-tower-top"],"low","design","The lantern pillar of the round chamber is drawn otherwise than on 160/1",
+"The four round chambers of the zone (two on 160/1, one here, one on 160/8) have the same lantern pillar in the middle. It is drawn in three ways: one circle of radius 7 on 160/1 (lantern-pillar-north, lantern-pillar-south), two circles of 9 and 3.5 here, a circle of 6 with a dark dot on 160/8. One landmark has one drawing (Z-01). Draw it as on 160/1: lantern-tower with radius 7, without lantern-tower-top."),
+f(8,"decorator","H-6",[952,823,968,839],["lantern-pillar","lantern-pillar-light"],"low","design","The lantern pillar of the round room is drawn otherwise than on 160/1",
+"It is the same lantern pillar as in the two round chambers of 160/1 and the one of 160/2, but has a radius of 6 and a dark dot in it. One landmark has one drawing (Z-01). Draw it as on 160/1: lantern-pillar with radius 7, without lantern-pillar-light."),
+f(1,"decorator","E-5",[532,596,620,684],[f"hut-{s}-pillar-{i}" for s in("north","south") for i in range(1,9)],"low","design","The pillars of the round chambers are paler than on the other maps",
+"The eight pillars round each of the two round chambers have the pale brown line of a decoration. The same pillars on 160/2 (L-12) and 160/8 (H-6), and those of the chamber on 160/5, have the dark brown line of the walls. One kind of thing has one style (Z-01). Give these sixteen circles rm-s-building, as pillar-1 to pillar-6 on 160/5 have. Also in: J-13."),
+f(1,"decorator","I-9",[1117,1074,1165,1127],["stones-great-1","stones-great-2","stones-great-4","stones-north-1"],"low","design","The stone ruins have no round pillars, as they have on 160/2",
+"The ruins in the two halls are of the same kind as those on 160/2, where round stones are circles and the big block has the circle of the pillar that stands on it. Here every stone is a square. In the texture stones-great-4 is round, stones-great-2 is two stones, the northern one round, and the blocks stones-great-1 and stones-north-1 carry a round pillar. Draw them as on 160/2: a circle of radius 4 on each of the two blocks, and circles for the round stones; look at the other small stones in the texture as well. Also in: G-6."),
+f(3,"decorator","G-7",[901,944,911,976],[],"low","missing","The two lanterns at the gate are not drawn, as they are on 160/2",
+"At the gate of 160/2 (E-5) the lanterns on their posts are drawn as small circles (lantern-1 to lantern-4). The same lanterns stand on both sides of this gate, at (906, 949) and (906, 971) (doors.md: _4ga, _4g9; the 3D view shows them), and are missing. One kind of thing has one style on all maps (Z-01). Draw both as on 160/2, circles of radius 3 with rm-f-paper rm-s-decoration."),
+f(4,"decorator","G-6",[818,805,847,815],[],"low","missing","The two lanterns at the gate are not drawn, as they are on 160/2",
+"At the gate of 160/2 (E-5) the lanterns on their posts are drawn as small circles (lantern-1 to lantern-4). The same lanterns stand on both sides of this gate, at (823, 810) and (842, 810) (doors.md: _4g7, _4g8; the 3D view shows them), and are missing. One kind of thing has one style on all maps (Z-01). Draw both as on 160/2, circles of radius 3 with rm-f-paper rm-s-decoration."),
+]
+json.dump({"format":"remapster-review-delta/1","summary":"The nine maps fit together: all 11 passages between them lie at the same place on both maps and are open, the names agree, and the holes of 160/7 lie over the cave of 160/9. What differs is how the same things are drawn: the ruin in the low hall of 160/3 is one rock where 160/1 and 160/2 show its stones, and the lantern pillars, the pillars round them and the lanterns at the gates have more than one drawing.","new":n,"changes":[]},open("out/review-delta.json","w"),indent=1)
+open("out/report.md","w").write("""# Zone review r0, zone 160 (Den of Rancor)
+
+All nine maps were looked at whole beside the game map, and every passage of passages.json from both sides. The passages agree. No floor is drawn on two maps, apart from the strips at the passages.
+
+Two findings are medium, both about one thing: the stone ruin in the low hall of 160/3. The other six are low and are about one drawing for one thing.
+
+## Unsure
+
+- **Which drawing counts.** The game map shows neither the ruins nor the lanterns and pillars. I took 160/2 for the ruins and gate lanterns, and 160/1 for the lantern pillar, as it has two of the four. An editor may prefer another one, or leave the small gate lanterns out on all maps.
+- **Gate between 160/3 and 160/4.** The gate is about 22 px deep on 160/3 and about 8 px on 160/4, where it lies past the edge of the map's data. It is open and in the right place on both, so I raised nothing.
+- **Tone at the passages.** The low part of 160/4 is a little darker than 160/2 and 160/3 where they meet, as each map has its own main floor. A very faint line crosses the way at the map's edge on 160/4 (1088, 1280), (1216, 1024) and (1280, 1216), and on 160/1 (1280, 1664). It hardly shows at normal size; I raised nothing.
+- **Map 0.** passages.json names two ways between 160/1 and a map 0 at the middle of the south round chamber (1216, 1662). They lie on the lantern pillar and are 1.5 and 2.2 yalms wide. I take them for the pillar's own shapes, not for a way.
+- **Dark ground on 160/4** (835, 955): the texture is dark there as beside the ponds of 160/1 and 160/9, but there is no pool in it and the game map shows no water. Floor is right, I think.
+""")

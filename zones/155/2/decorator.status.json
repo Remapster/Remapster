@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "c8aea3c9062698e2c57c73904d506e8e937c702c",
+    "edges.geojson": "ed8a446f08aa2da9ccd0e533c253e2ab21dc0ada",
+    "features.geojson": "af1ae4b98fd44787ef340fe05f7d64886b0f23dd",
+    "frame.json": "ef59627d2bc6df431b369b88ee39b4323fceb778",
+    "trim.json": "01f62f5eddd94bfcff7c90e9000771028076b6d5",
+    "walkable.geojson": "eb6f00409308fad3e94dbbc6adbb5746c76db754"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "cages-boxes-g10",
+   "text": "Difference 1: the new cages hang from the ceiling and block no floor; the boxes on the floor are stacks a few px wide. The game map draws neither, so the chamber stays empty as on the original.",
+   "applies_to": {
+    "box": [
+     912,
+     1228,
+     944,
+     1264
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cages-boxes-g7",
+   "text": "Difference 2: the same as in G-10, three high cages and a small stack of boxes. Not on the game map, not drawn.",
+   "applies_to": {
+    "box": [
+     912,
+     848,
+     944,
+     880
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cage-h7",
+   "text": "Difference 3: one high cage over the floor, about 6 px wide. Not on the game map, not drawn.",
+   "applies_to": {
+    "box": [
+     972,
+     860,
+     980,
+     868
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cage-h10",
+   "text": "Difference 4: one high cage over the floor, about 6 px wide. Not on the game map, not drawn.",
+   "applies_to": {
+    "box": [
+     988,
+     1228,
+     996,
+     1236
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "c8aea3c9062698e2c57c73904d506e8e937c702c",
+    "edges.geojson": "ed8a446f08aa2da9ccd0e533c253e2ab21dc0ada",
+    "features.geojson": "af1ae4b98fd44787ef340fe05f7d64886b0f23dd",
+    "frame.json": "ef59627d2bc6df431b369b88ee39b4323fceb778",
+    "trim.json": "01f62f5eddd94bfcff7c90e9000771028076b6d5",
+    "walkable.geojson": "eb6f00409308fad3e94dbbc6adbb5746c76db754"
+   },
+   "outputs": {
+    "decor.svg": "8e5147765ccfc6ba98cc20acffb572e5d0ff81af",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

@@ -1,0 +1,178 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "e8f933358a5a384d789814cfcd9007693531e813",
+    "features.geojson": "b7f911550d50c490040797b0e3beb0f71377cf9f",
+    "frame.json": "ef94572004c184ee24b5f3ff33ecd1c900f357d5",
+    "trim.json": "2477b35bbfdf53f6789dc574fce58a5d5f15f666",
+    "walkable.geojson": "e6581ca4c96ec0d355badb5f79c5436003f64ccf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "unreached-headlands",
+   "text": "North-west cliff end and the ground behind it: nobody can get there and the game map leaves it out. Drawn with data-unreached (F-03), so its lines are paler. The outline round the cliff is the coast (S-04): sea outside it, paper colour inside. The floor stops straight and open at the north, where the data ends.",
+   "applies_to": {
+    "box": [
+     864,
+     860,
+     920,
+     928
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "unreached-headland-south",
+   "text": "The same at the south-west cliff end; here the data ends straight at the east, x 992.",
+   "applies_to": {
+    "box": [
+     934,
+     1128,
+     996,
+     1184
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ship-not-drawn",
+   "text": "The ship at the jetty (walkable floor north of it, P17, doors _1i0 and _1i1) is left out, as on the game map. The jetty is closed by a line at its north end on purpose: door _1i0 stands on the ship. Only water there.",
+   "applies_to": {
+    "box": [
+     916,
+     972,
+     996,
+     1000
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "debris-not-drawn",
+   "text": "Rocks, planks, crates and masts in the bay have no floor and no lines. The bay is sea, from the shore line outwards.",
+   "applies_to": {
+    "box": [
+     820,
+     912,
+     1012,
+     1176
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gate-54-9",
+   "text": "Gate _1i2, the passage to 54/9: an opening of 8 px between two short jambs, narrower than the way. The game map shows a closed bay here; the way is real in the data.",
+   "applies_to": {
+    "box": [
+     1046,
+     944,
+     1100,
+     976
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-pillars",
+   "text": "Two rock pillars to the ceiling in the wide part of the south tunnel, no holes. The game map leaves them out.",
+   "applies_to": {
+    "box": [
+     1074,
+     1134,
+     1108,
+     1166
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-ends",
+   "text": "Past the zone lines z1i8 and z1i6 the ways are drawn as far as about where the game map ends them; the bends to the west beyond are left out.",
+   "applies_to": {
+    "box": [
+     972,
+     752,
+     1048,
+     1304
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "e8f933358a5a384d789814cfcd9007693531e813",
+    "features.geojson": "b7f911550d50c490040797b0e3beb0f71377cf9f",
+    "frame.json": "ef94572004c184ee24b5f3ff33ecd1c900f357d5",
+    "trim.json": "2477b35bbfdf53f6789dc574fce58a5d5f15f666",
+    "walkable.geojson": "e6581ca4c96ec0d355badb5f79c5436003f64ccf"
+   },
+   "outputs": {
+    "drawing.svg": "b4a3ac79e4dace067fb5886b4f59e1c0e1c644bf"
+   }
+  }
+ ]
+}

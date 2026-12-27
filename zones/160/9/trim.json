@@ -1,0 +1,55 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "tunnels",
+   "why": "the whole map: one storey of cave tunnels, the pool in the west and the way up to map 160/7",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the cave's ceiling over the tunnels"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "nuno_01_4p",
+      "nuno_02"
+     ],
+     "why": "patterned cloths hung on ropes under the ceiling, 4 to 5 yalm over the tunnels: nobody walks on them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      176.1,
+      245.4,
+      177.0,
+      250.9
+     ],
+     "h": [
+      -10.1,
+      -9.5
+     ],
+     "why": "a sliver of the ceiling mesh 0:119 over the tunnel, 6 yalm up: no floor"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "nuno_01_4p",
+      "nuno_02"
+     ],
+     "why": "the same cloths: their low hanging ends reach under the cut and would lie on the tunnel floor as scraps"
+    }
+   ],
+   "tracing": {
+    "waist_yalm": 0.6
+   }
+  }
+ ]
+}

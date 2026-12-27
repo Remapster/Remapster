@@ -1,0 +1,68 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the only storey people walk on: the corridor from Caedarva Mire and the hall with its teleporters",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "notfloor",
+     "box": [
+      214,
+      219,
+      281,
+      294
+     ],
+     "h": [
+      6.5,
+      20
+     ],
+     "why": "cornices, vaults, arch tops and the roof over the hall and the corridor: no stairs or ramp lead up"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "ar_ts_pole01_h"
+     ],
+     "h": [
+      2.5,
+      4.5
+     ],
+     "why": "tops of the eight posts at the two side teleporters"
+    },
+    {
+     "op": "cut",
+     "h": 4.2,
+     "box": [
+      231,
+      248.3,
+      281,
+      294
+     ],
+     "why": "ceiling, upper walls and arches of the hall, at one height; the posts of the teleporters stay whole"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "vaults over the corridor, whose floor rises to the west"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "ar_kaite00",
+      "ar_kaite01",
+      "ar_tou01",
+      "ar_tou03"
+     ],
+     "why": "rocks and towers standing in the sea south of the hall: backdrop, no floor on them, not on the game map"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,186 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "520c7462fd6328994c06e39589abf177cd054724",
+      "drawing.svg": "b73ccd072f461abe4394718128e9c7efa764a1db",
+      "labels.json": "37af18a8c0a2ed498ea763f11e545542e9c2d036",
+      "map.svg": "d1a182ad02969b941b7a6855aafcc9db0c04eac4"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "J-13/c3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The way past the passage to map 3 is drawn 14 px too narrow"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "J-13/c2",
+       "severity": "low",
+       "category": "design",
+       "title": "A thin dark band crosses the tunnel floor at the passage to map 3"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "81ace9129176d3c47c94a017af265cf79fefb72e",
+      "frame.json": "b483bb36186215a4c5c24a9ab349a78399b7752e",
+      "walkable.geojson": "3af9fce81a2c5acf09714a921fbe793617b351d8"
+     },
+     "cartographer": {
+      "edges.geojson": "c3fcab94a192b8e2d073413e2292d65bf391cf3b",
+      "features.geojson": "81ace9129176d3c47c94a017af265cf79fefb72e",
+      "frame.json": "b483bb36186215a4c5c24a9ab349a78399b7752e",
+      "trim.json": "2bbc7a2b8412fa62eb6267aa2c9a874c5d884913",
+      "walkable.geojson": "3af9fce81a2c5acf09714a921fbe793617b351d8"
+     },
+     "decorator": {
+      "drawing.svg": "b73ccd072f461abe4394718128e9c7efa764a1db",
+      "edges.geojson": "c3fcab94a192b8e2d073413e2292d65bf391cf3b",
+      "features.geojson": "81ace9129176d3c47c94a017af265cf79fefb72e",
+      "frame.json": "b483bb36186215a4c5c24a9ab349a78399b7752e",
+      "trim.json": "2bbc7a2b8412fa62eb6267aa2c9a874c5d884913",
+      "walkable.geojson": "3af9fce81a2c5acf09714a921fbe793617b351d8"
+     }
+    }
+   }
+  },
+  {
+   "loop": 2,
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "why": "zone review r0",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "5e11cb963c1c777d45bde9f2157fb48b2d39fb4e",
+      "drawing.svg": "b73ccd072f461abe4394718128e9c7efa764a1db",
+      "labels.json": "37af18a8c0a2ed498ea763f11e545542e9c2d036",
+      "map.svg": "4186df2450f83d060a9e2bd7984dd5dfd951f1c4"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "J-13/c3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The way past the passage to map 3 is drawn 14 px too narrow"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "J-13/c2",
+       "severity": "low",
+       "category": "design",
+       "title": "A thin dark band crosses the tunnel floor at the passage to map 3"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "reviews": 1,
+   "zone": [
+    1,
+    0
+   ],
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "81ace9129176d3c47c94a017af265cf79fefb72e",
+      "frame.json": "b483bb36186215a4c5c24a9ab349a78399b7752e",
+      "walkable.geojson": "3af9fce81a2c5acf09714a921fbe793617b351d8"
+     },
+     "cartographer": {
+      "edges.geojson": "c3fcab94a192b8e2d073413e2292d65bf391cf3b",
+      "features.geojson": "81ace9129176d3c47c94a017af265cf79fefb72e",
+      "frame.json": "b483bb36186215a4c5c24a9ab349a78399b7752e",
+      "trim.json": "2bbc7a2b8412fa62eb6267aa2c9a874c5d884913",
+      "walkable.geojson": "3af9fce81a2c5acf09714a921fbe793617b351d8"
+     },
+     "decorator": {
+      "drawing.svg": "b73ccd072f461abe4394718128e9c7efa764a1db",
+      "edges.geojson": "c3fcab94a192b8e2d073413e2292d65bf391cf3b",
+      "features.geojson": "81ace9129176d3c47c94a017af265cf79fefb72e",
+      "frame.json": "b483bb36186215a4c5c24a9ab349a78399b7752e",
+      "trim.json": "2bbc7a2b8412fa62eb6267aa2c9a874c5d884913",
+      "walkable.geojson": "3af9fce81a2c5acf09714a921fbe793617b351d8"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 started: zone review r0; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
+  }
+ ]
+}

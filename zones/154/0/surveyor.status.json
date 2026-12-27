@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "surveyor",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "surveyor",
@@ -17,12 +17,20 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (cave 0.994; all floor 0.994); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "954a5dd935793801a9c0c008dbe40cc268a24913",
+    "frame.json": "5b2592e202f7c4000e88d5ef2b885b0efed6b359",
+    "walkable.geojson": "9fa424ed85b59119a2c9226addc3c9aa7dcf0013"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "natural-walls",
-   "text": "The whole map is a cave of moss, grass and rock; I saw no laid floor. The wall preview gives every line the class rm-s-wall_built. By the ground they are natural, rm-s-wall, and the floor is rm-f-floor_field. No trim setting changes that class.",
    "applies_to": {
     "box": [
      176,
@@ -31,6 +39,8 @@
      325
     ]
    },
+   "id": "natural-walls",
+   "text": "The whole map is a cave of moss, grass and rock; I saw no laid floor. The wall preview gives every line the class rm-s-wall_built. By the ground they are natural, rm-s-wall, and the floor is rm-f-floor_field. No trim setting changes that class.",
    "for": [
     "cartographer",
     "reviewer"
@@ -39,27 +49,25 @@
    "at": "2026-12-23"
   },
   {
-   "id": "north-pond",
-   "text": "The dark area at the north end of this chamber is a basin, its bed about 2 to 4 yalms under the bank. The game map fills it green and outlines it, so it reads as a pond. The data has no water surface there, so the pictures show the bare bed, and no walkable floor. The shore line in the wall lines follows its south bank. A small hole in the picture at (227, 212) is where the cut opened the rock behind it.",
    "applies_to": {
     "box": [
-     216,
-     213,
+     215,
+     212,
      234,
      224
     ]
    },
+   "id": "north-pond",
+   "text": "The dark area at the north end of this chamber is a basin. Its bed falls from the bank at about 2.6 yalms to -2.4 at the north wall. The game map fills it green and outlines it, so it reads as a pond, not as a hole or pit. The black patch at (225, 215) in the pictures is dark ground with a bed under it, no shaft. The data flags the basin as water but has no water surface, so the pictures show the bare bed. The brief lists part of it as floor nobody walks (floor.0.4c80801c): that is this bed, no floor to draw. The shore line in the wall lines follows its south bank. A small hole in the picture at (227, 212) is where the cut opened the rock behind it.",
    "for": [
     "cartographer",
     "decorator",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
   },
   {
-   "id": "tunnel-mouth",
-   "text": "The northeast tunnel runs open into the round chamber. The walkable floor has a gap here because the data flags about 27 square yalms as water, but the pictures show mossy ground in a dip and no water, and the game map shows none. I take it as floor that joins the two pieces: no wall across. This rests on the look of the ground, not on the data.",
    "applies_to": {
     "box": [
      313,
@@ -68,16 +76,16 @@
      229
     ]
    },
+   "id": "tunnel-mouth",
+   "text": "The northeast tunnel runs open into the round chamber. The walkable floor has a gap here because the data flags about 27 square yalms as water, but the pictures show mossy ground in a dip and no water, and the game map shows none. The ground runs on through the dip, from -7.3 in the tunnel to -8.5 at the bottom and -6.5 in the chamber. I take it as floor that joins the two pieces: no wall and no ledge across, no pit. This rests on the look of the ground, not on the data.",
    "for": [
     "cartographer",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
   },
   {
-   "id": "northeast-tunnel",
-   "text": "The game map does not draw this tunnel. The data has it as walkable floor, and it leads to the exit to The Sanctuary of Zi'Tah, so the trim shows it.",
    "applies_to": {
     "box": [
      282,
@@ -86,6 +94,8 @@
      224
     ]
    },
+   "id": "northeast-tunnel",
+   "text": "The game map does not draw this tunnel. The data has it as walkable floor, and it leads to the exit to The Sanctuary of Zi'Tah, so the trim shows it.",
    "for": [
     "cartographer",
     "reviewer"
@@ -94,8 +104,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "south-hook",
-   "text": "The side chamber ends in a small hook to the east. The game map draws it, but the ground in it rises steeply and is not walkable floor in the data.",
    "applies_to": {
     "box": [
      227,
@@ -104,6 +112,8 @@
      271
     ]
    },
+   "id": "south-hook",
+   "text": "The side chamber ends in a small hook to the east. The game map draws it, but the ground in it rises steeply and is not walkable floor in the data.",
    "for": [
     "cartographer",
     "reviewer"
@@ -112,26 +122,24 @@
    "at": "2026-12-23"
   },
   {
-   "id": "high-openings",
-   "text": "The two patches the brief lists as floor no path reaches are at height 12 to 16, high in the wall of the round chamber, whose floor is near -7. One was looked at in 3D: an opening in the rock. The cut removes them. They are no floor to draw.",
    "applies_to": {
     "box": [
-     287,
+     280,
      221,
-     321,
-     259
+     328,
+     260
     ]
    },
+   "id": "high-openings",
+   "text": "At least four openings lie high in the wall of the round chamber, at height 7 to 16 over a floor near -7. The brief and the cover list them as floor no path reaches. Seen in 3D they are dark holes in the rock, two in the west and two in the east. The cut removes them. They are no floor, and no holes or pits in the floor either: draw nothing.",
    "for": [
     "cartographer",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
   },
   {
-   "id": "removed-shapes",
-   "text": "The cut removes the rock ceiling, the branches and hanging roots under it and the high openings round the chamber. The game map draws none of these.",
    "applies_to": {
     "box": [
      176,
@@ -140,11 +148,66 @@
      325
     ]
    },
+   "id": "removed-shapes",
+   "text": "The cut removes the rock ceiling, the branches and hanging roots under it and the high openings round the chamber. The game map draws none of these.",
    "for": [
     "reviewer"
    ],
    "by": "surveyor",
    "at": "2026-12-23"
+  },
+  {
+   "id": "west-bank",
+   "applies_to": {
+    "box": [
+     289,
+     248,
+     294,
+     256
+    ]
+   },
+   "text": "Where the west tunnel enters the round chamber the ground falls about 1.5 yalms, from -6.2 to -7.7, over a short steep bank. The data has it as walkable, both ways, so I take the mouth as open: no wall and no one-way arrow across. The wall preview has no line there.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "root-stubs",
+   "applies_to": {
+    "box": [
+     216,
+     245,
+     308,
+     260
+    ]
+   },
+   "text": "The short brown or green sticks outside the walls, near (218, 246), (228, 247), (230, 259) and (306, 258), are roots or branches the cut left standing. They are no ground: draw no wall round them.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "past-the-exits",
+   "applies_to": {
+    "box": [
+     176,
+     144,
+     356,
+     325
+    ]
+   },
+   "text": "The pictures and the walkable floor run on past both zone lines: in the south from (192, 306) to the data's edge at (176, 320), in the northeast from (337, 160) to (352, 144). The game map stops near (194, 318) in the south and does not draw the northeast at all. How far to draw follows E-02, not the edge of the picture.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
   }
  ],
  "pending": [

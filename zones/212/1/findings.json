@@ -1,0 +1,71 @@
+{
+ "format": "remapster-findings/2",
+ "map": "212/1",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T07:47Z",
+   "reviewed": {
+    "decor.svg": "b2212ed1aa9b2da6dbf5f5470b58a7f691f0d0ee",
+    "drawing.svg": "b305e5f36fdb7cbd13760cdc3028668b77c245ce",
+    "labels.json": "b98fcbba9b1a0a1c2abc73a010459b9468344a2b",
+    "map.svg": "186f24d062ef57c4ce9b73c0c9d3c3f0561b20d0"
+   },
+   "coverage": {
+    "K-6": "the exit to Valkurm Dunes is open, its way fades out, the arrow starts just past it and the name is clear",
+    "K-7": "both walls run on without a gap, the tunnel keeps its width through the bend",
+    "L-7": "the bend is closed on the outside and open for walking, clean",
+    "K-8": "the way turns north without a break in either wall, clean",
+    "J-8": "the wide way opens into the chamber, both walls join; the natural ramp in the west part has no stairs, rightly",
+    "J-9": "the pit in the corner is filled up to its line and the chamber's walls end on it",
+    "H-8": "the ramp's two walls run through without a gap, plain floor between them, clean",
+    "I-8": "the way widens into the chamber as in the data and on the game map, clean",
+    "I-9": "only the chamber's southwest corner, its wall is whole",
+    "H-9": "the pit is closed and filled, the chamber's walls join it, the way past it is open",
+    "G-9": "the passage to 212/2 is open and fades out, the pit is closed and filled; the spur of wall-5 at the mouth is sharp but leaves the way its width",
+    "F-9": "the chamber's northwest corner is whole, clean",
+    "F-10": "the tunnel opens into the chamber between wall-5 and wall-tc9e4c, no line crosses the mouth",
+    "G-10": "south wall and pit join, the small holes in the rock are left out, clean",
+    "H-10": "the chamber's southeast corner is whole, clean",
+    "E-10": "both walls run on evenly beside the tunnel, clean",
+    "E-11": "the double bend keeps its width, no gap, clean",
+    "D-11": "the exit to Cape Teriggan is open, its way fades out, the arrow starts just past it"
+   },
+   "summary": "The map shows the whole tunnel as the data has it: both exits and the passage to 212/2 are open, the walls join, the four pits are closed and filled, and the names stand where the game map prints them. The one finding is for compose: the floor has one tone over a climb of about 40 yalm."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "L-7/a2",
+   "box": [
+    1403,
+    791,
+    1513,
+    1003
+   ],
+   "ids": [
+    "tone.L0.b0"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The long climb to Valkurm Dunes has no height tone",
+   "text": "The floor climbs from about 10 yalm in the chambers (the main floor) through 20 in K-8 and 30 in L-7 to about 50 at the Valkurm Dunes exit, but map.svg has one single tone shape, tone.L0.b0, over the whole floor, and the floor is #eac883 at every height. mg tone gives one step per 15 yalm above the main floor, so two or three steps would be due. By H-01 and H-02 a long ramp goes from shade to shade along its length: the tunnel should get lighter in flat shades from J-8 eastward to the exit. The likely cause is that the whole tunnel counts as one area between walls and so gets one tone. Also in: J-8, K-8, K-7, K-6.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+ 
+ Remapster style guide 
+ Walls 
+ Floor and height 
+ Rooms and exits 
+ Water and landmarks 
+ Labels 
+ City 
+ World 
+ Dungeon 
+ Battlefield 
+ Classes 
+ Remapster style guide 
+ How a finished map looks. px are those of the finished map, 2048 px wide. A yalm is the game's unit of distance. The game map is the map the game itself shows, the data its own 3D shapes and names. A class is a named style; its values stand behind it. The cartographer draws walls and floors, the decorator the rest, and the program compose puts the map together.
+ Every rule has an id, such as W-05. One id on several pages is one rule in parts. Every map has a type, city, world, dungeon or battlefield; where that page differs from the others, it counts. A name and a date : that editor decided what stands before it, back to the last mark. Proposed : not decided yet. No mark : how the maps have been drawn so far. Under discussion : it holds as written until the editors decide. All count the same while you draw or review.
+ The aim 
+ A map is the game map made better: its composition and hand-drawn look, with true shapes, and with the floor it leaves out. (Akaden, 2026-12-15) 
+ Does a player who knows the game map find their way at once, and see more?
+ It looks drawn by hand, not like a scan or a technical drawing. (Akaden, 2026-12-15) Simple shapes with few points, on whole px. (Akaden, 2026-12-17) Lines that meet share an end point.
+ Shape and position are those of the game's data. What is shown, what is stressed and how it is drawn come from the game map. (Spalose, 2026-12-23) 
+ The map is nearly one colour: ochre and brown. Only water, ponds, farms and gold buildings add another; snow and sand stay ochre, and so does lava. (Spalose, 2026-12-23) 
+ Paper rm-f-paper: #edd08e , ink rm-f-ink: #432206 , farms and grass rm-f-vegetation: #8dae7a, 50 % .
+ Colours, widths and dashes come from the classes in tokens.css .
+ North is up.

@@ -1,0 +1,219 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "0505643cfb762b9de9ce7d900324d8641237266e",
+    "features.geojson": "29bdd8483dd206df10512697114c0747241206dc",
+    "frame.json": "e4a4c5fdad609098094ba9bdcc8361720fb4dff5",
+    "trim.json": "865378a7855bdee4b90b1b4962382143252264d7",
+    "walkable.geojson": "d4f9de4701bdf8bf1ee5c313895b431a68e58cff"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "0505643cfb762b9de9ce7d900324d8641237266e",
+    "features.geojson": "29bdd8483dd206df10512697114c0747241206dc",
+    "frame.json": "e4a4c5fdad609098094ba9bdcc8361720fb4dff5",
+    "trim.json": "865378a7855bdee4b90b1b4962382143252264d7",
+    "walkable.geojson": "d4f9de4701bdf8bf1ee5c313895b431a68e58cff"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ruin-landmark",
+   "text": "A round stone ruin stands against the west cave wall. Its front bows out to about x 784 and runs from about (767, 970) to (767, 1014); three archways in it are shut by roots, the middle one faces east at y 992. The floor is drawn on under it up to the cave wall: the ruin is a landmark for the decorator. The low stone platform round it (to about x 792) is walked over and has no ledge.",
+   "applies_to": {
+    "box": [
+     757,
+     960,
+     800,
+     1030
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pillars-west",
+   "text": "The six small closed outlines in the west cavern are stone pillars, about 5 yalm thick, that people walk round. They are drawn as walls with the floor cut out; the game map does not show them. They are no holes and need no second drawing.",
+   "applies_to": {
+    "box": [
+     805,
+     928,
+     894,
+     1091
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pillars-east",
+   "text": "The six small closed outlines in the east cavern are stone pillars too, drawn in the same way.",
+   "applies_to": {
+    "box": [
+     1101,
+     1008,
+     1194,
+     1113
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "mound",
+   "text": "A mossy bank, up to 4 yalm high, lies in the inner corner of the west cavern. ledge-1 is its steep edge, 1.5 to 2 yalm high, from the north round to the cave wall in the south. It ends open in the north-west on purpose: there the bank is a gentle slope that people walk up. A second step on top, 1.3 to 1.5 yalm high round (836, 1056), has no line: people get up there along the gentle south side.",
+   "applies_to": {
+    "box": [
+     812,
+     1034,
+     854,
+     1084
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "trunks",
+   "text": "The drops measured in the middle of the caverns with no line are fallen or arched trunks, plants and the roots of the ruin. They are left out on purpose.",
+   "applies_to": {
+    "box": [
+     760,
+     926,
+     1226,
+     1122
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramps",
+   "text": "The four ways at (832, 896), (928, 1056), (1056, 1056) and (1152, 1152) are earth ramps that climb 15 yalm, from -37 to -22. The brief calls them stairs, but I saw no steps in the pictures: plain floor.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-east-junction",
+   "text": "The passages at (1248, 992) and (1280, 1024) both lead into one junction of map 68/2, only some 20 px on. The floor past them is therefore one joined piece that fades out in that junction. The rock between them has one closed wall line, which I drew to its end there.",
+   "applies_to": {
+    "box": [
+     1248,
+     976,
+     1298,
+     1024
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-west-passage",
+   "text": "The corner is open on purpose: the way leads straight into the next cavern, on map 68/3. The game map closes it, as it closes every passage here.",
+   "applies_to": {
+    "box": [
+     804,
+     1112,
+     842,
+     1152
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "0505643cfb762b9de9ce7d900324d8641237266e",
+    "features.geojson": "29bdd8483dd206df10512697114c0747241206dc",
+    "frame.json": "e4a4c5fdad609098094ba9bdcc8361720fb4dff5",
+    "trim.json": "865378a7855bdee4b90b1b4962382143252264d7",
+    "walkable.geojson": "d4f9de4701bdf8bf1ee5c313895b431a68e58cff"
+   },
+   "outputs": {
+    "drawing.svg": "bafb2d0ae6b010c09f98b60bebcfb7d7566e24a3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "0505643cfb762b9de9ce7d900324d8641237266e",
+    "features.geojson": "29bdd8483dd206df10512697114c0747241206dc",
+    "frame.json": "e4a4c5fdad609098094ba9bdcc8361720fb4dff5",
+    "trim.json": "865378a7855bdee4b90b1b4962382143252264d7",
+    "walkable.geojson": "d4f9de4701bdf8bf1ee5c313895b431a68e58cff"
+   },
+   "outputs": {
+    "drawing.svg": "f1a3085bace734dfd555d62e0f8b3c8be462416c"
+   }
+  }
+ ]
+}

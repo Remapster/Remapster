@@ -1,0 +1,164 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (fort 0.990, stairways 1.000; all floor 0.991); marked not floor, in none of these shares: 5385.1 m.u.² of reached floor: fort.ops[0] 5385.1 (hilltops: the rim of the zone above the bank, 3 yalms over the high ground, where the game map ends); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "f22cd75385ed8fb16226dd0a53f25ab2ee77778b",
+    "frame.json": "89332fd5ab37ba20e5b26af318b2fbe4d87cecca",
+    "walkable.geojson": "e3b2ee191097d9e870a56ab771024f36b50e6b69"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rim-hilltops",
+   "text": "The high ground (about 3 yalm) ends at a rock bank about 3 yalm high. The ground above it is the green rim of the zone, a hilltop: the trim marks it as not floor (notfloor, above 5.6 yalm). The data counts it as reached because the bank is a slope there. The edge of the map is the scalloped line at the foot of the bank, and the game map draws its edge at the same place. Do not draw the outer straight edges of the rim.",
+   "applies_to": {
+    "box": [
+     140,
+     155,
+     402,
+     372
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-of-exit",
+   "text": "The zone line to Pashhow Marshlands [S] is at u 152, v 217. The floor of the data runs on west of it to u 112, both the sunken way and the high ground. That is past the exit; the game map draws the sunken way only to about u 145. The straight sides at u 112 and v 176 and 256 are where the data stops, not walls.",
+   "applies_to": {
+    "box": [
+     112,
+     175,
+     157,
+     257
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "covered-stairways",
+   "text": "Four curved covered stairways lead from the end of a sunken way down under the high ground to map 92/15 (height -2 to -14). The trim stairways shows them and nothing else is to be taken from it: elsewhere it is cut at odd places, with false straight edges. The high ground runs on over them in the trim fort. The pieces P1 to P4 of the brief are that high ground over a stairway, not bridges. The game map does not draw the stairways, only the sunken way before each.",
+   "applies_to": {
+    "box": [
+     180,
+     188,
+     372,
+     268
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gate-neck",
+   "text": "A gate wall stands across the high ground, with its door _2k1 in the middle (v 301.8 to 303.6). The door opens east to west, between the neck and the south-west part. The floor at u 286 to 290, v 304 to 314 is the inside of the gate wall, a hollow shell with no way in: not a room behind door _2k1, as the brief has it. The same goes for v 295 to 302. The cover lists this floor as hidden for that reason.",
+   "applies_to": {
+    "box": [
+     285,
+     293,
+     291,
+     315
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gates-sunken-ways",
+   "text": "Five more gates stand across the sunken ways, each two built towers with a door between them: _2k0 at (177, 216), _2kd at (248, 208), _2k2 at (344, 208), _2k3 at (352, 264), _2ke at (184, 256). They stay in the trim fort. The game map draws the ways without them. The floor under the towers is inside a closed shell.",
+   "applies_to": {
+    "box": [
+     174,
+     204,
+     355,
+     270
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "footbridges",
+   "text": "The bars over the sunken ways are footbridges and stay in the trim fort: P7, P9 and P15 to P19 of the brief. The floor under them is hidden there and runs on below. Two long narrow walkways cross the south-west basin: at u 224, v 280 to 297, and from (200, 318) to (217, 308). The game map draws all of these as gaps or bars across the ways.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "huts-towers-trees",
+   "text": "Round shapes on the high ground are huts, the one at (205, 297) in the basin is a tall tower: solid, no way in found, not on the game map. The small loose rings in the wall lines are mostly rocks and tree tops, not walls.",
+   "applies_to": {
+    "box": [
+     150,
+     160,
+     400,
+     365
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trim fort removes nothing, so no shape the game map draws is gone from it. The trim stairways cuts the high ground away to show the stairways; that ground is whole in fort.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "f22cd75385ed8fb16226dd0a53f25ab2ee77778b",
+    "frame.json": "89332fd5ab37ba20e5b26af318b2fbe4d87cecca",
+    "walkable.geojson": "e3b2ee191097d9e870a56ab771024f36b50e6b69"
+   },
+   "outputs": {
+    "trim.json": "f7cdd519fa80dbf7765b349b3d8bc130e50cf939"
+   }
+  }
+ ]
+}

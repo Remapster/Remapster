@@ -1,0 +1,199 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (halls 0.996; all floor 0.992); marked not floor, in none of these shares: 143.9 m.u.² of reached floor: halls.ops[1] 57.7 (cornices and machine tops in the west wing, whose floor is at 0 and platforms at 2.5); halls.ops[2] 35 (cornices and machine tops in the east wing, whose floor is at 0 and platforms at 2.5); halls.ops[3] 7.1 (cornices and machine top in the middle chamber, whose floor is at 8 and platform at 10.5); halls.ops[4] 6.8 (cornices in the entrance hall, whose floor is at 16); halls.ops[5] 3.5 (flanks of the domed machine in the round chamber, too steep and closed to walk on); halls.ops[6] 5.6 (ground sealed inside the solid stone platform of a machine; the platform's top is the floor here); halls.ops[7] 5.6 (ground sealed inside the solid stone platform of a machine; the platform's top is the floor here); halls.ops[8] 5.6 (ground sealed inside the solid stone platform of a machine; the platform's top is the floor here); halls.ops[9] 5.7 (ground sealed inside the solid stone platform of a machine; the platform's top is the floor here); halls.ops[10] 5.6 (ground sealed inside the solid stone platform of a machine; the platform's top is the floor here); halls.ops[11] 5.7 (ground sealed inside the solid stone platform of a machine; the platform's top is the floor here); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "a6bd0cd9e4fe9f9c7d4612824643b803fffb13ba",
+    "frame.json": "9b4f2d65f196d7233500fbca4c10c68c381645b9",
+    "walkable.geojson": "496f2b67ee1f1993cf97b9e80d58698bf60436d4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stair-corridors-no-lines",
+   "text": "The three stair corridors have no wall lines in the trace over their sloping part; no tracing setting brings them. Both sides are straight, vertical, built walls that carry on the lines at either end. In px: west, y 794 and 806 from x 966 to 1016; east, y 794 and 806 from x 1096 to 1146; south, x 1050 and 1062 from y 838 to 888. The 2 to 3 px stubs that turn inwards at the ends of the traced lines are no walls.",
+   "applies_to": {
+    "box": [
+     241,
+     198,
+     287,
+     223
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stair-heights",
+   "text": "The floor is at 0 in both wings and the north rooms, 8 in the middle chamber, 16 in the entrance hall. The west and east corridors climb from 0 to 8 towards the middle chamber, the south one from 8 to 16 towards the entrance hall, all by real steps over their whole sloping part.",
+   "applies_to": {
+    "box": [
+     241,
+     198,
+     287,
+     223
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "machine-platforms",
+   "text": "Six stone platforms, 2.5 over the floor, each carry a machine and have one flight of steps up. They are floor on top, solid below: draw the platform edge, open at its steps. The brief lists their tops as upper-level pieces that cross the floor (P96 to P101); nothing runs under them, so they need no dashed walls. Centres in map units, with the side the steps are on: (264, 197.6) south, (216, 183.2) south, (216, 200) east, (232, 200) west, (296, 200) east, (312, 200) west. The trace leaves the middle one ragged; it has the same shape as the others.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cornices-not-floor",
+   "text": "All other upper-level pieces in the brief are cornices on walls and pillars, the tops of the machines, or the dome in the round chamber. None is a bridge or a gallery. The trim marks them not floor, except thin strips in the stair corridors, which nobody walks on either.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "round-chamber-machine",
+   "text": "The round chamber holds a domed machine about 3.8 map units wide with six discs around its foot, all solid. The trim cuts its top off, so the picture shows it hollow, with a small traced square in the middle: that square is no wall. Its floor is sunk about 1.1 below the ledge around it, with steps on the north side and a slope down from the corridor on the south side.",
+   "applies_to": {
+    "box": [
+     211,
+     163,
+     221,
+     173
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hidden-north-part",
+   "text": "The game map does not draw the way north of the west wing (corridor, square room, corridor, round chamber) and shows a closed wall there. The data has it as walkable floor joined to the wing, behind door _5e0 at px (864, 784), so the trim shows it. The opening is about 1.8 map units wide, narrower than the corridor behind it.",
+   "applies_to": {
+    "box": [
+     211,
+     163,
+     221,
+     196.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pillars-in-wings",
+   "text": "The small squares at map units (224, 200) and (304, 200) are pillars from floor to ceiling on a low plinth. The game map leaves them out. The trim cuts them off 3 over the floor, so they look like flat paving in the picture.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cells",
+   "text": "The 14 small cells beside the short corridors lie behind the doors _5ek to _5ex. The trace leaves out most of the wall on the corridor side and some corners; the cells are plain rectangles in the picture, joined to the corridor by a short doorway.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "entrance-hall",
+   "text": "The exit z5e2 sits at px (1056, 850), on the south stairs. The floor in the data runs on past it to a cross hall at px y 922 to 934, open at both ends (x 1024 and 1088), where the data stops. The game map fades the corridor out before that hall. The trim shows it all; how much of it is drawn past the exit is for the drawing to settle.",
+   "applies_to": {
+    "box": [
+     256,
+     209,
+     272,
+     234
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "back-wall-door",
+   "text": "The trace leaves a gap in the north wall of the middle chamber at px x 1047 to 1065, where the data has door _neo behind the platform. No floor of this map lies behind it, and the game map draws the wall closed.",
+   "applies_to": {
+    "box": [
+     261,
+     195,
+     267,
+     198
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trim removes only ceilings, vaults, lintels and whatever stands more than 3 over the floor. No shape the game map draws is removed.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "a6bd0cd9e4fe9f9c7d4612824643b803fffb13ba",
+    "frame.json": "9b4f2d65f196d7233500fbca4c10c68c381645b9",
+    "walkable.geojson": "496f2b67ee1f1993cf97b9e80d58698bf60436d4"
+   },
+   "outputs": {
+    "trim.json": "42f52c990f767c82222f7133241af354b850c5f6"
+   }
+  }
+ ]
+}

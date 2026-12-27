@@ -1,0 +1,152 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "784772d3dd755eecafd2d5b54f4aebbbfd3980c5",
+    "features.geojson": "8c7716f08ed3c31327fd5a941258f2ba33c5ed04",
+    "frame.json": "905e694f98ad19de93f54b129a14d578dd013086",
+    "trim.json": "9b07cc0e98d3d5bb707f736e2d5224618a3fcbfa",
+    "walkable.geojson": "7c4512e87434d59ca71cf9b0b7d8fa4bd30500ae"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "784772d3dd755eecafd2d5b54f4aebbbfd3980c5",
+    "features.geojson": "8c7716f08ed3c31327fd5a941258f2ba33c5ed04",
+    "frame.json": "905e694f98ad19de93f54b129a14d578dd013086",
+    "trim.json": "9b07cc0e98d3d5bb707f736e2d5224618a3fcbfa",
+    "walkable.geojson": "7c4512e87434d59ca71cf9b0b7d8fa4bd30500ae"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lava-pools",
+   "text": "The three lava pools are drawn as pits (W-12), as on 269/1: wall-tfdfd6 north, wall-t931ca east, wall-t900d2 south. compose fills them, so no lava shape or edge goes over them. The north and east ones run on behind the line of the cave wall, as on the game map. The walkable data does have floor in all three, at about -60.5; they are pits to match the other map and the game map.",
+   "applies_to": {
+    "box": [
+     1228,
+     742,
+     1338,
+     980
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "vent-shafts-left-out",
+   "text": "The squiggles in the wall line of the game map are vent shafts high in the rock that nobody can climb to. They are left out on purpose and the wall runs on past them.",
+   "applies_to": {
+    "box": [
+     640,
+     740,
+     1340,
+     1242
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "closed-end-chambers",
+   "text": "The four round chambers at the ends of the side tunnels are closed on purpose: the game map and the data show no way out through their walls. Markers lie in three of them, at 672,1153, 1120,768 and 927,1222.",
+   "applies_to": {
+    "box": [
+     640,
+     740,
+     1340,
+     1242
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-exits",
+   "meant": true,
+   "text": "The brief lists no exits or passages for this map, so the whole floor counts as one island. That is no mistake.",
+   "applies_to": {
+    "box": [
+     640,
+     740,
+     1340,
+     1242
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "784772d3dd755eecafd2d5b54f4aebbbfd3980c5",
+    "features.geojson": "8c7716f08ed3c31327fd5a941258f2ba33c5ed04",
+    "frame.json": "905e694f98ad19de93f54b129a14d578dd013086",
+    "trim.json": "9b07cc0e98d3d5bb707f736e2d5224618a3fcbfa",
+    "walkable.geojson": "7c4512e87434d59ca71cf9b0b7d8fa4bd30500ae"
+   },
+   "outputs": {
+    "drawing.svg": "e8386d0007608ca736670ca7741ce535e3ffe9de"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "784772d3dd755eecafd2d5b54f4aebbbfd3980c5",
+    "features.geojson": "8c7716f08ed3c31327fd5a941258f2ba33c5ed04",
+    "frame.json": "905e694f98ad19de93f54b129a14d578dd013086",
+    "trim.json": "9b07cc0e98d3d5bb707f736e2d5224618a3fcbfa",
+    "walkable.geojson": "7c4512e87434d59ca71cf9b0b7d8fa4bd30500ae"
+   },
+   "outputs": {
+    "drawing.svg": "52e8ba99c9123a88bb140b165612893503b36e25"
+   }
+  }
+ ]
+}

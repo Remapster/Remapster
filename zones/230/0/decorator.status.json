@@ -40,12 +40,29 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "9ae30f6b5b41d7cc7ddb601807b072ab078a65a1",
+    "drawing.svg": "cf608627e47358d9551bb6e1966a8d0e217e6dec",
+    "edges.geojson": "f664b890134062b6b800cb7aca5106bcd813cf47",
+    "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+    "frame.json": "eda71e3e133afb6aac8826f288e64d6bdd975870",
+    "trim.json": "459c4d573ea8cc4fee37d1283a372bf8afd8af94",
+    "walkable.geojson": "c518d2c11fc9f83bb3cf3bb9e69156cbb1bab22f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "victory-square-label",
-   "text": "Victory Square stands where the game map prints it, in the next smaller type, through the 36 px gap between the two pairs of ledges. The measured box is 1.2 px from the ledge ends (under 3) and lies over the top treads of the lawn steps. No other place inside the square is free.",
    "applies_to": {
     "box": [
      1056,
@@ -54,6 +71,62 @@
      1030
     ]
    },
+   "id": "victory-square-label",
+   "text": "Victory Square stands where the game map prints it, in the next smaller type, through the 36 px gap between the two pairs of ledges. The measured box is 1.2 px from the ledge ends (under 3) and lies over the top treads of the lawn steps. No other place inside the square is free.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "applies_to": {
+    "box": [
+     512,
+     957,
+     605,
+     1050
+    ]
+   },
+   "id": "tanners-gold-strip",
+   "text": "The game map tints a narrow strip along the back of the walkway at the Tanners' Guild almost like its gold. It is not drawn: the texture shows walkable planks there, and remark tanners-one-room asks for one simple shape with one edge line.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1624,
+     688,
+     1654,
+     720
+    ]
+   },
+   "id": "residential-arch",
+   "text": "The game map draws a thin line across the way from Lion Square to the Residential Area. It is an arch over an open way, so it is left out: a line there would read as a wall.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1088,
+     1370,
+     1194,
+     1472
+    ]
+   },
+   "id": "stables-back",
+   "text": "The outline south of the stables, x 1094-1175, y 1420-1470, is the back of the building as the game map draws it, in paper colour, as nobody walks there. The gold shape is the front.",
    "for": [
     "reviewer"
    ],
@@ -63,12 +136,12 @@
   },
   {
    "id": "raimbroy-leader-crossings",
-   "text": "Remark raimbroy-on-room-333: the anchor is inside room 333. The room lies within the ring of streets, so no leader reaches it across one line only. This one follows the game map's route across the garden: garden wall, walkway ledge, garden wall, the room's outline.",
+   "text": "Remarks labels-balanced and raimbroy-on-room-333: the dot is inside room 333 and the leader goes straight up, as given. It crosses the room's outline and six walls, which the remark means. Between y 885 and 906 it also runs about 1 px beside a pale tread of the garden stairs.",
    "applies_to": {
     "box": [
-     470,
-     546,
-     722,
+     607,
+     581,
+     773,
      1007
     ]
    },
@@ -77,17 +150,35 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tavern-leader",
+   "text": "Remark labels-balanced: the leader of Lion Springs Tavern crosses the room's outline and both walls of the way to the Residential Area. That is meant.",
+   "applies_to": {
+    "box": [
+     1435,
+     607,
+     1960,
+     711
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
   },
   {
    "id": "auction-leader",
-   "text": "Remarks auction-label-side and no-auction-block: no filled block. The leader starts just inside the hall's south-west corner at (1060,1281), so that it touches the hall, and passes about 1 px from (1046,1292), the point the remark gives, which lies on the ramp. It crosses the hall's outline and the ramp's outer wall. The bend is at (912,1668), the text left of it.",
+   "text": "Remarks labels-balanced and no-auction-block: no filled block. The dot is at (1064,1255) inside the hall, which is plain paper, so svgq reports no drawn floor under it. The leader crosses the hall's outline and the ramp's outer wall, which is meant.",
    "applies_to": {
     "box": [
-     600,
+     775,
      1204,
      1272,
-     1712
+     1552
     ]
    },
    "for": [
@@ -95,17 +186,17 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
   },
   {
-   "id": "tanners-gold-strip",
-   "text": "The game map tints a narrow strip along the back of the walkway at the Tanners' Guild almost like its gold. It is not drawn: the texture shows walkable planks there, and remark tanners-one-room asks for one simple shape with one edge line.",
+   "id": "turned-street-names",
+   "text": "Remark labels-balanced: Pikeman's Way, Cavalry Way, Westgate and Eastgate are turned along their streets and squares at the given positions. Each crosses a horizontal grid line, which is meant, and lies over pale treads. Westgate is 2.5 px from the lawn's edge (under 3); it crosses no wall.",
    "applies_to": {
     "box": [
-     512,
-     957,
-     605,
-     1050
+     772,
+     998,
+     1528,
+     1289
     ]
    },
    "for": [
@@ -113,43 +204,7 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "residential-arch",
-   "text": "The game map draws a thin line across the way from Lion Square to the Residential Area. It is an arch over an open way, so it is left out: a line there would read as a wall.",
-   "applies_to": {
-    "box": [
-     1624,
-     688,
-     1654,
-     720
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "stables-back",
-   "text": "The outline south of the stables, x 1094-1175, y 1420-1470, is the back of the building as the game map draws it, in paper colour, as nobody walks there. The gold shape is the front.",
-   "applies_to": {
-    "box": [
-     1088,
-     1370,
-     1194,
-     1472
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -187,6 +242,24 @@
    "outputs": {
     "decor.svg": "69c6e5b54701de502c4c65d973b95cd7e81f6dea",
     "labels.json": "c11b0702711102b60a9f95994e4cb767a913087e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "9ae30f6b5b41d7cc7ddb601807b072ab078a65a1",
+    "drawing.svg": "cf608627e47358d9551bb6e1966a8d0e217e6dec",
+    "edges.geojson": "f664b890134062b6b800cb7aca5106bcd813cf47",
+    "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+    "frame.json": "eda71e3e133afb6aac8826f288e64d6bdd975870",
+    "trim.json": "459c4d573ea8cc4fee37d1283a372bf8afd8af94",
+    "walkable.geojson": "c518d2c11fc9f83bb3cf3bb9e69156cbb1bab22f"
+   },
+   "outputs": {
+    "decor.svg": "69c6e5b54701de502c4c65d973b95cd7e81f6dea",
+    "labels.json": "f68d594f66213a756e38097611a83a32f3e3f373"
    }
   }
  ]

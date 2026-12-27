@@ -1,0 +1,82 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "f74900ab29bd2dff46c6f7c7bbccd83871f1da47",
+    "edges.geojson": "c4712691fbde826edd45c4f78855baa415399547",
+    "features.geojson": "84e2a83b7bb5e814a2cfd5824ae59e81baeb08d7",
+    "frame.json": "62a04e6b72a4432b5ed9e6b91fbed97f39717d26",
+    "trim.json": "887c3e3635238c855ae61b8c25186e14206a8ab0",
+    "walkable.geojson": "1874d74aab808c004236bd1047068898232c4402"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "g7-new-objects-not-drawn",
+   "text": "Row 1 of the differences (obj02, pool04b) changes nothing in the decor. In 3D this stretch of the hall has stone stands about 5 px wide close to the ledges, and banners above; the floor runs on between them. I could not tell which of these are the new objects, as the views do not name them. All are too small to draw, and the game map shows none.",
+   "applies_to": {
+    "box": [
+     928,
+     916,
+     968,
+     940
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "i7-cage-not-drawn",
+   "text": "Row 2 of the differences (zva_cage01) is a cage hanging from the ceiling of the North Hall. The floor below it is open, so nothing is drawn.",
+   "applies_to": {
+    "box": [
+     1076,
+     820,
+     1100,
+     844
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "f74900ab29bd2dff46c6f7c7bbccd83871f1da47",
+    "edges.geojson": "c4712691fbde826edd45c4f78855baa415399547",
+    "features.geojson": "84e2a83b7bb5e814a2cfd5824ae59e81baeb08d7",
+    "frame.json": "62a04e6b72a4432b5ed9e6b91fbed97f39717d26",
+    "trim.json": "887c3e3635238c855ae61b8c25186e14206a8ab0",
+    "walkable.geojson": "1874d74aab808c004236bd1047068898232c4402"
+   },
+   "outputs": {
+    "decor.svg": "9be62188fea17cd02faee88a0d362e8cfe0eb057",
+    "labels.json": "28b845c19beabab7292863d2138a169722e3cb19"
+   }
+  }
+ ]
+}

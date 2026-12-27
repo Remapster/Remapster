@@ -4,6 +4,7 @@ A theme changes how the map and the compass look. You can
 
 - draw your own arrow, dots, buttons, home points, frames and every other picture,
 - choose the colours, and all pictures follow,
+- give the maps themselves other colours, and leave out trees, rocks and mountains,
 - use another font,
 - put the buttons, the clock and the bars where you want them,
 - make the minimap round or square, larger or smaller.
@@ -63,6 +64,8 @@ You find it beside this guide, in the folder `paper`. On Windower that is `Windo
 | `PICTURES.md` | a list of all pictures and what each one is |
 | `paper/icons` | the pictures themselves |
 | `paper/theme.toml` | the colours, and what the minimap, the full map and the compass have together |
+| `paper/map.toml` | the colours of the maps themselves, and what is drawn on them |
+| `paper/map-dynamis.toml` and four more | the same for the maps of some zones |
 | `paper/minimap/theme.toml` | the minimap: its place, its shape and its buttons |
 | `paper/fullmap/theme.toml` | the full map with its window |
 | `paper/compass/theme.toml` | the compass |
@@ -125,9 +128,74 @@ A colour is `#` and six characters, as a paint program shows it. All colours tha
 
 The pictures use the same colours. If you change `ink`, every dark line in every icon changes with it.
 
-Six colours belong to the maps and follow the zone: `paper`, `grid`, `ruler`, `on-ruler`, `bar-dark` and `bar-light`. In Dynamis they are others than in a town. If you give one of them a value of your own, it is the same in every zone. With another `paper`, the old paper ends where the map ends, and your colour lies around it.
+For a dark theme leave `ink` dark. Give the pictures on the buttons a light colour of their own, `on-button`, such as `button = "#22303a"` with `on-button = "#e4ecf2"`. The rim around all dots is `ring`: dark on light maps and light on dark ones is easy to see.
 
 The dots of other players cannot be hidden: a dot that is too small or too faint to see is a mistake, and the map says so.
+
+### The maps themselves
+
+They have a file of their own, `map.toml`. Make `moss/moss/map.toml`:
+
+```toml
+[colours]
+paper = "#dfe6cf"
+floor = "#eef2dd"
+ground = "#cfdcb4"
+ground-edge = "#b9ca98"
+wall = "#24382a"
+
+[show]
+rocks = false
+```
+
+The maps are green now, and the rocks are gone from them. What you leave out is as in `paper/map.toml` of our example, where each line says what it is for. These are all the names:
+
+| names | what has this colour |
+|---|---|
+| `paper` | where there is no floor, everything beside the map, and a thin rim round trees, rocks, mountains and names |
+| `floor`, `ground`, `ground-edge`, `road`, `building` | the floor of towns and dungeons, natural ground, the same near the walls, roads, and houses that nobody can walk into |
+| `pit`, `snow`, `sand`, `lava` | other kinds of ground. No map has snow, sand or lava yet |
+| `wall` | walls, coasts and everything that nobody can walk through |
+| `stairs`, `drawing`, `trail` | the steps of stairs, the outlines of what is drawn on the ground, and dashed lines for ways under something |
+| `water`, `water-edge`, `water-line`, `pond` | seas, lakes and rivers, their edges, waves, and small ponds |
+| `grass`, `tree`, `palm`, `canopy`, `rock`, `mountain`, `crystal` | what grows or stands there |
+| `one-way`, `one-way-edge` | the arrows where one can only go one way, and the edge around them |
+| `way-out`, `way-home` | the arrows at the ways to other maps and to the Residential Area, and the names there when they have no plate |
+| `shadow`, `light` | the darkest and the lightest shade of the ground |
+| `grid` | the lines between the cells. On a dark paper they make everything lighter, on a light one darker, so walls show through them |
+| `name`, `name-water` | the names of places, and those of seas, lakes and rivers |
+| `ruler`, `on-ruler`, `bar-dark`, `bar-light` | the strips with letters and numbers along the edges of the full map, what is written there, and the bar in two colours beside them |
+| `cone`, `cone-edge` | what the camera sees |
+
+- Below `[show]`, `trees`, `rocks` and `mountains` can be `false`. Walls, water, stairs and arrows always show. Where a tree or a rock was, the ground may keep a little of its rim.
+- Below `[shading]`, `strength = 0` takes away light and shade on the ground, and `0.5` leaves half of it.
+- Water, grass and pits lie thinly over the ground, so they look lighter than you write them.
+- A `map.toml` in the folder `minimap` or `fullmap` is only for that one. Two looks need a little more work from the game than one, so use one file for both if they look the same.
+
+Some zones look different in the theme of the addon: Dynamis is brown and the past is pale. As soon as you have a `map.toml`, your maps look the same in every zone. If you want another look there too, make one or more of these files beside it, with only what is different: `map-dynamis.toml`, `map-shadowreign.toml` for the past, `map-abyssea.toml`, `map-escha.toml` and `map-woe.toml` for the Walk of Echoes. A file for some zones goes over every `map.toml`, also when it is in the base of your pack.
+
+With one of these files and no `map.toml`, only those zones change. What the file leaves out is then as in the file of the addon with the same name.
+
+### What lies over the maps
+
+Our maps lie on old paper with stains and creases. It is one picture, which makes their colours lighter and darker, so in `moss` they go along with your green. You can have a picture of your own instead, or none:
+
+1. Make the folder `moss/moss/pictures`, and put a JPEG of exactly 1024 by 1024 pixels into it, such as `bark.jpg`. It can have up to 2 MB. A package can have 24 of them.
+2. Put this at the end of `moss/moss/map.toml`:
+
+   ```toml
+   [background]
+   picture = "bark.jpg"
+   ```
+
+The picture covers a whole map and goes on beside it, where it is mirrored. It turns and zooms with the map.
+
+- `picture = false` is a plain colour, and `picture = true` the old paper again.
+- The map gives your picture the colour `paper`. To see it with its own colours, `paper` has to be its middle colour. If yours is another one, chat says which it has to be when you make a zip, in section 7.
+- It lies over floors and walls too. There only what is lighter or darker than its middle colour shows. Take a calm one: with strong light and dark in it, the walls are hard to see.
+- `map-dynamis.toml` and the others can have their own `[background]`. Without one they have that of your `map.toml`. The old paper is the one of those zones, if you have a file for them.
+- The player can turn it off with "Background picture" in the settings.
+- A theme goes to others with every picture in it. Take one that you made yourself or may share, and nothing out of the game.
 
 ## 3. Draw a picture
 
@@ -158,7 +226,7 @@ Draw the pins that players put on the maps, `pin-*.svg`, and their numbers all o
 
 `arrow.svg` is you, on both maps. Draw it pointing up: the map turns it to where your character looks. It does not have to be an arrow. A boat, a chocobo or a round face works too, as long as one can see which way is its front.
 
-The view cone starts at the camera or at you and shows what the camera sees. Its colours are `cone` and `cone-edge` below `[colours]`. How strong, how long and how sharp it is stands below `[cone]`, in the file of each of the two maps. To try it, put this into `moss/moss/fullmap/theme.toml`:
+The view cone starts at the camera or at you and shows what the camera sees. Its colours are `cone` and `cone-edge` in `map.toml`. How strong, how long and how sharp it is stands below `[cone]`, in the file of each of the two maps. To try it, put this into `moss/moss/fullmap/theme.toml`:
 
 ```toml
 [cone]
@@ -173,7 +241,7 @@ On the full map the cone is fainter now, ends after 60 yalms and has no lines al
 
 The home points, shops and all other markers are PNG files, such as `homepoint-1.png` and `itemshop.png`. `markers.toml` in the folder `data` of the addon says which marker has which picture. There are two ways to replace one:
 
-- **A PNG with the same name.** It has at most 96 by 96 pixels and 64 KB, and can be see-through. The map draws it pixel for pixel, with its own colours, and never larger than it is. A small picture always has its own size. One with a side of more than 48 pixels is a large one: it has exactly half its size on a screen less than 1620 high, and its own on a higher one, such as 4K.
+- **A PNG with the same name.** It has at most 96 by 96 pixels and 64 KB, and can be see-through. The map draws it pixel for pixel, with its own colours. A small picture always has its own size. One with a side of more than 48 pixels is a large one: it has exactly half its size on a screen less than 1620 high, and its own on a higher one, such as 4K.
 
   | you want at 1080 lines | draw | at 4K it has |
   |---|---|---|
@@ -184,13 +252,29 @@ The home points, shops and all other markers are PNG files, such as `homepoint-1
 
 The same point of your picture stands on the place as of the one before: the foot of the crystal for a home point, the middle for a shop. All other pictures have to be SVG files.
 
+A `theme.toml` can change all markers together. Write `[markers]` on a line of its own, and below it what you want of these:
+
+- `scale = 1.4` makes all of them larger, the ways out too. It goes from 0.5 to 2. With another number than 1 a PNG is no longer drawn pixel for pixel and looks a little softer.
+- `plate = "coin"` puts your picture `coin.svg` from the folder `icons` under each of them, which helps on a dark or a busy map. The plain arrows of the ways out get none. It is drawn many times, so keep it simple: with more than about 500 points it is left out, and chat says so.
+- `plate-size = 1.3` is how large that is, by the longer side of the marker on it. It goes from 1 to 1.5.
+
+A name or another marker that has no room beside a large one only shows when the player zooms in, so look at a town on the full map before you share it. On the minimap a large marker goes away sooner near the edge, as it only shows whole, and zooming in does not help there.
+
+Paint a plate in colours of its own. One that takes a colour of the map, such as `fill-paper`, has the colour of the normal zones on the minimap, also where you give the map another one, such as in Dynamis.
+
+### Other pictures in some zones
+
+Pictures in a folder `icons-dynamis` go over those in `icons` while the map shows Dynamis. The other names are `icons-shadowreign`, `icons-abyssea`, `icons-escha` and `icons-woe`, for the same zones as `map-shadowreign.toml` and the others in section 2. Put only those into it that are to be different. It works for every picture of the two maps, in the folder of the pack or in `minimap` and `fullmap`, and not for the compass.
+
+A picture there goes before every other one with its name, also before one in `minimap/icons`.
+
 ### A border around the minimap
 
 `picture = "ring"` below `[border]` in the minimap's `theme.toml` lays your `ring.svg` over the edge of the minimap. The file of the addon says how large the map is inside your picture. With `lines = []` the lines that are there now go away.
 
 ### Fonts
 
-Put the file of the font, a `.ttf` or `.otf`, into a folder `fonts` of the pack, and write its name into `font` below `[text]`. When you share a theme, you share its fonts: use only those whose licence allows that, and put the licence beside them. Joined letters of a font, such as one shape for "fi", are not used, and a font with coloured letters does not work.
+Put the file of the font, a `.ttf` or `.otf`, into a folder `fonts` of the pack, and write its name into `font` below `[text]`. When you share a theme, you share its fonts: use only those whose licence allows that, and put the licence beside them. Joined letters of a font, such as one shape for "fi", are not used, and a font with coloured letters does not work. A font whose letters take very long to draw is left out, and so are the last ones of a great many fonts. Chat names them.
 
 ## 4. Move things
 
@@ -281,18 +365,21 @@ One package can have several packs. A second one does not have to repeat the fir
 
 It has the colours, the green disc, the full map and the compass of `moss`, around a square minimap. If you change a colour in `moss`, it changes here too. `base` is always the first line of the file, above everything in `[ ]`. The pack that it names has to be in the same package, and cannot have a `base` itself.
 
-If something is there several times, the nearest one counts: first the folder of the widget in your pack, then the pack itself, then the same two of its base, and then the theme of the addon. That is always the one inside the addon, also when you changed your `paper.zip`.
+If something is there several times, the nearest one counts: first the folder of the widget in your pack, then the pack itself, then the same two of its base, and then the theme of the addon. That is always the one inside the addon, also when you changed your `paper.zip`. Only the pictures for some zones, such as those in `icons-dynamis`, go before all of these.
 
 ## 7. Share it
 
 1. In the game, type `//rmap theme zip moss`, with the name of the package. The addon looks at everything in it, also at packs that you do not use now. If something is wrong, it says what, and makes no zip. It also names pictures that the map does not use, as their names are not right.
+
+   It may tell you what is hard to see too, such as walls that have nearly the colour of the floor. That is only a hint. The zip is made all the same, and nobody who uses your theme hears of it.
+
 2. The zip is in the folder `themes`, beside your package: `moss-1.0.zip`. Send that file to others.
 
 They put it into their own folder `themes`, as it is. They do not have to unpack it or restart the game. Then they choose it in the settings, or type `//rmap theme moss`.
 
 When you change something later, write a higher `version` into `package.toml`, such as `1.1`, and make a new zip. The addon never writes over one that is there. If somebody has both zips, the newer file counts.
 
-You can also make the zip yourself, with Windows or any other program. A package has at most 8 MB as a zip and 12 MB unpacked. A single file has at most 4 MB.
+You can also make the zip yourself, with Windows or any other program. A package has at most 8 MB as a zip and 12 MB unpacked. A single file has at most 4 MB, and a `.toml` 16 KB.
 
 ## 8. When something is wrong
 
@@ -301,6 +388,8 @@ With a mistake in a file the map stays as it was, and chat says what to do. For 
 > themes/moss/moss/theme.toml, line 2: "arrow" needs a colour in quotes: # and six of 0-9 and a-f, such as arrow = "#f0a63c". Now it is "2f9e5b".
 
 Correct that line and save. Chat then says that the file is right again.
+
+A background picture that you delete is gone at once, and the maps are a plain colour until it is there again.
 
 If nothing changes and chat says nothing, compare the name of your file with the one in our example, letter by letter, and look whether it is in the right folder: `icons`, not `icon`.
 

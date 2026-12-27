@@ -7,7 +7,7 @@ use rm_core::{
     draw::{Batch, DrawList, Pixels, Rect, Tex, Upload, Vertex, WHITE},
     theme::Theme,
     widget::Widget,
-    work::{Art, ArtRequest, Done, Place, Wanted},
+    work::{Art, ArtRequest, Done, OnSheet, Wanted},
 };
 use rm_preview::{Painter, write_png};
 use rm_raster::{Folders, Worker};
@@ -135,7 +135,7 @@ fn contact_sheets() {
         for (n, cell) in cells.iter().enumerate() {
             let middle = [(n % COLUMNS * side + side / 2) as f32, (n / COLUMNS * side + side / 2) as f32];
             for (_, _, [dx, dy]) in cell {
-                let Place { x, y, w, h, .. } = *places.next().unwrap();
+                let OnSheet { x, y, w, h, .. } = *places.next().unwrap();
                 let (sw, sh) = (sheet.w as f32, sheet.h as f32);
                 let left = |at: f32, by: f32, size: u32| (at + by * scale - size as f32 / 2.0).floor();
                 let at = Rect { x: left(middle[0], *dx, w), y: left(middle[1], *dy, h), w: w as f32, h: h as f32 };
@@ -176,7 +176,10 @@ fn markers() {
         .collect();
     for (folder, whole) in [("half", false), ("whole", true)] {
         let mut worker = Worker::new(Folders { maps: ".".into(), themes: "".into(), settings: "".into() });
-        let items = names.iter().map(|name| Art::Marker { name: name.clone(), size: 20, whole }).collect();
+        let items = names
+            .iter()
+            .map(|name| Art::Marker { name: name.clone(), size: 20, whole, scale: 1.0, plate: None })
+            .collect();
         let wanted =
             Wanted { labels: Arc::new(ArtRequest { version: 1, items, ..Default::default() }), ..Default::default() };
         let (sheet, places) = std::iter::from_fn(|| worker.step(&wanted, &mut Vec::new))

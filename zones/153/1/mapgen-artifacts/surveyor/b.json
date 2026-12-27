@@ -1,0 +1,36 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "caves",
+   "why": "the one floor of the tree's caves, under the roof of the trunk and tunnels",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2.5,
+     "why": "cave ceilings, trunk and upper walls over the floor"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:2842",
+      "0:165"
+     ],
+     "why": "the two great trees on the islands: nobody walks on the tops of their branches, 5 to 10 yalms over the ground"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "_bo_w03_h"
+     ],
+     "why": "shelf plants on the walls and trunks over the floor, no way up"
+    }
+   ]
+  }
+ ]
+}

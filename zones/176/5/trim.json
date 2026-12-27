@@ -1,0 +1,86 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the whole cave: one level, two caverns and the tunnels between them",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "notfloor",
+     "names": [
+      "_nor_wakam01",
+      "_nor_wakam02",
+      "_nor_wakam03",
+      "nor_kai01"
+     ],
+     "why": "seaweed and shells hanging from the ceiling, up to 11 yalms over the pools: ornaments, no floor"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_nor_wakam01",
+      "_nor_wakam02",
+      "_nor_wakam03",
+      "nor_kai01"
+     ],
+     "why": "the same hanging seaweed and shells: they lie over the pools seen from above"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the cave's ceiling over its floor and pools"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:951"
+     ],
+     "box": [
+      285.9,
+      222.4,
+      290.1,
+      225.6
+     ],
+     "h": [
+      2.2,
+      7
+     ],
+     "why": "the lintel of the doorway at (288, 224): it lies across the way at the height of the cut; its jambs stay"
+    },
+    {
+     "op": "drop",
+     "box": [
+      260,
+      192,
+      270,
+      201
+     ],
+     "h": [
+      12,
+      15
+     ],
+     "why": "a patch of ceiling over the north pool that the cut leaves where a shell hung"
+    },
+    {
+     "op": "drop",
+     "box": [
+      230,
+      311,
+      238,
+      321
+     ],
+     "h": [
+      1,
+      5
+     ],
+     "why": "two patches of ceiling over the south pool that the cut leaves where shells hung"
+    }
+   ]
+  }
+ ]
+}

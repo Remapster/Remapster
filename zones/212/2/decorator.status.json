@@ -1,0 +1,76 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "cd63657a27b84266e5b227939ea5bea73899608d",
+    "edges.geojson": "7ba7848a74b0a0867eff3d79d6ab4f07c2bfa19e",
+    "features.geojson": "fa48ec50fec4babbb423ac1dda18d946ac544288",
+    "frame.json": "bcaf8cb7853949c14cd94405006f150ce248bedb",
+    "trim.json": "d00c86bd46c14da7d1bdae8bdf3a2ff8f6db2e0d",
+    "walkable.geojson": "d1fa37f12440e696ade80205ae50ea3e155e8789"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "empty-decor-meant",
+   "text": "decor.svg and labels.json are empty on purpose. The game map shows bare caves and tunnels: no name but the title, no water, no landmark, no gold building, no tree. The brief lists no exit to another zone, and the passage to map 212/1 gets no label (E-04).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramps-not-stairs",
+   "text": "The tunnel climbs are left as ramps, with no stair lines (F-08): at 962,908; 959,950; 1093,950; 1141,893; 1268,1082; 772,1092 and 975,1272 px. In the first six the texture has bands of rock across part of the way, but the heights measured along them rise evenly, with no treads, and in 3D they are patches of rock on sloping sand (962,908 was not looked at in 3D). The seventh has no bands. The game map draws nothing at any of them.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-mounds-left-out",
+   "text": "The rock mounds on the cave floors are not drawn. The largest, such as that at 928,737 px, stand out in 3D, but the game map shows none of them.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "cd63657a27b84266e5b227939ea5bea73899608d",
+    "edges.geojson": "7ba7848a74b0a0867eff3d79d6ab4f07c2bfa19e",
+    "features.geojson": "fa48ec50fec4babbb423ac1dda18d946ac544288",
+    "frame.json": "bcaf8cb7853949c14cd94405006f150ce248bedb",
+    "trim.json": "d00c86bd46c14da7d1bdae8bdf3a2ff8f6db2e0d",
+    "walkable.geojson": "d1fa37f12440e696ade80205ae50ea3e155e8789"
+   },
+   "outputs": {
+    "decor.svg": "b577314fcdf685f45fca253b7e103886b285d509",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

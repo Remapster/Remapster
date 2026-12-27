@@ -1,0 +1,36 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the only storey: corridors, three round halls, four small rooms and the ramp in the south",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 1.5,
+     "why": "ceilings and the bulging rock walls, which lean over the floor along every corridor and over the four small doorways from about 2 yalms up; at 3 yalms they still hid 5%"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      205,
+      183,
+      306,
+      303.5
+     ],
+     "h": [
+      -12.5,
+      6
+     ],
+     "why": "rough shelves of the rock walls, 3.5 yalms and more over the corridors, halls and small rooms, whose floor all lies at -16; nobody gets up there"
+    }
+   ]
+  }
+ ]
+}

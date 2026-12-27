@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">
+<defs><style id="rm-tokens">
+.rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-step{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-stair{fill:none;stroke:#432206;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.25}
+.rm-s-building{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-room{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-water_edge{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.6}
+.rm-s-decoration{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-detail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-slope{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
+.rm-s-wood{fill:none;stroke:#7e522e;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.5}
+.rm-s-room_below{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:5 3}
+.rm-s-grid{fill:none;stroke:#d9d0bb;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-ruler{fill:none;stroke:#b0888a;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-leader{fill:none;stroke:#6e4523;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-trail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.6;stroke-dasharray:5 3}
+.rm-s-ripple{fill:none;stroke:#5f6a4c;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-highlight{fill:none;stroke:#edd08e;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.7}
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+.rm-f-floor_field{fill:#eac883}
+.rm-f-road{fill:#f5e1b1}
+.rm-f-ink{fill:#432206}
+.rm-f-ink_deco{fill:#7e522e}
+.rm-f-water{fill:#8f8c62;fill-opacity:0.5}
+.rm-f-water_line{fill:#5f6a4c}
+.rm-f-pond{fill:#879a52;fill-opacity:0.5}
+.rm-f-vegetation{fill:#8dae7a;fill-opacity:0.5}
+.rm-f-tree{fill:#805c2e;fill-opacity:0.85}
+.rm-f-palm{fill:#4e2208}
+.rm-f-canopy{fill:#d1ac64}
+.rm-f-rock{fill:#c9ad7c}
+.rm-f-building{fill:#e8c058}
+.rm-f-snow{fill:#f6ecd4}
+.rm-f-sand{fill:#e6c27c}
+.rm-f-lava{fill:#b5482a;fill-opacity:0.7}
+.rm-f-crystal{fill:#a9bcc4}
+.rm-f-grid{fill:#ae8259}
+.rm-f-grid_shade{fill:#d9d0bb}
+.rm-f-margin{fill:#541f07}
+.rm-f-ruler{fill:#b4a38f}
+.rm-f-ruler_line{fill:#b0888a}
+.rm-f-compass{fill:#895d2c}
+.rm-f-compass_light{fill:#c9a46a}
+.rm-f-label{fill:#6e4523}
+.rm-f-label_light{fill:#977a54}
+.rm-f-label_exit_field{fill:#9c4c36}
+.rm-f-label_residential{fill:#5d5477}
+.rm-f-one_way{fill:#9c2f2a}
+.rm-f-one_way_light{fill:#fff3cf}
+.rm-c-paper{stroke:#edd08e}
+.rm-c-floor_built{stroke:#f1daa4}
+.rm-c-floor_field{stroke:#eac883}
+.rm-c-road{stroke:#f5e1b1}
+.rm-c-ink{stroke:#432206}
+.rm-c-ink_deco{stroke:#7e522e}
+.rm-c-water{stroke:#8f8c62}
+.rm-c-water_line{stroke:#5f6a4c}
+.rm-c-pond{stroke:#879a52}
+.rm-c-vegetation{stroke:#8dae7a}
+.rm-c-tree{stroke:#805c2e}
+.rm-c-palm{stroke:#4e2208}
+.rm-c-canopy{stroke:#d1ac64}
+.rm-c-rock{stroke:#c9ad7c}
+.rm-c-building{stroke:#e8c058}
+.rm-c-snow{stroke:#f6ecd4}
+.rm-c-sand{stroke:#e6c27c}
+.rm-c-lava{stroke:#b5482a}
+.rm-c-crystal{stroke:#a9bcc4}
+.rm-c-grid{stroke:#ae8259}
+.rm-c-grid_shade{stroke:#d9d0bb}
+.rm-c-margin{stroke:#541f07}
+.rm-c-ruler{stroke:#b4a38f}
+.rm-c-ruler_line{stroke:#b0888a}
+.rm-c-compass{stroke:#895d2c}
+.rm-c-compass_light{stroke:#c9a46a}
+.rm-c-label{stroke:#6e4523}
+.rm-c-label_light{stroke:#977a54}
+.rm-c-label_exit_field{stroke:#9c4c36}
+.rm-c-label_residential{stroke:#5d5477}
+.rm-c-one_way{stroke:#9c2f2a}
+.rm-c-one_way_light{stroke:#fff3cf}
+</style></defs>
+<g id="fields" data-name="Fields">
+</g>
+<g id="skyrend" data-name="Skyrend">
+<use id="mountain-2" data-layer="decorations" href="#rm-mountain" x="322.0" y="849.0" width="120.0" height="80.0"/>
+<use id="mountain-3" data-layer="decorations" href="#rm-mountain" x="419.8" y="789.5" width="128.4" height="85.6"/>
+<use id="mountain-4" data-layer="decorations" href="#rm-mountain" x="516.8" y="825.2" width="110.4" height="73.6"/>
+<use id="mountain-6" data-layer="decorations" href="#rm-mountain" x="289.0" y="1068.1" width="126.0" height="84.0"/>
+<use id="mountain-7" data-layer="decorations" href="#rm-mountain" x="410.0" y="1144.0" width="120.0" height="80.0"/>
+<use id="mountain-8" data-layer="decorations" href="#rm-mountain" x="491.2" y="1113.8" width="129.6" height="86.4"/>
+<use id="mountain-9" data-layer="decorations" href="#rm-mountain" x="582.2" y="1143.5" width="111.6" height="74.4"/>
+<use id="hill-1" data-layer="decorations" href="#rm-hill" x="399.1" y="1108.4" width="37.8" height="35.7"/>
+</g>
+<g id="witchfire-glen" data-name="Witchfire Glen">
+<path id="water.glen-stream" data-layer="water" class="rm-f-water" d="M821,742 L819,732 L821,660 L820,634 L816,623 L805,612 L806,607 L800,607 L799,613 L802,620 L808,626 L809,631 L811,636 L810,650 L812,673 L809,721 L811,728 L810,744 L813,759 L817,766 L825,763 L820,758 L820,752 L822,748 Z"/>
+<path id="water.pond-1" data-layer="water" class="rm-f-pond rm-s-water_edge" d="M838,652 C840.5,650.7 845.3,650.5 848,651 C850.7,651.5 852.5,652.5 854,655 C855.5,657.5 857.2,663.7 857,666 C856.8,668.3 855.8,668.3 853,669 C850.2,669.7 843.2,670.2 840,670 C836.8,669.8 835.2,669.8 834,668 C832.8,666.2 832.3,661.7 833,659 C833.7,656.3 835.5,653.3 838,652 Z"/>
+<path id="water.pond-2" data-layer="water" class="rm-f-pond rm-s-water_edge" d="M836,611 C836.7,610.0 836.3,610.3 838,610 C839.7,609.7 844.2,608.8 846,609 C847.8,609.2 847.7,609.7 849,611 C850.3,612.3 853.3,614.8 854,617 C854.7,619.2 853.5,622.0 853,624 C852.5,626.0 852.7,627.5 851,629 C849.3,630.5 845.3,632.5 843,633 C840.7,633.5 838.5,633.2 837,632 C835.5,630.8 834.5,628.7 834,626 C833.5,623.3 833.7,618.5 834,616 C834.3,613.5 835.3,612.0 836,611 Z"/>
+<path id="water.pond-3" data-layer="water" class="rm-f-pond rm-s-water_edge" d="M849,640 C851.0,639.5 855.8,640.3 858,641 C860.2,641.7 861.2,642.8 862,644 C862.8,645.2 863.5,646.8 863,648 C862.5,649.2 860.2,650.3 859,651 C857.8,651.7 858.2,652.8 856,652 C853.8,651.2 847.7,647.3 846,646 C844.3,644.7 845.5,645.0 846,644 C846.5,643.0 847.0,640.5 849,640 Z"/>
+<path id="water.pond-4" data-layer="water" class="rm-f-pond rm-s-water_edge" d="M858,622 C859.7,620.3 861.0,621.3 862,622 C863.0,622.7 863.7,624.7 864,626 C864.3,627.3 864.2,628.5 864,630 C863.8,631.5 863.7,633.7 863,635 C862.3,636.3 861.3,637.3 860,638 C858.7,638.7 856.2,639.5 855,639 C853.8,638.5 853.5,636.2 853,635 C852.5,633.8 851.2,634.2 852,632 C852.8,629.8 856.3,623.7 858,622 Z"/>
+<path id="water.pond-5" data-layer="water" class="rm-f-pond rm-s-water_edge" d="M758,673 C759.5,672.7 761.7,673.7 763,674 C764.3,674.3 765.3,673.5 766,675 C766.7,676.5 767.2,680.7 767,683 C766.8,685.3 765.8,688.0 765,689 C764.2,690.0 763.0,689.7 762,689 C761.0,688.3 760.0,686.0 759,685 C758.0,684.0 756.8,684.5 756,683 C755.2,681.5 753.7,677.7 754,676 C754.3,674.3 756.5,673.3 758,673 Z"/>
+<path id="water.pond-6" data-layer="water" class="rm-f-pond rm-s-water_edge" d="M770,644 C770.7,642.7 771.3,642.5 772,642 C772.7,641.5 773.0,641.0 774,641 C775.0,641.0 777.0,640.8 778,642 C779.0,643.2 780.7,645.3 780,648 C779.3,650.7 775.7,656.3 774,658 C772.3,659.7 771.0,658.5 770,658 C769.0,657.5 768.3,656.3 768,655 C767.7,653.7 767.7,651.8 768,650 C768.3,648.2 769.3,645.3 770,644 Z"/>
+<path id="water.pond-7" data-layer="water" class="rm-f-pond rm-s-water_edge" d="M773,693 C774.2,692.3 773.8,691.2 776,692 C778.2,692.8 784.3,696.7 786,698 C787.7,699.3 786.7,699.0 786,700 C785.3,701.0 784.2,703.5 782,704 C779.8,704.5 775.0,703.7 773,703 C771.0,702.3 770.7,701.2 770,700 C769.3,698.8 768.5,697.2 769,696 C769.5,694.8 771.8,693.7 773,693 Z"/>
+<path id="water.pond-8" data-layer="water" class="rm-f-pond rm-s-water_edge" d="M776,677 C776.5,676.0 775.3,676.5 778,676 C780.7,675.5 788.7,674.0 792,674 C795.3,674.0 796.8,674.0 798,676 C799.2,678.0 799.8,683.2 799,686 C798.2,688.8 795.3,691.7 793,693 C790.7,694.3 787.5,694.5 785,694 C782.5,693.5 779.7,692.0 778,690 C776.3,688.0 775.3,684.2 775,682 C774.7,679.8 775.5,678.0 776,677 Z"/>
+<path id="water.pond-9" data-layer="water" class="rm-f-pond rm-s-water_edge" d="M782,650 C783.7,648.2 786.0,648.3 788,648 C790.0,647.7 792.5,647.5 794,648 C795.5,648.5 796.3,649.0 797,651 C797.7,653.0 798.2,657.0 798,660 C797.8,663.0 796.8,667.2 796,669 C795.2,670.8 795.0,670.8 793,671 C791.0,671.2 786.2,670.8 784,670 C781.8,669.2 781.0,667.8 780,666 C779.0,664.2 777.7,661.7 778,659 C778.3,656.3 780.3,651.8 782,650 Z"/>
+<use id="mountain-1" data-layer="decorations" href="#rm-mountain" x="584.0" y="698.1" width="126.0" height="84.0"/>
+</g>
+<g id="central-field" data-name="Central field">
+<use id="mountain-5" data-layer="decorations" href="#rm-mountain" x="623.0" y="929.0" width="120.0" height="80.0"/>
+<use id="mountain-21" data-layer="decorations" href="#rm-mountain" x="825.0" y="1117.0" width="120.0" height="80.0"/>
+<use id="mountain-22" data-layer="decorations" href="#rm-mountain" x="907.8" y="1138.5" width="128.4" height="85.6"/>
+<use id="mountain-23" data-layer="decorations" href="#rm-mountain" x="1005.0" y="1183.9" width="114.0" height="76.0"/>
+</g>
+<g id="guntower-field" data-name="Guntower field">
+<path id="water.east-lake" data-layer="water" class="rm-f-water" d="M1249,1082 L1285,1079 L1320,1066 L1365,1062 L1400,1053 L1445,1039 L1494,1048 L1522,1034 L1552,1006 L1590,1000 L1625,982 L1662,962 L1690,935 L1706,910 L1728,895 L1765,876 L1812,869 L1838,869 L1866,846 L1872,1257 L1800,1249 L1715,1245 L1680,1250 L1640,1218 L1612,1204 L1598,1206 L1576,1184 L1558,1158 L1538,1150 L1515,1132 L1480,1119 L1392,1112 L1362,1106 L1298,1103 L1276,1096 L1250,1094 Z"/>
+<path id="guntower" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M1153,1061 L1174,1061 L1178,1065 L1178,1074 L1174,1078 L1153,1078 L1149,1074 L1149,1065 Z"/>
+<use id="mountain-20" data-layer="decorations" href="#rm-mountain" x="1266.8" y="934.3" width="116.4" height="77.6"/>
+<use id="hill-4" data-layer="decorations" href="#rm-hill" x="1368.0" y="972.0" width="36.0" height="34.0"/>
+</g>
+<g id="north-field" data-name="North field">
+<path id="water.north-stream" data-layer="water" class="rm-f-water" d="M937,823 L942,821 L947,815 L949,807 L949,793 L954,789 L969,786 L975,782 L980,773 L980,765 L982,760 L988,756 L998,756 L1005,763 L1013,767 L1023,767 L1020,761 L1008,756 L1003,751 L991,746 L988,743 L982,743 L979,744 L973,750 L971,758 L974,772 L972,778 L966,781 L956,781 L948,784 L943,790 L941,802 L937,808 L928,812 L916,807 L909,802 L900,801 L899,802 L899,804 L905,806 L908,810 L907,819 L909,820 L925,821 L933,824 Z"/>
+<use id="mountain-13" data-layer="decorations" href="#rm-mountain" x="918.0" y="565.9" width="114.0" height="76.0"/>
+<use id="mountain-14" data-layer="decorations" href="#rm-mountain" x="1023.8" y="491.5" width="128.4" height="85.6"/>
+<use id="mountain-15" data-layer="decorations" href="#rm-mountain" x="1144.2" y="677.5" width="111.6" height="74.4"/>
+<use id="mountain-16" data-layer="decorations" href="#rm-mountain" x="1332.0" y="692.0" width="120.0" height="80.0"/>
+<use id="mountain-17" data-layer="decorations" href="#rm-mountain" x="980.2" y="770.8" width="129.6" height="86.4"/>
+<use id="mountain-18" data-layer="decorations" href="#rm-mountain" x="1075.0" y="812.0" width="120.0" height="80.0"/>
+<use id="mountain-19" data-layer="decorations" href="#rm-mountain" x="988.6" y="854.7" width="112.8" height="75.2"/>
+<use id="hill-3" data-layer="decorations" href="#rm-hill" x="1165" y="850.0" width="36.0" height="34.0"/>
+<use id="hill-5" data-layer="decorations" href="#rm-hill" x="904.0" y="620.0" width="36.0" height="34.0"/>
+</g>
+<g id="west-field" data-name="West field">
+<path id="water.west-stream-north" data-layer="water" class="rm-f-water" d="M719,1290 L715,1293 L715,1301 L705,1307 L705,1309 L709,1311 L716,1307 L734,1300 L742,1302 L747,1306 L749,1312 L748,1321 L752,1326 L760,1329 L768,1330 L780,1338 L781,1345 L773,1354 L769,1370 L769,1375 L776,1371 L782,1356 L785,1354 L791,1347 L793,1338 L792,1335 L789,1329 L782,1324 L765,1324 L759,1322 L755,1317 L756,1302 L753,1294 L745,1288 L738,1288 L731,1291 Z"/>
+<path id="water.west-stream-south" data-layer="water" class="rm-f-water" d="M726,1453 L721,1458 L718,1465 L718,1474 L714,1479 L708,1484 L702,1485 L691,1476 L674,1471 L673,1475 L677,1480 L686,1483 L694,1488 L702,1495 L710,1497 L713,1496 L723,1487 L725,1478 L723,1469 L728,1459 L735,1458 L743,1461 L752,1459 L758,1454 L761,1449 L761,1447 L755,1436 L757,1428 L756,1421 L745,1419 L740,1410 L738,1410 L737,1416 L741,1420 L742,1426 L749,1438 L748,1446 L742,1450 Z"/>
+<use id="mountain-10" data-layer="decorations" href="#rm-mountain" x="593.0" y="1292.9" width="114.0" height="76.0"/>
+<use id="mountain-11" data-layer="decorations" href="#rm-mountain" x="505.0" y="1427.0" width="120.0" height="80.0"/>
+<use id="mountain-12" data-layer="decorations" href="#rm-mountain" x="570.0" y="1381.1" width="126.0" height="84.0"/>
+<use id="mountain-24" data-layer="decorations" href="#rm-mountain" x="693.0" y="1539.9" width="114.0" height="76.0"/>
+</g>
+<g id="south-field" data-name="South field">
+<path id="water.bridge-stream" data-layer="water" class="rm-f-water" d="M747,1656 L749,1667 L749,1695 L748,1718 L747,1727 L748,1740 L750,1746 L760,1757 L766,1761 L768,1756 L765,1748 L758,1738 L755,1735 L755,1718 L756,1717 L758,1695 L757,1687 L759,1680 L759,1672 L757,1666 L758,1658 L754,1642 L756,1638 L761,1636 L761,1632 L750,1634 Z"/>
+<use id="mountain-25" data-layer="decorations" href="#rm-mountain" x="803.0" y="1763.9" width="114.0" height="76.0"/>
+<use id="mountain-26" data-layer="decorations" href="#rm-mountain" x="902.0" y="1704.1" width="126.0" height="84.0"/>
+<use id="mountain-27" data-layer="decorations" href="#rm-mountain" x="1151.0" y="1615.9" width="114.0" height="76.0"/>
+<use id="mountain-28" data-layer="decorations" href="#rm-mountain" x="1225.2" y="1577.8" width="129.6" height="86.4"/>
+<use id="mountain-29" data-layer="decorations" href="#rm-mountain" x="1306.0" y="1620.0" width="120.0" height="80.0"/>
+</g>
+</svg>

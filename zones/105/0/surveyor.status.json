@@ -1,0 +1,151 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (downs 1.000, burrows 1.000; all floor 1.000); marked not floor, in none of these shares: 16.8 m.u.² of reached floor: downs.ops[3] 16.8 (top of the mountain over the tunnel to Beaucedine Glacier: nobody can climb it); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "e18700ed8bfd9400f36b562d4e366b2c0f6b9642",
+    "frame.json": "a221e6c7e7fa078456e3a7e08e1638b9d7e9c234",
+    "walkable.geojson": "af95cfc685bc78cd07fc00da0bbe8e5fa8de8fd4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "burrows-under-mounds",
+   "text": "Fifteen grass mounds each cover a burrow: a chamber with one narrow way in, on the trim burrows. The mound over it is walkable ground and shows on the trim downs, as level 1. The white squares around the chambers in burrows are only the cut boxes, not a hole in the ground: the ground there is the one in downs. The straight edges of the boxes are no walls.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "three-tunnels",
+   "text": "Three short tunnels run into the rock and are laid open in downs: to Beaucedine Glacier (F-4), a cave in the cliff (K-7) and a cave on the island (J-11, exit to The Eldieme Necropolis). They are covered ways. The white around them is the edge of the cut. The game map does not draw them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "k7-cave",
+   "text": "The brief lists no exit for the cave in the cliff at K-7; its end is dark in the data. I do not know where it leads.",
+   "applies_to": {
+    "box": [
+     338.5,
+     226,
+     344.1,
+     229.4
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-mountain-top",
+   "text": "The level 1 piece over the tunnel to Beaucedine Glacier (P23 in the brief) is the top of the mountain, marked as not floor: draw none of it.",
+   "applies_to": {
+    "box": [
+     170,
+     135.8,
+     174.5,
+     142
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "chalk-wall",
+   "text": "The pale band across I-10 and J-10 is a natural wall of white rock with a gap in it, as the game map draws it. Its overhang hides a ledge nobody reaches.",
+   "applies_to": {
+    "box": [
+     277,
+     302,
+     341,
+     307
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-tile-floor",
+   "text": "The cover lists 12 places nobody reaches that no picture shows (372 square map units). I probed all and looked at three in 3D. The one at I-10 is the ledge of chalk-wall, the one at K-7 (344, 239 in map units) is ground under the rock beside a missing terrain tile, and the other ten lie under mountains. No trim shows them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "terrain-edge-strips",
+   "text": "The straight stepped outer lines of the terrain are where the ground tiles end, behind the mountains. The green strips there are ground nobody reaches; the inner, uneven line at the foot of the rock is the edge of the map people walk.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "jeuno-bridge-end",
+   "text": "Past the south-east end of the Artisan Bridge stand a curved piece and a second, lower span (at about -31 yalm). The data has floor on them that nobody reaches. They are left standing in both trims. The game map draws only a straight bridge and an arrow there.",
+   "applies_to": {
+    "box": [
+     408,
+     298,
+     420,
+     332
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "e18700ed8bfd9400f36b562d4e366b2c0f6b9642",
+    "frame.json": "a221e6c7e7fa078456e3a7e08e1638b9d7e9c234",
+    "walkable.geojson": "af95cfc685bc78cd07fc00da0bbe8e5fa8de8fd4"
+   },
+   "outputs": {
+    "trim.json": "d3deffeb0cf721f6c0ee48a1acac0cb7857f409c"
+   }
+  }
+ ]
+}

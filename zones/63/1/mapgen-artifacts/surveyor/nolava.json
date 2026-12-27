@@ -1,0 +1,119 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the whole cave, its rock ceilings cut away",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "rock ceilings over the tunnels, halls and the two gorges"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "mag_camid"
+     ],
+     "why": "the lava: flat sheets at the bottom of the two gorges and in the pools, in squares that run on past the rock walls; nobody walks on it"
+    },
+    {
+     "op": "drop",
+     "why": "four lava squares wholly outside the ends of the two gorges",
+     "names": [
+      "mag_camid"
+     ]
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      244,
+      244,
+      288,
+      280
+     ],
+     "h": [
+      7.2,
+      7.5
+     ],
+     "why": "the flat sheet over the lava pools of the big hall, about 1.5 yalm under its floor; its square corners run on under the rock round the pools"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      176,
+      192,
+      304,
+      208
+     ],
+     "h": [
+      20,
+      41
+     ],
+     "why": "north gorge: shelves high on the gorge walls, 10 yalm and more over the ledges people walk on, with sheer rock below: nobody reaches them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      176,
+      288,
+      288,
+      297
+     ],
+     "h": [
+      20,
+      41
+     ],
+     "why": "south gorge, north wall: shelves high on the gorge walls, 10 yalm and more over the ledges people walk on, with sheer rock below: nobody reaches them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      176,
+      297,
+      236,
+      304
+     ],
+     "h": [
+      20,
+      41
+     ],
+     "why": "south gorge, south wall west of the ramp: shelves high on the gorge walls, 10 yalm and more over the ledges people walk on, with sheer rock below: nobody reaches them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      236,
+      299,
+      272,
+      303
+     ],
+     "h": [
+      30.8,
+      41
+     ],
+     "why": "south gorge: shelves in the wall above the top of the ramp, which ends at 28 yalm"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      236,
+      299,
+      272,
+      304
+     ],
+     "h": [
+      3,
+      15
+     ],
+     "why": "south gorge: low shelves in the wall 12 yalm and more under the top of the ramp, not joined to any way"
+    }
+   ]
+  }
+ ]
+}

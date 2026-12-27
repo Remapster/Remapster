@@ -1,0 +1,162 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (cave 0.991; all floor 0.991); marked not floor, in none of these shares: 2385 m.u.² of reached floor: cave.ops[0] 1792 (the lava at the bottom of the chasm, 30 yalm under the lowest way; a flat sheet that runs on behind the rock); cave.ops[1] 232.8 (the lava in the pit of the east round chamber, a flat sheet under the floor); cave.ops[2] 232 (the lava in the pit of the west round chamber, a flat sheet under the floor); cave.ops[3] 74.5 (rock spurs high on the chasm walls, out of reach; they hide the way along the wall and the south end of the bridge at (256, 238)); cave.ops[4] 49.5 (rock spurs on the north wall of the chasm, west of the ways, out of reach); cave.ops[5] 4.3 (rock spurs over the upper way where it leaves the chasm to the south, out of reach); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "0044270bdb8baf1c50cc98bf92a4fe73617d698a",
+    "frame.json": "815db8b584957b89977763dc1cd773d3aa00dc5d",
+    "walkable.geojson": "3c89c693cf13f5cd0abe9221c04d89edfaea46c4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "chasm-rim",
+   "text": "The long hall is a chasm: lava at 9 yalm, the ways at about 36 to 58. The game map draws its whole rim. The wall lines have only pieces of it, because most of the rim is far from the floor. Take the rim from the texture picture: the thin ring of rock from (184, 234) to (296, 234), which matches the game map.",
+   "applies_to": {
+    "box": [
+     183,
+     227,
+     297,
+     240
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "chasm-ways",
+   "text": "The game map draws no way inside the chasm. The data has two. A short bridge runs north to south at x 256, at about 40 yalm, from the north tunnel to the southeast tunnel. A way follows the north wall west from there, leaves it near (237, 231) and climbs over the lava to the southwest tunnel at (220, 238), about 58 yalm. Short ledges go on along the walls from both.",
+   "applies_to": {
+    "box": [
+     211,
+     227,
+     270,
+     240
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lava-sheets",
+   "text": "Lava is three flat sheets that run on behind the rock, so the pictures show orange rectangles round the chasm and round the two round chambers. Only the lava inside the chasm's rim and inside the two pits is really seen. The outer edges of the sheets are no walls. The levels of the data count the sheets as level 0 floor; the trim marks them as not floor.",
+   "applies_to": {
+    "box": [
+     168,
+     223,
+     312,
+     241
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "false-lines",
+   "text": "In the wall lines a straight line crosses the tunnel at the edge of a lava sheet: at x 328 (y 326 to 330) by the east round chamber, and at x 200 (y 358 to 362) by the west one. Nothing stands there: the tunnel is open.",
+   "applies_to": {
+    "box": [
+     199,
+     325,
+     329,
+     363
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lava-pits",
+   "text": "Each round chamber has a small lava pit in its floor, at (321.5, 328.5) and (207, 360), about 2 yalm deep. The game map does not draw them. The data has an unseen floor over each pit, level with the ground round it, so the cover counts the pit as floor that shows.",
+   "applies_to": {
+    "box": [
+     200,
+     320,
+     328,
+     368
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passages-open",
+   "text": "The wall lines close several tunnel ends where the brief lists a passage to another map, for instance (184, 264), (264, 200) and (280, 280). They are the doors or the edge of the data. Leave all passages of the brief open.",
+   "applies_to": {
+    "box": [
+     183,
+     143,
+     329,
+     353
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "spurs-removed",
+   "text": "The trim removes rock spurs high on the chasm walls, at about 50 to 70 yalm. No way leads to them and the game map does not draw them. Some hid the way along the north wall and the south end of the bridge. A few low ledges in the west and east of the chasm, which seem out of reach too, are left as floor.",
+   "applies_to": {
+    "box": [
+     199,
+     227,
+     281,
+     240
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "0044270bdb8baf1c50cc98bf92a4fe73617d698a",
+    "frame.json": "815db8b584957b89977763dc1cd773d3aa00dc5d",
+    "walkable.geojson": "3c89c693cf13f5cd0abe9221c04d89edfaea46c4"
+   },
+   "outputs": {
+    "trim.json": "a536031a355d0b905f53479d649621edc4c16605"
+   }
+  }
+ ]
+}

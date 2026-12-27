@@ -1,0 +1,78 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "tunnels",
+   "why": "all tunnels and chambers inside the tree: one storey, no way crosses over another",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2,
+     "why": "the ceilings of the tunnels and chambers"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      270,
+      276,
+      306,
+      304
+     ],
+     "h": [
+      -2,
+      20
+     ],
+     "why": "ledges and root tops high in the walls of the south-east chamber, 6 yalm and more over its floor at -8.6; nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      240,
+      240,
+      270,
+      270
+     ],
+     "h": [
+      -4,
+      20
+     ],
+     "why": "ledges high in the walls of the south crossing, 3 yalm and more over its upper floor at -7.9; nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      240,
+      212,
+      272,
+      234
+     ],
+     "h": [
+      0,
+      20
+     ],
+     "why": "ledges high in the walls of the north crossing, 4 yalm and more over its upper floor at -4.8; nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      215,
+      154,
+      262,
+      196
+     ],
+     "h": [
+      0,
+      20
+     ],
+     "why": "ledges and hollows high in the walls of the north chamber, 4 yalm and more over its floor at about -5; nobody gets up there"
+    }
+   ]
+  }
+ ]
+}

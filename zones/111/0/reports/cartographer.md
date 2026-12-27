@@ -1,6 +1,11 @@
-# Beaucidine Glacier, map 111/0: report of the cartographer, r0
+# Beaucedine Glacier, map 111/0: report of the cartographer, r0
 
-There was no feedback and no open finding this round.
+## This round
+
+- F010, fixed: the ground behind the gate of Fei'Yin now reaches both sides of the corridor and the end of the way. The pale box is gone; only the way itself is pale. Nothing else in the drawing changed.
+- The regeneration ticket's label for the Sea of Shumeyo is the decorator's. The three pits stay as they are, without a mark for a hole or pit, as the ticket asks.
+
+The rest of this report describes the drawing as the last run left it.
 
 ## Drawn
 
@@ -24,6 +29,6 @@ There was no feedback and no open finding this round.
 
 - Whether the editors want those outlines of high ground. The game map has many of them, and the map looks emptier without them. Their true shape would have to come from the surveyor.
 - The coast north of y 864 and south of y 1344 follows the game map, which is coarse.
-- The block round the corridor of Fei'Yin is mostly filled as ground, though the data has none there. A strip of bare paper stays beside the corridor.
+- The block round the corridor of Fei'Yin is filled as ground, though the data has none there.
+- The way to Fei'Yin ends in the preview with a straight pale edge at y 532 and no side lines, where E-02 asks for a fade. Two changes in the drawing did not help; it looks like a matter for compose.
 - The canyon to Xarcabard is faint west of the zone line at x 822, about 118 px. That follows the rule for ways past an exit, but the game map draws it in full.
-- The zone's name: the brief has Beaucidine, the game map prints BEAUCEDINE.

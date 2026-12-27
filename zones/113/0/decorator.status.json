@@ -1,0 +1,172 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "ad8e79798b63d8807ed09134f3067f595890c035",
+    "edges.geojson": "ef185b187d87a516db0b7ab1a5cb6b8375c455d0",
+    "features.geojson": "317df6d12dcb8124d749c16abccae4b784c0734e",
+    "frame.json": "755445643a578f06861b89969612a75d457ffcd3",
+    "trim.json": "1e5cd254e709b52cf6f7e9356c62f8fb0ec74407",
+    "walkable.geojson": "2f2af84a82381c37f1a56605595a2f7169eba413"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "77e163c385069fe8c59996a2113445cb6e8e5a92",
+    "edges.geojson": "ef185b187d87a516db0b7ab1a5cb6b8375c455d0",
+    "features.geojson": "317df6d12dcb8124d749c16abccae4b784c0734e",
+    "frame.json": "755445643a578f06861b89969612a75d457ffcd3",
+    "trim.json": "1e5cd254e709b52cf6f7e9356c62f8fb0ec74407",
+    "walkable.geojson": "2f2af84a82381c37f1a56605595a2f7169eba413"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "small-one-way",
+   "text": "The one-way arrow at the north ledge has 55 % of the stencil's size, and its head starts right behind the edge instead of the anchor lying on it: a larger head would touch the cliffs or the rock in the small basin (F002). That the drop is one way comes from the cartographer's handoff north-ledge and from the 3D view; nobody has tried it in the game.",
+   "applies_to": {
+    "box": [
+     1105,
+     750,
+     1140,
+     830
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "west-one-way",
+   "text": "The one-way arrow across ledge-2 has 70 % of the stencil's size, as at full size its tail would touch the rock wall-10 (F001). The drop is measured and seen in 3D, not tried in the game.",
+   "applies_to": {
+    "box": [
+     948,
+     884,
+     980,
+     962
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "valley-one-arrow",
+   "text": "Both exits to the Valley of Sorrows are within 160 px of each other and share one label (E-05). A label holds one arrow only; it stands at the end of the north tunnel. The tunnel from the beach ends without an arrow.",
+   "applies_to": {
+    "box": [
+     1210,
+     1030,
+     1350,
+     1210
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-steps-no-arrow",
+   "text": "The two rock steps at the mouth of the east passage have no one-way arrow, as the cartographer measured them as just walkable and left their ends open. In the 3D view they look like real steps on the south side.",
+   "applies_to": {
+    "box": [
+     1074,
+     938,
+     1102,
+     984
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "watchtower-left-out",
+   "text": "A small wooden watchtower stands beside the guard house at about (881, 1090). The game map does not show it and at this scale it is 3 px wide, so it is left out, as are the palms, shrubs and palisades.",
+   "applies_to": {
+    "box": [
+     876,
+     1084,
+     888,
+     1096
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "ad8e79798b63d8807ed09134f3067f595890c035",
+    "edges.geojson": "ef185b187d87a516db0b7ab1a5cb6b8375c455d0",
+    "features.geojson": "317df6d12dcb8124d749c16abccae4b784c0734e",
+    "frame.json": "755445643a578f06861b89969612a75d457ffcd3",
+    "trim.json": "1e5cd254e709b52cf6f7e9356c62f8fb0ec74407",
+    "walkable.geojson": "2f2af84a82381c37f1a56605595a2f7169eba413"
+   },
+   "outputs": {
+    "decor.svg": "cf57df1a30dd900dd76240967c4df3af5e7dbcf9",
+    "labels.json": "0b1df792e4268927ae1d65d7df213793bc46b580"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "77e163c385069fe8c59996a2113445cb6e8e5a92",
+    "edges.geojson": "ef185b187d87a516db0b7ab1a5cb6b8375c455d0",
+    "features.geojson": "317df6d12dcb8124d749c16abccae4b784c0734e",
+    "frame.json": "755445643a578f06861b89969612a75d457ffcd3",
+    "trim.json": "1e5cd254e709b52cf6f7e9356c62f8fb0ec74407",
+    "walkable.geojson": "2f2af84a82381c37f1a56605595a2f7169eba413"
+   },
+   "outputs": {
+    "decor.svg": "470d5c13feaa3234edb5c9964104b8c09a6b7018",
+    "labels.json": "0b1df792e4268927ae1d65d7df213793bc46b580"
+   }
+  }
+ ]
+}

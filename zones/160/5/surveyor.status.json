@@ -1,0 +1,132 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (cave 0.985; all floor 0.985); marked not floor, in none of these shares: 41 m.u.² of reached floor: cave.ops[1] 24.6 (the tops of the six roped stone pillars in the chamber, about 9 yalms over its floor); cave.ops[2] 16.4 (the tops of the rocks on both sides of the gate, 4 to 6 yalms over the floor); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "d5758527d6b5ead2bcb1424948e3b88a9f75236d",
+    "frame.json": "d0bc585a7cfa845aeab5be1bbd9610d53283b6ff",
+    "walkable.geojson": "78f7859b70bac2617b94633cf53f345caf2e37c6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "drop-at-tunnel-mouth",
+   "text": "The south-east tunnel (floor about -6 to -8 yalms) ends high over the chamber (about -14 to -16). Between them is a rock face of about 5 yalms, too steep to walk by the data: the floor has a gap there. Draw it as a ledge right across the mouth, from about px (1052,1078) to (1080,1058). By the data people get down from the tunnel into the chamber and not back up; nobody tested it in the game. The game map shows no line there.",
+   "applies_to": {
+    "box": [
+     262,
+     263,
+     271,
+     271
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gate",
+   "text": "A wooden gate (door _4gf, px 912,960) between two rock piles held by ropes and beams. The way through is about 4.4 yalms wide, much narrower than the tunnel: the rocks close the rest of its width on both sides. The game map does not draw the narrowing. The wall lines run across behind the rocks in places; the opening is only the gate.",
+   "applies_to": {
+    "box": [
+     224,
+     235,
+     232,
+     245
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "roped-pillars",
+   "text": "Six stone pillars about 9 yalms high stand in a ring in the chamber, tied to each other with ropes. Their tops are marked as no floor; the floor-L1 pieces P6, P8, P9, P10, P11, P16, P19 and P43 of the brief are these tops and those of the rocks at the gate, not bridges or ledges people use. P11 does not cross the floor. The game map does not draw the pillars. Short wall lines around two of them are the pillars' sides, not walls.",
+   "applies_to": {
+    "box": [
+     245,
+     245,
+     268,
+     268
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-past-exit",
+   "text": "The exit to Temple of Uggalepih (z4g4) lies in the middle of the tunnel, at px (832,896). The tunnel goes on north of it in the data, climbs from about -6 to +26 yalms and is cut off straight at px (896,684..728), with nothing behind. That part lies past the exit, so people should not get to walk it. The game map ends the way at about px y 888. By E-02 only a short piece past the exit is needed. The trim still shows all of it, since the data counts it as floor.",
+   "applies_to": {
+    "box": [
+     203,
+     171,
+     246,
+     224
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-crests",
+   "text": "Two small strips of floor, at about px (999,1071) and (1049,977), are ledges in the chamber's rock wall, about 6 yalms over its floor. Nobody walks there: the chamber's wall runs inside them.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "nothing-removed",
+   "text": "The trim removes only the rock ceiling and the top of the gate. No shape the game map draws is removed. The straight ends at px (1088,1153) and at the north end are where the data was cut, not walls.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "d5758527d6b5ead2bcb1424948e3b88a9f75236d",
+    "frame.json": "d0bc585a7cfa845aeab5be1bbd9610d53283b6ff",
+    "walkable.geojson": "78f7859b70bac2617b94633cf53f345caf2e37c6"
+   },
+   "outputs": {
+    "trim.json": "936d535af07ea01bf75fcdb789adc5b50423818f"
+   }
+  }
+ ]
+}

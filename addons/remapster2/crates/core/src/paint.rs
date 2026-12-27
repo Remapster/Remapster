@@ -12,25 +12,6 @@ struct Point {
     v: f32,
 }
 
-impl Rect {
-    /// The part both have; `w` or `h` is 0 when there is none.
-    pub fn and(self, o: Rect) -> Rect {
-        let (x, y) = (self.x.max(o.x), self.y.max(o.y));
-        let (right, bottom) = ((self.x + self.w).min(o.x + o.w), (self.y + self.h).min(o.y + o.h));
-        Rect { x, y, w: (right - x).max(0.0), h: (bottom - y).max(0.0) }
-    }
-
-    pub fn middle(self) -> [f32; 2] {
-        [self.x + self.w / 2.0, self.y + self.h / 2.0]
-    }
-
-    /// From the top left corner, clockwise.
-    pub fn corners(self) -> [[f32; 2]; 4] {
-        let (right, bottom) = (self.x + self.w, self.y + self.h);
-        [[self.x, self.y], [right, self.y], [right, bottom], [self.x, bottom]]
-    }
-}
-
 /// What a quad shows: a texture, the part of it (0 to 1), a colour over it, and a mask laid over a part of the screen.
 #[derive(Clone, Copy)]
 pub struct Paint {

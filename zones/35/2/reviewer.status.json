@@ -1,0 +1,213 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "720bf9d7a62ed7675a3facf711a0edc6eeea8727",
+      "drawing.svg": "a31eaf67c961ad43627cc478a1e979fa670d1597",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "f87b44114e5e2ff926416eb39f17d4182ac202cf"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "H-9/c1",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The ramp and platform in the central shaft are not drawn"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "H-9/c1",
+       "severity": "low",
+       "category": "wrong",
+       "title": "The ring platforms are filled with paper, though people walk on them"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "G-4/c4",
+       "severity": "low",
+       "category": "missing",
+       "title": "The ramps to the rings in the hexagons have no side lines"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "G-8/b2",
+       "severity": "low",
+       "category": "readability",
+       "title": "Three storeys of the main building have nearly the same tone"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "0cbb5ebb49c3f73b7385ad26b01305c7f87d86a2",
+      "drawing.svg": "151fa743cb0ea897bcac4a022ae5dca72de5f08b",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "31a426ef6cc963ead1e1d1572c46baf33b3388ef"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "cce717f89007432c75611f272d1b4863476bb113",
+      "frame.json": "004549a51e89e4aa25335c90b4f4381a572b0e2c",
+      "walkable.geojson": "d72860aaa4d1ad9431526c12a6497480d4a1506f"
+     },
+     "cartographer": {
+      "edges.geojson": "2dfe16e905ea1333a67089ad8bcf5cea6d1f5805",
+      "features.geojson": "cce717f89007432c75611f272d1b4863476bb113",
+      "frame.json": "004549a51e89e4aa25335c90b4f4381a572b0e2c",
+      "trim.json": "8432aa1951ace517afb59cc017902c716964d5f2",
+      "walkable.geojson": "d72860aaa4d1ad9431526c12a6497480d4a1506f"
+     },
+     "decorator": {
+      "drawing.svg": "151fa743cb0ea897bcac4a022ae5dca72de5f08b",
+      "edges.geojson": "2dfe16e905ea1333a67089ad8bcf5cea6d1f5805",
+      "features.geojson": "cce717f89007432c75611f272d1b4863476bb113",
+      "frame.json": "004549a51e89e4aa25335c90b4f4381a572b0e2c",
+      "trim.json": "8432aa1951ace517afb59cc017902c716964d5f2",
+      "walkable.geojson": "d72860aaa4d1ad9431526c12a6497480d4a1506f"
+     }
+    }
+   }
+  },
+  {
+   "loop": 2,
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "why": "zone review r0",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "5db24f4f8804c8dcb4c34e69c88573fa7916e91e",
+      "drawing.svg": "151fa743cb0ea897bcac4a022ae5dca72de5f08b",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "fc826be0a5b2f69d27a4a2005e76bb51bc451dd5"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {}
+    }
+   ],
+   "reviews": 1,
+   "zone": [
+    1,
+    0
+   ],
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "cce717f89007432c75611f272d1b4863476bb113",
+      "frame.json": "004549a51e89e4aa25335c90b4f4381a572b0e2c",
+      "walkable.geojson": "d72860aaa4d1ad9431526c12a6497480d4a1506f"
+     },
+     "cartographer": {
+      "edges.geojson": "2dfe16e905ea1333a67089ad8bcf5cea6d1f5805",
+      "features.geojson": "cce717f89007432c75611f272d1b4863476bb113",
+      "frame.json": "004549a51e89e4aa25335c90b4f4381a572b0e2c",
+      "trim.json": "8432aa1951ace517afb59cc017902c716964d5f2",
+      "walkable.geojson": "d72860aaa4d1ad9431526c12a6497480d4a1506f"
+     },
+     "decorator": {
+      "drawing.svg": "151fa743cb0ea897bcac4a022ae5dca72de5f08b",
+      "edges.geojson": "2dfe16e905ea1333a67089ad8bcf5cea6d1f5805",
+      "features.geojson": "cce717f89007432c75611f272d1b4863476bb113",
+      "frame.json": "004549a51e89e4aa25335c90b4f4381a572b0e2c",
+      "trim.json": "8432aa1951ace517afb59cc017902c716964d5f2",
+      "walkable.geojson": "d72860aaa4d1ad9431526c12a6497480d4a1506f"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 medium, 3 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 started: zone review r0; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
+  }
+ ]
+}

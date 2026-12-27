@@ -1,0 +1,188 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "2eaf1e0242e1d5ab6a5a7d0ca9057a0c920d22c7",
+    "edges.geojson": "ca2246eb75a586ea8481b950d0fd898b8ecfd8df",
+    "features.geojson": "36f4789b03170c7c76a722b9df1c1ce19f88c9ec",
+    "frame.json": "348410d928b99b85ccf15c8d3fe7d01aad3fc5e7",
+    "trim.json": "5bda70e32b10434ec4e22503d069e4008c163ec0",
+    "walkable.geojson": "f2b8c72e27a2864ff040f167bff1fe6a4d38b849"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "22471673bf778afe6ee3be1d70281daecee69fb3",
+    "edges.geojson": "ca2246eb75a586ea8481b950d0fd898b8ecfd8df",
+    "features.geojson": "36f4789b03170c7c76a722b9df1c1ce19f88c9ec",
+    "frame.json": "348410d928b99b85ccf15c8d3fe7d01aad3fc5e7",
+    "trim.json": "5bda70e32b10434ec4e22503d069e4008c163ec0",
+    "walkable.geojson": "f2b8c72e27a2864ff040f167bff1fe6a4d38b849"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "8129279e1345a5251c74a64b81243cd874753b57",
+    "edges.geojson": "ca2246eb75a586ea8481b950d0fd898b8ecfd8df",
+    "features.geojson": "36f4789b03170c7c76a722b9df1c1ce19f88c9ec",
+    "frame.json": "348410d928b99b85ccf15c8d3fe7d01aad3fc5e7",
+    "trim.json": "5bda70e32b10434ec4e22503d069e4008c163ec0",
+    "walkable.geojson": "f2b8c72e27a2864ff040f167bff1fe6a4d38b849"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "drops-with-arrow",
+   "text": "Red arrows stand only at the two high cave mouths that have no other way down or back: ledge-1 (15 to about 6 yalms) and ledge-7 (15 to about 7). The high rocks at ledges 2 to 5 join the west wreck by planks, and ledges 6 and 8 to 11 are rock tops by the wrecks that slope down on another side, so they have none.",
+   "applies_to": {
+    "box": [
+     690,
+     860,
+     1090,
+     1270
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cave-ramps",
+   "text": "Ledges 12 to 15 have no arrow: in the height map the floor climbs in a ramp round the rock beside each ledge, from about 8 to 16 yalms, so people walk both ways. Read from the height map, not walked.",
+   "applies_to": {
+    "box": [
+     729,
+     1041,
+     762,
+     1120
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "sea-open-sides",
+   "text": "The sea is open in the north and in the east gap at about 1600,860, as on the game map. The data ends at x 1024 and y 320 there, so the slant of the sea's edge northwest of the north reef is by eye. No coast line is drawn where the game map has none.",
+   "applies_to": {
+    "box": [
+     960,
+     300,
+     1720,
+     940
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rocks-in-water",
+   "text": "Five tall pillars and one low rock in the pools are not on the game map; they are drawn pale because nobody walks to them. Islets of about 12 px, shoals and floating planks are left out.",
+   "applies_to": {
+    "box": [
+     830,
+     845,
+     1130,
+     1345
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "2eaf1e0242e1d5ab6a5a7d0ca9057a0c920d22c7",
+    "edges.geojson": "ca2246eb75a586ea8481b950d0fd898b8ecfd8df",
+    "features.geojson": "36f4789b03170c7c76a722b9df1c1ce19f88c9ec",
+    "frame.json": "348410d928b99b85ccf15c8d3fe7d01aad3fc5e7",
+    "trim.json": "5bda70e32b10434ec4e22503d069e4008c163ec0",
+    "walkable.geojson": "f2b8c72e27a2864ff040f167bff1fe6a4d38b849"
+   },
+   "outputs": {
+    "decor.svg": "b998459b93886783e148445769a7e105d9bad50c",
+    "labels.json": "42c59a4df4482b660b7d71081e34a6f47800b82e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "22471673bf778afe6ee3be1d70281daecee69fb3",
+    "edges.geojson": "ca2246eb75a586ea8481b950d0fd898b8ecfd8df",
+    "features.geojson": "36f4789b03170c7c76a722b9df1c1ce19f88c9ec",
+    "frame.json": "348410d928b99b85ccf15c8d3fe7d01aad3fc5e7",
+    "trim.json": "5bda70e32b10434ec4e22503d069e4008c163ec0",
+    "walkable.geojson": "f2b8c72e27a2864ff040f167bff1fe6a4d38b849"
+   },
+   "outputs": {
+    "decor.svg": "b0961cfb2a40b7db3f84afa9dce537c70269da7a",
+    "labels.json": "ce25ac3f6cacbc5eb97f253744d8827b1d33ac17"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "8129279e1345a5251c74a64b81243cd874753b57",
+    "edges.geojson": "ca2246eb75a586ea8481b950d0fd898b8ecfd8df",
+    "features.geojson": "36f4789b03170c7c76a722b9df1c1ce19f88c9ec",
+    "frame.json": "348410d928b99b85ccf15c8d3fe7d01aad3fc5e7",
+    "trim.json": "5bda70e32b10434ec4e22503d069e4008c163ec0",
+    "walkable.geojson": "f2b8c72e27a2864ff040f167bff1fe6a4d38b849"
+   },
+   "outputs": {
+    "decor.svg": "2b7a846a8764017794f1db09c75306f45d501809",
+    "labels.json": "ce25ac3f6cacbc5eb97f253744d8827b1d33ac17"
+   }
+  }
+ ]
+}

@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (cave 0.982; all floor 0.982); marked not floor, in none of these shares: 3459.9 m.u.² of reached floor: cave.ops[1] 3430.7 (15 flat sheets of lava in 16 by 16 squares, 2 to 3 yalm under the cave floor; they run on under solid rock past the walls, and show only in the pools); cave.ops[2] 5.8 (edge of the flat plate over the lava in the north-west pool of the hall: it runs on under the pool's rock rim, 2 yalm below the floor, where nobody gets); cave.ops[3] 5.7 (edge of the flat plate over the lava in the north-east pool of the hall: it runs on under the pool's rock rim, 2 yalm below the floor, where nobody gets); cave.ops[4] 6.2 (edge of the flat plate over the lava in the south-west pool of the hall: it runs on under the pool's rock rim, 2 yalm below the floor, where nobody gets); cave.ops[5] 5.7 (edge of the flat plate over the lava in the south pool of the hall: it runs on under the pool's rock rim, 2 yalm below the floor, where nobody gets); cave.ops[6] 5.7 (edge of the flat plate over the lava in the south-east pool of the hall: it runs on under the pool's rock rim, 2 yalm below the floor, where nobody gets); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "818d2b7fe3268c9b520c1969b8ec237321abe721",
+    "frame.json": "3f090f8d04f2b34d83498a86308dc6969c9627b0",
+    "walkable.geojson": "4288120eb0f952e7a8986830ae309778b316813f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lava-sheets",
+   "text": "The orange squares are 15 flat sheets of lava (mesh mag_camid), 2 to 3 yalm under the cave floor. They run on under solid rock, past the cave walls: outside the walls they are no floor and nothing to draw. The trim marks them notfloor, although the game's data counts them as reached. They stay in the picture because they show in the pools; dropping them left the pools empty. The style guide does not list lava under 'not floor': this is the surveyor's reading.",
+   "applies_to": {
+    "box": [
+     192,
+     192,
+     304,
+     320
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lava-seams",
+   "text": "The straight wall lines across the tunnels and halls, on multiples of 16 map units (64 px), are edges of the lava sheets under the floor. They are no walls: cut them, the ways are open there. The cave's wall is the uneven edge of the dark rock floor, not the edge of an orange square.",
+   "applies_to": {
+    "box": [
+     192,
+     192,
+     304,
+     320
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lava-pools",
+   "text": "Orange inside the cave walls is a lava pool: five large ones with two joined rocks each in the hall, one with a rock in its west arm, small ones at the hall's west and south walls, and one in each of the seven small caves. The data has a flat plate over the lava that nothing draws: level with the floor in the small caves and along the walls, 1.5 to 2 yalm below it in the hall's large pools. So the data lets people stand in the pools, and that floor is counted. Whether players can do so in the game was not checked. The game map draws no pools.",
+   "applies_to": {
+    "box": [
+     192,
+     192,
+     304,
+     320
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "plate-edges",
+   "text": "Five notfloor boxes take out strips of the plates over the hall's large pools, about 29 square map units in all, at 47.35 yalm only. The strips lie almost wholly under the pools' rock rims and partly past the cave wall. Without them the cover is 97.81 % and fails; with them it is 98.22 %. Most of what is still hidden is the rest of these rims.",
+   "applies_to": {
+    "box": [
+     240,
+     242,
+     286,
+     272
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "game-map-shapes",
+   "text": "The trim removes only the cave roof. No shape the game map draws is removed.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "818d2b7fe3268c9b520c1969b8ec237321abe721",
+    "frame.json": "3f090f8d04f2b34d83498a86308dc6969c9627b0",
+    "walkable.geojson": "4288120eb0f952e7a8986830ae309778b316813f"
+   },
+   "outputs": {
+    "trim.json": "6cb16ff69923d379d75325fbc68a70ba6ffeb403"
+   }
+  }
+ ]
+}

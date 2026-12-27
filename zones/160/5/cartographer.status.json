@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "e263ffaf32b19dc618909eb3aeb19cf2a714bd29",
+    "features.geojson": "d5758527d6b5ead2bcb1424948e3b88a9f75236d",
+    "frame.json": "d0bc585a7cfa845aeab5be1bbd9610d53283b6ff",
+    "trim.json": "936d535af07ea01bf75fcdb789adc5b50423818f",
+    "walkable.geojson": "78f7859b70bac2617b94633cf53f345caf2e37c6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "tunnel-mouth-ledge",
+   "text": "The line right across the mouth of the south-east tunnel is a ledge, not a wall that shuts the way: the tunnel floor (about -6 to -8 yalms) ends over a steep rock face, with the chamber about 5 yalms or more lower. By the data people get down into the chamber and not back up; nobody tested it in the game. The game map shows no line there. A one-way arrow (E-09) would run from the tunnel, south-east, to the chamber, north-west, crossing at about 1069,1070.",
+   "applies_to": {
+    "box": [
+     1048,
+     1052,
+     1084,
+     1084
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gate-narrowing",
+   "text": "The way is only about 14 px wide here on purpose: gate _4gf stands between two piles of rock. The game map draws the tunnel at full width. The rocks are drawn as part of the wall and the gate as a plain opening.",
+   "applies_to": {
+    "box": [
+     896,
+     938,
+     928,
+     982
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "roped-pillars",
+   "text": "Six stone pillars about 9 yalms high, tied to each other with ropes, stand in a ring in the chamber, at about 1017,991, 1053,1001, 1063,1036, 1036,1062, 1002,1053 and 992,1017. Each is about 10 px across, too small for a wall outline (W-08), so the floor runs on under them. The game map does not draw them. They are the one landmark of the chamber, if one is wanted. The drops tool lists their sides; that is no mistake.",
+   "applies_to": {
+    "box": [
+     980,
+     980,
+     1072,
+     1072
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-end",
+   "text": "The tunnel is drawn only a short way past the exit to Temple of Uggalepih. The data goes on to about y 684, but that lies past the exit, and the game map ends here too. The drops and traced lines the tools list north of y 860 are left out on purpose.",
+   "applies_to": {
+    "box": [
+     812,
+     684,
+     984,
+     896
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "e263ffaf32b19dc618909eb3aeb19cf2a714bd29",
+    "features.geojson": "d5758527d6b5ead2bcb1424948e3b88a9f75236d",
+    "frame.json": "d0bc585a7cfa845aeab5be1bbd9610d53283b6ff",
+    "trim.json": "936d535af07ea01bf75fcdb789adc5b50423818f",
+    "walkable.geojson": "78f7859b70bac2617b94633cf53f345caf2e37c6"
+   },
+   "outputs": {
+    "drawing.svg": "e878ecc92585d463fb2c9e586c504f51f1b9f16d"
+   }
+  }
+ ]
+}

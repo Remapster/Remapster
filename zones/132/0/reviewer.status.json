@@ -1,0 +1,80 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "reruns": 6,
+ "history": [
+  {
+   "by": "remy",
+   "at": "2026-12-27",
+   "what": "extra rounds per role or step and review loop set to 6"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ],
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "62573016d129707acfa4429570e7e556b75f3e25",
+      "drawing.svg": "c0005e146c01c332d0d0b47b311915384cf39d3b",
+      "labels.json": "bc2ce622358315feb7bf1b58b75988da7d254884",
+      "map.svg": "c6c6e316e79e68f9e8f69722ae5142f38ab85304"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "fd5d56dfc30337d87f5a94b1efd67a933e6c6b4d",
+      "frame.json": "838ce277991bbaa7bc3dd0c7f634c0c0f25e3864",
+      "walkable.geojson": "b22a08a57a18fd4301e351effddfb5bbfc18b921"
+     },
+     "cartographer": {
+      "edges.geojson": "b8c36c1690736aaaf3b6f64a470c8663d75a9659",
+      "features.geojson": "fd5d56dfc30337d87f5a94b1efd67a933e6c6b4d",
+      "frame.json": "838ce277991bbaa7bc3dd0c7f634c0c0f25e3864",
+      "trim.json": "2fc3586116ea0414c4a09383135877f87b78acaa",
+      "walkable.geojson": "b22a08a57a18fd4301e351effddfb5bbfc18b921"
+     },
+     "decorator": {
+      "drawing.svg": "c0005e146c01c332d0d0b47b311915384cf39d3b",
+      "edges.geojson": "b8c36c1690736aaaf3b6f64a470c8663d75a9659",
+      "features.geojson": "fd5d56dfc30337d87f5a94b1efd67a933e6c6b4d",
+      "frame.json": "838ce277991bbaa7bc3dd0c7f634c0c0f25e3864",
+      "trim.json": "2fc3586116ea0414c4a09383135877f87b78acaa",
+      "walkable.geojson": "b22a08a57a18fd4301e351effddfb5bbfc18b921"
+     }
+    }
+   }
+  }
+ ]
+}

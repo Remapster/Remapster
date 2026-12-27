@@ -1,0 +1,170 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "157a93d907643c3f62231c6172c991f8ada4590c",
+      "drawing.svg": "2e9614944b3c30643e3badbbadbd3b5a768d6215",
+      "labels.json": "c5b17268bf0d4806922697829cf1614276d7c48e",
+      "map.svg": "b2d21ccdbdc232fa19ac5e58ee55c8a49678cbd9"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "data",
+       "cell": "H-7/c4",
+       "severity": "low",
+       "category": "readability",
+       "title": "Can people drop from the balcony into the lower hall?"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "81609a5ec14e165c21836fe0eea9cb219fd9cebe",
+      "frame.json": "f624bddb7d4bb7e6c98fb42d8e97f57770b91183",
+      "walkable.geojson": "9948b46fc490bd6706c68efd0231c9ef1c860ba9"
+     },
+     "cartographer": {
+      "edges.geojson": "85022b2576b23713c8aa0db99fd1ddfc97ea29b2",
+      "features.geojson": "81609a5ec14e165c21836fe0eea9cb219fd9cebe",
+      "frame.json": "f624bddb7d4bb7e6c98fb42d8e97f57770b91183",
+      "trim.json": "ac16014072ffc18c3f0c4c75e7d1833bd8bc9e5f",
+      "walkable.geojson": "9948b46fc490bd6706c68efd0231c9ef1c860ba9"
+     },
+     "decorator": {
+      "drawing.svg": "2e9614944b3c30643e3badbbadbd3b5a768d6215",
+      "edges.geojson": "85022b2576b23713c8aa0db99fd1ddfc97ea29b2",
+      "features.geojson": "81609a5ec14e165c21836fe0eea9cb219fd9cebe",
+      "frame.json": "f624bddb7d4bb7e6c98fb42d8e97f57770b91183",
+      "trim.json": "ac16014072ffc18c3f0c4c75e7d1833bd8bc9e5f",
+      "walkable.geojson": "9948b46fc490bd6706c68efd0231c9ef1c860ba9"
+     }
+    }
+   }
+  },
+  {
+   "loop": 2,
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "why": "zone review r0",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "d1336a2be06566d6077069a9fc4bfa42a26fe963",
+      "drawing.svg": "2e9614944b3c30643e3badbbadbd3b5a768d6215",
+      "labels.json": "c5b17268bf0d4806922697829cf1614276d7c48e",
+      "map.svg": "98b38c86af97b6d4aced10ec44bc4d53b2c1e8cc"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "data",
+       "cell": "H-7/c4",
+       "severity": "low",
+       "category": "readability",
+       "title": "Can people drop from the balcony into the lower hall?"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "reviews": 1,
+   "zone": [
+    1,
+    0
+   ],
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "81609a5ec14e165c21836fe0eea9cb219fd9cebe",
+      "frame.json": "f624bddb7d4bb7e6c98fb42d8e97f57770b91183",
+      "walkable.geojson": "9948b46fc490bd6706c68efd0231c9ef1c860ba9"
+     },
+     "cartographer": {
+      "edges.geojson": "85022b2576b23713c8aa0db99fd1ddfc97ea29b2",
+      "features.geojson": "81609a5ec14e165c21836fe0eea9cb219fd9cebe",
+      "frame.json": "f624bddb7d4bb7e6c98fb42d8e97f57770b91183",
+      "trim.json": "ac16014072ffc18c3f0c4c75e7d1833bd8bc9e5f",
+      "walkable.geojson": "9948b46fc490bd6706c68efd0231c9ef1c860ba9"
+     },
+     "decorator": {
+      "drawing.svg": "2e9614944b3c30643e3badbbadbd3b5a768d6215",
+      "edges.geojson": "85022b2576b23713c8aa0db99fd1ddfc97ea29b2",
+      "features.geojson": "81609a5ec14e165c21836fe0eea9cb219fd9cebe",
+      "frame.json": "f624bddb7d4bb7e6c98fb42d8e97f57770b91183",
+      "trim.json": "ac16014072ffc18c3f0c4c75e7d1833bd8bc9e5f",
+      "walkable.geojson": "9948b46fc490bd6706c68efd0231c9ef1c860ba9"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 started: zone review r0; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "format": "remapster-findings/2",
+ "map": "63/2",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T15:16Z",
+   "reviewed": {
+    "decor.svg": "55c69d4a832c0593795331951a0a60e7b1027bc0",
+    "drawing.svg": "67967bec25522233e9e7f58d62f382570f443445",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "e07878c7264f61ba05da0b510ab2c392fc34ac78"
+   },
+   "coverage": {
+    "G-6": "the dead end is closed as on the game map, tunnel walls follow the texture, clean",
+    "H-6": "tunnel runs into the north chamber without a line across it, clean",
+    "G-7": "tunnel open at both ends, walls smooth, clean",
+    "H-7": "both corner pits leave the tunnel mouth open; the horseshoe pit and its tongue match texture and heights; the ring pit has its rock",
+    "I-6": "passage to 63/1 is open and fades, clean",
+    "I-7": "chamber mouth open to north and south, clean",
+    "J-7": "upper passage to 63/1 is open and fades, clean",
+    "F-7": "top of the west chamber follows the data, clean",
+    "F-8": "ring pit with its rock, way round it open on both sides, clean",
+    "G-8": "tunnel mouth open between the two corner pits; the lava reaches its walls",
+    "F-9": "dead end closed and round, as on the game map",
+    "G-9": "bend with its pit open all round, tunnel south and east open, clean",
+    "H-8": "winding walkway open from north to south; both lava areas filled up to their walls, columns left as rock",
+    "I-8": "bend with its pit and the climbing tunnel are open; the climb has no change of tone",
+    "H-9": "south cross way and the tunnel below it open, lava ends at its line, clean",
+    "I-9": "tunnel mouth open between the corner pits; chamber open to north, south and east",
+    "J-9": "passage to 63/7 is open and fades, clean",
+    "H-10": "both ways of the fork open, bend follows the texture, clean",
+    "I-10": "bend below the east chamber open, clean",
+    "F-10": "end chamber with its pit open all round, tunnel turns south, clean",
+    "G-10": "small chamber follows the texture, open at both ends, clean",
+    "F-11": "passage to 63/6 is open and fades, clean"
+   },
+   "summary": "The map reads well: every tunnel, chamber and passage of the game map is there, open where people walk, and the lava hall and pits match the data. One blemish: the tunnel that climbs 20 yalm to the upper passage has the same tone as the low floor."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "I-8/d2",
+   "box": [
+    1172,
+    917,
+    1216,
+    1012
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The tunnel that climbs 20 yalm has the tone of the low floor",
+   "text": "From about (1185, 1010) to the passage at (1216, 928) the floor rises from 10 to 30 yalm, measured in the height map. In the finished map its colour is the same at both ends (234, 200, 131), so nothing shows that this passage lies a good 20 yalm above the others. H-01 has higher floor lighter, and H-02 has a long ramp go from shade to shade. No heights are set for this map, and mg tone shows the highest at 69.97, far above its real top of 31.7. Right: set the highest to about 31 with mg tone, keep the main floor at 9.97, and see that the ramp gets lighter in steps while the rest stays plain. Also in: I-7, J-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

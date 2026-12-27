@@ -1,0 +1,219 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "5aba0932e0c3a8ef7023462863c82a385945cce2",
+    "features.geojson": "33028337c178fc11d781d86bc270bdf4a028b6d6",
+    "frame.json": "d1f9bd10fa6200919b02d8a337392ecb286b41cc",
+    "trim.json": "36364a8bce02d46e25f36fd4f608aa9b0e5d317e",
+    "walkable.geojson": "b7eb1a03b1d5f36fd7dfadbc082054355b25937f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "5aba0932e0c3a8ef7023462863c82a385945cce2",
+    "features.geojson": "33028337c178fc11d781d86bc270bdf4a028b6d6",
+    "frame.json": "d1f9bd10fa6200919b02d8a337392ecb286b41cc",
+    "trim.json": "36364a8bce02d46e25f36fd4f608aa9b0e5d317e",
+    "walkable.geojson": "b7eb1a03b1d5f36fd7dfadbc082054355b25937f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "5aba0932e0c3a8ef7023462863c82a385945cce2",
+    "features.geojson": "33028337c178fc11d781d86bc270bdf4a028b6d6",
+    "frame.json": "d1f9bd10fa6200919b02d8a337392ecb286b41cc",
+    "trim.json": "36364a8bce02d46e25f36fd4f608aa9b0e5d317e",
+    "walkable.geojson": "b7eb1a03b1d5f36fd7dfadbc082054355b25937f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stairs",
+   "text": "The whole way round the two bends is a stairway, from about 0 yalm at the passage (y 832) down to -16 at (1024, 832). It is drawn as plain floor; the stairs are the decorator's. Its walls moved in r2, by up to 6 px, so the stair lines must be fitted again. They now stand at x 882 and 910 in the west flight, y 752 and 783 in the north flight, x 1010 and 1038 in the east flight, with cut corners between.",
+   "applies_to": {
+    "box": [
+     868,
+     740,
+     1052,
+     834
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stair-walls",
+   "text": "The stairway walls stand inside the traced lines on purpose: the floor slab runs on behind the stone there, where nobody can walk. The short traced lines in the bends are bulges of the wall and are left out. The drop that svgq finish lists near (1002, 803) lies behind the drawn wall.",
+   "applies_to": {
+    "box": [
+     868,
+     740,
+     1052,
+     834
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "niches",
+   "text": "The walls are built (F003): the corridors run straight past the niches, about 1 yalm deep (W-07), and the halls are plain rounds without the half columns. The free-standing pillars in the halls are under 9 square yalms and are left out (W-08).",
+   "applies_to": {
+    "box": [
+     868,
+     832,
+     1340,
+     1214
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gates",
+   "text": "The gates _mx8 and _mx5 have a short wall of 5 px on each side (wall-1 to wall-4), so that the opening is 18 px, the width of the door. svgq lint lists the four as stubs; they are meant.",
+   "applies_to": {
+    "box": [
+     1120,
+     940,
+     1236,
+     1172
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cells",
+   "text": "The four small cells behind _mx3, _mx4, _mx6 and _mx7 are floor with walls, not rooms: the data keeps none apart (R-02). They are straight-edged crosses; the game map shows circles. Each way in is 12 px wide, the true width of its door.",
+   "applies_to": {
+    "box": [
+     968,
+     968,
+     1212,
+     1212
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tiles",
+   "text": "The six-sided tiles in the middle of both eastern halls, centres (1152, 896) and (1280, 1152), have no shape of their own any more: all floor is laid floor now (F003), so the discs of F001 would not show.",
+   "applies_to": {
+    "box": [
+     1096,
+     840,
+     1336,
+     1208
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "5aba0932e0c3a8ef7023462863c82a385945cce2",
+    "features.geojson": "33028337c178fc11d781d86bc270bdf4a028b6d6",
+    "frame.json": "d1f9bd10fa6200919b02d8a337392ecb286b41cc",
+    "trim.json": "36364a8bce02d46e25f36fd4f608aa9b0e5d317e",
+    "walkable.geojson": "b7eb1a03b1d5f36fd7dfadbc082054355b25937f"
+   },
+   "outputs": {
+    "drawing.svg": "f5faa5848554e8d447744419ca7cb07f9ed4f21f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "5aba0932e0c3a8ef7023462863c82a385945cce2",
+    "features.geojson": "33028337c178fc11d781d86bc270bdf4a028b6d6",
+    "frame.json": "d1f9bd10fa6200919b02d8a337392ecb286b41cc",
+    "trim.json": "36364a8bce02d46e25f36fd4f608aa9b0e5d317e",
+    "walkable.geojson": "b7eb1a03b1d5f36fd7dfadbc082054355b25937f"
+   },
+   "outputs": {
+    "drawing.svg": "faaf77916dffea67923657ab72a2756b82e3d845"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "5aba0932e0c3a8ef7023462863c82a385945cce2",
+    "features.geojson": "33028337c178fc11d781d86bc270bdf4a028b6d6",
+    "frame.json": "d1f9bd10fa6200919b02d8a337392ecb286b41cc",
+    "trim.json": "36364a8bce02d46e25f36fd4f608aa9b0e5d317e",
+    "walkable.geojson": "b7eb1a03b1d5f36fd7dfadbc082054355b25937f"
+   },
+   "outputs": {
+    "drawing.svg": "d1f59ccd4f5e4afe29b46a64f470ae03aa40c503"
+   }
+  }
+ ]
+}

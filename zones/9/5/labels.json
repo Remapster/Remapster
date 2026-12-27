@@ -1,24 +1,35 @@
 {
   "labels": [
     {
-      "id": "lift",
-      "type": "door",
       "anchor": {
         "map": [
           1024,
           1024
         ]
       },
+      "id": "lift",
       "label": {
-        "text": "Lift",
+        "align": "center",
         "offset": [
-          22,
+          56,
           -82
         ],
-        "align": "center",
+        "text": "Elevator",
         "valign": "middle"
       },
-      "note": "zone: finding F003 (zone F005), Lift as on 9/7, 9/4, 9/13 and 9/15. The game map prints no name here. Moved out of the hall: under the ring the text box crosses the hall's wall. No leader: it stands just above the lift's own hall, and a leader would run along the causeway and over the platform"
+      "note": "brief: lift @093, named Elevator by E-10 (was Lift, F003). The game map prints no name here. It does not fit in the ring or the shaft, so it stands above the round hall with a leader to the platform",
+      "type": "door",
+      "leader": {
+        "points": [
+          [
+            46,
+            -53
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot",
+        "attach": "bottom"
+      }
     }
   ],
   "units": "px"

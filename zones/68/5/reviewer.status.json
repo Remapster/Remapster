@@ -1,0 +1,172 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "db4965b59821220c9c10949fdd42a201746cf177",
+      "drawing.svg": "bafb2d0ae6b010c09f98b60bebcfb7d7566e24a3",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "30fb1a177df030f4f0eeb9b5732c93abf95bd326"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "F-8/c1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The ruin's paper fill stops short of the cave wall"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "29bdd8483dd206df10512697114c0747241206dc",
+      "frame.json": "e4a4c5fdad609098094ba9bdcc8361720fb4dff5",
+      "walkable.geojson": "d4f9de4701bdf8bf1ee5c313895b431a68e58cff"
+     },
+     "cartographer": {
+      "edges.geojson": "0505643cfb762b9de9ce7d900324d8641237266e",
+      "features.geojson": "29bdd8483dd206df10512697114c0747241206dc",
+      "frame.json": "e4a4c5fdad609098094ba9bdcc8361720fb4dff5",
+      "trim.json": "865378a7855bdee4b90b1b4962382143252264d7",
+      "walkable.geojson": "d4f9de4701bdf8bf1ee5c313895b431a68e58cff"
+     },
+     "decorator": {
+      "drawing.svg": "bafb2d0ae6b010c09f98b60bebcfb7d7566e24a3",
+      "edges.geojson": "0505643cfb762b9de9ce7d900324d8641237266e",
+      "features.geojson": "29bdd8483dd206df10512697114c0747241206dc",
+      "frame.json": "e4a4c5fdad609098094ba9bdcc8361720fb4dff5",
+      "trim.json": "865378a7855bdee4b90b1b4962382143252264d7",
+      "walkable.geojson": "d4f9de4701bdf8bf1ee5c313895b431a68e58cff"
+     }
+    }
+   }
+  },
+  {
+   "loop": 2,
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "why": "zone review r0",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "a24be5aaf87d8289a870a8618f369c5f53fdf7c9",
+      "drawing.svg": "f1a3085bace734dfd555d62e0f8b3c8be462416c",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "469b5a1078529e78c46f9199825498869ca0102c"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "F-8/d3",
+       "severity": "low",
+       "category": "missing",
+       "title": "The upper step of the bank has no line"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "reviews": 1,
+   "zone": [
+    1,
+    0
+   ],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "29bdd8483dd206df10512697114c0747241206dc",
+      "frame.json": "e4a4c5fdad609098094ba9bdcc8361720fb4dff5",
+      "walkable.geojson": "d4f9de4701bdf8bf1ee5c313895b431a68e58cff"
+     },
+     "cartographer": {
+      "edges.geojson": "0505643cfb762b9de9ce7d900324d8641237266e",
+      "features.geojson": "29bdd8483dd206df10512697114c0747241206dc",
+      "frame.json": "e4a4c5fdad609098094ba9bdcc8361720fb4dff5",
+      "trim.json": "865378a7855bdee4b90b1b4962382143252264d7",
+      "walkable.geojson": "d4f9de4701bdf8bf1ee5c313895b431a68e58cff"
+     },
+     "decorator": {
+      "drawing.svg": "f1a3085bace734dfd555d62e0f8b3c8be462416c",
+      "edges.geojson": "0505643cfb762b9de9ce7d900324d8641237266e",
+      "features.geojson": "29bdd8483dd206df10512697114c0747241206dc",
+      "frame.json": "e4a4c5fdad609098094ba9bdcc8361720fb4dff5",
+      "trim.json": "865378a7855bdee4b90b1b4962382143252264d7",
+      "walkable.geojson": "d4f9de4701bdf8bf1ee5c313895b431a68e58cff"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
+  }
+ ]
+}

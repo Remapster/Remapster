@@ -1,0 +1,228 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "ef185b187d87a516db0b7ab1a5cb6b8375c455d0",
+    "features.geojson": "317df6d12dcb8124d749c16abccae4b784c0734e",
+    "frame.json": "755445643a578f06861b89969612a75d457ffcd3",
+    "trim.json": "1e5cd254e709b52cf6f7e9356c62f8fb0ec74407",
+    "walkable.geojson": "2f2af84a82381c37f1a56605595a2f7169eba413"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "ef185b187d87a516db0b7ab1a5cb6b8375c455d0",
+    "features.geojson": "317df6d12dcb8124d749c16abccae4b784c0734e",
+    "frame.json": "755445643a578f06861b89969612a75d457ffcd3",
+    "trim.json": "1e5cd254e709b52cf6f7e9356c62f8fb0ec74407",
+    "walkable.geojson": "2f2af84a82381c37f1a56605595a2f7169eba413"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "north-ledge",
+   "meant": true,
+   "text": "The rock step across the whole northern passage is a real drop of about 6 yalm, 55 to 57 degrees at its gentlest. People drop from the south side to the low ground in the north and cannot walk back up. It asks for a one-way arrow pointing north (E-09). The walkable data counts it as connected, so somebody who knows the zone should confirm it.",
+   "applies_to": {
+    "box": [
+     1100,
+     768,
+     1140,
+     788
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gustav-exit-cut-off",
+   "meant": true,
+   "text": "reach reports the exit to Gustav Tunnel as cut off: only the one-way ledge leads there from the main field. See north-ledge.",
+   "applies_to": {
+    "box": [
+     1100,
+     630,
+     1244,
+     780
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-passage-ledges",
+   "text": "Two rock steps of 3 to 4 yalm at the mouth of the east passage. They are about as steep as people can still walk (46 to 49 degrees). Their east ends are drawn open so that the way does not read as shut. The openings are a choice, not measured gaps.",
+   "applies_to": {
+    "box": [
+     1074,
+     938,
+     1102,
+     984
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "covered-ways",
+   "text": "All seven tunnels are covered ways with dashed sides, on the lowest floor layer. The brief lists parts of them as upper level crossing other floor, but that floor is hilltop or scenery and is not drawn. The tunnel east of the north-west field has a closed end and no exit.",
+   "applies_to": {
+    "box": [
+     744,
+     570,
+     1348,
+     1334
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "left-out-scenery",
+   "text": "Hilltops, the straight ends of the terrain and the lone hills behind the cliffs are left out on purpose, though the walkable data and the list of floor nobody walks hold them.",
+   "applies_to": {
+    "box": [
+     744,
+     540,
+     1348,
+     1312
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shore-and-coast",
+   "text": "The shore on the beach is where the wet sand drops into the sea, at about -5.5 yalm. Beside it the coast follows the foot of the sea cliffs from x 960 to 1216. Beyond that no data exists, and the coast is taken from the game map by eye. East of x 1216 it lies up to about 15 px outside the game map's line, to clear the end of the tunnel. The sea is south and west of these lines.",
+   "applies_to": {
+    "box": [
+     350,
+     450,
+     1775,
+     1500
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "guard-house",
+   "meant": true,
+   "text": "The small built block is the guard house of the outpost. Nobody can enter, so its outline is closed.",
+   "applies_to": {
+    "box": [
+     858,
+     1066,
+     876,
+     1087
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "small-things",
+   "text": "Not drawn: low palisades in the northern passage at about (1108,795) to (1121,795) and (1112,778) to (1134,792), and the fences round the guard house. The palms and shrubs along the cliffs are not drawn either.",
+   "applies_to": {
+    "box": [
+     1100,
+     774,
+     1138,
+     798
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "ef185b187d87a516db0b7ab1a5cb6b8375c455d0",
+    "features.geojson": "317df6d12dcb8124d749c16abccae4b784c0734e",
+    "frame.json": "755445643a578f06861b89969612a75d457ffcd3",
+    "trim.json": "1e5cd254e709b52cf6f7e9356c62f8fb0ec74407",
+    "walkable.geojson": "2f2af84a82381c37f1a56605595a2f7169eba413"
+   },
+   "outputs": {
+    "drawing.svg": "ad8e79798b63d8807ed09134f3067f595890c035"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "ef185b187d87a516db0b7ab1a5cb6b8375c455d0",
+    "features.geojson": "317df6d12dcb8124d749c16abccae4b784c0734e",
+    "frame.json": "755445643a578f06861b89969612a75d457ffcd3",
+    "trim.json": "1e5cd254e709b52cf6f7e9356c62f8fb0ec74407",
+    "walkable.geojson": "2f2af84a82381c37f1a56605595a2f7169eba413"
+   },
+   "outputs": {
+    "drawing.svg": "77e163c385069fe8c59996a2113445cb6e8e5a92"
+   }
+  }
+ ]
+}

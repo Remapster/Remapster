@@ -1,0 +1,125 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (surface 0.982, burrows 0.999; all floor 0.982); marked not floor, in none of these shares: 11804.8 m.u.² of reached floor: surface.ops[2] 1118.7 (tops of rocks and boulders, 1 to 3 yalm high with steep sides: nobody gets up); surface.ops[3] 352 (roofs and chimneys of the huts and the platforms round the furnaces); surface.ops[4] 11481 (the hills behind the cliff round the fort, and the tongue of hill between its parts: about 3 yalm of rock face all along, nobody gets up, and the game map leaves them out); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "49c48043da87e844212d09fafe30b68c77021823",
+    "frame.json": "b27903a9c48dc025d04a5872f20f4a8281e2af01",
+    "walkable.geojson": "f9b7b73cbdb4ae81dcd522273c4a662275fc4587"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-trims",
+   "text": "The surface trim is the ground people see: plateau at about 3 yalm, mud ways at -1, bridges, huts. The burrows trim is what lies under it: 16 small round rooms (floor -3.5), each behind one door and a short stepped way that opens on a mud way, and four curved stairways down to map 147/15 (to -14.1). The mud ways show in both trims, so take each of their banks once; where the surface trim has a gap in a bank, the burrows trim often has the line.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hills-not-floor",
+   "text": "The hills outside the rock face round the fort, and the tongue of hill between its parts, are marked as not floor. The face is about 3 yalm high (ground 3, top 6). The game map ends at the same line and draws nothing behind it. The pictures still show these hills; the square outer edges are only the edge of the data. The data reports the hills as reached, but reach was not computed for this map.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "low-land-west",
+   "text": "West of about x 150 the ground on both sides of the mud way is flat at 3 yalm with no rock face, and runs to the edge of the data. It counts as floor. The game map fades out there, at the exit to Pashhow Marshlands.",
+   "applies_to": {
+    "box": [
+     112,
+     176,
+     152,
+     256
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-rocks",
+   "text": "The surface trim removes trees, reeds, grass and small loose rocks (be_iwa01 to be_iwa05, up to 5 yalm across). The game map draws none of them. The large boulders (be_iwa06) stay in the picture; people walk round them and their tops are not floor.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "huts",
+   "text": "The round dark shapes are huts with a round roof, and on the island in the south five furnace huts with chimneys. Their roofs are not floor. The game map leaves them out. No door of the zone belongs to them: the 16 doors are all those of the rooms under the ground.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bridges",
+   "text": "The surface trim keeps every bridge. The burrows trim cuts them away (all above height 0), so the mud shows under them. The game map draws the two long ones as gaps in the green.",
+   "applies_to": {
+    "box": [
+     198,
+     279,
+     226,
+     320
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "burrows-cut-islets",
+   "text": "In the burrows trim the small islets in the mud and the upper ends of the ramps are cut off at height 0. Take those from the surface trim.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "49c48043da87e844212d09fafe30b68c77021823",
+    "frame.json": "b27903a9c48dc025d04a5872f20f4a8281e2af01",
+    "walkable.geojson": "f9b7b73cbdb4ae81dcd522273c4a662275fc4587"
+   },
+   "outputs": {
+    "trim.json": "ce09897e20028b17809fad5b7fcf7c2c243cfd04"
+   }
+  }
+ ]
+}

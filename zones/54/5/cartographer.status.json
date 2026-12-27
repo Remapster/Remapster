@@ -1,0 +1,177 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "bcdf5e9a34617c7105bfcf441240a7950ce496dd",
+    "features.geojson": "965f03249e7a7a3d49728e17f547f2a446fe4836",
+    "frame.json": "390175d12819b218768c1aff91c56435f201bb2b",
+    "trim.json": "af1ccb585f39b52cc7e4461fc8c40f36ecd09092",
+    "walkable.geojson": "0dad9a15c53051b57b79208c7ff02d95f649088d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "platforms",
+   "text": "Five wooden platforms, decks at 19.3 yalm over ground at about 15.3, are drawn as laid floor with straight ledges; the game map has none of them. The open side between two lines is the ramp up: plain slope, no stairs. Crates and barrels on them are left out. The data has reached floor on two decks only; the other three look the same in 3D, so their lines are not lightened.",
+   "applies_to": {
+    "box": [
+     840,
+     1026,
+     1020,
+     1150
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cells",
+   "text": "Room 582 is six barred cells under two of the platforms, three under each. The deck over them has the same outline, so one line serves both: each outline is open at its three cell doors (gaps of 3 px on the south side) and also at the ramp, which leads onto the deck above. The outline ends on the cave wall at the back. The plank walls between the cells are not drawn. A label could say that there are cells.",
+   "applies_to": {
+    "box": [
+     844,
+     1092,
+     1014,
+     1114
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "storerooms",
+   "text": "Under the other three platforms lies a plank floor with crates at 16.2 yalm. It has no door and nobody reaches it, so it is not drawn.",
+   "applies_to": {
+    "box": [
+     982,
+     1028,
+     1013,
+     1148
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-rock",
+   "text": "The small closed line is a rock standing about 3 yalm over the floor, no hole: it has no mark and keeps its floor. The ledge running south from it parts the high west side (16 yalm) from the low way south (8 yalm). People go round the rock by the north and east. What people can jump down was not tested.",
+   "applies_to": {
+    "box": [
+     1168,
+     920,
+     1186,
+     956
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pillars",
+   "text": "The five closed lines in the cave floor are rock pillars, which the game map leaves out. They are no holes or pits.",
+   "applies_to": {
+    "box": [
+     906,
+     912,
+     1206,
+     1008
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-caves",
+   "text": "The brief lists this floor as behind doors, for a room. It is drawn as open cave: the game map draws it so, and people walk through it between two passages. It joins the rest of the zone through map 54/10 only, so it is an island on this map.",
+   "applies_to": {
+    "box": [
+     1150,
+     900,
+     1213,
+     1026
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "dead-ends",
+   "text": "The west end at (880, 1056) and the south end at (928, 1168) are closed on purpose: rock with crates.",
+   "applies_to": {
+    "box": [
+     878,
+     1046,
+     938,
+     1170
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "bcdf5e9a34617c7105bfcf441240a7950ce496dd",
+    "features.geojson": "965f03249e7a7a3d49728e17f547f2a446fe4836",
+    "frame.json": "390175d12819b218768c1aff91c56435f201bb2b",
+    "trim.json": "af1ccb585f39b52cc7e4461fc8c40f36ecd09092",
+    "walkable.geojson": "0dad9a15c53051b57b79208c7ff02d95f649088d"
+   },
+   "outputs": {
+    "drawing.svg": "46ef2ea373df2253f44823b50f437e944bdddd82"
+   }
+  }
+ ]
+}

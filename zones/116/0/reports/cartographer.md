@@ -1,4 +1,15 @@
-# East Sarutabaruta, 116/0, rounds r0 and r1
+# East Sarutabaruta, 116/0, run of 2026-12-27, round r0
+
+## This round
+- There were no remarks and no findings. The regeneration ticket asks that the sea goes on to the edge of the map.
+- wall-52, the west coast, stopped at (100,1816), 36 px before the west edge. It now follows the game map's faint line to about (80,1836) and goes on to the edge at (64,1841). The last 16 px are my own.
+- Nothing else in the drawing changed. The names and the sea's fill are other roles' work; the handoff says how far the sea goes.
+
+## Unsure in this round
+- In the east the shore still ends at (1596,1852). The game map stops there and lets the sea fade out beside the compass. If the editors want the sea to reach the east edge too, they must say where the shore runs.
+- `water-names.json` is not in my folder, so I did not check the names' places against the coast.
+
+# From the run of 2026-12-23
 
 ## Round r1
 - F001: the coast is retraced from the game map with its small bays and points; the beach has one line of one kind.

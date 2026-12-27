@@ -1,0 +1,200 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "3445f0e24ec8860d3b4b3b639aee33939f14471e",
+      "drawing.svg": "f04701f4c3125b57d69eac38c8f97377c065d1ea",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "5efbdd74f81709f6a5f71b48ca75b6664bd85945"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "G-8/c3",
+       "severity": "medium",
+       "category": "design",
+       "title": "Crumbs of dashes on the rope bridge"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "3445f0e24ec8860d3b4b3b639aee33939f14471e",
+      "drawing.svg": "51d53a65f304dc05abe0f39e96c1525fb8b3560e",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "3cf8048b521d4d436b2ebe8dee7dcc6bfa0d329b"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "b95057cee9a5e2050dd6452957e2b49a30ba6559",
+      "frame.json": "eb78593baa5761cacc1b9abe10149cef7a1e837f",
+      "walkable.geojson": "ee758be404c3d94a750777c510fdecd40d73f45e"
+     },
+     "cartographer": {
+      "edges.geojson": "4011ac22431613048730a61f787ae0b5fa6218e2",
+      "features.geojson": "b95057cee9a5e2050dd6452957e2b49a30ba6559",
+      "frame.json": "eb78593baa5761cacc1b9abe10149cef7a1e837f",
+      "trim.json": "324af325035ecd739282505a0d1fcca02646330c",
+      "walkable.geojson": "ee758be404c3d94a750777c510fdecd40d73f45e"
+     },
+     "decorator": {
+      "drawing.svg": "51d53a65f304dc05abe0f39e96c1525fb8b3560e",
+      "edges.geojson": "4011ac22431613048730a61f787ae0b5fa6218e2",
+      "features.geojson": "b95057cee9a5e2050dd6452957e2b49a30ba6559",
+      "frame.json": "eb78593baa5761cacc1b9abe10149cef7a1e837f",
+      "trim.json": "324af325035ecd739282505a0d1fcca02646330c",
+      "walkable.geojson": "ee758be404c3d94a750777c510fdecd40d73f45e"
+     }
+    }
+   }
+  },
+  {
+   "loop": 2,
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "why": "zone review r0",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "f6db41ceb0caf6cd3640702c0c28a37a0dd5ec4a",
+      "drawing.svg": "efa34fbc560d533df8f68ec551f43121db085669",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "df6532ecfefde376a0f309f81f1fef9e0a13e88e"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F006",
+       "role": "cartographer",
+       "cell": "I-9/d1",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "wall-66 shuts the deck off from its stairs"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "reviews": 1,
+   "zone": [
+    1,
+    0
+   ],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "the one review after zone review r0, open: 1 medium",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "b95057cee9a5e2050dd6452957e2b49a30ba6559",
+      "frame.json": "eb78593baa5761cacc1b9abe10149cef7a1e837f",
+      "walkable.geojson": "ee758be404c3d94a750777c510fdecd40d73f45e"
+     },
+     "cartographer": {
+      "edges.geojson": "4011ac22431613048730a61f787ae0b5fa6218e2",
+      "features.geojson": "b95057cee9a5e2050dd6452957e2b49a30ba6559",
+      "frame.json": "eb78593baa5761cacc1b9abe10149cef7a1e837f",
+      "trim.json": "324af325035ecd739282505a0d1fcca02646330c",
+      "walkable.geojson": "ee758be404c3d94a750777c510fdecd40d73f45e"
+     },
+     "decorator": {
+      "drawing.svg": "efa34fbc560d533df8f68ec551f43121db085669",
+      "edges.geojson": "4011ac22431613048730a61f787ae0b5fa6218e2",
+      "features.geojson": "b95057cee9a5e2050dd6452957e2b49a30ba6559",
+      "frame.json": "eb78593baa5761cacc1b9abe10149cef7a1e837f",
+      "trim.json": "324af325035ecd739282505a0d1fcca02646330c",
+      "walkable.geojson": "ee758be404c3d94a750777c510fdecd40d73f45e"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: 1 medium"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: the one review after zone review r0, open: 1 medium"
+  }
+ ]
+}

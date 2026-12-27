@@ -1,0 +1,247 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "4266f7976b956b730e05c623081cb463c3ae817f",
+      "drawing.svg": "b7cdc8bac7cc41ef8462f10368670195185b0278",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "f422603552570f6b178895b8f5e57c284c6e633e"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "I-7/c2",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "Two storage decks have a flight of steps that is not there"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "H-7/a2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The rock at the end of each cave ledge is open on one side"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "4266f7976b956b730e05c623081cb463c3ae817f",
+      "drawing.svg": "e08b7931c1440166a5890d1f869998ea09d80b87",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "0bc0549f562a38cf3fcb76a3791b0d072420fc6c"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "I-7/b4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The rock in two round caves has its notch on the wrong side"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "H-7/a2",
+       "severity": "low",
+       "category": "design",
+       "title": "The rocks in the round caves are filled with floor"
+      },
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "H-7/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "No shadow at the foot of the ledges in the round caves"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "331c33ec7c787f08c5659032aa6fe3a6cbfebe12",
+      "frame.json": "5a9ef5bb5d9781f7c7a45be6d0b2f16bc57cc83b",
+      "walkable.geojson": "c1b20bc9f03ee8d7782ba4fdae1b1db8f126d6ec"
+     },
+     "cartographer": {
+      "edges.geojson": "f90c81e969763c6c7a98fe35d31e0b48d4002588",
+      "features.geojson": "331c33ec7c787f08c5659032aa6fe3a6cbfebe12",
+      "frame.json": "5a9ef5bb5d9781f7c7a45be6d0b2f16bc57cc83b",
+      "trim.json": "149a5251fa18aea225e7b47a85d237906b6e654b",
+      "walkable.geojson": "c1b20bc9f03ee8d7782ba4fdae1b1db8f126d6ec"
+     },
+     "decorator": {
+      "drawing.svg": "e08b7931c1440166a5890d1f869998ea09d80b87",
+      "edges.geojson": "f90c81e969763c6c7a98fe35d31e0b48d4002588",
+      "features.geojson": "331c33ec7c787f08c5659032aa6fe3a6cbfebe12",
+      "frame.json": "5a9ef5bb5d9781f7c7a45be6d0b2f16bc57cc83b",
+      "trim.json": "149a5251fa18aea225e7b47a85d237906b6e654b",
+      "walkable.geojson": "c1b20bc9f03ee8d7782ba4fdae1b1db8f126d6ec"
+     }
+    }
+   }
+  },
+  {
+   "loop": 2,
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "why": "zone review r0",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "da6a0a83df7fc72c3f2a75db8c4f97d1f3c9d3e9",
+      "drawing.svg": "e08b7931c1440166a5890d1f869998ea09d80b87",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "8d5c5fc522af20144b1a9a036ba13f1ed8df7643"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "I-7/b4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The rock in two round caves has its notch on the wrong side"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "H-7/a2",
+       "severity": "low",
+       "category": "design",
+       "title": "The rocks in the round caves are filled with floor"
+      },
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "H-7/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "No shadow at the foot of the ledges in the round caves"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "reviews": 1,
+   "zone": [
+    1,
+    0
+   ],
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "331c33ec7c787f08c5659032aa6fe3a6cbfebe12",
+      "frame.json": "5a9ef5bb5d9781f7c7a45be6d0b2f16bc57cc83b",
+      "walkable.geojson": "c1b20bc9f03ee8d7782ba4fdae1b1db8f126d6ec"
+     },
+     "cartographer": {
+      "edges.geojson": "f90c81e969763c6c7a98fe35d31e0b48d4002588",
+      "features.geojson": "331c33ec7c787f08c5659032aa6fe3a6cbfebe12",
+      "frame.json": "5a9ef5bb5d9781f7c7a45be6d0b2f16bc57cc83b",
+      "trim.json": "149a5251fa18aea225e7b47a85d237906b6e654b",
+      "walkable.geojson": "c1b20bc9f03ee8d7782ba4fdae1b1db8f126d6ec"
+     },
+     "decorator": {
+      "drawing.svg": "e08b7931c1440166a5890d1f869998ea09d80b87",
+      "edges.geojson": "f90c81e969763c6c7a98fe35d31e0b48d4002588",
+      "features.geojson": "331c33ec7c787f08c5659032aa6fe3a6cbfebe12",
+      "frame.json": "5a9ef5bb5d9781f7c7a45be6d0b2f16bc57cc83b",
+      "trim.json": "149a5251fa18aea225e7b47a85d237906b6e654b",
+      "walkable.geojson": "c1b20bc9f03ee8d7782ba4fdae1b1db8f126d6ec"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r1: open for the roles: 2 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 started: zone review r0; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 r0: open for the roles: 2 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 2 completed: r0: no open medium+"
+  }
+ ]
+}

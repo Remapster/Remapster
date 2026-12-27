@@ -1,0 +1,220 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "a3ec48820c697906691bf89873782b77acfa03f6",
+    "features.geojson": "8827d878bc941d76e262ccf576729f9c95d2a778",
+    "frame.json": "f14cd00bc767db1a84f9909b82c0e77bef27c9c1",
+    "trim.json": "0b4c87bc056fcfe581f9ca12f7c06adc7249bd82",
+    "walkable.geojson": "d42d13e4bc99d9443cf80dff22f2c7f5577b1c29"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "a3ec48820c697906691bf89873782b77acfa03f6",
+    "features.geojson": "8827d878bc941d76e262ccf576729f9c95d2a778",
+    "frame.json": "f14cd00bc767db1a84f9909b82c0e77bef27c9c1",
+    "trim.json": "0b4c87bc056fcfe581f9ca12f7c06adc7249bd82",
+    "walkable.geojson": "d42d13e4bc99d9443cf80dff22f2c7f5577b1c29"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "a3ec48820c697906691bf89873782b77acfa03f6",
+    "features.geojson": "8827d878bc941d76e262ccf576729f9c95d2a778",
+    "frame.json": "f14cd00bc767db1a84f9909b82c0e77bef27c9c1",
+    "trim.json": "0b4c87bc056fcfe581f9ca12f7c06adc7249bd82",
+    "walkable.geojson": "d42d13e4bc99d9443cf80dff22f2c7f5577b1c29"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "west-arch",
+   "text": "The passage to map 200/3 is drawn open, as an arch 7 px clear between its two stubs. The stubs wall-3 and wall-4 are only 3 px long on purpose, and lint names them. The game map draws a line across it and the 3D view shows brick filling the arch, but the measured walkable floor runs through to 200/3. Probably a secret wall; nothing in the data confirms how it opens. If it should read as closed, join wall-3 and wall-4.",
+   "applies_to": {
+    "box": [
+     1272,
+     1044,
+     1288,
+     1068
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "way-past-west",
+   "text": "The way past the passage is a short straight strip. The game map also hints at a hall going north from about u 1261; that hall belongs to 200/3 and is left out here on purpose, because a bent strip got a false wall across its open side. It is laid floor from y 1050 to 1062, as on 200/3. compose joins its sides to the ends of the arch stubs, so they lean in by 1 px beside the arch.",
+   "applies_to": {
+    "box": [
+     1240,
+     1000,
+     1280,
+     1068
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "machine",
+   "text": "In the middle of the chamber stands a machine about 10 yalm high, with a body, two arms and an opening to the west. The floor runs on under it and no wall is drawn, so the drop the checks report there is meant (wall-t9a084 unused). The game map does not show it. It needs a landmark if it is to be seen. The door _nke is at the machine, with no wall to open.",
+   "applies_to": {
+    "box": [
+     1368,
+     1044,
+     1388,
+     1068
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "chamber-circle",
+   "text": "The chamber wall is a plain circle, as on the game map. The ten or so rib feet that stick in 3 to 5 px are left out on purpose. The round recess in the floor, about 0.4 yalm deep, has no line because people walk over its edge.",
+   "applies_to": {
+    "box": [
+     1344,
+     1024,
+     1408,
+     1088
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "door-5ks",
+   "text": "Corridor walls are natural rock and the anteroom is built; they change at the door _5ks. The last px of the corridor are drawn in to the door's edges, up to 3 px inside the measured floor, so that the opening has the door's width.",
+   "applies_to": {
+    "box": [
+     1312,
+     1044,
+     1328,
+     1068
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "arch-paving",
+   "text": "The small piece of laid floor inside the arch, floor-5, is meant: the texture shows paving there, before the rock corridor begins at u 1287. It also keeps the natural tone off the way past the passage.",
+   "applies_to": {
+    "box": [
+     1280,
+     1046,
+     1288,
+     1066
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "a3ec48820c697906691bf89873782b77acfa03f6",
+    "features.geojson": "8827d878bc941d76e262ccf576729f9c95d2a778",
+    "frame.json": "f14cd00bc767db1a84f9909b82c0e77bef27c9c1",
+    "trim.json": "0b4c87bc056fcfe581f9ca12f7c06adc7249bd82",
+    "walkable.geojson": "d42d13e4bc99d9443cf80dff22f2c7f5577b1c29"
+   },
+   "outputs": {
+    "drawing.svg": "88d6db01ca8be83caf339621f17f3b253817d5cf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "a3ec48820c697906691bf89873782b77acfa03f6",
+    "features.geojson": "8827d878bc941d76e262ccf576729f9c95d2a778",
+    "frame.json": "f14cd00bc767db1a84f9909b82c0e77bef27c9c1",
+    "trim.json": "0b4c87bc056fcfe581f9ca12f7c06adc7249bd82",
+    "walkable.geojson": "d42d13e4bc99d9443cf80dff22f2c7f5577b1c29"
+   },
+   "outputs": {
+    "drawing.svg": "1cca6392ddfdb69285477642137aad12d9bc39cc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "a3ec48820c697906691bf89873782b77acfa03f6",
+    "features.geojson": "8827d878bc941d76e262ccf576729f9c95d2a778",
+    "frame.json": "f14cd00bc767db1a84f9909b82c0e77bef27c9c1",
+    "trim.json": "0b4c87bc056fcfe581f9ca12f7c06adc7249bd82",
+    "walkable.geojson": "d42d13e4bc99d9443cf80dff22f2c7f5577b1c29"
+   },
+   "outputs": {
+    "drawing.svg": "af778b3cbb22f510e11bb67abe8bc209e4b1a34e"
+   }
+  }
+ ]
+}

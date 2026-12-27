@@ -38,37 +38,41 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "c4e7e72cdd83d1817bcfd69c504ab9516e5795af",
+    "edges.geojson": "fcd405ccc98598d109d42d77955a7f8145e4b21d",
+    "features.geojson": "af5c67feb4fd9baf11fef81860f0edd409b7de0a",
+    "frame.json": "2b2445246bc83d0100850859a5249edd123af5f9",
+    "trim.json": "3e1d6b064193e832f3bb0b0e4122baa672350805",
+    "walkable.geojson": "70921e3efcfa3f79671455f7d4e87c276b67ce3c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "exit-name-spelling",
-   "text": "exits.json and brief.md spell the exit to zone 111 'Beaucidine Glacier'. The game's map prints 'Beaucedine Glacier', and the label uses that. The zone's name in the source data looks misspelled.",
+   "id": "elevator-added",
+   "text": "The game map draws the shaft as an empty circle and names nothing in it. Elevator is added on purpose (E-10): it marks lift @091 down to map 9/0. The word does not fit in the shaft, nor in the squares between the corridors (88 px wide, 86 px free), so it stands outside the north-east corner. Its leader has to cross the rings of the shaft and the corridor, more than N-11 allows; no way out of the shaft crosses fewer and leaves room for the word.",
    "applies_to": {
     "box": [
-     1354,
-     600,
-     1560,
-     704
-    ]
-   },
-   "for": [
-    "surveyor",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-22"
-  },
-  {
-   "id": "lift-added",
-   "text": "The game's map draws the shaft as an empty circle and names nothing in it. The small circle and the label Lift are added on purpose: they mark lift @091 down to map 9/0. The leader starts with a dot on the lift, crosses the shaft's own rings and passes out at their north-east corner, (1065, 983); the shaft has no room for the word.",
-   "applies_to": {
-    "box": [
-     1008,
-     900,
-     1160,
-     1040
+     1003,
+     796,
+     1210,
+     1045
     ]
    },
    "for": [
@@ -76,11 +80,11 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
    "id": "exit-label-row",
-   "text": "The game's map prints the two lines of the exit name across the grid line at y 704. The label sits just above that line, with the same left edge.",
+   "text": "The game map prints the two lines of the exit name across the grid line at y 704. The label sits just above that line, with the same left edge (N-05).",
    "applies_to": {
     "box": [
      1354,
@@ -94,7 +98,25 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-left-out",
+   "text": "The stairs of the shaft are drawn only where they show from above. Between the pieces they run under the balconies at 0, so the ring has plain floor there. In the entrance corridor the flight goes on north of y 806, where the way past the exit fades out; no lines are drawn in the fade.",
+   "applies_to": {
+    "box": [
+     964,
+     776,
+     1296,
+     1084
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -130,6 +152,40 @@
    "outputs": {
     "decor.svg": "076cd3a189416273c7b00a30d5667db6b06e5702",
     "labels.json": "3989d3147c4f324cd465034a45aeed5e77c85c21"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "c5e3e7cd341671a6bd618017741ca287491909d3",
+    "edges.geojson": "fcd405ccc98598d109d42d77955a7f8145e4b21d",
+    "features.geojson": "af5c67feb4fd9baf11fef81860f0edd409b7de0a",
+    "frame.json": "2b2445246bc83d0100850859a5249edd123af5f9",
+    "trim.json": "3e1d6b064193e832f3bb0b0e4122baa672350805",
+    "walkable.geojson": "70921e3efcfa3f79671455f7d4e87c276b67ce3c"
+   },
+   "outputs": {
+    "decor.svg": "70474a0ea16d6d9732fbafe9ff48f97c35a2090c",
+    "labels.json": "3989d3147c4f324cd465034a45aeed5e77c85c21"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "c4e7e72cdd83d1817bcfd69c504ab9516e5795af",
+    "edges.geojson": "fcd405ccc98598d109d42d77955a7f8145e4b21d",
+    "features.geojson": "af5c67feb4fd9baf11fef81860f0edd409b7de0a",
+    "frame.json": "2b2445246bc83d0100850859a5249edd123af5f9",
+    "trim.json": "3e1d6b064193e832f3bb0b0e4122baa672350805",
+    "walkable.geojson": "70921e3efcfa3f79671455f7d4e87c276b67ce3c"
+   },
+   "outputs": {
+    "decor.svg": "db39463e47b1220875ef6b44f30e14a1fb86206c",
+    "labels.json": "2ee5a607cbef2ba367aed02069cc10104fc5ae18"
    }
   }
  ]

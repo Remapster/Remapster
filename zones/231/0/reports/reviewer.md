@@ -1,10 +1,10 @@
-# Review r1 of 231/0, Northern San d'Oria
+# Review r0 of 231/0, Northern San d'Oria
 
-All five findings for the cartographer and the decorator are fixed. Nothing open is for them; four findings for compose are left, one medium (F021) and three low.
+The labels follow the remark labels-after-sketch: all fifteen positions, offsets, arrows and leader points in labels.json are those it gives, and the finished map shows them so. There is no new finding. F021 (rooms without floor colour) is fixed; F022, F027 and F028 stay open for compose, all low.
 
 Unsure of:
 
-- **Rooms without floor colour (F021).** The style guide's sheet shows floor in a room, the role guides ask for an outline only. An editor should say which is meant.
-- **Tone.** Setting the lowest height to -30 makes the yards read as lower, but brings small patches of another tone at the Blacksmiths' Guild and Ranperre Gate. I think the gain is worth it.
-- **Parade Ground.** The two kerbs beside the road pause behind the label. I accept it; an editor may prefer whole kerbs and a smaller name.
+- **Blacksmiths' Guild dot.** It stands at 592,698 as the remark gives it, 15 px from the room's west wall and 32 px from its east wall. It is well inside, but the exact middle would be about 8 px farther east.
+- **Consulate of Windurst dot.** The remark does not move it. It is 18 px from the west wall of a room about 90 px long; an editor may want it nearer the middle, as the other dots.
+- **Parade Ground.** It lies over the kerbs and now stands south of the fountain, as meant. It reads well.
 - **Watchtower.** The data leads that exit to West Ronfaure; the label has the game map's name.

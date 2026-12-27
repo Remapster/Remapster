@@ -1,0 +1,89 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "reruns": 6,
+ "history": [
+  {
+   "by": "Bev",
+   "at": "2026-12-27",
+   "what": "extra rounds per role or step and review loop set to 6"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ],
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "3ef46003daa1a71993f160ded120e2582e7ff2ae",
+      "drawing.svg": "e6c3bd627ac273425e22f1c2a8ec13534e54594f",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "2b68685ed7805fd298cd39ec6a416cf9407572b1"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "H-8/a1",
+       "severity": "low",
+       "category": "readability",
+       "title": "The floor shows none of its heights"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "570fbcd7cb6de059fa273734a28d56297bc9e28d",
+      "frame.json": "6ff238b34942d8e2e1d328d8fbf19541f462c7b9",
+      "walkable.geojson": "a0ec380fdc753dd07d40ba8a39d52b96c835daa9"
+     },
+     "cartographer": {
+      "edges.geojson": "b6fc7f43db89d4e19e87f9fdbc038d04545a67e8",
+      "features.geojson": "570fbcd7cb6de059fa273734a28d56297bc9e28d",
+      "frame.json": "6ff238b34942d8e2e1d328d8fbf19541f462c7b9",
+      "trim.json": "2e2678be97c85b8b5bcfb09556215046f7e795d6",
+      "walkable.geojson": "a0ec380fdc753dd07d40ba8a39d52b96c835daa9"
+     },
+     "decorator": {
+      "drawing.svg": "e6c3bd627ac273425e22f1c2a8ec13534e54594f",
+      "edges.geojson": "b6fc7f43db89d4e19e87f9fdbc038d04545a67e8",
+      "features.geojson": "570fbcd7cb6de059fa273734a28d56297bc9e28d",
+      "frame.json": "6ff238b34942d8e2e1d328d8fbf19541f462c7b9",
+      "trim.json": "2e2678be97c85b8b5bcfb09556215046f7e795d6",
+      "walkable.geojson": "a0ec380fdc753dd07d40ba8a39d52b96c835daa9"
+     }
+    }
+   }
+  }
+ ]
+}

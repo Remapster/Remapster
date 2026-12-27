@@ -1,0 +1,260 @@
+alternate 155/3 of 162/3, layout 1
+drawing.svg   from 3d154a01bc24e17ea6e0314048917ffa7519497d gives 82639b9a4bdb39df06e76d24e2bde0b87f6b2227
+decor.svg     from 92c72a0fc4f2306d759e3f15ef1c9e8d2d1d4732 gives 409b992548aecb965ed65c5c0bab581d838aea62
+labels.json   from 64561634fbf1149cbf37aca89803e2878f37d55c
+--- 162/3/drawing.svg
++++ 155/3/drawing.svg
+@@ -21,12 +21,6 @@ <polygon id="floor-9" data-layer="floor-L0" class="rm-f-floor_built" points="
+ 1046,870
+ 1024,870
+ "/>
+-<polygon id="floor-10" data-layer="floor-L0" class="rm-f-floor_built" points="
+-1114,832
+-1126,832
+-1126,854
+-1114,854
+-"/>
+ <polygon id="floor-11" data-layer="floor-L0" class="rm-f-floor_built" points="
+ 1130,922
+ 1152,922
+@@ -39,12 +33,6 @@ <polygon id="floor-12" data-layer="floor-L0" class="rm-f-floor_built" points="
+ 1190,1110
+ 1178,1110
+ "/>
+-<polygon id="floor-13" data-layer="floor-L0" class="rm-f-floor_built" points="
+-1194,1178
+-1216,1178
+-1216,1190
+-1194,1190
+-"/>
+ <polygon id="floor-14" data-layer="floor-L0" class="rm-f-floor_built" points="
+ 1114,1194
+ 1126,1194
+@@ -57,12 +45,6 @@ <polygon id="floor-15" data-layer="floor-L0" class="rm-f-floor_built" points="
+ 854,1190
+ 832,1190
+ "/>
+-<polygon id="floor-16" data-layer="floor-L0" class="rm-f-floor_built" points="
+-858,1258
+-870,1258
+-870,1280
+-858,1280
+-"/>
+ <polygon id="floor-17" data-layer="floor-L0" class="rm-f-floor_built" points="
+ 938,1242
+ 960,1242
+@@ -70,22 +52,16 @@ <polygon id="floor-17" data-layer="floor-L0" class="rm-f-floor_built" points="
+ 938,1254
+ "/>
+ <path id="wall-t53c27" data-layer="walls" class="rm-s-wall_built" data-h="52.00" data-trace="keep" data-unreached="1" d="M1024,858 L1046,858"/>
+-<path id="wall-t325bb" data-layer="walls" class="rm-s-wall_built" data-h="52.00" data-trace="keep" data-unreached="1" d="M1126,832 L1126,854"/>
+ <path id="wall-t5ef85" data-layer="walls" class="rm-s-wall_built" data-h="52.00" data-trace="keep" data-unreached="1" d="M1152,934 L1130,934"/>
+ <path id="wall-t0846b" data-layer="walls" class="rm-s-wall_built" data-h="52.00" data-trace="keep" data-unreached="1" d="M1190,1088 L1190,1110"/>
+ <path id="wall-td83e7" data-layer="walls" class="rm-s-wall_built" data-h="52.00" data-trace="keep" data-unreached="1" d="M1114,1216 L1114,1194"/>
+-<path id="wall-te20b1" data-layer="walls" class="rm-s-wall_built" data-h="52.00" data-trace="keep" data-unreached="1" d="M1216,1190 L1194,1190"/>
+ <path id="wall-t8ac9a" data-layer="walls" class="rm-s-wall_built" data-h="52.00" data-trace="keep" data-unreached="1" d="M832,1178 L854,1178"/>
+-<path id="wall-td6554" data-layer="walls" class="rm-s-wall_built" data-h="52.00" data-trace="keep" data-unreached="1" d="M858,1280 L858,1258"/>
+ <path id="wall-t7a14c" data-layer="walls" class="rm-s-wall_built" data-h="52.00" data-trace="keep" data-unreached="1" d="M960,1254 L938,1254"/>
+ <path id="wall-tc7d49" data-layer="walls" class="rm-s-wall_built" data-h="52.00" data-trace="keep" data-unreached="1" d="M1046,870 L1024,870"/>
+-<path id="wall-t9aa8d" data-layer="walls" class="rm-s-wall_built" data-h="52.00" data-trace="keep" data-unreached="1" d="M1114,854 L1114,832"/>
+ <path id="wall-te3315" data-layer="walls" class="rm-s-wall_built" data-h="52.00" data-trace="keep" data-unreached="1" d="M1130,922 L1152,922"/>
+ <path id="wall-t1ea78" data-layer="walls" class="rm-s-wall_built" data-h="52.00" data-trace="keep" data-unreached="1" d="M1178,1110 L1178,1088"/>
+ <path id="wall-tf5fa9" data-layer="walls" class="rm-s-wall_built" data-h="52.00" data-trace="keep" data-unreached="1" d="M1126,1194 L1126,1216"/>
+-<path id="wall-t7f1bb" data-layer="walls" class="rm-s-wall_built" data-h="52.00" data-trace="keep" data-unreached="1" d="M1194,1178 L1216,1178"/>
+ <path id="wall-tf4894" data-layer="walls" class="rm-s-wall_built" data-h="52.00" data-trace="keep" data-unreached="1" d="M854,1190 L832,1190"/>
+-<path id="wall-t6017d" data-layer="walls" class="rm-s-wall_built" data-h="52.00" data-trace="keep" data-unreached="1" d="M870,1258 L870,1280"/>
+ <path id="wall-t8b1d3" data-layer="walls" class="rm-s-wall_built" data-h="52.00" data-trace="keep" data-unreached="1" d="M938,1242 L960,1242"/>
+ </g>
+ <g id="main-hall" data-name="Main hall">
+@@ -164,11 +140,15 @@ <polygon id="floor-4" data-layer="floor-L0" class="rm-f-floor_built" points="
+ 1050,938
+ 1046,938
+ "/>
+-<polyline id="wall-8" data-layer="walls" class="rm-s-wall_built" points="
++<polyline id="wall-8.1" data-layer="walls" class="rm-s-wall_built" points="
+ 1050,982
+ 1050,938
+ 1046,938
+ 1046,854
++1114,854
++"/>
++<polyline id="wall-8.2" data-layer="walls" class="rm-s-wall_built" points="
++1126,854
+ 1130,854
+ 1130,938
+ 1062,938
+@@ -186,11 +166,15 @@ <polygon id="floor-5" data-layer="floor-L0" class="rm-f-floor_built" points="
+ 1110,1126
+ 1066,1126
+ "/>
+-<polyline id="wall-9" data-layer="walls" class="rm-s-wall_built" points="
++<polyline id="wall-9.1" data-layer="walls" class="rm-s-wall_built" points="
+ 1066,1114
+ 1110,1114
+ 1110,1110
+ 1194,1110
++1194,1178
++"/>
++<polyline id="wall-9.2" data-layer="walls" class="rm-s-wall_built" points="
++1194,1190
+ 1194,1194
+ 1110,1194
+ 1110,1126
+@@ -208,11 +192,15 @@ <polygon id="floor-6" data-layer="floor-L0" class="rm-f-floor_built" points="
+ 922,1174
+ 922,1130
+ "/>
+-<polyline id="wall-10" data-layer="walls" class="rm-s-wall_built" points="
++<polyline id="wall-10.1" data-layer="walls" class="rm-s-wall_built" points="
+ 934,1130
+ 934,1174
+ 938,1174
+ 938,1258
++870,1258
++"/>
++<polyline id="wall-10.2" data-layer="walls" class="rm-s-wall_built" points="
++858,1258
+ 854,1258
+ 854,1174
+ 922,1174
+@@ -249,4 +237,97 @@ <polyline id="wall-12" data-layer="walls" class="rm-s-wall_built" points="
+ 832,934
+ "/>
+ </g>
++<g id="north-room" data-name="North room">
++<polygon id="floor-10" data-layer="floor-L0" class="rm-f-floor_built" points="
++1126,854
++1126,794
++1078,794
++1078,778
++1034,778
++1034,822
++1078,822
++1078,806
++1114,806
++1114,854
++"/>
++<polyline id="wall-t325bb" data-layer="walls" class="rm-s-wall_built" points="
++1123,854
++1126,854
++1126,794
++1078,794
++1078,778
++1034,778
++1034,822
++1078,822
++1078,806
++"/>
++<polyline id="wall-t9aa8d" data-layer="walls" class="rm-s-wall_built" points="
++1117,854
++1114,854
++1114,806
++1078,806
++"/>
++</g>
++<g id="east-room" data-name="East room">
++<polygon id="floor-13" data-layer="floor-L0" class="rm-f-floor_built" points="
++1194,1190
++1254,1190
++1254,1142
++1270,1142
++1270,1098
++1226,1098
++1226,1142
++1242,1142
++1242,1178
++1194,1178
++"/>
++<polyline id="wall-te20b1" data-layer="walls" class="rm-s-wall_built" points="
++1194,1187
++1194,1190
++1254,1190
++1254,1142
++1270,1142
++1270,1098
++1226,1098
++1226,1142
++1242,1142
++"/>
++<polyline id="wall-t7f1bb" data-layer="walls" class="rm-s-wall_built" points="
++1194,1181
++1194,1178
++1242,1178
++1242,1142
++"/>
++</g>
++<g id="south-room" data-name="South room">
++<polygon id="floor-16" data-layer="floor-L0" class="rm-f-floor_built" points="
++858,1258
++858,1318
++906,1318
++906,1334
++950,1334
++950,1290
++906,1290
++906,1306
++870,1306
++870,1258
++"/>
++<polyline id="wall-td6554" data-layer="walls" class="rm-s-wall_built" points="
++861,1258
++858,1258
++858,1318
++906,1318
++906,1334
++950,1334
++950,1290
++906,1290
++906,1306
++"/>
++<polyline id="wall-t6017d" data-layer="walls" class="rm-s-wall_built" points="
++867,1258
++870,1258
++870,1306
++906,1306
++"/>
++</g>
+ </svg>
+--- 162/3/decor.svg
++++ 155/3/decor.svg
+@@ -124,4 +124,40 @@ <polyline id="stair-top-5" data-layer="stairs" class="rm-s-stair" points="838,92
+ <polyline id="stair-top-5" data-layer="stairs" class="rm-s-stair" points="838,922 838,934"/>
+ <polyline id="stair-top-6" data-layer="stairs" class="rm-s-stair" points="833,922 833,934"/>
+ </g>
++<g id="north-room" data-name="North room">
++<polyline id="stair-north-high-1" data-layer="stairs" class="rm-s-stair" points="1114,830 1126,830"/>
++<polyline id="stair-north-low-1" data-layer="stairs" class="rm-s-stair" points="1110,794 1110,806"/>
++<polyline id="stair-north-high-2" data-layer="stairs" class="rm-s-stair" points="1114,825 1126,825"/>
++<polyline id="stair-north-low-2" data-layer="stairs" class="rm-s-stair" points="1105,794 1105,806"/>
++<polyline id="stair-north-high-3" data-layer="stairs" class="rm-s-stair" points="1114,820 1126,820"/>
++<polyline id="stair-north-low-3" data-layer="stairs" class="rm-s-stair" points="1100,794 1100,806"/>
++<polyline id="stair-north-high-4" data-layer="stairs" class="rm-s-stair" points="1114,815 1126,815"/>
++<polyline id="stair-north-low-4" data-layer="stairs" class="rm-s-stair" points="1095,794 1095,806"/>
++<polyline id="stair-north-high-5" data-layer="stairs" class="rm-s-stair" points="1114,810 1126,810"/>
++<polyline id="stair-north-low-5" data-layer="stairs" class="rm-s-stair" points="1090,794 1090,806"/>
++</g>
++<g id="east-room" data-name="East room">
++<polyline id="stair-east-high-1" data-layer="stairs" class="rm-s-stair" points="1220,1178 1220,1190"/>
++<polyline id="stair-east-low-1" data-layer="stairs" class="rm-s-stair" points="1242,1174 1254,1174"/>
++<polyline id="stair-east-high-2" data-layer="stairs" class="rm-s-stair" points="1225,1178 1225,1190"/>
++<polyline id="stair-east-low-2" data-layer="stairs" class="rm-s-stair" points="1242,1169 1254,1169"/>
++<polyline id="stair-east-high-3" data-layer="stairs" class="rm-s-stair" points="1230,1178 1230,1190"/>
++<polyline id="stair-east-low-3" data-layer="stairs" class="rm-s-stair" points="1242,1164 1254,1164"/>
++<polyline id="stair-east-high-4" data-layer="stairs" class="rm-s-stair" points="1235,1178 1235,1190"/>
++<polyline id="stair-east-low-4" data-layer="stairs" class="rm-s-stair" points="1242,1159 1254,1159"/>
++<polyline id="stair-east-high-5" data-layer="stairs" class="rm-s-stair" points="1240,1178 1240,1190"/>
++<polyline id="stair-east-low-5" data-layer="stairs" class="rm-s-stair" points="1242,1154 1254,1154"/>
++</g>
++<g id="south-room" data-name="South room">
++<polyline id="stair-south-high-1" data-layer="stairs" class="rm-s-stair" points="858,1284 870,1284"/>
++<polyline id="stair-south-low-1" data-layer="stairs" class="rm-s-stair" points="872,1306 872,1318"/>
++<polyline id="stair-south-high-2" data-layer="stairs" class="rm-s-stair" points="858,1289 870,1289"/>
++<polyline id="stair-south-low-2" data-layer="stairs" class="rm-s-stair" points="877,1306 877,1318"/>
++<polyline id="stair-south-high-3" data-layer="stairs" class="rm-s-stair" points="858,1294 870,1294"/>
++<polyline id="stair-south-low-3" data-layer="stairs" class="rm-s-stair" points="882,1306 882,1318"/>
++<polyline id="stair-south-high-4" data-layer="stairs" class="rm-s-stair" points="858,1299 870,1299"/>
++<polyline id="stair-south-low-4" data-layer="stairs" class="rm-s-stair" points="887,1306 887,1318"/>
++<polyline id="stair-south-high-5" data-layer="stairs" class="rm-s-stair" points="858,1304 870,1304"/>
++<polyline id="stair-south-low-5" data-layer="stairs" class="rm-s-stair" points="892,1306 892,1318"/>
++</g>
+ </svg>

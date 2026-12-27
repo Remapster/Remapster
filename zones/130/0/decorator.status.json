@@ -1,0 +1,143 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "61d62ff5ebee49aca5474be0f15bb1829676394f",
+    "edges.geojson": "0cda1797cbc7fffb609d7d0463d33941e9f9bfe1",
+    "features.geojson": "3edc0d60b2cc1f9b1bdb5bd66d11675e7982d492",
+    "frame.json": "5802e1bbb719fcfb1b05b66fdf2680b55ff7a214",
+    "trim.json": "6655a25605e1516ba4c17d949ba907be4094b667",
+    "walkable.geojson": "519046fd41d2d9c5df61bcff76bb682f43b1c252"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "shrine-one-name",
+   "meant": true,
+   "text": "All seven ways into The Shrine of Ru'Avitau share one name above the ring; each has its own arrow at the dome. A name per exit cannot fit: no box for it is free within 330 px of the dome. Four of the exits stand 100 to 335 px from the name, more than the 160 px of E-05. The checker calls the name NOT OK because it measures one box round all three lines; the letters themselves stand clear of the island walls, and the grid line at y 704 runs between the first and the second line.",
+   "applies_to": {
+    "box": [
+     840,
+     650,
+     1210,
+     1130
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "arrows-without-name",
+   "meant": true,
+   "text": "The labels z3mc, z3mi, z3mo, z3mu, z3m2, z3m4 and z3m8 have an empty text on purpose: they are arrows only. z3m2, z3m4 and z3m8 are added by the decorator, as the generated labels had merged them. Please check that an exit without text keeps its link on the finished map.",
+   "applies_to": {
+    "box": [
+     760,
+     760,
+     1290,
+     1410
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "arrows-over-terrace",
+   "meant": true,
+   "text": "The arrows to Ve'Lugannon Palace start on the terrace, because the exits lie in ways under it, and cross its outer edge once.",
+   "applies_to": {
+    "box": [
+     600,
+     600,
+     1440,
+     1410
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-water",
+   "meant": true,
+   "text": "No water is drawn. The basins the data flags as water are dark pits in the pictures and filled shapes on the game map.",
+   "applies_to": {
+    "box": [
+     656,
+     627,
+     1396,
+     1351
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "towers-paper",
+   "meant": true,
+   "text": "Dome, five towers and Hall of the Gods are outlines on the paper, not gold: the game map tints them in the same sepia as the rest. The way into each stays visible inside its outline.",
+   "applies_to": {
+    "box": [
+     509,
+     450,
+     1539,
+     1633
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "61d62ff5ebee49aca5474be0f15bb1829676394f",
+    "edges.geojson": "0cda1797cbc7fffb609d7d0463d33941e9f9bfe1",
+    "features.geojson": "3edc0d60b2cc1f9b1bdb5bd66d11675e7982d492",
+    "frame.json": "5802e1bbb719fcfb1b05b66fdf2680b55ff7a214",
+    "trim.json": "6655a25605e1516ba4c17d949ba907be4094b667",
+    "walkable.geojson": "519046fd41d2d9c5df61bcff76bb682f43b1c252"
+   },
+   "outputs": {
+    "decor.svg": "d8a2a02b53110b1e7eb9afc6aee0d70766294f23",
+    "labels.json": "4b364822385cc5c64ae8304ad15b9d0d248c0c2c"
+   }
+  }
+ ]
+}

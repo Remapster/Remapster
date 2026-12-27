@@ -3,7 +3,8 @@
 use crate::{
     draw::{Argb, DrawList, Pixels, Rect, Tex, Upload},
     labels::{Free, Labels},
-    layout::even,
+    map_look::Tone,
+    minimap::even,
     pack::{self, UNITS},
     pin_window::PinWindow,
     pins::{Change, Look, Pin, PinColour, Symbol, has_room},
@@ -11,7 +12,7 @@ use crate::{
     theme::{Theme, Tint, rules},
     view::View,
     widget::Widget,
-    work::{Art, ArtRequest, MapId, Place},
+    work::{Art, ArtRequest, MapId, OnSheet},
 };
 use std::sync::Arc;
 
@@ -38,14 +39,14 @@ pub struct Board {
     /// What a new pin looks like: as the last one that somebody chose.
     last: Look,
 
-    /// The pictures: what they were last asked for, what `request` has, and what is in the texture.
+    /// The pictures: what they were last asked for, what `asked` has, and what is in the texture.
     wants: Option<Wants>,
-    asked: Keys,
+    keys: Keys,
     of: Widget,
-    pub request: Arc<ArtRequest>,
-    waiting: Option<(Pixels, Vec<Place>)>,
-    there: Option<(Sheet, Keys)>,
-    /// `request` is for another look or size, or its texture is lost.
+    pub asked: Arc<ArtRequest>,
+    coming: Option<(Pixels, Vec<OnSheet>)>,
+    ready: Option<(Sheet, Keys)>,
+    /// `asked` is for another look or size, or its texture is lost.
     old: bool,
 
     /// The names that look for their places, and what those are for that have one.
@@ -227,8 +228,8 @@ impl Board {
     // ---- The pictures ----
 
     /// Asks for the pictures of what shows now, if some of them are not there. `map`: whose pins show, if any do; `names`: with their
-    /// names. `of`: whose pictures, and `ArtRequest::files` of those.
-    pub fn want(&mut self, map: Option<(MapId, bool)>, of: (Widget, u32), theme: &Theme, scale: f32) {
+    /// names. `of`: whose pictures, and `ArtRequest::files` and `tone` of those.
+    pub fn want(&mut self, map: Option<(MapId, bool)>, of: (Widget, u32, Tone), theme: &Theme, scale: f32) {
         let Some((id, names)) = map else { return };
         self.old |= std::mem::replace(&mut self.of, of.0) != of.0;
         let edited = self.window.as_ref().and_then(|w| self.get(w.pin)).map(|pin| pin.look.colour).filter(|_| names);
@@ -251,11 +252,11 @@ impl Board {
         keys.looks.dedup();
         keys.letters.sort_unstable();
         keys.letters.dedup();
-        if !std::mem::take(&mut self.old) && self.asked.has(&keys) {
+        if !std::mem::take(&mut self.old) && self.keys.has(&keys) {
             return;
         }
         if keys == Keys::default() {
-            (self.asked, self.waiting) = (keys, None);
+            (self.keys, self.coming) = (keys, None);
             return;
         }
         let size = (even(theme.sizes.pins * scale) as u32).max(1);
@@ -276,10 +277,17 @@ impl Board {
             style: glow.clone(),
         });
         let items = looks.chain(letters).collect();
-        let version = self.request.version + 1;
-        self.request =
-            Arc::new(ArtRequest { version, widget: of.0, files: of.1, css: theme.css(), items, ..Default::default() });
-        (self.asked, self.waiting) = (keys, None);
+        let version = self.asked.version + 1;
+        self.asked = Arc::new(ArtRequest {
+            version,
+            widget: of.0,
+            files: of.1,
+            tone: of.2,
+            css: theme.css(),
+            items,
+            ..Default::default()
+        });
+        (self.keys, self.coming) = (keys, None);
     }
 
     /// Another look, or another size of the screen. `lost`: the texture is gone, or of no use.
@@ -287,23 +295,23 @@ impl Board {
         self.old = true;
         self.placed = None;
         if lost {
-            (self.there, self.waiting) = (None, None);
+            (self.ready, self.coming) = (None, None);
         }
     }
 
-    pub fn drawn(&mut self, version: u32, sheet: Pixels, places: Vec<Place>) {
-        if version == self.request.version && !self.asked.looks.is_empty() {
-            self.waiting = Some((sheet, places));
+    pub fn drawn(&mut self, version: u32, sheet: Pixels, places: Vec<OnSheet>) {
+        if version == self.asked.version && !self.keys.looks.is_empty() {
+            self.coming = Some((sheet, places));
         }
     }
 
     /// In a frame that has no other upload.
     pub fn upload(&mut self, uploads: &mut Vec<Upload>) {
         if uploads.is_empty()
-            && let Some((pixels, places)) = self.waiting.take()
+            && let Some((pixels, places)) = self.coming.take()
         {
             let size = [pixels.w as f32, pixels.h as f32];
-            self.there = Some((Sheet::new(Tex::Pins, size, places, &[]), self.asked.clone()));
+            self.ready = Some((Sheet::new(Tex::Pins, size, places, &[]), self.keys.clone()));
             uploads.push(Upload { to: Tex::Pins, pixels });
         }
     }
@@ -320,7 +328,7 @@ impl Board {
 
     /// Half the width of a symbol, 0 before there is one.
     fn half(&self) -> f32 {
-        self.there
+        self.ready
             .as_ref()
             .and_then(|(sheet, _)| sheet.places.iter().find(|p| p.w > 0))
             .map_or(0.0, |p| p.w as f32 / 2.0)
@@ -328,7 +336,7 @@ impl Board {
 
     /// `holds`: whether something with this half shows at a place of the screen.
     pub fn draw(&self, list: &mut DrawList, clip: Rect, s: Shown, holds: impl Fn([f32; 2], f32) -> bool) {
-        let Some((sheet, keys)) = &self.there else { return };
+        let Some((sheet, keys)) = &self.ready else { return };
         let (half, mut p) = (self.half(), Pictures { list, clip, sheet });
         for (own, at) in self.on(s).filter(|(_, at)| holds(*at, half)) {
             // Until the picture with the new number or colour is there, the same symbol as it was.
@@ -342,7 +350,7 @@ impl Board {
 
     /// The names of those that have room for them at this zoom. `main`: the sheet with the letters.
     pub fn draw_names(&self, list: &mut DrawList, clip: Rect, main: &Sheet, s: Shown, theme: &Theme, scale: f32) {
-        let Some((sheet, keys)) = &self.there else { return };
+        let Some((sheet, keys)) = &self.ready else { return };
         let size = theme.text.size.menu * scale;
         let half = self.half();
         let edited = self.window.as_ref().map(|w| w.pin);
@@ -354,7 +362,7 @@ impl Board {
         let start = |p: &Pictures, own: &Own, at: [f32; 2]| {
             // Above it, out of the way of the window, while that is open.
             let way = if edited == Some(own.number) { ABOVE } else { own.way };
-            let place = moved(ways(p.written(&own.pin.name), size, half, scale)[way], at);
+            let place = ways(p.written(&own.pin.name), size, half, scale)[way].moved(at);
             [place.x, place.y + place.h * 0.78]
         };
         let [paper, ink] = [Tint::Paper, Tint::Ink].map(|tint| theme.colour(tint).premultiplied());
@@ -433,7 +441,7 @@ impl Board {
 
     /// The pictures of the symbols that can be chosen, in this colour, or in another until that is there.
     pub fn symbols(&self, colour: PinColour) -> Option<(&Sheet, impl Fn(Symbol) -> Option<usize>)> {
-        let (sheet, keys) = self.there.as_ref()?;
+        let (sheet, keys) = self.ready.as_ref()?;
         let find = move |symbol| {
             let exact = keys.look(&Look { symbol, colour, number: 0 });
             exact.or_else(|| keys.looks.iter().position(|look| look.symbol == symbol && look.number == 0))
@@ -457,10 +465,6 @@ fn ways(width: f32, size: f32, half: f32, scale: f32) -> [Rect; 4] {
     let (w, h, away) = (width.ceil(), (size * 0.95).round(), (half * FILLS + BESIDE * scale).round());
     let (x, y) = ((-w / 2.0).round(), (-h / 2.0).round());
     [[away, y], [-away - w, y], [x, away], [x, -away - h]].map(|[x, y]| Rect { x, y, w, h })
-}
-
-fn moved(r: Rect, [x, y]: [f32; 2]) -> Rect {
-    Rect { x: r.x + x, y: r.y + y, ..r }
 }
 
 /// The colour of a swatch in the window.
@@ -547,8 +551,8 @@ mod tests {
         board.all[1].pin.name = "abba".into();
         let theme = Theme::ours(Widget::Fullmap);
         let ask = |board: &mut Board, map, names| {
-            board.want(Some((map, names)), (Widget::Fullmap, 1), &theme, 1.0);
-            (board.request.version, board.request.items.len())
+            board.want(Some((map, names)), (Widget::Fullmap, 1, Tone::Normal), &theme, 1.0);
+            (board.asked.version, board.asked.items.len())
         };
         assert_eq!(ask(&mut board, MapId { zone: 2, map: 0 }, true), (0, 0));
         assert_eq!(ask(&mut board, MAP, false), (1, 2));

@@ -1,0 +1,187 @@
+{
+ "format": "remapster-findings/2",
+ "map": "68/5",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T10:37Z",
+   "reviewed": {
+    "decor.svg": "db4965b59821220c9c10949fdd42a201746cf177",
+    "drawing.svg": "bafb2d0ae6b010c09f98b60bebcfb7d7566e24a3",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "30fb1a177df030f4f0eeb9b5732c93abf95bd326"
+   },
+   "coverage": {
+    "F-7": "north ramp open and fading, the cavern's north-west wall follows the ground, pillar wall-1 closed; clean; the flagged drops here are trunks and plants",
+    "G-7": "ramp's east side and the north-east wall join; pillar wall-2 clean",
+    "F-8": "ruin sits right, but its paper fill stops short of the cave wall; west passage open. Drops flagged here are the ruin's roots and low platform, the mound and trunks: rightly without a line",
+    "G-8": "east wall and east ramp mouth join, pillars wall-4 to wall-6 closed; the flagged drops are trunks and the foot of the cave wall, no ledges",
+    "F-9": "the south-west passage is open and fades; 3D of the whole zone shows the way into the next cavern there",
+    "G-9": "south wall of the west cavern joins the passage and the east wall; clean; the flagged drops are a trunk and the foot of the wall",
+    "H-8": "west ramp of the east cavern is open and fades, both sides join the cavern wall; clean",
+    "I-8": "north wall joins, pillars wall-7, 10, 11 and 12 are closed; clean; the flagged drop at (1214, 1050) is the foot of the cave wall",
+    "H-9": "only the cavern's south-west wall at the cell's edge; clean",
+    "I-9": "south ramp open past the data's end, pillars wall-8 and wall-9 closed; clean",
+    "J-8": "both passages run into one junction, as 3D of the whole zone shows; it fades out there and the rock between has one closed outline; clean",
+    "J-9": "tunnel joins, its south end is closed: 3D shows a dead end behind roots; clean"
+   },
+   "summary": "Both caverns, the east tunnel and all eight passages are drawn true to the data, and every spot can be reached. The lines join and the map reads as drawn by hand. Only a small blemish is left, at the back of the ruin."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T11:13Z",
+   "reviewed": {
+    "decor.svg": "a24be5aaf87d8289a870a8618f369c5f53fdf7c9",
+    "drawing.svg": "f1a3085bace734dfd555d62e0f8b3c8be462416c",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "469b5a1078529e78c46f9199825498869ca0102c"
+   },
+   "coverage": {
+    "F-7": "nothing changed here; north ramp open, north-west wall joins, pillar wall-1 closed",
+    "G-7": "nothing changed here; ramp and north-east wall join, pillar wall-2 clean",
+    "F-8": "ruin-fill now meets the cave wall with no strip of floor. ledge-1 tapers out at (819, 1040), where the bank turns gentle: lint's loose end there is meant and fine. The bank's upper step has no line",
+    "G-8": "ledge-1 follows the bank's steep edge and joins the cave wall at (830, 1085); pillars and east ramp as before",
+    "F-9": "nothing changed here; the south-west passage is open and fades",
+    "G-9": "nothing changed here; the south wall joins the passage and the east wall",
+    "H-8": "nothing changed here; the ramp west of the east cavern is open and fades",
+    "H-9": "nothing changed here; only the east cavern's wall at the edge of the cell"
+   },
+   "summary": "The ruin's paper meets the cave wall, and the bank in the west cavern has its ledge, in the right place and open where people walk up. Everything else is as it was: all ways open, all spots reached. One low point is left: the bank's upper step has no line."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "F-8/c1",
+   "box": [
+    758,
+    970,
+    770,
+    1014
+   ],
+   "ids": [
+    "ruin-fill"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The ruin's paper fill stops short of the cave wall",
+   "text": "Inside the ruin a thin strip of the darker floor shows between ruin-fill and the cave wall wall-t3aa40, about 1 to 2 px wide: at the upper left corner near (765, 973), along x 760 to 762 from y 978 to 997, and near (767, 1010). The back edge of ruin-fill runs inside the wall line instead of along it. Right is paper up to the wall: let the back edge follow the wall's own points (766, 970), (759, 977), (759, 998), (767, 1014). The outline ruin and the line ruin-inner are right as they are.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The paper now reaches the cave wall all along the back of the ruin; no strip of floor shows in the preview. I first tried the wall's own points as you gave them, but compose smooths the wall up to about 2 px away from them and draws the ruin over it, so the fill covered part of the wall and left it thin. The back edge therefore follows the inner edge of the wall as the finished map shows it. decor-check still names ruin-fill, because it measures against the unsmoothed line.",
+     "changed": [
+      "ruin-fill"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "At zoom 12 the paper meets the cave wall all along the back of the ruin and no strip of floor is left. The wall is a little thinner there, which does not show at normal size; decor-check's note on it is explained by the smoothing."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F011",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Drawn: ledge-1, along the steep edge of the bank. Measured again, the edge rises 1.5 to 2 yalm within about 1 yalm on its north, east and south-east sides, steeper than the 50 degrees the floor data counts as walkable and more than the climb of 1 yalm. My handoff of r0, that the walkable data runs over it, was too weak a reason: that floor is joined by the west side, which rises gently from about (810, 1042) and is walked up. So the line ends open there, at (819, 1040), and meets the cave wall in the south at (830, 1085). The line on 68/4 can stay as far as this finding goes; I have not seen that map.",
+     "changed": [
+      "ledge-1"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-1 stands on the steep edge: the heights fall 1.3 to 2.2 yalm across it at six places measured. It joins the cave wall in the south and ends open in the north-west, where the bank rises gently from about (810, 1042)."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-8",
+   "box": [
+    815,
+    1034,
+    853,
+    1080
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The raised bank has no line, 68/4 draws the same one",
+   "text": "The halls of this zone have raised banks at their inner corners, with a steep edge of 1.5 to 2 yalms. 68/4 draws that edge as a ledge at (1050,1055); here the bank at the inner corner of the west cavern, round (835,1055) has none. By W-05 a drop of over 1 yalm that people cannot walk up has a line. Right: one plain line along the outer foot of the bank, as ledge-1 on 68/4. If the climb in the brief shows that people can walk up it, say so in the reply: then the line on 68/4 is the one to go.",
+   "status": "fixed"
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "F-8/d3",
+   "box": [
+    816,
+    1048,
+    840,
+    1066
+   ],
+   "ids": [
+    "ledge-1",
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The upper step of the bank has no line",
+   "text": "On top of the bank that ledge-1 borders, a second step has no line. Measured in the height map it rises about 1.5 yalm within 1 yalm at (828, 1050) and at (834, 1051), and about 1.8 yalm within some 1.1 yalm at (819, 1052): as steep as the edge ledge-1 stands on, and over the climb of 1 yalm (W-05). The handoff mound leaves it out because people get up along the gentle south side, but the lower bank is walked up from the west in the same way and has its line. Right: one plain line along the steep part, from about (818, 1053) over (828, 1049) and (834, 1051) to about (838, 1056), ending open where the slope turns gentle, about (836, 1064). ledge-1 itself is right as it is. Also in: G-8.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

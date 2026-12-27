@@ -1,0 +1,356 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "main",
+   "why": "the floor people walk: halls, corridors, the five towers at their entry height, and the four bridges over the corridor crossings",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      247,
+      135,
+      265,
+      153
+     ],
+     "h": [
+      -1,
+      1
+     ]
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      222,
+      267,
+      226,
+      293
+     ],
+     "h": [
+      5.5,
+      6.2
+     ]
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      286,
+      267,
+      290,
+      293
+     ],
+     "h": [
+      5.5,
+      6.2
+     ]
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      247,
+      135,
+      265,
+      153
+     ],
+     "h": [
+      -17,
+      -10
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 1.5,
+     "why": "ceilings, vaults and the upper part of the walls, which lean over the floor's edge"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "si_tua_crjo1"
+     ],
+     "why": "the four bridges at 6 yalm over the corridor crossings"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "si_tua_p2"
+     ],
+     "why": "crossed vault ribs under the ceilings of the round corridor rooms"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      250,
+      215,
+      262,
+      249
+     ],
+     "h": [
+      6.2,
+      15
+     ],
+     "why": "arches between the columns of the north hall"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      250,
+      295,
+      262,
+      329
+     ],
+     "h": [
+      6.2,
+      15
+     ],
+     "why": "arches between the columns of the south hall"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      202,
+      263,
+      214,
+      297
+     ],
+     "h": [
+      6.2,
+      15
+     ],
+     "why": "arches between the columns of the west hall"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      298,
+      263,
+      310,
+      297
+     ],
+     "h": [
+      6.2,
+      15
+     ],
+     "why": "arches between the columns of the east hall"
+    }
+   ]
+  },
+  {
+   "name": "below",
+   "why": "the corridor floor under the four bridges, and the ring 16 yalm down in the north tower",
+   "target": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      219,
+      267,
+      229,
+      293
+     ],
+     "h": [
+      -1,
+      1
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      283,
+      267,
+      293,
+      293
+     ],
+     "h": [
+      -1,
+      1
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      247,
+      135,
+      265,
+      153
+     ],
+     "h": [
+      -17,
+      -10
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 1.5,
+     "why": "the bridges, ceilings and the tower's upper rings"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "si_tua_crjo1"
+     ],
+     "why": "the four bridges, shown in the main trim"
+    },
+    {
+     "op": "drop",
+     "box": [
+      0,
+      155,
+      218,
+      512
+     ],
+     "h": [
+      -60,
+      130
+     ],
+     "why": "west of the crossings: shown in the main trim"
+    },
+    {
+     "op": "drop",
+     "box": [
+      294,
+      155,
+      512,
+      512
+     ],
+     "h": [
+      -60,
+      130
+     ],
+     "why": "east of the crossings: shown in the main trim"
+    },
+    {
+     "op": "drop",
+     "box": [
+      230,
+      155,
+      282,
+      512
+     ],
+     "h": [
+      -60,
+      130
+     ],
+     "why": "between the crossings: shown in the main trim"
+    }
+   ]
+  },
+  {
+   "name": "gallery",
+   "why": "the ledges 16 yalm up around the north and south halls",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      250,
+      215,
+      262,
+      249
+     ],
+     "h": [
+      15.5,
+      17.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      250,
+      295,
+      262,
+      329
+     ],
+     "h": [
+      15.5,
+      17.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": 18,
+     "why": "the hall ceilings at 30 yalm"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_sinpla"
+     ],
+     "why": "loose lattice plates floating in the halls, no floor"
+    },
+    {
+     "op": "drop",
+     "box": [
+      0,
+      0,
+      247,
+      512
+     ],
+     "h": [
+      -60,
+      130
+     ],
+     "why": "everything west of the two halls: only ceilings at this height"
+    },
+    {
+     "op": "drop",
+     "box": [
+      265,
+      0,
+      512,
+      512
+     ],
+     "h": [
+      -60,
+      130
+     ],
+     "why": "everything east of the two halls: only ceilings at this height"
+    },
+    {
+     "op": "drop",
+     "box": [
+      247,
+      0,
+      265,
+      214
+     ],
+     "h": [
+      -60,
+      130
+     ],
+     "why": "the way north of the halls: only ceilings at this height"
+    },
+    {
+     "op": "drop",
+     "box": [
+      247,
+      250,
+      265,
+      294
+     ],
+     "h": [
+      -60,
+      130
+     ],
+     "why": "the rooms between the halls: only ceilings at this height"
+    }
+   ]
+  }
+ ]
+}

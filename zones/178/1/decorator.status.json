@@ -1,0 +1,171 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "dfacc564b922e642ce8e66547faab0b52c7e0230",
+    "edges.geojson": "42c9baae8679ae22520f6f54070a7bf5962a2984",
+    "features.geojson": "393d9a14049d6df4dc675d5b85f01c29d68283d9",
+    "frame.json": "2c685c5d1e4a4ad53b283fb16d973fccfa78b7a8",
+    "trim.json": "ec917ad99d72443c8ad0c2c8377fa2de3f977b5e",
+    "walkable.geojson": "3b64637e880e468a848be087595f06b99945c570"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "724b103acc63b6d29b0a7d1bcbee73fe883a59b0",
+    "edges.geojson": "42c9baae8679ae22520f6f54070a7bf5962a2984",
+    "features.geojson": "393d9a14049d6df4dc675d5b85f01c29d68283d9",
+    "frame.json": "2c685c5d1e4a4ad53b283fb16d973fccfa78b7a8",
+    "trim.json": "ec917ad99d72443c8ad0c2c8377fa2de3f977b5e",
+    "walkable.geojson": "3b64637e880e468a848be087595f06b99945c570"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "passages-without-label",
+   "text": "The two ramps and the spiral lead to other maps of this zone and have no label on purpose: the game map prints none, no file here gives a name, and E-04 says that nothing on a map tells which map a passage leads to. The cartographer asked for a label for the passage at the bottom of the spiral (1024,1134).",
+   "applies_to": {
+    "box": [
+     984,
+     1112,
+     1064,
+     1192
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-ramps-spiral",
+   "text": "The two ramps and the way down the spiral have treads. The brief calls them ramps, but the 3D view shows risers, and the height map goes up in steps of about 0.3 yalm. The slope in each of the five entrance halls is smooth and stays plain.",
+   "applies_to": {
+    "box": [
+     656,
+     840,
+     712,
+     900
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "fountains-dry",
+   "text": "The data flags water in the four fountains (864,992, 1184,992, 864,1312, 1184,1312). The game map shows plain ground there, so they have the paper colour and no water (S-01). The faint ring round each is the one on the game map.",
+   "applies_to": {
+    "box": [
+     832,
+     960,
+     896,
+     1024
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-one-way-spiral",
+   "text": "The ledge in the spiral has a raised rim on the landing side in the 3D view, so it has no one-way arrow.",
+   "applies_to": {
+    "box": [
+     1032,
+     1140,
+     1056,
+     1156
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "basins-water",
+   "text": "The two basins beside the southern great halls are filled as water for F002, to match the zone's other maps. The game map of this map does not tint them blue.",
+   "applies_to": {
+    "box": [
+     784,
+     1352,
+     824,
+     1390
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "dfacc564b922e642ce8e66547faab0b52c7e0230",
+    "edges.geojson": "42c9baae8679ae22520f6f54070a7bf5962a2984",
+    "features.geojson": "393d9a14049d6df4dc675d5b85f01c29d68283d9",
+    "frame.json": "2c685c5d1e4a4ad53b283fb16d973fccfa78b7a8",
+    "trim.json": "ec917ad99d72443c8ad0c2c8377fa2de3f977b5e",
+    "walkable.geojson": "3b64637e880e468a848be087595f06b99945c570"
+   },
+   "outputs": {
+    "decor.svg": "2a595fa15b7d2a584976d172123ce6ccb150bdb6",
+    "labels.json": "10323a457e3356f40c9f717104f414fcfaa38309"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "724b103acc63b6d29b0a7d1bcbee73fe883a59b0",
+    "edges.geojson": "42c9baae8679ae22520f6f54070a7bf5962a2984",
+    "features.geojson": "393d9a14049d6df4dc675d5b85f01c29d68283d9",
+    "frame.json": "2c685c5d1e4a4ad53b283fb16d973fccfa78b7a8",
+    "trim.json": "ec917ad99d72443c8ad0c2c8377fa2de3f977b5e",
+    "walkable.geojson": "3b64637e880e468a848be087595f06b99945c570"
+   },
+   "outputs": {
+    "decor.svg": "37cee92daff197ec0cf77a7a4dbb35f6615fadf3",
+    "labels.json": "10323a457e3356f40c9f717104f414fcfaa38309"
+   }
+  }
+ ]
+}
