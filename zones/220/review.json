@@ -17,6 +17,17 @@
     "220/0": 2,
     "220/101": 2
    }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T23:09Z",
+   "reviewed": {
+    "220/0": "7625eae71b84417e0e7992f5807dd8334faad80d",
+    "220/101": "cef30cf23c54eddb68f77115b5f45a906bce7060"
+   },
+   "summary": "The two decks fit together. The shut door in the north-west of the Lower Deck is a wall now, and the stairs between the maps can be recognised on both. On the Main Deck the wide flight above the landing still does not show, because compose leaves it out; the map's own reviewer has passed that on to compose.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -38,7 +49,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The stairs down to the Lower Deck are not drawn",
@@ -50,6 +61,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both side flights show on 220/0 now, at x 926 to 974 and 1076 to 1124, y 1563 to 1626, in line with those of 220/101, with a plain landing between them. So a player sees where the way down is. The wide flight, y 1435 to 1555, is still missing on the finished map: its lines are drawn, but compose leaves them out. The decorator can do no more about it. The map's reviewer says it goes on as a finding of its own for compose, so I raise it no second time."
     }
    ]
   },
@@ -71,7 +89,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The north-west way is drawn open, but a shut door ends it",
@@ -83,6 +101,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The corridor on 220/101 ends at a wall at x 855, from y 728 to 810, joined at both corners. Nothing is drawn beyond it any more, and 220/0 has no way there either."
     }
    ]
   }
