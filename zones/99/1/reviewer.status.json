@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -158,7 +158,38 @@
    "at": "2026-12-27",
    "why": "regeneration ticket #513",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "1d17647004a34385c634e16c2b01c07e60a96639",
+      "drawing.svg": "6ddd13a2b6bad6c9095664122a4d5c49878eada8",
+      "labels.json": "26f45ed785c66bdb1fda2172591c7c5212fa009a",
+      "map.svg": "9bd77b22300ee7628b03e95b3336bb5d8c71b369"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "data",
+       "cell": "G-8/d4",
+       "severity": "low",
+       "category": "wrong",
+       "title": "Two statues of the original are not in this zone's data"
+      },
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "I-10/c4",
+       "severity": "low",
+       "category": "design",
+       "title": "A darker patch with a straight edge lies on the way past the south passage"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -167,7 +198,35 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-27",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "e77786dcbc12b002f6a50bdf5534b9179aefb082",
+      "frame.json": "858b12c00bccf39824546c78fffa84a58e55c9b3",
+      "walkable.geojson": "1f4fd911b61c451456a9a253b239a59df1183589"
+     },
+     "cartographer": {
+      "edges.geojson": "bca61efcd5b6044d030c442ef9b4f4e6452928c4",
+      "features.geojson": "e77786dcbc12b002f6a50bdf5534b9179aefb082",
+      "frame.json": "858b12c00bccf39824546c78fffa84a58e55c9b3",
+      "trim.json": "5405abf813d32e0ef077cc95485d2b37b8577f28",
+      "walkable.geojson": "1f4fd911b61c451456a9a253b239a59df1183589"
+     },
+     "decorator": {
+      "drawing.svg": "6ddd13a2b6bad6c9095664122a4d5c49878eada8",
+      "edges.geojson": "bca61efcd5b6044d030c442ef9b4f4e6452928c4",
+      "features.geojson": "e77786dcbc12b002f6a50bdf5534b9179aefb082",
+      "frame.json": "858b12c00bccf39824546c78fffa84a58e55c9b3",
+      "trim.json": "5405abf813d32e0ef077cc95485d2b37b8577f28",
+      "walkable.geojson": "1f4fd911b61c451456a9a253b239a59df1183589"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -205,6 +264,16 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "loop 3 started: regeneration ticket #513; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }
