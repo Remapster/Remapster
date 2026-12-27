@@ -1,0 +1,201 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (tunnels 0.999; all floor 0.995); marked not floor, in none of these shares: 148.9 m.u.² of reached floor: tunnels.ops[1] 50 (ledges and root tops high in the walls of the south-east chamber, 6 yalm and more over its floor at -8.6; nobody gets up there); tunnels.ops[2] 22 (ledges high in the walls of the south crossing, 3 yalm and more over its upper floor at -7.9; nobody gets up there); tunnels.ops[3] 20.7 (ledges high in the walls of the north crossing, 4 yalm and more over its upper floor at -4.8; nobody gets up there); tunnels.ops[4] 56.2 (ledges and hollows high in the walls of the north chamber, 4 yalm and more over its floor at about -5; nobody gets up there); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "ad3207b5ae44e2f1fcce5c3a43e46e51356a0d20",
+    "frame.json": "d61cb8bc0f785b0360fd6f807457ea476e24a505",
+    "walkable.geojson": "0b3e773efb1d9c9bd66f5a04957076607ce19368"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-storey",
+   "text": "The map is one storey: no way crosses over another. All level 1 pieces of the brief (P23 to P246) are ledges and root tops in the walls. None is a bridge, so floor-L1 and walls-hidden can stay empty.",
+   "applies_to": {
+    "box": [
+     212,
+     153,
+     304,
+     336
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-drop",
+   "text": "A rock ledge about 4 yalm high runs diagonally across the north crossing, from about (251,221) to (262,228). The north-east side is the upper one (-4.8: the ways to the north chamber's east mouth and to Dragon's Aery), the south-west side the lower one (-8.8). It is a real drop and needs its line across the whole way. People can go down but not up: the way back up is round by the west tunnel and the north chamber. The traced line there is right.",
+   "applies_to": {
+    "box": [
+     250,
+     219,
+     264,
+     230
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-drop",
+   "text": "The same at the south crossing: a rock ledge about 4 yalm high from about (252,250) to (259,259). The north-east side is the upper one (-7.9), the south-west side the lower one (-11.8). The way back up is round by the south-east chamber. The traced line there is right.",
+   "applies_to": {
+    "box": [
+     250,
+     248,
+     261,
+     261
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "game-map-differs",
+   "text": "The game map draws neither the tunnel to Dragon's Aery (the whole north-east arm) nor the second, eastern tunnel between the north crossing and the north chamber, and it shows no ledge at the crossings. The data has all of them, so they are drawn.",
+   "applies_to": {
+    "box": [
+     250,
+     153,
+     304,
+     232
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-chamber-wall",
+   "text": "The north wall of the north chamber has no traced line between about (232,160) and (246,160). The wall is there: close it along the edge of the floor.",
+   "applies_to": {
+    "box": [
+     230,
+     156,
+     248,
+     163
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "east-nook",
+   "text": "The narrow dark strip going north from the east end of the south-east chamber is a steep blind gully (-7 up to about -3), not an exit. The wall closes round it; it has no traced line north of about y 285.",
+   "applies_to": {
+    "box": [
+     299,
+     276,
+     304,
+     287
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-ledges",
+   "text": "Ledges, hollows and root tops high in the walls of the north chamber, both crossings and the south-east chamber count as no floor: they lie 3 to 20 yalm over the floor below and nobody gets up there. Small pale scraps at the edge of the picture are remains of tree trunks and roots, not floor and not walls.",
+   "applies_to": {
+    "box": [
+     215,
+     154,
+     304,
+     304
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "open-ends",
+   "text": "Two ends are straight because the data was cut there, and stay open: the south end at (256,336), the passage to 153/3, and the north-east end at (304,160). The zone line to Dragon's Aery lies before that end, at (287,170); the floor beyond it is the way past the exit, and the zone's data has nothing after x 304. The south tip of the south-east chamber at (287,312) is a closed dead end.",
+   "applies_to": {
+    "box": [
+     252,
+     153,
+     304,
+     337
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trim removes the ceilings, the trees and the hanging roots. The game map draws none of them, and no shape it draws is removed.",
+   "applies_to": {
+    "box": [
+     212,
+     153,
+     304,
+     336
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "ad3207b5ae44e2f1fcce5c3a43e46e51356a0d20",
+    "frame.json": "d61cb8bc0f785b0360fd6f807457ea476e24a505",
+    "walkable.geojson": "0b3e773efb1d9c9bd66f5a04957076607ce19368"
+   },
+   "outputs": {
+    "trim.json": "a3705af83a69bacbc73fe6edda19fce3037c2526"
+   }
+  }
+ ]
+}
