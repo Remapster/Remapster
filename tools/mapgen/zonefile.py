@@ -34,9 +34,7 @@ Where each field comes from (`mapgen zones` writes them again; it keeps what the
 - `type`, `look`, `wade`: an editor's (`mapgen zones 85 --type dungeon`), for the zone, and on a map that differs from it.
   `type` is one of TYPES, what the style guide goes by. A `battlefield` has a `look` too: the type whose look it takes.
   `wade`: whether its water can be walked through; `mapgen zones` writes it once for a new zone (`wades`). Only setup reads
-  them, into frame.json, and a map that is drawn keeps what it was drawn as (frame.py): so nothing here makes a map stale;
-- `decks` of the zone: an editor's, for a ship on whose decks the game says the same map: which place is on which map. Only the
-  addon's pack reads it (tools/addon/README.md).
+  them, into frame.json, and a map that is drawn keeps what it was drawn as (frame.py): so nothing here makes a map stale.
 
 Old data keeps Remapster's numbers: the addon's metadata/ and img/, and names from before 2026-12 (`map1` in old archives, old_id).
 """
@@ -374,8 +372,7 @@ def build(zone, client, repo='.', file_ids=None):
     rest = [{'remapster': n, 'image': e.get('bg')} for n, e in enumerate(entries, 1) if n not in used]
     style = {k: old[k] for k in STYLE if k in old}
     style.setdefault('wade', wades(old.get('look') or old.get('type'), len(records)))
-    return {'format': FORMAT, 'zone': zone, 'name': title, **style, 'maps': maps,
-            **({'remapster_only': rest} if rest else {}), **({'decks': old['decks']} if 'decks' in old else {})}
+    return {'format': FORMAT, 'zone': zone, 'name': title, **style, 'maps': maps, **({'remapster_only': rest} if rest else {})}
 
 
 def with_level(m, level):
