@@ -1,16 +1,18 @@
-# Review r1, map 44/2 (Abdhaljs Isle-Purgonorgo)
+# Review r0 after the zone review, map 44/2 (Abdhaljs Isle-Purgonorgo)
 
-All five findings of the last review are fixed. One new blemish (low) is left: the coast jumps from dark to pale where the sea ends.
+The three findings of the zone review (F007, F008, F009) are fixed. F006 (low) stays open: the coast ends in short dashes at the two open ends of the sea.
 
 What I am unsure of:
 
-- **The strait at the southern beach.** The walkable data still has a gap there. The height map shows ground about 0.4 yalm under the water all the way across, against 6.7 in the bays, so wading is very likely. Nobody has tried it in the game.
-- **The added coast in the north.** coast.north-mouth is on neither the game map nor in the data. It is there so that the water keeps its colour at the coast. An editor may prefer the sea to end without it.
-- **The isles.** S-02 names islets that only the game map has. These ten are in the data too; I applied the rule because nobody can reach them.
-- **The covered ways.** The 17 joints are only about 10 px long, and at normal size they look like pale notches. They follow E-08, so I raised nothing.
+- **The same drawing as 44/1.** I have only this map's drawing. I compared with the game map and the view from above, not with the finished map 44/1. Whether palms and mountains match there is for the zone review. The ridge east of the main peak is two small peaks here.
+- **The open ends of the sea.** My findings F003 and F006 pull against each other: the added pieces of coast keep the water coloured, and they are what looks dashed. I now advise leaving them out and accepting paler water at the very ends. The water there is already a little paler than in the last review; I did not reopen F003 for it.
+- **The strait at the southern beach.** The walkable data has a gap there. The height map shows ground about 0.4 yalm down, so wading is very likely, but nobody has tried it in the game.
+- **The covered ways.** The 17 joints are only about 10 px long and look like pale notches at normal size. They follow E-08.
+
+In the first reviews I took the coast from the texture and called it right. The texture has the cliff tops cut away, so I missed that the coast lay too far inland; the zone review found it.
 
 What the checks list and I did not raise:
 
-- lint: the four loose ends are where the walls hand over to the added coast pieces.
-- drops: I did not go through each of the 219 lines. Those I followed up in the last review were leaning rock along drawn walls, and boulders.
+- lint: the four loose ends are the open ends of the sea.
+- drops: I did not go through each of the 219 lines. The floor and its walls are unchanged since the last review.
 - reach: the whole floor is one piece; the map has no exit.
