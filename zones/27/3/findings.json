@@ -42,6 +42,30 @@
     "K-10": "corridor beyond door _0rd ends open at the data edge; its wall ends are cut square"
    },
    "summary": "The two halves follow the data and the game map: walls join, all doors are open, the wells and hatches are filled, and every walked spot of each half can be reached. The sunken channels in the two hatch chambers look like solid wall and need the pit fill. The rest is two blemishes for compose."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T10:41Z",
+   "reviewed": {
+    "decor.svg": "f046f30659a09fd18b3b86a07c18a28229cb1ab0",
+    "drawing.svg": "3d7f9679fe67bafa340ba5e35de3c674d88fa33b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "56f1834fa96a276fcda3e31bd7ea80cf6acde795"
+   },
+   "coverage": {
+    "G-7": "channel and both outlets filled brown up to their lines, darker than the hatches, floor between them whole; clean",
+    "F-7": "unchanged hall, clean",
+    "F-8": "unchanged corridor, clean",
+    "I-9": "mirrored channel and outlets filled brown up to their lines, hatches unchanged; clean",
+    "J-8": "unchanged corridor, clean",
+    "J-9": "unchanged hall, clean",
+    "K-6": "corridor end open, both walls still cut square (F002)",
+    "L-6": "only the square tips of the two walls (F002)",
+    "L-8": "openings, steps and well clean; the faint darker patch at the north door is still there (F003)",
+    "J-10": "only the square tips of the walls of the corridor beyond _0rd (F002)"
+   },
+   "summary": "The sunken channels in the two hatch chambers are filled as pits now and no longer look like wall. The two halves follow the data and the game map, with all doors open and all floor in each half reached. Only two low blemishes for compose stay open."
   }
  ],
  "findings": [
@@ -65,7 +89,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The sunken channels read as solid wall",
@@ -92,6 +116,13 @@
       "ledge-3",
       "ledge-4"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "In G-7 and I-9 the channel and both outlets are closed along the chamber wall and filled brown right up to their lines; shape and the floor between them are unchanged."
     }
    ]
   },
@@ -125,6 +156,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The walls of both corridors still end square at full width, at x 1472 in K-6 and L-6 and at x 1344 in J-10."
     }
    ]
   },
@@ -156,6 +194,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The faint darker patch below the north door of the east chamber still shows in L-8/c2."
     }
    ]
   }
