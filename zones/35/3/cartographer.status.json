@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "a3b1da6fb7ecd1820d65f7fb4db46284f906a6b5",
+    "features.geojson": "49534210ab3c41455f7bae3d64326c8ddefb7601",
+    "frame.json": "73dc08163d71258a9026f467b202525e01793b97",
+    "trim.json": "9a4c6655d8602525735d637155f675c0ba6ba7b5",
+    "walkable.geojson": "a3a25bd85d8008ab0e26da4c023e15a119341ca9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -124,11 +141,11 @@
   },
   {
    "id": "middle-alone",
-   "text": "The middle building stands alone too. Its north corridor is not on the game map but is walkable floor in the data. It is open at v 800, where the data ends; no passage is listed there, so no floor is drawn past it.",
+   "text": "The middle building stands alone too. Its north corridor is not on the game map but is walkable floor in the data. The data ends at v 800; a short piece of floor past it fades out, as on 35/1. The brief lists no passage there, so where it leads is not known: no label or arrow.",
    "applies_to": {
     "box": [
      984,
-     790,
+     760,
      1064,
      1128
     ]
@@ -162,8 +179,8 @@
    "at": "2026-12-27"
   },
   {
-   "id": "shafts-are-holes",
-   "text": "The shaft in each of the five ring rooms and in the south room of the middle building is marked as a hole: the 3D view shows ring floors of other maps below. That a player can really drop in is not checked in the game; if not, it is a pit. The rim keeps the clover shape of the game map. The device hanging in the south shaft is not drawn as floor.",
+   "id": "shafts-are-pits",
+   "text": "The shaft in each of the five ring rooms and in the south room of the middle building is a pit: no map of the zone has walked floor below it. The rim keeps the clover shape of the game map.",
    "applies_to": {
     "box": [
      1003,
@@ -253,6 +270,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "machine-bridge",
+   "text": "In the south room a bridge leads from the south rim to a platform at (1024, 1088), about 14 px across; both are floor inside the pit. The machine's ring lies on the platform's edge and is open to the south. The game map leaves out bridge and platform.",
+   "applies_to": {
+    "box": [
+     1006,
+     1070,
+     1042,
+     1106
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -269,6 +305,21 @@
    },
    "outputs": {
     "drawing.svg": "575484268d36fee8a686a564508c38432ca09cf7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "a3b1da6fb7ecd1820d65f7fb4db46284f906a6b5",
+    "features.geojson": "49534210ab3c41455f7bae3d64326c8ddefb7601",
+    "frame.json": "73dc08163d71258a9026f467b202525e01793b97",
+    "trim.json": "9a4c6655d8602525735d637155f675c0ba6ba7b5",
+    "walkable.geojson": "a3a25bd85d8008ab0e26da4c023e15a119341ca9"
+   },
+   "outputs": {
+    "drawing.svg": "6bfb9f74cfd3bbf49eb202974aa8ab93daf73b0e"
    }
   }
  ]
