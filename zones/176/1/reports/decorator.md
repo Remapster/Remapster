@@ -1,6 +1,10 @@
-# Decorator report, map 176/1, round r0
+# Decorator report, map 176/1, rounds r0 and r1
 
 There were no remarks and no findings to answer.
+
+## Round r1
+
+The floorplan gained the edge of the raised stage in the plank chamber, with a gap for a rope ramp. It touches nothing of mine, and the decor and labels are unchanged. The ramp gets no stair lines: the pictures show crossed ropes and no treads.
 
 ## Drawn
 
@@ -20,3 +24,4 @@ There were no remarks and no findings to answer.
 - **Ponds**: the game's 3D shapes show no water surface in the three hollows, only rock bottoms. The green of the game map decided it.
 - **Drops**: whether people can jump down at the ledge near (1662, 1315) or from the walkway of the south chamber. I found no evidence either way, so there are no red arrows.
 - **Rock steps**: I drew the four real steps in each tunnel. compose adds a fifth line between the two closest ones.
+- **Rope ramp**: the pictures show a frame of crossed ropes in the gap of the stage's edge. It could also be a barrier; I kept to the cartographer's reading.
