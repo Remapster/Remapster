@@ -1,0 +1,58 @@
+{
+ "format": "remapster-findings/2",
+ "map": "54/8",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T12:21Z",
+   "reviewed": {
+    "decor.svg": "1169d71ca2d32bc2dd978538fd1f39bee22c714a",
+    "drawing.svg": "ccdb918e1e65558a4f061f2b5370a7880985227a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "bad77544a5ae0e3a9dfd015fda8dd7f2461b3478"
+   },
+   "coverage": {
+    "H-7": "only the north passage: open, dashed under the rock, fades out; clean",
+    "H-8": "caves, three rock pillars, gates and crate stack fit the data; all doors open; the drops the check lists are crates and goods, rightly without a line. The cells under two decks read as rooms on the deck, see the finding",
+    "I-8": "east cave with its large rock pillar, gate and east passage fit the data; the way round the pillar is open on both sides; clean",
+    "H-9": "only the south passage: open, dashed under the rock, fades out; clean"
+   },
+   "summary": "The caves, corridors, gates, rock pillars and the three open passages follow the data and read well. On two of the three wooden platforms the cells below are drawn as solid as walls on the deck, so half of each deck looks like rooms on the deck's own level."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-8/a2",
+   "box": [
+    972,
+    1000,
+    1000,
+    1048
+   ],
+   "ids": [
+    "floor-8",
+    "floor-9"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The cells under two decks are drawn as walls on the deck",
+   "text": "Also in: H-8/a3. The back wall of the cells (y 1008 in floor-8, y 1040 in floor-9) and the partitions between them are solid, full-strength lines on the deck's colour. The height map and mg view show each deck as one open, flat floor at 19.3 yalm, from its front edge to the cave wall; the cells are about 3 yalm lower, under it. As drawn, a player takes the front half of the deck for three rooms on the deck's level, and the deck for a strip half as deep. The north-west platform (ledge-1), which has no cells, reads right. F-07 has a whole level above another drawn like a bridge: what lies below is covered, and where there is no room for two dashes it is one short, faint line, so crumbs of dashes are not the only other choice. Right looks like this: the decks' outer edges and ramp sides stay solid, the front keeps its three door gaps on each platform, and the back wall and the inner partitions are clearly fainter than the edges, as covered lines. Lines on walls-hidden get that from compose when they are short. Keep ledge-2 and ledge-3 and the six door openings. If compose or the room check does not allow it for a room's lines, say so in your reply.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
