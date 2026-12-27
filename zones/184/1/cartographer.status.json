@@ -1,0 +1,177 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "49b4cfbbf90c1bd5a132e9beea321ea2841587b0",
+    "features.geojson": "d80d11dc5803d0d51c55ea36710262a3c28f55e7",
+    "frame.json": "446fc5b8fff65a02084e6a60a0418c91f50642a6",
+    "trim.json": "80066f2aa68213ff1b555c50809c36a9361d1786",
+    "walkable.geojson": "f57693f7839c66564223f21398b0a55f49d804bf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stair-tops-open",
+   "text": "The top end of each spiral, at u 704, has no line on purpose: it is the passage to map 2 at 12 yalms. The hall beside it lies at 0, so there is a 12 yalm face there that no one climbs. In the south-west people do walk below it, out of the west corridor. Stairs drawn up to u 704, and the button to map 2 there, make this clear.",
+   "applies_to": {
+    "box": [
+     696,
+     848,
+     722,
+     892
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stair-tops-open-south",
+   "text": "As stair-tops-open, for the south-west spiral.",
+   "applies_to": {
+    "box": [
+     696,
+     1156,
+     722,
+     1200
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-seen",
+   "text": "Stairs, left as plain floor: both spirals over three quarters of the ring between radius 19 and 57. North-west round (704, 832): from the foot at v 832, east side, over north and west to the top at u 704, south side. South-west round (704, 1216): from the foot at v 1216, east side, over south and west to the top at u 704, north side. The south-east quarter of the first and the north-east quarter of the second are level hall floor. Stairs also go down from the west corridor, from about u 706 round the bend to v 1088 (0 to -8 yalms), and down the south exit from v 1430.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "way-under-stairs",
+   "text": "The west corridor runs on below the last part of the south-west spiral into the hall. The ring's line across its mouth is the edge of the stairs above, not a wall; the dashed line is the corridor's south side below. The game map stops at the ring.",
+   "applies_to": {
+    "box": [
+     646,
+     1158,
+     706,
+     1218
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pits-water",
+   "text": "The four grated pits are closed outlines without floor and without a pit mark. The game map fills them with the grey-green of water and the data flags water in them, so they are left for the water colour. Without that fill they look like empty paper. Nobody gets in; the line across each mouth is a low sill.",
+   "applies_to": {
+    "box": [
+     855,
+     855,
+     1319,
+     1431
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "basement-stairs",
+   "text": "The way east from the west corridor is on no game map beyond its mouth. It is in the data: it goes down to map 15.",
+   "applies_to": {
+    "box": [
+     655,
+     998,
+     790,
+     1122
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "straight-walls",
+   "text": "The half columns along all halls and corridors, 3 to 5 px deep, are left out (W-07). The lobes of the halls are circles of 54 px radius, as in the data.",
+   "applies_to": {
+    "box": [
+     623,
+     623,
+     1425,
+     1430
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "outer-line",
+   "text": "The faint lobed line the game map draws round the whole floor, the outside of the tower, is not in the floorplan: it has no shape in the data and is no wall people meet. It is open whether the decorator adds it.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "49b4cfbbf90c1bd5a132e9beea321ea2841587b0",
+    "features.geojson": "d80d11dc5803d0d51c55ea36710262a3c28f55e7",
+    "frame.json": "446fc5b8fff65a02084e6a60a0418c91f50642a6",
+    "trim.json": "80066f2aa68213ff1b555c50809c36a9361d1786",
+    "walkable.geojson": "f57693f7839c66564223f21398b0a55f49d804bf"
+   },
+   "outputs": {
+    "drawing.svg": "1e9301a90fe09713a47b4b028c0f664a38b2f071"
+   }
+  }
+ ]
+}
