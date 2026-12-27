@@ -22,6 +22,20 @@
     "176/4": 2,
     "176/5": 2
    }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T09:46Z",
+   "reviewed": {
+    "176/1": "31c2d6853adb8c6d924f05a3711052285a1a1445",
+    "176/2": "9a8fe19f8d8fe88326c2186b4680d79d75c88554",
+    "176/3": "89e76fe316322c2eab6efce1b734d0af1db6db04",
+    "176/4": "d8aa2955ec5c86b5c4c44dde660f0c1cd9ff1f76",
+    "176/5": "e446f35aa7088d1aeffd27932469503e72c2b5c3"
+   },
+   "summary": "All nine findings are fixed, and the five maps now read as drawn by one hand: drops, mounds, deck edges, doors and passages look the same on each. The passages are still open and in line on both sides. Nothing new.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -43,7 +57,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Three one-way drops have no red arrow, unlike those on maps 3, 4 and 5",
@@ -55,6 +69,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "drop-north, drop-middle and drop-south cross the three ledges, tail on the high floor and head on the low one, in the same style as on maps 3, 4 and 5"
     }
    ]
   },
@@ -74,7 +95,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The one-way drop beside the passages to map 2 has no red arrow",
@@ -86,6 +107,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "drop.map2-ledge crosses the ledge from the upper way to the floor of the ring, and its head is clear of the walls"
     }
    ]
   },
@@ -112,7 +140,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The mounds of the north chamber have wall outlines; map 4 draws the same mounds as circles",
@@ -124,6 +152,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "the eight outlines are gone, the floor is plain and the outer wall is whole"
     }
    ]
   },
@@ -154,7 +189,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Draw the mounds of the north chamber as on map 4",
@@ -166,6 +201,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "twelve circles with paper inside stand at the mounds, drawn as on map 4"
     }
    ]
   },
@@ -182,7 +224,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Bare mounds that map 4 draws are missing here",
@@ -194,6 +236,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "the five mounds are drawn as on map 4; a sixth of the same kind was added in the west caves, near (755, 799)"
     }
    ]
   },
@@ -213,7 +262,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The edge of the plank deck has no line; map 3 has one on the same deck",
@@ -225,6 +274,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "a built line follows the deck edge from the east wall to the stairs, as on map 3, and the stairs are open"
     }
    ]
   },
@@ -245,7 +301,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Two small niches are drawn that maps 1 and 4 leave out",
@@ -257,6 +313,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "both niches are gone and the wall runs on past them, as on maps 1 and 4"
     }
    ]
   },
@@ -277,7 +340,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The doorway is drawn as bumps in the rock, on the other maps as two short jambs",
@@ -289,6 +352,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "two short straight lines stand at the door and both walls run past it, as on the other maps"
     }
    ]
   },
@@ -308,7 +378,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The passage to map 1 has dashed sides, all other passages solid ones",
@@ -320,6 +390,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "the sides of the way to map 1 are solid and fade out, as on map 1"
     }
    ]
   }

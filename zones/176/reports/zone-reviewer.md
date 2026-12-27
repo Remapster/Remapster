@@ -1,15 +1,14 @@
-# Zone review r0, zone 176 (Sea Serpent Grotto)
+# Zone review r1, zone 176 (Sea Serpent Grotto)
 
-I looked at the five finished maps whole beside the game map, compared the eight listed passages from both sides, and looked closer at the drops, chambers and doors in the heightmap, the texture and partly in 3D.
+I looked at the four changed maps whole and at the spot of each open finding up close. All nine findings are fixed, and I have no new ones. Map 3 did not change; I did not look at it again.
 
-Nine findings: two medium, seven low. The two medium ones ask for red arrows at four drops, three on map 2 and one on map 1.
+## For the editors to decide
+
+- **Central chamber of map 1** (around 1280, 1560): the raised way stands 7 to 8 yalms above the floor beside it and has no red arrow. The decorator names it too. I raised nothing, because the edge runs along the way and not across it. If every drop people can jump down is to have an arrow, this one needs some.
+- **Edge of the plank decks on maps 1 and 3**: the cartographer measures a step of 0.87 yalm where people stand, less than the 1 yalm of W-05. I measured about 1.1 and 1.4 on the heightmap. Both maps now have the line. If it is to go, it must go on both.
 
 ## What I am unsure of
 
-- **Central chamber of map 1** (around 1280, 1560): the upper way stands about 7 yalms above the floor on both sides. People can probably jump off it, so an arrow could stand there too. I did not ask for one: it is an edge along a way, not a drop across one, and the chamber is already full.
-- **Drops**: that they work one way only comes from their height of about 10 yalms, not from a test in the game.
-- **Mounds**: maps 2 and 4 draw them in two ways. I chose map 4's circles because they are simpler. If people cannot step on the mounds, map 2's outlines could be defended, and map 4 would have to change instead.
-- **Niches**: I saw one on map 5 and one on map 4 in 3D. The others I judged by the texture alone.
-- **Dashed passage on map 4**: compose may have set the dashes for a reason in the data that I cannot see.
-- **Hall behind the door on map 4**: it is a room there, while the like chambers on maps 1, 2 and 3 are floor with walls. The game may keep that one apart, so I raised nothing.
-- **Dark, wet-looking ground** in several caverns is drawn as floor on all maps. The game map shows no water there, so I left it.
+- That the drops work one way only comes from their height, not from a test in the game.
+- Whether people can step on the mounds. They are drawn as circles, not as walls.
+- Map 4 leaves out two mounds at the edge of its hall, near (927, 1381) and (1001, 1440), while map 2 draws all of its own. It is too small to raise.
