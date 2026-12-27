@@ -1,0 +1,120 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "6e2c00dcd654bea88858f9f18685d2ae09959aaf",
+      "drawing.svg": "90ba3eae7924e9872244485a200086392ddb0033",
+      "labels.json": "01bd86952aa253c64a47f3ee1b4932b07b16143c",
+      "map.svg": "1d66e3c1791a7ca5a2dab05c8eef12e5c4b903c3"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "K-11/a4",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The platform in the end hall has no ledge on its two sides"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "H-6/d3",
+       "severity": "medium",
+       "category": "missing",
+       "title": "Two lava pools at the mouth of the south corridor are missing"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "E-7/b2",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "The road past exit z1qk turns back east, away from its arrow"
+      },
+      {
+       "id": "F004",
+       "role": "decorator",
+       "cell": "E-7/a2",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "The arrow of exit z1qk does not start at the end of its road"
+      },
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "J-9/a1",
+       "severity": "low",
+       "category": "missing",
+       "title": "The low chamber has no west side under the corridor"
+      },
+      {
+       "id": "F006",
+       "role": "cartographer",
+       "cell": "L-9/a2",
+       "severity": "low",
+       "category": "missing",
+       "title": "Door _1q9 has no doorway"
+      },
+      {
+       "id": "F007",
+       "role": "cartographer",
+       "cell": "I-7/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "A sliver of floor between the south pool and the wall"
+      },
+      {
+       "id": "F008",
+       "role": "decorator",
+       "cell": "J-8/d4",
+       "severity": "low",
+       "category": "readability",
+       "title": "The cauldron's ring runs into the wall"
+      },
+      {
+       "id": "F009",
+       "role": "compose",
+       "cell": "K-9/a2",
+       "severity": "low",
+       "category": "design",
+       "title": "Small tone patches with hard edges"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 4 medium, 4 low, sent back from the cartographer"
+  }
+ ]
+}

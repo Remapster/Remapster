@@ -1,0 +1,337 @@
+{
+ "format": "remapster-findings/2",
+ "map": "62/2",
+ "next_id": 10,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T09:59Z",
+   "reviewed": {
+    "decor.svg": "6e2c00dcd654bea88858f9f18685d2ae09959aaf",
+    "drawing.svg": "90ba3eae7924e9872244485a200086392ddb0033",
+    "labels.json": "01bd86952aa253c64a47f3ee1b4932b07b16143c",
+    "map.svg": "1d66e3c1791a7ca5a2dab05c8eef12e5c4b903c3"
+   },
+   "coverage": {
+    "E-6": "the high tunnel's loop follows the data and the game map; walls clean",
+    "F-6": "north end of the canyon as a closed pit, bridge at v 800 open to both upper ledges; clean",
+    "E-7": "the arrow of z1qk starts at the bend, not at the road's end; the lower cave is right; a small tone step in c3",
+    "F-7": "upper and lower way part as the handoff says; doors _1qe and _1qd's neighbours open; small tone wedge in a1",
+    "G-7": "hall with its pools and the furnace right; the north wall is whole under the high tunnel; z1qi's short arrow and name read well",
+    "H-6": "hall and pool right, but the two pools at the mouth of the south corridor are missing",
+    "H-7": "corridor, alcove and door _1qc clean",
+    "I-6": "corridors follow data and game map; clean",
+    "J-6": "wide bend and the way east clean",
+    "I-7": "hall with both pools and all ways right; a sliver of floor stays between the south pool and the wall",
+    "J-7": "corridor down to the canyon clean",
+    "K-6": "alcove and passage to 62/1 open, runs on and fades",
+    "D-9": "the way out bends north as in the data, fades; arrow starts at its end; the shade step in d3 is the ramp's",
+    "E-8": "corridor clean",
+    "E-9": "fork clean, both ways open",
+    "G-8": "both pools and the way south right; the west end of the long canyon closed as on the game map",
+    "F-9": "south end of the canyon right",
+    "G-9": "door _1qn, alcove and bend clean",
+    "F-8": "walkways end where the data's do, both bridges open; hall pool and door _1qd right",
+    "H-9": "hall with both pools and ways right",
+    "I-9": "door _1qb, dead end and fork clean; the shade step in c3 is the ramp's",
+    "H-8": "bridge and both walkways open, stubs end as in the data; clean",
+    "I-8": "the sloping way climbs to the ledge and cave with nothing across it; the walkway under it is a dead end, rightly closed",
+    "J-8": "canyon walkways, low tunnel and door _1qa right; the cauldron's ring runs into the wall",
+    "K-8": "east end of the canyon right",
+    "J-9": "corridor and doors right; the low chamber lacks its west side under the corridor",
+    "K-9": "hall and causeway open between the pits; a hard-edged darker patch in a1 to a2",
+    "L-9": "passage to 62/1 open and fading, but door _1q9 has no doorway like the other doors",
+    "E-10": "round end with its pool right, way round it open",
+    "F-10": "passage to 62/1 open and fading",
+    "I-10": "round end with its pool, passage to 62/1 open and fading",
+    "J-10": "lava cavern's west side and pillars right",
+    "J-11": "west half of the end hall right",
+    "K-10": "causeway open from hall to hall, door _1qp right; clean",
+    "L-10": "cavern's east side right",
+    "K-11": "hall, pools, pillars and barrier right, but the sheer sides of the raised platform have no line",
+    "K-12": "south niche of the end hall closed, as in the data"
+   },
+   "summary": "The map is close to the game map and shows more: both canyons, the upper and lower ways, the lava cavern and the hall behind it are in the right place, and every way is open. What is missing are the sheer sides of the platform in the end hall and two lava pools in the northern hall. The arrow of the north-western exit starts at a bend instead of at the end of its road; the rest is small."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "K-11/a4",
+   "box": [
+    1345,
+    1436,
+    1408,
+    1464
+   ],
+   "ids": [
+    "wall-62",
+    "wall-63",
+    "wall-36"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The platform in the end hall has no ledge on its two sides",
+   "text": "The floor round the barrier rises from north to south, and its west and east sides are sheer rock. measure.py line at y 1448 gives 15.9 to 20.1 yalm within 2 px at x 1347 to 1349, and the same at x 1405 to 1403; at y 1458 it goes from 15.9 to 22.5 in two steps. The map shows one open floor there, so a player would think they can walk from the side bays straight onto the platform. mg view from (1330,1444), yaw 110, and from (1425,1444), yaw 250, shows both rock faces. Right (W-05): a natural line on each side, west from the pool wall-62 at about (1347,1443) south along x 1347 to 1349 to the hall's wall wall-36 at about (1347,1462), east the mirror of it from wall-63 at about (1405,1443) along x 1405 to 1403 to about (1405,1462). The ramp from the north between the two pools stays open. Also in: J-11 lies beside it, nothing to change there.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "H-6/d3",
+   "box": [
+    1038,
+    782,
+    1078,
+    799
+   ],
+   "ids": [
+    "wall-8",
+    "wall-11"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Two lava pools at the mouth of the south corridor are missing",
+   "text": "The texture and the height map show two pools where the hall opens into the corridor to the south: one at about (1040,784) to (1053,794), one at about (1060,787) to (1075,797). The lava lies at -14 yalm, the floor beside it at -9.7 to -10.1, so people cannot walk there, and the way between the pools is only about 8 px wide. The map has plain floor across the whole mouth, while the pool wall-56 in the same hall, of the same kind, is drawn. Right (W-12): two closed outlines with data-pit, their floor taken out, and the way between them open. Where a pool touches the hall's wall, its outline can share that line.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "E-7/b2",
+   "box": [
+    596,
+    835,
+    668,
+    875
+   ],
+   "ids": [
+    "floor-5"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The road past exit z1qk turns back east, away from its arrow",
+   "text": "The exit z1qk at (608,835) leads south (90 degrees). The game map draws the road only a little past it, to about y 865, fading while it still runs south. floor-5 goes on round the bend and 50 px back east, so the road fades at about (660,862) between the two caves, and there is no room for the arrow where it ends. The arrow now starts at (588,862) at the outer side of the bend, across the dashed line from the road, and points west, where no way goes (E-05: the arrow starts where the drawn road ends). Right (E-02): let floor-5 run straight on south from (598..618,835) for 32 px or a little more, to about y 870, open at its south end and without the turn east. The decorator can then start the arrow of exit.zone_line:z1qk at that end, pointing south as on the game map, with the name beside it.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "decorator",
+   "cell": "E-7/a2",
+   "box": [
+    534,
+    850,
+    590,
+    874
+   ],
+   "ids": [
+    "exit.zone_line:z1qk"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The arrow of exit z1qk does not start at the end of its road",
+   "text": "The arrow starts at (588,862), at the outer side of a bend, and points west; the drawn road ends at about (660,862) in the east. It looks as if the way out broke through the tunnel's wall (E-05). Once the cartographer has ended floor-5 in the south, set the arrow at that open end, at about (608,872), pointing south as the game map does, and move the name to fit, clear of the lower cave that begins at about y 908; a short arrow is enough. Look at the drawing you get: if floor-5 is unchanged, say so in your reply.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "cartographer",
+   "cell": "J-9/a1",
+   "box": [
+    1226,
+    1098,
+    1242,
+    1132
+   ],
+   "ids": [
+    "wall-24",
+    "wall-26",
+    "wall-19"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The low chamber has no west side under the corridor",
+   "text": "The chamber at -10 yalm runs on under the corridor at +10. Its east side is there, dashed (wall-26), its west side is not, so the dashed tunnel seems to run out into the corridor. The lower trim has that side from about (1239,1101) by (1230,1110) and (1228,1118) down to (1228,1130), where wall-19 begins. Right (F-07): the same side on walls-hidden, to meet wall-19, at least for the part under the corridor, y 1112 to 1130.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "role": "cartographer",
+   "cell": "L-9/a2",
+   "box": [
+    1468,
+    1109,
+    1476,
+    1131
+   ],
+   "ids": [
+    "wall-37",
+    "floor-10"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Door _1q9 has no doorway",
+   "text": "At the passage to 62/1 the door _1q9 stands at (1472,1120), 6 yalm or 9.6 px wide, and the texture shows its frame across the corridor. The map leaves the corridor 18 px wide there, while the other doors of this kind have their two short pieces, such as wall-68 and wall-69 at _1ql. Right (R-06 of the dungeon page): the same two short built pieces at x 1472, from the corridor's walls at y 1111 and y 1129 to about y 1115 and y 1125. The way stays open between them.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "role": "cartographer",
+   "cell": "I-7/b3",
+   "box": [
+    1108,
+    918,
+    1138,
+    928
+   ],
+   "ids": [
+    "wall-58",
+    "wall-16"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "A sliver of floor between the south pool and the wall",
+   "text": "The south side of the pool wall-58, at y 924, runs 2 px beside the hall's wall wall-16, at y 926, and a thin strip of floor shows between the two lines. In the data the pool lies right at the wall, and the north pool wall-57 meets its wall. Right: let the south side of wall-58 lie on wall-16 from about (1112,926) to (1126,926), so that one line stands there.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "role": "decorator",
+   "cell": "J-8/d4",
+   "box": [
+    1302,
+    1058,
+    1322,
+    1080
+   ],
+   "ids": [
+    "cauldron"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The cauldron's ring runs into the wall",
+   "text": "The outer circle, centre (1312,1069) and radius 8, touches the wall wall-35 south of it, and the two lines make one thick blot. In the height map the cauldron is about 6 px in radius, round (1312,1070). Right: a radius of about 6 and the inner circle smaller with it, so that floor shows between ring and wall. Its place stays.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F009",
+   "role": "compose",
+   "cell": "K-9/a2",
+   "box": [
+    1346,
+    1112,
+    1367,
+    1134
+   ],
+   "ids": [
+    "floor-3"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Small tone patches with hard edges",
+   "text": "Beside the pit wall-46 lies a darker patch with a hard, ragged edge, about 20 by 20 px along the bank. It is the slope down to the lava, a strip well under the 40 square yalms of H-04 inside the hall's one level, and it reads as a stain. Right: the tone of the hall runs on to the line. Also in: F-7/a1, a small paler wedge at about (706,857) to (712,863) on the lower walkway.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
