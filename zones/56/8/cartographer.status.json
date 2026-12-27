@@ -36,6 +36,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "4011ac22431613048730a61f787ae0b5fa6218e2",
+    "features.geojson": "b95057cee9a5e2050dd6452957e2b49a30ba6559",
+    "frame.json": "eb78593baa5761cacc1b9abe10149cef7a1e837f",
+    "trim.json": "324af325035ecd739282505a0d1fcca02646330c",
+    "walkable.geojson": "ee758be404c3d94a750777c510fdecd40d73f45e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -139,7 +156,7 @@
   },
   {
    "id": "broken-stairs",
-   "text": "The two southern storehouses at (1051, 1138) and (1190, 1138) have no stair left: the height stays 15.4 where it would be, and mg view shows broken steps lying on the ground. Their decks are closed all round and marked as unreached, so their lines are paler on purpose. The surveyor's note storehouses says each deck has its own stairs.",
+   "text": "The two southern storehouses at (1051, 1138) and (1190, 1138) have no stair left: the height stays 15.4 where it would be, and mg view shows broken steps lying on the ground. Their decks are closed all round, with full lines like the other decks: draw no stairs there. The surveyor's note storehouses says each deck has its own stairs.",
    "applies_to": {
     "box": [
      1036,
@@ -196,7 +213,7 @@
   },
   {
    "id": "passage-necks",
-   "text": "doors reports a wall through _1kl, _1km and _1kp because the tunnel's side walls lie inside the door boxes. The way itself is open, 10 to 13 px wide. _jk4 is a gate frame across a tunnel and stays open.",
+   "text": "doors reports a wall through _1kl, _1km and _1kp because the tunnel's side walls lie inside the door boxes. The way itself is open, 10 to 13 px wide. At _jk4, (966, 1056), two short built walls narrow the tunnel to the 8 px of its door; the southern one is only 3 px long, which lint calls a stub.",
    "applies_to": {
     "box": [
      652,
@@ -242,6 +259,21 @@
    },
    "outputs": {
     "drawing.svg": "51d53a65f304dc05abe0f39e96c1525fb8b3560e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "4011ac22431613048730a61f787ae0b5fa6218e2",
+    "features.geojson": "b95057cee9a5e2050dd6452957e2b49a30ba6559",
+    "frame.json": "eb78593baa5761cacc1b9abe10149cef7a1e837f",
+    "trim.json": "324af325035ecd739282505a0d1fcca02646330c",
+    "walkable.geojson": "ee758be404c3d94a750777c510fdecd40d73f45e"
+   },
+   "outputs": {
+    "drawing.svg": "efa34fbc560d533df8f68ec551f43121db085669"
    }
   }
  ]
