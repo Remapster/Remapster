@@ -5,7 +5,7 @@
 //! ```
 use rm_core::{
     draw::Pixels,
-    map_look::MapLook,
+    map_look::{MapLook, Picture, Sheet},
     work::{Done, MapId, TILE, TILE_MAP, TileKey, Wanted},
 };
 use rm_raster::{Folders, Worker};
@@ -108,11 +108,14 @@ fn read_png(file: &Path) -> Pixels {
     Pixels { w: info.width, h: info.height, data }
 }
 
-/// What a tile of the real maps costs on this thread, flat and with the old paper, and reading that paper.
+/// What a tile of the real maps costs on this thread, flat, with the old paper and with a theme's picture, and reading that
+/// paper.
 #[test]
 #[ignore = "needs a map pack"]
 fn what_the_paper_costs() {
     let pack = std::env::var("PACK").unwrap();
+    let stars = include_bytes!("../../../tests/themes/looks/night/pictures/stars.jpg");
+    let own = Picture { name: "stars.jpg".into(), data: Arc::new(stars.to_vec()) };
     let mut worker = Worker::new(Folders { maps: (&pack).into(), themes: "".into(), settings: "".into() });
     let index = loop {
         if let Some(Done::Index(index)) = worker.step(&Wanted::default(), &mut Vec::new) {
@@ -120,24 +123,28 @@ fn what_the_paper_costs() {
         }
     };
     let maps = index.zones.iter().flat_map(|(zone, z)| z.maps.keys().map(|map| MapId { zone: *zone, map: *map }));
-    let (mut times, mut read, mut received, mut last) = ([(); 4].map(|_| [vec![], vec![]]), vec![], 0, None);
+    let (mut times, mut read, mut received, mut last) = ([(); 4].map(|_| [vec![], vec![], vec![]]), vec![], 0, None);
     for map in maps.step_by(6) {
         // The first tile of a map also reads the map, and the first of a tone its paper.
         for (level, x, y) in (0..4u8).flat_map(|level| [(level, 0, 0), (level, (1 << level) / 2, (1 << level) / 2)]) {
-            for (round, paper) in [false, true, false, true].into_iter().enumerate() {
+            for (round, sheet) in [0, 1, 2, 0, 1, 2].into_iter().enumerate() {
                 let ours = MapLook::ours(index.tone(map.zone));
-                let looks = Arc::new(vec![(0, ours.without_sheet()), (1, ours.clone())]);
-                let key = TileKey { map, level, x, y, look: paper.into() };
+                let mut with_own = ours.clone();
+                with_own.sheet = Some(Sheet::Own(own.clone()));
+                let looks = Arc::new(vec![(0, ours.without_sheet()), (1, ours.clone()), (2, with_own)]);
+                let key = TileKey { map, level, x, y, look: sheet };
                 let wanted = Wanted { tiles: vec![key], looks, received, ..Default::default() };
                 let mut memory = vec![0; (TILE * TILE * 4) as usize];
-                let start = std::time::Instant::now();
-                let Some(Done::Tile { .. }) = worker.step(&wanted, &mut || std::mem::take(&mut memory)) else {
-                    panic!()
+                // The player's pins and the themes come first.
+                let took = loop {
+                    let start = std::time::Instant::now();
+                    if let Some(Done::Tile { .. }) = worker.step(&wanted, &mut || std::mem::take(&mut memory)) {
+                        break start.elapsed().as_secs_f64() * 1e3;
+                    }
                 };
-                let took = start.elapsed().as_secs_f64() * 1e3;
                 received += 1;
-                if round >= 2 {
-                    times[usize::from(level)][usize::from(paper)].push(took);
+                if round >= 3 {
+                    times[usize::from(level)][sheet as usize].push(took);
                 }
                 let tone = index.tone(map.zone);
                 if round == 1 && Some(tone) != last {
@@ -151,8 +158,9 @@ fn what_the_paper_costs() {
         all.sort_by(f64::total_cmp);
         all[all.len() / 2]
     };
-    for (level, [flat, paper]) in times.iter_mut().enumerate() {
-        println!("level {level}: {:.2} ms flat, {:.2} ms with the paper", middle(flat), middle(paper));
+    for (level, [flat, paper, own]) in times.iter_mut().enumerate() {
+        let [flat, paper, own] = [flat, paper, own].map(middle);
+        println!("level {level}: {flat:.2} ms flat, {paper:.2} ms with the paper, {own:.2} ms with a theme's picture");
     }
     println!("the first tile of another tone: {read:.1?} ms");
 }

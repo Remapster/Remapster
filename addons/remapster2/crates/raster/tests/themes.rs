@@ -1226,7 +1226,8 @@ fn the_guide_says_what_is_there() {
     run.says(&["right again"]);
 
     run.wanted.zip = (1, Name::new("moss"));
-    run.says(&["themes/moss-1.0.zip is there now"]);
+    // The guide's paper is for a picture of bark, and here it is one of stars.
+    run.says(&["themes/moss-1.0.zip is there now", "The map gives the picture bark.jpg the colour of the paper"]);
 }
 
 /// As Notepad and PowerShell write them.
