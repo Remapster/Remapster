@@ -1,0 +1,207 @@
+{
+ "format": "remapster-findings/2",
+ "map": "195/16",
+ "next_id": 5,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T08:57Z",
+   "reviewed": {
+    "decor.svg": "8a6a3becb411de9403db24b20617c7be763d5e1d",
+    "drawing.svg": "57a855b9cc23fb15e1bca1e546e31ad19cea2176",
+    "labels.json": "4a594eb931d1ea0cc8dbf1fbbfd9767a021f9ab7",
+    "map.svg": "67b31d87cca8cbda3e0b794859d691a78bc62df7"
+   },
+   "coverage": {
+    "C-4": "corridor, two side chambers and stairs match the texture; doorways open",
+    "D-4": "exit way fades, dashed under rock; end chamber and stairs are fine",
+    "C-5": "corridor corner closes, stairs across the climb",
+    "D-5": "chamber open on three sides, laid floor passes to rock without a seam",
+    "E-5": "cave way bends round the block, both walls join; clean",
+    "D-6": "two caves and the ways round the block match the texture",
+    "E-6": "both shelf ledges stand on the measured shelf, their open ends are where it slopes down; dead end closed",
+    "D-7": "south end of the cave closes cleanly",
+    "G-7": "exit way fades under rock, arrow starts past its end, label clear",
+    "H-7": "corridor with its cut corner closes; two flights of stairs with a landing",
+    "I-6": "dead end north of the chamber closes, shape as in the texture",
+    "J-6": "cave and its small north-west nook match; the arrow head lies free",
+    "I-7": "chamber open on three sides, fork of the cave ways is right",
+    "J-7": "ledge-2 closes the tunnel mouth; one-way-2 runs over the west wall and its light border pales the walls; ragged pale bits in the tunnel below it",
+    "K-7": "ledge-3 closes the tunnel mouth; one-way-3 runs along and over the north wall; pale ragged rim in the cave",
+    "L-6": "tunnel bend matches; ragged pale rim on its floor",
+    "L-7": "cave and both ways match the heights; pale rim along the cave wall",
+    "M-6": "tunnel comes down to the chamber door, closed on both sides",
+    "N-6": "exit way fades under rock, arrow points north from its end",
+    "M-7": "chamber, round cave with its shelf (ledge-12) and corridor match; the ledge's open end is where the shelf slopes down",
+    "N-7": "corridor climbs shade by shade, stairs across the climb",
+    "A-8": "dead end and round cave match; ledge-8 stands on the shelf edge",
+    "B-8": "cave bulge matches the texture",
+    "A-9": "cave way bends into the chamber; clean",
+    "B-9": "chamber open on three sides, stairs begin below it, corner closes",
+    "C-9": "exit way fades, arrow below its label as on the game map, all clear",
+    "F-8": "built corridor passes to rock where the texture changes; stairs fine",
+    "F-9": "exit way fades; ledge-1 on the measured drop, its arrow lies clear in the tunnel but its light border pales the lines",
+    "G-9": "cave matches; arrow head has room",
+    "I-8": "cave with its western dead end matches; label of z5f8 clear below it",
+    "J-8": "exit way fades, arrow points north, label beside it as on the game map",
+    "I-9": "cave way matches",
+    "J-9": "exit corridor crosses over the bend of the cave; the short faint line for the wall below is as F-07 has it for a narrow way",
+    "K-8": "fork and shelf (ledge-10) match, but ragged pale patches lie on the even floor",
+    "L-8": "tunnel to the round cave matches",
+    "K-9": "shelf ledge-11 and the loop match",
+    "L-9": "round cave closed, one mouth at the north, as in the data",
+    "M-8": "long tunnel matches; the tone change on a slope is as meant",
+    "N-8": "tunnel goes down from shade to shade across the way; fine",
+    "N-9": "fork round the block matches",
+    "O-9": "ring of cave round the square block, as on the game map",
+    "F-10": "lower bend of the tunnel closes; exit arrow and label clear below it",
+    "G-10": "dead end to the east closed, as in the texture",
+    "I-10": "west half of the cave matches; arrow head has room",
+    "J-10": "ledge-4 and shelf ledge-9 stand on the measured edges; one-way-4 covers the south wall of the tunnel",
+    "J-11": "cave bulge and tunnel match; no gaps",
+    "K-10": "empty paper; at most the edge of the J-10 cave touches its border",
+    "L-10": "end chamber with its narrow door and the stairs match",
+    "K-11": "north side of the cave matches; arrow head clear of the wall",
+    "M-10": "linked chambers, narrow doorways and short steps match; coffins and low platforms left out as on the game map, no drop there needs a line",
+    "N-10": "east chamber and the way up into rock match",
+    "M-11": "south chamber and both cut corners match",
+    "N-11": "cut corner of the ring closes",
+    "K-12": "ledge-5 closes the tunnel mouth; one-way-5 touches the west wall there",
+    "L-12": "the curled way and the way to 195/17 are kept apart by one wall, as in the data and the game map; the way past fades",
+    "K-13": "way to 195/14 runs on and fades",
+    "L-13": "cave with its open way west to 195/14; the game map leaves that way out, the data has it"
+   },
+   "summary": "The map follows the data and the game map closely: all ways, chambers, caves, exits and both passages are there and open, and the walls join. Four of the five red arrows lie on the wall of their tunnel and should move a little. Two faults of compose, the arrows' light border over the walls and ragged pale patches on cave floor, go to the editors."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "E-4/c2",
+   "box": [
+    620,
+    460,
+    670,
+    500
+   ],
+   "ids": [
+    "exit.zone_line:z5f2"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The arrow of exit z5f2 almost touches its label",
+   "text": "The tip of the arrow ends about 4 px before the B of Batallia Downs, so arrow and name read as one piece. On the game map there is a clear space between them, about 25 px. Move this label some 12 px to the right, or make its arrow a little shorter; the arrow keeps its start at the end of the way.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "K-7/d3",
+   "box": [
+    1412,
+    890,
+    1500,
+    934
+   ],
+   "ids": [
+    "one-way-2",
+    "one-way-3",
+    "one-way-4",
+    "one-way-5"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Four red arrows lie on the tunnel wall",
+   "text": "The shafts of one-way-2, one-way-3 and one-way-4 cover the tunnel wall for some 15 to 30 px, and one-way-5 touches it. They cross the ledge at its very end, where it joins that wall, so the wall is hidden there and the drop seems to start in the rock. The handoff arrows-in-tunnels says that no wall is crossed; measured against drawing.svg, three of them do. The arrow should leave the tunnel along its middle and cross the ledge nearer its middle, as one-way-1 does, which is fine. I tried the stencil's shape against the walls: these places keep it about 2 px clear: one-way-2 on (1297, 858) turned -109, one-way-3 on (1446, 913) turned -21, one-way-4 on (1244, 1261) turned 164, one-way-5 on (1432, 1503) turned -99. Any other place that is clear is as good. Also in: J-7, J-10, K-12.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "compose",
+   "cell": "J-7/c2",
+   "box": [
+    1290,
+    848,
+    1326,
+    906
+   ],
+   "ids": [
+    "one-way-1",
+    "one-way-2",
+    "one-way-3",
+    "one-way-4",
+    "one-way-5"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The light border of the red arrows bleaches the walls",
+   "text": "Round each red arrow the walls and the ledge turn from dark brown to a pale grey-brown, in visible steps, so the tunnel looks half open there. The border is laid over the lines in screen mode. L-06 says a halo takes away from fills but from no line: the border should lie under the walls and ledges, or leave them out. Also in: F-9, G-9, K-7, J-10, K-12.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "compose",
+   "cell": "K-8/b1",
+   "box": [
+    1356,
+    832,
+    1450,
+    900
+   ],
+   "ids": [
+    "tone.light"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Ragged pale patches on the floor of caves near 16 yalm",
+   "text": "In the cave at K-8/b1 and the tunnels and caves near it a lighter tone lies in jagged patches and strips along the walls, with straight cut edges on otherwise even floor. The step between two tones is at 16.1 yalm (main floor 1.1 plus 15), and this floor lies at about 14 to 18 yalm, so its slightly raised rim falls into the next tone. H-02 asks for one flat tone for each area between walls, and a natural rim is meant to be darker, not lighter (F-01). Give such an area one tone, or let the step fall across the way. Also in: J-7, K-7, L-6, L-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
