@@ -1,0 +1,156 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "0a2519d5f42ea2ed385b68ffbefe9cff49c83aea",
+    "features.geojson": "74c02eb4db459c3e9ea6c076948dfe0f366a12ea",
+    "frame.json": "573aefbe2e7d663e4ae55cc2fa176be304577ea2",
+    "trim.json": "55ee57a32a1eefab0e193cf8897b54db4b6d42be",
+    "walkable.geojson": "4c27bc882313c340f07d6d7f6fe70940848eb28f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-ring-for-four-turns",
+   "text": "The map is one spiral ramp of four turns that lie exactly over each other (48 to 112 yalm). They are drawn once, on floor-L3, as the game map does. Levels L0 to L2 and the small pieces L4 to L7 have no shape of their own: the first have the same outline, the others are shelves in the rock.",
+   "applies_to": {
+    "box": [
+     964,
+     964,
+     1084,
+     1084
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-line-at-the-seam",
+   "text": "The 16 yalm drop the height maps show at u 1024, south of the shaft, is where one turn is cut from the next. People walk on across it, so it has no line. It is a ramp, not a flight: there are no stairs to draw.",
+   "applies_to": {
+    "box": [
+     1004,
+     1040,
+     1044,
+     1078
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "shaft-is-a-pit",
+   "text": "The middle is an open shaft with a kerb a little over 1 yalm high. The view of the whole zone shows no floor under it, so it is marked as a pit (W-12). The game map leaves it in the paper colour. Its one line lies on the kerb, 20 px from the centre.",
+   "applies_to": {
+    "box": [
+     1002,
+     1002,
+     1046,
+     1046
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ring-has-no-opening",
+   "text": "The outer wall is closed on purpose. The ways on lie on the ramp, not in the wall: zone line z4e0 crosses the ramp in the north at about 107 yalm, its arrival spot z4e3 is in the north-east, and the two ramp ends are at the seam in the south, under or over other turns. Nothing can be drawn past them in context.",
+   "applies_to": {
+    "box": [
+     964,
+     964,
+     1084,
+     1084
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "outer-wall-inside-the-circle",
+   "text": "The outer wall follows the foot of the rock face in the data, up to about 9 px inside the round line of the game map, and is squarer than it (M-03).",
+   "applies_to": {
+    "box": [
+     964,
+     964,
+     1084,
+     1084
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tower-outline",
+   "text": "The game map has a large, faint, lobed outline of the tower round the ramp. The data has neither wall nor floor there, so it is not in the drawing. F-06 keeps what the game map draws: the decorator should decide on it as a faint decoration, taken from the gamemap picture. Without it the ramp stands alone on an empty sheet.",
+   "applies_to": {
+    "box": [
+     488,
+     484,
+     1564,
+     1564
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "0a2519d5f42ea2ed385b68ffbefe9cff49c83aea",
+    "features.geojson": "74c02eb4db459c3e9ea6c076948dfe0f366a12ea",
+    "frame.json": "573aefbe2e7d663e4ae55cc2fa176be304577ea2",
+    "trim.json": "55ee57a32a1eefab0e193cf8897b54db4b6d42be",
+    "walkable.geojson": "4c27bc882313c340f07d6d7f6fe70940848eb28f"
+   },
+   "outputs": {
+    "drawing.svg": "b16e3f9d39e8574ae2c6fccdb78108157ae0067f"
+   }
+  }
+ ]
+}
