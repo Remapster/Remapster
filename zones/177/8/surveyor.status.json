@@ -61,6 +61,192 @@
     ],
     "outputs": "8e67b68860489084"
    }
+  },
+  {
+   "by": "Bev",
+   "at": "2026-12-27",
+   "what": "accepted by Bev with 2 errors (surveyor-failure-4): The four big halls, 31 % of the target. The game's data has no drawn surface at the floor of these rooms, only a ceiling over it, in this map and in the whole zone, so no trim can show it and the cover counts it as empty. The walkable data and the game map both have the floor, so it is not marked notfloor; the cartographer draws it from walkable.geojson. Of the other floor 97.9 % shows; a lower cut would give worse wall lines on the ramp.; took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "fac3641887c7706c237844e93876200d55308a89",
+    "frame.json": "e933a8aafe8c54c2eee84508b98e17ada70fb2fc",
+    "walkable.geojson": "fe25d8be1eba978505fda27a2c28d1d06fad0aa9"
+   },
+   "accepted": {
+    "stage": "surveyor",
+    "failure": "surveyor-failure-4",
+    "loop": 1,
+    "by": "Bev",
+    "at": "2026-12-27",
+    "why": "The four big halls, 31 % of the target. The game's data has no drawn surface at the floor of these rooms, only a ceiling over it, in this map and in the whole zone, so no trim can show it and the cover counts it as empty. The walkable data and the game map both have the floor, so it is not marked notfloor; the cartographer draws it from walkable.geojson. Of the other floor 97.9 % shows; a lower cut would give worse wall lines on the ramp.",
+    "errors": [
+     "cover: trim halls shows 0.678 of its floor (goal 0.98)",
+     "cover: all trims show 0.673 of the floor (goal 0.98)"
+    ]
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "state": "pending",
+ "accepted": [
+  {
+   "stage": "surveyor",
+   "failure": "surveyor-failure-4",
+   "loop": 1,
+   "by": "Bev",
+   "at": "2026-12-27",
+   "why": "The four big halls, 31 % of the target. The game's data has no drawn surface at the floor of these rooms, only a ceiling over it, in this map and in the whole zone, so no trim can show it and the cover counts it as empty. The walkable data and the game map both have the floor, so it is not marked notfloor; the cartographer draws it from walkable.geojson. Of the other floor 97.9 % shows; a lower cut would give worse wall lines on the ramp.",
+   "errors": [
+    "cover: trim halls shows 0.678 of its floor (goal 0.98)",
+    "cover: all trims show 0.673 of the floor (goal 0.98)"
+   ]
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hall-floor-unrendered-nw",
+   "text": "The middle of this big hall is empty in the pictures. It is real, flat floor at -16.1 yalm that players reach (walkable.floor-L0 has it, the game map draws it), but the game's data has no drawn surface for it, in this map or in the whole zone. Draw the hall as one closed floor from walkable.floor-L0, with no hole. The wall lines that run round the half-round landings at the doors are the edge of the landing's mesh, not walls or drops: leave them out. The hall's own wall is mostly not traced: take it from the walkable floor and the oval ring in the picture.",
+   "applies_to": {
+    "box": [
+     207,
+     211,
+     241,
+     236
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-floor-unrendered-ne",
+   "text": "The middle of this big hall is empty in the pictures. It is real, flat floor at -16.1 yalm that players reach (walkable.floor-L0 has it, the game map draws it), but the game's data has no drawn surface for it, in this map or in the whole zone. Draw the hall as one closed floor from walkable.floor-L0, with no hole. The wall lines that run round the half-round landings at the doors are the edge of the landing's mesh, not walls or drops: leave them out. The hall's own wall is mostly not traced: take it from the walkable floor and the oval ring in the picture.",
+   "applies_to": {
+    "box": [
+     271,
+     211,
+     305,
+     236
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-floor-unrendered-sw",
+   "text": "The middle of this big hall is empty in the pictures. It is real, flat floor at -16.1 yalm that players reach (walkable.floor-L0 has it, the game map draws it), but the game's data has no drawn surface for it, in this map or in the whole zone. Draw the hall as one closed floor from walkable.floor-L0, with no hole. The wall lines that run round the half-round landings at the doors are the edge of the landing's mesh, not walls or drops: leave them out. The hall's own wall is mostly not traced: take it from the walkable floor and the oval ring in the picture.",
+   "applies_to": {
+    "box": [
+     207,
+     275,
+     241,
+     300
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-floor-unrendered-se",
+   "text": "The middle of this big hall is empty in the pictures. It is real, flat floor at -16.1 yalm that players reach (walkable.floor-L0 has it, the game map draws it), but the game's data has no drawn surface for it, in this map or in the whole zone. Draw the hall as one closed floor from walkable.floor-L0, with no hole. The wall lines that run round the half-round landings at the doors are the edge of the landing's mesh, not walls or drops: leave them out. The hall's own wall is mostly not traced: take it from the walkable floor and the oval ring in the picture.",
+   "applies_to": {
+    "box": [
+     271,
+     275,
+     305,
+     300
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-pillars",
+   "text": "The two grey bars at the north and the two at the south of each of the four halls are the lower parts of leaning ribs (be_room_waku01), which go on down below the floor and out past the walls. They are no floor and no way. The game map does not draw them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramp-to-map-1",
+   "text": "The winding ramp climbs from the north corridor (-16 yalm) round to 0 yalm and ends, cut straight, at the passage to 177/1. It is open there. It lies beside the north-west hall but does not join it. The trim leaves out bits of overhanging wall along its sides, and the preview has no line on the inner side of its eastern leg, near (251, 203): take that edge from the walkable floor. The short strokes across the bends are no walls.",
+   "applies_to": {
+    "box": [
+     218,
+     186,
+     262,
+     208
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "upper-level-is-no-floor",
+   "text": "The level 1 pieces in the brief are tops of door frames, wall mouldings and wall bulges, not bridges or ledges people walk on. Those of the halls and corridors are marked not floor; the few along the ramp are left uncounted by the trim's target. Nothing of floor-L1 needs drawing.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "prison-door-ribs",
+   "text": "The thin curved strokes either side of the neck are parts of the door _4xx (zil_door1a), not walls. The neck is open at the door.",
+   "applies_to": {
+    "box": [
+     248,
+     270,
+     264,
+     275
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "fac3641887c7706c237844e93876200d55308a89",
+    "frame.json": "e933a8aafe8c54c2eee84508b98e17ada70fb2fc",
+    "walkable.geojson": "fe25d8be1eba978505fda27a2c28d1d06fad0aa9"
+   },
+   "outputs": {
+    "trim.json": "5e39f726c71fd210b136faab595b177327db5501"
+   }
   }
  ]
 }
