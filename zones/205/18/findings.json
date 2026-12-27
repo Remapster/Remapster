@@ -1,0 +1,134 @@
+{
+ "format": "remapster-findings/2",
+ "map": "205/18",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T11:13Z",
+   "reviewed": {
+    "decor.svg": "dbf949b8084801ca3a8f3790a2f218a64466d0de",
+    "drawing.svg": "b0ec14e6c8c022f00245a81f26730f1ef430d446",
+    "labels.json": "58b274d98ecb975043a1ce92a4f2013097cbc98f",
+    "map.svg": "a35632078db6d2edc980b812ab45d97efb0ce033"
+   },
+   "coverage": {
+    "E-5": "the way ends far past where the game map ends it, and the arrow and name stand with it; both raised. The fade itself is clean",
+    "F-5": "walls on the data, but the game map draws no way here and the exit lies before it; raised",
+    "G-5": "the bend follows the data; the notch at (886, 690) is a cut rock, rightly passed over. The way here is already past the exit",
+    "H-5": "the bend is right and open to the east; its floor has the same tone as the low west side, raised",
+    "G-6": "walls on the data, nothing crosses the way; the zone line to Cloister of Flames lies right across it at c2/c3",
+    "H-6": "walls on the data, the bay at the east is there; the slope is walkable and needs no line",
+    "I-5": "the passage to the east is open and runs on, fading softly",
+    "G-7": "both walls on the data, the way curves on without a break",
+    "H-7": "the junction is open to all three sides; the drops listed there are rock lumps at the wall's foot",
+    "G-8": "crater outline at half strength, meets the tunnel's mouth",
+    "H-8": "the way runs on to the crater and fades as the game map ends it; the two loose ends of wall-1 touch the mouth's sides",
+    "I-8": "crater outline runs on cleanly at half strength",
+    "I-9": "crater outline has the game map's shape",
+    "G-9": "crater outline has the game map's shape; the gold middle beside it in H-9 is right, and door _5p4 lies far below with no wall to open",
+    "G-10": "crater outline clean, at half strength",
+    "H-10": "crater outline clean, its point at the south is on the game map",
+    "I-10": "crater outline clean, corners join"
+   },
+   "summary": "A clean, readable map: the walls sit on the data, every way is open, and the crater with its gold middle is there as on the game map. The west branch is drawn far past the exit to Cloister of Flames, which lies across the tunnel at (900, 735), so the exit's name and arrow stand about 240 px too far west. The floor also has one flat tone over a climb of 33 yalm."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "F-5/c3",
+   "box": [
+    662,
+    608,
+    850,
+    662
+   ],
+   "ids": [
+    "floor-1",
+    "floor-2",
+    "wall-t581f3",
+    "wall-tf1fc1",
+    "wall-t85620"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The west branch runs on far past the exit",
+   "text": "The exit to Cloister of Flames is not at the west end. features.geojson has zone_line.z5p4 as a departure box from (879, 732) to (921, 738), facing north: it takes the whole width of the tunnel, and people arrive at z5p5 (895, 749), just south of it. So who walks north leaves there, and the floor beyond is the way past an exit. E-02: that is drawn as far as the game map draws it, then fades. The game map's lines fade out at about x 845; the map goes on to x 662, about 180 px more, as full floor and walls up to x 704. Right: the way goes round the bend and fades out near x 832 to 845, with nothing drawn west of it. The floor past the line belongs on context; keep the bend and the home point at (887, 702) on drawn floor. If that gives the bend a worse fade, floor-1 may keep the bend and only the last piece be context. Also in: E-5, G-5, G-6.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "E-5/a3",
+   "box": [
+    240,
+    615,
+    662,
+    670
+   ],
+   "ids": [
+    "exit.zone_line:z5p4"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Cloister of Flames stands too far west of its exit",
+   "text": "The name and arrow stand at x 240 to 654, but people leave at the zone line across the tunnel at (900, 735) (zone_line.z5p4 in features.geojson, a departure box as wide as the tunnel). The handoff exit-at-west-end takes the west end for the place where people leave; the box shows it is not. Right: once the cartographer has shortened the west branch, the arrow starts where the drawn way then ends, about x 832 to 845 at y 640, and points west (E-05), with the name beside its tip, between the grid lines at y 576 and 704. The direction west is fine, as the drawn way leaves that way.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "compose",
+   "cell": "H-5/c4",
+   "box": [
+    1004,
+    622,
+    1180,
+    800
+   ],
+   "ids": [
+    "tone.L0.b0"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "One flat tone over a climb of 33 yalm",
+   "text": "The floor climbs from about -51 at the west to -18 at the east passage, but has one colour everywhere: #eac883 measured at (896, 700), (1024, 860) and (1070, 640). map.svg has a single white tone shape, tone.L0.b0, over the whole floor. H-02 has a long ramp go from shade to shade along its length, and mg tone gives steps of 15 yalm round a main floor of -44.47, so the part above about -29 should be a step lighter. The tunnel seems to be taken as one area. For the editors: is this meant for a cave tunnel like this one? Also in: H-6, I-5.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
