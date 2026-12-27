@@ -185,6 +185,73 @@
     "J-12": "south tip as on the game map; clean"
    },
    "summary": "The land, cliffs, beaches, roads and landmarks follow the data and the game map, and all five exits are open and can be reached. Only two blemishes were found: a short gap in the cliff beside the cave to the Maze of Shakrami, and two names on the south sea that stand too close together."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-27T07:25Z",
+   "reviewed": {
+    "decor.svg": "50b4b7f0b0de82815f0a9d4c18ad96acc340e86a",
+    "drawing.svg": "0a05971b5e57ca37c2efecd808648c2eba97787f",
+    "labels.json": "83f034b0aaae62a1c584eaa41a24087f26b87d46",
+    "map.svg": "248f1404493513cff8cc85da7276faca052a155b"
+   },
+   "coverage": {
+    "J-4": "north coast strip closed on the sea side, inner edge pale as unreached land; the sea fades softly beside it",
+    "J-5": "strip and headland meet at the narrow neck, coast whole; Onzozo leader crosses one cliff line",
+    "K-5": "open sea in full colour along the coast, nothing else",
+    "F-5": "cave way fades out at its end, arrow starts there, name clear",
+    "F-6": "F010 settled: wall-2 meets the west corner of the cave mouth, mouth open; wall-10 and wall-11 are bank pieces with a way between",
+    "G-6": "cliff and mountain outline whole, road between them open, peaks inside their outline",
+    "J-6": "cliff to the northwest whole, Onzozo leader runs over open floor as the remark gives it",
+    "K-6": "Onzozo way dashed and open to the beach at its mouth, dot on clear land in front of it as given; coast whole",
+    "L-5": "top of the larger islet, closed; sea thins out softly to the northeast",
+    "L-6": "both islets as on the game map, closed coast, water all round",
+    "D-6": "north side of the road to Tahrongi Canyon, continuous",
+    "D-7": "way to Tahrongi Canyon open and fading out, arrow starts at its end",
+    "E-7": "outpost square on the floor, road passes it, its leader crosses its own outline and one cliff line, which is allowed",
+    "F-7": "road bends round the mountain as on the game map, cliffs whole",
+    "G-7": "road and side rocks clear, mountain outlines closed, one small rock at the road edge leaves it open",
+    "H-6": "way between cliff and mountain open, peaks stand apart from each other and the outline",
+    "I-6": "north cliff continuous, nothing on the floor",
+    "H-7": "road fork as on the game map, mountain outline closed",
+    "I-7": "thin arch marks the hillock, road plain and unbroken",
+    "H-8": "road runs on unbroken; wall-12 is a short bank piece with free ends on purpose",
+    "I-8": "road ends toward Mhaura as on the game map, hillock arch thin",
+    "J-7": "beach entrance open between its two cliff ends, hillock arch thin; wall-6 to wall-8 are bank pieces with free ends",
+    "K-7": "beach closed by coast and cliff, Mighoya Dunes stands clear on the sea",
+    "J-8": "road bends south as on the game map; short bank lines stand where the floor breaks",
+    "K-8": "coast whole, islet closed with water all round",
+    "E-8": "cliff south of the outpost road whole",
+    "F-8": "way past the rocks open on both sides, mountain outline closed",
+    "E-9": "hollow closed by its cliff, bank line short on purpose, ridge outside stands as one peak",
+    "F-9": "F003 holds: way to the southwest overlook stays open between its walls",
+    "G-8": "narrow way between mountain and cliff shows floor all along",
+    "G-9": "cliffs above the beaches whole, middle headland open to the north",
+    "H-9": "way down to the beach open between its two tapered cliff ends",
+    "I-9": "way to Mhaura open and fading out, arrow starts in its end",
+    "I-10": "Mhaura below its arrow, clear of lines and grid; coast at the west inlet joins",
+    "J-9": "cliff beside the road continuous",
+    "J-10": "east inlet has coast on all sides, inner edges pale",
+    "K-9": "road ends before the lighthouse as on the game map, coast whole",
+    "L-9": "lighthouse a slim peak on its foot (F006 holds), its name clear on the sea",
+    "K-10": "coast runs on to the outer strip, joints closed",
+    "L-10": "islet closed, water all round",
+    "E-10": "outer coast strips closed, inner edges pale; coast joins at the neck",
+    "F-10": "Bibiki Bay arrow points into the mouth of the way as the remark gives it; islet and headland coast joined",
+    "E-11": "Bibiki Bay leader level with its name, F011 settled; sea fades softly beside the name",
+    "G-10": "shore line whole, covered way between the beaches dashed, Khoonta Dunes stands alone now (F011)",
+    "H-10": "shore joins the headland coast, outer strip closed with pale inner edge",
+    "H-11": "outer strip coast whole, sea in full colour",
+    "I-11": "west coast of the southern tip joins the strip above it, paper inside as on the game map",
+    "J-11": "east coast of the tip whole, strip joined at its neck",
+    "I-12": "south coast smooth and closed, sea full along it",
+    "J-12": "tip closed as on the game map, sea runs on below it to Gugru Blue"
+   },
+   "remarks": {
+    "decorator:labels-bibiki-onzozo": "followed"
+   },
+   "summary": "The map has what the ticket asks for: Gugru Blue stands in capitals on coloured water, and the drawn sea goes on under it to the edge of the map and fades softly. Both moved exit labels stand where the editors put them, all five exits are open, and the two open findings are fixed. Nothing new was found."
   }
  ],
  "findings": [
@@ -677,7 +744,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "wall-2 stops short of the cave mouth",
@@ -702,6 +769,13 @@
       "floor-16",
       "floor-1"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-2 now runs to the west corner of the cave mouth and meets wall-17 there; no gap is left and the mouth stays open"
     }
    ]
   },
@@ -721,7 +795,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "Bibiki Bay and Khoonta Dunes run together",
@@ -743,6 +817,13 @@
      "changed": [
       "exit.zone_line:z3a8"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Bibiki Bay now stands west of the bay as labels-bibiki-onzozo asks, about 270 px from Khoonta Dunes, so the two names no longer read as one row"
     }
    ]
   }
