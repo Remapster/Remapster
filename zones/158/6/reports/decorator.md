@@ -11,3 +11,7 @@ There were no remarks and no findings.
 
 - The two east corridors run past the tower outline. The game map does not draw those corridors, so it does not show how the two meet.
 - The spiral way up has low rises in the height map, but no lines across it in the texture. It is left plain, as a ramp.
+
+## Round r1
+
+The cartographer drew the doorway of _4e1 at x 1216. Nothing of the decor touches it, so the decor and the labels are as before. In the handoff only the sentence about that door changed.

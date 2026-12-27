@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,6 +20,19 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "58cf558c09f2cd3f956fdaa13718a9201f87d3aa",
+    "edges.geojson": "36bde6f5127942a1e51be259241b189d037eb790",
+    "features.geojson": "842029fd88af58135bfdcbd1e9d2f32259072659",
+    "frame.json": "ce8146cdcf194f1d67130bef8680698c31dfff80",
+    "trim.json": "5a5cebf78d57cc6977e3f89e356368e914824ee1",
+    "walkable.geojson": "dcb88d6eae960c07b787a2c3e840cb85bf85e193"
+   }
   }
  ],
  "handoff": [
@@ -56,7 +69,7 @@
   },
   {
    "id": "corridor-stairs",
-   "text": "The corridor has real steps from x 1090 to 1132, 11 to 12 low rises in the height map, also seen in 3D. They replace the game map's two lines near x 1095 and 1138. Its line at x 1216 is the door _4e1, which gets no symbol.",
+   "text": "The corridor has real steps from x 1090 to 1132, 11 to 12 low rises in the height map, also seen in 3D. They replace the game map's two lines near x 1095 and 1138. Its line at x 1216 is the door _4e1, now drawn by the cartographer as a doorway with two jambs, without a symbol.",
    "applies_to": {
     "box": [
      1088,
