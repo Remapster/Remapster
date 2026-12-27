@@ -38,6 +38,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "2c434469d983fa6b3b7bec56527963514abf5d68",
+    "edges.geojson": "4ec66500cd08aead6b23393919a8966fcaf1a447",
+    "features.geojson": "5260acd2b7ae45f2b4873ffac48e5a7257e05234",
+    "frame.json": "d8c4626955ad569dea513aad754adc8c2a950aa9",
+    "trim.json": "af25cd7e4f7a13f8cad5c26e809d87ba1c113c3b",
+    "walkable.geojson": "0670b60a276662d89fe2b379933e294c5b549bbf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -130,6 +148,25 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "seam-south-east",
+   "text": "In the preview a faint band crosses the canal at x 1278 to 1280, where floor-1 meets floor-23 of the passage. It is no step line of mine: decor.svg has only the two at x 1261 and 1265. It looks like a seam in the shading compose adds at the join.",
+   "applies_to": {
+    "box": [
+     1276,
+     1115,
+     1282,
+     1125
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -164,6 +201,23 @@
    },
    "outputs": {
     "decor.svg": "3e4ae6d149d71b13754813938b2d5460099ce683",
+    "labels.json": "167ee5f63500ca6369eff8bf40136e147e703d85"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "2c434469d983fa6b3b7bec56527963514abf5d68",
+    "edges.geojson": "4ec66500cd08aead6b23393919a8966fcaf1a447",
+    "features.geojson": "5260acd2b7ae45f2b4873ffac48e5a7257e05234",
+    "frame.json": "d8c4626955ad569dea513aad754adc8c2a950aa9",
+    "trim.json": "af25cd7e4f7a13f8cad5c26e809d87ba1c113c3b",
+    "walkable.geojson": "0670b60a276662d89fe2b379933e294c5b549bbf"
+   },
+   "outputs": {
+    "decor.svg": "d942148ebb19149b005332df497d594451bc5ce7",
     "labels.json": "167ee5f63500ca6369eff8bf40136e147e703d85"
    }
   }
