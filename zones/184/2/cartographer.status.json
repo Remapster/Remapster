@@ -19,12 +19,29 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "b8cf5823bff7f6ccb8f7c927aeb4c0d6c3c0cf73",
+    "features.geojson": "1c26098ec327fcfdc6075f9d40c0837d8f61a2e8",
+    "frame.json": "b1e4b512f19d25bf76390a620ced07486333da57",
+    "trim.json": "10ffc067221a28a78cb9f70734748d7e94f6e99c",
+    "walkable.geojson": "beaed89cde94947222778ecbdc98923638bd2e23"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "stairs-to-draw",
-   "text": "Three spiral stairs are left as plain floor. North-west and south-west: the flight starts at the east end of the curved ledge at 16 yalms and goes down clockwise (north) or anticlockwise (south) to 12 yalms at x=704, then on to 184/1. South-east: the flight starts in the east of the ring at 16 yalms and climbs anticlockwise over north (20) and west (24) to 28 yalms at x=1216 in the south, then on to 184/3. The treads show players which ring is a stair.",
+   "text": "Three spiral stairs are left as plain floor. North-west and south-west: the flight starts at the east end of the curved ledge at 16 yalms and goes down clockwise (north) or anticlockwise (south) to 12 yalms at x=704. It goes on down round the west, on 184/1, and passes under the curved edge of the upper floor. South-east: the flight starts in the east of the ring, just north of the line at y=1219, at 16 yalms and climbs anticlockwise over north (20) and west (24) to 28 yalms at x=1216 in the south. It goes on over the south-east quarter to about 32 yalms at the south side of the same line, on 184/3. The treads show players which ring is a stair.",
    "applies_to": {
     "box": [
      1162,
@@ -42,13 +59,32 @@
    "at": "2026-12-27"
   },
   {
+   "id": "stairs-down-ring",
+   "text": "The west quarter of both stairs down (floor-3, floor-4) is floor of 184/1, drawn here as far as the game map draws it. It is on floor-L0 and not in context on purpose: in context compose fades it and the ring's outer wall half way round. It has no open end, as it goes under the edge of the upper floor. South-west box: 650, 1162 to 704, 1216.",
+   "applies_to": {
+    "box": [
+     650,
+     832,
+     704,
+     886
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
    "id": "stair-over-way",
-   "text": "The line across the mouth of the west corridor (ledge-3) is the edge of the stair, about 26 yalms high, over the corridor at 16. People walk under it from the south room to the east corridor. The game map draws the same line. The room below is as wide as the stair, so there is no wall of its own to dash.",
+   "text": "The lines across the mouths of the west corridor (ledge-3) and the east corridor (ledge-4) are the edge of the stair, high over the corridors at 16 yalms. People walk under it from the south room to the east corridor. The game map draws the same lines. The room below is as wide as the stair, so there is no wall of its own to dash.",
    "applies_to": {
     "box": [
      1176,
      1250,
-     1204,
+     1256,
      1272
     ]
    },
@@ -61,8 +97,8 @@
    "at": "2026-12-27"
   },
   {
-   "id": "stair-top-open",
-   "text": "The upper stair ends at x=1216, y 1235 to 1270, where the data was cut: the passage to 184/3. It is open on purpose, though the floor east of it lies 12 yalms lower. Its piece of way (floor-6) lies over floor of this map and does not show in the preview. The game map has a line at the east of the ring, at about y=1219, which is left out: the stair starts there and is level with the floor.",
+   "id": "stair-top",
+   "text": "The line at y=1219 in the east of the ring (ledge-5) parts the top of the stair, about 32 yalms, from its foot at 16. The top is the passage to 184/3. It is drawn as an upper level (floor-6) up to that line and does not fade, as floor of this map lies under it.",
    "applies_to": {
     "box": [
      1210,
@@ -188,6 +224,21 @@
    },
    "outputs": {
     "drawing.svg": "38865b9a702fc9274e24eeb0d883d02e9c8c425c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "b8cf5823bff7f6ccb8f7c927aeb4c0d6c3c0cf73",
+    "features.geojson": "1c26098ec327fcfdc6075f9d40c0837d8f61a2e8",
+    "frame.json": "b1e4b512f19d25bf76390a620ced07486333da57",
+    "trim.json": "10ffc067221a28a78cb9f70734748d7e94f6e99c",
+    "walkable.geojson": "beaed89cde94947222778ecbdc98923638bd2e23"
+   },
+   "outputs": {
+    "drawing.svg": "39fa719370d8f4f51e16681d5f921b75d48bb576"
    }
   }
  ]

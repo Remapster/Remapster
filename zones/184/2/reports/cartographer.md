@@ -1,19 +1,19 @@
-# Report, 184/2, round r0
+# Report, 184/2, round r1
 
-First drawing of the map. There were no remarks and no findings.
+There were no remarks. All three findings are fixed.
 
-- Drew the halls, corridors and round rooms from the traced lines, with straight lines and arcs. The bulges in the walls are left out.
-- Drew the ledges of the two stairs down, and the way on to 184/1 at each.
-- Drew the stair up as an upper level, with its inner edge and the edge over the west corridor.
-- Marked the hole in the round east room, down to 184/1.
-- Left out the ring and the patch of the third floor, the lattice in the south corridor, and the scalloped outline of the game map.
+- F001: the stair up now goes on over the south-east quarter as an upper level, up to a line at y=1219 that parts its top from its foot. Its edge crosses the mouths of both corridors, as on the game map.
+- F002: the ways down the two western stairs go on round the ring to the edge of the upper floor, and the outer walls close.
+- F003: the wall of the short corridor is one straight line.
 
-## Loose ends that are meant
+## Moved or left out on purpose
 
-`svgq lint` names three: where the two curved ledges begin, level with the floor, and the foot of the stair up.
+- The bulges in the walls, the ring and the patch of the third floor, the lattice in the south corridor, and the scalloped outline of the game map are left out.
+- `svgq lint` names two loose ends: the curved ledges begin there, level with the floor.
 
 ## Unsure
 
-- The stair up: its edge closes the mouth of the west corridor on the map, as on the game map, though people walk through below. Its top is open towards the lower floor, because it is a passage. Treads should make this clear.
+- The west quarter of the stairs down belongs to 184/1. It is drawn as floor of this map, without a fade, because in the context layer compose fades it half way round.
+- The way from the south room to the east corridor runs under the stair up. The map shows this only by the edges of the stair, as the game map does.
 - The openings in the middle of the stairs down are not marked as holes, because a rim about 1.5 yalms high stands round them. This was not tried in the game.
 - Whether players can pass the lattice in the south corridor (about y=1214): the data does not say. The corridor is drawn open.
