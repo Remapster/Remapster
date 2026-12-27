@@ -1,0 +1,54 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "tower",
+   "why": "the Rose Tower: hall, side rooms, and the way down to Toraimarai Canal",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "main",
+     "level": 1
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings of the tower and of the way down"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      232,
+      190,
+      280,
+      241
+     ],
+     "h": [
+      2.9,
+      7
+     ],
+     "why": "tops of the wall mouldings, pillars and lamps, 3 yalm and more over the flat floor at 0; the teleporter platform (2.64) stays floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      254,
+      174,
+      266.5,
+      186
+     ],
+     "h": [
+      -5,
+      -2
+     ],
+     "why": "tops of the wall mouldings in the level part of the way down, about 4 yalm over its floor at -8"
+    }
+   ]
+  }
+ ]
+}
