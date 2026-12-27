@@ -1,0 +1,158 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "784772d3dd755eecafd2d5b54f4aebbbfd3980c5",
+    "features.geojson": "8c7716f08ed3c31327fd5a941258f2ba33c5ed04",
+    "frame.json": "905e694f98ad19de93f54b129a14d578dd013086",
+    "trim.json": "9b07cc0e98d3d5bb707f736e2d5224618a3fcbfa",
+    "walkable.geojson": "7c4512e87434d59ca71cf9b0b7d8fa4bd30500ae"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lava-pools",
+   "text": "The game map draws three red lava pools here. The floor runs on under them without a line, so the pools and their edges are still to be drawn: about 1232 to 1261, 772 to 796; 1283 to 1308, 816 to 845; and 1238 to 1255, 957 to 976. The guide keeps lava ochre (M-04). Whether people can walk on them is not known.",
+   "applies_to": {
+    "box": [
+     1228,
+     742,
+     1338,
+     978
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lava-alcove-north",
+   "text": "The lava runs on under the rock into this alcove, as on the game map. The wall is left open at its mouth on purpose. The alcove has no walkable floor in the data; its floor is drawn only as the ground for the lava.",
+   "applies_to": {
+    "box": [
+     1228,
+     742,
+     1262,
+     775
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lava-alcove-east",
+   "text": "As lava-alcove-north: open mouth on purpose, no walkable floor in the data, ground for the lava only.",
+   "applies_to": {
+    "box": [
+     1304,
+     812,
+     1338,
+     846
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "vent-shafts-left-out",
+   "text": "The squiggles in the wall line of the game map are vent shafts high in the rock that nobody can climb to. They are left out on purpose and the wall runs on past them.",
+   "applies_to": {
+    "box": [
+     640,
+     740,
+     1340,
+     1242
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "closed-end-chambers",
+   "text": "The four round chambers at the ends of the side tunnels are closed on purpose: the game map and the data show no way out through their walls. Markers lie in three of them, at 672,1153, 1120,768 and 927,1222.",
+   "applies_to": {
+    "box": [
+     640,
+     740,
+     1340,
+     1242
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-exits",
+   "meant": true,
+   "text": "The brief lists no exits or passages for this map, so the whole floor counts as one island. That is no mistake.",
+   "applies_to": {
+    "box": [
+     640,
+     740,
+     1340,
+     1242
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "784772d3dd755eecafd2d5b54f4aebbbfd3980c5",
+    "features.geojson": "8c7716f08ed3c31327fd5a941258f2ba33c5ed04",
+    "frame.json": "905e694f98ad19de93f54b129a14d578dd013086",
+    "trim.json": "9b07cc0e98d3d5bb707f736e2d5224618a3fcbfa",
+    "walkable.geojson": "7c4512e87434d59ca71cf9b0b7d8fa4bd30500ae"
+   },
+   "outputs": {
+    "drawing.svg": "e8386d0007608ca736670ca7741ce535e3ffe9de"
+   }
+  }
+ ]
+}
