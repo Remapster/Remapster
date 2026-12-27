@@ -72,6 +72,7 @@ svg.i { width: 18px; height: 18px; display: block; fill: none; stroke: currentCo
 #stage.moves { will-change: transform; }
 #stage > * { position: absolute; left: 0; top: 0; width: 2048px; height: 2048px; display: block; pointer-events: none; }
 #stage > svg { overflow: visible; }
+svg text { text-rendering: geometricPrecision; }        /* as wide at every zoom */
 #over { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 #typing { position: absolute; left: 0; top: 0; transform-origin: 0 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: rgba(255, 246, 220, .3); outline: 1.5px solid #2f6fc4; outline-offset: 4px;
           resize: none; overflow: hidden; user-select: text; -webkit-user-select: text; caret-color: #20140a; }
@@ -101,11 +102,12 @@ svg.i { width: 18px; height: 18px; display: block; fill: none; stroke: currentCo
 .num { width: 50px; text-align: right; padding: 2px 5px; font-variant-numeric: tabular-nums; }
 button.reset { font-size: 11.5px; padding: 2px 6px; color: var(--accent); }
 button.reset:disabled { color: var(--muted); }
+.row > .word { width: 74px; flex: none; font-size: 12px; color: var(--muted); }
 .seg { display: flex; }
 .seg button { flex: 1; border: 1px solid var(--line); border-radius: 0; margin-left: -1px; padding: 4px 1px; font-size: 12px; min-height: 28px; display: grid; place-items: center; min-width: 30px; white-space: nowrap; }
 .seg button:first-child { border-radius: 5px 0 0 5px; margin-left: 0; } .seg button:last-child { border-radius: 0 5px 5px 0; }
 .seg button.on { border-color: #536078; }
-textarea.text { width: 100%; min-height: 58px; resize: vertical; }
+textarea.text { width: 100%; height: 48px; min-height: 48px; resize: vertical; }
 .pick { width: 100%; display: flex; align-items: center; gap: 8px; text-align: left; padding: 5px 8px; }
 .pick .name { flex: 1; }
 .sample { background: var(--paper); border-radius: 3px; height: 26px; width: 84px; flex: none; padding: 0 3px; }
@@ -203,6 +205,10 @@ const ICONS = {
   left: 'M4 6h16M4 12h9M4 18h13', center: 'M4 6h16M8 12h8M6 18h12', right: 'M4 6h16M11 12h9M7 18h13',
   top: 'M4 4h16M12 20V9M8 12l4-4 4 4', middle: 'M4 12h16M12 3v5M10 6l2 2 2-2M12 21v-5M10 18l2-2 2 2', bottom: 'M4 20h16M12 4v11M8 12l4 4 4-4',
   down: 'M7 10l5 5 5-5', map: 'M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2zM9 4v14M15 6v14', trash: 'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13',
+  aleft: 'M4 3v18M8 6h12v4H8zM8 14h7v4H8z', acenter: 'M12 3v3M12 10v4M12 18v3M6 6h12v4H6zM8 14h8v4H8z', aright: 'M20 3v18M4 6h12v4H4zM9 14h7v4H9z',
+  atop: 'M3 4h18M6 8v12h4V8zM14 8v7h4V8z', amiddle: 'M3 12h3M10 12h4M18 12h3M6 6v12h4V6zM14 8v8h4V8z', abottom: 'M3 20h18M6 4v12h4V4zM14 9v7h4V9z',
+  across: 'M4 4v16M20 4v16M10 8h4v8h-4z', along: 'M4 4h16M4 20h16M8 10v4h8v-4z', snap: 'M6 4v8a6 6 0 0012 0V4h-4v8a2 2 0 01-4 0V4zM6 8h4M14 8h4',
+  sleft: 'M10 7h10v10H10zM3 12h7', sright: 'M4 7h10v10H4zM14 12h7', stop: 'M6 11h12v9H6zM12 3v8', sbottom: 'M6 4h12v9H6zM12 13v8',
   straight: 'M4 18L20 6', elbow: 'M4 18V7h16', curve: 'M4 18Q4 7 20 7',
   none: 'M4 12h16', dot: 'M9 12h11M5.500 12a1.500 1.500 0 103 0 1.500 1.500 0 10-3 0', ring: 'M10 12h10M4 12a3 3 0 106 0 3 3 0 10-6 0', square: 'M9 12h11M4 9.500h5v5H4z', arrow: 'M4 12h16M10 7l-6 5 6 5',
 };
@@ -260,12 +266,12 @@ function select(t, keys, nodeAt = null) {
 function live(t, state) {
   t.before ||= { state: t.state, sel: t.sel, node: t.node };
   t.state = state;
-  paint();
+  mark(t); paint();
 }
 function settle(t, merge = null) {
   const was = t.before;
   t.before = null;
-  if (!was || was.state === t.state || same(was.state, t.state)) { if (was) t.state = was.state; return paint(); }
+  if (!was || was.state === t.state || same(was.state, t.state)) { if (was) t.state = was.state; mark(t); return paint(); }
   const now = Date.now();
   if (!(merge && t.merge?.name === merge && now - t.merge.at < 900)) t.undo.push(was);
   if (t.undo.length > 300) t.undo.shift();
@@ -274,7 +280,7 @@ function settle(t, merge = null) {
   changed(t);
 }
 function commit(t, state, sel = t.sel, merge = null) { if (t.before) settle(t); live(t, state); t.sel = sel; settle(t, merge); }
-function cancel(t) { if (t.before) { t.state = t.before.state; t.sel = t.before.sel; t.before = null; } paint(); }
+function cancel(t) { if (t.before) { t.state = t.before.state; t.sel = t.before.sel; t.before = null; mark(t); } paint(); }
 function step(t, from, to) {                             // undo and redo
   if (!t?.state) return;
   endTyping();
@@ -287,36 +293,59 @@ function step(t, from, to) {                             // undo and redo
 }
 const undo = t => step(t, 'undo', 'redo'), redo = t => step(t, 'redo', 'undo');
 
-function changed(t) {
+// Every change comes through here, also in the middle of a gesture or of typing: whether the tab is saved, and a draft within a second
+function mark(t) {
   t.dirty = !same(t.state, t.base.state);
   t.touched = true;
-  clearTimeout(t.timer);
-  t.timer = setTimeout(() => keepDraft(t), 1000);
-  paint(); paintTabs();
+  t.timer ||= setTimeout(() => keepDraft(t), 1000);
+  paintTabs();
+}
+function changed(t) { mark(t); paint(); }
+const later = (t, ms) => { clearTimeout(t.timer); t.timer = setTimeout(() => keepDraft(t), ms); };
+const hush = async t => { clearTimeout(t.timer); t.timer = 0; while (t.keeping) await wait(20); };       // no draft of it is on its way
+// What tells this window's drafts from another's, and an older one from a newer (EDITOR.md, which window)
+const WINDOW = Array.from(crypto.getRandomValues(new Uint8Array(9)), v => v.toString(16).padStart(2, '0')).join('');
+let count = 0;
+const signed = body => ({ ...body, by: WINDOW, n: ++count });
+function whole(t) {                                      // the state without a label that has no text yet: that one is as it was, or not there
+  if (!t.state.labels.some(blank)) return t.state;
+  return { ...t.state, labels: t.state.labels.flatMap(e => !blank(e) ? [e] : typed?.id === e.id && !typed.fresh ? [typed.was] : []) };
 }
 async function keepDraft(t, leaving) {                   // the draft on the server is as the tab is
-  clearTimeout(t.timer);
+  clearTimeout(t.timer); t.timer = 0;
   if (!t.touched || !t.state || t.saving) return;
-  if (t.keeping && !leaving) { t.timer = setTimeout(() => keepDraft(t), 300); return; }
+  if (t.keeping && !leaving) return later(t, 300);
+  if (!t.dirty && !t.hasDraft) { t.touched = false; return; }
   t.touched = false; t.keeping = true;
   try {
     if (t.dirty) {
-      const body = { state: t.state, base: t.base };
-      const small = leaving && JSON.stringify(body).length < 60000;       // more than that a browser does not send while it leaves
-      t.kept = new Date();
+      const body = signed({ state: whole(t), base: t.base, over: t.over ?? null });
+      const small = leaving && new Blob([JSON.stringify(body)]).size < 60000;       // more than that a browser does not send while it leaves
       await call('PUT', `/api/draft/${t.map}`, body, { keepalive: !!small });
+      t.kept = new Date(); t.hasDraft = true;
     } else {
-      t.kept = null;
-      await call('DELETE', `/api/draft/${t.map}`, undefined, { keepalive: !!leaving });
+      await call('DELETE', `/api/draft/${t.map}`, signed({}), { keepalive: !!leaving });
+      t.kept = null; t.hasDraft = false;
     }
     if (START.drafts.some(d => d.map === t.map) !== t.dirty) lists();
   } catch (e) {
-    t.kept = null; t.touched = true;
+    t.touched = true;
+    if (e.body?.other) { t.keeping = false; return elsewhere(t, e); }
     if (e.code !== 0) failed('The draft could not be kept.', e);
-    t.timer = setTimeout(() => keepDraft(t), 5000);
+    later(t, 5000);
   }
   t.keeping = false;
   paintStatus();
+}
+async function elsewhere(t, e) {                         // another window has written this map's draft since
+  if (t.asking) return;
+  t.asking = true;
+  const got = await ask('This map is open in another window', [`${shortName(mapOf(t.map))} was changed there as well. Only one window can go on with it: this one, with what it has now, or the other.`],
+    [['Go on here', 'here', 'main'], ['Close this tab', 'close']], 'tall');
+  t.asking = false;
+  if (got === 'close') { t.touched = false; t.before = null; return dropTab(t); }
+  t.over = e.body.rev; t.touched = true;
+  keepDraft(t);
 }
 async function lists() {
   try { Object.assign(START, await call('GET', '/api/lists')); } catch (e) { return; }
@@ -348,6 +377,7 @@ async function load(t) {
     for (const p of doc.problems || []) note(p, { bad: true });
     if (doc.draft) {
       t.state = intern(doc.draft.state, doc.base.state); t.kept = new Date();
+      t.over = doc.draft.rev; t.hasDraft = true;
       t.dirty = !same(t.state, t.base.state);
       if (doc.behind.length) { t.base = doc.draft.base; t.dirty = true; paint(); paintTabs(); await behind(t, doc.behind); }
       else if (t.dirty) note(`${shortName(mapOf(t.map))}: your unsaved changes are back.`);
@@ -360,46 +390,53 @@ async function behind(t, files) {
   const got = await ask('The files of this map changed', [
     `Since you began with ${mapOf(t.map).name}, somebody or something else changed ${files.join(', ')}. Your changes are not lost.`],
     [['Put my changes on the new files', 'rebase', 'main'], ['Keep looking at my changes as they are', 'look'], ['Drop my changes and take the new files', 'drop']], 'tall');
+  if (got !== 'rebase' && got !== 'drop') return false;
+  const done = busy('One moment ...');                   // nothing can be changed until the answer is there
   try {
+    if (t.before) settle(t);
+    await hush(t);
     if (got === 'rebase') {
       const r = await call('POST', `/api/rebase/${t.map}`, { state: t.state, base: t.base });
       takeDoc(t, r.doc, r.state);
-      t.undo = []; t.redo = []; changed(t);
+      t.undo = []; t.redo = []; changed(t); done();
       if (r.both.length) await ask('Changed by both', ['These were changed in the files and by you. Yours stay, so have a look at them:', h('ul', {}, r.both.map(id => h('li', {}, nameOf(t, id))))], [['All right', 'ok', 'main']]);
       else note('Your changes are on the new files. Have a look, then save.', { good: true });
       return true;
     }
     if (got === 'drop') {
-      await call('DELETE', `/api/draft/${t.map}`);
+      await call('DELETE', `/api/draft/${t.map}`, signed({}));
       takeDoc(t, await call('GET', `/api/map/${t.map}`));
-      t.undo = []; t.redo = []; t.touched = false; t.kept = null; paint(); paintTabs(); lists();
+      t.undo = []; t.redo = []; t.touched = false; t.kept = null; t.hasDraft = false; paint(); paintTabs(); lists();
     }
-  } catch (e) { failed('That did not work.', e); }
+  } catch (e) { failed('That did not work. Your changes are still here.', e); } finally { done(); }
   return false;
 }
-const nameOf = (t, id) => { const e = t.state.labels.find(e => e.id === id); return e ? said(t, e).replace(/\n/g, ' ') || id : { title: 'The title', compass: 'The compass' }[id] || id; };
+const nameOf = (t, id) => { const e = t.state.labels.find(e => e.id === id); return e ? said(t, e).replace(/\n/g, ' ') || id : ONE_NAME[id] || id; };
 
+function finish(t) {                                     // what is being typed, on the map or in a field, counts
+  endTyping();
+  if (document.activeElement?.closest('#panel')) document.activeElement.blur();
+  if (t.before) settle(t);
+}
 async function save(t, compose) {
   if (!t?.state || t.saving) return;
-  endTyping();
-  if (t.before) settle(t);
+  finish(t);
   if (t.job) return note('This map is being composed. Save again when it is done.');
-  clearTimeout(t.timer);
-  while (t.keeping) await wait(30);
-  t.saving = compose ? 'Saving and composing' : 'Saving'; paintTabs(); paintStatus();
+  t.saving = compose ? 'Saving and composing' : 'Saving'; paintTabs();
+  await hush(t);
   const sent = t.state;
   try {
-    const r = await call('POST', `/api/save/${t.map}`, { state: sent, base: t.base, compose: !!compose });
+    const r = await call('POST', `/api/save/${t.map}`, signed({ state: whole(t), base: t.base, compose: !!compose }));
     adopt(t, r.doc, sent);
-    t.kept = null; t.saving = null;
-    if (t.state !== t.base.state) changed(t);
+    t.kept = null; t.saving = null; t.hasDraft = false; t.touched = false;
+    if (t.dirty) changed(t);
     if (r.job) { t.compare = false; watch(t, r.job); }
     else note(`${shortName(mapOf(t.map))} is saved. The picture of the map is made by Save and compose.`, { good: true });
     lists();
   } catch (e) {
     t.saving = null; t.touched = true;
     if (e.code === 409) { paintTabs(); await behind(t, e.body.files || []); }
-    else { failed('Nothing was saved.', e); keepDraft(t); }
+    else { failed('Not everything could be saved. Your changes are kept, save again.', e); keepDraft(t); }
   }
   paint(); paintTabs();
 }
@@ -426,10 +463,11 @@ async function watch(t, job) {
     const j = t.job, name = shortName(mapOf(t.map));
     t.job = null; t.result = j;
     if (j.state === 'done') {
-      const sent = t.state;
-      while (t.before || gesture) await wait(100);
-      const doc = await call('GET', `/api/map/${t.map}`);
-      adopt(t, doc, sent === t.state && !t.dirty ? sent : { ...t.base.state });
+      let doc;
+      do { while (t.before || t === tab && gesture) await wait(100); doc = await call('GET', `/api/map/${t.map}`); } while (t.before);
+      if (same(doc.base.files, t.base.files)) adopt(t, doc, t.dirty ? { ...t.base.state } : t.state);
+      else if (t.dirty) await behind(t, Object.keys(doc.base.files).filter(f => doc.base.files[f] !== t.base.files[f]));
+      else { takeDoc(t, doc); t.undo = []; t.redo = []; note(`The files of ${name} were changed meanwhile. This is how they are now.`); }
       const open = () => { show(t); t.compare = true; paint(); };
       if (t === tab && !t.dirty && $('typing').hidden) open();
       else note(`${name} is composed.`, { good: true, stay: true, act: ['Compare before and after', open] });
@@ -449,14 +487,14 @@ function show(t) {
   if (tab?.before) settle(tab);
   if (gesture) endGesture(true);
   tab = t;
-  try { localStorage.setItem('edit.tabs', JSON.stringify({ at: t?.map, all: tabs.map(t => t.map) })); } catch (e) {}
+  try { localStorage.setItem('edit.tabs', JSON.stringify({ at: t?.map })); } catch (e) {}
   panelSign = '';
   if (t) load(t);
   paint(); paintTabs();
   if (!document.querySelector('dialog[open]')) $('view').focus({ preventScroll: true });
 }
 async function closeTab(t) {
-  endTyping();
+  finish(t);
   if (t.saving || t.job) return note('This map is being composed. Close it when that is done.');
   if (t.dirty || !t.doc && START.drafts.some(d => d.map === t.map)) {
     show(t);
@@ -464,27 +502,32 @@ async function closeTab(t) {
     if (!got) return;
     while (t.busy) await wait(50);
     if (got === 'save') { await save(t); if (t.dirty) return; }
-    else { clearTimeout(t.timer); while (t.keeping) await wait(30); t.touched = false; try { await call('DELETE', `/api/draft/${t.map}`); } catch (e) { return failed('The changes could not be dropped.', e); } lists(); }
-  } else await keepDraft(t);
+    else { await hush(t); t.touched = false; try { await call('DELETE', `/api/draft/${t.map}`, signed({})); } catch (e) { return failed('The changes could not be dropped.', e); } lists(); }
+  } else { await hush(t); await keepDraft(t); }
+  dropTab(t);
+}
+function dropTab(t) {
   const i = tabs.indexOf(t);
   tabs.splice(i, 1); keepTabs();
   if (tab === t) show(tabs[Math.min(i, tabs.length - 1)] || null); else paintTabs();
 }
-function paintTabs() {
-  $('tablist').replaceChildren(...tabs.map(t => {
-    const m = mapOf(t.map), works = t.saving || t.job;
-    const e = h('div', { cls: 'tab' + (t === tab ? ' sel' : ''), role: 'tab', 'aria-selected': String(t === tab), tip: `${m.name}${m.line ? ', ' + m.line : ''} (${m.map})`,
-      onmousedown: ev => { if (ev.button === 1) { ev.preventDefault(); closeTab(t); } else if (ev.button === 0 && t !== tab) show(t); } },
-      works ? h('i', { cls: 'spin' }) : (t.dirty || !t.doc && START.drafts.some(d => d.map === t.map)) && h('i', { cls: 'dot', tip: 'Not saved yet' }),
-      h('span', {}, shortName(m)),
-      h('button', { cls: 'x', tip: 'Close this map', onmousedown: ev => ev.stopPropagation(), onclick: () => closeTab(t) }, icon('close')));
-    return e;
-  }));
+let tabSign = '';
+function paintTabs() {                                   // built anew only when something of it changed: a button that goes while it is pressed is not clicked
+  const waits = t => t.dirty || !t.doc && START.drafts.some(d => d.map === t.map), sign = tabs.map(t => [t.map, t === tab, !!(t.saving || t.job), waits(t)]).join(';');
+  if (sign !== tabSign) {
+    tabSign = sign;
+    $('tablist').replaceChildren(...tabs.map(t => {
+      const m = mapOf(t.map);
+      return h('div', { cls: 'tab' + (t === tab ? ' sel' : ''), role: 'tab', 'aria-selected': String(t === tab), tip: `${m.name}${m.line ? ', ' + m.line : ''} (${m.map})`,
+        onmousedown: ev => { if (ev.button === 1) { ev.preventDefault(); closeTab(t); } else if (ev.button === 0 && t !== tab) show(t); } },
+        t.saving || t.job ? h('i', { cls: 'spin' }) : waits(t) && h('i', { cls: 'dot', tip: 'Not saved yet' }),
+        h('span', {}, shortName(m)),
+        h('button', { cls: 'x', tip: 'Close this map', onmousedown: ev => ev.stopPropagation(), onclick: () => closeTab(t) }, icon('close')));
+    }));
+  }
   document.title = (tab ? (tab.dirty ? '• ' : '') + shortName(mapOf(tab.map)) + ' - ' : '') + 'Map editor';
   const no = !tab?.state || !!tab.saving || !!tab.job;
-  $('do').replaceChildren(
-    h('button', { cls: 'line', id: 'save', disabled: no || !tab.dirty, tip: `Write your changes to the files of the map (${CTRL}+S)`, onclick: () => save(tab) }, 'Save'),
-    h('button', { cls: 'main', id: 'compose', disabled: no, tip: `Save, then make the finished picture of the map (${CTRL}+Shift+S)`, onclick: () => save(tab, true) }, 'Save and compose'));
+  $('save').disabled = no || !tab.dirty; $('compose').disabled = no;
   paintStatus();
 }
 
@@ -681,7 +724,7 @@ function paintCompare(t) {
 }
 
 // ---- kinds: what can be selected ----------------------------------------------------------------------------------------------
-// Each has: geom(t, id) -> {box, at, turn}; hit(t, p, tol) -> id; move(state, t, id, dx, dy); handles(t, id) -> [{k, p, look, tip}];
+// Each has: ids(t); geom(t, id) -> {box, at, turn}; hit(t, p, tol) -> id; move(state, t, id, dx, dy); handles(t, id) -> [{k, p, look, tip}];
 // drag(state, t, id, handle, from, to, event) -> state; remove(state, t, id); panel(t, id) -> sections. States are never changed in place.
 const splitKey = key => { const i = key.indexOf(':'); return [key.slice(0, i), key.slice(i + 1)]; };
 const entry = (t, id, state = t.state) => state.labels.find(e => e.id === id);
@@ -733,6 +776,7 @@ function leaderOf(e, s) {
 
 const KINDS = {};
 KINDS.label = {
+  ids: t => t.state.labels.map(e => e.id),
   geom: (t, id) => { const e = entry(t, id), s = e && shownOf(t, e); return s ? geomOf(e, s) : null; },
   hit(t, p, tol) {
     const all = [...t.state.labels].reverse().filter(e => shownOf(t, e));
@@ -753,9 +797,16 @@ KINDS.label = {
     const up = mid(c[0], c[1]), rot = turned([(g.box[0] + g.box[2]) / 2, g.box[1] - (PAD + 24) / z], g.at, g.turn);
     if (e.leader) {
       const { pts, rest } = leaderOf(e, s), all = [...pts, rest.length > 1 ? rest[0] : mid(pts.at(-1), rest[0])];
-      out.push({ k: 'start', p: pts[0], look: 'ring', tip: 'Drag: where the line begins. The text stays' });
-      pts.slice(1).forEach((p, i) => out.push({ k: 'node', i, p, look: 'node', on: t.node === i, tip: 'Drag to bend the line. Alt+click or Delete takes this node away' }));
-      pts.forEach((p, i) => out.push({ k: 'mid', i, p: i < pts.length - 1 ? mid(p, pts[i + 1]) : all.at(-1), look: 'small', tip: 'Drag to add a node' }));
+      const side = i => [pts[i - 1], pts[i + 1] || rest.at(-1)].filter(Boolean);
+      out.push({ k: 'start', p: pts[0], near: side(0), look: 'ring', tip: 'Drag: where the line begins. The text stays' });
+      pts.slice(1).forEach((p, i) => out.push({ k: 'node', i, p, near: side(i + 1), look: 'node', on: t.node === i, tip: 'Drag to bend the line. Alt+click or Delete takes this node away' }));
+      pts.forEach((p, i) => out.push({ k: 'mid', i, p: i < pts.length - 1 ? mid(p, pts[i + 1]) : all.at(-1), near: [p, pts[i + 1] || rest.at(-1)], look: 'small', tip: 'Drag to add a node' }));
+    }
+    if (e.arrow && s.d.arrow_ends) {
+      const [tail, tip] = s.d.arrow_ends.map(p => add(p, sub(anchorOf(e, s.d), s.d.anchor)));
+      if (!e.leader) out.push({ k: 'start', p: anchorOf(e, s.d), near: [], look: 'ring', tip: 'Drag: the exit that the arrow belongs to. The arrow goes along, the text stays' });
+      out.push({ k: 'tail', p: tail, look: 'node', tip: 'Drag: where the arrow begins. Its tip stays' });
+      out.push({ k: 'tip', p: tip, look: 'circle', tip: 'Drag: direction and length of the arrow. Shift: steps of 15 degrees' });
     }
     c.forEach((p, i) => out.push({ k: 'size', i, p, look: 'square', cur: (i % 2) === (Math.round(g.turn / 90) & 1) ? 'nwse-resize' : 'nesw-resize', tip: 'Drag to change the size' }));
     out.push({ k: 'rotate', p: rot, from: up, look: 'circle', cur: 'grab', tip: 'Drag to turn. Shift: steps of 15 degrees' });
@@ -767,11 +818,21 @@ KINDS.label = {
     return out;
   },
   drag(state, t, id, hd, from, to, ev) {
-    const e = entry(t, id, state), g = hd.g, by = sub(to, from).map(Math.round), d = hd.d;
+    const e = entry(t, id, state), g = hd.g, by = sub(to, from).map(hd.near ? r2 : Math.round), d = hd.d;
     const node = (i, f) => change(state, id, x => ({ ...x, leader: { ...x.leader, points: f([...(x.leader.points || [])]) } }));
     if (hd.k === 'start') return change(state, id, x => shiftAnchor(x, d, by));
     if (hd.k === 'node') return node(hd.i, p => (p[hd.i] = add(p[hd.i], by).map(r2), p));
-    if (hd.k === 'mid') { t.node = hd.i; return node(hd.i, p => (p.splice(hd.i, 0, sub(add(hd.p, by), anchorOf(e, d)).map(Math.round)), p)); }
+    if (hd.k === 'mid') { t.node = hd.i; return node(hd.i, p => (p.splice(hd.i, 0, sub(add(hd.p, by), anchorOf(e, d)).map(r2)), p)); }
+    if (hd.k === 'tail' || hd.k === 'tip') {             // from the anchor: the gap, then the arrow, whose head reaches HEAD px further
+      const HEAD = 8, a = e.arrow, v = sub(add(hd.p, by), anchorOf(e, d)), gap = a.gap || 0, long = a.length ?? 40, put = more => change(state, id, x => ({ ...x, arrow: { ...x.arrow, ...more } }));
+      if (hd.k === 'tail') {
+        const t0 = (a.angle || 0) * Math.PI / 180, g2 = Math.round(clamp(v[0] * Math.cos(t0) + v[1] * Math.sin(t0), 0, gap + long - 20));
+        return put({ gap: g2, length: r2(gap + long - g2) });
+      }
+      let deg = Math.atan2(v[1], v[0]) * 180 / Math.PI;
+      deg = ev.shiftKey ? Math.round(deg / 15) * 15 : Math.abs(deg - Math.round(deg / 90) * 90) < 1.5 ? Math.round(deg / 90) * 90 : Math.round(deg);
+      return put({ angle: (deg + 360) % 360, length: Math.round(Math.max(20, Math.hypot(...v) - gap - HEAD)) });
+    }
     if (hd.k === 'rotate') {
       const c = centre(g), a = p => Math.atan2(p[1] - c[1], p[0] - c[0]) * 180 / Math.PI;
       let turn = g.turn + a(to) - a(from);
@@ -809,6 +870,8 @@ KINDS.label = {
   panel: labelPanel,
 };
 for (const k of ONES) KINDS[k] = {                       // the title and the compass: there is one of each
+  ids: () => [''],
+  grid: k === 'compass' ? t => oneGeom(t, k).at : null,
   geom: t => t.state[k] && t.shown[k] ? oneGeom(t, k) : null,
   hit(t, p, tol) { const g = this.geom(t); return g && inBox(g, p, tol / 2) ? '' : undefined; },
   move: (state, t, id, dx, dy) => ({ ...state, [k]: { ...state[k], at: add(state[k].at || t.shown[k].d.at, [dx, dy]).map(r2) } }),
@@ -817,7 +880,7 @@ for (const k of ONES) KINDS[k] = {                       // the title and the co
     return g ? corners(g, PAD / tab.view.z).map((p, i) => ({ k: 'size', i, p, look: 'square', cur: i % 2 ? 'nesw-resize' : 'nwse-resize', tip: 'Drag to change the size' })) : [];
   },
   drag(state, t, id, hd, from, to) {
-    const size = r2(clamp(hd.g.size * dist(add(hd.p, sub(to, from)), hd.g.at) / dist(hd.p, hd.g.at), .3, 3));
+    const size = r2(clamp(hd.g.size * dist(add(hd.p, sub(to, from)), hd.g.at) / dist(hd.p, hd.g.at), .3, 2));
     return { ...state, [k]: { ...state[k], at: state[k].at || hd.g.at, size } };
   },
   remove: state => ({ ...state, [k]: { ...state[k], hidden: true } }),
@@ -839,6 +902,42 @@ function handleAt(q) {                                   // the handle under a p
     if (l <= reach && l < far) { best = x; far = l; }
   }
   return best && { ...best, key: tab.sel[0], g, d: k === KINDS.label ? shownOf(tab, entry(tab, id)).d : null };
+}
+
+// Snapping: what is dragged stops where an edge or the middle of it meets one of another object, a line of the grid or the middle of the map
+let snaps = true;
+try { snaps = localStorage.getItem('edit.snaps') !== 'no'; } catch (e) {}
+function setSnaps(on) { snaps = on; try { localStorage.setItem('edit.snaps', on ? 'yes' : 'no'); } catch (e) {} paint(); note(on ? 'Snapping is on. Hold ' + CTRL + ' to drag freely.' : 'Snapping is off.'); }
+const upright = g => { const c = corners(g), x = c.map(p => p[0]), y = c.map(p => p[1]); return [Math.min(...x), Math.min(...y), Math.max(...x), Math.max(...y)]; };
+const round = boxes => boxes.reduce((a, b) => [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])]);
+const allKeys = t => Object.entries(KINDS).flatMap(([k, K]) => K.ids(t).map(id => `${k}:${id}`)).filter(key => { const [K, id] = kindOf(key); return K.geom(t, id); });
+const boxNow = (t, key) => { const [K, id] = kindOf(key); return upright(K.geom(t, id)); };
+function marksOf(t, skip, points = []) {                 // [axis, where, from, to] of all that one can snap to
+  const out = [];
+  for (const key of allKeys(t)) if (!skip.includes(key)) {
+    const b = boxNow(t, key);
+    for (const a of [0, 1]) for (const v of [b[a], (b[a] + b[a + 2]) / 2, b[a + 2]]) out.push([a, v, b[1 - a], b[3 - a]]);
+  }
+  for (const p of points) for (const a of [0, 1]) out.push([a, p[a], p[1 - a], p[1 - a]]);
+  for (const a of [0, 1]) out.push([a, SIDE / 2, 0, SIDE]);
+  return [...out, ...gridMarks()];
+}
+const gridMarks = () => [0, 1].flatMap(a => Array.from({ length: 16 }, (_, i) => [a, 64 + 128 * i, 64, 1984]));
+function snap(box, marks, axes = [0, 1], far = 0) {      // -> {by, lines}: how far the box has to go, and the guide lines to show
+  const by = [0, 0], reach = far || 5 / tab.view.z, at = (b, a) => [b[a], (b[a] + b[a + 2]) / 2, b[a + 2]];
+  for (const a of axes) {
+    let far = reach;
+    for (const [axis, v] of marks) if (axis === a) for (const p of at(box, a)) if (Math.abs(v - p) < far - .01) { far = Math.abs(v - p); by[a] = v - p; }
+  }
+  const now = box.map((v, i) => v + by[i % 2]), lines = [];
+  for (const [a, v, lo, hi] of marks) if (axes.includes(a) && at(now, a).some(p => Math.abs(p - v) < .05)) lines.push([a, v, Math.min(lo, now[1 - a]), Math.max(hi, now[3 - a])]);
+  return { by, lines };
+}
+const free = ev => !snaps || ev.ctrlKey || ev.metaKey;
+function overlaps(g, box) {                              // whether a frame touches a text, turned or not: no side of one of them lies between the two
+  const f = [[box[0], box[1]], [box[2], box[1]], [box[2], box[3]], [box[0], box[3]]], own = p => turned(p, g.at, -g.turn), span = (ps, a) => [Math.min(...ps.map(p => p[a])), Math.max(...ps.map(p => p[a]))];
+  const c = corners(g), pairs = [[c, f], [c.map(own), f.map(own)]];
+  return pairs.every(([p, q]) => [0, 1].every(a => { const [l, h2] = span(p, a), [m, n] = span(q, a); return l <= n && m <= h2; }));
 }
 
 // What lies over the map, in px of the screen: frames and handles, each line dark and light at once so that it shows on any ground
@@ -869,6 +968,8 @@ function paintOver() {
     }
   }
   if (gesture?.type === 'new' && gesture.moved) out.push(two(`M${pt(gesture.from)}L${pt(gesture.to)}`), `<circle cx="${toView(gesture.from)[0]}" cy="${toView(gesture.from)[1]}" r="4" fill="#fff" stroke="#1d4f8f" stroke-width="1.5"/>`);
+  if (gesture?.type === 'frame' && gesture.moved) { const [a, b] = [gesture.from, gesture.to]; out.push(two('M' + [a, [b[0], a[1]], b, [a[0], b[1]]].map(pt).join('L') + 'Z', 1)); }
+  for (const [a, v, lo, hi] of gesture?.lines || []) out.push(`<path d="M${pt(a ? [lo, v] : [v, lo])}L${pt(a ? [hi, v] : [v, hi])}" stroke="#f0208c" stroke-width="1.2"/>`);
   o.innerHTML = out.join('');
   if (tab.compare === false && !$('divider').hidden) $('divider').hidden = true;
 }
@@ -913,7 +1014,7 @@ $('view').addEventListener('pointerdown', ev => {
     else {
       const key = hitAt(p);
       if (ev.shiftKey && key) return select(tab, tab.sel.includes(key) ? tab.sel.filter(k => k !== key) : [...tab.sel, key]);
-      if (!key) select(tab, []);
+      if (!key) { gesture = { type: 'frame', q, from: p, to: p, was: ev.shiftKey ? tab.sel : [] }; select(tab, gesture.was); }
       else { if (!tab.sel.includes(key)) select(tab, [key]); else tab.node = null; gesture = { type: 'move', q, from: p, state: tab.state }; }
     }
   }
@@ -935,19 +1036,36 @@ $('view').addEventListener('pointermove', ev => {
 });
 function drag(g) {
   if (g.type === 'move') {
-    let by = sub(g.to, g.from).map(Math.round);
-    if (g.ev.shiftKey) by = Math.abs(by[0]) > Math.abs(by[1]) ? [by[0], 0] : [0, by[1]];
+    let by = sub(g.to, g.from).map(Math.round), axes = [0, 1];
+    if (g.ev.shiftKey) { axes = Math.abs(by[0]) > Math.abs(by[1]) ? [0] : [1]; by[1 - axes[0]] = 0; }
+    const alone = tab.sel.length === 1 && kindOf(tab.sel[0])[0].grid?.(tab);        // where the middle of a compass is: it stands on crossings of the grid
+    g.box ||= alone ? [...alone, ...alone] : round(tab.sel.map(key => boxNow(tab, key))); g.marks ||= alone ? gridMarks() : marksOf(tab, tab.sel);
+    const s = free(g.ev) ? { by: [0, 0], lines: [] } : snap(g.box.map((v, i) => v + by[i % 2]), g.marks, axes, alone ? 65 : 0);
+    g.lines = s.lines; by = add(by, s.by).map(r2);
     live(tab, tab.sel.reduce((s, key) => { const [k, id] = kindOf(key); return k.move(s, tab, id, ...by); }, g.state));
-  } else if (g.type === 'handle') { const [k, id] = kindOf(g.hd.key); live(tab, k.drag(g.state, tab, id, g.hd, g.from, g.to, g.ev)); }
+  } else if (g.type === 'handle') {
+    const [k, id] = kindOf(g.hd.key);
+    let to = g.to;
+    g.lines = [];
+    if (g.hd.near && !free(g.ev)) {                      // a point that snaps: to the points beside it too, so that a line gets straight
+      const p = add(g.hd.p, sub(to, g.from).map(Math.round)), s = snap([...p, ...p], g.marks ||= marksOf(tab, [], g.hd.near));
+      g.lines = s.lines; to = add(g.from, sub(add(p, s.by), g.hd.p));
+    }
+    live(tab, k.drag(g.state, tab, id, g.hd, g.from, to, g.ev));
+  } else if (g.type === 'frame') {
+    const box = round([[...g.from, ...g.from], [...g.to, ...g.to]]);
+    tab.sel = [...new Set([...g.was, ...allKeys(tab).filter(key => { const [K, id] = kindOf(key); return overlaps(K.geom(tab, id), box); })])];
+    paint();
+  }
   else paintOver();
 }
 function endGesture(stop) {
   const g = gesture;
   gesture = null;
   if (!g || !tab) return;
-  if (stop) { if (g.type !== 'pan') cancel(tab); }
+  if (stop) { if (g.type === 'frame') tab.sel = g.was; else if (g.type !== 'pan') cancel(tab); }
   else if (g.type === 'new') newLabel(g.from, g.moved ? g.to : null);
-  else if (g.type !== 'pan') settle(tab);
+  else if (g.type !== 'pan' && g.type !== 'frame') settle(tab);
   cursor(); paint();
 }
 $('view').addEventListener('pointerup', ev => { if (gesture?.pointer === ev.pointerId) endGesture(); });
@@ -1066,7 +1184,7 @@ function placeTyping() {
   const wrap = e.label.wrap ? e.label.wrap * z / wide : 0;
   a.style.whiteSpace = wrap ? 'pre-wrap' : 'pre';
   a.style.width = '10px'; a.style.height = '0';
-  const w = wrap ? wrap : Math.max(a.scrollWidth, size * .6) + 2;
+  const w = wrap ? drawn.has(e) ? Math.max((g.box[2] - g.box[0]) * z / wide, a.scrollWidth) + 3 : wrap : Math.max(a.scrollWidth, size * .6) + 2;
   a.style.width = w + 'px';
   a.style.height = Math.max(a.scrollHeight, high) + 'px';
   const pen = placeTyping.pen ||= document.createElement('canvas').getContext('2d');
@@ -1105,7 +1223,7 @@ $('typing').addEventListener('keydown', ev => {
 // ---- keys ------------------------------------------------------------------------------------------------------------------------
 const KEYS = [
   ['The map', [['Mouse wheel', 'Zoom towards the mouse'], ['Space + drag, middle button', 'Move the map'], ['0', 'The whole map'], ['1', '100 %'], ['+  -', 'Zoom in, zoom out'], [`${CTRL}+O`, 'Open a map']]],
-  ['Labels', [['V', 'Select'], ['T', 'New label: click, or drag for one with a line'], ['Double click, Enter', 'Change the text'], ['Esc', 'End typing, let go of the selection'], ['Arrow keys', 'Move by 1 px, with Shift by 10 px'], ['Shift while dragging', 'Straight across or down; turns in steps of 15 degrees'], ['Shift + click', 'Select several'], ['Delete', 'Remove the label, or the selected node of its line'], ['Alt + click a node', 'Take the node away']]],
+  ['Labels', [['V', 'Select'], ['T', 'New label: click, or drag for one with a line'], ['Double click, Enter', 'Change the text'], ['Esc', 'End typing, let go of the selection'], ['Arrow keys', 'Move by 1 px, with Shift by 10 px'], ['Shift while dragging', 'Straight across or down; turns in steps of 15 degrees'], ['Shift + click, drag a frame', 'Select several'], ['S', 'Snapping on or off'], [`${CTRL} while dragging`, 'No snapping'], ['Delete', 'Remove the label, or the selected node of its line'], ['Alt + click a node', 'Take the node away']]],
   ['Changes', [[`${CTRL}+C  X  V`, 'Copy, cut, paste, also into another map'], [`${CTRL}+D`, 'Another one of the same'], [`${CTRL}+Z`, 'Undo'], [`${CTRL}+Shift+Z, ${CTRL}+Y`, 'Redo'], [`${CTRL}+S`, 'Save'], [`${CTRL}+Shift+S`, 'Save and compose']]],
 ];
 const help = () => ask('All keys', KEYS.map(([name, rows]) => h('div', {}, h('p', { cls: 'muted', style: 'margin:10px 0 5px' }, name), h('div', { cls: 'keys' }, rows.flatMap(([k, v]) => [h('kbd', {}, k), h('span', {}, v)])))), [['Close', null, 'main']]);
@@ -1140,6 +1258,7 @@ addEventListener('keydown', ev => {
   if (c) return;
   if (k === 'v') return setTool('select');
   if (k === 't') return setTool('label');
+  if (k === 's') return setSnaps(!snaps);
   if (k === 'Delete' || k === 'Backspace') { did(); return removeSel(tab); }
   if (k === 'Enter' && !ev.target.closest('button') && tab.sel.length === 1 && tab.sel[0].startsWith('label:')) { did(); return typeText(tab, tab.sel[0].slice(6)); }
   const by = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[k];
@@ -1152,7 +1271,7 @@ addEventListener('keydown', ev => {
 });
 addEventListener('keyup', ev => { if (ev.key === ' ') { space = false; cursor(); } });
 addEventListener('blur', () => { space = false; });
-const leave = () => { if (typed) endTyping(); for (const t of tabs) if (t.touched) keepDraft(t, true); };
+const leave = () => { for (const t of tabs) { if (t.before || t === tab) finish(t); if (t.touched) keepDraft(t, true); } };
 addEventListener('pagehide', leave);
 document.addEventListener('visibilitychange', () => { if (document.hidden) leave(); });
 document.addEventListener('click', ev => {               // after a click on a button the keys belong to the map again
@@ -1163,7 +1282,7 @@ document.addEventListener('click', ev => {               // after a click on a b
 let panelSign = '', syncs = [];                          // the panel is built anew when its sign changes, else only its values are
 function paintPanel() {
   const t = tab, one = t?.state && t.sel.length === 1 && exists(t, t.sel[0]) ? t.sel[0] : null, e = one?.startsWith('label:') && entry(t, one.slice(6));
-  const sign = !t?.state ? 'none' : [t.map, t.compare, tool, t.sel.join(), e && [!!e.leader, !!e.arrow, e.type === 'exit', !!e.label.sub], one || (t.state.removed || []).map(x => x.id).join(), !one && t.result?.id].join('|');
+  const sign = !t?.state ? 'none' : [t.map, t.compare, tool, t.sel.join(), e && [!!e.leader, !!e.arrow, e.type === 'exit', !!e.label.sub], one || (t.state.removed || []).map(x => x.id).join() + ONES.map(k => t.state[k] && drawn.get(t.state[k]) === null), !one && t.result?.id].join('|');
   if (sign !== panelSign) {
     panelSign = sign; syncs = [];
     const top = $('panel').scrollTop;
@@ -1179,15 +1298,16 @@ function paintPanel() {
   for (const f of syncs) f();
 }
 const sync = f => { syncs.push(f); };
-const section = (name, ...kids) => h('section', {}, name && h('h2', {}, name), ...kids);
+const section = (name, ...kids) => h('section', {}, name && h('h2', {}, ...[name].flat()), ...kids);
 // A slider with its number and the button that takes the value off the entry. get() is null when it is as the style has it.
-function slider({ name, get, set, plain, lo, hi, log, unit = '%', tip, reset = 'As the style' }) {
+function slider(t, { name, get, set, plain, lo, hi, log, unit = '%', tip, reset = 'As the style', resetTip }) {
   const to = v => log ? Math.log2(v) : v, back = v => log ? 2 ** v : v, stepBy = log ? .01 : (hi - lo) / 200;
   const range = h('input', { type: 'range', min: to(lo), max: to(hi), step: stepBy, tip, 'aria-label': name }), num = h('input', { cls: 'num', tip: `${name} in ${unit}`, 'aria-label': `${name} in ${unit}`, inputMode: 'numeric' });
-  const off = h('button', { cls: 'reset', tip: `${name}: as the style has it`, onclick: () => { set(undefined); settle(tab); } }, reset);
+  const off = h('button', { cls: 'reset', tip: resetTip || `${name}: as the style has it`, onclick: () => { set(undefined); settle(t); } }, reset);
   range.addEventListener('input', () => { let v = r2(back(+range.value)); if (Math.abs(v - plain()) < (hi - lo) * .012) v = plain(); set(v === plain() ? undefined : v); });
-  range.addEventListener('change', () => settle(tab));
-  num.addEventListener('change', () => { const v = parseFloat(num.value.replace(',', '.')); if (isFinite(v)) { const x = r2(clamp(v / 100, lo, hi)); set(x === r2(plain()) ? undefined : x); settle(tab); } panelSync(); });
+  range.addEventListener('change', () => settle(t));
+  range.addEventListener('pointerup', () => setTimeout(() => $('view').focus({ preventScroll: true })));      // the arrow keys move the label again
+  num.addEventListener('change', () => { const v = parseFloat(num.value.replace(',', '.')); if (isFinite(v)) { const x = r2(clamp(v / 100, lo, hi)); set(x === r2(plain()) ? undefined : x); settle(t); } panelSync(); });
   num.addEventListener('keydown', ev => { if (ev.key === 'Enter') num.blur(); });
   sync(() => {
     const v = get(), now = v ?? plain();
@@ -1197,6 +1317,7 @@ function slider({ name, get, set, plain, lo, hi, log, unit = '%', tip, reset = '
   });
   return h('div', { cls: 'slide' }, h('span', {}, name), h('span', { cls: 'row', style: 'gap:3px' }, num, h('span', { cls: 'muted' }, unit)), off, range);
 }
+$('panel').addEventListener('input', () => { if (tab?.state && !tab.saving && !tab.job) $('save').disabled = false; });       // a number that is typed counts once its field is left: by a click on Save too
 const panelSync = () => { for (const f of syncs) f(); };
 function seg(options, get, set, name) {                  // [[value, icon or word, tooltip]]
   const all = options.map(([v, what, tip]) => h('button', { tip, 'aria-label': tip, onclick: () => set(v) }, ICONS[what] ? icon(what) : what));
@@ -1256,35 +1377,72 @@ function labelPanel(t, id) {
     section(h('span', {}, e().type === 'exit' ? 'Name of an exit' : 'Label'), text,
       lb().sub && h('p', { cls: 'small muted' }, `Smaller line below: ${typeof lb().sub === 'string' ? lb().sub : 'the number of the map'}`)),
     section('Style', stylePick(t, () => styleOf(e()), s => { keepLast({ style: s.id }); set(x => withStyle(x, s)); }, s => (s.type === 'exit') === (e().type === 'exit')),
-      slider({ name: 'Size', ...look('size'), plain: () => 1, lo: .3, hi: 4, log: true, tip: 'Size, as a share of the style' }),
-      slider({ name: 'Opacity', ...look('opacity'), plain: () => styleOf(e())?.opacity ?? 1, lo: 0, hi: 1, tip: 'Opacity of the letters' }),
-      slider({ name: 'Glow', ...look('glow'), plain: () => 1, lo: 0, hi: 2, tip: 'The light round the letters, as a share of the style' })),
+      slider(t, { name: 'Size', ...look('size'), plain: () => 1, lo: .3, hi: 4, log: true, tip: 'Size, as a share of the style' }),
+      slider(t, { name: 'Opacity', ...look('opacity'), plain: () => styleOf(e())?.opacity ?? 1, lo: 0, hi: 1, tip: 'Opacity of the letters' }),
+      slider(t, { name: 'Glow', ...look('glow'), plain: () => 1, lo: 0, hi: 2, tip: 'The light round the letters, as a share of the style' })),
     section('Alignment',
       h('div', { cls: 'row' }, h('div', { cls: 'grow' }, seg([['left', 'left', 'Lines begin at the left; the text grows to the right'], ['center', 'center', 'Lines are centred; the text grows to both sides'], ['right', 'right', 'Lines end at the right; the text grows to the left']], () => lb().align || 'center', v => commit(t, K.align(t.state, t, id, 'align', v)), 'Alignment across')),
         h('div', { cls: 'grow' }, seg([['top', 'top', 'The top stays when the text gets more lines'], ['middle', 'middle', 'The middle stays when the text gets more lines'], ['bottom', 'bottom', 'The bottom stays when the text gets more lines']], () => lb().valign || 'middle', v => commit(t, K.align(t.state, t, id, 'valign', v)), 'Alignment down'))),
       h('div', { cls: 'row' }, h('span', { cls: 'grow' }, 'Widest line'), wrap, h('span', { cls: 'muted' }, 'px'), wrapOff),
       h('div', { cls: 'row' }, h('span', { cls: 'grow' }, 'Turned by'), turn, h('span', { cls: 'muted' }, '°'), turnOff)),
-    line ? section(h('span', {}, 'Line'),
-      seg([['straight', 'straight', 'Straight'], ['elbow', 'elbow', 'With a corner'], ['curve', 'curve', 'Curved']], () => e().leader?.shape || 'straight', v => lead({ shape: v }), 'Shape of the line'),
-      h('span', { cls: 'small muted' }, 'It begins with'),
-      seg([['none', 'none', 'Nothing'], ['dot', 'dot', 'A dot'], ['ring', 'ring', 'A ring'], ['square', 'square', 'A square'], ['arrow', 'arrow', 'An arrowhead']], () => e().leader?.start || 'none', v => lead({ start: v }), 'Start of the line'),
-      h('span', { cls: 'small muted' }, 'It meets the text at'),
-      seg([['auto', 'Auto', 'The nearest side'], ['left', 'Left', 'The left side'], ['right', 'Right', 'The right side'], ['top', 'Top', 'The top'], ['bottom', 'Bottom', 'The bottom']], () => e().leader?.attach || 'auto', v => set(x => ({ ...x, leader: v === 'auto' ? without(x.leader, 'attach') : { ...x.leader, attach: v } })), 'Side of the text'),
-      h('button', { cls: 'line', tip: 'The text stays', onclick: () => { t.node = null; set(x => without(x, 'leader')); } }, 'Remove the line'))
-      : section('Line', h('button', { cls: 'line', tip: 'A thin line from the text to what it names', onclick: () => addLine(t, id) }, 'Add a line')),
+    line ? section([h('span', {}, 'Line'), h('button', { cls: 'reset', tip: 'Take the line away. The text stays', onclick: () => { t.node = null; set(x => without(x, 'leader')); } }, 'Remove the line')],
+      ...[['Shape', seg([['straight', 'straight', 'Straight'], ['elbow', 'elbow', 'With a corner'], ['curve', 'curve', 'Curved']], () => e().leader?.shape || 'straight', v => lead({ shape: v }), 'Shape of the line')],
+        ['Begins with', seg([['none', 'none', 'Nothing'], ['dot', 'dot', 'A dot'], ['ring', 'ring', 'A ring'], ['square', 'square', 'A square'], ['arrow', 'arrow', 'An arrowhead']], () => e().leader?.start || 'none', v => lead({ start: v }), 'Start of the line')],
+        ['Meets text', seg([['auto', 'Auto', 'At the nearest side'], ['left', 'sleft', 'At its left side'], ['right', 'sright', 'At its right side'], ['top', 'stop', 'At its top'], ['bottom', 'sbottom', 'At its bottom']], () => e().leader?.attach || 'auto', v => set(x => ({ ...x, leader: v === 'auto' ? without(x.leader, 'attach') : { ...x.leader, attach: v } })), 'Side of the text')],
+      ].map(([word, what]) => h('div', { cls: 'row' }, h('span', { cls: 'word' }, word), h('div', { cls: 'grow' }, what))))
+      : section([h('span', {}, 'Line'), h('button', { cls: 'reset', tip: 'A thin line from the text to what it names', onclick: () => addLine(t, id) }, 'Add a line')]),
     section(null, h('button', { cls: 'line', tip: 'Delete', onclick: () => { t.node = null; removeSel(t); } }, e().type === 'exit' ? 'Remove this name' : 'Remove this label'),
       e().type === 'exit' && h('p', { cls: 'small muted' }, 'The exit itself stays.')),
   ];
 }
+const ONE_NAME = { title: 'Banner', compass: 'Compass' };
+const drawnBy = (t, k) => t.doc.generated?.[k] || {};    // what the tools worked out for it: what stands where nothing is by hand
 function onePanel(t, k) {
   const v = () => t.state[k] || {}, put = (more, off = []) => live(t, { ...t.state, [k]: without({ ...v(), ...more }, ...off) });
-  const own = h('button', { cls: 'line', tip: 'Take back what was changed by hand', onclick: () => commit(t, { ...t.state, [k]: {} }) }, 'Place it by itself');
+  const field = (key, name, tip, none) => {              // empty: automatic again
+    const f = h('input', { type: 'text', spellcheck: false, tip, 'aria-label': name, placeholder: drawnBy(t, k)[key] || none });
+    f.addEventListener('input', () => f.value.trim() ? put({ [key]: f.value.trim() }) : put({}, [key]));
+    f.addEventListener('blur', () => { if (t.before) settle(t); panelSync(); });
+    f.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === 'Escape') { ev.preventDefault(); $('view').focus(); } });
+    sync(() => { if (document.activeElement !== f) f.value = v()[key] ?? ''; });
+    return h('div', { cls: 'row' }, h('span', { cls: 'word' }, name), h('div', { cls: 'grow' }, f));
+  };
+  const own = h('button', { cls: 'line', tip: 'Forget all that was changed here by hand: place, size' + (k === 'title' ? ' and texts' : ''), onclick: () => commit(t, { ...t.state, [k]: {} }) }, 'Automatic again');
   sync(() => { own.disabled = !Object.keys(v()).length; });
-  return [section(k === 'title' ? 'Title' : 'Compass', h('p', { cls: 'small muted' }, 'Drag it to where it should be.'),
-    slider({ name: 'Size', get: () => v().size, set: s => s === undefined ? put({}, ['size']) : put({ size: s }), plain: () => t.doc.generated?.[k]?.size ?? 1, lo: .3, hi: 3, log: true, tip: 'Size', reset: 'By itself' }),
-    h('button', { cls: 'line', tip: 'Delete', onclick: () => removeSel(t) }, 'Hide it'), own)];
+  return [section(ONE_NAME[k], h('p', { cls: 'small muted' }, k === 'title' ? 'Drag it to where it should be. An empty field takes the automatic text.' : 'Drag it to where it should be. It stops at the crossings of the grid; hold ' + CTRL + ' to drag it freely.'),
+    k === 'title' && field('title', 'Name', 'The name on the banner. Empty: the name of the zone', 'the name of the zone'), k === 'title' && field('line', 'Line below', 'The line below the name. Empty: automatic', 'none'),
+    slider(t, { name: 'Size', get: () => v().size, set: s => s === undefined ? put({}, ['size']) : put({ size: s }), plain: () => drawnBy(t, k).size ?? 1, lo: .3, hi: 2, log: true, tip: 'Size', reset: 'Automatic', resetTip: 'Size: automatic' }),
+    h('div', { cls: 'row' }, h('button', { cls: 'line grow', tip: 'Take it off the map (Delete). The panel of the map brings it back', onclick: () => removeSel(t) }, 'Hide it'), own))];
 }
-const manyPanel = t => [section(`${t.sel.length} selected`, h('button', { cls: 'line', tip: 'Delete', onclick: () => removeSel(t) }, 'Remove them'))];
+function showOne(t, k) {                                 // back on the map; where the tools gave it no place, at the usual one
+  const v = without(t.state[k], 'hidden');
+  if (!v.at && !v.place && !drawnBy(t, k).at) { v.at = k === 'title' ? [1024, 80] : [1728, 1728]; if (k === 'title' && !v.title && !drawnBy(t, k).title) v.title = mapOf(t.map).name; }
+  commit(t, { ...t.state, [k]: v }, [k + ':']);
+}
+function moveEach(t, bys) {                              // bys: {key: [dx, dy]}
+  commit(t, Object.entries(bys).reduce((s, [key, by]) => { const [K, id] = kindOf(key); return K.move(s, t, id, ...by.map(r2)); }, t.state));
+}
+function alignSel(t, a, where) {                         // a: 0 across, 1 down; where: 0 the first edge, .5 the middle, 1 the last edge
+  const all = round(t.sel.map(k => boxNow(t, k))), at = b => b[a] + (b[a + 2] - b[a]) * where;
+  moveEach(t, Object.fromEntries(t.sel.map(k => { const by = [0, 0]; by[a] = at(all) - at(boxNow(t, k)); return [k, by]; })));
+}
+function spread(t, a) {                                  // the same space between each and the next; the first and the last stay
+  const rows = t.sel.map(k => [k, boxNow(t, k)]).sort((x, y) => x[1][a] + x[1][a + 2] - y[1][a] - y[1][a + 2]);
+  const last = rows.at(-1)[1], space = (last[a + 2] - rows[0][1][a] - rows.reduce((n, [, b]) => n + b[a + 2] - b[a], 0)) / (rows.length - 1);
+  let at = rows[0][1][a];
+  moveEach(t, Object.fromEntries(rows.map(([k, b]) => { const by = [0, 0]; by[a] = at - b[a]; at += b[a + 2] - b[a] + space; return [k, by]; })));
+}
+function manyPanel(t) {
+  const row = list => h('div', { cls: 'seg', role: 'group' }, list.map(([i, tip, act]) => h('button', { tip, onclick: act }, icon(i)))), few = t.sel.length < 3;
+  const apart = [['across', 'The same space between them, from left to right', () => spread(t, 0)], ['along', 'The same space between them, from top to bottom', () => spread(t, 1)]];
+  const all = row(apart);
+  if (few) all.querySelectorAll('button').forEach(b => { b.disabled = true; b.title += ' (three or more)'; });
+  return [section(`${t.sel.length} selected`, h('span', { cls: 'small muted' }, 'Align'),
+    row([['aleft', 'Left edges in one line', () => alignSel(t, 0, 0)], ['acenter', 'Middles in one line, one above the other', () => alignSel(t, 0, .5)], ['aright', 'Right edges in one line', () => alignSel(t, 0, 1)],
+      ['atop', 'Top edges in one line', () => alignSel(t, 1, 0)], ['amiddle', 'Middles in one line, side by side', () => alignSel(t, 1, .5)], ['abottom', 'Bottom edges in one line', () => alignSel(t, 1, 1)]]),
+    h('span', { cls: 'small muted' }, 'Space evenly'), all),
+    section(null, h('button', { cls: 'line', tip: 'Delete', onclick: () => removeSel(t) }, 'Remove them'))];
+}
 function newPanel(t) {
   const line = h('input', { type: 'checkbox', checked: last.line, onchange: ev => keepLast({ line: ev.target.checked }) });
   return [section('New label', h('p', { cls: 'small muted' }, 'Click on the map and type. Drag instead, from what it names to where the text should be, for a label with a line.'),
@@ -1306,14 +1464,14 @@ function filesList(kind) {
 }
 const listParts = () => [section('Maps with unsaved changes', filesList('drafts')), section('Saved, not committed yet', filesList('changed'))];
 function mapPanel(t) {
-  const m = mapOf(t.map), gone = t.state.removed || [], hidden = ONES.filter(k => t.state[k]?.hidden), names = keys => keys.map(k => shortName(mapOf(k))).join(', ');
+  const m = mapOf(t.map), gone = t.state.removed || [], hidden = ONES.filter(k => t.state[k] && drawn.get(t.state[k]) === null), names = keys => keys.map(k => shortName(mapOf(k))).join(', ');
   return [
     h('section', {}, h('h1', {}, m.name), m.line && h('p', { cls: 'muted' }, m.line),
       t.doc.alternate_of && h('p', { cls: 'small muted' }, `This map is made from ${names([t.doc.alternate_of])}. Its labels are its own.`),
       t.doc.alternates?.length > 0 && h('p', { cls: 'small muted' }, `${names(t.doc.alternates)} ${t.doc.alternates.length > 1 ? 'are' : 'is'} made from this map. Labels are not shared.`)),
     (gone.length > 0 || hidden.length > 0) && section(`Removed (${gone.length + hidden.length})`, h('div', { cls: 'files' },
       gone.map(e => h('div', { cls: 'row' }, h('span', { cls: 'grow' }, typeof e.label?.text === 'string' ? e.label.text.replace(/\n/g, ' ') : e.id), h('button', { cls: 'reset', tip: 'Put it on the map again', onclick: () => bringBack(t, e.id) }, 'Bring back'))),
-      hidden.map(k => h('div', { cls: 'row' }, h('span', { cls: 'grow' }, k === 'title' ? 'The title' : 'The compass'), h('button', { cls: 'reset', tip: 'Put it on the map again', onclick: () => commit(t, { ...t.state, [k]: without(t.state[k], 'hidden') }, [k + ':']) }, 'Bring back'))))),
+      hidden.map(k => h('div', { cls: 'row' }, h('span', { cls: 'grow' }, t.state[k].hidden ? ONE_NAME[k] : `${ONE_NAME[k]} (this map has none)`), h('button', { cls: 'reset', tip: 'Put it on the map', onclick: () => showOne(t, k) }, t.state[k].hidden ? 'Bring back' : 'Add'))))),
     t.result?.state === 'done' && section('Composed', h('button', { cls: 'line', tip: 'The finished map before and after', onclick: () => { t.compare = true; paint(); } }, 'Compare before and after')),
     ...listParts()];
 }
@@ -1323,12 +1481,12 @@ function paintStatus() {
 }
 function paintTools() {
   const b = (name, tip, act, on, off) => h('button', { tip, 'aria-label': tip, cls: on ? 'on' : '', disabled: off, onclick: act }, icon(name)), t = tab, no = !t?.state;
-  const sign = [tool, no, t?.undo.length > 0, t?.redo.length > 0].join();
+  const sign = [tool, no, snaps, t?.undo.length > 0, t?.redo.length > 0].join();
   if (paintTools.was === sign) return;
   paintTools.was = sign;
   $('tools').replaceChildren(b('select', 'Select and move (V)', () => setTool('select'), tool === 'select', no), b('label', 'New label (T)', () => setTool('label'), tool === 'label', no), h('hr'),
     b('undo', `Undo (${CTRL}+Z)`, () => undo(tab), false, no || !t.undo.length), b('redo', `Redo (${CTRL}+Shift+Z)`, () => redo(tab), false, no || !t.redo.length), h('hr'),
-    b('help', 'All keys (?)', help));
+    b('snap', `Snapping is ${snaps ? 'on' : 'off'} (S). ${CTRL} held: drag freely`, () => setSnaps(!snaps), snaps, no), h('hr'), b('help', 'All keys (?)', help));
 }
 
 // ---- dialogs, the chooser, the start page ---------------------------------------------------------------------------------------
@@ -1339,6 +1497,12 @@ function ask(title, body, buttons, cls = '') {           // -> the value of the 
     d.addEventListener('close', () => { d.remove(); $('view').focus({ preventScroll: true }); done(d.value ?? null); });
     document.body.append(d); d.showModal();
   });
+}
+function busy(text) {                                    // nothing else can be done until the function it gives is called
+  const d = h('dialog', { 'aria-label': text }, h('div', { cls: 'row' }, h('i', { cls: 'spin' }), text));
+  d.addEventListener('cancel', ev => ev.preventDefault());
+  document.body.append(d); d.showModal();
+  return () => { if (d.isConnected) { d.close(); d.remove(); } };
 }
 function chooser(open) {                                 // the search with its list of maps
   const field = h('input', { type: 'search', placeholder: 'Search by name or number', 'aria-label': 'Search a map by name or number', autofocus: true }), list = h('div', { cls: 'maps' });
@@ -1384,15 +1548,38 @@ function paintStart() {
 
 // ---- the start --------------------------------------------------------------------------------------------------------------------
 $('plus').append(icon('plus')); $('plus').title = `Open a map (${CTRL}+O)`; $('plus').setAttribute('aria-label', 'Open a map'); $('plus').onclick = choose;
+$('do').append(h('button', { cls: 'line', id: 'save', disabled: true, tip: `Write your changes to the files of the map (${CTRL}+S)`, onclick: () => save(tab) }, 'Save'),
+  h('button', { cls: 'main', id: 'compose', disabled: true, tip: `Save, then make the finished picture of the map (${CTRL}+Shift+S)`, onclick: () => save(tab, true) }, 'Save and compose'));
 for (const [id, name, tip, act] of [['out', '-', 'Zoom out (-)', () => zoomTo(tab?.view.z / 1.25)], ['in', '+', 'Zoom in (+)', () => zoomTo(tab?.view.z * 1.25)], ['fit', 'Fit', 'The whole map (0)', () => fit()], ['full', '100 %', 'One px of the map is one of the screen (1)', () => zoomTo(1)]]) Object.assign($(id), { textContent: name, title: tip, onclick: () => { if (tab?.view) act(); } });
+// Two windows with one map would write over each other's drafts: the window that was opened last has the editor.
+const windows = 'BroadcastChannel' in window ? new BroadcastChannel('edit') : null;
+let answer = null;
+if (windows) windows.onmessage = async ev => {
+  if (ev.data === 'open') {
+    windows.postMessage('wait');
+    endTyping();
+    for (const t of tabs) { if (t.before || t === tab) finish(t); while (t.saving) await wait(30); await hush(t); await keepDraft(t); await hush(t); t.touched = false; }
+    windows.postMessage('yours');
+    if (!await ask('The editor is open in another window', ['Your changes are kept as drafts, and the other window has them.'], [['Go on in this window', 'here', 'main']])) document.body.replaceChildren(h('p', { style: 'padding:30px' }, 'The editor is open in another window. Reload this page to go on here.'));
+    else location.reload();
+  } else answer?.(ev.data);
+};
+async function takeOver() {
+  if (!windows) return;
+  const got = ms => Promise.race([new Promise(r => { answer = r; }), wait(ms)]);
+  windows.postMessage('open');
+  if (await got(150)) await got(5000);
+  answer = null;
+}
 (async () => {
+  await takeOver();
   try { START = await call('GET', '/api/start'); } catch (e) { return failed('The editor could not begin.', e); }
   $('mapcss').textContent = START.css;
   tabs = START.open.map(newTab);
   let was = {};
   try { was = JSON.parse(localStorage.getItem('edit.tabs')) || {}; } catch (e) {}
-  const asked = [...tabs].reverse().find(t => !was.all?.includes(t.map));           // `mg edit 230` puts it at the end
-  show(asked || tabs.find(t => t.map === was.at) || tabs[0] || null);
+  const at = START.show || was.at;                       // `mg edit 230` asks for one
+  show(tabs.find(t => t.map === at) || tabs[0] || null);
   document.fonts.addEventListener('loadingdone', () => { boxes = new WeakMap(); paint(); });
 })();
 </script>
