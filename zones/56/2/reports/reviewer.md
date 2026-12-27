@@ -1,6 +1,6 @@
-# Review r0 of map 56/2 (Periqia)
+# Review r1 of map 56/2 (Periqia)
 
-Two findings: one medium for the cartographer (the way round pillar wall-30 in H-9 is drawn nearly shut), one low for compose (two storage halls darker than the other five).
+F001 (the way round pillar wall-30 in H-9) is fixed. F002 (two storage halls darker than the other five) stays open for compose, low. Nothing new.
 
 ## Unsure
 
