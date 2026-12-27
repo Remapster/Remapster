@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "68/7",
- "next_id": 5,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -242,6 +242,108 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "K-6",
+   "box": [
+    1436,
+    756,
+    1454,
+    768
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "high",
+   "category": "missing",
+   "title": "The drop into the round north-east hall has no ledge",
+   "text": "Between the large hall and the round hall lies a sill of about 1.9 yalms (-33.1 above, -35.0 below), the same sill as at 68/2 (1435, 987) and 68/3 (1050, 742), which both have a ledge and a red arrow. Here the way looks open in both directions, and it is the way to 68/6. Right: a ledge (W-05) from the west wall near (1437,759) by (1445,760) and (1449,763) to the south corner near (1452,766).",
+   "status": "open"
+  },
+  {
+   "id": "F006",
+   "zone_finding": "F004",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "K-6",
+   "box": [
+    1425,
+    745,
+    1465,
+    782
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The one-way drop into the round hall needs a red arrow",
+   "text": "Goes with the finding on the missing ledge there. People can jump down from the large hall into the round hall and not come back, so the stencil rm-one-way (E-09) belongs on it, as on 68/2 and 68/3: anchor on the new ledge near (1446,761), pointing north-east, from the large hall into the round one.",
+   "status": "open"
+  },
+  {
+   "id": "F007",
+   "zone_finding": "F012",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "K-7",
+   "box": [
+    1290,
+    812,
+    1405,
+    858
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The raised bank has no line, 68/4 draws the same one",
+   "text": "The halls of this zone have raised banks at their inner corners, with a steep edge of 1.5 to 2 yalms. 68/4 draws that edge as a ledge at (1050,1055); here the two banks at the inner corners of the large hall, round (1310,828) and (1385,838) have none. By W-05 a drop of over 1 yalm that people cannot walk up has a line. Right: one plain line along the outer foot of the bank, as ledge-1 on 68/4. If the climb in the brief shows that people can walk up it, say so in the reply: then the line on 68/4 is the one to go.",
+   "status": "open"
   }
  ]
 }
