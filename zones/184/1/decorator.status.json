@@ -38,6 +38,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "0c5f6898976074a6f364ca5f1b435d655bb5fc15",
+    "edges.geojson": "49b4cfbbf90c1bd5a132e9beea321ea2841587b0",
+    "features.geojson": "d80d11dc5803d0d51c55ea36710262a3c28f55e7",
+    "frame.json": "446fc5b8fff65a02084e6a60a0418c91f50642a6",
+    "trim.json": "80066f2aa68213ff1b555c50809c36a9361d1786",
+    "walkable.geojson": "f57693f7839c66564223f21398b0a55f49d804bf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -94,24 +112,6 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
-  },
-  {
-   "id": "first-floor-line",
-   "text": "The game map prints '~First Floor~' under the title banner. It belongs to the title, which mapgen adds, and names no place, so it is not in labels.json.",
-   "applies_to": {
-    "box": [
-     860,
-     390,
-     1180,
-     450
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -147,6 +147,23 @@
    "outputs": {
     "decor.svg": "b83159eb9220d13eab1a3fc1971a54d4dd4d04ab",
     "labels.json": "9b66c39f1bc03e449a672273c897d16c81b7c784"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "0c5f6898976074a6f364ca5f1b435d655bb5fc15",
+    "edges.geojson": "49b4cfbbf90c1bd5a132e9beea321ea2841587b0",
+    "features.geojson": "d80d11dc5803d0d51c55ea36710262a3c28f55e7",
+    "frame.json": "446fc5b8fff65a02084e6a60a0418c91f50642a6",
+    "trim.json": "80066f2aa68213ff1b555c50809c36a9361d1786",
+    "walkable.geojson": "f57693f7839c66564223f21398b0a55f49d804bf"
+   },
+   "outputs": {
+    "decor.svg": "b83159eb9220d13eab1a3fc1971a54d4dd4d04ab",
+    "labels.json": "0f4e1343b34880c174535813026fd4e962d95f7b"
    }
   }
  ]
