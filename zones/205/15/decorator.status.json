@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "6d907b78ada874399d654162964edbf799e05741",
+    "edges.geojson": "f4e7f3a6bba9f42f4ccb84cc62b1587efd37a231",
+    "features.geojson": "1026895a785acbb8a449c771e475877933e6b19d",
+    "frame.json": "8ac09ca07d68d95accff252ce5a8b7315bd4f5f3",
+    "trim.json": "d971efc05d01b50a18210980eca53945633a39c2",
+    "walkable.geojson": "17d01b76a35ce318cb29af3d23ecdc949f4b074c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "nothing-to-decorate",
+   "text": "decor.svg and labels.json are empty on purpose. The game map prints no name but the zone's title, draws no landmark, stairs or water, and the brief lists no exit, water or room. The ways to 205/3 and 205/16 get no label or arrow, as nothing on a map says which map a passage leads to (E-04). The climb of the north tunnel has no lines across it in the texture, so it is a ramp and stays plain floor (F-08).",
+   "applies_to": {
+    "box": [
+     780,
+     540,
+     1220,
+     1510
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pit-no-arrow",
+   "text": "The drop from the chamber into the pit, about 9 yalms, has no red arrow: I read it as a pit, and a pit gets none (E-09, W-11, W-12). The cartographer draws its edge as a ledge and its bottom as floor people walk on. If the reviewer counts it as a one-way ledge, one arrow on each side of the bridge would be needed.",
+   "applies_to": {
+    "box": [
+     1030,
+     926,
+     1152,
+     994
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pit-no-lava",
+   "text": "No lava or water is drawn in the pit. The 3D view shows dark rock with glowing cracks, the same as in the rest of the tunnel, and no surface at the height of the flat floor at -23.9. The rock tips in the pit are left out too: the game map does not draw them, and the rock stencil is several times their size.",
+   "applies_to": {
+    "box": [
+     1030,
+     926,
+     1152,
+     994
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "6d907b78ada874399d654162964edbf799e05741",
+    "edges.geojson": "f4e7f3a6bba9f42f4ccb84cc62b1587efd37a231",
+    "features.geojson": "1026895a785acbb8a449c771e475877933e6b19d",
+    "frame.json": "8ac09ca07d68d95accff252ce5a8b7315bd4f5f3",
+    "trim.json": "d971efc05d01b50a18210980eca53945633a39c2",
+    "walkable.geojson": "17d01b76a35ce318cb29af3d23ecdc949f4b074c"
+   },
+   "outputs": {
+    "decor.svg": "9c546140c54a142cf075d1a740f8573e0e4e346b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
