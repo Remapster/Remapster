@@ -31,6 +31,25 @@
     "H-10": "only the closed south end of the corridor on the cell's edge, as on the game map; clean"
    },
    "summary": "The map has the layout of the game map at the data's true positions: one hall, three corridors, 19 cells and the trap door room. All ways are open, the walls join, and the exit to Chateau d'Oraguille is open and named. No findings."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T10:29Z",
+   "reviewed": {
+    "decor.svg": "1a3a1358b63cda3088aebad3d3393bdaf0e2e069",
+    "drawing.svg": "a662681902fc87f503ab9cda571144a3be2a27fc",
+    "labels.json": "90b82d8414107488a4b7fbfa6b93ee625d969440",
+    "map.svg": "469d5538446cac93a29a49ffd9e5b076da300b1d"
+   },
+   "coverage": {
+    "H-6": "wall-21 and wall-22 meet the side walls at y 784 as in the texture, about 13 px open between them; reach's exit report is meant, people can walk through; exit fades and its arrow is in line",
+    "G-7": "three north cells open at their doorways only, unchanged; clean",
+    "H-7": "hall walls straight and joined, piers wall-6 and wall-13 in place; clean",
+    "I-6": "three north cells open at their doorways only, unchanged; clean",
+    "I-7": "three south cells open at their doorways only, unchanged; clean"
+   },
+   "summary": "The gate before the stairs to Chateau d'Oraguille now has its two piers, like the other three gates, and the way between them is open. Nothing else changed. No new findings."
   }
  ],
  "findings": [
@@ -61,6 +80,13 @@
       "wall-21",
       "wall-22"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-21 and wall-22 stand at y 784 where the texture shows the piers, join the side walls and leave the way open, as at y 1007"
     }
    ],
    "role": "cartographer",
@@ -79,7 +105,7 @@
    "category": "missing",
    "title": "The gate wall before the stairs to Chateau d'Oraguille is not drawn",
    "text": "At y 784 the same gate wall stands across the hall as at y 1007, where wall-19 and wall-20 draw it: the texturemap shows a white bar from each side, and mg view --at 1024,800 --yaw 0 shows the wall with an open gate. Right: two short built wall lines at y 784, from x 1011 to 1017 and from x 1037 to 1030, open between, as at y 1007.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
