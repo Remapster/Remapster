@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "42c9baae8679ae22520f6f54070a7bf5962a2984",
+    "features.geojson": "393d9a14049d6df4dc675d5b85f01c29d68283d9",
+    "frame.json": "2c685c5d1e4a4ad53b283fb16d973fccfa78b7a8",
+    "trim.json": "ec917ad99d72443c8ad0c2c8377fa2de3f977b5e",
+    "walkable.geojson": "3b64637e880e468a848be087595f06b99945c570"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -31,63 +48,6 @@
      1112,
      1064,
      1192
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "outlet-west",
-   "text": "Dark shaft beside the great hall, nearly 4 yalms deep, that nobody reaches; the game map draws it as a filled shape. Drawn as a pit (data-pit) on purpose. The water flag there is wrong.",
-   "applies_to": {
-    "box": [
-     784,
-     1352,
-     824,
-     1390
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "outlet-east",
-   "text": "As outlet-west: a pit on purpose, no water.",
-   "applies_to": {
-    "box": [
-     1224,
-     1352,
-     1264,
-     1390
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "side-stub-north-west",
-   "text": "Each of the five entrance halls has a short bent dead end opposite its inner corridor. The data has walkable floor there and the game map leaves it out. The others are at 1456,664, 536,1452, 1512,1452 and 912,1448. No exit is recorded at any of them, so they are closed.",
-   "applies_to": {
-    "box": [
-     584,
-     652,
-     614,
-     680
     ]
    },
    "for": [
@@ -189,6 +149,144 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "basin-west",
+   "text": "A sunken basin beside the great hall, with a narrow neck between its posts, nearly 4 yalms deep. It is water, as on the zone's other maps, and no longer a pit: the outline has no floor inside, so the water can follow it point for point.",
+   "applies_to": {
+    "box": [
+     784,
+     1352,
+     824,
+     1390
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "basin-east",
+   "text": "A sunken basin beside the great hall, with a narrow neck between its posts, nearly 4 yalms deep. It is water, as on the zone's other maps, and no longer a pit: the outline has no floor inside, so the water can follow it point for point.",
+   "applies_to": {
+    "box": [
+     1224,
+     1352,
+     1264,
+     1390
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "side-stub-nw",
+   "meant": true,
+   "text": "The short way behind the carved slab of this entrance hall. The slab fills the doorway, so the hall's wall runs straight past and the lines behind are pale. An island nobody reaches, on purpose.",
+   "applies_to": {
+    "box": [
+     584,
+     653,
+     612,
+     680
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "side-stub-ne",
+   "meant": true,
+   "text": "The short way behind the carved slab of this entrance hall. The slab fills the doorway, so the hall's wall runs straight past and the lines behind are pale. An island nobody reaches, on purpose.",
+   "applies_to": {
+    "box": [
+     1436,
+     653,
+     1464,
+     680
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "side-stub-sw",
+   "meant": true,
+   "text": "The short way behind the carved slab of this entrance hall. The slab fills the doorway, so the hall's wall runs straight past and the lines behind are pale. An island nobody reaches, on purpose.",
+   "applies_to": {
+    "box": [
+     525,
+     1436,
+     552,
+     1464
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "side-stub-se",
+   "meant": true,
+   "text": "The short way behind the carved slab of this entrance hall. The slab fills the doorway, so the hall's wall runs straight past and the lines behind are pale. An island nobody reaches, on purpose.",
+   "applies_to": {
+    "box": [
+     1496,
+     1436,
+     1523,
+     1464
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "side-stub-s",
+   "meant": true,
+   "text": "The short way behind the carved slab of this entrance hall. The slab fills the doorway, so the hall's wall runs straight past and the lines behind are pale. An island nobody reaches, on purpose.",
+   "applies_to": {
+    "box": [
+     904,
+     1432,
+     932,
+     1459
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -205,6 +303,21 @@
    },
    "outputs": {
     "drawing.svg": "dfacc564b922e642ce8e66547faab0b52c7e0230"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "42c9baae8679ae22520f6f54070a7bf5962a2984",
+    "features.geojson": "393d9a14049d6df4dc675d5b85f01c29d68283d9",
+    "frame.json": "2c685c5d1e4a4ad53b283fb16d973fccfa78b7a8",
+    "trim.json": "ec917ad99d72443c8ad0c2c8377fa2de3f977b5e",
+    "walkable.geojson": "3b64637e880e468a848be087595f06b99945c570"
+   },
+   "outputs": {
+    "drawing.svg": "724b103acc63b6d29b0a7d1bcbee73fe883a59b0"
    }
   }
  ]
