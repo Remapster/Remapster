@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "9/16",
- "next_id": 5,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -37,6 +37,23 @@
     "G-12": "Empty paper, as it should be: the name Beaucedine Glacier is gone with nothing left of it."
    },
    "summary": "The map shows the north rooms, the loop corridor and the two storeys of the round hall cleanly, with every way open. The three answers of the decorator hold. The other groups of the game's picture belong to other maps of the zone, so their absence here is right, and nothing is left to mend."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-27T06:43Z",
+   "reviewed": {
+    "decor.svg": "a3da96386e87e530318fca574813b97d3e3794a0",
+    "drawing.svg": "ae0a7a2823504a7ecb0fda8d18b57df1d6864082",
+    "labels.json": "64ac6e41012efc1ffc5836711f0d5538f26ee313",
+    "map.svg": "adbebbea39c974ed5465adf38c510d88ed85acff"
+   },
+   "coverage": {
+    "H-7": "three square rooms and two corridors, walls straight and joined at every corner; the four doorways of 10 px are open and as narrow as in the texture; the gap between the two eastern rooms is real",
+    "I-7": "the loop is whole, both sides and the far end closed as on the game map; small pilasters are rightly left out (W-07); zone lines z09s and z09w cross it, but no open end is called for",
+    "H-8": "pit filled up to its line, walkway, bridge, ring and balcony are floor; the west wall wall-t90c0e shows corners (new finding). Door _i9i is flagged narrow only because its box is wider than the 16 px bridge, the way is open. The leader of Elevator runs along the middle of the bridge and crosses one wall, fine"
+   },
+   "summary": "The map is brought to the style guide of today: built walls on laid floor, the open shaft of the round hall filled as a pit, walkway, bridge and ring as light floor, and the lift named Elevator. Every room, doorway and corridor follows the data, and all of it can be reached except the balcony's gap to the walkway, which is real. One blemish is left: the west wall of the round hall has corners where the rest of the circle is round."
   }
  ],
  "findings": [
@@ -227,6 +244,36 @@
    "title": "Lift is lettered in another style than on the other maps",
    "text": "Bold and dark here (type callout); 9/4, 9/13 and 9/15 set it in light italics (type door). Use type door; the place and the leader are fine.",
    "status": "fixed"
+  },
+  {
+   "id": "F005",
+   "role": "compose",
+   "cell": "H-8/a2",
+   "box": [
+    962,
+    980,
+    988,
+    1036
+   ],
+   "ids": [
+    "wall-t90c0e"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The west wall of the round hall has corners, the rest of the circle is round",
+   "text": "From (983, 983) to (967, 1032) the finished map shows wall-t90c0e as five straight pieces, and at (967, 1032) it meets the round line of wall-tb3d5a with a small step on the outside. drawing.svg has one true arc there (A58 58), and map.svg has only straight pieces for it, while wall-tb3d5a and ledge-tb7847 keep their arcs. Right: the arc of wall-t90c0e stays an arc in map.svg, so that the hall is one even circle from the corridor round to the bridge.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
