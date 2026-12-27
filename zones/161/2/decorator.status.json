@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "6c913355d5cb9ebd3de3099318d1d167e442f7e7",
+    "edges.geojson": "fa51ed77f7c1c434d119a0686290bbb685c0d272",
+    "features.geojson": "242b32e0e7265da7f52e2d8068a249d1cc990725",
+    "frame.json": "9680c7226f4a012ee9a4e901accc62dfdc3577bf",
+    "trim.json": "1f79fb56faea9b0838e38b4853e3d988feb03f4e",
+    "walkable.geojson": "c2e0dfb599a3cd984139f627dc241491b45516a1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -44,7 +62,7 @@
   },
   {
    "id": "castle-wall-east",
-   "text": "The game map draws the castle's outer wall in the east, off this map's floor. mg view of the whole zone shows it in the same place. It is decor, as a landmark in the group ways-past, from y 682 to 1306 as on the game map. It is left open at the three ways east, though the game map runs its line across them (E-01).",
+   "text": "The game map draws the castle's outer wall in the east, off this map's floor. mg view of the whole zone shows it in the same place. It is decor on landmarks, group ways-past, from y 682 to 1306 as on the game map, and open at the three ways east, though the game map runs its line across them (E-01). Since F005 it is a filled ink shape, 3 px wide, with ends that narrow to a point over 30 px: my role may not use wall classes, and none of the line classes I may use gives a 3 px line with a point. If compose comes to taper outlines (F004), this shape needs nothing from it.",
    "applies_to": {
     "box": [
      1156,
@@ -96,6 +114,23 @@
    },
    "outputs": {
     "decor.svg": "133d5bdf1d28bad7c04576d9bbc7b0f062d2cedb",
+    "labels.json": "dc088f01c88232880f88cbd137596db07b297818"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "6c913355d5cb9ebd3de3099318d1d167e442f7e7",
+    "edges.geojson": "fa51ed77f7c1c434d119a0686290bbb685c0d272",
+    "features.geojson": "242b32e0e7265da7f52e2d8068a249d1cc990725",
+    "frame.json": "9680c7226f4a012ee9a4e901accc62dfdc3577bf",
+    "trim.json": "1f79fb56faea9b0838e38b4853e3d988feb03f4e",
+    "walkable.geojson": "c2e0dfb599a3cd984139f627dc241491b45516a1"
+   },
+   "outputs": {
+    "decor.svg": "d075a37f272c38eb40ab036599b5666bd49f5352",
     "labels.json": "dc088f01c88232880f88cbd137596db07b297818"
    }
   }
