@@ -1,0 +1,176 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "1643ebb446e11b634504fbb8c4a5666c044acc3c",
+    "features.geojson": "891d9be5b7a91f172677c5351b1381577e89949b",
+    "frame.json": "b5f18ed213ae53e33ee6b40150aefc951873100c",
+    "trim.json": "2bb5db23d086eb5864873434f55815b44e471031",
+    "walkable.geojson": "488ff054c050956cbdd654a779b03d2ad452831b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "boulders-left-out",
+   "text": "Four boulders about 5 yalms high stand here, at (1036, 996), (1012, 1012), (1052, 1032) and (1012, 1052). They are loose rocks on the floor and the game map does not draw them, so they have no wall line; svgq drops lists their sides for that reason. Small rock landmarks would fit if the decorator wants them.",
+   "applies_to": {
+    "box": [
+     984,
+     976,
+     1072,
+     1072
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramp-cave-northeast-ledge",
+   "text": "The line from the wall to the rock is a ledge: upper floor west (about 15 yalms), low floor east (8 to 11). People walk round the rock by the south and east. The rock is solid, so it is a hole in the floor without a mark. The game map draws neither.",
+   "applies_to": {
+    "box": [
+     1088,
+     960,
+     1148,
+     1020
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramp-cave-southwest-ledge",
+   "text": "The same cave turned by half a circle: a ledge south of the solid rock, upper floor east, low floor west and south. People walk round by the north and west. The game map draws neither.",
+   "applies_to": {
+    "box": [
+     836,
+     1092,
+     900,
+     1156
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-pillars",
+   "text": "The closed outlines in the two pillar caves, here and at (1092, 896) to (1148, 960), are full-height rock pillars, not holes or pits. The game map leaves them out.",
+   "applies_to": {
+    "box": [
+     896,
+     1092,
+     964,
+     1144
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-passage-open",
+   "text": "The passage to 54/10 is drawn open, though the game map has a line across it. A double gate stands in the tunnel near y 835; an opening gets no door symbol (R-07). I did not find out whether it needs a key.",
+   "applies_to": {
+    "box": [
+     1170,
+     797,
+     1200,
+     850
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "dead-ends",
+   "text": "This tunnel and the one ending at (976, 1119) are closed by rock, as on the game map. They are no passages.",
+   "applies_to": {
+    "box": [
+     1044,
+     1080,
+     1068,
+     1108
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-off-map",
+   "text": "Exit z1i7 of the brief lies far from all floor of this map, so nothing is drawn for it.",
+   "applies_to": {
+    "box": [
+     248,
+     1816,
+     328,
+     1896
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "1643ebb446e11b634504fbb8c4a5666c044acc3c",
+    "features.geojson": "891d9be5b7a91f172677c5351b1381577e89949b",
+    "frame.json": "b5f18ed213ae53e33ee6b40150aefc951873100c",
+    "trim.json": "2bb5db23d086eb5864873434f55815b44e471031",
+    "walkable.geojson": "488ff054c050956cbdd654a779b03d2ad452831b"
+   },
+   "outputs": {
+    "drawing.svg": "dd6d919f4a22fbec909cd3a0a50b314ea926fcd5"
+   }
+  }
+ ]
+}
