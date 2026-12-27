@@ -39,6 +39,33 @@
     "K-10": "the way to Yhoator Jungle is open and fades; the arrow starts at its end and the name is clear of every line. The bend past the exit is rightly left out"
    },
    "summary": "The map is sound: all chambers and tunnels of the game map are there, the walls follow the foot of the rock, and the exit and all three passages are open. One thing sends it back: the two gold patches of the game map, in the southwest and east bends, are drawn with paper inside, so they read as land outside the cave."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T11:17Z",
+   "reviewed": {
+    "decor.svg": "c70e8b4a615c4d98a8b09e06fa4f58dfda8c7d14",
+    "drawing.svg": "ac3d18dc35335d2195890bfac05133b2bb5af7dc",
+    "labels.json": "6ac6421d3eae5f8256b2bc7d2661b0db98f8a97a",
+    "map.svg": "a75a82be9dc986d7e184b35e7a7f3527e4fa8128"
+   },
+   "coverage": {
+    "G-9": "the top of the southwest patch is gold now, up to its line; tunnel and bend unchanged and open",
+    "G-10": "the southwest patch is gold inside its line and the cave wall, no gap at the edge",
+    "H-9": "unchanged: tunnel mouths open, walls joined",
+    "H-10": "unchanged: wall-te8033 joins, no gap",
+    "K-9": "the east patch is gold inside its line and the cave wall, no gap at the edge; the way past it is open",
+    "K-10": "the foot of the east patch is gold too; the bend and the way to Yhoator Jungle are open as before",
+    "J-9": "unchanged: tunnel mouths open, walls joined",
+    "J-10": "unchanged: wall-t946cf and wall-1 join",
+    "F-8": "unchanged: chamber walls and the southwest nook joined",
+    "G-8": "unchanged: the way out of the chamber to the south is open",
+    "F-9": "unchanged: only the tip of the southwest nook",
+    "H-8": "unchanged: the tunnel to 205/16 is open and fades at its end",
+    "J-8": "unchanged: the tunnel is open all the way, wall-3 joins its neighbours"
+   },
+   "summary": "The two patches in the southwest and east bends are gold now, as on the game map, and read as landmarks. Nothing else changed: the walls join, and the exit and all three passages are open. No finding is left."
   }
  ],
  "findings": [
@@ -58,7 +85,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The two gold patches of the game map have paper inside",
@@ -81,6 +108,13 @@
       "hollow-southwest",
       "hollow-east"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "hollow-southwest and hollow-east are filled with gold right up to their lines and the cave wall, and stand out from the land outside; their shapes and lines are as they were"
     }
    ]
   }
