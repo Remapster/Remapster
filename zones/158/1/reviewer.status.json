@@ -1,0 +1,72 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "c1915ee5ceac290c2038699440def9f7488e1c9c",
+      "drawing.svg": "33342de2a563043d0adba2bb9677124b374ca7b4",
+      "labels.json": "c9465ce4cca09e70836c3838c03719bc4539e019",
+      "map.svg": "d60ea8b608b85f2cd521772b2c9f090a3c661526"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "J-9/b4",
+       "severity": "high",
+       "category": "wrong",
+       "title": "wall-t2a955 closes the corridor mouth at the east spiral stairs"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "F-6/d4",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "The round platform in the north-west hall is a lopsided polygon"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "I-9/c3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The basin south-east of the great hall has lost its neck"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 high, 1 medium, 1 low, sent back from the cartographer"
+  }
+ ]
+}
