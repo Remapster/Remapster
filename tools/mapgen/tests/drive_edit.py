@@ -141,7 +141,10 @@ class Browser:
         for i, line in enumerate(text.split('\n')):
             if i:
                 self.key('Enter')
-            self.call('Input.insertText', text=line)
+            for c in line:                               # key by key, as a person: a field that loses the focus on the way shows
+                named = {'key': c, 'windowsVirtualKeyCode': ord(c.upper()) if c.isascii() and c.isalnum() else 0}
+                self.call('Input.dispatchKeyEvent', type='keyDown', text=c, **named)
+                self.call('Input.dispatchKeyEvent', type='keyUp', **named)
 
     def shot(self, path):
         with open(path, 'wb') as fh:
@@ -282,6 +285,7 @@ class Drive:
         self.arrow()
         self.fields()
         self.leaving()
+        self.closed()
         self.older()
         self.stopped()
         self.asked()
@@ -706,7 +710,14 @@ class Drive:
         self.button('Go on here')
         self.wait('!tab.touched && !tab.keeping', 'the draft is this window\'s again')
         self.ok('with what this window has', self.draft('230/0')['by'] == js('WINDOW') and self.label('place.manor') in self.draft('230/0')['state']['labels'])
+        js("""call('GET', '/api/map/230/0').then(d => call('PUT', '/api/draft/230/0', {state: d.base.state, base: d.base, by: 'other', n: 2, over: d.draft.rev}))""")
         self.saving()
+        self.ok('a save leaves the draft of another window', self.draft('230/0')['by'] == 'other' and not js("!!document.querySelector('dialog[open]')"))
+        b.key('ArrowLeft')
+        self.button('Go on here')
+        self.wait('!tab.touched && !tab.keeping', 'the draft is this window\'s again')
+        self.saving()
+        self.ok('and its own is put away', self.draft('230/0') is None)
 
     # ---- the second half: snapping, several at once, arrows, title and compass, and what goes wrong
 
@@ -949,6 +960,93 @@ class Drive:
         self.ok('the new files', self.label(i) != want and 'Watchdog' in self.label('place.watchdog-alley')['label']['text'])
         old = os.path.join(self.repo, 'build/edit/drafts/old')
         self.ok('the dropped draft is kept', any(want in json.load(open(os.path.join(old, f), encoding='utf-8'))['state']['labels'] for f in os.listdir(old)))
+
+    def closed(self):
+        """The page goes away at once after a change, and nothing or not all of it reaches the server."""
+        b, js = self.b, self.js
+        i = 'place.manor'
+        never = 'new Promise(() => {})'
+
+        def again():
+            b.call('Page.navigate', url='about:blank')
+            time.sleep(.3)
+            b.call('Page.navigate', url=self.server.url)
+            self.wait("typeof tab !== 'undefined' && tab?.map === '230/0' && !!tab.state", 'the page', 20)
+            self.quiet()
+
+        def clean():
+            js('commit(tab, tab.base.state)')
+            self.wait('!tab.dirty && !tab.hasDraft && !tab.touched && !aside.maps().length', 'no draft')
+
+        def nudge():
+            b.key('Escape')
+            b.click(self.middle(i))
+            b.key('ArrowRight', SHIFT)
+            return self.label(i)
+
+        def drawn_and_there(what, want):
+            self.ok(what, js('tab.dirty') and self.label(i) == want and not js("!!document.querySelector('dialog[open]')"))
+            self.wait('!tab.keeping && !aside.maps().length', 'nothing is left in the browser')
+            self.ok('and it is in the draft', want in self.draft('230/0')['state']['labels'])
+        clean()
+        js("""commit(tab, {...tab.state, labels: [...tab.state.labels, ...Array.from({length: 40}, (_, n) => ({id: 'place.long-' + n, type: 'door', anchor: {map: [100 + 40 * n, 1900]},
+            label: {text: 'x', align: 'center'}, note: 'long '.repeat(500)}))]})""")
+        self.quiet()
+        self.wait('!tab.touched && !tab.keeping', 'the large draft')
+        self.ok('a draft of more than 60,000 bytes', js('JSON.stringify(tab.state).length') > 60000)
+        want = nudge()
+        again()
+        drawn_and_there('a large draft, changed right before the page is closed', want)
+        clean()
+        js(f"window.real = fetch; window.fetch = (u, o) => /draft/.test(u) ? {never} : real(u, o)")
+        nudge()
+        self.wait('tab.keeping', 'a request that never arrives is on its way')
+        again()
+        self.ok('what was on its way is there', js('tab.dirty'))
+        clean()
+        js(f"window.real = fetch; window.fetch = (u, o) => /draft/.test(u) ? {never} : real(u, o)")
+        want = nudge()
+        again()
+        drawn_and_there('nothing of a closed page arrived', want)
+        clean()
+        js(f"window.real = fetch; window.fetch = (u, o) => /api.save/.test(u) ? {never} : real(u, o)")
+        want = nudge()
+        b.key('s', CTRL)
+        self.wait('!!tab.saving', 'saving')
+        again()
+        drawn_and_there('closed during a save that did not arrive', want)
+        for more in (False, True):
+            js(f"window.real = fetch; window.fetch = (u, o) => /api.save/.test(u) ? (real(u, o), {never}) : real(u, o)")
+            want = nudge()
+            b.key('s', CTRL)
+            self.wait('!!tab.saving', 'saving')
+            until(lambda: {k: v for k, v in self.saved('230/0', i).items() if k != 'by_hand'} == {k: v for k, v in want.items() if k != 'by_hand'}, 'the files have it')
+            if more:
+                want = nudge()
+            again()
+            if more:
+                self.ok('closed during a save that arrived, with a change after it', js('tab.dirty') and self.label(i)['label'] == want['label'] and not js("!!document.querySelector('dialog[open]')"))
+                self.saving()
+                self.ok('and that can be saved', self.saved('230/0', i)['label'] == want['label'])
+            else:
+                self.ok('closed during a save that arrived: saved, no question', self.label(i)['label'] == want['label'] and not js('tab.dirty') and not js("!!document.querySelector('dialog[open]')"))
+                self.wait('!tab.hasDraft && !tab.keeping', 'no draft is left')
+        js(f"window.real = fetch; window.fetch = (u, o) => /draft/.test(u) ? {never} : real(u, o)")
+        want = nudge()
+        b.call('Page.navigate', url='about:blank')
+        path = os.path.join(self.repo, 'build/edit/drafts/230-0.json')
+        with open(os.path.join(self.repo, 'zones/230/0/labels.json'), encoding='utf-8') as fh:
+            labels = json.load(fh)
+        with open(path, 'w', encoding='utf-8') as fh:
+            json.dump({'map': '230/0', 'at': '2026-12-27T13:13:00', 'by': 'other', 'n': 3, 'state': labels, 'base': {'files': {}, 'state': labels}}, fh)
+        b.call('Page.navigate', url=self.server.url)
+        self.wait("typeof tab !== 'undefined' && document.querySelector('dialog[open]')?.textContent.includes('Two windows')", 'another window kept a draft meanwhile: a question', 20)
+        self.shot('two-windows')
+        self.button('Take those of the window that was closed')
+        self.wait('!!tab?.state', 'the page')
+        self.quiet()
+        drawn_and_there('the changes of the window that was closed', want)
+        clean()
 
     def older(self):
         """A draft as the page of 16d79e47f wrote it, and one from before drafts had a window, still opens."""

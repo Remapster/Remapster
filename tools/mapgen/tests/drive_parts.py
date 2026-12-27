@@ -13,7 +13,7 @@ import time
 from PIL import Image
 
 from . import drive_edit
-from .drive_edit import ALT, CTRL, SHIFT, Drive
+from .drive_edit import ALT, CTRL, SHIFT, Drive, until
 
 
 class Parts(Drive):
@@ -30,6 +30,9 @@ class Parts(Drive):
         self.remarks_there()
         self.older_draft()
         self.bad_file()
+        self.left()
+        self.ok('no error in the page' + ''.join('\n' + e for e in b.errors), not b.errors)
+        self.shown()
         self.shapes()
         self.nodes()
         self.new_shapes()
@@ -241,9 +244,6 @@ class Parts(Drive):
             self.open(key.split('/')[0], key)
             self.ok(f'a draft from before opens on {key}', js("tab.dirty && !document.querySelector('dialog[open]') && tab.state.labels[0].label.text") == 'An older draft'
                     and js('same(tab.state.decor, tab.base.state.decor) && same(tab.state.remarks, tab.base.state.remarks)'))
-            b.key('m')
-            self.ready()
-            b.key('m')
             self.ok('and its labels are still the only change', js("same({...tab.state, labels: 0}, {...tab.base.state, labels: 0})"))
 
     def bad_file(self):
@@ -258,12 +258,57 @@ class Parts(Drive):
         self.ok(f'a file of a wrong form is said: {said}', 'reviewer.feedback.json' in said and js("!tab.state.remarks.some(r => r.role === 'reviewer')"))
         self.shot('bad-file')
         js("closeTab(tab)")
+        js("document.querySelectorAll('.note').forEach(e => e.remove())")
         if old is None:
             os.remove(path)
         else:
             open(path, 'wb').write(old)
 
+    def left(self):
+        """The page is closed while a new remark is being saved, and the save arrives: it is there once, also when it was changed after that."""
+        b, js = self.b, self.js
+        for more in (False, True):
+            self.open('230', '230/0')
+            b.key('Escape')
+            b.key('0')
+            n, words = js('tab.state.remarks.length'), 'Closed too soon' + (' again' if more else '')
+            b.key('r')
+            b.click(self.at('[1500, 1400]' if more else '[1300, 1500]'))
+            self.wait("document.activeElement.classList.contains('remark')", 'a new remark')
+            self.keys(words)
+            js("window.real = fetch; window.fetch = (u, o) => /api.save/.test(u) ? (real(u, o), new Promise(() => {})) : real(u, o)")
+            b.key('s', CTRL)
+            self.wait('!!tab.saving', 'saving')
+            until(lambda: any(r['text'] == words for r in self.file('230/0', 'decorator.feedback.json')['remarks']), 'the file has it')
+            if more:
+                b.key('Enter')
+                js('document.activeElement.setSelectionRange(99, 99)')
+                self.keys(' and more')
+            b.call('Page.navigate', url='about:blank')
+            time.sleep(.3)
+            b.call('Page.navigate', url=self.server.url)
+            self.wait("typeof tab !== 'undefined' && tab?.map === '230/0' && !!tab.state", 'the page', 20)
+            self.quiet()
+            got = js("tab.state.remarks.filter(r => r.text.startsWith('Closed too soon')).map(r => [r.id, r.text])")
+            self.ok(f'closed during a save: {got}', js('tab.state.remarks.length') == n + 1 and got[-1][1] == words + (' and more' if more else '') and got[-1][0][0] != '_'
+                    and js('tab.dirty') is more and not js("!!document.querySelector('dialog[open]')"))
+        b.key('s', CTRL)
+        self.wait('!tab.saving && !tab.dirty', 'saved')
+        self.ok('and it is saved with what was added', any(r['text'] == 'Closed too soon again and more' for r in self.file('230/0', 'decorator.feedback.json')['remarks']))
+
     # ---- shapes
+
+    def shown(self):
+        b, js = self.b, self.js
+        self.ok('the shapes are out of sight', not js("$('mode').offsetWidth"))
+        js("localStorage.setItem('edit.shapes', 'yes')")
+        b.call('Page.reload')
+        self.wait("typeof tab !== 'undefined' && !!tab?.state && !!$('mode').offsetWidth", 'the page with the shapes', 20)
+        self.open('103', '103/0')
+        b.key('m')
+        self.ready()
+        b.key('m')
+        self.ok('a draft without shapes has those of the files', js("same({...tab.state, labels: 0}, {...tab.base.state, labels: 0})"))
 
     def ready(self):
         self.wait('!!tab.stage?.decor?.ready && !asked', 'the shapes are drawn', 30)
@@ -462,9 +507,9 @@ class Parts(Drive):
         b.key('s', CTRL)
         self.wait('!tab.saving && !tab.dirty', 'saved')
         self.ok('saved as its difference', 'zones/82/0/alternate.patch' in self.git() and not any('82/0/decor' in f for f in self.git()))
-        self.ok('the page goes on showing the shapes', js('plain(tab)'))
+        self.ok('the page goes on showing the shapes', js('ownShapes(tab)'))
         b.key('m')
-        self.ok('also under the labels, until it is composed', js('plain(tab) && !shaping(tab)'))
+        self.ok('also under the labels, until it is composed', js('ownShapes(tab) && !shaping(tab)'))
 
     def git(self):
         return subprocess.run(['git', '-C', self.repo, 'status', '--porcelain', '--', 'zones'], stdout=subprocess.PIPE, encoding='utf-8').stdout.replace(' M ', '').replace('?? ', '').split('\n')[:-1]
