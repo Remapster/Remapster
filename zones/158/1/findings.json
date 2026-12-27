@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "158/1",
- "next_id": 4,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -218,6 +218,75 @@
      "text": "The basin has a narrow neck and a wider end behind the pillar bases, the water follows the new outline up to the line, and it keeps clear of the stairs."
     }
    ]
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-3",
+   "box": [
+    850,
+    370,
+    1200,
+    450
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The name Tenth Floor is missing",
+   "text": "The game map prints \"~Tenth Floor~\" under its title, at about (1024, 413). Maps 158/2 and 158/3 carry their \"Eleventh Floor\" and \"Twelfth Floor\" from the same place; this map has only \"Elevator\". Right: a label \"Tenth Floor\" of type place there, without the tildes, as on 158/2 (its floor.eleventh).",
+   "status": "open"
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F007",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "F-9",
+   "box": [
+    775,
+    1159,
+    1273,
+    1273
+   ],
+   "ids": [
+    "stair-west-1",
+    "stair-east-1",
+    "stair-warp-1"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "Step lines on smooth ramps",
+   "text": "The two round ramps in the south have step lines all the way round. Seen in 3D the ground is one smooth slope without a single step, and F-08 leaves such a ramp as plain floor. The game map draws no steps on it either. 158/6 leaves its turn of the ramp plain, so the maps also disagree. Right: take out the lines numbered stair-west-1 to -36, stair-east-1 to -48 and, on the short slope up to the platform in the north-west hall, stair-warp-1 to -4. Also in: G-9, I-9, J-9, F-6.",
+   "status": "open"
   }
  ]
 }
