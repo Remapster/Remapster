@@ -1,0 +1,152 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (tunnels 0.997, hall-upper 0.987; all floor 0.997); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "29e6607241558753c0667126eae7d9b5a102b8c8",
+    "frame.json": "a024d23b859e8c5a92e6e61069b50ae08897d6e8",
+    "walkable.geojson": "3472da95d5b1b2d8c60e36971cd1a0180ad97a55"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pit-planes",
+   "text": "The trims remove no shape the game map draws. The black rectangles under the caves (meshes gb_yuka01 and gb_turi01, 32 to 60 yalm down) are flat planes that make the pits look dark. They are no floor and their straight edges are no walls: the wall lines traced along them (long straight or slanted strokes away from the walkways) are to be cut. The outline of each cave comes from the game map; the data has no closed cave wall, only pieces of rock where the tunnels come in.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "low-scaffolds",
+   "text": "The ragged, orange-lit planks and the drums on legs beside and below the walkways are scenery nobody reaches, and the game map draws none of them. The dark brown, regular planks are the walkways: trust walkable.geojson for their edges. One such scaffold deck, at 242,232 (height -4), is cut away in the trim.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-pillars",
+   "text": "Round grey rocks and rings in the pictures are rock pillars and hanging rocks cut through by the trim. Where a walkway runs round one, as at 184,296, 296,264 and 256,336, the pillar is the hole in the ring. The others stand off the walkways and hide no floor.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-levels",
+   "text": "The timber hall at K-10 has floor over floor. The trim tunnels shows the lower floor at -20 with the walks where nothing lies below; hall-upper shows the upper walks at -12 and -8. Draw the upper walk at 352-357,324-331 (P4) and the one at 355-364,333-337 (P5) as the brief says, with the walls below them dashed.",
+   "applies_to": {
+    "box": [
+     349,
+     317,
+     370,
+     342
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-gratings",
+   "text": "The three gratings at 357-364,325-331, height -12, are the trap doors _0b3, _0b4 and _0b5 over the lower hall. hall-upper keeps them, tunnels removes them. The data counts no walkable floor on them, so whether people cross them when shut is open.",
+   "applies_to": {
+    "box": [
+     356,
+     325,
+     365,
+     331
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hall-upper-extent",
+   "text": "hall-upper shows only the hall: the rest of the mine is dropped there on purpose. The straight line at 340,320-336 in its wall lines is the edge of that drop, no wall.",
+   "applies_to": {
+    "box": [
+     339,
+     304,
+     385,
+     352
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ways-past-exits",
+   "text": "The tunnels past exits z0b0 (at 158,408), z0b2 (at 165,344) and z0b4 (at 138,118) show at least as far as the game map draws them. Beyond that the pictures end where the cut meets rising ground, not where the tunnel ends; walkable.geojson has no floor there. The small jogs in the edges at y 115 (z0b4) and x 151 to 155 (z0b0) are where two cuts meet: the tunnel runs through evenly.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "green-pit",
+   "text": "The game map fills the cave round 256,336 (H-10, H-11) with green. The data has a black plane of its own there (gb_turi01, height -60) and no water surface, so no trim can show a shore. Take its outline from the game map.",
+   "applies_to": {
+    "box": [
+     230,
+     308,
+     278,
+     364
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "29e6607241558753c0667126eae7d9b5a102b8c8",
+    "frame.json": "a024d23b859e8c5a92e6e61069b50ae08897d6e8",
+    "walkable.geojson": "3472da95d5b1b2d8c60e36971cd1a0180ad97a55"
+   },
+   "outputs": {
+    "trim.json": "d62fc29e21976bb61a064cfaa85d0019e4b457f0"
+   }
+  }
+ ]
+}
