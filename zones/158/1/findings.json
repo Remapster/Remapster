@@ -74,6 +74,30 @@
     "I-10": "west half of the east stairs clean, treads evenly spaced"
    },
    "summary": "All three findings of r0 are fixed: the corridor runs openly into the east spiral stairs, the round platform is an even ring with its steps, and the basin has its neck and wider end. Nothing new was found; the map is complete, readable and close to the game map."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T12:12Z",
+   "reviewed": {
+    "decor.svg": "8fcb57865b080abc78fc65c7a6e3fc0b43a61c94",
+    "drawing.svg": "593e408bc19ebd0972ef23f6321532d682407606",
+    "labels.json": "b779739208da4e4700b9bea7df24a4ef4b8efa92",
+    "map.svg": "6522fa7b8a2d32861974442b6e6360e4919a41ff"
+   },
+   "coverage": {
+    "H-3": "Tenth Floor stands where the game map prints it, in the type of a place, clear of the tower outline and between two horizontal grid lines",
+    "F-9": "corridor joins the west stairs openly, unchanged",
+    "G-9": "treads stand for real steps, seen in 3D and in the heights",
+    "F-10": "west stairs unchanged, treads right by F-08",
+    "G-10": "west stairs unchanged, treads right by F-08",
+    "H-9": "unchanged, south bay of the great hall clean, no step lines here",
+    "I-9": "basin and water unchanged; treads of the east stairs right by F-08",
+    "J-9": "corridor mouth open, treads right by F-08",
+    "I-10": "east stairs unchanged, treads right by F-08",
+    "J-10": "east stairs unchanged, treads right by F-08; dashed end wall right by F-07"
+   },
+   "summary": "The name Tenth Floor now stands where the game map prints it. The step lines on the two spirals and on the short flight to the platform are right: the ground there has real steps. Nothing else changed and nothing new was found."
   }
  ],
  "findings": [
@@ -245,6 +269,13 @@
      "changed": [
       "floor.tenth"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Tenth Floor stands at about (1024,413), where the game map prints it, as a place name without the tildes, clear of the tower outline and between two horizontal grid lines (N-05)."
     }
    ],
    "role": "decorator",
@@ -259,7 +290,7 @@
    "category": "missing",
    "title": "The name Tenth Floor is missing",
    "text": "The game map prints \"~Tenth Floor~\" under its title, at about (1024, 413). Maps 158/2 and 158/3 carry their \"Eleventh Floor\" and \"Twelfth Floor\" from the same place; this map has only \"Elevator\". Right: a label \"Tenth Floor\" of type place there, without the tildes, as on 158/2 (its floor.eleventh).",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F005",
@@ -284,6 +315,13 @@
      "by": "decorator",
      "reply": "refused",
      "text": "The ground has steps, so F-08 asks for the lines. They are low (about 0.3 yalm) and of one texture, so from above or from high up they look like a slope; from eye height the risers and treads are plain. To see it: `mg view 158 1 --at 838,838 --yaw 315 --pitch -8 --height 144.6 --filter detail` shows the flight up to the platform as a straight staircase between its two side walls. `mg view 158 1 --at 866,1236 --yaw 215 --pitch -8 --height 150.6 --filter detail` shows the steps of the west spiral, and `--at 1180,1236 --yaw 145` with the same pitch and height those of the east one. The step edges also show against the outer wall in `mg view 158 1 --at 875,1235 --yaw 250 --pitch -15 --height 152`, without a filter. The height map alone does not decide it, as its values are 0.157 yalm apart. That the game map draws no steps is no sign of a ramp: it leaves both spirals out altogether. If the turn on 158/6 has the same steps, the lines are missing there; I have not looked at that map. If the reviewer or an editor still wants these turns plain for the look of the zone, I take out all the lines named stair-west, stair-east and stair-warp."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "The decorator's refusal is right: the ground has steps, so F-08 asks for the lines. In 3D from (838,838) at eye height, yaw 315, the way up to the platform is a plain staircase between its side walls; from (866,1236) and (1180,1236) low risers cross both spirals. The height map agrees on the west spiral: along a line from (852,1248) to (812,1252) it goes up in level treads about 1 yalm deep, by 0.16 to 0.32 yalm each. From above the steps vanish, as all of it has one texture. The game map leaves both spirals out, so it says nothing about steps. Whether 158/6 lacks lines it should have is a question for that map."
     }
    ],
    "role": "decorator",
@@ -303,7 +341,7 @@
    "category": "wrong",
    "title": "Step lines on smooth ramps",
    "text": "The two round ramps in the south have step lines all the way round. Seen in 3D the ground is one smooth slope without a single step, and F-08 leaves such a ramp as plain floor. The game map draws no steps on it either. 158/6 leaves its turn of the ramp plain, so the maps also disagree. Right: take out the lines numbered stair-west-1 to -36, stair-east-1 to -48 and, on the short slope up to the platform in the north-west hall, stair-warp-1 to -4. Also in: G-9, I-9, J-9, F-6.",
-   "status": "open"
+   "status": "accepted"
   }
  ]
 }
