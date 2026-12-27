@@ -1,6 +1,8 @@
-# Review r1, map 34/16
+# Review r0 after the zone review, map 34/16
 
-F001 is fixed: the hall below the south balcony has paler lines (F-03). There is no new finding, and none is open.
+F002 is fixed: the four open corners of the shaft in each tower are pits. There is no new finding, and none is open.
+
+**A correction.** In my earlier reviews I accepted the towers' plain floor, because the walkable layer runs over the shaft. That was wrong for the corners: mg view finds no floor there.
 
 What I am unsure of, for the editors:
 
@@ -8,7 +10,8 @@ What I am unsure of, for the editors:
 - **South end of the central corridor (1024,1146).** It ends at a large shut door with a crystal on it. The brief lists no exit or passage there, so the wall is closed. If it is a way out, it has to be opened.
 - **No exits at all.** The brief lists none for this map, so nothing shows how players get in or out.
 - **Second hexagonal chamber of each tower.** The game map draws two at each tower, the data has floor for one. Leaving the other out follows F-04. The same goes for the small closed chambers the game map draws beside the west, east and south chambers.
-- **Shaft round the tower machines.** The surveyor and the cartographer report an open shaft with invisible floor over it. It is drawn as plain floor, as on the game map, and not as a pit (W-12). I left that as it is.
+- **Pit outline against map 34/15.** F002 asks that the outer edge match the pit on 34/15. I see only this map, so someone has to compare the two. Here the edge fits the texture, 18 px from each tower's centre.
+- **Middle of the tower platforms.** The texture and height map look open round the machine, but mg view has floor at the centre, so it is drawn as floor, as F002 says.
 - **Core squares and rings.** The game map draws neither. I raised nothing against them, as they show real things at their place.
 
-The tools' other lines are no faults: the 10 loose ends are ledges that stop where a ramp starts, the 14 stubs are narrow door frames, and the drops without a line that I looked at lie at the machines, the hexagons' plates and the walls' feet.
+The tools' other lines are no faults: the 10 loose ends are ledges that stop where a ramp starts, the 14 stubs are narrow door frames, and the drops without a line that I looked at lie at the hexagons' plates and the walls' feet.

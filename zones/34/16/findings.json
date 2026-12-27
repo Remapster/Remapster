@@ -106,6 +106,61 @@
     "J-12": "south-east tower unchanged and right"
    },
    "summary": "The hall below the south balcony now steps back with paler lines, and nothing else changed. All ways and the 27 doors are open, walls join, and no finding is left."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T11:44Z",
+   "reviewed": {
+    "decor.svg": "544790b65c6e772979ed0c7319fc0e3c29bbd218",
+    "drawing.svg": "1ddf45bebe8a18eeb2e18982bccf7ecf618104fd",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "ba51821cf12664f5c4ed983895b043e6ac66f7cb"
+   },
+   "coverage": {
+    "H-4": "north tower: the two upper corners of the shaft are pits with their lines closed, the ramps between them are open, rest unchanged",
+    "H-5": "the two lower corners are pits too, the platform, core square and way round are open, rest unchanged",
+    "I-4": "round corner and stub unchanged and right",
+    "I-5": "east side of the north tower unchanged and right",
+    "G-4": "hexagonal chamber and link unchanged and right",
+    "G-5": "lower half of the hexagon and tower side unchanged and right",
+    "G-6": "north-west hall's north side unchanged and right",
+    "H-6": "corridor into the great hall unchanged and right",
+    "I-6": "north-east hall's north side unchanged and right",
+    "L-6": "hexagonal chamber unchanged and right",
+    "K-7": "corridor and round corner unchanged and right",
+    "L-7": "east tower: the two upper corners of the shaft are pits, ramp between them open, rest unchanged",
+    "L-8": "east tower: the two lower corners are pits, platform and ways round open, rest unchanged",
+    "M-7": "corner and alcove head unchanged and right",
+    "M-8": "alcove and corner unchanged and right",
+    "K-8": "corridor and west side of the east tower unchanged and right",
+    "C-7": "west side and alcove unchanged and right",
+    "C-8": "alcove and corner unchanged and right",
+    "D-7": "west tower: the two upper corners of the shaft are pits, ramp between them open, rest unchanged",
+    "D-8": "west tower: the two lower corners are pits, platform and ways round open, rest unchanged",
+    "E-7": "round corner and corridor unchanged and right",
+    "E-8": "corridor and corner unchanged and right",
+    "D-9": "hexagonal chamber unchanged and right",
+    "E-11": "corner of the tower unchanged and right",
+    "F-11": "corridor into the tower unchanged and right",
+    "E-12": "west side and stub unchanged and right",
+    "F-12": "south-west tower: all four corners of the shaft are pits, the ramps and platform between them open, rest unchanged",
+    "G-11": "pale round chamber and the full lines above it unchanged and right",
+    "G-12": "hexagonal chamber and its way unchanged and right",
+    "I-11": "pale round chamber and tower corner unchanged and right",
+    "J-11": "corridor into the tower unchanged and right",
+    "I-12": "west side and stub unchanged and right",
+    "J-12": "south-east tower: all four corners of the shaft are pits, the ramps and platform between them open, rest unchanged",
+    "K-11": "tower corner unchanged and right",
+    "K-12": "hexagonal chamber and its way unchanged and right",
+    "E-13": "tower corner unchanged and right",
+    "F-13": "south alcove and its door unchanged and right",
+    "G-13": "tower corner unchanged and right",
+    "I-13": "tower corner unchanged and right",
+    "J-13": "south alcove and its door unchanged and right",
+    "K-13": "tower corner unchanged and right"
+   },
+   "summary": "The open corners of the shaft in all five towers are now drawn as pits, and the platform, its four ramps and the way round stay open. Nothing else changed, all 27 doors are open, and no finding is left."
   }
  ],
  "findings": [
@@ -210,6 +265,13 @@
       "wall-134",
       "wall-135"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "each tower has four closed pit outlines, wall-116 to wall-135, that follow the open corners in the texture and height map; mg view of the whole zone finds no floor at the 20 corner spots I tried and floor on every ramp and platform side. I cannot see 34/15 from here, so its outline is not compared"
     }
    ],
    "role": "cartographer",
@@ -231,7 +293,7 @@
    "category": "missing",
    "title": "The open corners of the shaft in the five tower centres are drawn as floor",
    "text": "In the middle of each tower, map 34/15 draws the open shaft as a pit (its wall-10, wall-20, wall-30, wall-40, wall-50). Map 34/16 has the same shaft, with a raised square platform and four short bridges over it, but shows one plain floor. Between the bridges four corners stay open: the ground drops about 15 yalms there, with no line and no fill (W-05, W-12). How you can tell: mg view finds no walkable floor at all 40 spots tried in the corners, such as (1009,568), (1039,568), (1015,591) and (1033,591), and 34/16 --at 1004,570 --yaw 60 --pitch -45 looks down into the shaft. The smoothed walkable layer runs over the corners, so go by the texture and the height map. Each corner is an L of about 40 square yalms, round a pillar. In the north tower the north-west one lies within about x 1007 to 1020, y 559 to 572, outside the platform, whose edge runs through (1011,567), (1015,563) and (1020,563); the other three mirror it round (1024,576). Right: four closed rm-s-wall_built outlines with data-pit=\"1\" in each tower, their floor taken out, so that the platform, the four bridges and the way round stay floor. The outer edge should match the pit outline on 34/15, which has the same px here. The square in the middle stays. Also in: D-7, D-8, L-7, L-8, F-12, J-12 and the cells beside them, round the centres (512,960), (1536,960), (768,1536) and (1280,1536), and H-5.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
