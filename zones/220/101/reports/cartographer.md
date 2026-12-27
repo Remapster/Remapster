@@ -24,3 +24,9 @@ No remarks and no findings were open. `out/drawing.svg` had no shapes at the sta
 - Its north edge is at y 1632, 2 px south of what the finding gives. At 1630 the fade of the stair ways also cut a gap into the wall between stairs and pit.
 - F002 is compose's: the uneven fade past the stair tops is still there, and I left the ways as they were.
 - Unsure of: along the pit the hull's pale line and the pit's pale line lie on each other, so that stretch looks a little darker.
+
+## Round r2
+
+- F003, fixed: the northern way is closed at its west end, x 855, with a built wall, and the floor past it is taken out. In 3D a shut door fills the way and there is only open air behind it. This replaces what r0 says above about an open west passage.
+- The brief still lists a passage to the Main Deck there. It is a wrong entry in the data, so a check may name it.
+- F002 is compose's and still open: the ways past the stairs are unchanged.

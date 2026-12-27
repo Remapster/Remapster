@@ -36,12 +36,29 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "6ba9f1069c1042debdf776d756fb5ae89ab58c75",
+    "features.geojson": "1d7d244e6cf0ccccb03f35088eec7256a07bcf96",
+    "frame.json": "b9e8034eafc3a39d6937fb00d2ce2e7f9646c302",
+    "trim.json": "86ab80ecddda04b54fe700172f63eb0eb6ce211d",
+    "walkable.geojson": "ea0aa8b106f3ae5606a5f65c4cbd930bc0595f78"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "west-passage",
-   "text": "The northern way is open to the west, to the Main Deck. A closed sliding door stands across it in the pictures at x 852; the line there is the door, not a wall, so none is drawn.",
+   "id": "west-door-shut",
+   "text": "The northern way ends at x 855 with a wall, on purpose: a heavy shut door fills its whole width there, and outside the hull is only open air. The brief lists a passage to the Main Deck at (824, 770), and svgq reach may name it: there is none, so no opening, arrow or link belongs here.",
    "applies_to": {
     "box": [
      820,
@@ -50,6 +67,7 @@
      814
     ]
    },
+   "meant": true,
    "for": [
     "decorator",
     "reviewer"
@@ -183,6 +201,21 @@
    },
    "outputs": {
     "drawing.svg": "f0e04a120b304134f29f7cc18b14ae2dcbea058d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "6ba9f1069c1042debdf776d756fb5ae89ab58c75",
+    "features.geojson": "1d7d244e6cf0ccccb03f35088eec7256a07bcf96",
+    "frame.json": "b9e8034eafc3a39d6937fb00d2ce2e7f9646c302",
+    "trim.json": "86ab80ecddda04b54fe700172f63eb0eb6ce211d",
+    "walkable.geojson": "ea0aa8b106f3ae5606a5f65c4cbd930bc0595f78"
+   },
+   "outputs": {
+    "drawing.svg": "bdaf9e3f8a30b4eb06a50cf7e96788ec2a647eeb"
    }
   }
  ]
