@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "667f9e48adda9ee3d78ad8eb135d9d40dcd20a66",
+    "edges.geojson": "157e77f18c5e198aa0e5a2475c04f476e7b29c6b",
+    "features.geojson": "91acfedfd9ef7ecdce1f51b3d1077e09f0a04a0e",
+    "frame.json": "02f130f6b30c73aaadab2632c3415305bc9894fa",
+    "trim.json": "9b9aa63082f81839065611c1485617b9a743722a",
+    "walkable.geojson": "799c896b08e0e18909c90b332a08263e8c26fa93"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stairs-corridor-drawn",
+   "text": "The stairs are not on the game map. They come from the height map and the treads in the texture: six flights in the laid corridor, with level landings at about x 1022 to 1032 and y 890 to 902. The slopes in the cave have no treads and stay plain floor.",
+   "applies_to": {
+    "box": [
+     984,
+     838,
+     1192,
+     960
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-past-passage",
+   "text": "The flight that goes on east past the passage to 195/15 (from about x 1216) is left out here: it lies on the faded way and belongs to that map.",
+   "applies_to": {
+    "box": [
+     1216,
+     792,
+     1248,
+     808
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "side-chamber-stones",
+   "text": "The four oblong stones in each side chamber are plain brown blocks without a paper fill: at 3 by 7 px an outline would close up. They are not on the game map; the data shows them.",
+   "applies_to": {
+    "box": [
+     1104,
+     896,
+     1136,
+     960
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "exit-south-arrow",
+   "text": "The exit label is anchored at the drawn mouth (1312, 1216) and its arrow points south, as on the game map, not at the zone line's own point (1283, 1184) from exits.json.",
+   "applies_to": {
+    "box": [
+     1190,
+     1176,
+     1460,
+     1410
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "landing-treads-by-compose",
+   "text": "decor.svg leaves the two landings free of treads, a gap of 14 px each. In the preview compose still adds one tread in the middle of each, at about x 1027 and y 896, so the flights read as one. Those two lines are not in decor.svg, and a wider gap (14 px in place of 11) did not stop it.",
+   "applies_to": {
+    "box": [
+     1018,
+     890,
+     1192,
+     936
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "667f9e48adda9ee3d78ad8eb135d9d40dcd20a66",
+    "edges.geojson": "157e77f18c5e198aa0e5a2475c04f476e7b29c6b",
+    "features.geojson": "91acfedfd9ef7ecdce1f51b3d1077e09f0a04a0e",
+    "frame.json": "02f130f6b30c73aaadab2632c3415305bc9894fa",
+    "trim.json": "9b9aa63082f81839065611c1485617b9a743722a",
+    "walkable.geojson": "799c896b08e0e18909c90b332a08263e8c26fa93"
+   },
+   "outputs": {
+    "decor.svg": "91d90574e47df62363cab261df8280cee4e13bdd",
+    "labels.json": "475ba3498eafcfbdffb9473b7de59f0d05ab28bb"
+   }
+  }
+ ]
+}
