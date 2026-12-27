@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "8c5e991f5062566a4e38ee9ee201d39146e133d7",
+    "features.geojson": "f3a7e763bcf153185d2f631299d04a1ed1f16428",
+    "frame.json": "13af7842bb3b65cbd5f9ae2d038e62d3327f7354",
+    "trim.json": "a4ca5df81a2ade2b9e6fb6759775d8d62bdc4067",
+    "walkable.geojson": "9dbcc97a25e8a780bd0769ca970e1da688abb129"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -138,13 +155,32 @@
   },
   {
    "id": "columns-and-basins",
-   "text": "Not drawn, floor runs on under them: the round columns of the chambers and corridors, the two free columns on the terrace at (996, 1126) and (1052, 1126), the four low three-cornered bases in the hall, and the basins at (982, 1098), (1066, 1098) and (1024, 1124). The game map shows none of them.",
+   "text": "Not drawn by the cartographer, floor runs on under them: the round columns of the chambers and corridors, the four low three-cornered bases in the hall, and the basins at (982, 1098), (1066, 1098) and (1024, 1124). The game map shows none of them.",
    "applies_to": {
     "box": [
      800,
      832,
      1120,
      1180
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "terrace-columns",
+   "text": "The two small closed outlines on the terrace are thick round columns, solid and with no floor inside. They are no holes and get no mark (F005). The one-way arrow must stay clear of them.",
+   "applies_to": {
+    "box": [
+     991,
+     1121,
+     1057,
+     1132
     ]
    },
    "for": [
@@ -170,6 +206,21 @@
    },
    "outputs": {
     "drawing.svg": "9f9580b96d811f4339797160e368267a91d6f9a1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "8c5e991f5062566a4e38ee9ee201d39146e133d7",
+    "features.geojson": "f3a7e763bcf153185d2f631299d04a1ed1f16428",
+    "frame.json": "13af7842bb3b65cbd5f9ae2d038e62d3327f7354",
+    "trim.json": "a4ca5df81a2ade2b9e6fb6759775d8d62bdc4067",
+    "walkable.geojson": "9dbcc97a25e8a780bd0769ca970e1da688abb129"
+   },
+   "outputs": {
+    "drawing.svg": "7d0a74d0087d6babcb768b71912093b7ae37afa9"
    }
   }
  ]
