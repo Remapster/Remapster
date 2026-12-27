@@ -19,12 +19,29 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "0505643cfb762b9de9ce7d900324d8641237266e",
+    "features.geojson": "29bdd8483dd206df10512697114c0747241206dc",
+    "frame.json": "e4a4c5fdad609098094ba9bdcc8361720fb4dff5",
+    "trim.json": "865378a7855bdee4b90b1b4962382143252264d7",
+    "walkable.geojson": "d4f9de4701bdf8bf1ee5c313895b431a68e58cff"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "ruin-landmark",
-   "text": "A round stone ruin stands against the west cave wall. Its front bows out to about x 784 and runs from about (767, 970) to (767, 1014); three archways in it are shut by roots, the middle one faces east at y 992. The floor is drawn on under it up to the cave wall and nothing marks it yet: it needs a landmark there. The low stone platform round it (to about x 792) is walked over and has no ledge.",
+   "text": "A round stone ruin stands against the west cave wall. Its front bows out to about x 784 and runs from about (767, 970) to (767, 1014); three archways in it are shut by roots, the middle one faces east at y 992. The floor is drawn on under it up to the cave wall: the ruin is a landmark for the decorator. The low stone platform round it (to about x 792) is walked over and has no ledge.",
    "applies_to": {
     "box": [
      757,
@@ -81,7 +98,7 @@
   },
   {
    "id": "mound",
-   "text": "A mossy mound rises about 4 yalm in the inner corner of the west cavern. It climbs in steep slopes that the walkable data runs over, so it has no ledge.",
+   "text": "A mossy bank, up to 4 yalm high, lies in the inner corner of the west cavern. ledge-1 is its steep edge, 1.5 to 2 yalm high, from the north round to the cave wall in the south. It ends open in the north-west on purpose: there the bank is a gentle slope that people walk up. A second step on top, 1.3 to 1.5 yalm high round (836, 1056), has no line: people get up there along the gentle south side.",
    "applies_to": {
     "box": [
      812,
@@ -181,6 +198,21 @@
    },
    "outputs": {
     "drawing.svg": "bafb2d0ae6b010c09f98b60bebcfb7d7566e24a3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "0505643cfb762b9de9ce7d900324d8641237266e",
+    "features.geojson": "29bdd8483dd206df10512697114c0747241206dc",
+    "frame.json": "e4a4c5fdad609098094ba9bdcc8361720fb4dff5",
+    "trim.json": "865378a7855bdee4b90b1b4962382143252264d7",
+    "walkable.geojson": "d4f9de4701bdf8bf1ee5c313895b431a68e58cff"
+   },
+   "outputs": {
+    "drawing.svg": "f1a3085bace734dfd555d62e0f8b3c8be462416c"
    }
   }
  ]

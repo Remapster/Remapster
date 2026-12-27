@@ -1,4 +1,9 @@
-# Report, map 68/5, round r0
+# Report, map 68/5, round r1
+
+## Round r1
+- F002, fixed: ledge-1 follows the steep edge of the raised bank in the west cavern. It ends open in the north-west, where the bank is a gentle slope. Nothing else in the drawing changed.
+
+## Round r0
 
 No feedback and no findings. First drawing: the west cavern, the east cavern and the east tunnel, all natural ground and natural walls.
 
@@ -14,7 +19,7 @@ No feedback and no findings. First drawing: the west cavern, the east cavern and
 - The ruin itself: the decorator's landmark, described in the handoff.
 
 ## Unsure
-- The mound in the inner corner of the west cavern, (830, 1056): its sides are about 45 to 60 degrees steep. The walkable data runs over it, so it has no ledge. Not tested in the game.
+- The second step on top of the bank, round (836, 1056): 1.3 to 1.5 yalm high, over the climb. It has no line, since the finding asks for one plain line, the step is short, and people get up along the gentle south side. A second line 10 px inside the first would crowd the corner.
 - The pillars: the game map has none. If they are too much, take out their walls and the holes in the floor.
 - The tone of the ramps: with the heights as they are, a climb of 15 yalm changes the colour very little. I set no heights.
 - The brief calls the four ramps stairs; I saw no steps.
