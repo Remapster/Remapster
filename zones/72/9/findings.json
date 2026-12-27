@@ -20,6 +20,24 @@
     "H-9": "ledge, round tongue and bowed south wall follow the data and close; nothing is drawn of the terrace, as on the game map. The lower hall is cut off for reach because of the ledge: a sheer wall in 3D, so that is right. The arrow is tight but its head clears the walls"
    },
    "summary": "A small, clean map: the corridor, the hall and the way to Caedarva Mire have the composition of the game map and the true shapes of the data. The ledge across the hall, which the game map leaves out, is right: the 3D view shows a sheer wall there. One blemish is left, the light border of the red arrow, which pales the lines beside it."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T13:38Z",
+   "reviewed": {
+    "decor.svg": "47b1fb62645d8b24acda47b15b35f5d000c9e35b",
+    "drawing.svg": "716a77b1bb8eccdd113cc8e3c17121102556a7a3",
+    "labels.json": "3c06239d092a781629027b7044c08380f6d62b94",
+    "map.svg": "870c6248caca3afe7a27b48db2ff71db5e1a8afe"
+   },
+   "coverage": {
+    "H-7": "unchanged: corridor, bend, stairs and both doorways are right; exit z202 is open, reach lists it only because its zone line is wider than the corridor",
+    "I-7": "unchanged: the arrow starts just past the drawn way, head and name lie on clear paper",
+    "H-8": "corridor, door _201 and side pools unchanged; the red arrow now starts in the middle of the hall, clear of the west pool. The drops of 1.6 yalm listed here are pillar feet",
+    "H-9": "both columns stand where the data has them, with floor to walk all round; the arrow clears the west column and the middle pool. Its tip is only about 2 px from the south wall, but the hall gives it no more room. The lower hall is cut off for reach because of the ledge, which is right"
+   },
+   "summary": "The two columns in the lower hall are now drawn, on their true places, and the red arrow has moved to pass between the west column and the middle pool. The rest of the map is as before and right. Only the paling of lines by the arrow's light border is left, for compose."
   }
  ],
  "findings": [
@@ -53,6 +71,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Still so in the new place of drop-hall: ledge-t0d5c8 is now grey on the west side of the tongue, from its corner at (1005, 1084) to about (1008, 1105), just where the arrow crosses it. The south wall at about (988, 1135), the east side of wall-t73159 and the west side of pool-middle-base are a little paler too; pool-west-base is clear now. It is for compose: the border should leave lines at full strength. The new place of the arrow is fine."
     }
    ]
   },
@@ -84,6 +109,13 @@
       "wall-t38336",
       "floor-3"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-t73159 and wall-t38336 are closed outlines on their traced lines at (996, 1094) and (1052, 1094), with the floor taken out inside, about as wide as the columns in the data."
     }
    ],
    "role": "cartographer",
@@ -98,7 +130,7 @@
    "category": "missing",
    "title": "The columns in the low court are missing",
    "text": "Beside the balcony stand thick round columns that people walk round, about 11.7 square yalms each in the traced walls, so above the 9 that may be left out (W-08). 72/8, 72/10 and 72/11 draw them at the same drop; here they are missing (Z-01). Right: a small closed rm-s-wall_built outline, as wall-t854ff on 72/10, at (996, 1094), (1052, 1094).",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
