@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "29/1",
- "next_id": 4,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -242,6 +242,72 @@
      "text": "Nothing has changed: this map's data still has no terrain at the four islands. The drawn shapes agree with the game map; the choice between mending the data and keeping them is the editors'."
     }
    ]
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-7",
+   "box": [
+    364,
+    709,
+    1694,
+    1336
+   ],
+   "ids": [
+    "floor-5",
+    "floor-6",
+    "floor-7",
+    "floor-8",
+    "floor-9",
+    "floor-10",
+    "floor-11",
+    "floor-12",
+    "floor-13",
+    "floor-14",
+    "floor-15",
+    "floor-16",
+    "floor-17",
+    "floor-18",
+    "floor-19",
+    "floor-20",
+    "wall-24",
+    "wall-25",
+    "wall-26",
+    "wall-27",
+    "wall-28",
+    "wall-29",
+    "wall-30",
+    "wall-31",
+    "wall-32",
+    "wall-33",
+    "wall-34",
+    "wall-35",
+    "wall-36",
+    "wall-37",
+    "wall-38",
+    "wall-39"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "The 16 small islands are drawn as reachable floor, but that floor belongs to 29/2",
+   "text": "On 29/1 the islands north, west and east of the central land have natural floor and walls at full strength, just like the land people walk on. walkable.geojson of 29/1 has no floor on them, only one sliver of about 7 by 12 px at 1236,877; the islands around this land are scenery. The floor people walk on is that of 29/2, which has all 16 islands at nearly the same px. So a player on 29/1 takes them for places to reach from here, and the same floor is on two maps (Z-02). 29/2 does it right with the central land, which has pale lines there and no floor. Take out floor-5 to floor-20 and put data-unreached=\"1\" on wall-24 to wall-39 (F-03; no floor where the data has none). Keep the outlines: the game map shows the islands. The main island, the central plateau and the two caves stay as they are. Also in: C-9, C-10, D-6, D-8, E-7, E-8, F-8, I-7, J-6, J-7, K-6, K-7, M-7, M-9.",
+   "status": "open"
   }
  ]
 }
