@@ -1,0 +1,7 @@
+import sys;sys.path.insert(0,'scratch')
+from base import lines
+S='''92fe8 b9f28 4b81c 5e45d 445ca 1db76 0a1ec dd358 5ac8a e769c 4fa28 7d779 a169c 698cc ee7a6 00edc 42f14 745ba cfd04 f689c 93061 929df 394d8 82401 6b953 fec78 4d84c 26080 a1375 1966e 806fe 19cc7 7a8a4 4be82 cdeb0 7b588 4026d b9220 a72b0 a3c09 1736d 407af e1149 37043 0a703 9be47 6b149 0cdc7 16dd0 13d7e 872dd 4cb00 1aaa9 13590 de86e ef39c 5b53f 05e46 31093 67ff0 92388 d4da9 271e5 91877 2a09e 48c86 db02d e2241 466a2 32bc1 7aed5 76c43 591d3 4f15f bcfed 6f2ef fb12e a311c eda06 7e19b 9bf1f f392c e2a6d 856e9 89e3c a1f39 1f0a1 0e8be 0c c5bfc b42ef caacf 0a649 9e770 fe18c 9fab1 89591 a74c4 c55bb 677fd e179a f212b c4a40 45c72 5ccf4 4af06 85a1e 93927 aa7a4 f50a3 4bfe4 15588 d3018 8f34d 710b1 698ea 6891c 51b0e 4ec6e 1076e d4bb5 e6709 0495f 1bc7f 9d ca321 2933f ee7a4 69193 45e14 85a1e eb577 73a042 51849 36fb8 8d35c 72dfe 48937 0f9f1 56dbc 4df1d 1492f 85185 0c891 41699 e23f2 54ec6 9b0a7 30c97 e6dcd db7a9 f8ae8 6e8df 063ba 3488e 1e3a0 53aaf 9f08e 8633a 04429 b3cbe bd5a9 2a5bb 9f53b 706e8 6f16f 28315 c9de3 d93dc 77d16 dfd76 9f1b1 0996b b1757 22057 d1730 aa422 a7594 6bc1d 7953d 61858 901f9 24214 da0cc ec92f b99a6 14f45 d70d1 4b39c ae128 c8264 c5bfc 46d55 6abb7 0338a df24a 06c31 50541 7103f 39f89 4e52c c851e bcfed 599f0 9674c 69569 b2a9c 50bf5 70997 5d005 8f8e2'''.split()
+D={}
+for e,s in lines(): D.setdefault(e.get('id')[6:],[e.get('data-trace')[0]]).append(s)
+for k in sorted(set(S)):
+    if k in D: print(k,D[k][0],' '.join('%d,%d'%p for p in D[k][1]))
