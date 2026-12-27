@@ -38,12 +38,29 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "ab1712f4763059b2466064f28a38c5bde5e1e4ae",
+    "drawing.svg": "e5eb9619a1abb6471b3cc693833824beecec7ef8",
+    "edges.geojson": "b6e6e34ea4b4e2681f3d60ff1529f6ebcf77dc73",
+    "features.geojson": "303e72439931eada1ff2e28d456aa270cf29033b",
+    "frame.json": "fd02c064659adc29d18fe9365a11ee9baa554ed7",
+    "trim.json": "2bfda0079a4e85d2b28535bbd52502ed004e7619",
+    "walkable.geojson": "88c0beebbdad80ce0c985166ad654b6771c4d616"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "shops-are-stalls",
-   "text": "The weapon, garments, magic and item shops are the four stalls of Ulthalam Parade: the 3D view shows a sign at each (sword, shirt, rune, pouch), and the brief's markers for all four lie 14 to 25 px east of the stalls. Their labels name the stalls, so no leader ends on the walkways. Magic Shop and Item Shop stand beside their stalls without a leader.",
    "applies_to": {
     "box": [
      1240,
@@ -52,34 +69,16 @@
      1025
     ]
    },
+   "id": "shops-are-stalls",
+   "text": "The weapon, garments, magic and item shops are the four stalls of Ulthalam Parade: the 3D view shows a sign at each (sword, shirt, rune, pouch), and the brief's markers for all four lie 14 to 25 px east of the stalls. Their leaders end in the middle of the stalls, as labels-after-sketch gives them.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
   },
   {
-   "id": "leaders-two-lines",
-   "text": "Five leaders cross two lines, one more than N-11 allows: Weapon Shop, Garments Shop, Blacksmith and Goldsmith stand inside a square with a raised walkway round it, so any label outside crosses both walkway edges; the Chocobo Stables alcove has its own dashed outline under the walkway. The game map leads Blacksmith, Goldsmith and the stables the same way.",
-   "applies_to": {
-    "box": [
-     840,
-     780,
-     1380,
-     1350
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "culinarian-place",
-   "text": "The brief's culinarian marker (1319,1116) lies on no floor. The game map prints the icon under the doorway at 1267,1061, where the texture shows a counter, so the label names that doorway.",
    "applies_to": {
     "box": [
      1258,
@@ -88,16 +87,16 @@
      1066
     ]
    },
+   "id": "culinarian-place",
+   "text": "The brief's culinarian marker (1319,1116) lies on no floor. The game map prints the icon under the doorway at 1267,1061, where the texture shows a counter. The dot stands at 1267,1051, in the mouth of that niche, as labels-after-sketch gives it.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-23"
+   "at": "2026-12-27"
   },
   {
-   "id": "channels-on-landmarks",
-   "text": "The four shallow fountain channels are on the landmarks drawing layer, not water: the floor under them is unbroken and would hide them.",
    "applies_to": {
     "box": [
      883,
@@ -106,6 +105,8 @@
      1549
     ]
    },
+   "id": "channels-on-landmarks",
+   "text": "The four shallow fountain channels are on the landmarks drawing layer, not water: the floor under them is unbroken and would hide them.",
    "for": [
     "reviewer"
    ],
@@ -114,8 +115,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "bastion-gold-tower",
-   "text": "The gold tower at the walkway junction is the small square of the game map (R-06). In the data its roof is a wider octagon, about 44 px across. People walk through its ground floor.",
    "applies_to": {
     "box": [
      864,
@@ -124,6 +123,8 @@
      909
     ]
    },
+   "id": "bastion-gold-tower",
+   "text": "The gold tower at the walkway junction is the small square of the game map (R-06). In the data its roof is a wider octagon, about 44 px across. People walk through its ground floor.",
    "for": [
     "reviewer"
    ],
@@ -132,8 +133,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "gate-towers-on-walls",
-   "text": "decor-check lists the six gate towers because their boxes lie on the notches of the street wall. That is on purpose (F014): each box draws its own outline along the wall it covers.",
    "applies_to": {
     "box": [
      720,
@@ -142,12 +141,69 @@
      998
     ]
    },
+   "id": "gate-towers-on-walls",
+   "text": "decor-check lists the six gate towers because their boxes lie on the notches of the street wall. That is on purpose (F014): each box draws its own outline along the wall it covers.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-23"
+  },
+  {
+   "id": "labels-given",
+   "text": "19 labels stand exactly where labels-after-sketch puts them. It says itself that these are meant: leaders that cross the walkway, several walls or the stairs (Blacksmith, Goldsmith, the four stalls), and the arrows of the three zone exits that start 71 to 101 px past the end of the road, beyond the gate names. The svgq reports on Item Shop with Victory Gate, Goldsmith with Residential Area, and Culinarian with Galeserpent Square come from boxes wider than the letters: in the preview nothing touches.",
+   "applies_to": {
+    "box": [
+     295,
+     356,
+     1916,
+     1662
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stables-doorway",
+   "text": "labels-after-sketch puts the dot of Chocobo Stables at 861,1216, in the middle of an open doorway in the outer wall. The drawing has no opening there: wall-tdbf2a closes x 864 from y 1205 to 1227, and the texture and the walkable floor show none either. The stables are the dashed alcove under the walkway, open to the alley on the east. So the dot touches the outer side of that wall. I kept the given position. If the wall is right, the middle of the alcove, 877,1216, would be a clear place for the dot; that is for the editor to decide.",
+   "applies_to": {
+    "box": [
+     852,
+     1200,
+     886,
+     1232
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "moat-name",
+   "text": "Moat is now the entry of water-names.json, id water.moat and type water_name, in place of place.moat. It stands 4 px higher than given there, because its box touched the grid line at y 832. As on the game map it stands on the plaza beside the moat, whose arms are too narrow for it.",
+   "applies_to": {
+    "box": [
+     888,
+     796,
+     956,
+     832
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -183,6 +239,24 @@
    "outputs": {
     "decor.svg": "46dc0a41ca41d0d6099b6ab83d5bf3d47f3a5f8e",
     "labels.json": "ae0fd9828907815b1f37fc9d656e06ad463af219"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "ab1712f4763059b2466064f28a38c5bde5e1e4ae",
+    "drawing.svg": "e5eb9619a1abb6471b3cc693833824beecec7ef8",
+    "edges.geojson": "b6e6e34ea4b4e2681f3d60ff1529f6ebcf77dc73",
+    "features.geojson": "303e72439931eada1ff2e28d456aa270cf29033b",
+    "frame.json": "fd02c064659adc29d18fe9365a11ee9baa554ed7",
+    "trim.json": "2bfda0079a4e85d2b28535bbd52502ed004e7619",
+    "walkable.geojson": "88c0beebbdad80ce0c985166ad654b6771c4d616"
+   },
+   "outputs": {
+    "decor.svg": "46dc0a41ca41d0d6099b6ab83d5bf3d47f3a5f8e",
+    "labels.json": "1860279e7de1aee9b5b8cf864e089135b40960b3"
    }
   }
  ]
