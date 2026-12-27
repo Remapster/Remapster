@@ -68,16 +68,16 @@
         ]
       },
       "arrow": {
-        "angle": 45,
-        "gap": 70,
-        "length": 60
+        "angle": 28,
+        "gap": 66,
+        "length": 84
       },
       "id": "exit.zone_line:z4fc",
       "label": {
-        "align": "center",
+        "align": "left",
         "offset": [
-          120,
-          137.84
+          156,
+          85.84
         ],
         "text": "Den of Rancor",
         "valign": "middle",
@@ -86,9 +86,39 @@
       "link": {
         "zone": 160
       },
-      "note": "exits.json: the exit label compose generates (rid:z4fc>z4g3, z4fg>z4g7); moved so that its arrow starts at the end of the drawn way",
+      "note": "exits.json: the exit label compose generates (rid:z4fc>z4g3); moved so that its arrow starts at the end of the drawn way",
       "style": "label.exit",
       "type": "exit"
+    },
+    {
+      "id": "exit.zone_line:z4fg",
+      "type": "exit",
+      "style": "label.exit",
+      "anchor": {
+        "map": [
+          1300.04,
+          861.8
+        ]
+      },
+      "arrow": {
+        "angle": 71,
+        "gap": 56,
+        "length": 48
+      },
+      "label": {
+        "text": "Den of\nRancor",
+        "align": "center",
+        "valign": "middle",
+        "offset": [
+          73.96,
+          165.2
+        ],
+        "wrap": 320
+      },
+      "link": {
+        "zone": 160
+      },
+      "note": "exits.json: rid:z4fg>z4g7; a label of its own, as one label holds one arrow (F006); on two lines to fit beside the other"
     },
     {
       "anchor": {
