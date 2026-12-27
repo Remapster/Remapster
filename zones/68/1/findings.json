@@ -97,6 +97,19 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The four blocks stay in place, now with the thinner, lighter rm-s-decoration line and a rounded outer corner.",
+     "changed": [
+      "block.nw",
+      "block.ne",
+      "block.se",
+      "block.sw"
+     ]
     }
    ]
   },
@@ -208,6 +221,18 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Three red arrows, each with its anchor on the new ledge, pointing north-west from the higher floor to the lower: great cave to west chamber, north-east chamber to north cave, south-east cave to north-east chamber. They are 10 % smaller than the stencil, so that the heads keep clear of the far walls.",
+     "changed": [
+      "drop.great-cave",
+      "drop.north-east-chamber",
+      "drop.south-east-cave"
      ]
     }
    ],

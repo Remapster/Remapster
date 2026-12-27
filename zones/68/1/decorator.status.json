@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "aabcd237ca277473f27581db2610504fb4f1bd42",
+    "edges.geojson": "6021178040815f972db4f5a6b5bafe3c521c333e",
+    "features.geojson": "8f0df66a9e79b86ee94a4bb3378fc88dcd2fdfbe",
+    "frame.json": "b09b510affcf5243dac2c610d754faf71b636602",
+    "trim.json": "c577c697f39fb3e91137bbb0826db6ed38a60c46",
+    "walkable.geojson": "fb4bb58c32556b111c21462f1dd8041a653b60b8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -80,7 +98,7 @@
   },
   {
    "id": "clutter-left-out",
-   "text": "Pillars, stumps, fallen trunks and hollows in the great cave are not drawn: they are small and the game map shows none.",
+   "text": "The thin broken pillars, fallen trunks and shallow hollows in the great cave are not drawn: they are small and the game map shows none. The six large pillars are in the floorplan.",
    "applies_to": {
     "box": [
      925,
@@ -113,6 +131,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "drop-arrows",
+   "text": "The three red arrows are 10 % smaller than the stencil (L-07) and turned alike, so that each head has room before the far wall of the small chambers. Each crosses its ledge near the middle.",
+   "applies_to": {
+    "box": [
+     860,
+     935,
+     1220,
+     1085
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -130,6 +166,23 @@
    },
    "outputs": {
     "decor.svg": "1e383f75be081831dca8f2cc512ce3ef8d69bb15",
+    "labels.json": "2ac3ffc55c488855f6085f4eb79963e9129713bc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "aabcd237ca277473f27581db2610504fb4f1bd42",
+    "edges.geojson": "6021178040815f972db4f5a6b5bafe3c521c333e",
+    "features.geojson": "8f0df66a9e79b86ee94a4bb3378fc88dcd2fdfbe",
+    "frame.json": "b09b510affcf5243dac2c610d754faf71b636602",
+    "trim.json": "c577c697f39fb3e91137bbb0826db6ed38a60c46",
+    "walkable.geojson": "fb4bb58c32556b111c21462f1dd8041a653b60b8"
+   },
+   "outputs": {
+    "decor.svg": "712fdab87fb7c1335292843d8ad18b7e5bddb29d",
     "labels.json": "2ac3ffc55c488855f6085f4eb79963e9129713bc"
    }
   }
