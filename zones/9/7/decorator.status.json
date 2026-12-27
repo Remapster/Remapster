@@ -20,18 +20,36 @@
    "by": "runner",
    "at": "2026-12-22",
    "what": "pending: pipeline run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "09e48db468e0041bf336246d0801d345aa9f9cb0",
+    "edges.geojson": "59be7d0f08814bd0a2be53d64bdae171df792041",
+    "features.geojson": "9681eb834955857b7d5875681ad12f7f3c4c547b",
+    "frame.json": "713566c3c59d9548c402ae2cfe01ee64a754c95f",
+    "trim.json": "c0c6ec0ace34a15becd257c112265bc70074b6fe",
+    "walkable.geojson": "f762791bb3dce55b7d2d6858545e98a66b2a5c1a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "lift-mark",
-   "text": "The small circle inside the shaft ring and the label Lift are additions: the game's map leaves the round hall empty. They explain the ring, which is the edge of the open lift shaft (lift @093 in brief.md).",
+   "id": "elevator-label",
+   "text": "The label Elevator is an addition by E-10: the game map leaves the round hall empty. It does not fit between the lift and the hall's wall, in the smallest type either, so it stands below the hall with a leader. The leader crosses the edge of the lift, which is its own shape, and one line more, the hall's wall (N-11). svgq.py leaders counts both and reports it.",
    "applies_to": {
     "box": [
-     1000,
-     1006,
-     1048,
-     1076
+     964,
+     1008,
+     1084,
+     1130
     ]
    },
    "for": [
@@ -39,17 +57,17 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   },
   {
-   "id": "dais-relief",
-   "text": "The small half round at the north wall of the dais is the carved stone relief that stands there. The game's map shows neither it nor the dais.",
+   "id": "stairs-stop-at-fade",
+   "text": "The east flight of the stair corridor runs on to about x 951 in the data. Its treads stop at x 940 on purpose: compose fades the walls and floor from there but not the treads, and a full tread at the open end would read as a line across the way.",
    "applies_to": {
     "box": [
-     1048,
-     836,
-     1064,
-     850
+     900,
+     848,
+     964,
+     880
     ]
    },
    "for": [
@@ -57,17 +75,35 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
+  },
+  {
+   "id": "dais-plain",
+   "text": "The steps up to the dais lie wholly inside the chamber, so they are not drawn (F-08). The small half round of the last run, for the carved relief at the north wall, is taken out: the game map does not show it, and it explained nothing.",
+   "applies_to": {
+    "box": [
+     1040,
+     836,
+     1072,
+     866
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
   },
   {
    "id": "no-names-no-water",
-   "text": "The game's map prints no names on this floor, only the zone title and the compass, and brief.md lists no water and no exits. One label and two small shapes are all the decor on purpose.",
+   "text": "The game map prints no names on this floor, only the zone title and the compass, and brief.md lists no water and no exits. One label and the stairs are all the decor on purpose. The passage to 9/6 has no label (E-04).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -86,6 +122,23 @@
    "outputs": {
     "decor.svg": "248040f97972161f7baa87275d767f06400ba52a",
     "labels.json": "2b63959a22ed78e25a784fe330d5051422181646"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "09e48db468e0041bf336246d0801d345aa9f9cb0",
+    "edges.geojson": "59be7d0f08814bd0a2be53d64bdae171df792041",
+    "features.geojson": "9681eb834955857b7d5875681ad12f7f3c4c547b",
+    "frame.json": "713566c3c59d9548c402ae2cfe01ee64a754c95f",
+    "trim.json": "c0c6ec0ace34a15becd257c112265bc70074b6fe",
+    "walkable.geojson": "f762791bb3dce55b7d2d6858545e98a66b2a5c1a"
+   },
+   "outputs": {
+    "decor.svg": "5cf6effb1e369d1bb954cb90a98e182ebfdd22c4",
+    "labels.json": "675e66f71505f4721a6d3a3b413ceda0adf822c3"
    }
   }
  ]

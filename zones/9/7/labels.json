@@ -1,24 +1,13 @@
 {
+  "units": "px",
   "labels": [
     {
       "id": "lift",
-      "type": "region",
-      "anchor": {
-        "map": [
-          1024,
-          1024
-        ]
-      },
-      "label": {
-        "text": "Lift",
-        "offset": [
-          0,
-          31.8
-        ],
-        "align": "center"
-      },
-      "note": "brief: lift @093 at (1024, 1024). The game map prints no name here. Type region, a size under place, so that it fits between the shaft and the hall wall."
+      "type": "place",
+      "anchor": {"map": [1024, 1024]},
+      "label": {"text": "Elevator", "offset": [0, 84], "align": "center"},
+      "leader": {"points": [], "shape": "straight", "start": "dot"},
+      "note": "brief: lift @093 at (1024, 1024); the word is the one of rule E-10. The game map prints no name here. Moved out below the hall: it does not fit between the lift and the hall's wall, in the smallest type either."
     }
-  ],
-  "units": "px"
+  ]
 }
