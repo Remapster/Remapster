@@ -75,6 +75,19 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The way now goes straight north between x 986 and 998 to y 726, without the leg to the east. The map floor and its two walls end at the zone line, y 747. floor-51 starts at y 759, under the map floor: a piece shorter than about 32 px got no sides from compose. It is marked as not covered, so its sides are solid and fade out below the tail of the arrow.",
+     "changed": [
+      "floor-51",
+      "floor-29",
+      "wall-67",
+      "wall-68"
+     ]
     }
    ]
   },
@@ -114,6 +127,25 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "All eight outlines have data-pit=\"1\", and floor-27 and floor-28 have a hole at each. This follows the walkable data, which has no floor at the bottom. One doubt: the kerbs have gaps to the broken corner with the roots, at (917, 1033) and (905, 1045), and in the south-east hall at (1003, 1143) and (1015, 1131). The height map shows a slope of under 1 yalm there, about 2 yalms wide, with a root across it, and gaps as wide are walkable in the big halls. If players can walk through, the sunken floors are no pits but plain floor with a gap in the line. I cannot settle it from the data; see the handoff kerb-gaps.",
+     "changed": [
+      "ledge-t180d3",
+      "ledge-t892c8",
+      "ledge-42",
+      "ledge-43",
+      "floor-27",
+      "ledge-49",
+      "ledge-50",
+      "ledge-td8376",
+      "ledge-t9421b",
+      "floor-28"
+     ]
     }
    ]
   },
@@ -145,6 +177,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Added a covered line from (1050, 1075) to (1062, 1075) on walls-hidden.",
+     "changed": [
+      "wall-113"
+     ]
     }
    ]
   }
