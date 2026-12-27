@@ -34,7 +34,7 @@ pub struct Labels {
     /// How many of the items have their place.
     placed: usize,
     scale: f32,
-    look: Look,
+    look: Sizes,
     /// SVG attributes for the text of a tooltip.
     tips: String,
     /// Of all names, instead of the fonts of the map.
@@ -55,7 +55,7 @@ pub struct Labels {
 
 /// What the theme says, on a screen 1080 high.
 #[derive(Clone, Copy, Default)]
-struct Look {
+struct Sizes {
     sizes: NameSizes,
     /// What a plate adds beside its text and above it.
     pad: [f32; 2],
@@ -236,10 +236,6 @@ impl Item {
     fn is_text(&self) -> bool {
         self.own || !self.lines.is_empty()
     }
-}
-
-fn moved(r: Rect, by: [f32; 2]) -> Rect {
-    Rect { x: r.x + by[0], y: r.y + by[1], ..r }
 }
 
 fn faded(color: Argb, share: f32) -> Argb {

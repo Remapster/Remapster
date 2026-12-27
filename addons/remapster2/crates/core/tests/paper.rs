@@ -1,5 +1,6 @@
 //! The old paper of the maps and the colours of the tones, in both views.
-mod stand_in;
+mod helpers;
+use helpers::*;
 use rm_core::{
     draw::*,
     pins::{Look, Pin},
@@ -8,7 +9,6 @@ use rm_core::{
     theme::rules,
     work::*,
 };
-use stand_in::*;
 
 const MIDDLE: [f32; 2] = [1920.0 - 28.0 - 130.0, 88.0 + 130.0];
 const PAST: u32 = 0xFF77_6847;

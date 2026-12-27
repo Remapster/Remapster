@@ -1,5 +1,8 @@
 //! What the mouse and the keys do to the map, decided at once on the launcher's thread from the last `Hits`.
-use crate::state::{Action, Chord, Hold, Key};
+use crate::{
+    draw::Rect,
+    state::{Action, Chord, Hold, Key},
+};
 
 /// A place that the mouse can be in, in back-buffer pixels.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
@@ -12,6 +15,16 @@ pub struct Area {
 }
 
 impl Area {
+    pub fn of(r: Rect) -> Self {
+        Self { middle: r.middle(), half: [r.w / 2.0, r.h / 2.0], round: false }
+    }
+
+    /// The box around it.
+    pub fn rect(self) -> Rect {
+        let [x, y] = [0, 1].map(|i| self.middle[i] - self.half[i]);
+        Rect { x, y, w: 2.0 * self.half[0], h: 2.0 * self.half[1] }
+    }
+
     pub fn has(&self, [x, y]: [f32; 2]) -> bool {
         let (x, y) = ((x - self.middle[0]) / self.half[0], (y - self.middle[1]) / self.half[1]);
         if self.round { x.hypot(y) < 1.0 } else { x.abs().max(y.abs()) < 1.0 && !(x + y).is_nan() }

@@ -387,7 +387,7 @@ impl Full {
         if opens && !self.chosen {
             self.zoom.jump(opening(window, drawn));
         }
-        let zoom = self.zoom.after(seconds) * window.scale;
+        let zoom = self.zoom.advance(seconds) * window.scale;
         let last = before.filter(|(shown, _)| *shown == map).map(|(_, view)| view.at);
         let middle = window.map.middle();
         let at = match self.look {

@@ -19,6 +19,40 @@ pub struct Rect {
     pub h: f32,
 }
 
+impl Rect {
+    /// The part both have; `w` or `h` is 0 when there is none.
+    pub fn and(self, o: Rect) -> Rect {
+        let (x, y) = (self.x.max(o.x), self.y.max(o.y));
+        let (right, bottom) = ((self.x + self.w).min(o.x + o.w), (self.y + self.h).min(o.y + o.h));
+        Rect { x, y, w: (right - x).max(0.0), h: (bottom - y).max(0.0) }
+    }
+
+    pub fn middle(self) -> [f32; 2] {
+        [self.x + self.w / 2.0, self.y + self.h / 2.0]
+    }
+
+    /// From the top left corner, clockwise.
+    pub fn corners(self) -> [[f32; 2]; 4] {
+        let (right, bottom) = (self.x + self.w, self.y + self.h);
+        [[self.x, self.y], [right, self.y], [right, bottom], [self.x, bottom]]
+    }
+
+    pub fn moved(self, [x, y]: [f32; 2]) -> Self {
+        Self { x: self.x + x, y: self.y + y, ..self }
+    }
+
+    /// Larger by this much on every side, or smaller.
+    pub fn grown(self, by: f32) -> Self {
+        self.inside([-by; 4])
+    }
+
+    /// What is left inside these distances from the left, top, right and bottom.
+    pub fn inside(self, [left, top, right, bottom]: [f32; 4]) -> Self {
+        let (w, h) = (self.w - left - right, self.h - top - bottom);
+        Self { x: self.x + left, y: self.y + top, w: w.max(0.0), h: h.max(0.0) }
+    }
+}
+
 /// A place for one texture. A tile place is used again for other tiles; `Tile` numbers are 0 to `Core`'s tile limit.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum Tex {

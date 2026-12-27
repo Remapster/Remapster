@@ -157,7 +157,6 @@ pub struct Label {
     /// Degrees, about the first line's place.
     pub rotate: f32,
     pub opacity: f32,
-    pub on_tint: bool,
     pub style: BTreeMap<String, String>,
     pub lines: Vec<Line>,
     /// The higher one stays when two overlap.
@@ -189,7 +188,6 @@ pub struct LeaderStart {
     pub points: Option<Vec<[f32; 2]>>,
     pub colour: String,
     pub opacity: f32,
-    pub width: Option<f32>,
 }
 
 /// A way to another map.

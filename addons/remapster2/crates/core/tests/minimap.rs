@@ -1,6 +1,6 @@
-mod stand_in;
+mod helpers;
+use helpers::*;
 use rm_core::{Core, draw::*, input::Hits, state::*, widget::Widget, work::*};
-use stand_in::*;
 
 const MAP: MapId = MapId { zone: 9, map: 0 };
 /// The middle of the minimap of the theme we ship, and its radius. A map unit takes 2 pixels.
@@ -440,7 +440,7 @@ fn a_picture_that_could_not_be_drawn_is_left_out() {
     g.core.frame(g.clock, g.screen, &now, &mut g.list);
     let request = g.core.wanted().unwrap();
     let Some(Done::Art { widget, version, sheet, mut places, around }) = g.worker.step(&request) else { panic!() };
-    places[0] = Place::default(); // zoom in
+    places[0] = OnSheet::default(); // zoom in
     g.core.done(Done::Art { widget, version, sheet, places, around });
     g.wanted = request;
     g.settle(&now);
@@ -474,14 +474,14 @@ fn greeting(look: &str, zone: u16, first_start: bool, pack: Option<Done>) -> Opt
     game.core.done(Done::Files(read));
     let now = Snapshot { zone, ..snapshot(1, 0.0, 0.0, 0.0) };
     game.frame(&Snapshot { visible: false, ..now });
-    assert_eq!(game.core.says(), None);
+    assert_eq!(game.core.chat(), None);
     (0..60).for_each(|_| _ = game.frame(&now));
-    assert_eq!(game.core.says(), None, "nobody knows yet whether there is a map");
+    assert_eq!(game.core.chat(), None, "nobody knows yet whether there is a map");
     game.core.done(pack.unwrap_or_else(index));
     (0..60).for_each(|_| _ = game.frame(&now));
-    let said = game.core.says();
+    let said = game.core.chat();
     (0..60).for_each(|_| _ = game.frame(&now));
-    assert_eq!(game.core.says(), None, "once");
+    assert_eq!(game.core.chat(), None, "once");
     said
 }
 

@@ -20,7 +20,7 @@ const WAITING: usize = 4;
 
 /// What a view shows of a map.
 #[derive(Clone, Copy, Debug)]
-pub struct Look {
+pub struct Viewed {
     pub map: MapId,
     /// The middle of the view, 0 to 1 across the map. May be outside.
     pub at: [f32; 2],
@@ -50,7 +50,7 @@ pub struct Cell {
 
 /// One texture.
 #[derive(Clone, Default)]
-struct Place {
+struct Slot {
     tile: Option<TileKey>,
     /// The last frame that needed it.
     used: u64,
@@ -58,7 +58,7 @@ struct Place {
 
 #[derive(Default)]
 pub struct Tiles {
-    places: Vec<Place>,
+    places: Vec<Slot>,
     frame: u64,
     map: Option<MapId>,
     paper: bool,
@@ -100,12 +100,12 @@ impl Tiles {
     pub fn resize(&mut self, minimap: Reach, full: Reach) {
         let home = minimap.touched();
         let seen = full.touched().max(home);
-        self.places.resize(seen + seen / 4 + home + 1 + UPLOADS + KEPT_TILES, Place::default());
+        self.places.resize(seen + seen / 4 + home + 1 + UPLOADS + KEPT_TILES, Slot::default());
     }
 
     /// Every texture is gone. What waits for its upload is not.
     pub fn forget_places(&mut self) {
-        self.places.fill(Place::default());
+        self.places.fill(Slot::default());
     }
 
     /// The map whose tiles are wanted.
@@ -141,7 +141,7 @@ impl Tiles {
     }
 
     /// `look` for the minimap.
-    pub fn look_home(&mut self, look: Look, uploads: &mut Vec<Upload>) {
+    pub fn look_home(&mut self, look: Viewed, uploads: &mut Vec<Upload>) {
         self.home.clear();
         self.look(look, uploads);
         let key = |level: u8, x: u8, y: u8| TileKey { map: look.map, level, x, y, paper: look.paper };
@@ -150,7 +150,7 @@ impl Tiles {
     }
 
     /// Finds out what the view needs, uploads what has come, and leaves in `wanted` what is still missing.
-    pub fn look(&mut self, look: Look, uploads: &mut Vec<Upload>) {
+    pub fn look(&mut self, look: Viewed, uploads: &mut Vec<Upload>) {
         self.frame += 1;
         (self.map, self.paper) = (Some(look.map), look.paper);
         let of_map = |t: &TileKey| (t.map, t.paper) == (look.map, look.paper);
@@ -180,7 +180,7 @@ impl Tiles {
                 self.places.iter_mut().enumerate().filter(|(_, p)| p.used < self.frame).min_by_key(|(_, p)| p.used);
             let Some((i, place)) = oldest else { break };
             let (tile, pixels) = self.waiting.remove(0);
-            *place = Place { tile: Some(tile), used: self.frame };
+            *place = Slot { tile: Some(tile), used: self.frame };
             uploads.push(Upload { to: Tex::Tile(i as u16), pixels });
         }
 
@@ -238,7 +238,7 @@ fn level(across: f32, now: u8, least: f32) -> u8 {
 }
 
 /// Fills `cells` with those of a level that are within `reach` of the middle of the view, nearest first.
-fn cells_near(cells: &mut Vec<Cell>, level: u8, look: Look, reach: Reach) {
+fn cells_near(cells: &mut Vec<Cell>, level: u8, look: Viewed, reach: Reach) {
     cells.clear();
     let side = 1i32 << level;
     let [ax, ay] = look.at.map(|v| v * side as f32);
@@ -268,12 +268,12 @@ mod tests {
     const MAP: MapId = MapId { zone: 9, map: 0 };
     const SCREEN: [f32; 2] = [1920.0, 1080.0];
 
-    fn look(at: [f32; 2], across: f32) -> Look {
-        Look { map: MAP, at, across, reach: Reach::Round(200.0), paper: true }
+    fn look(at: [f32; 2], across: f32) -> Viewed {
+        Viewed { map: MAP, at, across, reach: Reach::Round(200.0), paper: true }
     }
 
     /// Frames in which everything wanted comes and is uploaded, until nothing is wanted.
-    fn settle(t: &mut Tiles, l: Look) {
+    fn settle(t: &mut Tiles, l: Viewed) {
         for _ in 0..200 {
             t.look(l, &mut Vec::new());
             if t.wanted.is_empty() && t.waiting.is_empty() {
@@ -343,7 +343,7 @@ mod tests {
         let mut t = Tiles::default();
         let full = Reach::Box([1766.0, 932.0]);
         t.resize(Reach::Round(260.0), full);
-        let (l, mut drawn, mut most) = (Look { reach: full, ..look([0.5, 0.5], 8000.0) }, vec![], 0);
+        let (l, mut drawn, mut most) = (Viewed { reach: full, ..look([0.5, 0.5], 8000.0) }, vec![], 0);
         for _ in 0..200 {
             t.look(l, &mut Vec::new());
             // What was asked for in the last frame still comes.
@@ -406,7 +406,7 @@ mod tests {
         t.look(look([0.5, 0.5], 4000.0), &mut Vec::new());
         let old = t.wanted[0];
         t.done(old, Pixels::default());
-        let other = Look { map: MapId { zone: 9, map: 1 }, ..look([0.5, 0.5], 4000.0) };
+        let other = Viewed { map: MapId { zone: 9, map: 1 }, ..look([0.5, 0.5], 4000.0) };
         let mut uploads = Vec::new();
         t.look(other, &mut uploads);
         t.done(TileKey { x: 1, level: 2, ..old }, Pixels::default());
@@ -421,7 +421,7 @@ mod tests {
         t.resize(Reach::Round(200.0), Reach::Box(SCREEN.map(|s| s / 2.0)));
         let on = look([0.5, 0.5], 4000.0);
         settle(&mut t, on);
-        let flat = Look { paper: false, ..on };
+        let flat = Viewed { paper: false, ..on };
         t.look(flat, &mut Vec::new());
         assert!(t.cells.iter().all(|c| t.picture(*c).is_none()) && t.wanted.iter().all(|w| !w.paper));
         // One that was still on its way.
@@ -443,7 +443,7 @@ mod tests {
                 let f = i as f32;
                 let at = [0.5 + 0.45 * (f * 0.7).sin(), 0.5 + 0.45 * (f * 1.1).cos()];
                 let reach = if i % 2 == 0 { Reach::Round(reach) } else { all };
-                let l = Look { map: MAP, at, across: 4000.0 * 1.09f32.powi(i % 30), reach, paper: true };
+                let l = Viewed { map: MAP, at, across: 4000.0 * 1.09f32.powi(i % 30), reach, paper: true };
                 settle(&mut t, l);
                 for c in &t.cells {
                     let tile = TileKey { map: MAP, level: t.level, x: c.x, y: c.y, paper: true };
@@ -484,7 +484,7 @@ mod tests {
 
     #[test]
     fn a_box_needs_the_tiles_it_touches_and_no_others() {
-        let l = Look { reach: Reach::Box([600.0, 100.0]), ..look([0.5, 0.5], 4080.0) };
+        let l = Viewed { reach: Reach::Box([600.0, 100.0]), ..look([0.5, 0.5], 4080.0) };
         let mut cells = vec![];
         cells_near(&mut cells, 3, l, l.reach);
         // 600 pixels are 1.18 tiles either way from the corner of four, 100 are 0.2.
@@ -499,7 +499,7 @@ mod tests {
         let (full, round) = (Reach::Box([883.0, 466.0]), Reach::Round(130.0));
         let mut t = Tiles::default();
         t.resize(round, full);
-        let home = Look { reach: round, ..look([0.3, 0.6], 1024.0) };
+        let home = Viewed { reach: round, ..look([0.3, 0.6], 1024.0) };
         for _ in 0..200 {
             t.look_home(home, &mut Vec::new());
             t.wanted.clone().into_iter().for_each(|w| t.done(w, Pixels::default()));
@@ -507,7 +507,7 @@ mod tests {
         assert!(t.wanted.is_empty());
         for i in 0..60 {
             let at = [0.5 + 0.4 * (i as f32).sin(), 0.5 + 0.4 * (i as f32 * 1.7).cos()];
-            settle(&mut t, Look { map: MapId { zone: 10, map: 0 }, at, across: 6000.0, reach: full, paper: true });
+            settle(&mut t, Viewed { map: MapId { zone: 10, map: 0 }, at, across: 6000.0, reach: full, paper: true });
         }
         t.look_home(home, &mut Vec::new());
         assert_eq!(t.level, 1);

@@ -1,5 +1,6 @@
 //! The compass: where everything is on it, who is on it, its switches, and that it never takes anything from the game.
-mod stand_in;
+mod helpers;
+use helpers::*;
 use rm_core::{
     draw::{Argb, Rect, Tex},
     input::Hits,
@@ -10,7 +11,6 @@ use rm_core::{
     widget::Widget,
     work::Done,
 };
-use stand_in::*;
 use std::f32::consts::{FRAC_PI_2, PI, TAU};
 
 /// On `SCREEN`: the middle of the bar, and how far it is from there to what is right beside the player.
@@ -387,7 +387,7 @@ fn each_of_the_two_is_there_or_not() {
     assert_eq!((own.on[Widget::Minimap], own.on[Widget::Compass]), (Some(false), Some(false)));
     // Nothing can be moved, and chat says why. The settings and the full map still open.
     p.act(Action::Edit);
-    assert!(p.g.core.says().unwrap().contains("compass") && p.g.list.vertices.is_empty());
+    assert!(p.g.core.chat().unwrap().contains("compass") && p.g.list.vertices.is_empty());
     p.act(Action::Settings);
     assert!(!p.g.list.vertices.is_empty());
     p.act(Action::Settings);

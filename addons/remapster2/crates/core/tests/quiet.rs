@@ -1,12 +1,12 @@
 //! A frame in which nothing new is needed asks for no memory and gives none back. Counting that needs an allocator of its own,
 //! which is unsafe code and so not part of the library.
-mod stand_in;
+mod helpers;
+use helpers::*;
 use rm_core::{
     input::Hits,
     state::{Action, Crowd, Eye, Hold, Snapshot, Someone},
 };
 use rm_core::{theme::Theme, widget::Widget, words::Words};
-use stand_in::*;
 use std::{
     alloc::{GlobalAlloc, Layout, System},
     cell::Cell,
@@ -233,7 +233,7 @@ fn names_that_were_drawn_once_allocate_nothing() {
         labels::Labels,
         pack::{Exit, Index, Label, Leader, Line, MapData},
         view::View,
-        work::{MapId, Place},
+        work::{MapId, OnSheet},
     };
     let at = |i: u16| [f32::from(i % 6) * 80.0, f32::from(i / 6) * 80.0];
     let name = |i: u16| Label {
@@ -242,7 +242,6 @@ fn names_that_were_drawn_once_allocate_nothing() {
         anchor: "start".into(),
         rotate: 0.0,
         opacity: 1.0,
-        on_tint: false,
         style: Default::default(),
         lines: vec![Line { text: "Name".into(), x: at(i)[0], y: at(i)[1], font_size: None }],
         priority: 1,
@@ -278,7 +277,7 @@ fn names_that_were_drawn_once_allocate_nothing() {
         &Theme::ours(Widget::Fullmap),
         &Words::ours(),
     );
-    let place = Place { w: 30, h: 12, advance: 30.0, ..Default::default() };
+    let place = OnSheet { w: 30, h: 12, advance: 30.0, ..Default::default() };
     let places = vec![place; labels.request(1, "").items.len()];
     labels.drawn([256.0; 2], places);
     let clip = Rect { x: 0.0, y: 0.0, w: 1000.0, h: 1000.0 };

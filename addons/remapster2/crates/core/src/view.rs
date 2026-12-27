@@ -78,7 +78,7 @@ impl Zoom {
     }
 
     /// Pixels per map unit on a screen 1080 high, after this many seconds more. It arrives exactly and then stays.
-    pub fn after(&mut self, seconds: f32) -> f32 {
+    pub fn advance(&mut self, seconds: f32) -> f32 {
         self.now = self.target + (self.now - self.target) * (-SPEED * seconds).exp();
         if (self.now / self.target - 1.0).abs() < 0.002 {
             self.now = self.target;
@@ -124,17 +124,17 @@ mod tests {
     #[test]
     fn the_zoom_stays_in_its_limits_arrives_and_stays() {
         let mut z = Zoom::new(1.0, 8.0, 2.0);
-        assert_eq!(z.after(1.0), 2.0);
+        assert_eq!(z.advance(1.0), 2.0);
         z.step(true);
-        let on_the_way = z.after(0.02);
+        let on_the_way = z.advance(0.02);
         assert!(2.0 < on_the_way && on_the_way < 2.8, "{on_the_way}");
         for _ in 0..40 {
-            z.after(0.016);
+            z.advance(0.016);
         }
-        assert_eq!(z.after(0.016), z.after(0.0));
+        assert_eq!(z.advance(0.016), z.advance(0.0));
         for (closer, end) in [(true, 8.0), (false, 1.0)] {
             (0..50).for_each(|_| z.step(closer));
-            assert_eq!(z.after(10.0), end);
+            assert_eq!(z.advance(10.0), end);
         }
     }
 

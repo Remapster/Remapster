@@ -59,15 +59,15 @@ pub fn ship(themes: &Path, settings: &Path, ours: &[u8], others: Others) -> io::
     if writes {
         last.retain(|hash| Some(*hash) == there);
         last.push(new);
-        put(&kept, &about(&last), Place::Any)?;
+        put(&kept, &about(&last), Only::Any)?;
         // Somebody may have put another one there meanwhile, and then that one stays.
-        put(&path, ours, there.map_or(Place::Free, Place::Has))?;
+        put(&path, ours, there.map_or(Only::Free, Only::Has))?;
         if read(&path)?.is_none_or(|data| hash(&data) != new) {
             return Ok(false);
         }
     }
     if last != [new] {
-        put(&kept, &about(&[new]), Place::Any)?;
+        put(&kept, &about(&[new]), Only::Any)?;
     }
     Ok(writes)
 }
@@ -102,22 +102,22 @@ fn named(path: &Path, what: &str, e: &io::Error) -> io::Error {
 
 /// What has to be in the place of a file, or it is not written.
 #[derive(Clone, Copy)]
-enum Place {
+enum Only {
     Any,
     Free,
     /// One with this hash.
     Has(u64),
 }
 
-fn put(path: &Path, data: &[u8], place: Place) -> io::Result<()> {
+fn put(path: &Path, data: &[u8], place: Only) -> io::Result<()> {
     let done = whole::write(path, data, |new| match place {
-        Place::Any => whole::replace(new, path),
-        Place::Has(hash_of_it) => match read(path)? {
+        Only::Any => whole::replace(new, path),
+        Only::Has(hash_of_it) => match read(path)? {
             Some(there) if hash(&there) == hash_of_it => whole::replace(new, path),
             _ => Ok(()),
         },
         // This one never takes the place of another. Not every disk can do it.
-        Place::Free => match fs::hard_link(new, path) {
+        Only::Free => match fs::hard_link(new, path) {
             Err(e) if e.kind() != io::ErrorKind::AlreadyExists && fs::symlink_metadata(path).is_err() => {
                 fs::rename(new, path)
             }
@@ -255,7 +255,7 @@ mod tests {
     fn nothing_is_written_over() {
         let here = Here::new("meanwhile");
         let path = here.0.join("themes").join(FILE);
-        for place in [Place::Free, Place::Has(hash(TWO))] {
+        for place in [Only::Free, Only::Has(hash(TWO))] {
             fs::write(&path, MINE).unwrap();
             put(&path, ONE, place).unwrap();
             assert_eq!((here.has().as_deref(), here.files_of("themes")), (Some(MINE), 1));

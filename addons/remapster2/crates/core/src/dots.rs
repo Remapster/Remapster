@@ -4,7 +4,7 @@
 //! dot, moves one, keeps one, or puts anything on the rim. The same holds for the one that was tracked.
 use crate::{
     draw::WHITE,
-    layout::Layout,
+    minimap::Layout,
     pack,
     settings::WATCHED,
     sheet::{Icon, Pictures},
@@ -186,7 +186,7 @@ impl Dots {
     }
 
     /// Before each frame, `passed` seconds after the last one.
-    pub fn after(&mut self, passed: f32, now: &Snapshot) {
+    pub fn advance(&mut self, passed: f32, now: &Snapshot) {
         self.age += passed;
         if !now.visible || now.zone != self.zone || self.age > STALE {
             self.number = None;

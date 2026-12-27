@@ -2,7 +2,7 @@
 use crate::{
     draw::Rect,
     input::Area,
-    places::{Edge, Part, Place, Shape, Spot},
+    parts::{Edge, Part, Place, Shape, Spot},
     sheet,
     theme::{self, Theme},
     widget::Widget,

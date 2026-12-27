@@ -5,8 +5,8 @@ use rm_core::{
     draw::{DrawList, Pixels},
     input::Hits,
     packets::{Found, Order, Packet},
+    parts::Part,
     pins::{Look, Pin, PinColour, Symbol},
-    places::Part,
     read::find,
     scan::Heard,
     state::{Action, Crowd, Eye, Group, Kind, Layer, Name, Snapshot, Someone, Tab, Time, ViewKind, Weather, World},
@@ -205,7 +205,7 @@ fn run() -> Result<(), String> {
         core.frame(now.number as f64 / 30.0 + clock, screen, &now, &mut list);
         painter.paint(&list, &mut nothing)?;
         list.uploads.clear();
-        core.says().into_iter().for_each(|line| eprintln!("{line}"));
+        core.chat().into_iter().for_each(|line| eprintln!("{line}"));
         wanted = core.wanted().unwrap_or(wanted);
         quiet += 1;
         if let Some(done) = worker.step(&wanted, &mut Vec::new) {

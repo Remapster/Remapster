@@ -3,7 +3,6 @@ mod act;
 mod apply;
 mod fullmap;
 mod themes;
-mod tip;
 mod widgets;
 
 use crate::{
@@ -15,9 +14,9 @@ use crate::{
     edit::Edit,
     full::Full,
     input::Hits,
-    layout::Layout,
     marks::Marks,
     menu::Menu,
+    minimap::Layout,
     names::{self, Names},
     open::Open,
     pack,
@@ -32,7 +31,7 @@ use crate::{
     sheets::Sheets,
     state::{Crowd, Name, Snapshot},
     theme::Theme,
-    tiles::{Look, Reach, Tiles},
+    tiles::{Reach, Tiles, Viewed},
     view::{View, Zoom},
     widget::{PerWidget, Widget},
     window::Window,
@@ -67,7 +66,7 @@ pub struct Core {
     /// What the themes are called, for the panel.
     names_of_themes: PerWidget<String>,
     /// Something for the player to read.
-    says: Option<String>,
+    chat: Option<String>,
     /// How the player writes our command, which each launcher has in another way.
     pub command: &'static str,
     /// Nobody has played with the map before, and nothing was said yet.
@@ -204,7 +203,7 @@ impl Core {
 
     /// Tells a new player once how to go on, as there is nothing to see of all this.
     fn greet(&mut self, zone: u16) {
-        if !self.greets || !self.indexed || !self.known() || self.says.is_some() {
+        if !self.greets || !self.indexed || !self.known() || self.chat.is_some() {
             return;
         }
         self.greets = false;
@@ -213,14 +212,14 @@ impl Core {
         // Without a pack there is another line in chat.
         let none = self.index.format != 0 && self.index.zones.get(&zone).is_none_or(|zone| zone.maps.is_empty());
         let start = if none { "This zone has no map yet. " } else { "" };
-        self.says = Some(format!(
+        self.chat = Some(format!(
             "{start}{opens} opens the full map, and a right click on it a menu with pins and settings. {command} lists the commands."
         ));
     }
 
     /// A line for the player, once.
-    pub fn says(&mut self) -> Option<String> {
-        self.says.take()
+    pub fn chat(&mut self) -> Option<String> {
+        self.chat.take()
     }
 
     fn can_draw(&self, id: MapId) -> bool {
@@ -316,9 +315,9 @@ impl Core {
             self.greet(now.zone);
         }
         self.target = now.target;
-        self.dots.after(passed, now);
+        self.dots.advance(passed, now);
         self.can_scan = now.can_scan;
-        self.scan.after(self.clock, now.visible.then_some(now.zone));
+        self.scan.advance(self.clock, now.visible.then_some(now.zone));
         if now.visible {
             let index = &self.index;
             self.floor.see(self.clock, now.number, now.zone, now.map, |id| index.has(id));
@@ -390,7 +389,8 @@ impl Core {
         let minimap = &self.themes[Widget::Minimap];
         let place = &self.themes[Widget::Compass].place;
         let compass = [place.width, place.height];
-        let what = panel::Now { behaviour: &self.behaviour, minimap, compass, names, one, can_hide: !self.cannot_hide };
+        let what =
+            panel::PanelState { behaviour: &self.behaviour, minimap, compass, names, one, can_hide: !self.cannot_hide };
         let sheet = &self.sheets.ready[Widget::Fullmap];
         let (Some(panel), Some(layout), Some(sheet)) = (self.open.panel_mut(), &self.layout, sheet) else { return };
         let mut p = Pictures { list, clip: layout.screen, sheet };
@@ -414,10 +414,10 @@ impl Core {
         if told.art.iter().zip(self.sheets.asked.iter()).all(|((_, told), (_, art))| told.version == art.version)
             && told.front == front
             && told.zip.0 == self.zip.0
-            && told.labels.version == self.names.request.version
-            && told.pin_art.version == self.pins.request.version
+            && told.labels.version == self.names.asked.version
+            && told.pin_art.version == self.pins.asked.version
             && Arc::ptr_eq(&told.pins, self.pins.changes())
-            && told.paper == self.paper.request
+            && told.paper == self.paper.asked
             && told.data == data
             && told.map == map
             && told.tiles == self.tiles.asked()
@@ -431,10 +431,10 @@ impl Core {
             art: self.sheets.asked.clone(),
             front,
             zip: self.zip,
-            labels: self.names.request.clone(),
-            pin_art: self.pins.request.clone(),
+            labels: self.names.asked.clone(),
+            pin_art: self.pins.asked.clone(),
             pins: self.pins.changes().clone(),
-            paper: self.paper.request,
+            paper: self.paper.asked,
             map,
             me: self.me,
             keep: self.keep.clone(),
@@ -466,8 +466,8 @@ fn hand_over(scan: &mut Scan, dots: &mut Dots, scene: &Scene, clock: f64, holds:
     }
 }
 
-fn look(map: MapId, paper: bool, view: &View, reach: Reach) -> Look {
-    Look { map, at: view.at.map(|v| v / pack::UNITS), across: view.pixels_per_unit * pack::UNITS, reach, paper }
+fn look(map: MapId, paper: bool, view: &View, reach: Reach) -> Viewed {
+    Viewed { map, at: view.at.map(|v| v / pack::UNITS), across: view.pixels_per_unit * pack::UNITS, reach, paper }
 }
 
 fn heading(now: &Snapshot) -> f32 {

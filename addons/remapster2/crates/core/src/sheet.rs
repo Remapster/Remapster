@@ -4,14 +4,14 @@
 //! A picture has the same number on all sheets. What a widget has no use for is not drawn for it, and its place is empty.
 use crate::{
     draw::{Argb, DrawList, Rect, Tex, WHITE},
-    layout::even,
+    minimap::even,
     paint::{Paint, quad, shaded},
     state::{Cell, Layer, Time, Weather},
     theme::{Theme, Tint},
     view::View,
     widget::Widget,
     words::{Word, Words},
-    work::{Art, Place},
+    work::{Art, OnSheet},
 };
 use std::{f32::consts::TAU, ops::RangeInclusive};
 
@@ -377,7 +377,7 @@ pub fn marker(name: &str, size: f32, scale: f32) -> Art {
 }
 
 /// The left upper corner of a marker's picture, in whole pixels from the marker's place. `anchor`: see `pack::Kind`.
-pub fn corner(p: &Place, anchor: [f32; 2]) -> [f32; 2] {
+pub fn corner(p: &OnSheet, anchor: [f32; 2]) -> [f32; 2] {
     [p.w as f32 * anchor[0], p.h as f32 * anchor[1]].map(|v| -(v - 0.5).ceil())
 }
 
@@ -489,12 +489,12 @@ pub fn items(widget: Widget, theme: &Theme, words: &Words, scale: f32, marks: &[
 pub struct Sheet {
     pub tex: Tex,
     pub size: [f32; 2],
-    pub places: Vec<Place>,
+    pub places: Vec<OnSheet>,
 }
 
 impl Sheet {
     /// `items`: what was asked for.
-    pub fn new(tex: Tex, size: [f32; 2], mut places: Vec<Place>, items: &[Art]) -> Self {
+    pub fn new(tex: Tex, size: [f32; 2], mut places: Vec<OnSheet>, items: &[Art]) -> Self {
         for (place, _) in places.iter_mut().zip(items).filter(|(_, art)| **art == Art::None) {
             place.dx = f32::NAN;
         }
@@ -502,7 +502,7 @@ impl Sheet {
     }
 
     /// Every test that draws finds out here whether `Icon::ALL` and `says` leave out something that is needed.
-    fn place(&self, n: usize) -> Place {
+    fn place(&self, n: usize) -> OnSheet {
         let place = self.places[n];
         debug_assert!(!place.dx.is_nan(), "the sheet {:?} has no picture {n}", self.tex);
         place
@@ -583,7 +583,7 @@ impl Pictures<'_> {
         }
     }
 
-    fn turned(&mut self, p: Place, middle: [f32; 2], turn: f32, color: Argb) {
+    fn turned(&mut self, p: OnSheet, middle: [f32; 2], turn: f32, color: Argb) {
         let (w, h) = (p.w as f32, p.h as f32);
         let view = View::new([w / 2.0, h / 2.0], middle, 1.0, turn);
         self.put(p, [0.0, 0.0, w, h], Rect { x: 0.0, y: 0.0, w, h }.corners().map(|c| view.place(c)), color);
@@ -784,13 +784,13 @@ impl Pictures<'_> {
     }
 
     /// `part`: left, top, right and bottom in pixels of the picture.
-    fn put(&mut self, p: Place, part: [f32; 4], corners: [[f32; 2]; 4], color: Argb) {
+    fn put(&mut self, p: OnSheet, part: [f32; 4], corners: [[f32; 2]; 4], color: Argb) {
         self.masked(p, part, corners, color, None);
     }
 
     fn masked(
         &mut self,
-        p: Place,
+        p: OnSheet,
         [left, top, right, bottom]: [f32; 4],
         corners: [[f32; 2]; 4],
         color: Argb,
@@ -834,7 +834,7 @@ mod tests {
 
     #[test]
     fn a_marker_stands_on_its_anchor_on_whole_pixels() {
-        let place = |w, h| Place { w, h, ..Default::default() };
+        let place = |w, h| OnSheet { w, h, ..Default::default() };
         // The home point and a sign of the old addon, with its numbers. A share has four digits in the pack.
         assert_eq!(corner(&place(24, 43), [0.5, 0.7907]), [-12.0, -34.0]);
         assert_eq!(corner(&place(39, 39), [0.5; 2]), [-19.0, -19.0]);
@@ -845,7 +845,7 @@ mod tests {
             }
         }
 
-        let sheet = |places: Vec<Place>| Sheet { tex: Tex::Sheet(Widget::Minimap), size: [64.0; 2], places };
+        let sheet = |places: Vec<OnSheet>| Sheet { tex: Tex::Sheet(Widget::Minimap), size: [64.0; 2], places };
         let mut places = vec![place(0, 0); MARKS];
         places.extend([place(20, 20), place(20, 20), place(33, 43), place(0, 0)]);
         let sheet = sheet(places);

@@ -7,7 +7,7 @@ use rm_core::{
     draw::{Batch, DrawList, Pixels, Rect, Tex, Upload, Vertex, WHITE},
     theme::Theme,
     widget::Widget,
-    work::{Art, ArtRequest, Done, Place, Wanted},
+    work::{Art, ArtRequest, Done, OnSheet, Wanted},
 };
 use rm_preview::{Painter, write_png};
 use rm_raster::{Folders, Worker};
@@ -135,7 +135,7 @@ fn contact_sheets() {
         for (n, cell) in cells.iter().enumerate() {
             let middle = [(n % COLUMNS * side + side / 2) as f32, (n / COLUMNS * side + side / 2) as f32];
             for (_, _, [dx, dy]) in cell {
-                let Place { x, y, w, h, .. } = *places.next().unwrap();
+                let OnSheet { x, y, w, h, .. } = *places.next().unwrap();
                 let (sw, sh) = (sheet.w as f32, sheet.h as f32);
                 let left = |at: f32, by: f32, size: u32| (at + by * scale - size as f32 / 2.0).floor();
                 let at = Rect { x: left(middle[0], *dx, w), y: left(middle[1], *dy, h), w: w as f32, h: h as f32 };

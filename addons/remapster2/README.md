@@ -18,6 +18,18 @@ A map addon for Windower 4 and Ashita v4. It draws the maps of [`zones/`](../../
 | `tests/BY-HAND.md` | What only people can test: real Windows, a real gamepad, a weak graphics card. |
 | [`tools/addon/`](../../tools/addon/) | Builds the map pack and the packages for players. |
 
+Where to look in `crates/core/src`:
+
+| file | subject |
+|---|---|
+| `core/` | `act.rs`: what somebody asks for. `apply.rs`: what new files and settings change. `widgets.rs`, `fullmap.rs`: one frame. `themes.rs`: choosing a theme. |
+| `minimap.rs`, `parts.rs` | Where the parts of the minimap are, and which there are. |
+| `full.rs`, `window.rs` | The full map: what it shows, and its window. |
+| `labels/` | The names on the maps: made, given a picture, given a place, drawn. |
+| `sheets.rs`, `names.rs`, `board.rs`, `paper.rs`, `tiles.rs` | The textures: `asked` of the tile thread, `coming` from it, `ready` in the game. |
+| `open.rs` | Which of the settings window and the edit mode is open. |
+| `settings.rs`, `settings/old.rs` | The settings, and what only files of 0.2.0 need. |
+
 ## Build and install
 
 ```sh
@@ -313,7 +325,7 @@ The threads share nothing but the slots of `core/src/swap.rs`, whose locks are o
 // core, on the drawing thread
 Core::new() -> Core                                    // shows nothing before `Done::Files`
 core.done(Done)                                        // what the tile thread finished: the files, too
-core.says() -> Option<String>                          // for chat, after an action
+core.chat() -> Option<String>                          // for chat, after an action
 core.act(Action)
 core.hear(&Heard)                                       // a packet of a widescan or of tracking, with where the player was
 core.scanned(ago: f64)                                 // a scan before this core was there

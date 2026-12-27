@@ -1,6 +1,6 @@
 //! The settings of the players and their own words. The themes are in `themes.rs`.
 use rm_core::{
-    places::{Part, Place},
+    parts::{Part, Place},
     settings::{Choice, Settings},
     state::Name,
     widget::Widget,

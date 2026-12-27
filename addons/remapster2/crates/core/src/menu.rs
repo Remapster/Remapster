@@ -6,7 +6,7 @@ use crate::{
     behaviour::Turning,
     draw::{Rect, WHITE},
     input::{Area, Button, Hits},
-    places::{Entries, Entry},
+    parts::{Entries, Entry},
     sheet::{Icon, Pictures, faint},
     state::{Action, Cell, Layer, Layers, Name, ViewKind},
     theme::{Theme, Tint},
@@ -57,7 +57,7 @@ struct Row {
 }
 
 /// What the entries depend on.
-pub struct Now {
+pub struct MenuState {
     pub layers: Layers,
     pub turns: Turning,
     pub locked: bool,
@@ -92,7 +92,15 @@ fn turnings(now: Turning) -> [Row; 3] {
 
 impl Menu {
     /// `at`: the thing's place on the map, in map units.
-    pub fn new(lists: &Entries, now: &Now, map: MapId, thing: Thing, title: String, over: Rect, at: [f32; 2]) -> Self {
+    pub fn new(
+        lists: &Entries,
+        now: &MenuState,
+        map: MapId,
+        thing: Thing,
+        title: String,
+        over: Rect,
+        at: [f32; 2],
+    ) -> Self {
         let cell = Cell::of(at);
         let row = |entry: &Entry| {
             let one = |word, icon, does| Some(Row { word, icon, does, on: false });

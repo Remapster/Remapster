@@ -6,7 +6,7 @@
 use super::{Choice, Moved, Settings, shape};
 use crate::{
     behaviour::Turning,
-    places::{self, Part},
+    parts::{self, Part},
     read::{Reader, Section},
     state::{Layer, Layers, Name},
 };
@@ -69,7 +69,7 @@ pub fn widgets(r: &mut Reader, mut before: Moved, to: &mut Settings) {
             for (n, (name, _)) in Part::ALL.into_iter().enumerate() {
                 s.old(name, |value| {
                     let get = |key: &str| value.as_table().and_then(|t| t.get(key));
-                    before.at[n] = get("at").and_then(|v| places::place(v.get_ref()));
+                    before.at[n] = get("at").and_then(|v| parts::place(v.get_ref()));
                     to.shows[n] = get("show").and_then(|v| v.get_ref().as_bool()).or(to.shows[n]);
                 });
             }
@@ -85,7 +85,7 @@ mod tests {
     use super::*;
     use crate::{
         behaviour::Behaviour,
-        places::{Edge, Place, Shape},
+        parts::{Edge, Place, Shape},
         read::Mistake,
         settings::Stand,
         state::Key,

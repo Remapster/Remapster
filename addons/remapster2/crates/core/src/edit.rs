@@ -4,16 +4,15 @@
 use crate::{
     compass::Strip,
     draw::{Rect, WHITE},
-    input::{Button, Hits},
-    layout::{Layout, even},
+    input::{Area, Button, Hits},
+    minimap::{Layout, even},
     panel::around,
-    places::{EDGES, Edge, HEIGHTS, Place, SIZES, WIDTHS},
+    parts::{EDGES, Edge, HEIGHTS, Place, SIZES, WIDTHS},
     settings::{Choice, Settings, Stand},
     sheet::{Icon, Pictures},
     state::{Action, Hold},
     theme::Theme,
     widget::Widget,
-    window::{area, rect},
     words::Word,
 };
 use std::ops::RangeInclusive;
@@ -173,13 +172,13 @@ impl Edit {
             let Some(body) = desk.body(widget) else { continue };
             let around_view = match desk.minimap {
                 Some(layout) if widget == Widget::Minimap => outline(layout, half),
-                _ => grown(body.view, (BESIDE * scale).round()).and(grown(screen, -half.ceil())),
+                _ => body.view.grown((BESIDE * scale).round()).and(screen.grown(-half.ceil())),
             };
-            *all = grown(around_view, half);
+            *all = around_view.grown(half);
             p.stretch(Icon::Outline, around_view, true, WHITE);
-            hits.holds.push((Hold::Move(widget), area(body.view)));
+            hits.holds.push((Hold::Move(widget), Area::of(body.view)));
             if widget == Widget::Minimap {
-                hits.ours = Some(area(around_view));
+                hits.ours = Some(Area::of(around_view));
             }
             for (right, below) in CORNERS {
                 let at = corner(around_view, right, below);
@@ -216,8 +215,8 @@ impl Edit {
         let free = |r: &Rect| widgets.iter().all(|w| r.and(*w).w * r.and(*w).h == 0.0);
         let all = [at(0.5), at(0.2), at(0.85)].into_iter().find(free).unwrap_or(at(0.5));
         p.stretch(Icon::Menu, all, false, WHITE);
-        hits.buttons.push(Button { does: Action::Nothing, area: area(all) });
-        hits.panel = Some(area(all));
+        hits.buttons.push(Button { does: Action::Nothing, area: Area::of(all) });
+        hits.panel = Some(Area::of(all));
         let base = (row / 2.0 + theme.text.size.menu * s * 0.35).round();
         let middle = all.middle()[0];
         p.entry(Word::EditHelp, [middle - p.entry_width(Word::EditHelp) / 2.0, all.y + pad + base], WHITE);
@@ -225,10 +224,10 @@ impl Edit {
         let mut x = (middle - (widths[0] + beside + widths[1]) / 2.0).round();
         for ((word, does), w) in buttons.into_iter().zip(widths) {
             let at = Rect { x, y, w, h: row };
-            let over = mouse.is_some_and(|m| area(at).has(m)) && !self.holding();
+            let over = mouse.is_some_and(|m| Area::of(at).has(m)) && !self.holding();
             p.stretch(if over { Icon::MenuRow } else { Icon::Tip }, at, false, WHITE);
             p.entry(word, [x + 2.0 * beside, y + base], WHITE);
-            hits.buttons.push(Button { does, area: area(at) });
+            hits.buttons.push(Button { does, area: Area::of(at) });
             x += w + beside;
         }
     }
@@ -240,13 +239,7 @@ fn outline(layout: &Layout, half: f32) -> Rect {
     let out = layout.items.iter().flat_map(|i| [0, 1].map(|n| (i.middle[n] - view.middle()[n]).abs() + i.half[n]));
     let out = out.fold(0.0, f32::max) - view.w / 2.0;
     let around = out.min(FARTHEST * s).max(layout.around()) + OUTSIDE * s;
-    grown(view, around.round()).and(grown(layout.screen, -half.ceil()))
-}
-
-fn grown(r: Rect, by: f32) -> Rect {
-    let mut a = area(r);
-    a.half = a.half.map(|h| h + by);
-    rect(a)
+    view.grown(around.round()).and(layout.screen.grown(-half.ceil()))
 }
 
 /// Where it can be: with its border on the screen.
@@ -340,7 +333,7 @@ fn nearest(layout: &Layout, size: [f32; 2], to: [f32; 2]) -> Place {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::places::{Part, Shape};
+    use crate::parts::{Part, Shape};
 
     /// What the settings make of the layout on a screen.
     fn layout(own: &Settings, screen: [u32; 2]) -> Layout {

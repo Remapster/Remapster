@@ -225,7 +225,7 @@ unsafe extern "system" fn key_message(_key: usize, l: isize, blocked: bool) -> i
         // DirectInput marks what a full keyboard has twice, such as the right Ctrl, by the highest bit.
         let code = (l >> 16 & 0x7F) as u8 | ((l >> 24 & 1) as u8) << 7;
         // A press that somebody else keeps is not for us either, also when DirectInput tells about it.
-        let now = || addon::Now { taken: blocked || typing(), modifiers: win::modifiers_of_message() };
+        let now = || addon::KeyNow { taken: blocked || typing(), modifiers: win::modifiers_of_message() };
         addon::key(code, turn, Source::Messages, win::milliseconds(), now)
     });
     used.into()
@@ -289,7 +289,7 @@ unsafe extern "system" fn key_changes(
                         *down = next.data & 0x80 == 0;
                     }
                 }
-                addon::Now { taken: old || typing(), modifiers }
+                addon::KeyNow { taken: old || typing(), modifiers }
             };
             let ours = |code| addon::key(code, turn, Source::Keyboard, change.time, now);
             if !u8::try_from(change.code).is_ok_and(ours) {

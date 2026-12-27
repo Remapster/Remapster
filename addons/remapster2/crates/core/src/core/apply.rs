@@ -4,8 +4,8 @@ use crate::{
     behaviour::Behaviour,
     compass::Strip,
     draw::Upload,
-    layout::Layout,
-    places::Part,
+    minimap::Layout,
+    parts::Part,
     settings::{Choice, Settings},
     sheet,
     state::Name,
@@ -124,14 +124,14 @@ impl Core {
     }
 
     /// The player changed something: it counts at once, and the tile thread writes it down.
-    pub(super) fn change(&mut self, change: impl FnOnce(&mut Settings, &Now)) {
+    pub(super) fn change(&mut self, change: impl FnOnce(&mut Settings, &Current)) {
         if self.files.is_none() || !self.known() {
             return;
         }
         let before = (self.own.clone(), self.zoom_for);
         let [minimap, compass] = [Widget::Minimap, Widget::Compass].map(|w| &self.themes[w]);
         let of = self.sheets.worn[Widget::Minimap].of;
-        change(&mut self.own, &Now { behaviour: &self.behaviour, minimap, compass, of });
+        change(&mut self.own, &Current { behaviour: &self.behaviour, minimap, compass, of });
         // What is as it would be without it is not kept, so that a file can still change it.
         let (mut behaviour, mut theme) = (Behaviour::default(), (*self.sheets.worn[Widget::Minimap].theme).clone());
         self.shared.behave(&mut behaviour);
@@ -147,7 +147,7 @@ impl Core {
     /// Off always goes, so that a player can try it again.
     pub(super) fn toggle_hide_compass(&mut self) {
         if self.cannot_hide && !self.behaviour.hides_compass {
-            self.says = Some(
+            self.chat = Some(
                 "The map cannot hide the game's compass: it does not know this version of the game, or another addon has changed \
                  it."
                     .into(),
@@ -170,7 +170,7 @@ impl Core {
             if !switches.is_empty() {
                 says += &format!(" To see ours, turn on in the settings: {}.", switches.join(", "));
             }
-            self.says = Some(says);
+            self.chat = Some(says);
         }
     }
 
@@ -261,7 +261,7 @@ impl Core {
 }
 
 /// What a change of the settings goes by: how all is now.
-pub(super) struct Now<'a> {
+pub(super) struct Current<'a> {
     pub(super) behaviour: &'a Behaviour,
     pub(super) minimap: &'a Theme,
     pub(super) compass: &'a Theme,

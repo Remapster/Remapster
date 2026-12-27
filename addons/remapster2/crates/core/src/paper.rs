@@ -16,11 +16,11 @@ const FAR: f32 = 16.0;
 #[derive(Default)]
 pub struct Paper {
     tone: Option<(Name, Tone)>,
-    pub request: PaperRequest,
+    pub asked: PaperRequest,
     /// Finished, but not uploaded yet.
-    waiting: Vec<(u8, Pixels)>,
-    /// How many tiles of what `request` asks for are in their textures.
-    there: u8,
+    coming: Vec<(u8, Pixels)>,
+    /// How many tiles of what `asked` asks for are in their textures.
+    ready: u8,
 }
 
 impl Paper {
@@ -38,38 +38,38 @@ impl Paper {
     /// Whether the paper of the tone is needed.
     pub fn ask(&mut self, needed: bool) {
         let tone = self.tone.filter(|_| needed).map(|(name, _)| name);
-        if tone != self.request.tone {
-            self.request.tone = tone;
+        if tone != self.asked.tone {
+            self.asked.tone = tone;
             self.lose();
         }
     }
 
     /// The texture is gone, or it is another paper.
     pub fn lose(&mut self) {
-        self.request.version += 1;
-        self.waiting.clear();
-        self.there = 0;
+        self.asked.version += 1;
+        self.coming.clear();
+        self.ready = 0;
     }
 
     /// Another pack: the tone may be another one of the same name.
     pub fn forget(&mut self) {
-        self.request.tone = None;
+        self.asked.tone = None;
         self.lose();
     }
 
     pub fn drawn(&mut self, version: u32, part: u8, pixels: Pixels) {
-        if version == self.request.version {
-            self.waiting.push((part, pixels));
+        if version == self.asked.version {
+            self.coming.push((part, pixels));
         }
     }
 
     /// In a frame that has no other upload.
     pub fn upload(&mut self, uploads: &mut Vec<Upload>) {
         if uploads.is_empty()
-            && let Some((part, pixels)) = self.waiting.pop()
+            && let Some((part, pixels)) = self.coming.pop()
         {
             uploads.push(Upload { to: Tex::Paper(part), pixels });
-            self.there += 1;
+            self.ready += 1;
         }
     }
 
@@ -80,7 +80,7 @@ impl Paper {
         let cells = clip.corners().map(|corner| view.units(corner).map(|v| (v / HALF).floor()));
         let [left, top] = [0, 1].map(|n| cells.iter().map(|c| c[n]).fold(f32::INFINITY, f32::min));
         let [right, bottom] = [0, 1].map(|n| cells.iter().map(|c| c[n]).fold(f32::NEG_INFINITY, f32::max));
-        if self.there < PAPER_PARTS || !(left > -FAR && top > -FAR && right < FAR && bottom < FAR) {
+        if self.ready < PAPER_PARTS || !(left > -FAR && top > -FAR && right < FAR && bottom < FAR) {
             return false;
         }
         // Without the border of the tiles.

@@ -9,7 +9,7 @@ use crate::{
     dots::{Dots, Scene, between},
     draw::{Argb, Rect, WHITE},
     input::{Area, Button},
-    layout::Layout,
+    minimap::Layout,
     packets::{Found, Order, Packet},
     sheet::{Icon, Pictures, faint},
     state::{Action, Kind, Layer, Name, World},
@@ -317,7 +317,7 @@ impl Scan {
     }
 
     /// Before each frame, with the zone that the player is in, if any.
-    pub fn after(&mut self, clock: f64, zone: Option<u16>) {
+    pub fn advance(&mut self, clock: f64, zone: Option<u16>) {
         if (self.last.is_some() || !self.found.is_empty()) && zone.is_some_and(|zone| zone != self.zone) {
             self.leave();
         }
@@ -592,16 +592,16 @@ mod tests {
         for (clock, strength) in [(50.0, 1.0), (60.0, 1.0), (85.0, 0.5), (110.0, 0.0), (1e9, 0.0)] {
             assert_eq!(scan.strength(clock), strength);
         }
-        scan.after(109.0, Some(9));
+        scan.advance(109.0, Some(9));
         assert_eq!(scan.found.len(), 2);
         scan.name(|index| (index == 1).then(|| Name::new("Bat")));
-        scan.after(110.0, None);
+        scan.advance(110.0, None);
         assert!(scan.last.is_none());
         assert_eq!(scan.found.iter().map(|f| f.index).collect::<Vec<_>>(), [1], "with a name, for its live dot");
         // The packet of the zone did not come.
-        scan.after(120.0, Some(9));
+        scan.advance(120.0, Some(9));
         assert_eq!(scan.found.len(), 1);
-        scan.after(121.0, Some(10));
+        scan.advance(121.0, Some(10));
         assert!(scan.found.is_empty());
     }
 
@@ -684,7 +684,7 @@ mod tests {
         assert_eq!(east(&scan, 9.5), 500.0, "nobody walks that fast");
         assert_eq!(scan.track.as_ref().unwrap().level, 5, "that of the scan");
         // It goes on when the scan has faded.
-        scan.after(100.0, Some(9));
+        scan.advance(100.0, Some(9));
         assert!(scan.last.is_none() && scan.track.is_some());
     }
 
@@ -696,7 +696,7 @@ mod tests {
             if packet {
                 tell(&mut scan, 2.0, Packet::Zone)
             } else {
-                scan.after(2.0, Some(10))
+                scan.advance(2.0, Some(10))
             }
             assert!(scan.found.is_empty() && scan.track.is_none() && scan.last.is_none());
             assert_eq!(sent(&mut scan), [], "an order for the last zone is not sent in the next");
@@ -724,7 +724,7 @@ mod tests {
             };
             let clock = f64::from(step) * 0.3;
             tell(&mut scan, clock, packet);
-            scan.after(clock, Some(9 + u16::from(seed >> 30 == 0)));
+            scan.advance(clock, Some(9 + u16::from(seed >> 30 == 0)));
             scan.name(|_| None);
             assert_eq!(scan.next_order(), None);
         }

@@ -5,8 +5,8 @@
 //! belongs to one theme, as each arranges them its own way.
 use crate::{
     behaviour::{self, Behaviour, CONE_FROM, ConeFrom, TURNINGS, Turning, ZONE_KINDS, ZOOMS},
-    places::{self, EDGES, Edge, FAR, HEIGHTS, Part, Place, SHAPES, SIZES, Shape, Spot, WIDTHS},
-    read::{Mistake, Names, Reader, find, listed},
+    parts::{self, EDGES, Edge, FAR, HEIGHTS, Part, Place, SHAPES, SIZES, Shape, Spot, WIDTHS},
+    read::{Choices, Mistake, Reader, find, listed},
     state::{Chord, Layer, Layers, Name},
     theme::Theme,
     widget::{PerWidget, Widget},
@@ -44,7 +44,7 @@ pub struct Settings {
     pub hides_compass: Option<bool>,
     /// Of the minimap and of the full map, as `ViewKind` counts them.
     pub layers: [Option<Layers>; 2],
-    /// The least and the most of the minimap, and in the order of `ZoneKind` where it starts.
+    /// The least and the most of the minimap, and in the order of `ZONE_KINDS` where it starts.
     pub limits: [Option<f32>; 2],
     pub zoom: [Option<f32>; 4],
     /// The names whose dots have a ring.
@@ -260,7 +260,7 @@ impl Settings {
         fn flag(value: &DeValue) -> Result<bool, String> {
             value.as_bool().ok_or_else(|| "true or false, without quotes".into())
         }
-        fn named<T: Copy>(names: &Names<T>) -> impl FnOnce(&DeValue) -> Result<Option<T>, String> {
+        fn named<T: Copy>(names: &Choices<T>) -> impl FnOnce(&DeValue) -> Result<Option<T>, String> {
             let needs = || format!("one of these, in quotes: {}", listed(names));
             move |value| value.as_str().and_then(|v| find(names, v)).map(Some).ok_or_else(needs)
         }
@@ -328,7 +328,7 @@ impl Settings {
                 s.wrong_as_whole("\"min\" has to be smaller than \"max\"");
                 self.limits = [None; 2];
             }
-            for ((name, _), to) in ZONE_KINDS.iter().zip(&mut self.zoom) {
+            for (name, to) in ZONE_KINDS.into_iter().zip(&mut self.zoom) {
                 s.maybe(name, ZOOMS, 2.0, to);
             }
         });
@@ -350,7 +350,7 @@ impl Settings {
             for ((name, _), to) in Part::ALL.into_iter().zip(&mut moved.at) {
                 let needs =
                     || format!("an angle from -360 to 360, or in quotes a corner or an edge: {}", listed(EDGES));
-                s.value(name, to, some(|v| places::place(v).ok_or_else(needs)));
+                s.value(name, to, some(|v| parts::place(v).ok_or_else(needs)));
             }
             self.buttons.insert(of, moved);
             Ok(())
@@ -425,7 +425,7 @@ impl Settings {
         lines.extend(self.cone_from.map(|from| format!("cone-from = \"{}\"", CONE_FROM[from as usize].0)));
         section(&mut out, "maps", &mut lines);
         let limits = ["min", "max"].into_iter().zip(self.limits);
-        for (name, zoom) in limits.chain(ZONE_KINDS.iter().map(|(name, _)| *name).zip(self.zoom)) {
+        for (name, zoom) in limits.chain(ZONE_KINDS.into_iter().zip(self.zoom)) {
             lines.extend(zoom.map(|zoom| format!("{name} = {zoom}")));
         }
         section(&mut out, "zoom", &mut lines);

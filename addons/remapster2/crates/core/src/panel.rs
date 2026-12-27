@@ -4,12 +4,11 @@ use crate::{
     draw::{Rect, WHITE},
     input::{Area, Button, Hits},
     menu::place,
-    places::{Part, Shape},
+    parts::{Part, Shape},
     sheet::{Icon, Pictures, faint},
     state::{Action, Tab},
     theme::{Theme, Tint},
     widget::{PerWidget, Widget},
-    window::area,
     words::Word,
 };
 
@@ -37,7 +36,7 @@ enum Value<'a> {
 }
 
 /// What the panel shows besides the look.
-pub struct Now<'a> {
+pub struct PanelState<'a> {
     pub behaviour: &'a Behaviour,
     /// Of the minimap, with what the player changed.
     pub minimap: &'a Theme,
@@ -107,7 +106,7 @@ const THEMES: [(Word, Icon, Option<Widget>); 1 + Widget::ALL.len()] = [
     (Word::Compass, Icon::RowCompass, Some(Widget::Compass)),
 ];
 
-impl Now<'_> {
+impl PanelState<'_> {
     /// Tells what this tab has, from top to bottom.
     fn rows(&self, tab: Tab, f: &mut dyn FnMut(Row)) {
         let b = self.behaviour;
@@ -206,7 +205,7 @@ pub fn part_name(part: Part) -> Word {
 impl Panel {
     /// Whether the mouse is on it.
     pub fn has(&self, at: [f32; 2]) -> bool {
-        self.at.is_some() && area(self.all).has(at)
+        self.at.is_some() && Area::of(self.all).has(at)
     }
 
     /// Another size of the screen: it looks for a new place.
@@ -220,7 +219,7 @@ impl Panel {
         &mut self,
         p: &mut Pictures,
         theme: &Theme,
-        now: &Now,
+        now: &PanelState,
         [scale, screen_w, screen_h]: [f32; 3],
         over: Option<Rect>,
         mouse: Option<[f32; 2]>,
@@ -287,8 +286,8 @@ impl Panel {
         let all = Rect { x, y, w, h: height(self.tab) };
         self.all = all;
 
-        hits.panel = Some(area(all));
-        hits.buttons.push(Button { does: Action::Nothing, area: area(all) });
+        hits.panel = Some(Area::of(all));
+        hits.buttons.push(Button { does: Action::Nothing, area: Area::of(all) });
         p.stretch(Icon::Menu, all, false, WHITE);
         let base = theme.text.size.menu * scale * 0.35;
         let widest = choice;
@@ -307,7 +306,7 @@ impl Rows<'_, '_> {
     }
 
     fn button(&mut self, at: Rect, does: Action) {
-        let area = area(at);
+        let area = Area::of(at);
         if self.mouse.is_some_and(|m| area.has(m)) {
             self.p.stretch(Icon::MenuRow, at, false, WHITE);
         }

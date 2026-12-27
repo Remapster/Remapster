@@ -13,7 +13,7 @@ use crate::{
     theme::Theme,
     view::View,
     words::Words,
-    work::{ArtRequest, MapId, Place},
+    work::{ArtRequest, MapId, OnSheet},
 };
 
 const HERE: MapId = MapId { zone: 1, map: 0 };
@@ -26,7 +26,6 @@ fn name(id: &str, priority: u8, at: [f32; 2]) -> pack::Label {
         anchor: "middle".into(),
         rotate: 0.0,
         opacity: 1.0,
-        on_tint: false,
         style: [("font-size".to_string(), "10px".to_string())].into(),
         lines: vec![pack::Line { text: "0123456789".into(), x: at[0], y: at[1], font_size: None }],
         priority,
@@ -38,7 +37,7 @@ fn way(label: Option<&str>, at: [f32; 2], zone: u16, map: Option<u8>) -> pack::E
 }
 
 fn line(label: &str, points: &[[f32; 2]]) -> Line {
-    let start = LeaderStart { r: Some(0.6), points: None, colour: "#6e4523".into(), opacity: 1.0, width: None };
+    let start = LeaderStart { r: Some(0.6), points: None, colour: "#6e4523".into(), opacity: 1.0 };
     let (points, colour) = (points.to_vec(), "#6e4523".to_string());
     Line { label: label.into(), points, colour, opacity: 1.0, width: 0.5, start: Some(start) }
 }
@@ -51,15 +50,15 @@ fn index() -> Index {
 }
 
 /// Every letter is half as wide as high. All pictures are at the sheet's corner.
-fn places(request: &ArtRequest) -> Vec<Place> {
+fn places(request: &ArtRequest) -> Vec<OnSheet> {
     let place = |art: &Art| match art {
-        Art::None => Place::default(),
+        Art::None => OnSheet::default(),
         Art::Icon { size, .. } | Art::Marker { size, .. } | Art::Pin { size, .. } => {
-            Place { w: *size, h: *size, ..Default::default() }
+            OnSheet { w: *size, h: *size, ..Default::default() }
         }
         Art::Text { text, size, .. } => {
             let w = text.len() as f32 * size / 2.0;
-            Place { w: w as u32, h: *size as u32, dy: -0.7 * size, advance: w, ..Default::default() }
+            OnSheet { w: w as u32, h: *size as u32, dy: -0.7 * size, advance: w, ..Default::default() }
         }
     };
     request.items.iter().map(place).collect()
@@ -85,7 +84,7 @@ fn a_marker_stands_on_its_anchor_with_its_tooltip_above_its_middle() {
     let tip = item.tip.as_ref().unwrap().covers;
     assert!((tip.middle()[0] - 4.5).abs() <= 1.0 && tip.y + tip.h == -38.0, "{tip:?}");
     // Without its picture it is an exit's, with its middle on the place.
-    places[pin] = Place::default();
+    places[pin] = OnSheet::default();
     labels.drawn([1024.0; 2], places);
     assert_eq!(labels.items[0].covers.middle(), [0.0; 2]);
 }
@@ -278,7 +277,7 @@ fn a_name_that_could_not_be_drawn_leaves_its_place_to_others() {
     labels.drawn([1024.0; 2], places.clone());
     assert_eq!(shown(&labels, 100.0), [0], "b is in the very same place");
     let missing = |a: &Art| matches!(a, Art::Text { text, .. } if text == "missing");
-    places[request.items.iter().position(missing).unwrap()] = Place::default();
+    places[request.items.iter().position(missing).unwrap()] = OnSheet::default();
     labels.drawn([1024.0; 2], places);
     assert_eq!(shown(&labels, 1.0), [1]);
     labels.drawn([1.0; 2], Vec::new());
