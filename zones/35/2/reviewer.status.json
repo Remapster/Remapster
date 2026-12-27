@@ -1,0 +1,80 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "720bf9d7a62ed7675a3facf711a0edc6eeea8727",
+      "drawing.svg": "a31eaf67c961ad43627cc478a1e979fa670d1597",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "f87b44114e5e2ff926416eb39f17d4182ac202cf"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "H-9/c1",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The ramp and platform in the central shaft are not drawn"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "H-9/c1",
+       "severity": "low",
+       "category": "wrong",
+       "title": "The ring platforms are filled with paper, though people walk on them"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "G-4/c4",
+       "severity": "low",
+       "category": "missing",
+       "title": "The ramps to the rings in the hexagons have no side lines"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "G-8/b2",
+       "severity": "low",
+       "category": "readability",
+       "title": "Three storeys of the main building have nearly the same tone"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 medium, 3 low, sent back from the cartographer"
+  }
+ ]
+}
