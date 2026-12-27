@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "92/1",
- "next_id": 5,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -60,6 +60,63 @@
     "H-11": "rim corner clean"
    },
    "summary": "The rim, the sunken ways, the six gates, the exit and the covered ways stand where the data and the game map have them. But every way between the levels is shut: the bank walls run across both ends of all eight footbridges and across four ramps, so six pieces of high ground look unreachable. Two small blemishes besides."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T13:43Z",
+   "reviewed": {
+    "decor.svg": "d8567825fe06a1d403cb3b804540ba89c144c6dd",
+    "drawing.svg": "e2210e321faf56604d9b4c6ed88b78e46c2633fa",
+    "labels.json": "ae3e85f258821e1fa1d2a3361102c10f7d2e589e",
+    "map.svg": "a8eadd658ae3cacc9c8fd413fdebd670925c59b3"
+   },
+   "coverage": {
+    "I-5": "rim unchanged, clean",
+    "J-5": "rim unchanged, clean",
+    "I-6": "rim unchanged, clean",
+    "J-6": "rock gone, court floor plain; the covered way's end now keeps clear of the bank",
+    "K-5": "rim unchanged, clean",
+    "K-6": "covered way's end fades about 10 px before the bank wall-37, clear on both sides",
+    "L-6": "rim unchanged, clean",
+    "F-6": "unchanged, clean",
+    "E-7": "exit open and fading; a thin sliver of floor and a faint seam at the zone line, x 608",
+    "F-7": "gate and basin unchanged, clean",
+    "G-6": "unchanged, clean",
+    "H-6": "gate _2kd unchanged, clean",
+    "G-7": "unchanged, both dead ends right",
+    "H-7": "covered way unchanged, clean",
+    "I-7": "footbridge floor-22 open at both ends, its edges meet the banks",
+    "J-7": "both ramps open, nothing across; banks taper to a point there",
+    "I-8": "unchanged banks, clean",
+    "J-8": "footbridge floor-25 open at both ends",
+    "K-7": "footbridge floor-23 and the ramp beside wall-48 both open",
+    "L-7": "rim unchanged, clean",
+    "K-8": "footbridge floor-26 open at both ends, gate and covered way unchanged",
+    "L-8": "rim unchanged, clean",
+    "E-8": "rim unchanged, clean",
+    "F-8": "footbridge floor-24 open at both ends, gate and covered way unchanged",
+    "E-9": "unchanged, clean",
+    "F-9": "rock gone, basin floor plain, banks clean",
+    "G-8": "unchanged, clean",
+    "H-8": "unchanged, clean",
+    "G-9": "long footbridge floor-29 open at both ends, rock gone",
+    "H-9": "bank and hut clean",
+    "I-9": "neck and gate _2k1 unchanged, clean",
+    "J-9": "rim unchanged, clean",
+    "I-10": "gate meets the rim, unchanged",
+    "K-9": "rim unchanged, clean",
+    "L-9": "rim corner unchanged, clean",
+    "E-10": "ramp at (666, 1238) and footbridge floor-27 both open",
+    "F-10": "footbridge floor-28 open at its west end, huts clean",
+    "E-11": "unchanged, clean",
+    "F-11": "rock gone, pit floor plain",
+    "G-10": "footbridge floor-28 open at its east end, camp clean",
+    "H-10": "bank and hut clean",
+    "G-11": "rim unchanged, clean",
+    "H-11": "rim unchanged, clean"
+   },
+   "summary": "The ways between the levels are open now: all eight footbridges and all four ramps, and reach lists no island. The covered way's end is clear of the bank and the rocks are gone. Only two small blemishes at the west exit are left."
   }
  ],
  "findings": [
@@ -85,7 +142,7 @@
    ],
    "severity": "high",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The bank walls close all eight footbridges at both ends",
@@ -152,6 +209,13 @@
       "floor-28",
       "floor-29"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Seen close up at all eight footbridges: the banks stop at the bridge's edge lines and both ends are open; reach lists no island."
     }
    ]
   },
@@ -173,7 +237,7 @@
    ],
    "severity": "high",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Four ramps between the sunken ways and the high ground are closed by the bank walls",
@@ -201,6 +265,13 @@
       "wall-48",
       "wall-95"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All four ramps have a gap in the bank about 8 px wide at the right place, with nothing across."
     }
    ]
   },
@@ -221,7 +292,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The end of the north-east covered way lies on the wall of the sunken court",
@@ -245,6 +316,13 @@
       "wall-5",
       "wall-6"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The end turns south-east, keeps clear of wall-38 and fades about 10 px before wall-37."
     }
    ]
   },
@@ -266,7 +344,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Four rock stencils in a dungeon",
@@ -291,6 +369,74 @@
       "rock.pit",
       "rock.north-court"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The four rocks are gone and the floor there is plain."
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "cartographer",
+   "cell": "E-6/b2",
+   "box": [
+    606,
+    764,
+    611,
+    773
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "A sliver of floor sticks out past the rim at the zone line",
+   "text": "floor-1 runs along x 608 from y 766 to 962, but the rim walls meet the zone line at about y 771 and 957. So a strip about 1 px wide and 5 px long shows outside the wall at the north end, and a fainter one at the south end; lint names the north one. It was there in the last review too. Right: floor-1 starts and ends at x 608 where the walls and the floor past the exit (floor-11, floor-12) do. Also in: E-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "role": "compose",
+   "cell": "E-7/a2",
+   "box": [
+    600,
+    845,
+    616,
+    890
+   ],
+   "ids": [
+    "floor-1",
+    "floor-13"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "A faint seam crosses the sunken way at the zone line",
+   "text": "At x 608 the tone of the sunken way changes in a straight upright edge, where floor-1 meets the floor past the exit, floor-13. E-02 asks for the floor to go on without a seam. It shows only close up. Right: the way past the exit has the tone of the way before it and then fades.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
