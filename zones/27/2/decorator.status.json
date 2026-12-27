@@ -1,0 +1,96 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e4241215603cf98d0d9b9a36f03b6327181c1077",
+    "edges.geojson": "8c4a5387497a4db64a3e21c0ae3df99b36d62fd6",
+    "features.geojson": "2461fbbd1c6e33c03abcc51d04bdfff02c85a028",
+    "frame.json": "8dba19a9f3d41e66bcf0fea1be814e3ddf988936",
+    "trim.json": "fe9153c8d737dbf29504ca45968867477ac67b49",
+    "walkable.geojson": "8c702ab6fa04fd4e843f1a9f85e736717055b816"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "text": "The game map prints no name except the zone title, and the brief lists no exit, so labels.json is empty on purpose.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-water",
+   "text": "No water is drawn. The brief lists water in the sewer channels and the pits, but the game map shows plain ground there and the 3D views show a dry stone bed (seen in the channel at H-9 and in the pits at F-7). The pits are filled by compose.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ladder-marks",
+   "text": "Nine small ladder marks, not on the game map: six in the openings between a hall at 0 yalm and a tunnel at 6, three at the end of the narrow stubs at C-8, E-8 and M-8. Ladders were seen in 3D at the opening at G-6 and in all three stubs; the other five openings follow the surveyor's and cartographer's notes.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stubs-lead-up",
+   "text": "The ladders in the three stubs go up out of the picture, perhaps to another map. The brief lists no passage there, so no exit or name is drawn.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "bridge-parapets",
+   "text": "The thin lines that run on 18 px past the pits at F-6, F-9 and I-7 are the ends of the low bridge parapets, as in the texture and height maps.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "e4241215603cf98d0d9b9a36f03b6327181c1077",
+    "edges.geojson": "8c4a5387497a4db64a3e21c0ae3df99b36d62fd6",
+    "features.geojson": "2461fbbd1c6e33c03abcc51d04bdfff02c85a028",
+    "frame.json": "8dba19a9f3d41e66bcf0fea1be814e3ddf988936",
+    "trim.json": "fe9153c8d737dbf29504ca45968867477ac67b49",
+    "walkable.geojson": "8c702ab6fa04fd4e843f1a9f85e736717055b816"
+   },
+   "outputs": {
+    "decor.svg": "1f85314df9135c99aacdca440a013e3e449cf343",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
