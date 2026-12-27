@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "54/2",
- "next_id": 4,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -293,6 +293,79 @@
    "title": "The coast is pale here and strong on maps 54/1 and 54/11",
    "text": "The outline of the land has half its strength here and full strength on 54/1 and 54/11. Coast looks like a natural wall also where nobody can walk; the half strength is for islets and for floor nobody reaches. Take data-unreached off these four lines. The walls round the reef nobody reaches stay pale.",
    "status": "fixed"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F010",
+   "loop": 2,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      2,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "D-5",
+   "box": [
+    64,
+    438,
+    1984,
+    842
+   ],
+   "ids": [
+    "coast.north-west",
+    "coast.north-east",
+    "water.sea"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "The northern coast is assumed too, yet runs at full strength to both edges of the map",
+   "text": "The remark assumed-coast wants coast that no data shows to fade out where the data ends. That is done in the south, but not here. The texture and the 3D view of the whole zone show land and water only from about x 832 in the west to about x 1344 in the east; past that there is neither, up to both edges, and the game map has no coast there. The neighbouring maps do not show this coast either, and in part they speak against it: the tunnels of 54/1 at about (1860-1984, 480-590) and of 54/3 at about (410-500, 880-980) lie in this sea. On 54/1, 54/10 and 54/11 the coast ends soon after the data does. Right is the same as in the south of this map: let coast.north-west end a short way west of x 832 and coast.north-east a short way east of x 1344, both fading, and let water.sea fade out there with them. The coast beside the reef, at about (850-918, 560-608) and (1216-1306, 684-842), stays.",
+   "status": "open"
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F011",
+   "loop": 2,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      2,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "D-8",
+   "box": [
+    430,
+    880,
+    704,
+    1090
+   ],
+   "ids": [
+    "coast.south-west",
+    "water.sea"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "title": "The coast between maps 54/3 and 54/2 leaves two tunnels of other maps in the sea",
+   "text": "Between the headland of 54/3 and the reef nobody reaches, from about (440, 992) to (704, 1078), coast.south-west is assumed: the 3D view of the whole zone shows neither shore nor water there. The tunnel of 54/3 at about (410-500, 880-980) and that of 54/9 at about (530-620, 970-1040) come out north of the line, in the sea, though both run through rock. Let the line fade out east of the headland and again west of the reef, or run north of both tunnels, and let water.sea follow it. The headland, the cove and the south point, which follow 54/3, stay.",
+   "status": "open"
   }
  ]
 }
