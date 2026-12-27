@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "55/4",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -177,6 +177,41 @@
      "text": "the tunnel has the colour of the land, two dashed sides and open mouths, and the walls outside meet the dashes"
     }
    ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F013",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-6/a4",
+   "box": [
+    983,
+    795,
+    1000,
+    833
+   ],
+   "ids": [
+    "floor-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "Tunnel passages solid here, dashed on the other map",
+   "text": "The strip north to 55/8 has solid sides; 55/8 draws the same tunnel with dashed ones. All these tunnels have rock over them in the 3D view. Right: dashed sides on both maps (data-covered=\"yes\" on the strips named here).",
+   "status": "open"
   }
  ]
 }
