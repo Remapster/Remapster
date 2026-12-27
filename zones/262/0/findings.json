@@ -73,6 +73,73 @@
     "G-12": "coast of the sand clearing's land clean"
    },
    "summary": "The paths, clearings, rivers and coasts follow the ground, and the whole reads like the game map. Three things for the cartographer: a stub of wall in open land in the south-east, the opening at the end of the sand clearing that is drawn as plain floor, and a flat coast where the game map has a deep inlet. For the editors: compose draws the shore at the landings as dark as a wall, so the five river crossings look shut."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T09:57Z",
+   "reviewed": {
+    "decor.svg": "b0533b4fe14141995b98b73623a41bd296bc42dd",
+    "drawing.svg": "811ca8fdbde7875c7b6a523696f0e9f0798fc751",
+    "labels.json": "1836f58c8534281c26869d8500830ef8678fd832",
+    "map.svg": "99d227f0189b20b11e2ffa98b90b7c2482ee3522"
+   },
+   "coverage": {
+    "F-5": "trees of the north wood stand anew, clear of the clearing",
+    "E-6": "wood redrawn, clear of the tunnel, the arrow and the bank",
+    "F-6": "path loop unchanged, clean",
+    "G-5": "trees at the top moved, river bend unchanged, clean",
+    "H-5": "one light tree now stands behind the palm's leaves, both readable; clean",
+    "G-6": "crossing unchanged, landings still shut by the dark shore line (F004)",
+    "H-6": "unchanged, clean",
+    "I-5": "trees moved a little, clear of the bank; river clean",
+    "J-5": "wood redrawn, clear of the arrow and the tunnel of z7a0",
+    "I-6": "unchanged; landing at wall-35 as in F004",
+    "J-6": "wood redrawn, clear of the path, clean",
+    "D-7": "wood redrawn, clear of the ring path",
+    "E-7": "a few trees moved, mouth of z7a4 open, clean",
+    "D-8": "small wood redrawn between path and river, clean",
+    "E-8": "unchanged; crossing landings as in F004",
+    "F-7": "unchanged; landing at wall-78 as in F004",
+    "F-8": "unchanged, clean",
+    "G-8": "unchanged; landing at wall-63 as in F004",
+    "I-7": "unchanged; landing at wall-30 as in F004",
+    "J-7": "wood redrawn, clear of the ring path and the clearing",
+    "I-8": "unchanged, name of z7a2 clear of the banks",
+    "J-8": "unchanged, clean",
+    "K-7": "wood redrawn, clear of the east clearing",
+    "K-8": "one tree foot moved in at the top, river bay clean",
+    "L-8": "foot of the wood redrawn, clear of the bank",
+    "D-9": "wood redrawn, a little looser at its north edge, clean",
+    "E-9": "trees moved, clear of the path; junctions clean",
+    "D-10": "foot of the wood redrawn, clear of coast and tunnel",
+    "E-10": "wood in the east redrawn, clear of the path; palm as before",
+    "F-9": "no change I can see, paths clean",
+    "G-9": "unchanged; crossing landings as in F004",
+    "F-10": "trees at the west edge redrawn, clear of the river; landing at wall-4 as in F004",
+    "G-10": "no change I can see; crossing landings as in F004",
+    "H-9": "unchanged, mouth of z7a2 open",
+    "H-10": "unchanged, clean",
+    "I-10": "unchanged; crossing landings as in F004",
+    "J-9": "unchanged; landings as in F004",
+    "K-9": "unchanged, clean",
+    "J-10": "unchanged, clean",
+    "K-10": "wood redrawn, clear of the path's dead end",
+    "L-9": "unchanged, leader crosses the bank once, clean",
+    "D-11": "a tree of the south wood moved in, coast and beach clean",
+    "E-11": "the inlet bends in south of the river's closed end; wood clear of the coast",
+    "D-12": "coast unchanged to the eye, clean",
+    "E-12": "west side of the inlet, one smooth coast line, sea up to it",
+    "F-11": "east side of the inlet right, land bridge to the river's end stays; trees clear of the clearing",
+    "G-11": "no change I can see, clean",
+    "F-12": "the shaft is a filled pit with a closed line, walls join it; coast smooth",
+    "G-12": "east edge of the pit meets wall-17, coast clean",
+    "H-11": "unchanged, palm and spit clean",
+    "I-11": "unchanged, beach and coast clean",
+    "J-11": "wall-91 keeps its west and south side, beach clean",
+    "K-11": "stub gone, coast carries on and fades; the palm moved west stands free on open land"
+   },
+   "summary": "The three findings for the cartographer are fixed: the stub in the south-east is gone, the shaft of the sand clearing is a pit, and the inlet shows the two tips as on the game map. What is left is for the editors: compose still draws the shore at the landings as dark as a wall."
   }
  ],
  "findings": [
@@ -91,7 +158,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "wall-91 runs up into open land and ends there",
@@ -113,6 +180,13 @@
      "changed": [
       "wall-91"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-91 ends at the coast corner (1352,1425) and coast.south-east carries on from there without a gap; the land behind is open, with the palm on it"
     }
    ]
   },
@@ -132,7 +206,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "the opening at the south end of the sand clearing is drawn as plain floor",
@@ -156,6 +230,13 @@
       "wall-17",
       "floor-2"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-101 is a closed pit outline, filled brown up to its line, with the bow in the north; the clearing's walls join it on both sides"
     }
    ]
   },
@@ -174,7 +255,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "the coast runs flat where the game map has a deep inlet",
@@ -196,6 +277,13 @@
      "changed": [
       "wall-26"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-26 bends north to y 1449 between the two tips, the sea fills the inlet, and the land bridge to the river's closed end stays"
     }
    ]
   },
@@ -227,6 +315,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "nothing changed: wall-76 and wall-67 still come out as dark and wide as the banks beside them, so the crossing looks shut; it waits for the editors"
     }
    ]
   }
