@@ -115,6 +115,62 @@
     "K-10": "the south tunnel's stub, east side, starts at the wall end and fades"
    },
    "summary": "The map is sound and would guide a player. The six ways on to the other maps now fade out, the exit road, arrow and label sit as on the game's map, the two holes at the east end are dry pits, and the shell cave's wall is unbroken. Only the rock bridge missing from the surveyor's layer stays open; the map itself draws it."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-27T06:21Z",
+   "reviewed": {
+    "decor.svg": "5ce015ce51e585933f298faf334c533ca7686c89",
+    "drawing.svg": "6499286a34ea0b7b78d91cb33a7b7dc5d52836f8",
+    "labels.json": "8b5d35366d8769aa1945ad9b920b1852da404cab",
+    "map.svg": "608c106bffa545f5d2bbe36173a873f13cd04d29"
+   },
+   "coverage": {
+    "M-7": "the north pit is one closed line, filled brown up to it, no arrow; its top is the cave wall and wall-t626de ends on it",
+    "N-7": "wall-13 starts on the pit's line; the hall fades out east with dashed sides",
+    "M-8": "the south pit is filled up to its line, no arrow; the south wall runs unbroken below it",
+    "N-8": "the way between the pits is open; the hall fades out at the cut to the next map",
+    "K-6": "west side of the first north tunnel fades out past the cut",
+    "L-6": "both north tunnels are open and fade out",
+    "K-7": "hall wall unbroken round the corner, tunnel wall joins it",
+    "L-7": "two tunnels end on the shelf; ledge line meets the walls at both ends, soft shadow below it",
+    "M-6": "east side of the second north tunnel fades out past the cut",
+    "C-7": "the closed north pocket is one unbroken wall",
+    "D-7": "east wall of the pocket's tunnel runs on without a gap",
+    "C-8": "west wall unbroken; the exit's faded way ends below the arrow",
+    "D-8": "both walls of the bend are whole, the way is open",
+    "B-8": "short faded way, arrow goes on north from its end; the loop past the zone line stays out, as settled",
+    "B-9": "west wall of the exit way is whole; nothing else belongs here",
+    "C-9": "both walls of the bend meet, no gap",
+    "E-8": "outer wall of the bend whole",
+    "D-9": "inner wall runs on to the hall without a gap",
+    "E-9": "the tunnel opens into the west hall; walls whole, the side way south starts open",
+    "F-9": "west hall open from side to side, both walls whole",
+    "E-10": "outer wall of the side way whole",
+    "F-10": "the passage turns east, both walls whole and the way open",
+    "G-7": "west side of the tunnel fades out past the cut",
+    "H-7": "east side of the tunnel fades out past the cut",
+    "G-8": "tunnel wall and gallery ledge meet the hall wall at one point; shadow below the ledge",
+    "H-8": "gallery open from the tunnel to the bridge; its ledge line is unbroken and turns into the bridge's edge",
+    "I-7": "west side of the tunnel fades out past the cut",
+    "J-7": "east side of the tunnel fades out past the cut",
+    "I-8": "gallery open from the bridge to the tunnel; ledge line runs into the bridge's edge",
+    "J-8": "ledge and tunnel wall end on the hall wall, no gap",
+    "K-8": "hall open right through, walls whole; the four rock humps stay out as on the game map",
+    "L-8": "south wall of the hall whole, joins at each corner",
+    "K-9": "hall's south-east corner whole; east wall of the south tunnel runs on",
+    "G-9": "ledge and passage wall meet the hall wall at one point; hall open",
+    "H-9": "south gallery open under its ledge line, which joins the bridge's edge",
+    "G-10": "passage open past the pool, both walls whole",
+    "H-10": "junction open, two pools clear of the walls; the corner at the cave's south side is one line",
+    "I-9": "bridge edge, gallery wall and hall wall meet at one point; covered hall wall dashed under the bridge",
+    "J-9": "hall wall whole, pool clear of it, tunnel south open",
+    "I-10": "cave wall whole behind three pools; the shell (door _4t2) is no doorway, so no opening is right",
+    "J-10": "west side of the south tunnel fades out past the cut",
+    "K-10": "east side of the south tunnel fades out past the cut"
+   },
+   "summary": "The map is sound and every way is open. The two pits at the east end are filled brown right up to one closed line each, with no red arrow and nothing left from the decorator, as W-12 and E-09 ask. The rock bridge now has a trim of its own, so no finding stays open."
   }
  ],
  "findings": [
@@ -225,7 +281,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "the rock bridge is cut out of the layer",
@@ -251,6 +307,13 @@
      "by": "surveyor",
      "reply": "fixed",
      "text": "New trim bridge: the whole cave with the rock bridge left in, at 4.6 to 4.8 yalm. The trim tunnel keeps its operations and goes on showing the hall floor under it. The cover now lists no floor that no picture shows, and the wall preview of bridge traces both edges of the bridge."
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the height map of the new trim bridge shows the rock bridge at gallery height from x 1081 to 1095, and the trim tunnel still shows the hall floor under it; the drawn edges follow it"
     }
    ]
   },
