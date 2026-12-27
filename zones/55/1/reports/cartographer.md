@@ -1,9 +1,14 @@
-# Ilrusi Atoll, 55/1: cartographer, r1
+# Ilrusi Atoll, 55/1: cartographer, r2
 
 No remarks. The drawing: beaches, islands, tunnels and caves as natural ground, seven plank bridges and the ship as laid floor.
 
+## Round r2
+- F005: the passage to 55/2 is now the gap between two rocks, x 1375 to 1387, as on 55/2.
+- F006: the stern deck of the ship has one line across, open at the stairs. The low side decks are no longer shown.
+- F007: the two cave passages have dashed sides.
+
 ## Round r1
-- F001: the stern deck's lines now end on the hull; the side decks are dead ends.
+- F001: the stern deck's lines end on the hull (changed again in r2, F006).
 - F002: ledges along the steep sides of both rock ramps, and along two more drops on them.
 - F003: the passage stays open. The boulders there have no body in the collision data and stand at a listed door, so they are most likely that door.
 - F004: the rock in the middle of each round island has an outline.
