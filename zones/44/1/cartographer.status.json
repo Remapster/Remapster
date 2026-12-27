@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "bb21a84c083a47419ac146246c9f51ae560f3309",
+    "features.geojson": "f1925a850380204ed9d3da2401799c584065ef73",
+    "frame.json": "b2dcd840c51324aff7b00e214dd00f61a1247309",
+    "trim.json": "c43dc6efd8213ae801b3ea5eb7da3817d895302e",
+    "walkable.geojson": "c0af542a5f0ba54ff1a967bbd328e0825c7c04dd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -108,7 +125,7 @@
      1400
     ]
    },
-   "text": "The coast is on walls, in the group coast. It is open at the north (960,745 to 1087,745) and at the west (648,1154 to 647,1207), where the game map lets the water fade out. The basins beyond both are in the data but not on the game map, and are left out. The ends of the bays near 848,1309, 896,1310, 1236,1316 and 1190,1346 have no data and follow the game map.",
+   "text": "The coast is on walls, in the group coast. It is open at the north (960,745 to 1087,745) and at the west (648,1154 to 647,1207), where the game map lets the water fade out. The basins beyond both are in the data but not on the game map, and are left out. The ends of the bays near 848,1309, 896,1310, 1236,1316 and 1187,1344 have no data and follow the game map.",
    "for": [
     "decorator",
     "reviewer"
@@ -145,7 +162,7 @@
      1372
     ]
    },
-   "text": "The 16 small closed rings on the sand are boulders people walk round, not holes or pits. Smaller ones, about 6 px or less, are left out.",
+   "text": "The boulders on the sand have no outline and the floor runs on under them, as on 44/2 and on the game map (F008). Their sides rise about 1.5 to 4 yalm, so people probably walk round them; this was not checked in the game.",
    "for": [
     "decorator",
     "reviewer"
@@ -190,6 +207,24 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "shore-moved",
+   "applies_to": {
+    "box": [
+     806,
+     934,
+     1355,
+     1387
+    ]
+   },
+   "text": "Shore lines moved in r1, so the water has to follow: south of the islet near 1327,1092, which is now free in the water (F001); the east end of the south-east bay near 1187,1344 (F004); and the slanting ends of the north, west and east beach, near 954,948, 1094,948, 820,1082, 820,1222, 1196,1050 and 1196,1190 (F003).",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -206,6 +241,21 @@
    },
    "outputs": {
     "drawing.svg": "3a0d74abf8003acdd168a90f6cd000dfed74ed3d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "bb21a84c083a47419ac146246c9f51ae560f3309",
+    "features.geojson": "f1925a850380204ed9d3da2401799c584065ef73",
+    "frame.json": "b2dcd840c51324aff7b00e214dd00f61a1247309",
+    "trim.json": "c43dc6efd8213ae801b3ea5eb7da3817d895302e",
+    "walkable.geojson": "c0af542a5f0ba54ff1a967bbd328e0825c7c04dd"
+   },
+   "outputs": {
+    "drawing.svg": "232550ce0f10713630a9716ff5f8727786deb19d"
    }
   }
  ]
