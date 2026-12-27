@@ -1,0 +1,324 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (street 0.998, walkways 1.000; all floor 0.998); marked not floor, in none of these shares: 54.3 m.u.² of reached floor: walkways.ops[1] 28.8 (tops of the three transport cages hanging from cranes: crates, no floor); walkways.ops[2] 25.5 (wooden bases of the ballistas on the ramparts, and crates: they stand on the floor); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "eb749cc91214c2c4b085635fc219905c0a31dac6",
+    "frame.json": "893175703b1992c6723e91c826934cb22a0d7b3c",
+    "walkable.geojson": "6dfb14967b139b2fe7551e4cb23e87264aa8d0e6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "walkway-parts-on-level-0",
+   "text": "The walkways trim shows every raised walkway whole. The data counts their inner strips, which have nothing below, as level 0; the street trim leaves those out on purpose. Take each walkway's outline from the walkways trim, not from the levels.",
+   "applies_to": {
+    "box": [
+     125,
+     190,
+     417,
+     261
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramparts",
+   "text": "West rampart, over the wall between the street and Westgate (floor about 6.3 to 7.9 yalm). The street trim shows the passages through the wall below it (floor -1.9) and leaves the solid wall between them empty. Walkways trim: the rampart from end to end. Its two ends join covered stairways (floor 6.3), which are in the street trim.",
+   "applies_to": {
+    "box": [
+     213,
+     277,
+     238,
+     303
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ramparts-east",
+   "text": "East rampart, over the wall between the street and Eastgate: the same as ramparts.",
+   "applies_to": {
+    "box": [
+     338,
+     277,
+     363,
+     303
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "ballistas",
+   "text": "The dark wooden blocks on the ramparts are bases of ballistas, and crates. No floor of their own (F-05); the rampart runs on under them.",
+   "applies_to": {
+    "box": [
+     215,
+     280,
+     361,
+     300
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "transport-cages",
+   "text": "Three wooden cages hang from cranes, each with a ramp. The doors _289, _28a and _28b are theirs. They are containers standing in the street, not rooms of a house; the street trim is cut open so that their floor shows. Their tops are marked as not floor.",
+   "applies_to": {
+    "box": [
+     196,
+     199,
+     217,
+     223
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "unreached-walkways",
+   "text": "Raised walkways on both sides of the street (floor 2.9) that the data says nobody reaches. They are real wooden walkways with railings, like those people walk on. F-03: draw them, with paler lines. Walkways trim.",
+   "applies_to": {
+    "box": [
+     357,
+     214,
+     376,
+     255
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "unreached-walkway-south",
+   "text": "The same: a raised walkway (floor 8.9 to 9.8) along the south houses that nobody reaches. Walkways trim.",
+   "applies_to": {
+    "box": [
+     166,
+     259,
+     196,
+     266
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "unreached-balcony-west",
+   "text": "A house balcony (floor 8.9) that nobody reaches. The house itself still stands in the middle of it in the walkways trim.",
+   "applies_to": {
+    "box": [
+     124,
+     211,
+     132,
+     225
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tavern-balcony",
+   "text": "The balcony on the front of the tavern at the north-west side of Lion Square (floor 6.9). Nobody reaches it. The walkways trim shows it, with a ragged edge where the house front is cut.",
+   "applies_to": {
+    "box": [
+     354,
+     170,
+     372,
+     195
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "north-scenery",
+   "text": "The square and castle parts north of the closed gate are no floor in the data and the game map does not draw them. The wall lines traced there are to be left out. The floor of this map ends with the way behind the gate (door _288), at about v 193.",
+   "applies_to": {
+    "box": [
+     236,
+     0,
+     336,
+     155
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "behind-the-gates",
+   "text": "The curved tunnel outside Westgate is behind the closed door _283.",
+   "applies_to": {
+    "box": [
+     164,
+     304,
+     204,
+     328
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "behind-the-south-gate",
+   "text": "The curved tunnel outside the south court is behind the closed door _282. The game map draws the Chocobo Stables beside it.",
+   "applies_to": {
+    "box": [
+     260,
+     355,
+     293,
+     382
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-past-residential",
+   "text": "The cover lists 87 square map units that no picture shows: the top of a wall (8.9) over the way past the residential exit, which nobody reaches. Left out on purpose (E-07).",
+   "applies_to": {
+    "box": [
+     428,
+     118,
+     436,
+     142
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "auction-house",
+   "text": "The game map draws the South Auction House here. The data has only its two fronts, some pillars and no floor between them, so the trims leave it empty. Take the building's shape from the game map and from its fronts.",
+   "applies_to": {
+    "box": [
+     254,
+     295,
+     322,
+     325
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stalls",
+   "text": "The tents and canopies (two in Victory Square, one in each street beside it) are cut away in the street trim, as they hide floor. The square wall lines there are what is left of them. The walkways trim still shows them whole.",
+   "applies_to": {
+    "box": [
+     222,
+     262,
+     354,
+     284
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "roofs-and-trees",
+   "text": "Removed in the street trim: roofs, upper house fronts, arches over the street, tree crowns and the top of the monument in Lion Square (its base stays). All of them stand over floor or beside it.",
+   "applies_to": {
+    "box": [
+     60,
+     164,
+     420,
+     366
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "eb749cc91214c2c4b085635fc219905c0a31dac6",
+    "frame.json": "893175703b1992c6723e91c826934cb22a0d7b3c",
+    "walkable.geojson": "6dfb14967b139b2fe7551e4cb23e87264aa8d0e6"
+   },
+   "outputs": {
+    "trim.json": "20040f555a45cbbe293d1fba15deb96de2b70357"
+   }
+  }
+ ]
+}

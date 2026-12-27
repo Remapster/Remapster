@@ -1,0 +1,348 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "dec73961c241dcd9778e66d38e5516c48543b8a4",
+    "features.geojson": "eb749cc91214c2c4b085635fc219905c0a31dac6",
+    "frame.json": "893175703b1992c6723e91c826934cb22a0d7b3c",
+    "trim.json": "20040f555a45cbbe293d1fba15deb96de2b70357",
+    "walkable.geojson": "6dfb14967b139b2fe7551e4cb23e87264aa8d0e6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "tavern-balcony",
+   "text": "Balcony on the front of Lion Springs Tavern (floor 6.9), nobody reaches it: floor-L1, paler back line. Its front edge is the house front.",
+   "applies_to": {
+    "box": [
+     1409,
+     692,
+     1486,
+     769
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gate-shelf-west",
+   "text": "Raised shelf beside the north gate, 1.8 yalm over the square: floor nobody walks on, with the statue base on it.",
+   "applies_to": {
+    "box": [
+     1074,
+     933,
+     1138,
+     962
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gate-shelf-east",
+   "text": "The same shelf on the east side of the north gate.",
+   "applies_to": {
+    "box": [
+     1166,
+     933,
+     1230,
+     962
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "auction-house-terrace",
+   "text": "Strip in front of the south face of the auction house, closed off by a low wall: floor nobody reaches, paler line. The auction house itself has no floor in the data; its land is left as paper between the two streets, open at doors _286 and _287.",
+   "applies_to": {
+    "box": [
+     1096,
+     1292,
+     1208,
+     1330
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "planter-northwest",
+   "text": "Raised planter along the street, floor nobody walks; the game map draws its double line too.",
+   "applies_to": {
+    "box": [
+     447,
+     792,
+     501,
+     845
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "planter-southwest",
+   "text": "Raised planter along the street, floor nobody walks.",
+   "applies_to": {
+    "box": [
+     575,
+     946,
+     615,
+     986
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "manor-planters-south",
+   "text": "Planter beside the manor's front steps; its twin lies north of the steps. Steps lead up to the manor's closed door between them.",
+   "applies_to": {
+    "box": [
+     267,
+     783,
+     283,
+     813
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "manor-planters-north",
+   "text": "Planter beside the manor's front steps.",
+   "applies_to": {
+    "box": [
+     267,
+     735,
+     283,
+     766
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-gate-piers",
+   "text": "The two piers of the south gate (door _282); their tops are floor nobody walks.",
+   "applies_to": {
+    "box": [
+     1126,
+     1403,
+     1178,
+     1425
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "closed-gates",
+   "text": "The portcullises _282 and _283 and the north gate _288 look shut in this era. The ways behind them are drawn with paler lines (F-03), the two curved tunnels as covered ways (E-08). They are no exits: no name and no arrow. The wall is open at each door, as the brief asks.",
+   "applies_to": {
+    "box": [
+     656,
+     774,
+     1180,
+     1526
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rampart-passages",
+   "text": "Three passages run through the wall under each rampart, dashed. The rampart lies over them as floor-L1. The game map draws only the rampart.",
+   "applies_to": {
+    "box": [
+     858,
+     1118,
+     941,
+     1201
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rampart-passages-east",
+   "text": "As rampart-passages.",
+   "applies_to": {
+    "box": [
+     1363,
+     1118,
+     1446,
+     1201
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-watchdog-walkway",
+   "text": "The game map draws a raised walkway along the north and east houses of Watchdog Alley. This era's data has none there, but three hanging cages with cranes and ramps (doors _289, _28a, _28b). They are containers standing on the street: no outline drawn, the floor runs on under them. The decorator may draw them as landmarks.",
+   "applies_to": {
+    "box": [
+     745,
+     780,
+     885,
+     900
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "no-stables",
+   "text": "The game map draws the Chocobo Stables in gold here. This era's data has no such building: open court with two lawns, and the south gate.",
+   "applies_to": {
+    "box": [
+     1050,
+     1350,
+     1255,
+     1500
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "house-outlines",
+   "text": "The pale house outlines the game map draws behind the street walls have no floor in the data and are left out. The Tanners' Guild is drawn as street, as people walk through its hall and up its stairs to the balcony.",
+   "applies_to": {
+    "box": [
+     500,
+     955,
+     606,
+     1055
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-seen",
+   "text": "Stairs: manor street x 384-410; walkway stair x 550-562, y 838-870; stairwell x 653-678, y 953-999 (up on the left, on up on the right); guild (502-545, 991-1036); garden east x 691-704; street under the bridges x 717-742; Squire Alley walkway x 1601-1612, y 845-870; terraces of Victory Square round both lawns; tavern forecourt; both gate courts along the lawn; all streets with a wooden ramp.",
+   "applies_to": {
+    "box": [
+     384,
+     740,
+     1612,
+     1300
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "dec73961c241dcd9778e66d38e5516c48543b8a4",
+    "features.geojson": "eb749cc91214c2c4b085635fc219905c0a31dac6",
+    "frame.json": "893175703b1992c6723e91c826934cb22a0d7b3c",
+    "trim.json": "20040f555a45cbbe293d1fba15deb96de2b70357",
+    "walkable.geojson": "6dfb14967b139b2fe7551e4cb23e87264aa8d0e6"
+   },
+   "outputs": {
+    "drawing.svg": "f89c4d3c34c96b8fa4d8167970d9bccffe49eb87"
+   }
+  }
+ ]
+}
