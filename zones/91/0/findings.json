@@ -1037,6 +1037,23 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "All five gaps are closed along the pale rock line of the texture map. Ledges 9, 10 and 11 are now one line, ledge-9; 12, 13 and 14 are ledge-12; 18 and 19 are ledge-18. The other five ids are gone. measure.py line finds steps over 1 yalm in each gap. The outer ends and the gap between ledge-7 and ledge-8 are open as before. walkable.geojson has floor across much of this rock, so it does not settle where people can climb; I went by the rock, the steps and your 3D view.",
+     "changed": [
+      "ledge-9",
+      "ledge-10",
+      "ledge-11",
+      "ledge-12",
+      "ledge-13",
+      "ledge-14",
+      "ledge-18",
+      "ledge-19"
+     ]
     }
    ]
   },
@@ -1069,6 +1086,18 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The three walls have their full length from the height map: (806, 932) to (806, 950), (806, 960) to (806, 977) and (811, 986) to (829, 986). Some other field walls are 3 to 7 px short of the height map, the most wall-taae10, wall-t57462 and wall-t31c7b. I left those, as no finding names them and trees stand near some.",
+     "changed": [
+      "wall-tbe288",
+      "wall-t290f6",
+      "wall-t59286"
+     ]
     }
    ]
   }

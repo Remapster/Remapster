@@ -36,6 +36,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "7e76b6246764114ae48cae7f4effd9cc25abccca",
+    "features.geojson": "702c70f99291288af96483dd21c339386c687575",
+    "frame.json": "6952380b785c314c3c518cca00f9a0e8d113cc58",
+    "trim.json": "4f0e7e685fdf0c96a6db7a2c7470753f22c845cc",
+    "walkable.geojson": "8d5daa81ad700b1bb3ee6202f7d6e3009a409066"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -221,14 +238,14 @@
     ]
    },
    "id": "ledges",
-   "text": "ledge-1 to ledge-24 follow the bare rock faces in the height map, 1.3 to 2.6 yalm high. Low places between them can be walked up, so the lines have gaps and open ends.",
+   "text": "The rock ledges inside the field, ledge-1 to ledge-24 (10, 11, 13, 14 and 19 are gone: they are now part of ledge-9, ledge-12 and ledge-18). They follow the bare rock faces in the height map, 1.3 to 2.6 yalm high. Between ledge-7 and ledge-8, near (1100, 1313), rock and fence stop and people can walk up (F012). The other ends are left open where the rock runs out in the pictures.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-24"
+   "at": "2026-12-27"
   },
   {
    "applies_to": {
@@ -457,6 +474,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "lines-longer",
+   "applies_to": {
+    "box": [
+     802,
+     930,
+     1202,
+     1524
+    ]
+   },
+   "text": "Five ledge gaps are closed for F012: at (1105, 1211), (1149, 1264), (1163, 1175), (1195, 1207) and (887, 1516). Three field walls are longer for F013: (806, 932) to (806, 950), (806, 960) to (806, 977) and (811, 986) to (829, 986). Please check that no tree or label stands on these spots.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
   }
  ],
  "pending": [
@@ -488,6 +524,21 @@
    },
    "outputs": {
     "drawing.svg": "d16541f801a4f09c189c161dd7b81fe00db79cb1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "7e76b6246764114ae48cae7f4effd9cc25abccca",
+    "features.geojson": "702c70f99291288af96483dd21c339386c687575",
+    "frame.json": "6952380b785c314c3c518cca00f9a0e8d113cc58",
+    "trim.json": "4f0e7e685fdf0c96a6db7a2c7470753f22c845cc",
+    "walkable.geojson": "8d5daa81ad700b1bb3ee6202f7d6e3009a409066"
+   },
+   "outputs": {
+    "drawing.svg": "4f0fb9a1987acd7b45b639f1a6c3e6f87f17670f"
    }
   }
  ]
