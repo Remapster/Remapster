@@ -766,6 +766,11 @@ def _fill(bundle, repo, R, folder, css, home):
     if text:                                      # where the labels were before `mg fresh`
         atomic_write(os.path.join(folder, OL.FILE), text)
         placed[OL.FILE] = None
+    from . import waternames as WN
+    text = WN.for_decorator(bundle, repo) if R.name == 'decorator' else None
+    if text:                                      # where the names of water may stand
+        atomic_write(os.path.join(folder, WN.FILE), text)
+        placed[WN.FILE] = None
     from . import ticket
     text = ticket.placed(bundle)
     if text and R.in_px:                          # shapes changed on master that the role's own file has not (SPEC 48)

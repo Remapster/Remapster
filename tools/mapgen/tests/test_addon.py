@@ -79,7 +79,7 @@ class AddonTests(unittest.TestCase):
             by_id(root, i).getparent().remove(by_id(root, i))
         off = np.abs(pixels(root) - pixels(etree.fromstring(self.svg.encode()))).max(2)
         sea = np.zeros(off.shape, bool)
-        sea[640:720, 300:460] = True                  # the paper round a label on a tint goes with the label
+        sea[640:720, 300:460] = sea[700:900, 520:800] = True      # the paper round a label on a tint goes with the label
         self.assertGreater(off[sea].max(), 10)
         self.assertLess((off[~sea] > 8).mean(), 0.0005)
         self.assertLess(off[~sea].max(), 60)          # a line that is missing is far more
@@ -103,7 +103,7 @@ class AddonTests(unittest.TestCase):
         self.assertTrue(all(line.get('style') == 'letter-spacing:0' for line in name))
         self.assertNotIn('wide', labels['agent:sea'])
         self.assertEqual([n['text'] for n in labels['agent:sea']['lines']], ['Mmmm', 'Mmmm'])
-        self.assertEqual({i: t['on_tint'] for i, t in labels.items()}, {'exit:z1': False, 'agent:shop': False, 'agent:sea': True, 'agent:deep': False})   # the sea has faded there
+        self.assertEqual({i: t['on_tint'] for i, t in labels.items()}, {'exit:z1': False, 'agent:shop': False, 'agent:sea': True, 'agent:deep': True})   # the sea's name has water of its own (S-05)
         self.assertTrue(labels['agent:shop']['style']['font-size'].endswith('px'))
         leader, = self.data['leaders']
         self.assertEqual((leader['label'], leader['points'][:2], leader['start']['r']), ('agent:shop', [[60, 50], [70, 50]], 0.6))
