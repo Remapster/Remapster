@@ -1,0 +1,155 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "bbb8cd52d99ae4e3ba3314378de5a1a973c2c7d1",
+    "features.geojson": "645df884076fb1b0208975febd781ad6cf1c6e22",
+    "frame.json": "e6c226f0828c8623e94d49e799c2e2a763dc2d7b",
+    "trim.json": "80766b8b2c52839038a75c33daf2f4ff0750aa55",
+    "walkable.geojson": "b45a8323c14cc6be3125c6bacbbb3940d2117d50"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "cleft-pits",
+   "text": "The band from west to east is a deep cleft with lava at height 9, 25 yalm and more below the ways. Nobody walks there, so it is drawn as four pits (W-12), parted by the two bridges and the sloping path. The game map draws it as one plain passage: the difference is on purpose.",
+   "applies_to": {
+    "box": [
+     704,
+     830,
+     1345,
+     882
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cleft-ledges",
+   "text": "The ledges, the path and both bridges are about 5 to 7 px wide in the data. They are drawn about 9 to 13 px wide so that floor shows between the lines; the pit edges lie up to 4 px inside the measured edge.",
+   "applies_to": {
+    "box": [
+     812,
+     830,
+     1240,
+     882
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cleft-crumbs",
+   "text": "The short ledges on the cleft walls that are cut off from the ways (surveyor's cleft-crumbs) are left out: the pit runs to the rock there. This includes the thin strip on the south side from x 806 to 866: it lies at 41 to 42, the west bridge's ledge at 36, with bare cliff between (heights and mg view).",
+   "applies_to": {
+    "box": [
+     760,
+     830,
+     1290,
+     882
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "door-waists",
+   "text": "At the nine inner doors the tunnel narrows to a waist of about 7 to 8 px in the data; it is drawn 10 px wide. The game's door boxes are 16 px long and reach into the rock, so svgq doors says 'wall through' at all nine. All are open.",
+   "applies_to": {
+    "box": [
+     780,
+     720,
+     1200,
+     1260
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lava-pools",
+   "text": "Lava pools are left as plain floor, as on the game map; the data lets people cross them. They are in the four round chambers at about (738, 795), (1178, 990), (1118, 1061) and (1050, 1246), and in the hall at (980, 1320), (1001, 1323) and (1003, 1357), the last with a small rock in it.",
+   "applies_to": {
+    "box": [
+     716,
+     768,
+     1208,
+     1368
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "same-shapes",
+   "text": "The four end caves (736,736), (1184,672), (1184,1184), (1120,1376) are one shape, turned, and so are the four lava chambers. Each set has one drawing (T-07), so some points lie 1 to 3 px off the traced line.",
+   "applies_to": {
+    "box": [
+     704,
+     640,
+     1220,
+     1410
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "bbb8cd52d99ae4e3ba3314378de5a1a973c2c7d1",
+    "features.geojson": "645df884076fb1b0208975febd781ad6cf1c6e22",
+    "frame.json": "e6c226f0828c8623e94d49e799c2e2a763dc2d7b",
+    "trim.json": "80766b8b2c52839038a75c33daf2f4ff0750aa55",
+    "walkable.geojson": "b45a8323c14cc6be3125c6bacbbb3940d2117d50"
+   },
+   "outputs": {
+    "drawing.svg": "ff90ed97f9546d98299d0606c07f84b3a872ea0d"
+   }
+  }
+ ]
+}
