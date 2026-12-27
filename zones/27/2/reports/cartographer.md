@@ -1,6 +1,8 @@
-# Report, map 27/2, round r0
+# Report, map 27/2, round r1
 
-No remarks and no findings were open.
+- F002: fixed. The sunken channels and beds of the sewer now have a thin line along each side, in the class 27/1 uses. The floor is left whole, and the lines are open where channels meet and where steps lead in.
+
+## The drawing
 
 - The whole map is drawn: nine halls, the tunnels between them, the sewer and the small rooms. All ground is laid stone, so every wall is built and straight.
 - The traced lines were redrawn as clean shapes on their positions, not copied: they were broken at every pilaster. Pilasters, lamp brackets, lintels and water outlets are left out.
@@ -11,12 +13,10 @@ No remarks and no findings were open.
 
 ## Left out on purpose
 
-- The 1 yalm channel in the sewer: a step people can take, and plain ground on the game map.
 - The ways behind the bars at the ends of the sewer tunnels.
 - Ledges at the six ladders: people pass there.
 
 ## Unsure
 
-- Whether the sewer channel should have lines after all (W-08 speaks for them, W-05 and the game map against).
 - Whether the ladders need a mark. The tone does not show the 6 yalm: the smallest scale mg tone allows is too wide.
 - Whether the three stubs with ladders lead to another map. The brief lists no passage.
