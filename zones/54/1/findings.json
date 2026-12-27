@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "54/1",
- "next_id": 9,
+ "next_id": 11,
  "rounds": [
   {
    "loop": 1,
@@ -495,6 +495,81 @@
      "text": "ledge-46 ends on the shore line at (1102, 1304)."
     }
    ]
+  },
+  {
+   "id": "F009",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "F-11",
+   "box": [
+    728,
+    1374,
+    820,
+    1474
+   ],
+   "ids": [
+    "wall-t29aa4"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "The south-west reef is drawn as if people could reach it",
+   "text": "The reef at the south-west end has walls at full strength and an open way off to the west. The way leads to map 54/10 at (1344, 1572), where the same reef has pale lines, as a part nobody can reach. 54/10 is right: a rock of about 15 to 20 yalms at (775-820, 1353-1378) stands between this reef and the rest of map 54/1 (height map and 3D view from 790,1330), and on 54/10 the strip ends in water and rock. Give wall-t29aa4 data-unreached=\"1\" (F-03). Its floor and the way on stay. The main reef east of the rock and the land with the plank bridge at (815-835, 1320) are reached and keep their lines.",
+   "status": "open"
+  },
+  {
+   "id": "F010",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-6",
+   "box": [
+    903,
+    703,
+    987,
+    785
+   ],
+   "ids": [
+    "wall-15",
+    "wall-18",
+    "wall-8",
+    "wall-25",
+    "wall-17",
+    "wall-26"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The wrecks lack the edges of their raised decks",
+   "text": "The wrecks of maps 54/1, 54/10 and 54/11 are built alike: a raised deck at bow and stern, about 10 yalms high, with side decks and hull several yalms lower beside it. 54/10 draws these edges (its ledge-1 to ledge-4), 54/11 draws them at the stern, and 54/1 has only the hull, so the same kind of ship looks flat here. Right is a built ledge along both long sides of each raised deck, inside the hull, open where the stairs come up and at the planks (W-05, Z-01); see 54/10 at (670, 865). The height map shows the edges as thin raised lines. Also in: H-10, the two wrecks at (1053, 1230) and (1060, 1290).",
+   "status": "open"
   }
  ]
 }
