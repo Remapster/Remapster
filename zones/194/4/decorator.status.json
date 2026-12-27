@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "60493adddd876d0202bee7a443a102b9c15c10ba",
+    "edges.geojson": "5393718b7fe1be73a1204583d3a8caf5e5850c3e",
+    "features.geojson": "a3e62d8ade5c26a0f78583f37b4aa8bad53d8b28",
+    "frame.json": "f0f0d5d31c2ac30c67c43071507724500ea20b9f",
+    "trim.json": "569ae738b2f80f484a564e6c8b87f35a952afa5e",
+    "walkable.geojson": "83ad1469fc316813cdb0fc115b55cb0e78c3b084"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "gates-not-drawn",
+   "text": "Gates of upright bars stand across two corridors, at (992, 1023) and (1120, 1088). They are not drawn: the map has no door symbols, the game map does not show them, and the data does not tell whether players can open them.",
+   "applies_to": {
+    "box": [
+     986,
+     1018,
+     1126,
+     1092
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "devices-and-machine",
+   "text": "The game map draws neither the six devices nor the machine. They are added on purpose, from the texture, the height map and the 3D view: two orbs and a short flight at each device, and the machine as a circle 16 px across, its foot in the height map. The six small globes round its foot are left out, as they are too small to read.",
+   "applies_to": {
+    "box": [
+     986,
+     980,
+     1396,
+     1132
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "tower-name",
+   "text": "The game map prints ~Dahlia Tower~ under its title banner, at about (1018, 374). It belongs to the title, which mapgen adds, so it is not in labels.json. The preview shows no title, so whether this second line will be there could not be checked.",
+   "applies_to": {
+    "box": [
+     830,
+     350,
+     1204,
+     398
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "60493adddd876d0202bee7a443a102b9c15c10ba",
+    "edges.geojson": "5393718b7fe1be73a1204583d3a8caf5e5850c3e",
+    "features.geojson": "a3e62d8ade5c26a0f78583f37b4aa8bad53d8b28",
+    "frame.json": "f0f0d5d31c2ac30c67c43071507724500ea20b9f",
+    "trim.json": "569ae738b2f80f484a564e6c8b87f35a952afa5e",
+    "walkable.geojson": "83ad1469fc316813cdb0fc115b55cb0e78c3b084"
+   },
+   "outputs": {
+    "decor.svg": "a8fbfa7c7e42130b875b198e830677d6dc7c1f25",
+    "labels.json": "0af4d9ad9fcfe6a9432d436ba8a7b39bdc2c4fb0"
+   }
+  }
+ ]
+}
