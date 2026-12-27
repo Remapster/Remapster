@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "6ab9dd53a0ed4a4a0730a4d4d691064a3df4972d",
+    "features.geojson": "348ba790a433f6ef73e90c65c94d2c455b4a73c5",
+    "frame.json": "06db138e1e3ffb6592bad73cafd85b70408464ad",
+    "trim.json": "c31c2dc4233c08a127209f60c2260bad445d2c88",
+    "walkable.geojson": "eb778a3e5c919c1321791d33497e74641319230d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -115,7 +132,7 @@
   },
   {
    "id": "small-pools",
-   "text": "Each of the five small chambers has a lava pool in its middle that people can walk over. It is plain floor here, as on the game map; the drops of about 2.5 yalm that measure.py reports there are the pools' rims.",
+   "text": "The five small chambers each have a lava pool, now drawn as one closed line, wall-9 to wall-13, with the floor cut out inside and no pit mark. Each needs lava in ochre (rm-f-canopy) up to its line. The game map shows plain floor there: a known difference, made so that all maps of the zone draw these pools alike.",
    "applies_to": {
     "box": [
      640,
@@ -134,7 +151,7 @@
   },
   {
    "id": "southeast-pools",
-   "text": "The two pools in the south-east chamber are pits: lava about 3 yalm under the floor. The narrow way between them is the only way across. The dark arms north and south of them are roofs of lava tunnels and are left out.",
+   "text": "The two pools in the south-east chamber, wall-7 and wall-8, are lava pools like the five small ones: the floor is cut out, they have no pit mark any more, and need lava in ochre (rm-f-canopy) up to the line. The narrow way between them is the only way across. The dark arms north and south of them are roofs of lava tunnels and are left out.",
    "applies_to": {
     "box": [
      1294,
@@ -184,6 +201,21 @@
    },
    "outputs": {
     "drawing.svg": "12efffb0f182d3e1dea9428a30035d179353034f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "6ab9dd53a0ed4a4a0730a4d4d691064a3df4972d",
+    "features.geojson": "348ba790a433f6ef73e90c65c94d2c455b4a73c5",
+    "frame.json": "06db138e1e3ffb6592bad73cafd85b70408464ad",
+    "trim.json": "c31c2dc4233c08a127209f60c2260bad445d2c88",
+    "walkable.geojson": "eb778a3e5c919c1321791d33497e74641319230d"
+   },
+   "outputs": {
+    "drawing.svg": "874da12cc755007bd5dd24cb10495b07dfe36581"
    }
   }
  ]
