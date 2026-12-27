@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "56/4",
- "next_id": 7,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -62,6 +62,30 @@
     "H-11": "the west deck is closed all round and the ground before it is chamber floor; the east deck and the way to 56/8 as before"
    },
    "summary": "All four findings of the last review are fixed, and the changes brought no new fault. The map follows the data and the game map, every way is open, and nothing is left to raise."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T15:11Z",
+   "reviewed": {
+    "decor.svg": "c63190df1712b9d422728b86224585cd45241398",
+    "drawing.svg": "a7298bd3fc7f78c0df15cd9a453206afc5ea43ea",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "c1be722cfa1a951a6e6a5361554940c23c99ae68"
+   },
+   "coverage": {
+    "I-7": "unchanged and right",
+    "J-7": "unchanged and right: columns, walls and ways",
+    "I-8": "both new arrows cross one ledge each, tail on the bank and head on the cavern floor; heads clear of pools, pillar and walls",
+    "J-8": "unchanged and right; ledge-12 follows the hump",
+    "G-8": "unchanged and right",
+    "H-8": "the north arrow ends on open cavern floor, the south one starts on the south bank; the light border of both pales the ledges they cross, see the finding",
+    "H-9": "the door _jk2 has its two short walls and an opening of 8 px; the rest as before",
+    "G-9": "unchanged and right",
+    "G-10": "unchanged and right",
+    "H-10": "unchanged and right"
+   },
+   "summary": "Both findings of the zone review are fixed: the cavern has its two one-way arrows, and the inner door has its true width. The only new point is a small one for compose: the light border of the arrows pales the ledges they cross."
   }
  ],
  "findings": [
@@ -288,6 +312,13 @@
       "one-way-north",
       "one-way-south"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both banks have the arrow across a ledge that falls from about 12 to 15 yalm to 5 to 8, tail on the bank, head on open floor; pointing the south one east is right, as the west side has too little room"
     }
    ],
    "role": "decorator",
@@ -302,7 +333,7 @@
    "category": "missing",
    "title": "The one-way drops of the halls have no arrow",
    "text": "On the upper bank at the bridge's end the floor is at about 15 yalms, and the hall's floor below the ledge at about 8. Nobody climbs back up there, so it is a one-way drop (E-09). 56/3 and 56/9 have the red arrow at the same ledges of the same kind of hall; this map has none. Two banks: north-east at 1113,970 and south-west at 1051,1047. Set the stencil rm-one-way across the ledge, tail on the bank, head on the lower floor, clear of water and lines.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F006",
@@ -334,6 +365,13 @@
       "wall-16",
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-38 and wall-39 narrow the tunnel to 8 px at y 1094, the width of the door _jk2"
     }
    ],
    "role": "cartographer",
@@ -348,7 +386,40 @@
    "category": "correctness",
    "title": "Inner doors are drawn as wide as the tunnel",
    "text": "By doors.md these doors are 5 yalms wide, 8 px, in a tunnel of about 14 px. A doorway in a dungeon has its true width (R-06). 56/6 draws it so, with a short built wall from each side (wall-35 to wall-38); here the tunnel runs through with no doorway. Draw the two short walls at: _jk2 at 1056,1094.",
-   "status": "open"
+   "status": "fixed"
+  },
+  {
+   "id": "F007",
+   "role": "compose",
+   "cell": "I-8/a2",
+   "box": [
+    1070,
+    985,
+    1108,
+    1078
+   ],
+   "ids": [
+    "one-way-north",
+    "one-way-south",
+    "ledge-4",
+    "ledge-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The light border of the one-way arrows pales the ledge under it",
+   "text": "Where the two arrows cross ledge-4 near (1099,993) and ledge-2 near (1080,1062), their light border lies over the ledge and pales it to a grey brown for about 15 px, just where the drop is. The halo of a symbol is to take away from fills, but from no line (L-06). Right: the border lies under the wall lines, and only the red arrow crosses the ledge.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
