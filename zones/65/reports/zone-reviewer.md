@@ -1,12 +1,12 @@
-# Zone review r1, zone 65 (Mamook)
+# Zone review r2, zone 65 (Mamook)
 
-Five of the seven findings are fixed. F004 (streams) and F006 (big huts) stay open. Two are new: floor-1 of 65/3 covers the streams (medium), and the big doors of 65/1 have no narrow openings (low).
+F006, F008 and F009 are fixed. F004 stays open for one point, the colour of the streams on 65/3. One new finding, low: the way out of 65/2 has solid sides, all others in the zone are dashed.
+
+F008 is no duplicate of F005. F005 is about two small round huts, F008 about the floor over the streams; only their boxes overlap.
 
 ## What I am unsure of
 
-- **The streams.** The game map shows them on neither map, and the decorator of 65/3 sees dark, leafy mud in the beds. I keep to what 65/1 does. An editor may want them off both maps.
-- **Their colour.** 65/1 has the greener colour of ponds. S-03 gives rivers the other one. As the beds are closed at both ends I count them as standing water and asked 65/3 to follow 65/1. If an editor counts them as rivers, 65/1 has to change.
-- **The huts, F006.** My first text did not say which way the round side points, and the decorator could not see 65/1. In the game the front to the court is a little round, so both drawings have a reason. I ask for that of 65/1, so that only one map changes.
-- **The doors of 65/1.** I missed this in r0; 65/1 has not changed since.
-- **The cut in floor-1** is raised on 65/3 by its own reviewer too, by its words on F004. I raised it here so that it is not lost.
+- **The colour of the streams.** 65/1 has the green of ponds, 65/3 the colour of rivers. I count the beds as standing water, as they are closed at both ends. If an editor counts them as rivers, 65/1 has to change and 65/3 is right. F004 was raised as medium for streams that were missing; what is left of it is smaller.
+- **Whether the streams belong on the maps.** The game map shows them on neither, and in 3D the beds look like dark, leafy mud. An editor may want them off both maps.
+- **The way out of 65/2.** In r1 I called it fixed, as 65/1 had solid sides at its north ends then. 65/1 has dashed ones now, so 65/2 is the odd one.
 - **How 65/1 and 65/2 join** is still a guess: a warp at the doors `_1t1` and `_1t0`. passages.json has no passage between them.

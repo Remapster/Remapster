@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "65",
- "next_id": 10,
+ "next_id": 11,
  "rounds": [
   {
    "loop": 1,
@@ -34,6 +34,18 @@
     "65/1": 2,
     "65/3": 3
    }
+  },
+  {
+   "loop": 1,
+   "round": 2,
+   "at": "2026-12-27T11:28Z",
+   "reviewed": {
+    "65/1": "d27494ba0f88f365d2ee417d0184bb8d55abbde4",
+    "65/2": "51cb085374f4bb2590565a2d992f295e37a436fc",
+    "65/3": "cc16b620066f3168d0f2f09c9c02df3d8af550b6"
+   },
+   "summary": "The three maps now look like one hand: passages, huts, doors and streams agree. Left are the colour of the two streams on 65/3, which is not that of 65/1, and the solid sides of the way out on 65/2.",
+   "taken": 3
   }
  ],
  "findings": [
@@ -188,6 +200,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "The finished map still shows no stream, as floor-1 covers both; the cut is a new finding for the cartographer. One thing is left for the decorator: the streams here have `rm-f-water`, and those of 65/1 `rm-f-pond`, so once they show they would have another colour. Both beds are closed at each end, standing water like the pools beside them. Right: `rm-f-pond` for the fill here too; the shapes and the edge stay."
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "Both streams now show, along the banks and under the walkways. One point is left, the colour: `water.stream-west` and `water.stream-east` still have `rm-f-water` and look grey-brown, while all water on 65/1 has `rm-f-pond` and is green. So the same streams have two colours in one zone (S-03, Z-01). Right: replace the class `rm-f-water` by `rm-f-pond` on these two shapes; the shapes and `rm-s-water_edge` stay."
     }
    ]
   },
@@ -245,7 +264,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The four big huts are drawn otherwise than the same huts on 65/1",
@@ -264,6 +283,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "The huts now have the size and the ring, but they stand the other way round. My text did not say this clearly. On 65/1 the round side points away from the court, into the hill, and the side to the court is a shallow front that bulges about 7 px. Here the round side points into the court and a straight line with square corners stands out in the land. Right, for house-north, after `house.f8`: M877,912 L883,912 L888,916 L896,919 L906,916 L913,912 L916,912 C916,900 908,893 896,893 C885,893 877,900 877,912 Z. The other three are the same shape, turned: the round side south for house-south and house-east, west for house-west. The ring is thinner and paler on 65/1: `rm-s-decoration`, radius 6, in the middle of the half circle, at (896, 905) for house-north. Where the court's wall then no longer reaches a hut, tell the cartographer."
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The four huts now stand as on 65/1: the round side in the hill, the shallow front to the court, the ring thin and pale. The fronts are a little thick from the short walls beside them, which the map's own reviewer has raised."
     }
    ]
   },
@@ -321,7 +347,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "floor-1 lies over both streams, so none shows",
@@ -333,6 +359,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "floor-1 has a hole for each stream, both show, and the walkways lie whole over the east one. It is no duplicate of F005: that one is about the two small round huts at the doors _1tj and _1tk, this one about the floor over the streams. Only their boxes overlap."
     }
    ]
   },
@@ -349,7 +382,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The four big doors do not show as on the other two maps",
@@ -358,6 +391,44 @@
     {
      "loop": 1,
      "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All four doors now have the two short built lines, with an opening of about 6 px, as on 65/2 and 65/3."
+    }
+   ]
+  },
+  {
+   "id": "F010",
+   "map": "65/2",
+   "role": "cartographer",
+   "cell": "I-6/c2",
+   "box": [
+    1112,
+    724,
+    1156,
+    748
+   ],
+   "ids": [
+    "floor-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 2,
+   "title": "The way out at the west side has solid sides, all others in the zone are dashed",
+   "text": "floor-2 goes on past the edge with solid sides. The way is a cave tunnel like the others, and on 65/1 and 65/3 the sides of every way past the edge are now dashed, those at (864, 736) and (928, 736) on 65/1 too. E-02 has them dashed where rock lies over the way, and Z-01 wants one style. Right: `data-covered=\"yes\"` on floor-2, as on 65/1 and 65/3.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 2,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
