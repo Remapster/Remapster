@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "54/10",
- "next_id": 8,
+ "next_id": 9,
  "rounds": [
   {
    "loop": 1,
@@ -438,6 +438,45 @@
      "text": "compose has not changed it: both ledges are still pale beside the arrows"
     }
    ]
+  },
+  {
+   "id": "F008",
+   "zone_finding": "F007",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "C-9",
+   "box": [
+    418,
+    700,
+    1572,
+    1532
+   ],
+   "ids": [
+    "coast.west",
+    "coast.south-west",
+    "coast.north-east",
+    "coast.east",
+    "coast.south-east"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The coast is pale here and strong on the maps beside it",
+   "text": "The outline of the land has half its strength on this map, and full strength on 54/1 (coast.west, coast.bank) and 54/11, which share this water. The game map draws them all alike. Coast looks like a natural wall also where nobody can walk; the half strength is for islets and for floor nobody reaches. Take data-unreached off these five lines. coast.bay, beside the reef nobody reaches, can stay pale.",
+   "status": "open"
   }
  ]
 }
