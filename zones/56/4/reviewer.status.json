@@ -1,0 +1,80 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-27",
+     "reviewed": {
+      "decor.svg": "09f1097cf272e706c0cceacb62e3407edd5d0326",
+      "drawing.svg": "115758046da23729be32610e03aab81f86664fbc",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "8a48746bd2772ca9055acaa60651f2f9c775325b"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "J-8/b1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The end of ledge-12 bends onto the hump instead of round its foot"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "H-11/a1",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The west deck of the east chamber has a way up that is not there"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "I-8/c4",
+       "severity": "low",
+       "category": "missing",
+       "title": "Two nooks of the cavern that people can walk into are cut off"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "H-6/d4",
+       "severity": "low",
+       "category": "design",
+       "title": "The sides of one passage are solid, those of the other three dashed"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-27",
+   "what": "loop 1 r0: open for the roles: 1 medium, 3 low, sent back from the cartographer"
+  }
+ ]
+}

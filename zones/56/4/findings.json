@@ -1,0 +1,163 @@
+{
+ "format": "remapster-findings/2",
+ "map": "56/4",
+ "next_id": 5,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-27T14:55Z",
+   "reviewed": {
+    "decor.svg": "09f1097cf272e706c0cceacb62e3407edd5d0326",
+    "drawing.svg": "115758046da23729be32610e03aab81f86664fbc",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "8a48746bd2772ca9055acaa60651f2f9c775325b"
+   },
+   "coverage": {
+    "H-6": "only the way on to 56/3: open, fades out over 32 px, no seam with the chamber's floor",
+    "I-6": "both chambers match the data, flat at 15 yalm; boulders rightly left out; the way to 56/3 is open",
+    "I-7": "tunnels, bends and junctions follow the data; three rock columns with floor all round them, every way open",
+    "J-6": "the chamber's outline fits the data and the game map; flat, boulders rightly left out",
+    "J-7": "the big rock column wall-5 and the three small ones have floor on all sides as in the data; walls join, ways open",
+    "I-8": "spurs, bridge and pools stand where the heights and the game map have them; the floor under the bridge is open; wall-35 is the rock pillar; the brown tone at the foot of the spurs is the shadow of the drop (H-06)",
+    "J-8": "chamber and way to the cavern are right; the end of ledge-12 bends the wrong way, onto the top of the hump",
+    "F-9": "only the way on to 56/3 at (832,1120): open, dashed under rock, fades out",
+    "G-8": "the way to 56/3 at (864,1024) is open; ledge-11 follows the drop and its free end is where the slope can be walked",
+    "G-9": "chambers, columns and tunnels follow the data; ledge-9 ends where the slope evens out; the wall closes the chamber from the one south of it as in the data",
+    "H-8": "west cavern, pool, south spur and bridge match the data and the game map; the tapering nook at the top of the north wall is cut off, see the finding",
+    "H-9": "ledge-10 follows the drop, columns and tunnels follow the data; the gate frame's posts near (1056,1094) are small and rightly left out, the way there is open",
+    "G-10": "both decks of the west chamber have their stairways and edges as in the data; tunnels, columns and the way in are right",
+    "H-10": "tunnels, columns and the north-east chamber follow the data; the boulder there is rightly left out",
+    "G-11": "both decks of the middle chamber are right, stairways included; the walls join",
+    "H-11": "the west deck shows a way up that is not there, see the finding; the east deck and the way to 56/8 are right"
+   },
+   "summary": "The map follows the data and the game map closely: every tunnel, chamber, passage, pool and the bridge are there and open. One deck in the east storehouse chamber is drawn with a way up that does not exist. The rest is small: one ledge's end, two cut-off nooks and the sides of one passage."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "J-8/b1",
+   "box": [
+    1240,
+    976,
+    1258,
+    996
+   ],
+   "ids": [
+    "ledge-12"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The end of ledge-12 bends onto the hump instead of round its foot",
+   "text": "ledge-12 turns north at (1246,987) and ends at (1249,981), on the top of the rock hump, which is flat there at about 19 yalm. The drop goes the other way: at y 988 to 990 the ground falls from about 16 yalm at x 1248 to 12 at x 1246, and it evens out near (1248,992). Right: from (1242,987) on to about (1247,988) and south to end near (1248,992), as ledge-9, ledge-10 and ledge-11 follow the hump in the three chambers of the same kind.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "H-11/a1",
+   "box": [
+    964,
+    1365,
+    987,
+    1380
+   ],
+   "ids": [
+    "floor-11",
+    "ledge-21",
+    "ledge-22"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The west deck of the east chamber has a way up that is not there",
+   "text": "floor-11 runs along y 1368 to 1376 as far as x 985 and is open to the aisle, as if a stairway led up. There is none: the height map has 15.3 yalm from x 974 to 985 there, the chamber's floor, and the texture shows ground with crates. In the other five decks the height rises from 15.9 to 19 yalm at that spot. The decorator's handoff east-chamber-west-deck says the same, and I agree. Right: deck floor only west of x 973 in that strip, and its edge as one closed line from the wall along y 1368 to x 973, down to y 1376, east to x 983 and on as ledge-22 runs now. The chamber's floor lies outside it. No treads are needed.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "I-8/c4",
+   "box": [
+    1156,
+    1068,
+    1170,
+    1084
+   ],
+   "ids": [
+    "wall-4",
+    "wall-3",
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Two nooks of the cavern that people can walk into are cut off",
+   "text": "The walkable floor runs into a pointed nook in the south wall, from (1157,1073) to its tip at (1162,1081) and back to (1167,1071). The wall passes straight over its mouth. It is about 5 yalm deep and 5 wide, more than W-07 lets go, and smaller nooks are kept in the chambers. Right: the wall and floor-1 follow it in a few points. Also in: H-8, the same nook in the north wall, from (1011,973) to its tip at (1014,967) and back to (1019,974).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "cartographer",
+   "cell": "H-6/d4",
+   "box": [
+    1054,
+    790,
+    1090,
+    810
+   ],
+   "ids": [
+    "floor-5"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The sides of one passage are solid, those of the other three dashed",
+   "text": "The way on to 56/3 at (1088,800) has solid sides, while those at (832,1120), (864,1024) and (1056,1344) are dashed. All four are the same kind of tunnel under rock, and the 3D view of the whole zone shows rock over this one too. compose judged floor-5 as not covered. Right: data-covered=\"yes\" on floor-5, so that its sides are dashed as well (E-02, Z-01).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
