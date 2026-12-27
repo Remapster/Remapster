@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "44/1",
- "next_id": 7,
+ "next_id": 10,
  "rounds": [
   {
    "loop": 1,
@@ -241,6 +241,133 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F007",
+   "zone_finding": "F004",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "I-6",
+   "box": [
+    763,
+    743,
+    1159,
+    1060
+   ],
+   "ids": [
+    "wall-112",
+    "wall-113",
+    "wall-114",
+    "wall-115",
+    "wall-116",
+    "wall-117",
+    "wall-118",
+    "wall-119"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The islets have full-strength lines, on 44/2 half",
+   "text": "The same islets are drawn in two ways. Nobody can reach them, so their lines have half their opacity (S-02, F-03), as on 44/2. Put data-unreached=\"1\" on these eight outlines. Also in: G-6, H-5, F-7.",
+   "status": "open"
+  },
+  {
+   "id": "F008",
+   "zone_finding": "F005",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-9",
+   "box": [
+    859,
+    1208,
+    885,
+    1251
+   ],
+   "ids": [
+    "wall-88",
+    "wall-t291ac",
+    "wall-t3097f",
+    "wall-t4c568",
+    "wall-89",
+    "wall-tb7cc7",
+    "wall-97",
+    "wall-t511f2",
+    "wall-tbec1a",
+    "wall-t17fe1",
+    "wall-t89bcf",
+    "wall-tc88df",
+    "wall-99",
+    "wall-90",
+    "wall-te3d3a",
+    "wall-t90fc1"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "title": "Sixteen rocks are holes in the floor here, none on 44/2",
+   "text": "The clearings and beaches have closed wall lines round boulders with the floor cut out. The same boulders stand on 44/2, where none is drawn. walkable.geojson has no hole at any of the seven I checked, on either map, and the game map shows none, so by the data the floor goes on there. Take out these sixteen outlines and close the floor under them, as on 44/2. If you find that they do stop a player, refuse this and say how you can tell; then 44/2 needs them. Also in: G-8, H-8, I-8, F-9, J-9, H-9, I-10, H-11.",
+   "status": "open"
+  },
+  {
+   "id": "F009",
+   "zone_finding": "F006",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-5",
+   "box": [
+    948,
+    722,
+    1098,
+    800
+   ],
+   "ids": [
+    "water.bay"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The sea stops short at its two mouths, on 44/2 it goes on",
+   "text": "water.bay ends at y 722 in the north and x 622 in the west. So it fades from about y 790, inside the mouth, with straight sides at x 960 and 1088, and the islet at 1052,751 stands on almost bare paper. The data has water on past both mouths, and 44/2 keeps the full colour through them and fades out beyond (S-05). Draw the water farther out past both mouths, widening as on 44/2, there to about y 646 and x 584. Also in: E-9.",
+   "status": "open"
   }
  ]
 }
