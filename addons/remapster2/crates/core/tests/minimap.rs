@@ -446,3 +446,20 @@ fn a_picture_that_could_not_be_drawn_is_left_out() {
     g.settle(&now);
     assert_eq!(g.list.vertices.len(), whole - 6);
 }
+
+/// Everything that the tile thread makes is finished within the same frames: the map is there before the names and the paper.
+#[test]
+fn the_map_itself_comes_before_what_lies_on_it() {
+    let (mut game, now) = (Game::themed(PAPER), snapshot(1, 0.0, 0.0, 0.0));
+    let mut came = vec![];
+    for _ in 0..60 {
+        while let Some(done) = game.worker.step(&game.wanted) {
+            game.core.done(done);
+        }
+        game.frame(&now);
+        came.extend(game.renderer.came.iter().copied());
+    }
+    let first = |of: fn(&Tex) -> bool| came.iter().position(of).unwrap();
+    let map = first(|t| matches!(t, Tex::Tile(_)));
+    assert!(map < first(|t| *t == Tex::Labels) && map < first(|t| matches!(t, Tex::Paper(_))), "{came:?}");
+}
