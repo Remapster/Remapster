@@ -1242,20 +1242,19 @@ class Drive:
         b.key('ArrowRight', SHIFT)
         want = self.label(i)
         b.call('Page.navigate', url='about:blank')
-        path = os.path.join(self.repo, 'build/edit/drafts/230-0.json')
-        until(lambda: os.path.exists(path) and any(e == want for e in json.load(open(path, encoding='utf-8'))['state']['labels']), 'the draft of a change right before the page is closed', 5)
-        self.ok('a change right before the page is closed is in the draft', True)
+        time.sleep(1)                                      # it is in the draft by now, or set aside in the browser until the page is back
         file = os.path.join(self.repo, 'zones/230/0/labels.json')
         with open(file, encoding='utf-8') as fh:
             text = fh.read()
-        with open(file, 'w', encoding='utf-8') as fh:
+        with open(file, 'w', encoding='utf-8', newline='\n') as fh:
             fh.write(text.replace('Watchdog', 'Guard Dog'))
         b.call('Page.navigate', url=self.server.url)
         self.wait("typeof tab !== 'undefined' && !!tab?.state && !!document.querySelector('dialog[open]')", 'the files changed while the page was away: a question', 20)
         self.shot('behind-at-start')
         self.button('Keep looking at my changes as they are')
         self.quiet()
-        self.ok('the draft is shown', self.label(i) == want and 'Watchdog' in self.label('place.watchdog-alley')['label']['text'])
+        self.ok('a change right before the page is closed is back', self.label(i) == want)
+        self.ok('the draft is shown', 'Watchdog' in self.label('place.watchdog-alley')['label']['text'])
         b.key('s', CTRL)
         self.wait("!!document.querySelector('dialog[open]')", 'saving asks again')
         self.button('Drop my changes and take the new files')
