@@ -1,0 +1,294 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "79302c1ae61ee1f9259c558cb3fca2d9c7580526",
+    "features.geojson": "ad58579e7ff2db613fbd247108df793d7ef94562",
+    "frame.json": "ed8b0361e8afd8921c397223210c971addbc1b7d",
+    "trim.json": "b851e8bf0be170e6ccabe9db1599112bb5fd9ced",
+    "walkable.geojson": "35b340f14ee20f8ae33a1b68e01e501a9415d75c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "chamber-rock-a",
+   "text": "A rock about 3 yalm high in the middle of a round chamber. The floor climbs round it, and the cliff from the rock to the wall parts the low end (about 9 yalm) from the high end (about 15). The game map leaves out both. Nobody needs to get onto the rock.",
+   "applies_to": {
+    "box": [
+     728,
+     926,
+     746,
+     945
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "chamber-rock-b",
+   "text": "A rock about 3 yalm high in the middle of a round chamber. The floor climbs round it, and the cliff from the rock to the wall parts the low end (about 9 yalm) from the high end (about 15). The game map leaves out both. Nobody needs to get onto the rock.",
+   "applies_to": {
+    "box": [
+     855,
+     925,
+     873,
+     945
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "chamber-rock-c",
+   "text": "A rock about 3 yalm high in the middle of a round chamber. The floor climbs round it, and the cliff from the rock to the wall parts the low end (about 9 yalm) from the high end (about 15). The game map leaves out both. Nobody needs to get onto the rock.",
+   "applies_to": {
+    "box": [
+     983,
+     911,
+     1001,
+     931
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "chamber-rock-d",
+   "text": "A rock about 3 yalm high in the middle of a round chamber. The floor climbs round it, and the cliff from the rock to the wall parts the low end (about 9 yalm) from the high end (about 15). The game map leaves out both. Nobody needs to get onto the rock.",
+   "applies_to": {
+    "box": [
+     1117,
+     855,
+     1137,
+     873
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "chamber-rock-e",
+   "text": "A rock about 3 yalm high in the middle of a round chamber. The floor climbs round it, and the cliff from the rock to the wall parts the low end (about 9 yalm) from the high end (about 15). The game map leaves out both. Nobody needs to get onto the rock.",
+   "applies_to": {
+    "box": [
+     989,
+     1111,
+     1009,
+     1129
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "terraces-west",
+   "text": "The two terraces at 14 to 16 yalm are drawn from the heights, with a cliff line down to the hall floor. The upper way crosses by the rope bridge; the lower way runs under the bridge, over the strip of ground between the two small pits. Both ways are open.",
+   "applies_to": {
+    "box": [
+     832,
+     964,
+     962,
+     1092
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "terraces-east",
+   "text": "As in the west hall: terraces from the heights, the upper way over the rope bridge, the lower way under it between the two small pits.",
+   "applies_to": {
+    "box": [
+     1088,
+     900,
+     1216,
+     1018
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pits",
+   "text": "The four large pits and the four small ones beside the bridges are marked as pits, for the one dark tone the game map gives them. The data also has flat square tiles of water in them; their edges are no shore. If the pits are to show water, take off data-pit first.",
+   "applies_to": {
+    "box": [
+     808,
+     935,
+     1240,
+     1048
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "small-pits",
+   "text": "The small pits run on under the bridge and the terraces in the data. They are drawn beside the bridge only, as on the game map, and slivers of 2 to 4 px next to the terraces are left out. The east hall is the same.",
+   "applies_to": {
+    "box": [
+     868,
+     1000,
+     926,
+     1048
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "standing-rocks",
+   "text": "Four large rocks stand on the hall floors, at (830,1055), (966,996), (1068,980) and (1149,933). They are drawn as closed outlines though the game map has none, as people walk round them. The one at (966,996) is drawn a little north of its place, to stay clear of the pit's line.",
+   "applies_to": {
+    "box": [
+     820,
+     923,
+     1158,
+     1062
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "store-decks",
+   "text": "Five wooden store decks at 19 yalm, over ground at 15. Flights of steps climb to four of them between y 1240 and 1248: at x 1001-1012 (up to the east), 1037-1048 (up to the west), 1065-1076 and 1129-1140 (up to the east). They are left as plain floor for the stairs. The deck at (1103,1253) has no steps in the texture or the heights.",
+   "applies_to": {
+    "box": [
+     998,
+     1236,
+     1150,
+     1270
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "columns",
+   "text": "Three columns at each of the six junctions, drawn as closed outlines. The game map leaves them out.",
+   "applies_to": {
+    "box": [
+     912,
+     848,
+     1202,
+     1200
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gates",
+   "text": "Grille gates at (1184,890), (928,1094), (992,1216), (1056,1216) and (1120,1216) are plain openings as wide as the way.",
+   "applies_to": {
+    "box": [
+     916,
+     886,
+     1196,
+     1220
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "79302c1ae61ee1f9259c558cb3fca2d9c7580526",
+    "features.geojson": "ad58579e7ff2db613fbd247108df793d7ef94562",
+    "frame.json": "ed8b0361e8afd8921c397223210c971addbc1b7d",
+    "trim.json": "b851e8bf0be170e6ccabe9db1599112bb5fd9ced",
+    "walkable.geojson": "35b340f14ee20f8ae33a1b68e01e501a9415d75c"
+   },
+   "outputs": {
+    "drawing.svg": "278d54f513b0bcd92bc35212b45a93e435e88e63"
+   }
+  }
+ ]
+}
