@@ -83,6 +83,65 @@
     "K-15": "coast as on the game map; clean"
    },
    "summary": "The map reads well: ways, fields, caves, coast, names and exits follow the game map and the data, and every exit can be reached. Two faults need work: a rock step in the big field at H-8 has no line, and the east watchtower hides the room people enter there. One clump of trees near Cape Mazklah does not show."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-27T09:17Z",
+   "reviewed": {
+    "decor.svg": "62df3174de2f2e9736e0afdad0681c1c23de61b4",
+    "drawing.svg": "79976464637d26dcb2f1eb8c12d3e8fb98f73f9d",
+    "labels.json": "d4c602cc09fab11acfc6187fcc8f935b21a5d406",
+    "map.svg": "e027b2859a6d4ffd6afd84aaa83dd68bacca9f48"
+   },
+   "coverage": {
+    "G-7": "only the trees of the thickets changed; pond, cave and ways clean",
+    "H-7": "only trees changed; ways clean",
+    "G-8": "only trees changed; clean",
+    "H-8": "both rock steps have a tapering ledge that starts on its wall, ledge-t89cd1 and ledge-5; the slope of about 19 px between their ends stays open; clean",
+    "I-9": "only trees changed; clean",
+    "J-9": "room floor-15 and its west opening show, the watchtower stands whole behind it and rises over wall-7; doors and decor-check lines are this drawing, meant; clean",
+    "I-10": "only trees changed; way to Al Zahbi open; clean",
+    "I-7": "only trees changed; tower, cave and leader clean",
+    "J-7": "only trees changed; clean",
+    "I-8": "only trees changed; hidden way clean",
+    "J-8": "top of the east watchtower comes in at b4 below thicket-27, no tree over it; clean",
+    "E-7": "unchanged beside the changed cells; clean",
+    "F-7": "only trees changed; clean",
+    "E-8": "thicket-12 shows its trees south of the arrow, clear of it and of the coast; clean",
+    "F-8": "thicket-12 shows its trees, clear of the cave and thicket-16; clean",
+    "D-5": "unchanged; clean",
+    "E-5": "only trees changed; clean",
+    "E-6": "only trees changed; clean",
+    "F-5": "only trees changed; clean",
+    "G-5": "unchanged; clean",
+    "F-6": "only trees changed; cave clean",
+    "G-6": "only trees changed; clean",
+    "H-5": "unchanged; clean",
+    "H-6": "only trees changed; clean",
+    "I-6": "unchanged; clean",
+    "K-8": "only trees changed; clean",
+    "L-8": "only trees changed; clean",
+    "E-9": "only trees changed; leader clear; clean",
+    "F-9": "only trees changed; watchtower clean",
+    "E-10": "unchanged; clean",
+    "F-10": "only trees changed, clear of the coast; clean",
+    "H-9": "only trees changed; ways clean",
+    "G-10": "only trees changed; clean",
+    "H-10": "only trees changed; way to Wajaom Woodlands open; clean",
+    "L-9": "only trees changed; clean",
+    "M-9": "unchanged; clean",
+    "L-10": "unchanged, coast fades out as meant; clean",
+    "M-10": "unchanged, coast fades out as meant; clean",
+    "D-4": "unchanged; clean",
+    "E-4": "unchanged; clean",
+    "F-4": "unchanged; clean",
+    "M-7": "unchanged; clean",
+    "M-8": "unchanged; clean",
+    "G-11": "unchanged; clean",
+    "G-12": "unchanged; clean"
+   },
+   "summary": "All three findings are fixed and nothing new is wrong. The map reads well: ways, fields, caves, coast, names and exits follow the game map and the data, and every exit can be reached."
   }
  ],
  "findings": [
@@ -102,7 +161,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The rock step across the big field has no line",
@@ -127,6 +186,13 @@
       "floor-1",
       "wall-13"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-t89cd1 runs from wall-4 to about (1031,1064) and tapers there. The cartographer also drew ledge-5 at the second step, where the ground falls 2.4 yalm between x 1046 and 1047; the slope between their ends stays open."
     }
    ]
   },
@@ -147,7 +213,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The east watchtower hides the room people enter by door _1g0",
@@ -172,6 +238,13 @@
       "east-tower.door",
       "east-tower.window"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The room floor-15 and its opening to the west show in full; the watchtower stands whole just north of it and rises over wall-7."
     }
    ]
   },
@@ -190,7 +263,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "thicket-12 shows no tree",
@@ -212,6 +285,13 @@
      "changed": [
       "thicket-12"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "thicket-12 now shows its trees south of the arrow to Halvung, clear of the arrow, the cave and thicket-16."
     }
    ]
   }

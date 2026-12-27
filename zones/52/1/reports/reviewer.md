@@ -1,21 +1,18 @@
-# Review r0 of 52/1, Bhaflau Thickets
+# Review r1 of 52/1, Bhaflau Thickets
 
-All 67 cells were looked at. Three findings: two medium, one low.
-
-- H-8: a rock step in the big field has no line (cartographer).
-- J-9: the east watchtower hides the room behind door _1g0 (decorator).
-- F-8, E-8: thicket-12 shows no tree (decorator).
+All 45 cells of this review were looked at. F001, F002 and F003 are fixed; there is no new finding.
 
 ## What I am unsure of
 
-- **East watchtower.** The game map draws the tower right where the room is. The style guide lets only gold buildings hide floor, so I raised it, but an editor may prefer the tower at its true place.
-- **Rock step in H-8.** The walkable data is cut along its western half only. The heights and the 3D view show the step going on to about x 1031; where exactly it stops being too steep is a judgement.
-- **The two beaches and the hills.** The data does not prove that players cannot get there. I accepted the drawing, as it follows the game map.
-- **The two exits to Aydeewa Subterrane** have a leader and no arrow. The western leader crosses the pale ledge of the beach and the side of its own cave. I accepted both, as there is no room for the names nearer by.
+- **East watchtower.** It now stands about 35 px north of its true place, so that the room at its foot shows. An editor may prefer it at its true place, over the room.
+- **Rock steps in H-8.** Where exactly each step becomes a slope people walk is a judgement. The walkable data is cut along the western part of ledge-t89cd1 only, and not along ledge-5.
+- **The two beaches and the hills.** The data does not prove that players cannot get there. The drawing follows the game map.
+- **The two exits to Aydeewa Subterrane** have a leader and no arrow, and the western leader crosses the pale ledge of the beach and the side of its own cave. I accepted both for lack of room.
 
 ## Lines of the tools that are no findings
 
-- The six loose ends are the coast fading out, as on the game map.
-- Door _1g3 stands in the open mouth of the Alzadaal cave.
-- Names over water: there is no room on the land.
-- Most drops listed are on the hills between the ways, which are left out on purpose. I did not look at each of them.
+- Six loose ends are the coast fading out; the two new ones are the open ends of the ledges in H-8.
+- Door _1g3 stands in the open mouth of the Alzadaal cave; door _1g0 has its opening in the room's outline.
+- The fills of Ulhaba Signal Tower and the east watchtower lie over a wall on purpose.
+- Most drops listed are on the hills between the ways, which are left out on purpose.
+- The trees of the other thickets moved a little, though their outlines did not change; compose placed them anew.
