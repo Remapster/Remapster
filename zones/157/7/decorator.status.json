@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "561d65ae3b9becbe4a6a8717196a8cd2854316c5",
+    "edges.geojson": "c0987475ae970112c147e7bb60b9d8cc71c2bd22",
+    "features.geojson": "7f7ed8c3564f700c529cde9751a26606350b182d",
+    "frame.json": "9dd96e21d550054d1906097cef4f938f5bf50c9d",
+    "trim.json": "7a4ff167b2e0a4a8d9eae06689f55fd5846422a2",
+    "walkable.geojson": "ef0546ffab505b4a88ecebc8f52e18f03260dd80"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "tower-outline",
+   "text": "The large faint outline round the hall is the outer line of the tower as the game map draws it. The data has no shape for it, so it is traced from the game map, thin and pale (data-unreached), because nobody can reach it. Its middle is at about (1018, 1019), some 6 px off the middle of the hall, as on the game map.",
+   "applies_to": {
+    "box": [
+     484,
+     485,
+     1552,
+     1553
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "seventh-floor",
+   "text": "The label Seventh Floor stands where the game map prints it under the title, without the two tildes. If the title that mapgen adds already names the floor, take the label out.",
+   "applies_to": {
+    "box": [
+     926,
+     400,
+     1122,
+     443
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs-cut",
+   "text": "The treads end at the cut at y 832 in the west. The way past it is only the start of what goes on to 157/8, over hall floor, so it has none. They are 9 degrees apart, about 6 px in the middle of the flight.",
+   "applies_to": {
+    "box": [
+     772,
+     772,
+     892,
+     892
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "pillars-not-drawn",
+   "text": "The free pillars of the hall, some 12 px across, are not drawn: the game map shows none. The cartographer left them out too.",
+   "applies_to": {
+    "box": [
+     742,
+     850,
+     1306,
+     1210
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "561d65ae3b9becbe4a6a8717196a8cd2854316c5",
+    "edges.geojson": "c0987475ae970112c147e7bb60b9d8cc71c2bd22",
+    "features.geojson": "7f7ed8c3564f700c529cde9751a26606350b182d",
+    "frame.json": "9dd96e21d550054d1906097cef4f938f5bf50c9d",
+    "trim.json": "7a4ff167b2e0a4a8d9eae06689f55fd5846422a2",
+    "walkable.geojson": "ef0546ffab505b4a88ecebc8f52e18f03260dd80"
+   },
+   "outputs": {
+    "decor.svg": "6c7924ed3700962599eb8ee2f1f584218ea4cb59",
+    "labels.json": "3cd45790dfc0b5b04fadf022a67bad7171e842bd"
+   }
+  }
+ ]
+}
