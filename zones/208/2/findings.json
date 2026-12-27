@@ -61,6 +61,59 @@
     "G-14": "basin drawn as a pit with a closed line and fill up to it; the data shows a dry drop nobody reaches, so no water is right; cave walls meet its line"
    },
    "summary": "The map agrees with the game map and the data: every way is open, the walls join, both exits are named and the lower tunnels are clearly told apart from the cave above them. Two blemishes are left: the floor of the niche at F-10 changes in the wrong place, and a faint band crosses the west exit."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-27T13:04Z",
+   "reviewed": {
+    "decor.svg": "e9760217eef8e381f35791da9e8f1d1ac94de459",
+    "drawing.svg": "e92e96c86dbda6b855aa812d37cb498fbd4d23da",
+    "labels.json": "efb141e941aa99676e1303d1e4fafbe212d6e769",
+    "map.svg": "9cb4855ef639073a743ec5699754de1867107488"
+   },
+   "coverage": {
+    "I-6": "unchanged: both walls of the bend whole",
+    "J-6": "unchanged: both walls run on into the passage",
+    "I-7": "unchanged: bend whole on both sides",
+    "J-7": "the way past the exit now has solid walls that fade out, arrow clear above it",
+    "G-7": "wall-13 outlines the rock where the texture has it, paper inside, room to walk all round",
+    "H-7": "wall-14 outlines the second rock, tunnel mouth beside it stays open",
+    "G-8": "wall-15 outlines the third rock at its place, clear of the tunnel mouth",
+    "H-8": "lower half of wall-14, closed; cave wall unchanged and whole",
+    "F-8": "unchanged bend, both walls whole",
+    "F-9": "unchanged: tunnel and niche open into the gallery, corners joined",
+    "G-9": "unchanged: gallery narrows to the corridor, corners joined",
+    "H-9": "unchanged: corridor opens into the hall, pillar closed and free",
+    "J-8": "walls run on solid past the zone line with no break where the way past begins",
+    "I-9": "unchanged: hall and corridor joined, open",
+    "J-9": "unchanged: both corners of the bend joined",
+    "C-9": "unchanged: round end of the west niche whole",
+    "D-9": "unchanged: niche and tunnel open into the gallery",
+    "D-10": "wall-10 begins here, clear of the walls, way past it on both sides",
+    "E-9": "unchanged: both gallery walls straight and whole",
+    "E-10": "wall-10 is closed and at the rock's place in the texture; cave wall whole",
+    "F-10": "the niche's floor now changes at y 1229 as in the texture, built and natural walls joined there",
+    "L-9": "wall-11 closed round the rock at its place; cave wall whole",
+    "M-9": "both ledges follow the rim, join the cave wall and leave the gentler south side open; trap floor plain, so doors' note on _5sp is fine",
+    "L-10": "lower edge of wall-11 closed; tunnel mouth open",
+    "M-10": "wall-12 closed round the rock at its place, way free on both sides",
+    "K-10": "unchanged: niche end whole",
+    "K-11": "unchanged: niche opens into the gallery",
+    "L-11": "unchanged: gallery end closed, tunnel open",
+    "D-11": "unchanged: cave wall whole",
+    "E-11": "both ledges follow the rim, join the cave wall at their ends and leave the gentler west side open; the covered tunnel stays readable under them, and doors' note on _5so is that dashed wall-7",
+    "D-12": "unchanged: fork open three ways",
+    "E-12": "unchanged: tunnel bend whole",
+    "C-12": "bend whole on both sides; the west wall only shifted by a hair with the new way past",
+    "C-13": "the way past the exit is solid and fades out; the faint darker band across it at y 1608 is still there (F002)",
+    "D-13": "unchanged: bend south of the fork whole",
+    "E-13": "unchanged: tunnel bend whole",
+    "E-14": "unchanged: tunnel bend whole",
+    "F-14": "wall-16 closed round the larger rock where the texture has it, room on both sides",
+    "G-14": "unchanged: pit closed and filled up to its line, cave walls meet it"
+   },
+   "summary": "The map is in good order: the pit rims, the larger rocks, the niche floor and the ways past the exits are put right, and the changes brought no new fault. Only the faint band across the west exit is left, a low finding for compose."
   }
  ],
  "findings": [
@@ -80,7 +133,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The floor of the niche changes 9 px too far south",
@@ -106,6 +159,13 @@
       "wall-t6a3ec",
       "wall-t2fba7"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-9 and floor-11 now meet at y 1229, where the texture changes, and wall-4 joins the built walls there without a gap"
     }
    ]
   },
@@ -137,6 +197,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "the band is still there: at y 1608 to 1609 the floor is 221,188,122 against 227,194,126 on both sides, the same as before; for compose, no role has to act"
     }
    ]
   },
@@ -169,6 +236,13 @@
       "ledge-2",
       "ledge-t8b4c1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-1 and ledge-t42baf at E-11, ledge-2 and ledge-t8b4c1 at M-9 follow the steep rim in the height map, join the cave walls and leave the gentler side open"
     }
    ],
    "role": "cartographer",
@@ -187,7 +261,7 @@
    "category": "missing",
    "title": "The sand pit has no line at its rim",
    "text": "The floor drops about 4 yalms into the pit round (630, 1398), from 14.5 to 10.1. Its rim falls 2 to 3 yalms within about 1 yalm, which people cannot walk up (W-05). Map 6 draws this rim for the same pit (ledge-teab7c, ledge-3 round (650, 906)); here nothing shows that the ground drops. Right: a natural ledge along the rim, about through (604, 1424), (594, 1408), (592, 1398), (599, 1380), (611, 1365), (630, 1359), (654, 1356), joined to the cave's wall at its ends and open at the gentler part near (590, 1387), as map 6 is open on its east side. Look at the exact line in the height map. The pit round (1654, 1162) lacks its rim in the same way: about (1690, 1183), (1672, 1194), (1654, 1199), (1628, 1188), (1615, 1162), (1612, 1138), gentler near (1644, 1201). Also in: M-9.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F004",
@@ -221,6 +295,13 @@
       "wall-15",
       "wall-16"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-10 to wall-16 are closed natural outlines at the rocks' places in the texture, with paper inside and no hole mark; the rock near (1592, 1253) hardly shows in the height map, so it can stay out"
     }
    ],
    "role": "cartographer",
@@ -238,7 +319,7 @@
    "category": "missing",
    "title": "The big rocks in the caves are left out",
    "text": "Map 1 draws the rocks in its caves from about 15 square yalms and 3 yalms tall as closed natural outlines; this map draws none of the same size, so the caves look like two levels of detail (Z-01). Here: (1574, 1212), 25 square yalms, and (1626, 1235), 14, in the east cave, and (573, 1318), 15, in the cave at E-11. Judge the rocks in the north cave the same way; smaller ones can stay out. Right: a closed rm-s-wall along each rock's foot, with the floor open inside and no hole mark.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F005",
@@ -268,6 +349,13 @@
       "floor-2",
       "floor-5"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the walls past both exits are solid and fade out, and run on from the map's walls without a break"
     }
    ],
    "role": "cartographer",
@@ -286,7 +374,7 @@
    "category": "design",
    "title": "The ways past the exits are dashed",
    "text": "Past the exits the walls are drawn solid and fading on maps 1, 4, 6, 7 and 8, and dashed here, though the ways are of the same kind: roofed corridors and tunnels that run on, with nothing more over them than over the rest of the map. The game map draws the ways on in solid lines too, where it shows them. One zone has one style for this (Z-01, E-02). Right: data-covered=\"no\" on floor-13 and floor-2. Also in: C-13.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
