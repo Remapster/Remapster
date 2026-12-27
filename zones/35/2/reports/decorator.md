@@ -1,6 +1,9 @@
-# Decorator, 35/2, round r0
+# Decorator, 35/2, round r1
 
-There were no remarks and no findings.
+## Findings
+- F002, fixed: the eleven rings have no fill, so the floor shows inside. The central ring is open at the south, where its ramp comes up. The ten rings in the hexagons are open on the side of their ramps too, which the finding did not ask for: the ramp there is the same.
+
+There were no remarks. The rest is as in r0.
 
 ## Drawn
 - Landmarks: the ring on three legs in the central shaft, and the same one in each of the ten tower hexagons.

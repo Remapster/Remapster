@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "151fa743cb0ea897bcac4a022ae5dca72de5f08b",
+    "edges.geojson": "2dfe16e905ea1333a67089ad8bcf5cea6d1f5805",
+    "features.geojson": "cce717f89007432c75611f272d1b4863476bb113",
+    "frame.json": "004549a51e89e4aa25335c90b4f4381a572b0e2c",
+    "trim.json": "8432aa1951ace517afb59cc017902c716964d5f2",
+    "walkable.geojson": "d72860aaa4d1ad9431526c12a6497480d4a1506f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -61,7 +79,7 @@
   },
   {
    "id": "machines",
-   "text": "The ring on three legs in the central shaft and in the ten hexagons of the towers comes from the texture and the 3D view. The game map does not draw it. Its position and legs follow the data.",
+   "text": "The ring on three legs in the central shaft and in the ten hexagons of the towers comes from the texture and the 3D view. The game map does not draw it. The rings are platforms people walk on, so they have no fill and are open on the side of their ramp. The central ring is a half ring: the pit outline round the platform closes its sides.",
    "applies_to": {
     "box": [
      417,
@@ -111,6 +129,23 @@
    },
    "outputs": {
     "decor.svg": "720bf9d7a62ed7675a3facf711a0edc6eeea8727",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "151fa743cb0ea897bcac4a022ae5dca72de5f08b",
+    "edges.geojson": "2dfe16e905ea1333a67089ad8bcf5cea6d1f5805",
+    "features.geojson": "cce717f89007432c75611f272d1b4863476bb113",
+    "frame.json": "004549a51e89e4aa25335c90b4f4381a572b0e2c",
+    "trim.json": "8432aa1951ace517afb59cc017902c716964d5f2",
+    "walkable.geojson": "d72860aaa4d1ad9431526c12a6497480d4a1506f"
+   },
+   "outputs": {
+    "decor.svg": "0cbb5ebb49c3f73b7385ad26b01305c7f87d86a2",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
