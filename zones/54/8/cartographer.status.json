@@ -1,0 +1,156 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "3b4226cd5a722ba59f9768d0db868adcba592a2f",
+    "features.geojson": "b56d3a8fd5e244adf7f6a91d6658984f63b4b079",
+    "frame.json": "3ed52941cfe584c21ac07bad68cf2a8f52083268",
+    "trim.json": "47297462b1a79a39e31d9f4232ce2410a6b21904",
+    "walkable.geojson": "d8e831338c343c851138b6aec2b0df649f1f00de"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "platforms-drawn",
+   "text": "Three wooden platforms the game map leaves out, decks about 4 yalm over the cave floor. Each has one ramp at its east end, between the two parallel walls; it is open at the foot and joins the deck at the wall side. The ramps are slopes without steps, so they need no stairs. The ramp sides end at the deck's front edge; the true foot lies 2 px further out.",
+   "applies_to": {
+    "box": [
+     972,
+     964,
+     1001,
+     1048
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cells-under-decks",
+   "text": "Room 579 is six cells, three under each of two decks, drawn as one outline per platform with shared partitions. They lie under a deck and not under a room, so they are solid, not dashed: at 6 px a cell, dashes would be crumbs. Each front has its door gap against one partition and no stub on that side, which keeps the 3 px doors readable. The floor under the lines has the deck's colour. Each door has a few small steps outside it, too small to draw.",
+   "applies_to": {
+    "box": [
+     972,
+     1000,
+     993,
+     1048
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "gates",
+   "text": "Short built lines narrow the corridors at four gates to the true door width of 8 px; the game map shows the full corridor width.",
+   "applies_to": {
+    "box": [
+     1020,
+     960,
+     1150,
+     1064
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-pillars-drawn",
+   "text": "Closed outlines in the two east caves are rock from floor to ceiling, not holes or pits. The game map leaves them out. Marker map_h falls inside the large one.",
+   "applies_to": {
+    "box": [
+     1042,
+     976,
+     1134,
+     1078
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "passages-open",
+   "text": "All three ways to 54/11 are open; the game map closes the south and east ones. North and east lead out under overhanging rock to open ground, south to another cave.",
+   "applies_to": {
+    "box": [
+     1048,
+     924,
+     1188,
+     1124
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "crates-left-out",
+   "text": "The drops still reported in the west caves are crates, barrels and stacked goods, left out as clutter.",
+   "applies_to": {
+    "box": [
+     968,
+     976,
+     1012,
+     1080
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "3b4226cd5a722ba59f9768d0db868adcba592a2f",
+    "features.geojson": "b56d3a8fd5e244adf7f6a91d6658984f63b4b079",
+    "frame.json": "3ed52941cfe584c21ac07bad68cf2a8f52083268",
+    "trim.json": "47297462b1a79a39e31d9f4232ce2410a6b21904",
+    "walkable.geojson": "d8e831338c343c851138b6aec2b0df649f1f00de"
+   },
+   "outputs": {
+    "drawing.svg": "ccdb918e1e65558a4f061f2b5370a7880985227a"
+   }
+  }
+ ]
+}
