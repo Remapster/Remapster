@@ -1,0 +1,77 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "b0ec14e6c8c022f00245a81f26730f1ef430d446",
+    "edges.geojson": "641a2c03b4bfbbdcc5b46731423f49f8afdcc0da",
+    "features.geojson": "d807ef9507e882de0427b5b03eb294f8a1850b32",
+    "frame.json": "bb40cc0b3ad1713fc7844ed8c031e5a62eb9120c",
+    "trim.json": "3bc9b54f0b5b46e0d05bac6ddf0d046ac40b70e0",
+    "walkable.geojson": "dc0a08f9bd32e90e873020285cd77c5f488b370c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "exit-at-west-end",
+   "applies_to": {
+    "box": [
+     200,
+     600,
+     940,
+     760
+    ]
+   },
+   "text": "The label and arrow of Cloister of Flames stand at the open west end, not at the measured zone line (900, 735). That point lies inside the tunnel, and an arrow north from it would run through the wall. The west end is the only open way with no passage in the brief, and the whole zone's data has nothing past it. That people leave there is concluded from this, not measured.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "lava-pool",
+   "applies_to": {
+    "feature": "lava-pool"
+   },
+   "text": "The gold patch in the crater is the lava at its bottom. It is gold because the game map fills it so (L-01), with a line at half strength as nobody gets there from this map. It is moved 5 px west and 3 px north like the crater's outline. The 3D view of the whole zone shows the glowing middle there, somewhat larger; the shape is the game map's.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "b0ec14e6c8c022f00245a81f26730f1ef430d446",
+    "edges.geojson": "641a2c03b4bfbbdcc5b46731423f49f8afdcc0da",
+    "features.geojson": "d807ef9507e882de0427b5b03eb294f8a1850b32",
+    "frame.json": "bb40cc0b3ad1713fc7844ed8c031e5a62eb9120c",
+    "trim.json": "3bc9b54f0b5b46e0d05bac6ddf0d046ac40b70e0",
+    "walkable.geojson": "dc0a08f9bd32e90e873020285cd77c5f488b370c"
+   },
+   "outputs": {
+    "decor.svg": "dbf949b8084801ca3a8f3790a2f218a64466d0de",
+    "labels.json": "58b274d98ecb975043a1ce92a4f2013097cbc98f"
+   }
+  }
+ ]
+}
