@@ -62,6 +62,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The two sides now run at x 1002 and x 1046 and meet the slanted sides north and south. The height map agrees: the floor at -16 yalm ends within about 2 px of there at y 1040, 1056 and 1070. North end and neck are unchanged.",
+     "changed": [
+      "wall-11",
+      "floor-1"
+     ]
     }
    ]
   },
@@ -102,6 +113,26 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "No joint lies in the middle of a straight wall any more. All ten are at square corners: (964,881), (1084,881), (998,910), (910,960), (882,998), (1166,1050), (1138,1088), (964,1137), (1084,1137), (998,1166). Some are further off than the nearest corner, as only a square corner hides the two ends.",
+     "changed": [
+      "wall-1",
+      "wall-2",
+      "wall-3",
+      "wall-4",
+      "wall-5",
+      "wall-6",
+      "wall-7",
+      "wall-8",
+      "wall-9",
+      "wall-10",
+      "wall-11"
+     ]
     }
    ]
   },
@@ -120,6 +151,22 @@
      "zone": [
       2,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "All eight are crosses with four short, blunt arms, after the traced walls. The openings to the corridor are still 12 px wide at the same places. I cannot see 177/2 from here, so I could not compare the two.",
+     "changed": [
+      "wall-3",
+      "wall-4",
+      "wall-5",
+      "wall-7",
+      "wall-9",
+      "wall-10",
+      "floor-1"
      ]
     }
    ],
@@ -161,6 +208,19 @@
       2,
       0
      ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "floor-2 now begins at y 812, inside the ramp, and ends at y 845; floor-1, wall-1 and wall-2 end at y 812. In the preview the floor and both walls fade out before the hall. I set data-covered to no, as compose took the way for covered and dashed its sides; the hall lies under it, not over it. The hall's wall is not touched.",
+     "changed": [
+      "floor-1",
+      "floor-2",
+      "wall-1",
+      "wall-2"
+     ]
     }
    ],
    "role": "cartographer",
@@ -197,6 +257,25 @@
      "zone": [
       2,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Each of the four has a neck 12 px wide and 8 px long between its posts, at x 956 to 964 and x 1084 to 1092. Left as it is, for you to decide: the necks to the north-south corridors are 20 px wide, but the texture map shows posts there too, about 10 px apart in the clear, the same as at these four. I did not narrow them, as the finding calls them right.",
+     "changed": [
+      "wall-1",
+      "wall-2",
+      "wall-3",
+      "wall-4",
+      "wall-6",
+      "wall-8",
+      "wall-9",
+      "wall-10",
+      "wall-11",
+      "floor-1"
      ]
     }
    ],
